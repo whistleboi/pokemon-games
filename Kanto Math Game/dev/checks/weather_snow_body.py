@@ -1,5 +1,6 @@
-# Falling snow on the map when an area's weather is Snow (12-01, Jordan: "add the falling snow"; src/world/weather_fx.py):
-# outdoors in towns and on routes; never in a room, a tower or a cave.
+# The day's weather on the map (12-01, Jordan: "add the falling snow", then "a global system that checks for route weather
+# ... it would also change with the weather rocks"; src/world/weather_fx.py): snow, rain, harsh sun, sandstorm outdoors in
+# towns and on routes, following the Weather Dial; never in a room, a tower or a cave.
 #   bash dev/checks/run.sh weather_snow
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 import datetime as _dt
@@ -91,4 +92,39 @@ try:
 finally:
     _wf.draw_snow = _real
 check(type(_d).__name__ == "DungeonState" and _calls2, f"Route 20 ({type(_d).__name__}) with the day's Snow: it falls there")
+
+print("4) every weather, every region: Hoenn's routes and the Weather Dial's rocks")
+_hits = []
+_orig = {n: getattr(_wf, "draw_" + n) for n in ("rain", "sun", "sand", "snow")}
+
+
+def _route(area):
+    """What weather_fx drew over area's map, entered as in play (a route walker or a town)."""
+    for n, f in _orig.items():
+        setattr(_wf, "draw_" + n, (lambda *a, _n=n, _f=f, **k: (_hits.append(_n), _f(*a, **k))))
+    _hits.clear()
+    try:
+        story.current_area_key = area; story.story_flags["visited_" + area] = True
+        g.walk_town_pos = g.walk_town_room = None
+        g.change_state(_PS(g))
+        for _ in range(4):
+            g.current_state.update()
+        g.current_state.draw()
+    finally:
+        for n, f in _orig.items():
+            setattr(_wf, "draw_" + n, f)
+    return sorted(set(_hits))
+
+
+story.enter_region("HOENN")
+for _a, _w in (("HOENN_ROUTE_119", "rain"), ("HOENN_ROUTE_111", "sand")):
+    story.story_flags.get("weather_override", {}).pop(_a, None)
+    check(_route(_a) == [_w], f"{_a}: its own weather on the map ({_route(_a)}, {_se.area_weather(g, _a)})")
+_se.set_weather(g, "HOENN_ROUTE_119", "SUN", _WINTER)   # (the Weather Dial with the Heat Rock)
+check(_route("HOENN_ROUTE_119") == ["sun"], f"the Heat Rock on Route 119: harsh sun instead ({_route('HOENN_ROUTE_119')})")
+_se.set_weather(g, "HOENN_ROUTE_119", "SNOW", _WINTER)   # (the Icy Rock)
+check(_route("HOENN_ROUTE_119") == ["snow"], "the Icy Rock: snow")
+_se.set_weather(g, "HOENN_ROUTE_119", None, _WINTER)
+check(_route("HOENN_ROUTE_119") == [], "cleared: nothing")
+check(_route("HOENN_CAVE_OF_ORIGIN") == [], f"the Cave of Origin (Sun inside): no sky, nothing drawn ({_se.area_weather(g, 'HOENN_CAVE_OF_ORIGIN')})")
 print(f"##### {fails} failures")
