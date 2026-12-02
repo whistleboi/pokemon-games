@@ -1170,7 +1170,7 @@ _add(_CC, "CLAMBERCLAW_CLIFFS", 44, 104, [
     _ev("Ingo", INGO, {"flag": "hi_ingo_battled", "heal": True, "lines": [
         "Ingo: Clamberclaw Cliffs. No person can climb them - but Sneasler can, as if it knew some hidden move...",
         "Ingo: Battle me. Perhaps it will bring back more of what I have lost!"],
-        "battle": {"name": "Warden Ingo", "class": "WARDEN", "sprite": "ingo.png", "team": [67, 114, 472],
+        "battle": {"name": "Warden Ingo", "class": "WARDEN", "sprite": "ingo_hisui.png", "team": [67, 114, 472],
                    "levels": [41, 41, 42], "rewards": {"balls": 5}, "dialogue": {"player_won": [
                        "Ingo: Bravo! Yes... I battled like this every day, once. On the rails. I am sure of it."]}}},
         ["hi_melli1_battled", "not:hi_ingo_battled"]),
@@ -1504,7 +1504,7 @@ for _m in MAPS.values():
 # bag items by key; while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
 # the Origin Forme is the plain species named so, fought as a boss (no balm gauge yet); the credits are the flag hi_credits.
 KEYS.update({"VERITY_CAVERN": "HISUI_VERITY_CAVERN", "VALOR_CAVERN": "HISUI_VALOR_CAVERN", "ACUITY_CAVERN": "HISUI_ACUITY_CAVERN"})
-COGITA, BENI, MELLI6 = "sheet:hi_elder_f2.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: an elder sheet, stand-in)
+COGITA, BENI, MELLI6 = "sheet:hi_cogita.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: the elder sheet in her colours, 12-02)
 LAKES = {"VERITY_CAVERN": (FIELD_MAPS, "LAKE_VERITY"), "VALOR_CAVERN": (MIRE_MAPS, "LAKE_VALOR"),
          "ACUITY_CAVERN": (ICE_MAPS, "LAKE_ACUITY")}
 LATE_MAPS = {}

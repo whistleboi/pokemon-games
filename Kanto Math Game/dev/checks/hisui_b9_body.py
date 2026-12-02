@@ -294,4 +294,20 @@ k, c = asks[73]
 d73 = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq73_done"]
 check(d73 and {"world:hisui_requests:form:412:normal", "world:hisui_requests:form:412:sandy"} <= set(d73[0]["condition"]),
       "#73: a Plant and a Sandy Cloak Burmy (Jordan 12-02)")
+
+print("10) the missing battle portraits (Jordan's directions via the hub, 12-02)")
+from src.states.overworld.common import _trainer_sprite, _start_event_battle
+for nm in ("ress", "security", "beni", "cogita"):
+    img = _trainer_sprite(g, nm + ".png")
+    check(img is not None and img.get_width() > 0, f"{nm}.png loads as a battle portrait")
+used = {c["event"]["battle"].get("sprite") for _k, c in every(lambda e: isinstance(e.get("battle"), dict))}
+missing = sorted(u for u in used if u and not _os.path.exists("assets/sprites/trainers/" + u))
+check(not [m_ for m_ in missing if m_ in ("ress.png", "security.png", "beni.png", "ingo.png")],
+      f"every map battle's portrait is there but those still to come ({missing})")
+k35, c35 = asks[35]
+b35 = next(o for o in opts(_tm[k35]) if (o.get("event") or {}).get("flag") == "hi_rq35_won")["event"]["battle"]
+intro = _start_event_battle(g, "HISUI_JUBILIFE", dict(b35, _intro_lines=["..."]), None)
+check(getattr(intro, "next_state", None) is not None, "a request battle with the Security Corps portrait starts")
+check(_os.path.exists("assets/dungeon/characters/hi_cogita.png") and "sheet:hi_cogita.png" in json.dumps(_tm["ANCIENT_RETREAT"]["people"]),
+      "Cogita walks in her own colours (no longer the elder stand-in)")
 print(f"##### {len(fails)} failures")
