@@ -2553396,6 +2553396,21 @@
       "hi_db_zorua_seen",
       "not:hi_db_mai_report"
      ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "world": "hisui_outbreaks",
+      "aguav": true,
+      "lines": [
+       "Mai: An Aguav Berry for Munchlax? He'll tell us where today's outbreaks are."
+      ]
+     },
+     "condition": [
+      "hi_db_mmo2"
+     ]
     }
    ],
    [
@@ -2556547,7 +2556562,7 @@
    "<.....................\".....................................cccccccc...........................cccccccccc..\"...\".>",
    "<...........................................................cccccccc...........................cccccccccc........>",
    "<...........................................................cccccccc..........................ccccccccccc..\".....>",
-   "<...........................................................cccccccc.........................\"ccccccccccc.\"...\"\".>",
+   "<.....................N.....................................cccccccc.........................\"ccccccccccc.\"...\"\".>",
    "<..c........................................................ccccccc...........................ccccccccccc........>",
    "<......................................\".....................cc................................ccccccccc.........>",
    "<.......................................\"\"\"....................................................ccccccccc.........>",
@@ -2556591,7 +2556606,7 @@
    "<\"..............\".\"\"\"....\"..\"\"..\"\"..........\"...........\"......................................cccccc....\"\"......>",
    "<\"\".............\"\"..\".....\".\"..\"......................\"...\"....................................ccccc.....\"\"\"\"\"...c",
    "<\"\"\".\".\"............\"\"..cc.\"\".\"...............\".......\"\"..\"c\".\".................................cc...\"......\"\"\"\".>",
-   "<...\"...............\"\"\"ccccc.\"\".......\"..\"\".\"\".\"\".........cccc...............................................\"..\">",
+   "<...\"...............\"\"\"ccccc.\"\".......\"..\"\".\"\".\"\".........cccc......................N........................\"..\">",
    "<....\"\"\"...............cccccc................\".\"\"\".......\"ccccc........\".........................................>",
    "<...\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....>",
    "<..\"....................ccccc...\"..\"\"\".\"\"\"..\"\"...\"c.......cccccc..\"...\"...\".\"...\"\".........................\".....>",
@@ -2556666,7 +2556681,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_001",
+     "at": [
+      22,
+      41
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_001"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_002",
+     "at": [
+      84,
+      85
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_002"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,28": [
     127,
@@ -2557437,7 +2557487,7 @@
    ".........ccc....c.......cccccc.c..c...\"...cccccccccccccccccccc......cc......cc.....................cc...........cccccccc",
    "..........c.............ccccc..........\"\".\"\".ccccccccccccccccc...........................c.........cc...........cccccccc",
    ".........c.......c......cccc..............\"...ccccccccccccccc...........................cc......c................ccccccc",
-   ".........c.......c.....ccc....................cccccccccccccccc....................................................cccccc",
+   ".........c.......c.....ccc....................cccccccccccccccc...................N................................cccccc",
    ".........c............ccc......................cccccccccccccc.........................\".............cc...........ccccccc",
    "......................c.......................c.ccccccccccccc.........................c..........................ccccccc",
    "..............................................c.ccccccccccccccc..............c.....\".cc.\"..\".......................ccccc",
@@ -2557497,7 +2557547,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_008",
+     "at": [
+      81,
+      100
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_008"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "119,24": [
     0,
@@ -2557788,7 +2557856,7 @@
    "<\"..\".ooooooooooo\"\".\"\"\"\".\"\"\"\".\"...........c........c....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<\".\"\".ooooooooooo......\".\"..\"\".c..................cc...................\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<......oooooooooo..\".\"\"cc\"\"\"\"\"\"c.\"\"......................................\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<.\"....oooooooooo...\"\".\"\"\"\"\"\"\"\"..\"c.....cc............c...............\"\"...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<.\"....oooooooooo...\"\".\"\"\"\"\"\"\"\"..\"c.....cc............c.......N.......\"\"...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<\"\"\"...oooooooooo\".\"\"\"\"\"\"..\"\"\"\"..\"cc.....c...........................\"\".\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..\"...oooooooooo\".....\".\".\"\"\".\".\"cc.......cc.......................\".\"..\"\".\"NNccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<......oooooooooo\".......\"...\"\"..ccc........c.................\".....\"\"c\"\"..\"...cccccccccccccccccccccccccccccccccc..\"\"ccocccccccccccccccccccccccccccccc",
@@ -2557879,7 +2557947,7 @@
    "ccccooooooooooooc...........\".\"..c...cooooooooooooooocccccccccccc.......\".ccccc......ccccc....ccc.c..c................cccccccccccccccccccccccccccccccc",
    "cccccooooooooooooc...............c...cooooooooooooooooccccccccccc\"........ccccc..cccccccccc...ccc.c..c.................ccccccccccccccccccccccccccccccc",
    "cccccooooooooooooocc................ccoooooooooooooooooccccccccc\"\"\"...\"..\"\"......cccccccccccc..c..c.ccc..................ccccccccccccccccccccccccccccc",
-   "ccccccooooooooooooocc.............cccooooooooooooooooooccccccccc\".\"......\"....\"..ccccccccccccc.......ccc.c...............ccccccccccccccccccccccccccccc",
+   "ccccccooooooooooooocc.............cccooooooooooooooooooccccccccc\".\"......\"....\"..ccccccccccccc.......ccc.c....N..........ccccccccccccccccccccccccccccc",
    "ccccccoooooooooooooocc...........cccoooooooooooooooooooccc...\"..\".\"\"\"..\"....c...cccccccccccccccc.....ccc.cc................ccccccccccccccccccccccccccc",
    "ccccccoooooooooooooooocc.cc......ccoooooooooooooooooooooccc\".........\"\"\"..cccccccccccccccccccccc...cccc....................ccccccccccccccccccccccccccc",
    "ccccccccoooooooooooooooccccc.....ccoooooooooooooooooooooccc\"....\"...\".\".ccccccccccccccccccccccccc.........cc...............ccccccccccccccccccccccccccc",
@@ -2557905,6 +2557973,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_005",
+     "at": [
+      62,
+      44
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_005"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Volo",
     "action": "EVENT",
@@ -2557943,6 +2558028,23 @@
      "hi_stone_plate",
      "not:hi_plate_tasks"
     ]
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_006",
+     "at": [
+      110,
+      135
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_006"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2558764,12 +2558866,12 @@
    "ccc...........cccccccccccccc...........c.cc..........\"c\"\"\"c\"\"\"\"\"\"\"\"\"\"\"\"\"cc\"\"\"\"ccccccooooooooooooooooccccccc...\"\"\"\".c.......................ccccc\"\"...............>",
    "<...............ccccccccccccc..........cccc..........\"cc\"\"c\"\"\"\"\"\"\".\"\"\"\"\"\"\".\"cc\"cccccoooooooooooooocccccc....\"\".\"\"\".\"..\"\"......ccc.........ccccccc\"\"\".............>",
    "<................cccccccccccc..........................\".c\".\"\"\"\"\".\"\".\"\"\"\"\"\".\"\"\"cccccoooooooooooooc\"ccccc.\"..\"\"\"\"\".\"\"\"\"\"\"........c........ccccccccc...cc.c........>",
-   "<...............ccccccccccccc..........c.................c\"\".\"cc\"\"\".\".cc\"\"\"\"\"ccccccooooooooooocccc\"ccc\"\"\"\"\"\"\"\"\"\"\".\"\".\"\"\"\"\".\"\"...cc...c..\"cccccccccc..cc.cc.......>",
+   "<...............ccccccccccccc..........c........N........c\"\".\"cc\"\"\".\".cc\"\"\"\"\"ccccccooooooooooocccc\"ccc\"\"\"\"\"\"\"\"\"\"\".\"\".\"\"\"\"\".\"\"...cc...c..\"cccccccccc..cc.cc.......>",
    "<................ccccccccccccc...............cc...............c\"\"\"cc..c\"\"\"\"cccccccooooooooooocc\"\"\"\"ccc\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"c..c...cc..ccccccccccc..c..........cc",
    "<..................ccccccccccc..........cc.ccccc.......................\"...ccccccooooooooooooc\"\"\"\"\"cc\"\"\"\"\"c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\".c.\"........ccccccccccc.............cc",
    "<...................ccccccccccc..........ccccccc...............c..c.........\"cccoooooooooooocc\"\"\"\"\"\"\"\"\"\"\"cccc\"\"c\"\"\"\"\"\"\"\".\".\"ccc....\"...cccc\".c.cccc............ccc",
    "<.....c..............ccccccccc............ccccc.......ccc......c..c..........ccoooooooooooooc\"\"\"\".\"\"\"\"\"\"\"cccccc\"\"\"\"\"\"\"\"\"\".\"\"\"c..c.ccc..ccc......ccc...........cccc",
-   "<.....c..............ccccccccc.......\"..\".ccccc.......cc.....................cooooooooooooooc..\"...\"\"\"\".ccccccc\"\"\"\"\"\"\"\".\"\"\"\"\"\"\".ccccc...cc...ccccccc..c......ccccc",
+   "<.....c..............ccccccccc.......\"..\".ccccc.......cc.....................cooooooooooooooc..\"...\"\"\"\".ccccccc\"\"\"\"\"\"\"\".\"\"\"\"N\"\".ccccc...cc...ccccccc..c......ccccc",
    "<.....................ccccccccc....\".cc...cccc...............................cooooooooooooocc.\".\".\"\"\"c\"ccccccccc\"\"\"\"\"\"\"\"\".\"\".....ccc............ccc..cc.....cccccc",
    "<.....................ccccccccc............cc.......................cc......cooooooooooooooc.\"\"\"..\"\"\"cccccccccc\"\"\".\".\".\"\".\"\"\"..............................ccccccc",
    "<.....................ccccccccc...........................cc.c.....ccc......cooooooooooooocc...c.\"\".\"\"ccccccccc\"\"c\"\"..\"\"\"\"\".\".........c...c.................cccccc",
@@ -2558850,7 +2558952,7 @@
    "oooccccccccccccccccccc..................cccccc..ccc..cc........coooooooooo..................................cccccc...ccccccccc...c.............cccc...............",
    "oocccccccccccccccccccc...................ccccc..ccc..c.........coooooooooo................................c....ccc...ccccccc.....cc......ccc...c..................",
    "ooccccccccccccccccccc................ccccccccc...c...c........cooooooooooo................................c....ccc..cccccccc.c..........ccc.......................",
-   "oooccccccccccccccccc...................ccccccc.......c........coooooooooooo...............................cc...cc...cccccccc.c...c......cc........................",
+   "oooccccccccccccccccc...................ccccccc.......c........coooooooooooo..........N....................cc...cc...cccccccc.c...c......cc........................",
    "oocccccccccccccccccc............c..c..cccccccc...c...cc.......coooooooooooo................................c....cc..cccccccc.c...c......c.........................",
    "occcccccccccccccccc.................cccccccccc...c....c......cooooooooooooo.....................cc.........c.........cccccccccc.........c.......................\".",
    "cccccccccccccccccc...................ccccccccc...c....c.....coooooooooooooo......................c.........c..c......cccccccccc.....c...c........................\"",
@@ -2558902,7 +2559004,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_013",
+     "at": [
+      48,
+      15
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_013"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_004",
+     "at": [
+      124,
+      20
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_004"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_011",
+     "at": [
+      85,
+      101
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_011"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "12,0": [
     12,
@@ -2559802,7 +2559956,7 @@
    "<.\"......\"...c...\"ccccccccccccoc\"ccc\"\"\"...\"\".\".\".\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"..\"....\"\"...\"..\"..ccoooooooooooooooooooo",
    "<.c.\"...\"....c.\"\"\"\".\"\"\".\"cc.\"\"\"\".\"\"\"\"\"\".\".\"\"..\".\"\".\"\"\"\"\"\".\".\"\"\"\"\"\".\".....\"\"..\".....\"\"\".coooooooooooooooooooo",
    "<.cc\".\"....\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"\"\"\".\"\".\"\"\"..\"...cc\"\".\"\"cc\"\"\"\".\"...\"cc.\"\"..\"...\"..\"..\".\"\"cooooooooooooooooooo",
-   "<.c.......\"..\"...\"\"\"\"\"\"\"\"\".\"\"..\"\"\"\"\".\"\"\"\"\"\"\"...\".c\"\"c\"\"cc\"\"\"\"\"..\"..cc....\"..\"....\".......coooooooooocooooooo",
+   "<.c.......\"..\"...\"\"\"\"\"\"\"\"\".\"\"..\"\"\"\"\".\"\"\"\"\"\"\"...\".c\"\"c\"\"cc\"\"\"\"\"..\"..cc....\".N\"....\".......coooooooooocooooooo",
    "<....\"....\"..\"...\"\"\"\"\"\"\"\"..\"\"\"\".\"..\"\".\"\"..\"\"\".\"\"\"\"\"\"cc\"\"\"\"\"\"\"\"\"\"\"\".c\"..\"\"\".......\".......ccooooooooocooooooo",
    "<............\"\"\".\".\".\"\"\"\"\".\".\"\"..\"\"\"\"\".\"\"\"\"\"\"\".\"\"ccccc.\"\"\"\"\"\"\"\"\"\"\"\"\".\"\".\"\".\"....\".\".\".....ccoocooooooooooooo",
    "<.\"...............\".\"\".\"\".\"...\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"\"\".\".\"\"\"\"\"\".\"\"..\"\".c.cc.......cocccooooooooooo",
@@ -2559861,7 +2560015,7 @@
    "<cccccccccccccccccccc.......ccccc.............c....ccc......................cccccc...........cc............>",
    "<\"ccccccccc.....c.........ccccc.........\"c.........cc...c....c...............cccccc..........c.............>",
    "<ccccccccc.....c....\"\"....cc............\"c\"\".......cc..........................cccc....c....cc.............>",
-   "<cccccccc...........c.....cc.........c.\"\"\"\"\".......cc................ccc.......ccccc........c..............>",
+   "<cccccccc...........c.....cc.........c.\"\"\"N\".......cc................ccc.......ccccc........c..............>",
    "<ccccccc...........cc....ccc.......ccc\"\"\".\"\"\"......ccc.c...cc.......cccc.........cccc.......................",
    "<cccccc\"...\".............ccc...........\"............ccc....c........ccc..........cccc.....................cc",
    "cccccc\"\"\"\"................cc................c.......ccc...ccc.......ccc............ccc...................ccc",
@@ -2559881,7 +2560035,7 @@
    "cccccccc\"\"\"\"\".....\".\"\".\"\"...cc.ccccc.ccc......c.......ccc...c....\".....ccc...........c..............cc......",
    "cccccccccc\"cc.....\".\"\"\"\"\"\".\"....c......c.cc...c.........c..ccccc\"....................c.............cccc.....",
    "cccccccccccc.....\".\"\".\"\"\".\"\"..............ccccccccc....c...ccccccc...................c.............ccc......",
-   "ccccccccccccc......\"\"\"\"\"\"\"..\".................ccccccccc...cccccccc........cccc.......cc.............c.......",
+   "ccccccccccccc......\"\"\"\"\"\"\"..\".................ccccccccc...cccccccc........cccc.......cc.............c.....N.",
    "ccccccccccccccc....\".\"\"\".\"..\"\"....................ccccccccccccccccc..................cc.....................",
    "cccccccccccccc.......\"\"\"\".\"\"\"\"........................ccccccccccccc..................cc.....................",
    "cccccccccccccc.\"\"\".\"cc.\"\"..\"\"\"............................ccccccccc.................cc......................",
@@ -2559947,6 +2560101,57 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_003",
+     "at": [
+      75,
+      7
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_009",
+     "at": [
+      42,
+      66
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_009"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_010",
+     "at": [
+      106,
+      86
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_010"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Mai",
@@ -2561107,7 +2561312,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccc......c..............................cccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccc.ccccc..cc.............................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccc....ccccccc.............................ccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccc......cccc................................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccc......cccc..........N.....................ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccc.......ccc...........................ccc..ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc......ccc.........................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccc.c.ccccc........cc.......................cccccccccccccc",
@@ -2561160,7 +2561365,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\".\"\"..............c................................c....c.............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...............c...................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.c...................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c................................cc...............................................cc..>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c................................cc.......................N.......................cc..>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................c....................................cc.........cc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.cc...........................................................................c...................>",
@@ -2561182,7 +2561387,7 @@
    "ccccccccccccccccccccccccccccccc\"...\"................................c.......c......\"........c.\".\"\"...\"\"\"\"\"\"..\"\"\"..............\"\"\".\".\"\"\"\"\"\"\"\".........>",
    "ccccccccccccccccccccccccccccccc..........c.......................c.............................c......\"\"\".\"..\"cc............\"...\"\"...................>",
    "ccccccccccccccccccccccccccccccc\".\"..\"...........................cc...cccc......\"...c..........cc......\"\"\"\".\"\"\"\".\"\"...........\"\".\"....................>",
-   "ccccccccccccccccccccccccccccccc\"..\".............................cc.c..ccc..\"...\"..cc...........c......\"\"\"\"\"\".\"\"\".\"..\".........\"\"\"\"\"\".................>",
+   "ccccccccccccccccccccccccccccccc\"..\"..........N..................cc.c..ccc..\"...\"..cc...........c......\"\"\"\"\"\".\"\"\".\"..\".........\"\"\"\"\"\".................>",
    "cccccccccccccccccccccccccccccc..................................ccc..cccc.......\"\"cc...............\"\"\"....\"\"\"\".\"......\"..\"\"\"\"\"\"..\"\".\"................>",
    "ccccccccccccccccccccccccccccccc\"..\".............................cccc.cccc...\"...\".c..............\"\"\"\".cc.\".\"\"...........\"\"\"....\"\"\"....................",
    "cccccccccccccccccccccccccccccccc.\"\".....cc.......................cccccccc....\"c\"\"ccc.............\"\"\"..c...c.\"...................\"..................ooo",
@@ -2561222,7 +2561427,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_019",
+     "at": [
+      121,
+      16
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_017",
+     "at": [
+      121,
+      69
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_017"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_020",
+     "at": [
+      45,
+      91
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_020"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "123,0": [
     3,
@@ -2561769,7 +2562026,7 @@
    "ccc....................................oooooooooooooooooooooooooooooooooooc........\"..\"\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...c...ccccccccc\"......cccc",
    "c............cccccc....c...............oooooooooooooooooooooooooooooooooooo.......\".\"\"\"......\"\"\"\"\"\"\"\"\"\"\".......cccccccc.........cccc",
    "c...........cccccccc...c...............ooooooooooooooooooooooooooooooooooooo.......\"\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\".\".\"....cccccccc...c.....ccc",
-   "cc..c.......cccccccccc.c...............oooooooooooooooooooooooooooooooooooooo.....\"\".\"......\"\"\"\"\"\"\".\"\"\"\"..\"...\"..cccccccc..c....cccc",
+   "cc..c.......cccccccccc.c....N..........oooooooooooooooooooooooooooooooooooooo.....\"\".\"......\"\"\"\"\"\"\".\"\"\"\"..\"...\"..cccccccc..c....cccc",
    "..........cccccccccc...c...............\"oooooooooooooooooooooooooooooooooooooo.............\"\"\"\"\".........\"\".......ccccccc........ccc",
    "c.........cccccccccc...................oooooooooooooooooooooooooooooooooooooooo...........\"\"\"\"...............\"c...ccccccc..........c",
    "<.........cccccccccc...................ooooooooooooooooooooooooooooooooooooooooo.......\"\"\"\"...................cc..ccccccc.........cc",
@@ -2561779,7 +2562036,7 @@
    "<......ccccccccccccc....c..............\"oooooooooooooooooooooooooooooooooooooooooo\"\"\".\"\"\"\".......................cccccc.....c.......",
    "<.....cccccccccccccc..................\".\"ooooooooooooooooooooooooooooooooooooooooo\"\"\"\"\"...........................ccccc....cc......>",
    "<.....cccccccccccccc....................\"oooooooooooooooooooooooooooooooooooooooooo\"\".......\"\"...................ccccc......c......>",
-   "<.....ccccccccccccc...cc.c...............oooooooooooooooooooooooooooooooooooooooooo........\"\"\"\"..............c...ccccc......c......>",
+   "<.....ccccccccccccc...cc.c...............oooooooooooooooooooooooooooooooooooooooooo........\"\"\"\".....N........c...ccccc......c......>",
    "<.....cccccccccccc...c....................oooooooooooooooooooooooooooooooooooooooooo..............................cccc....ccc......>",
    "<.....cccccccccccc...cccc.................oooooooooooooooooooooooooooooooooooooooooo..............................cccc....cc.......>",
    "<.....ccccccccccc..ccc....................ooooooooooooooooooooooooooooooooooooooooooo.............................ccc.....cc.cc..c.c",
@@ -2561879,7 +2562136,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_016",
+     "at": [
+      28,
+      22
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_016"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_014",
+     "at": [
+      100,
+      32
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_014"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "13,0": [
     43,
@@ -2562629,7 +2562921,7 @@
    "cccccccccccccccccccccccccccccccccccc\"......\"\"\"\"\".\".\"\"..........c..\"....\".\".ccc\"\"....................cccc................cc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccc\"...\"\"\".\"\".\"\"\"\"\"\"\"c....\"......\"\"\".\"\"...ccc.\"\"....................ccc.........cc.....cc....cc...ccccocc",
    "cccccccccccccccccccccccccccccccccc\"....\".\"\"\"..\".c..\"\"\"\"......\"......\"....\".ccc.\"......................ccc........ccc..........c....cccoooo",
-   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........................cc.........cc...............cccoooo",
+   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........N...............cc.........cc...............cccoooo",
    "cccccccccccccccccccccccccccc...\".....\".\"\"\"\"\"\"\"\".ccc.\"\"c....\".\"\".\"...c......cc...........................cc.cc.....................ccccoooo",
    "cccccccccccccccccccccccccccc..........\"\".\"\"\".\"\"\".ccc..c....\"\"\"..\".........ccc............................c.cc.....................cccccooc",
    "<ccccccccccccccccccccccccccc.\"..c.\"\"\".\"\".\".\"....\"ccc.cc.....\"...\".......\"cccc............................c.cc....................ccccccooc",
@@ -2562671,7 +2562963,7 @@
    "<\"\"\"\"\"c..\".\"\"..\".\"ccc.\"..\"\"\"\"\"\"\"\".\".c...cc.\"ccccccc..........c..........cccccc.....................ccccccoooooocccccccc.....ccccccoooooooo",
    "<.\"\"\".cc\"cc.\"\"\"\"..cc\"\"..\"\"\".\".\".\"\"cccc\"\"\"ccccccccc..\"........cc......cccccc........................cccoooooooooocccccccc...cccccccoooooooo",
    "<\".\".ccccc\".\"\".\".ccc\".\".\"\"\".\"\"\"\"\"\"cc\"\"..ccccccccc\"..\"...\"............cccccc...............c.c......ccoooooooooooooocccccc.ccccccccoooooooo",
-   "<.\"...\"..\"\"\"\"\"\"\".ccc...\"\"\"\"\"\"\".c.\"...\"cccccccccc......\".............cccccc............ccccccccc..ccccoooooooooooooocccccccccccccoooooooooo",
+   "<.\"...\"..\"\"\"\"\"\"\".ccc...\"\"\"N\"\"\".c.\"...\"cccccccccc......\".............cccccc............ccccccccc..ccccoooooooooooooocccccccccccccoooooooooo",
    "<\"\"\"\"..\"\"..\"\"\"cc.cc\"..cc.\"\"\".\".c\"..\"\"\"cc.\"\"\"cc.......................cccc..........cccccccccccccccccoooooooooooooooccccccccccccooooooooooo",
    "<.\".\"......\"\".\"\"\"cc..\".c..\"\"\"\"\"\"\"..\"cc.......\"...............cc.....ccc.........cccccoooooooooocooooooooooooooooooooccccccccccoooooooooooo",
    "<........\".\"...\".cc...\"..\"\"..\"\"\".\".cc\"\".\"...\"\"................c..cccccc......cccooooooooooooooooooooooooooooooooooooooocccccccoooooooooooo",
@@ -2562733,7 +2563025,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_012",
+     "at": [
+      87,
+      27
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_015",
+     "at": [
+      26,
+      69
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_015"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "25,0": [
     25,
@@ -2563439,7 +2563766,7 @@
    "oooooooooooooooooooooooooooocccccccccccccccccc..........................cccccc........c.....",
    "ooooooooooooooooooooooooooooccccccccccccccccc.......c...................cccccc\".......cc...c",
    "ooooooooooooooooooooooooooooccccccccccccccc.............................cccccc......cccc....",
-   "ooooooooooooooooooooooooooooccccccccccccccc.............................ccccccc.....cccc...c",
+   "ooooooooooooooooooooooooooooccccccccccccccc................N............ccccccc.....cccc...c",
    "ooooooooooooooooooooooooooocccccccccccccccc.............................cccccc....\"\".cccc.cc",
    "oooooooooooooocccoooooooooocccccccccccccccc...cc.........................ccccc.c.....c.ccccc",
    "oooooooooooooccccoooooooooocccccccccccccccc..............................cccccc...\"...\"ccccc",
@@ -2563509,7 +2563836,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_022",
+     "at": [
+      59,
+      61
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_022"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "44,0": [
     74,
@@ -2563875,7 +2564220,7 @@
    "ccccccccccccccccccccccccccccccccccccc...................................cc...................\"\".\"\"..ooooooooooooooooooo..........\"\"\".\"\"\".\".\".\"\"\"....\">",
    "ccccccccccccccccccccccccccccccccccccc......................................cc..\"\"........\"..\"\".\"\"...oooooooooooooooooo............\"\"\".\"\"\"\"\".\".\"\".\"\".\">",
    "ccccccccccccccccccccccccccccccccccccc.......................................c..\".\".c..\"\"\"\".\"..\"..\"..oooooooooooooooooo............\".\".\"\".\"..\"\".\"\"\"...>",
-   "coocccccccccccccccccccccccccccccccccc.........................................\"..........\"\"\"\"\"\"\"\"\"\"\"ooooooooooooooooo............\"\".\"\"\".\"\".\".\".\"\"\".\"\">",
+   "coocccccccccccccccccccccccccccccccccc.........................................\"..........\"\"\"\"\"\"\"\"\"\"\"ooooooooooooooooo............N\".\"\"\".\"\".\".\".\"\"\".\"\">",
    "ooooccccccccccccccccccccccccccccccccc..cc......................cc............\".\"\"\".\"\"\"\".\"\".\"\".\"\"\"\".\"ooooooooooooooooo...\"...\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\".\"\"...>",
    "ooocccccccccccccccccccccccccccccccccc....cc....................cc.....cc.....\"\"..\"\"\".\"\"...\"\"\"\"\"\"\"\"\"oooooooooooooooooo\"\"\"\"..\"\"\"..\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\".\"..>",
    "oooccccccccccccccccccccccccccccccccc.....cc..............c....................\".\"\".\".\".\"\"...\"..\"\"\"\"ooooooooooooooooo.\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...",
@@ -2563904,7 +2564249,7 @@
    "oooooooooooooooocoooo..........................................cc........................ooooooooooooooooooooooooooo....\"..\"\"\"...\"\".\"\"\"\"..........\"..>",
    "oooooooooooooooocooooc............................c......................................ooooooooooooooooooooooooooo......\"..\"..\"\"..\".\".\"........\"..\">",
    "oooooooooooooooocooooc............................c.....................................ooooooooooooooooooooooooooooo...\"\"...\"\"\"\"........\"c\".......\".>",
-   "oooooooooooooooooooooo.......................cc........................................oooooooooooooooooooooooooooooooo...\".....\"\"........c...\"....\".>",
+   "oooooooooooooooooooooo.......................cc.........N..............................oooooooooooooooooooooooooooooooo...\".....\"\"........c...\"....\".>",
    "ooooooooooooooooocoooo................................................................oooooooooooooooooooooooooooooooooo.....\"..\"..\"......c.\"........>",
    "ooooooooooooooooocooooo..............................................................oooooooooooooooooooooooooooooooooooo\"..\"\"\".\".\"\"\"....\"ccc........>",
    "oooooooooooooooooooooooo.............................................................ooooooooooooooooooooooooooooooooooooo\"\"\"...............ccc......>",
@@ -2563986,7 +2564331,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_007",
+     "at": [
+      129,
+      31
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_007"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_018",
+     "at": [
+      56,
+      60
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_018"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "32,0": [
     32,
@@ -2564553,7 +2564933,7 @@
    "<\"\"..\".\"................ccc..................................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<\"\"...................cccc............cc......................................oooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.\"...\"...ccccccccccccc.........cc....ccc.....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<..ccc..........cccc............cc.....c......................................oooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<..ccc..........cccc............cc.....c.........N............................oooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<..c.............\"\"\".\"...\"....cc.......c.......................c..............oooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "c...............\"\"\"\".\"\"\"......cc.............................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.cc....c....cc....\"...cc.............c.....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2564665,6 +2565045,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_021",
+     "at": [
+      49,
+      32
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_021"
+    ],
+    "no_tag": true
+   },
    {
     "text": "A pack of Zorua",
     "action": "EVENT",
@@ -2565299,12 +2565696,12 @@
    "oooooooc..................c.............\"\"cccccc.....................cccc..........\"\"...cc...\".\"\".\"..\"...\"......\"..........cc.....oocccccc",
    "oooooo...................................ccccc....................\".\".cccc.......\"\"\".\"..cc..................................c.....oocccccc",
    "ooooooc..........\"\".\".\"\"\"\"\"..............ccccc...................\"\".\".cccc..............\".\"\"......\".\".......................cc....oocccccc",
-   "oooooc.............\"\"....\"....\"\".........cccc...........................cc..\"..........c.......\"...\".\"..\"\"\"............cc...cccc..oocccccc",
+   "oooooc.............\"\"....\"....\"\".........cccc...........................cc..\"..........c.......\"...\".\"..\"\"\"....N.......cc...cccc..oocccccc",
    "oooc....................cc...\"\"\".........ccc...............cc...........ccc.\".........c.............\"cc.\"..............c.....cc..coocccccc",
    "oc.\"......\"\"...........................ccccc........\"c.\"\"..ccc..........cccc\".......cc..\".\".....\".\"\"....\".............cc..c......coocccccc",
    "<..\".\".\"..\"..............\"\"............ccccc....\".\"....\"....c...\".....\"..ccccccccccccc.\"..c.........\"\".cc...........ccc..cc.cc...coccccccc",
    "<...\".\"...............................cccccc.\"....\"\"..\"..\"\".\"\".\"\"\".\"\".....cccccccccccc\".\"\".\".ccc.cc.....c..........cc.......cc..ccoccccccc",
-   "<...\"............................c...cccccc\"\"\"\".\"\".\"\"\"\"\"\"\".\"..\".\".\".\"\"..c..\"..c....c.cc.\"\"\"\"c.ccccc...............cc.......cc....coocccccc",
+   "<...\"........N...................c...cccccc\"\"\"\".\"\".\"\"\"\"\"\"\".\"..\".\".\".\"\"..c..\"..c....c.cc.\"\"\"\"c.ccccc...............cc.......cc....coocccccc",
    "<..\"\"............................c..ccccccc\"\"c...\"...\"\"\"....\".\"\"....\".....\"..\"..\".\"\"..cc.......ccccc............ccc..ccccc.c.....coccccccc",
    "<.................................cccccccc......\".\"....\"\".........c\"..\"..c\"...\"......\"\"cc......ccccc.c.........ccc...ccccccc......occccccc",
    "<...\".....\".\".............c..ccccccccccc.......................\"..\"...\".\"\"\".............c......cccc...........ccc....ccccccc......occccccc",
@@ -2565395,7 +2565792,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_024",
+     "at": [
+      111,
+      47
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_024"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_025",
+     "at": [
+      13,
+      52
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_025"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "1,0": [
     1,
@@ -2565864,7 +2566296,7 @@
    "..........c...ccc......ccccc......c....c...............ccccccccccccccccccccccccccccccccccccc",
    "...............cc......cccccc...ccc....c...............ccccccccccccccccccccccccccccccccccccc",
    ".........c......ccc......ccccc..cc.....c...............ccccccccccccccccccccccccccccccccccccc",
-   ".................ccc.....cc.........c..cc..............ccccccccccccccccccccccccccccccccccccc",
+   ".................ccc.....cc.........c..cc........N.....ccccccccccccccccccccccccccccccccccccc",
    "............c...c.ccc....cc.............c..............ccccccccccccccccccccccccccccccccccccc",
    "..................cccc....cc..c.........c..............ccccccccccccccccccccccccccccccccccccc",
    "...................ccc....ccc...........cc.............ccccccccccccccccccccccccccccccccccccc",
@@ -2565967,6 +2566399,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA01_023",
+     "at": [
+      49,
+      40
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_023"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Lian",
@@ -2567130,7 +2567579,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooccccccccccccccccccccccccccc....cc........ccccccc......ccc.cc..ccc.cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooccccccccccccccccccccccccccccc....c........cccccccc.....cc......ccc.......c.",
    "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooocccccccccccccccccccccccccccccc.c...........c.ccccccccccccccc.c............>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooccccccccccccccccccccccccccccccccc........c...cccccccccccccccc.c..c........>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooccccccccccccccccccccccccccccccccc......N.c...cccccccccccccccc.c..c........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooccccccccccccccccccccccccccccccccc.............ccccccccccccc.c...c...cc....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooocccccccccccccccccccccccccccccccccc...c.........ccccccc..........c.c...cccc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooocccccccccccccccccccccccccccccccccc..c........ccccc.....c...c...c.......ccc",
@@ -2567174,7 +2567623,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccc.......cccccc.......c...cc........ccc..........cc...............>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooccc........ccccc............c.........c............cc..............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccc........cccc....................................c..............>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccc.........ccccc...c..............................c..............>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccc....N....ccccc...c..............................c..............>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooocccc.........cccccc.................................cc.............>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooocccc...........ccc..............................c...ccc...........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooocccc............cc....................................cc..........>",
@@ -2567235,7 +2567684,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc..c..........ccc...c...c......ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.............ccc.......cc....ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc...........c..cccc..........c..oooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc...........c..ccccccc..........oooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......N...c..ccccccc..........oooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc..........cc...cccccc.......c.cooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc..........cc...ccc.cc......ccc.coooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc..........cc...ccc.......c.....coooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2567264,7 +2567713,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_024",
+     "at": [
+      104,
+      46
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_024"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_023",
+     "at": [
+      80,
+      90
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_023"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_001",
+     "at": [
+      52,
+      151
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_001"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "139,45": [
     0,
@@ -2567717,7 +2568218,7 @@
    "ccccc......cccccccccccccccccccccc...............c...........................cccc......c..c.......cc......c...c............c.ccccccccccccccccccccc",
    "ccccccccc.cccccccccccccccccccccc................c............................c.c.................cc......c..c.........c.....ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.................c..cc..........................c.ccc...........c......................c....cccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....c..........c...cc............cc....c..ccccc................c.....................c.cc..cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....c..........c...cc........N...cc....c..ccccc................c.....................c.cc..cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc...........c....c............cc....cc.c.....cc....c..c.............................cc..cccccccccccccccccccccc",
    "ccccccccccccccccccccccc...cc....ccc............c..........................c.....c................cc..................c.c...cccccccccccccccccccccc",
    "cccccccccccccccccccccccc.........cc.......................................c.........cc....c......c.......c..........c.....ccccccccccccccccccccccc",
@@ -2567772,7 +2568273,7 @@
    "c..............................c.............................ccc.......................ccccccccccccc..cc...............................cccccccccc",
    "c..................................................c.........cc...............................cc.......................................ccccccccoo",
    "............cc.................c.....................cc.................................................................................ccccccooo",
-   "<...........c..............ccc.......................ccc......................................ccccccc......................cc.ccc.........ccc.ooo",
+   "<...........c..............ccc.......................ccc......................................ccccccc............N.........cc.ccc.........ccc.ooo",
    "<..........................cc......cc................ccc.....................................ccccccccc.....................cc.cc..............ooo",
    "<..............c...................cc.....ccc................................................ccccccccc.......................cc..............cooo",
    "<..........................................ccc...............................................cccccccc..c....................cc...............oooo",
@@ -2567781,7 +2568282,7 @@
    "<.cc.......................c..............................................ccc................cccccccc.....ccccc..........cc.................ooooo",
    "<.c.......................................................................ccc..................cccccc.....c.............cc..................ooooo",
    "<.c............................................................................................cccccc.....cc..c........cc..................cooooo",
-   "<...................c...........................................................................ccc........ccc.......cc....................oooooo",
+   "<...................c..........N................................................................ccc........ccc.......cc....................oooooo",
    "<...................c......................................................................................................................oooooo",
    "<...........................ccc.................................cc..............................................................ccc........oooooo",
    "<...................cc......ccc................................cccc.................................................c...........ccccc.....ooooooo",
@@ -2567822,7 +2568323,7 @@
    "ccccccccccccccccc.......ccc..cc...........................ccccccccccccccc.......c.............c.....c.........c.........cccccccccccccccoooooooooo",
    "ccccccccccccccc.cc.......c...cc........ccc...c...........ccccccccccccccccc.....ccc...........................ccc.......cccccccccccccccccooooooooo",
    "cccccccccccccc..ccc.........cccc......c................ccccccccccccccccccc.....ccc.....................................ccccccccccccccccccoooooooo",
-   "ccccccccccccc.....cc.cc......cccc.....cc..........cccccccccccccccccccccccc.................c...........................ccccccccccccccccccccoooooo",
+   "ccccccccccccc.....cc.cc....N.cccc.....cc..........cccccccccccccccccccccccc.................c...........................ccccccccccccccccccccoooooo",
    "cccccccccccc.vvvvvvvvvcc.....ccccc.cc.ccc.......ccccccccccccccccccccccccccvvvccvvvvvvvvvvccccvvvvvvvvvvvvvvv.cc.vvvvvvvccccccccccccccccccccoooooo"
   ],
   "exits": {
@@ -2567919,6 +2568420,23 @@
      ]
     }
    ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_025",
+     "at": [
+      61,
+      53
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_025"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Cogita",
@@ -2567964,6 +2568482,40 @@
      ]
     }
    ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_021",
+     "at": [
+      113,
+      108
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_021"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_022",
+     "at": [
+      31,
+      117
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_022"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Diamond Clan",
     "action": "EVENT",
@@ -2568073,7 +2568625,24 @@
       "hi_meadow_plate"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_026",
+     "at": [
+      27,
+      158
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_026"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,45": [
@@ -2568833,7 +2569402,7 @@
    "cc............................................ccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<c........c..................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.........................................................c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<....................c...ccc.cc............................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<....................c...ccc.cc......N.....................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...................cc....cccccc................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...................ccc.....cccc................c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...........c..c..........c.cccc.............ccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2568941,7 +2569510,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_020",
+     "at": [
+      37,
+      73
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_020"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,68": [
     144,
@@ -2569047,7 +2569634,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccccc.................cccc....occc..............c....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc.....cc............cccccccccc......................oooooc.c..................ccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc......c.....c......cccccccccc.....cc.............coooooooccc.................ccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc.c..........c......cccccccc.ccc..cc..............ccooooooc....................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.c..........c......cccccccc.ccc..cc..............ccooooooc........N...........cccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc..............c.c.cccccccc..........c.............cooooooc....................ccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.............ccc..ccccccc.................c........coooooccc...................cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc...c........cc...cccccccc.......cc......cc.........coooooocc.................ccccccccccccccccc",
@@ -2569164,6 +2569751,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_002",
+     "at": [
+      110,
+      10
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_002"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2569877,7 +2570481,7 @@
    "ccccccccccccccccccccccccccccccccccc....ccccc....................cccccc................cccc................................ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................c...c.......ccc.....................cc...............................cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc..c..cc...........c.......ccc......c..............ccc..cc..........................cccccccccccccccccccccccc",
-   "cncccccccccccccccccccccccccccccccccccc.cc...c.................c.ccc.....................ccc\"ccc\"\"..............cc........cccccccccccccccccccccccc",
+   "cncccccccccccccccccccccccccccccccccccc.cc...c.................c.ccc...........N.........ccc\"ccc\"\"..............cc........cccccccccccccccccccccccc",
    "<.....cccccccccccccccccccccccccccccccc.c....................cccccccc.................\"\"\".cc..c..\"\"\"............cc.........ccccccccccccccccccccccc",
    "<.....N.....cccccccccccccccccccccccccc.c.................ccccccccccc..cc...........\"\"....cc......c\"\".................c....ccccccccccccccccccccccc",
    "<......c....ccccccccccccccccccccccccccc.....................cccccccccccc.........\"\"......cc........c......................ccccccccccccccccccccccc",
@@ -2569920,7 +2570524,7 @@
    "<.....cc..................c...................cc.c.......c.cccccccccccccccccccccccc............\"ccc..ccc...................ccc................cco",
    "<..c.ccc.c..............c.cc.c.c.....c........cc...........ccccccccccccccccccccccco.............ccc...cc...\"\"\"\".............ccccccc....ccc...cccc",
    "<...cccccc................ccccc...........................cccccccccccccccccccccccooo......\"....\"ccc\"\"\".c......\"\"\"\"..........cccccccc..cccccc.cccc",
-   "<..ccc.cc...................cc.............................cccccccccccccccc...c...c.........\"\"..ccc\".\"\"..\"..........\"\"\"\".ccc..ccccccccccccccccccc",
+   "<..ccc.cc.......N...........cc.............................cccccccccccccccc...c...c.........\"\"..ccc\".\"\"..\"..........\"\"\"\".ccc..ccccccccccccccccccc",
    "<.ccc...c....................c.........................c...cccccccccccccccc......................ccc.\"\"\".\"\"\".............ccc\"\"\"cccccccccc..ccc...",
    "c.cc........................cc......c.......................cccccccccccccc............oo.........ccc.......\"........................\"....\".\".....",
    "c.cc........................c...c.............................cccccccccccc............o.....o....ccc\"\"\"\"......\"...........\"\".......\"..\".\"\"......c",
@@ -2569970,6 +2570574,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_013",
+     "at": [
+      78,
+      35
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_013"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Volo",
@@ -2570026,7 +2570647,24 @@
       "hi_volo2_battled"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_012",
+     "at": [
+      16,
+      78
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_012"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "13,0": [
@@ -2570812,7 +2571450,7 @@
    "ccccccccccccooooooooocccccccccccccccccccc..cc.....c....c....c....................c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccoooooooocccccccccccccccccccc.....c....c...c..ccc....................cc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccoooooooooccccccccccccccccccccccccccc.c.......cc..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccooooooooocccccccccccccccccccccccc......cc..c.............c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccooooooooocccccccccccccccccccccccc......cc..c.............c......N.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccoooooooooocccccccccccccccccc....c.......ccc.c.............c.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccoooooooooooccccccccccccccccccc.............ccc............cc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccooooooooooccccccccccccccccccccc.cc....cccccccc....ccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2570907,7 +2571545,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_019",
+     "at": [
+      76,
+      30
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_019"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "85,0": [
     85,
@@ -2571106,7 +2571762,7 @@
  "GAPEJAW_BOG": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.^^^^^^^^^^^^^^^^^^^^^^^^^.cccccccooooooooooc...^^^^^^^^^^^^^^^^^^^^^^^^^^cc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccoooooooooc..............................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................N.......cccccccoooooooooc..............................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc..........................cccccccoooooooooc...............................cc",
    "ccccccccccccccccccccccccccccccc.....ccc..cccccccccc...........ccc.........................ccccccoooooooooc................................cc",
    "cccccccccccccccccccccccccccccc..............ccccc........cc....c..........................ccccccooooooooc..................................c",
@@ -2571196,7 +2571852,7 @@
    "ccccccccccccccccccccc....c..........cccccc....ccc.cc..............c.........cccc...............oooooooooooooooooccccccccccc...............cc",
    "ccccccccccccccccccccc.............ccccc.......cccccc........................cccc..............cooooooooooooooooooooooooccccccccccc.cc.....cc",
    "cccccccccccccccccccccc...........ccccc.........ccc.....cc....................ccccc..........coooooooooooooooooooooooooooooooooooooooocc....>",
-   "cccccccccccccccccccccc.........cccc............ccc....ccc.....cc...cc........cccccc....c..ccooooooooooooooooooooooooooooooooooooooooooocc...",
+   "cccccccccccccccccccccc.........ccccN...........ccc....ccc.....cc...cc........cccccc....c..ccooooooooooooooooooooooooooooooooooooooooooocc...",
    "ccccccccccccccccccccccc.......cccc..............cc............c...ccccc.....cccc.c......cccoooooooooooooooooooooooooooooooooooooooooooooocoo",
    "ccccccccccccccccccccccc.....ccccc...............ccc.c.............cccccccccccccc....ccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "ccccccccccccccccccccccccccccccc.........c.......ccc..............cccccccccccccc....ccooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2571236,7 +2571892,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_004",
+     "at": [
+      83,
+      1
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_004"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_003",
+     "at": [
+      35,
+      91
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_003"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "65,0": [
     65,
@@ -2571937,7 +2572628,7 @@
    "ccc..cccc......c.cc...oooooo...............ooooocoooooo....ooooo.......ooooooo.......ooooo........ocoo......oooooo.....cc...ccooooooooooooooooooc",
    "c.....c.cc.......c.....oo..o...c...........oooooooooooo..ooooooo........oooooo.......ooooo.......oocooo......oooo............ccoooooooooooooooooo",
    "ccccc...cc.......cc................c.......ooooooooooo...ooooooo.........oooooo......ooooo.......oooooo.......oo..............ccooooooooooooooooo",
-   "cccc....cc.......cccc..............cc.......oooo..ooo....oooooo..........ooooooo.....ooooo.......ooooooo........................coooooooooooooooo",
+   "cccc....cc.......cccc..............cc.......oooo..ooo....oooooo....N.....ooooooo.....ooooo.......ooooooo........................coooooooooooooooo",
    "ccc....cc..........cc..............................o........oo.cc........oooooooooooooooo........ooooooo........................coooooooooooooooo",
    "cccc..cc...........ccc.....c...................................cc.........ooooooooo....oo........oooooooo........................cooooooooooooooo",
    "ccccc.ccc...........ccccc..............c.........cc..........................ooooo..............oooooooooo........................ooooooooooooooo",
@@ -2571987,7 +2572678,7 @@
    "<..........ooo....................ccc.....c..ccccc....................cc.....................ccccccccccccccccccccc.cc....ccc.............cccccccc",
    "<..................................ccc....c.c....c...........c.cccc..ccc......................ccccccccccccccccccc..c....cccc.............cccccccc",
    "<..................................cccc...c.c.....c..........c..c..c..c.......................ccccccccccccccccccc.......cccc..............ccccccc",
-   "<..................................cc......c.........ccc...........c..........................cccccccccccccccccc......cccccccc.............cccccc",
+   "<..................................cc......c.........ccc...........c....................N.....cccccccccccccccccc......cccccccc.............cccccc",
    "<..................................cc..cc.cc.ccc.....ccc..........cc...........cccc..........ccccccccccccccc.cccc......cc.ccccc....c........ccccc",
    "<.cc.......................cc......ccccccccccccc...cccccc.........c...........c..c.c.........ccccccccccccccc.ccc............ccc.............ccccc",
    "<.........c................cc......ccccccccccccccc.cccccc.....................c....c.........ccccccccccccc......c..........c.ccc.............cccc",
@@ -2572011,7 +2572702,7 @@
    "ooooooooccccc...........................c........c......c..........cccccccc................ccccccccccccc....cccccccc..................ccccccccccc",
    "ooooooooococcccc.......c............................c...c..........c..cccccc.................ccccccccccc...ccccccc...c................ccccccccccc",
    "ooooooooooooooocc............................c.......c..................ccccc................ccccccccc.....ccccccc.ccc..................ccccccccc",
-   "oooooooooooooooooc........................................................ccccc.........c.....ccccccc....ccccccccc........................ccccccc",
+   "oooooooooooooooooc...........N............................................ccccc.........c.....ccccccc....ccccccccc........................ccccccc",
    "oooooooooooooooooooc.........c.c....................c......................cccccccccccc...cc..ccccccc....ccccccccc....................c....cccccc",
    "ooooooooooooooooooooc.........ccc...................cc.......................cccccccccc.......cccccc.....cccccccccc........................cccccc",
    "oooooooooooooooooooooooo.......c....................c...........................cccccccccccc....cc.......cccccccccc...........c...........ccccccc",
@@ -2572048,6 +2572739,40 @@
   "signs": [],
   "people": [
    {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_011",
+     "at": [
+      67,
+      22
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_016",
+     "at": [
+      88,
+      72
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_016"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Bogbound Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
@@ -2572070,6 +2572795,23 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_005",
+     "at": [
+      29,
+      96
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_005"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2572909,7 +2573651,7 @@
    ".................cc.........................cccccccccccccccccccc......ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".................c..cc.....................ccc..ccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".........\".....\"ccccccc.........................cccccccccccc.......c............cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...\"\"\".\"\"......ccccccc.................cc......cccccccccccc........c............cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...\"\"\".\"\"......ccccccc..........N......cc......cccccccccccc........c............cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..............ccccccccc................cc.....ccccccccccccc....cc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..c...........cccccccccc....................cccccccccccccc.....cc...............ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c........c.....cccccccccc...................cccccccccccccc.....................cc...cc.............cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2572924,7 +2573666,7 @@
    "........ccccccc.........................cccccccccccccccccc....c...cccc...............................cccccccccccccccccccccccccccccccccccccccccccc",
    ".........cccccc.............c...........cccccccccccccccccc....c.cccc.................................cccccccccccccccccccccccccccccccccccccccccccc",
    "\"........cccccc.........................ccccccccccccccccccccc..cc.cc..................................ccccccccccccccccccccccccccccccccccccccccccc",
-   "\".........ccccc........................ccccccccccccccccccccccccc..c...................................ccccccccccccccccccccccccccccccccccccccccccc",
+   "\".........ccccc........................ccccccccccccccccccccccccc..c....................N..............ccccccccccccccccccccccccccccccccccccccccccc",
    "cc.........ccc............c....c.......ccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccc",
    "occc.c....................c............ccccccccccccccccccccccc...c.....................................cccccccccccccccccccccccccccccccccccccccccc",
    "ooooccc..................cc............ccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccccccccccccccccccccc",
@@ -2572969,7 +2573711,7 @@
    "..............coooooooooooccc..............cc...................ccccccc........ccccccccc......ccccccc....cccccccccccccccccccccccccccccccccccccccc",
    ".........c.....oooooooooooocc...........ccccc.......c..........ccccccccc.........cccccccc......cccccc....cccccccccccccccccccccccccccccccccccccccc",
    "...............ooooooooooooccccccccccccccc.....................ccccccccc..........cccccc......ccccccc.....ccccccccccccccccccccccccccccccccccccccc",
-   "...............ooooooooooooooocc.................ccccc.........ccccccccc...........ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
+   "...N...........ooooooooooooooocc.................ccccc.........ccccccccc...........ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "........c......oooooooooooooooc.................ccccccc........ccccc.cc............ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................cccccccc.......cccc...........ccc....cc.......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................cccccccc................c....cccc.............cccccccc....ccccccccccccccccccccccccccccccccccccccc",
@@ -2572988,7 +2573730,7 @@
    "cc..c...........c.....cooooooooooc...........ccc..............................................cc..c....ccccc......ccccccccccccccccccccccccccccccc",
    "cc....................cooooooooooc.............c..c.......ccccc..............................ccc.cc...cc..cccccc..ccccccccccccccccccccccccccccccc",
    "c.....................cooooooooooo.......................cccccc.c.........................cccccc.c....c.....cccc..ccccccccccccccccccccccccccccccc",
-   "....cc................coooooooooooc.c...................cccccccccc.....................cccccccccc....cc.......ccccccccccccccccccccccccccccccccccc",
+   "....cc................coooooooooooc.c...................cccccccccc.............N.......cccccccccc....cc.......ccccccccccccccccccccccccccccccccccc",
    "....c............c...ccooooooooooocc......c..c..........cccccccccccc...................cccccccccccc.cc.........cccccccccccccccccccccccccccccccccc",
    ".......................oooooooooooooc.....c.ccc.cc......cccccccccccc...................cccccccccc.cccc.........cccccccccccccccccccccccccccccccccc",
    ".......cc..............ooooooooooooooc.c...ccccccc.......ccccccccc.....................cccccccccc..............cccccccccccccccccccccccccccccccccc",
@@ -2573035,7 +2573777,76 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_018",
+     "at": [
+      32,
+      4
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_017",
+     "at": [
+      87,
+      19
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_017"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_010",
+     "at": [
+      3,
+      64
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_010"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_015",
+     "at": [
+      79,
+      83
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_015"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "4,0": [
     4,
@@ -2573420,10 +2574231,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cc..coooooooooooc.......................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc....cooooooooooc.....o................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c..c...cccoooooooc.....................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................c........cooooooocc....................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N.........c........cooooooocc....................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................coooooooc....................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..............ccc.coooooooc...................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccc..................coooooooc...................................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccc..................coooooooc.............................N.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccc....................oooooooo....o..............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................coooooooooc...o..............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ooooooooooooc...oo.............................>",
@@ -2573520,7 +2574331,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_006",
+     "at": [
+      74,
+      30
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_006"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_007",
+     "at": [
+      133,
+      33
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_007"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "28,0": [
     28,
@@ -2574088,7 +2574934,7 @@
    "......c.c.................................................ocoooo.......................................................cooooooooooooooooooo.....>",
    ".......cc..................................................oooo..............c..........................................ooooooooooooooooooo.....>",
    "<.......cc.................................................oooo.........................................................coooooooooooooooooo.....>",
-   "<.........cc................................................oo..........................................................cccoooooooooooooooo.....>",
+   "<.........cc................................................oo............................N.............................cccoooooooooooooooo.....>",
    "<.........c..cc......................................................................................................c.....cooooooooooooooo.....>",
    "<.........cc.....................c...................................c...............c..c................c..............cc..ooooooooooooooo.....>",
    "<..........cccc.....................................................ccc................................................ccc..ooooooooooooooo.....>",
@@ -2574254,6 +2575100,23 @@
      ]
     },
     "_look": "sheet:hi_pearl_clan.png"
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_008",
+     "at": [
+      90,
+      61
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_008"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2575016,7 +2575879,7 @@
    ".cc..ccccc...........................c.............coooooooooooooc...........cc........................c...cccccccccccccccccccccccccccccccccccccc",
    "cc...cc..c.........................................coooooooooooooc...c.......c.................c...........cccccccccccccccccccccccccccccccccccccc",
    "<........c........cc......cc.......................cooooooooooooo..............................c...........cccccccccccccccccccccccccccccccccccccc",
-   ".........c................cc.....................ccccoooooooooooc...................................c..cc...ccccccccccccccccccccccccccccccccccccc",
+   ".........c................cc.....................ccccoooooooooooc...................N...............c..cc...ccccccccccccccccccccccccccccccccccccc",
    "<........c.........................cc..........ccccccoooooooooooc...............................cc..c..cc..cccccccccccccccccccccccccccccccccccccc",
    "<........c.........................c.......c..cc..ccooooooooooooo..........cc..c......cc........cc.....cc.ccccccccccccccccccccccccccccccccccccccc",
    "<ccc.....c........................................ccoooooooooooooc.............ccc....cc..c......c.......cccccccccccccccccccccccccccccccccccccccc",
@@ -2575057,7 +2575920,7 @@
    "<.....cccccc.......cc......ccc.ccccc.......oooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.....cccccccccc............cc.ccccc.......oooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....cccccccccccc..............ccccc.......oooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<....cccccccccccccc...........cccccc.c.....oooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<....cccccccccccccc.....N.....cccccc.c.....oooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.....ccccccccccc.............cccccc.......oooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....c.cccccccccc.............ccccc........oooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....c..cccccccc.....c....ccc.cccc.........oooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2575116,7 +2575979,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_014",
+     "at": [
+      84,
+      30
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA02_009",
+     "at": [
+      24,
+      71
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_009"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,0": [
     0,
@@ -2575904,7 +2576802,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc................................oooooooo...................c............c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....c................................oooooooooo...............c...............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................oooooooooo.............................cc>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc...................................c..oooooooooo............................cc>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc.....................N.............c..oooooooooo............................cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc......................................ooooooooo.............................c.>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ooooooo................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc..................c..........................oooooo..............................ccc",
@@ -2575980,7 +2576878,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_019",
+     "at": [
+      77,
+      70
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_019"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "134,55": [
     0,
@@ -2576234,7 +2577150,7 @@
    "cccccccccccccccccc.ccooooooooooooooooooooocc..ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccccccccccccccc...coooooooooooooooooooo.....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccccccccccccccc....cooooooooooooooooooo.....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
-   "ccccccccccccccccc..c.cooooooooooooooooooc....cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
+   "ccccccccccccccccc..cNcooooooooooooooooooc....cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccccccccccccc...cccooooooooooooooooooc...coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccccccccccccc....cccooooooooooooooooooc..cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccccccccccc....ccssooooooooooooooooooc.coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
@@ -2576255,7 +2577171,7 @@
    "ccccccc...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccc............sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccc..............sssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
-   "ccccc.............sssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
+   "ccccc........N....sssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccc...cc........sssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccccc...........ssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccccc...........ssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
@@ -2576365,7 +2577281,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_021",
+     "at": [
+      20,
+      15
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_021"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_018",
+     "at": [
+      13,
+      36
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_018"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,55": [
     134,
@@ -2578618,7 +2579569,7 @@
    "s................cccccccccccccccccccccoocccccccccNoooooo...........cc...........ccccccccccccccccccccccccccccccccccccooooooooo",
    "s.........c......ccccccccccccccccccccooooooooccccNcccccoo..........c...........ccccccccccccccccccccccccccccccccccccccoooooooo",
    "..............c..ccccccccccccccccccccooooccccccccNcccccooo.........c.cccc......ccccccccccccccccccccccccccccccccccccccoooooooo",
-   "s............cc.ccccccccccccccccccccccoooccccccccccccccooo..........cccc......cccccccccccccccccccccccccccccccccccccccoooooooo",
+   "s.........N..cc.ccccccccccccccccccccccoooccccccccccccccooo..........cccc......cccccccccccccccccccccccccccccccccccccccoooooooo",
    "................cccccccccccccccccccccoooocccccccocccccoooo..........cccco.....ccccccccccccccccccccccccccccccccccccccccooooooo",
    "................cccccccccccccccccccccoooooccccccocccccooo...cc..c.cccccoo.......coocccccccccccccccccccccccccccccccccccooooooo",
    "................cccccccccccccccccccccoooooocccccoccccoooN..cccccc.cccccoo........cooccccccccccccccccccccccccccccccccccooooooo",
@@ -2578661,7 +2579612,7 @@
    "woooooooooooooocccccccccccccccccccccccccccccc.........................ccc........cccccccccccccccccccccccccccccccooooooooooooo",
    "wooooooooooooooccccccccccccccccccccccccccccccccc.................................ccccccccccccccccccccccccccccccoooooooooooooo",
    "woooooooooooooocccccccccccccccccccccccccccccccccccccc...ccc...cccc..............cccccccccccccccccccccccccccccccoooooooooooooo",
-   "woooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc.cccc...ccc.......cccccccccccccccccccccccccccccccooooooooooooooo",
+   "woooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc.cccc...ccc......Ncccccccccccccccccccccccccccccccooooooooooooooo",
    "wooooooooooooooooocccccccccccccccccccccccccccccccccccccccooooccccccccccccc...ccccccccccccccccccccccccccccccoooooooooooooooooo",
    "wooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccocccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooo",
    "wooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooo",
@@ -2578900,6 +2579851,23 @@
      ]
     }
    ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_017",
+     "at": [
+      10,
+      51
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_017"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Iscan",
@@ -2578983,7 +2579951,24 @@
       "hi_flame_plate"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_022",
+     "at": [
+      78,
+      94
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_022"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,0": [
@@ -2579872,7 +2580857,7 @@
    "ccccccccccccccccccccccccccccc.........cccccccccc.............cc....cc.......cccc...cccccccc..........cc..ccccccccccccccccc.........cccc",
    "ccccccccccccccccccccccccccccc...........cccccccc...c.......c..cc..ccc..c.c..cccc.........................ccccccccccccc............ccccc",
    "cccccccccccccccccccccccccccccc...........cccccccc..............c...ccccccc..............................ccccccccccccc............cccccc",
-   "cccccccccccccccccccccccccccccccc..........cccccccc..................ccccc.......................ccccccccccccccccccccc.....cc.....cccccc",
+   "cccccccccccccccccccccccccccccccc..........cccccccc........N.........ccccc.......................ccccccccccccccccccccc.....cc.....cccccc",
    "cccccccccccccccccccccccccccccccccc.........ccccccccc...........c...c.c.cccccccc................ccccccccccccccccccccc......cc..ccccccccc",
    "cccccccccccccccccccccccccccccccccc..........cccccccc..........cc..cc....ccccc...............cccccccccccccccccccccccc.......cccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...........ccccccc...c.........cc...c.........cccccccc...ccccccccccccccccccccccc.....c..cc..cccccccc",
@@ -2579962,7 +2580947,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................sss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccc........................ssssss>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................c.......................ssssssss>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................c.......N...............ssssssss>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................sssssssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................ssssss...s>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c..................................................ssssssc.c.>",
@@ -2579993,7 +2580978,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_020",
+     "at": [
+      58,
+      20
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_020"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_012",
+     "at": [
+      110,
+      110
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_012"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "41,0": [
     41,
@@ -2580641,7 +2581661,7 @@
    ".......c............cc.............c.......ccccccccc............................ccc....c.................cccccccccoccccccccccccccccccccccccc",
    ".......c..............................c...cccccccc..............................cc.....c................cccccccccccccccccccccccccccccccccccc",
    "...c..................................c........................................cc........................ccccccccccccccccccccccccccccccccccc",
-   "...c.............................................cc...........ccccccc.c......c.cc................cc.......ccccccccccccccccccccccccccc.cccccc",
+   "...c..............N..............................cc...........ccccccc.c......c.cc................cc.......ccccccccccccccccccccccccccc.cccccc",
    "cc...............................................cc........c........cccccccc.cccc................cc........ccccccccccccccccccccccccc...ccccc",
    "cc...cc.................................................................cccccccc.......................c..ccccccccccccccccccccccccc.....cccc",
    "c........cc..................c.................cc................................................cc....c....ccccc...ccccccccccccc.......cccc",
@@ -2580660,7 +2581680,7 @@
    "cccccccccccccccccccc......cc.............................cc....cc......cc........................cc........................................>",
    "..cccccc.ccc...cccc......cccc...........................................ccccc......................c..c....................................>",
    "........................ccccccc..............c......................c...cccccccc...................cc.c....................................>",
-   "<.......................ccccccc.............cc.....................cc..ccccccccccc...................c.....c...............................>",
+   "<.......................ccccccc.............cc.....................cc..ccccccccccc...................c.....c.................N.............>",
    "<.......................ccccccc.............cc....cc...................ccccccccccc....................c....c...............................>",
    "<.......................ccccccc..............................c.........cccccccccccc...c.......c.....c.c...c..cc...cc...c...................>",
    "<.......................ccccccc........................................cccccccccccccc.........c.....c..c.cc...c...c........................>",
@@ -2580688,7 +2581708,7 @@
    "ccccccccccccccccc......c..................................................................sss.......sssss.................c..c.ccccccccccccc",
    "ccccccccccccccccc..c...c..................................................................sssssssssssssss........s................cccccccccc",
    "cccccccccccccccc...c.....................................................................ssssssssssssssss.......sss.......sss.......cccccccc",
-   "cccccccccccccccc........................................................................sssssssssssssssss.......sss........ssss......ccccccc",
+   "cccccccccccccccc...........................................................N............sssssssssssssssss.......sss........ssss......ccccccc",
    "cccc..ccc.ccc...........................................................................ssssssssssssssssssss....sss.......ooooss.......ccccc",
    "ccc.....c.c............cc..................................cc.c..cc......................ssssssssssssssssssss..ssss......ooooooss........ccc",
    "cc.........c.............................................................................sssssssssssssssssssssss..ss..cc.ooooooo......s...cc",
@@ -2580757,7 +2581777,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_014",
+     "at": [
+      18,
+      28
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_015",
+     "at": [
+      125,
+      47
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_013",
+     "at": [
+      75,
+      75
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_013"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "63,0": [
     63,
@@ -2582250,11 +2583322,11 @@
    ".........\"\"\"..........c....c..................ccc....cc......................cc.........................ccccccooooooooop",
    ".......cc.\".\".........c....c..................ccc.......................................................ccccccooooooooop",
    ".........\"..\".\".......cc..c...........cc.......c............c.c.......................................c.ccccccooooooooop",
-   "..........c...........ccccc...........cc.......cc..........c...c....................................N.c.ccccccooooooooop",
+   "..........c...........ccccc...........cc.......cc..........c...c.........................N..........N.c.ccccccooooooooop",
    ".........ccccccccccccccccccc....................c.......................................................ccccccooooooooop",
    "\"\".....ccccccccccccccccccccccc......cc.......ccccccccc..c..................c......................N.....ccccccooooooooop",
    "c.....ccccccccccccccccccccccccc.....cccc....cccccccccccc.c................ccc...........................ccccccooooooooop",
-   "cc..ccccccccccccccccccccccccccc.......cc..cccccccccccc...c.....ccc..........c............................ccccccoooooooop",
+   "cc..ccccccccccccccccccccccccccc.......cc..cccccccccccc...c.....ccc..........c................N...........ccccccoooooooop",
    "cccccccccccccccccccccccccccccccc......ccccccccccccccccc......cccccccccccccccccc....c........cccc.........cccccccoooooooo",
    "cccccccccccccccccccccooooooccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccc.......ccccccccooooooc",
    "cccccccccccccccccccccooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccooooocp",
@@ -2582328,6 +2583400,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_016",
+     "at": [
+      89,
+      68
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_016"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Palina",
@@ -2582370,6 +2583459,23 @@
      ]
     },
     "_look": "sheet:hi_pearl_clan.png"
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_025",
+     "at": [
+      93,
+      72
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_025"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2585342,7 +2586448,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc...............................c..c..........................ccc.sssssccsssssssssssooow",
    "cccccccccccccccccccccccccccccccccccccccccccccc.........................c.........c...........................cc.cccsssscssssssssssoooow",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cc...............c...c.......................................scccsssssssssssssoooooow",
-   "ccccccccccccccccccccccccccccccccccccccccccc.......c................c..........................................ssssssssssssssssssoooooow",
+   "ccccccccccccccccccccccccccccccccccccccccccc.......c........N.......c..........................................ssssssssssssssssssoooooow",
    "cccccccccccccccccccccccccccccccccccccccccc....................................................................sssssssssssssssssooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccc............c............c........................................ssssssssssssssssssooooooow",
    "cccccccccccccccccccccccccccccccccccccccccc.............c...........cc..............ssssss....................sssssssssssssssssoooooooow",
@@ -2585420,7 +2586526,7 @@
    "cccccccccccccccccccccccccccccccc....c..cc.cccccc.........cc........................................sssssssssssssssssssssoooooooooooooow",
    "cccccccccccccccccccccccccccccc.........cccccccccc........cc........................................sssssssssssssssssssssoooooooooooooow",
    "ccccccccccccccccccccccccccccccc.........ccccccccc.........ccc.......................................sssssssssssssssssssooooooooooooooow",
-   "cccccccccccccccccccccccccccccc..........ccccccccc.........ccccc.....................................sssssssssssssssssssooooooooooooooow",
+   "cccccccccccccccccccccccccccccc..........ccccccccc.........ccccc........N............................sssssssssssssssssssooooooooooooooow",
    "ccccccccccccccccccccccccccccccc.............cccccc........ccccc.....................................ssssssssssssssssssssoooooooooooooow",
    "cccccccccccccccccccccccccccccccc............cccccc.........ccccc.................................c..sssssssssssssssssssssooooooooooooow",
    "cccccccccccccccccccccccccccccccc............cccccc.........ccccc..c..............................c..ssssssssssssssssssssssoooooooooooow",
@@ -2585477,6 +2586583,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_011",
+     "at": [
+      59,
+      8
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_011"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2585771,7 +2586894,24 @@
       "not:hi_arcanine_calmed"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_002",
+     "at": [
+      71,
+      86
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_002"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "54,0": [
@@ -2586921,7 +2588061,7 @@
    "<ssssssssssssssssssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<sssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<ssssssssssssssssssssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
-   "<ssssssssssssssssssssssssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
+   "<sssssssssssssssssssssssssssNooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<.ssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvoocopppppppppppppppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea"
   ],
@@ -2586949,7 +2588089,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_023",
+     "at": [
+      28,
+      117
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_023"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "2,0": [
     2,
@@ -2590831,7 +2591989,7 @@
    "uooooooooooooooooooooss.....ssssooooooooosss.........sssoooooooossssss........sssssoo",
    "uoooooooooooooooooooos.....sssssoooooooossss.........sssooooooooossss.........sssssso",
    "uoooooooooooooooooooss....sssssooooooooosss.........sssssoooooooossss.........sssssso",
-   "uoooooooooooooooooooss....ssssoooooooooosss.........ssssooooooooossss.........sssssso",
+   "uoooooooooooooooooooss....ssssoooooooooosss.........ssssooooooooossss......N..sssssso",
    "uooooooooooooooooooss.....ssssooooooooosss.........sssssooooooooossss.........sssssso",
    "uooooooooooooooooosss....ssssooooooooosss.........ssssssooooooooosss..........sssssso",
    "uooooooooooooooooss......ssssoooooooosss.........ssssssoooooooooosss..........sssssso",
@@ -2590886,7 +2592044,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_010",
+     "at": [
+      75,
+      87
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_010"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "1,0": [
     1,
@@ -2592048,14 +2593224,14 @@
    "ccccccccccccccccccccccccccccccccccccccc...............c......cccccccccccccccccccccccc.......c.......................................................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc............cccc......cc...cccccccccccccccccccc......c........................................................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc.c...........cc....cccccc.....ccccccccccccccccc...cc...........................................................cccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc...........c.....ccc..cc.....cccccccccccccccc...cc...................cc.........................c............cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc....N......c.....ccc..cc.....cccccccccccccccc...cc...................cc.........................c............cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...........c..cccc............cccccccccccccc..........................c.......................................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc..........cccc....c........c..ccccccccccccc..................................................................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc......................cc......ccccccccccccccc................................................................ccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........cc.........c...c....ccccccccccccc.................................................................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........cc............cc.c..ccccccccccccc.c...............................................................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc..c.....................c....ccccccccccccc.c.............................................................c.cccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc..c...................ccccccccccccccccc...c..........................c...................................cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc..c...................ccccccccccccccccc...c...................N......c...................................cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccc..cc...........................cc.................................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc...cccccc.c...........ccccccccccccccccc...............................cc..................................ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc.c.......c...ccccccccccccccccc.........................cc.cc.....................................ccccccc",
@@ -2592160,6 +2593336,40 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_001",
+     "at": [
+      45,
+      27
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_001"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_003",
+     "at": [
+      109,
+      34
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_003"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Volo",
     "action": "EVENT",
@@ -2592801,7 +2594011,7 @@
    "............cccccs..ssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
    ".............ccccssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
    ".............ccccssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
-   ".............ccccssssssssssssssssssssoosssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
+   ".............ccccNsssssssssssssssssssoosssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
    ".............cccc.ssssssssssssssssssssssssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
    "............ccccccsssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
    "...........ccccccsssssss\"sssssssssssssssssssssssssssssss\"sssssosssooosooooooooooooooooooooooooooooooooooooooooooooooooooooooooooop",
@@ -2592813,7 +2594023,7 @@
    "......ccc......................\"\"......sssss......................ssssssssssssssssssssoooooooooooooooooooooooooooooooooooooocccccc",
    ".....ccccccc..........................................................ssssssssssssssssoooooooooooooooooooooooooooooooooooooocc...c",
    ".....cccccccc................................................................ssssssssssoooooooooooooooooooooooooooooooooooooc.....",
-   "......ccccccc..........................................................................oooooooooooooooooooooooooooooooooooocc.....",
+   "......ccccccc..............................................................N...........oooooooooooooooooooooooooooooooooooocc.....",
    "........cccc...\"........o...............................................................ooooccooooccccccccoooooooooooooooccc......",
    "........cccc.....\"\"\"...ooooo..............cccc..........................................ccccccccccc...ccccoooooooooooooooc........",
    "........cccc..\"........oooooooooo.........cccc..........................................cccc.............ccooooooooo..oocc........",
@@ -2592877,7 +2594087,7 @@
    "ccc........c...........................sss.....s....................cccccccccccccc................................ccooooooooooooop",
    "cccccccc..cc........................ssssssssssssssss...................ccccccccccc..............................cccoooooooooooooop",
    "ccccccccc.....................ssssssssssssssssssssssss................ccccccccccc...........................c.cccoooooooooooooooop",
-   "ccccccccccc..................sssssssssssssssssssssssssss..............cccccccccccc....................cc....cccoooooooooooooooooop",
+   "ccccccccccc..................ssssssssssssssssssssssssssN..............cccccccccccc....................cc....cccoooooooooooooooooop",
    "ccccccccccc................ssssssssssssssssssssssssssssss............cccccccccccccc.........c........ccccccccoooooooooooooooooooop",
    "cccccccccccc.............sssssssssssssssssssssssssssssssss............cccccccccccccc.................ccooocoooooooooooooooooooooop",
    "cccccccccccc...........sccssssssssssssssssssssssssssssssssss..........cccccccccccccccc..............ccooooooooooooooooooooooooooop",
@@ -2592925,7 +2594135,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_004",
+     "at": [
+      17,
+      15
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_004"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_006",
+     "at": [
+      75,
+      27
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_006"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_005",
+     "at": [
+      55,
+      91
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_005"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,0": [
     50,
@@ -2593924,7 +2595186,7 @@
    "ccoooooooooooossooss.....ccccc........ccccc..........................c.........>",
    "coooooooooooossss........ccccc.........ccccc...................................>",
    "ooooooooooooss............cccc..cc....ccccccc....................c.............>",
-   "cooooooooosss.............cccc...........ccc....................cc.c......c....>",
+   "cooooooooosss.............cccc...........ccc.................N..cc.c......c....>",
    "cooooooooo..............cccccc............c....................................>",
    "oooooooooo..............cccccc.................................................>",
    "uoooooooo...............cccccc......cc.................c.................c.....>",
@@ -2593934,7 +2595196,7 @@
    ".sss............cccc....................................................c......>",
    ".............cc.ccc..............................c............c........c.......>",
    "............ccccc.............................c\"..c..c..........ccc............>",
-   "........c..cc............cc...................\"\".cccccc.........c..............>",
+   "........c..cc............cc...................\"\".cccccc.........c..........N...>",
    "<...c..ccccc........c......c..................\"ccccoccccc.......c.c.......cccccc",
    "<.ccccc.......................................\".ccooooooccccc...c.......ccccoooa",
    "<.cc.ccc..........c............c..............cccoooooooooooccccc..cccccoooooooa",
@@ -2593945,7 +2595207,7 @@
    "<...................c..........cccccccoooooooooooooooooooooooooooooooooooooooooa",
    "<...................c........ccccooooooooooooooooooooooooooooooooooooooooooooooa",
    "<.............cc.cc.c.......cccooooooooooooooooooooooooooooooooooooooooooooooooa",
-   "<.............c.....c.c.....ccoooooooooooooooooooooooooooooooooooooooooooooooooa",
+   "<...N.........c.....c.c.....ccoooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<..........................ccooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<.............c........cc..ccooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<.............cc.........cccoooooooooooooooooooooooooooooooooooooooooooooooooooa",
@@ -2594028,7 +2595290,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_008",
+     "at": [
+      61,
+      34
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_008"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_024",
+     "at": [
+      75,
+      44
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_024"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_007",
+     "at": [
+      4,
+      55
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_007"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,0": [
     40,
@@ -2595156,7 +2596470,7 @@
    "uooooooooooooooooooooooooooooooooooooooooooocs.....ccc................coooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooss.......................coooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooocss......................coooooooooooooo",
-   "uooooooooooooooooooooooooooooooooooooooooooooocsss...................ccoooooooooooooo",
+   "uooooooooooooooooooooooooooooooooooooooooooooocsss............N......ccoooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooooossss.................cooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooooooocsss.c............ccooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooocs.c...........ccoooooooooooooooo",
@@ -2595236,6 +2596550,23 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA03_009",
+     "at": [
+      62,
+      81
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_009"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2596163,7 +2597494,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccc.cccc...........................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccc..cc............................................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccc..cc..................N.........................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccc..c..................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccc...................................................................>",
@@ -2596222,7 +2597553,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"c.cc.........................................................................c...cc..........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"c...c.............................................................................cc.........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c............................................................................cc.........\">",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc.........................................................cccc..................c..\"\"\"\">",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc..............................................N..........cccc..................c..\"\"\"\">",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................cccc..................c...\"\"\">",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.............................................\"\"\".............ccc........................\">",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc....\"\"\"c........................................\"\"\"\"\"\"\"......................................>",
@@ -2596279,6 +2597610,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_021",
+     "at": [
+      123,
+      35
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_021"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Melli",
@@ -2596540,7 +2597888,24 @@
       "not:hi_origin_ball"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_020",
+     "at": [
+      109,
+      94
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_020"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "149,22": [
@@ -2596977,7 +2598342,7 @@
    "<......................................c......c........................................c..ccccccccc.........c.ccc....................ccccc..",
    "<...............................c........................................................ccccccccc...............c..................c....c..",
    "<.................................................................c.......................cccc................ccc...................c.....c.",
-   "<..............................c.................................cc......................cccc...ccc........cccc.c........................ccc",
+   "<..............................c..............N..................cc......................cccc...ccc........cccc.c........................ccc",
    "<..................................................c............cc........................ccccc..c.........c...................c.c.cc....ccc",
    "<....................c.........................................cc........................cccc..c..c........ccccc..c...............c....ccccc",
    "..................................c.ccc.....c.................ccc........................ccc.....c.........ccc..................c.....cccccc",
@@ -2597002,7 +2598367,7 @@
    "<........cc...............cccccc..................../.........../cccccc...\"\"\".....c...............c.........................................",
    "<..cc.cccccccc........c...ccccccc...................c..c.......c/ccccc...\"\"\"\"\"..............................................................",
    "<..cccccccccc....c.cc.....cccccccc..................cccccccccccc.cccc......\"......................................................cccc......",
-   "<..ccccccccc.c...cc.......cccccccc................ccccccccccccc..cccc..........................................................cc/cccc....\"\"",
+   "<..ccccccccc.c...cc.......cccccccc................ccccccccccccc..cccc...............................................N..........cc/cccc....\"\"",
    "<.cccccccccc...cc....c....cccccccc................ccccccccccccc...cccc............................................c.c/ccccc/ccccc/cccccc.\"\"\"",
    "<..cccccccccccc...c........ccccccc................cccccccccccccccccccc......................................./.cccccc/ccccc/ccccc/cccccc\"\"..",
    "ccccccc.cc.....cc..........ccccccc..........c....cccccccccccccccccccccc....................................cc/ccccccc/ccccc/ccccc..cccc.\"\"..",
@@ -2597039,7 +2598404,7 @@
    "<\"\"\"\"\"\"\".......\"\"\"cccccccc...........\"\"....c...\"\"\"\"cc....................\"\"\"..cccc.....\"\"\"....\"\"\"ccccccccccccccccc......cccccc.............>",
    "<...\"\"\".........\"\"cc.ccc.....\"\"..............\"\"\"\".\"\"c......................\"\"\"ccccccc/cc.\"c/c..ccccccccccccccccccccccccccccccc.............>",
    "<................cc\"\"ccc.\"\"c.c\"...............\"\"\"\"c\"c\"\"................cc....cccccccc/ccccc\"cccccccccccccccccccccccccccccccccc.............>",
-   "<................cc.\"///\"c\"c....................c..\"\"\"\"\"\"\"..................ccccccccc/cccccccccccccccccccccccccccccccccccccc...............>",
+   "<................cc.\"///\"c\"c.............N......c..\"\"\"\"\"\"\"..................ccccccccc/cccccccccccccccccccccccccccccccccccccc...............>",
    "<................cc..ccc\"\"\"\"............................\"\"\"\"\"\".........c..c.ccccccccc.cccccccccccccccccccccccccccccccccccccc...............>",
    "c.c.cc.c.c.c.....cccccccccc.............\"\"...c.\".......\"\"\"\"\"\"...............c.cc....cc..cccccccccccccccccccccccccccccccccccc...............>",
    "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\".............................c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
@@ -2597060,7 +2598425,7 @@
    "<cc..c..........cccccccc.....c....cc.........................cccccccccccc.....c...c.......ccccccccc...cc....c./.......c.cccc...............>",
    "<./...............ccccc...........c..................cccccc/cccccccccccc................./ccccccc.....c..ccccc/c.....//.cccc...............>",
    "<.cc..............cccc\"\"\"........c.................cccccccc/cccccccccc.................cc/cccccccc....cccccccc..ccc..ccccccc./.............>",
-   "<.cc..............ccccccc.c...\".............ccccccccccccccc.cccc..cccc........c.....ccccc.ccccccc....ccccccccc...ccccccccccccc.............>",
+   "<.cc..............ccccccc.c...\".............ccccccccccccccc.cccc..cccc........c.....ccccc.ccccccc....ccccccccc...ccccccccccccc........N....>",
    "<..c.............cccccccccccc..\".......c/cccccccccccccccccccc..c...........c..c.c.cccccccccccccccccccccccccccccccccccccccccccccc...........>",
    "<..cc............///.ccccccccc\"ccc.cc.cc/ccccccccccccccccc.c..cc...........cccc.c.cccccccccccccccccccccccccccccccccccccccccccc.............>",
    "<.ccccc.....cccccccc.ccccccccccccccccccc/ccccccccccc..c.................ccccccc/cccccccccccccccccccccccccccccccccccccccccccccccc...........>",
@@ -2597178,7 +2598543,75 @@
       "not:hi_db_adaman_hope"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_022",
+     "at": [
+      46,
+      38
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_022"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_010",
+     "at": [
+      116,
+      63
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_010"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_011",
+     "at": [
+      41,
+      100
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_009",
+     "at": [
+      134,
+      121
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_009"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,22": [
@@ -2597857,9 +2599290,9 @@
    "cccccc...............ooooooocccooocccc.\"\"...N...........cccccc........ccccccccccccccccccccccccccc......cccccc..c.cccccccccccccc...c..\"..coooooooooooco",
    "cccccc\"\".............coooooooccoocc....................cccccc.........cccccccccccccccccccccccccc..........cccc....cccccccccccccc..c...\"\"coooooooooooco",
    "cc.ccc\"...............coooooooooocc.................ccccccccc.........ccccccccccccccccccccccccc.\"\".........///...\"\"ccccccccccccc.cc......oooooooooooco",
-   "<....c................ccoocccooocc.................cccccccccc........cccccccccccccccccccccccccc\"\"\"\"........cccc.....ccccccccccccccc......ooooooooooooo",
+   "<....c................ccoocccooocc................Ncccccccccc........cccccccccccccccccccccccccc\"\"\"\"........cccc.....ccccccccccccccc......ooooooooooooo",
    "<....c.cc...............ccccccoccc...............ccccccccc.cc.......cccccccccccccccccccccccc.....\"\"..........ccc....ccccccccccccccc\"....cooooooooooooc",
-   "<......cc....................cccc...\"\"\"....cccccccccccccc...c.......cccccccccccccccccc...ccc.\"\"\"\"\"\"..........ccc....\"cccccccccccccc\"\"...cooooooooooooc",
+   "<......cc....................cccc...\"\"\"....cccccccccccccc...c.......cccccccccccccccccc..Nccc.\"\"\"\"\"\"..........ccc....\"cccccccccccccc\"\"...cooooooooooooc",
    "<............................cccc........ccccccccccccccc\"..cc......cccccccccccccccccc.................cc.....ccc.....cccccccccccccc....coooooooooooooc",
    "<....cc.......................cc.......c/ccccccccccccccc../c.......cccccccccccccccccc................cccc....ccc.....cccccccccccc./....coooooooooooooc",
    "<....cc...................c/ccc.......cc.ccccccccccccccccc/c.......cccccccccccccccccc..................\"\".....//.....cccccccccccc.c...ccoooooooooooooo",
@@ -2597963,7 +2599396,41 @@
       "not:hi_ride_sneasler"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_024",
+     "at": [
+      50,
+      107
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_024"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_008",
+     "at": [
+      88,
+      109
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_008"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,84": [
@@ -2598372,7 +2599839,7 @@
    "cccccccccccccccccccccccccccccccccc/cccccccccccccccccccccccccccccccccccc..............cccccc........cccc.c........//......//....................ccccccc",
    "cccccccccccccccccccccccccccccccccc/ccc\"...ccccccccccccccccccccccccccc................ccccccc..c....cccccc........cc.cc.cccc....................ccccccc",
    "ccccccccccccccccccccccccc.cccccc............ccccccccccccccccccccccccc.................cccccc.......cccc.c........cc\"c\"...cc...................cccccccc",
-   "cccccccccccccccccccccc..................................ccccccccccccc..................ccccc.......ccc..........ccccc\"..ccc..................ccccccccc",
+   "cccccccccccccccccccccc..................................ccccccccccccc.......N..........ccccc.......ccc..........ccccc\"..ccc..................ccccccccc",
    "ccccccccccccccccccccc....................................cccccccccc...................cccccc........///.cc......ccccc.ccccc.................cccc..cccc",
    "ccccccccccccccccccccc....................................cccccccccc...................cccccc........cccc........ccccccccc.........\"\".....\"\"/ccc...//.>",
    "ccccccccccccccccccccc.............c........................ccccccc...................ccccccc........cccc.........ccccccc................ccc/cc....cc.>",
@@ -2598386,7 +2599853,7 @@
    "cccccccccccccccccccccc.......cccccc........cccccc.cccccc/ccccc.../ccc.....................///.......cccccc.......ccccccccccccc...cccc/ccc.......c....>",
    "cccccccccccccccccc.ccc......ccccccc........ccccc...ccccc/cccccccc/cc.......................cc........//........cccccccccccccccccccccc/cc.............>",
    "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......ccccccccccccc.ccccccccc.......ccc......>",
-   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc......ccc...........c.c......>",
+   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc......ccc..N........c.c......>",
    "cccccccccccccccccc........ccccccccc........ccccc...........................\"\"\"\"...........ccc.......ccc.c.ccccccccc..//....c.c.........c.............>",
    "cccccccccccccccccc........ccccccccc.......cccccc...........................\"\"\"\"\"..........ccc.......ccccccccccccccc..cc....c.c.........c..cc\"\"\"\"\"....>",
    "ccccccccccccccccccc.......ccccccccc........cccccc...........................\"\"\"..........ccccc......cccccccccc.....cccc...................\"c\"\"\".\"\"\"..>",
@@ -2598414,7 +2599881,7 @@
    "ccccccccccccccccccc..cc................c\"\"\"....\"..cc...............ccc....................cccccccc..///.c.............coooooooc.................cc.c/c",
    "ccccccccccccccccccc..ccc...............\"\"..\"\"\"\"\"....................cc.....................cccccc...ccccc..............ooooooc...................ccc/c",
    "ccccccccccccccccccc.....................\"\"\"\"\"..................................cccc.......ccccccc...cccc...............ooooooc.............../cccccc/c",
-   "ccccccccccccccccccc............................................................cccc.....cccccccc.....ccc.......cc.....cooooooo.....c./cc...cc/cccccc..",
+   "ccccccccccccccccccc........................N...................................cccc.....cccccccc.....ccc.......cc.....cooooooo.....c./cc...cc/cccccc..",
    "ccccccccccccccccccc...........c................................................cccccccc.cccccccc...cccccc.c....cc....cooooooooc...ccc/ccccccc/cccc....",
    "cccccccccccccccccc...........ccc...............................................ccccccccccccccccc....ccccccc.cc.cc....oooooooooo...ccc/cccccc....c....c",
    "cccccccccccccccccc......cc..ccccc..ccc.................c...............cc........ccccccccccccccc...cccccccccccc......oooooooooo.ccccc.cc.............c",
@@ -2598466,6 +2599933,40 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_018",
+     "at": [
+      76,
+      38
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_019",
+     "at": [
+      131,
+      52
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_019"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Volo",
@@ -2598483,7 +2599984,24 @@
       "not:hi_volo_plaza"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_017",
+     "at": [
+      43,
+      80
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_017"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "60,0": [
@@ -2598839,7 +2600357,7 @@
    "cccccccccc.....c........................................c.....\"\"\"\"\"\"...........c..ccccccccccc.............................ccc..ccccccccccccc",
    "cccccccccc.................................................\"\"\"..\"\"\"........cc..cccccccc.cccc.........................ccccccccccccccccccccccc",
    "cccccccccc.....c............................................\"\"\"\"\"\".........c.....ccccc.............................ccccccccccccccccccccccccc",
-   "cccccccccc.....c.........cc.....................................................cccc...........................cccccccccccccccccccccccccc.cc",
+   "cccccccccc.....c.........cc..................N..................................cccc...........................cccccccccccccccccccccccccc.cc",
    "cccccccc.................................................cc...c..........ccc...ccccc.........................ccccccccccccccccccccccccccc...>",
    "cccc......c..cc..........................................ccc.cc.........cccccccccccc.......................c.ccccccccccccccccccccccccccc...>",
    "cccc..........c..........................................ccc...cc.......ccccccccccc........................c/cccccccccccccccccccccccccc....>",
@@ -2598883,9 +2600401,9 @@
    "ccccc.........ccccccc..........cccccccccccccccccccccc...........................cccccc............ccccc/c.ccc......................cc......>",
    "ccccc.....c....cccccc.....c....ccccccccccccccccccccc.......................c.....ccccc................c..cccc......................ccc.....c",
    "ccccc..cc/ccccc.c..cc..c......ccccccccccccccccccc./.......................ccc.....cccc...................ccc......................ccccc....>",
-   "cccc..ccc/cc........c..c.cc...ccccccccccccccccccccc......................ccccc....cccc.................\"\"\"c.......\"\"\"....ccccc....ccccc....>",
+   "cccc..ccc/cc..N.....c..c.cc...ccccccccccccccccccccc......................ccccc....cccc.................\"\"\"c.......\"\"\"....ccccc....ccccc....>",
    "ccccccccc/cc........cccc......ccccc.cccccccccccc..........................cccc\"\".............\"\".\"\"......\".\"\"\"...\"\".\"\"....cccc.....ccccc....>",
-   "ccccccccc.c...........c.cc...ccccc......cccccccc...........................\"\".\"\"\"\"...........\"\".\"\".........\"....\"\"........cc.......cccc.....",
+   "ccccccccc.c...........c.cc...ccccc......cccccccc...........................\"\".\"\"\"\".......N...\"\".\"\".........\"....\"\"........cc.......cccc.....",
    "ccccc.c.............c.c......cccc...cccccccccccc.........ccc...............\"\"\"..\"\"...................................ccc............cc......",
    "ccccc.................c......cccc...ccccccccccccc........ccc................\"\"\".\"\"...........cc......................ccc..................cc",
    "c.....c..c............c.....ccccc...cccccccccccc..............................\"\"\"\"...........cc.......................c..................ccc",
@@ -2598997,7 +2600515,58 @@
       "not:hi_origin_ore"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_012",
+     "at": [
+      45,
+      34
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_025",
+     "at": [
+      14,
+      78
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_025"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_023",
+     "at": [
+      89,
+      80
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_023"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "31,0": [
@@ -2599849,7 +2601418,7 @@
    "<...................ccccccccccccccccccccccccccccccccccccccc...ccccccccccc.................c/cccc.....................................ccccccccccccccccc",
    "c................ccccccccccccccccccccccccccccccccccccccc.......ccccccc.c............/cccccc/ccc......................................ccccccccccccccccc",
    "<..............ccccccccccccccccccccccccccccccccccccccccc.......ccccccc..........cccc/cccccc/c.................cc......................cccccccccccccccc",
-   "<.............ccccccccccccccccccccccccccccccccccccccccccc.....ccccc............ccccc/ccc.cc.................ccccccccc.................cccccccccccccccc",
+   "<.............ccccccccccccccccccccccccccccccccccccccccccc.....ccccc............ccccc/ccc.cc.................ccccccccc.N...............cccccccccccccccc",
    "<............ccccccccccccccccccccccccccccccccccccccc..cccc..c/cccccc...........cccc.......................ccccccccccc/cc...............ccccccccccccccc",
    "<........cccccccccccccccccccccccccccccccccccccccc......cccccc/cccc.cc.........cccc...................../ccccccccccccc/ccc..............ccccccccccccccc",
    "<.c....c.ccccccccccccccccccccccccccccccccccccc..........ccccc/ccc.............cccc...................cc/ccccccc.ccccc/cccc\"\"\"\"...........ccccccccccccc",
@@ -2599890,7 +2601459,7 @@
    "<................cccc.........\".cccccccccccccccccccc....cccccccc...............cccccccc/cc......ccccccc..ooocc..............cccc......ccc......c..cccc",
    "<.............c..cccc....\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc...............cccccccc/ccc.....cccccc..ooooc.............c.c........cccc........ccccc",
    "<................cccc...\"\"\"..cccccccccccccccccccccccccccccccccc................\"..ccccc.ccccc..cccccc..oooo.c.........................cc........cccccc",
-   "<......\"\".........ccc\"\"\"\"\"\"ccccccccccccccccccc...cccccccccccc................\"\"\"\"\"\"......cccccccccccc.ooooo./.........................ccc.cc...ccccccc",
+   "<.N....\"\".........ccc\"\"\"\"\"\"ccccccccccccccccccc...cccccccccccc................\"\"\"\"\"\"......cccccccccccc.ooooo./.........................ccc.cc...ccccccc",
    "<....\"\"\"\"\"\"\"\"....\"\"c\"\"cccccccccccccc......cccc\"...ccccccc..........ccc.......\"...\"\"c.....cccccccccccc.ooooo.c......................c.///......cccccccc",
    "<.....\"\"\"\"\"\"\".....\"\"\"\"cccccccccccc.........ccc.....................ccc........\"\"\"\".cc.cc.ccccccccccccoooooo.c........................cccc....ccccccccc",
    "<......cc\"\"\"..........cccccccccc....................................c.................c...//.ccccc..ccooooo.c..c......................cccc..cccccccccc",
@@ -2599933,7 +2601502,7 @@
    "<.......\"\"..........ccccccccccccccccc...cc/cccc......cc..........................c...c..///..ccccc/..cccccccccccccccccoooooooooooooooooooccccccccccc..",
    "<.........\"\"\".....ccccccccccccccccccc......cc........................c..............cc..cccccccccc/.ccccccccccccccccccoooooooooooooooooooccc....//....",
    "c.........c\"......ccccccccccccccccc..................................c................cc..cccccccc/.ccccccccccccccccccoooooooooooooooooocccc....ccccc.",
-   "<.........c...c...cccccccccccccccc..........................................................cccccc..cccccccccccccccc.ccoooooooooooooooocccc.....ccccc.",
+   "<.........c...c...cccccccccccccccc.......................................N..................cccccc..cccccccccccccccc.ccoooooooooooooooocccc.....ccccc.",
    "<.............c...cccccccccccccc..........c...................................................ccc....ccccccccccccc...ccoooooooooooooooocccc.......cccc",
    "<.................cccccccccccc..........................................................cc..cccccc...cccccccc........ccoooooooooooooooccccc.......cccc",
    "<.....cccccccc....cccccccccccc..............ccooccc.ccc....c...................................cccc.cccccccc..........coooooooooooooocc.cccc.......ccc",
@@ -2599971,6 +2601540,40 @@
   "signs": [],
   "people": [
    {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_007",
+     "at": [
+      118,
+      12
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_007"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_006",
+     "at": [
+      2,
+      53
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_006"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Back to Jubilife",
     "action": "EVENT",
     "_look": "sheet:hi_security_f.png",
@@ -2599993,6 +2601596,23 @@
     "text": "Mountain Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_003",
+     "at": [
+      73,
+      96
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_003"
+    ],
+    "no_tag": true
    },
    {
     "text": "Ingo",
@@ -2600751,13 +2602371,13 @@
    "...........\"\"\"\"cccc\".......ccccccc\".....ccccccccccccccccccccccccccccccccccc...................c...........coooooooooooooooooooc......c...c...ccccccc.>",
    "...............ccccc.......c\"\"\"...\"\"\"........c.ccccccccccccccccccccccccccccc.............\"\".\"...........\"cooooooooooooooooooooc.......c....cc.ccccc..>",
    "..............cccccc......cc.\"\"\".\"\"\".............ccccccccccccccccccccccccccc.........\"\"\"\"\"\"\"\"\"........\"\"coooooooooooooooooooooc\"...cc................>",
-   "\"\".\"\"\".c.....cccccc......cccc......................ccccccccccccccccccc...cccc........\"\"\"......\"\"....c..ccoooooooooooooooooooooc\"....c..............c.>",
+   "\"\".\"\"\".c.....cccccc......cccc......................ccccccccccccccccccc...cccc........\"\"\".....N\"\"....c..ccoooooooooooooooooooooc\"....c..............c.>",
    "ccc..\"\"\"..ccccccccc.......ccc........................cccccccccccccc......cccc.........\"\"..\"\"\"\"\"........coooooooooooooooooooooc.....................c.>",
    "\"\"c/c.\"c\"ccccccccccc........c.............................ccccc...........cc...............\"\"\"\"......ccooooooooooooooooooooooc\"......................>",
    "..\"\"cccccccc..cccccc\"\"c..................cc..........................................................coooooooooooooooooooooooc\"\"\"....................>",
    "c.cc..ccccccc..\"cccccccc............ccc..cc..........................................................oooooooooooooooooooooooc\"\"\"\"\"\"..................c",
    "......cc........ccccccccc.......ccccccc.cccc........................................................coooooooooooooooooooooooc\"\"\"\"\"\".................cc",
-   "........c.......ccccccccccccccccccccccc.cccc........................................................coooooooooooooooooooooooc\"\"cc...................cc",
+   "........c.......ccccccccccccccccccccccc.cccc....N...................................................coooooooooooooooooooooooc\"\"cc...................cc",
    "................cccccccccccccccccccccccc.......cccc.................................................coooooooooooooooooooooooc..c.....................c",
    "............\"\"\"\"c.cc.cccccccccccccccccccc...ccccccccccccc...........................................cooooooooooooooooooooooo.....................c...>",
    ".........\"\"\"\"...c\"...cccccccccccccccccccccccccccccccccccccccc.........cccc..........................ccoooooooooooooooooooooo.................c...c...c",
@@ -2600818,7 +2602438,7 @@
    ".........................\"..........................cccccccc......\"\"\"..............oooooooooooc......c.....cccc..................c.............ccccccc",
    ".......................\".\"\"\"...........................ccccc..cc..\"\"\"\"\"\"..........ooooooooooooc............ccccc.......c.c.cc.c.ccc.....c.cccc.cccc..>",
    "........................\"\"\"...........................cccccc..c..................ooooooooooooo.............ccccc.......c..ccc.c\"ccc..................>",
-   ".c......................c.............................ccccc....................oooooooooooooo.............\"cccccccc...cc.....\"\"\"\"\"///................>",
+   ".c......................c.............................ccccc....................oooooooooooooo.............\"cccccccc...cc.....\"\"\"\"N///................>",
    "......................................................cccc..c...............oooooooooooooooooc............\"cccccccccc........\"\"cccccccc..............c",
    "..c\"\"\"\"\".......c......................................ccccc.c............oooooooooooooooooooo........c.....\"ccccccccc....cc..cccccccccc/cc..........cc",
    "c\"c\"..c\"\".cc.c......................................cccccc...c.........oooooooooooooooooooooo..............\"ccccccccccccccccccccccccccc.ccc.......cccc",
@@ -2600869,7 +2602489,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_016",
+     "at": [
+      93,
+      7
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_016"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_015",
+     "at": [
+      48,
+      13
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_014",
+     "at": [
+      129,
+      74
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_014"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "75,0": [
     75,
@@ -2601176,7 +2602848,7 @@
    "<.............cccccccccccccccccccccccccc...........cccccccc.........................................................ccc.......cccccccccccc.>",
    "<............ccccccc.c.ccc.ccccccccccc.........cc...cccccccc.......................................................cccc.......ccccccccccc..>",
    "<.c..........ccccccc.c.....ccccccccccc........\"\"\"...ccccccc...\"....................................................ccc.N......ccccccccccc..>",
-   "<......cccccccccccc....c....cccccccccc.........\"..ccccccccc..\"\"....................................cc..c..........cccc........ccccccccccc..>",
+   "<......cccccccccccc....c....cccccccccc.........\"..ccccccccc..\"\".........................N..........cc..c..........cccc........ccccccccccc..>",
    "<......cccccccc............ccccccccccc...........ccccccccc....\"...................................ccccccccc.......cccc........ccccccccccc..>",
    "<....c.cccccc.c.............cccccccccc..........ccccccccc......................................./ccccccccccccc....///........cccccccccccc..>",
    "<..........cc.....c..........ccccccc............ccccccccc.................................c...../cccccccccccc....cccc...........ccccccccc..>",
@@ -2601185,7 +2602857,7 @@
    "<........................cccccccccc............cccccccc........................c../..cc..........c.cccccccccccccccc.........c...cccccccc...>",
    "c.........................ccccccc..............cccccccc.............c.........cc.c/ccccc.......c.cccccccccccccccc.........ccc...cccccccc...>",
    "c/ccc....................cccccccccc............ccccccc..............cc.......c.ccc/cc.........cc/cccccccccccc.///.......ccc.....ccccc.///..>",
-   "c/cccccccc................cccccccc\"...........//.ccccc...............cc.c/ccc..ccc......ccccc.cc/ccccccccccc..ccc..............cccccc.ccc..>",
+   "c/cccccccc.....N..........cccccccc\"...........//.ccccc...............cc.c/ccc..ccc......ccccc.cc/ccccccccccc..ccc..............cccccc.ccc..>",
    "c/cccc.cc................\"cccccccc.c.........cc.cccccc................ccc......cccc.ccccccccc....cccccccccccccccc...../........ccccc..ccc...",
    "..c.......................ccccccc..cc.\"\"....cc..ccccccc........................cccccccccccccc.c.....ccccccccccccc....cccc....cccccccccccc..>",
    "<........................c.cccccccc.........c..cccccccc...........................ccccccccccccc...ccccccccccccccc..cccccc..c/cccccccccccc..>",
@@ -2601230,7 +2602902,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.c/.......\"\"\"....cccccccccc..........\"\"\"\".....\"\"\"\"\"\"\"\"\"\"....c.c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc.....c....\"\"\"\"\"\"\"\"\"\"\"ccccccc..........\"\"\"\"......\"\"...\"\"\"\"......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........\".c\"\".\"\"\"\"\"\"\"ccccccc..................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"....\"\".cccccccc.................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"....\"\".cccccccc........................N........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............c.............>",
@@ -2601299,7 +2602971,58 @@
       "not:hi_electrode_calmed"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_005",
+     "at": [
+      88,
+      36
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_005"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_013",
+     "at": [
+      15,
+      45
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_013"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_004",
+     "at": [
+      130,
+      90
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_004"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "2,0": [
@@ -2602115,7 +2603838,7 @@
    "<....c/ccccccc...c...............ooooooooooooo.....................\"..ccccccccccccccccccccccccccccccccccccccccooooooooooooocccc............cc........c",
    "<\"..cc/ccccc......................oooooooooooo...........c...c.......ccccccccccccccccccccccccccccccccccccccccoooooooooooooccccc............cc........c",
    "<..\"cc/ccccc................cc......ooooooooooo..........c...c.......ccccccccccccccccccccccccccccccccccccccccoooooooooooccccccc............cc.........",
-   "<\"\"ccc.ccc.......\"\"\"\"......ccccc.....ooooooooooo........cc..ccc.c....ccccccccccccccccccccccccccccccccccccccooooooooooooc...cccc............cc.........",
+   "<\"\"ccc.ccc.......\"\"\"\"......ccccc.....ooooooooooo........cc..ccc.c....ccccccccccccccccccccccccccccccccccccccooooooooooooc...cccc.....N......cc.........",
    "<\"\"ccc.ccc.......\"\"\".cc....cccc....\"..ooooooooooo..\"\"\"\"\"c..cc........cccccccccccccccccccccccccccccccccccccooooooooooocc....cccc.............c.........",
    "c..ccc.//.............c.....cc....\"\"\"\"oooooooooooooo\"\"\"\".............ccccccccccccccccccccccccccccccccccccoooooooooooccc....///.........c..cc..........",
    "<..ccc.cc.........................\"\"..oooooooooooooooo............cc.cccccccccccccccccccccccccccccccccccooooooooooccc.....cccc............/...........",
@@ -2602188,7 +2603911,7 @@
    "<.......ccccc...cccc..ccoooooooooooooooccccc..c.............cc.......................c.............ccc/ccccccccccccccccccccc.ccc...N..cccccccc........",
    "<...c...ccccc...cccc...coooooooooooooooocccc.........................................c..............cc/ccccccccccccccccccccc.Ncc...N....cccccc........",
    "<..cc...ccccc...cccc...ccooooooooooooooooccc.........c..............................................cc.ccccccccccccccccccccc.....cccc...ccccccc.......",
-   "<..c....ccccc...cccc....cooooooooooooooooccc......................................................ccccccccccccccccccccccccccccc.ccccc...cccccccc......",
+   "<..c....ccccc...cccc....cooooooooooooooooccc..............N.......................................ccccccccccccccccccccccccccccc.ccccc...cccccccc......",
    "<........cccc....///....ccooooooooooooooocc.......................................c..............cccccccccccccccccccccccccccccccccccccc..cccccccc.....",
    "<........ccccc...ccc.....cooooooooooooooocc....c...........................c......c...c..........ccccccccccccccccccccccccccccccccccccc....cccccccc....",
    ".........cccc....ccc.....cooooooooooooooocc.........................................\"\"c........ccccccccccccccccccccccccccccccccccccccc.cccccccccccc...",
@@ -2602237,6 +2603960,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_001",
+     "at": [
+      132,
+      5
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_001"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Ingo",
@@ -2602357,7 +2604097,24 @@
       "not:hi_db_mmo4"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA04_002",
+     "at": [
+      58,
+      78
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_002"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,0": [
@@ -2602946,7 +2604703,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/ccc........................c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/c.........................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................ccw",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccow",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........N...........cccow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccooow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccooooow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccoooooooow",
@@ -2602999,7 +2604756,7 @@
    "ccccccccccccccccccccccccccccccc...ccccc.........cccc............cc.cccccccccc....ccc....cc........ccc/coooooow",
    "ccccccccccccccccccccccccccccccc..cccccc.........cccc............cc.cccccccccc.....cc.....cc........cc/ccooooow",
    "ccccccccccccccccccccccccccccccccccc..cc.........cccc............ccccccccccccc.....cc.....ccc........c/cccoooow",
-   "cccccccccccccccccccccccccccccccccccc............ccccc............//.cccccccccc....ccc.....ccc.........ccccooow",
+   "cccccccccccccccccccccccccccccccccccc............ccccc.....N......//.cccccccccc....ccc.....ccc.........ccccooow",
    "cccccccccccccccccccccccccccccccccc...............cccc.............c...cccccccc.....cc.....///..........ccccoow",
    "cccccccccccccccccccccccccccccccccc...........cc..///.............cccc..ccccccc.....cc......cc...........ccccow",
    "ccccccccccccccccccccccccccccccccccc..........cc..ccc..............cc..ccccccccc.....c.......ccc..........ccccw",
@@ -2603061,7 +2604818,42 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_021",
+     "at": [
+      93,
+      36
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_021"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_020",
+     "at": [
+      58,
+      89
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_020"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "109,20": [
     0,
@@ -2603592,7 +2605384,7 @@
    "wooooooooooooooooooooooooooooooooooooooooc.................................ccc../.ccc..ccc...cc.c.............",
    "wooooooooooooooooooooooooooooooooooooooooo.............................c...ccc....ccc..ccc...cc...............",
    "woooooooooooooccccccoooooooooooooooooooooo............................ccc...c.....ccc..................c......",
-   "wooooooooooocccccccccoooooooooooooooooooooc...........................cc.......cccccc.................cc......",
+   "wooooooooooocccccccccoooooooooooooooooooooc......................N....cc.......cccccc.................cc......",
    "woooooooooccccccccccccoooooooooooooooooooooc..........................c.....cc..c.ccc.................cc......",
    "woooooocccccccccccccccoooooooooooooooooooooo.........................cc.....cc..c.....................ccc.....",
    "woooooccccccccccccccccooooooooooooooooooooooc........................cc......c..................cc..ccccc.....",
@@ -2603671,7 +2605463,7 @@
    "cooooooooooooooooooooccccccccccccccccccccccc.c/ccc...........................................................>",
    "ccoooooooooooooooooooccccccccccccccccccccccc../ccc..........................................\"\"\"\"\"............>",
    "ccooooooooooooooooooccccccccccccccccccccc.ccc....................................................\"\"..........>",
-   "ccooooooooooooooooocccccccccccccccccc...........................................................\"\"\"..........>",
+   "ccooooooooooooooooocccccccccccccccccc...............................................N...........\"\"\"..........>",
    "ccuuuuuuuuuuuuuuuuucccccccccccccccccv.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv>"
   ],
   "exits": {
@@ -2603714,7 +2605506,41 @@
       "not:hi_sabi3"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_022",
+     "at": [
+      65,
+      49
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_022"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_008",
+     "at": [
+      84,
+      128
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_008"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "0,20": [
@@ -2605395,7 +2607221,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc....................c.....................................c..c.cc/>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.................//......................................cccccccc.>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccc................................./ccccc....>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc..ccc................................/ccccc....>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........N......cc..ccc................................/ccccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc........NNNN..................cc/.cccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccc.//.............................cc......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccvvvvvvvvvvvvvvvvvvvvvv.cccccccccvvvvvvvvvvvvvvvvvvvv.vvv..vvcv...vvv>"
@@ -2605420,6 +2607246,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_013",
+     "at": [
+      63,
+      116
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_013"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Gaeric",
@@ -2606040,7 +2607883,7 @@
    "<.cccc................ccc.............................ccc.cc...........................................................>",
    "<.ccc.c...............ccc...........................ccccc.cccccc.....c....cc...........................................>",
    "<.ccc.................cccc.//...................c..cccccc.cccccc..cccc...cccc..........................................>",
-   "<......................cccc.................cc..cccccccc..ccc.cc..ccc....cc............................................>",
+   "<............N.........cccc.................cc..cccccccc..ccc.cc..ccc....cc............................................>",
    "<.......................cccccc..............cc..cc..c..cc.........ccc...ccc............................................>",
    "<........................ccccc...................c.......cc......ccc.....c.............................................>",
    ".........................cc..............ccc.............cc....cc.cc...................................................>",
@@ -2606052,7 +2607895,7 @@
    "c/........................cccc...................ccc.......cccc........................................................>",
    "</........................ccccc....../.....................cc..........................................................>",
    "<..........................cccc.....c.........c........................................................................>",
-   "<.c........................ccccc...cc........cccc..cc.........cc............................................./.........>",
+   "<.c........................ccccc...cc........cccc..cc.........cc...............N............................./.........>",
    "<............................/.c..............cc..ccc..........c.......................................................>",
    "<...........................cc.cc..c...................................................................................>",
    "<............./............cccccc....c.................................................................................>",
@@ -2606132,6 +2607975,40 @@
     "text": "Icepeak Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_018",
+     "at": [
+      13,
+      78
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_019",
+     "at": [
+      79,
+      90
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_019"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2607442,7 +2609319,7 @@
    "..............................................................................\"\"\".............cccccc...ccccccccccccccccc",
    "..............................................ccc.............................\"\"\"\"............cccccc.c/ccccccccccccccccc",
    "..............................................ccc.............................\"\"\"\"\"......//.cccccccccc.ccccccccccccccccc",
-   "..............................................cc..............................\"\"\"\"\"\"....cccccccccccccc.ccccccccccccccccc",
+   "........N.....................................cc..............................\"\"\"\"\"\"....cccccccccccccc.ccccccccccccccccc",
    "..............................................................................\"\"\"\"\"\"...cccccoooooccccccccccccccccccccccc",
    "..................................................................................\"..ccccooooooooccccccccccccccccccccccc",
    "....................................................................................cccooooooooooocccccccccccccccccccccc",
@@ -2607508,10 +2609385,10 @@
    "<..............ccccccccc..............c...........c....\"...........ccccc..................................../.....ooooou",
    "<..............ccccccccc..............c...........c.............ccccccccc..................................c......coooou",
    "<.............cccccccccc...............c..........c..........ccccccccccc...........................................oooou",
-   "<.............cccccccccc...............c.c.......c...........cccccccccccc..........................................oooou",
+   "<.............cccccccccc......N........c.c.......c...........cccccccccccc..........................................oooou",
    "<.............ccccccccc.................ccc.....c............cccccccccccc...........................................ooou",
    "<.............ccccccccc....................ccccc.............ccccccccccccc..........................................ooou",
-   "<.............cccccccc.......................................cccccccccccc.......................................\"...ooou",
+   "<.............cccccccc.......................................cccccccccccc..........N............................\"...ooou",
    "<..............cccccc.......................................cccccccccccc...............................\"........\"...ooou",
    "<...............cccc........................................ccccccccccc................................\"\"\"....\"\".....oou",
    "<...........................................................Ncccccccccccc................................\"..\"\"\"\"\"\"...oou",
@@ -2607578,6 +2609455,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_024",
+     "at": [
+      8,
+      10
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_024"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Braviary",
@@ -2607600,6 +2609494,40 @@
      ]
     }
    ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_005",
+     "at": [
+      30,
+      76
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_005"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_006",
+     "at": [
+      83,
+      79
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_006"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Sabi",
@@ -2609259,7 +2611187,7 @@
    "oooooooooooooooooo....\"........./ccc....ccccc.\"\"oooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccc",
    "<ooooooooooooooooo\"\"\"\".../c.c..c/ccc...\"..c.....cooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
    "<ooooooooooooooooocccc.......ccc...c...\".ccc....ccoooooooooooooccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<.ooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<Nooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.ooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..oooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...ooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2609308,7 +2611236,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_007",
+     "at": [
+      1,
+      92
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_007"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,90": [
     119,
@@ -2609689,7 +2611635,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccc/..cc../...............................cccc......cc......................>",
    "cccccccccccccccccccccccccccccccccccccccccccccc.......................................ccc...............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccc.........................................................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....c................................cc....c..............................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....c.................N..............cc....c..............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccc.............................cc......cc....cc.............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccc.../........................cc.............cc.............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccc...c......................................................................>",
@@ -2609762,7 +2611708,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_014",
+     "at": [
+      67,
+      69
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_014"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "51,0": [
     51,
@@ -2610530,7 +2612494,7 @@
    "<..cc...cc..c.........ccc........\"\"\"....\"\".............................................................................>",
    "<.ccc...........cc....cc..........\".......\"............................................................................>",
    "<.cc............cc...............\"\"......\"..\"\"\".\"......................................................................c",
-   "<....cc.........cc.......................\"\"\"\"\"\"\".....................................................................ccc",
+   "<....cc......N..cc.......................\"\"\"\"\"\"\".....................................................................ccc",
    "<....ccc............cc..................\"\"\"....\"\"...................................................................cccc",
    "<....cc....c.......cccc................\"\"...........................................................................ccc>",
    "<.........cc...........................\"\"..........................................................................ccc.>",
@@ -2610551,7 +2612515,7 @@
    "<............................ccc......\"\"\"\"\"\"\"...........c..cc....\".\".\".\"....\"......\"\"\".\"...............................>",
    "<.....................c......cc..........\"\"\"\".............cccc......\".......\".......\"\".\"...............................>",
    "<..................../.......ccc...........\"\"\"\"\".......c..ccc................\"\"......\".................................>",
-   "<........................ccc.ccc...........\"\"\"\"\"\"......ccccc................\"\"\"\"....\"..................................>",
+   "<........................ccc.ccc...........\"\"\"\"\"\"......ccccc........N.......\"\"\"\"....\"..................................>",
    "<..................c.....cc...c............\"\"\"\"\"\"\".....cc..................\"\".\".\"\"\".....cc.............................>",
    "<.......................c..................\"\"\"\"\"\"\"..........ccc.........................ccc............................>",
    "<....\"..\"\"..............cc......ccc....\".\"\"\"\"\"\"\"\"...........ccc.........................cccc...........................>",
@@ -2610590,7 +2612554,7 @@
    "ccccccc....\"///..........ccccccccccccccccccccccccccccccccccc\"...\".\"\"\"......ccccc..ccccccccccccccc.//..c...cc...........>",
    "ccccccc\".\"\".cccc..........cccccccccccccccccccccccccccccccccc.\".....\"\"\"\"....ccccccccccccccccccccccccccccc..c............>",
    "ccccccc\"\"....cccc.........cccccccccccccccccccccccccccccccccccc.......\"\"\"..ccccccccccccccccccccccccccccccccc............>",
-   "ccccccccc...cccc......\"\"\"\"ccccccccccccccccccccccccccccccccccccc......c.cccccccccccccccccccccccccccccccccccccc..........>",
+   "ccccccccc...cccc.....N\"\"\"\"ccccccccccccccccccccccccccccccccccccc......c.cccccccccccccccccccccccccccccccccccccc..........>",
    "ccccccccc...cccc.....\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........>",
    "ccccccccc...cccc.....\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/.......>",
    "ccccccccc.\"\"///......\"\"\"..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/.......>",
@@ -2610639,6 +2612603,57 @@
      "hi_eternal_ice",
      "not:hi_avalugg_calmed"
     ]
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_012",
+     "at": [
+      13,
+      48
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_009",
+     "at": [
+      68,
+      69
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_009"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_011",
+     "at": [
+      21,
+      108
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_011"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2611943,12 +2613958,12 @@
    "<....................................................................................................cc.c...ccccccccccccc...............cccc",
    "<.............................................................................................................ccccccccccc.........cc....cccc",
    "<..............................................................................................................cccccccccc........cccc.....cc",
-   "<...............................................................................................................cccccccc.........ccc......cc",
+   "<..........................................N....................................................................cccccccc.........ccc......cc",
    "<................................................................................................................cccccc......../cccc........",
    "<.................................................................................................................cccc.............c........",
    "<.............................................................................................................................cccccc......./",
    "<................................................................................................................................cccc.....c/",
-   "<................................................................................................................................cccc/\"\"..\".",
+   "<...........................................................................................................N....................cccc/\"\"..\".",
    "<...................................................................................................................cc........\"\"...../\"\"\"\"\".",
    "<..................................................................................................................ccc.........\".....\"\".....",
    "<..................................................................................................................cccc..........\"\"\"........",
@@ -2611995,7 +2614010,7 @@
    "<............cc.............................................................cccccccccc.........c........cccccccccccccccccccccccccccccccccccc",
    "<............cc.............................................................ccccccccc........c.........ccccccccccccccccccccccccccccccccccccc",
    "<............cc..............................................................cccccc.........c.........cccccccccccccccccccccccccccccccccccccc",
-   "<............ccc............................................c.................ccc....................ccccccccccccccccccccccccccccccccccccccc",
+   "<............ccc.............N..............................c.................ccc....................ccccccccccccccccccccccccccccccccccccccc",
    "<.............cc......................................c.............................................//.ccccccccccccccccccccccccccccccccccccc",
    "<.............cc...................................................................................ccc..cccccccccccccccccccccccccccccccccccc",
    "<.............cc.................................................................................cccccc..ccccccccccccccccccccccccccccccccccc",
@@ -2612077,7 +2614092,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_004",
+     "at": [
+      43,
+      8
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_004"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_003",
+     "at": [
+      108,
+      13
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_002",
+     "at": [
+      29,
+      60
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_002"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "1,0": [
     1,
@@ -2613316,7 +2615383,7 @@
    "cccccccccccccccccccc.....ccc.......ccccccc.......cc...................................cc........ccn..ccccccccccccccccccc",
    "ccccccccccccccccccc......ccc.......cccccc.........cc...................................cc.......cc...ccccccccccccccccccc",
    "cccccccccccccccccc.................cccc...........cc...................................cc......cc....ccccccccccccccccccc",
-   "cccccccccccccccccc........cc.......cccccc..c......c.....................................cc....ccc....///.ccccccccccccccc",
+   "cccccccccccccccccc........cc.......cccccc..c......c...........................N.........cc....ccc....///.ccccccccccccccc",
    "ccccccccccccccccc...................cccc....cc...cc......................................ccccccc.....ccccccccccccccccccc",
    "cccccccccccc.///.......c..........ccccc.......cccc.........................................c.........ccccccccccccccccccc",
    "cccccccccccc.ccc..................cccccc...........................................................ccccccccccccccccccccc",
@@ -2613341,7 +2615408,7 @@
    "cccccccccccccc...........ccc......ccccc...cc.....cc..............................cccccc.................cccccccccccccccc",
    "ccccccccccccccc...........c........ccccc..cc.cccccc.............................cccc..c/..............cccccccccccccccccc",
    "ccccccccccccccc..c..................ccccc.ccccccccc.....................c......cccc..../c.............cccccccccccccccccc",
-   "ccccccccccccc.......................//.....ccc..c......................cc/ccc..cccc................ccccccccccccccccccccc",
+   "ccccccccccccc..........N............//.....ccc..c......................cc/ccc..cccc................ccccccccccccccccccccc",
    "ccccccccccccc/c...............cc.....c................................ccc/cccccccc.....cc.........cccccccccccccccccccccc",
    "ccccccccccccc/c......................c................................ccc....\"ccc.....cc.........ccccccccccccccccccccccc",
    "ccccccccccccc.c......................cc...............................cc\"\"..\"\"\"..c....cc.........ccccccccccccccccccccccc",
@@ -2613392,7 +2615459,7 @@
    "ccccccccccccccccccccccc/............................................../.cccc...........ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc................................................cccc...........cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc............................................ccc.............ccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc...........................................ccc.........c....ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.......................N...................ccc.........c....ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc........................................cccc.............cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc......................................cccc........c/cc.cccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc.....................................cccc........cc/ccccccccccccccccccccccccccccccccccccccccc",
@@ -2613444,7 +2615511,59 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_017",
+     "at": [
+      78,
+      7
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_017"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_016",
+     "at": [
+      23,
+      32
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_016"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_015",
+     "at": [
+      48,
+      83
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_015"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "26,0": [
     26,
@@ -2613725,7 +2615844,7 @@
    "...cccccccccc....ccc..............cc................................cccccccccccccccccc.......cccccccccccccccc..........>",
    ".\"ccccccccccc....ccc...............................................ccccccccccccccccccc......ccccccccccccccc..........cc>",
    "/.ccccccccccc....ccc...............................................ccccccccccccccccccc......cccccccccccccc...........ccc",
-   "/ccccccccccccc...cc...............................................ccccccccccccccccccc......ccccccccccccccccccc.........>",
+   "/ccccccccccccc...cc......................N........................ccccccccccccccccccc......ccccccccccccccccccc.........>",
    "/ccccccccccccc...cccccc.....................................ccccc.cccccccccccccc\".///......ccccccccccccccccccccc.......>",
    ".cccccccccccccccccccccccc..................................cccccccccccccccccccc..cccc.....ccccccccccccccccccccccc......>",
    ".cccccccccccccccccccccccc................................ccccccccccccccccccccc...ccccc....cccccccccccc.......ccccc.....>",
@@ -2613833,7 +2615952,24 @@
       "not:hi_sabi2"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_010",
+     "at": [
+      41,
+      45
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_010"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "10,0": [
@@ -2614157,7 +2616293,7 @@
  "WHITEOUT_VALLEY": {
   "art": [
    "<^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ccc^^^^^^//.^^^^^^^^^^^^^^^^^^^^^^^^^^^///^.ccccccccccccccccccc.c.............................",
-   "<..............................................c......................................ccccccccccccccccccccc...c.........../.................",
+   "<..........................N...................c......................................ccccccccccccccccccccc...c.........../.................",
    "<...................................................................................ccccccccccccccccccccccccc.............cc................",
    "<................................................c....c............................ccccccccccc.ccccccccccccc...c..........c.................",
    "<................................................cc.............\"..\"..............ncccccccccc..cc...cccccccc...c..........c.................",
@@ -2614204,7 +2616340,7 @@
    "<.................................................ccccccccccccccc.///..................................cccc.................................",
    "<............................................ccc...ccccccccccccccccccc.................................cccc.................................",
    "<..c...............................ccc.......ccc..cccccccccccccccccccccccc............................cccc..................................",
-   "<ccc................................cc............cc.cccccccccccccccccccccccc.........................cccc..................................",
+   "<ccc................................cc............cc.cccccccccccccccccccccccc........N................cccc..................................",
    "<.cc................................c............ccc..ccccccccccccccccccccccccc.......................ccc...................................",
    ".....c........N.N..................ccc........./ccc....cccccccccccccccccccccccccccc...................c./...................................",
    "ccc....................c...........ccc.......cc/......cc.cccccccc...cccccccccccccccc/cc.................c...................................",
@@ -2614293,6 +2616429,40 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_001",
+     "at": [
+      27,
+      1
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_001"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Massive mass outbreak",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_outbreaks",
+     "spot": "FSYS_NEW_OUTBREAK_AREA05_023",
+     "at": [
+      85,
+      48
+     ]
+    },
+    "condition": [
+     "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_023"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Adaman",
     "action": "EVENT",

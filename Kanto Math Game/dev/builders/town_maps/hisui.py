@@ -2110,6 +2110,8 @@ _add6(JUB, "JUBILIFE_VILLAGE", 72, 27, [
         "Mai: A pack of Zorua? On Ramanas Island? They live in the icelands - not there.",
         "Mai: ...Munchlax, is that what you wanted me to see? Hm. Tell your captain - this may be the start of something."]},
         ["hi_db_zorua_seen", "not:hi_db_mai_report"]),
+    _ev("Warden Mai", MAI, {"world": "hisui_outbreaks", "aguav": True, "lines": [
+        "Mai: An Aguav Berry for Munchlax? He'll tell us where today's outbreaks are."]}, ["hi_db_mmo2"]),
 ])
 _add6(FIELD_MAPS["RAMANAS_ISLAND"], "RAMANAS_ISLAND", 20, 40, _ev(
     "A pack of Zorua", _ZOR, {"flag": "hi_db_zorua_seen", "lines": [
@@ -2277,6 +2279,27 @@ _add6(TUNNEL, "OREBURROW_TUNNEL", *_open_near("OREBURROW_TUNNEL", 10, 10), [
         "Kochika: Take this, for helping. {player_name} received a Rare Candy!"]}, ["hi_db_onix_calmed", "not:hi_db_kochika"]),
 ])
 TUNNEL["boss_spot"] = list(_far(TUNNEL, "OREBURROW_TUNNEL"))
+
+# ---- the outbreak spots (src/world/hisui_outbreaks.py): every FSYS_NEW_OUTBREAK spot of the file, on our maps
+# (town_maps/hisui_outbreaks.json, kanto_handoff/hisui_rom_tools/ploutbreaks.py); shown only on a day it has a pack.
+# (The look: an Unown stand-in - PLA marks them "?" on the map; the pack itself shows when you walk up.)
+OUTBREAKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hisui_outbreaks.json"),
+                           encoding="utf-8"))["areas"]
+_ALLMAPS = (FIELD_MAPS, MIRE_MAPS, COAST_MAPS, HIGH_MAPS, ICE_MAPS, LATE_MAPS)
+for _area, _a in OUTBREAKS.items():
+    for _mk, _x, _y, _fl in _a["spots"]:
+        _d = next((d for d in _ALLMAPS if _mk in d), None)
+        if _d is None:
+            continue
+        _m = _d[_mk]
+        if any(c in "".join(_m["art"]) for c in "<>^vjkqyzn" + DOOR_LETTERS):
+            try:
+                _x, _y = _reach_near(_m, _x, _y)
+            except ValueError:   # (reached only by water: an island)
+                _x, _y = _reach_near(_m, _x, _y, sea=True)
+        _add(_m, _mk, _x, _y, _ev("Massive mass outbreak", "mon:201", {"world": "hisui_outbreaks", "spot": _fl,
+                                                                     "at": [_x, _y]},
+                                  ["world:hisui_outbreaks:spot:" + _fl], no_tag=True))
 
 for _k, _m in LATE7.items():
     _m["split"] = True
