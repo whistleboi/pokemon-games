@@ -380,3 +380,202 @@ MAPS = {"PRELUDE_BEACH": BEACH, "HISUI_JUBILIFE": JUB, "ASPIRATION_HILL": ASP, "
 _link("JUBILIFE_VILLAGE", JUB, "PRELUDE_BEACH", BEACH)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+
+# ============================================================================== batch 1: the rest of the Obsidian Fieldlands
+# The Fieldlands as hisui-2 cut them on Jordan's 4 x 4 grid (questions/HISUI.md): every outdoor map of ha_area01 is a
+# route (the route walker: wild Pokemon from the game's own spawners, dev/builders/hisui_wild.py), joined edge to edge
+# with every map it meets. A map can meet two on one side (the bottom row is cut on its own columns), so each
+# neighbour gets its own way-out letter (routes take any lowercase letter in "exits"). Oreburrow Tunnel: its own cave
+# map, its two mouths (the file's links) to Obsidian Falls and The Heartwood North. Verity Cavern (the lake's island)
+# stays shut till the post-game. The balloon-race walls (ride_N) and the Noble arena's wall are only up during those
+# events in the game: left open.
+# Story (missions 6-7, in our words): Kamado sends you to the Heights Camp - the Noble Kleavor is in a frenzy; Mai, the
+# Diamond Clan's warden of Wyrdeer, waits there; at Grandtree Arena Kleavor's warden Lian and the Pearl Clan's leader
+# Irida test you; then the Noble itself (a boss battle - the balm-math Noble battle, questions 7, is its own engine
+# card); after, the Celestica Flute and Wyrdeer, and Cyllene's second star (the Crimson Mirelands open at two stars).
+FIELD = [k for k, e in GEO.items() if e["area"] == "ha_area01" and e.get("outdoor")]
+KEYS.update({"LAKE_VERITY": "HISUI_LAKE_VERITY"})
+
+
+def _key(k):
+    return KEYS.get(k, k)
+
+
+def _meet(a_key, b_key):
+    """How two crops meet: (side of a, [(a tile), (b tile)] along the shared line) or None."""
+    ga, gb = GEO[a_key], GEO[b_key]
+    (ax, az), (bx, bz) = ga["origin"], gb["origin"]
+    pairs = []
+    if az + ga["h"] == bz or bz + gb["h"] == az:
+        down = az + ga["h"] == bz
+        for x in range(max(ax, bx), min(ax + ga["w"], bx + gb["w"])):
+            pairs.append(((x - ax, ga["h"] - 1 if down else 0), (x - bx, 0 if down else gb["h"] - 1)))
+        return ("s" if down else "n"), pairs
+    if ax + ga["w"] == bx or bx + gb["w"] == ax:
+        east = ax + ga["w"] == bx
+        for z in range(max(az, bz), min(az + ga["h"], bz + gb["h"])):
+            pairs.append(((ga["w"] - 1 if east else 0, z - az), (0 if east else gb["w"] - 1, z - bz)))
+        return ("e" if east else "w"), pairs
+    return None
+
+
+_MAIN = {"n": "^", "s": "v", "e": ">", "w": "<"}
+
+
+def _letter(m, side, target):
+    for ch in _MAIN[side] + "jkqyz":
+        if m["exits"].get(ch) in (None, target):
+            return ch
+    raise ValueError("too many ways out")
+
+
+def _join(a_key, a, b_key, b):
+    """_link for maps that may meet part-way and may have several neighbours on a side: a letter per neighbour."""
+    meet = _meet(a_key, b_key)
+    if not meet or not meet[1]:
+        return 0
+    side, pairs = meet
+    back = {"n": "s", "s": "n", "e": "w", "w": "e"}[side]
+    ca, cb = _letter(a, side, _key(b_key)), _letter(b, back, _key(a_key))
+    n = 0
+    for (x1, y1), (x2, y2) in pairs:
+        if a["art"][y1][x1] in OPEN and b["art"][y2][x2] in OPEN:
+            _set(a, x1, y1, ca)
+            _set(b, x2, y2, cb)
+            a["edge_to"]["%d,%d" % (x1, y1)] = [x2, y2]
+            b["edge_to"]["%d,%d" % (x2, y2)] = [x1, y1]
+            n += 1
+    if n:
+        a["exits"][ca], b["exits"][cb] = _key(b_key), _key(a_key)
+    return n
+
+
+FIELD_MAPS = {"ASPIRATION_HILL": ASP, "HORSESHOE_PLAINS": HOR}
+for _k in FIELD:
+    if _k not in FIELD_MAPS:
+        FIELD_MAPS[_k] = _base(_k)
+for _i, _a in enumerate(FIELD):
+    for _b in FIELD[_i + 1:]:
+        if {_a, _b} != {"ASPIRATION_HILL", "HORSESHOE_PLAINS"}:   # (the pilot joined those two)
+            _join(_a, FIELD_MAPS[_a], _b, FIELD_MAPS[_b])
+
+# Oreburrow Tunnel: the cave between Obsidian Falls and The Heartwood North (the file's own cave links).
+TUNNEL = _base("OREBURROW_TUNNEL")
+TUNNEL["theme"] = "cave"
+for _i, _d in enumerate(GEO["OREBURROW_TUNNEL"]["doors"]):
+    _ch = "^v"[_i]
+    _set(TUNNEL, _d["x"], _d["y"], _ch)
+    TUNNEL["exits"][_ch] = _d["to"]
+    TUNNEL["edge_to"]["%d,%d" % (_d["x"], _d["y"])] = list(_d["arrive"])
+    _out = FIELD_MAPS[_d["to"]]
+    _back = next(d for d in GEO[_d["to"]]["doors"] if d.get("to") == "OREBURROW_TUNNEL")
+    _ch2 = next(c for c in "nkqyz" if c not in _out["exits"])
+    _set(_out, _back["x"], _back["y"], _ch2)
+    _out["exits"][_ch2] = "OREBURROW_TUNNEL"
+    _out["edge_to"]["%d,%d" % (_back["x"], _back["y"])] = list(_back["arrive"])
+FIELD_MAPS["OREBURROW_TUNNEL"] = TUNNEL
+
+# -------------------------------------------------------------------------------------------- batch 1: the story
+
+
+def _more(m, text, opts, last_until):
+    """More options for someone already standing on the map (by name), put ahead of their last, catch-all line - which
+    now only shows till last_until (a condition), so two never show at once (that opens a pick-one menu)."""
+    for i, p in enumerate(m["people"]):
+        lst = p if isinstance(p, list) else [p]
+        if any(isinstance(o, dict) and o.get("text") == text for o in lst):
+            last = dict(lst[-1], condition=list(lst[-1].get("condition", [])) + ["not:" + last_until])
+            m["people"][i] = lst[:-1] + [last] + list(opts)
+            return
+    raise KeyError(text)
+
+
+LIAN = "sheet:hi_townsfolk_9.png"   # (stand-in: no fan sheet yet - ROADMAP_HISUI People)
+MAI = "sheet:hi_melli.png"          # (stand-in till Mai's recolour of Melli - Jordan 12-01: "mai can be derived from melli")
+IRIDA = "sheet:hi_irida.png"
+_more(_r["hall_3f"], "Commander Kamado", [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m6", "lines": [
+        "Kamado: You've done well. Now I need you for something only a Survey Corps member can do.",
+        "Kamado: The Noble Pokemon of the Fieldlands, Kleavor, has fallen into a frenzy. It's attacking anything near it.",
+        "Kamado: Go to the Heights Camp in the Deertrack Heights. The Diamond Clan's warden will meet you there."]},
+        ["hi_senior_battled", "not:hi_m6"]),
+    _say("Commander Kamado", "Kamado: The Noble's frenzy won't wait. Get to the Heights Camp.", _look=KAMADO,
+         condition=["hi_m6", "not:hi_kleavor_calmed"]),
+    _say("Commander Kamado", "Kamado: A Noble, calmed. Report to Cyllene - you've earned it.", _look=KAMADO,
+         condition=["hi_kleavor_calmed"]),
+], "hi_senior_battled")
+_DH = FIELD_MAPS["DEERTRACK_HEIGHTS"]
+_add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
+    _ev("Warden Mai", MAI, {"flag": "hi_mai_met", "lines": [
+        "Mai: You're the one from the Galaxy Team? I'm Mai, warden of the Diamond Clan's Wyrdeer.",
+        "Mai: Lord Kleavor is the Noble of these woods. Something has driven it wild - it won't even know its own warden.",
+        "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him."]},
+        ["hi_m6", "not:hi_mai_met"]),
+    _say("Warden Mai", "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!", _look=MAI,
+         condition=["hi_mai_met", "not:hi_kleavor_calmed"]),
+    _ev("Warden Mai", MAI, {"flag": "hi_ride_wyrdeer", "gift_item": {"CELESTICA_FLUTE": 1}, "lines": [
+        "Mai: You calmed Lord Kleavor! The whole clan owes you.",
+        "Mai: Take this Celestica Flute. Play it, and my Wyrdeer will come to carry you - nobody crosses the Fieldlands"
+        " faster!", "{player_name} received the Celestica Flute! Wyrdeer can now be called."]},
+        ["hi_kleavor_calmed", "not:hi_ride_wyrdeer"]),
+    _say("Warden Mai", "Mai: Wyrdeer will come whenever you play the flute.", _look=MAI, condition=["hi_ride_wyrdeer"]),
+])
+_add(_DH, "DEERTRACK_HEIGHTS", 21, 118, {"text": "Heights Camp", "action": "HEAL", "_look": GUARD_M})
+_GA = FIELD_MAPS["GRANDTREE_ARENA"]
+_add(_GA, "GRANDTREE_ARENA", 24, 46, [
+    _ev("Warden Lian", LIAN, {"flag": "hi_lian_battled", "heal": True, "lines": [
+        "Lian: Mai sent you? I'm Lian, Lord Kleavor's warden. If you mean to face him, first face me!"],
+        "battle": {"name": "Warden Lian", "class": "WARDEN", "sprite": "kamado.png", "team": [704], "levels": [15],
+                   "rewards": {"balls": 3}, "dialogue": {"player_won": [
+                       "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena."]}}},
+        ["hi_mai_met", "not:hi_lian_battled"]),
+    _say("Warden Lian", "Lian: Lord Kleavor... please be careful.", _look=LIAN,
+         condition=["hi_lian_battled", "not:hi_kleavor_calmed"]),
+    _say("Warden Lian", "Lian: Lord Kleavor is himself again. Thank you, truly.", _look=LIAN, condition=["hi_kleavor_calmed"]),
+])
+_add(_GA, "GRANDTREE_ARENA", 26, 47, [
+    _ev("Irida", IRIDA, {"flag": "hi_irida_battled", "heal": True, "lines": [
+        "Irida: I'm Irida, leader of the Pearl Clan. So the Galaxy Team sends a newcomer to face a Noble?",
+        "Irida: Then show me you're strong enough to survive it!"],
+        "battle": {"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471], "levels": [17],
+                   "rewards": {"balls": 5}, "dialogue": {"player_won": ["Irida: ...Very well. Go - and calm Lord Kleavor."]}}},
+        ["hi_lian_battled", "not:hi_irida_battled"]),
+    _say("Irida", "Irida: Weaken the Noble in battle, and its frenzy will pass.", _look=IRIDA,
+         condition=["hi_irida_battled", "not:hi_kleavor_calmed"]),
+    _say("Irida", "Irida: You calmed a Noble. Perhaps the Galaxy Team isn't so useless after all.", _look=IRIDA,
+         condition=["hi_kleavor_calmed"]),
+])
+
+
+def _reach_near(m, x, y):
+    """The nearest tile to (x, y) you can walk to from the map's ways out (the arena's middle is a raised platform in the
+    grid: the Noble waits at the nearest tile you can reach)."""
+    a = m["art"]
+    H, W = len(a), len(a[0])
+    ok = set(OPEN) | set("<>^vjkqyzn")
+    todo = [(c, r) for r in range(H) for c in range(W) if a[r][c] in "<>^vjkqyzn"]
+    seen = set(todo)
+    while todo:
+        cx, cy = todo.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (cx + dx, cy + dy)
+            if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and a[n[1]][n[0]] in ok:
+                seen.add(n)
+                todo.append(n)
+    return min((p for p in seen if a[p[1]][p[0]] in OPEN), key=lambda p: abs(p[0] - x) + abs(p[1] - y))
+
+
+_GA["boss_spot"] = list(_reach_near(_GA, 32, 62))   # (the Noble by the middle of its arena: area_boss)
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_story", "rank": 2, "flag": "hi_rank2", "lines": [
+        "Cyllene: A Noble, calmed. The Commander is pleased - and so am I. That's your second star.",
+        "Cyllene: The Crimson Mirelands are open to you now."]}, ["hi_kleavor_calmed", "not:" + W + "rank:2"]),
+    _say("Cyllene", "Cyllene: Two stars. Keep your research coming.", _look=CYLLENE, condition=[W + "rank:2"]),
+], "hi_kleavor_calmed")
+for _k, _m in FIELD_MAPS.items():
+    _m["split"] = True   # (open fields: cliff-cut pockets are reached from the map beyond them, as in the game - or by ride)
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
