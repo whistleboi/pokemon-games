@@ -209,7 +209,8 @@ class HyperspaceState(DungeonState):
     #                                                                                    so your lead can run behind you in view)
 
     def _third(self):
-        return getattr(self, "third_person", True) and bool(self._dl_live())
+        return False   # (12-01, Jordan: "make the hisui version of the camera be the only one ... all 3d areas": Hyperspace too
+        #  uses live3d.PLAY_CAM now; this turning camera behind you is kept for reference, V no longer switches)
 
     def _grav_way(self, way):
         if not self._third() or not way:
@@ -245,13 +246,6 @@ class HyperspaceState(DungeonState):
         finally:
             self.facing = keep
 
-    def _map_event(self, e):
-        if e.type == pygame.KEYDOWN and e.key == pygame.K_v:
-            self.third_person = not getattr(self, "third_person", True)
-            self._tp_yaw = None
-            self.flash("Camera: behind you" if self.third_person else "Camera: from above", 60)
-            return
-        return super()._map_event(e)
 
     def _draw_rest(self, screen, view, fonts, at):
         """(Jordan 12-01) Hyperspace's iridescence over the city, in the rift's own colour; its holes; the core's glow."""
