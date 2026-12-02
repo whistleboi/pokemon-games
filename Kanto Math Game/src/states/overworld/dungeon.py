@@ -259,9 +259,12 @@ def contest_entry(state):
 
 def skating(game):
     """Roller Skates on (Kalos, Jordan 11-29: X / Y's Roller Skates as faster walking): Rinka's gift in Santalune; every
-    step in Kalos then goes at running speed, Shift or not."""
+    step in Kalos then goes at running speed, Shift or not. Hisui (12-01): on Wyrdeer, called by the Celestica Flute once
+    Mai gives it - the same speed across Hisui's fields."""
     try:
         sm = game.story_manager
+        if sm.get_current_region() == "HISUI":
+            return bool(sm.story_flags.get("hi_ride_wyrdeer"))
         return sm.get_current_region() == "KALOS" and sm.inventory.get("ROLLER_SKATES", 0) > 0
     except Exception:
         return False
@@ -4038,8 +4041,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     and not (self.run.recipe.get("art") or {}).get("smash_wild"):   # (Soaring's Mirage spots: broken one at a time)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon breaks it)
-            elif str(what).startswith("climb:") and (self.game.story_manager.inventory.get("HM_ROCK_CLIMB", 0) > 0
-                                                     or self.game.story_manager.inventory.get("CLIMB_KIT", 0) > 0):   # (Orange 5.7's Climb Kit: the same walls, 11-17)
+            elif str(what).startswith("climb:") and (__import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_CLIMB")
+                                                     or self.game.story_manager.inventory.get("CLIMB_KIT", 0) > 0):   # (field(): Hisui's Sneasler too)   # (Orange 5.7's Climb Kit: the same walls, 11-17)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you scale it)
             elif str(what).startswith("whirl:") and flags.get(self._boulder_flag(t)):
