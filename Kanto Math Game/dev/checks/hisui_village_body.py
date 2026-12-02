@@ -96,4 +96,24 @@ amb = [(k, c["text"]) for k, m in _tm.items() for o in m.get("people", []) for c
        if isinstance(c, dict) and str((c.get("event") or {}).get("flag", "")).startswith("hi_ambush_")]
 check(len(amb) >= 12 and all(c in ("Coin", "Charm", "Clover") for _k, c in amb),
       f"the Miss Fortune sisters' ambushes ({len(amb)}, once a day each after the credits)")
+
+print("4) what hisui-2's requests lean on")
+_sp = g.loader.area_data["STORY_PROGRESSION"]
+ex = _sp["HISUI_JUBILIFE"].get("extra_stock") or []
+check({"MUSHROOM_CAKE", "BEAN_CAKE", "STICKY_GLOB", "STEALTH_SPRAY"} <= {e["item"] for e in ex}
+      and [e["condition"] for e in ex if e.get("condition")] == ["hi_store_wares_%d" % i for i in range(1, 5)],
+      "PLA's crafted goods sold in Jubilife; Choy's new wares by hi_store_wares_1..4")
+from src.pokemon import items as _it
+check(all(0 < _it.price(k) < 1000 for k in ("MUSHROOM_CAKE", "BEAN_CAKE", "STICKY_GLOB")), "priced like the Mart's own")
+cl = opts(jub["rooms"]["clothier"], "Anthe")
+check(any("not:hi_clothier_open" in c["condition"] for c in cl) and any("hi_clothier_open" in c["condition"] for c in cl),
+      "the Clothier opens with hi_clothier_open (the Hairdresser with hi_hairdresser_open)")
+farm = [c for c in opts(jub, "Colza") if (c.get("event") or {}).get("daily")]
+check(len(farm) == 3 and [c["condition"][0] for c in farm] == ["hi_farm_1", "hi_farm_2", "hi_farm_3"],
+      "the Farm: Colza's harvest once a day, more with each plot (hi_farm_1..3)")
+from src.minigames import balloon_race as _br
+ult = [c for o in _tm["MOONVIEW_ARENA"]["people"] for c in (o if isinstance(o, list) else [o])
+       if (c.get("event") or {}).get("course") == "ultimate"]
+check(_br.COURSES["ultimate"][1] == 40 and ult and ult[0]["condition"] == ["hi_balloon_ha_area04"],
+      "the Ultimate Balloon Race: 40 balloons, after Moonview's own (prize flag hi_balloon_ultimate)")
 print(f"##### {len(fails)} failures")

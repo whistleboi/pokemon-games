@@ -2554259,16 +2554259,95 @@
      "hi_joined"
     ]
    },
-   {
-    "text": "Colza",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Colza: The farm feeds the whole village. Even the Pokemon pitch in!"
+   [
+    {
+     "text": "Colza",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Colza: The farm feeds the whole village. Even the Pokemon pitch in!"
+      ]
+     },
+     "_look": "sheet:hi_colza.png",
+     "condition": [
+      "not:hi_farm_1"
      ]
     },
-    "_look": "sheet:hi_colza.png"
-   },
+    {
+     "text": "Colza",
+     "action": "EVENT",
+     "_look": "sheet:hi_colza.png",
+     "event": {
+      "flag": "hi_farm_pick",
+      "daily": true,
+      "gift_item": {
+       "ORAN_BERRY": 3
+      },
+      "lines": [
+       "Colza: Today's harvest - take your share!",
+       "{player_name} received 3 Oran Berry!"
+      ],
+      "done": [
+       "Colza: That's today's share. Come back tomorrow!"
+      ]
+     },
+     "condition": [
+      "hi_farm_1",
+      "not:hi_farm_2"
+     ]
+    },
+    {
+     "text": "Colza",
+     "action": "EVENT",
+     "_look": "sheet:hi_colza.png",
+     "event": {
+      "flag": "hi_farm_pick",
+      "daily": true,
+      "gift_item": {
+       "ORAN_BERRY": 3,
+       "SITRUS_BERRY": 2
+      },
+      "lines": [
+       "Colza: Today's harvest - take your share!",
+       "{player_name} received 3 Oran Berry!",
+       "{player_name} received 2 Sitrus Berry!"
+      ],
+      "done": [
+       "Colza: That's today's share. Come back tomorrow!"
+      ]
+     },
+     "condition": [
+      "hi_farm_2",
+      "not:hi_farm_3"
+     ]
+    },
+    {
+     "text": "Colza",
+     "action": "EVENT",
+     "_look": "sheet:hi_colza.png",
+     "event": {
+      "flag": "hi_farm_pick",
+      "daily": true,
+      "gift_item": {
+       "ORAN_BERRY": 3,
+       "SITRUS_BERRY": 2,
+       "LUM_BERRY": 1
+      },
+      "lines": [
+       "Colza: Today's harvest - take your share!",
+       "{player_name} received 3 Oran Berry!",
+       "{player_name} received 2 Sitrus Berry!",
+       "{player_name} received 1 Lum Berry!"
+      ],
+      "done": [
+       "Colza: That's today's share. Come back tomorrow!"
+      ]
+     },
+     "condition": [
+      "hi_farm_3"
+     ]
+    }
+   ],
    [
     {
      "text": "Professor Laventon",
@@ -2555690,16 +2555769,34 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Anthe",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - one day I'll have outfits for everyone."
+     [
+      {
+       "text": "Anthe",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Anthe: We're still sewing the first stock! Come back once the shop's open."
+        ]
+       },
+       "_look": "sheet:hi_anthe.png",
+       "condition": [
+        "not:hi_clothier_open"
        ]
       },
-      "_look": "sheet:hi_anthe.png"
-     }
+      {
+       "text": "Anthe",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - have a look around."
+        ]
+       },
+       "_look": "sheet:hi_anthe.png",
+       "condition": [
+        "hi_clothier_open"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -2555749,6 +2555846,20 @@
        },
        "_look": "sheet:hi_townsfolk_17.png",
        "condition": [
+        "not:hi_hairdresser_open"
+       ]
+      },
+      {
+       "text": "Hairdresser",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hairdresser: Welcome! Sit down, sit down - a new look for a new land."
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_17.png",
+       "condition": [
+        "hi_hairdresser_open",
         "not:hi_daybreak"
        ]
       },
@@ -2555762,6 +2555873,7 @@
        },
        "_look": "sheet:hi_arezu.png",
        "condition": [
+        "hi_hairdresser_open",
         "hi_daybreak"
        ]
       }
@@ -2598842,6 +2598954,29 @@
      },
      "condition": [
       "hi_ride_braviary"
+     ]
+    },
+    {
+     "text": "Ultimate race",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "minigame": "balloon_race",
+      "course": "ultimate",
+      "prize_flag": "hi_balloon_ultimate",
+      "prize": {
+       "COMET_SHARD": 2,
+       "RARE_CANDY": 10
+      },
+      "won": [
+       "Taggart: Forty! I've never seen flying like it. The grand prize is yours!"
+      ],
+      "lines": [
+       "Taggart: The Ultimate Balloon Race: forty balloons. Only the best try it!"
+      ]
+     },
+     "condition": [
+      "hi_balloon_ha_area04"
      ]
     }
    ],

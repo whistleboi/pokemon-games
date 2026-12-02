@@ -275,6 +275,7 @@
     "MOONVIEW_ARENA:Massive mass outbreak": {"pokemon": 201},
     "MOONVIEW_ARENA:Professor Laventon": {"sheet": "hi_laventon.png"},
     "MOONVIEW_ARENA:Summit Camp": {"sheet": "hi_security_m.png"},
+    "MOONVIEW_ARENA:Ultimate race": {"sheet": "hi_villager_m.png"},
     "MOONVIEW_ARENA:Volo": {"sheet": "hi_volo.png"},
     "MOONVIEW_ARENA:Warden Calaba": {"sheet": "hi_calaba.png"},
     "MOONVIEW_ARENA:Warden Melli": {"sheet": "hi_melli.png"},

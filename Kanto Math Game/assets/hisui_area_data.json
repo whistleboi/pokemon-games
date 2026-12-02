@@ -418,7 +418,49 @@
      "condition": "world:hisui_story:rank:5"
     }
    ],
-   "next_area": "ASPIRATION_HILL"
+   "next_area": "ASPIRATION_HILL",
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
+    }
+   ]
   },
   "ASPIRATION_HILL": {
    "area_type": "wild_route",
@@ -500,6 +542,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -937,6 +1021,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -1976,6 +2102,48 @@
      "weather": "RAIN",
      "show": true
     }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
+    }
    ]
   },
   "HISUI_SOLACEON_RUINS": {
@@ -2292,6 +2460,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -3318,6 +3528,48 @@
      "weather": "RAIN",
      "show": true
     }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
+    }
    ]
   },
   "TRANQUILITY_COVE_WEST": {
@@ -3876,6 +4128,48 @@
      "weather": "RAIN",
      "show": true
     }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
+    }
    ]
   },
   "SEASIDE_HOLLOW": {
@@ -4081,6 +4375,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -4489,6 +4825,48 @@
      "weather": "RAIN",
      "show": true
     }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
+    }
    ]
   },
   "FABLED_SPRING": {
@@ -4698,6 +5076,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -5135,6 +5555,48 @@
      ],
      "weather": "SNOW",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -5762,6 +6224,48 @@
      ],
      "weather": "SNOW",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },
@@ -6625,6 +7129,48 @@
      ],
      "weather": "RAIN",
      "show": true
+    }
+   ],
+   "extra_stock": [
+    {
+     "item": "STEALTH_SPRAY"
+    },
+    {
+     "item": "SCATTER_BANG"
+    },
+    {
+     "item": "SMOKE_BOMB"
+    },
+    {
+     "item": "STICKY_GLOB"
+    },
+    {
+     "item": "BEAN_CAKE"
+    },
+    {
+     "item": "GRAIN_CAKE"
+    },
+    {
+     "item": "MUSHROOM_CAKE"
+    },
+    {
+     "item": "HONEY_CAKE"
+    },
+    {
+     "item": "X_ATTACK",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "X_DEFENSE",
+     "condition": "hi_store_wares_2"
+    },
+    {
+     "item": "X_SPEED",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "MAX_REVIVE",
+     "condition": "hi_store_wares_4"
     }
    ]
   },

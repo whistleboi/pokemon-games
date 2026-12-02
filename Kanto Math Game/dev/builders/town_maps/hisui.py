@@ -2364,7 +2364,12 @@ for _k, _gk, (_tx, _ty), _course, _prize in (
                                       "prize": _prize, "won": ["Taggart: Splendid flying! Here's your prize."],
                                       "lines": ["Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"]},
             ["hi_ride_braviary"]),
-    ], snap=False)
+    ] + ([   # (PLA's Ultimate Balloon Race, request 105: 40 balloons - at Moonview once its own course is won)
+        _ev("Ultimate race", TAGGART, {"minigame": "balloon_race", "course": "ultimate", "prize_flag": "hi_balloon_ultimate",
+                                       "prize": {"COMET_SHARD": 2, "RARE_CANDY": 10},
+                                       "won": ["Taggart: Forty! I've never seen flying like it. The grand prize is yours!"],
+                                       "lines": ["Taggart: The Ultimate Balloon Race: forty balloons. Only the best try it!"]},
+            ["hi_balloon_ha_area04"])] if _course == "ha_area04" else []), snap=False)
 
 # ============================================================================== batch 9: Jubilife's systems (Hisui session)
 # (Jordan 12-02, questions 11-16) Crafting is out - shops sell it: the General Store and the Craftworks stock what PLA
@@ -2387,15 +2392,29 @@ _door(JUB, 63, 30, "house", "clothier", _letters)
 _door(JUB, 58, 30, "house", "hairdresser", _letters)
 JUB["rooms"]["clothier"] = _room("CLOTHIER", (63, 30))
 JUB["rooms"]["hairdresser"] = _room("HAIRDRESSER", (58, 30))
-_add(JUB["rooms"]["clothier"], "CLOTHIER", 6, 3, _say(
-    "Anthe", "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - one day I'll have outfits for everyone.",
-    _look=ANTHE))
-_add(JUB["rooms"]["hairdresser"], "HAIRDRESSER", 6, 4, [
-    _say("Hairdresser", "Hairdresser: A trim? We're still setting up - come back another day!", _look=EDITH,
-         condition=["not:hi_daybreak"]),
-    _say("Warden Arezu", "Arezu: Yes, I work here now too. Don't stare. ...Sit, if you want a trim.", _look=AREZU,
-         condition=["hi_daybreak"]),
+_add(JUB["rooms"]["clothier"], "CLOTHIER", 6, 3, [   # (open with hisui-2's request 24: hi_clothier_open)
+    _say("Anthe", "Anthe: We're still sewing the first stock! Come back once the shop's open.", _look=ANTHE,
+         condition=["not:hi_clothier_open"]),
+    _say("Anthe", "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - have a look around.", _look=ANTHE,
+         condition=["hi_clothier_open"]),
 ])
+_add(JUB["rooms"]["hairdresser"], "HAIRDRESSER", 6, 4, [   # (open with hisui-2's request 59: hi_hairdresser_open)
+    _say("Hairdresser", "Hairdresser: A trim? We're still setting up - come back another day!", _look=EDITH,
+         condition=["not:hi_hairdresser_open"]),
+    _say("Hairdresser", "Hairdresser: Welcome! Sit down, sit down - a new look for a new land.", _look=EDITH,
+         condition=["hi_hairdresser_open", "not:hi_daybreak"]),
+    _say("Warden Arezu", "Arezu: Yes, I work here now too. Don't stare. ...Sit, if you want a trim.", _look=AREZU,
+         condition=["hi_hairdresser_open", "hi_daybreak"]),
+])
+# the Farm (hisui-2's requests 27 / 42 / 60 open its plots: hi_farm_1..3): Colza's harvest, once a day, more per plot
+_more(JUB, "Colza", [
+    _ev("Colza", "sheet:hi_colza.png", {"flag": "hi_farm_pick", "daily": True, "gift_item": _gifts, "lines": [
+        "Colza: Today's harvest - take your share!"] + ["{player_name} received %d %s!" % (n, k.replace("_", " ").title())
+                                                        for k, n in _gifts.items()],
+        "done": ["Colza: That's today's share. Come back tomorrow!"]}, _cond)
+    for _gifts, _cond in (({"ORAN_BERRY": 3}, ["hi_farm_1", "not:hi_farm_2"]),
+                          ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2}, ["hi_farm_2", "not:hi_farm_3"]),
+                          ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2, "LUM_BERRY": 1}, ["hi_farm_3"]))], "hi_farm_1")
 # every camp's supplies: its heal person offers the shelf too (a pick of the two)
 for _k, _m in MAPS.items():
     if _k in ("HISUI_JUBILIFE", "PRELUDE_BEACH"):
