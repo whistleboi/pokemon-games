@@ -399,6 +399,11 @@
      "text": "Ginkgo Landing",
      "target_area": "GINKGO_LANDING",
      "condition": "world:hisui_story:rank:3"
+    },
+    {
+     "text": "Wayward Wood",
+     "target_area": "WAYWARD_WOOD",
+     "condition": "world:hisui_story:rank:4"
     }
    ],
    "next_area": "ASPIRATION_HILL"
@@ -3266,6 +3271,630 @@
      "color": "RED"
     }
    ]
+  },
+  "MOONVIEW_ARENA": {
+   "area_type": "wild_route",
+   "route_name": "Moonview Arena",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Celestica Ruins",
+     "target_area": "CELESTICA_RUINS"
+    },
+    {
+     "text": "Sacred Plaza",
+     "target_area": "SACRED_PLAZA"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "CELESTICA_RUINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "MOONVIEW_ARENA_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE NOBLE ELECTRODE",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_mountain_balms",
+     "flag_condition": "not hi_electrode_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Celestica Ruins",
+     "action": "EXIT",
+     "target_area": "CELESTICA_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sacred Plaza",
+     "action": "EXIT",
+     "target_area": "SACRED_PLAZA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2042,
+    "name": "Noble Electrode",
+    "level": 46,
+    "victory_flag": "hi_electrode_calmed",
+    "condition": "hi_mountain_balms",
+    "no_catch": true,
+    "noble": {
+     "gauge": 5,
+     "balm": "MOUNTAIN_BALM"
+    },
+    "won": [
+     "Electrode's crackling dies down. It spins once, slowly... and rolls to a calm stop.",
+     "Melli: Lord Electrode!"
+    ]
+   }
+  },
+  "CELESTICA_RUINS": {
+   "area_type": "wild_route",
+   "route_name": "Celestica Ruins",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Moonview Arena",
+     "target_area": "MOONVIEW_ARENA"
+    },
+    {
+     "text": "Clamberclaw Cliffs",
+     "target_area": "CLAMBERCLAW_CLIFFS"
+    },
+    {
+     "text": "Celestica Trail",
+     "target_area": "CELESTICA_TRAIL"
+    }
+   ],
+   "next_area": "MOONVIEW_ARENA",
+   "battle_type": "grass",
+   "wild_pool_percentages": "CELESTICA_RUINS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Moonview Arena",
+     "action": "EXIT",
+     "target_area": "MOONVIEW_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Clamberclaw Cliffs",
+     "action": "EXIT",
+     "target_area": "CLAMBERCLAW_CLIFFS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Celestica Trail",
+     "action": "EXIT",
+     "target_area": "CELESTICA_TRAIL",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "CLAMBERCLAW_CLIFFS": {
+   "area_type": "wild_route",
+   "route_name": "Clamberclaw Cliffs",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Celestica Ruins",
+     "target_area": "CELESTICA_RUINS"
+    },
+    {
+     "text": "Sonorous Path",
+     "target_area": "SONOROUS_PATH"
+    }
+   ],
+   "next_area": "CELESTICA_RUINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "CLAMBERCLAW_CLIFFS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Celestica Ruins",
+     "action": "EXIT",
+     "target_area": "CELESTICA_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sonorous Path",
+     "action": "EXIT",
+     "target_area": "SONOROUS_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SACRED_PLAZA": {
+   "area_type": "wild_route",
+   "route_name": "Sacred Plaza",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Moonview Arena",
+     "target_area": "MOONVIEW_ARENA"
+    },
+    {
+     "text": "Celestica Trail",
+     "target_area": "CELESTICA_TRAIL"
+    },
+    {
+     "text": "Fabled Spring",
+     "target_area": "FABLED_SPRING"
+    }
+   ],
+   "next_area": "MOONVIEW_ARENA",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SACRED_PLAZA_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Moonview Arena",
+     "action": "EXIT",
+     "target_area": "MOONVIEW_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Celestica Trail",
+     "action": "EXIT",
+     "target_area": "CELESTICA_TRAIL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Fabled Spring",
+     "action": "EXIT",
+     "target_area": "FABLED_SPRING",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "CELESTICA_TRAIL": {
+   "area_type": "wild_route",
+   "route_name": "Celestica Trail",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Celestica Ruins",
+     "target_area": "CELESTICA_RUINS"
+    },
+    {
+     "text": "Sacred Plaza",
+     "target_area": "SACRED_PLAZA"
+    },
+    {
+     "text": "Sonorous Path",
+     "target_area": "SONOROUS_PATH"
+    },
+    {
+     "text": "Ancient Quarry",
+     "target_area": "ANCIENT_QUARRY"
+    }
+   ],
+   "next_area": "CELESTICA_RUINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "CELESTICA_TRAIL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Celestica Ruins",
+     "action": "EXIT",
+     "target_area": "CELESTICA_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sacred Plaza",
+     "action": "EXIT",
+     "target_area": "SACRED_PLAZA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sonorous Path",
+     "action": "EXIT",
+     "target_area": "SONOROUS_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ancient Quarry",
+     "action": "EXIT",
+     "target_area": "ANCIENT_QUARRY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SONOROUS_PATH": {
+   "area_type": "wild_route",
+   "route_name": "Sonorous Path",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Clamberclaw Cliffs",
+     "target_area": "CLAMBERCLAW_CLIFFS"
+    },
+    {
+     "text": "Celestica Trail",
+     "target_area": "CELESTICA_TRAIL"
+    },
+    {
+     "text": "Wayward Wood",
+     "target_area": "WAYWARD_WOOD"
+    },
+    {
+     "text": "Wayward Cave",
+     "target_area": "WAYWARD_CAVE"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "CLAMBERCLAW_CLIFFS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SONOROUS_PATH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Clamberclaw Cliffs",
+     "action": "EXIT",
+     "target_area": "CLAMBERCLAW_CLIFFS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Celestica Trail",
+     "action": "EXIT",
+     "target_area": "CELESTICA_TRAIL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Wayward Wood",
+     "action": "EXIT",
+     "target_area": "WAYWARD_WOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Wayward Cave",
+     "action": "EXIT",
+     "target_area": "WAYWARD_CAVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "FABLED_SPRING": {
+   "area_type": "wild_route",
+   "route_name": "Fabled Spring",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Sacred Plaza",
+     "target_area": "SACRED_PLAZA"
+    },
+    {
+     "text": "Ancient Quarry",
+     "target_area": "ANCIENT_QUARRY"
+    }
+   ],
+   "next_area": "SACRED_PLAZA",
+   "battle_type": "grass",
+   "wild_pool_percentages": "FABLED_SPRING_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Sacred Plaza",
+     "action": "EXIT",
+     "target_area": "SACRED_PLAZA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ancient Quarry",
+     "action": "EXIT",
+     "target_area": "ANCIENT_QUARRY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ANCIENT_QUARRY": {
+   "area_type": "wild_route",
+   "route_name": "Ancient Quarry",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Celestica Trail",
+     "target_area": "CELESTICA_TRAIL"
+    },
+    {
+     "text": "Fabled Spring",
+     "target_area": "FABLED_SPRING"
+    },
+    {
+     "text": "Wayward Wood",
+     "target_area": "WAYWARD_WOOD"
+    }
+   ],
+   "next_area": "CELESTICA_TRAIL",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ANCIENT_QUARRY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Celestica Trail",
+     "action": "EXIT",
+     "target_area": "CELESTICA_TRAIL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Fabled Spring",
+     "action": "EXIT",
+     "target_area": "FABLED_SPRING",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Wayward Wood",
+     "action": "EXIT",
+     "target_area": "WAYWARD_WOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "WAYWARD_WOOD": {
+   "area_type": "wild_route",
+   "route_name": "Wayward Wood",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Sonorous Path",
+     "target_area": "SONOROUS_PATH"
+    },
+    {
+     "text": "Ancient Quarry",
+     "target_area": "ANCIENT_QUARRY"
+    },
+    {
+     "text": "Wayward Cave",
+     "target_area": "WAYWARD_CAVE"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "SONOROUS_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "WAYWARD_WOOD_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Sonorous Path",
+     "action": "EXIT",
+     "target_area": "SONOROUS_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ancient Quarry",
+     "action": "EXIT",
+     "target_area": "ANCIENT_QUARRY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Wayward Cave",
+     "action": "EXIT",
+     "target_area": "WAYWARD_CAVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "WAYWARD_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Wayward Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Wayward Wood",
+     "target_area": "WAYWARD_WOOD"
+    },
+    {
+     "text": "Sonorous Path",
+     "target_area": "SONOROUS_PATH"
+    }
+   ],
+   "next_area": "WAYWARD_WOOD",
+   "battle_type": "cave",
+   "wild_pool_percentages": "WAYWARD_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Wayward Wood",
+     "action": "EXIT",
+     "target_area": "WAYWARD_WOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sonorous Path",
+     "action": "EXIT",
+     "target_area": "SONOROUS_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
@@ -3846,5 +4475,179 @@
   "37": 2,
   "224": 1,
   "25": 1
+ },
+ "MOONVIEW_ARENA_PERCENTAGES": {
+  "207": 16,
+  "93": 12,
+  "2041": 12,
+  "125": 12,
+  "404": 8,
+  "112": 8,
+  "200": 6,
+  "436": 4,
+  "405": 4,
+  "466": 4,
+  "488": 4,
+  "92": 4,
+  "437": 2,
+  "111": 2,
+  "479": 1,
+  "239": 1
+ },
+ "CELESTICA_RUINS_PERCENTAGES": {
+  "207": 18,
+  "93": 11,
+  "436": 9,
+  "75": 9,
+  "200": 9,
+  "404": 8,
+  "299": 7,
+  "185": 6,
+  "437": 5,
+  "92": 4,
+  "67": 4,
+  "405": 2,
+  "74": 2,
+  "443": 2,
+  "444": 2,
+  "479": 1,
+  "403": 1,
+  "66": 1
+ },
+ "CLAMBERCLAW_CLIFFS_PERCENTAGES": {
+  "436": 13,
+  "437": 13,
+  "207": 13,
+  "75": 13,
+  "93": 13,
+  "455": 6,
+  "55": 6,
+  "443": 6,
+  "491": 6,
+  "74": 4,
+  "92": 4,
+  "54": 2
+ },
+ "SACRED_PLAZA_PERCENTAGES": {
+  "93": 25,
+  "75": 20,
+  "200": 6,
+  "436": 6,
+  "433": 6,
+  "92": 6,
+  "74": 5,
+  "2045": 5,
+  "358": 3,
+  "437": 3,
+  "112": 3,
+  "123": 3,
+  "2041": 2,
+  "76": 2,
+  "429": 2,
+  "464": 2,
+  "479": 1,
+  "111": 1
+ },
+ "CELESTICA_TRAIL_PERCENTAGES": {
+  "207": 30,
+  "450": 11,
+  "42": 8,
+  "437": 8,
+  "299": 8,
+  "111": 6,
+  "75": 6,
+  "449": 4,
+  "41": 2,
+  "112": 2,
+  "435": 2,
+  "358": 2,
+  "95": 2,
+  "208": 2,
+  "476": 2,
+  "472": 2,
+  "74": 2,
+  "436": 2,
+  "434": 1
+ },
+ "SONOROUS_PATH_PERCENTAGES": {
+  "455": 16,
+  "42": 15,
+  "55": 9,
+  "436": 7,
+  "404": 7,
+  "217": 7,
+  "47": 5,
+  "405": 4,
+  "437": 4,
+  "54": 3,
+  "41": 2,
+  "216": 2,
+  "469": 2,
+  "193": 2,
+  "111": 2,
+  "214": 2,
+  "207": 2,
+  "358": 2,
+  "95": 2,
+  "46": 2,
+  "403": 2,
+  "112": 1
+ },
+ "FABLED_SPRING_PERCENTAGES": {
+  "315": 23,
+  "93": 15,
+  "75": 14,
+  "35": 14,
+  "406": 7,
+  "67": 6,
+  "42": 4,
+  "435": 4,
+  "92": 3,
+  "74": 2,
+  "36": 2,
+  "66": 2,
+  "173": 1,
+  "41": 1,
+  "434": 1
+ },
+ "ANCIENT_QUARRY_PERCENTAGES": {
+  "42": 25,
+  "454": 13,
+  "414": 13,
+  "75": 7,
+  "435": 7,
+  "41": 5,
+  "453": 4,
+  "704": 4,
+  "436": 4,
+  "47": 4,
+  "2045": 4,
+  "74": 2,
+  "434": 2,
+  "214": 2,
+  "437": 2,
+  "2052": 2,
+  "2051": 1,
+  "46": 1
+ },
+ "WAYWARD_WOOD_PERCENTAGES": {
+  "42": 36,
+  "193": 14,
+  "404": 10,
+  "47": 10,
+  "41": 9,
+  "469": 5,
+  "55": 3,
+  "46": 3,
+  "405": 3,
+  "414": 2,
+  "234": 2,
+  "54": 1
+ },
+ "WAYWARD_CAVE_PERCENTAGES": {
+  "42": 43,
+  "443": 29,
+  "169": 14,
+  "41": 14
  }
 }
