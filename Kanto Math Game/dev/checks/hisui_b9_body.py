@@ -118,4 +118,73 @@ check(enc is not None and int(enc.payload.id) == 442 and enc.payload.level == HC
 for n in range(1, 29):
     flags["hi_unown_" + "abcdefghijklmnopqrstuvwxyz!?"[n - 1]] = True
 check(live(lav), "all 28 Unown: Laventon's prize")
+
+print("4) the side requests (the game's shown numbers; src/world/hisui_requests.py)")
+import re as _re
+from src.world import hisui_requests as HR
+asks = {int(_re.findall(r"\d+", c["event"]["flag"])[0]): (k, c) for k, c in every(
+    lambda e: str(e.get("flag", "")).startswith("hi_rq") and str(e.get("flag", "")).endswith("_task"))}
+WAIT = {18, 26, 62}   # (no Pokeshi Doll item / no target-practice minigame / the photo's Pokemon isn't named)
+BUILT = {15, 22, 47, 79, 92, 93}   # (earlier: the balloon races, the wisps, Shaymin, Darkrai)
+check(set(asks) | BUILT | WAIT == set(range(1, 95)), f"requests 1-94: {len(asks)} here, the rest built before or waiting"
+      f" ({sorted(set(range(1, 95)) - set(asks) - BUILT - WAIT)})")
+done = {int(_re.findall(r"\d+", c["event"]["flag"])[0]) for k, c in every(
+    lambda e: str(e.get("flag", "")).startswith("hi_rq") and str(e.get("flag", "")).endswith("_done"))}
+check(set(asks) <= done, f"every request has its finish ({sorted(set(asks) - done)})")
+k, c = asks[3]
+check(k == "HISUI_JUBILIFE" and f"{W_}rank:1" in c["condition"] if (W_ := "world:hisui_story:") else False,
+      "#3 Toshi in Jubilife, from one star")
+team0 = list(story.player_team)
+from src.pokemon.data import Pokemon
+def _mon(sid, lv=20):
+    p = Pokemon(g.loader.fetch_specific(sid), g.assets, size_mult=3.125); p.level = lv; return p
+story.player_team[:] = [_mon(25), _mon(265)]
+flags["hi_rq1_task"] = True
+heardq = []
+HR.event(_St(), {"world": "hisui_requests", "give": 265, "flag": "hi_rq1_done", "gift": {"STAR_PIECE": 1},
+                 "lines": ["Beauregard: A Wurmple!"]}, [], heardq.append)
+check(flags.get("hi_rq1_done") and [p.id for p in story.player_team] == [25], "#1: the Wurmple handed over (never the last one)")
+story.player_team[:] = [_mon(265)]
+flags.pop("hi_rq1_done", None)
+HR.event(_St(), {"world": "hisui_requests", "give": 265, "flag": "hi_rq1_done"}, [], heardq.append)
+check(not flags.get("hi_rq1_done") and len(story.player_team) == 1, "...but not your only Pokemon")
+story.balls_left = 7
+HR.event(_St(), {"world": "hisui_requests", "take": {"POKE_BALLS": 5}, "flag": "hi_rq5_done", "gift": {"STARDUST": 1}},
+         [], heardq.append)
+check(story.balls_left == 2 and flags.get("hi_rq5_done") and HR.condition(story, "item:POKE_BALLS:2"),
+      "#5: five Poke Balls from the ball count")
+k, c = asks[35]
+bt = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("battle") and o["event"].get("flag") == "hi_rq35_won"]
+check(bt and "party_only:417" in bt[0]["condition"], "#35: Ren's Ursaring, only with a lone Pachirisu")
+fl = [o for o in opts(_tm[asks[83][0]]) if (o.get("event") or {}).get("flag") == "hi_rq83_done"]
+check(fl and fl[0]["event"].get("gift_pokemon") == 2006, "#83: Keaka's Alolan Vulpix")
+cg = [o for o in opts(_tm["ANCIENT_RETREAT"]) if (o.get("event") or {}).get("flag") == "hi_rq94_done"]
+check(cg and cg[0]["event"].get("gift_item") == {"REVEAL_GLASS": 1}, "#94: Cogita's Reveal Glass for the four Forces")
+sp = [(k2, o) for k2, o in every(lambda e: e.get("meet") == 77)]
+k2, o = sp[0]
+x, y = o["event"]["at"]
+story.player_team[:] = team0
+st = walked(k2, (x, y + 1))
+HR.event(st, o["event"], [], lambda ls: said.extend(ls))
+enc = getattr(st, "encounter", None)
+check(enc is not None and int(enc.payload.id) == 77 and flags.get("hi_rq19_met"), f"#19: the peculiar Ponyta on {k2}")
+k, c = asks[23]
+ch = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq23_done"]
+check(ch and ch[0]["event"].get("take") == {"GRAIN_CAKE": 3} and "hi_store_wares_1" in ch[0]["event"].get("also_flags", []),
+      "#23: three Grain Cakes (the Hisui session's shop goods) -> Choy's new wares (hi_store_wares_1)")
+
+print("5) world events: a module that takes a flag or gift applies it itself (common.py hands world events straight on)")
+HANDLED = {"hisui_requests": {"give", "take", "meet"}}
+bad = []
+for k, c in every(lambda e: e.get("world") in ("hisui_outbreaks", "hisui_training", "hisui_reverie", "hisui_collect",
+                                              "hisui_requests")):
+    e = c["event"]
+    if e.get("gift_item") or (e.get("flag") and not (HANDLED.get(e["world"], set()) & set(e))):
+        bad.append((k, c.get("text")))
+check(not bad, f"no world event of hisui-2's leans on common.py's flag / gift_item ({bad[:3]})")
+story.player_team[:] = [_mon(25), _mon(548)]
+flags["hi_rq29_task"] = True
+HR.event(_St(), {"world": "hisui_requests", "give": 548, "flag": "hi_rq29_done", "gift": {"STAR_PIECE": 1}}, [], heardq.append)
+check(flags.get("hi_rq29_done") and "Star Piece" in " ".join(heardq[-1]), "a world event's flag and gift: set and given by the module")
+story.player_team[:] = team0
 print(f"##### {len(fails)} failures")
