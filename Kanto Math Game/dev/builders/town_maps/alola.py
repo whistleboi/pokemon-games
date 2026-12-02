@@ -697,7 +697,9 @@ _ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277",   # (Gen 7's TMs by their 
               "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288",
               "TM23": "TM179", "TM24": "TM126", "TM28": "TM095", "TM29": "TM120", "TM39": "TM036", "TM41": "TM276", "TM57": "TM023", "TM59": "TM261", "TM61": "TM107", "TM64": "TM281", "TM88": "TM070",
               "TM36": "TM148", "TM62": "TM014", "TM80": "TM086", "TM81": "TM105", "TM03": "TM054",
-              "TM53": "TM119", "TM86": "TM081", "TM72": "TM048", "TM74": "TM180", "TM85": "TM270"}   # (12-01: Energy Ball,
+              "TM53": "TM119", "TM86": "TM081", "TM72": "TM048", "TM74": "TM180", "TM85": "TM270",
+              "TM84": "TM083", "TM13": "TM135", "TM55": "TM188", "TM93": "TM147", "TM99": "TM079", "TM50": "TM157"}   # (12-02,
+#  items_pp: 84 Poison Jab, 13 Ice Beam, 55 Scald, 93 Wild Charge, 99 Dazzling Gleam, 50 Overheat - Lanakila, Poni)   # (12-01: Energy Ball,
 #  Grass Knot, Volt Switch, Gyro Ball, Dream Eater - the encyclopedia's Alola card)   # (batch 9: 36 Sludge Bomb,
 #  62 Acrobatics, 80 Rock Slide, 81 X-Scissor, 03 Psyshock)   # (11-30 main: 23 Smack Down, 24 Thunderbolt, 28 Leech Life,
 #  29 Psychic, 39 Rock Tomb, 41 Torment, 57 Charge Beam, 59 Brutal Swing, 61 Will-O-Wisp, 64 Explosion, 88 Sleep Talk)
@@ -708,7 +710,10 @@ def _item_key(name):
     name = name.replace("�", "é")
     if name in _ITEM_KEYS:
         return _ITEM_KEYS[name]
-    return "".join(c if c.isalnum() else "_" for c in name.upper().replace("É", "E").replace("'", "")).strip("_")
+    key = "".join(c if c.isalnum() else "_" for c in name.upper().replace("É", "E").replace("'", "")).strip("_")
+    while "__" in key:   # (12-02: "X Sp. Atk" came out X_SP__ATK, an item with no name - our X_SP_ATK)
+        key = key.replace("__", "_")
+    return key
 
 
 def _items(m, key, prefix, water=False):

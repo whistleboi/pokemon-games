@@ -35,6 +35,8 @@ MEDICINE = {
     "REVIVAL_HERB": {"revive": 1.0, "price": 2800, "text": "A very bitter herb. Revives a fainted Pokemon with all its HP."},
     "LAVA_COOKIE": {"cure": "all", "price": 200, "text": "Mt. Chimney's own treat, baked with volcanic ash. Cures any status condition."},
     "CASTELIACONE": {"cure": "all", "price": 100, "text": "Castelia City's famous soft-serve ice cream. Cures any status condition."},   # (B2W2, 11-20)
+    "RAGE_CANDY_BAR": {"cure": "all", "price": 350, "text": "A Mahogany Town sweet you can buy in Alola too. Cures any status condition."},   # (12-02: Malie Garden's; Gen 7)
+    "SWEET_HEART": {"heal": 20, "price": 100, "text": "A sweet heart-shaped chocolate. Restores 20 HP."},   # (12-02: B2W2's)
     "OLD_GATEAU": {"cure": "all", "price": 200, "text": "The Old Chateau's hidden specialty. Cures any status condition."},   # (the Royal Unova's Thursday prize, 11-21)
     "LUMIOSE_GALETTE": {"cure": "all", "price": 200, "text": "A popular pastry sold in Lumiose City. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
     "SHALOUR_SABLE": {"cure": "all", "price": 200, "text": "Shalour City's famous shortbread. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
@@ -508,6 +510,24 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    # (12-02, items_pp: the rest, each in our own words from its game's text)
+    "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
+    "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",
+    "EJECT_BUTTON": "Held, its holder swaps out for a party member the moment it's hit. Used up.",
+    "RED_CARD": "Held, it sends the attacker out of battle after it hits the holder. Used up.",
+    "GRASSY_SEED": "Held, it raises Defense once when Grassy Terrain is in play.",
+    "MISTY_SEED": "Held, it raises Sp. Def once when Misty Terrain is in play.",
+    "LIGHT_STONE": "A shining stone said to hold the spirit of the Pokemon of truth, Reshiram.",
+    "DARK_STONE": "A black stone said to hold the spirit of the Pokemon of ideals, Zekrom.",
+    "MAGMA_STONE": "A stone that throbs with heat, said to call Heatran from deep in Stark Mountain.",
+    "SOUL_DEW": "A wondrous orb that boosts the moves of Latios and Latias that match their type.",
+    "SUN_FLUTE": "A flute played on the Altar of the Sunne. Its notes call to the sun.",
+    "MOON_FLUTE": "A flute played on the Altar of the Moone. Its notes call to the moon.",
+    "LAPRAS_PADDLE": "Calls Lapras to carry you across the water. Registered to the Ride Pager.",
+    "ROLLER_SKATES": "Wear them to glide around at speed. Kalos's paths are made for skating.",
+    "PIKACHU_CAP": "A cap that belongs to a Pikachu in Pikachu Valley. It's looking for its owner.",
+    "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
+    "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
     "UPGRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
     "LUCK_INCENSE": "An incense with a lucky smell. Held, it brings in more prize money from battles.",
