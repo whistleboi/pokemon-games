@@ -386,4 +386,18 @@ check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" +
 pk = _bb.pick(g, "HORSESHOE_PLAINS")
 check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
 check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
+
+print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
+from src.core import music as _mu
+MJ = json.load(open("assets/music/hisui/music.json", encoding="utf-8"))
+check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/music/hisui/%s.ogg" % t) for t in list(MJ["areas"].values()) + list(MJ["rooms"].values())),
+      f"every walked map has its area's own track ({len(MJ['areas'])} maps, {len(set(MJ['areas'].values()))} tracks)")
+day = {MJ["areas"][k] for k in ("HORSESHOE_PLAINS", "GOLDEN_LOWLANDS", "GINKGO_LANDING", "WAYWARD_WOOD", "WHITEOUT_VALLEY")}
+check(len(day) == 5, f"the five field areas play five different themes (each its own Wwise switch, not their shared parent) ({sorted(day)})")
+mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
+story.current_area_key = "HORSESHOE_PLAINS"
+tr = mm.region_track("route", "HISUI")
+check(tr and tr.replace("\\", "/").endswith("hisui/ha_fi_area01_day.ogg"), f"on the Horseshoe Plains: the Fieldlands' theme ({tr})")
+check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
+      "the Galaxy Hall and the clans' tents their own themes")
 print(f"##### {len(fails)} failures")
