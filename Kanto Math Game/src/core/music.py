@@ -180,17 +180,29 @@ class MusicManager:
             name = (table.get("rooms") or {}).get(f"{area}:{room}") if room else None
             name = name or (table.get("areas") or {}).get(area)
             if isinstance(name, dict):
-                try:
-                    from src.world import seasons
-                    name = name.get(seasons.current_season()) or next(iter(name.values()), None)
-                except Exception:
-                    name = next(iter(name.values()), None)
+                name = self._pick_variant(name)
         else:
             name = (table.get("kinds") or {}).get(kind)
             if kind == "victory" and self.kind == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
                 name = (table.get("kinds") or {}).get("victory_wild") or name
         path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
+
+    def _pick_variant(self, name):
+        """A place's music by season (Unova's SPRING / SUMMER...) or by time of day (DAY / EVE / NIGHT, the game's
+        clock: Sinnoh's and Hisui's day and night themes), else its first track."""
+        try:
+            from src.world import seasons
+            pick = name.get(seasons.current_season())
+        except Exception:
+            pick = None
+        if not pick:
+            try:
+                tod = {"night": "NIGHT", "eve": "EVE"}.get(self.game.assets.time_of_day(), "DAY")
+            except Exception:
+                tod = "DAY"
+            pick = name.get(tod) or (name.get("DAY") if tod == "EVE" else None)
+        return pick or next(iter(name.values()), None)
 
     def kanto_track(self, kind, region):
         """Kanto's own track for this kind of music here (the area's theme, the battle themes),
