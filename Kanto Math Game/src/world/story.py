@@ -1023,8 +1023,9 @@ class StoryManager:
         out.discard("NATIONAL_DEX")
         return out
 
-    def move_to_region(self, region):
-        """Mom's move after a championship: unlock the region and return the state to switch to."""
+    def move_to_region(self, region, message=None):
+        """Mom's move after a championship: unlock the region and return the state to switch to. message: the arrival
+        line when someone else takes you (Hisui's portal), unless the region has its own departure text."""
         from src.states.overworld import AreaTransitionState
         from src.states.menus import StarterSelectionState
         src = self.get_current_region()
@@ -1056,7 +1057,7 @@ class StoryManager:
                 break
         else:
             town = self.game.loader.area_data["STORY_PROGRESSION"].get(cfg.get("start_area"), {}).get("route_name", region.title())
-            message = f"Mom found a lovely new home in {town}! Welcome to the {region.title()} region!"
+            message = message or f"Mom found a lovely new home in {town}! Welcome to the {region.title()} region!"
         return AreaTransitionState(self.game, cfg.get("start_area"), initial_message=message.replace("{player_name}", self.game.player_name),
                                    ride=cfg.get("arrive_ride"))   # (a ride scene on the way: the Rocket Blimp to Valencia, Orange 11-17)
 
