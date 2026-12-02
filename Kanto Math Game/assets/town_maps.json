@@ -2550150,5 +2550150,2606 @@
   },
   "people": [],
   "signs": []
+ },
+ "PRELUDE_BEACH": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc....^^^^^^^^^^^c.^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccc...........ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c......cc.ccccc...c..............cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cc...................cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c.......cc............c....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cc..................cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................cc.cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................c.......c.cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................cc..........ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................N........................cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..ccccccccccccccccccccccc...............................cc................ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...cccccccccccccccc..ccc................................cc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..c......ccc....c.....ccc...c...........................ccc............c...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..cc..............cccc...cc...........................c.............cc..ccccccccccccccccccccc",
+   "ooooooocccccccccc..c....ccccccccc.c...............cccc.................c...........................cccccccccccccccccccccccccc",
+   "oooooooooccccocccc..s...cccc.cc....................ccc....N......ccc...c......c........c...........cccccccccccccccccccccccccc",
+   "ooooooooooooooocsssssss.......................................ccccccccccc..........cc.ccc........c..ccccccccccccccccccccccccc",
+   "oooooooooooooooocsssssss......................................ccccccccccccc..cc....cc.ccc........cccccccccccccccccccccccccccc",
+   "oooooooooooooooocssssssss....................................cccccccccccccccccccc...............ccccccccccccccccccccccccccccc",
+   "oooooooooooccooocccssssssss..................................cccccccccccccccccccccc........cccccccccccccccccccccccccccccccccc",
+   "oooooooocccccccccccsssssssss.................................cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccc",
+   "ooooooooocccccccccsssssssssss...........N....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooocccccooosssssssssssss...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooocooooooocssssssssssss.......c..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooocooooooocsssssssssss..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocssssssssss..........c...ccc....c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocsssssssscc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocssssssssccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccssssssssc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccsssssscc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooosssssssss....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooscsssss....Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocsss.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooocoooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooocoooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooccooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "HISUI_JUBILIFE"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_PRELUDE_BEACH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Laventon: My three are somewhere along the beach - a Rowlet, a Cyndaquil and an Oshawott. Walk up to each one!"
+      ]
+     },
+     "_look": "sheet:hi_townsfolk_21.png",
+     "condition": [
+      "hi_met_laventon",
+      "not:world:hisui_story:laventon_three"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_townsfolk_21.png",
+     "event": {
+      "flag": "hi_to_village",
+      "lines": [
+       "Laventon: All three, and so quickly! You've a knack for this.",
+       "Laventon: Come with me to Jubilife Village, just north of here. The Galaxy Team will want to meet someone who fell from the sky - and handles Pokemon like you do!"
+      ]
+     },
+     "condition": [
+      "hi_met_laventon",
+      "world:hisui_story:laventon_three",
+      "not:hi_to_village"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Laventon: Jubilife Village is just north, up the path. After you!"
+      ]
+     },
+     "_look": "sheet:hi_townsfolk_21.png",
+     "condition": [
+      "hi_to_village"
+     ]
+    }
+   ],
+   {
+    "text": "Cyndaquil",
+    "action": "EVENT",
+    "_look": "mon:155",
+    "event": {
+     "world": "hisui_story",
+     "runaway": 155,
+     "lines": [
+      "The Cyndaquil looks up at you, curious.",
+      "You threw one of Laventon's Poke Balls... Gotcha! Cyndaquil was caught!"
+     ]
+    },
+    "condition": [
+     "hi_met_laventon",
+     "not:hi_runaway_155"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Rowlet",
+    "action": "EVENT",
+    "_look": "mon:722",
+    "event": {
+     "world": "hisui_story",
+     "runaway": 722,
+     "lines": [
+      "The Rowlet looks up at you, curious.",
+      "You threw one of Laventon's Poke Balls... Gotcha! Rowlet was caught!"
+     ]
+    },
+    "condition": [
+     "hi_met_laventon",
+     "not:hi_runaway_722"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Oshawott",
+    "action": "EVENT",
+    "_look": "mon:501",
+    "event": {
+     "world": "hisui_story",
+     "runaway": 501,
+     "lines": [
+      "The Oshawott looks up at you, curious.",
+      "You threw one of Laventon's Poke Balls... Gotcha! Oshawott was caught!"
+     ]
+    },
+    "condition": [
+     "hi_met_laventon",
+     "not:hi_runaway_501"
+    ],
+    "no_tag": true
+   }
+  ],
+  "edge_to": {
+   "54,0": [
+    43,
+    79
+   ],
+   "55,0": [
+    44,
+    79
+   ],
+   "56,0": [
+    45,
+    79
+   ],
+   "57,0": [
+    46,
+    79
+   ],
+   "58,0": [
+    47,
+    79
+   ],
+   "59,0": [
+    48,
+    79
+   ],
+   "60,0": [
+    49,
+    79
+   ],
+   "61,0": [
+    50,
+    79
+   ],
+   "62,0": [
+    51,
+    79
+   ],
+   "63,0": [
+    52,
+    79
+   ],
+   "64,0": [
+    53,
+    79
+   ],
+   "67,0": [
+    56,
+    79
+   ],
+   "68,0": [
+    57,
+    79
+   ],
+   "69,0": [
+    58,
+    79
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:hi_met_laventon"
+    ],
+    "flag": "hi_met_laventon",
+    "cast": [],
+    "call": [
+     "(You open your eyes to the sound of waves. A man in a long coat is peering down at you.)",
+     "Man: Goodness, you fell right out of that tear in the sky! Are you hurt? I'm Laventon - Professor Laventon, Pokemon researcher with the Galaxy Expedition Team.",
+     "Laventon: You've no Pokemon of your own? And my three have run off along the beach... Would you catch them back for me? Walk up to each one - I'll lend you some Poke Balls."
+    ]
+   }
+  ]
+ },
+ "HISUI_JUBILIFE": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccc.......N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.......cc....c...c...ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...cc....cccc........c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc...cccc.....c.........c.ccccccccccccccccccccc.......cccccc....cccccccccccccccccccccccccccccc",
+   "cccccccccccc....ccccc.....c........c.ccccccccccccccccccccc...c....cccc......ccccccccccccccccccccccccccccc",
+   "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc...............cccccccccccccccccccccccccccc",
+   "cccccccccc...ccccccc.........cc......ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
+   "cccccccccc...cccccccc..........c.....cccccccccccccccccccc....................cccccccccccccccccccccccccccc",
+   "ccccccccc....cccccccc.........ccc.....ccccccccccccccccccc....................cccccccccccccccccccccccccccc",
+   "ccccccccc...cccccccc.........ccc.....ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
+   "cccccccc....cccccccN.........cc......ccccccccccccccccccccc....c...........ccc.ccccccccccccccccccccccccccc",
+   "cccccccc...cccccccc.........c...c....ccccccccccccccccccccc..\".ccccccc....cc...ccccccccccccccccccccccccccc",
+   "cccccccc...ccccccc....N.....c...c....ccccc..cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
+   "cccccccc.....cc............c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
+   "ccccccccc.................cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "ccccccccccc...............c......c......cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccc.......cc....cc..........................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
+   "cccccccccccccc.....cc...c..................................cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
+   "ccccccccccccccc.........c.c............................................c......cc>cccccccccccccccccccccccc",
+   "ccccccccccccccccc......ccc................................................N.....>cccccccccccccccccccccccc",
+   "cccccccccccccccccc.....cc.......................................................>cccccccccccccccccccccccc",
+   "cccccccccccccccccccc..cccccccc.....N....cc..........N........................N.N>cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c..................cc>cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc.........cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc...........cc....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccc..................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccoocccccccccccccccccc.oo...ooooooooooccccccccocccc...ccccoocccccccccccccccccccccccc",
+   "cccccccccccccooooooooooooooooooooooccccooo.......ooooooooooooooooooooooo...oooooooooccccccccccccccccccccc",
+   "ccccoooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooo...ooooooooocoooooooooooooooooooo",
+   "cooooooooooooooooocccccccccccccccooococccccccc...cccccccccoccccc..ccccoc....cccooooocoooooooooooooooooooo",
+   "cooooccccccccc...cc..c..................c..............Nc..........................co..c..ccccccccccccc..",
+   "ccccc......c......................c......................c................c.cccc...coc...................",
+   "cc.........c..............................................................c.cccc...coc.................c.",
+   "ccc..cc..c................................................................c..ccc..coo................c.cc",
+   "ccc..cc.............................cccc..........c.cc........cc..........c........oo....cc.........cc..c",
+   "ccccc..............................cccccccccc.....cccc.......cccc.......cc.......c.oo...ccc........cccccc",
+   "ccccc.......c......................cccccccccCD....ccccc......cccc......cc........ccoo....cc.......ccccccc",
+   "cccccc......c...cc.................cccccccccc.....ccccc......cccc......c.....c..c.coc.............ccccccc",
+   "ccccccc.....c...ccc................cccccccccc.....ccccc......cccc...ccc.........c.coc....cc.......ccccccc",
+   "cccccccc....cc..ccc.......N........cccccccccc.....ccccc......ccc....c..........c..coc....c.......cccccccc",
+   "cccccccc..ccc......................cccccccccc.....cccccccc....cc....c...cc.....c..coc...........ccccccccc",
+   "cccccccc...c......c................cccccccccc.....cccccccc...cccc...c...ccc.......coc...........ccccccccc",
+   "cccccccc...ccc.cc..................cccccccccc.....cccccccc...ccc....c...ccc.ccc...coc..........cccccccccc",
+   "cccccccc...ccc.cc..................cccccccccc.....cccccccc...ccc....c........cc..cooc..........cccccccccc",
+   "ccccccccc..........................cccccccccc.....cccccccc...ccc....c........c..coooo......cccccccccccccc",
+   "cccccccccc.........................cccccccccc.....cccccccc...ccc....c........c..cooooc....cc.cccccccccccc",
+   "cccccccccc...c.....................cccccccccc.....cccccccc...ccccc..c.......c...cooooc...cc..cccccccccccc",
+   "cccccccccc..cc............c........cccccccccc.....cccccccc...ccccc..c.......c...cooooc...c...cccccccccccc",
+   "cccccccccc..cc.....................cccccccccc.....cccccccc...ccccc..c......c....coooc....c..ccccccccccccc",
+   "cccccccccc.ccc.......................cccccccc.....cccccccc..cccccc..c......c.....ccc.....c..ccccccccccccc",
+   "cccccccccc.ccc........................ccccccc.....cccccccc..cccccc..c.......................ccccccccccccc",
+   "cccccccccc..cc........c...............ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
+   "ccccccccccc...........................ccccccc.....cccc.......cccc...c..c..c.................ccccccccccccc",
+   "ccccccccccc...........................ccccccc.................ccc...c..ccc.................cccccccccccccc",
+   "cccccccccccc............................cccc..................cc....c.cccc...ccc..........ccccccccccccccc",
+   "cccccccccccc...........................ccccc........................c...cc.ccc.ccc.......cccccccccccccccc",
+   "ccccccccccccc..c....................................................c...c.cc....ccccc..cccccccccccccccccc",
+   "ccccccccccccccccccc............................N....................c..c..c.........ccccccccccccccccccccc",
+   "cccccccccccccccccccc................................................c..c.............cccccccccccccccccccc",
+   "ccccccccccccccccccccc...............................................c.c............cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc....cc.....................................c.c...........c..cccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.....cc..c.........cc....c................cc...cc..........ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.....ccc..........ccc..ccc.............ccccccccc....cc.ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc......cccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.....cccccccccccccc...ccc...c......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...cccccccccccccc....c.....cc....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc........c.......cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..........ccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccvvvvvvvvvvvccvvvcccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   ">": "ASPIRATION_HILL",
+   "v": "PRELUDE_BEACH"
+  },
+  "buildings": {
+   "A": "gate",
+   "B": "house",
+   "C": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_JUBILIFE_VILLAGE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: This little shrine honours the Pokemon of the land. We still don't understand them very well."
+     ]
+    },
+    "_look": "sheet:hi_villager_f.png"
+   },
+   [
+    {
+     "text": "Zisu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zisu: The Training Grounds are for the Security Corps. Come back once you've earned your first star!"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "not:world:hisui_story:rank:1"
+     ]
+    },
+    {
+     "text": "Zisu",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_zisu_lesson",
+      "lines": [
+       "Zisu: So you're the one with the star already! I'm Zisu, captain of the Security Corps.",
+       "Zisu: Out in the wilds, a battle can come at you any time. Your senior's here - show me what you've learned!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_zisu_lesson"
+     ]
+    },
+    {
+     "text": "Zisu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zisu: Good form! Keep training, and come back any time."
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_zisu_lesson"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_senior_battled",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        25
+       ],
+       "levels": [
+        9
+       ],
+       "movesets": {
+        "25": [
+         "THUNDER-SHOCK",
+         "QUICK-ATTACK",
+         "TAIL-WHIP"
+        ]
+       },
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Wow, you've gotten strong! The Commander was right to take you on."
+        ]
+       }
+      },
+      "lines": [
+       "Akari: All right, let's do this properly! My Pikachu's been itching for a battle."
+      ]
+     },
+     "condition": [
+      "hi_zisu_lesson",
+      "not:hi_senior_battled",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_senior_battled",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        25
+       ],
+       "levels": [
+        9
+       ],
+       "movesets": {
+        "25": [
+         "THUNDER-SHOCK",
+         "QUICK-ATTACK",
+         "TAIL-WHIP"
+        ]
+       },
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Wow, you've gotten strong! The Commander was right to take you on."
+        ]
+       }
+      },
+      "lines": [
+       "Rei: All right, let's do this properly! My Pikachu's been itching for a battle."
+      ]
+     },
+     "condition": [
+      "hi_zisu_lesson",
+      "not:hi_senior_battled",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "lines": [
+       "Akari: That's the Survey Corps for you - research by day, battles when we must! The Crimson Mirelands open at two stars. See you out there!"
+      ]
+     },
+     "condition": [
+      "hi_senior_battled",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "lines": [
+       "Rei: That's the Survey Corps for you - research by day, battles when we must! The Crimson Mirelands open at two stars. See you out there!"
+      ]
+     },
+     "condition": [
+      "hi_senior_battled",
+      "world:hisui_story:female_player"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Volo",
+     "action": "EVENT",
+     "_look": "sheet:hi_volo.png",
+     "event": {
+      "flag": "hi_volo_battled",
+      "heal": true,
+      "lines": [
+       "Merchant: Well now, a new face! I'm Volo, a merchant with the Ginkgo Guild.",
+       "Volo: A new partner Pokemon, too? Then let's see what you two can do together!"
+      ],
+      "battle": {
+       "name": "Volo",
+       "class": "GINKGO_GUILD",
+       "sprite": "volo.png",
+       "team": [
+        175
+       ],
+       "levels": [
+        5
+       ],
+       "movesets": {
+        "175": [
+         "POUND",
+         "GROWL"
+        ]
+       },
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Volo: Splendid! You'll do well out there. Do come by the Ginkgo Guild's cart if you need anything!"
+        ]
+       }
+      }
+     },
+     "condition": [
+      "received_starter_hisui",
+      "not:hi_volo_battled"
+     ]
+    },
+    {
+     "text": "Volo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Volo: The Fieldlands are full of wild Pokemon. Mind they don't catch you first!"
+      ]
+     },
+     "_look": "sheet:hi_volo.png",
+     "condition": [
+      "hi_volo_battled",
+      "not:hi_joined"
+     ]
+    }
+   ],
+   {
+    "text": "Anvin",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Anvin: Welcome to the Craftworks! Come inside if you need Poke Balls - we make 'em fresh."
+     ]
+    },
+    "_look": "sheet:hi_anvin.png"
+   },
+   {
+    "text": "General Store",
+    "action": "SHOP",
+    "_look": "sheet:hi_townsfolk_19.png"
+   },
+   [
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_townsfolk_21.png",
+     "event": {
+      "starter": "HISUI",
+      "lines": [
+       "Laventon: Good morning! Today's your entry trial, out in the Obsidian Fieldlands.",
+       "Laventon: You'll need a partner of your own. Rowlet, Cyndaquil or Oshawott - pick whichever you like!"
+      ]
+     },
+     "condition": [
+      "hi_rested",
+      "not:received_starter_hisui"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Laventon: Your senior in the Survey Corps is waiting at the Fieldlands Camp, out through the gate. Good luck!"
+      ]
+     },
+     "_look": "sheet:hi_townsfolk_21.png",
+     "condition": [
+      "received_starter_hisui",
+      "not:hi_joined"
+     ]
+    }
+   ],
+   {
+    "text": "Security Corps",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Guard: Beyond this gate are the Obsidian Fieldlands. Wild Pokemon there aren't like the ones in the village - stay sharp!"
+     ]
+    },
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Villager",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Villager: Some folks here are still scared of Pokemon. The Galaxy Team says that'll change."
+     ]
+    },
+    "_look": "sheet:hi_villager_m.png"
+   },
+   {
+    "text": "Colza",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Colza: The farm feeds the whole village. Even the Pokemon pitch in!"
+     ]
+    },
+    "_look": "sheet:hi_colza.png"
+   },
+   [
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Laventon: Welcome to Jubilife Village! Everyone here came from far away to settle this land - just like you, in a way.",
+       "Laventon: The Galaxy Hall is the big building at the top of the main street. Go on in - I'll meet you inside!"
+      ]
+     },
+     "_look": "sheet:hi_townsfolk_21.png",
+     "condition": [
+      "hi_to_village",
+      "not:hi_kamado_met"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {
+   "80,26": [
+    0,
+    28
+   ],
+   "80,27": [
+    0,
+    29
+   ],
+   "80,28": [
+    0,
+    30
+   ],
+   "80,29": [
+    0,
+    31
+   ],
+   "80,30": [
+    0,
+    32
+   ],
+   "43,79": [
+    54,
+    0
+   ],
+   "44,79": [
+    55,
+    0
+   ],
+   "45,79": [
+    56,
+    0
+   ],
+   "46,79": [
+    57,
+    0
+   ],
+   "47,79": [
+    58,
+    0
+   ],
+   "48,79": [
+    59,
+    0
+   ],
+   "49,79": [
+    60,
+    0
+   ],
+   "50,79": [
+    61,
+    0
+   ],
+   "51,79": [
+    62,
+    0
+   ],
+   "52,79": [
+    63,
+    0
+   ],
+   "53,79": [
+    64,
+    0
+   ],
+   "56,79": [
+    67,
+    0
+   ],
+   "57,79": [
+    68,
+    0
+   ],
+   "58,79": [
+    69,
+    0
+   ]
+  },
+  "inside": {
+   "47,23": "hall_1f",
+   "61,25": "quarters",
+   "45,47": "craftworks"
+  },
+  "rooms": {
+   "hall_1f": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc.....v....cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..............cccccccccccccccccccccccc",
+     "cc..cccc.....c..................................c.....cccc..cc",
+     "cc..cccc....^c.......<..................<......^c.....cccc..cc",
+     "cc..cccc...ccc.cccccccc..........N.....cccccccc.ccc...cccc..cc",
+     "cc...ccc...cccccccccccc................cccccccccccc...ccc...cc",
+     "cc..........................................................cc",
+     "cc..........................................................cc",
+     "cc.......................cc........cc.......................cc",
+     "cc..ccccccccccccccc.cccccccccc..cccccccccc.ccccccccccccccc..cc",
+     "cc..cccccccc........c.cc.....c..c.cc..cccc..cccccccccccccc..cc",
+     "cc..ccccccccc.........ccc............cccc........ccccccccc..cc",
+     "cc..cccccccccc..cc....ccc............ccc....cccc.ccccccccc..cc",
+     "cc..cccccccccc.cccc....c....................cccc.ccccccccc..cc",
+     "cc..cccccccccc..ccc....c..............c......c.c..cccccccc..cc",
+     "cccccccccccccc.....N..cc..............cc.........ccccccccccccc",
+     "cccccccccccccc.....c..cccccc......ccccccc.....c..ccccccccccccc",
+     "cccccccccccccc....ccc.cccccc...N..cccccccc.ccccccccccccccccccc",
+     "cccccccccccccc.c.ccccccc......cc......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...cccc....ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc...ccc...cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc.....c..ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:47,23",
+     "^": "ROOM:hall_b1",
+     "<": "ROOM:hall_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_GALAXY_HALL_1F.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyllene: I'm Cyllene, captain of the Survey Corps. Members only beyond this desk."
+        ]
+       },
+       "_look": "sheet:hi_cyllene.png",
+       "condition": [
+        "not:hi_joined"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "flag": "hi_cyllene_set",
+        "gift_item": {
+         "balls": 10,
+         "POTION": 3
+        },
+        "lines": [
+         "Cyllene: So you're my newest Survey Corps member. Then listen well: we research Pokemon, and we report.",
+         "Cyllene: Poke Balls and Potions - the Craftworks sells more. Now go and see the professor.",
+         "{player_name} received 10 Poke Balls and 3 Potions!"
+        ]
+       },
+       "condition": [
+        "hi_joined",
+        "not:hi_cyllene_set"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyllene: Professor Laventon has your first request."
+        ]
+       },
+       "_look": "sheet:hi_cyllene.png",
+       "condition": [
+        "hi_cyllene_set",
+        "not:hi_buizel_shown"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "world": "hisui_story",
+        "rank": 1,
+        "flag": "hi_rank1",
+        "lines": [
+         "Cyllene: The professor told me about your Buizel. Good, solid work.",
+         "Cyllene: That earns you your first star. Report to Zisu at the Training Grounds - she'll want to see you."
+        ]
+       },
+       "condition": [
+        "hi_buizel_shown",
+        "not:world:hisui_story:rank:1"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyllene: Earn enough research and you'll rise in rank - and the Commander will trust you with more of Hisui."
+        ]
+       },
+       "_look": "sheet:hi_cyllene.png",
+       "condition": [
+        "world:hisui_story:rank:1"
+       ]
+      }
+     ],
+     {
+      "text": "Medical Corps",
+      "action": "HEAL",
+      "_look": "sheet:hi_nurse.png"
+     },
+     [
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Laventon: The Commander's office is at the very top of the hall - take the stairs up two floors. Don't be nervous!"
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_21.png",
+       "condition": [
+        "hi_to_village",
+        "not:hi_kamado_met"
+       ]
+      },
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Laventon: Rest well tonight - your quarters are just across the street, east of the hall."
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_21.png",
+       "condition": [
+        "hi_kamado_met",
+        "not:hi_rested"
+       ]
+      },
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "_look": "sheet:hi_townsfolk_21.png",
+       "event": {
+        "flag": "received_pokedex_hisui",
+        "lines": [
+         "Laventon: A member at last! Then you'll need this: a Pokedex. Fill it with what you learn of each Pokemon.",
+         "{player_name} received the Pokedex!",
+         "Laventon: First request: I've never studied a Buizel up close. They play by the water on the Horseshoe Plains. Catch one for me?"
+        ]
+       },
+       "condition": [
+        "hi_cyllene_set",
+        "not:received_pokedex_hisui"
+       ]
+      },
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Laventon: A Buizel, from the Horseshoe Plains - east of Aspiration Hill, by the water!"
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_21.png",
+       "condition": [
+        "received_pokedex_hisui",
+        "not:world:hisui_story:caught:418"
+       ]
+      },
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "_look": "sheet:hi_townsfolk_21.png",
+       "event": {
+        "flag": "hi_buizel_shown",
+        "lines": [
+         "Laventon: A Buizel! Look at that tail - two tails! Wonderful research. Go and tell Cyllene, she keeps the records."
+        ]
+       },
+       "condition": [
+        "received_pokedex_hisui",
+        "world:hisui_story:caught:418",
+        "not:hi_buizel_shown"
+       ]
+      },
+      {
+       "text": "Professor Laventon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!"
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_21.png",
+       "condition": [
+        "hi_buizel_shown"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "hall_b1": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc..........cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..............cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..............cccccccccccccccccccccccc",
+     "cc..cccccccccc..................................cccccccccc..cc",
+     "cc..cccccccccc.....^......................^.....cccccccccc..cc",
+     "cc..cccccccccc.cccccccc................cccccccc.cccccccccc..cc",
+     "cc...cccccccccccccccccc................cccccccccccccccccc...cc",
+     "cc..........................................................cc",
+     "cc..........................................................cc",
+     "cc.......................cc........cc.......................cc",
+     "cc..cccccccccccccccccccccccccc..cccccccccccccccccccccccccc..cc",
+     "cc..cccccccccccccccccccccccc.c..cccccccccccccccccccccccccc..cc",
+     "cc..ccccccccccccccccccccc............ccccccccccccccccccccc..cc",
+     "cc..cccccccccccccccccccc..ccc....ccc..cccccccccccccccccccc..cc",
+     "cc..cccccccccccccccccccc.cccc....cccc.cccccccccccccccccccc..cc",
+     "cc..cccccccccccccccccccc..............cccccccccccccccccccc..cc",
+     "ccccccccccccccccccccccccc.............cccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc.ccc....ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc.....cc......cccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc..cccc...cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc..cc...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc......cccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall_1f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_GALAXY_HALL_B1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "hall_2f": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc..........cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc....cccc....ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc.....cccc.....cccccccccccccccccccccccc",
+     "cc..cccc.....ccccccccccc.....cccc.....ccccccccccc.....cccc..cc",
+     "cc..cccc....^ccccccccccc.....cccc.....ccccccccccc^....cccc..cc",
+     "cc..cccc...ccccccccccccc..............ccccccccccccc...cccc..cc",
+     "cc...ccc...ccccccccccccc..............ccccccccccccc...ccc...cc",
+     "cc..........................................................cc",
+     "cc..........................................................cc",
+     "cc.......................cc........cc.......................cc",
+     "cc..ccccccccccccccc.cccccccccc..cccccccccc.ccccccccccccccc..cc",
+     "cc..cccccccccccccc..c.cc.....c..cccccccc.....ccc.ccccccccc..cc",
+     "cc..ccccccccc.........cc.........ccccccc.....ccc..cccccccc..cc",
+     "cc..ccccccc............cc........ccccccc..........cccccccc..cc",
+     "cc..cccccccc.ccc..ccc..c............<....ccc..ccc.cccccccc..cc",
+     "cc..cccccccc.cccc.ccc..c..............c..ccc.cccc.cccccccc..cc",
+     "cccccccccccc.c.c..c.c.cc.............ccc.ccc..c.c.cccccccccccc",
+     "cccccccccccc....cc.....ccccc.....cccc.c.....cc....cccccccccccc",
+     "cccccccccccc...cccc..ccccccc.....cccc.ccc..cccc...cccccccccccc",
+     "cccccccccccccc.ccccccccc......cc......ccccccccc.cccccccccccccc",
+     "cccccccccccccccccccccccccc...cccc....ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc...cc....cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc........ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall_1f",
+     "<": "ROOM:hall_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_GALAXY_HALL_2F.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "hall_3f": {
+    "art": [
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccc......cccccccc",
+     "ccccccc.cccc.cccccccc",
+     "ccccccc..cc..cccccccc",
+     "ccccccc..cc..cccccccc",
+     "ccccccc.cccc.cccccccc",
+     "ccccccc.c..c.cccccccc",
+     "ccccccc.....^cccccccc",
+     "ccccccccc..cccccccccc",
+     "ccccc...c..cccccccccc",
+     "ccccc.......ccccccccc",
+     "cccccv......ccccccccc",
+     "ccccc.c...N..cccccccc",
+     "ccccccc.cccc..ccccccc",
+     "ccccccc..cc..cccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:47,23",
+     "^": "ROOM:hall_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_GALAXY_HALL_3F.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Commander Kamado",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kamado: The professor tells me you fell from the sky. I don't trust what I can't explain."
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_23.png",
+       "condition": [
+        "not:hi_to_village"
+       ]
+      },
+      {
+       "text": "Commander Kamado",
+       "action": "EVENT",
+       "_look": "sheet:hi_townsfolk_23.png",
+       "event": {
+        "flag": "hi_kamado_met",
+        "lines": [
+         "Kamado: I'm Kamado, Commander of the Galaxy Expedition Team. So you're the one who fell out of the sky.",
+         "Kamado: Hisui's Pokemon are dangerous, and most of my people fear them. Yet you caught three in a morning.",
+         "Kamado: Very well. Tomorrow, an entry trial in the Obsidian Fieldlands. Pass, and you may join the Survey Corps.",
+         "Kamado: Fail, and you leave Jubilife. Get some rest - your quarters are across the street."
+        ]
+       },
+       "condition": [
+        "hi_to_village",
+        "not:hi_kamado_met"
+       ]
+      },
+      {
+       "text": "Commander Kamado",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kamado: Bidoof, Starly, Shinx. Catch all three and report to me."
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_23.png",
+       "condition": [
+        "hi_kamado_met",
+        "not:hi_trial_caught"
+       ]
+      },
+      {
+       "text": "Commander Kamado",
+       "action": "EVENT",
+       "_look": "sheet:hi_townsfolk_23.png",
+       "event": {
+        "flag": "hi_joined",
+        "lines": [
+         "Kamado: All three, and your senior speaks well of you. ...Fine. Welcome to the Galaxy Team's Survey Corps.",
+         "Kamado: Here's your uniform. Wear it with pride - and report to Captain Cyllene downstairs."
+        ]
+       },
+       "condition": [
+        "hi_trial_caught",
+        "not:hi_joined"
+       ]
+      },
+      {
+       "text": "Commander Kamado",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kamado: The Galaxy Team brings order to this land. Do your part."
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_23.png",
+       "condition": [
+        "hi_joined"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "quarters": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cccv.cccc",
+     "ccc....cc",
+     "ccc....cc",
+     "cc....ccc",
+     "cc.....cc",
+     "cc......c",
+     "cc...c.cc",
+     "cc..cc..c",
+     "ccc....cc",
+     "ccc...ccc",
+     "cc.....cc",
+     "c......cc",
+     "cc..cc.cc",
+     "cc.....cc",
+     "ccccccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:61,25"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_YOUR_QUARTERS.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "hi_kamado_met",
+       "not:hi_rested"
+      ],
+      "flag": "hi_rested",
+      "cast": [],
+      "heal": true,
+      "call": [
+       "(A small room with a bed and a window over the main street. You fall asleep the moment you lie down.)",
+       "(Morning. Someone knocks: Laventon's voice - he'll wait for you at the village's front gate, to the east.)"
+      ]
+     }
+    ]
+   },
+   "craftworks": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "ccc.vcccc",
+     "ccc....cc",
+     "ccc....cc",
+     "cc.....cc",
+     "cc......c",
+     "cc......c",
+     "cc..N..cc",
+     "cc......c",
+     "ccc....cc",
+     "cc....ccc",
+     "ccc...ccc",
+     "ccc...ccc",
+     "c......cc",
+     "cc.cc..cc",
+     "ccccccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:45,47"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_CRAFTWORKS.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Anvin",
+      "action": "SHOP",
+      "_look": "sheet:hi_anvin.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "hi_to_village",
+     "not:hi_village_seen"
+    ],
+    "flag": "hi_village_seen",
+    "cast": [],
+    "call": [
+     "(Jubilife Village: wooden houses, busy streets, and a tall hall over everything.)"
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      80,
+      26
+     ],
+     [
+      80,
+      27
+     ],
+     [
+      80,
+      28
+     ],
+     [
+      80,
+      29
+     ],
+     [
+      80,
+      30
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "received_starter_hisui"
+     ]
+    },
+    "lines": [
+     "Guard: You can't go out into the Fieldlands without a Pokemon of your own!"
+    ]
+   }
+  ]
+ },
+ "ASPIRATION_HILL": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccc",
+   "\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.............cccccc",
+   ".\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c..ccccc",
+   "\"..\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"..............c...cccc",
+   "\"\"\".\".cc\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.\"\"\".\".\"..\"..\"......ccccc",
+   "<.c\"\".\".\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c\"\"\"\"....\".\"...\".....cc..>",
+   "<.\"c\"\"\"\"\"\"cccccccccccccc\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......\"...\"\".\".........>",
+   "<\"\"\"c.\"\"\"\"ccccccccccccccc.\".\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.\".\"\"\"....\"\"\"\"\"......\"..>",
+   "<\"\"\".c.\".\"ccccccccccccccc..\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc\"\"\"\"..\"c...\".\"..\"..\"\"..\">",
+   "<\"\".\"\"\"\"..\"cccccccccccccccc\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc...\"\"\".\"....\"\".....\".....>",
+   "\"\"\".\"cc\".\"\"cccccccccccccccccc\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c....\".\"\"c\"\"..\".\"...\"......>",
+   ".....cc......ccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc.\"\"\"\"\".c\"\"..\"\"\"\"\"..\"\"\"\"...>",
+   ".....cc......ccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\".\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\".\"\">",
+   ".....ccccc.....cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\".\"\".\"\"..\"\"\"\"c...\"\"\"\"\"\"\"...\">",
+   "...c.cccccc.....ccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......\"\".\"\"\"\".....\"\"..\"\"\"\"\"\".\"\".>",
+   "......ccccc.......cccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......\"\"\"\".\"..\"\"\"\"c..\"\"\"\"\"\"\"\"\"\"\">",
+   ".....cccccccc.........ccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\".\"\"....\"..\"\".\"\".\"c..\"\"\"..\".....>",
+   "....cccccccccccc........cccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc.\"...............\".\"\"c..\"\"\"\"\"\"\".\"..>",
+   "...ccccccccccccc.........ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccc.........c.........\".\"..\"\"\"\"\"......>",
+   "cccccccccccccccc.cc.......ccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc........c........\"\"\"\"...\"\".\".......>",
+   "ccccccccccccccccccc.......cccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc....................\"\"\"\"..\"\"........>",
+   "cccccccccccccccccccc..........ccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccc.....................\"\"..\".........c>",
+   "cccccccccccccccccccc............cccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc\".\"\"\".\"\".\".............\"..\".........>",
+   "ccccccccccccccccccccc.............cccccccc...cccccccccccccccccccccccccccccccccccccccccccccc.\".\"\"\"..\".\".\".......\"\"\".............>",
+   "cccccccccccccccccccc..............cccccccccc..cccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\".\".\"\"...\"......\"\"..............>",
+   "cccccccccccccccccccccccc..........ccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"....\"cc.....\"\"...\".\"\"............>",
+   "cccccccccccccccccccccccc..........ccccccccccc..cccccccccccccccccccccccccccccccccccccccccc\".\"\".\"\"\"\".\"\"\"\".\"...\"\"..\"\"\"............>",
+   "ccccccccccccccccccccccc.\"\"...\".....ccccccccccc..ccccccccccccccccccccccccccccccccccccccccc.\".c\"\"\"....\"\"\"\"...\"..\"\"...\"\"\".........>",
+   "ccccccccccccccccc.ccc.c...\".\".......cccccccccc...cccccccccccccccccccccccccccccccccccccccc..c..\"...\".\"\"..\"\"\"\"\"...\"\".............>",
+   "ccccccccccccccccc.........c..........cccccccccc....ccccccccccccccccccccccccccccccccccccc............\".....\".\"....\"\"\"...........>",
+   "cccccccccccccccccccccc.....c..........cccccccccc...ccccccccccccccccccccccccccccccccccccc.........\"...\"\".\".......\"...\"\".........>",
+   "cccccccccccccccccccccc.c\"..\"c\"\".......ccccccccc.....cccccccccccccccccccccccccccccccccc..........\".\"\"\"\"\".\".........\".\"..........>",
+   "ccccccccccccccccccccccccc....c.\"\"......ccccccccc....cccccccccccccccccccccccccccccccc..............\"..\"..........ccc.c..........>",
+   "cccccccccccccccccccccccccc.\".\"c...\"....cccccccccc.c..ccccccccccccccccccccccccccccccc...........................ccccccc.........>",
+   "ccccccccccccccccccccccc.\"\"cc.\"\"c........ccccccccccc.......c\"Nccccccccccc..c.cccccccc...........................ccccccc.........>",
+   "cccccccccccccccccccccccc....\"...c....\"...cccccccccc......cc.c..ccccc............ccc............................cccccccc........>",
+   "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
+   "ccccccccccccccccc\"\"ccccccc\".....ccc.\"\"....ccccccccc.............cc.c.cccc.......ccc.............................cccccc.........>",
+   "cccccccccccccc....c..cccccc.\".c.\"\"cc\".\"\"...cccccccc.cc.....N..c..................cc..............................cccc..........>",
+   "ccccccccccccc..\".cc.\".ccccc.\".\"\"\"\".cc\"\"\".\"\".cccccccccc.......\"...................cc.c............................ccc...........>",
+   "cccccccccccc....\".\".\"\"cccccc.\".\".cccc.cccccccccccccccc..\"..........cc.cc.......c..c............................................>",
+   "ccccccccccc\"..cccccc\"..ccccc.\"..\"cccc..\"..\"\"\"ccccccc...\".\"\"......cccc.cc.......c..cc..................................c........>",
+   "cccccccccc\"\".cccccccc\"\"ccccc.\".c..cccc.\"cc.c.cccccccc\".\"\".....\"...cccccc........ccccc..........................................>",
+   "cccccccccc\"\"cccccccc..\".cccc\".\"\"\"ccc.ccccc\"cccccccccccc\"\".\".\"\".\"\".\"ccccc.cc..c.ccccccc...cccc..................................>",
+   "ccccccccc\"..ccccccccc....ccc\"\"\"\"\"\"c.\"cccccccccccccc...\"c\"\"..\"\".\".\".cccc.ccc..c.ccccccccccccccc.................................>",
+   "ccccccccc\".\"ccccccc\".\"\".\"ccc\"\"....\"....ccccccccccccc.\"\"\"\"\"\".\"\".....\"ccc.ccc..c.ccccccccccccccc.................................>",
+   "ccccccccc..\"ccccccccc\"\"..ccc............ccccccccccccccc\".ccc......\"......cc..cccccccccccccccccc................................>",
+   "cccccccc\"\".\".cccccccc\"\"\"\"ccc............cccccc.\"cccccccc\"cccccc\"\".............ccccccccccccccccc................................>",
+   "ccccccc\"\"\"\"\".\"cccccc\"\"\"\"\"cc\"c.............ccc...cccccccc\"\"cccccc\"........cccccccccccccccccccc...............\"\"................\">",
+   "ccccccc..\".\".\".\"...\"cc\"\".cc\"cc..................cccccccccccccccc\"\"\"\"......cccc.cccccccccccccccc.............\".\"\"...............>",
+   "ccccccccc\".\".....\"\".\"\"\"..cc.\".................cccccccccccccccccc\"..\"...\"..\"ccc..cccccccccccccccc.........\"..\"\"..\"..............>",
+   "cccccc.....\"cc\"cc\"\"\"\"\"\".\"cc\".......c...........ccccccccccccccccc.cc..\"\"\"\"\"\"ccc..cccccccccccccccc.........\".\"...................>",
+   "ccccc.\"..\"\"ccccccccc\"\"\"\"\"cc\"\"\"\"....c........\".\"...cccccccccccc\"\"\"cc\"\"...\".\".\"...cccccccccccccccccc........\"\"...................>",
+   "ccccc...\"\"ccccccccccc.\"ccccc\"cc..\"\"cc.....\"\"\"\"\"\"\"\"cc\"ccccccccccc......\"...\"\"\"...cc.ccccccccccccccc......\".\".\"\".................>",
+   "cccc.\".\"\"ccccccccccccc.\"\"cccccc\".\"ccc\".\".\"......\"\"\"c\".\"ccccccccc.c..\"\"..\"\"\"\"\".......c.ccccccccccc.c............................>",
+   "ccc...\".cccccccccccccc...\"\"cc.\"\"\"\"ccc\"\"\".......c.c\"\"\"\"\"ccccccccc....\"\"\"..\"...\"\"\"........ccccccccc..c......\"..................\".>",
+   "cc\"..\"..cccccccccccccc.....ccc\".\"\"\"ccc\".\"\"\"...\"c.c...\"\"\".\"cccccc\"c\"\"\"..\"\".\"\"\"...\".......ccccccccc..cc.\"\"..\"..........c.........>",
+   "c..cc.\"\"ccccccccccccccc..\"\"ccc\"\"\"\"\"\"cccc\"\"\".\"..\"\".\"......\"cccccccccc\".\".\"..\"\"...\"\".......ccccccc...cc.\"........................>",
+   "cc..\"..\"ccccccccccccccc\"\"\"\"\"cc\"\"\"\"\"\"cccc\"\"\"...\"\".\"\".\"\"\"...ccccccccccccc\"..\"\"\"\"...........cccccc....cc..........................>",
+   "ccc\".\"..ccccccccccccccc..\"\"\"ccc\"..\"\"\"ccccc.\"\"\".\"\".\"\"\"\"\".\"\".cccc\"cccccccc...\"...........ccccccc....cccc.........................>",
+   "cccc...\"ccccccccccccccc\"\"\"\"\"\"cc\"\"\"\".\"\"ccccccc..\"...\"\"\"\".\"\".cccc.ccccccccc\".\"\"\"..........c...cc.ccccccc.........................>",
+   "ccccc...ccccccccccccccc.\"\"\"\"\"cc\"\"\".\"\".\"cccccccc.\".\"..\".\"\"\"\"ccc..ccccccc\"\"\".c..c...........cccc...cccc....................\"\"....>",
+   "ccccc...ccccccccccccccc..\"\"\".cc.\"..\"\".\".\"ccccccccccc\".\"\"\"\".cc\"...cccccc\"\"\"\"c..cc..........ccc.....cc.......\"........\"\".\"...\"...>",
+   "ccccc....cccccccccccccc.\".\".\"ccc\"\"\"\"\"\"\".\"\".\"c\"cccccccc..\".\"\"\".\"\"\"\"cccccc...c\"..c..........ccc..cc.\"....c.\"\"\".........\"\"\".......>",
+   "ccccc....ccccccccccccc\"...\"\"\".cc\".\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccc\"\"\"..\"\"..\"\"cccccc\"\"..c.ccc\"........ccc.........ccc\"..........\"..\".\"..\"..>",
+   "ccccc......ccccccccc.\".\".\".\"\"\"cc\"\"c.\"\"c\"\"\".\"\".\"...\"\"cccc\"\"\"\"\"\"\"\".\".\"ccccc....cccc\".....................c..c...\".\".\"..\".\"\".\"....>",
+   "ccccc.................\"......\"cc\"\"c\"\".c\"\"\"\"\".\"\"\"\"..\"\".ccc\".\".\"\"\".\"\".cccccc.\".cccc.......\"....cc.........\"cc..\"....\"\"\".\".\".\"...\">",
+   "cccccc...............ccccc..\".cc\"\"\"\"\"....\"....\"\".\"..\".\"cc\"\"\"\"\".\".\"\"\"\"ccccc\"\".\"ccc................c......cccc....\".\"\"\"..\"\"\"..\"\".>",
+   "cccccc..\"\".\".......cccccccc\".\"ccc\"...\"....\".\"\"\".\".\"\"\".\"cccc\"\"\"\"\"\"...\"\"cccc\"\"..ccc...............ccc.....ccc.................\"..>",
+   "cccccc............cccccccccc\".ccc\"\"...\"......\"\"\"......\"\"ccccc\"\"\"\".\".\"\"cccccc.\"cccc...............c.c....ccc..................\"\">",
+   "ccccccc..cc.....\".cccccccccc...cc...\".....\"\"....\"..\"...\"\"ccccc.\"\".\"\".cccccccc.cccc......................cccc.................\".>",
+   "cccccc........\".\".cccccccccc...cc...\"..cc..........\"......ccccc.\"\"cccccccccc..cccc.............cc.c......ccc................\"\".>",
+   "ccccccccc.\"\"..\".\".cccccccccc.\".cc.cc......cc\"..\"\"\".\"\".\"..\"\"\"cccccccccccc\"\"\"..cccc..........c...c........ccc...\"\".............\"c>",
+   "cccccccccc........cccccccccc...c.\"......cc.....\"\"\"\"......\"\"\"\"cccccccccc\"\"\".\".ccc...........cc.c.........ccc....\"......\"\"...ccc.>",
+   "cccccccccc........cccccccccc...c............\"\"..\"..\"\"\".\"..\"\".\"\"\"\".\"\"\"\"\"cc.\"ccccc...........cc...........cc............\"..\"ccccc>",
+   "ccccccccc..c.......cccccccc....c..\"..cc...\"\"\".\"\"\"\"\"...\".\".\"c\"\"\"..\"\"\"..\"\".cccccc...............cc........cc...............cccccc>",
+   "cccccccc..cc..........c...............c...\".\".\"........\".\"\"\"\"\"\"\".\"\"ccccccccccc\"\"......................c.ccc.............\"ccccccc",
+   "ccccccc....c.........\"\".\"\"\".\".........cc\".......\".\".\"\"\"\"\"..\"..\".\"\"\".\"ccccccc\"\"\"\"\"\"\"\".\"\".\".\"\"..........c..cccc....cc..c..cccccccc",
+   "cccccc.....cccc....\".\".\"............\".\"\"\"\".\"\"c\".......\".\"\"...\".\"\"\"\"\"\".ccc\"\"\"\"\"\"\"\"..\"\".\"\"\"......\"\".......ccccc...cccc.c..cccccccc",
+   "ccc.......ccccccc....\".............\".\"\"...\"......\"\"\"..\"..\"\"\"\"\".\"\"\"\".\"\"\"cc.\"\"\"..\"...\"\"...cc\".\"..\"\".......ccc.......ccc....ccccccc",
+   "ccccc....ccccccccccc...\"........\"\".\"\"\"\".....\"..\".\"\"\".c\"......\".\"\"\".\".\".\"\"..\"..\"\"c\"\"\"......c.......cc....cc.......cccc....ccccccc",
+   "cccccc.cccccccccccccc.....cc.....\"\".......\"\"\"\"..\"\"\"\".c...\".cc.\"\"\".\".\"\"\"c\"...\"..cc.\"...\"...c.....cccc\".cccc.......cc.......cccccc",
+   "...cccccccccccccccccc............cccccc..c.\"\"\"\".\"...\".c.\"..cccc\"\"\"\"\"..\"cc..\"\".ccc\"\"\"\"\".....c\".\"\"...\"\".ccc...\"\"............cccccc",
+   "......ccccccccccccccc......ccccccccc.ccc\"ccccccc.\"\"\"....c\".\"\"c\".\".\"\"\"\".cc..\"\"\"ccc.\"\".\".\"\"..c\"\".\".....ccc...\"..\"........cc..ccccc",
+   ".....cccccccccccccccc....ccccccccc.\"\".\".\"\".ccc.\"\".\".\"....c\"\"\"\"\".\".\"\"\"cccc\".\"..\"\"\"\"\".\"\"..\"\"\"cc\"\"\"....cccc.\"\"\"\"\"....cc.c..c..ccccc",
+   "cccc..cc..ccccccccccc..cccccc....\"..\".......\".\"..\".\"......c\"\"\".\"\".\"cccccc\"...ccc.\"\"\"\"\"...\"\"\"cccccc.ccc\"\"......\"..ccccc.....ccccc",
+   "..........ccccccccccccccc......\".......................\".\"\"cc.\"\"\".\"c.\"....\"..ccc\"\"\"\"\"...\"\"\".ccccccccc\"\"..\"...\"\".cccccc...\"cccccc",
+   "...........ccccccccccccc......\"\".\"..........c............\"c.\"...ccccc.............\"...\"\"\".\"..cc.\"cc\"\"\".\".\".\"cccccccccc\"..ccccccc",
+   ".......c....cccccccc..........\"\"............ccc......\"...\"c.\"\"..c.\"cc......\"\"\"\"\"\"\".\"\".\"\".\"\"\".\"\"\"\"cc\"\"\"\"\"\".\".ccccccccccc\"\".\"ccccc",
+   ".....cc.......cccccc...........\"\"\"\"\"\"...\"...ccc...\".......c.\"\".............\"\"\"..\"\"\"\".\"\"\"\"....\"\"\"\"\".\"....\"\".ccccccccccccc.\"..cccc",
+   "...............ccccc.........ccccccc..\".\".\"\"c\"\".......\"...c..\".cc......cc.\".\"\".....\"\"\"\".\"\"\"\"..\"\"\"\"\"\"\"..\"..\".ccccccccccccc..\"cccc",
+   "................cccc.........ccccccccc.....\"\"...\".............\"\"....cc..c\"\"c.\".\"\"..\"..\"....\"..\"\".\"\"\"\"\".\"..\".cccccccccc\"cc.\".\"\"cc",
+   "..................ccc......cccccccccccc....\"\"\"..\"\"\".\"....c...\"\"...\"\"\"\".\"cc..\"\"\"\"\".\".\"\"........\"\"\".\"\"\"ccc\"\"...ccccccccc.\".\"\"\"..\">",
+   "..cc...............ccc....cccccccccccccc..........\"\"\"\".......\".\"\"\"\"\".\"\"\"c...c.\"c.cccc.\"\"..\"....\".\"\"\"\"ccc\"\"\"ccc.ccccc.c.\".c\"\".\".>",
+   ".............c......cccc..cccccccccccccc.......................\".\"\"...\"\"....cc\".cccccc\"\"\".\".\"\"\"\"..\"\"\".c\"\"\"\"\"c\"\"..\"c\"\"\".ccc\"\"\"\"\">",
+   "...........c.........ccccccccccccccccccccc.................c.....\"..c........\"c.ccccc\".\"...\"\"\"..\"\".\"..\"\".\"\"\"\"..\"\".\"\"\"..cc...\"..>",
+   "\"....................ccccccccccccccccccc..c................cc...........c...c.c\"cccc.....\".\"...\"\".\".\"\"\"\".\"\".....\"\"\"\".\"cc\"\"\"\"\"..>",
+   "\"\"......................cccccccccccccccc....cc.ccccc........c...c.......cc..c..\".cc.\"\"..\"...ccccc\"\"\".\"\".\".\"\"\"\"\"\"\"\"..\"\"c\"\"\"..\"\"\">",
+   "...................c.....ccccccccccccccc........................cc...........ccccc\"\"cc..\"..ccccccc...\"..\".\"\".\"\"\"\"..\"\".\"\".\"\".\".\">",
+   "\"..cc...........c...........cccccccccccc....cc..................................ccc.c....\"cccccccc.\"...\"\"\"\"\".\"\"\"..\"\"\"\"..\"\"\"\"\"\"\">",
+   "\"..c\"\".\".......cc...........ccccccccccc..........................................ccc.\"\".ccccccccc.\"\".......\"\"\"\".\"\"\"\".\"\"\".\".\"\"\".>",
+   "...\"\"........................cccccccccc..........................................cccc..\"cc.cccccc...........\"\".....\".\"\"\"..\"\"\".\">",
+   "cc.\"\"................cc.......ccccccccc.....................................c....ccccc\"cc..cccccc.....................\"\"\".\"\"\"\"\">",
+   "c.\".....c............c..........ccccccc..............c...........................cccccc....cccccc.............\"cc...........\"\"\">",
+   "...\"..\"cc\"\"\"\".......................cccc...........c.....cc.....................cccccc....ccccc...............ccc.\"......\".\".\"\">",
+   ".cc......\"\".\"\"..................c....ccccc......cccc.c....cc..................ccccc...cc..cccc................ccc\"\".\"\"......\"..>",
+   ".\"...\"\".\".\"\"\"\".......\".\".\"...........ccccccccc.ccccccc....cccccc......c.......c.cccc..cc...c....................\"........\"cc...>",
+   "ccc\"..\"\"\".\"\".......\".\".\"\".\"\"\".........cccccccccccccccc.....ccccc......c.........\"ccc.....................................cccc.oo",
+   "ccccc.\".\".\"..\".\".\"\".\"\".\"\".\"\"\".\"........cccccccccccc.........ccccc............c..cccc...................................ccccccooo",
+   "ccccc...c\"c\"\"\"\"\"\".\"\".\"\"\"\"..\"\".\"\"\"..............ccc...........ccccc...........c..cccc....c............................cccccccccoo",
+   "ccccc.....c\".\"\"\"\".\"\"\"\"\"..\".\"\"\".\".\"\"\"\"..........\".\"...........cccc...........cccccccc.......cc.................cc..ccccccccccoooo",
+   "ccccc..........\"\"\"....\"\"..\"\"..\"\".\"\"\"\"\"\".\"\"\"\"\"\".\"\"\"\"..........cccc..........ccccccccc.c....\"............c........cccccccccccooooo",
+   "ccccc..c..c...\"\"\"\"\"cc.\"\"...\"\".....\"\"\".\".\"\"\"\"\"\"\"\"\"\".\"\"\".......ccccc........ccccccccc..c.................ccc.cc..ccccccccoccoooooo",
+   "cccccc.c......\"\".\"\".\"\"\"...c...c\".\"cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"..\".\"......cccccc....ccccccccccc.......cc............ccc.c....ccccoooooooooooo",
+   "cccccccc.....\"..\"\"\"\".\"\"\"\".c..\"c.\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\".\"c\"\"\"\"......cccccc..ccccccccccc.........................ccc...oooooooooooooooo",
+   "cccccccccc..\"\"\".\".....\"...\".\"....\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"......ccccccccccccccccccc...................c....cccoo...oooooooccoooocc",
+   "ccccccccccc\"\"\"\"\"\"..........\"\"....\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"c\"\"\"\"\"\"\"....cccccccccccccccccc.................cccc.cccccoo...ooooooccccccccc"
+  ],
+  "exits": {
+   ">": "HORSESHOE_PLAINS",
+   "<": "HISUI_JUBILIFE"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_ASPIRATION_HILL.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_f.png"
+   },
+   [
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_trial_given",
+      "gift_item": {
+       "balls": 10
+      },
+      "lines": [
+       "Akari: There you are! I'm your senior in the Survey Corps. The Commander asked me to watch your trial.",
+       "Akari: Catch a Bidoof, a Starly and a Shinx - all three live around Aspiration Hill. Weaken them in battle, or try a quick catch!",
+       "{player_name} received 10 Poke Balls!"
+      ]
+     },
+     "condition": [
+      "received_starter_hisui",
+      "not:hi_trial_given",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_trial_given",
+      "gift_item": {
+       "balls": 10
+      },
+      "lines": [
+       "Rei: There you are! I'm your senior in the Survey Corps. The Commander asked me to watch your trial.",
+       "Rei: Catch a Bidoof, a Starly and a Shinx - all three live around Aspiration Hill. Weaken them in battle, or try a quick catch!",
+       "{player_name} received 10 Poke Balls!"
+      ]
+     },
+     "condition": [
+      "received_starter_hisui",
+      "not:hi_trial_given",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "lines": [
+       "Akari: Bidoof, Starly and Shinx. You can do it!"
+      ]
+     },
+     "condition": [
+      "hi_trial_given",
+      "not:world:hisui_story:caught_all:399,396,403",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "lines": [
+       "Rei: Bidoof, Starly and Shinx. You can do it!"
+      ]
+     },
+     "condition": [
+      "hi_trial_given",
+      "not:world:hisui_story:caught_all:399,396,403",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_trial_caught",
+      "lines": [
+       "Akari: All three! You passed! Back to the Galaxy Hall - report to the Commander on the top floor."
+      ]
+     },
+     "condition": [
+      "hi_trial_given",
+      "world:hisui_story:caught_all:399,396,403",
+      "not:hi_trial_caught",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_trial_caught",
+      "lines": [
+       "Rei: All three! You passed! Back to the Galaxy Hall - report to the Commander on the top floor."
+      ]
+     },
+     "condition": [
+      "hi_trial_given",
+      "world:hisui_story:caught_all:399,396,403",
+      "not:hi_trial_caught",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "lines": [
+       "Akari: This camp is our base out here. Rest at the tent whenever you need to."
+      ]
+     },
+     "condition": [
+      "hi_trial_caught",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "lines": [
+       "Rei: This camp is our base out here. Rest at the tent whenever you need to."
+      ]
+     },
+     "condition": [
+      "hi_trial_caught",
+      "world:hisui_story:female_player"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {
+   "127,28": [
+    0,
+    28
+   ],
+   "127,29": [
+    0,
+    29
+   ],
+   "127,30": [
+    0,
+    30
+   ],
+   "127,31": [
+    0,
+    31
+   ],
+   "127,32": [
+    0,
+    32
+   ],
+   "127,33": [
+    0,
+    33
+   ],
+   "127,34": [
+    0,
+    34
+   ],
+   "127,35": [
+    0,
+    35
+   ],
+   "127,36": [
+    0,
+    36
+   ],
+   "127,37": [
+    0,
+    37
+   ],
+   "127,38": [
+    0,
+    38
+   ],
+   "127,39": [
+    0,
+    39
+   ],
+   "127,40": [
+    0,
+    40
+   ],
+   "127,41": [
+    0,
+    41
+   ],
+   "127,42": [
+    0,
+    42
+   ],
+   "127,43": [
+    0,
+    43
+   ],
+   "127,44": [
+    0,
+    44
+   ],
+   "127,45": [
+    0,
+    45
+   ],
+   "127,46": [
+    0,
+    46
+   ],
+   "127,47": [
+    0,
+    47
+   ],
+   "127,48": [
+    0,
+    48
+   ],
+   "127,49": [
+    0,
+    49
+   ],
+   "127,50": [
+    0,
+    50
+   ],
+   "127,51": [
+    0,
+    51
+   ],
+   "127,52": [
+    0,
+    52
+   ],
+   "127,53": [
+    0,
+    53
+   ],
+   "127,54": [
+    0,
+    54
+   ],
+   "127,55": [
+    0,
+    55
+   ],
+   "127,56": [
+    0,
+    56
+   ],
+   "127,57": [
+    0,
+    57
+   ],
+   "127,58": [
+    0,
+    58
+   ],
+   "127,59": [
+    0,
+    59
+   ],
+   "127,60": [
+    0,
+    60
+   ],
+   "127,61": [
+    0,
+    61
+   ],
+   "127,62": [
+    0,
+    62
+   ],
+   "127,63": [
+    0,
+    63
+   ],
+   "127,64": [
+    0,
+    64
+   ],
+   "127,65": [
+    0,
+    65
+   ],
+   "127,66": [
+    0,
+    66
+   ],
+   "127,67": [
+    0,
+    67
+   ],
+   "127,68": [
+    0,
+    68
+   ],
+   "127,69": [
+    0,
+    69
+   ],
+   "127,70": [
+    0,
+    70
+   ],
+   "127,71": [
+    0,
+    71
+   ],
+   "127,72": [
+    0,
+    72
+   ],
+   "127,73": [
+    0,
+    73
+   ],
+   "127,74": [
+    0,
+    74
+   ],
+   "127,75": [
+    0,
+    75
+   ],
+   "127,76": [
+    0,
+    76
+   ],
+   "127,77": [
+    0,
+    77
+   ],
+   "127,78": [
+    0,
+    78
+   ],
+   "127,79": [
+    0,
+    79
+   ],
+   "127,80": [
+    0,
+    80
+   ],
+   "127,81": [
+    0,
+    81
+   ],
+   "127,82": [
+    0,
+    82
+   ],
+   "127,83": [
+    0,
+    83
+   ],
+   "127,84": [
+    0,
+    84
+   ],
+   "127,85": [
+    0,
+    85
+   ],
+   "127,86": [
+    0,
+    86
+   ],
+   "127,87": [
+    0,
+    87
+   ],
+   "127,88": [
+    0,
+    88
+   ],
+   "127,89": [
+    0,
+    89
+   ],
+   "127,90": [
+    0,
+    90
+   ],
+   "127,91": [
+    0,
+    91
+   ],
+   "127,92": [
+    0,
+    92
+   ],
+   "127,93": [
+    0,
+    93
+   ],
+   "127,94": [
+    0,
+    94
+   ],
+   "127,95": [
+    0,
+    95
+   ],
+   "127,96": [
+    0,
+    96
+   ],
+   "127,97": [
+    0,
+    97
+   ],
+   "127,98": [
+    0,
+    98
+   ],
+   "127,115": [
+    0,
+    115
+   ],
+   "127,116": [
+    0,
+    116
+   ],
+   "127,117": [
+    0,
+    117
+   ],
+   "127,118": [
+    0,
+    118
+   ],
+   "127,119": [
+    0,
+    119
+   ],
+   "127,120": [
+    0,
+    120
+   ],
+   "127,121": [
+    0,
+    121
+   ],
+   "127,122": [
+    0,
+    122
+   ],
+   "127,123": [
+    0,
+    123
+   ],
+   "127,124": [
+    0,
+    124
+   ],
+   "127,125": [
+    0,
+    125
+   ],
+   "127,126": [
+    0,
+    126
+   ],
+   "127,127": [
+    0,
+    127
+   ],
+   "127,128": [
+    0,
+    128
+   ],
+   "127,129": [
+    0,
+    129
+   ],
+   "0,28": [
+    80,
+    26
+   ],
+   "0,29": [
+    80,
+    27
+   ],
+   "0,30": [
+    80,
+    28
+   ],
+   "0,31": [
+    80,
+    29
+   ],
+   "0,32": [
+    80,
+    30
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "received_starter_hisui",
+     "not:hi_trial_brief"
+    ],
+    "flag": "hi_trial_brief",
+    "cast": [],
+    "call": [
+     "(The Obsidian Fieldlands: open hills as far as you can see, and wild Pokemon everywhere.)"
+    ]
+   }
+  ]
+ },
+ "HORSESHOE_PLAINS": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooocccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooocccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooocccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooocccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooocccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooocccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cooooooooooooooooooooccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccooooooooooooooooooooccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccoooooooooooooooooooccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccoooooooooooooooooooccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccoooooooooooooooooccccccccccc",
+   "ccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ooooooooooooooooooooooooooc",
+   "ccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ooooooooooooooooooooooooo",
+   "cccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............oooooooooooooooooooooooo",
+   "ccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccc......................oooooooooooooooooo",
+   "ccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccc...................\"...\"....cooooooooooo",
+   "ccc..c.............................ccccccccccccccccccccccccccccccccccc...................................ooooooooo",
+   "ccc..................................cccccccccccccccccccccccccccccc........................................ooooooo",
+   "ccc.......................................cccccccccccccccccccccccc.....................\"................\".\".oooooo",
+   "<c........................................cccccccccc.ccccccc...c....................\"\".\".....................ooooo",
+   "<...........................................cccccccc.ccc..cc.........................................\"\".\".\".\".oooo",
+   "<......................................................................................\"\"\"..................\"\".\"oo",
+   "<.......ccccc..........................................................................\".................\".\"...\"oo",
+   "<..cc.ccccccc...............................................................................................\"\"..\".",
+   "<..cccccccccc\"............c..............................................................\"........................",
+   "<....cccccccc\"...........................................................................\".\"........ccc...........",
+   "<.....cccccc.\"......................................cc.......cccc.....................\"...\"......ccccccc..........",
+   "<.......ccc.....c............................................ccccc....c....................\"\"...ccccccccc.........",
+   "<........cc.......\"\"........................................ccccccc............................cccccccccc\"..\".....",
+   "<.....................\".....................................cccccccc...........................cccccccccc..\"...\"..",
+   "<...........................................................cccccccc...........................cccccccccc.........",
+   "<...........................................................cccccccc..........................ccccccccccc..\"......",
+   "<...........................................................cccccccc.........................\"ccccccccccc.\"...\"\"..",
+   "<..c........................................................ccccccc...........................ccccccccccc.........",
+   "<......................................\".....................cc................................ccccccccc..........",
+   "<.......................................\"\"\"....................................................ccccccccc..........",
+   "<....c...ccc.............................\"...\"...\".\"............................................ccccccc...........",
+   "<........ccc.............................\"....\".\"....\"....c........................................c..............",
+   "<......cccccc.................................\"\"\".\"..\".\"..c....................................c..................",
+   "<....cccccccc.................................\"\"\"\"\"\"\"\"\"..................c........................................",
+   "<....cccccccc...................................\".\"\".\"\"\"\"\"...............c........................................",
+   "<..cccccccccc.................................\".\".\"\"\"\".\".\"\"..............c.....c..................................",
+   "<.ccccccccccc....................................\"\"\"\"\"\"\"\"\"\"\"\"....................c................................",
+   "<..ccccccccc...................................\".\"\"\".\"\"\"\"\".\"..\"...................................................",
+   "<..ccccccc........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"................................................",
+   "<......c.........................................\"\".\"\".\"\"\"\"\"\"\"\"\"\"..\"..............................................",
+   "<....c.............................................\"..\"\".\"..\".\".............c..ccccc.........................c....",
+   "<.....................................................\"\".\"\"\"\"\"\"\"\"\"\"\"........c.ccccccccc..........\"....\"\"\"\"\"..\"....",
+   "<............\".............................................\"..\"...\"..\"\"........cccccccc......\".......\"\".......\"...",
+   "<...........\"...................................................\"\".\"\".\"\"\"......ccccccc.............\"\"\"\"\".\"\".\"\"....",
+   "<........................................\".\".\"......................\".........cccccccc.........\"\"\".....\"\"\"........",
+   "<.......................\".....\"...........\"\".........................\"\"........ccccccc...........\"\"...\"\"...\".\"....",
+   "<.....................\"\"\".\"...\"\"............\"....................................cccc............\".\"\"........\"....",
+   "<.....................\".\".c.....\"\"..\"........\"\"..................................ccc..............\"\"............\".",
+   "<................\".............\".\".\"\"\".......\"\"\"..\"..............................ccc...............\"\".............",
+   "<................\"...............\"...\"....c....\"..................................cc................\".\"..\"\".......",
+   "<..............\"\".................\"\"....ccccccc...................................................................",
+   "<...........\".\"........\".\".\"...........ccccccccccc.......................................................\"........",
+   "<........................\"\"............ccccccccccc..\"......................................................\"\".\"\"..",
+   "<.........\"\".\".........................cccccccccccc.......................................................\".\".....",
+   "<...........\".\"............\"........\"\"\"ccccccccccc...\".\"..\".\"........................................\"\"..........\"",
+   "<.........\"\"\".\"........................cccccccccccc.....\"\"\".....................................................\".",
+   "<.......\".\"..\"\"\"\"\"...cc...............cccccccccccc\"........\"\".....\"\"..............................................",
+   "<.........\".\".\"...\"...........\"\"\"..\"..\"ccccccccccc.................\"..............................................",
+   "<..........\"\"...\"\"......\"\"\"\".\"\"........ccccccccccc\".\".....\".........\"..\".......\"..................................",
+   "<....\"..\"..\"................\"..\"\"..\"..\".ccccccccc...\".............\"\"..\".\"..\"...\"\"\"....\"\"....................\".....",
+   "<....\"..\"..........................\"\"\"\"....ccccc....\".\".\"............\"\"\"...\"......\"\"...\"..................\".......",
+   "<......\"\"\"..................c........\".\"\"\"\"......\".\"...................\"..\"........\"\"..........\"ccccc.\"....\"......",
+   "<.......\".................\"\".........\"\"\".\"\"\"......\"...\".............\"......\".\"..........\".\"...cccccccc\"\"..........",
+   "<..................\".....\"\"\"....c....\"\"\"\"..\"........\"\".\"\"............\".\".\"..\"\".......\"...\"...ccccccccc\"\"\".........",
+   "<...............\"........\"............\".\"...\"\"\"....\"...\".\"..................\".........\"......ccccccccc............",
+   "<...............\".....................\"\"\"...\"........\"............................\"...........cccccccc..\"...\"\"\"\"..",
+   "<\"\".\"..........\"....\".c...\"..\"..\"....................\"........................\"................cccccc.\"........\"\".",
+   "<\"..............\".\"\"\"....\"..\"\"..\"\"..........\"...........\"......................................cccccc....\"\".......",
+   "<\"\".............\"\"..\".....\".\"..\"......................\"...\"....................................ccccc.....\"\"\"\"\"...c",
+   "<\"\"\".\".\"............\"\"..cc.\"\".\"...............\".......\"\"..\"c\".\".................................cc...\"......\"\"\"\"..",
+   "<...\"...............\"\"\"ccccc.\"\".......\"..\"\".\"\".\"\".........cccc...............................................\"..\".",
+   "<....\"\"\"...............cccccc................\".\"\"\".......\"ccccc........\"..........................................",
+   "<...\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....\"",
+   "<..\"....................ccccc...\"..\"\"\".\"\"\"..\"\"...\"c.......cccccc..\"...\"...\".\"...\"\".........................\"......",
+   "<..\"\"\"\".\".\"\"...........\".ccc...............\"..\"\".\".c.......cccc\"\"\"c\"...\".\"\"..\"\"\".\"................................",
+   "<...\"c\"....\"\".\"...\"......ccc..................\"\"..\"\".......ccc\"\".\"c\"\"..\"\"..\"\"....\"..\".............................",
+   "<.......\"....\"..................................\"\"\"\"....c..ccc.\"\"\"\"\"\".\".\"..\".......\"..............................",
+   "<.......\"....\".\"\"................................\"\"....c.......\"\".\"\"\"..........\"..\".\".\"\"..........................",
+   "<..............\"..\"..................\"......................ccccc\"\"\"\"\"\"....\"\"\"..\".\"..\".\"..\".......................",
+   "<...................................\"......................\"cccccc\".\"\"\"\".\".\"\"\"\"\"\"\"\"\"..\"\"...\"\".....................",
+   "<.........\".........................................\"\"c..ccccccccc\"\"\".\".c\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\".............\"\"........",
+   "<..\"\"\"\"...\"\"\"\"...................................\".\"\"\"c..ccccccccc.\"\"\"\"...\".\"\"\"\"\"\"\"\"\"..\".\".\"\"\"....................",
+   "<.\"..\".\".\".\"\"\".\".......\"........................\".\"\".....ccccccccc\".\"\"c\"...\".\"\"\".\"\"\"\"\".....\"\".....................",
+   "<.\"\"\"\"\".\"......\".\".\"\"\"\"........................\"...\".......cccccc\"\"\"\"\"\"\".\"....\".\"\"......\"\"\"\"......................",
+   "...\".\"\"\".\"\"........\".\".\"\".....\"..............\"..\".......\".\"cccccc\"\".\"\"\"..\".\".\"..\"\"\"\"..\".\"\"..\"\"......\".....\".\".....",
+   "...\"..\".\"\"\".\"\".\"\".\"\"...\"\"\"..\"\".\"\"....\"\"\"\".\"...\"............\"cccc.\".\"\"\".\".\"..\"...\"\".\"\"\"\".\"\"...\"\".......\".\".\".\"\"...\"",
+   ".......\".\"\"...\"\"\".....\"\".\"\".\".\"\"..\"\"..\".\"\".\"\"....\"...\".\"\"...\"cc....\".\"\".\".\"...\".\"\".\"\"\"\"\"\"\"..\"\"\"......\"..\".........",
+   "..............\"..........\".\"\".\"\".......\".\"...\".\"....\"\"\"\".....\".\"\".......\"\"...\"\".\"\"\"\"\".\".\".\"\"\"\".\"\".......\".........",
+   "...........\"...\".\".\".\"...\".......\"\"\".\".\"\"..\"..........\"\"....................\".\"...\"\".\"\"\".....\".\".........\".\"\"\"\".\".",
+   "c.................\".\"...\".\".\"\"..\".\".\"\"...\"..\"\"\"\"..\".\"...........................\"..\".........\".\"\"\"........\"...\".\"\"",
+   "cc.................\"......\"..\"..\".\"\"\"\"\"....\".................c...............................\"..\"...........\"..\".\"",
+   "ccc............................\".\".\".\".........................................................\".\"\"\".............\"",
+   "ccc...........................................................................................\"\"\"..\"..............",
+   "cccc........................................o..................................\".............\"\".\".\"\"cccc..........",
+   "ccccc.......................................oo..\"..............................\".....\"..\"....\".\"\"\"\"cooocccccc.....",
+   "ccccc.......................\".\"..\"\".........oo.....\"....................\"..................\"\"\".cccccooooooooocc...",
+   "cccc..............................\"....\"\"...oo....\"\"\"..............\".........\"...........ccccccoooooooooooooooocc.",
+   "cccc.....\"....cc................cccc....\"\"...o..\"...........\"..\".....\"....\"..\"\"\".......ccooooooooooooooooooooooooc",
+   "ccc.c.\".\"\"....ccc.............cccccc.........o.\"\".....\".....\"\"\"\"\"c\"..\".......\"\".......ccoooooooooooooooooooooooooo",
+   "\"c\"\".\"........ccc.............cccccc.........o\"\".............\"...c...........\"\"......coooooooooooooooooooooooooooo",
+   "<c\".c\"\"\"\"\"....................ccccccc\"\"\"......\".....................................cooooooooooooooooooooooooooooo",
+   "<...c..\"\".....\"\"....\".\"\".....cccccccc.....\"...................................\".\"\".coooooooooooooooooooooooooooooo",
+   "<.\".......\"..................cccccccc....................cc........................coooooooooooooccccccccooooooooo",
+   "<\"\"..\".\".....................cccccccc...................cccccc....................cooooooooooccccccccccccccooooooo",
+   "<\"\"\"\".....\".......\"...........cccccccc................ccccccccc...................cooooooooocccccccccccccccccooooo",
+   "<.\"\"\".....\"\"......\"\".\".......\"..\".cccc................ccccccccc.................coooooooooocccccccccccccccccccoooo",
+   "<\"\".\"\"\"..\".\"\"...............\"\"\"\"\"..\"c\"\"..............cccccccccc.......\"\"......\"\"oooooooooccccccccccccccccccccccooo",
+   "<\".\"\"..\"\"\"\"\"\"\"\"\"\"\".\"..\"...\"\"..\"\"....\"\"\"\"..ccc.........ccccccccc................cooooooooocccccccccccccccccccccccoo",
+   "<\"\".....\"\"\"..ooooooo.\"..........\"\".\"\"\".\"..ccc.\".\".....ccccccccc...........\"....oooooooooocccccccccccccccccccccccco",
+   "<\"....\".\"\".\"ooooooooo...\"..........\".....\"............ccccccccc................oooooooooccccccccccccccccccccccccco",
+   "<...\".\"\"\".ooooooooooo..............\"\"\"....\"...........ccccccccc.........\".\"...cooooooooccccccccccccccccccccccccccc",
+   "<.....\"oooooooooooooo..oo..oo\"..\".\".\".....\"\".......\"..cccccccc...............coooooooocccccccccccccccccccccccccccc",
+   "<.....ooooooooooooooooooooooooooooo...\"...\".\".........ccccccc................coooooooccccccccccccccccccccccccccccc",
+   "<\"\".ooooooooooooooooooooooooooooooooo.\"..\"ooo\"\".\".......ccccc................coooooocccccccccccccccccccccccccccccc",
+   "<...ooooooooooooooooooooooooooooooooooooooooooo\"....\".......................cooooooccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo......\"\"....................cooooooccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooo...........................cooooocccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooo..\".\"\"..................ccoooooccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo\"\".\".\"................coooooocccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo\"\"\".\"\"\"\".............cooooooocccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo.\"\"\"\".............ccoooooooccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccccoccccccoooooooooooooooooooooooooo\".\"\"..........ccccoooooooocccccccccccccccccccccccccccccccccccc",
+   "oooooooooooocccccccccccccccoooooooooooooooooooooooooc\"\"ccc...ccccooooooooooooocccccccccccccccccccccccccccccccccccc",
+   "cccooccooocccccccccccccccccccooooooooooooooooooooooooooooooccooooooooooooooooocccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "ASPIRATION_HILL"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_HORSESHOE_PLAINS.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "0,28": [
+    127,
+    28
+   ],
+   "0,29": [
+    127,
+    29
+   ],
+   "0,30": [
+    127,
+    30
+   ],
+   "0,31": [
+    127,
+    31
+   ],
+   "0,32": [
+    127,
+    32
+   ],
+   "0,33": [
+    127,
+    33
+   ],
+   "0,34": [
+    127,
+    34
+   ],
+   "0,35": [
+    127,
+    35
+   ],
+   "0,36": [
+    127,
+    36
+   ],
+   "0,37": [
+    127,
+    37
+   ],
+   "0,38": [
+    127,
+    38
+   ],
+   "0,39": [
+    127,
+    39
+   ],
+   "0,40": [
+    127,
+    40
+   ],
+   "0,41": [
+    127,
+    41
+   ],
+   "0,42": [
+    127,
+    42
+   ],
+   "0,43": [
+    127,
+    43
+   ],
+   "0,44": [
+    127,
+    44
+   ],
+   "0,45": [
+    127,
+    45
+   ],
+   "0,46": [
+    127,
+    46
+   ],
+   "0,47": [
+    127,
+    47
+   ],
+   "0,48": [
+    127,
+    48
+   ],
+   "0,49": [
+    127,
+    49
+   ],
+   "0,50": [
+    127,
+    50
+   ],
+   "0,51": [
+    127,
+    51
+   ],
+   "0,52": [
+    127,
+    52
+   ],
+   "0,53": [
+    127,
+    53
+   ],
+   "0,54": [
+    127,
+    54
+   ],
+   "0,55": [
+    127,
+    55
+   ],
+   "0,56": [
+    127,
+    56
+   ],
+   "0,57": [
+    127,
+    57
+   ],
+   "0,58": [
+    127,
+    58
+   ],
+   "0,59": [
+    127,
+    59
+   ],
+   "0,60": [
+    127,
+    60
+   ],
+   "0,61": [
+    127,
+    61
+   ],
+   "0,62": [
+    127,
+    62
+   ],
+   "0,63": [
+    127,
+    63
+   ],
+   "0,64": [
+    127,
+    64
+   ],
+   "0,65": [
+    127,
+    65
+   ],
+   "0,66": [
+    127,
+    66
+   ],
+   "0,67": [
+    127,
+    67
+   ],
+   "0,68": [
+    127,
+    68
+   ],
+   "0,69": [
+    127,
+    69
+   ],
+   "0,70": [
+    127,
+    70
+   ],
+   "0,71": [
+    127,
+    71
+   ],
+   "0,72": [
+    127,
+    72
+   ],
+   "0,73": [
+    127,
+    73
+   ],
+   "0,74": [
+    127,
+    74
+   ],
+   "0,75": [
+    127,
+    75
+   ],
+   "0,76": [
+    127,
+    76
+   ],
+   "0,77": [
+    127,
+    77
+   ],
+   "0,78": [
+    127,
+    78
+   ],
+   "0,79": [
+    127,
+    79
+   ],
+   "0,80": [
+    127,
+    80
+   ],
+   "0,81": [
+    127,
+    81
+   ],
+   "0,82": [
+    127,
+    82
+   ],
+   "0,83": [
+    127,
+    83
+   ],
+   "0,84": [
+    127,
+    84
+   ],
+   "0,85": [
+    127,
+    85
+   ],
+   "0,86": [
+    127,
+    86
+   ],
+   "0,87": [
+    127,
+    87
+   ],
+   "0,88": [
+    127,
+    88
+   ],
+   "0,89": [
+    127,
+    89
+   ],
+   "0,90": [
+    127,
+    90
+   ],
+   "0,91": [
+    127,
+    91
+   ],
+   "0,92": [
+    127,
+    92
+   ],
+   "0,93": [
+    127,
+    93
+   ],
+   "0,94": [
+    127,
+    94
+   ],
+   "0,95": [
+    127,
+    95
+   ],
+   "0,96": [
+    127,
+    96
+   ],
+   "0,97": [
+    127,
+    97
+   ],
+   "0,98": [
+    127,
+    98
+   ],
+   "0,115": [
+    127,
+    115
+   ],
+   "0,116": [
+    127,
+    116
+   ],
+   "0,117": [
+    127,
+    117
+   ],
+   "0,118": [
+    127,
+    118
+   ],
+   "0,119": [
+    127,
+    119
+   ],
+   "0,120": [
+    127,
+    120
+   ],
+   "0,121": [
+    127,
+    121
+   ],
+   "0,122": [
+    127,
+    122
+   ],
+   "0,123": [
+    127,
+    123
+   ],
+   "0,124": [
+    127,
+    124
+   ],
+   "0,125": [
+    127,
+    125
+   ],
+   "0,126": [
+    127,
+    126
+   ],
+   "0,127": [
+    127,
+    127
+   ],
+   "0,128": [
+    127,
+    128
+   ],
+   "0,129": [
+    127,
+    129
+   ]
+  }
  }
 }

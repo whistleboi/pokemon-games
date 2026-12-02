@@ -314,7 +314,12 @@
     "STAR_9",
     "STAR_10"
    ],
-   "follower_gap": 2
+   "follower_gap": 2,
+   "start_room": [
+    null,
+    26,
+    38
+   ]
   }
  },
  "GAME_TEXT": {
@@ -336,5 +341,143 @@
   "hisui_home_1": "Your quarters in Jubilife Village. A bed, a box and a window on the Galaxy Hall.",
   "hisui_home_2": "Rest here to pass the time, or to change the day to night.",
   "hisui_home_3": "The portal at Prelude Beach can take you to a region you haven't played yet."
+ },
+ "ASPIRATION_HILL_PERCENTAGES": {
+  "425": 41,
+  "403": 32,
+  "396": 15,
+  "399": 10,
+  "265": 2
+ },
+ "HORSESHOE_PLAINS_PERCENTAGES": {
+  "425": 36,
+  "399": 20,
+  "77": 11,
+  "418": 9,
+  "265": 9,
+  "396": 6,
+  "133": 2,
+  "41": 2,
+  "419": 2,
+  "266": 1,
+  "268": 1,
+  "439": 1,
+  "78": 1
+ },
+ "STORY_PROGRESSION": {
+  "PRELUDE_BEACH": {
+   "area_type": "town",
+   "route_name": "Prelude Beach",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "HISUI_JUBILIFE"
+  },
+  "HISUI_JUBILIFE": {
+   "area_type": "town",
+   "route_name": "Jubilife Village",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Prelude Beach",
+     "target_area": "PRELUDE_BEACH"
+    },
+    {
+     "text": "Obsidian Fieldlands",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "received_starter_hisui"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL"
+  },
+  "ASPIRATION_HILL": {
+   "area_type": "wild_route",
+   "route_name": "Aspiration Hill",
+   "region": "HISUI",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ASPIRATION_HILL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Horseshoe Plains",
+     "action": "EXIT",
+     "target_area": "HORSESHOE_PLAINS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "travel_options": [
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    },
+    {
+     "text": "Horseshoe Plains",
+     "target_area": "HORSESHOE_PLAINS"
+    }
+   ],
+   "next_area": "HORSESHOE_PLAINS"
+  },
+  "HORSESHOE_PLAINS": {
+   "area_type": "wild_route",
+   "route_name": "Horseshoe Plains",
+   "region": "HISUI",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HORSESHOE_PLAINS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Aspiration Hill",
+     "action": "EXIT",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "travel_options": [
+    {
+     "text": "Aspiration Hill",
+     "target_area": "ASPIRATION_HILL"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL"
+  }
  }
 }
