@@ -2629853,7 +2629853,7 @@
    "cccccccccccc......cc/..ccc/cccccccccccccccccc",
    "cccccccccccc.........N.........cccccccccccccc",
    "cccccccccccc....................ccccccccccccc",
-   "cccccccccccc....................ccccccccccccc",
+   "cccccccccccc...........N........ccccccccccccc",
    "cccccccccccc....................ccccccccccccc",
    "cccccccccccc....../.....//..ccccccccccccccccc",
    "ccccccccccccccc...c..NN..c..ccccccccccccccccc",
@@ -2629982,6 +2629982,25 @@
      ]
     }
    ],
+   {
+    "text": "Temple steps",
+    "action": "EVENT",
+    "_look": "sheet:hi_security_m.png",
+    "event": {
+     "lines": [
+      "Guard: The steps up to the temple. Mind your footing."
+     ],
+     "travel": "TEMPLE_STAIRWAY",
+     "land_floor": [
+      0,
+      31,
+      5
+     ]
+    },
+    "condition": [
+     "hi_credits"
+    ]
+   },
    [
     {
      "text": "Adaman",
@@ -2630521,7 +2630540,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc........N...cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2630785,6 +2630804,25 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Way down",
+    "action": "EVENT",
+    "_look": "sheet:hi_security_m.png",
+    "event": {
+     "lines": [
+      "Guard: Heading back down to the summit?"
+     ],
+     "travel": "TEMPLE_OF_SINNOH",
+     "land_floor": [
+      0,
+      21,
+      45
+     ]
+    },
+    "condition": [
+     "hi_credits"
+    ]
+   },
    {
     "text": "Arceus",
     "action": "EVENT",
