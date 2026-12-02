@@ -2067,6 +2067,9 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), _say(
     condition=["beat_hoenn_champion", "not:hi_manaphy_caught"]))
 
 # ================================================================================================= batch 8: Daybreak
+# (Numbers in this block are the game's SCRIPT numbers (sub_NNN); the requests' shown numbers: 201-208 = #95-102,
+# 258 = #103, 250 = #104, 257 = #105 (the Ultimate Balloon Race: the Hisui session's Moonview Taggart, hi_balloon_ultimate),
+# 252 = #106, 256 = #107, 261-275 = #108-122.)
 # (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) PLA's free update, its requests 201-258 from
 # the game file's own text (message/English script/sub_200-258, common/questlist_sub), in our words. After the credits:
 # Mai's Munchlax leads to a pack of Zorua on Ramanas Island (201); then "massive mass outbreaks" in rainstorms, area by
@@ -2431,9 +2434,9 @@ _add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
 # the request battles aren't in the text: ours, by area (Fieldlands 15 .. Icelands 55). Left out / changed: sizes (#4
 # takes any Buizel), where a Pokemon was caught (#57: any Combee), alphas (no alphas: any one is "normal"), the Burmy /
 # Shellos cloaks and seas (#45, #73: the species), #62's photo Pokemon (the text doesn't name it), #26's target practice
-# (no minigame yet). Requests needing the Hisui session's systems only set their flag here: hi_store_wares_1-4 (#23,
-# #43, #61, #71), hi_clothier_open (#24), hi_hairdresser_open (#59), hi_farm_1-3 (#27, #42, #60); the crafted and
-# gathered items (#5 aside: Poke Balls) wait on its shops' item keys.
+# (no minigame yet). Requests feeding the Hisui session's systems set the flags it reads: hi_store_wares_1-4 (#23,
+# #43, #61, #71), hi_clothier_open (#24), hi_hairdresser_open (#59), hi_farm_1-3 (#27, #42, #60); crafted goods are
+# bought from its shops (MUSHROOM_CAKE, BEAN_CAKE, GRAIN_CAKE, HONEY_CAKE...: see "the requests on the shop goods").
 _RQW = "world:hisui_requests:"
 _LV = {1: 15, 2: 25, 3: 35, 4: 45, 5: 55}
 
@@ -2593,6 +2596,48 @@ _rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat
     battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
 _dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
 _dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+# -- the requests on the Hisui session's shop goods (12-02: crafted goods are bought - items.py FIELD, Jubilife and every
+# camp; its keys). PLA's gathered materials (Hearty Grains, Pop Pods, Crunchy Salt, Sand Radishes, Springy Mushrooms...)
+# aren't items in our game: each asks for the cake made from them instead (our pick). Still out: #18 (no Pokeshi Doll),
+# #26 (target practice), #62 (the photo's Pokemon isn't named).
+_rq(6, "Morel", V_M, ("J", 32, 40), 1, ["Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."],
+    [_RQW + "item:TINY_MUSHROOM:1"], ["Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."],
+    take={"TINY_MUSHROOM": 1}, gift={"MUSHROOM_CAKE": 3}, wait="Morel: One Tiny Mushroom, please!")
+for _n, _rank, _cake, _wares, _say1, _cond in (
+        (23, 1, "GRAIN_CAKE", "hi_store_wares_1", "Tao Hua won't sell to Choy - unless someone brings him three Grain Cakes,"
+                                                   " from the Mirelands' Hearty Grains.", []),
+        (43, 3, "BEAN_CAKE", "hi_store_wares_2", "More wares? Tao Hua wants three Bean Cakes this time.", ["hi_rq23_done"]),
+        (61, 4, "HONEY_CAKE", "hi_store_wares_3", "Tao Hua again! Three Honey Cakes, he says.", ["hi_rq43_done"]),
+        (71, 5, "MUSHROOM_CAKE", "hi_store_wares_4", "One last time: three Mushroom Cakes for Tao Hua.", ["hi_rq61_done"])):
+    _rq(_n, "Choy", V_M, ("J", 38, 30), _rank, ["Choy: " + _say1],
+        [_RQW + "item:%s:3" % _cake], ["Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"],
+        take={_cake: 3}, gift={"STAR_PIECE": 1}, flag_also=[_wares], cond=_cond,
+        wait="Choy: Three %s for Tao Hua, please!" % _cake.replace("_", " ").title())
+_rq(48, "Floaro", GUARD_M, ("J", 54, 40), 2, ["Floaro: Canala's Eevee won't come near me. Something tasty might help - two"
+                                              " Grain Cakes and a Honey Cake?"],
+    [_RQW + "item:GRAIN_CAKE:2", _RQW + "item:HONEY_CAKE:1"], ["Floaro: The Eevee ate right out of my hand!"],
+    take={"GRAIN_CAKE": 2, "HONEY_CAKE": 1}, gift={"STAR_PIECE": 1})
+_rq(52, "Floaro", GUARD_M, ("J", 54, 44), 2, ["Floaro: Canala's Eevee is missing! Find it - and a Bean Cake might coax it home."],
+    ["hi_rq52_found"], ["Floaro: It evolved into an Umbreon?! Take a stone, for your trouble."],
+    gift={"FIRE_STONE": 1, "WATER_STONE": 1, "THUNDER_STONE": 1}, cond=["hi_rq48_done"],
+    spots=[("J", 14, 30, "mon:197", "An Umbreon", {"world": "hisui_requests", "take": {"BEAN_CAKE": 1}, "flag": "hi_rq52_found",
+                                                    "gift": {}, "lines": ["The Umbreon nibbles the Bean Cake... it's Canala's"
+                                                                          " Eevee, evolved! It trots home."]},
+            ["time:night", _RQW + "item:BEAN_CAKE:1"])])
+_rq(54, "Bonn", V_M, ("J", 60, 34), 2, ["Bonn: I'm working on a swap snack. A Mushroom Cake and a Bean Cake, to start?"],
+    [_RQW + "item:MUSHROOM_CAKE:1", _RQW + "item:BEAN_CAKE:1"], ["Bonn: Delicious! The swap snack's done - thank you."],
+    take={"MUSHROOM_CAKE": 1, "BEAN_CAKE": 1}, gift={"STAR_PIECE": 1})
+_rq(55, "Maris", V_F, ("J", 66, 48), 3, ["Maris: A Piplup's too hungry to move, out on the beach. A Bean Cake would save it!"],
+    ["hi_rq55_fed"], ["Maris: It's waddling again! Thank you."], gift={"STAR_PIECE": 1},
+    spots=[("GINKGO_LANDING", 50, 60, "mon:393", "A hungry Piplup", {"world": "hisui_requests", "take": {"BEAN_CAKE": 1},
+                                                                     "flag": "hi_rq55_fed", "gift": {},
+                                                                     "lines": ["The Piplup gobbles the Bean Cake!"]},
+            [_RQW + "item:BEAN_CAKE:1"])])
+_rq(80, "Radisa", V_F, ("J", 50, 40), 5, ["Radisa: The perfect pickle needs something special - two Grain Cakes and two Bean"
+                                          " Cakes, crumbled in!"],
+    [_RQW + "item:GRAIN_CAKE:2", _RQW + "item:BEAN_CAKE:2"], ["Radisa: Perfect! My pickles have never been better."],
+    take={"GRAIN_CAKE": 2, "BEAN_CAKE": 2}, gift={"STAR_PIECE": 1}, cond=["hi_rq12_done"])
+
 _rq(73, "Leif", V_M, ("J", 64, 56), 4, ["Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Catch one and"
                                          " finish its Pokedex entry - then show us?"],
     ["party_has:412", W + "caught:412"], ["Leif: So every cloak is a real Burmy! Argument over."], gift={"RARE_CANDY": 1})
@@ -2606,9 +2651,9 @@ _show(57, "Almous", V_M, ("J", 20, 30), 1, 415, ["Almous: Honey from Combee! Sho
       ["Almous: Busy little thing. Thank you!"])
 _dex(64, "Ward", V_M, ("J", 72, 46), 1, 92, "Gastly")
 _rq(72, "Pesselle", "sheet:hi_pesselle.png", ("J", 42, 52), 2,
-    ["Pesselle: An easy errand: a hundred Medicinal Leeks! ...From the Craftworks' stock, once it's there."],
-    [_RQW + "item:MEDICINAL_LEEK:100"], ["Pesselle: A hundred! You really did it."], take={"MEDICINAL_LEEK": 100},
-    gift={"NUGGET": 1}, wait="Pesselle: A hundred Medicinal Leeks, please!")
+    ["Pesselle: An easy errand: twenty Oran Berries for the Medical Corps!"],
+    [_RQW + "item:ORAN_BERRY:20"], ["Pesselle: Twenty! You really did it."], take={"ORAN_BERRY": 20},
+    gift={"NUGGET": 1}, wait="Pesselle: Twenty Oran Berries, please!")
 _rq(85, "Ida", V_F, ("J", 68, 54), 1, ["Ida: The Chimecho under my eaves needs a new home. Help me find one?"],
     ["hi_rq85_d"], ["Ida: Next door suits it - I can still hear it ring. Thank you!"], gift={"STAR_PIECE": 1},
     spots=[("J", hx, hy, "mon:358", text, {"flag": f, "lines": [line]}, c)
