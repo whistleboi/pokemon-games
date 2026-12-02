@@ -153,12 +153,16 @@ def cap_html():
     n = CAP["badges"]
     ace = story_ace(n)
     nb = len(_table("GYM_ACE", CAP["region"]))
-    who = (f"your {['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][n]} badge" if n < nb
-           else "the Champion")
-    if CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are the four Kahunas' grand-trial stamps)
+    boss = "Leader"
+    if CAP["region"] == "HISUI":   # (levels.py: Hisui's "badges" are the Galaxy Team's star ranks; the credits are its title)
+        who, boss = (f"you reach {n + 1} star{'s' if n else ''}" if n < nb else "the credits"), "big battle"
+    elif CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are the four Kahunas' grand-trial stamps)
         who = f"the {['first', 'second', 'third', 'fourth'][n]} Kahuna's grand trial"
+    else:
+        who = (f"your {['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][n]} badge" if n < nb
+               else "the Champion")
     return (f'<div class="note cap"><b>Level cap: Lv {ace + CAP_OVER}</b> until {who}. Your Pokémon stop gaining Exp. there, '
-            f'and Rare Candies stop working. The next Leader\'s best Pokémon is Lv {ace}.</div>')
+            f"and Rare Candies stop working. The next {boss}'s best Pokémon is Lv {ace}.</div>")
 
 
 def captable_html():
