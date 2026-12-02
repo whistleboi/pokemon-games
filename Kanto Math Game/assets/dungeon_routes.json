@@ -1,4 +1,5 @@
 {
+  "FRIEND_SAFARI": {"style": "field"},
   "HYPERSPACE_LUMIOSE_CITY": {"arena": true, "fog": false, "respawn": false, "wild": [10, 14], "loot": {"per_floor": [3, 5], "items": {"POKE_BALLS": 3, "SUPER_POTION": 2, "RARE_CANDY": 1}}},
   "HYPERSPACE_LUMIOSE_SOUTH_WEST": {"arena": true, "fog": false, "respawn": false, "wild": [10, 14], "loot": {"per_floor": [3, 5], "items": {"POKE_BALLS": 3, "SUPER_POTION": 2, "RARE_CANDY": 1}}},
   "HYPERSPACE_LUMIOSE_NORTH": {"arena": true, "fog": false, "respawn": false, "wild": [10, 14], "loot": {"per_floor": [3, 5], "items": {"POKE_BALLS": 3, "SUPER_POTION": 2, "RARE_CANDY": 1}}},

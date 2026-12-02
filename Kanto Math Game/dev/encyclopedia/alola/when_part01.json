@@ -8,5 +8,8 @@
  "HAUOLI_CITY:TOXIC_PLATE:outside": "After Nanu's grand trial",
  "HAUOLI_CITY:DRACO_PLATE:outside": "After Nanu's grand trial",
  "HAUOLI_CITY:SHELL_BELL:City Hall": "After Hala's grand trial",
- "HAUOLI_CITY:GRACIDEA:Mall Gracidea": "After Hala's grand trial (the mall opens)"
+ "HAUOLI_CITY:GRACIDEA:Mall Gracidea": "After Hala's grand trial (the mall opens)",
+ "HAUOLI_CITY:GREAT_BALL:Mall": "By day: watch the Alola Ride Show",
+ "HAUOLI_CITY:MAX_POTION:Mall": "By day, after Olivia's grand trial: the Bewear show",
+ "HAUOLI_CITY:TM256:Mall": "At night: pick up the mall's four bits of trash"
 }
