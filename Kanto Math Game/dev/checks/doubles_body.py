@@ -276,19 +276,29 @@ check(b1.player_won or b1.phase in ("VICTORY_TEXT", "REWARD_TEXT"), f"...and it 
 
 print("5) Luana's double battle to the end: the Jade Star Badge")
 blast.heal_full(); pika.heal_full()
-story.player_team = [mon(9, 70, ["SURF", "ICE-BEAM"]), mon(26, 70, ["THUNDERBOLT", "EARTHQUAKE"]), mon(3, 65, ["GIGA-DRAIN"])]
+# (hub 12-01: once a crit fainted one of mine mid-battle - the party list came up, the loop stopped, "won in 2 turns"
+# failed. Roll-proof: Lv 100, every slot uses its own first move, and a fainted one is replaced from the party)
+story.player_team = [mon(9, 100, ["SURF", "ICE-BEAM"]), mon(26, 100, ["THUNDERBOLT", "EARTHQUAKE"]), mon(3, 100, ["GIGA-DRAIN"])]
 story.badges = {"ORANGE": ["CORAL_EYE", "SEA_RUBY", "SPIKE_SHELL"]}
 story.story_flags.pop("orange_luana_badge", None)
 intro = _common._start_event_battle(g, "KUMQUAT_ISLAND", dict(_lu), "orange_luana_badge")
 b = intro.next_state
 g.change_state(b)
 run(b)
-turns = 0
-while g.current_state is b and b.phase == "MENU" and turns < 30:
+turns = swaps = 0
+while turns < 30:
+    pm = g.current_state
+    if type(pm).__name__ == "PokemonPartyMenuState" and getattr(pm, "context", "") == "forced_switch":
+        swaps += 1
+        pm.on_select(next(i for i, p in enumerate(story.player_team) if p.current_hp > 0 and not b._has(b.p_slots, p)))
+        run(b, until=lambda: b.phase in ("VICTORY_TEXT", "OUTRO"))
+        continue
+    if not (g.current_state is b and b.phase == "MENU"):
+        break
     turns += 1
-    fight(b, "SURF" if b._slot_turn == 0 else "THUNDERBOLT")
-    run(b, until=lambda: b.phase in ("VICTORY_TEXT", "OUTRO"))
-check(b.player_won, f"won in {turns} turns")
+    fight(b, b.p_slots[b._slot_turn].moves[0])
+    run(b, until=lambda: b.phase in ("VICTORY_TEXT", "OUTRO") or type(g.current_state).__name__ == "PokemonPartyMenuState")
+check(b.player_won, f"won in {turns} turns ({swaps} fainted Pokemon of yours replaced)")
 for _ in range(400):
     st = g.current_state
     if st is not b:
