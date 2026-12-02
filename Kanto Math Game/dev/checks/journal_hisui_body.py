@@ -60,11 +60,8 @@ def lift(s):
     return None
 
 
-# (way gaps in Hisui's own maps, sent to the Hisui session 12-02; take each out when its fix is on main)
-_UP = "after the credits the Temple of Sinnoh has no way up to the stairway (Kamado's lift ends at hi_credits)"
-_DOWN = "the sky temple has no way out but the credits' lift"
-KNOWN = {("hisui_m26", "Volo"): _UP, ("hisui_m27", "Professor Laventon"): _DOWN, ("hisui_m27", "Arceus"): _UP,
-         ("hisui_db1", "Warden Mai"): _DOWN}
+KNOWN = {}   # (way gaps in Hisui's own maps: none open - the sky temple's ways up and down, region/hisui 83d500c45, main 813b6b5d0)
+
 
 print("Hisui: the story, step by step")
 for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui", "received_starter_hisui", "received_pokedex_hisui"))]:
