@@ -27,6 +27,10 @@ _CTX = {}
 _SCENES = {}
 KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
+PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01, Jordan: "make the hisui version of the camera be the only one ... only 3rd person
+#   pov ... all 3d areas": Hisui's camera B - 58 degrees down, 28 tiles back, a 30-degree view, always facing north, following
+#   you - in every live 3D place (Johto, Sinnoh, Unova and its past, Kalos, Alola, Hisui), in place of each scene's own game
+#   camera, its rails turning round a city's middle, its moving strips and zooms. play_cam() below.)
 YOU_ALPHA = 0.45       # (you, where something in front hides you: Scene.render's `you`, 11-22)
 GAP = (26, 30, 38)     # (behind a SoulSilver scene outdoors: see Scene.render)
 FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they stand, in SoulSilver's scenes: over the chair it sits on, 11-23)
@@ -826,6 +830,11 @@ def _mvp(size, cam):
     yax = np.cross(zax, xax)
     view = np.array([[*xax, -xax @ eye], [*yax, -yax @ eye], [*zax, -zax @ eye], [0, 0, 0, 1]], "f8")
     return proj @ view
+
+
+def play_cam(px, py, pz):
+    """The one camera you play with in a live 3D place (PLAY_CAM): behind and above (px, py, pz), facing north."""
+    return follow(px, py, pz, PLAY_CAM[0], PLAY_CAM[1], 0.0, PLAY_CAM[2])
 
 
 def follow(px, py, pz, pitch_deg, dist, yaw_deg=0.0, fov=30.0):

@@ -58,7 +58,7 @@ else:
         check(not bad, f"{key}: every walkable tile at the floor or the stair's foot ({len(open_)} tiles; off: {dict(list(bad.items())[:4])})")
         T = _np.concatenate([T for T, _ in _parts(zone)])
         T = T[T[:, :, 1].max(1) > 2.5]   # (taller than the graves: walls, the stair, the pillars)
-        c = [float(v) for v in t._live()[0].cam]
+        c = list(_l3.PLAY_CAM)   # (the camera you play with: Hisui's, every 3D place since 12-01)
         p_, d_ = _np.radians(c[0]), c[1]
         eye = _np.array((0.0, _np.sin(p_) * d_ + 0.25, _np.cos(p_) * d_))
         P0, E1, E2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]

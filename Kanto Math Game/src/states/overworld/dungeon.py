@@ -920,7 +920,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("kxz_", 58))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -945,7 +945,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast)
 
 
 def person_scale(sheet, cw, ch):
@@ -5575,22 +5575,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)
             draw_frame(screen, view)
             return
-        self._draw_snow(screen, view)
+        self._draw_weather(screen, view)
         self._draw_rest(screen, view, fonts, at)
 
-    def _draw_snow(self, screen, view):
-        """The day's Snow falling over an outdoor route (12-01, src/world/weather_fx.py); not in a room or a cave."""
+    def _draw_weather(self, screen, view):
+        """The day's weather over an outdoor route - rain, harsh sun, sandstorm, snow (12-01, src/world/weather_fx.py:
+        a route's own weather, its climate's roll, the Weather Dial's rocks); not in a room or a cave."""
         from src.world import weather_fx
         lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
         i = getattr(self.run, "index", 0)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
-        if not (weather_fx.snowing(self.game, self.area_key) and weather_fx.outdoor_area(self.game, self.area_key)):
+        w = weather_fx.shown(self.game, self.area_key)
+        if not w:
             return
         _l = self._dl_live()
         if _l and getattr(_l[0], "indoor", False):
             return
-        weather_fx.draw_snow(screen, view)
+        weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
 
