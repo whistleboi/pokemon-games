@@ -49,6 +49,7 @@ _home = _evs(_tm["HAUOLI_OUTSKIRTS"]["rooms"]["home"]["people"], "al_rr_start")
 check(len(_home) == 1 and _home[0]["condition"][0] == "beat_alola_champion" and _home[0]["event"]["travel"] == "ROCKET_CASTLE",
       "after the title: Lillie at your door, off to Aether Paradise")
 _want = {"hall", "bedroom", "giovanni"} | {"a%d" % i for i in range(7)} | {w + str(i) for w in "bcd" for i in range(6)}
+_want |= {"bs%d" % z for z in (352, 353, 354, 355, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366)}   # (12-01 after closing: the West Wing's side rooms, alola_open)
 check(set(R) == _want, f"the courtyard walked, the castle's rooms from Ultra Moon's zones ({len(R)} rooms)")
 check(not _sp["ROCKET_CASTLE"]["trainer_pool"], "the old menu's trainers gone: everyone stands in the castle")
 

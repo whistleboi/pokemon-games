@@ -216,4 +216,86 @@ def _fossil_restore(state, ev, lines, show):
 
 
 B19 = {"wild_flag": _wild_flag, "buyer": _buyer, "daily_berry": _daily_berry, "fossil_shop": _fossil_shop,
-       "fossil_restore": _fossil_restore}
+       "fossil_restore": _fossil_restore, "memory": None, "memory_panel": None}
+
+
+# ------------------------------------------------------------------------- after closing (12-01, ROADMAP_ALOLA A2)
+# Rainbow Rocket's castle, the East Wing's memory rooms (USUM: press the button in the middle and the floor lights a run of
+# coloured panels; step on them in that order - a wrong one and you start over, and the button makes a new run). Here
+# you press the panels (people on the map) instead of stepping on them.
+#   memory        {"key", "n", "flag"}: the button: a new run of n colours, shown; the flag is set once it's done
+#   memory_panel  {"key", "colour", "flag"}: one panel: right - the next in the run; the last one sets the flag
+MEMORY_COLOURS = ["RED", "BLUE", "GREEN", "YELLOW"]
+
+
+def _memory(state, ev, lines, show):
+    import random
+    story = state.game.story_manager
+    m = ev["memory"]
+    if story.story_flags.get(m["flag"]):
+        return show(["(The panels stay lit. The way on is open.)"])
+    run = [random.choice(MEMORY_COLOURS) for _ in range(int(m.get("n", 4)))]
+    story.story_flags[m["key"]] = run
+    story.story_flags[m["key"] + "_at"] = 0
+    return show(list(lines or []) + ["(You press the button. The floor panels light up one by one...)",
+                                     "(" + ", ".join(c.title() for c in run) + ".)",
+                                     "(Now press the panels in that order!)"])
+
+
+def _memory_panel(state, ev, lines, show):
+    story = state.game.story_manager
+    p = ev["memory_panel"]
+    flags = story.story_flags
+    if flags.get(p["flag"]):
+        return show(["(The %s panel glows softly.)" % p["colour"].lower()])
+    run = flags.get(p["key"]) or []
+    at = int(flags.get(p["key"] + "_at") or 0)
+    if not run:
+        return show(["(A %s floor panel. Nothing happens - press the button in the middle of the room first.)" % p["colour"].lower()])
+    if run[at] != p["colour"]:
+        flags[p["key"]] = []
+        flags[p["key"] + "_at"] = 0
+        return show(["(Bzzt! The panels go dark. Wrong order - press the button to try again.)"])
+    at += 1
+    flags[p["key"] + "_at"] = at
+    if at >= len(run):
+        flags[p["flag"]] = True
+        return show(["(Ding! Every panel lights up at once - the gate ahead slides open!)"])
+    return show(["(The %s panel lights up. %d more.)" % (p["colour"].lower(), len(run) - at)])
+
+
+B19["memory"] = _memory
+B19["memory_panel"] = _memory_panel
+
+# The North-east Wing's Meowth statues (USUM: one sees you, you're back at the room's start; push the button on its back
+# and it turns). statue_turn {"key"}: a quarter turn each press - its "turn" flags <key>_1 / _2 / _3 (npc.py) say which way.
+def _statue_turn(state, ev, lines, show):
+    flags = state.game.story_manager.story_flags
+    k = ev["statue_turn"]["key"]
+    n = (int(flags.get(k) or 0) + 1) % 4
+    flags[k] = n
+    for i in (1, 2, 3):
+        flags["%s_%d" % (k, i)] = (n == i)
+    return show(list(lines or []) + ["(You press the button on the statue's back. Clunk - it turns.)"])
+
+
+B19["statue_turn"] = _statue_turn
+
+# After Rainbow Rocket's castle: the Janitor outside the mansion gives each castle item you missed (janitor_items
+# {"items": [[its ball's flag, item], ...]}), setting the balls' flags so they're gone from the castle too.
+def _janitor_items(state, ev, lines, show):
+    story = state.game.story_manager
+    got = []
+    for flag, item in ev["janitor_items"]["items"]:
+        if story.story_flags.get(flag):
+            continue
+        story.story_flags[flag] = True
+        story.add_item(item, 1) if hasattr(story, "add_item") else story.inventory.__setitem__(item, story.inventory.get(item, 0) + 1)
+        got.append(_label(item))
+    if not got:
+        return show(list(lines or []) + ["Janitor: ...But it looks like you'd already found the lot. Good eye!"])
+    return show(list(lines or []) + ["Janitor: These must be yours, then - take them!",
+                                     "(You got: %s.)" % ", ".join(got)])
+
+
+B19["janitor_items"] = _janitor_items

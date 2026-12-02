@@ -2508252,7 +2508252,7 @@
  "AETHER_PARADISE": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....N.cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccc",
@@ -2508290,7 +2508290,7 @@
    "ccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...N...........cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.N.............cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccNN.............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
@@ -2508306,7 +2508306,7 @@
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......N...cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccN..........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...D...vvvvvvvvvvvvvvcccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2508350,6 +2508350,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "condition": [
+     "not:al_item_aether_docks_rc"
+    ],
+    "event": {
+     "lines": [
+      "You found a Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "al_item_aether_docks_rc"
+    }
+   },
    {
     "text": "Scientist",
     "action": "EVENT",
@@ -2508687,6 +2508704,24 @@
     ]
    },
    {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "condition": [
+     "al_darkinium",
+     "not:al_item_aether_docks_tm06"
+    ],
+    "event": {
+     "lines": [
+      "You found TM175 (Toxic)!"
+     ],
+     "gift_item": {
+      "TM175": 1
+     },
+     "flag": "al_item_aether_docks_tm06"
+    }
+   },
+   {
     "text": "Man",
     "action": "EVENT",
     "event": {
@@ -2508734,7 +2508769,25 @@
       ]
      }
     }
-   ]
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "condition": [
+     "al_darkinium",
+     "not:al_item_aether_docks_xspa"
+    ],
+    "event": {
+     "lines": [
+      "You found an X Sp. Atk!"
+     ],
+     "gift_item": {
+      "X_SP_ATK": 1
+     },
+     "flag": "al_item_aether_docks_xspa"
+    }
+   }
   ],
   "edge_to": {},
   "buildings": {
@@ -2508760,7 +2508813,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccccccchcccccc............cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccc........ccc............cccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccc..................N.................ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc..................N..N..............ccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc.........N................N.......cccccccccccccccccccccccccccccccccccccccc",
@@ -2508793,7 +2508846,7 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
@@ -2508962,6 +2509015,109 @@
         "al_aether2",
         "al_faba2",
         "al_a2_guzma"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Janitor",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "al_rr_done",
+        "not:al_rr_janitor"
+       ],
+       "event": {
+        "world": "alola_side",
+        "janitor_items": {
+         "items": [
+          [
+           "al_item_castle_341_2888",
+           "FULL_RESTORE"
+          ],
+          [
+           "al_item_castle_343_2886",
+           "FULL_HEAL"
+          ],
+          [
+           "al_item_castle_345_2887",
+           "X_ATTACK"
+          ],
+          [
+           "al_item_castle_348_2895",
+           "FULL_RESTORE"
+          ],
+          [
+           "al_item_castle_368_2900",
+           "HYPER_POTION"
+          ],
+          [
+           "al_item_castle_369_2897",
+           "REVIVE"
+          ],
+          [
+           "al_item_castle_370_2898",
+           "ZINC"
+          ],
+          [
+           "al_item_castle_371_2899",
+           "HP_UP"
+          ],
+          [
+           "al_item_castle_374_2905",
+           "MAX_REVIVE"
+          ],
+          [
+           "al_item_castle_375_2902",
+           "CALCIUM"
+          ],
+          [
+           "al_item_castle_376_2903",
+           "PP_UP"
+          ],
+          [
+           "al_item_castle_377_2904",
+           "CELL_BATTERY"
+          ],
+          [
+           "al_item_rr_355_2892",
+           "IRON_BALL"
+          ],
+          [
+           "al_item_rr_360_2893",
+           "GUARD_SPEC"
+          ],
+          [
+           "al_item_rr_362_2894",
+           "MAX_POTION"
+          ],
+          [
+           "al_item_rr_364_2891",
+           "RARE_CANDY"
+          ],
+          [
+           "al_item_rr_366_2890",
+           "REVIVE"
+          ]
+         ]
+        },
+        "flag": "al_rr_janitor",
+        "lines": [
+         "Janitor: Cleaning up after that castle business, I found all sorts of things lying about."
+        ]
+       }
+      },
+      {
+       "text": "Janitor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Janitor: Back to normal at last. Mostly."
+        ]
+       },
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "al_rr_janitor"
        ]
       }
      ],
@@ -2509485,6 +2509641,40 @@
         "al_aether2",
         "al_a2_wicke",
         "al_a2_multi2"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2_done",
+        "not:al_a2_stick"
+       ],
+       "event": {
+        "lines": [
+         "Aether Employee: About before... we were only following orders. I'm sorry.",
+         "Aether Employee: Please take this Stick. A Farfetch'd holding it lands critical hits more often."
+        ],
+        "gift_item": {
+         "STICK": 1
+        },
+        "flag": "al_a2_stick"
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Aether Employee: We'll put Aether Paradise back to what it should be - a place for Pokemon."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_a2_stick"
        ]
       }
      ],
@@ -2510139,16 +2510329,38 @@
       },
       "_look": "sheet:al_aether_m.png"
      },
-     {
-      "text": "Hau",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hau: The labs are this way! Let's look around!"
-       ]
+     [
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "not:al_a2_hau_revive"
+       ],
+       "event": {
+        "lines": [
+         "Hau: We made it down! Here - take this Max Revive. Whatever's in those labs, we're not going down easy!"
+        ],
+        "gift_item": {
+         "MAX_REVIVE": 1
+        },
+        "flag": "al_a2_hau_revive"
+       }
       },
-      "_look": "sheet:al_hau.png"
-     }
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hau: The labs are this way! Let's look around!"
+        ]
+       },
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "al_a2_hau_revive"
+       ]
+      }
+     ]
     ],
     "signs": [],
     "title": "B2F Lift Hall"
@@ -2510788,7 +2511000,7 @@
      "ccccccc....................ccccccc",
      "cccccc......................cccccc",
      "ccccc........................ccccc",
-     "cccc..........................cccc",
+     "cccc......N...................cccc",
      "ccc............................ccc",
      "cc.............................ccc",
      "cc.......cc............cc......ccc",
@@ -2510841,6 +2511053,94 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_rr_done",
+        "not:al_rr_lusamine"
+       ],
+       "event": {
+        "lines": [
+         "Lusamine: So you're the one who brought my home back. Then show me - battle me, here and now!"
+        ],
+        "flag": "al_rr_lusamine",
+        "battle": {
+         "name": "Aether President Lusamine",
+         "class": "AETHER_PRESIDENT",
+         "sprite": "sm_lusamine.png",
+         "team": [
+          36,
+          549,
+          428,
+          350,
+          760
+         ],
+         "levels": [
+          68,
+          68,
+          68,
+          68,
+          68
+         ],
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Lusamine: ...Beautiful. Perhaps the world is beautiful just as it is."
+          ]
+         },
+         "movesets": {
+          "36": [
+           "MOONBLAST",
+           "CHARM",
+           "PSYCHIC",
+           "HYPER-VOICE"
+          ],
+          "549": [
+           "PETAL-DANCE",
+           "TEETER-DANCE",
+           "STUN-SPORE"
+          ],
+          "428": [
+           "DIZZY-PUNCH",
+           "THUNDER-PUNCH",
+           "ICE-PUNCH",
+           "FIRE-PUNCH"
+          ],
+          "350": [
+           "HYDRO-PUMP",
+           "ICY-WIND",
+           "FLAIL",
+           "DRAGON-PULSE"
+          ],
+          "760": [
+           "ZEN-HEADBUTT",
+           "DRAIN-PUNCH",
+           "TAKE-DOWN",
+           "DUAL-CHOP"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lusamine: Faba is an intern now. He'll be mopping floors for a good long while."
+        ]
+       },
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_rr_lusamine"
+       ]
+      }
+     ],
      [
       {
        "text": "Lusamine",
@@ -2511037,6 +2511337,33 @@
     "call": [
      "Gladion: Aether Paradise... The Employees are blocking every way in. We go through them.",
      "Hau: We'll get Lillie's Nebby back - and find out what Lusamine's up to!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "al_aether2_done",
+     "not:al_a2_morning"
+    ],
+    "flag": "al_a2_morning",
+    "call": [
+     "(You spend the night in a guest room of the mansion. Morning comes over the sea.)"
+    ],
+    "cast": [
+     {
+      "sheet": "sheet:al_lillie.png",
+      "from": [
+       40,
+       50
+      ],
+      "to": "player",
+      "lines": [
+       "Lillie: Good morning! ...Do I look all right? I've decided to stop hiding.",
+       "Lillie: I'm coming to Poni Island with you. I'll find someone who can help my mother - and Nebby.",
+       "Gladion: The ship's ready. Let's go."
+      ],
+      "stay": true
+     }
     ]
    }
   ],
@@ -2543107,13 +2543434,13 @@
         "lines": [
          "Ultra Recon Squad: Necrozma has stolen Nebby's light and fled to our world, Ultra Megalopolis.",
          "Ultra Recon Squad: Take our legend - ride the Ultra Warp Ride through Ultra Space. Megalo Tower is where it will be. Please... save our light.",
-         "(You fly through Ultra Space...)"
+         "(You fly through Ultra Space... and land in a city without light.)"
         ],
-        "travel": "MEGALO_TOWER",
+        "travel": "ULTRA_MEGALOPOLIS",
         "land_floor": [
          0,
-         31,
-         13
+         20,
+         62
         ]
        },
        "_look": "sheet:al_dulse.png"
@@ -2544955,10 +2545282,10 @@
      "cccc.....1......cccccccccccccccccccccccc",
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
+     "cccc.....N......cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc...N.1......cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2545059,6 +2545386,81 @@
        ]
       }
      ],
+     {
+      "text": "Red panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a1",
+        "colour": "RED",
+        "flag": "al_rr_mem_a1_done"
+       }
+      }
+     },
+     {
+      "text": "Blue panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a1",
+        "colour": "BLUE",
+        "flag": "al_rr_mem_a1_done"
+       }
+      }
+     },
+     {
+      "text": "Button",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "memory": {
+        "key": "al_rr_mem_a1",
+        "n": 4,
+        "flag": "al_rr_mem_a1_done"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Green panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a1",
+        "colour": "GREEN",
+        "flag": "al_rr_mem_a1_done"
+       }
+      }
+     },
+     {
+      "text": "Yellow panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a1",
+        "colour": "YELLOW",
+        "flag": "al_rr_mem_a1_done"
+       }
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2545133,7 +2545535,26 @@
       9,
       10
      ]
-    }
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        9,
+        3
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_mem_a1_done"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The warp panel is dark. The floor panels must be lit in the right order first.)"
+      ]
+     }
+    ]
    },
    "a2": {
     "theme": "room",
@@ -2545144,10 +2545565,10 @@
      "cccc.....1......cccccccccccccccccccccccc",
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
+     "cccc.....N......cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc...N.1.....Ncccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2545251,6 +2545672,81 @@
        ]
       }
      ],
+     {
+      "text": "Red panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a2",
+        "colour": "RED",
+        "flag": "al_rr_mem_a2_done"
+       }
+      }
+     },
+     {
+      "text": "Blue panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a2",
+        "colour": "BLUE",
+        "flag": "al_rr_mem_a2_done"
+       }
+      }
+     },
+     {
+      "text": "Button",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "memory": {
+        "key": "al_rr_mem_a2",
+        "n": 6,
+        "flag": "al_rr_mem_a2_done"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Green panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a2",
+        "colour": "GREEN",
+        "flag": "al_rr_mem_a2_done"
+       }
+      }
+     },
+     {
+      "text": "Yellow panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a2",
+        "colour": "YELLOW",
+        "flag": "al_rr_mem_a2_done"
+       }
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2545333,7 +2545829,26 @@
       9,
       10
      ]
-    }
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        9,
+        3
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_mem_a2_done"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The warp panel is dark. The floor panels must be lit in the right order first.)"
+      ]
+     }
+    ]
    },
    "a3": {
     "theme": "room",
@@ -2545344,10 +2545859,10 @@
      "cccc.....1......cccccccccccccccccccccccc",
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
+     "cccc.....N......cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc..N.....N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc...N.1......cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2545443,6 +2545958,81 @@
        ]
       }
      ],
+     {
+      "text": "Red panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a3",
+        "colour": "RED",
+        "flag": "al_rr_mem_a3_done"
+       }
+      }
+     },
+     {
+      "text": "Blue panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a3",
+        "colour": "BLUE",
+        "flag": "al_rr_mem_a3_done"
+       }
+      }
+     },
+     {
+      "text": "Button",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "memory": {
+        "key": "al_rr_mem_a3",
+        "n": 8,
+        "flag": "al_rr_mem_a3_done"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Green panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a3",
+        "colour": "GREEN",
+        "flag": "al_rr_mem_a3_done"
+       }
+      }
+     },
+     {
+      "text": "Yellow panel",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "event": {
+       "world": "alola_side",
+       "lines": [],
+       "memory_panel": {
+        "key": "al_rr_mem_a3",
+        "colour": "YELLOW",
+        "flag": "al_rr_mem_a3_done"
+       }
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2545508,7 +2546098,26 @@
       9,
       10
      ]
-    }
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        9,
+        3
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_mem_a3_done"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The warp panel is dark. The floor panels must be lit in the right order first.)"
+      ]
+     }
+    ]
    },
    "a4": {
     "theme": "room",
@@ -2545519,7 +2546128,7 @@
      "cccc.....1.ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc..N....ccccccccccccccccccccccccccccc",
-     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....N.ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc....N..ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
@@ -2545616,6 +2546225,52 @@
         "al_rr_start",
         "al_rr_g594"
        ]
+      }
+     ],
+     [
+      {
+       "text": "Poke Ball",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_electrode345"
+       ],
+       "event": {
+        "lines": [
+         "(You reach for the Poke Ball... it's an Electrode!)"
+        ],
+        "flag": "al_rr_electrode345",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "sm_skullgrunt.png",
+         "team": [
+          101
+         ],
+         "levels": [
+          58
+         ],
+         "movesets": {
+          "101": [
+           "DISCHARGE",
+           "SWIFT",
+           "SCREECH",
+           "SELF-DESTRUCT"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Electrode rolls away into the castle.)"
+          ]
+         }
+        }
+       }
       }
      ],
      [
@@ -2546049,7 +2546704,7 @@
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc1..........1cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
@@ -2546213,6 +2546868,16 @@
       "b2",
       9,
       10
+     ],
+     "4,7": [
+      "bs352",
+      7,
+      10
+     ],
+     "15,7": [
+      "bs357",
+      7,
+      10
      ]
     }
    },
@@ -2546226,7 +2546891,7 @@
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc1...........cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
@@ -2546391,6 +2547056,11 @@
       "b3",
       9,
       10
+     ],
+     "4,7": [
+      "bs361",
+      7,
+      10
      ]
     }
    },
@@ -2546404,7 +2547074,7 @@
      "cccc........N...cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
+     "cccc1...........cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
@@ -2546575,6 +2547245,11 @@
      "9,3": [
       "b4",
       9,
+      10
+     ],
+     "4,7": [
+      "bs365",
+      7,
       10
      ]
     }
@@ -2546929,7 +2547604,7 @@
      "cccc.....1...ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc666666566ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2547113,7 +2547788,45 @@
       9,
       10
      ]
-    }
+    },
+    "stops": [
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
    },
    "c2": {
     "theme": "room",
@@ -2547123,10 +2547836,10 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1.N.ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc656666665ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc666665566ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc..N..1...ccccccccccccccccccccccccccc",
@@ -2547306,7 +2548019,45 @@
       9,
       10
      ]
-    }
+    },
+    "stops": [
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
    },
    "c3": {
     "theme": "room",
@@ -2547316,11 +2548067,11 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc..N..1...ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc665664666ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
+     "cccc646466666ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc566666666ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc..N..1...ccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2547502,7 +2548253,45 @@
       9,
       10
      ]
-    }
+    },
+    "stops": [
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
    },
    "c4": {
     "theme": "room",
@@ -2547511,11 +2548300,11 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "ccccccc^cccccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc3636666ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc5666666ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc3663666ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.N...1.ccccccccccccccccccccccccccccc",
@@ -2547591,7 +2548380,45 @@
       9,
       4
      ]
-    }
+    },
+    "stops": [
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
    },
    "c5": {
     "theme": "room",
@@ -2547935,7 +2548762,7 @@
      "cccc.....1...ccccccccccccccccccccccccccc",
      "cccc......N.Nccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc....NN...ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2548056,6 +2548883,32 @@
        "flag": "al_item_castle_375_2902"
       }
      },
+     {
+      "text": "Meowth statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d1_l"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Meowth Statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d1_r"
+       },
+       "lines": []
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2548124,6 +2548977,60 @@
       9,
       10
      ]
+    },
+    "scenes": [
+     {
+      "who": "Meowth statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d1",
+       9,
+       10
+      ]
+     },
+     {
+      "who": "Meowth Statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d1",
+       9,
+       10
+      ]
+     }
+    ],
+    "moves": {
+     "8,6": {
+      "m": "face",
+      "d": "l",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d1_l_1": "u",
+       "al_rr_meowth_d1_l_2": "r",
+       "al_rr_meowth_d1_l_3": "d"
+      }
+     },
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d1_r_1": "d",
+       "al_rr_meowth_d1_r_2": "l",
+       "al_rr_meowth_d1_r_3": "u"
+      }
+     }
     }
    },
    "d2": {
@@ -2548135,7 +2549042,7 @@
      "cccc.....1...ccccccccccccccccccccccccccc",
      "cccc......N.Nccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc....NN...ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2548251,6 +2549158,32 @@
        "flag": "al_item_castle_376_2903"
       }
      },
+     {
+      "text": "Meowth statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d2_l"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Meowth Statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d2_r"
+       },
+       "lines": []
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2548319,6 +2549252,60 @@
       9,
       10
      ]
+    },
+    "scenes": [
+     {
+      "who": "Meowth statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d2",
+       9,
+       10
+      ]
+     },
+     {
+      "who": "Meowth Statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d2",
+       9,
+       10
+      ]
+     }
+    ],
+    "moves": {
+     "8,6": {
+      "m": "face",
+      "d": "l",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d2_l_1": "u",
+       "al_rr_meowth_d2_l_2": "r",
+       "al_rr_meowth_d2_l_3": "d"
+      }
+     },
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d2_r_1": "d",
+       "al_rr_meowth_d2_r_2": "l",
+       "al_rr_meowth_d2_r_3": "u"
+      }
+     }
     }
    },
    "d3": {
@@ -2548330,7 +2549317,7 @@
      "cccc.....1...ccccccccccccccccccccccccccc",
      "cccc.N....N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc....NN...ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2548448,6 +2549435,32 @@
        ]
       }
      ],
+     {
+      "text": "Meowth statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d3_l"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Meowth Statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d3_r"
+       },
+       "lines": []
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2548513,6 +2549526,60 @@
       9,
       10
      ]
+    },
+    "scenes": [
+     {
+      "who": "Meowth statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d3",
+       9,
+       10
+      ]
+     },
+     {
+      "who": "Meowth Statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d3",
+       9,
+       10
+      ]
+     }
+    ],
+    "moves": {
+     "8,6": {
+      "m": "face",
+      "d": "l",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d3_l_1": "u",
+       "al_rr_meowth_d3_l_2": "r",
+       "al_rr_meowth_d3_l_3": "d"
+      }
+     },
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d3_r_1": "d",
+       "al_rr_meowth_d3_r_2": "l",
+       "al_rr_meowth_d3_r_3": "u"
+      }
+     }
     }
    },
    "d4": {
@@ -2548524,7 +2549591,7 @@
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc....NN.ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
@@ -2548578,6 +2549645,32 @@
     },
     "people": [
      {
+      "text": "Meowth statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d4_l"
+       },
+       "lines": []
+      }
+     },
+     {
+      "text": "Meowth Statue",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:52",
+      "event": {
+       "world": "alola_side",
+       "statue_turn": {
+        "key": "al_rr_meowth_d4_r"
+       },
+       "lines": []
+      }
+     },
+     {
       "text": "Poke Ball",
       "action": "EVENT",
       "no_tag": true,
@@ -2548602,6 +2549695,60 @@
       9,
       4
      ]
+    },
+    "scenes": [
+     {
+      "who": "Meowth statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d4",
+       9,
+       10
+      ]
+     },
+     {
+      "who": "Meowth Statue",
+      "trigger": "sight",
+      "every": true,
+      "reach": 8,
+      "lines": [
+       "(The Meowth statue's eyes flash!)",
+       "(Whoosh - you're back at the start of the room!)"
+      ],
+      "room": [
+       "d4",
+       9,
+       10
+      ]
+     }
+    ],
+    "moves": {
+     "8,6": {
+      "m": "face",
+      "d": "l",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d4_l_1": "u",
+       "al_rr_meowth_d4_l_2": "r",
+       "al_rr_meowth_d4_l_3": "d"
+      }
+     },
+     "9,6": {
+      "m": "face",
+      "d": "r",
+      "s": 8,
+      "turn": {
+       "al_rr_meowth_d4_r_1": "d",
+       "al_rr_meowth_d4_r_2": "l",
+       "al_rr_meowth_d4_r_3": "u"
+      }
+     }
     }
    },
    "d5": {
@@ -2548868,6 +2550015,1224 @@
       ]
      }
     ]
+   },
+   "bs352": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_352.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "b1",
+      5,
+      7
+     ],
+     "7,3": [
+      "bs353",
+      7,
+      10
+     ]
+    }
+   },
+   "bs353": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...N...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_353.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Poke Ball",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_electrode353"
+       ],
+       "event": {
+        "lines": [
+         "(You reach for the Poke Ball... it's an Electrode!)"
+        ],
+        "flag": "al_rr_electrode353",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "sm_skullgrunt.png",
+         "team": [
+          101
+         ],
+         "levels": [
+          58
+         ],
+         "movesets": {
+          "101": [
+           "DISCHARGE",
+           "SWIFT",
+           "SCREECH",
+           "SELF-DESTRUCT"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Electrode rolls away into the castle.)"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs352",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs354",
+      7,
+      10
+     ]
+    }
+   },
+   "bs354": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_354.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs353",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs355",
+      7,
+      10
+     ]
+    }
+   },
+   "bs355": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...N...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_355.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_rr_355_2892",
+      "event": {
+       "lines": [
+        "You found Iron Ball!"
+       ],
+       "gift_item": {
+        "IRON_BALL": 1
+       },
+       "flag": "al_item_rr_355_2892"
+      }
+     }
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs354",
+      7,
+      4
+     ]
+    }
+   },
+   "bs357": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_357.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "b1",
+      14,
+      7
+     ],
+     "7,3": [
+      "bs358",
+      7,
+      10
+     ]
+    }
+   },
+   "bs358": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_358.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs357",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs359",
+      7,
+      10
+     ]
+    }
+   },
+   "bs359": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_359.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs358",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs360",
+      7,
+      10
+     ]
+    }
+   },
+   "bs360": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc....N..ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_360.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_rr_360_2893",
+      "event": {
+       "lines": [
+        "You found Guard Spec.!"
+       ],
+       "gift_item": {
+        "GUARD_SPEC": 1
+       },
+       "flag": "al_item_rr_360_2893"
+      }
+     }
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs359",
+      7,
+      4
+     ]
+    }
+   },
+   "bs361": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_361.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "b2",
+      5,
+      7
+     ],
+     "7,3": [
+      "bs362",
+      7,
+      10
+     ]
+    }
+   },
+   "bs362": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc..N....ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_362.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_rr_362_2894",
+      "event": {
+       "lines": [
+        "You found Max Potion!"
+       ],
+       "gift_item": {
+        "MAX_POTION": 1
+       },
+       "flag": "al_item_rr_362_2894"
+      }
+     }
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs361",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs363",
+      7,
+      10
+     ]
+    }
+   },
+   "bs363": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...N...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_363.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Poke Ball",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_electrode363"
+       ],
+       "event": {
+        "lines": [
+         "(You reach for the Poke Ball... it's an Electrode!)"
+        ],
+        "flag": "al_rr_electrode363",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "sm_skullgrunt.png",
+         "team": [
+          101
+         ],
+         "levels": [
+          58
+         ],
+         "movesets": {
+          "101": [
+           "DISCHARGE",
+           "SWIFT",
+           "SCREECH",
+           "SELF-DESTRUCT"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Electrode rolls away into the castle.)"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs362",
+      7,
+      4
+     ],
+     "7,3": [
+      "bs364",
+      7,
+      10
+     ]
+    }
+   },
+   "bs364": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1..Nccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_364.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_rr_364_2891",
+      "event": {
+       "lines": [
+        "You found Rare Candy!"
+       ],
+       "gift_item": {
+        "RARE_CANDY": 1
+       },
+       "flag": "al_item_rr_364_2891"
+      }
+     }
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs363",
+      7,
+      4
+     ]
+    }
+   },
+   "bs365": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_365.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "b3",
+      5,
+      7
+     ],
+     "7,3": [
+      "bs366",
+      7,
+      10
+     ]
+    }
+   },
+   "bs366": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.N.....ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc...1...ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_366.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_rr_366_2890",
+      "event": {
+       "lines": [
+        "You found Revive!"
+       ],
+       "gift_item": {
+        "REVIVE": 1
+       },
+       "flag": "al_item_rr_366_2890"
+      }
+     }
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "7,11": [
+      "bs365",
+      7,
+      4
+     ]
+    }
    }
   },
   "inside": {
@@ -2570735,5 +2573100,245 @@
   },
   "theme": "cave",
   "split": true
+ },
+ "ULTRA_MEGALOPOLIS": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccecccceccccccccccccccccc",
+   "ccccccccccccccccc....c.ccccccccccccccccc",
+   "ccccccccccccccccc....c..cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc...........cccccccccccccc",
+   "ccccccccccccccc...........cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc...............ccccccccccc",
+   "cccccccccccccc...............ccccccccccc",
+   "ccccccccccccccc.............cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc....N..N.N.N.N..cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc...c............cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "MEGALO_TOWER"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_MEGALOPOLIS.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+      ]
+     },
+     "condition": [
+      "not:al_ultra_necrozma"
+     ]
+    },
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+      ]
+     },
+     "condition": [
+      "al_ultra_necrozma"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+      ]
+     },
+     "condition": [
+      "not:al_ultra_necrozma"
+     ]
+    },
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+      ]
+     },
+     "condition": [
+      "al_ultra_necrozma"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+      ]
+     },
+     "condition": [
+      "not:al_ultra_necrozma"
+     ]
+    },
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+      ]
+     },
+     "condition": [
+      "al_ultra_necrozma"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+      ]
+     },
+     "condition": [
+      "not:al_ultra_necrozma"
+     ]
+    },
+    {
+     "text": "Citizen",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+      ]
+     },
+     "condition": [
+      "al_ultra_necrozma"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Tower Guard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Tower Guard: The lift at the end of the plaza goes all the way to the top. Hurry!"
+      ]
+     },
+     "condition": [
+      "not:al_ultra_necrozma"
+     ]
+    },
+    {
+     "text": "Tower Guard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Tower Guard: The light is shining from the top of the tower again. You did that!"
+      ]
+     },
+     "condition": [
+      "al_ultra_necrozma"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "landings": [
+   [
+    20,
+    62
+   ]
+  ]
  }
 }

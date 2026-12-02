@@ -239,7 +239,7 @@ _add_person(_mm, *_art_near(_mm, 5, 10), [
          condition=["al_eevee_kagetora"])])
 _EEVEE_AT = [HAUOLI_OUTSKIRTS["rooms"]["school"], HEAHEA_CITY["rooms"]["hotel"], MALIE_CITY["rooms"]["community"],
              BLUSH_MOUNTAIN["rooms"]["plant"], HAUOLI_CEMETERY, IKI_TOWN, HANO_BEACH, SEAFOLK_VILLAGE["rooms"]["steelix"]]
-for (_nm, _sx, _sid, _lv, _mv, _key, _place), _em in zip(_EEVEE, _EEVEE_AT):
+for (_nm, _sx, _sid, _lv, _mv, _key, _where), _em in zip(_EEVEE, _EEVEE_AT):   # (not _place: alola.py's helper)
     _look = "sheet:kx_ace_%s.png" % _sx
     _add_person(_em, *_roomy(_em, *_mid(_em)), _fighter(
         _nm, _look, "al_eevee_" + _key, ["al_eevee_met"],
