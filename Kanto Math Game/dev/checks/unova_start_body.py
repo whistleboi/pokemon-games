@@ -97,9 +97,22 @@ from src.world import wild_tables as _wt
 check("239" in _wt.pool(_cx, "grass") and "240" in _wt.pool(_cx, "grass"),
       "the version changes the story, not the wild Pokemon: Elekid and Magby both in the Virbank Complex")
 _sp = g.loader.area_data["STORY_PROGRESSION"]
-check(any((a.get("area_boss") or {}).get("id") == 644 for a in _sp.values() if isinstance(a, dict))
-      and any((a.get("area_boss") or {}).get("id") == 643 for a in _sp.values() if isinstance(a, dict)),
-      "Zekrom and Reshiram both have a place: every species in one playthrough, whichever version")
+
+
+def _dragons(m):   # (each walked dragon BOSS: (id, its version))
+    out = []
+    for p in m["people"]:
+        for o in (p if isinstance(p, list) else [p]):
+            if isinstance(o, dict) and o.get("action") == "BOSS" and o["boss"]["id"] in (643, 644):
+                c = o.get("condition") or []
+                out.append((o["boss"]["id"], "WHITE_2" if "unova_version:WHITE_2" in c else "BLACK_2"))
+    return sorted(out)
+
+
+# (Jordan 12-01, questions/UNOVA.md 26: the crossed past keeps each version's dragon in both eras, the past's one shiny)
+check(_dragons(_tm["DRAGONSPIRAL_TOWER"]["rooms"]["top"]) == [(643, "WHITE_2"), (644, "BLACK_2")]
+      and _dragons(_tm["PAST_N_CASTLE"]["rooms"]["throne"]) == [(643, "WHITE_2"), (644, "BLACK_2")],
+      "each version's dragon stands walked today and two years ago: Zekrom for Black 2, Reshiram for White 2")
 from src.states.overworld.common import _fill_names
 check("Reshiram" in _fill_names(g, "the legendary Pokemon {legend}") or story.get_current_region() != "UNOVA",
       "the version's words in lines: {legend} is Reshiram")
