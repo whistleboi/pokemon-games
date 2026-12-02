@@ -42,7 +42,8 @@ in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has no
 out vec2 v_uv;
 out vec3 v_dark;
 out float v_y;
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; }
+out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
+void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; }
 """
 FRAG = """
 #version 330
@@ -51,11 +52,34 @@ uniform int kind;
 uniform vec3 tint;
 uniform float alpha;
 uniform int glass;
+uniform int terrain;   // (12-01, Hisui: the ground painted from the game's own layers - see Scene._terrain_part)
+uniform sampler2D splat_a;
+uniform sampler2D splat_b;
+uniform sampler2DArray layers;
+uniform int nlayers;
+uniform float reps[8];
+uniform vec3 wofs;
 in vec2 v_uv;
 in vec3 v_dark;
 in float v_y;
+in vec2 v_wp;
 out vec4 color;
 void main() {
+    if (terrain == 1) {   // (each layer's weight from the splat pictures, its picture repeating every reps[i] metres)
+        vec4 a = texture(splat_a, v_uv);
+        vec4 b = texture(splat_b, v_uv);
+        float w[8] = float[8](a.r, a.g, a.b, a.a, b.r, b.g, b.b, b.a);
+        vec2 m = v_wp * wofs.z + wofs.xy;
+        vec3 col = vec3(0.0);
+        float tw = 0.0;
+        for (int i = 0; i < 8; i++) {
+            if (i >= nlayers) break;
+            col += w[i] * texture(layers, vec3(m / reps[i], float(i))).rgb;
+            tw += w[i];
+        }
+        color = vec4(col / max(tw, 0.001) * (1.0 - v_dark) * tint, alpha);
+        return;
+    }
     vec4 c = texture(tex, v_uv);
     if (glass == 1) {   // (a tower's window panes, after everything solid: tinted, what's inside still showing)
         if (c.a < 0.05 || c.a > 0.95) discard;
@@ -115,6 +139,8 @@ def _context():
                         if ctx is None:
                             raise
             prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
+            prog["splat_a"].value, prog["splat_b"].value, prog["layers"].value = 1, 2, 3   # (a terrain part's own units)
+            prog["terrain"].value = 0
             _CTX["ctx"], _CTX["prog"], _CTX["mgl"] = ctx, prog, moderngl
         except Exception:
             _CTX["ctx"] = None
@@ -162,6 +188,7 @@ class Scene:
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
+            terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
             if ox or oz:
                 verts[:, 0] -= ox
                 verts[:, 2] -= oz
@@ -183,6 +210,8 @@ class Scene:
             if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
                 bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
+            if terr is not None:
+                self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
@@ -196,6 +225,37 @@ class Scene:
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
         self.fbo = None
         self._sprites = {}
+
+    def _terrain_part(self, data, i, ox, oz):
+        """A terrain part (12-01, Hisui's ground): its splat weights (tsa / tsb: PNG, 8 layers' weights in RGBA + RGBA over
+        the part's own UV square), its layers' pictures (tl<i>_<k>: JPEG, one a layer, made a mip-mapped array) and how
+        often each repeats (tr<i>, metres), and where the part's tiles sit in the world (to<i>: x, z metres of tile 0,
+        metres a tile). Drawn by the shader's terrain branch, so the ground keeps the game's own detail up close."""
+        ctx, mgl = _context(), _CTX["mgl"]
+        out = {}
+        for key, unit in (("tsa", 1), ("tsb", 2)):
+            sp = _picture(data[key + i])
+            t = ctx.texture((sp.shape[1], sp.shape[0]), 4, np.ascontiguousarray(sp).tobytes())
+            t.filter = (mgl.LINEAR, mgl.LINEAR)
+            t.repeat_x = t.repeat_y = False
+            out[unit] = t
+        n = 0
+        pics = []
+        while ("tl%s_%d" % (i, n)) in data.files and n < 8:
+            pics.append(_picture(data["tl%s_%d" % (i, n)])[..., :3])
+            n += 1
+        w, h = pics[0].shape[1], pics[0].shape[0]
+        arr = ctx.texture_array((w, h, n), 3, b"".join(np.ascontiguousarray(p[:h, :w]).tobytes() for p in pics))
+        arr.build_mipmaps()
+        arr.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR)
+        arr.repeat_x = arr.repeat_y = True
+        out[3] = arr
+        reps = np.ones(8, "f4")
+        reps[:n] = np.asarray(data["tr" + i], "f4")[:n]
+        to = np.asarray(data["to" + i], "f4")
+        out["reps"], out["n"] = reps.tobytes(), n
+        out["wofs"] = (float(to[0] + ox * to[2]), float(to[1] + oz * to[2]), float(to[2]))
+        return out
 
     def wz(self, fx, fy):
         """Where grid position (fx, fy) stands in the scene, north-south (tiles): fy itself, but in a room whose walk grid
@@ -458,7 +518,16 @@ class Scene:
             prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
             if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
                 ctx.enable(_CTX["mgl"].CULL_FACE)
+            terr = self.__dict__.get("_terr", {}).get(id(vao))
+            if terr is not None:   # (the ground from the game's own layers: Scene._terrain_part)
+                for unit in (1, 2, 3):
+                    terr[unit].use(unit)
+                prog["terrain"].value, prog["nlayers"].value = 1, terr["n"]
+                prog["reps"].write(terr["reps"])
+                prog["wofs"].value = terr["wofs"]
             vao.render()
+            if terr is not None:
+                prog["terrain"].value = 0
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
