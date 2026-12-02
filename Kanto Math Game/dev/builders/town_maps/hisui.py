@@ -1858,6 +1858,186 @@ for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
 
 
+# ================================================================================================ batch 7: the post-game
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) After the credits (beat_hisui_champion), PLA's
+# missions 20-27, in our words: Volo's lead - an alpha Vespiquen in Grueling Grove and the Stone Plate; Cogita's five
+# plates: the lake trio caught (the Draco Plate), Heatran in the Lava Dome Sanctum (Iron), Cresselia at Moonview (Dread),
+# Regigigas behind Snowpoint's Plate Door (Blank), Kamado's rematch at Prelude Beach (Fist); Cogita's Pixie Plate, Volo at
+# the Sacred Plaza, then Volo's betrayal at the temple, Giratina twice (Spooky Plate); the Hisui Pokedex done, the Azure
+# Flute, Arceus. And Turnback Cave's Giratina, and the Forces of Nature where the file's spawners stand (Tornadus,
+# Thundurus, Landorus; Enamorus once the three are caught). Levels: the game's own tables (the legends Lv. 70; the
+# story's alpha Vespiquen isn't in them: 60), teams its trainer files (trdata_trainer09_02 Kamado, 10_01 Volo).
+# Places opened here (shut till now): the Lava Dome Sanctum off Firespit Island, Turnback Cave off Spring Path, the
+# Snowpoint Temple's B1 / B2 behind the Plate Door.
+POST = "beat_hisui_champion"
+DEX_DONE = W + "dex_complete"   # (the Hisui Pokedex caught: asked of the Hisui session 12-02)
+LATE7 = {}
+PLATES5 = ["hi_draco_plate", "hi_iron_plate", "hi_dread_plate", "hi_blank_plate", "hi_fist_plate"]
+
+# ---- the places
+LAVA = _base("LAVA_DOME_SANCTUM")
+LAVA["theme"] = "cave"
+_wire("LAVA_DOME_SANCTUM", LAVA, {"FIRESPIT_ISLAND": 1})
+_wire("FIRESPIT_ISLAND", COAST_MAPS["FIRESPIT_ISLAND"], {"LAVA_DOME_SANCTUM": 1})
+TURN = _base("TURNBACK_CAVE")
+TURN["theme"] = "cave"
+_wire("TURNBACK_CAVE", TURN, {"SPRING_PATH": 1})
+_wire("SPRING_PATH", COAST_MAPS["SPRING_PATH"], {"TURNBACK_CAVE": 1})
+TB1, TB2 = _base("SNOWPOINT_TEMPLE_B1"), _base("SNOWPOINT_TEMPLE_B2")
+for _m in (TB1, TB2):
+    _m["theme"] = "cave"
+_wire("SNOWPOINT_TEMPLE_B1", TB1, {"SNOWPOINT_TEMPLE_1F": 1, "SNOWPOINT_TEMPLE_B2": 1})
+_wire("SNOWPOINT_TEMPLE_B2", TB2, {"SNOWPOINT_TEMPLE_B1": 1})
+_T1 = ICE_MAPS["SNOWPOINT_TEMPLE_1F"]
+_wire("SNOWPOINT_TEMPLE_1F", _T1, {"SNOWPOINT_TEMPLE_B1": 1})
+_pd = next(d for d in GEO["SNOWPOINT_TEMPLE_1F"]["doors"] if d["id"] == "PLATE_DOOR")
+_T1.setdefault("barred", []).append({"tiles": [[_pd["x"], _pd["y"]]], "until": {"condition": ["hi_plate_door"]},
+                                     "lines": ["A great stone door, carved with the shapes of plates. It won't budge."]})
+LATE7.update({"LAVA_DOME_SANCTUM": LAVA, "TURNBACK_CAVE": TURN, "SNOWPOINT_TEMPLE_B1": TB1, "SNOWPOINT_TEMPLE_B2": TB2})
+for _k, _m in (("LAVA_DOME_SANCTUM", LAVA), ("TURNBACK_CAVE", TURN), ("SNOWPOINT_TEMPLE_B2", TB2)):
+    _m["boss_spot"] = list(_far(_m, _k))   # (hisui_areas BOSSES: Heatran, Giratina, Regigigas)
+
+
+def _plate(m, key, x, y, who, look, flag, item, cond, lines):
+    """Someone who hands you a plate once its legend is caught or beaten."""
+    _add6(m, key, x, y, _ev(who, look, {"flag": flag, "gift_item": {item: 1}, "lines": list(lines)}, cond))
+
+
+# ---- mission 20: the researcher of myths
+_add6(_DH, "DEERTRACK_HEIGHTS", 20, 118, [
+    _ev("Volo", VOLO, {"flag": "hi_volo_lead", "lines": [
+        "Volo: Back from the festival? I've been studying old carvings - a tale of someone who works with Pokemon to gather"
+        " the pieces of an all-encompassing god... Arceus.",
+        "Volo: Your Plates have carvings on their backs! Let's gather them all, together. First: Grueling Grove, to the"
+        " north-east. Something strong lives there."]}, [POST, "not:hi_volo_lead"]),
+])
+_GG = FIELD_MAPS["GRUELING_GROVE"]
+_GG["boss_spot"] = list(_reach_near(_GG, 75, 39))
+_plate(_GG, "GRUELING_GROVE", 77, 41, "Volo", VOLO, "hi_stone_plate", "STONE_PLATE", ["hi_vespiquen_beaten", "not:hi_stone_plate"], [
+    "Volo: Look - it was guarding this! The Stone Plate. Let's show Mistress Cogita.", "{player_name} received the Stone Plate!"])
+_add6(_GG, "GRUELING_GROVE", 79, 41, _go("Volo", VOLO, "ANCIENT_RETREAT", *AR_LAND, ["Volo: To the Ancient Retreat!"],
+                                         ["hi_stone_plate", "not:hi_plate_tasks"]))
+_add6(AR, "ANCIENT_RETREAT", 39, 27, [
+    _ev("Cogita", COGITA, {"flag": "hi_plate_tasks", "lines": [
+        "Cogita: A plate. The old tales speak of more: one the lakes' three beings keep, one in the fire mountain, one with"
+        " the moon's own Pokemon, one behind a sealed door in the snow, and one... a man by the sea has it.",
+        "Volo: Five! I'll dig through my notes. You go and find them."]}, ["hi_stone_plate", "not:hi_plate_tasks"]),
+    _ev("Cogita", COGITA, {"flag": "hi_pixie_plate", "gift_item": {"PIXIE_PLATE": 1}, "lines": [
+        "Cogita: All five? ...Then have this one too. I've been using it to chop vegetables. The Pixie Plate.",
+        "Volo: Statues of Dialga and Palkia stand at the Sacred Plaza. Meet me there.", "{player_name} received the Pixie Plate!"]},
+        PLATES5 + ["not:hi_pixie_plate"]),
+])
+_add6(AR, "ANCIENT_RETREAT", 49, 28, _go("Back to Jubilife", GUARD_M, "HISUI_JUBILIFE", 76, 28, [
+    "Guard: Heading back to the village?"], [POST, "not:world:hisui_story:banished"]))   # (the Retreat's way out, after the credits)
+
+# ---- mission 21: the plate of the lakes
+_add6(JUB, "JUBILIFE_VILLAGE", 75, 31, [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_kamado_msg", "lines": [
+        "Kamado: A message from Cogita: you're gathering plates for Volo. I have one too. Meet me at Prelude Beach when"
+        " you're ready."]}, ["hi_plate_tasks", "not:hi_kamado_msg"]),
+])
+_TRIO = ["hi_mesprit_caught", "hi_azelf_caught", "hi_uxie_caught"]
+for _cv in LAKES:
+    _plate(LATE_MAPS[_cv], _cv, 23, 60, "Volo", VOLO, "hi_draco_plate", "DRACO_PLATE", _TRIO + ["not:hi_draco_plate"], [
+        "Volo: All three beings of the lakes! And look what they left - the Draco Plate.", "{player_name} received the Draco Plate!"])
+
+# ---- mission 22: the plate of Firespit Island
+_add6(COAST_MAPS["GINKGO_LANDING"], "GINKGO_LANDING", 43, 58, [
+    _ev("Warden Palina", PALINA, {"flag": "hi_heatran_task", "lines": [
+        "Palina: Something's wrong on Firespit Island again - the dome by Molten Arena is roaring.",
+        "Irida: Iscan's already there. Go on - we'll follow."]}, ["hi_plate_tasks", "not:hi_heatran_task"]),
+])
+_plate(LAVA, "LAVA_DOME_SANCTUM", 18, 9, "Warden Iscan", ISCAN, "hi_iron_plate", "IRON_PLATE",
+       ["hi_heatran_caught", "not:hi_iron_plate"], ["Iscan: You caught it?! ...There was a plate under it. The Iron Plate.",
+                                                   "{player_name} received the Iron Plate!"])
+
+# ---- mission 23: the plate of Moonview Arena
+_add6(_MV, "MOONVIEW_ARENA", 34, 71, [
+    _ev("Warden Calaba", CALABA, {"flag": "hi_cresselia_task", "lines": [
+        "Calaba: You've heard? The moon's own Pokemon, Cresselia, has come down into the arena.",
+        "Melli: And I want it caught! Not by me. By you. Obviously."]}, ["hi_plate_tasks", "not:hi_cresselia_task"]),
+])
+_plate(_MV, "MOONVIEW_ARENA", 33, 72, "Warden Calaba", CALABA, "hi_dread_plate", "DREAD_PLATE",
+       ["hi_cresselia_caught", "not:hi_dread_plate"], ["Calaba: The moon's light left this behind. The Dread Plate.",
+                                                      "{player_name} received the Dread Plate!"])
+
+# ---- mission 24: the plate of Snowpoint Temple
+_pdx, _pdy = _open_near("SNOWPOINT_TEMPLE_1F", _pd["x"], _pd["y"] - 2)
+_add6(_T1, "SNOWPOINT_TEMPLE_1F", _pdx, _pdy, [
+    _ev("Adaman", ADAMAN6, {"flag": "hi_plate_door", "lines": [
+        "Adaman: This door's never opened. Sabi says nobody knows what's behind it.",
+        "Your plates glow... the carvings on the door glow back. With a deep grind, the door slides open!"]},
+        ["hi_plate_tasks", "not:hi_plate_door"]),
+])
+_plate(TB2, "SNOWPOINT_TEMPLE_B2", *_open_near("SNOWPOINT_TEMPLE_B2", 69, 140), "Warden Sabi", "sheet:hi_sabi.png",
+       "hi_blank_plate", "BLANK_PLATE", ["hi_regigigas_caught", "not:hi_blank_plate"],
+       ["Sabi: The titans' master, sleeping down here all this time... It left this. The Blank Plate.",
+        "{player_name} received the Blank Plate!"])
+
+# ---- mission 25: the plate of Prelude Beach
+_add6(BEACH, "PRELUDE_BEACH", 72, 34, [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_kamado7_battled", "heal": True, "lines": [
+        "Kamado: This is where you fell from the sky. I have a plate - and I'll give it only to someone who beats me."],
+        "battle": {"name": "Commander Kamado", "class": "GALAXY_TEAM", "sprite": "kamado.png", "team": [76, 36, 2050, 214, 143],
+                   "levels": [65, 65, 65, 65, 66], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Kamado: Hmph. The sky chose well."]}}}, ["hi_kamado_msg", "not:hi_kamado7_battled"]),
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_fist_plate", "gift_item": {"FIST_PLATE": 1}, "lines": [
+        "Kamado: As promised - the Fist Plate.", "{player_name} received the Fist Plate!"]},
+        ["hi_kamado7_battled", "not:hi_fist_plate"]),
+    _go("Commander Kamado", KAMADO, "ANCIENT_RETREAT", *AR_LAND, ["Kamado: Cogita will want to see that. Go."],
+        ["hi_fist_plate", "not:hi_pixie_plate"]),
+])
+
+# ---- mission 26: seeking the remaining plates - Volo, Giratina
+_SPL = HIGH_MAPS["SACRED_PLAZA"]
+_add6(_SPL, "SACRED_PLAZA", 107, 40, [
+    _ev("Volo", VOLO, {"flag": "hi_volo_plaza", "lines": [
+        "Volo: Dialga's statue, Palkia's... and here, where a third once stood. Giratina's.",
+        "Volo: Where would Giratina appear, I wonder? ...The Temple of Sinnoh, of course. Meet me at the top!"]},
+        ["hi_pixie_plate", "not:hi_volo_plaza"]),
+])
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px - 3, _py + 5, _go(
+    "The Temple of Sinnoh", "sheet:hi_security_m.png", "TEMPLE_OF_SINNOH_SKY", *SKY_LAND,
+    ["The temple's great doors stand open..."], ["hi_volo_plaza"]))
+_add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax + 2, _ay + 3, [
+    _ev("Volo", VOLO, {"flag": "hi_volo7_battled", "heal": False, "lines": [
+        "Volo: ...Seventeen plates. And I have the eighteenth. I tore the rift open, chasing Giratina, all to meet Arceus.",
+        "Volo: Every plate you gathered, you gathered for me. Now hand them over!"],
+        "battle": {"name": "Volo", "class": "GINKGO_GUILD", "sprite": "volo.png", "team": [442, 407, 468, 2040, 448, 445],
+                   "levels": [68, 68, 68, 68, 68, 68], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Volo: No... Giratina! Come!"]}}}, ["hi_volo_plaza", "not:hi_volo7_battled"]),
+    _ev("Volo", VOLO, {"flag": "hi_spooky_plate", "gift_item": {"SPOOKY_PLATE": 1}, "lines": [
+        "Volo: ...Beaten twice over. Fine. The last plate - the Spooky Plate. Do what you like with it.",
+        "{player_name} received the Spooky Plate!"]}, ["hi_giratina2", "not:hi_spooky_plate"]),
+])
+
+# ---- mission 27: the deified Pokemon
+_add6(JUB, "JUBILIFE_VILLAGE", 78, 31, [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_azure_flute", "gift_item": {"AZURE_FLUTE": 1}, "lines": [
+        "Laventon: Every Pokemon of Hisui, caught! Do you know what you've done? ...Then this is yours.",
+        "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh.", "{player_name} received the Azure Flute!"]},
+        ["hi_spooky_plate", DEX_DONE, "not:hi_azure_flute"]),
+])
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px + 3, _py + 5, _go(
+    "The Azure Flute", "mon:493", "TEMPLE_OF_SINNOH_SKY", *SKY_LAND,
+    ["You play the Azure Flute. The temple's doors answer..."], ["hi_azure_flute", "not:hi_arceus"]))
+_add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax - 2, _ay + 3, _ev("Arceus", "mon:493", {
+    "flag": "hi_arceus_given", "gift_pokemon": 493, "gift_level": 75, "lines": [
+        "Arceus: ...You met every life in this land. Take a part of me with you.", "{player_name} received Arceus!"]},
+    ["hi_arceus", "not:hi_arceus_given"]))
+
+# ---- the Forces of Nature (where the file's spawners stand) and Turnback Cave's Giratina: hisui_areas BOSSES
+for _maps, _k, _x, _y, _sea in ((ICE_MAPS, "BONECHILL_WASTES", 33, 59, False), (COAST_MAPS, "SANDS_REACH", 41, 24, True),
+                                (FIELD_MAPS, "RAMANAS_ISLAND", 11, 43, False), (MIRE_MAPS, "SCARLET_BOG", 67, 20, False)):
+    _maps[_k]["boss_spot"] = list(_reach_near(_maps[_k], _x, _y, sea=_sea) if _sea else _reach_near(_maps[_k], _x, _y))
+
+for _k, _m in LATE7.items():
+    _m["split"] = True
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
+
+
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
 # a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our

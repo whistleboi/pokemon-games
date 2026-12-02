@@ -606,6 +606,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE ALPHA VESPIQUEN",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_volo_lead",
+     "flag_condition": "not hi_vespiquen_beaten"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -631,7 +638,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 416,
+    "name": "Alpha Vespiquen",
+    "level": 60,
+    "victory_flag": "hi_vespiquen_beaten",
+    "condition": "hi_volo_lead",
+    "won": [
+     "The alpha Vespiquen drops - something gleams where it hovered."
+    ]
+   }
   },
   "HISUI_LAKE_VERITY": {
    "area_type": "wild_route",
@@ -1222,6 +1239,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE LANDORUS",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "beat_hisui_champion",
+     "flag_condition": "not hi_landorus_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -1254,7 +1278,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 645,
+    "name": "Landorus",
+    "level": 70,
+    "victory_flag": "hi_landorus_caught",
+    "condition": "beat_hisui_champion",
+    "won": [
+     "The ground stops shaking."
+    ]
+   }
   },
   "THE_HEARTWOOD": {
    "area_type": "wild_route",
@@ -1905,6 +1939,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE ENAMORUS",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_forces3",
+     "flag_condition": "not hi_enamorus_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -1944,7 +1985,27 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 905,
+    "name": "Enamorus",
+    "level": 70,
+    "victory_flag": "hi_enamorus_caught",
+    "condition": "hi_forces3",
+    "won": [
+     "A warm breeze, and Enamorus settles."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_tornadus_caught",
+       "hi_thundurus_caught",
+       "hi_landorus_caught"
+      ],
+      "condition": "beat_hisui_champion"
+     }
+    ]
+   }
   },
   "DRONING_MEADOW": {
    "area_type": "wild_route",
@@ -2220,6 +2281,10 @@
     {
      "text": "Windbreak Stand",
      "target_area": "WINDBREAK_STAND"
+    },
+    {
+     "text": "Turnback Cave",
+     "target_area": "TURNBACK_CAVE"
     }
    ],
    "next_area": "ISLESPY_SHORE",
@@ -2251,6 +2316,13 @@
      "text": "Windbreak Stand",
      "action": "EXIT",
      "target_area": "WINDBREAK_STAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Turnback Cave",
+     "action": "EXIT",
+     "target_area": "TURNBACK_CAVE",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -2390,6 +2462,10 @@
     {
      "text": "Lunker’s Lair",
      "target_area": "LUNKERS_LAIR"
+    },
+    {
+     "text": "Lava Dome Sanctum",
+     "target_area": "LAVA_DOME_SANCTUM"
     }
    ],
    "next_area": "SEAGRASS_HAVEN",
@@ -2435,6 +2511,13 @@
      "text": "Lunker’s Lair",
      "action": "EXIT",
      "target_area": "LUNKERS_LAIR",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lava Dome Sanctum",
+     "action": "EXIT",
+     "target_area": "LAVA_DOME_SANCTUM",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -2996,6 +3079,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE THUNDURUS",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "beat_hisui_champion",
+     "flag_condition": "not hi_thundurus_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -3028,7 +3118,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 642,
+    "name": "Thundurus",
+    "level": 70,
+    "victory_flag": "hi_thundurus_caught",
+    "condition": "beat_hisui_champion",
+    "won": [
+     "The thunderclouds part."
+    ]
+   }
   },
   "AIPOM_HILL": {
    "area_type": "wild_route",
@@ -3399,6 +3499,23 @@
     "won": [
      "Electrode's crackling dies down. It spins once, slowly... and rolls to a calm stop.",
      "Melli: Lord Electrode!"
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_cresselia_task"
+      ],
+      "id": 488,
+      "name": "Cresselia",
+      "level": 70,
+      "victory_flag": "hi_cresselia_caught",
+      "condition": "hi_cresselia_task",
+      "noble": null,
+      "no_catch": false,
+      "won": [
+       "Cresselia's glow softens."
+      ]
+     }
     ]
    }
   },
@@ -4657,6 +4774,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE TORNADUS",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "beat_hisui_champion",
+     "flag_condition": "not hi_tornadus_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -4696,7 +4820,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 641,
+    "name": "Tornadus",
+    "level": 70,
+    "victory_flag": "hi_tornadus_caught",
+    "condition": "beat_hisui_champion",
+    "won": [
+     "The wind drops."
+    ]
+   }
   },
   "AVALANCHE_SLOPES": {
    "area_type": "wild_route",
@@ -5123,6 +5257,10 @@
     {
      "text": "Snowpoint Temple 2F",
      "target_area": "SNOWPOINT_TEMPLE_2F"
+    },
+    {
+     "text": "Snowpoint Temple B1",
+     "target_area": "SNOWPOINT_TEMPLE_B1"
     }
    ],
    "next_area": "PEARL_SETTLEMENT",
@@ -5154,6 +5292,13 @@
      "text": "Snowpoint Temple 2F",
      "action": "EXIT",
      "target_area": "SNOWPOINT_TEMPLE_2F",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple B1",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_B1",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -5349,6 +5494,21 @@
     "condition": "hi_cogita_duty",
     "won": [
      "The alpha Goodra settles. Something stirs deeper in the cavern..."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_plate_tasks"
+      ],
+      "id": 481,
+      "name": "Mesprit",
+      "level": 70,
+      "victory_flag": "hi_mesprit_caught",
+      "condition": "hi_plate_tasks",
+      "won": [
+       "Mesprit is calm."
+      ]
+     }
     ]
    }
   },
@@ -5403,6 +5563,21 @@
     "condition": "hi_cogita_duty",
     "won": [
      "The alpha Overqwil backs off. Something stirs deeper in the cavern..."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_plate_tasks"
+      ],
+      "id": 482,
+      "name": "Azelf",
+      "level": 70,
+      "victory_flag": "hi_azelf_caught",
+      "condition": "hi_plate_tasks",
+      "won": [
+       "Azelf is calm."
+      ]
+     }
     ]
    }
   },
@@ -5457,6 +5632,21 @@
     "condition": "hi_cogita_duty",
     "won": [
      "The alpha Zoroark's illusion fades. Something stirs deeper in the cavern..."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_plate_tasks"
+      ],
+      "id": 480,
+      "name": "Uxie",
+      "level": 70,
+      "victory_flag": "hi_uxie_caught",
+      "condition": "hi_plate_tasks",
+      "won": [
+       "Uxie is calm."
+      ]
+     }
     ]
    }
   },
@@ -5693,6 +5883,48 @@
     "variants": [
      {
       "when": [
+       "hi_azure_flute"
+      ],
+      "id": 493,
+      "name": "Arceus",
+      "level": 75,
+      "victory_flag": "hi_arceus",
+      "condition": "hi_azure_flute",
+      "noble": null,
+      "won": [
+       "Arceus lowers its head."
+      ]
+     },
+     {
+      "when": [
+       "hi_giratina1"
+      ],
+      "id": 487,
+      "name": "Origin Giratina",
+      "level": 70,
+      "victory_flag": "hi_giratina2",
+      "condition": "hi_giratina1",
+      "noble": null,
+      "won": [
+       "Giratina sinks back into the rift..."
+      ]
+     },
+     {
+      "when": [
+       "hi_volo7_battled"
+      ],
+      "id": 487,
+      "name": "Giratina",
+      "level": 70,
+      "victory_flag": "hi_giratina1",
+      "condition": "hi_volo7_battled",
+      "noble": null,
+      "won": [
+       "Giratina reels - and changes shape!"
+      ]
+     },
+     {
+      "when": [
        "hi_ally_irida"
       ],
       "id": 483,
@@ -5702,6 +5934,216 @@
        "balm": "SPACE_BALM"
       }
      }
+    ]
+   }
+  },
+  "LAVA_DOME_SANCTUM": {
+   "area_type": "wild_route",
+   "route_name": "Lava Dome Sanctum",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Firespit Island",
+     "target_area": "FIRESPIT_ISLAND"
+    }
+   ],
+   "next_area": "FIRESPIT_ISLAND",
+   "battle_type": "cave",
+   "wild_pool_percentages": "LAVA_DOME_SANCTUM_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE HEATRAN",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_heatran_task",
+     "flag_condition": "not hi_heatran_caught"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Firespit Island",
+     "action": "EXIT",
+     "target_area": "FIRESPIT_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 485,
+    "name": "Heatran",
+    "level": 70,
+    "victory_flag": "hi_heatran_caught",
+    "condition": "hi_heatran_task",
+    "won": [
+     "The fire around Heatran dies down."
+    ]
+   }
+  },
+  "TURNBACK_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Turnback Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Spring Path",
+     "target_area": "SPRING_PATH"
+    }
+   ],
+   "next_area": "SPRING_PATH",
+   "battle_type": "cave",
+   "wild_pool_percentages": "TURNBACK_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE GIRATINA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_spooky_plate",
+     "flag_condition": "not hi_giratina_caught"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Spring Path",
+     "action": "EXIT",
+     "target_area": "SPRING_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 487,
+    "name": "Giratina",
+    "level": 70,
+    "victory_flag": "hi_giratina_caught",
+    "condition": "hi_spooky_plate",
+    "won": [
+     "The cave falls silent."
+    ]
+   }
+  },
+  "SNOWPOINT_TEMPLE_B1": {
+   "area_type": "wild_route",
+   "route_name": "Snowpoint Temple B1",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Snowpoint Temple 1F",
+     "target_area": "SNOWPOINT_TEMPLE_1F"
+    },
+    {
+     "text": "Snowpoint Temple B2",
+     "target_area": "SNOWPOINT_TEMPLE_B2"
+    }
+   ],
+   "next_area": "SNOWPOINT_TEMPLE_1F",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SNOWPOINT_TEMPLE_B1_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Snowpoint Temple 1F",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_1F",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple B2",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_B2",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SNOWPOINT_TEMPLE_B2": {
+   "area_type": "wild_route",
+   "route_name": "Snowpoint Temple B2",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Snowpoint Temple B1",
+     "target_area": "SNOWPOINT_TEMPLE_B1"
+    }
+   ],
+   "next_area": "SNOWPOINT_TEMPLE_B1",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SNOWPOINT_TEMPLE_B2_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE REGIGIGAS",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_plate_door",
+     "flag_condition": "not hi_regigigas_caught"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Snowpoint Temple B1",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_B1",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 486,
+    "name": "Regigigas",
+    "level": 70,
+    "victory_flag": "hi_regigigas_caught",
+    "condition": "hi_plate_door",
+    "won": [
+     "Regigigas goes still."
     ]
    }
   }
@@ -6752,5 +7194,11 @@
  "TEMPLE_OF_SINNOH_PERCENTAGES": {},
  "TEMPLE_STAIRWAY_PERCENTAGES": {},
  "TEMPLE_STAIRWAY_TOP_PERCENTAGES": {},
- "TEMPLE_OF_SINNOH_SKY_PERCENTAGES": {}
+ "TEMPLE_OF_SINNOH_SKY_PERCENTAGES": {},
+ "LAVA_DOME_SANCTUM_PERCENTAGES": {
+  "485": 100
+ },
+ "TURNBACK_CAVE_PERCENTAGES": {},
+ "SNOWPOINT_TEMPLE_B1_PERCENTAGES": {},
+ "SNOWPOINT_TEMPLE_B2_PERCENTAGES": {}
 }
