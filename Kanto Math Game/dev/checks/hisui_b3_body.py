@@ -73,8 +73,8 @@ check(bool(opts(_tm["VEILSTONE_CAPE"], "Warden Palina")) and bool(opts(_tm["AIPO
 food = [c for c in opts(_tm["AIPOM_HILL"], "Warden Iscan") if (c.get("event") or {}).get("flag") == "hi_basculegion_food"]
 check(bool(food) and "world:hisui_story:caught:356" in food[0]["condition"], "Iscan's food needs a Dusclops caught")
 sis = {n: [c for c in opts(fs, n) if (c.get("event") or {}).get("battle")] for n in ("Coin", "Charm", "Clover")}
-check(all(sis.values()) and [sis[n][0]["event"]["battle"]["team"][0] for n in ("Coin", "Charm", "Clover")] == [454, 94, 432],
-      "the Miss Fortune sisters at Molten Arena: Toxicroak, Gengar, Purugly")
+check(all(sis.values()) and [sis[n][0]["event"]["battle"]["team"] for n in ("Coin", "Clover", "Charm")] == [[454], [460], [112, 94]],
+      "the Miss Fortune sisters at Molten Arena: Coin's Toxicroak, Clover's Abomasnow, Charm's Rhydon + Gengar")
 b = _sp["FIRESPIT_ISLAND"]["area_boss"]
 check(b["id"] == 2040 and b["level"] == 36 and b["condition"] == "hi_volcano_balms" and b["noble"]["balm"] == "VOLCANO_BALM"
       and fs.get("boss_spot"), f"Firespit Island: {b['name']} Lv. 36, a Noble battle with Volcano Balms")
@@ -89,7 +89,7 @@ st = walked("VEILSTONE_CAPE", (_wx, _wy))
 go(_dx, _dy)
 st = until(("DungeonState",), 200)
 check(getattr(st, "area_key", None) == "FIRESPIT_ISLAND", f"on Basculegion: Veilstone Cape -> Firespit Island by sea ({getattr(st, 'area_key', None)})")
-flags.update({"hi_fs_coin": True, "hi_fs_charm": True, "hi_fs_sisters": True, "hi_volcano_balms": True})
+flags.update({"hi_fs_coin": True, "hi_fs_clover": True, "hi_fs_sisters": True, "hi_volcano_balms": True})
 story.game.data.data.setdefault("bag", {})
 bx, by = fs["boss_spot"]
 _art = fs["art"]

@@ -2576734,17 +2576734,17 @@
      "action": "EVENT",
      "_look": "sheet:hi_clover.png",
      "event": {
-      "flag": "hi_fs_sisters",
+      "flag": "hi_fs_clover",
       "heal": true,
       "lines": [
-       "Clover: Nobody beats all three Miss Fortune sisters!"
+       "Clover: Stand back, sisters - I'll handle this one. Go, Abomasnow!"
       ],
       "battle": {
        "name": "Clover",
        "class": "BANDIT",
        "sprite": "clover.png",
        "team": [
-        432
+        460
        ],
        "levels": [
         34
@@ -2576760,8 +2576760,8 @@
       }
      },
      "condition": [
-      "hi_fs_charm",
-      "not:hi_fs_sisters"
+      "hi_fs_coin",
+      "not:hi_fs_clover"
      ]
     },
     {
@@ -2576774,7 +2576774,7 @@
      },
      "_look": "sheet:hi_clover.png",
      "condition": [
-      "hi_fs_sisters",
+      "hi_fs_clover",
       "not:hi_arcanine_calmed"
      ]
     }
@@ -2576836,20 +2576836,22 @@
      "action": "EVENT",
      "_look": "sheet:hi_charm.png",
      "event": {
-      "flag": "hi_fs_charm",
+      "flag": "hi_fs_sisters",
       "heal": true,
       "lines": [
-       "Charm: Coin lost? Then it's my turn, little survey kid."
+       "Charm: Oh, look. The pest again. I have a score to settle with the Galaxy Team - and you'll pay it."
       ],
       "battle": {
        "name": "Charm",
        "class": "BANDIT",
        "sprite": "charm.png",
        "team": [
+        112,
         94
        ],
        "levels": [
-        33
+        34,
+        35
        ],
        "rewards": {
         "balls": 3
@@ -2576862,8 +2576864,8 @@
       }
      },
      "condition": [
-      "hi_fs_coin",
-      "not:hi_fs_charm"
+      "hi_fs_clover",
+      "not:hi_fs_sisters"
      ]
     },
     {
@@ -2576876,7 +2576878,7 @@
      },
      "_look": "sheet:hi_charm.png",
      "condition": [
-      "hi_fs_charm",
+      "hi_fs_sisters",
       "not:hi_arcanine_calmed"
      ]
     }
