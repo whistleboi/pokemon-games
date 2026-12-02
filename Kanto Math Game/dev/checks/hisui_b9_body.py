@@ -1,0 +1,121 @@
+# Hisui batch 9 (12-02, hisui-2): PLA's side requests the earlier batches didn't take - Vessa's wisps (request #22),
+# the Unown search, and the rest from the game file's own text.
+# Glue after harness_head.py:  bash dev/checks/run.sh hisui_b9
+import json
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+flags = story.story_flags
+J = _tm["HISUI_JUBILIFE"]
+
+
+def opts(m, text=None):
+    return [c for o in m.get("people", []) for c in (o if isinstance(o, list) else [o])
+            if isinstance(c, dict) and (text is None or c.get("text") == text)]
+
+
+def every(pred):
+    out = []
+    for k, m in _tm.items():
+        if not isinstance(m, dict):
+            continue
+        for mm in [m] + list((m.get("rooms") or {}).values()):
+            out += [(k, c) for c in opts(mm) if isinstance(c.get("event"), dict) and pred(c["event"])]
+    return out
+
+
+def ev(m, flag):
+    return next((c for c in opts(m) if (c.get("event") or {}).get("flag") == flag), None)
+
+
+def _holds(x):
+    neg = x.startswith("not:")
+    k = x[4:] if neg else x
+    v = story.special_condition(k)
+    v = bool(flags.get(k)) if v is None else bool(v)
+    return v != neg
+
+
+def live(c):
+    return c is not None and all(_holds(x) for x in c.get("condition") or [])
+
+
+class _St:
+    game = g
+
+
+for _f in ("received_starter_hisui", "hi_credits", "beat_hisui_champion", "move_offer_hisui"):
+    flags[_f] = True
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 11)]
+from src.world import hisui_collect as HC
+
+print("1) Vessa's wisps (request #22)")
+CO = g.loader.area_data.get("HISUI_COLLECT", {})
+wisps = every(lambda e: e.get("world") == "hisui_collect" and e.get("wisp"))
+check(len(CO.get("wisps", [])) == 108 and len({c["event"]["wisp"] for _k, c in wisps}) == 107,
+      f"the file's 107 wisps on the maps, and the last one (MKRG_ID_LAST) ({len(wisps)})")
+vs = [c for c in opts(J, "Vessa")]
+check(len(vs) == 2 and "time:night" in vs[0]["condition"] and vs[0]["event"].get("gift_item") == {"ODD_KEYSTONE": 1},
+      "Vessa in Jubilife at night: the Odd Keystone")
+for k in [k for k in flags if k.startswith(("hi_wisp", "hi_vessa", "hi_unown", "hi_spiritomb", "hi_odd"))]:
+    del flags[k]
+check(not HC.condition(story, "wisp:1"), "no wisps seen without the Odd Keystone")
+flags["hi_odd_keystone"] = True
+check(HC.condition(story, "wisp:1"), "with it, they show")
+heard = []
+for n in range(1, 41):
+    HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
+check(HC.found(story) == 40 and "(40 of 107)" in heard[-1][-1], "each wisp drawn in, counted")
+s0 = story.inventory.get("STAR_PIECE", 0)
+HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)
+check(story.inventory.get("STAR_PIECE", 0) == s0 + 2 and flags.get("hi_vessa_paid") == 2, "Vessa's prize every 20 wisps")
+for n in range(41, 108):
+    HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
+HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)
+check(flags.get("hi_wisps_all") and "Shrouded Ruins" in " ".join(heard[-1]), "all 107: Vessa sends you to the Shrouded Ruins")
+last = [(k, c) for k, c in every(lambda e: e.get("seal") or e.get("spiritomb"))]
+check(len(last) == 2 and last[0][0] == last[1][0], f"the last wisp's spot: Vessa, then the strange presence ({last and last[0][0]})")
+HC.event(_St(), {"world": "hisui_collect", "seal": True}, [], heard.append)
+check(flags.get("hi_wisps_sealed") and "strange Pokemon" in heard[-1][-1], "the seal: the Odd Keystone gone, something stirs")
+
+print("2) the Unown search")
+un = every(lambda e: e.get("world") == "hisui_collect" and e.get("unown"))
+letters = sorted(c["event"]["unown"] for _k, c in un)
+check(len(un) == 28 and set(letters) == set("abcdefghijklmnopqrstuvwxyz!?"), "the file's 28 Unown spots, A-Z, ! and ?")
+lav = ev(J, "hi_unown_prize")
+check(lav is not None and not live(lav), "Laventon's Unown prize waits on all 28")
+
+print("3) in the game: a wisp, an Unown, Spiritomb")
+k, c = next((k, c) for k, c in un if c["event"]["unown"] == "q")
+x, y = c["event"]["at"]
+st = walked(k, (x, y + 1)) if _tm[k].get("art") and k != "HISUI_JUBILIFE" else None
+if st is not None:
+    HC.event(st, c["event"], [], lambda ls: said.extend(ls))
+    enc = getattr(st, "encounter", None)
+    _pl = getattr(enc, "payload", None)
+    check(enc is not None and int(_pl.id) == 201 and (str(getattr(_pl, "form", "")).lower() == "q"
+                                                     or str(getattr(_pl, "name", "")).upper().startswith("Q "))
+          and flags.get("hi_unown_q"), f"walking up to the Q spot on {k}: a Q Unown ({_pl and (_pl.name, _pl.form)})")
+k, c = last[1]
+x, y = c["event"]["at"]
+st = walked(k, (x, y + 1))
+HC.event(st, c["event"], [], lambda ls: said.extend(ls))
+enc = getattr(st, "encounter", None)
+check(enc is not None and int(enc.payload.id) == 442 and enc.payload.level == HC.SPIRITOMB_LV and flags.get("hi_spiritomb_met"),
+      f"Spiritomb at the Shrouded Ruins, Lv. {HC.SPIRITOMB_LV}")
+for n in range(1, 29):
+    flags["hi_unown_" + "abcdefghijklmnopqrstuvwxyz!?"[n - 1]] = True
+check(live(lav), "all 28 Unown: Laventon's prize")
+print(f"##### {len(fails)} failures")
