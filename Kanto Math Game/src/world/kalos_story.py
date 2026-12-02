@@ -73,6 +73,10 @@ def _stone(story, pid):
     return KANTO[pid][1]
 
 
+# (12-02: what of a world event this module sees to itself - common._run_story_event does the rest: a Sky Trainer's flag is the battle's, set when you win; the Star Piece lady's when she gives it)
+EVENT_HANDLES = ("flag",)
+
+
 def event(state, ev, lines, show):
     """{"world": "kalos_story", "kanto_starter": true}: Sycamore's second Pokemon, chosen from Bulbasaur, Charmander and
     Squirtle at Lv. 10, and its Mega Stone (X / Y, the Lab's third floor; Bulbapedia's walkthrough, part 3)."""

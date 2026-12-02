@@ -66,6 +66,10 @@ def condition(story, arg):
     return False
 
 
+# (12-02: what of a world event this module sees to itself - common._run_story_event does the rest: Mai's flute and the ranks: set here)
+EVENT_HANDLES = ("flag", "gift_item")
+
+
 def event(state, ev, lines, show):
     story = state.game.story_manager
     out = list(lines or [])
