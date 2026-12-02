@@ -87,7 +87,7 @@ print("1) the Journal")
 ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = ["kalos_za%d" % i for i in range(90, 102)]
 check(all(k in ms for k in za), f"missions kalos_za90-101 ({sum(k in ms for k in za)} of 12)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["KALOS"]
+qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 arcs = [a["title"] for a in qb]
 check("The One That Gives, the One That Takes" in arcs and arcs.index("The One That Gives, the One That Takes") > arcs.index("Operation Protect Lumiose"),
       "its own Quest Book arc, after 14c's")

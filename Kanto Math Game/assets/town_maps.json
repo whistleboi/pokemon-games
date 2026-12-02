@@ -2396331,7 +2396331,7 @@
        359
       ],
       "levels": [
-       44
+       33
       ],
       "rewards": {
        "balls": 4
@@ -2396838,7 +2396838,7 @@
        354
       ],
       "levels": [
-       57
+       46
       ],
       "rewards": {
        "balls": 4
@@ -2399786,11 +2399786,14 @@
     "flag": "za_got_absol",
     "cast": [],
     "call": [
-     "(The pink glow fades. Something glitters where it stood: the Absolite!)"
+     "(The pink glow fades. Something glitters where it stood: the Absolite!)",
+     "AZ: You calmed it without Mega Evolution. Take this Mega Ring - you will need it.",
+     "AZ: And the Absol, it seems, wants to go with you."
     ],
     "event": {
      "gift_item": {
-      "ABSOLITE": 1
+      "ABSOLITE": 1,
+      "MEGA_RING": 1
      },
      "gift_pokemon": 359,
      "gift_level": 28
@@ -2400194,7 +2400197,7 @@
        323
       ],
       "levels": [
-       50
+       39
       ],
       "rewards": {
        "balls": 4
@@ -2400457,7 +2400460,7 @@
        3
       ],
       "levels": [
-       69
+       58
       ],
       "rewards": {
        "balls": 4
@@ -2400527,7 +2400530,7 @@
        303
       ],
       "levels": [
-       64
+       53
       ],
       "rewards": {
        "balls": 4
@@ -2400565,7 +2400568,7 @@
        248
       ],
       "levels": [
-       74
+       63
       ],
       "rewards": {
        "balls": 4
@@ -2429578,7 +2429581,7 @@
        478
       ],
       "levels": [
-       69
+       58
       ],
       "rewards": {
        "balls": 4
@@ -2429822,7 +2429825,7 @@
        71
       ],
       "levels": [
-       50
+       39
       ],
       "rewards": {
        "balls": 4
@@ -2431969,7 +2431972,7 @@
        701
       ],
       "levels": [
-       57
+       46
       ],
       "rewards": {
        "balls": 4
@@ -2436397,7 +2436400,7 @@
        181
       ],
       "levels": [
-       64
+       53
       ],
       "rewards": {
        "balls": 4
@@ -2436914,7 +2436917,7 @@
        15
       ],
       "levels": [
-       57
+       46
       ],
       "rewards": {
        "balls": 4
@@ -2442536,7 +2442539,7 @@
        149
       ],
       "levels": [
-       74
+       63
       ],
       "rewards": {
        "balls": 4
@@ -2442655,7 +2442658,7 @@
        689
       ],
       "levels": [
-       64
+       53
       ],
       "rewards": {
        "balls": 4
@@ -2442693,7 +2442696,7 @@
        80
       ],
       "levels": [
-       50
+       39
       ],
       "rewards": {
        "balls": 4
@@ -2444878,7 +2444881,7 @@
        334
       ],
       "levels": [
-       69
+       58
       ],
       "rewards": {
        "balls": 4
