@@ -148,4 +148,9 @@ for rk, at in (("a1", (9, 10)), ("bs355", (7, 10)), ("c3", (9, 10)), ("d1", (9, 
     st = walked("ROCKET_CASTLE", at, floor=_rf[rk])
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_{rk}.png")
     check(True, f"{rk} drawn")
+print("A4) Ultra Megalopolis's plaza")
+um = T["ULTRA_MEGALOPOLIS"]
+check(um["exits"].get("e") == "MEGALO_TOWER" and um.get("landings"), "the plaza, walked: the Warp Ride lands you there, the lift up the tower")
+st = walked("ULTRA_MEGALOPOLIS", tuple(um["landings"][0]))
+st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_plaza.png")
 print(f"##### {len(fails)} failures")

@@ -228,3 +228,31 @@ _add_person(_mr, *_art_near(_mr, 10, 6), [
                                 "Lusamine: ...Beautiful. Perhaps the world is beautiful just as it is.", balls=5)}},
     _say("Lusamine", "Lusamine: Faba is an intern now. He'll be mopping floors for a good long while.",
          _look="sheet:al_lusamine.png", condition=["al_rr_lusamine"])])
+
+# ---------------------------------------------------------------- A4: Ultra Space and the altar
+# Ultra Megalopolis's plaza (Ultra Moon's zone 322), walked: the Warp Ride sets you down at its south end; the lift at
+# the tower's foot (its north end) carries you up Megalo Tower (USUM part 25 - the file moves you by cut-scene).
+# Its five people (Ultra Moon's 346-349 the Ultra Recon Squad's citizens, 368 a guard by the tower).
+_um_rows = GEO["ULTRA_MEGALOPOLIS"]["rows"]
+_um_open = [(x, y) for y, r in enumerate(_um_rows) for x, c in enumerate(r) if c in '."s']
+_um_top = min(y for x, y in _um_open)
+_um_bot = max(y for x, y in _um_open)
+_dark = "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+_lit = "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+ULTRA_MEGALOPOLIS = route("ULTRA_MEGALOPOLIS", {
+    n: [_say("Citizen", _dark, condition=["not:" + ULTRA_DONE]), _say("Citizen", _lit, condition=[ULTRA_DONE])]
+    for n in (1, 2, 3, 4)} | {5: [
+        _say("Tower Guard", "Tower Guard: The lift at the end of the plaza goes all the way to the top. Hurry!",
+             condition=["not:" + ULTRA_DONE]),
+        _say("Tower Guard", "Tower Guard: The light is shining from the top of the tower again. You did that!",
+             condition=[ULTRA_DONE])]})
+_rows_set(ULTRA_MEGALOPOLIS, [(x, y) for x, y in _um_open if y == _um_top], "e")
+ULTRA_MEGALOPOLIS["exits"]["e"] = "MEGALO_TOWER"
+ULTRA_MEGALOPOLIS["landings"] = [list(min(((x, y) for x, y in _um_open if y >= _um_bot - 1),
+                                          key=lambda t: abs(t[0] - 20)))]
+MAPS["ULTRA_MEGALOPOLIS"] = ULTRA_MEGALOPOLIS
+for _o in _opts19(MAPS["ALTAR_SUNNE_MOONE"]["rooms"]["top"]):
+    if (_o.get("event") or {}).get("travel") == "MEGALO_TOWER":
+        _o["event"]["travel"] = "ULTRA_MEGALOPOLIS"
+        _o["event"]["land_floor"] = [0] + ULTRA_MEGALOPOLIS["landings"][0]
+        _o["event"]["lines"][-1] = "(You fly through Ultra Space... and land in a city without light.)"
