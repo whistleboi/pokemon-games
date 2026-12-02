@@ -185,4 +185,9 @@ um = T["ULTRA_MEGALOPOLIS"]
 check(um["exits"].get("e") == "MEGALO_TOWER" and um.get("landings"), "the plaza, walked: the Warp Ride lands you there, the lift up the tower")
 st = walked("ULTRA_MEGALOPOLIS", tuple(um["landings"][0]))
 st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_plaza.png")
+_rc_art = T["ROYAL_AVENUE"]["rooms"]["center"]["art"]
+_cx = min(((x, y) for y, r in enumerate(_rc_art) for x, c in enumerate(r) if c == "."), key=lambda t: abs(t[0] - len(_rc_art[0]) // 2) + abs(t[1] - len(_rc_art) * 2 // 3))
+story.story_flags.pop("beat_alola_champion", None); story.current_area_key = "ROYAL_AVENUE"; g.walk_town_pos = ("ROYAL_AVENUE", _cx, (0, -1)); g.walk_town_room = ("ROYAL_AVENUE", "center")
+g.change_state(CityState(g)); settle(30)
+g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_center.png")
 print(f"##### {len(fails)} failures")
