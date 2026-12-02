@@ -555,7 +555,8 @@ def way_on_water(recipe, floor, target):
         return False
     from src.dungeon import art as _art
     grid, letters = f.get("art") or [], {c for c, t in (f.get("exits") or {}).items() if t == target}
-    wet = [c in "wu" or _art.at_sea(grid, x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c in letters]
+    sea = set("wu") | set((recipe.get("art") or {}).get("surf_exits") or ()) | set(f.get("surf_exits") or ())   # (a map's own sea letters: Hisui)
+    wet = [c in sea or _art.at_sea(grid, x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c in letters]
     return None if not wet else all(wet) if all(wet) or not any(wet) else None
 
 
@@ -722,6 +723,9 @@ def art_recipe(m):
         rows.append("".join(out))
     legend.update({c: {"exit": t} for c, t in exits.items() if not c.isupper()})
     for c in "wu":  # (a way out across the sea: you surf onto it)
+        if c in exits:
+            legend[c] = {"exit": exits[c], "surf": True}
+    for c in m.get("surf_exits") or ():  # (a map's own sea ways out, any letter: Hisui's coast meets several maps by sea)
         if c in exits:
             legend[c] = {"exit": exits[c], "surf": True}
     for c in "<>^v":  # (one of the other ways out, where every tile of it lies out on the water: Route 124's four sides)
