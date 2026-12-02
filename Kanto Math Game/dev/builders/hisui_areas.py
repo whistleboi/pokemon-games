@@ -1,0 +1,73 @@
+"""Hisui's area entries (12-01): assets/hisui_area_data.json STORY_PROGRESSION, one per walked map in
+dev/builders/town_maps/hisui.py - its name (the game's own place name), town or route, its ways out (travel options
+and the route menu's exits, as the walker needs them: an exit only works if the area lists its target), its wild pool
+(dev/builders/hisui_wild.py), and story bosses (the Nobles: "area_boss"). Then the wild pools.
+
+    python dev/builders/hisui_areas.py
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+sys.path.insert(0, GAME)
+
+TOWNS = {"PRELUDE_BEACH", "HISUI_JUBILIFE"}
+NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tunnel", "HISUI_LAKE_VERITY": "Lake Verity",
+         "SANDGEM_FLATS_SOUTH": "Sandgem Flats", "THE_HEARTWOOD_NORTH": "The Heartwood", "NATURES_PANTRY": "Nature's Pantry"}
+CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui"}
+BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot - the balm-math Noble battle is its own engine card)
+    "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
+                        "condition": "hi_irida_battled", "no_catch": True,
+                        "won": ["Kleavor's frenzy fades. It shakes its axes, looks at you... and lowers them.",
+                                "Lian: Lord Kleavor! You're yourself again!"]},
+}
+
+
+def name_of(key, geo_key, geo):
+    if key in NAMES:
+        return NAMES[key]
+    places = [p["name"] for p in geo[geo_key].get("places", []) if p.get("name") and "?" not in p["name"]]
+    return (places[0] if places else key.replace("_", " ").title()).replace("�", "'")
+
+
+def main():
+    from town_maps import hisui
+    import hisui_wild
+    geo = hisui.GEO
+    rev = {v: k for k, v in hisui.KEYS.items()}
+    p = os.path.join(GAME, "assets", "hisui_area_data.json")
+    data = json.load(open(p, encoding="utf-8"))
+    sp = data.setdefault("STORY_PROGRESSION", {})
+    routes = []
+    for key, m in hisui.MAPS.items():
+        gk = rev.get(key, key)
+        targets = list(dict.fromkeys(t for t in m["exits"].values() if not str(t).startswith(("OUT:", "ROOM:", "BOSS"))))
+        travel = [dict({"text": name_of(t, rev.get(t, t), geo), "target_area": t},
+                       **({"condition": CONDITIONS[(key, t)]} if (key, t) in CONDITIONS else {})) for t in targets]
+        e = {"area_type": "town" if key in TOWNS else "wild_route", "route_name": name_of(key, gk, geo), "region": "HISUI",
+             "travel_options": travel, "next_area": targets[0] if targets else None}
+        if key not in TOWNS:
+            routes.append((key, gk))
+            e.update({"battle_type": "cave" if m.get("theme") == "cave" else "grass",
+                      "wild_pool_percentages": key + "_PERCENTAGES", "min_rounds": 1, "trainer_pool": []})
+            e["route_menu"] = ([{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
+                                {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}]
+                               + [{"text": t["text"], "action": "EXIT", "target_area": t["target_area"],
+                                   "condition": "can_exit", "color": "RED"} for t in travel])
+        if key in BOSSES:
+            b = BOSSES[key]
+            e["area_boss"] = b
+            e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
+                                       "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
+        sp[key] = e
+    json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    hisui_wild.PLACES.clear()
+    hisui_wild.PLACES.update(dict(routes))
+    hisui_wild.main()
+
+
+if __name__ == "__main__":
+    main()

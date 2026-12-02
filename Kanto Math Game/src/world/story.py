@@ -1016,7 +1016,8 @@ class StoryManager:
     # Each region's Pokemon Storage System, by who runs it in the games (Bulbapedia); Galar and
     # Paldea name nobody, so they use the region (Jordan). Sub-regions use their parent's.
     PC_NAMES = {"KANTO": "Bill's PC", "JOHTO": "Bill's PC", "HOENN": "Lanette's PC", "SINNOH": "Bebe's PC",
-                "UNOVA": "Amanita's PC", "KALOS": "Cassius's PC", "ALOLA": "Molayne's PC"}
+                "UNOVA": "Amanita's PC", "KALOS": "Cassius's PC", "ALOLA": "Molayne's PC",
+                "HISUI": "Pastures"}   # (Legends: Arceus keeps your Pokemon in Jubilife's Pastures)
 
     def pc_name(self):
         try:
@@ -1045,8 +1046,9 @@ class StoryManager:
         out.discard("NATIONAL_DEX")
         return out
 
-    def move_to_region(self, region):
-        """Mom's move after a championship: unlock the region and return the state to switch to."""
+    def move_to_region(self, region, message=None):
+        """Mom's move after a championship: unlock the region and return the state to switch to. message: the arrival
+        line when someone else takes you (Hisui's portal), unless the region has its own departure text."""
         from src.states.overworld import AreaTransitionState
         from src.states.menus import StarterSelectionState
         src = self.get_current_region()
@@ -1081,7 +1083,7 @@ class StoryManager:
                 break
         else:
             town = self.game.loader.area_data["STORY_PROGRESSION"].get(cfg.get("start_area"), {}).get("route_name", region.title())
-            message = f"Mom found a lovely new home in {town}! Welcome to the {region.title()} region!"
+            message = message or f"Mom found a lovely new home in {town}! Welcome to the {region.title()} region!"
         return AreaTransitionState(self.game, cfg.get("start_area"), initial_message=message.replace("{player_name}", self.game.player_name),
                                    ride=cfg.get("arrive_ride"))   # (a ride scene on the way: the Rocket Blimp to Valencia, Orange 11-17)
 
@@ -1142,9 +1144,10 @@ class StoryManager:
         return random.choice(entries)
 
     def get_region_starts(self):
-        """REGION_START configs as (region, cfg) pairs in story order."""
+        """REGION_START configs as (region, cfg) pairs in story order. A region marked "hidden" (being built: Hisui until
+        its pilot plays, 12-01) is left out of every list - the start screen, Mom's move, the Pokedex's sections."""
         starts = self.game.loader.area_data.get("REGION_START", {})
-        return sorted(starts.items(), key=lambda kv: kv[1].get("order", 99))
+        return sorted(((r, c) for r, c in starts.items() if not c.get("hidden")), key=lambda kv: kv[1].get("order", 99))
 
     def get_region_start(self, region=None):
         region = (region or self.starting_region).upper()
@@ -1706,6 +1709,7 @@ class StoryManager:
             "special": getattr(p, "special", None),   # (one of a kind: "rowdy_pikachu", src/pokemon/rowdy.py)
             "nickname": getattr(p, "nickname", None), "traded": bool(getattr(p, "traded", False)),   # (the Name Rater, 11-18)
             "shadow": dict(p.shadow) if getattr(p, "shadow", None) else None,   # (Orre's Heart Gauge: src/world/shadow.py)
+            "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
         }
 
     TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "primal")
@@ -1755,6 +1759,7 @@ class StoryManager:
         pokemon.affection = p_data.get("affection", 0)
         pokemon.everstone = bool(p_data.get("everstone", False))
         pokemon.special = p_data.get("special")
+        pokemon.fused_with = p_data.get("fused_with")   # (Necrozma fused with Solgaleo / Lunala: src/pokemon/fusion.py)
         pokemon.counters = dict(p_data.get("counters", {}))
         if p_data.get("ivs"):
             pokemon.ivs = dict(p_data["ivs"])

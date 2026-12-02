@@ -152,6 +152,8 @@ def item_name(key):
         return "HM " + key[3:].replace("_", " ").title()
     if key == "Z_RING":
         return "Z-Ring"
+    if key in ("N_SOLARIZER", "N_LUNARIZER"):   # (Colress's machines, USUM)
+        return "N-" + key[2:].title()
     return key.replace("_", " ").title()
 
 

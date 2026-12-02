@@ -1,0 +1,66 @@
+"""Hisui's own story conditions and events (12-01, the pilot; kanto_handoff/ROADMAP_HISUI.md), through main's region
+hook: condition "world:hisui_story:<arg>", event {"world": "hisui_story", ...}.
+
+Conditions:
+- "female_player" / "male_player": the Survey Corps partner is Rei for a girl and Akari for a boy (PLA's own rule; our
+  characters by look, unova_story.female).
+- "caught:<id>": that species caught (in the Pokedex as caught), anywhere.
+- "caught_all:<id>,<id>,...": every one of them caught (Kamado's entry trial: Bidoof, Starly, Shinx).
+- "laventon_three": all three of Laventon's runaways caught back on Prelude Beach.
+- "rank:<n>": the Galaxy Team star rank reached (story.badges["HISUI"] holds "STAR_1".."STAR_10").
+
+Events:
+- {"world": "hisui_story", "runaway": <species>}: one of Laventon's three caught back (Prelude Beach) - a flag each.
+- {"world": "hisui_story", "rank": <n>}: the Galaxy Team rank goes up to n stars (Cyllene; the obedience level and the
+  badge case's star page follow: REGION_START "ranks" / "obey_levels").
+"""
+from src.world.unova_story import female
+
+RUNAWAYS = (722, 155, 501)   # (Rowlet, Cyndaquil, Oshawott: Laventon's three, lost on Prelude Beach)
+
+
+def caught_ids(story):
+    dex = story.game.data.data.get("pokedex", {}) or {}
+    return {v.get("id") for v in dex.values() if isinstance(v, dict) and v.get("caught", True)}
+
+
+def rank(story):
+    return sum(1 for b in (story.badges.get("HISUI") or []) if str(b).startswith("STAR_"))
+
+
+def condition(story, arg):
+    if arg == "female_player":
+        return female(story)
+    if arg == "male_player":
+        return not female(story)
+    if arg.startswith("caught_all:"):
+        have = caught_ids(story)
+        return all(int(x) in have for x in arg[11:].split(","))
+    if arg.startswith("caught:"):
+        return int(arg[7:]) in caught_ids(story)
+    if arg == "laventon_three":
+        return all((story.story_flags or {}).get("hi_runaway_%d" % s) for s in RUNAWAYS)
+    if arg.startswith("rank:"):
+        return rank(story) >= int(arg[5:])
+    return False
+
+
+def event(state, ev, lines, show):
+    story = state.game.story_manager
+    out = list(lines or [])
+    if ev.get("runaway"):
+        sid = int(ev["runaway"])
+        story.story_flags["hi_runaway_%d" % sid] = True
+        left = sum(1 for s in RUNAWAYS if not story.story_flags.get("hi_runaway_%d" % s))
+        out.append("Laventon: Splendid! Only %d more to go!" % left if left else
+                   "Laventon: That's all three! Come, come - back to me, if you would!")
+    if ev.get("rank"):
+        n = int(ev["rank"])
+        have = story.badges.setdefault("HISUI", [])
+        for i in range(1, n + 1):
+            if "STAR_%d" % i not in have:
+                have.append("STAR_%d" % i)
+        story.story_flags["unlocked_hisui_badges"] = True
+        out.append("{player_name} is now a %d-star member of the Galaxy Team!" % n)
+    if out:
+        show([s.replace("{player_name}", state.game.player_name) for s in out])

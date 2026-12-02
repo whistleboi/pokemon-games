@@ -1,0 +1,1592 @@
+{
+ "_about": "Hisui (Pokemon Legends: Arceus), its own region (Jordan 12-01; kanto_handoff/ROADMAP_HISUI.md). Pilot data: REGION_START + texts. Places arrive with the pilot maps (hisui-2's tools). Loader entry, region tables and SET_ADULT hi_ are a main card.",
+ "REGION_START": {
+  "HISUI": {
+   "order": 4.5,
+   "subtitle": "LEGENDS: ARCEUS",
+   "start_area": "PRELUDE_BEACH",
+   "starter_in_town": true,
+   "starters": [
+    722,
+    155,
+    501
+   ],
+   "starter_level": 5,
+   "professor": "Professor Laventon",
+   "intro_text": "hisui_laventon_intro",
+   "starter_text": "hisui_laventon_starter",
+   "newgame_text": "hisui_newgame_intro",
+   "dex_list": [
+    722,
+    723,
+    2054,
+    155,
+    156,
+    2043,
+    501,
+    502,
+    2046,
+    399,
+    400,
+    396,
+    397,
+    398,
+    403,
+    404,
+    405,
+    265,
+    266,
+    267,
+    268,
+    269,
+    77,
+    78,
+    133,
+    134,
+    135,
+    136,
+    196,
+    197,
+    470,
+    471,
+    700,
+    41,
+    42,
+    169,
+    425,
+    426,
+    401,
+    402,
+    418,
+    419,
+    412,
+    413,
+    414,
+    74,
+    75,
+    76,
+    234,
+    899,
+    446,
+    143,
+    46,
+    47,
+    172,
+    25,
+    26,
+    63,
+    64,
+    65,
+    390,
+    391,
+    392,
+    427,
+    428,
+    420,
+    421,
+    54,
+    55,
+    415,
+    416,
+    123,
+    900,
+    212,
+    214,
+    439,
+    122,
+    190,
+    424,
+    129,
+    130,
+    422,
+    423,
+    2044,
+    904,
+    440,
+    113,
+    242,
+    406,
+    315,
+    407,
+    455,
+    548,
+    2047,
+    114,
+    465,
+    339,
+    340,
+    453,
+    454,
+    280,
+    281,
+    282,
+    475,
+    193,
+    469,
+    449,
+    450,
+    417,
+    434,
+    435,
+    216,
+    217,
+    901,
+    704,
+    2051,
+    2052,
+    95,
+    208,
+    111,
+    112,
+    464,
+    438,
+    185,
+    108,
+    463,
+    175,
+    176,
+    468,
+    387,
+    388,
+    389,
+    137,
+    233,
+    474,
+    92,
+    93,
+    94,
+    442,
+    198,
+    430,
+    201,
+    363,
+    364,
+    365,
+    223,
+    224,
+    451,
+    452,
+    2039,
+    2040,
+    431,
+    432,
+    66,
+    67,
+    68,
+    441,
+    355,
+    356,
+    477,
+    393,
+    394,
+    395,
+    458,
+    226,
+    550,
+    902,
+    37,
+    38,
+    72,
+    73,
+    456,
+    457,
+    240,
+    126,
+    467,
+    81,
+    82,
+    462,
+    436,
+    437,
+    239,
+    125,
+    466,
+    207,
+    472,
+    443,
+    444,
+    445,
+    299,
+    476,
+    2041,
+    2042,
+    479,
+    433,
+    358,
+    200,
+    429,
+    173,
+    35,
+    36,
+    2045,
+    903,
+    461,
+    361,
+    362,
+    478,
+    408,
+    409,
+    410,
+    411,
+    220,
+    221,
+    473,
+    712,
+    2053,
+    459,
+    460,
+    2048,
+    2049,
+    627,
+    2050,
+    447,
+    448,
+    480,
+    481,
+    482,
+    485,
+    486,
+    488,
+    641,
+    642,
+    645,
+    905,
+    483,
+    484,
+    487,
+    493,
+    489,
+    490,
+    492,
+    491
+   ],
+   "mom_newstart_text": [
+    "hisui_newstart_1",
+    "hisui_newstart_2",
+    "hisui_newstart_3"
+   ],
+   "mom_home_text": [
+    "hisui_home_1",
+    "hisui_home_2",
+    "hisui_home_3"
+   ],
+   "after_title": {
+    "portal": "PRELUDE_BEACH",
+    "regions_first": [
+     "SINNOH"
+    ]
+   },
+   "climate": {
+    "SPRING": {
+     "RAIN": 25
+    },
+    "SUMMER": {
+     "SUN": 30,
+     "RAIN": 15
+    },
+    "AUTUMN": {
+     "RAIN": 25
+    },
+    "WINTER": {
+     "SNOW": 40
+    }
+   },
+   "obey_levels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    65,
+    80,
+    100
+   ],
+   "ranks": [
+    "STAR_1",
+    "STAR_2",
+    "STAR_3",
+    "STAR_4",
+    "STAR_5",
+    "STAR_6",
+    "STAR_7",
+    "STAR_8",
+    "STAR_9",
+    "STAR_10"
+   ],
+   "follower_gap": 2,
+   "start_room": [
+    null,
+    26,
+    38
+   ]
+  }
+ },
+ "GAME_TEXT": {
+  "hisui_newgame_intro": [
+   "A voice calls out of a light in the sky... and you fall through a tear in the heavens.",
+   "You wake on a quiet beach. The land is wild, the people dress oddly, and nobody has heard of a Pokemon Center."
+  ],
+  "hisui_laventon_intro": [
+   "A man with a notebook hurries over. 'You fell out of the sky! I'm Laventon, a Pokemon researcher.'",
+   "'My three Pokemon have run off along the beach. Would you help me catch them? Take these Poke Balls.'"
+  ],
+  "hisui_laventon_starter": [
+   "'Splendid work! Rowlet, Cyndaquil or Oshawott: choose one to keep as your partner.'",
+   "'Now come with me to Jubilife Village. The Galaxy Team may have a place for someone like you.'"
+  ],
+  "hisui_newstart_1": "Hisui is a fresh start: your team and storage stay in the region you came from.",
+  "hisui_newstart_2": "The Galaxy Team will judge you by your research, not your badges.",
+  "hisui_newstart_3": "Fill the Pokedex, and the way home may open.",
+  "hisui_home_1": "Your quarters in Jubilife Village. A bed, a box and a window on the Galaxy Hall.",
+  "hisui_home_2": "Rest here to pass the time, or to change the day to night.",
+  "hisui_home_3": "The portal at Prelude Beach can take you to a region you haven't played yet."
+ },
+ "ASPIRATION_HILL_PERCENTAGES": {
+  "425": 41,
+  "403": 32,
+  "396": 15,
+  "399": 10,
+  "265": 2
+ },
+ "HORSESHOE_PLAINS_PERCENTAGES": {
+  "425": 36,
+  "399": 20,
+  "77": 11,
+  "418": 9,
+  "265": 9,
+  "396": 6,
+  "133": 2,
+  "41": 2,
+  "419": 2,
+  "266": 1,
+  "268": 1,
+  "439": 1,
+  "78": 1
+ },
+ "STORY_PROGRESSION": {
+  "PRELUDE_BEACH": {
+   "area_type": "town",
+   "route_name": "Prelude Beach",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "HISUI_JUBILIFE"
+  },
+  "HISUI_JUBILIFE": {
+   "area_type": "town",
+   "route_name": "Jubilife Village",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Aspiration Hill",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "received_starter_hisui"
+    },
+    {
+     "text": "Prelude Beach",
+     "target_area": "PRELUDE_BEACH"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL"
+  },
+  "ASPIRATION_HILL": {
+   "area_type": "wild_route",
+   "route_name": "Aspiration Hill",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Horseshoe Plains",
+     "target_area": "HORSESHOE_PLAINS"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    },
+    {
+     "text": "Floaro Gardens",
+     "target_area": "FLOARO_GARDENS"
+    },
+    {
+     "text": "Deertrack Path",
+     "target_area": "DEERTRACK_PATH"
+    }
+   ],
+   "next_area": "HORSESHOE_PLAINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ASPIRATION_HILL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Horseshoe Plains",
+     "action": "EXIT",
+     "target_area": "HORSESHOE_PLAINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Floaro Gardens",
+     "action": "EXIT",
+     "target_area": "FLOARO_GARDENS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deertrack Path",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HORSESHOE_PLAINS": {
+   "area_type": "wild_route",
+   "route_name": "Horseshoe Plains",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Aspiration Hill",
+     "target_area": "ASPIRATION_HILL"
+    },
+    {
+     "text": "Grueling Grove",
+     "target_area": "GRUELING_GROVE"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HORSESHOE_PLAINS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Aspiration Hill",
+     "action": "EXIT",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Grueling Grove",
+     "action": "EXIT",
+     "target_area": "GRUELING_GROVE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "FLOARO_GARDENS": {
+   "area_type": "wild_route",
+   "route_name": "Floaro Gardens",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Aspiration Hill",
+     "target_area": "ASPIRATION_HILL"
+    },
+    {
+     "text": "Lake Verity",
+     "target_area": "HISUI_LAKE_VERITY"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL",
+   "battle_type": "grass",
+   "wild_pool_percentages": "FLOARO_GARDENS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Aspiration Hill",
+     "action": "EXIT",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lake Verity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VERITY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "GRUELING_GROVE": {
+   "area_type": "wild_route",
+   "route_name": "Grueling Grove",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Horseshoe Plains",
+     "target_area": "HORSESHOE_PLAINS"
+    },
+    {
+     "text": "Obsidian Falls",
+     "target_area": "OBSIDIAN_FALLS"
+    }
+   ],
+   "next_area": "HORSESHOE_PLAINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GRUELING_GROVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Horseshoe Plains",
+     "action": "EXIT",
+     "target_area": "HORSESHOE_PLAINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Obsidian Falls",
+     "action": "EXIT",
+     "target_area": "OBSIDIAN_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HISUI_LAKE_VERITY": {
+   "area_type": "wild_route",
+   "route_name": "Lake Verity",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Floaro Gardens",
+     "target_area": "FLOARO_GARDENS"
+    },
+    {
+     "text": "Deertrack Path",
+     "target_area": "DEERTRACK_PATH"
+    }
+   ],
+   "next_area": "FLOARO_GARDENS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HISUI_LAKE_VERITY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Floaro Gardens",
+     "action": "EXIT",
+     "target_area": "FLOARO_GARDENS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deertrack Path",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "DEERTRACK_PATH": {
+   "area_type": "wild_route",
+   "route_name": "Deertrack Path",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Aspiration Hill",
+     "target_area": "ASPIRATION_HILL"
+    },
+    {
+     "text": "Lake Verity",
+     "target_area": "HISUI_LAKE_VERITY"
+    },
+    {
+     "text": "Deertrack Heights",
+     "target_area": "DEERTRACK_HEIGHTS"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "SANDGEM_FLATS"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "WINDSWEPT_RUN"
+    }
+   ],
+   "next_area": "ASPIRATION_HILL",
+   "battle_type": "grass",
+   "wild_pool_percentages": "DEERTRACK_PATH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Aspiration Hill",
+     "action": "EXIT",
+     "target_area": "ASPIRATION_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lake Verity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VERITY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deertrack Heights",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_HEIGHTS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "SANDGEM_FLATS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "WINDSWEPT_RUN",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "DEERTRACK_HEIGHTS": {
+   "area_type": "wild_route",
+   "route_name": "Deertrack Heights",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Deertrack Path",
+     "target_area": "DEERTRACK_PATH"
+    },
+    {
+     "text": "Obsidian Falls",
+     "target_area": "OBSIDIAN_FALLS"
+    },
+    {
+     "text": "Nature's Pantry",
+     "target_area": "NATURES_PANTRY"
+    }
+   ],
+   "next_area": "DEERTRACK_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "DEERTRACK_HEIGHTS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Deertrack Path",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Obsidian Falls",
+     "action": "EXIT",
+     "target_area": "OBSIDIAN_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Nature's Pantry",
+     "action": "EXIT",
+     "target_area": "NATURES_PANTRY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "OBSIDIAN_FALLS": {
+   "area_type": "wild_route",
+   "route_name": "Obsidian Falls",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Grueling Grove",
+     "target_area": "GRUELING_GROVE"
+    },
+    {
+     "text": "Deertrack Heights",
+     "target_area": "DEERTRACK_HEIGHTS"
+    },
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD_NORTH"
+    },
+    {
+     "text": "Oreburrow Tunnel",
+     "target_area": "OREBURROW_TUNNEL"
+    }
+   ],
+   "next_area": "GRUELING_GROVE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "OBSIDIAN_FALLS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Grueling Grove",
+     "action": "EXIT",
+     "target_area": "GRUELING_GROVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deertrack Heights",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_HEIGHTS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD_NORTH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Oreburrow Tunnel",
+     "action": "EXIT",
+     "target_area": "OREBURROW_TUNNEL",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SANDGEM_FLATS": {
+   "area_type": "wild_route",
+   "route_name": "Sandgem Flats",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Deertrack Path",
+     "target_area": "DEERTRACK_PATH"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "WINDSWEPT_RUN"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "SANDGEM_FLATS_SOUTH"
+    }
+   ],
+   "next_area": "DEERTRACK_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SANDGEM_FLATS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Deertrack Path",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "WINDSWEPT_RUN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "SANDGEM_FLATS_SOUTH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "WINDSWEPT_RUN": {
+   "area_type": "wild_route",
+   "route_name": "Sandgem Flats",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Deertrack Path",
+     "target_area": "DEERTRACK_PATH"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "SANDGEM_FLATS"
+    },
+    {
+     "text": "Nature's Pantry",
+     "target_area": "NATURES_PANTRY"
+    },
+    {
+     "text": "Ramanas Island",
+     "target_area": "RAMANAS_ISLAND"
+    }
+   ],
+   "next_area": "DEERTRACK_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "WINDSWEPT_RUN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Deertrack Path",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "SANDGEM_FLATS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Nature's Pantry",
+     "action": "EXIT",
+     "target_area": "NATURES_PANTRY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ramanas Island",
+     "action": "EXIT",
+     "target_area": "RAMANAS_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "NATURES_PANTRY": {
+   "area_type": "wild_route",
+   "route_name": "Nature's Pantry",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Deertrack Heights",
+     "target_area": "DEERTRACK_HEIGHTS"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "WINDSWEPT_RUN"
+    },
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD"
+    }
+   ],
+   "next_area": "DEERTRACK_HEIGHTS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "NATURES_PANTRY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Deertrack Heights",
+     "action": "EXIT",
+     "target_area": "DEERTRACK_HEIGHTS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "WINDSWEPT_RUN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "THE_HEARTWOOD_NORTH": {
+   "area_type": "wild_route",
+   "route_name": "The Heartwood",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Obsidian Falls",
+     "target_area": "OBSIDIAN_FALLS"
+    },
+    {
+     "text": "Grandtree Arena",
+     "target_area": "GRANDTREE_ARENA"
+    },
+    {
+     "text": "Oreburrow Tunnel",
+     "target_area": "OREBURROW_TUNNEL"
+    }
+   ],
+   "next_area": "OBSIDIAN_FALLS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "THE_HEARTWOOD_NORTH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Obsidian Falls",
+     "action": "EXIT",
+     "target_area": "OBSIDIAN_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Grandtree Arena",
+     "action": "EXIT",
+     "target_area": "GRANDTREE_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Oreburrow Tunnel",
+     "action": "EXIT",
+     "target_area": "OREBURROW_TUNNEL",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SANDGEM_FLATS_SOUTH": {
+   "area_type": "wild_route",
+   "route_name": "Sandgem Flats",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Sandgem Flats",
+     "target_area": "SANDGEM_FLATS"
+    },
+    {
+     "text": "Ramanas Island",
+     "target_area": "RAMANAS_ISLAND"
+    }
+   ],
+   "next_area": "SANDGEM_FLATS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SANDGEM_FLATS_SOUTH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "SANDGEM_FLATS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ramanas Island",
+     "action": "EXIT",
+     "target_area": "RAMANAS_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "RAMANAS_ISLAND": {
+   "area_type": "wild_route",
+   "route_name": "Ramanas Island",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Sandgem Flats",
+     "target_area": "WINDSWEPT_RUN"
+    },
+    {
+     "text": "Sandgem Flats",
+     "target_area": "SANDGEM_FLATS_SOUTH"
+    },
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD"
+    }
+   ],
+   "next_area": "WINDSWEPT_RUN",
+   "battle_type": "grass",
+   "wild_pool_percentages": "RAMANAS_ISLAND_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "WINDSWEPT_RUN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sandgem Flats",
+     "action": "EXIT",
+     "target_area": "SANDGEM_FLATS_SOUTH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "THE_HEARTWOOD": {
+   "area_type": "wild_route",
+   "route_name": "The Heartwood",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Nature's Pantry",
+     "target_area": "NATURES_PANTRY"
+    },
+    {
+     "text": "Ramanas Island",
+     "target_area": "RAMANAS_ISLAND"
+    },
+    {
+     "text": "Grandtree Arena",
+     "target_area": "GRANDTREE_ARENA"
+    }
+   ],
+   "next_area": "NATURES_PANTRY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "THE_HEARTWOOD_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Nature's Pantry",
+     "action": "EXIT",
+     "target_area": "NATURES_PANTRY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ramanas Island",
+     "action": "EXIT",
+     "target_area": "RAMANAS_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Grandtree Arena",
+     "action": "EXIT",
+     "target_area": "GRANDTREE_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "GRANDTREE_ARENA": {
+   "area_type": "wild_route",
+   "route_name": "Grandtree Arena",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD_NORTH"
+    },
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD"
+    }
+   ],
+   "next_area": "THE_HEARTWOOD_NORTH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GRANDTREE_ARENA_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE NOBLE KLEAVOR",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_irida_battled",
+     "flag_condition": "not hi_kleavor_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD_NORTH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 900,
+    "name": "Noble Kleavor",
+    "level": 18,
+    "victory_flag": "hi_kleavor_calmed",
+    "condition": "hi_irida_battled",
+    "no_catch": true,
+    "won": [
+     "Kleavor's frenzy fades. It shakes its axes, looks at you... and lowers them.",
+     "Lian: Lord Kleavor! You're yourself again!"
+    ]
+   }
+  },
+  "OREBURROW_TUNNEL": {
+   "area_type": "wild_route",
+   "route_name": "Oreburrow Tunnel",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Obsidian Falls",
+     "target_area": "OBSIDIAN_FALLS"
+    },
+    {
+     "text": "The Heartwood",
+     "target_area": "THE_HEARTWOOD_NORTH"
+    }
+   ],
+   "next_area": "OBSIDIAN_FALLS",
+   "battle_type": "cave",
+   "wild_pool_percentages": "OREBURROW_TUNNEL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Obsidian Falls",
+     "action": "EXIT",
+     "target_area": "OBSIDIAN_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "The Heartwood",
+     "action": "EXIT",
+     "target_area": "THE_HEARTWOOD_NORTH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  }
+ },
+ "FLOARO_GARDENS_PERCENTAGES": {
+  "265": 19,
+  "267": 19,
+  "269": 19,
+  "425": 18,
+  "266": 7,
+  "268": 7,
+  "404": 5,
+  "492": 5,
+  "172": 1
+ },
+ "GRUELING_GROVE_PERCENTAGES": {
+  "267": 15,
+  "269": 15,
+  "414": 15,
+  "265": 14,
+  "415": 13,
+  "425": 11,
+  "74": 6,
+  "41": 5,
+  "214": 3,
+  "439": 1
+ },
+ "HISUI_LAKE_VERITY_PERCENTAGES": {
+  "405": 50,
+  "426": 50
+ },
+ "DEERTRACK_PATH_PERCENTAGES": {
+  "41": 21,
+  "401": 18,
+  "425": 17,
+  "396": 10,
+  "265": 8,
+  "426": 7,
+  "74": 5,
+  "405": 4,
+  "403": 3,
+  "418": 3,
+  "398": 2,
+  "404": 1,
+  "143": 1,
+  "446": 1,
+  "172": 1
+ },
+ "DEERTRACK_HEIGHTS_PERCENTAGES": {
+  "41": 37,
+  "74": 24,
+  "234": 12,
+  "396": 10,
+  "425": 4,
+  "397": 3,
+  "418": 3,
+  "42": 3,
+  "403": 2,
+  "47": 1,
+  "390": 1,
+  "391": 1
+ },
+ "OBSIDIAN_FALLS_PERCENTAGES": {
+  "41": 34,
+  "66": 14,
+  "74": 11,
+  "418": 10,
+  "67": 8,
+  "396": 5,
+  "403": 3,
+  "75": 3,
+  "242": 3,
+  "397": 2,
+  "42": 2,
+  "440": 2,
+  "113": 1
+ },
+ "SANDGEM_FLATS_PERCENTAGES": {
+  "426": 43,
+  "404": 25,
+  "405": 11,
+  "397": 7,
+  "63": 6,
+  "398": 4,
+  "65": 2,
+  "64": 2
+ },
+ "WINDSWEPT_RUN_PERCENTAGES": {
+  "41": 19,
+  "426": 16,
+  "397": 16,
+  "396": 9,
+  "63": 7,
+  "425": 5,
+  "42": 5,
+  "74": 5,
+  "401": 4,
+  "418": 4,
+  "404": 4,
+  "190": 2,
+  "405": 1,
+  "402": 1,
+  "64": 1
+ },
+ "NATURES_PANTRY_PERCENTAGES": {
+  "41": 34,
+  "401": 15,
+  "396": 11,
+  "42": 8,
+  "46": 7,
+  "402": 6,
+  "397": 5,
+  "427": 3,
+  "399": 3,
+  "74": 2,
+  "425": 2,
+  "400": 1,
+  "265": 1,
+  "25": 1,
+  "266": 1,
+  "268": 1,
+  "172": 1
+ },
+ "THE_HEARTWOOD_NORTH_PERCENTAGES": {
+  "427": 20,
+  "67": 20,
+  "41": 12,
+  "66": 10,
+  "403": 10,
+  "42": 10,
+  "425": 8,
+  "404": 5,
+  "440": 2,
+  "113": 2
+ },
+ "SANDGEM_FLATS_SOUTH_PERCENTAGES": {
+  "426": 23,
+  "422": 18,
+  "423": 10,
+  "63": 7,
+  "439": 7,
+  "2048": 7,
+  "397": 6,
+  "404": 5,
+  "425": 4,
+  "190": 3,
+  "396": 3,
+  "64": 3,
+  "122": 2,
+  "405": 2
+ },
+ "RAMANAS_ISLAND_PERCENTAGES": {
+  "427": 13,
+  "425": 11,
+  "41": 11,
+  "396": 10,
+  "422": 9,
+  "190": 8,
+  "426": 6,
+  "397": 5,
+  "415": 5,
+  "423": 5,
+  "399": 4,
+  "42": 3,
+  "400": 3,
+  "390": 2,
+  "428": 2,
+  "392": 2,
+  "645": 2,
+  "391": 1
+ },
+ "THE_HEARTWOOD_PERCENTAGES": {
+  "41": 18,
+  "54": 12,
+  "427": 12,
+  "265": 9,
+  "399": 6,
+  "267": 6,
+  "269": 6,
+  "42": 6,
+  "396": 6,
+  "400": 5,
+  "266": 5,
+  "268": 5,
+  "397": 3,
+  "415": 1
+ },
+ "GRANDTREE_ARENA_PERCENTAGES": {
+  "415": 56,
+  "123": 44
+ },
+ "OREBURROW_TUNNEL_PERCENTAGES": {
+  "67": 37,
+  "66": 34,
+  "41": 15,
+  "440": 6,
+  "242": 5,
+  "113": 4
+ }
+}

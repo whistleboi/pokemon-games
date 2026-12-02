@@ -95,7 +95,7 @@ ROW_H, ROWS_SHOWN = 32, 10   # the list's rows (Journeys' sizes)
 
 _INFO = {}
 # The dexes in generation order (Jordan, 11-05): the Orange Islands after Johto, Orre after Hoenn.
-GEN_ORDER = ("KANTO", "JOHTO", "ORANGE", "HOENN", "ORRE", "SINNOH", "UNOVA", "KALOS", "ALOLA", "GALAR", "PALDEA")
+GEN_ORDER = ("KANTO", "JOHTO", "ORANGE", "HOENN", "ORRE", "SINNOH", "HISUI", "UNOVA", "KALOS", "ALOLA", "GALAR", "PALDEA")
 TRAVEL_DEXES = ("ORANGE", "ORRE")  # (no generation range of their own: listed once you've been; their dex_list is their
 #  Pokedex (11-23, main step M4: Orange's = everything Orange gives); without one, what lives there in National order)
 _MAPS = {}  # the AREA page's maps, loaded once

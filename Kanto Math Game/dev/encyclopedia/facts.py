@@ -967,6 +967,9 @@ def region_keys(region):
         return [k for k in MAPS if k in KALOS["STORY_PROGRESSION"]]
     if region == "ALOLA":
         return [k for k in MAPS if k in ALOLA["STORY_PROGRESSION"]]
+    if region == "LUMIOSE":   # (Legends Z-A, its own region on Kalos's Lumiose maps: REGION_START "shares_areas", 12-01)
+        sh = ((KALOS.get("REGION_START") or {}).get("LUMIOSE") or {}).get("shares_areas") or {}
+        return [k for k in MAPS if k in (sh.get("areas") or [])]
     kanto = (set(AREA["STORY_PROGRESSION"]) - sevii - set(JOHTO["STORY_PROGRESSION"]) - set(ORANGE["STORY_PROGRESSION"])
              - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]))
     return [k for k in MAPS if k in kanto and (AREA["STORY_PROGRESSION"][k].get("region") in (None, "KANTO"))]

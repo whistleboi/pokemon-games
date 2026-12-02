@@ -329,19 +329,26 @@ class RegionSelectionState(GameState):
     COLS = 3
     # The side areas each region opens up later (shown on its card).
     SUB_REGIONS = {"KANTO": ("Sevii Islands",),   # (Orre is a region of its own now, with its own card)
-                   "SINNOH": ("Hisui",), "UNOVA": ("Decolore Islands",),
+                   "UNOVA": ("Decolore Islands",),   # (Hisui: a region of its own from 12-01, its own card)
                    "GALAR": ("Isle of Armor", "Crown Tundra"), "PALDEA": ("Kitakami", "Blueberry Academy")}
 
-    def __init__(self, game, mode="new", return_state=None):
+    def __init__(self, game, mode="new", return_state=None, first=None, host=None):
+        """first: regions listed ahead of the rest (a portal's own pick: Hisui's lists Sinnoh first). host: who offers the
+        move instead of Mom (src/world/region_portal.py): {"prompt": the bar's line, "stay": lines when you stay,
+        "message": the arrival line, {region} filled in, "title": the screen's heading}."""
         super().__init__(game)
         self.mode = mode
         self.return_state = return_state
+        self.host = host or {}
         story = game.story_manager
         # Travel-only regions are reached by ship, never a new game or a move.
         starts = [(r, cfg) for r, cfg in story.get_region_starts() if not cfg.get("travel_only")]
         if mode == "move":
             starts = self.new_regions(story)
         self.regions = [r for r, _ in starts] or ["KANTO"]
+        if first:
+            top = [r for r in first if r in self.regions]
+            self.regions = top + [r for r in self.regions if r not in top]
         self.subtitles = {r: cfg.get("subtitle", "") for r, cfg in starts}
         if mode == "move":
             for r in self.regions:
@@ -408,8 +415,8 @@ class RegionSelectionState(GameState):
     def stay(self):
         if self.return_state:
             self.game.change_state(self.return_state)
-            self.return_state.show_message(["Mom: No rush! The house hunt can wait.",
-                                            "Visit me at home whenever you're ready to move."])
+            self.return_state.show_message(self.host.get("stay") or ["Mom: No rush! The house hunt can wait.",
+                                                                     "Visit me at home whenever you're ready to move."])
 
     # Kanto and Johto are next door: you travel between them instead of moving house.
     NEIGHBOURS = {"KANTO", "JOHTO"}
@@ -439,7 +446,8 @@ class RegionSelectionState(GameState):
                 self.game.change_state(self.return_state)
                 self.return_state.show_message(self.TRAVEL_LINES[region])
                 return
-            self.game.change_state(story.move_to_region(region))
+            msg = self.host.get("message")
+            self.game.change_state(story.move_to_region(region, message=msg.replace("{region}", region.title()) if msg else None))
             return
         cfg = story.get_region_start(region)
         story.starting_region = region
@@ -478,7 +486,7 @@ class RegionSelectionState(GameState):
     def draw(self):
         from src.ui import theme
         screen, f = self.game.screen, self.game.assets.fonts
-        title = "WHERE SHOULD WE MOVE?" if self.mode == "move" else "WHERE WILL YOUR JOURNEY BEGIN?"
+        title = (self.host.get("title") or "WHERE SHOULD WE MOVE?") if self.mode == "move" else "WHERE WILL YOUR JOURNEY BEGIN?"
         theme.menu_background(screen, theme.ACCENT["mart"], title, f["button"], title_x=24)
         if self.mode != "move":
             Utils.draw_text_outline(screen, "Step 2 of 4", f["label"], WHITE, self.game.width - 24,
@@ -515,7 +523,7 @@ class RegionSelectionState(GameState):
                               rect.x + 14, rect.bottom - 26, color=(110, 116, 136))
 
         theme.draw_textbox(screen, self.bar_rect)
-        line = ("Where will Mom's new home be?" if self.mode == "move"
+        line = ((self.host.get("prompt") or "Where will Mom's new home be?") if self.mode == "move"
                 else "Tap a region to begin your journey there.")
         theme.shadow_text(screen, line, f["s_med"], self.bar_rect.x + 32,
                           self.bar_rect.centery - f["s_med"].get_height() // 2 - 2)

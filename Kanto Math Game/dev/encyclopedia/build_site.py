@@ -27,7 +27,8 @@ REGIONS = [("kanto", "Kanto + Sevii Islands", "FireRed and LeafGreen, with Heart
            ("sinnoh", "Sinnoh", "Diamond, Pearl and Platinum on Platinum's maps, with Brilliant Diamond and Shining Pearl's story"),
            ("unova", "Unova", "Black 2 and White 2 on their own maps, with Black and White's places"),
            ("orre", "Orre", "Colosseum and XD: Gale of Darkness as one journey, on the Orre fan game's maps"),
-           ("kalos", "Kalos", "X and Y on X's own maps, in live 3D")]
+           ("kalos", "Kalos", "X and Y on X's own maps, in live 3D"),
+           ("lumiose", "Lumiose City", "Legends: Z-A as its own start, on Kalos's walked Lumiose maps")]
 if F.ALOLA_READY:   # (Alola joins once its file is on the branch: region/alola, then main)
     REGIONS.append(("alola", "Alola", "Ultra Sun and Ultra Moon's story on Ultra Moon's own maps, with Sun and Moon's Aether story"))
 LATER = []
@@ -193,6 +194,7 @@ def navboxes(region, places, first_part):
 def build_region(region, title):
     pdir, files = B.prepare(region)
     site_ids = {k: place_route(k) for k in B.PLACE_ID}
+    OWN = {} if region == "lumiose" else B.FACTS   # (Lumiose City's places are Kalos's: their pages, tables and index are there)
     parts, places, first_part = [], {}, {}
     for fn in files:
         n = int(re.search(r"\d+", fn).group())
@@ -214,8 +216,8 @@ def build_region(region, title):
                 places.setdefault(k, {"html": "", "part": n})
                 places[k]["html"] += c
                 first_part.setdefault(k, n)
-    for k in B.FACTS:
-        f = B.FACTS[k]
+    for k in OWN:
+        f = OWN[k]
         if k not in places:   # (no written section: the data's own tables)
             places[k] = {"html": f"<h2>{B.esc(f['name'])}</h2>" + B.fill(f"{{{{tables:{k}}}}}{{{{trainers:{k}}}}}"), "part": None}
         places[k].update(name=f["name"], conn=connections(k, f), level=f["level"], sevii=k in F.SEVII["STORY_PROGRESSION"])
@@ -224,7 +226,7 @@ def build_region(region, title):
     import buildings as BL
     desc = BL.descriptions(region)
     blds = {}
-    for k, f in B.FACTS.items():
+    for k, f in OWN.items():
         lst = BL.buildings(k, f, slug, lambda room, name: pictures_of(room, name, ROOMDATA))
         for b in lst:
             d = desc.get(b["id"]) or {}
@@ -244,7 +246,7 @@ def build_region(region, title):
     mons, items, trainers = {}, {}, {}
     # the professor's first Pokemon (REGION_START: the region's starters, where they're given, at what level)
     rs = (F.DATA.get("REGION_START") or {}).get(region.upper()) or {}
-    sts = [int(x) for x in rs.get("starters") or []]
+    sts = [int(x) for x in rs.get("starters") or []] if OWN else []
     for pid in sts:
         lv = (rs.get("starter_levels") or {}).get(str(pid)) or rs.get("starter_level") or 5   # (Pokemon's own default: Lv. 5)
         others = [F.mon_name(x) for x in sts if x != pid]
@@ -253,7 +255,7 @@ def build_region(region, title):
                else f"Gift from {prof} at the start: pick one of {({2: "two", 3: "three"}).get(len(sts), len(sts))} (the others are {' and '.join(others)})")
         mons.setdefault(F.base_id(pid), {"wild": [], "used": []}).setdefault("gift", []).append(
             {"p": rs.get("starter_area") or starter_place(region) or rs.get("start_area"), "how": how, "lv": str(lv)})
-    for k, f in B.FACTS.items():
+    for k, f in OWN.items():
         w = f["wild"]
         for r in w["land"] + w["water"] + w["trees"] + [dict(r, zone=z["zone"]) for z in w["zones"] for r in z["rows"]]:
             b = F.base_id(r["id"])
@@ -281,7 +283,7 @@ def build_region(region, title):
                                                    "desc": item_desc(i["item"]), "where": []})
             e["where"].append({"p": k, "w": where + (f" ({when})" if when else "") + (qty and f" {qty}")})
     import trainer_classes as TC
-    for k, f in B.FACTS.items():
+    for k, f in OWN.items():
         TC.collect(title, k, f)
     import shops as SH   # (sold or exchanged: the Mart counter by badges, Game Corner prizes, BP counters)
     for key, place, words, link in SH.entries(["KANTO", "SEVII"] if region == "kanto" else [region.upper()]):
@@ -293,7 +295,7 @@ def build_region(region, title):
         e["wild"].sort(key=lambda r: first_part.get(r["p"], 99))
     return {"key": region, "title": title, "parts": parts, "places": places, "mons": mons, "items": items, "buildings": blds,
             "nav": navboxes(region, places, first_part),
-            "trainers": trainers, "order": sorted(places, key=lambda k: (first_part.get(k, 99), list(B.FACTS).index(k)))}
+            "trainers": trainers, "order": sorted(places, key=lambda k: (first_part.get(k, 99), list(OWN).index(k)))}
 
 
 MAPDATA = {}   # (the map pictures, as data: URIs in data/<region>-maps.json: loaded when a place page first opens)

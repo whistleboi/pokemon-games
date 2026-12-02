@@ -52,6 +52,8 @@ import weakref
 
 import pygame
 
+from src.world import follow_gap as _follow_gap   # (how far behind you your Pokemon walks: Hisui 2 tiles)
+
 from src.config import FPS
 from src.dungeon import core
 from src.pokemon import balance, catching, forms, tms
@@ -915,7 +917,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("kxz_", 58))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("kxz_", 58))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -940,9 +942,12 @@ def same_kind(new, old):
     return new
 
 
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast)
+
+
 def person_scale(sheet, cw, ch):
     """The scale for a person-shaped frame (taller than wide) of a known sprite set, else None."""
-    if ch < cw * 1.4 and not str(sheet).startswith(("kx_", "kxz_")):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
+    if ch < cw * 1.4 and not str(sheet).startswith(SQUARE_CELL_SETS):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
         return None                                          #  held back by this test, they drew twice the player's height)
     ref = next((r for p, r in SET_ADULT if str(sheet).startswith(p)), None)
     return PERSON_H / ref if ref else None
@@ -1753,7 +1758,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         self.facing = (t[0] - p[0], t[1] - p[1])
         self.anim_from, self.anim = p, STEP_FRAMES
-        self.partner_from, self.partner = self.partner, p
+        self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, p)
         self.run.player = t
         self.run.reveal()   # (walked by a scene: you see where you go, 11-18)
 
@@ -2483,7 +2488,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if ramp:   # (through the air off a bike ramp: longer the further you fly)
                 self.anim = STEP_FRAMES * (2 if abs(ramp[0] - before[0]) + abs(ramp[1] - before[1]) <= 2 else 3)
                 self.flash("You jumped the ramp!" if self._ramp_far() else "A short hop off the ramp!", 45)
-            self.partner_from, self.partner = self.partner, before  # it steps where you were
+            self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
             from src.world import vs_seeker as _vs

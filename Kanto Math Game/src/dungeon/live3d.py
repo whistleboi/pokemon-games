@@ -42,7 +42,8 @@ in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has no
 out vec2 v_uv;
 out vec3 v_dark;
 out float v_y;
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; }
+out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
+void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; }
 """
 FRAG = """
 #version 330
@@ -51,11 +52,34 @@ uniform int kind;
 uniform vec3 tint;
 uniform float alpha;
 uniform int glass;
+uniform int terrain;   // (12-01, Hisui: the ground painted from the game's own layers - see Scene._terrain_part)
+uniform sampler2D splat_a;
+uniform sampler2D splat_b;
+uniform sampler2DArray layers;
+uniform int nlayers;
+uniform float reps[8];
+uniform vec3 wofs;
 in vec2 v_uv;
 in vec3 v_dark;
 in float v_y;
+in vec2 v_wp;
 out vec4 color;
 void main() {
+    if (terrain == 1) {   // (each layer's weight from the splat pictures, its picture repeating every reps[i] metres)
+        vec4 a = texture(splat_a, v_uv);
+        vec4 b = texture(splat_b, v_uv);
+        float w[8] = float[8](a.r, a.g, a.b, a.a, b.r, b.g, b.b, b.a);
+        vec2 m = v_wp * wofs.z + wofs.xy;
+        vec3 col = vec3(0.0);
+        float tw = 0.0;
+        for (int i = 0; i < 8; i++) {
+            if (i >= nlayers) break;
+            col += w[i] * texture(layers, vec3(m / reps[i], float(i))).rgb;
+            tw += w[i];
+        }
+        color = vec4(col / max(tw, 0.001) * (1.0 - v_dark) * tint, alpha);
+        return;
+    }
     vec4 c = texture(tex, v_uv);
     if (glass == 1) {   // (a tower's window panes, after everything solid: tinted, what's inside still showing)
         if (c.a < 0.05 || c.a > 0.95) discard;
@@ -115,6 +139,8 @@ def _context():
                         if ctx is None:
                             raise
             prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
+            prog["splat_a"].value, prog["splat_b"].value, prog["layers"].value = 1, 2, 3   # (a terrain part's own units)
+            prog["terrain"].value = 0
             _CTX["ctx"], _CTX["prog"], _CTX["mgl"] = ctx, prog, moderngl
         except Exception:
             _CTX["ctx"] = None
@@ -160,14 +186,14 @@ class Scene:
         self.parts = []
         solid = []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
-        for key in sorted(k for k in data.files if k.startswith("v")):
-            i = key[1:]
-            verts = data["v" + i].astype("f4")
+        for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
+            verts, corner, rgba0 = _part(data, i)
+            terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
             if ox or oz:
                 verts[:, 0] -= ox
                 verts[:, 2] -= oz
             lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
-            kind, rgba, verts = _fix(int(data["k" + i]), data["t" + i], verts)
+            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
             if kind == 0 and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
@@ -181,9 +207,11 @@ class Scene:
             tex.repeat_x = tex.repeat_y = True
             vbo = ctx.buffer(verts.tobytes())
             bufs = [(vbo, "3f 2f", "pos", "uv")]
-            if "c" + i in data.files and len(data["c" + i]) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
-                bufs.append((ctx.buffer((1.0 - np.clip(data["c" + i], 0, 1)).astype("f4").tobytes()), "3f", "dark"))
+            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
+                bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
+            if terr is not None:
+                self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
@@ -197,6 +225,37 @@ class Scene:
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
         self.fbo = None
         self._sprites = {}
+
+    def _terrain_part(self, data, i, ox, oz):
+        """A terrain part (12-01, Hisui's ground): its splat weights (tsa / tsb: PNG, 8 layers' weights in RGBA + RGBA over
+        the part's own UV square), its layers' pictures (tl<i>_<k>: JPEG, one a layer, made a mip-mapped array) and how
+        often each repeats (tr<i>, metres), and where the part's tiles sit in the world (to<i>: x, z metres of tile 0,
+        metres a tile). Drawn by the shader's terrain branch, so the ground keeps the game's own detail up close."""
+        ctx, mgl = _context(), _CTX["mgl"]
+        out = {}
+        for key, unit in (("tsa", 1), ("tsb", 2)):
+            sp = _picture(data[key + i])
+            t = ctx.texture((sp.shape[1], sp.shape[0]), 4, np.ascontiguousarray(sp).tobytes())
+            t.filter = (mgl.LINEAR, mgl.LINEAR)
+            t.repeat_x = t.repeat_y = False
+            out[unit] = t
+        n = 0
+        pics = []
+        while ("tl%s_%d" % (i, n)) in data.files and n < 8:
+            pics.append(_picture(data["tl%s_%d" % (i, n)])[..., :3])
+            n += 1
+        w, h = pics[0].shape[1], pics[0].shape[0]
+        arr = ctx.texture_array((w, h, n), 3, b"".join(np.ascontiguousarray(p[:h, :w]).tobytes() for p in pics))
+        arr.build_mipmaps()
+        arr.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR)
+        arr.repeat_x = arr.repeat_y = True
+        out[3] = arr
+        reps = np.ones(8, "f4")
+        reps[:n] = np.asarray(data["tr" + i], "f4")[:n]
+        to = np.asarray(data["to" + i], "f4")
+        out["reps"], out["n"] = reps.tobytes(), n
+        out["wofs"] = (float(to[0] + ox * to[2]), float(to[1] + oz * to[2]), float(to[2]))
+        return out
 
     def wz(self, fx, fy):
         """Where grid position (fx, fy) stands in the scene, north-south (tiles): fy itself, but in a room whose walk grid
@@ -459,7 +518,16 @@ class Scene:
             prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
             if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
                 ctx.enable(_CTX["mgl"].CULL_FACE)
+            terr = self.__dict__.get("_terr", {}).get(id(vao))
+            if terr is not None:   # (the ground from the game's own layers: Scene._terrain_part)
+                for unit in (1, 2, 3):
+                    terr[unit].use(unit)
+                prog["terrain"].value, prog["nlayers"].value = 1, terr["n"]
+                prog["reps"].write(terr["reps"])
+                prog["wofs"].value = terr["wofs"]
             vao.render()
+            if terr is not None:
+                prog["terrain"].value = 0
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
@@ -607,6 +675,38 @@ class Scene:
         return ((p[0] / p[3] + 1) * size[0] / 2, (1 - p[1] / p[3]) * size[1] / 2)
 
 
+def _picture(raw):
+    """A part's picture stored as PNG / JPEG bytes (the compact scenes) -> (h, w, 4) uint8."""
+    import io
+    surf = pygame.image.load(io.BytesIO(np.asarray(raw, np.uint8).tobytes()))
+    w, h = surf.get_size()
+    return np.frombuffer(pygame.image.tobytes(surf, "RGBA"), np.uint8).reshape(h, w, 4).copy()
+
+
+def _part(data, i):
+    """Part i of a scene file: (its triangles' corners (n, 5) f4: x, y, z, u, v; each corner's colour (n, 3) 0..1 or
+    None; its picture (h, w, 4)). Two layouts (12-01, Hisui: the hub asked for smaller scenes before the big areas):
+      the first - v<i> every corner in full (f4), c<i> its colour, t<i> the picture;
+      compact  - q<i> the part's distinct corners as int16 over s<i> (offset x y z, step x y z), u<i> their UVs (f2 or
+                 f4), x<i> each triangle corner's index into them (or y<i>: those indexes as differences from the one before), g<i> their colour (uint8, 255 = 1), the picture
+                 as t<i> or as image bytes j<i> (JPEG: an opaque picture, the baked ground) / p<i> (PNG)."""
+    f = data.files
+    if "v" + i in f:
+        verts = data["v" + i].astype("f4")
+        corner = data["c" + i] if "c" + i in f else None
+    else:
+        idx = data["x" + i].astype(np.int64) if "x" + i in f else np.cumsum(data["y" + i].astype(np.int64))
+        st = data["s" + i].astype("f8")
+        pos = data["q" + i].astype("f8") * st[3:6] + st[0:3]
+        verts = np.concatenate([pos.astype("f4"), data["u" + i].astype("f4")], 1)[idx]
+        corner = (data["g" + i][idx].astype("f4") / 255.0) if "g" + i in f else None
+    if "t" + i in f:
+        rgba = data["t" + i]
+    else:
+        rgba = _picture(data[("j" if "j" + i in f else "p") + i])
+    return verts, corner, rgba
+
+
 def _panes(rgba, reach=12):
     """A tall building's picture with its open window panes glazed (11-21): Black 2 cuts them out and sets an inner model
     behind, made for its fixed camera; ours swings round and looked through them to the street. A pane is a see-through
@@ -692,15 +792,16 @@ def scene_of(game, pic, at=None, screen=False):
     kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/pt_3d (11-23:
     kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/xy_3d (11-29:
     kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/sm_3d
-    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), moved by the map's crop of its zone ("at")."""
+    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/la_3d
+    (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
     pic = str(pic or "")
     name = os.path.splitext(os.path.basename(pic))[0]
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
-        kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30)
+        kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         key = (kind, name, at)
         if key not in _SCENES:
             path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")

@@ -14,6 +14,8 @@ from collections import deque
 
 import pygame
 
+from src.world import follow_gap as _follow_gap   # (how far behind you your Pokemon walks: Hisui 2 tiles)
+
 from src.config import FPS
 from src.ui import theme
 from src.states.overworld.town import CityState
@@ -590,7 +592,7 @@ class WalkTownState(TownWalkUps, CityState):
         self.facing = (t[0] - self.player[0], t[1] - self.player[1])
         self.anim_from, self.anim = self.player, STEP
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
-        self.partner_from, self.partner = self.partner, self.player
+        self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
         self.player = t
         self._remember()
 
@@ -1128,7 +1130,7 @@ class WalkTownState(TownWalkUps, CityState):
                     continue   # (no cutting a wall's corner)
                 self.facing = face
                 self.anim_from, self.anim = self.player, STEP
-                self.partner_from, self.partner = self.partner, self.player
+                self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
                 self.player = t
                 self.steps += 1
                 self._remember()
@@ -1259,7 +1261,7 @@ class WalkTownState(TownWalkUps, CityState):
         if grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
             self.anim = STEP * 2  # (deep snow, marsh mud: each step takes twice as long)
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
-        self.partner_from, self.partner = self.partner, self.player
+        self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
         if self._live():
             self._note_level(self.player, to)   # (which floor you're on, where the game has two: _stack_level)
         self.player = to
@@ -2544,7 +2546,7 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_live_key", None) == key:
             return self._live_got
         self._live_key, self._live_got = key, None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01)
             return None
         try:   # (any trouble with the card or its libraries: the baked picture, never a crash)
             from src.dungeon import live3d

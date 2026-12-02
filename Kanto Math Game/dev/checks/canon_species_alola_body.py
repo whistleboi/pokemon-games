@@ -48,6 +48,8 @@ def scan(o):
                 have.add(int(v))
             elif k in ("boss", "area_boss", "legend") and isinstance(v, dict) and str(v.get("id", "")).isdigit():
                 have.add(int(v["id"]))
+            elif k == "beast_hunt" and isinstance(v, list):   # (the Ultra Beasts: walked up to where they were sighted - src/world/beast_hunt.py)
+                have.update(int(r["id"]) for r in v if isinstance(r, dict) and str(r.get("id", "")).isdigit())
             elif k == "wild" and isinstance(v, list):
                 have.update(int(r[0]) for r in v if isinstance(r, list) and r)
             elif k == "wild_tables" and isinstance(v, dict):

@@ -25,6 +25,7 @@ def condition(story, arg):
 # Route 3's pile of Berries by the Berry tree (12-01, ROADMAP_ALOLA 18b; USUM part 4, in our words): once a day you pick
 # a Berry from it - and a Crabrawler that was guarding it jumps out (USUM's "Berry pile" encounter: 100%). The first pick
 # ever is the big pile's Lum Berry. {"world": "alola_side", "berry_pile": {"key": flag, "crab": [id, lo, hi]}}
+# A pile's own Berries (batch 19: Poni Wilds' three trees, USUM's lists): "berries": [...], "first": the big pile's Berry.
 PILE_BERRIES = ["ORAN_BERRY", "SITRUS_BERRY", "PECHA_BERRY", "ASPEAR_BERRY", "PERSIM_BERRY"]
 
 
@@ -46,7 +47,7 @@ def event(state, ev, lines, show):
     first = not story.story_flags.get(key + "_ever")
     story.story_flags[key] = today
     story.story_flags[key + "_ever"] = True
-    berry = "LUM_BERRY" if first else random.choice(PILE_BERRIES)
+    berry = pile.get("first", "LUM_BERRY") if first else random.choice(pile.get("berries") or PILE_BERRIES)
     story.add_item(berry, 1) if hasattr(story, "add_item") else story.inventory.__setitem__(berry, story.inventory.get(berry, 0) + 1)
     said = list(lines or []) + ["{player_name} found a %s in the pile!" % berry.replace("_", " ").title(),
                                 "(Something in the pile moves... A Crabrawler leaps out!)"]
@@ -65,7 +66,9 @@ def event(state, ev, lines, show):
 #   daily_berry    {"key", "berries"}: the Thrifty Megamart's free sample, a random Berry once a day.
 #   fossil_shop    {"key", "sun", "moon", "price"}: Olivia's shop's Fossil seller - one of each, by the side you picked.
 #   fossil_restore {"level"}: Route 8's Fossil Restoration Center - a Fossil from the Bag brought back to life.
-# Conditions: "buyer_here"; "cleared:<AREA>" every trainer in the area's pool beaten (Black Belt Greg's battle).
+# Conditions: "buyer_here"; "cleared:<AREA>" every trainer in the area's pool beaten (Black Belt Greg's battle);
+# "has_mon:<species>[:<form>]" one with you of that species (any form, or only that form: "has_mon:26:alolan" - the
+# Z-Crystal collectors who want to see one).
 FOSSIL_MONS = {"HELIX_FOSSIL": 138, "DOME_FOSSIL": 140, "ROOT_FOSSIL": 345, "CLAW_FOSSIL": 347, "SKULL_FOSSIL": 408,
                "ARMOR_FOSSIL": 410, "COVER_FOSSIL": 564, "PLUME_FOSSIL": 566, "JAW_FOSSIL": 696, "SAIL_FOSSIL": 698}
 
@@ -93,6 +96,16 @@ def condition_b19(story, arg):
         area = arg[8:]
         pool = (story.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area) or {}).get("trainer_pool") or []
         return bool(pool) and len(story.defeated_trainers.get(area, set())) >= len(pool)
+    if arg.startswith("has_mon:"):
+        from src.pokemon import zpower
+        want = arg[8:].split(":")
+        for p in story.player_team:
+            if p is None or getattr(p, "is_egg", False):
+                continue
+            meta, form = zpower._species_form(p)
+            if meta == int(want[0]) and (len(want) < 2 or form == want[1]):
+                return True
+        return False
     return None
 
 
