@@ -40,7 +40,7 @@ def boss(key):
 print("1) the places opened for the post-game")
 check("LAVA_DOME_SANCTUM" in _tm["FIRESPIT_ISLAND"]["exits"].values() and "FIRESPIT_ISLAND" in _tm["LAVA_DOME_SANCTUM"]["exits"].values(),
       "the Lava Dome Sanctum off Firespit Island, both ways")
-check("TURNBACK_CAVE" in _tm["SPRING_PATH"]["exits"].values() and "SPRING_PATH" in _tm["TURNBACK_CAVE"]["exits"].values(),
+check("HISUI_TURNBACK_CAVE" in _tm["SPRING_PATH"]["exits"].values() and "SPRING_PATH" in _tm["HISUI_TURNBACK_CAVE"]["exits"].values(),
       "Turnback Cave off Spring Path, both ways")
 t1 = _tm["SNOWPOINT_TEMPLE_1F"]
 check("SNOWPOINT_TEMPLE_B1" in t1["exits"].values() and "SNOWPOINT_TEMPLE_B2" in _tm["SNOWPOINT_TEMPLE_B1"]["exits"].values()
@@ -90,11 +90,17 @@ check(g1[:4] == (487, "Giratina", 70, "hi_giratina1") and g2[:4] == (487, "Origi
       f"the altar after the credits: Giratina, its Origin Forme, the Spooky Plate; Arceus with the Azure Flute ({g1}, {g2}, {ar})")
 fl = [c for c in opts(_tm["HISUI_JUBILIFE"], "Professor Laventon") if (c.get("event") or {}).get("flag") == "hi_azure_flute"]
 check(bool(fl) and "world:hisui_story:dex_complete" in fl[0]["condition"], "Laventon's Azure Flute waits on the Hisui Pokedex")
+story.current_area_key = "TEMPLE_OF_SINNOH_SKY"
+_nb = (story.get_current_area_data().get("area_boss") or {}).get("noble") or {}
+check(_nb.get("balm") == "AZURE_BALM" and fl and fl[0]["event"]["gift_item"].get("AZURE_BALM") == 10,
+      f"Arceus: a Noble battle with the Azure Balms Laventon gives with the flute ({_nb})")
+from src.world import noble as _noble
+check("AZURE_BALM" in _noble.BALMS, "noble.BALMS knows the Azure Balm")
 arc = [c for c in opts(_tm["TEMPLE_OF_SINNOH_SKY"]) if (c.get("event") or {}).get("gift_pokemon") == 493]
 check(bool(arc) and arc[0]["event"]["gift_level"] == 75, "Arceus gives itself to you, Lv. 75")
 
 print("4) Turnback Cave and the Forces of Nature")
-check(boss("TURNBACK_CAVE")[:5] == (487, "Giratina", 70, "hi_giratina_caught", "hi_spooky_plate"), "Turnback Cave: Giratina to catch")
+check(boss("HISUI_TURNBACK_CAVE")[:5] == (487, "Giratina", 70, "hi_giratina_caught", "hi_spooky_plate"), "Turnback Cave: Giratina to catch")
 forces = [boss(k)[:2] for k in ("BONECHILL_WASTES", "SANDS_REACH", "RAMANAS_ISLAND")]
 en0 = boss("SCARLET_BOG")[4]
 flags.update({"hi_tornadus_caught": True, "hi_thundurus_caught": True, "hi_landorus_caught": True})

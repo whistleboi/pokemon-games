@@ -86,25 +86,8 @@ if not any(o.get("text") == "PEONY'S EXPEDITION" for o in ct["route_menu"]):
                  "condition": "met_peony", "color": "RED"})
     G.set("CROWN_TUNDRA", "route_menu", menu)
 
-# Enamorus and Hisui's space-time distortions are Legends: Arceus, so they move to Hisui.
-std = gsp["SPACE_TIME_DISTORTION"]
-if std.get("region") == "GALAR":
-    G.set("SPACE_TIME_DISTORTION", "region", "SINNOH")
-    G.set("SPACE_TIME_DISTORTION", "subregion", "HISUI")
-    G.set("SPACE_TIME_DISTORTION", "route_menu",
-          [dict(o, target_area="OBSIDIAN_FIELDLANDS", text="Obsidian Fieldlands") if o.get("action") == "EXIT" else o
-           for o in std["route_menu"]])
-    G.drop_where("SLUMBERING_WEALD", "route_menu", lambda o: o.get("target_area") == "SPACE_TIME_DISTORTION")
-    G.drop_where("SLUMBERING_WEALD", "travel_options", lambda o: o.get("target_area") == "SPACE_TIME_DISTORTION")
+# (Enamorus: the walked Hisui's Forces of Nature now - hisui-2's batch 7; the menu-era SPACE_TIME_DISTORTION is gone, 12-02)
 G.save()
-
-N = TextJSON("assets/sinnoh_area_data.json")
-of = N.data()["STORY_PROGRESSION"].get("OBSIDIAN_FIELDLANDS")   # (menu-era Hisui, retired 12-01: the walked Hisui replaced it)
-if of is not None and not any(o.get("target_area") == "SPACE_TIME_DISTORTION" for o in of.get("route_menu", [])):
-    N.append("OBSIDIAN_FIELDLANDS", "route_menu", {"text": "Space-Time Distortion", "action": "EXIT",
-                                                   "target_area": "SPACE_TIME_DISTORTION", "condition": "can_exit",
-                                                   "color": "RED"})
-    N.save()
 
 # ---- Paldea: the Teal Mask's Carmine and Kieran; Ogerpon after the Loyal Three.
 P = TextJSON("assets/paldea_area_data.json")

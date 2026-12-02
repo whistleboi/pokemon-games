@@ -1040,6 +1040,7 @@ for _i, _a in enumerate(HIGH):
         _join(_a, HIGH_MAPS[_a], _b, HIGH_MAPS[_b])
 
 # Wayward Cave: its two mouths (the file's own links), a letter each, both ways.
+KEYS.update({"WAYWARD_CAVE": "HISUI_WAYWARD_CAVE"})   # (12-02: Sinnoh has a WAYWARD_CAVE: Hisui's clobbered it in town_maps.json)
 WAYWARD = _base("WAYWARD_CAVE")
 WAYWARD["theme"] = "cave"
 for _i, _d in enumerate(GEO["WAYWARD_CAVE"]["doors"]):
@@ -1051,7 +1052,7 @@ for _i, _d in enumerate(GEO["WAYWARD_CAVE"]["doors"]):
     _back = next(d for d in GEO[_d["to"]]["doors"] if d.get("to") == "WAYWARD_CAVE")
     _ch2 = next(c for c in "nkqyz" if c not in _out["exits"])
     _set(_out, _back["x"], _back["y"], _ch2)
-    _out["exits"][_ch2] = "WAYWARD_CAVE"
+    _out["exits"][_ch2] = _key("WAYWARD_CAVE")
     _out["edge_to"]["%d,%d" % (_back["x"], _back["y"])] = list(_back["arrive"])
 HIGH_MAPS["WAYWARD_CAVE"] = WAYWARD
 
@@ -1868,7 +1869,9 @@ for _m in MAPS.values():
 # Thundurus, Landorus; Enamorus once the three are caught). Levels: the game's own tables (the legends Lv. 70; the
 # story's alpha Vespiquen isn't in them: 60), teams its trainer files (trdata_trainer09_02 Kamado, 10_01 Volo).
 # Places opened here (shut till now): the Lava Dome Sanctum off Firespit Island, Turnback Cave off Spring Path, the
-# Snowpoint Temple's B1 / B2 behind the Plate Door.
+# Snowpoint Temple's B1 / B2 behind the Plate Door. Left out: Heatran's fire barrier that PLA has you break with mud balls
+# before the battle (the Hisui session OK'd it) - Heatran is fought straight away. Arceus is a Noble battle (Azure Balms,
+# noble.BALMS), then gives itself to you.
 POST = "beat_hisui_champion"
 DEX_DONE = W + "dex_complete"   # (the Hisui Pokedex caught: asked of the Hisui session 12-02)
 LATE7 = {}
@@ -1879,6 +1882,7 @@ LAVA = _base("LAVA_DOME_SANCTUM")
 LAVA["theme"] = "cave"
 _wire("LAVA_DOME_SANCTUM", LAVA, {"FIRESPIT_ISLAND": 1})
 _wire("FIRESPIT_ISLAND", COAST_MAPS["FIRESPIT_ISLAND"], {"LAVA_DOME_SANCTUM": 1})
+KEYS.update({"TURNBACK_CAVE": "HISUI_TURNBACK_CAVE"})   # (Sinnoh has a TURNBACK_CAVE too)
 TURN = _base("TURNBACK_CAVE")
 TURN["theme"] = "cave"
 _wire("TURNBACK_CAVE", TURN, {"SPRING_PATH": 1})
@@ -2013,9 +2017,10 @@ _add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax + 2, _ay + 3, [
 
 # ---- mission 27: the deified Pokemon
 _add6(JUB, "JUBILIFE_VILLAGE", 78, 31, [
-    _ev("Professor Laventon", LAVENTON, {"flag": "hi_azure_flute", "gift_item": {"AZURE_FLUTE": 1}, "lines": [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_azure_flute", "gift_item": {"AZURE_FLUTE": 1, "AZURE_BALM": 10}, "lines": [
         "Laventon: Every Pokemon of Hisui, caught! Do you know what you've done? ...Then this is yours.",
-        "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh.", "{player_name} received the Azure Flute!"]},
+        "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh - and take these balms; it won't come"
+        " quietly.", "{player_name} received the Azure Flute and 10 Azure Balms!"]},
         ["hi_spooky_plate", DEX_DONE, "not:hi_azure_flute"]),
 ])
 _add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px + 3, _py + 5, _go(

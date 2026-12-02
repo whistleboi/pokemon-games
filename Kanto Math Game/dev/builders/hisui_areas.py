@@ -20,7 +20,7 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing",
          # (batch 4, hisui-2: the Highlands maps whose first place label is a neighbour's)
          "MOONVIEW_ARENA": "Moonview Arena", "SACRED_PLAZA": "Sacred Plaza", "SONOROUS_PATH": "Sonorous Path",
-         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "WAYWARD_CAVE": "Wayward Cave",
+         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "HISUI_WAYWARD_CAVE": "Wayward Cave",
          # (batch 5: the Icelands)
          "WHITEOUT_VALLEY": "Whiteout Valley", "ICEPEAK_CAMP": "Icepeak Camp", "ICEPEAK_ARENA": "Icepeak Arena",
          "ICE_ROCK": "Arena's Approach", "HISUI_LAKE_ACUITY": "Lake Acuity", "SNOWPOINT_TEMPLE_1F": "Snowpoint Temple 1F",
@@ -31,7 +31,7 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "TEMPLE_STAIRWAY": "Temple of Sinnoh", "TEMPLE_STAIRWAY_TOP": "Temple of Sinnoh",
          "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh",
          # (batch 7, hisui-2)
-         "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "TURNBACK_CAVE": "Turnback Cave",
+         "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "HISUI_TURNBACK_CAVE": "Turnback Cave",
          "SNOWPOINT_TEMPLE_B1": "Snowpoint Temple B1", "SNOWPOINT_TEMPLE_B2": "Snowpoint Temple B2"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
@@ -64,7 +64,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                           "condition": "hi_heatran_task", "won": ["The fire around Heatran dies down."]},
     "SNOWPOINT_TEMPLE_B2": {"id": 486, "name": "Regigigas", "level": 70, "victory_flag": "hi_regigigas_caught",
                             "condition": "hi_plate_door", "won": ["Regigigas goes still."]},
-    "TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
+    "HISUI_TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
                       "condition": "hi_spooky_plate", "won": ["The cave falls silent."]},
     "BONECHILL_WASTES": {"id": 641, "name": "Tornadus", "level": 70, "victory_flag": "hi_tornadus_caught",
                          "condition": "beat_hisui_champion", "won": ["The wind drops."]},
@@ -86,7 +86,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                              "condition": "hi_origin_ball", "no_catch": True,
                              "noble": {"gauge": 6, "balm": "TIME_BALM"},
                              "won": ["The frenzy breaks. You throw the Origin Ball..."],
-                             "variants": [{"when": ["hi_azure_flute"], "id": 493, "name": "Arceus", "level": 75, "victory_flag": "hi_arceus", "condition": "hi_azure_flute", "noble": None, "won": ["Arceus lowers its head."]}, {"when": ["hi_giratina1"], "id": 487, "name": "Origin Giratina", "level": 70, "victory_flag": "hi_giratina2", "condition": "hi_giratina1", "noble": None, "won": ["Giratina sinks back into the rift..."]}, {"when": ["hi_volo7_battled"], "id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina1", "condition": "hi_volo7_battled", "noble": None, "won": ["Giratina reels - and changes shape!"]}, {"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
+                             "variants": [{"when": ["hi_azure_flute"], "id": 493, "name": "Arceus", "level": 75, "victory_flag": "hi_arceus", "condition": "hi_azure_flute", "noble": {"gauge": 7, "balm": "AZURE_BALM"}, "won": ["Arceus lowers its head."]}, {"when": ["hi_giratina1"], "id": 487, "name": "Origin Giratina", "level": 70, "victory_flag": "hi_giratina2", "condition": "hi_giratina1", "noble": None, "won": ["Giratina sinks back into the rift..."]}, {"when": ["hi_volo7_battled"], "id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina1", "condition": "hi_volo7_battled", "noble": None, "won": ["Giratina reels - and changes shape!"]}, {"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
                                            "noble": {"gauge": 6, "balm": "SPACE_BALM"}}]},
     # (batch 6, hisui-2: the lake caverns' alphas - catchable, as in the game)
     "HISUI_VERITY_CAVERN": {"id": 2052, "name": "Alpha Goodra", "level": 58, "victory_flag": "hi_goodra_beaten",
