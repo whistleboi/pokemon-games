@@ -862,7 +862,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HISUI_LAKE_VERITY_SURF_PERCENTAGES"
   },
   "DEERTRACK_PATH": {
    "area_type": "wild_route",
@@ -1144,7 +1145,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "OBSIDIAN_FALLS_SURF_PERCENTAGES"
   },
   "SANDGEM_FLATS": {
    "area_type": "wild_route",
@@ -1293,7 +1295,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "WINDSWEPT_RUN_SURF_PERCENTAGES"
   },
   "NATURES_PANTRY": {
    "area_type": "wild_route",
@@ -1431,7 +1434,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "THE_HEARTWOOD_NORTH_SURF_PERCENTAGES"
   },
   "SANDGEM_FLATS_SOUTH": {
    "area_type": "wild_route",
@@ -1489,7 +1493,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SANDGEM_FLATS_SOUTH_SURF_PERCENTAGES"
   },
   "RAMANAS_ISLAND": {
    "area_type": "wild_route",
@@ -1575,7 +1580,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "RAMANAS_ISLAND_SURF_PERCENTAGES"
   },
   "THE_HEARTWOOD": {
    "area_type": "wild_route",
@@ -2019,7 +2025,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HISUI_LAKE_VALOR_SURF_PERCENTAGES"
   },
   "GOLDEN_LOWLANDS": {
    "area_type": "wild_route",
@@ -2282,7 +2289,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "BOLDEROLL_SLOPE_SURF_PERCENTAGES"
   },
   "GAPEJAW_BOG": {
    "area_type": "wild_route",
@@ -2351,7 +2359,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "GAPEJAW_BOG_SURF_PERCENTAGES"
   },
   "SCARLET_BOG": {
    "area_type": "wild_route",
@@ -2561,7 +2570,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "DRONING_MEADOW_SURF_PERCENTAGES"
   },
   "HOLM_OF_TRIALS": {
    "area_type": "wild_route",
@@ -2619,7 +2629,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HOLM_OF_TRIALS_SURF_PERCENTAGES"
   },
   "SLUDGE_MOUND": {
    "area_type": "wild_route",
@@ -2768,7 +2779,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "URSAS_RING_SURF_PERCENTAGES"
   },
   "SOLACEON_RUINS_INSIDE": {
    "area_type": "wild_route",
@@ -2967,7 +2979,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "ISLESPY_SHORE_SURF_PERCENTAGES"
   },
   "SEAGRASS_HAVEN": {
    "area_type": "wild_route",
@@ -3043,7 +3056,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SEAGRASS_HAVEN_SURF_PERCENTAGES"
   },
   "FIRESPIT_ISLAND": {
    "area_type": "wild_route",
@@ -3153,7 +3167,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "FIRESPIT_ISLAND_SURF_PERCENTAGES"
   },
   "WINDBREAK_STAND": {
    "area_type": "wild_route",
@@ -3327,7 +3342,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "CASTAWAY_SHORE_SURF_PERCENTAGES"
   },
   "VEILSTONE_CAPE": {
    "area_type": "wild_route",
@@ -3425,7 +3441,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "VEILSTONE_CAPE_SURF_PERCENTAGES"
   },
   "LUNKERS_LAIR": {
    "area_type": "wild_route",
@@ -3501,7 +3518,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "LUNKERS_LAIR_SURF_PERCENTAGES"
   },
   "GINKGO_LANDING": {
    "area_type": "wild_route",
@@ -3731,7 +3749,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "TRANQUILITY_COVE_WEST_SURF_PERCENTAGES"
   },
   "TRANQUILITY_COVE": {
    "area_type": "wild_route",
@@ -3829,7 +3848,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "TRANQUILITY_COVE_SURF_PERCENTAGES"
   },
   "SANDS_REACH": {
    "area_type": "wild_route",
@@ -3922,7 +3942,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SANDS_REACH_SURF_PERCENTAGES"
   },
   "AIPOM_HILL": {
    "area_type": "wild_route",
@@ -4085,7 +4106,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "BATHERS_LAGOON_SURF_PERCENTAGES"
   },
   "DEADWOOD_HAUNT": {
    "area_type": "wild_route",
@@ -4161,7 +4183,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "DEADWOOD_HAUNT_SURF_PERCENTAGES"
   },
   "TOMBOLO_WALK": {
    "area_type": "wild_route",
@@ -4282,7 +4305,8 @@
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
     }
-   ]
+   ],
+   "surf_pool_percentages": "TOMBOLO_WALK_SURF_PERCENTAGES"
   },
   "SEASIDE_HOLLOW": {
    "area_type": "wild_route",
@@ -4367,7 +4391,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SEASIDE_HOLLOW_SURF_PERCENTAGES"
   },
   "MOONVIEW_ARENA": {
    "area_type": "wild_route",
@@ -4754,7 +4779,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SACRED_PLAZA_SURF_PERCENTAGES"
   },
   "CELESTICA_TRAIL": {
    "area_type": "wild_route",
@@ -5028,7 +5054,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "FABLED_SPRING_SURF_PERCENTAGES"
   },
   "ANCIENT_QUARRY": {
    "area_type": "wild_route",
@@ -5280,7 +5307,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "GLACIER_TERRACE_SURF_PERCENTAGES"
   },
   "HISUI_LAKE_ACUITY": {
    "area_type": "wild_route",
@@ -5371,7 +5399,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HISUI_LAKE_ACUITY_SURF_PERCENTAGES"
   },
   "PEARL_SETTLEMENT": {
    "area_type": "wild_route",
@@ -5701,7 +5730,8 @@
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
     }
-   ]
+   ],
+   "surf_pool_percentages": "ICEPEAK_CAMP_SURF_PERCENTAGES"
   },
   "AVALUGGS_LEGACY": {
    "area_type": "wild_route",
@@ -5792,7 +5822,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "AVALUGGS_LEGACY_SURF_PERCENTAGES"
   },
   "HEARTS_CRAG": {
    "area_type": "wild_route",
@@ -5850,7 +5881,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HEARTS_CRAG_SURF_PERCENTAGES"
   },
   "ARENAS_APPROACH": {
    "area_type": "wild_route",
@@ -6732,7 +6764,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SNOWPOINT_TEMPLE_1F_SURF_PERCENTAGES"
   },
   "SNOWPOINT_TEMPLE_2F": {
    "area_type": "wild_route",
@@ -6790,7 +6823,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SNOWPOINT_TEMPLE_2F_SURF_PERCENTAGES"
   },
   "SNOWPOINT_TEMPLE_TOP": {
    "area_type": "wild_route",
@@ -6866,7 +6900,8 @@
      "weather": "SNOW",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "SNOWPOINT_TEMPLE_TOP_SURF_PERCENTAGES"
   },
   "ANCIENT_RETREAT": {
    "area_type": "wild_route",
@@ -7761,7 +7796,8 @@
      "weather": "RAIN",
      "show": true
     }
-   ]
+   ],
+   "surf_pool_percentages": "HISUI_WAYWARD_CAVE_SURF_PERCENTAGES"
   },
   "HISUI_TURNBACK_CAVE": {
    "area_type": "wild_route",
@@ -25196,6 +25232,1302 @@
     "UNNN_ID_027",
     "!"
    ]
+  ],
+  "distortions": {
+   "ha_area01": {
+    "spots": [
+     [
+      "HORSESHOE_PLAINS",
+      13,
+      74
+     ],
+     [
+      "HORSESHOE_PLAINS",
+      2,
+      87
+     ],
+     [
+      "DEERTRACK_PATH",
+      102,
+      99
+     ],
+     [
+      "DEERTRACK_PATH",
+      85,
+      93
+     ],
+     [
+      "NATURES_PANTRY",
+      38,
+      73
+     ],
+     [
+      "NATURES_PANTRY",
+      42,
+      90
+     ]
+    ],
+    "mons": {
+     "95": [
+      1824.0,
+      20,
+      23
+     ],
+     "208": [
+      264.0,
+      20,
+      23
+     ],
+     "93": [
+      2424.0,
+      20,
+      23
+     ],
+     "94": [
+      264.0,
+      20,
+      23
+     ],
+     "108": [
+      2424.0,
+      20,
+      23
+     ],
+     "463": [
+      1224.0,
+      20,
+      23
+     ],
+     "217": [
+      2424.0,
+      20,
+      23
+     ],
+     "454": [
+      504.0,
+      20,
+      23
+     ],
+     "133": [
+      1224.0,
+      20,
+      23
+     ],
+     "470": [
+      264.0,
+      20,
+      23
+     ],
+     "700": [
+      264.0,
+      20,
+      23
+     ],
+     "215": [
+      7272.0,
+      20,
+      23
+     ],
+     "461": [
+      792.0,
+      20,
+      23
+     ]
+    }
+   },
+   "ha_area02": {
+    "spots": [
+     [
+      "DRONING_MEADOW",
+      81,
+      79
+     ],
+     [
+      "DRONING_MEADOW",
+      70,
+      66
+     ],
+     [
+      "SLUDGE_MOUND",
+      32,
+      64
+     ],
+     [
+      "DRONING_MEADOW",
+      16,
+      107
+     ],
+     [
+      "BOLDEROLL_SLOPE",
+      62,
+      56
+     ],
+     [
+      "BOLDEROLL_SLOPE",
+      67,
+      47
+     ]
+    ],
+    "mons": {
+     "419": [
+      2929.0,
+      20,
+      23
+     ],
+     "143": [
+      319.0,
+      20,
+      23
+     ],
+     "426": [
+      2929.0,
+      20,
+      23
+     ],
+     "428": [
+      609.0,
+      20,
+      23
+     ],
+     "404": [
+      2929.0,
+      20,
+      23
+     ],
+     "405": [
+      1189.0,
+      20,
+      23
+     ],
+     "214": [
+      899.0,
+      20,
+      23
+     ],
+     "133": [
+      1479.0,
+      20,
+      23
+     ],
+     "197": [
+      319.0,
+      20,
+      23
+     ],
+     "136": [
+      319.0,
+      20,
+      23
+     ],
+     "137": [
+      8787.0,
+      20,
+      23
+     ],
+     "233": [
+      957.0,
+      20,
+      23
+     ],
+     "474": [
+      522.0,
+      20,
+      23
+     ],
+     "155": [
+      1212.0,
+      20,
+      23
+     ],
+     "156": [
+      612.0,
+      20,
+      23
+     ],
+     "157_1": [
+      72.0,
+      20,
+      23
+     ]
+    }
+   },
+   "ha_area03": {
+    "spots": [
+     [
+      "WINDBREAK_STAND",
+      100,
+      118
+     ],
+     [
+      "WINDBREAK_STAND",
+      115,
+      114
+     ],
+     [
+      "GINKGO_LANDING",
+      122,
+      106
+     ],
+     [
+      "BATHERS_LAGOON",
+      117,
+      55
+     ],
+     [
+      "SPRING_PATH",
+      123,
+      72
+     ],
+     [
+      "ISLESPY_SHORE",
+      2,
+      69
+     ]
+    ],
+    "mons": {
+     "64": [
+      2525.0,
+      30,
+      33
+     ],
+     "65": [
+      275.0,
+      30,
+      33
+     ],
+     "112": [
+      2525.0,
+      30,
+      33
+     ],
+     "464": [
+      275.0,
+      30,
+      33
+     ],
+     "435": [
+      2525.0,
+      30,
+      33
+     ],
+     "455": [
+      2525.0,
+      30,
+      33
+     ],
+     "122": [
+      2525.0,
+      30,
+      33
+     ],
+     "133": [
+      1275.0,
+      30,
+      33
+     ],
+     "134": [
+      275.0,
+      30,
+      33
+     ],
+     "136": [
+      275.0,
+      30,
+      33
+     ],
+     "81": [
+      7575.0,
+      30,
+      33
+     ],
+     "82": [
+      3825.0,
+      30,
+      33
+     ],
+     "462": [
+      825.0,
+      30,
+      33
+     ]
+    }
+   },
+   "ha_area04": {
+    "spots": [
+     [
+      "CELESTICA_TRAIL",
+      120,
+      65
+     ],
+     [
+      "CELESTICA_TRAIL",
+      136,
+      58
+     ],
+     [
+      "ANCIENT_QUARRY",
+      98,
+      10
+     ],
+     [
+      "CELESTICA_RUINS",
+      63,
+      103
+     ],
+     [
+      "SACRED_PLAZA",
+      124,
+      19
+     ],
+     [
+      "SACRED_PLAZA",
+      125,
+      40
+     ]
+    ],
+    "mons": {
+     "126": [
+      2020.0,
+      35,
+      38
+     ],
+     "467": [
+      220.0,
+      35,
+      38
+     ],
+     "356": [
+      2020.0,
+      35,
+      38
+     ],
+     "477": [
+      220.0,
+      35,
+      38
+     ],
+     "224": [
+      2020.0,
+      35,
+      38
+     ],
+     "452": [
+      2020.0,
+      35,
+      38
+     ],
+     "424": [
+      820.0,
+      35,
+      38
+     ],
+     "133": [
+      1020.0,
+      35,
+      38
+     ],
+     "135": [
+      220.0,
+      35,
+      38
+     ],
+     "700": [
+      220.0,
+      35,
+      38
+     ],
+     "408": [
+      6060.0,
+      35,
+      38
+     ],
+     "409": [
+      660.0,
+      35,
+      38
+     ],
+     "410": [
+      6060.0,
+      35,
+      38
+     ],
+     "411": [
+      660.0,
+      35,
+      38
+     ],
+     "722": [
+      1515.0,
+      35,
+      38
+     ],
+     "723": [
+      765.0,
+      35,
+      38
+     ],
+     "724_1": [
+      90.0,
+      35,
+      38
+     ]
+    }
+   },
+   "ha_area05": {
+    "spots": [
+     [
+      "BONECHILL_WASTES",
+      75,
+      7
+     ],
+     [
+      "ICEPEAK_CAMP",
+      92,
+      107
+     ],
+     [
+      "BONECHILL_WASTES",
+      25,
+      103
+     ],
+     [
+      "ICE_ROCK",
+      42,
+      65
+     ],
+     [
+      "HEARTS_CRAG",
+      35,
+      51
+     ],
+     [
+      "ARENAS_APPROACH",
+      75,
+      76
+     ]
+    ],
+    "mons": {
+     "125": [
+      1836.0,
+      45,
+      48
+     ],
+     "466": [
+      198.0,
+      45,
+      48
+     ],
+     "25": [
+      1116.0,
+      45,
+      48
+     ],
+     "26": [
+      378.0,
+      45,
+      48
+     ],
+     "364": [
+      1836.0,
+      45,
+      48
+     ],
+     "365": [
+      1458.0,
+      45,
+      48
+     ],
+     "78": [
+      1458.0,
+      45,
+      48
+     ],
+     "465": [
+      738.0,
+      45,
+      48
+     ],
+     "123": [
+      1818.0,
+      45,
+      48
+     ],
+     "133": [
+      918.0,
+      45,
+      48
+     ],
+     "471": [
+      198.0,
+      45,
+      48
+     ],
+     "196": [
+      198.0,
+      45,
+      48
+     ],
+     "212": [
+      5454.0,
+      45,
+      48
+     ],
+     "501": [
+      1818.0,
+      45,
+      48
+     ],
+     "502": [
+      918.0,
+      45,
+      48
+     ],
+     "503_1": [
+      108.0,
+      45,
+      48
+     ]
+    }
+   }
+  },
+  "cherubi": [
+   [
+    "THE_HEARTWOOD",
+    108,
+    35,
+    22,
+    24
+   ]
   ]
+ },
+ "HISUI_LAKE_VERITY_SURF_PERCENTAGES": {
+  "129": 66,
+  "130": 34
+ },
+ "OBSIDIAN_FALLS_SURF_PERCENTAGES": {
+  "129": 100
+ },
+ "WINDSWEPT_RUN_SURF_PERCENTAGES": {
+  "2044": 100
+ },
+ "THE_HEARTWOOD_NORTH_SURF_PERCENTAGES": {
+  "129": 100
+ },
+ "SANDGEM_FLATS_SOUTH_SURF_PERCENTAGES": {
+  "2044": 100
+ },
+ "RAMANAS_ISLAND_SURF_PERCENTAGES": {
+  "2044": 100
+ },
+ "HISUI_LAKE_VALOR_SURF_PERCENTAGES": {
+  "340": 62,
+  "339": 38
+ },
+ "BOLDEROLL_SLOPE_SURF_PERCENTAGES": {
+  "340": 100
+ },
+ "GAPEJAW_BOG_SURF_PERCENTAGES": {
+  "339": 95,
+  "340": 5
+ },
+ "DRONING_MEADOW_SURF_PERCENTAGES": {
+  "339": 71,
+  "340": 29
+ },
+ "HOLM_OF_TRIALS_SURF_PERCENTAGES": {
+  "339": 100
+ },
+ "URSAS_RING_SURF_PERCENTAGES": {
+  "339": 71,
+  "340": 29
+ },
+ "ISLESPY_SHORE_SURF_PERCENTAGES": {
+  "425": 33,
+  "426": 20,
+  "72": 18,
+  "73": 11,
+  "2044": 8,
+  "456": 5,
+  "2059": 3,
+  "457": 3
+ },
+ "SEAGRASS_HAVEN_SURF_PERCENTAGES": {
+  "425": 32,
+  "72": 24,
+  "426": 19,
+  "73": 14,
+  "456": 8,
+  "457": 2
+ },
+ "FIRESPIT_ISLAND_SURF_PERCENTAGES": {
+  "425": 39,
+  "426": 23,
+  "2044": 23,
+  "456": 8,
+  "2059": 8
+ },
+ "CASTAWAY_SHORE_SURF_PERCENTAGES": {
+  "223": 38,
+  "72": 19,
+  "425": 19,
+  "73": 12,
+  "426": 12
+ },
+ "VEILSTONE_CAPE_SURF_PERCENTAGES": {
+  "425": 30,
+  "456": 23,
+  "426": 21,
+  "458": 7,
+  "223": 7,
+  "226": 5,
+  "72": 5,
+  "457": 2
+ },
+ "LUNKERS_LAIR_SURF_PERCENTAGES": {
+  "425": 33,
+  "72": 22,
+  "426": 20,
+  "73": 15,
+  "2044": 11
+ },
+ "TRANQUILITY_COVE_WEST_SURF_PERCENTAGES": {
+  "425": 32,
+  "426": 19,
+  "223": 17,
+  "458": 17,
+  "2044": 14
+ },
+ "TRANQUILITY_COVE_SURF_PERCENTAGES": {
+  "425": 24,
+  "223": 24,
+  "426": 19,
+  "458": 18,
+  "226": 9,
+  "2059": 6
+ },
+ "SANDS_REACH_SURF_PERCENTAGES": {
+  "223": 27,
+  "130": 27,
+  "425": 16,
+  "458": 16,
+  "426": 10
+ },
+ "BATHERS_LAGOON_SURF_PERCENTAGES": {
+  "425": 32,
+  "2044": 20,
+  "426": 19,
+  "223": 16,
+  "458": 12
+ },
+ "DEADWOOD_HAUNT_SURF_PERCENTAGES": {
+  "223": 100
+ },
+ "TOMBOLO_WALK_SURF_PERCENTAGES": {
+  "223": 63,
+  "425": 14,
+  "2044": 14,
+  "426": 8
+ },
+ "SEASIDE_HOLLOW_SURF_PERCENTAGES": {
+  "223": 38,
+  "72": 19,
+  "425": 19,
+  "73": 12,
+  "426": 12
+ },
+ "SACRED_PLAZA_SURF_PERCENTAGES": {
+  "130": 100
+ },
+ "FABLED_SPRING_SURF_PERCENTAGES": {
+  "129": 67,
+  "2059": 33
+ },
+ "HISUI_WAYWARD_CAVE_SURF_PERCENTAGES": {
+  "339": 50,
+  "340": 50
+ },
+ "GLACIER_TERRACE_SURF_PERCENTAGES": {
+  "2059": 100
+ },
+ "HISUI_LAKE_ACUITY_SURF_PERCENTAGES": {
+  "627": 60,
+  "2059": 40
+ },
+ "ICEPEAK_CAMP_SURF_PERCENTAGES": {
+  "2059": 100
+ },
+ "AVALUGGS_LEGACY_SURF_PERCENTAGES": {
+  "2059": 57,
+  "627": 43
+ },
+ "HEARTS_CRAG_SURF_PERCENTAGES": {
+  "2059": 57,
+  "627": 43
+ },
+ "SNOWPOINT_TEMPLE_1F_SURF_PERCENTAGES": {
+  "2059": 100
+ },
+ "SNOWPOINT_TEMPLE_2F_SURF_PERCENTAGES": {
+  "2059": 100
+ },
+ "SNOWPOINT_TEMPLE_TOP_SURF_PERCENTAGES": {
+  "2059": 100
+ },
+ "HISUI_DISTORTIONS": {
+  "ha_area01": {
+   "spots": [
+    [
+     "HORSESHOE_PLAINS",
+     13,
+     74
+    ],
+    [
+     "HORSESHOE_PLAINS",
+     2,
+     87
+    ],
+    [
+     "DEERTRACK_PATH",
+     102,
+     99
+    ],
+    [
+     "DEERTRACK_PATH",
+     85,
+     93
+    ],
+    [
+     "NATURES_PANTRY",
+     38,
+     73
+    ],
+    [
+     "NATURES_PANTRY",
+     42,
+     90
+    ]
+   ],
+   "mons": {
+    "95": [
+     1824.0,
+     20,
+     23
+    ],
+    "208": [
+     264.0,
+     20,
+     23
+    ],
+    "93": [
+     2424.0,
+     20,
+     23
+    ],
+    "94": [
+     264.0,
+     20,
+     23
+    ],
+    "108": [
+     2424.0,
+     20,
+     23
+    ],
+    "463": [
+     1224.0,
+     20,
+     23
+    ],
+    "217": [
+     2424.0,
+     20,
+     23
+    ],
+    "454": [
+     504.0,
+     20,
+     23
+    ],
+    "133": [
+     1224.0,
+     20,
+     23
+    ],
+    "470": [
+     264.0,
+     20,
+     23
+    ],
+    "700": [
+     264.0,
+     20,
+     23
+    ],
+    "215": [
+     7272.0,
+     20,
+     23
+    ],
+    "461": [
+     792.0,
+     20,
+     23
+    ]
+   }
+  },
+  "ha_area02": {
+   "spots": [
+    [
+     "DRONING_MEADOW",
+     81,
+     79
+    ],
+    [
+     "DRONING_MEADOW",
+     70,
+     66
+    ],
+    [
+     "SLUDGE_MOUND",
+     32,
+     64
+    ],
+    [
+     "DRONING_MEADOW",
+     16,
+     107
+    ],
+    [
+     "BOLDEROLL_SLOPE",
+     62,
+     56
+    ],
+    [
+     "BOLDEROLL_SLOPE",
+     67,
+     47
+    ]
+   ],
+   "mons": {
+    "419": [
+     2929.0,
+     20,
+     23
+    ],
+    "143": [
+     319.0,
+     20,
+     23
+    ],
+    "426": [
+     2929.0,
+     20,
+     23
+    ],
+    "428": [
+     609.0,
+     20,
+     23
+    ],
+    "404": [
+     2929.0,
+     20,
+     23
+    ],
+    "405": [
+     1189.0,
+     20,
+     23
+    ],
+    "214": [
+     899.0,
+     20,
+     23
+    ],
+    "133": [
+     1479.0,
+     20,
+     23
+    ],
+    "197": [
+     319.0,
+     20,
+     23
+    ],
+    "136": [
+     319.0,
+     20,
+     23
+    ],
+    "137": [
+     8787.0,
+     20,
+     23
+    ],
+    "233": [
+     957.0,
+     20,
+     23
+    ],
+    "474": [
+     522.0,
+     20,
+     23
+    ],
+    "155": [
+     1212.0,
+     20,
+     23
+    ],
+    "156": [
+     612.0,
+     20,
+     23
+    ],
+    "2043": [
+     72.0,
+     20,
+     23
+    ]
+   }
+  },
+  "ha_area03": {
+   "spots": [
+    [
+     "WINDBREAK_STAND",
+     100,
+     118
+    ],
+    [
+     "WINDBREAK_STAND",
+     115,
+     114
+    ],
+    [
+     "GINKGO_LANDING",
+     122,
+     106
+    ],
+    [
+     "BATHERS_LAGOON",
+     117,
+     55
+    ],
+    [
+     "SPRING_PATH",
+     123,
+     72
+    ],
+    [
+     "ISLESPY_SHORE",
+     2,
+     69
+    ]
+   ],
+   "mons": {
+    "64": [
+     2525.0,
+     30,
+     33
+    ],
+    "65": [
+     275.0,
+     30,
+     33
+    ],
+    "112": [
+     2525.0,
+     30,
+     33
+    ],
+    "464": [
+     275.0,
+     30,
+     33
+    ],
+    "435": [
+     2525.0,
+     30,
+     33
+    ],
+    "455": [
+     2525.0,
+     30,
+     33
+    ],
+    "122": [
+     2525.0,
+     30,
+     33
+    ],
+    "133": [
+     1275.0,
+     30,
+     33
+    ],
+    "134": [
+     275.0,
+     30,
+     33
+    ],
+    "136": [
+     275.0,
+     30,
+     33
+    ],
+    "81": [
+     7575.0,
+     30,
+     33
+    ],
+    "82": [
+     3825.0,
+     30,
+     33
+    ],
+    "462": [
+     825.0,
+     30,
+     33
+    ]
+   }
+  },
+  "ha_area04": {
+   "spots": [
+    [
+     "CELESTICA_TRAIL",
+     120,
+     65
+    ],
+    [
+     "CELESTICA_TRAIL",
+     136,
+     58
+    ],
+    [
+     "ANCIENT_QUARRY",
+     98,
+     10
+    ],
+    [
+     "CELESTICA_RUINS",
+     63,
+     103
+    ],
+    [
+     "SACRED_PLAZA",
+     124,
+     19
+    ],
+    [
+     "SACRED_PLAZA",
+     125,
+     40
+    ]
+   ],
+   "mons": {
+    "126": [
+     2020.0,
+     35,
+     38
+    ],
+    "467": [
+     220.0,
+     35,
+     38
+    ],
+    "356": [
+     2020.0,
+     35,
+     38
+    ],
+    "477": [
+     220.0,
+     35,
+     38
+    ],
+    "224": [
+     2020.0,
+     35,
+     38
+    ],
+    "452": [
+     2020.0,
+     35,
+     38
+    ],
+    "424": [
+     820.0,
+     35,
+     38
+    ],
+    "133": [
+     1020.0,
+     35,
+     38
+    ],
+    "135": [
+     220.0,
+     35,
+     38
+    ],
+    "700": [
+     220.0,
+     35,
+     38
+    ],
+    "408": [
+     6060.0,
+     35,
+     38
+    ],
+    "409": [
+     660.0,
+     35,
+     38
+    ],
+    "410": [
+     6060.0,
+     35,
+     38
+    ],
+    "411": [
+     660.0,
+     35,
+     38
+    ],
+    "722": [
+     1515.0,
+     35,
+     38
+    ],
+    "723": [
+     765.0,
+     35,
+     38
+    ],
+    "2054": [
+     90.0,
+     35,
+     38
+    ]
+   }
+  },
+  "ha_area05": {
+   "spots": [
+    [
+     "BONECHILL_WASTES",
+     75,
+     7
+    ],
+    [
+     "ICEPEAK_CAMP",
+     92,
+     107
+    ],
+    [
+     "BONECHILL_WASTES",
+     25,
+     103
+    ],
+    [
+     "ICE_ROCK",
+     42,
+     65
+    ],
+    [
+     "HEARTS_CRAG",
+     35,
+     51
+    ],
+    [
+     "ARENAS_APPROACH",
+     75,
+     76
+    ]
+   ],
+   "mons": {
+    "125": [
+     1836.0,
+     45,
+     48
+    ],
+    "466": [
+     198.0,
+     45,
+     48
+    ],
+    "25": [
+     1116.0,
+     45,
+     48
+    ],
+    "26": [
+     378.0,
+     45,
+     48
+    ],
+    "364": [
+     1836.0,
+     45,
+     48
+    ],
+    "365": [
+     1458.0,
+     45,
+     48
+    ],
+    "78": [
+     1458.0,
+     45,
+     48
+    ],
+    "465": [
+     738.0,
+     45,
+     48
+    ],
+    "123": [
+     1818.0,
+     45,
+     48
+    ],
+    "133": [
+     918.0,
+     45,
+     48
+    ],
+    "471": [
+     198.0,
+     45,
+     48
+    ],
+    "196": [
+     198.0,
+     45,
+     48
+    ],
+    "212": [
+     5454.0,
+     45,
+     48
+    ],
+    "501": [
+     1818.0,
+     45,
+     48
+    ],
+    "502": [
+     918.0,
+     45,
+     48
+    ],
+    "2046": [
+     108.0,
+     45,
+     48
+    ]
+   }
+  }
  }
 }

@@ -50,6 +50,9 @@ def scan(o):
                 ids_in(v.get("id"))
                 for var in v.get("variants") or []:
                     ids_in(var.get("id"))
+            elif k == "mons" and isinstance(v, dict):   # (a distortion's Pokemon: HISUI_DISTORTIONS, hisui-2 12-02)
+                for kk in v:
+                    ids_in(kk)
             elif k in ("pack", "packs") or k.endswith("pool_percentages") or k.endswith("_POOL") or k.endswith("_pool"):
                 if isinstance(v, str):
                     add_pool(v)
@@ -76,11 +79,23 @@ def name_of(pid):
     return (FORMS.get(str(pid)) or {}).get("name") or I2N.get(pid, "")
 
 
+for pid in list(have):   # (a form that isn't its own dex entry counts for its species: White-Striped Basculin 2059 -> 550)
+    f = FORMS.get(str(pid)) or {}
+    if f.get("id") in DEX and pid not in DEX:
+        have.add(int(f["id"]))
+
+
+def evo_key(pid):   # (the game's own key for a form: NAME_FORM - src/pokemon/evolution.py evolution_options)
+    f = FORMS.get(str(pid)) or {}
+    base = I2N.get(int(f["id"]), "") if f.get("id") else ""
+    return "%s_%s" % (base, str(f.get("form", "")).upper()) if base and f.get("form") not in (None, "normal") else ""
+
+
 changed = True
 while changed:   # (evolutions forward; hatching back - by name, a Hisuian form by its own name)
     changed = False
     for pid in list(have):
-        for nxt in EV.get(name_of(pid), []) or EV.get(I2N.get(pid, ""), []) or []:
+        for nxt in EV.get(name_of(pid), []) or EV.get(evo_key(pid), []) or EV.get(I2N.get(pid, ""), []) or []:
             n = N2I.get(nxt) or next((int(s) for s, f in FORMS.items() if f.get("name") == nxt), None)
             if n and n not in have:
                 have.add(n); changed = True
@@ -92,7 +107,8 @@ while changed:   # (evolutions forward; hatching back - by name, a Hisuian form 
 # (known gaps, 12-02 - hisui-2 builds them from the file, then takes each out of this list: water spawners (surfed on
 #  Basculegion), tree spawners (Cherubi), the space-time distortions (wormhole_spawners: Porygon, Magnemite, Cranidos,
 #  Shieldon...), and what they lead to)
-KNOWN_GAPS = {420, 421, 129, 130, 339, 340, 137, 233, 474, 458, 226, 550, 902, 456, 457, 81, 82, 462, 461, 408, 409, 410, 411}
+KNOWN_GAPS = set()   # (all built 12-02, hisui-2: water pools surfed on Basculegion incl. White-Striped Basculin 2059 ->
+#  Basculegion; Cherubi's spawner; the space-time distortions - Porygon, Magnemite, Cranidos, Shieldon, Sneasel / Weavile)
 gaps = [p for p in DEX if p not in have and p in KNOWN_GAPS]
 missing = [p for p in DEX if p not in have and p not in KNOWN_GAPS]
 print("   (known gaps, to build: %s)" % [(p, name_of(p)) for p in gaps])

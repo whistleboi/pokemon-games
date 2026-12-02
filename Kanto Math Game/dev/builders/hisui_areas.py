@@ -148,8 +148,8 @@ def outbreaks(hisui, hisui_wild):
     out = {}
     for area, a in src.items():
         groups = {k: [{"rate": g["rate"], "waves": [{"rate": w["rate"], "levels": w["levels"],
-                                                     "species": hisuian.get(w["species"], w["species"]) if w["form"] == 1
-                                                     else w["species"]} for w in g["waves"]]} for g in v]
+                                                     "species": hisui_wild.our_id(w["species"], w["form"], hisuian)}
+                                                    for w in g["waves"]]} for g in v]
                   for k, v in a["groups"].items()}
         spots = [[hisui._key(mk), x, y, fl] for mk, x, y, fl in a["spots"] if hisui._key(mk) in hisui.MAPS]
         out[area] = {"camp": hisui._key(hisui.CAMPS[area][0]), "spots": spots, "groups": groups}
@@ -200,6 +200,23 @@ REVERIE_LISTS = {
     "Incarnate Pokemon": (10, [641, 642, 645, 905]),
     "Therian Pokemon": (10, [641, 642, 645, 905]),
 }
+
+
+def distortions(hisui_wild):
+    """The close-out's species gaps (hisui-2, 12-02): the file's space-time distortions for src/world/hisui_distortions.py -
+    town_maps/hisui_collect.json "distortions" (plcollect.py), with our map keys and the Hisuian forms' own ids."""
+    from town_maps import hisui
+    src = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8")).get("distortions") or {}
+    hisuian = hisui_wild._forms()
+    out = {}
+    for area, a in src.items():
+        mons = {}
+        for k, v in a["mons"].items():
+            sp, _, form = k.partition("_")
+            sid = hisui_wild.our_id(sp, form or 0, hisuian)
+            mons[str(sid)] = v
+        out[area] = {"spots": [[hisui._key(m), x, y] for m, x, y in a["spots"]], "mons": mons}
+    return out
 
 
 def reverie(data):
@@ -293,6 +310,7 @@ def main():
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
     data["HISUI_TRAINING"] = training()
     data["HISUI_REVERIE"] = reverie(data)
+    data["HISUI_DISTORTIONS"] = distortions(hisui_wild)
     data["HISUI_COLLECT"] = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8"))   # (batch 9)
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()

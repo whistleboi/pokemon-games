@@ -235,4 +235,36 @@ check(d45 and live(dict(d45[0], condition=[x for x in d45[0]["condition"] if "fo
       and (g.loader.area_data["STORY_PROGRESSION"]["GINKGO_LANDING"].get("alt_forms") or {}).get("weights", {}).get("422_east") == 1.0,
       "#45: West and East Sea Shellos; East Sea Shellos in the Coastlands (Jordan 12-02)")
 story.player_team[:] = team0
+
+print("7) the close-out's species gaps: space-time distortions, Cherubi, White-Striped Basculin (12-02)")
+from src.world import hisui_distortions as HD
+import datetime as _dt
+DD = g.loader.area_data.get("HISUI_DISTORTIONS", {})
+check(sorted(DD) == ["ha_area01", "ha_area02", "ha_area03", "ha_area04", "ha_area05"]
+      and {"137", "81", "408", "410", "215"} <= {k for v in DD.values() for k in v["mons"]},
+      "the file's distortions in every area: Porygon, Magnemite, Cranidos, Shieldon, Sneasel among them")
+day = next(_dt.date(2027, 1, 1) + _dt.timedelta(days=i) for i in range(60)
+           if (flags.pop(HD.STATE, None) or True) and HD.today(g, "ha_area01", _dt.date(2027, 1, 1) + _dt.timedelta(days=i)))
+t = HD.today(g, "ha_area01", day)
+flags[HD.STATE]["date"] = _dt.date.today().isoformat()   # (that day's distortion, as today's)
+n = t["spot"]
+dk, dc = next((k2, c2) for k2, c2 in every(lambda e: e.get("world") == "hisui_distortions" and e.get("spot") == ["ha_area01", n]))
+check(live(dc), f"a distortion opens at one of the Fieldlands' spots ({dk}, spot {n})")
+x, y = dc["event"]["at"]
+st = walked(dk, (x, y + 1))
+HD.event(st, dc["event"], [], lambda ls: said.extend(ls))
+enc = getattr(st, "encounter", None)
+check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and t["left"] == HD.LASTS - 1,
+      f"walking in: one of its Pokemon meets you ({getattr(getattr(enc, 'payload', None), 'name', None)})")
+ch = every(lambda e: e.get("meet") == 420)
+check(ch and "world:hisui_requests:fresh:hi_tree_cherubi" in ch[0][1]["condition"] and ch[0][1]["event"].get("daily"),
+      f"Cherubi's tree where the file's spawner stands, once a day ({ch and ch[0][0]})")
+from src.pokemon import evolution as _evo
+wb = _mon(2059, 40)
+story.visited_region_set.add("HISUI")   # (in play you're in Hisui, so it's visited)
+opts_wb = [o[1] for o in _evo.evolution_options(g, wb)]
+check(902 in opts_wb and int(wb.id) == 2059, f"White-Striped Basculin (2059) evolves into Basculegion (Jordan 12-02) ({opts_wb})")
+import os as _os
+check(_os.path.exists("assets/sprites/pokemon/2059.png") and _os.path.exists("assets/dungeon/followers/2059.png")
+      and _os.path.exists("assets/dungeon/followers/shiny/2059.png"), "its battle sprite (Jordan's) and walking sheets (the Red-Striped's, white)")
 print(f"##### {len(fails)} failures")
