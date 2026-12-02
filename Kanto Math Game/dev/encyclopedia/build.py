@@ -97,7 +97,13 @@ _LV = open(os.path.join(F.ROOT, "src", "world", "levels.py"), encoding="utf-8").
 CAP_OVER = int(re.search(r"CAP_OVER_ACE = (\d+)", _LV).group(1))
 LIFT_BELOW = int(re.search(r"CAP_LIFT_BELOW = (\d+)", _LV).group(1))
 LIFT_ABOVE = int(re.search(r"CAP_LIFT_ABOVE = (\d+)", _LV).group(1))
-CAP = {"badges": 0, "post": False, "region": "KANTO"}   # set as the parts go, by {{badges:N}} / {{badges:post}}
+CAP = {"badges": 0, "post": False, "region": "KANTO", "done": -1}   # set as the parts go, by {{badges:N}} / {{badges:post}}
+#   ("done": a ladder region's last story step done, {{ladder:FLAG}}: REGION_START "level_ladder" - Lumiose City, 12-01)
+
+
+def ladder():
+    """REGION_START "level_ladder" [[flag, ace], ...] of the region being built (levels.story_ace: no Gyms, the story climbs)."""
+    return ((F.DATA.get("REGION_START") or {}).get(CAP["region"]) or {}).get("level_ladder") or []
 
 
 def _table(name, region):
@@ -133,6 +139,13 @@ def at_cap(r, band, fixed_land):
 
 
 def cap_html():
+    lad = ladder()
+    if lad and not CAP["post"]:   # (levels.story_ace: the next step's ace, never below an earlier one's)
+        d = CAP["done"]
+        ace = max(int(a) for _f, a in lad[:min(d + 2, len(lad))])
+        nxt = int(lad[d + 1][1]) if d + 1 < len(lad) else ace
+        return (f'<div class="note cap"><b>Level cap: Lv {ace + CAP_OVER}</b> until your next story battle. Your Pokémon stop '
+                f"gaining Exp. there, and Rare Candies stop working. That battle's best Pokémon is Lv {nxt}.</div>")
     if CAP["post"]:
         return ('<div class="note cap"><b>Level cap: your team.</b> After the title the cap follows your own team: it\'s your '
                 f'highest level, and never below Lv {_table("LEAGUE_REMATCH_FLOOR", CAP["region"]) or 50}. Wild Pokémon stay at each place\'s own level, and '
@@ -676,6 +689,12 @@ def fill(text):
         if kind == "badges":
             CAP.update(post=(arg == "post"), badges=8 if arg == "post" else int(arg))
             return ""
+        if kind == "ladder":   # ({{ladder:FLAG}}: that story step is done - the cap moves to the next one's)
+            i = next((i for i, (fl, _a) in enumerate(ladder()) if fl == arg), None)
+            if i is None:
+                raise SystemExit(f"not on the level ladder: {arg}")
+            CAP.update(done=i, post=False)
+            return ""
         if kind == "cap":
             return cap_html()
         if kind == "captable":
@@ -782,7 +801,7 @@ CSS = open(os.path.join(HERE, "page.css"), encoding="utf-8").read()
 def prepare(region, only=None):
     """Facts, "when" lines, place anchors and boxed trainers for a region's parts; returns the part files to build."""
     global FACTS, WHEN
-    CAP.update(badges=0, post=False, region=region.upper())   # (each region from scratch: the site builds them in turn)
+    CAP.update(badges=0, post=False, region=region.upper(), done=-1)   # (each region from scratch: the site builds them in turn)
     PLACE_ID.clear()
     BOXED.clear()
     keys = [k for r in (["KANTO", "SEVII"] if region == "kanto" else [region.upper()]) for k in F.region_keys(r)]
