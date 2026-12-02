@@ -26,6 +26,12 @@ def condition(story, arg):
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
     if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
         return len(mountain_seen(story)) >= int(arg[14:])
+    if arg.startswith("za_partner:"):   # (your Team MZ partner, picked at the Lumiose start: taunie / urbain - 12-01;
+        r = (getattr(story, "region_rivals", None) or {}).get("LUMIOSE") or {}   #  no pick yet: by look, as Z-A)
+        who = str(r.get("character") or ("sd_urbain" if female(story) else "sd_taunie"))
+        return who == "sd_" + arg[11:]
+    if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
+        return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
         from src.world import berry_farm
         _p, n, st = arg.split(":")
@@ -496,9 +502,11 @@ def _plot(state, i, show):
     if p.get("weeds"):
         bf.care(story, i, "weeds")
         lines.append("You pulled the weeds round the %s plant." % name)
-    if bf.dry(story, i):
+    if bf.dry(story, i) and story.inventory.get("SPRINKLOTAD"):
         bf.care(story, i, "water")
         lines.append("You watered the %s plant with the Sprinklotad." % name)
+    elif bf.dry(story, i):   # (12-01, the encyclopedia: no watering without the Sprinklotad - the fields' owner gives it)
+        lines.append("The soil is dry. Something to water it with would help.")
     left = max(0, bf.BERRIES[p["berry"]][0] * 3600 - (time.time() - p["planted"]))
     lines.append("The %s plant is %s. About %d hours to go." % (name, "sprouting" if st == "sprout" else "growing well", int(left // 3600) + 1))
     return show(lines) or True
@@ -657,6 +665,7 @@ def _za_starter(state, ev, lines, show):
             show(["Take your time - but that Pancham's getting away!"])
             return
         story.story_flags["za_starter"] = int(v)
+        story.story_flags["received_starter_lumiose"] = True   # (the Lumiose City region's first partner, 12-01)
         show([story_events.gift_pokemon(game, int(v), int(ev.get("level") or 60), None)])
     _pick(state, lines, "WHICH POKEMON?", [(name.upper(), pid) for pid, name in ZA.items()], picked)
     return True

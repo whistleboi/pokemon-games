@@ -23,7 +23,7 @@ def shot(name):
 
 
 def ZL(lv):
-    return 60 + int(round(0.3 * (lv - 4)))
+    return int(lv)   # (Z-A's own levels: Lumiose is its own region, 12-01)
 
 
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True; g.player_character = "calem"
@@ -31,10 +31,8 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
-story.starting_region = "KALOS"
-story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
-flags.update({"received_starter_kalos": True, "kalos_version": "X", "beat_kalos_champion": True, "xy_home_champion": True,
-              "xy_tower_lit": True, "kalos_power_plant_cleared": True, "move_offer_kalos": True, "lysandre_labs_cleared": True,
+story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
+flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True, "lysandre_labs_cleared": True,
               "za_started": True, "za_starter": 152, "za_mm10": True, "za_mm26": True})   # (14a done; 14b's end by hand)
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]

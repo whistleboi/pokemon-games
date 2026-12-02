@@ -247,6 +247,7 @@ kalos_b15gym           kalos    story
 kalos_b15ride          kalos    story
 kalos_b14d             kalos    story
 kalos_b14f             kalos    story
+lumiose_start          kalos    story
 kalos_b15              kalos    story
 kalos_maison           kalos    story
 kalos_league_rematch   kalos    story

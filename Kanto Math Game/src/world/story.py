@@ -846,9 +846,23 @@ class StoryManager:
         self.game.data.data["pokedex"] = pokedex
 
 
+    TITLE_FLAGS = {"LUMIOSE": "za_mm42"}   # (a region whose "title" is its story's end: Legends Z-A's last mission, 12-01)
+
     @staticmethod
     def champion_flag(region):
+        if str(region).upper() in StoryManager.TITLE_FLAGS:
+            return StoryManager.TITLE_FLAGS[str(region).upper()]
         return "beat_champion" if region == "KANTO" else f"beat_{region.lower()}_champion"
+
+    def shared_region(self, area_key, region):
+        """A region whose areas are another's (REGION_START "shares_areas": {"region", "flag", "areas"}): while its flag is
+        set, those areas count as it - Lumiose City (Legends Z-A) on Kalos's walked Lumiose maps (12-01)."""
+        starts = (getattr(getattr(self, "game", None), "loader", None) and self.game.loader.area_data.get("REGION_START")) or {}
+        for key, cfg in starts.items():
+            sh = cfg.get("shares_areas") if isinstance(cfg, dict) else None
+            if sh and str(sh.get("region", "")).upper() == region and self.story_flags.get(sh.get("flag"))                     and area_key in (sh.get("areas") or []):
+                return str(key).upper()
+        return region
 
     def is_region_champion(self, region):
         return bool(self.story_flags.get(self.champion_flag(region)))
@@ -879,6 +893,10 @@ class StoryManager:
         "GALAR": {"options": [("HOP", "hop")]},
         "PALDEA": {"options": [("NEMONA", "nemona")]},
         "ORANGE": {"options": [("GARY", "blue")]},   # (5.7's Gary is your Kanto rival: SHARED_RIVAL)
+        # Legends Z-A (Jordan 12-01): your Team MZ partner, picked at the start - Taunie or Urbain (Z-A gives the other
+        # look's; that one is shown first). Their names stay: Z-A's lines say them (kalos.py _mz; kalos_story "za_partner").
+        "LUMIOSE": {"options": [("TAUNIE", "sd_taunie"), ("URBAIN", "sd_urbain")], "partner": True,
+                    "by_look": {"female": "sd_urbain"}},
     }
     # Regions that share one rival (Jordan 11-17): Orange's "Gary" is whoever you picked as your Kanto rival, and a
     # player who starts in Orange names the rival Kanto then uses. The first one picked is copied to the other.
@@ -887,8 +905,13 @@ class StoryManager:
     def rival_options(self, region):
         """(canon name, sprite key) choices for a region's rival; the first is the default, except
         that a rival who looks like the player (May for a May player) moves to the back."""
-        opts = list(self.RIVAL_CHOICES.get(region.upper(), {}).get("options", []))
+        cfg = self.RIVAL_CHOICES.get(region.upper(), {})
+        opts = list(cfg.get("options", []))
         player = str(getattr(self.game, "player_character", "") or "").lower()
+        if cfg.get("by_look"):   # (Z-A: the other look's partner first - Urbain for a girl)
+            from src.world.unova_story import female
+            first = cfg["by_look"].get("female" if female(self) else "male")
+            return sorted(opts, key=lambda o: o[1] != first) if first else opts
         return sorted(opts, key=lambda o: o[1] == player)
 
     def default_friend(self, region, character):
@@ -1030,6 +1053,9 @@ class StoryManager:
         from src.states.menus import StarterSelectionState
         src = self.get_current_region()
         cfg = self.get_region_start(region)
+        for flag in self.get_region_start(src).get("end_flags") or []:   # (leaving a region that lives on another's areas:
+            self.story_flags.pop(flag, None)                             #  Lumiose's Z-A mode ends - REGION_START "end_flags")
+        self.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: REGION_START "start_flags")
         self.story_flags["came_from_region"] = src  # the professor mentions it at the starter screen
         self.use_region_store(region)  # the new home region's own party, PC and Bag
         self.enter_region(region)
@@ -1142,7 +1168,7 @@ class StoryManager:
 
     def area_region(self, area_key):
         area = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
-        return str(area.get("region") or "KANTO").upper()
+        return self.shared_region(area_key, str(area.get("region") or "KANTO").upper())
 
     def area_has_center(self, area_key):
         area = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
@@ -1170,7 +1196,7 @@ class StoryManager:
         if area_data.get("border"):  # the League Reception Gate: still the region you came from
             return str(self.story_flags.get("border_region") or area_data.get("region") or "KANTO").upper()
         if area_data.get("region"):
-            return str(area_data["region"]).upper()
+            return self.shared_region(self.current_area_key, str(area_data["region"]).upper())
 
         if "_" in self.current_area_key:
             prefix = self.current_area_key.split("_")[0]

@@ -29,10 +29,8 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
-story.starting_region = "KALOS"
-story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
-flags.update({"received_starter_kalos": True, "kalos_version": "X", "beat_kalos_champion": True, "xy_home_champion": True,
-              "xy_tower_lit": True, "kalos_power_plant_cleared": True, "move_offer_kalos": True,
+story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
+flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152, "za_mm38": True})
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 
@@ -81,7 +79,7 @@ meet("LUMIOSE_PLAZAS", "vacant", "Mimi"); settle(300)
 check(flags.get("za_ex1_go") and story.inventory.get("DIANCITE", 0) >= 1, "Mimi's psychic hunch; the Diancite")
 meet("LUMIOSE_PLAZAS", None, "Carbink")
 t = fight()
-check(flags.get("za_ex1_carbink") and (703, 79) in t, f"two Carbink ({t})")
+check(flags.get("za_ex1_carbink") and (703, 66) in t, f"two Carbink ({t})")
 meet("LUMIOSE_PLAZAS", None, "Diancie")
 cur = until(("WildBattleState",), 800)
 check(type(cur).__name__ == "WildBattleState" and getattr(cur, "victory_flag", "") == "za_diancie", "Diancie: a catchable battle")

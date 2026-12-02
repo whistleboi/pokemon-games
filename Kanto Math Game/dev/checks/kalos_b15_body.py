@@ -275,7 +275,8 @@ flags["beat_kalos_champion"] = True
 story.player_team = [mon(6, 70), mon(9, 70), mon(3, 70)]
 bt = next(c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
           if isinstance(c, dict) and (c.get("event") or {}).get("battle_test"))
-check(bt["condition"] == ["beat_kalos_champion"], "the receptionist's Battle Test after the League")
+check(bt["condition"] in (["beat_kalos_champion"], ["beat_kalos_champion", "not:world:kalos_story:za_mode"]),
+      "the receptionist's Battle Test after the League (not while Z-A is played)")
 bp0 = battle_points.bp(story)
 walked("KALOS_ROUTE_9", (20, 20))
 run(bt["event"])
@@ -311,6 +312,7 @@ check(bf.stage(story, 0) == "sprout" and story.inventory["ORAN_BERRY"] == 2 and 
 pp = bf.plots(story)["0"]
 pp["planted"] -= 10 * 3600; pp["tick"] = pp["planted"]
 pp["weeds"] = True; pp["pest"] = False
+story.inventory["SPRINKLOTAD"] = 1   # (watering needs the Sprinklotad, the fields' owner's gift: 12-01)
 _rnd = bf.random   # (12-01: the 10 hours ticked can roll a bug onto the plot at random, which turned this step into
 bf.random = type("NoRoll", (), {"random": staticmethod(lambda: 0.99)})   #  a bug battle once other suites' merge changed
 run(plot0)   #  the draws - no rolls for this step; the pest has its own check)
