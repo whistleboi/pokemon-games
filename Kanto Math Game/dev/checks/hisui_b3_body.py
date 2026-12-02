@@ -40,7 +40,8 @@ for key in COAST:
     check(bool(m.get("art")) and a.get("region") == "HISUI" and bool(pool) and back,
           f"{key}: {a.get('route_name')}, {len(m.get('exits', {}))} ways out (each leads back), {len(pool)} species")
 fs = _tm["FIRESPIT_ISLAND"]
-check(set(fs["exits"]) <= set(fs.get("surf_exits", [])), f"Firespit Island: reached by sea only ({fs['exits']})")
+check({c for c, t in fs["exits"].items() if t != "LAVA_DOME_SANCTUM"} <= set(fs.get("surf_exits", [])),
+      f"Firespit Island: reached by sea only - its one door the Lava Dome's, batch 7 ({fs['exits']})")
 check("home" in _tm["AIPOM_HILL"].get("rooms", {}), "Iscan's home: a room off Aipom Hill")
 check("356" in g.loader.area_data.get("DEADWOOD_HAUNT_PERCENTAGES", {}), "Deadwood Haunt: Dusclops live there")
 from src.states.overworld.dungeon import art_recipe
