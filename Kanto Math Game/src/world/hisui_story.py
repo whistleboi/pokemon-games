@@ -54,6 +54,8 @@ def event(state, ev, lines, show):
         left = sum(1 for s in RUNAWAYS if not story.story_flags.get("hi_runaway_%d" % s))
         out.append("Laventon: Splendid! Only %d more to go!" % left if left else
                    "Laventon: That's all three! Come, come - back to me, if you would!")
+    if ev.get("mount") is not None:   # (a ride given: you're on it - src/world/hisui_rides.py)
+        story.story_flags["hi_mount"] = ev["mount"]
     if ev.get("rank"):
         n = int(ev["rank"])
         have = story.badges.setdefault("HISUI", [])

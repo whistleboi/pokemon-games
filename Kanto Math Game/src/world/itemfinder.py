@@ -47,6 +47,9 @@ DOWSE_REACH = 9
 
 
 def dowsing_on(story):
+    from src.world import hisui_rides   # (Hisui: riding Ursaluna, its nose is the panel - 12-02)
+    if hisui_rides.digs(story):
+        return True
     return bool((story.story_flags or {}).get("dowsing_on")) and (story.inventory or {}).get("DOWSING_MACHINE", 0) > 0
 
 
