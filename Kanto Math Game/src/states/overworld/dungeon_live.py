@@ -104,6 +104,8 @@ class RouteLive:
         fx, fy = focus if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
         py = self._dl_height(fx, fy)
+        return live3d.play_cam(px, py, pz)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
             px, pz = px + zone[1][0], pz + zone[1][1]
