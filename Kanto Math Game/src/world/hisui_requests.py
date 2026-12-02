@@ -49,6 +49,9 @@ def _gift(game, gift, out):
                                           item.replace("_", " ").title() + ("s" if qty > 1 and not item.endswith("S") else "")))
 
 
+EVENT_HANDLES = ("flag", "gift_item")   # (its events' flag is set only when the request succeeds: common.py leaves it here)
+
+
 def event(state, ev, lines, show):
     game = state.game
     story = game.story_manager

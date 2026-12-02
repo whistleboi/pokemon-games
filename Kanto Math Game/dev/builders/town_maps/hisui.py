@@ -2941,6 +2941,17 @@ for _gk, _e in GEO.items():
                                    ["beat_hisui_champion"]), snap=False)
 
 
+# ---- the temple after the credits (Journal lane's walk-check, 12-02): Kamado's lift up is gone once the credits roll and
+# the sky temple has no way down - a Galaxy guard on the summit takes you up the steps, and one at the sky temple's door
+# brings you back down to the summit, for missions 26-27 (Volo, Giratina, Arceus) and after
+_SUMMIT_LAND = _open_near("TEMPLE_OF_SINNOH", 21, 45)
+_add6(SUMMIT, "TEMPLE_OF_SINNOH", 23, 45, _go("Temple steps", GUARD_M, "TEMPLE_STAIRWAY", *FOOT_LAND,
+                                              ["Guard: The steps up to the temple. Mind your footing."], ["hi_credits"]))
+_add6(SKY, "TEMPLE_OF_SINNOH_SKY", SKY_LAND[0] + 2, SKY_LAND[1], _go("Way down", GUARD_M, "TEMPLE_OF_SINNOH", *_SUMMIT_LAND,
+                                                                     ["Guard: Heading back down to the summit?"],
+                                                                     ["hi_credits"]))
+
+
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
 # a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our
