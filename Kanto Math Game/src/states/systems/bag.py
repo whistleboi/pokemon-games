@@ -138,6 +138,7 @@ class BagState(GameState):
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
+                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
@@ -318,6 +319,16 @@ class BagState(GameState):
         if item_key in self.NECTARS:  # (Oricorio's style: the nectar of its meadow's flowers - Alola batch 17)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_nectar))
+            return
+        if item_key in itemlib.EXP_CANDY:  # (Exp. Candy: that much experience - Hisui, Jordan 12-02)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item",
+                on_select=lambda i, k=item_key: self.on_pokemon_select_exp_candy(i, k)))
+            return
+        if item_key in itemlib.ORIGIN_ITEMS:  # (Dialga / Palkia / Giratina to its Origin Forme and back - Jordan 12-02)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item",
+                on_select=lambda i, k=item_key: self.on_pokemon_select_origin(i, k)))
             return
         if item_key == "GRACIDEA":  # Shaymin's Sky Forme (in the daytime), and back
             self.game.change_state(PokemonPartyMenuState(
@@ -630,6 +641,59 @@ class BagState(GameState):
             return
         self._back_to_bag([f"You used a {label}."] + lines)
 
+    def on_pokemon_select_origin(self, slot_index, item):
+        """Adamant Crystal / Lustrous Globe / Griseous Core: its Pokemon to its Origin Forme, used again back (kept)."""
+        story = self.game.story_manager
+        party = story.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p = party[slot_index]
+        if int(getattr(p, "id", 0) or 0) != itemlib.ORIGIN_ITEMS[item]:
+            self._back_to_bag(["It won't have any effect."])
+            return
+        origin = str(getattr(p, "form", "normal")) != "origin"
+        rec = story._pokemon_record(p)
+        rec["form"] = "origin" if origin else "normal"
+        party[slot_index] = story._load_pokemon(rec, self.game.loader)
+        self._back_to_bag([f"{p.display_name} changed its form!",
+                           "It's in its Origin Forme now!" if origin else "It's back in its usual form."])
+
+    def on_pokemon_select_exp_candy(self, slot_index, item):
+        """An Exp. Candy: its experience, up to the level cap; new moves and an evolution as a level-up gives them."""
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        pokemon = party[slot_index]
+        cap, full = self.candy_limit(pokemon)
+        if full:
+            self._back_to_bag([full.replace("The Rare Candy", "The Exp. Candy")])
+            return
+        from src.pokemon import evolution
+        from src.pokemon import moves as movelib
+        old_level = pokemon.level
+        pokemon.gain_xp(itemlib.EXP_CANDY[item], cap=cap)
+        self._take(item)
+        if self.game.assets.heal_sfx:
+            self.game.assets.heal_sfx.play()
+        lines = [f"{pokemon.display_name} gained {itemlib.EXP_CANDY[item]:,} Exp. Points!"]
+        if pokemon.level > old_level:
+            lines.append(f"{pokemon.display_name} grew to Lv {pokemon.level}!")
+            lines += movelib.learn_new_moves(self.game, pokemon, old_level)
+            ready = evolution.ready_evolutions(self.game, pokemon)
+            if ready:
+                entry = self.game.story_manager.pick_evolution_branch(ready)
+                base_name, next_form = (entry.rsplit("_", 1) + ["normal"])[:2] if "_" in entry else (entry, "normal")
+                next_id = self.game.name_to_id.get(base_name.upper())
+                if next_id:
+                    self.game.change_state(self)
+                    self.refresh_buttons()
+                    self.game.show_dialogue(lines + [f"What? {pokemon.display_name} is evolving!"], callback=(
+                        lambda: self.game.change_state(EvolutionState(
+                            self.game, pokemon, next_id, slot_index, next_form=next_form.lower(), context="party",
+                            return_state=self.previous_state, choices=ready if len(ready) > 1 else None))))
+                    return
+        self._back_to_bag(lines)
+
     def on_pokemon_select_gracidea(self, slot_index):
         """Gracidea: Shaymin turns into its Sky Forme (only in the daytime, as in the games); used again, back to Land."""
         import datetime
@@ -810,8 +874,10 @@ class BagState(GameState):
                     and self.game.story_manager.inventory.get(item, 0) >= zpower.SHARDS_TO_CHANGE)
         if item in itemlib.VITAMINS:
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
-        if item == "RARE_CANDY":
+        if item == "RARE_CANDY" or item in itemlib.EXP_CANDY:
             return self.candy_limit(p)[1] is None
+        if item in itemlib.ORIGIN_ITEMS:
+            return int(getattr(p, "id", 0) or 0) == itemlib.ORIGIN_ITEMS[item]
         if item in itemlib.MEDICINE:
             return itemlib.medicine_effect(item, copy.copy(p))[0]
         if item == "POTION":

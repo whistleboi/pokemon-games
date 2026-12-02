@@ -610,6 +610,11 @@ MASK_BOOST = 1.2
 for _k, _t in OGERPON_MASKS.items():
     HELD[_k] = {"price": 0, "text": f"Held by Ogerpon: it wears this mask, turns {_t.title()} type too and its moves hit harder."}
 
+# Exp. Candy (Legends: Arceus onward; Hisui, Jordan 12-02): used on a Pokemon, that much experience (never past the level cap).
+EXP_CANDY = {"EXP_CANDY_XS": 100, "EXP_CANDY_S": 800, "EXP_CANDY_M": 3000, "EXP_CANDY_L": 10000, "EXP_CANDY_XL": 30000}
+# Legends: Arceus's Origin Forme items (Jordan 12-02): used on the one Pokemon, it changes to its Origin Forme and back.
+ORIGIN_ITEMS = {"ADAMANT_CRYSTAL": 483, "LUSTROUS_GLOBE": 484, "GRISEOUS_CORE": 487}
+
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
     # (Hisui, hisui-2 12-02: Legends: Arceus's story items, in our words)
@@ -633,6 +638,15 @@ STORY_TEXT = {
     "ETERNAL_ICE": "Ice that never melts, from the Alabaster Icelands. Mysterious and very cold.",
     "BLANK_PLATE": "A plate with no type of its own, left by Regigigas. One of Arceus's plates.",
     "WALL_FRAGMENT": "A fragment of an old carved wall. Its markings tell a story of Hisui's past.",
+    "EXP_CANDY_XS": "A candy full of energy: a Pokemon that eats it gains 100 Exp. Points.",
+    "EXP_CANDY_S": "A candy full of energy: a Pokemon that eats it gains 800 Exp. Points.",
+    "EXP_CANDY_M": "A candy full of energy: a Pokemon that eats it gains 3,000 Exp. Points.",
+    "EXP_CANDY_L": "A candy full of energy: a Pokemon that eats it gains 10,000 Exp. Points.",
+    "EXP_CANDY_XL": "A candy full of energy: a Pokemon that eats it gains 30,000 Exp. Points.",
+    "POKESHI_DOLL": "A little wooden doll carved in a Pokemon's likeness, from Jubilife's Craftworks.",
+    "ADAMANT_CRYSTAL": "A crystal that shines with Dialga's power: use it on Dialga to change it to its Origin Forme, and back.",
+    "LUSTROUS_GLOBE": "A globe that shines with Palkia's power: use it on Palkia to change it to its Origin Forme, and back.",
+    "GRISEOUS_CORE": "A core of Giratina's power: use it on Giratina to change it to its Origin Forme, and back.",
     "AMULET_COIN": "While you have it, battles pay out twice the prize money.",
     "SHINY_CHARM": "A shining charm: shiny Pokemon turn up more often while you have it.",
     "OVAL_CHARM": "An oval charm: while you have it, the Day Care finds Eggs sooner.",

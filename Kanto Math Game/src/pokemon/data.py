@@ -23,6 +23,25 @@ def _fit_square(img, size):
     return out
 
 
+
+# A Pokemon's size (Hisui, Jordan 12-02: "Scarlet / Violet's sizing charts, 0-255 rolls"): two dice summed, 0-128 and
+# 0-127 (SV's own roll, so most are middling); the classes as Serebii's Scarlet / Violet size page lists them.
+SIZE_CLASSES = ((0, "XXXS"), (24, "XXS"), (59, "XS"), (99, "S"), (155, "M"), (195, "L"), (230, "XL"), (254, "XXL"), (255, "XXXL"))
+ALPHA_BOOST = 1.25   # (an alpha's stats; ours - Legends: Arceus gives alphas higher levels and effort levels instead)
+
+
+def roll_size(rng=None):
+    import random
+    rng = rng or random
+    return rng.randint(0, 128) + rng.randint(0, 127)
+
+
+def size_class(size):
+    if size is None:
+        return "?"
+    return next(name for top, name in SIZE_CLASSES if int(size) <= top)
+
+
 class Pokemon:
     # Its name as shown: a nickname from the Name Rater (11-18) if it has one, else its species' (or form's) name. Kept
     # through evolving, a form change, Mega Evolution and Transform: they set the species name underneath.
@@ -79,6 +98,11 @@ class Pokemon:
         self.pp = {}              # PP left per move (a move not in it has full PP: src/pokemon/pp.py)
         self.pp_ups = {}          # PP Ups used per move (0-3)
         self.caught_region = None
+        # (Hisui, Jordan 12-02) where it was caught (an area key; None before 12-02), its size (0-255, Scarlet / Violet's
+        # scale - SIZE_CLASSES), and whether it's an alpha (bigger, stronger: battles draw it larger, its stats x ALPHA_BOOST)
+        self.caught_area = None
+        self.size = roll_size()
+        self.alpha = False
         # The day it was caught, met or hatched (11-25, for Black 2's Hip Waders: "caught today"): a new Pokemon is
         # today's; a saved one keeps its own; one from a save made before this has none.
         self.caught_date = __import__("datetime").date.today().isoformat()
@@ -326,9 +350,23 @@ class Pokemon:
         aliases = {"SPATK": "SPECIAL-ATTACK", "SPDEF": "SPECIAL-DEFENSE",
                    "SPECIAL-ATTACK": "SPATK", "SPECIAL-DEFENSE": "SPDEF"}
         key = stat_name.upper()
-        if key in self.base_stats:
-            return self.base_stats[key]
-        return self.base_stats.get(aliases.get(key, key), 50)
+        base = self.base_stats[key] if key in self.base_stats else self.base_stats.get(aliases.get(key, key), 50)
+        return int(base * ALPHA_BOOST) if getattr(self, "alpha", False) else base   # (an alpha: Hisui 12-02)
+
+    def make_alpha(self):
+        """An alpha (Hisui, Jordan 12-02, opt-in by a payload's "alpha"): stronger (get_stat x ALPHA_BOOST, HP topped up) and
+        drawn bigger in battle."""
+        if getattr(self, "alpha", False):
+            return self
+        share = self.current_hp / max(1, self.get_max_hp())
+        self.alpha = True
+        self.current_hp = max(1, int(self.get_max_hp() * share))
+        for attr in ("image", "back_image"):
+            img = getattr(self, attr, None)
+            if img is not None:
+                w, h = img.get_size()
+                setattr(self, attr, pygame.transform.scale(img, (int(w * 1.25), int(h * 1.25))))
+        return self
 
     def set_volume(self, volume):
         if self.cry:

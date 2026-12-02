@@ -137,6 +137,7 @@ class RouteActions:
         story = self.game.story_manager
         pokemon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=2.5).max_ivs()
         pokemon.caught_region = story.get_current_region()
+        pokemon.caught_area = story.current_area_key   # (Hisui 12-02: where it was caught)
         if len(story.player_team) < 6:
             story.player_team.append(pokemon)
             lines.append(f"{pokemon.name} joined your team!")

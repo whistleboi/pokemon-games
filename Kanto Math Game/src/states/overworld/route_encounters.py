@@ -602,6 +602,8 @@ class RouteEncounters:
             raw["display_name"] = boss_data["name"]
 
         pokemon = Pokemon(raw, self.game.assets, size_mult=2.0)
+        if boss_data.get("alpha"):   # (opt-in: an alpha boss - Hisui's, 12-02)
+            pokemon.make_alpha()
         if boss_data.get("form"):
             from src.pokemon import forms as _forms
             _forms.form_extras(pokemon, boss_data["form"])

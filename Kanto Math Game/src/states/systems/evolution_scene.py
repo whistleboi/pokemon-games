@@ -136,7 +136,7 @@ class EvolutionState(GameState):
                 for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons",
                              "gmax_factor", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
                              "gender", "tera_type", "held_item", "pp", "pp_ups", "nickname", "traded",
-                             "shadow", "met_level", "caught_level", "caught_date"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
+                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
 
