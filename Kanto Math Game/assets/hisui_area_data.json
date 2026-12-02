@@ -1462,6 +1462,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE ALPHA ONIX",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_db_onix_task",
+     "flag_condition": "not hi_db_onix_calmed"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -1487,7 +1494,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 95,
+    "name": "Alpha Onix",
+    "level": 70,
+    "victory_flag": "hi_db_onix_calmed",
+    "condition": "hi_db_onix_task",
+    "won": [
+     "The alpha Onix stops thrashing... and starts to dig."
+    ]
+   }
   },
   "CLOUDPOOL_RIDGE": {
    "area_type": "wild_route",

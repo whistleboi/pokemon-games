@@ -2066,6 +2066,218 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), _say(
     "A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
     condition=["beat_hoenn_champion", "not:hi_manaphy_caught"]))
 
+# ================================================================================================= batch 8: Daybreak
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) PLA's free update, its requests 201-258 from
+# the game file's own text (message/English script/sub_200-258, common/questlist_sub), in our words. After the credits:
+# Mai's Munchlax leads to a pack of Zorua on Ramanas Island (201); then "massive mass outbreaks" in rainstorms, area by
+# area with Mai - the Fieldlands (202), the Mirelands with Melli's Aguav Berries (203), the Coastlands with Irida and your
+# senior's battle at Ginkgo Landing (204), a Zorua posing as Mai at the Secret Hollow (205), the Highlands with Sabi and
+# Adaman (206), the Icelands in blizzards with Lian and Melli (207) - and the sunrise over the Fieldlands, "Daybreak"
+# (208). Then: Zisu's secret weapon, Ress (250); Adaman and Irida, each against your lone Dialga / Palkia (252 / 256 -
+# PLA wants their Origin Formes: our game has no Origin Forme, so your Dialga / Palkia alone); Kochika's alpha Onix in
+# Oreburrow Tunnel (258). Teams: the file's trainer files (trdata_trainer13_04A senior, 21_01 Ress, 11_05 Adaman,
+# 12_05 Irida). An area's outbreaks done = flag "hi_mmo_done_<area>" (set by the outbreak spots - the Hisui session's
+# engine call); 3 spots each, as PLA.
+# Left out / changed: PLA's crafting (questions 10 open): Mai's fake errand wants no Mushroom Cakes - the Zorua just runs;
+# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is a Rare Candy. The senior's starter
+# (PLA picks a Sinnoh starter against yours) is left out of the team. The alpha Onix's level isn't in the file's tables
+# (a scripted spawn): Lv. 70, the post-game's legends' level. The balloon race (257), the Training Grounds' new formats
+# and the Eternal Battle Reverie wait on the Hisui session (engine).
+DAWN = "hi_daybreak"
+MMO_AREAS = ["ha_area01", "ha_area02", "ha_area03", "ha_area04", "ha_area05"]
+
+
+def _mmo(area):
+    return "hi_mmo_done_" + area
+
+
+def _camp_land(area):
+    m, (x, y) = CAMPS[area][0], CAMPS[area][1]
+    return m, x, y
+
+
+_ZOR = "mon:570"   # (the Zorua posing as Mai)
+
+# ---- 201: a new anomaly
+_add6(JUB, "JUBILIFE_VILLAGE", 72, 27, [
+    _ev("Warden Mai", MAI, {"flag": "hi_db_anomaly", "lines": [
+        "Mai: You again! I've hardly kept up with Munchlax lately - he keeps running off in one direction.",
+        "Your Arc Phone flickers at Munchlax... and marks a spot: Ramanas Island, in the Fieldlands.",
+        "Mai: Something new stirring, perhaps? Would you look into it for me?"]}, [POST, "not:hi_db_anomaly"]),
+    _say("Warden Mai", "Mai: Ramanas Island, in the Obsidian Fieldlands. Munchlax is sure of it.", _look=MAI,
+         condition=["hi_db_anomaly", "not:hi_db_zorua_seen"]),
+    _ev("Warden Mai", MAI, {"flag": "hi_db_mai_report", "lines": [
+        "Mai: A pack of Zorua? On Ramanas Island? They live in the icelands - not there.",
+        "Mai: ...Munchlax, is that what you wanted me to see? Hm. Tell your captain - this may be the start of something."]},
+        ["hi_db_zorua_seen", "not:hi_db_mai_report"]),
+])
+_add6(FIELD_MAPS["RAMANAS_ISLAND"], "RAMANAS_ISLAND", 20, 40, _ev(
+    "A pack of Zorua", _ZOR, {"flag": "hi_db_zorua_seen", "lines": [
+        "A pack of Zorua - a dozen at least - darts between the rocks... then they're gone.",
+        "Better tell Mai about the Zorua."]}, ["hi_db_anomaly", "not:hi_db_zorua_seen"], no_tag=True))
+_add6(_r["hall_3f"], "GALAXY_HALL_3F", 20, 12, [
+    _ev("Captain Cyllene", CYLLENE, {"flag": "hi_db_orders", "lines": [
+        "Cyllene: Zorua, far from home. Leftover energy from the rift, perhaps.",
+        "Mai: It's worse - after you left, Munchlax pointed at place after place, and every one had an outbreak. All at once!",
+        "Cyllene: Then call it a massive mass outbreak. Your new orders: investigate it. Mai will meet you at the front gate."]},
+        ["hi_db_mai_report", "not:hi_db_orders"]),
+])
+
+# ---- 202-207: with Mai, area by area (the front gate -> the area's camp; 3 outbreaks; report at the camp)
+_STEPS = [   # area, the flag that opens it, the flag it gives, camp words, finish words
+    ("ha_area01", "hi_db_orders", "hi_db_mmo1", "Mai: Munchlax ran off into a rainstorm, and outbreaks sprang up all around"
+     " him. Check three of the '?' spots on your map.", [
+        "Mai: Every one of them came in pouring rain. Do Pokemon gather in a storm?",
+        "Calaba: Rainstorm outbreaks? I've never heard of them. Ask at Arezu's - where people gather, news gathers."]),
+    ("ha_area02", "hi_db_arezu", "hi_db_mmo2", "Melli: Hey ho! The great Melli has solved your mystery: they gather to praise"
+     " ME. Here - Aguav Berries, for your adorable efforts. ...Munchlax ate five! And your map now shows what's at each"
+     " spot. Three spots, please.", [
+        "Mai: Done in the Mirelands too. Irida's come to help with the coast."]),
+    ("ha_area03", "hi_db_mmo2", "hi_db_mmo3", "Gaeric: Rain outbreaks? Slow them down with a Sticky Glob, I say! Now, three"
+     " spots - off you go.", [
+        "Mai: Three more. And your senior has something to tell us - they're waiting at Ginkgo Landing."]),
+    ("ha_area04", "hi_db_mai_real", "hi_db_mmo4", "Sabi: I saw it in a vision - someone running from a crowd of alphas! I got"
+     " them out. Be careful, OK? Three spots.", [
+        "Adaman: Thought I'd bring something useful - stuff for those Sticky Globs. Maybe this is a test from mighty Dialga...",
+        "Mai: Only the icelands left."]),
+    ("ha_area05", "hi_db_mmo4", "hi_db_mmo5", "Irida: Here it's not rain - it's blizzards. Lian and Melli will split the other"
+     " spots; you take three.", [
+        "Mai: Melli and Lian finished the last one - together, somehow. We still don't know the cause...",
+        "Irida: Then come along, all of you. There's somewhere we have to be before morning!"]),
+]
+_GATE_MAI = []
+for _area, _open, _done, _camp_words, _end in _STEPS:
+    _cm, _cx, _cy = _camp_land(_area)
+    _name = CAMPS[_area][3]
+    _GATE_MAI.append(_go("Warden Mai", MAI, _cm, _cx, _cy, ["Mai: To %s, then. Munchlax is ready!" % _name],
+                         [_open, "not:" + _done], flag=_done + "_go"))
+    _cmaps = next(d for d in (FIELD_MAPS, MIRE_MAPS, COAST_MAPS, HIGH_MAPS, ICE_MAPS) if _cm in d)
+    _add6(_cmaps[_cm], _cm, _cx + 2, _cy + 1, [
+        _ev("Warden Mai", MAI, dict({"flag": _done + "_brief", "lines": [_camp_words]},
+                                   **({"gift_item": {"AGUAV_BERRY": 10}} if _area == "ha_area02" else {})),
+            [_done + "_go", "not:" + _done + "_brief"]),
+        _say("Warden Mai", "Mai: Three '?' spots on your map - catch or beat what's gathered there.", _look=MAI,
+             condition=[_done + "_brief", "not:" + _mmo(_area)]),
+        _ev("Warden Mai", MAI, {"flag": _done, "lines": list(_end)}, [_mmo(_area), "not:" + _done]),
+    ])
+_add6(JUB, "JUBILIFE_VILLAGE", 74, 27, _GATE_MAI)
+
+# 203: Arezu's rumour (by the Galaxy Hall: Hisui's hairdresser room isn't in this builder)
+_add6(JUB, "JUBILIFE_VILLAGE", 66, 30, _ev("Warden Arezu", AREZU, {"flag": "hi_db_arezu", "lines": [
+    "Arezu: Mistress Calaba told me! I bet the outbreaks are a Pokemon festival - like Clefairy dancing under a full moon.",
+    "Arezu: Though a Diamond Clan friend swears she saw an outbreak of ALPHAS in the Crimson Mirelands...",
+    "Mai: Alphas, gathering? Then the Mirelands are next."]}, ["hi_db_mmo1", "not:hi_db_arezu"]))
+
+# 204: your senior's battle at Ginkgo Landing, and the theory (trdata_trainer13_04A / 14_04A, its Sinnoh starter left out)
+_SR = _senior(["hi_db_mmo3", "not:hi_db_senior"], "{senior}: You fell from the sky, and you've solved so much... I need to"
+              " know I can keep up. Battle me - right here on the beach!",
+              event={"flag": "hi_db_senior", "heal": True,
+                     "battle": {"name": "Survey Corps Senior", "class": "GALAXY_TEAM", "sprite": "akari.png",
+                                "team": [35, 122, 398, 25], "levels": [61, 62, 62, 63], "rewards": {"balls": 5},
+                                "dialogue": {"player_won": ["Senior: Still not enough... Pikachu, you feel it too, right?"]}}})
+for _o, _spr in zip(_SR, ("akari.png", "rei.png")):
+    _o["event"]["battle"]["sprite"] = _spr
+    _o["event"]["battle"]["name"] = _o["text"]
+_SR += _senior(["hi_db_senior"], "{senior}: The professor and I think the outbreaks gather round traces of the rift's energy."
+               " But why the rain? Keep at it!")
+_add6(COAST_MAPS["GINKGO_LANDING"], "GINKGO_LANDING", 36, 60, _SR)
+
+# 205: "Mai" at the front gate - a Zorua's trick (no Mushroom Cakes in our game: it just runs)
+_add6(JUB, "JUBILIFE_VILLAGE", 70, 27, [
+    _ev("Warden Mai", MAI, {"flag": "hi_db_trick_task", "lines": [
+        "Mai: ...Hehe. I've heard a rumour - the key to the outbreaks. Meet me in the Secret Hollow, in the Alabaster Icelands."
+        " My tricky treat strategy!"]}, ["hi_db_senior", "not:hi_db_trick_task"]),
+])
+_SHW = ICE_MAPS["SECRET_HOLLOW"]
+_add6(_SHW, "SECRET_HOLLOW", *_far(_SHW, "SECRET_HOLLOW"), _ev("Warden Mai", MAI, {"flag": "hi_db_trick", "lines": [
+    "Mai: Hehehe... you came! Now close your eyes...",
+    "When you open them, a Zorua is bounding off into the dark - and \"Mai\" is gone."]},
+    ["hi_db_trick_task", "not:hi_db_trick"]))
+_add6(JUB, "JUBILIFE_VILLAGE", 68, 31, [
+    _ev("Warden Lian", LIAN, {"flag": "hi_db_lian_gift", "gift_item": {"AGUAV_BERRY": 10, "RARE_CANDY": 1}, "lines": [
+        "Lian: Melli came all the way to the icelands to boast about his berries. So - mine. Far better than his, naturally.",
+        "Lian: Oh, and Mai's waiting for you here in the village.", "{player_name} received 10 Aguav Berries and a Rare Candy!"]},
+        ["hi_db_trick", "not:hi_db_lian_gift"]),
+])
+_add6(JUB, "JUBILIFE_VILLAGE", 76, 31, _ev("Warden Mai", MAI, {"flag": "hi_db_mai_real", "lines": [
+    "Mai: A tricky treat strategy? In the Secret Hollow? I never said any such thing.",
+    "Mai: ...Irida had an odd errand from \"me\" too. Pokemon wearing people's faces - Zorua, surely.",
+    "Mai: Never mind that: outbreaks in the Coronet Highlands now. To the front gate when you're ready."]},
+    ["hi_db_lian_gift", "not:hi_db_mai_real"]))
+
+# 208: Daybreak - the sunrise over the Fieldlands (Aspiration Hill), with Adaman, Irida and Mai
+_add6(JUB, "JUBILIFE_VILLAGE", 78, 27, _go("Warden Irida", IRIDA, "ASPIRATION_HILL", 50, 40,
+                                         ["Irida: Hurry - we'll miss it!"], ["hi_db_mmo5", "not:" + DAWN], flag="hi_db_dawn_go"))
+_add6(ASP, "ASPIRATION_HILL", 52, 40, [
+    _ev("Adaman", ADAMAN, {"flag": DAWN, "lines": [
+        "Over the Obsidian Fieldlands, the sky goes from grey to gold.",
+        "Irida: This land, given to us by mighty Palkia... and this moment, given by mighty Dialga. It takes both.",
+        "Adaman: Hisui's changing fast. People'll live with Pokemon in ways we can't guess yet. How d'you think they'll live?",
+        "Mai: Whatever comes, Munchlax and I will keep helping. Perhaps the outbreaks are a gift - for all you've changed here."]},
+        ["hi_db_dawn_go", "not:" + DAWN]),
+    _go("Back to Jubilife", GUARD_M, "HISUI_JUBILIFE", 76, 28, ["Guard: Back to the village?"],
+        [DAWN, "not:world:hisui_story:banished"]),
+])
+
+# ---- 250: the Security Corps' secret weapon (Ress, at the front gate)
+_add6(JUB, "JUBILIFE_VILLAGE", 19, 21, [
+    _ev("Zisu", ZISU, {"flag": "hi_db_ress_task", "lines": [
+        "Zisu: We've a secret weapon in the Security Corps - a real battle master. Fancy facing them? Front gate!"]},
+        [POST, "not:hi_db_ress_task"]),
+])
+_add6(JUB, "JUBILIFE_VILLAGE", 79, 26, [
+    _ev("Ress", GUARD_M, {"flag": "hi_db_ress", "heal": True, "lines": [
+        "Zisu: Here's our ace in the hole - Ress!",
+        "Ress: I'm just a guardsman, Captain. But while I guard this gate, nobody beats me!"],
+        "battle": {"name": "Ress", "class": "GALAXY_TEAM", "sprite": "ress.png", "team": [399, 396, 403],
+                   "levels": [62, 62, 62], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Ress: To be expected. My first job was keeping Bidoof out of the village... Stay safe out there."]}}},
+        ["hi_db_ress_task", "not:hi_db_ress"]),
+    _say("Ress", "Ress: I'll keep the gate. Everything except Bidoof.", _look=GUARD_M, condition=["hi_db_ress"]),
+])
+
+# ---- 252 / 256: Adaman and Irida against your lone Dialga / Palkia (party_only)
+_add6(HIGH_MAPS["CELESTICA_RUINS"], "CELESTICA_RUINS", 22, 15, [
+    _ev("Adaman", ADAMAN, {"flag": "hi_db_adaman_task", "lines": [
+        "Adaman: Time changes everything but the sea. Gramps said mighty Dialga has an otherworldly form...",
+        "Adaman: I want to see if my partners can stand against it. Bring mighty Dialga - alone."]},
+        [DAWN, "not:hi_db_adaman_task"]),
+    _say("Adaman", "Adaman: Just mighty Dialga, nothing else with you. Then we'll talk!", _look=ADAMAN,
+         condition=["hi_db_adaman_task", "not:party_only:483", "not:hi_db_adaman_hope"]),
+    _ev("Adaman", ADAMAN, {"flag": "hi_db_adaman_hope", "heal": True, "lines": [
+        "Adaman: Mighty Dialga! Let me stand before you as leader of the Diamond Clan!"],
+        "battle": {"name": "Adaman", "class": "CLAN_LEADER", "sprite": "adaman.png", "team": [470, 197, 134],
+                   "levels": [65, 34, 34], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Adaman: Still shaking... When you battle all-out, you understand each other. My clan'll train at"
+                       " Jubilife's grounds - see you there!"]}}}, ["hi_db_adaman_task", "party_only:483", "not:hi_db_adaman_hope"]),
+])
+_add6(_DS, "DIAMOND_SETTLEMENT", 30, 30, [
+    _ev("Irida", IRIDA, {"flag": "hi_db_irida_task", "lines": [
+        "Irida: I came to play my flute for the Diamond Clan. And I've learned mighty Palkia has an otherworldly form...",
+        "Irida: I want to battle it - to prove our clan's belief was real. Bring mighty Palkia, alone."]},
+        [DAWN, "not:hi_db_irida_task"]),
+    _say("Irida", "Irida: Only mighty Palkia, please - nothing else with you.", _look=IRIDA,
+         condition=["hi_db_irida_task", "not:party_only:484", "not:hi_db_irida_wish"]),
+    _ev("Irida", IRIDA, {"flag": "hi_db_irida_wish", "heal": True, "lines": [
+        "Irida: To step into this great wide world takes bravery!"],
+        "battle": {"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471, 196, 136],
+                   "levels": [65, 34, 34], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Irida: As vast as space itself... The Pearl Clan will bring its battles to Jubilife's grounds!"]}}},
+        ["hi_db_irida_task", "party_only:484", "not:hi_db_irida_wish"]),
+])
+
+# ---- 258: Kochika and the alpha Onix (hisui_areas BOSSES: OREBURROW_TUNNEL)
+_KO = "sheet:hi_villager_m.png"   # (Kochika: no sheet yet - a villager stands in)
+_add6(TUNNEL, "OREBURROW_TUNNEL", *_open_near("OREBURROW_TUNNEL", 10, 10), [
+    _ev("Kochika", _KO, {"flag": "hi_db_onix_task", "lines": [
+        "Kochika: I want to dig for good stone here, but something's raging in the tunnel - glowing red eyes. Calm it down?"]},
+        [POST, "not:hi_db_onix_task"]),
+    _ev("Kochika", _KO, {"flag": "hi_db_kochika", "gift_item": {"RARE_CANDY": 1}, "lines": [
+        "Kochika: It calmed right down... Wait - were you just trying to dig a tunnel? Then we'll dig together, partner!",
+        "Kochika: Take this, for helping. {player_name} received a Rare Candy!"]}, ["hi_db_onix_calmed", "not:hi_db_kochika"]),
+])
+TUNNEL["boss_spot"] = list(_far(TUNNEL, "OREBURROW_TUNNEL"))
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m
