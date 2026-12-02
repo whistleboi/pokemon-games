@@ -5,7 +5,8 @@ player has caught every form from one region, those forms start turning up every
 else too: wherever the ordinary counterpart can be found, the regional form joins the
 pool at about 1% (like Kanto and Johto's hand-placed 1% regional forms).
 
-Hisuian forms are only found in Hisui (a Sinnoh sub-region, `"subregion": "HISUI"`) until then.
+Hisuian forms are only found in Hisui until then: its own region since 12-01 (Legends: Arceus, region HISUI); the menu-era
+Hisui places (Sinnoh areas with `"subregion": "HISUI"`) count as Hisui too until the walked Hisui replaces them.
 """
 FORM_REGIONS = {"alolan": "Alolan", "galarian": "Galarian", "hisuian": "Hisuian", "paldean": "Paldean"}
 SPAWN_SHARE = 0.01
@@ -39,8 +40,13 @@ def unlocked(game):
     return [f for f in FORM_REGIONS if flags.get(f"forms_complete_{f}")]
 
 
-# Home region of each regional form (Hisui is reached from Sinnoh).
-FORM_HOME = {"alolan": "ALOLA", "galarian": "GALAR", "hisuian": "SINNOH", "paldean": "PALDEA"}
+# Home region of each regional form (Hisui: its own region from 12-01).
+FORM_HOME = {"alolan": "ALOLA", "galarian": "GALAR", "hisuian": "HISUI", "paldean": "PALDEA"}
+
+
+def _here(game):
+    """The region whose forms are at home here: the current region, HISUI in the menu-era Hisui places (Sinnoh areas)."""
+    return "HISUI" if in_hisui(game) else game.story_manager.get_current_region()
 
 
 def counts_for_area(game, pid):
@@ -51,7 +57,7 @@ def counts_for_area(game, pid):
     mapping = game.loader.area_data.get("FORM_MAP", {}).get(str(pid))
     if mapping:
         home = FORM_HOME.get(str(mapping.get("form", "")).lower())
-        return bool(home) and home == game.story_manager.get_current_region()
+        return bool(home) and home == _here(game)
     return pid < 2000
 
 
@@ -76,7 +82,7 @@ def form_allowed(game, form):
     """Another region's forms only show up once the player has been there (Hoenn's hand-placed
     Galarian Zigzagoon included, Jordan 10-29), except where the region's own game has them."""
     home = FORM_HOME.get(str(form).lower())
-    region = game.story_manager.get_current_region()
+    region = _here(game)
     if not home or region == home or region in FORMS_IN_THE_WILD:
         return True
     if game.story_manager.story_flags.get(f"forms_complete_{str(form).lower()}"):
@@ -143,7 +149,9 @@ def check_completion(game):
 
 
 def in_hisui(game):
-    return game.story_manager.get_current_area_data().get("subregion") == "HISUI"
+    """In Hisui: the walked region (HISUI) or a menu-era Hisui place (a Sinnoh area with "subregion": "HISUI")."""
+    s = game.story_manager
+    return s.get_current_area_data().get("subregion") == "HISUI" or s.get_current_region() == "HISUI"
 
 
 def hisuian_entry(game, target_id):

@@ -61,6 +61,9 @@ GYM_ACE = {
     "PALDEA": [15, 17, 24, 30, 36, 42, 45, 48],
     "ORANGE": [22, 35, 40, 46],   # (11-17: 5.7's Orange Crew, Cissy 22, Danny 35, Rudy 40, Luana 46)
     "ORRE": [14, 21, 24, 29, 41, 45, 48, 50],   # (11-24: the eight Leaders' aces in orre_area_data.json)
+    # Hisui (12-01): star ranks stand in for badges (story.badges["HISUI"] = the ranks reached); the next boss by rank -
+    # Volo's Togepi, Kleavor 18, Lilligant 30, Arcanine 36, Electrode 46, Avalugg 56, then Kamado 62 / the Origin forms 65.
+    "HISUI": [9, 18, 30, 36, 46, 56, 62, 65, 65, 65],
 }
 ELITE_FOUR = {"KANTO": (54, 60), "JOHTO": (42, 47), "HOENN": (52, 55), "SINNOH": (57, 63),
               "UNOVA": (58, 58), "KALOS": (65, 65), "ALOLA": (55, 57), "GALAR": (56, 56),
@@ -69,7 +72,7 @@ ELITE_FOUR = {"KANTO": (54, 60), "JOHTO": (42, 47), "HOENN": (52, 55), "SINNOH":
 # battle only happens after the story.
 CHAMPION_ACE = {"KANTO": 63, "JOHTO": 50, "HOENN": 59, "SINNOH": 66, "UNOVA": 59, "KALOS": 68,
                 "ALOLA": 58, "GALAR": 65, "PALDEA": 62,
-                "ORANGE": 52, "ORRE": 63}   # (Orange 11-17: 5.7's Drake, Dragonite 52)
+                "ORANGE": 52, "ORRE": 63, "HISUI": 65}   # (Hisui: Origin Dialga / Palkia, the credits = its title)   # (Orange 11-17: 5.7's Drake, Dragonite 52)
 # Once Drake is beaten, the Orange Gyms can be battled again; until 11-23 each Gym team was lifted so its ace was Drake's
 # made-up rematch ace (Champion + 10). Now (Jordan 11-23, main step M5) they rise by canon_league_boost, as every rematch
 # without the games' own team does.
@@ -296,7 +299,7 @@ LEAGUE_CLASSES = ("ELITE_FOUR", "CHAMPION")
 
 def parent_region(story, region=None):
     """The main region a region or sub-region belongs to. Sub-region areas already carry their
-    parent's "region" (Sevii: KANTO, Decolore: UNOVA, Sinjoh and Hisui: SINNOH, the DLC areas:
+    parent's "region" (Sevii: KANTO, Decolore: UNOVA, Sinjoh: SINNOH, the DLC areas:
     GALAR/PALDEA); the Orange Islands and Orre are trips from KANTO and HOENN ("storage_region")."""
     region = str(region or story.get_current_region()).upper()
     return str(story.get_region_start(region).get("storage_region") or region).upper()
@@ -371,6 +374,9 @@ def obey_level(story):
     if story.get_region_start(story.get_current_region()).get("travel_only"):
         return 100  # travel-only trips: your team already obeys you
     badges = len(story.badges.get(story.get_current_region(), []))
+    table = story.get_region_start(story.get_current_region()).get("obey_levels")   # (Hisui: by star rank, as PLA)
+    if table:
+        return int(table[min(badges, len(table) - 1)])
     return 100 if badges >= 8 else 20 + 10 * badges
 
 

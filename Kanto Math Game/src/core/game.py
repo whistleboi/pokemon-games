@@ -117,6 +117,7 @@ class Game:
             "unova": "unova_area_data.json",
             "kalos": "kalos_area_data.json",
             "alola": "alola_area_data.json",
+            "hisui": "hisui_area_data.json",   # (Hisui, Legends: Arceus: its own region from 12-01; REGION_START "hidden" until the pilot plays)
             "galar": "galar_area_data.json",
             "paldea": "paldea_area_data.json",
             "orange": "orange_area_data.json",
