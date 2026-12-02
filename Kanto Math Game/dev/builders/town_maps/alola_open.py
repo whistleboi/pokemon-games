@@ -315,3 +315,66 @@ _add_person(_pv, *_roomy(_pv, 33, 27, need=5), {"text": "Trailer", "action": "EV
                                                  "event": {"lines": ["(You open the trailer's door...)",
                                                                      "(Pikachu after Pikachu tumbles out, squeaking happily, and scampers off across the valley!)",
                                                                      "(...How did so many fit in there?)"]}})
+
+# ---------------------------------------------------------------- A4: the Lakes, as Ultra Sun / Ultra Moon have them (12-02)
+# Bulbapedia's Lake of the Moone page: the meadow's path leads to the OTHER side's lake (Lake of the Moone "can normally
+# only be accessed in Sun and Ultra Sun"); your own side's lake is reached through the Ultra Wormhole at the altar, and
+# with your legend in the party it gives you a Cosmog and the other legend's Z-Crystal (Ultra Moon: Lake of the Moone,
+# Lunala, the Solganium Z). Was (batch 14a): each side walked to its own lake and the two legends met there.
+for _b in MAPS["ULAULA_MEADOW"].get("barred") or []:
+    _c = _b["until"]["condition"]
+    if _c == [ALOLA_CHAMP, SIDE_SUN]:              # (the Lake of the Sunne's tunnel: the Moon side's walk)
+        _b["until"]["condition"] = [ALOLA_CHAMP, _SIDE_MOON]
+    elif _c == [ALOLA_CHAMP, _SIDE_MOON]:          # (the Lake of the Moone's: the Sun side's)
+        _b["until"]["condition"] = [ALOLA_CHAMP, SIDE_SUN]
+for _lk, _side, _legend, _lid in (("LAKE_OF_THE_SUNNE_MOONE", SIDE_SUN, "Solgaleo", 791),
+                                  ("LAKE_OF_THE_MOONE", _SIDE_MOON, "Lunala", 792)):
+    _alt = MAPS[_lk]["rooms"]["lake4"]
+    for _o in _opts19(_alt):
+        if (_o.get("event") or {}).get("flag") == "got_lake_cosmog":
+            _o["condition"] = [ALOLA_CHAMP, _side, "world:alola_side:has_mon:%d" % _lid, "not:got_lake_cosmog"]
+            _o["event"]["lines"] = ["Your %s's cry echoes over the lake... and the altar answers with light." % _legend,
+                                    "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
+                                    _o["event"]["lines"][-1]]
+        elif _o.get("text") == "The lake" and "not:" + ALOLA_CHAMP in (_o.get("condition") or []):
+            _o["condition"] = ["not:got_lake_cosmog"]
+            _o["event"]["lines"] = ["(Still water, and an altar beyond it. Something stirs when %s is near...)" % _legend]
+for _lk in ("LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE"):   # (the Cosmog first: the still-lake line is for anyone else)
+    for _i, _o in enumerate(MAPS[_lk]["rooms"]["lake4"]["people"]):
+        if isinstance(_o, list) and any((c.get("event") or {}).get("flag") == "got_lake_cosmog" for c in _o if isinstance(c, dict)):
+            _o.sort(key=lambda c: 0 if (c.get("event") or {}).get("flag") == "got_lake_cosmog" else 1)
+# the altar's Ultra Wormhole to your own side's lake, your legend with you
+_top = MAPS["ALTAR_SUNNE_MOONE"]["rooms"]["top"]
+_add_person(_top, *_roomy(_top, 23, 50, need=6), [
+    {"text": "Ultra Wormhole", "action": "EVENT", "_look": "unseen", "no_tag": True,
+     "condition": [ALOLA_CHAMP, _side, "world:alola_side:has_mon:%d" % _lid],
+     "event": {"lines": ["(Your %s gazes at the altar. A small Ultra Wormhole opens - beyond it, a lake you've never seen.)" % _legend,
+                         "(You step through...)"], "travel": _lk}}
+    for _side, _legend, _lid, _lk in ((SIDE_SUN, "Solgaleo", 791, "LAKE_OF_THE_SUNNE_MOONE"),
+                                      (_SIDE_MOON, "Lunala", 792, "LAKE_OF_THE_MOONE"))])
+
+# The gathering after the title (Ultra Moon's zone 257: the Champion's chamber afterwards, six people in a row; USUM part
+# 28): Kukui leads you up past the throne, where Hau and the Elite Four are waiting to congratulate you - then the Hall
+# of Fame and the festival in Iki Town, as before. Was: a line of text in the chamber.
+_lg = MAPS["ALOLA_POKEMON_LEAGUE"]
+_cr = _lg["rooms"]["champion"]
+_hof = next(s for s in _cr["scenes"] if s.get("flag") == "al_hall_of_fame")
+_GATHER = {1: ("Hau", _HAU, "Hau: Champion! I knew it'd be you. I'm gonna train even harder - next time, the title's mine!"),
+           2: ("Professor Kukui", _KUKUI, "Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!"),
+           3: ("Elite Four Molayne", _E4_LOOK["molayne"], "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now."),
+           4: ("Elite Four Olivia", _E4_LOOK["olivia"], "Olivia: You earned this. Don't let us catch you slacking!"),
+           5: ("Elite Four Acerola", _E4_LOOK["acerola"], "Acerola: Yay, Champion! I'm gonna tell everyone back at the Aether House!"),
+           6: ("Elite Four Kahili", _E4_LOOK["kahili"], "Kahili: A champion from across the sea. Alola's League is in good hands.")}
+_after = _room("ALOLA_LEAGUE_AFTER", {n: _say(t, line, _look=look) for n, (t, look, line) in _GATHER.items()}, None,
+               title="Champion's Chamber")
+_ax, _ay = _art_near(_after, 10, 39)
+_after["scenes"] = [{"trigger": "enter", "condition": [ALOLA_CHAMP, "not:al_hall_of_fame"], "flag": "al_hall_of_fame", "cast": [],
+                     "call": [line for _t, _l, line in _GATHER.values()],
+                     "event": _hof["event"]}]
+_lg["rooms"]["after"] = _after
+_abx, _aby = max(((x, y) for y, r in enumerate(_after["art"]) for x, c in enumerate(r) if c in '."s'), key=lambda t: (t[1], -t[0]))
+_pad15(_after, (_abx, _aby), "champion", _art_near(_cr, 10, 10))   # (the stairs back down to the chamber)
+_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather"],
+             "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
+             "room": ["after", _ax, _ay]})
+_hof.pop("event", None)
