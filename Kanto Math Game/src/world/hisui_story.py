@@ -7,6 +7,7 @@ Conditions:
 - "caught:<id>": that species caught (in the Pokedex as caught), anywhere.
 - "caught_all:<id>,<id>,...": every one of them caught (Kamado's entry trial: Bidoof, Starly, Shinx).
 - "laventon_three": all three of Laventon's runaways caught back on Prelude Beach.
+- "banished": Kamado has banished you (hi_banished) and you're not yet taken back (hi_reinstated) - Jubilife shut.
 - "rank:<n>": the Galaxy Team star rank reached (story.badges["HISUI"] holds "STAR_1".."STAR_10").
 
 Events:
@@ -45,6 +46,9 @@ def condition(story, arg):
         return int(arg[7:]) in caught_ids(story)
     if arg == "laventon_three":
         return all((story.story_flags or {}).get("hi_runaway_%d" % s) for s in RUNAWAYS)
+    if arg == "banished":   # (Kamado's banishment, batch 6: Jubilife shut to you till you're taken back)
+        flags = story.story_flags or {}
+        return bool(flags.get("hi_banished")) and not flags.get("hi_reinstated")
     if arg.startswith("rank:"):
         return rank(story) >= int(arg[5:])
     return False

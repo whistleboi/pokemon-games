@@ -114,4 +114,26 @@ story.get_current_region = lambda: "SINNOH"
 _w2 = _W(); _w2.game = g
 ok([_fg.next_partner(_w2, (5, y)) for y in (10, 9)] == [(5, 10), (5, 9)], "elsewhere: one step behind, as before")
 story.get_current_region = _orig_region
+# area_boss "variants" (12-02, batch 6: Dialga or Palkia by your ally): the first whose "when" holds overrides the boss
+_spx = g.loader.area_data["STORY_PROGRESSION"]
+_spx["ZZ_VARIANT_TEST"] = {"area_boss": {"id": 483, "name": "Dialga", "level": 65, "victory_flag": "zz_v",
+                                         "variants": [{"when": ["zz_ally_irida"], "id": 484, "name": "Palkia"}]}}
+_was_key = story.current_area_key
+story.current_area_key = "ZZ_VARIANT_TEST"
+_b1 = story.get_current_area_data()["area_boss"]
+story.story_flags["zz_ally_irida"] = True
+_b2 = story.get_current_area_data()["area_boss"]
+ok(_b1["id"] == 483 and _b2["id"] == 484 and _b2["name"] == "Palkia" and _b2["level"] == 65 and "variants" not in _b2,
+   "area_boss variants: Dialga, or Palkia once its flag holds (the rest kept)")
+from src.world import hisui_story as _hst
+story.story_flags.update({"hi_banished": True})
+ok(_hst.condition(story, "banished"), "banished: Jubilife shut")
+story.story_flags["hi_reinstated"] = True
+ok(not _hst.condition(story, "banished"), "taken back: open again")
+from src.world import noble as _nb
+ok("SPACE_BALM" in _nb.BALMS and "TIME_BALM" in _nb.BALMS, "Space and Time Balms for the Origin legends")
+for _k in ("zz_ally_irida", "hi_banished", "hi_reinstated"):
+    story.story_flags.pop(_k, None)
+story.current_area_key = _was_key
+del _spx["ZZ_VARIANT_TEST"]
 print(f"##### {len(_fails)} failures")

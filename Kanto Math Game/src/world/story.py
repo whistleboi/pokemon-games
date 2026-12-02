@@ -658,9 +658,26 @@ class StoryManager:
     def get_current_area_data(self):
         if not hasattr(self, "game") or self.game is None:
             return {}
-        return self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(
-            self.current_area_key, {}
-        )
+        area = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(self.current_area_key, {})
+        boss = area.get("area_boss") if isinstance(area, dict) else None
+        if isinstance(boss, dict) and boss.get("variants"):   # (a boss that depends on the story: the first variant whose
+            pick = next((v for v in boss["variants"] if self._boss_variant_met(v.get("when"))), None)   # "when" holds
+            if pick:                                         #  overrides it - Hisui's Dialga or Palkia, by your ally; 12-02)
+                merged = dict(boss, **{k: v for k, v in pick.items() if k != "when"})
+                merged.pop("variants", None)
+                area = dict(area, area_boss=merged)
+        return area
+
+    def _boss_variant_met(self, when):
+        """An area_boss variant's "when": a flag, "not:flag", a special condition ("world:..."), or a list of them (all)."""
+        for c in ([when] if isinstance(when, str) else list(when or [])):
+            neg = str(c).startswith("not:")
+            c = str(c)[4:] if neg else str(c)
+            got = self.special_condition(c) if ":" in c else None
+            ok = bool(got) if got is not None else bool(self.story_flags.get(c))
+            if ok == neg:
+                return False
+        return True
 
     def habitat_done(self, area_key):
         """B2W2's Habitat List filled in for a place: every species in its wild tables (any season, any kind) seen or caught."""
