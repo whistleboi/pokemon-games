@@ -232,4 +232,62 @@ for _ in range(12):
         st = town("HAUOLI_OUTSKIRTS", _t2); st.GRASS_RATE = 1.0
 check(_ids2 and not (_ids2 & {278, 686, 79}), f"the other grass keeps the outskirts' own table ({sorted(_ids2)})")
 
+print("11) Poni Wilds' Berry piles: the Coba Berry")
+_pw = TM["PONI_WILDS"]
+_piles = [c for c in opts(_pw) if (c.get("event") or {}).get("berry_pile")]
+check(len(_piles) == 3 and sum("COBA_BERRY" in c["event"]["berry_pile"]["berries"] for c in _piles) == 1
+      and all(c["event"]["berry_pile"]["crab"] == [739, 41, 44] for c in _piles),
+      "three piles under its Berry trees, the north-east one's list with the Coba Berry, a Crabrawler Lv. 41-44 in each")
+_ne = next(c for c in _piles if "COBA_BERRY" in c["event"]["berry_pile"]["berries"])
+_r3 = [c for c in opts(TM["ALOLA_ROUTE_3"]) if (c.get("event") or {}).get("berry_pile")]
+check(len(_r3) == 1 and "berries" not in _r3[0]["event"]["berry_pile"], "(Route 3's pile keeps its own Berries)")
+_ns = sorted((y, x) for y, r in enumerate(_pw["art"]) for x, c in enumerate(r) if c == "N")
+_py, _px = _ns[next(i for i, o in enumerate(_pw["people"]) if any(c == _ne for c in (o if isinstance(o, list) else [o])))]
+_near = next((_px + a, _py + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if _pw["art"][_py + b][_px + a] in '."s')
+_k = _ne["event"]["berry_pile"]["key"]
+story.story_flags.pop(_k, None); story.story_flags.pop(_k + "_ever", None)
+story.inventory["LIECHI_BERRY"] = story.inventory["COBA_BERRY"] = 0
+cur = side(town("PONI_WILDS", _near), _ne["event"])
+check(story.inventory.get("LIECHI_BERRY") == 1 and isinstance(cur, WildBattleState) and cur.opponent_pokemon.id == 739
+      and 41 <= cur.opponent_pokemon.level <= 44, f"the first pick: the big pile's Liechi Berry, and a Crabrawler leaps out ({said[-2:]})")
+import random as _rnd
+_choice = _rnd.choice
+_rnd.choice = lambda seq: "COBA_BERRY" if "COBA_BERRY" in seq else _choice(seq)
+story.story_flags[_k] = "2000-01-01"
+side(town("PONI_WILDS", _near), _ne["event"])
+_rnd.choice = _choice
+check(story.inventory.get("COBA_BERRY") == 1, "another day: a Berry from the tree's own list - a Coba Berry for Macho 'Mon's Black Belt")
+
+print("12) after UB-05: the Route 13 motel, Seafolk, Looker's rest")
+_m13 = TM["ALOLA_ROUTE_13"]["rooms"]["motel_249"]
+check(not any("note on the table" in json.dumps(c) for c in opts(_m13))
+      and all(("not:al_ub5" in (c.get("condition") or []) or "not:al_ub4" in (c.get("condition") or [])) for c in opts(_m13)
+              if c.get("text") in ("Looker", "Nanu", "Anabel")),
+      "the motel: no note, and nobody left in it once the Task Force has gone on to Seafolk")
+_saved_f = dict(story.story_flags)
+story.player_team = [mk(724)]
+st = town("PONI_WILDS", _near)   # (any walked map: its _shown reads the story's flags)
+story.story_flags.update(beat_alola_champion=True, al_ub1=True, al_ub2=True, al_ub3=True, al_ub4=True, al_ub5=True)
+_shown = [c.get("text") for c in opts(_m13) if c.get("text") in ("Looker", "Nanu", "Anabel") and st._shown(c)]
+check(not _shown, f"after UB-05's brief, nobody from the Task Force is there ({_shown})")
+_sfr = TM["SEAFOLK_VILLAGE"]["rooms"]["restaurant"]
+check(any(c.get("text") == "Anabel" and "not:al_ub_done" in c.get("condition", []) for c in opts(_sfr)),
+      "Guzzlord caught: Anabel's back with Looker at the restaurant")
+_m2 = TM["ALOLA_ROUTE_2"]["rooms"]["motel_2f"]
+check(any(c.get("text") == "Looker" and c.get("condition") == ["al_ub_done"] and "Lanakila" in " ".join(c["event"]["lines"]) for c in opts(_m2))
+      and all("not:al_ub3" in c.get("condition", []) for c in opts(_m2) if c.get("text") == "Anabel" and not (c.get("event") or {}).get("flag")
+              and "al_ub2" in c.get("condition", [])),
+      "the mission done: Looker rests in the Route 2 motel (the shining thing over Lanakila); Anabel's old word there ends")
+story.story_flags.clear(); story.story_flags.update(_saved_f)
+
+print("13) Secluded Shore and the old Ultra Space menu: gone (Ula'ula Beach and the Ultra Warp Ride's worlds are walked)")
+_sp = g.loader.area_data["STORY_PROGRESSION"]
+check("SECLUDED_SHORE" not in _sp and "ULTRA_SPACE" not in _sp and "ULAULA_BEACH" in _sp and "ULTRA_SPACE_CLIFF" in _sp,
+      "STORY_PROGRESSION: no SECLUDED_SHORE (Sun and Moon's name for Ula'ula Beach) or ULTRA_SPACE (a menu-era hub)")
+check(not any(k.startswith("SECLUDED_SHORE") or k == "ALOLA_ULTRA_SPACE_PERCENTAGES" for k in g.loader.area_data),
+      "their wild tables went with them")
+check(not any(t in ("SECLUDED_SHORE", "ULTRA_SPACE") for a in _sp.values() if isinstance(a, dict)
+              for t in [a.get("next_area")] + [o.get("target_area") for o in a.get("route_menu") or [] if isinstance(o, dict)]),
+      "nothing leads to them")
+
 print(f"\n##### {len(fails)} failures")

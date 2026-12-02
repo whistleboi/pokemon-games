@@ -347,9 +347,13 @@ _add_person(DIGLETTS_TUNNEL, *_roomy(DIGLETTS_TUNNEL, 22, 35, 6), _say(
 # ------------------------------------------------------------------- 8. Nanu's last briefing, Seafolk's restaurant
 # Sun and Moon part 29: after UB-04, Nanu tells the story of ten years ago in the Route 13 motel and goes ahead to the
 # floating restaurant in Seafolk Village; there he battles you and Looker briefs the last mission (UB-05 Guzzlord). After
-# it's caught, Looker sends you on to Aether Paradise from the restaurant. The motel keeps the story part.
+# it's caught, Anabel is back and Looker sends you on to Aether Paradise from the restaurant. The motel keeps the story
+# part; once the Task Force has moved on to Seafolk nobody's left in it (Sun and Moon part 30: the motel's empty after
+# UB-04's talk - no note). Then, the mission done, Looker rests in the Route 2 motel on Melemele, where he tells you of
+# the shining black thing he saw in the sky (Sun and Moon's Looker episode: it flew toward Ten Carat Hill - in USUM
+# Necrozma waits in Mount Lanakila's crater, so he saw it head for the mountain), and Anabel goes off to the Battle Tree.
 _m13 = ALOLA_ROUTE_13["rooms"]["motel_249"]
-_moved = []
+_moved, _gone = [], []
 for _o in _m13["people"]:
     for _i, _c in enumerate(_o if isinstance(_o, list) else [_o]):
         _ev = _c.get("event") or {}
@@ -364,14 +368,27 @@ for _o in _m13["people"]:
             if isinstance(_o, list):
                 _o[_i] = _new
         elif "al_ub5" in (_c.get("condition") or []) and _c.get("text") == "Looker":
-            _c["event"] = {"lines": ["(A note on the table: \"Task Force at Seafolk Village's restaurant. - L\")"]}
-assert len(_moved) == 2, "batch 19: the Route 13 motel's al_ub5 briefs not found"
+            _gone.append((_o, _c))
+assert len(_moved) == 2 and len(_gone) == 2, "batch 19: the Route 13 motel's al_ub5 briefs / Looker not found"
+for _o, _c in _gone:
+    _o.remove(_c)
 _sfr = SEAFOLK_VILLAGE["rooms"]["restaurant"]
 _add_person(_sfr, *_art_near(_sfr, 15, 9), _moved + [
     _say("Looker", "Looker: Guzzlord waits in Resolution Cave's inner chamber. The last mission, Champion!", _look=_LOOKER,
          condition=["al_ub5", "not:" + _OWN(799)]),
     _say("Looker", "Looker: Every Ultra Beast caught! Anabel and I report to Wicke - meet us at Aether Paradise, "
-         "Secret Lab B.", _look=_LOOKER, condition=["al_ub5", _OWN(799)])])
+         "Secret Lab B.", _look=_LOOKER, condition=["al_ub5", _OWN(799), "not:al_ub_done"])])
+_add_person(_sfr, *_art_near(_sfr, 13, 9), _say(
+    "Anabel", "Anabel: Looker sent me the wrong way on purpose, didn't he? ...Never mind. Thank you - every last one of them "
+    "is safe.", _look=_ANABEL, condition=["al_ub5", _OWN(799), "not:al_ub_done"]))
+for _c in _opts19(ALOLA_ROUTE_2["rooms"]["motel_2f"]):   # (Anabel's Route 2 word: only till the Task Force moves on)
+    if _c.get("text") == "Anabel" and "al_ub2" in (_c.get("condition") or []) and not (_c.get("event") or {}).get("flag"):
+        _c["condition"] = list(_c["condition"]) + ["not:al_ub3"]
+_m2 = ALOLA_ROUTE_2["rooms"]["motel_2f"]
+_add_person(_m2, *_art_near(_m2, 3, 5), _say(
+    "Looker", "Looker: Ah, the Champion! I'm resting here before my next job. But that night I saw something black, "
+    "shining, flying over Ula'ula toward Mount Lanakila... Not an Ultra Beast, they say. Hmm.", _look=_LOOKER,
+    condition=["al_ub_done"]))
 
 
 # ------------------------------------------------------------------------------------------- 9. water and beaches
@@ -513,3 +530,21 @@ def _grass_patch(m, x0, x1, y0, y1):
 
 HAUOLI_OUTSKIRTS["wild_patches"] = [{"tiles": _grass_patch(HAUOLI_OUTSKIRTS, 100, 116, 40, 60),
                                      "pool": {"278": 50, "686": 30, "79": 20}, "levels": [4, 7]}]
+
+
+# ------------------------------------------------------------------------------------- 11. Poni Wilds' three Berry piles
+# Bulbapedia's Poni Wilds page (Sun, Moon, Ultra Sun and Ultra Moon alike): a pile of Berries under each of its three
+# Berry trees, a random Berry from the tree's own list each day (the big pile's first Berry fixed: Salac / Petaya /
+# Liechi), a Crabrawler hiding in it (Lv. 41-44). The north-east tree's list has the Coba Berry Royal Avenue's Black Belt
+# wants for TM Bulk Up. Where the trees stand: the area map (sources/alola/Poni_Wilds_SM.png) scaled onto the file's grid.
+for _key, _at, _first, _list in (
+        ("al_poni_pile_nw", (14, 13), "SALAC_BERRY", ["CHILAN_BERRY", "CHARTI_BERRY", "CHOPLE_BERRY", "COLBUR_BERRY",
+                                                     "OCCA_BERRY", "SHUCA_BERRY"]),
+        ("al_poni_pile_n", (28, 31), "PETAYA_BERRY", ["PASSHO_BERRY", "ROSELI_BERRY", "BABIRI_BERRY", "YACHE_BERRY",
+                                                     "PAYAPA_BERRY", "WACAN_BERRY"]),
+        ("al_poni_pile_ne", (55, 37), "LIECHI_BERRY", ["RINDO_BERRY", "COBA_BERRY", "KASIB_BERRY", "HABAN_BERRY",
+                                                      "KEBIA_BERRY", "TANGA_BERRY"])):
+    _add_person(PONI_WILDS, *_art_near(PONI_WILDS, *_at), {
+        "text": "Berry pile", "action": "EVENT", "_look": "unseen", "no_tag": True,
+        "event": {"world": "alola_side", "berry_pile": {"key": _key, "crab": [739, 41, 44], "first": _first, "berries": _list},
+                  "lines": ["(A pile of Berries lies under the Berry tree.)"]}})
