@@ -1213,6 +1213,275 @@ for _m in MAPS.values():
 
 
 
+# ============================================================================================ batch 5: the Alabaster Icelands
+# hisui-2's 13 maps of ha_area05 (Jordan's cut) joined by land and sea; the Pearl Clan's tents off the Pearl Settlement;
+# the caves by their mouths (Icepeak Cavern, the Secret Hollow, the Ice Column Chamber, Bonechill Cave, Hibernal Cave,
+# Crevasse Passage); Snowpoint Temple's 1F, 2F and top floor, from the settlement (its sealed Plate Door down to B1 / B2
+# and Acuity Cavern stay shut till the post-game). The temple's 2F: three great doors that open to the titans' marks
+# pressed in order - the order read off the game's own statues on the way to each (PLA's own orders).
+# Story (mission 13, in our words): Kamado: the last Noble, Avalugg; your senior's test at the Snowfields Camp; Adaman and
+# Irida bickering; Gaeric at Avalugg's Legacy (a double battle); only Braviary can reach the Eternal Ice - Sabi, its warden,
+# makes you chase her: Icebound Falls, Lake Acuity, the Pearl Settlement, then through Snowpoint Temple to its top; her
+# battle, then Braviary's; the Braviary ride and the Sky Plate; the Eternal Ice on Avalugg's Legacy; Volo and Gaeric on
+# the way; Gaeric's Snow Balms; the Noble Avalugg at Icepeak Arena; the Icicle Plate; Cyllene's sixth star.
+KEYS.update({"LAKE_ACUITY": "HISUI_LAKE_ACUITY"})
+ICE = [k for k, e in GEO.items() if e["area"] == "ha_area05" and e.get("outdoor")]
+ICE_MAPS = {k: _base(k) for k in ICE}
+for _i, _a in enumerate(ICE):
+    for _b in ICE[_i + 1:]:
+        _join(_a, ICE_MAPS[_a], _b, ICE_MAPS[_b])
+        _join_sea(_a, ICE_MAPS[_a], _b, ICE_MAPS[_b])
+DOOR_LETTERS = "nghilmrt"   # (a map's own doors into caves and floors, a letter per place it leads to)
+
+
+def _wire(key, m, maps):
+    """Every one of key's doors (the file's own links) that leads to a map in maps: a way out there, landing where the
+    file lands you. A letter per place."""
+    n = 0
+    for d in GEO[key]["doors"]:
+        if d.get("to") not in maps:
+            continue
+        tgt = _key(d["to"])
+        ch = next((c for c, t in m["exits"].items() if t == tgt and c in DOOR_LETTERS), None) or \
+            next(c for c in DOOR_LETTERS if c not in m["exits"])
+        _set(m, d["x"], d["y"], ch)
+        m["exits"][ch] = tgt
+        m["edge_to"]["%d,%d" % (d["x"], d["y"])] = list(d["arrive"])
+        n += 1
+    return n
+
+
+ICE_CAVES = ["ICEPEAK_CAVERN", "SECRET_HOLLOW", "ICE_COLUMN_CHAMBER", "BONECHILL_CAVE", "HIBERNAL_CAVE", "CREVASSE_PASSAGE"]
+TEMPLE = ["SNOWPOINT_TEMPLE_1F", "SNOWPOINT_TEMPLE_2F", "SNOWPOINT_TEMPLE_TOP"]
+for _k in ICE_CAVES + TEMPLE:
+    ICE_MAPS[_k] = _base(_k)
+    ICE_MAPS[_k]["theme"] = "cave"
+for _k in list(ICE_MAPS):
+    _wire(_k, ICE_MAPS[_k], ICE_MAPS)
+for _door, _room, _name in (("DOOR_AREA05_TO_AREA05_S04", "PEARL_TENT", "tent"), ("DOOR_AREA05_TO_AREA05_S04_a", "PEARL_TENT_A", "tent_a"),
+                            ("DOOR_AREA05_TO_AREA05_S04_b", "PEARL_TENT_B", "tent_b"), ("DOOR_AREA05_TO_AREA05_S04_c", "PEARL_TENT_C", "tent_c"),
+                            ("DOOR_AREA05_TO_AREA05_S04_d", "PEARL_TENT_D", "tent_d")):
+    _route_room(ICE_MAPS["PEARL_SETTLEMENT"], "PEARL_SETTLEMENT", _door, _room, _name)
+# (the settlement's two temple doors share one tile in the file: it leads in at 1F; the top floor's door brings you out there)
+_PS = ICE_MAPS["PEARL_SETTLEMENT"]
+_ps_door = next(d for d in GEO["PEARL_SETTLEMENT"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_1F")
+_set(_PS, _ps_door["x"], _ps_door["y"], next(c for c, t in _PS["exits"].items() if t == "SNOWPOINT_TEMPLE_1F"))
+_PS["edge_to"]["%d,%d" % (_ps_door["x"], _ps_door["y"])] = list(_ps_door["arrive"])
+
+# ---- Snowpoint Temple's three doors (2F): the titans' marks, pressed in the order the statues before each show
+SEALS = {"d1": ("EVDOOR_01", ("ROCK", "STEEL", "ICE")), "d2": ("EVDOOR_02", ("ICE", "ROCK", "STEEL", "ROCK", "ICE")),
+         "d3": ("EVDOOR_03", ("STEEL", "ICE", "ROCK", "ICE", "STEEL", "ROCK"))}
+TITAN = {"ROCK": (377, "Regirock"), "ICE": (378, "Regice"), "STEEL": (379, "Registeel")}
+_T2 = ICE_MAPS["SNOWPOINT_TEMPLE_2F"]
+_gates = {g["name"]: [tuple(t) for t in g["tiles"]] for g in GEO["SNOWPOINT_TEMPLE_2F"].get("gates", [])}
+
+
+def _path(m, a, b, through=()):
+    """The shortest walk from a to b on m (its open tiles, and through)."""
+    art, prev, todo = m["art"], {a: None}, [a]
+    ok = set(through)
+    while todo:
+        nxt = []
+        for t in todo:
+            if t == b:
+                out = []
+                while t is not None:
+                    out.append(t)
+                    t = prev[t]
+                return out[::-1]
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (t[0] + dx, t[1] + dy)
+                if n not in prev and 0 <= n[1] < len(art) and 0 <= n[0] < len(art[0]) and (art[n[1]][n[0]] in OPEN or n in ok):
+                    prev[n] = t
+                    nxt.append(n)
+        todo = nxt
+    return []
+
+
+def _beside(m, path, i, taken):
+    """An open tile beside path step i that isn't on the path (a statue stands to the side)."""
+    on = set(path)
+    x, y = path[i]
+    for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2), (1, 0), (-1, 0), (0, 1), (0, -1)):
+        n = (x + dx, y + dy)
+        if 0 <= n[1] < len(m["art"]) and 0 <= n[0] < len(m["art"][0]) and m["art"][n[1]][n[0]] in OPEN and n not in on \
+                and n not in taken:
+            return n
+    return None
+
+
+_all_doors = [t for g, _seq in SEALS.values() for t in _gates[g]]
+_start = tuple(next(d["arrive"] for d in GEO["SNOWPOINT_TEMPLE_1F"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_2F"))
+_taken = set()
+for _code, (_gname, _seq) in SEALS.items():
+    _goal = min(_gates[_gname], key=lambda t: abs(t[0] - _start[0]) + abs(t[1] - _start[1]))
+    _p = _path(_T2, _start, _goal, through=_all_doors)
+    _p = [t for t in _p if t not in _all_doors]   # (the walk up to the door, not through it)
+    _ahead = [t for t in _gates[_gname] if t not in _p]
+    _panel = _beside(_T2, _p, len(_p) - 2, _taken) or _p[-2]
+    _taken.add(_panel)
+    _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [
+        _ev("Press %s" % _mark, PEARL, {"world": "hisui_story", "press": [_code, _mark], "lines": []},
+            ["not:hi_door_" + _code]) for _mark in ("ROCK", "STEEL", "ICE")]
+        + [_say("Pearl Clan", "Pearl Clan: The great door stands open. The titans approve!", _look=PEARL,
+                condition=["hi_door_" + _code])], snap=False)
+    _T2.setdefault("barred", []).append({"tiles": [list(t) for t in _gates[_gname]], "until": {"condition": ["hi_door_" + _code]},
+                                         "look": "unseen", "lines": ["A great stone door. Three panels on it bear marks:"
+                                                                     " Rock, Steel and Ice."]})
+    _start = _gates[_gname][len(_gates[_gname]) // 2]
+
+# The statues themselves: the game's own 14 (hisui-2's points, from their placement names "<door>_statue_<mark>_<n>"),
+# read like signs - walk up to one and it tells its mark and the way it looks (the way on to the next).
+_WAY = {"u": "north", "d": "south", "l": "west", "r": "east"}
+_sg = []
+for _pt in GEO["SNOWPOINT_TEMPLE_2F"].get("points", []):
+    if _pt.get("kind") == "statue":
+        _tn = TITAN[_pt["mark"].upper()][1]
+        _a2 = _T2["art"]
+        _by = lambda t: any(0 <= t[1] + dy < len(_a2) and 0 <= t[0] + dx < len(_a2[0]) and _a2[t[1] + dy][t[0] + dx] in OPEN
+                            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        _sx, _sy = min(((x, y) for y in range(_pt["y"] - 3, _pt["y"] + 4) for x in range(_pt["x"] - 3, _pt["x"] + 4)
+                        if 0 <= y < len(_a2) and 0 <= x < len(_a2[0]) and _a2[y][x] == "c" and _by((x, y))),
+                       key=lambda t: abs(t[0] - _pt["x"]) + abs(t[1] - _pt["y"]))   # (the statue's tile, or the
+        _set(_T2, _sx, _sy, "!")                                                      #  plinth beside it you can reach)
+        _sg.append((_sy, _sx, ["An old statue of %s. Its chest bears the mark of %s." % (_tn, _pt["mark"].title()),
+                                         "It gazes %s." % _WAY.get(_pt.get("dir"), "ahead")]))
+_T2["signs"] = [l for _y, _x, l in sorted(_sg)]
+
+# ---- travel: Jubilife's gate to the Snowfields Camp (five stars); both camps back to Jubilife
+_WV, _IC = ICE_MAPS["WHITEOUT_VALLEY"], ICE_MAPS["ICEPEAK_CAMP"]
+CAMPS["ha_area05"] = ("WHITEOUT_VALLEY", _open_near("WHITEOUT_VALLEY", 7, 74), 5, "the Alabaster Icelands")
+_gate_add("ha_area05")
+_add(_WV, "WHITEOUT_VALLEY", 8, 76, {"text": "Snowfields Camp", "action": "HEAL", "_look": GUARD_M})
+_camp_home(_WV, "WHITEOUT_VALLEY", 5, 69)
+_add(_IC, "ICEPEAK_CAMP", 78, 39, {"text": "Icepeak Camp", "action": "HEAL", "_look": GUARD_M})
+_camp_home(_IC, "ICEPEAK_CAMP", 81, 33)
+
+# ---- the story (mission 13)
+GAERIC, SABI, ADAMAN = "sheet:hi_gaeric.png", "sheet:hi_sabi.png", "sheet:hi_adaman.png"
+_SEN5 = (_senior(
+    ["hi_m13", "not:hi_ice_senior"],
+    "{senior}: The Icelands! Laventon wonders if we should even be calming Avalugg - it hasn't hurt anyone. Hmm...",
+    "{senior}: Either way, it's dangerous out here. Let me make sure you're ready!",
+    event={"flag": "hi_ice_senior", "heal": True,
+           "battle": {"name": "Survey Corps Senior", "class": "GALAXY_TEAM", "sprite": "akari.png", "team": [122, 397, 25],
+                      "levels": [46, 46, 47], "rewards": {"balls": 5},
+                      "dialogue": {"player_won": ["Senior: You're amazing. Adaman and Irida went on ahead - to Avalugg's"
+                                                  " Legacy, east of here."]}}})
+    + _senior(["hi_ice_senior"], "{senior}: Avalugg's Legacy is east. Stay warm!"))
+for _o in _SEN5:
+    if (_o.get("event") or {}).get("battle"):
+        _o["event"]["battle"].update(name=_o["text"], sprite=_o["text"].lower() + ".png")
+_add(_WV, "WHITEOUT_VALLEY", 10, 72, _SEN5)
+_add(_WV, "WHITEOUT_VALLEY", 14, 50, _say("Adaman", "Adaman: Pearls and their cold feet. ...Irida, that was a joke.",
+                                          _look=ADAMAN, condition=["hi_m13", "not:hi_gaeric_battled"]))
+_add(_WV, "WHITEOUT_VALLEY", 16, 50, _say("Irida", "Irida: Gaeric is my teacher. He won't be easy to convince.",
+                                          _look=IRIDA, condition=["hi_m13", "not:hi_gaeric_battled"]))
+_AL = ICE_MAPS["AVALUGGS_LEGACY"]
+_add(_AL, "AVALUGGS_LEGACY", 50, 84, [
+    _ev("Warden Gaeric", GAERIC, {"flag": "hi_gaeric_battled", "heal": True, "lines": [
+        "Gaeric: So you're the one who fell from the sky. I'm Gaeric, Lord Avalugg's warden.",
+        "Gaeric: Lord Avalugg sleeps in his frenzy. He's hurt no one. Why calm him? ...Words are easy. Show me your heart!"],
+        "battle": {"name": "Warden Gaeric", "class": "WARDEN", "sprite": "gaeric.png", "team": [362, 478],
+                   "levels": [48, 24], "double": True, "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Gaeric: Hah! Fine. To calm Lord Avalugg you'll need balms made from Eternal Ice - from the top of"
+                       " this old iceberg, where only wings can reach.",
+                       "Gaeric: Braviary could take you. Its warden is Sabi... who is, I think, standing on that ice."]}}},
+        ["hi_ice_senior", "not:hi_gaeric_battled"]),
+    _say("Warden Gaeric", "Gaeric: Catch Sabi, win Braviary, bring me the Eternal Ice.", _look=GAERIC,
+         condition=["hi_gaeric_battled", "not:hi_eternal_ice"]),
+    _say("Warden Gaeric", "Gaeric: The Eternal Ice! Meet me at Icepeak Arena, to the south-east.", _look=GAERIC,
+         condition=["hi_eternal_ice", "not:hi_avalugg_calmed"]),
+])
+_add(_AL, "AVALUGGS_LEGACY", 49, 85, _say("Adaman", "Adaman: Sabi's one of ours. She's... a lot. You'll see.",
+                                          _look=ADAMAN, condition=["hi_gaeric_battled", "not:hi_ride_braviary"]))
+# Sabi's chase: on the ice here, then Icebound Falls, Lake Acuity, the Pearl Settlement - and into the temple
+_CHASE = (("AVALUGGS_LEGACY", (61, 82), "hi_gaeric_battled", "hi_sabi1",
+           "Sabi: I knew you'd come - I dreamed it! You need Braviary? Then catch me first! Bye-bye!"),
+          ("ICEBOUND_FALLS", (93, 10), "hi_sabi1", "hi_sabi2", "Sabi: Too slow! Try the lake next - if you can!"),
+          ("LAKE_ACUITY", (107, 28), "hi_sabi2", "hi_sabi3", "Sabi: Still following? I like you. Meet me at the Pearl"
+           " Settlement, by the temple!"),
+          ("PEARL_SETTLEMENT", (3, 30), "hi_sabi3", "hi_sabi4", "Sabi: Snowpoint Temple! I'll wait for you at the very"
+           " top. Its doors only open to the old marks... pay attention!"))
+for _k, (_sx, _sy), _need, _flag, _line in _CHASE:
+    _sx, _sy = _reach_near(ICE_MAPS[_k], _sx, _sy)   # (on ground you can walk to: some of the file's spots are up on ledges)
+    _add(ICE_MAPS[_k], _k, _sx, _sy, [
+        _ev("Warden Sabi", SABI, {"flag": _flag, "lines": [_line]}, [_need, "not:" + _flag]),
+    ])
+_add(_PS, "PEARL_SETTLEMENT", 5, 32, _say(
+    "Pearl Clan", "Pearl Clan: The temple's doors answer to the titans' marks. Read the statues on the way - in the order"
+    " you pass them - then press the panels in that order.", _look=PEARL))
+for _x, _y, _line in ((21, 93, "Pearl Clan: Gaeric hasn't climbed Avalugg's Legacy in years. He keeps trying."),
+                      (41, 84, "Pearl Clan: Irida's young to lead us. But she listens - more than some."),
+                      (47, 87, "Pearl Clan: The temple's older than the settlement. Older than anyone knows.")):
+    _add(_PS, "PEARL_SETTLEMENT", _x, _y, _say("Pearl Clan", _line, _look=PEARL))
+_TT = ICE_MAPS["SNOWPOINT_TEMPLE_TOP"]
+_add(_TT, "SNOWPOINT_TEMPLE_TOP", 66, 113, [
+    _ev("Warden Sabi", SABI, {"flag": "hi_sabi_battled", "heal": True, "lines": [
+        "Sabi: You made it through the doors! My dream said you would. My other dream says you'll fly with Braviary...",
+        "Sabi: But dreams need help. Beat me first!"],
+        "battle": {"name": "Warden Sabi", "class": "WARDEN", "sprite": "sabi.png", "team": [464, 467, 466],
+                   "levels": [50, 30, 30], "double": True, "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Sabi: Wow! Okay - Braviary's waiting just ahead. It wants to see you for itself!"]}}},
+        ["hi_sabi4", "hi_door_d3", "not:hi_sabi_battled"]),
+    _say("Warden Sabi", "Sabi: Braviary's just ahead. Go on!", _look=SABI,
+         condition=["hi_sabi_battled", "not:hi_braviary_won"]),
+    _ev("Warden Sabi", SABI, {"flag": "hi_ride_braviary", "gift_item": {"SKY_PLATE": 1}, "lines": [
+        "Sabi: You beat Braviary! ...Just kidding about flying off without you. Here - play your flute for it.",
+        "Braviary learns the sound of your playing, and drops an old plate at your feet. {player_name} received the"
+        " Sky Plate!", "{player_name} can now fly on Braviary - between the camps, and over to the top of Avalugg's"
+        " Legacy for the Eternal Ice!"]}, ["hi_braviary_won", "not:hi_ride_braviary"]),
+    _say("Warden Sabi", "Sabi: The Eternal Ice is on top of Avalugg's Legacy. Fly, fly!", _look=SABI,
+         condition=["hi_ride_braviary"]),
+])
+_TT["boss_spot"] = list(_reach_near(_TT, 66, 106))   # (Braviary waits on the temple's top)
+_add(_AL, "AVALUGGS_LEGACY", 58, 70, [
+    _ev("Braviary", "mon:2050", {"flag": "hi_eternal_ice", "gift_item": {"ETERNAL_ICE": 1}, "lines": [
+        "Braviary sets you down on the old iceberg. Great spears of ice stand all around...",
+        "{player_name} took a piece of the Eternal Ice!",
+        "Gaeric: (from below) You did it! I... finally climbed up myself. Bring it to Icepeak Arena!"]},
+        ["hi_ride_braviary", "not:hi_eternal_ice"]),
+])
+_add(ICE_MAPS["ICE_ROCK"], "ICE_ROCK", 47, 15, _say(
+    "Volo", "Volo: Delivering Swordcaps to Gaeric! And a tip: Lord Avalugg throws ice, shoots icicles, and makes the"
+    " ground itself bite. Good luck!", _look=VOLO, condition=["hi_eternal_ice", "not:hi_avalugg_calmed"]))
+_IA = ICE_MAPS["ICEPEAK_ARENA"]
+_add(_IA, "ICEPEAK_ARENA", 85, 117, [
+    _ev("Warden Gaeric", GAERIC, {"flag": "hi_snow_balms", "gift_item": {"SNOW_BALM": 10}, "lines": [
+        "Gaeric: The Eternal Ice - here, I'll work it into balms. Snow Balms, ten of them.",
+        "Gaeric: Lord Avalugg is huge. You can't go round him - stand your ground and throw true.",
+        "{player_name} received 10 Snow Balms!"]}, ["hi_eternal_ice", "not:hi_snow_balms"]),
+    _say("Warden Gaeric", "Gaeric: Lord Avalugg sleeps in the arena above. Go!", _look=GAERIC,
+         condition=["hi_snow_balms", "not:hi_avalugg_calmed"]),
+    _ev("Warden Gaeric", GAERIC, {"flag": "hi_icicle_plate", "gift_item": {"ICICLE_PLATE": 1}, "lines": [
+        "Gaeric: The great lord, calmed by a child who fell from the sky... I was wrong about you.",
+        "Gaeric: He left this for you. {player_name} received the Icicle Plate!"]},
+        ["hi_avalugg_calmed", "not:hi_icicle_plate"]),
+    _say("Warden Gaeric", "Gaeric: People and Pokemon, working together. Maybe that's the answer.", _look=GAERIC,
+         condition=["hi_icicle_plate"]),
+])
+for _x, _who, _look, _line in ((86, "Irida", IRIDA, "Irida: Gaeric worries for the clan. But you've shown us what people"
+                                " and Pokemon can do together."),
+                               (87, "Adaman", ADAMAN, "Adaman: All five Nobles calm. Maybe now the rift will close..."),
+                               (88, "Warden Sabi", SABI, "Sabi: I dreamed this too! Mostly.")):
+    _add(_IA, "ICEPEAK_ARENA", _x, 117, _say(_who, _line, _look=_look, condition=["hi_avalugg_calmed"]))
+_IA["boss_spot"] = list(_reach_near(_IA, 91, 100))
+_more(_r["hall_3f"], "Commander Kamado", [
+    _say("Commander Kamado", "Kamado: All five Nobles calmed... Rest. I need to think.", _look=KAMADO,
+         condition=["hi_avalugg_calmed"]),
+], "hi_avalugg_calmed")
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_story", "rank": 6, "flag": "hi_rank6", "lines": [
+        "Cyllene: Every Noble calmed. Even I'm impressed. Your sixth star."]}, ["hi_avalugg_calmed", "not:" + W + "rank:6"]),
+    _say("Cyllene", "Cyllene: Six stars. Don't let the sky fall on your head.", _look=CYLLENE, condition=[W + "rank:6"]),
+], "hi_avalugg_calmed")
+for _k, _m in ICE_MAPS.items():
+    _m["split"] = True
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
+
+
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
 # a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our

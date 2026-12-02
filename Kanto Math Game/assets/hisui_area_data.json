@@ -404,6 +404,11 @@
      "text": "Wayward Wood",
      "target_area": "WAYWARD_WOOD",
      "condition": "world:hisui_story:rank:4"
+    },
+    {
+     "text": "Whiteout Valley",
+     "target_area": "WHITEOUT_VALLEY",
+     "condition": "world:hisui_story:rank:5"
     }
    ],
    "next_area": "ASPIRATION_HILL"
@@ -3895,6 +3900,1301 @@
      "color": "RED"
     }
    ]
+  },
+  "GLACIER_TERRACE": {
+   "area_type": "wild_route",
+   "route_name": "Glacier Terrace",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Acuity",
+     "target_area": "HISUI_LAKE_ACUITY"
+    },
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    }
+   ],
+   "next_area": "HISUI_LAKE_ACUITY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GLACIER_TERRACE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Acuity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_ACUITY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HISUI_LAKE_ACUITY": {
+   "area_type": "wild_route",
+   "route_name": "Lake Acuity",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Glacier Terrace",
+     "target_area": "GLACIER_TERRACE"
+    },
+    {
+     "text": "Pearl Settlement",
+     "target_area": "PEARL_SETTLEMENT"
+    },
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "target_area": "AVALUGGS_LEGACY"
+    }
+   ],
+   "next_area": "GLACIER_TERRACE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HISUI_LAKE_ACUITY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Glacier Terrace",
+     "action": "EXIT",
+     "target_area": "GLACIER_TERRACE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Pearl Settlement",
+     "action": "EXIT",
+     "target_area": "PEARL_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "action": "EXIT",
+     "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "PEARL_SETTLEMENT": {
+   "area_type": "wild_route",
+   "route_name": "Pearl Settlement",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Acuity",
+     "target_area": "HISUI_LAKE_ACUITY"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "target_area": "AVALUGGS_LEGACY"
+    },
+    {
+     "text": "Snowpoint Temple 1F",
+     "target_area": "SNOWPOINT_TEMPLE_1F"
+    },
+    {
+     "text": "Snowpoint Temple (top)",
+     "target_area": "SNOWPOINT_TEMPLE_TOP"
+    }
+   ],
+   "next_area": "HISUI_LAKE_ACUITY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "PEARL_SETTLEMENT_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Acuity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_ACUITY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "action": "EXIT",
+     "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple 1F",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_1F",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple (top)",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_TOP",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ICEPEAK_ARENA": {
+   "area_type": "wild_route",
+   "route_name": "Icepeak Arena",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "ARENAS_APPROACH"
+    }
+   ],
+   "next_area": "ICEPEAK_CAMP",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ICEPEAK_ARENA_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE NOBLE AVALUGG",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_snow_balms",
+     "flag_condition": "not hi_avalugg_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "ARENAS_APPROACH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2053,
+    "name": "Noble Avalugg",
+    "level": 56,
+    "victory_flag": "hi_avalugg_calmed",
+    "condition": "hi_snow_balms",
+    "no_catch": true,
+    "noble": {
+     "gauge": 5,
+     "balm": "SNOW_BALM"
+    },
+    "won": [
+     "The great Avalugg's frenzy melts away. It settles, quiet as a glacier.",
+     "Gaeric: Lord Avalugg..."
+    ]
+   }
+  },
+  "ICEPEAK_CAMP": {
+   "area_type": "wild_route",
+   "route_name": "Icepeak Camp",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Glacier Terrace",
+     "target_area": "GLACIER_TERRACE"
+    },
+    {
+     "text": "Lake Acuity",
+     "target_area": "HISUI_LAKE_ACUITY"
+    },
+    {
+     "text": "Icepeak Arena",
+     "target_area": "ICEPEAK_ARENA"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "target_area": "AVALUGGS_LEGACY"
+    },
+    {
+     "text": "Arena's Approach",
+     "target_area": "ICE_ROCK"
+    },
+    {
+     "text": "Icepeak Cavern",
+     "target_area": "ICEPEAK_CAVERN"
+    },
+    {
+     "text": "Secret Hollow",
+     "target_area": "SECRET_HOLLOW"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "GLACIER_TERRACE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ICEPEAK_CAMP_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Glacier Terrace",
+     "action": "EXIT",
+     "target_area": "GLACIER_TERRACE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lake Acuity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_ACUITY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Icepeak Arena",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "action": "EXIT",
+     "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Arena's Approach",
+     "action": "EXIT",
+     "target_area": "ICE_ROCK",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Icepeak Cavern",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAVERN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Secret Hollow",
+     "action": "EXIT",
+     "target_area": "SECRET_HOLLOW",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "AVALUGGS_LEGACY": {
+   "area_type": "wild_route",
+   "route_name": "Avalugg’s Legacy",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Acuity",
+     "target_area": "HISUI_LAKE_ACUITY"
+    },
+    {
+     "text": "Pearl Settlement",
+     "target_area": "PEARL_SETTLEMENT"
+    },
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    },
+    {
+     "text": "Heart’s Crag",
+     "target_area": "HEARTS_CRAG"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "target_area": "BONECHILL_WASTES"
+    }
+   ],
+   "next_area": "HISUI_LAKE_ACUITY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "AVALUGGS_LEGACY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Acuity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_ACUITY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Pearl Settlement",
+     "action": "EXIT",
+     "target_area": "PEARL_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Heart’s Crag",
+     "action": "EXIT",
+     "target_area": "HEARTS_CRAG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "action": "EXIT",
+     "target_area": "BONECHILL_WASTES",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HEARTS_CRAG": {
+   "area_type": "wild_route",
+   "route_name": "Heart’s Crag",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Avalugg’s Legacy",
+     "target_area": "AVALUGGS_LEGACY"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "target_area": "BONECHILL_WASTES"
+    }
+   ],
+   "next_area": "AVALUGGS_LEGACY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HEARTS_CRAG_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "action": "EXIT",
+     "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "action": "EXIT",
+     "target_area": "BONECHILL_WASTES",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ARENAS_APPROACH": {
+   "area_type": "wild_route",
+   "route_name": "Avalanche Slopes",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Icepeak Arena",
+     "target_area": "ICEPEAK_ARENA"
+    },
+    {
+     "text": "Arena's Approach",
+     "target_area": "ICE_ROCK"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "AVALANCHE_SLOPES"
+    },
+    {
+     "text": "Ice Column Chamber",
+     "target_area": "ICE_COLUMN_CHAMBER"
+    }
+   ],
+   "next_area": "ICEPEAK_ARENA",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ARENAS_APPROACH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Icepeak Arena",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_ARENA",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Arena's Approach",
+     "action": "EXIT",
+     "target_area": "ICE_ROCK",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "AVALANCHE_SLOPES",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ice Column Chamber",
+     "action": "EXIT",
+     "target_area": "ICE_COLUMN_CHAMBER",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ICE_ROCK": {
+   "area_type": "wild_route",
+   "route_name": "Arena's Approach",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "ARENAS_APPROACH"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "target_area": "BONECHILL_WASTES"
+    },
+    {
+     "text": "Hibernal Cave",
+     "target_area": "ICEBOUND_FALLS"
+    },
+    {
+     "text": "Bonechill Cave",
+     "target_area": "BONECHILL_CAVE"
+    }
+   ],
+   "next_area": "ICEPEAK_CAMP",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ICE_ROCK_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "ARENAS_APPROACH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "action": "EXIT",
+     "target_area": "BONECHILL_WASTES",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hibernal Cave",
+     "action": "EXIT",
+     "target_area": "ICEBOUND_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Bonechill Cave",
+     "action": "EXIT",
+     "target_area": "BONECHILL_CAVE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "BONECHILL_WASTES": {
+   "area_type": "wild_route",
+   "route_name": "Bonechill Wastes",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Avalugg’s Legacy",
+     "target_area": "AVALUGGS_LEGACY"
+    },
+    {
+     "text": "Heart’s Crag",
+     "target_area": "HEARTS_CRAG"
+    },
+    {
+     "text": "Arena's Approach",
+     "target_area": "ICE_ROCK"
+    },
+    {
+     "text": "Whiteout Valley",
+     "target_area": "WHITEOUT_VALLEY"
+    }
+   ],
+   "next_area": "AVALUGGS_LEGACY",
+   "battle_type": "grass",
+   "wild_pool_percentages": "BONECHILL_WASTES_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Avalugg’s Legacy",
+     "action": "EXIT",
+     "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Heart’s Crag",
+     "action": "EXIT",
+     "target_area": "HEARTS_CRAG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Arena's Approach",
+     "action": "EXIT",
+     "target_area": "ICE_ROCK",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Whiteout Valley",
+     "action": "EXIT",
+     "target_area": "WHITEOUT_VALLEY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "AVALANCHE_SLOPES": {
+   "area_type": "wild_route",
+   "route_name": "Avalanche Slopes",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "ARENAS_APPROACH"
+    },
+    {
+     "text": "Ice Column Chamber",
+     "target_area": "ICE_COLUMN_CHAMBER"
+    }
+   ],
+   "next_area": "ARENAS_APPROACH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "AVALANCHE_SLOPES_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "ARENAS_APPROACH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ice Column Chamber",
+     "action": "EXIT",
+     "target_area": "ICE_COLUMN_CHAMBER",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ICEBOUND_FALLS": {
+   "area_type": "wild_route",
+   "route_name": "Hibernal Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Arena's Approach",
+     "target_area": "ICE_ROCK"
+    },
+    {
+     "text": "Whiteout Valley",
+     "target_area": "WHITEOUT_VALLEY"
+    },
+    {
+     "text": "Hibernal Cave",
+     "target_area": "HIBERNAL_CAVE"
+    }
+   ],
+   "next_area": "ICE_ROCK",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ICEBOUND_FALLS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Arena's Approach",
+     "action": "EXIT",
+     "target_area": "ICE_ROCK",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Whiteout Valley",
+     "action": "EXIT",
+     "target_area": "WHITEOUT_VALLEY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hibernal Cave",
+     "action": "EXIT",
+     "target_area": "HIBERNAL_CAVE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "WHITEOUT_VALLEY": {
+   "area_type": "wild_route",
+   "route_name": "Whiteout Valley",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Bonechill Wastes",
+     "target_area": "BONECHILL_WASTES"
+    },
+    {
+     "text": "Hibernal Cave",
+     "target_area": "ICEBOUND_FALLS"
+    },
+    {
+     "text": "Crevasse Passage",
+     "target_area": "CREVASSE_PASSAGE"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "BONECHILL_WASTES",
+   "battle_type": "grass",
+   "wild_pool_percentages": "WHITEOUT_VALLEY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Bonechill Wastes",
+     "action": "EXIT",
+     "target_area": "BONECHILL_WASTES",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hibernal Cave",
+     "action": "EXIT",
+     "target_area": "ICEBOUND_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Crevasse Passage",
+     "action": "EXIT",
+     "target_area": "CREVASSE_PASSAGE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ICEPEAK_CAVERN": {
+   "area_type": "wild_route",
+   "route_name": "Icepeak Cavern",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    }
+   ],
+   "next_area": "ICEPEAK_CAMP",
+   "battle_type": "cave",
+   "wild_pool_percentages": "ICEPEAK_CAVERN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SECRET_HOLLOW": {
+   "area_type": "wild_route",
+   "route_name": "Secret Hollow",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Icepeak Camp",
+     "target_area": "ICEPEAK_CAMP"
+    }
+   ],
+   "next_area": "ICEPEAK_CAMP",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SECRET_HOLLOW_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "EXIT",
+     "target_area": "ICEPEAK_CAMP",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ICE_COLUMN_CHAMBER": {
+   "area_type": "wild_route",
+   "route_name": "Ice Column Chamber",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "ARENAS_APPROACH"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "target_area": "AVALANCHE_SLOPES"
+    }
+   ],
+   "next_area": "ARENAS_APPROACH",
+   "battle_type": "cave",
+   "wild_pool_percentages": "ICE_COLUMN_CHAMBER_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "ARENAS_APPROACH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Avalanche Slopes",
+     "action": "EXIT",
+     "target_area": "AVALANCHE_SLOPES",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "BONECHILL_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Bonechill Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Arena's Approach",
+     "target_area": "ICE_ROCK"
+    }
+   ],
+   "next_area": "ICE_ROCK",
+   "battle_type": "cave",
+   "wild_pool_percentages": "BONECHILL_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Arena's Approach",
+     "action": "EXIT",
+     "target_area": "ICE_ROCK",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HIBERNAL_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Hibernal Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Hibernal Cave",
+     "target_area": "ICEBOUND_FALLS"
+    }
+   ],
+   "next_area": "ICEBOUND_FALLS",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HIBERNAL_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Hibernal Cave",
+     "action": "EXIT",
+     "target_area": "ICEBOUND_FALLS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "CREVASSE_PASSAGE": {
+   "area_type": "wild_route",
+   "route_name": "Crevasse Passage",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Whiteout Valley",
+     "target_area": "WHITEOUT_VALLEY"
+    }
+   ],
+   "next_area": "WHITEOUT_VALLEY",
+   "battle_type": "cave",
+   "wild_pool_percentages": "CREVASSE_PASSAGE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Whiteout Valley",
+     "action": "EXIT",
+     "target_area": "WHITEOUT_VALLEY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SNOWPOINT_TEMPLE_1F": {
+   "area_type": "wild_route",
+   "route_name": "Snowpoint Temple 1F",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Pearl Settlement",
+     "target_area": "PEARL_SETTLEMENT"
+    },
+    {
+     "text": "Snowpoint Temple 2F",
+     "target_area": "SNOWPOINT_TEMPLE_2F"
+    }
+   ],
+   "next_area": "PEARL_SETTLEMENT",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SNOWPOINT_TEMPLE_1F_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Pearl Settlement",
+     "action": "EXIT",
+     "target_area": "PEARL_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple 2F",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_2F",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SNOWPOINT_TEMPLE_2F": {
+   "area_type": "wild_route",
+   "route_name": "Snowpoint Temple 2F",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Snowpoint Temple (top)",
+     "target_area": "SNOWPOINT_TEMPLE_TOP"
+    },
+    {
+     "text": "Snowpoint Temple 1F",
+     "target_area": "SNOWPOINT_TEMPLE_1F"
+    }
+   ],
+   "next_area": "SNOWPOINT_TEMPLE_TOP",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SNOWPOINT_TEMPLE_2F_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Snowpoint Temple (top)",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_TOP",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple 1F",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_1F",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SNOWPOINT_TEMPLE_TOP": {
+   "area_type": "wild_route",
+   "route_name": "Snowpoint Temple (top)",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Pearl Settlement",
+     "target_area": "PEARL_SETTLEMENT"
+    },
+    {
+     "text": "Snowpoint Temple 2F",
+     "target_area": "SNOWPOINT_TEMPLE_2F"
+    }
+   ],
+   "next_area": "PEARL_SETTLEMENT",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SNOWPOINT_TEMPLE_TOP_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE SABI'S BRAVIARY",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_sabi_battled",
+     "flag_condition": "not hi_braviary_won"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Pearl Settlement",
+     "action": "EXIT",
+     "target_area": "PEARL_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Snowpoint Temple 2F",
+     "action": "EXIT",
+     "target_area": "SNOWPOINT_TEMPLE_2F",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2050,
+    "name": "Sabi's Braviary",
+    "level": 54,
+    "victory_flag": "hi_braviary_won",
+    "condition": "hi_sabi_battled",
+    "no_catch": true,
+    "won": [
+     "Braviary folds its wings and looks you over... and lowers its head."
+    ]
+   }
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
@@ -4649,5 +5949,284 @@
   "443": 29,
   "169": 14,
   "41": 14
+ },
+ "GLACIER_TERRACE_PERCENTAGES": {
+  "426": 36,
+  "459": 12,
+  "460": 8,
+  "190": 8,
+  "433": 8,
+  "627": 8,
+  "358": 6,
+  "425": 6,
+  "2045": 4,
+  "207": 4
+ },
+ "HISUI_LAKE_ACUITY_PERCENTAGES": {
+  "64": 29,
+  "437": 17,
+  "627": 17,
+  "63": 6,
+  "361": 6,
+  "2045": 6,
+  "426": 6,
+  "433": 6,
+  "436": 4,
+  "358": 2,
+  "425": 1
+ },
+ "PEARL_SETTLEMENT_PERCENTAGES": {},
+ "ICEPEAK_ARENA_PERCENTAGES": {
+  "67": 17,
+  "108": 17,
+  "66": 17,
+  "190": 17,
+  "427": 17,
+  "207": 8,
+  "143": 2,
+  "448": 2,
+  "428": 2,
+  "446": 2,
+  "447": 2
+ },
+ "ICEPEAK_CAMP_PERCENTAGES": {
+  "426": 29,
+  "400": 11,
+  "2045": 10,
+  "432": 8,
+  "234": 6,
+  "207": 6,
+  "399": 5,
+  "425": 5,
+  "2048": 4,
+  "460": 2,
+  "712": 2,
+  "200": 2,
+  "67": 2,
+  "68": 2,
+  "431": 2,
+  "459": 1,
+  "66": 1,
+  "2049": 1
+ },
+ "AVALUGGS_LEGACY_PERCENTAGES": {
+  "712": 28,
+  "426": 15,
+  "400": 13,
+  "220": 9,
+  "221": 5,
+  "190": 4,
+  "2053": 4,
+  "425": 3,
+  "93": 3,
+  "362": 3,
+  "2045": 3,
+  "399": 3,
+  "459": 1,
+  "424": 1,
+  "361": 1,
+  "473": 1,
+  "92": 1,
+  "478": 1,
+  "133": 1
+ },
+ "HEARTS_CRAG_PERCENTAGES": {
+  "190": 22,
+  "426": 20,
+  "424": 16,
+  "627": 16,
+  "280": 8,
+  "425": 4,
+  "281": 4,
+  "93": 4,
+  "282": 4,
+  "92": 1,
+  "133": 1
+ },
+ "ARENAS_APPROACH_PERCENTAGES": {
+  "190": 23,
+  "424": 18,
+  "356": 13,
+  "712": 10,
+  "108": 8,
+  "362": 8,
+  "361": 5,
+  "113": 3,
+  "355": 3,
+  "207": 3,
+  "242": 3,
+  "133": 2,
+  "440": 2,
+  "463": 1,
+  "478": 1
+ },
+ "ICE_ROCK_PERCENTAGES": {
+  "356": 20,
+  "190": 12,
+  "424": 10,
+  "220": 8,
+  "125": 8,
+  "67": 7,
+  "460": 5,
+  "355": 4,
+  "221": 4,
+  "66": 4,
+  "361": 3,
+  "426": 3,
+  "459": 3,
+  "93": 2,
+  "400": 2,
+  "712": 2,
+  "133": 1,
+  "239": 1,
+  "399": 1,
+  "425": 1,
+  "92": 1
+ },
+ "BONECHILL_WASTES_PERCENTAGES": {
+  "93": 20,
+  "361": 13,
+  "362": 12,
+  "220": 8,
+  "200": 6,
+  "712": 6,
+  "92": 5,
+  "221": 5,
+  "190": 4,
+  "427": 4,
+  "459": 3,
+  "2048": 3,
+  "424": 3,
+  "426": 3,
+  "460": 3,
+  "641": 1,
+  "478": 1,
+  "425": 1,
+  "133": 1,
+  "428": 1,
+  "2049": 1
+ },
+ "AVALANCHE_SLOPES_PERCENTAGES": {
+  "356": 22,
+  "190": 15,
+  "424": 12,
+  "200": 6,
+  "362": 6,
+  "221": 6,
+  "361": 6,
+  "443": 6,
+  "355": 5,
+  "113": 3,
+  "478": 2,
+  "712": 2,
+  "242": 2,
+  "108": 2,
+  "445": 2,
+  "440": 2,
+  "220": 1,
+  "444": 1,
+  "463": 1
+ },
+ "ICEBOUND_FALLS_PERCENTAGES": {
+  "67": 22,
+  "190": 15,
+  "448": 15,
+  "125": 15,
+  "447": 14,
+  "361": 7,
+  "239": 7,
+  "66": 5
+ },
+ "WHITEOUT_VALLEY_PERCENTAGES": {
+  "190": 43,
+  "361": 12,
+  "712": 12,
+  "220": 12,
+  "427": 6,
+  "93": 6,
+  "221": 6,
+  "92": 1,
+  "428": 1
+ },
+ "ICEPEAK_CAVERN_PERCENTAGES": {
+  "400": 21,
+  "426": 21,
+  "712": 21,
+  "200": 21,
+  "399": 11,
+  "425": 5
+ },
+ "SECRET_HOLLOW_PERCENTAGES": {},
+ "ICE_COLUMN_CHAMBER_PERCENTAGES": {
+  "200": 20,
+  "190": 14,
+  "424": 14,
+  "356": 14,
+  "478": 7,
+  "712": 7,
+  "443": 7,
+  "108": 7,
+  "362": 7,
+  "355": 3,
+  "444": 1,
+  "463": 1
+ },
+ "BONECHILL_CAVE_PERCENTAGES": {
+  "93": 18,
+  "361": 17,
+  "362": 13,
+  "200": 10,
+  "712": 8,
+  "426": 6,
+  "460": 6,
+  "92": 5,
+  "2048": 4,
+  "459": 4,
+  "220": 4,
+  "125": 2,
+  "641": 2,
+  "425": 1,
+  "478": 1,
+  "2049": 1
+ },
+ "HIBERNAL_CAVE_PERCENTAGES": {},
+ "CREVASSE_PASSAGE_PERCENTAGES": {
+  "712": 100
+ },
+ "SNOWPOINT_TEMPLE_1F_PERCENTAGES": {
+  "426": 36,
+  "459": 12,
+  "460": 8,
+  "190": 8,
+  "433": 8,
+  "627": 8,
+  "358": 6,
+  "425": 6,
+  "2045": 4,
+  "207": 4
+ },
+ "SNOWPOINT_TEMPLE_2F_PERCENTAGES": {
+  "426": 36,
+  "459": 12,
+  "460": 8,
+  "190": 8,
+  "433": 8,
+  "627": 8,
+  "358": 6,
+  "425": 6,
+  "2045": 4,
+  "207": 4
+ },
+ "SNOWPOINT_TEMPLE_TOP_PERCENTAGES": {
+  "426": 36,
+  "459": 12,
+  "460": 8,
+  "190": 8,
+  "433": 8,
+  "627": 8,
+  "358": 6,
+  "425": 6,
+  "2045": 4,
+  "207": 4
  }
 }

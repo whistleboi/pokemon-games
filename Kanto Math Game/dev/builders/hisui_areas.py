@@ -20,12 +20,17 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing",
          # (batch 4, hisui-2: the Highlands maps whose first place label is a neighbour's)
          "MOONVIEW_ARENA": "Moonview Arena", "SACRED_PLAZA": "Sacred Plaza", "SONOROUS_PATH": "Sonorous Path",
-         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "WAYWARD_CAVE": "Wayward Cave"}
+         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "WAYWARD_CAVE": "Wayward Cave",
+         # (batch 5: the Icelands)
+         "WHITEOUT_VALLEY": "Whiteout Valley", "ICEPEAK_CAMP": "Icepeak Camp", "ICEPEAK_ARENA": "Icepeak Arena",
+         "ICE_ROCK": "Arena's Approach", "HISUI_LAKE_ACUITY": "Lake Acuity", "SNOWPOINT_TEMPLE_1F": "Snowpoint Temple 1F",
+         "SNOWPOINT_TEMPLE_2F": "Snowpoint Temple 2F", "SNOWPOINT_TEMPLE_TOP": "Snowpoint Temple (top)"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
               ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
-              ("HISUI_JUBILIFE", "WAYWARD_WOOD"): "world:hisui_story:rank:4"}   # (batch 4: the Highlands Camp)
-CAMP_MAPS = {"SCARLET_BOG", "TOMBOLO_WALK", "SONOROUS_PATH", "MOONVIEW_ARENA"}   # (batch 4: Mountain Camp, Summit Camp)   # (TOMBOLO_WALK: the Coastlands Camp)   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
+              ("HISUI_JUBILIFE", "WAYWARD_WOOD"): "world:hisui_story:rank:4",   # (batch 4: the Highlands Camp)
+              ("HISUI_JUBILIFE", "WHITEOUT_VALLEY"): "world:hisui_story:rank:5"}   # (batch 5: the Snowfields Camp)
+CAMP_MAPS = {"SCARLET_BOG", "TOMBOLO_WALK", "SONOROUS_PATH", "MOONVIEW_ARENA", "ICEPEAK_CAMP"}   # (batch 4: Mountain Camp, Summit Camp)   # (TOMBOLO_WALK: the Coastlands Camp)   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
 BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a Noble battle - src/world/noble.py)
     "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
                         "condition": "hi_irida_battled", "no_catch": True,
@@ -44,6 +49,13 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
     # (batch 4, hisui-2: the Noble Electrode at Moonview Arena)
+    "SNOWPOINT_TEMPLE_TOP": {"id": 2050, "name": "Sabi's Braviary", "level": 54, "victory_flag": "hi_braviary_won",
+                             "condition": "hi_sabi_battled", "no_catch": True,
+                             "won": ["Braviary folds its wings and looks you over... and lowers its head."]},
+    "ICEPEAK_ARENA": {"id": 2053, "name": "Noble Avalugg", "level": 56, "victory_flag": "hi_avalugg_calmed",
+                      "condition": "hi_snow_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "SNOW_BALM"},
+                      "won": ["The great Avalugg's frenzy melts away. It settles, quiet as a glacier.",
+                              "Gaeric: Lord Avalugg..."]},
     "MOONVIEW_ARENA": {"id": 2042, "name": "Noble Electrode", "level": 46, "victory_flag": "hi_electrode_calmed",
                        "condition": "hi_mountain_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "MOUNTAIN_BALM"},
                        "won": ["Electrode's crackling dies down. It spins once, slowly... and rolls to a calm stop.",
