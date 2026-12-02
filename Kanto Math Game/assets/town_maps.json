@@ -2553602,7 +2553602,7 @@
      },
      "condition": [
       "beat_hisui_champion",
-      "visited_region:SINNOH",
+      "beat_sinnoh_champion",
       "not:hi_darkrai_task"
      ]
     }
@@ -2559630,7 +2559630,7 @@
      },
      "condition": [
       "beat_hisui_champion",
-      "visited_region:GALAR",
+      "beat_sinnoh_champion",
       "not:hi_shaymin_task"
      ]
     },
@@ -2559645,7 +2559645,7 @@
      "_look": "sheet:hi_diamond_clan.png",
      "condition": [
       "beat_hisui_champion",
-      "not:visited_region:GALAR"
+      "not:beat_sinnoh_champion"
      ]
     }
    ]
@@ -2595338,6 +2595338,7 @@
      ]
     },
     "condition": [
+     "beat_hoenn_champion",
      "not:hi_manaphy_caught"
     ]
    }

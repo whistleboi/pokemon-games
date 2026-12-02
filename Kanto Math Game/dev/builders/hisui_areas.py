@@ -68,7 +68,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                        "condition": "hi_phione1", "won": ["Manaphy's song fades."],
                        "variants": [{"when": ["hi_manaphy_caught"], "id": 489, "name": "Phione", "victory_flag": "hi_phione_again",
                                      "condition": "hi_manaphy_caught", "won": ["Phione swims off."]},
-                                    {"when": ["not:hi_phione1", "party_has:418", "party_has:458", "party_has:904"],
+                                    {"when": ["not:hi_phione1", "beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904"],
                                      "id": 489, "name": "Phione", "victory_flag": "hi_phione1",
                                      "condition": "received_starter_hisui",
                                      "won": ["The Phione dives - and something bigger answers its call!"]}]},
