@@ -160,12 +160,12 @@ for _k in ("GALAXY_HALL_B1", "GALAXY_HALL_1F", "GALAXY_HALL_2F", "GALAXY_HALL_3F
     _e = _geo[_k]
     _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
     _open = sum(r.count(".") for r in _e["rows"])
-    _out = [d for d in _e["doors"] if d.get("to") == "JUBILIFE_VILLAGE" or d.get("kind") == "stairs"]
+    _out = [d for d in _e["doors"] if d.get("to") == "JUBILIFE_VILLAGE" or d.get("kind") == "stairs"]   # (3F: stairs only)
     check(_sc is not None and _sc.indoor and _open > 40 and _out,
           f"{_k}: {_e['w']} x {_e['h']} m, {_open} open, drawn indoors; ways out {[d.get('to') for d in _out][:4]}")
 _jd = {d.get("to") for d in _geo["JUBILIFE_VILLAGE"]["doors"]}
-check({"GALAXY_HALL_1F", "GALAXY_HALL_3F", "YOUR_QUARTERS", "CRAFTWORKS"} <= _jd,
-      "Jubilife's doors (the game's own scene links) lead into the Galaxy Hall (front and rooftop), your quarters, the Craftworks")
+check({"GALAXY_HALL_1F", "YOUR_QUARTERS", "CRAFTWORKS"} <= _jd,
+      "Jubilife's doors (the game's own scene links) lead into the Galaxy Hall, your quarters, the Craftworks")
 
 
 print("6) batch 1: the whole Obsidian Fieldlands, 16 maps on Jordan's 4 x 4 grid, joined edge to edge")
@@ -248,8 +248,46 @@ for _k, _out in (("DIAMOND_TENT", "DIAMOND_SETTLEMENT"), ("DIAMOND_TENT_A", "SOL
     check(_sc is not None and _sc.indoor and _open >= 20 and _out in _to and _k in _back,
           f"{_k}: drawn indoors, {_open} open, its door pairs with {_out}'s")
 _shut = [(k, d["id"]) for k, e in _geo.items() for d in e["doors"] if e["rows"][d["y"]][d["x"]] not in '.s"']
-check(_shut == [("JUBILIFE_VILLAGE", "DOOR_AREA00_TO_AREA00_S01_2")],
-      f"every door stands on an open tile but the Galaxy Hall's rooftop door (the roof isn't walked yet): {_shut}")
+_drop = sorted(d["id"] for e in _geo.values() for d in e.get("dropped_doors", []))
+check(not _shut and _drop == ["DOOR_AREA00_S01_2_TO_AREA00", "DOOR_AREA00_TO_AREA00_S01_2"],
+      f"every door stands on an open tile; the Galaxy Hall's rooftop door is dropped, with its reason ({_shut or 'none shut'}, {_drop})")
+
+
+print("10) batch 3: the Cobalt Coastlands, 16 maps (Jordan's cut), the sea as water")
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area03" and e.get("outdoor")}
+_cells = set()
+_over = 0
+for _e in _fl.values():
+    _x0, _z0 = _e["origin"]
+    for _z in range(_z0, _z0 + _e["h"]):
+        for _x in range(_x0, _x0 + _e["w"]):
+            _over += (_x, _z) in _cells
+            _cells.add((_x, _z))
+check(len(_fl) == 16 and _over == 0, f"16 maps, no two overlapping ({len(_fl)} maps, {len(_cells)} tiles)")
+_bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
+        or sum(r.count(".") + r.count('"') + r.count("s") + r.count("o") for r in e["rows"]) < 1000]
+check(not _bad, f"each draws live, 1,000+ tiles of ground or sea ({_bad or 'all'})")
+_sea = sum(r.count("o") for r in _fl["TRANQUILITY_COVE_WEST"]["rows"])
+check(_sea > 10000 and sum(r.count("o") for r in _fl["DEADWOOD_HAUNT"]["rows"]) > 3000,
+      f"the sea is water (its surface 25 m over a floor at 0): Tranquility Cove West {_sea} tiles, Deadwood Haunt's south")
+_pairs = [(a, b) for a in _fl for b in _fl if a != b and _joins(a, b) > 0]
+check(len(_pairs) >= 12, f"neighbours meet with open ground on {len(_pairs)} shared edges (the rest meet over sea)")
+check("Firespit Island" in [p["name"] for p in _fl["FIRESPIT_ISLAND"]["places"]], "Firespit Island is its own map")
+
+
+print("11) batch 3's rooms: Iscan's home, Turnback Cave's way in, the Lava Dome Sanctum, the Seaside Hollow")
+for _k, _out in (("ISCANS_HOME", "AIPOM_HILL"), ("TURNBACK_CAVE", "SPRING_PATH"), ("LAVA_DOME_SANCTUM", "FIRESPIT_ISLAND"),
+                 ("SEASIDE_HOLLOW", "CASTAWAY_SHORE")):
+    _e = _geo[_k]
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
+    _open = sum(r.count(".") for r in _e["rows"])
+    _to = {d.get("to") for d in _e["doors"]}
+    _back = {d.get("to") for d in _geo[_out]["doors"]}
+    check(_sc is not None and _sc.indoor and _open >= 20 and _out in _to and _k in _back,
+          f"{_k}: drawn indoors, {_open} open, its door pairs with {_out}'s")
+_opened = sorted((k, d["id"]) for k, e in _geo.items() for d in e["doors"] if d.get("opened"))
+check(_opened == [("FIRESPIT_ISLAND", "DOOR_AREA03_TO_AREA03_S03"), ("SPRING_PATH", "DOOR_AREA03_TO_AREA03_S02")],
+      f"doors with no ground by them (reached riding in the game) open their own tile and say so: {_opened}")
 
 
 for _k, _v in _saved.items():   # (the stand-ins out again)
