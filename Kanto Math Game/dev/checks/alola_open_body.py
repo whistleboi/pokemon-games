@@ -162,6 +162,17 @@ _game_pf.phase = "PLAY"; _game_pf.flash = 0; _game_pf.popups = []; _game_pf.aim 
 _game_pf.phase = "WON"; _game_pf.draw()
 story.story_flags.pop(pf.TOTAL_FLAG, None); story.story_flags.pop(pf.BEST_FLAG % "t_spot", None)
 check(any(o.get("text") == "Trailer" for o in opts(T["PIKACHU_VALLEY"])), "Pikachu Valley's trailer")
+print("A4) the Lakes, as Ultra Sun / Ultra Moon have them")
+_um = {tuple(b["tiles"][0]): b["until"]["condition"] for b in T["ULAULA_MEADOW"].get("barred") or [] if "beat_alola_champion" in b["until"]["condition"]}
+_ex = T["ULAULA_MEADOW"]["exits"]
+_tile_of = lambda ch: next((x, y) for y, r in enumerate(T["ULAULA_MEADOW"]["art"]) for x, c in enumerate(r) if c == ch)   # noqa: E731
+check("not:world:alola_story:version_sun" in _um[_tile_of("g")] and "world:alola_story:version_sun" in _um[_tile_of("h")],
+      "the meadow's path leads to the other side's lake (Moon side: the Sunne's; Sun side: the Moone's)")
+_wh = [o for o in opts(T["ALTAR_SUNNE_MOONE"]["rooms"]["top"]) if o.get("text") == "Ultra Wormhole"]
+check(sorted(o["event"]["travel"] for o in _wh) == ["LAKE_OF_THE_MOONE", "LAKE_OF_THE_SUNNE_MOONE"], "the altar's wormhole to your own side's lake")
+_cz = [o for k in ("LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE") for o in opts(T[k]["rooms"]["lake4"]) if (o.get("event") or {}).get("flag") == "got_lake_cosmog"]
+check(len(_cz) == 2 and all(any(c.startswith("world:alola_side:has_mon:79") for c in o["condition"]) for o in _cz),
+      "Cosmog only with your own legend in the party")
 print("pictures of the new rooms (dev/checks/out/.../alola_open_*.png)")
 import os
 import pygame
@@ -190,4 +201,12 @@ _cx = min(((x, y) for y, r in enumerate(_rc_art) for x, c in enumerate(r) if c =
 story.story_flags.pop("beat_alola_champion", None); story.current_area_key = "ROYAL_AVENUE"; g.walk_town_pos = ("ROYAL_AVENUE", _cx, (0, -1)); g.walk_town_room = ("ROYAL_AVENUE", "center")
 g.change_state(CityState(g)); settle(30)
 g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_center.png")
+_af = T["ALOLA_POKEMON_LEAGUE"]["rooms"]["after"]
+check(sum(1 for o in opts(_af) if o.get("text")) == 6 and any((sc.get("event") or {}).get("scene") == "hall_of_fame" for sc in _af.get("scenes") or []),
+      "the gathering after the title: Hau, Kukui and the Elite Four, then the Hall of Fame")
+_afx = next((x, y) for y, r in enumerate(_af["art"]) for x, c in enumerate(r) if c == "." and y > 20)
+story.story_flags.pop("beat_alola_champion", None); story.story_flags["al_hall_of_fame"] = True
+story.current_area_key = "ALOLA_POKEMON_LEAGUE"; g.walk_town_pos = ("ALOLA_POKEMON_LEAGUE", (10, 16), (0, -1)); g.walk_town_room = ("ALOLA_POKEMON_LEAGUE", "after")
+g.change_state(CityState(g)); settle(30)
+g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_gathering.png")
 print(f"##### {len(fails)} failures")
