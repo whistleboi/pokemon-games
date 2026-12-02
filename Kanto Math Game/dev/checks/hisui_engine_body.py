@@ -25,10 +25,10 @@ ok("HISUI" in [r for r, _ in _RSS.new_regions(story)], "Mom's move offers Hisui 
 story.visited_region_set = _vis; story.starting_region = _st
 ok(story.get_region_start("HISUI").get("dex_list") and len(story.get_region_start("HISUI")["dex_list"]) == 242, "Hisui dex 242")
 ok(regional_forms.FORM_HOME["hisuian"] == "HISUI", "hisuian forms' home is HISUI")
-# menu-era Hisui place still counts as home for Hisuian forms
-story.current_area_key = "OBSIDIAN_FIELDLANDS"
-ok(regional_forms.in_hisui(g) and regional_forms.form_allowed(g, "hisuian"), "menu-era Hisui keeps Hisuian forms")
-ok(regional_forms.counts_for_area(g, 2039), "Hisuian Growlithe counts in menu-era Hisui")
+# the walked Hisui (region HISUI) is home for Hisuian forms (the menu-era Hisui was retired by Sinnoh, main 215db197a)
+story.current_area_key = "ASPIRATION_HILL"
+ok(regional_forms.in_hisui(g) and regional_forms.form_allowed(g, "hisuian"), "the walked Hisui (Aspiration Hill, region HISUI): Hisuian forms at home")
+ok(regional_forms.counts_for_area(g, 2039), "Hisuian Growlithe counts in the walked Hisui")
 story.current_area_key = "TWINLEAF_TOWN"
 ok(not regional_forms.in_hisui(g), "Twinleaf is not Hisui")
 # unhide to view the star-rank page and obedience
@@ -47,7 +47,7 @@ ok("HISUI" in pokedex.GEN_ORDER, "pokedex order has HISUI")
 from src.states.overworld import dungeon as _dg
 ok(abs(_dg.person_scale("hi_akari.png", 64, 64) - 72 / 54) < 1e-6, "hi_ people: a 54 px adult stands PERSON_H tall")
 from src.world import region_portal
-story.current_area_key = "OBSIDIAN_FIELDLANDS"
+story.current_area_key = "ASPIRATION_HILL"
 story.get_current_region = lambda: "HISUI"
 story.visited_region_set = {"HISUI"}; story.starting_region = "HISUI"
 o = region_portal.options(story)
