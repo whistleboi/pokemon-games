@@ -40,7 +40,10 @@ def outdoor_area(game, area_key):
 
 
 def shown(game, area_key):
-    """The weather to draw over area_key's map now, or None (clear, or not under the sky)."""
+    """The weather to draw over area_key's map now, or None (clear, or not under the sky; or game.weather_fx False - the
+    checks' switch, so a pixel-exact map check doesn't hang on the day's weather)."""
+    if getattr(game, "weather_fx", True) is False:
+        return None
     w = today(game, area_key)
     return w if w in DRAWN and outdoor_area(game, area_key) else None
 

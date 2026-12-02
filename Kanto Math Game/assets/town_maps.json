@@ -223401,10 +223401,10 @@
       "flag_condition": "not got_tm45_amity_square",
       "event": {
        "lines": [
-        "You found TM45!"
+        "You found TM240!"
        ],
        "gift_item": {
-        "TM45": 1
+        "TM240": 1
        },
        "flag": "got_tm45_amity_square"
       }
@@ -223471,10 +223471,10 @@
       "flag_condition": "not got_tm43_amity_square",
       "event": {
        "lines": [
-        "You found TM43!"
+        "You found TM292!"
        ],
        "gift_item": {
-        "TM43": 1
+        "TM292": 1
        },
        "flag": "got_tm43_amity_square"
       }
@@ -2499629,7 +2499629,7 @@
    }
   },
   "hidden": {
-   "40,30": "X_SP__DEF",
+   "40,30": "X_SP_DEF",
    "17,41": "SUPER_REPEL",
    "29,38": "SODA_POP",
    "51,32": "BIG_MUSHROOM",
@@ -2500378,7 +2500378,7 @@
       "You found X Sp. Atk!"
      ],
      "gift_item": {
-      "X_SP__ATK": 1
+      "X_SP_ATK": 1
      },
      "flag": "al_item_brooklet_2602"
     }
@@ -2527030,7 +2527030,7 @@
       "You found X Sp. Def!"
      ],
      "gift_item": {
-      "X_SP__DEF": 1
+      "X_SP_DEF": 1
      },
      "flag": "al_item_meadow_2714"
     }
@@ -2529582,10 +2529582,10 @@
       "flag_condition": "not al_item_lanakila_reaches_2875",
       "event": {
        "lines": [
-        "You found TM84!"
+        "You found TM083!"
        ],
        "gift_item": {
-        "TM84": 1
+        "TM083": 1
        },
        "flag": "al_item_lanakila_reaches_2875"
       }
@@ -2530651,10 +2530651,10 @@
       "flag_condition": "not al_item_lanakila_icy_left_2731",
       "event": {
        "lines": [
-        "You found TM13!"
+        "You found TM135!"
        ],
        "gift_item": {
-        "TM13": 1
+        "TM135": 1
        },
        "flag": "al_item_lanakila_icy_left_2731"
       }
@@ -2537947,10 +2537947,10 @@
     "flag_condition": "not al_item_breaker_2736",
     "event": {
      "lines": [
-      "You found TM55!"
+      "You found TM188!"
      ],
      "gift_item": {
-      "TM55": 1
+      "TM188": 1
      },
      "flag": "al_item_breaker_2736"
     }
@@ -2540728,10 +2540728,10 @@
     "flag_condition": "not al_item_canyon_2756",
     "event": {
      "lines": [
-      "You found TM93!"
+      "You found TM147!"
      ],
      "gift_item": {
-      "TM93": 1
+      "TM147": 1
      },
      "flag": "al_item_canyon_2756"
     }
@@ -2541232,10 +2541232,10 @@
       "flag_condition": "not al_item_poni_cave_275_2774",
       "event": {
        "lines": [
-        "You found TM99!"
+        "You found TM079!"
        ],
        "gift_item": {
-        "TM99": 1
+        "TM079": 1
        },
        "flag": "al_item_poni_cave_275_2774"
       }
@@ -2542380,7 +2542380,7 @@
       "You found X Sp. Atk!"
      ],
      "gift_item": {
-      "X_SP__ATK": 1
+      "X_SP_ATK": 1
      },
      "flag": "al_item_poni_grove_2742"
     }
@@ -2543430,10 +2543430,10 @@
     "flag_condition": "not al_item_poni_meadow_2752",
     "event": {
      "lines": [
-      "You found TM50!"
+      "You found TM157!"
      ],
      "gift_item": {
-      "TM50": 1
+      "TM157": 1
      },
      "flag": "al_item_poni_meadow_2752"
     }

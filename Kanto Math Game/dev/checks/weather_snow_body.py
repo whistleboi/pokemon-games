@@ -9,6 +9,7 @@ from src.states.overworld import CityState as _CS
 from src.world import seasons as _se, weather_fx as _wf
 
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+g.weather_fx = True   # (on here: the harness turns it off for every other suite)
 story.story_flags["unova_version"] = "BLACK_2"
 story.enter_region("UNOVA")
 _WINTER = _dt.date(2026, 12, 1)
