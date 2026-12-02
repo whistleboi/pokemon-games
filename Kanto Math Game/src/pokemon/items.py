@@ -380,7 +380,12 @@ VALUABLES = {"NUGGET": {"price": 10000, "text": "A nugget of pure gold. Sell it 
              "DAMP_MULCH": {"price": 200, "text": "Soil that keeps Berries damp. Gardeners buy it, so it sells for a little money."},
              "GROWTH_MULCH": {"price": 200, "text": "Soil that makes Berries grow faster. Gardeners buy it, so it sells for a little money."},
              "STABLE_MULCH": {"price": 200, "text": "Soil that keeps ripe Berries on the plant longer. Gardeners buy it, so it sells for a little money."},
-             "GOOEY_MULCH": {"price": 200, "text": "Soil that helps Berries grow back. Gardeners buy it, so it sells for a little money."}}
+             "GOOEY_MULCH": {"price": 200, "text": "Soil that helps Berries grow back. Gardeners buy it, so it sells for a little money."},
+             # (X's four, from Route 7's composter: src/world/berry_farm.py MULCH; the encyclopedia 12-01 - they had no Bag data)
+             "RICH_MULCH": {"price": 200, "text": "Mulch for a Berry plot: the plant bears more Berries."},
+             "BOOST_MULCH": {"price": 200, "text": "Mulch for a Berry plot: the soil dries out sooner, so it can be watered more often for a bigger crop."},
+             "SURPRISE_MULCH": {"price": 200, "text": "Mulch for a Berry plot: a better chance of a new kind of Berry growing beside it."},
+             "AMAZE_MULCH": {"price": 200, "text": "Mulch for a Berry plot: all of Rich, Boost and Surprise Mulch at once."}}
 
 
 # Effort points from battle (Gen 6 on): each Pokemon that earns XP from a knockout gets the foe's yield
@@ -646,6 +651,7 @@ STORY_TEXT = {
     "ITEMFINDER": "It beeps near hidden items.",
     "DOWSING_MACHINE": "Unova's dowsing machine. It reacts to items buried nearby and says how far and which way.",
     "POKE_FLUTE": "Its tune wakes sleeping Pokemon, even big ones blocking the road.",
+    "SPRINKLOTAD": "A watering can shaped like a Lotad. Water the Berry plants on Route 7's Berry fields with it.",
     "SQUIRT_BOTTLE": "A watering can that wakes a strange tree.",
     "POKE_NAV": "Hoenn's handy gadget: a map and a phone in one.",
     "TOWN_MAP": "A map of the region. Use it to see where you are.",
