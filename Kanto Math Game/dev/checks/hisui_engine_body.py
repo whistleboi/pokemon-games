@@ -145,4 +145,16 @@ for _k in ("zz_ally_irida", "hi_banished", "hi_reinstated"):
     story.story_flags.pop(_k, None)
 story.current_area_key = _was_key
 del _spx["ZZ_VARIANT_TEST"]
+# an old save standing in the menu-era Hisui (Sinnoh's Obsidian Fieldlands, retired on main 8ff6af46c): it still loads, onto a
+# real place (Region Checklist "old saves loaded"; Hisui close-out 12-02)
+import copy as _copy
+_saved_data = _copy.deepcopy(g.data.data)
+_sd = story.serialize()
+_sd.update(current_area_key="OBSIDIAN_FIELDLANDS", active_badge_region="SINNOH", starting_region="SINNOH", player_name="ASH", player_char="red")
+g.data.data["story"] = _sd
+_ok_load = g.load_game_data()
+_sm = g.story_manager
+ok(_ok_load is not False and _sm.current_area_key in g.loader.area_data["STORY_PROGRESSION"] and _sm.get_current_region() == "SINNOH",
+   f"an old Sinnoh save in the menu-era Obsidian Fieldlands loads onto a real Sinnoh place ({_sm.current_area_key})")
+g.data.data.clear(); g.data.data.update(_saved_data)
 print(f"##### {len(_fails)} failures")
