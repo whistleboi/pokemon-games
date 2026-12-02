@@ -70,9 +70,15 @@ if lv:
     check(t._open(spot), f"{spot} is open (SoulSilver's own collision too)")
     full, alone = shown(spot)
     check(alone > 0 and full >= 0.9 * alone, f"standing in front of the counter: drawn whole ({full} of {alone})")
-    behind = (8, 5)   # (two rows up: behind the counter, where the nurse stands - the counter in front still covers part)
-    fb, ab = shown(behind)
-    check(ab > 0 and fb < 0.97 * ab, f"standing behind the counter: the counter still covers part, as before ({fb} of {ab}; the old drawing 231 of 250)")
+    # (behind the counter, row 5, where the nurse stands - the counter in front still covers part. 12-01: with the one
+    # play camera (live3d.PLAY_CAM, 58 degrees down) (8, 5) is seen whole over the counter; (11, 5) is still covered.
+    # So the whole row behind the counter is looked at, and some spot on it must be partly covered.)
+    _cov = []
+    for _x in range(1, t.w - 1):
+        fb, ab = shown((_x, 5))
+        if ab > 0 and fb < 0.97 * ab:
+            _cov.append((_x, fb, ab))
+    check(bool(_cov), f"standing behind the counter: the counter still covers part (row 5, x, shown of whole: {_cov[:4]})")
     far = next(((x, yy) for yy in range(t.h - 1, 0, -1) for x in range(t.w) if t._open((x, yy))), None)
     if far:
         f2, a2 = shown(far)

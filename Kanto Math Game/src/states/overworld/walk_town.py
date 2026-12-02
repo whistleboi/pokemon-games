@@ -2706,6 +2706,8 @@ class WalkTownState(TownWalkUps, CityState):
             fx, fy = self._live_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5   # (wz: a Johto room's moved grid put back on the real room, 11-21)
         py = self._live_height(fx, fy)
+        return live3d.play_cam(px, py, pz)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
             px, pz = px + _z[1][0], pz + _z[1][1]

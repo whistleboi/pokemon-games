@@ -363,3 +363,4 @@ hisui_live3d           hisui    live3d
 hisui_engine           hisui    start,dex
 hisui_pilot            hisui    story,start
 hisui_b1               hisui    story,maps
+hisui_b2               hisui    story,maps

@@ -100,26 +100,24 @@ for room, at_ in ((None, (64, 67)), ("route4_street", None), ("narrow_street", N
 _sc = live3d.scene(g, 31)
 check(not _sc.covers([(500, 500)]), "a tile with nothing under it counts as a hole (such a place would stay flat)")
 
-print("3) the avenue: the camera circles the city's middle; your keys follow the road's bend")
+print("3) the avenue: Hisui's camera, facing north, following you (12-01, Jordan: the one camera in every 3D place)")
 t = town(None, (64, 67))
-y1 = (settle(40), g.current_state._live_yaw)[1]
-path = walk(-1, 0, 32)   # (32: still on the avenue; further on, the road runs into a street now that its mouths are ways in)
-y2 = (settle(60), g.current_state._live_yaw)[1]
-check(path[-1][0] <= 33 and path[-1][1] < 74 and any(p[1] == 74 for p in path),
-      f"holding left from the Pokemon Center: round the south bend and up the west side ({path[0]} .. {path[-1]})")
-check(y1 is not None and y2 is not None and y1 > 20 and y2 < -25, f"the camera swung round with you (from the south-east bend to the south-west) ({y1:.0f} -> {y2:.0f} degrees)")
+settle(40)
+_c = g.current_state._live_cam()
+check(abs(_c["eye"][0] - _c["target"][0]) < 1e-3 and _c["eye"][2] > _c["target"][2] and g.current_state._live_yaw is None,
+      f"the camera behind you to the south, not circling the city's middle (eye {tuple(round(v, 1) for v in _c['eye'])})")
+path = walk(-1, 0, 32)
+check(path[-1][0] < path[0][0], f"holding left from the Pokemon Center: you head west along the avenue ({path[0]} .. {path[-1]})")
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_02_avenue.png")
-up = walk(0, -1, 2)
-check(up[0][0] > path[-1][0] or up[0][1] < path[-1][1], f"up: in toward the city ({path[-1]} -> {up})")
 
-print("3b) on the bend: you face the key you press; others turn with the camera; taps aren't turned (Jordan 11-21)")
+print("3b) on the bend: you face the key you press; taps aren't turned (Jordan 11-21)")
 t = town(None, (34, 74)); settle(60)   # (on the bend, clear of doors: "up" by a doorway now walks in, 11-21)
 yaw = t._live_yaw
 for key in ((-1, 0), (0, -1), (1, 0), (0, 1)):
     settle(20); t = g.current_state; t.step(*key, by_key=True); settle(4)
-    check(t._live_me_face() == key, f"key {key} at the west bend (camera {yaw:.0f} degrees): drawn facing {t._live_me_face()}, the map's facing {tuple(t.facing)}")
+    check(t._live_me_face() == key, f"key {key} at the west bend (camera {yaw}): drawn facing {t._live_me_face()}, the map's facing {tuple(t.facing)}")
 settle(20)
-check(t._live_face((0, -1)) == (0, -1) or abs(yaw) < 45, "the map's north, turned by under 45 degrees, still looks up")
+check(t._live_face((0, -1)) == (0, -1), "the map's north looks up")
 t = town(None, (34, 74)); settle(60)   # (on the bend, clear of doors: "up" by a doorway now walks in, 11-21)
 start = tuple(t.player)
 _open = [(start[0] + dx, start[1] + dy) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)) if t._open((start[0] + dx, start[1] + dy))]
@@ -147,7 +145,7 @@ t = town("gym_street", (21, 50))
 d0 = abs(t._live_cam()["eye"][1] - t._live_cam()["target"][1])
 t.npc_zoom(1.25); settle(120)
 d1 = abs(t._live_cam()["eye"][1] - t._live_cam()["target"][1])
-check(d1 < d0 * 0.9, f"a scene's zoom moves the live camera in ({d0:.1f} -> {d1:.1f} tiles up)")
+check(abs(d1 - d0) < 0.01, f"a scene's zoom leaves the camera where it is: Hisui's one camera, 12-01 ({d0:.1f} -> {d1:.1f} tiles up)")
 t.npc_zoom(None); settle(120)
 check(getattr(t, "shadows", False), "an oval under everyone's feet, in the scene too")
 from src.core import settings

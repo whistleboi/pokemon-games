@@ -527,7 +527,7 @@ _GA = FIELD_MAPS["GRANDTREE_ARENA"]
 _add(_GA, "GRANDTREE_ARENA", 24, 46, [
     _ev("Warden Lian", LIAN, {"flag": "hi_lian_battled", "heal": True, "gift_item": {"FOREST_BALM": 10}, "lines": [
         "Lian: Mai sent you? I'm Lian, Lord Kleavor's warden. If you mean to face him, first face me!"],
-        "battle": {"name": "Warden Lian", "class": "WARDEN", "sprite": "kamado.png", "team": [704], "levels": [15],
+        "battle": {"name": "Warden Lian", "class": "WARDEN", "sprite": "lian.png", "team": [704], "levels": [15],
                    "rewards": {"balls": 3}, "dialogue": {"player_won": [
                        "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena.",
                        "Lian: Take these Forest Balms - Lord Kleavor loves them. Throw them at him to calm his frenzy!",
@@ -578,6 +578,185 @@ _more(_r["hall_1f"], "Cyllene", [
 ], "hi_kleavor_calmed")
 for _k, _m in FIELD_MAPS.items():
     _m["split"] = True   # (open fields: cliff-cut pockets are reached from the map beyond them, as in the game - or by ride)
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+
+# ============================================================================================ batch 2: the Crimson Mirelands
+# hisui-2's 12 maps of ha_area02 (Jordan's 3 x 4 cut), routes joined edge to edge (_join); the Diamond Clan's tents as
+# rooms off Diamond Settlement and Solaceon Ruins (the file's own doors); Solaceon Ruins' cave by its mouth. Valor
+# Cavern (the lake's island) stays shut till the post-game. The areas are reached as in PLA, from Jubilife's front gate
+# (the gate guard: each area once your rank opens it) and back from each area's camp.
+# Story (missions 8-9, in our words): Kamado sends you to the Mirelands - the Diamond Clan's Lilligant is in a frenzy;
+# your senior tests you at the Mirelands Camp; Arezu, Lilligant's warden, at the Diamond Settlement: only the Pearl
+# Clan's Calaba makes the balm that calms it; Volo at the Solaceon Ruins (and an old wall fragment); Coin of the Miss
+# Fortune sisters jumps you in the Golden Lowlands; Calaba at Sludge Mound wants the fragment, then her own Ursaluna,
+# wild at Ursa's Ring, calmed; Ursaluna's ride and the Marsh Balms; the Noble Lilligant at Brava Arena; Cyllene's third
+# star (the Cobalt Coastlands open). Then Kamado's next mission (9).
+KEYS.update({"LAKE_VALOR": "HISUI_LAKE_VALOR", "SOLACEON_RUINS": "HISUI_SOLACEON_RUINS"})
+MIRE = [k for k, e in GEO.items() if e["area"] == "ha_area02" and e.get("outdoor")]
+MIRE_MAPS = {k: _base(k) for k in MIRE}
+for _i, _a in enumerate(MIRE):
+    for _b in MIRE[_i + 1:]:
+        _join(_a, MIRE_MAPS[_a], _b, MIRE_MAPS[_b])
+
+
+def _route_room(m, key, door, room_key, room_name):
+    """A route's door into its room (dungeon.with_rooms): the door tile becomes "D", the room its own small map."""
+    d = next(d for d in GEO[key]["doors"] if d["id"] == door)
+    _set(m, d["x"], d["y"], "D")
+    m.setdefault("inside", {})["%d,%d" % (d["x"], d["y"])] = room_name
+    r = _base(room_key, room=True)
+    back = GEO[room_key]["doors"][0]
+    _set(r, back["x"], back["y"], "v")
+    r["exits"]["v"] = "OUT:%d,%d" % (d["x"], d["y"])
+    m.setdefault("rooms", {})[room_name] = r
+    m.setdefault("buildings", {})
+
+
+_route_room(MIRE_MAPS["DIAMOND_SETTLEMENT"], "DIAMOND_SETTLEMENT", "DOOR_AREA02_TO_AREA02_S01", "DIAMOND_TENT", "tent")
+_route_room(MIRE_MAPS["DIAMOND_SETTLEMENT"], "DIAMOND_SETTLEMENT", "DOOR_AREA02_TO_AREA02_S01_b", "DIAMOND_TENT_B", "tent_b")
+_route_room(MIRE_MAPS["DIAMOND_SETTLEMENT"], "DIAMOND_SETTLEMENT", "DOOR_AREA02_TO_AREA02_S01_c", "DIAMOND_TENT_C", "tent_c")
+_route_room(MIRE_MAPS["SOLACEON_RUINS"], "SOLACEON_RUINS", "DOOR_AREA02_TO_AREA02_S01_a", "DIAMOND_TENT_A", "tent_a")
+_route_room(MIRE_MAPS["SOLACEON_RUINS"], "SOLACEON_RUINS", "DOOR_AREA02_TO_AREA02_S01_d", "DIAMOND_TENT_D", "tent_d")
+RUINS_CAVE = _base("SOLACEON_RUINS_INSIDE")
+RUINS_CAVE["theme"] = "cave"
+_d = GEO["SOLACEON_RUINS_INSIDE"]["doors"][0]
+_set(RUINS_CAVE, _d["x"], _d["y"], "^")
+RUINS_CAVE["exits"]["^"] = _key("SOLACEON_RUINS")
+RUINS_CAVE["edge_to"]["%d,%d" % (_d["x"], _d["y"])] = list(_d["arrive"])
+_back = next(d for d in GEO["SOLACEON_RUINS"]["doors"] if d.get("to") == "SOLACEON_RUINS_INSIDE")
+_set(MIRE_MAPS["SOLACEON_RUINS"], _back["x"], _back["y"], "n")
+MIRE_MAPS["SOLACEON_RUINS"]["exits"]["n"] = "SOLACEON_RUINS_INSIDE"
+MIRE_MAPS["SOLACEON_RUINS"]["edge_to"]["%d,%d" % (_back["x"], _back["y"])] = list(_back["arrive"])
+MIRE_MAPS["SOLACEON_RUINS_INSIDE"] = RUINS_CAVE
+
+# ---- travel between the areas: Jubilife's front gate and each camp (PLA's own way across Hisui)
+CAMPS = {   # area: (its camp's map, the camp's tile, the rank that opens it, the area's name)
+    "ha_area01": ("ASPIRATION_HILL", (58, 61), 0, "the Obsidian Fieldlands"),
+    "ha_area02": ("GOLDEN_LOWLANDS", (63, 46), 2, "the Crimson Mirelands"),
+}
+
+
+def _gate_options():
+    out = []
+    for area, (camp, (x, y), rank, name) in CAMPS.items():
+        cond = [STARTED] + ([W + "rank:%d" % rank] if rank else [])
+        out.append({"text": "To " + name.split(" ", 1)[1] if name.startswith("the ") else name, "action": "EVENT",
+                    "_look": GUARD_M, "condition": cond,
+                    "event": {"lines": ["Guard: Off to %s? Mind yourself out there." % name],
+                              "travel": camp, "land_floor": [0, x, y]}})
+    return out
+
+
+_more(JUB, "Security Corps", _gate_options(), STARTED)
+
+
+def _camp_home(m, key, x, y):
+    _add(m, key, x, y, {"text": "Back to Jubilife", "action": "EVENT", "_look": GUARD_F,
+                        "event": {"lines": ["Guard: Heading back to the village? Safe travels."],
+                                  "travel": "HISUI_JUBILIFE", "land": [None, 76, 28]}})
+
+
+_camp_home(MIRE_MAPS["GOLDEN_LOWLANDS"], "GOLDEN_LOWLANDS", 65, 44)
+
+# ---- the story (missions 8-9)
+AREZU, CALABA, COIN = "sheet:hi_arezu.png", "sheet:hi_calaba.png", "sheet:hi_villager_f.png"   # (Coin: stand-in sheet)
+_more(_r["hall_3f"], "Commander Kamado", [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m8", "lines": [
+        "Kamado: Another Noble has lost itself - Lilligant, in the Crimson Mirelands. The Diamond Clan's warden, Arezu, has"
+        " asked for our help.", "Kamado: Take the front gate's road to the Mirelands Camp. Don't come back without results."]},
+        [W + "rank:2", "not:hi_m8"]),
+    _say("Commander Kamado", "Kamado: The Mirelands. Go.", _look=KAMADO, condition=["hi_m8", "not:hi_lilligant_calmed"]),
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m9", "lines": [
+        "Kamado: Two Nobles calmed. The clans are starting to trust the Galaxy Team - because of you.",
+        "Kamado: Rest, then report to Cyllene. Your next mission will take you to the coast."]},
+        ["hi_lilligant_calmed", "not:hi_m9"]),
+    _say("Commander Kamado", "Kamado: The Cobalt Coastlands await.", _look=KAMADO, condition=["hi_m9"]),
+], W + "rank:2")
+_GL = MIRE_MAPS["GOLDEN_LOWLANDS"]
+_SEN2 = (_senior(
+    ["hi_m8", "not:hi_mire_senior"],
+    "{senior}: Made it to the Mirelands! Before you go on - let's see how much you've grown.",
+    event={"flag": "hi_mire_senior", "heal": True, "gift_item": {"STEALTH_SPRAY": 3},
+           "lines": ["{player_name} received 3 Stealth Sprays!"],
+           "battle": {"name": "Survey Corps Senior", "class": "GALAXY_TEAM", "sprite": "akari.png", "team": [439, 25],
+                      "levels": [19, 20], "rewards": {"balls": 5},
+                      "dialogue": {"player_won": ["Senior: You're getting really strong! Go help that warden."]}}})
+    + _senior(["hi_mire_senior"], "{senior}: The Diamond Settlement is north-east of here. Good luck!"))
+for _o in _SEN2:
+    if (_o.get("event") or {}).get("battle"):
+        _o["event"]["battle"].update(name=_o["text"], sprite=_o["text"].lower() + ".png")
+_add(_GL, "GOLDEN_LOWLANDS", 62, 47, _SEN2)
+_add(_GL, "GOLDEN_LOWLANDS", 64, 45, {"text": "Mirelands Camp", "action": "HEAL", "_look": GUARD_M})
+_add(_GL, "GOLDEN_LOWLANDS", 70, 70, [
+    _ev("Coin", COIN, {"flag": "hi_coin_battled", "heal": True, "lines": [
+        "Bandit: Hold it! We're the Miss Fortune sisters, and I'm Coin. Hand over your things - or battle me for them!"],
+        "battle": {"name": "Coin", "class": "BANDIT", "sprite": "coin.png", "team": [454], "levels": [23],
+                   "rewards": {"balls": 3}, "dialogue": {"player_won": ["Coin: Ugh! My sisters will hear about this!"]}}},
+        ["hi_mire_senior", "not:hi_coin_battled"]),
+])
+_DS = MIRE_MAPS["DIAMOND_SETTLEMENT"]
+_add(_DS, "DIAMOND_SETTLEMENT", 31, 154, [
+    _ev("Warden Arezu", AREZU, {"flag": "hi_arezu_met", "lines": [
+        "Arezu: You're from the Galaxy Team? ...Fine. I'm Arezu, warden of Lord Lilligant.",
+        "Arezu: Lord Lilligant is wild with pain, and it won't touch the balm I make. Only one person knows the old recipe:"
+        " Calaba, the Pearl Clan's warden. She's at Sludge Mound, down in the bogs to the south.",
+        "Arezu: She won't help a Diamond. But maybe she'll help you."]}, ["hi_mire_senior", "not:hi_arezu_met"]),
+    _say("Warden Arezu", "Arezu: Calaba's at Sludge Mound, south in the bogs. Please hurry.", _look=AREZU,
+         condition=["hi_arezu_met", "not:hi_ride_ursaluna"]),
+    _say("Warden Arezu", "Arezu: Marsh Balms! Then Lord Lilligant waits at Brava Arena, at the settlement's west end.",
+         _look=AREZU, condition=["hi_ride_ursaluna", "not:hi_lilligant_calmed"]),
+    _say("Warden Arezu", "Arezu: Lord Lilligant is dancing again. ...Thank you.", _look=AREZU,
+         condition=["hi_lilligant_calmed"]),
+])
+_DS["boss_spot"] = list(_reach_near(_DS, 7, 46))   # (Brava Arena's middle, on the settlement's west edge)
+_SR = MIRE_MAPS["SOLACEON_RUINS"]
+_add(_SR, "SOLACEON_RUINS", 6, 37, [
+    _ev("Volo", VOLO, {"flag": "hi_volo2_battled", "heal": True, "gift_item": {"WALL_FRAGMENT": 1}, "lines": [
+        "Volo: Well, if it isn't my favourite newcomer! These ruins are full of old writings. Fascinating!",
+        "Volo: Shall we see how you've grown? Then this wall fragment I found is yours - I hear Calaba collects them."],
+        "battle": {"name": "Volo", "class": "GINKGO_GUILD", "sprite": "volo.png", "team": [175, 443], "levels": [22, 22],
+                   "rewards": {"balls": 3}, "dialogue": {"player_won": [
+                       "Volo: Marvellous! Take the fragment - I'm sure it'll come in handy.",
+                       "{player_name} received a Wall Fragment!"]}}},
+        ["hi_arezu_met", "not:hi_volo2_battled"]),
+    _say("Volo", "Volo: Old ruins, old gods... Hisui is full of stories, isn't it?", _look=VOLO,
+         condition=["hi_volo2_battled"]),
+])
+_SM = MIRE_MAPS["SLUDGE_MOUND"]
+_add(_SM, "SLUDGE_MOUND", 91, 20, [
+    _say("Warden Calaba", "Calaba: Hmph. A Galaxy youngster wants something from an old Pearl woman?", _look=CALABA,
+         condition=["hi_arezu_met", "not:hi_volo2_battled"]),
+    _ev("Warden Calaba", CALABA, {"flag": "hi_calaba_task", "lines": [
+        "Calaba: A wall fragment? Oh my. You may have a use after all. I'm Calaba, warden of the Pearl Clan.",
+        "Calaba: The balm recipe? First, my Ursaluna has wandered off to Ursa's Ring, east of here, and it's in a mood.",
+        "Calaba: Calm it for me and we'll talk. Take these - it loves them."],
+        "gift_item": {"MARSH_BALM": 6}}, ["hi_volo2_battled", "not:hi_calaba_task"]),
+    _say("Warden Calaba", "Calaba: Ursa's Ring is east. Throw the balms, child!", _look=CALABA,
+         condition=["hi_calaba_task", "not:hi_ursaluna_calmed"]),
+    _ev("Warden Calaba", CALABA, {"flag": "hi_ride_ursaluna", "gift_item": {"MARSH_BALM": 10}, "lines": [
+        "Calaba: My Ursaluna, calm as a pond! You've earned the recipe - here are ten Marsh Balms for Lord Lilligant.",
+        "Calaba: And Ursaluna will come when you play your flute. Its nose finds what's buried under the ground!",
+        "{player_name} received 10 Marsh Balms! Ursaluna can now be called."]},
+        ["hi_ursaluna_calmed", "not:hi_ride_ursaluna"]),
+    _say("Warden Calaba", "Calaba: Go on - Lord Lilligant won't calm itself.", _look=CALABA,
+         condition=["hi_ride_ursaluna"]),
+])
+_add(MIRE_MAPS["SCARLET_BOG"], "SCARLET_BOG", 121, 83, {"text": "Bogbound Camp", "action": "HEAL", "_look": GUARD_M})
+_camp_home(MIRE_MAPS["SCARLET_BOG"], "SCARLET_BOG", 119, 85)
+_UR = MIRE_MAPS["URSAS_RING"]
+_UR["boss_spot"] = list(_reach_near(_UR, 72, 55))
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_story", "rank": 3, "flag": "hi_rank3", "lines": [
+        "Cyllene: Lilligant too. You make the rest of the Survey Corps look slow. Your third star.",
+        "Cyllene: The Cobalt Coastlands are open to you now."]}, ["hi_lilligant_calmed", "not:" + W + "rank:3"]),
+    _say("Cyllene", "Cyllene: Three stars. Don't let it go to your head.", _look=CYLLENE, condition=[W + "rank:3"]),
+], "hi_lilligant_calmed")
+for _k, _m in MIRE_MAPS.items():
+    _m["split"] = True
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
