@@ -58,6 +58,9 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
     # (batch 7, hisui-2: the post-game's legends - catchable; levels from the game's own tables)
+    # (batch 8, hisui-2: Daybreak - Kochika's alpha Onix, request 258; Lv. 70: a scripted spawn, not in the file's tables)
+    "OREBURROW_TUNNEL": {"id": 95, "name": "Alpha Onix", "level": 70, "victory_flag": "hi_db_onix_calmed",
+                         "condition": "hi_db_onix_task", "won": ["The alpha Onix stops thrashing... and starts to dig."]},
     # (the mythicals: Shaymin, Darkrai (at night), Phione then Manaphy - PLA's requests; see town_maps/hisui.py batch 7)
     "FLOARO_GARDENS": {"id": 492, "name": "Shaymin", "level": 70, "victory_flag": "hi_shaymin_caught",
                        "condition": "hi_shaymin_task", "won": ["The flowers bloom again."]},

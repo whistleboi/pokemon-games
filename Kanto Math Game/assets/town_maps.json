@@ -2552913,17 +2552913,17 @@
    "cccccccc....cccccccN.........cc......ccccccccccccccccccccc....c...........ccc.ccccccccccccccccccccccccccc",
    "cccccccc...cccccccc.........c...c....ccccccccccccccccccccc..\".ccccccc....cc...ccccccccccccccccccccccccccc",
    "cccccccc...ccccccc....N.....c...c....ccccc..cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
-   "cccccccc.....cc............c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
+   "cccccccc.....cc....N.......c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc.................cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccc.........NN....c......c......cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccc.......cc....cc..........................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
    "cccccccccccccc.....cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
    "ccccccccccccccc.........c.c..................N.........................c......cc>cccccccccccccccccccccccc",
-   "ccccccccccccccccc......ccc................................................N.....>cccccccccccccccccccccccc",
+   "ccccccccccccccccc......ccc............................................N.NNN...NN>cccccccccccccccccccccccc",
    "cccccccccccccccccc.....cc.......................................................>cccccccccccccccccccccccc",
    "cccccccccccccccccccc..cccccccc.....N....cc..........N........................N.N>cccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c..............N...cc>cccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...N..Ncccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c......N.N.....N...cc>cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...NN.Ncccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc........Ncccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
@@ -2553169,6 +2553169,23 @@
    ],
    [
     {
+     "text": "Zisu",
+     "action": "EVENT",
+     "_look": "sheet:hi_zisu.png",
+     "event": {
+      "flag": "hi_db_ress_task",
+      "lines": [
+       "Zisu: We've a secret weapon in the Security Corps - a real battle master. Fancy facing them? Front gate!"
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion",
+      "not:hi_db_ress_task"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Ingo",
      "action": "EVENT",
      "_look": "sheet:hi_ingo.png",
@@ -2553317,6 +2553334,179 @@
    ],
    [
     {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_trick_task",
+      "lines": [
+       "Mai: ...Hehe. I've heard a rumour - the key to the outbreaks. Meet me in the Secret Hollow, in the Alabaster Icelands. My tricky treat strategy!"
+      ]
+     },
+     "condition": [
+      "hi_db_senior",
+      "not:hi_db_trick_task"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_anomaly",
+      "lines": [
+       "Mai: You again! I've hardly kept up with Munchlax lately - he keeps running off in one direction.",
+       "Your Arc Phone flickers at Munchlax... and marks a spot: Ramanas Island, in the Fieldlands.",
+       "Mai: Something new stirring, perhaps? Would you look into it for me?"
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion",
+      "not:hi_db_anomaly"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Ramanas Island, in the Obsidian Fieldlands. Munchlax is sure of it."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_anomaly",
+      "not:hi_db_zorua_seen"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mai_report",
+      "lines": [
+       "Mai: A pack of Zorua? On Ramanas Island? They live in the icelands - not there.",
+       "Mai: ...Munchlax, is that what you wanted me to see? Hm. Tell your captain - this may be the start of something."
+      ]
+     },
+     "condition": [
+      "hi_db_zorua_seen",
+      "not:hi_db_mai_report"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "lines": [
+       "Mai: To the Obsidian Fieldlands, then. Munchlax is ready!"
+      ],
+      "travel": "ASPIRATION_HILL",
+      "land_floor": [
+       0,
+       58,
+       61
+      ],
+      "flag": "hi_db_mmo1_go"
+     },
+     "condition": [
+      "hi_db_orders",
+      "not:hi_db_mmo1"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "lines": [
+       "Mai: To the Crimson Mirelands, then. Munchlax is ready!"
+      ],
+      "travel": "GOLDEN_LOWLANDS",
+      "land_floor": [
+       0,
+       63,
+       46
+      ],
+      "flag": "hi_db_mmo2_go"
+     },
+     "condition": [
+      "hi_db_arezu",
+      "not:hi_db_mmo2"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "lines": [
+       "Mai: To the Cobalt Coastlands, then. Munchlax is ready!"
+      ],
+      "travel": "GINKGO_LANDING",
+      "land_floor": [
+       0,
+       21,
+       55
+      ],
+      "flag": "hi_db_mmo3_go"
+     },
+     "condition": [
+      "hi_db_mmo2",
+      "not:hi_db_mmo3"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "lines": [
+       "Mai: To the Coronet Highlands, then. Munchlax is ready!"
+      ],
+      "travel": "WAYWARD_WOOD",
+      "land_floor": [
+       0,
+       129,
+       75
+      ],
+      "flag": "hi_db_mmo4_go"
+     },
+     "condition": [
+      "hi_db_mai_real",
+      "not:hi_db_mmo4"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "lines": [
+       "Mai: To the Alabaster Icelands, then. Munchlax is ready!"
+      ],
+      "travel": "WHITEOUT_VALLEY",
+      "land_floor": [
+       0,
+       7,
+       74
+      ],
+      "flag": "hi_db_mmo5_go"
+     },
+     "condition": [
+      "hi_db_mmo4",
+      "not:hi_db_mmo5"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Volo",
      "action": "EVENT",
      "_look": "sheet:hi_volo.png",
@@ -2553370,6 +2553560,82 @@
      "condition": [
       "hi_volo_battled",
       "not:hi_joined"
+     ]
+    }
+   ],
+   {
+    "text": "Warden Irida",
+    "action": "EVENT",
+    "_look": "sheet:hi_irida.png",
+    "event": {
+     "lines": [
+      "Irida: Hurry - we'll miss it!"
+     ],
+     "travel": "ASPIRATION_HILL",
+     "land_floor": [
+      0,
+      50,
+      40
+     ],
+     "flag": "hi_db_dawn_go"
+    },
+    "condition": [
+     "hi_db_mmo5",
+     "not:hi_daybreak"
+    ]
+   },
+   [
+    {
+     "text": "Ress",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_db_ress",
+      "heal": true,
+      "lines": [
+       "Zisu: Here's our ace in the hole - Ress!",
+       "Ress: I'm just a guardsman, Captain. But while I guard this gate, nobody beats me!"
+      ],
+      "battle": {
+       "name": "Ress",
+       "class": "GALAXY_TEAM",
+       "sprite": "ress.png",
+       "team": [
+        399,
+        396,
+        403
+       ],
+       "levels": [
+        62,
+        62,
+        62
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Ress: To be expected. My first job was keeping Bidoof out of the village... Stay safe out there."
+        ]
+       }
+      }
+     },
+     "condition": [
+      "hi_db_ress_task",
+      "not:hi_db_ress"
+     ]
+    },
+    {
+     "text": "Ress",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ress: I'll keep the gate. Everything except Bidoof."
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_db_ress"
      ]
     }
    ],
@@ -2553535,6 +2553801,46 @@
     }
    ],
    {
+    "text": "Warden Arezu",
+    "action": "EVENT",
+    "_look": "sheet:hi_arezu.png",
+    "event": {
+     "flag": "hi_db_arezu",
+     "lines": [
+      "Arezu: Mistress Calaba told me! I bet the outbreaks are a Pokemon festival - like Clefairy dancing under a full moon.",
+      "Arezu: Though a Diamond Clan friend swears she saw an outbreak of ALPHAS in the Crimson Mirelands...",
+      "Mai: Alphas, gathering? Then the Mirelands are next."
+     ]
+    },
+    "condition": [
+     "hi_db_mmo1",
+     "not:hi_db_arezu"
+    ]
+   },
+   [
+    {
+     "text": "Warden Lian",
+     "action": "EVENT",
+     "_look": "sheet:hi_lian.png",
+     "event": {
+      "flag": "hi_db_lian_gift",
+      "gift_item": {
+       "AGUAV_BERRY": 10,
+       "RARE_CANDY": 1
+      },
+      "lines": [
+       "Lian: Melli came all the way to the icelands to boast about his berries. So - mine. Far better than his, naturally.",
+       "Lian: Oh, and Mai's waiting for you here in the village.",
+       "{player_name} received 10 Aguav Berries and a Rare Candy!"
+      ]
+     },
+     "condition": [
+      "hi_db_trick",
+      "not:hi_db_lian_gift"
+     ]
+    }
+   ],
+   {
     "text": "Cogita",
     "action": "EVENT",
     "event": {
@@ -2553565,6 +2553871,23 @@
      ]
     }
    ],
+   {
+    "text": "Warden Mai",
+    "action": "EVENT",
+    "_look": "sheet:hi_mai.png",
+    "event": {
+     "flag": "hi_db_mai_real",
+     "lines": [
+      "Mai: A tricky treat strategy? In the Secret Hollow? I never said any such thing.",
+      "Mai: ...Irida had an odd errand from \"me\" too. Pokemon wearing people's faces - Zorua, surely.",
+      "Mai: Never mind that: outbreaks in the Coronet Highlands now. To the front gate when you're ready."
+     ]
+    },
+    "condition": [
+     "hi_db_lian_gift",
+     "not:hi_db_mai_real"
+    ]
+   },
    [
     {
      "text": "Professor Laventon",
@@ -2554378,7 +2554701,7 @@
      "ccccccc..cc..cccccccc",
      "ccccccc..cc..cccccccc",
      "ccccccc.cccc.cccccccc",
-     "ccccccc.c..c.cccccccc",
+     "ccccccc.c..cNcccccccc",
      "ccccccc.....^cccccccc",
      "ccccccccc..cccccccccc",
      "ccccc...c..cccccccccc",
@@ -2554413,6 +2554736,25 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Captain Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "flag": "hi_db_orders",
+        "lines": [
+         "Cyllene: Zorua, far from home. Leftover energy from the rift, perhaps.",
+         "Mai: It's worse - after you left, Munchlax pointed at place after place, and every one had an outbreak. All at once!",
+         "Cyllene: Then call it a massive mass outbreak. Your new orders: investigate it. Mai will meet you at the front gate."
+        ]
+       },
+       "condition": [
+        "hi_db_mai_report",
+        "not:hi_db_orders"
+       ]
+      }
+     ],
      [
       {
        "text": "Commander Kamado",
@@ -2554990,7 +2555332,7 @@
    "j....cccccccc.........ccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\".\"\"....\"..\"\".\"\".\"c..\"\"\"..\".....>",
    "j...cccccccccccc........cccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc.\"...............\".\"\"c..\"\"\"\"\"\"\".\"..>",
    "j..ccccccccccccc.........ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccc.........c.........\".\"..\"\"\"\"\"......>",
-   "cccccccccccccccc.cc.......ccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc........c........\"\"\"\"...\"\".\".......>",
+   "cccccccccccccccc.cc.......ccccccccccccc..Ncccccccccccccccccccccccccccccccccccccccccccccccccc........c........\"\"\"\"...\"\".\".......>",
    "ccccccccccccccccccc.......cccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc....................\"\"\"\"..\"\"........>",
    "cccccccccccccccccccc..........ccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccc.....................\"\"..\".........c>",
    "cccccccccccccccccccc............cccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc\".\"\"\".\"\".\".............\"..\".........>",
@@ -2555010,7 +2555352,7 @@
    "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
    "ccccccccccccccccc\"\"ccccccc\".....ccc.\"\"....ccccccccc.............cc.c.cccc.......ccc.............................cccccc.........>",
    "cccccccccccccc....c..cccccc.\".c.\"\"cc\".\"\"...cccccccc.cc.....N..c..................cc..............................cccc..........>",
-   "ccccccccccccc..\".cc.\".ccccc.\".\"\"\"\".cc\"\"\".\"\".cccccccccc.......\"...................cc.c............................ccc...........>",
+   "ccccccccccccc..\".cc.\".ccccc.\".\"\"\"\".cc\"\"\".\"\".cccccccccc......N\"...................cc.c............................ccc...........>",
    "cccccccccccc....\".\".\"\"cccccc.\".\".cccc.cccccccccccccccc..\"..........cc.cc.......c..c............................................>",
    "ccccccccccc\"..cccccc\"..ccccc.\"..\"cccc..\"..\"\"\"ccccccc...\".\"\"......cccc.cc.......c..cc..................................c........>",
    "cccccccccc\"\".cccccccc\"\"ccccc.\".c..cccc.\"cc.c.cccccccc\".\"\".....\"...cccccc........ccccc..........................................>",
@@ -2555111,6 +2555453,46 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_daybreak",
+      "lines": [
+       "Over the Obsidian Fieldlands, the sky goes from grey to gold.",
+       "Irida: This land, given to us by mighty Palkia... and this moment, given by mighty Dialga. It takes both.",
+       "Adaman: Hisui's changing fast. People'll live with Pokemon in ways we can't guess yet. How d'you think they'll live?",
+       "Mai: Whatever comes, Munchlax and I will keep helping. Perhaps the outbreaks are a gift - for all you've changed here."
+      ]
+     },
+     "condition": [
+      "hi_db_dawn_go",
+      "not:hi_daybreak"
+     ]
+    },
+    {
+     "text": "Back to Jubilife",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "lines": [
+       "Guard: Back to the village?"
+      ],
+      "travel": "HISUI_JUBILIFE",
+      "land": [
+       null,
+       76,
+       28
+      ]
+     },
+     "condition": [
+      "hi_daybreak",
+      "not:world:hisui_story:banished"
+     ]
+    }
+   ],
    {
     "text": "Camp",
     "action": "HEAL",
@@ -2555249,6 +2555631,53 @@
      "condition": [
       "hi_trial_caught",
       "world:hisui_story:female_player"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo1_brief",
+      "lines": [
+       "Mai: Munchlax ran off into a rainstorm, and outbreaks sprang up all around him. Check three of the '?' spots on your map."
+      ]
+     },
+     "condition": [
+      "hi_db_mmo1_go",
+      "not:hi_db_mmo1_brief"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Three '?' spots on your map - catch or beat what's gathered there."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_mmo1_brief",
+      "not:hi_mmo_done_ha_area01"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo1",
+      "lines": [
+       "Mai: Every one of them came in pouring rain. Do Pokemon gather in a storm?",
+       "Calaba: Rainstorm outbreaks? I've never heard of them. Ask at Arezu's - where people gather, news gathers."
+      ]
+     },
+     "condition": [
+      "hi_mmo_done_ha_area01",
+      "not:hi_db_mmo1"
      ]
     }
    ]
@@ -2564132,7 +2564561,7 @@
    "<.\"......c......cccc.......cc......cc...........................c..........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<\"\"...\".........\"c................ccc..........................cc.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<\".\"\"\"\"...\"\"\".\"....\"\"...\".......ccc............................cc........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<.......\"\"\"\".......\"c.\".\".......cc.............................c.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<.......\"\"\"\".......\"cN\".\".......cc.............................c.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<..\"..\"........\"..cccc.........cc.............................cc.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "\"c.\"\"..\".........\"\"........c...c.............................c..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<......\"cc..\"..\".\".........cc.cc............................cc.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2564235,7 +2564664,25 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "A pack of Zorua",
+    "action": "EVENT",
+    "_look": "mon:570",
+    "event": {
+     "flag": "hi_db_zorua_seen",
+     "lines": [
+      "A pack of Zorua - a dozen at least - darts between the rocks... then they're gone.",
+      "Better tell Mai about the Zorua."
+     ]
+    },
+    "condition": [
+     "hi_db_anomaly",
+     "not:hi_db_zorua_seen"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "100,0": [
     100,
@@ -2565896,7 +2566343,7 @@
    "ccccccc......ccccccccccccccccccccc",
    "ccccccc.....cccccccccccccccccccccc",
    "cccccc.c....cccccccccccccccccccccc",
-   "cccccc.c.....c..cccccccccccccccccc",
+   "cccccc.c..N..c..cccccccccccccccccc",
    "cccccc..........cccccccccccccccccc",
    "ccccccc.c........ccccccccccccccccc",
    "ccccccc..c.....c..cccccccccccccccc",
@@ -2566019,7 +2566466,44 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Kochika",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_db_onix_task",
+      "lines": [
+       "Kochika: I want to dig for good stone here, but something's raging in the tunnel - glowing red eyes. Calm it down?"
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion",
+      "not:hi_db_onix_task"
+     ]
+    },
+    {
+     "text": "Kochika",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_db_kochika",
+      "gift_item": {
+       "RARE_CANDY": 1
+      },
+      "lines": [
+       "Kochika: It calmed right down... Wait - were you just trying to dig a tunnel? Then we'll dig together, partner!",
+       "Kochika: Take this, for helping. {player_name} received a Rare Candy!"
+      ]
+     },
+     "condition": [
+      "hi_db_onix_calmed",
+      "not:hi_db_kochika"
+     ]
+    }
+   ]
+  ],
   "edge_to": {
    "9,5": [
     97,
@@ -2566031,7 +2566515,11 @@
    ]
   },
   "theme": "cave",
-  "split": true
+  "split": true,
+  "boss_spot": [
+   31,
+   63
+  ]
  },
  "ALOLA_IKI_TOWN_DECOR": {
   "art": [
@@ -2567206,7 +2567694,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.cccc..cccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccNcccc..cccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc.ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc..........cccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc.................cc.cccccc......ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2567358,6 +2567846,79 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "_look": "sheet:hi_irida.png",
+     "event": {
+      "flag": "hi_db_irida_task",
+      "lines": [
+       "Irida: I came to play my flute for the Diamond Clan. And I've learned mighty Palkia has an otherworldly form...",
+       "Irida: I want to battle it - to prove our clan's belief was real. Bring mighty Palkia, alone."
+      ]
+     },
+     "condition": [
+      "hi_daybreak",
+      "not:hi_db_irida_task"
+     ]
+    },
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Irida: Only mighty Palkia, please - nothing else with you."
+      ]
+     },
+     "_look": "sheet:hi_irida.png",
+     "condition": [
+      "hi_db_irida_task",
+      "not:party_only:484",
+      "not:hi_db_irida_wish"
+     ]
+    },
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "_look": "sheet:hi_irida.png",
+     "event": {
+      "flag": "hi_db_irida_wish",
+      "heal": true,
+      "lines": [
+       "Irida: To step into this great wide world takes bravery!"
+      ],
+      "battle": {
+       "name": "Irida",
+       "class": "CLAN_LEADER",
+       "sprite": "irida.png",
+       "team": [
+        471,
+        196,
+        136
+       ],
+       "levels": [
+        65,
+        34,
+        34
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Irida: As vast as space itself... The Pearl Clan will bring its battles to Jubilife's grounds!"
+        ]
+       }
+      }
+     },
+     "condition": [
+      "hi_db_irida_task",
+      "party_only:484",
+      "not:hi_db_irida_wish"
+     ]
+    }
+   ],
    [
     {
      "text": "Cogita",
@@ -2568523,7 +2569084,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cN..ccccc.........................coooooc........................oooo......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc............Nc..ccccc..........................cooooc.......................oooooo.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc.........................cooooooc.....................oooooooo....>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......N........cc...cc..........c.......c.cooooooc...........ccc.......oooooooo....>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......N..N.....cc...cc..........c.......c.cooooooc...........ccc.......oooooooo....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................c..........coooooc...........cccc......oooooooo....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cc....ooo........ccooooo...........occoo......ooooooo....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cc..ooooooo.......ccooo..cc.......ocooo........ooooo.....>",
@@ -2568738,6 +2569299,55 @@
      "condition": [
       "hi_mire_senior",
       "world:hisui_story:female_player"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo2_brief",
+      "lines": [
+       "Melli: Hey ho! The great Melli has solved your mystery: they gather to praise ME. Here - Aguav Berries, for your adorable efforts. ...Munchlax ate five! And your map now shows what's at each spot. Three spots, please."
+      ],
+      "gift_item": {
+       "AGUAV_BERRY": 10
+      }
+     },
+     "condition": [
+      "hi_db_mmo2_go",
+      "not:hi_db_mmo2_brief"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Three '?' spots on your map - catch or beat what's gathered there."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_mmo2_brief",
+      "not:hi_mmo_done_ha_area02"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo2",
+      "lines": [
+       "Mai: Done in the Mirelands too. Irida's come to help with the coast."
+      ]
+     },
+     "condition": [
+      "hi_mmo_done_ha_area02",
+      "not:hi_db_mmo2"
      ]
     }
    ],
@@ -2584780,11 +2585390,11 @@
    "ccccccccccccc.....N...c.........ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
    "ccccccccccccc............................\"...........................\"....\"\"\"...............ssssss....cssssssssssssooooooooooooooooooow",
    "cccccccccccc............................\"\".........................................\"........ssssss....csssssssssssoooooooooooooooooooow",
-   "cccccccccccc................................................................................sssssss...ssssssssssssoooooooooooooooooooow",
+   "cccccccccccc...........N....................................................................sssssss...ssssssssssssoooooooooooooooooooow",
    "cccccccccccc.............................N...............\"\".....\"\"..\".......................sssssssssssssssssssssooooooooooooooooooooow",
    "ccccccccccccc..............................N.....................\"\"\"\"\".\"......\"\".\".........ssssssssssssssssssssssooooooooooooooooooooow",
    "cccccccccccc.....c..........................c.....................................ccc......sssssssssssssssssssssssoooooooooooooooooooow",
-   "cccccccccccc....cccccc..cc...ccc.........cccccccc...............................ccc..c....sssssssssssssssssssssNssoooooooooooooooooooow",
+   "cccccccccccc....cccccc..cc...ccc....N....cccccccc...............................ccc..c....sssssssssssssssssssssNssoooooooooooooooooooow",
    "cccccccccc...ccccccccccccc..cccccccc..cc.cccccccccc............................c.....cc...ssssssssssssssssssssssssoooooooooooooooooooow",
    "cccccccccc...ccccccccccccccccccccccccccccccc.cccccc..................................cc..ssssssssssssssssssssssssooooooooooooooooooooow",
    "cccccccc....ccccccccccccccccccccccccccccccc...ccccc.............................c....cc...sssssssssssssssssssssssooooooooooooooooooooow",
@@ -2584893,6 +2585503,52 @@
    },
    [
     {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo3_brief",
+      "lines": [
+       "Gaeric: Rain outbreaks? Slow them down with a Sticky Glob, I say! Now, three spots - off you go."
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3_go",
+      "not:hi_db_mmo3_brief"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Three '?' spots on your map - catch or beat what's gathered there."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_mmo3_brief",
+      "not:hi_mmo_done_ha_area03"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo3",
+      "lines": [
+       "Mai: Three more. And your senior has something to tell us - they're waiting at Ginkgo Landing."
+      ]
+     },
+     "condition": [
+      "hi_mmo_done_ha_area03",
+      "not:hi_db_mmo3"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Irida",
      "action": "EVENT",
      "_look": "sheet:hi_irida.png",
@@ -2584960,6 +2585616,120 @@
      "condition": [
       "hi_plate_tasks",
       "not:hi_heatran_task"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "lines": [
+       "Akari: The professor and I think the outbreaks gather round traces of the rift's energy. But why the rain? Keep at it!"
+      ]
+     },
+     "condition": [
+      "hi_db_senior",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "lines": [
+       "Rei: The professor and I think the outbreaks gather round traces of the rift's energy. But why the rain? Keep at it!"
+      ]
+     },
+     "condition": [
+      "hi_db_senior",
+      "world:hisui_story:female_player"
      ]
     }
    ],
@@ -2596183,7 +2596953,7 @@
    "ccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc.c..............cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc.n.................cccccccc.c..ccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc...N..............cccccccc....ccccccccccccc.c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc...N..N...........cccccccc....ccccccccccccc.c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc..cccc.....................cccccccc....cccccccccccc...c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccc....ccc.................................ccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccc..................................c./cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2596334,7 +2597104,80 @@
      "hi_reinstated",
      "not:hi_credits"
     ]
-   }
+   },
+   [
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_db_adaman_task",
+      "lines": [
+       "Adaman: Time changes everything but the sea. Gramps said mighty Dialga has an otherworldly form...",
+       "Adaman: I want to see if my partners can stand against it. Bring mighty Dialga - alone."
+      ]
+     },
+     "condition": [
+      "hi_daybreak",
+      "not:hi_db_adaman_task"
+     ]
+    },
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Adaman: Just mighty Dialga, nothing else with you. Then we'll talk!"
+      ]
+     },
+     "_look": "sheet:hi_adaman.png",
+     "condition": [
+      "hi_db_adaman_task",
+      "not:party_only:483",
+      "not:hi_db_adaman_hope"
+     ]
+    },
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_db_adaman_hope",
+      "heal": true,
+      "lines": [
+       "Adaman: Mighty Dialga! Let me stand before you as leader of the Diamond Clan!"
+      ],
+      "battle": {
+       "name": "Adaman",
+       "class": "CLAN_LEADER",
+       "sprite": "adaman.png",
+       "team": [
+        470,
+        197,
+        134
+       ],
+       "levels": [
+        65,
+        34,
+        34
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Adaman: Still shaking... When you battle all-out, you understand each other. My clan'll train at Jubilife's grounds - see you there!"
+        ]
+       }
+      }
+     },
+     "condition": [
+      "hi_db_adaman_task",
+      "party_only:483",
+      "not:hi_db_adaman_hope"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "0,22": [
@@ -2601342,7 +2602185,7 @@
    "c...c...ccccc....///..cooooooooooooooocc..ccccc........c...................................................ccccccccccccc.......N.......cccccc.......\"\"",
    "<.......ccccc...cccc..cooooooooooooooooccccccccc....................................................../cccccccccccccccccccc..cc........cccccc.c.......",
    "<.......ccccc...cccc..ccoooooooooooooooccccc..c.............cc.......................c.............ccc/ccccccccccccccccccccc.ccc...N..cccccccc........",
-   "<...c...ccccc...cccc...coooooooooooooooocccc.........................................c..............cc/ccccccccccccccccccccc.Ncc........cccccc........",
+   "<...c...ccccc...cccc...coooooooooooooooocccc.........................................c..............cc/ccccccccccccccccccccc.Ncc...N....cccccc........",
    "<..cc...ccccc...cccc...ccooooooooooooooooccc.........c..............................................cc.ccccccccccccccccccccc.....cccc...ccccccc.......",
    "<..c....ccccc...cccc....cooooooooooooooooccc......................................................ccccccccccccccccccccccccccccc.ccccc...cccccccc......",
    "<........cccc....///....ccooooooooooooooocc.......................................c..............cccccccccccccccccccccccccccccccccccccc..cccccccc.....",
@@ -2601464,6 +2602307,53 @@
      "condition": [
       "hi_ingo_met",
       "not:hi_electrode_calmed"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo4_brief",
+      "lines": [
+       "Sabi: I saw it in a vision - someone running from a crowd of alphas! I got them out. Be careful, OK? Three spots."
+      ]
+     },
+     "condition": [
+      "hi_db_mmo4_go",
+      "not:hi_db_mmo4_brief"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Three '?' spots on your map - catch or beat what's gathered there."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_mmo4_brief",
+      "not:hi_mmo_done_ha_area04"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo4",
+      "lines": [
+       "Adaman: Thought I'd bring something useful - stuff for those Sticky Globs. Maybe this is a test from mighty Dialga...",
+       "Mai: Only the icelands left."
+      ]
+     },
+     "condition": [
+      "hi_mmo_done_ha_area04",
+      "not:hi_db_mmo4"
      ]
     }
    ]
@@ -2613340,7 +2614230,7 @@
    "cccccc....N..................ccccccccccccccccccccccccc................................cccc....................///...........................",
    "ccccc...............c...cccccccccccc.....cccc.cccccccc................................ccccccc...............................................",
    "cccccc.....c.......ccc..cccccccccccccccc........cccc......................................cccc/cc...........................................",
-   "ccccccc................ccccccccccccc.........................................................c/ccccc........................................",
+   "ccccccc..N.............ccccccccccccc.........................................................c/ccccc........................................",
    "ccccccccN.c............ccccccccccc................................................................cccc......................................",
    "ccccccc..ccc..........cccccccccc....................................................................cccc.c......c...........................",
    "cccc.....ccc/..........cccccccc..........................................................................cc.................................",
@@ -2613558,6 +2614448,53 @@
      "condition": [
       "hi_ice_senior",
       "world:hisui_story:female_player"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo5_brief",
+      "lines": [
+       "Irida: Here it's not rain - it's blizzards. Lian and Melli will split the other spots; you take three."
+      ]
+     },
+     "condition": [
+      "hi_db_mmo5_go",
+      "not:hi_db_mmo5_brief"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mai: Three '?' spots on your map - catch or beat what's gathered there."
+      ]
+     },
+     "_look": "sheet:hi_mai.png",
+     "condition": [
+      "hi_db_mmo5_brief",
+      "not:hi_mmo_done_ha_area05"
+     ]
+    },
+    {
+     "text": "Warden Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
+     "event": {
+      "flag": "hi_db_mmo5",
+      "lines": [
+       "Mai: Melli and Lian finished the last one - together, somehow. We still don't know the cause...",
+       "Irida: Then come along, all of you. There's somewhere we have to be before morning!"
+      ]
+     },
+     "condition": [
+      "hi_mmo_done_ha_area05",
+      "not:hi_db_mmo5"
      ]
     }
    ],
@@ -2614207,7 +2615144,7 @@
    "cccc.cccccccccc",
    "cccc.c..c.ccccc",
    "cccccc.nccccccc",
-   "cccccc...cccccc",
+   "ccccccN..cccccc",
    "ccccccccccccccc",
    "ccccccccccccccc",
    "ccccccccccccccc"
@@ -2614230,7 +2615167,24 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Warden Mai",
+    "action": "EVENT",
+    "_look": "sheet:hi_mai.png",
+    "event": {
+     "flag": "hi_db_trick",
+     "lines": [
+      "Mai: Hehehe... you came! Now close your eyes...",
+      "When you open them, a Zorua is bounding off into the dark - and \"Mai\" is gone."
+     ]
+    },
+    "condition": [
+     "hi_db_trick_task",
+     "not:hi_db_trick"
+    ]
+   }
+  ],
   "edge_to": {
    "7,23": [
     59,
