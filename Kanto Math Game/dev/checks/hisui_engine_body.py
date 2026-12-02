@@ -130,6 +130,15 @@ story.story_flags.update({"hi_banished": True})
 ok(_hst.condition(story, "banished"), "banished: Jubilife shut")
 story.story_flags["hi_reinstated"] = True
 ok(not _hst.condition(story, "banished"), "taken back: open again")
+_dex = g.data.data.setdefault("pokedex", {})
+_saved = dict(_dex)
+_want = [i for i in story.get_region_start("HISUI")["dex_list"] if i not in _hst.DEX_EXTRAS]
+for _i in _want[:-1]:
+    _dex[str(_i)] = {"id": _i, "caught": True}
+ok(not _hst.condition(story, "dex_complete"), "dex_complete: not with one still missing")
+_dex[str(_want[-1])] = {"id": _want[-1], "caught": True}
+ok(_hst.condition(story, "dex_complete"), "dex_complete: every Hisui entry caught (no Shaymin / Darkrai / Manaphy / Phione needed)")
+_dex.clear(); _dex.update(_saved)
 from src.world import noble as _nb
 ok("SPACE_BALM" in _nb.BALMS and "TIME_BALM" in _nb.BALMS, "Space and Time Balms for the Origin legends")
 for _k in ("zz_ally_irida", "hi_banished", "hi_reinstated"):
