@@ -382,3 +382,4 @@ hisui_b6               hisui    story,maps
 hisui_b7               hisui    story,maps
 hisui_b8               hisui    story,maps
 hisui_b9               hisui    story,maps
+hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, Prelude Beach to the credits by the marker; default leg to hisui_m8, PT_FULL=1 the whole story)
