@@ -1,0 +1,317 @@
+# Alola after closing (12-01; Jordan: "work on roadmap" - the Dev Map's alola-open-1..6 cards, ROADMAP_ALOLA "Still
+# open after closing"). Run by alola.py near its end, in its own namespace (MAPS, GEO and every helper there), after the
+# batch 19 parts. Facts from Bulbapedia's USUM walkthrough; game text in our words.
+
+# ---------------------------------------------------------------- A3: Aether Paradise leftovers (USUM part 21)
+# B1F, the docks: the Rare Candy against the wall north of the lift; after Nanu's grand trial the X Sp. Atk (south-west,
+# by the wall south of the ferry) and TM06 Toxic (the south-west corner). The file's docks hold no item balls of their own.
+_ap = MAPS["AETHER_PARADISE"]
+
+
+def _ball_open(m, x, y, item, flag, cond=()):
+    x, y = _art_near(m, x, y)
+    name = {"RARE_CANDY": "a Rare Candy", "X_SP_ATK": "an X Sp. Atk", "TM175": "TM175 (Toxic)"}.get(item, item)
+    _add_person(m, x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True,
+                          "condition": list(cond) + ["not:" + flag],
+                          "event": {"lines": ["You found %s!" % name], "gift_item": {item: 1}, "flag": flag}})
+
+
+_ball_open(_ap, 42, 1, "RARE_CANDY", "al_item_aether_docks_rc")
+_ball_open(_ap, 37, 55, "X_SP_ATK", "al_item_aether_docks_xspa", ["al_darkinium"])
+_ball_open(_ap, 33, 39, "TM175", "al_item_aether_docks_tm06", ["al_darkinium"])   # (Gen 7's TM06 Toxic: ours TM175)
+
+# B2F's lift hall: Hau hands you a Max Revive when you get there.
+_b2l = _ap["rooms"]["b2_lift"]
+for _i, _o in enumerate(_b2l.get("people") or []):
+    if isinstance(_o, dict) and _o.get("text") == "Hau":
+        _o["condition"] = ["al_a2_hau_revive"]
+        _b2l["people"][_i] = [
+            {"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["not:al_a2_hau_revive"],
+             "event": {"lines": ["Hau: We made it down! Here - take this Max Revive. Whatever's in those labs, "
+                                 "we're not going down easy!"],
+                       "gift_item": {"MAX_REVIVE": 1}, "flag": "al_a2_hau_revive"}},
+            _o]
+        break
+
+# 1F, the entrance: an Employee by the north exit gives you a Stick once it's over (Lusamine gone, the staff friendly again).
+_ent = _ap["rooms"]["entrance"]
+_add_person(_ent, *_art_near(_ent, 61, 48), [
+    {"text": "Aether Employee", "action": "EVENT", "_look": "sheet:al_aether_m.png",
+     "condition": [AETHER2_DONE, "not:al_a2_stick"],
+     "event": {"lines": ["Aether Employee: About before... we were only following orders. I'm sorry.",
+                         "Aether Employee: Please take this Stick. A Farfetch'd holding it lands critical hits more often."],
+               "gift_item": {"STICK": 1}, "flag": "al_a2_stick"}},
+    _say("Aether Employee", "Aether Employee: We'll put Aether Paradise back to what it should be - a place for Pokemon.",
+         _look="sheet:al_aether_m.png", condition=["al_a2_stick"])])
+
+# The night in the mansion, then the next morning on the docks: Lillie in her new clothes, coming to Poni with you.
+_ap.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": [AETHER2_DONE, "not:al_a2_morning"], "flag": "al_a2_morning",
+     "call": ["(You spend the night in a guest room of the mansion. Morning comes over the sea.)"],
+     "cast": [{"sheet": _LILLIE, "from": [40, 50], "to": "player",
+               "lines": ["Lillie: Good morning! ...Do I look all right? I've decided to stop hiding.",
+                         "Lillie: I'm coming to Poni Island with you. I'll find someone who can help my mother - and Nebby.",
+                         "Gladion: The ship's ready. Let's go."],
+               "stay": True}]})
+
+# ---------------------------------------------------------------- A2: Rainbow Rocket's castle (USUM part 31)
+# The West Wing (the file's south-west wing, rooms 347-351 / 348 / 356 - Archie's) is a maze of warp panels: Ultra Moon's
+# 14 side rooms (352-355, 357-366) hang off its rooms by panels, some leading on, some dead ends. The file joins them by
+# script, not by doors, so the branches here are ours: two off the first room, one off the second, one off the third,
+# each a chain of side rooms ending in a dead end; every side room's panel back takes you where you came from. Its items
+# where Ultra Moon puts them (side room 4 the Iron Ball, 8 the Guard Spec., 10 the Max Potion, 12 the Rare Candy, 13 the
+# Revive); two of its balls are Electrode (side rooms 2 and 11), as is one in the East Wing's side room.
+_rc = MAPS["ROCKET_CASTLE"]["rooms"]
+_SIDE = [352, 353, 354, 355, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366]
+_BRANCH = [("b1", (4, 7), _SIDE[0:4]), ("b1", (15, 7), _SIDE[4:8]), ("b2", (4, 7), _SIDE[8:12]), ("b3", (4, 7), _SIDE[12:14])]
+
+
+def _electrode(n):
+    flag = "al_rr_electrode%d" % n
+    return [{"text": "Poke Ball", "action": "EVENT", "no_tag": True, "condition": [RR_START, "not:" + flag],
+             "event": {"lines": ["(You reach for the Poke Ball... it's an Electrode!)"], "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_skullgrunt.png", "team": [101],
+                                  "levels": [58], "movesets": {"101": ["DISCHARGE", "SWIFT", "SCREECH", "SELF-DESTRUCT"]},
+                                  "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                                  "dialogue": {"player_won": ["(The Electrode rolls away into the castle.)"]}}}}]
+
+
+for _src, _at, _zs in _BRANCH:
+    _home = _rc[_src]
+    _land = (_at[0] + (1 if _at[0] < 9 else -1), _at[1])
+    for _i, _z in enumerate(_zs):
+        _k = "bs%d" % _z
+        _rc[_k] = _room("CASTLE_%d" % _z, {}, None, {}, parts=True, title="West Wing")
+        _r = _rc[_k]
+        if _i == 0:
+            _pad15(_home, _at, _k, (7, 10))
+            _pad15(_r, (7, 11), _src, _land)
+        else:
+            _prev = "bs%d" % _zs[_i - 1]
+            _pad15(_rc[_prev], (7, 3), _k, (7, 10))
+            _pad15(_r, (7, 11), _prev, (7, 4))
+        _items(_r, "CASTLE_%d" % _z, "rr_%d" % _z)
+        if _z in (353, 363):
+            _add_person(_r, 7, 7, _electrode(_z))
+_a4 = _rc["a4"]
+_add_person(_a4, *_art_near(_a4, 9, 6), _electrode(345))
+
+# East Wing (the file's south-east wing, Maxie's): three memory rooms, runs of 4, 6 and 8 panels; the panel on to the
+# next room stays shut till the run is done (src/world/alola_side.py memory / memory_panel).
+_MEM_AT = {"RED": (6, 6), "BLUE": (12, 6), "GREEN": (6, 9), "YELLOW": (12, 9)}
+for _rk, _n in (("a1", 4), ("a2", 6), ("a3", 8)):
+    _r = _rc[_rk]
+    _key, _done = "al_rr_mem_" + _rk, "al_rr_mem_%s_done" % _rk
+    _add_person(_r, *_art_near(_r, 9, 7), {"text": "Button", "action": "EVENT", "no_tag": True, "_look": "sheet:obj_power_panel.png",
+                                           "event": {"world": "alola_side", "memory": {"key": _key, "n": _n, "flag": _done},
+                                                     "lines": []}})
+    for _c, _xy in _MEM_AT.items():
+        _add_person(_r, *_art_near(_r, *_xy), {"text": "%s panel" % _c.title(), "action": "EVENT", "no_tag": True,
+                                               "_look": "sheet:obj_power_panel.png",
+                                               "event": {"world": "alola_side", "lines": [],
+                                                         "memory_panel": {"key": _key, "colour": _c, "flag": _done}}})
+    _bar(_r, [(9, 3)], [_done], ["(The warp panel is dark. The floor panels must be lit in the right order first.)"])
+
+# North-west Wing (Cyrus's): spin tiles in every room (walk_town's 3-6: left, right, up, down; "stops" end a slide).
+# Each room's floor below is ours (picked by a seeded search, then fixed), checked here by a walk that follows the slides: the way on, the items and the way back
+# must all be reachable.
+_SPIN_FLOOR = {
+    "c1": {6: "666666566"},
+    "c2": {5: "656666665", 8: "666665566"},
+    "c3": {5: "665664666", 7: "646466666", 9: "566666666"},
+    "c4": {4: "363666666", 6: "566666666", 8: "366366666"},
+}
+_WAY = {"3": (-1, 0), "4": (1, 0), "5": (0, -1), "6": (0, 1)}
+
+
+def _spin_reach(r, start):
+    rows = r["art"]
+    H, W = len(rows), len(rows[0])
+    stops = {tuple(t) for t in r.get("stops", [])}
+    links = {tuple(int(v) for v in k.split(",")) for k in (r.get("links") or {})}
+    ok = lambda t: 0 <= t[1] < H and 0 <= t[0] < W and rows[t[1]][t[0]] in '."s3456'   # noqa: E731
+    seen, todo = {start}, [start]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in links and (x, y) != start:
+            continue
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            to = (x + d[0], y + d[1])
+            if to in links:
+                seen.add(to)
+                continue
+            if not ok(to):
+                continue
+            if rows[to[1]][to[0]] in _WAY:
+                dd, cur = _WAY[rows[to[1]][to[0]]], to
+                for _ in range(W * H):
+                    nx = (cur[0] + dd[0], cur[1] + dd[1])
+                    if not ok(nx) and nx not in links:
+                        break
+                    cur = nx
+                    if cur in links:
+                        break
+                    if rows[cur[1]][cur[0]] in _WAY:
+                        dd = _WAY[rows[cur[1]][cur[0]]]
+                    elif cur in stops:
+                        break
+                to = cur
+            if to not in seen:
+                seen.add(to)
+                todo.append(to)
+    return seen
+
+
+for _rk, _bands in _SPIN_FLOOR.items():
+    _r = _rc[_rk]
+    _rows = [list(s) for s in _r["art"]]
+    for _y, _band in _bands.items():
+        for _i, _c in enumerate(_band):
+            if _rows[_y][4 + _i] in '."s':
+                _rows[_y][4 + _i] = _c
+    _r["art"] = ["".join(s) for s in _rows]
+    _r["stops"] = [[_x, 10] for _x in range(4, 13)]
+    _in = (9, 10)
+    _reach = _spin_reach(_r, _in)
+    _need = [(9, 3)] + [(a_, b_) for b_, s in enumerate(_r["art"]) for a_, c in enumerate(s) if c == "N"]
+    _near = lambda t: any((t[0] + i, t[1] + j) in _reach for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))   # noqa: E731
+    assert all(t in _reach or _near(t) for t in _need), (_rk, [t for t in _need if not (t in _reach or _near(t))])
+    assert (9, 11) in _spin_reach(_r, (9, 4)), (_rk, "no way back")
+
+# North-east Wing (Lysandre's): two Meowth statues across each room's middle; one that sees you sends you back to the
+# room's start. The button on a statue's back turns it a quarter turn (alola_side statue_turn; npc.py "turn").
+for _rk in ("d1", "d2", "d3", "d4"):
+    _r = _rc[_rk]
+    _rows = _r["art"]
+    _y = 6
+    _scenes = _r.setdefault("scenes", [])
+    for _sx, _face, _name in ((8, "l", "Meowth statue"), (9, "r", "Meowth Statue")):
+        _sxy = _art_near(_r, _sx, _y)
+        _k = "al_rr_meowth_%s_%s" % (_rk, _face)
+        _add_person(_r, _sxy[0], _sxy[1], {"text": _name, "action": "EVENT", "no_tag": True, "_look": "mon:52",
+                                           "event": {"world": "alola_side", "statue_turn": {"key": _k}, "lines": []}})
+        _order = "lurd" if _face == "l" else "rdlu"
+        _r.setdefault("moves", {})["%d,%d" % _sxy] = {"m": "face", "d": _face, "s": 8,
+                                                     "turn": {"%s_%d" % (_k, i): _order[i] for i in (1, 2, 3)}}
+        _scenes.append({"who": _name, "trigger": "sight", "every": True, "reach": 8,
+                        "lines": ["(The Meowth statue's eyes flash!)", "(Whoosh - you're back at the start of the room!)"],
+                        "room": [_rk, 9, 10]})
+
+# After the castle (part 31): a Janitor outside the mansion hands over whatever castle items you didn't pick up; Lusamine,
+# back in her room, battles you (Ultra Moon's trainer 644, Lv. 68).
+_RR_ITEMS = []
+for _k, _r in _rc.items():
+    for _o in _opts19(_r):
+        _ev = _o.get("event") or {}
+        _f = str(_ev.get("flag") or "")
+        if _o.get("text") == "Poke Ball" and _f.startswith(("al_item_castle_", "al_item_rr_")):
+            _RR_ITEMS += [[_f, _it] for _it in (_ev.get("gift_item") or {})]
+_ent = _ap["rooms"]["entrance"]
+_add_person(_ent, *_art_near(_ent, 66, 15), [
+    {"text": "Janitor", "action": "EVENT", "_look": "sheet:kx_worker_1.png", "condition": [RR_DONE, "not:al_rr_janitor"],
+     "event": {"world": "alola_side", "janitor_items": {"items": sorted(_RR_ITEMS)}, "flag": "al_rr_janitor",
+               "lines": ["Janitor: Cleaning up after that castle business, I found all sorts of things lying about."]}},
+    _say("Janitor", "Janitor: Back to normal at last. Mostly.", _look="sheet:kx_worker_1.png", condition=["al_rr_janitor"])])
+
+_mr = _ap["rooms"]["mansion_room"]
+_add_person(_mr, *_art_near(_mr, 10, 6), [
+    {"text": "Lusamine", "action": "EVENT", "_look": "sheet:al_lusamine.png", "condition": [RR_DONE, "not:al_rr_lusamine"],
+     "event": {"lines": ["Lusamine: So you're the one who brought my home back. Then show me - battle me, here and now!"],
+               "flag": "al_rr_lusamine",
+               "battle": _fight("Aether President Lusamine", "AETHER_PRESIDENT", "sm_lusamine.png",
+                                [36, 549, 428, 350, 760], [68, 68, 68, 68, 68],
+                                {36: ["MOONBLAST", "CHARM", "PSYCHIC", "HYPER-VOICE"],
+                                 549: ["PETAL-DANCE", "TEETER-DANCE", "STUN-SPORE"],
+                                 428: ["DIZZY-PUNCH", "THUNDER-PUNCH", "ICE-PUNCH", "FIRE-PUNCH"],
+                                 350: ["HYDRO-PUMP", "ICY-WIND", "FLAIL", "DRAGON-PULSE"],
+                                 760: ["ZEN-HEADBUTT", "DRAIN-PUNCH", "TAKE-DOWN", "DUAL-CHOP"]},
+                                "Lusamine: ...Beautiful. Perhaps the world is beautiful just as it is.", balls=5)}},
+    _say("Lusamine", "Lusamine: Faba is an intern now. He'll be mopping floors for a good long while.",
+         _look="sheet:al_lusamine.png", condition=["al_rr_lusamine"])])
+
+# ---------------------------------------------------------------- A4: Ultra Space and the altar
+# Ultra Megalopolis's plaza (Ultra Moon's zone 322), walked: the Warp Ride sets you down at its south end; the lift at
+# the tower's foot (its north end) carries you up Megalo Tower (USUM part 25 - the file moves you by cut-scene).
+# Its five people (Ultra Moon's 346-349 the Ultra Recon Squad's citizens, 368 a guard by the tower).
+_um_rows = GEO["ULTRA_MEGALOPOLIS"]["rows"]
+_um_open = [(x, y) for y, r in enumerate(_um_rows) for x, c in enumerate(r) if c in '."s']
+_um_top = min(y for x, y in _um_open)
+_um_bot = max(y for x, y in _um_open)
+_dark = "Citizen: Ever since Necrozma took the light, the city has been dark. Megalo Tower is that way - the lift still runs."
+_lit = "Citizen: Light! Real light, after all this time... Thank you, visitor from Alola!"
+ULTRA_MEGALOPOLIS = route("ULTRA_MEGALOPOLIS", {
+    n: [_say("Citizen", _dark, condition=["not:" + ULTRA_DONE]), _say("Citizen", _lit, condition=[ULTRA_DONE])]
+    for n in (1, 2, 3, 4)} | {5: [
+        _say("Tower Guard", "Tower Guard: The lift at the end of the plaza goes all the way to the top. Hurry!",
+             condition=["not:" + ULTRA_DONE]),
+        _say("Tower Guard", "Tower Guard: The light is shining from the top of the tower again. You did that!",
+             condition=[ULTRA_DONE])]})
+_rows_set(ULTRA_MEGALOPOLIS, [(x, y) for x, y in _um_open if y == _um_top], "e")
+ULTRA_MEGALOPOLIS["exits"]["e"] = "MEGALO_TOWER"
+ULTRA_MEGALOPOLIS["landings"] = [list(min(((x, y) for x, y in _um_open if y >= _um_bot - 1),
+                                          key=lambda t: abs(t[0] - 20)))]
+MAPS["ULTRA_MEGALOPOLIS"] = ULTRA_MEGALOPOLIS
+for _o in _opts19(MAPS["ALTAR_SUNNE_MOONE"]["rooms"]["top"]):
+    if (_o.get("event") or {}).get("travel") == "MEGALO_TOWER":
+        _o["event"]["travel"] = "ULTRA_MEGALOPOLIS"
+        _o["event"]["land_floor"] = [0] + ULTRA_MEGALOPOLIS["landings"][0]
+        _o["event"]["lines"][-1] = "(You fly through Ultra Space... and land in a city without light.)"
+
+# ---------------------------------------------------------------- A6: Zygarde as Ultra Sun / Ultra Moon have it (12-02)
+# Jordan: USUM only - no Cells / Cores on the maps (alola.py places none now); the Aether Base's Reassembly Unit splits a
+# Zygarde from your party into Cells (alola_side zygarde_split), once you have the Cube.
+_abr = MAPS["ALOLA_ROUTE_16"]["rooms"]["aether_base"]
+for _o in _opts19(_abr):
+    if _o.get("text") == "Aether Scientist":
+        _o["condition"] = ["not:al_sina_cube"]
+_add_person(_abr, *_art_near(_abr, 12, 6), {"text": "Reassembly Unit", "action": "EVENT", "no_tag": True,
+                                            "_look": "sheet:obj_power_panel.png", "condition": ["al_sina_cube"],
+                                            "event": {"world": "alola_side", "zygarde_split": True,
+                                                      "lines": ["(The Reassembly Unit. Split a Zygarde into Cells?)"]}})
+
+# ---------------------------------------------------------------- A5: the Poke Finder (12-02)
+# USUM's 21 photo spots and each one's Pokemon (Bulbapedia's Rotom Dex page; every Pokemon a spot shows at any time of
+# day, USUM's lists), played with the Rotom Dex's camera (src/minigames/poke_finder.py). Where on the map: Ultra Moon's
+# file gives no spot we could find (its photo spots aren't placed models), so each stands by the page's words - a
+# fraction of the map across and down, then the nearest roomy open tile. The Megamart's photos stay Acerola's trial.
+_FINDER = [
+    ("HAUOLI_CITY", "hauoli_shops", (0.80, 0.35), [25, 58, 206, 744, 52]),        # (a chipped wall to the east, by the Tourist Bureau)
+    ("HAUOLI_CITY", "hauoli_beach", (0.75, 0.90), [278, 279, 425, 198]),         # (dark sand at the beach's south-east)
+    ("HAUOLI_CEMETERY", "cemetery", (0.85, 0.15), [731, 676, 41, 92]),           # (the grave at the north-east corner)
+    ("MELEMELE_MEADOW", "melemele_meadow", (0.10, 0.50), [742, 741, 669, 670]),  # (the cliff farthest west)
+    ("KALAE_BAY", "kalae_bay", (0.90, 0.50), [79, 222, 51, 238]),                 # (far east, by a fishing spot)
+    ("PIKACHU_VALLEY", "pikachu_valley", (0.50, 0.30), [25]),                    # (in front of the lake)
+    ("BROOKLET_HILL", "brooklet_hill", (0.50, 0.55), [54, 60, 186, 751, 283]),   # (the second lake's south shore)
+    ("PANIOLA_RANCH", "paniola_ranch", (0.50, 0.90), [133, 179, 506, 196, 197]), # (by the fence near Route 5's way in)
+    ("ROYAL_AVENUE", "royal_avenue", (0.50, 0.70), [39, 12, 741]),               # (the ring of flower bushes' southern bush)
+    ("WELA_VOLCANO_PARK", "wela", (0.75, 0.35), [104, 240, 757, 661, 663]),      # (east side of the volcano, the east ledge)
+    ("ALOLA_ROUTE_8", "route8", (0.55, 0.40), [19, 734, 739, 759]),              # (under the Aether building's beams)
+    ("LUSH_JUNGLE", "lush_jungle", (0.20, 0.30), [352, 764, 706, 46, 761, 755, 753]),   # (west area, north-west of the grass)
+    ("MOUNT_HOKULANI", "hokulani", (0.50, 0.80), [374, 375, 605, 35, 36, 462]),  # (the cliff north of the southernmost grass)
+    ("BLUSH_MOUNTAIN", "blush_mountain", (0.30, 0.40), [777, 82, 239, 474, 702]),   # (the fence west of the power plant)
+    ("ALOLA_ROUTE_13", "route13", (0.40, 0.50), [423, 443, 551, 330, 328]),      # (east of the man with the Gastrodon)
+    ("ULAULA_MEADOW", "ulaula_meadow", (0.50, 0.80), [741, 166, 168, 670, 671]),   # (the walkway after its first turn)
+    ("MOUNT_LANAKILA", "lanakila", (0.75, 0.50), [582, 583, 359, 362, 478, 215]),  # (an inlet east of the road up)
+    ("VAST_PONI_CANYON", "vast_poni", (0.30, 0.80), [782, 783, 526, 448, 620]),  # (the middle of the first bridge)
+    ("PONI_MEADOW", "poni_meadow", (0.30, 0.50), [743, 429, 741, 149]),          # (west of the tree at the water)
+    ("PONI_COAST", "poni_coast", (0.50, 0.20), [760, 22, 108]),                  # (the little hill by Poni Plains' way in)
+]
+_finder_n = 0
+for _mk, _spot, (_fx, _fy), _mons in _FINDER:
+    _m = MAPS[_mk]
+    _w, _h = len(_m["art"][0]), len(_m["art"])
+    _x, _y = _roomy(_m, int(_fx * _w), int(_fy * _h), need=6)
+    _add_person(_m, _x, _y, {"text": "Poke Finder spot", "action": "EVENT", "no_tag": True, "_look": "mon:479",
+                             "condition": ["received_pokedex_alola"],
+                             "event": {"minigame": "poke_finder", "spot": _spot, "mons": _mons,
+                                       "lines": ["Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"]}})
+    _finder_n += 1
+print("  (after closing A5: %d Poke Finder spots)" % _finder_n)
+
+# Pikachu Valley's trailer (USUM): open it and Pikachu pour out - the guide counts them.
+_pv = MAPS["PIKACHU_VALLEY"]
+_add_person(_pv, *_roomy(_pv, 33, 27, need=5), {"text": "Trailer", "action": "EVENT", "no_tag": True,
+                                                 "_look": "sheet:obj_trash_can.png",
+                                                 "event": {"lines": ["(You open the trailer's door...)",
+                                                                     "(Pikachu after Pikachu tumbles out, squeaking happily, and scampers off across the valley!)",
+                                                                     "(...How did so many fit in there?)"]}})

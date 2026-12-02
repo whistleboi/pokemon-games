@@ -940,15 +940,19 @@ _add(_GK, "GINKGO_LANDING", 111, 60, [
          condition=["hi_ride_basculegion", "not:hi_arcanine_calmed"]),
 ])
 _FS = COAST_MAPS["FIRESPIT_ISLAND"]
-_SIS = (("Coin", COIN, 454, 33, "hi_ride_basculegion", "hi_fs_coin",
+# (the sisters' own teams, Bulbapedia: Coin's Toxicroak, Clover's Abomasnow, Charm - the eldest, last - Rhydon and
+#  Gengar; the walkthrough gives no levels for this fight: ours, under the Noble's 36)
+_SIS = (("Coin", COIN, [454], [33], "hi_ride_basculegion", "hi_fs_coin",
          "Coin: You followed us across the sea?! This Growlithe's ours - the new lord!"),
-        ("Charm", CHARM, 94, 33, "hi_fs_coin", "hi_fs_charm", "Charm: Coin lost? Then it's my turn, little survey kid."),
-        ("Clover", CLOVER, 432, 34, "hi_fs_charm", "hi_fs_sisters", "Clover: Nobody beats all three Miss Fortune sisters!"))
-for (_n, _look, _sid, _lv, _need, _flag, _line), (_x, _y) in zip(_SIS, ((47, 49), (48, 50), (46, 49))):
+        ("Clover", CLOVER, [460], [34], "hi_fs_coin", "hi_fs_clover",
+         "Clover: Stand back, sisters - I'll handle this one. Go, Abomasnow!"),
+        ("Charm", CHARM, [112, 94], [34, 35], "hi_fs_clover", "hi_fs_sisters",
+         "Charm: Oh, look. The pest again. I have a score to settle with the Galaxy Team - and you'll pay it."))
+for (_n, _look, _sid, _lv, _need, _flag, _line), (_x, _y) in zip(_SIS, ((47, 49), (46, 49), (48, 50))):
     _add(_FS, "FIRESPIT_ISLAND", _x, _y, [
         _ev(_n, _look, {"flag": _flag, "heal": True, "lines": [_line],
-                        "battle": {"name": _n, "class": "BANDIT", "sprite": _n.lower() + ".png", "team": [_sid],
-                                   "levels": [_lv], "rewards": {"balls": 3},
+                        "battle": {"name": _n, "class": "BANDIT", "sprite": _n.lower() + ".png", "team": _sid,
+                                   "levels": _lv, "rewards": {"balls": 3},
                                    "dialogue": {"player_won": ["%s: No fair!" % _n]}}}, [_need, "not:" + _flag]),
         _say(_n, "%s: That Growlithe... it's glowing!" % _n, _look=_look, condition=[_flag, "not:hi_arcanine_calmed"]),
     ])

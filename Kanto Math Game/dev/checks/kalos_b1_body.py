@@ -161,7 +161,8 @@ for colour in ("red", "yellow"):
         p_ = st._from_wild_tables(_r.Random(i))
         if p_ is not None:
             got.add(int(p_.id))
-    want = {s_[0] for s_ in _wt4[colour]}
+    from src.world import wild_tables as _wtm
+    want = {_wtm._our_id(s_[0], s_[1]) for s_ in _wt4[colour]}   # (a slot's form: Flabebe's flower colour, 12-01)
     check(got and got <= want, f"Route 4's {colour} flowers give the {colour} table's Pokemon ({sorted(got)} of {sorted(want)})")
 
 print("8) X's music")

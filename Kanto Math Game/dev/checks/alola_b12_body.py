@@ -47,7 +47,7 @@ T = A["rooms"]["top"]["people"]
 _rt = _ev(T, "al_altar_rite")
 check(len(_rt) == 2 and sorted(c["event"]["battle"]["team"][0] for c in _rt) == [7001, 7002]
       and all(c["event"]["battle"]["levels"] == [50] for c in _rt), "the flutes, Nebby evolves, Necrozma fuses (Dusk Mane / Dawn Wings Lv. 50)")
-_ride = [c for c in _opts_of(T) if (c.get("event") or {}).get("travel") == "MEGALO_TOWER"]
+_ride = [c for c in _opts_of(T) if (c.get("event") or {}).get("travel") in ("MEGALO_TOWER", "ULTRA_MEGALOPOLIS")]   # (12-01 after closing: to the plaza, walked)
 check(len(_ride) == 1, "the Ultra Recon Squad's ride to Megalo Tower")
 _un = [c["event"]["battle"] for c in _ev(M["people"], "al_ultra_necrozma")]
 check(len(_un) == 1 and _un[0]["team"] == [7003] and _un[0]["levels"] == [60] and len(_un[0]["totem"]["aura"]) == 5,

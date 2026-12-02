@@ -230,6 +230,51 @@ class Scene:
         self.fbo = None
         self._sprites = {}
 
+    def _uncovered(self, cam, size=(160, 120)):
+        """Where the camera cam sees past the scene - its edge, or a hole in it - in a small test picture: (dx, dy) of the
+        offending pixels from the middle (screen right, screen down), [] when the view is whole."""
+        img = self.render(size, cam)
+        a = pygame.surfarray.pixels3d(img)
+        sky = (0, 0, 0) if self.indoor else GAP if self.bdhc is not None else (150, 190, 235)
+        bad = np.argwhere((a[:, :, 0] == sky[0]) & (a[:, :, 1] == sky[1]) & (a[:, :, 2] == sky[2]))
+        del a
+        if len(bad) < 3:
+            return []
+        return [(float(x) - size[0] / 2, float(y) - size[1] / 2) for x, y in bad[:: max(1, len(bad) // 200)]]
+
+    def edge_shift(self, px, py, pz):
+        """(dx, dz): how far to move the camera's aim off (px, pz) so its view of an outdoor place never shows past the
+        scene - its edge, or a hole in it - as sky or the dark (12-01, the hub: Johto's Silver League showed the dark
+        through a gap in its north cliff under Hisui's higher camera). Found by test pictures (_uncovered), per tile
+        (cached), blended between tiles."""
+        if self.indoor:
+            return 0.0, 0.0
+        cache = self.__dict__.setdefault("_eshift", {})
+
+        def at(tx, tz):
+            key = (tx, tz, round(py))
+            if key not in cache:
+                cx, cz = tx + 0.5, tz + 0.5
+                best, sx, sz = None, 0.0, 0.0
+                for _ in range(16):   # (half a tile at a time, away from what shows past it, up to 8 tiles; the camera faces
+                    bad = self._uncovered(play_cam(cx + sx, py, cz + sz))   # north: screen right is east, screen down south)
+                    if best is None or len(bad) < best[0]:
+                        best = (len(bad), sx, sz)
+                    if not bad:
+                        break
+                    mx = sum(b[0] for b in bad) / len(bad)
+                    mz = sum(b[1] for b in bad) / len(bad)
+                    n = math.hypot(mx, mz) or 1.0
+                    sx, sz = sx - 0.5 * mx / n, sz - 0.5 * mz / n
+                cache[key] = (best[1], best[2])
+            return cache[key]
+        x0, z0 = int(math.floor(px - 0.5)), int(math.floor(pz - 0.5))
+        ax, az = px - 0.5 - x0, pz - 0.5 - z0
+        c = [[at(x0 + i, z0 + j) for i in (0, 1)] for j in (0, 1)]
+        dx = (c[0][0][0] * (1 - ax) + c[0][1][0] * ax) * (1 - az) + (c[1][0][0] * (1 - ax) + c[1][1][0] * ax) * az
+        dz = (c[0][0][1] * (1 - ax) + c[0][1][1] * ax) * (1 - az) + (c[1][0][1] * (1 - ax) + c[1][1][1] * ax) * az
+        return dx, dz
+
     def _terrain_part(self, data, i, ox, oz):
         """A terrain part (12-01, Hisui's ground): its splat weights (tsa / tsb: PNG, 8 layers' weights in RGBA + RGBA over
         the part's own UV square), its layers' pictures (tl<i>_<k>: JPEG, one a layer, made a mip-mapped array) and how
@@ -466,8 +511,11 @@ class Scene:
 
     def _target(self, size):
         ctx = _context()
-        if self.fbo is None or self.fbo.size != size:
-            self.fbo = ctx.framebuffer(color_attachments=[ctx.texture(size, 4)], depth_attachment=ctx.depth_renderbuffer(size))
+        if self.fbo is None or self.fbo.size != size:   # (one a size, kept: the edge stop's small test pictures, 12-01)
+            fbos = self.__dict__.setdefault("_fbos", {})
+            if tuple(size) not in fbos:
+                fbos[tuple(size)] = ctx.framebuffer(color_attachments=[ctx.texture(size, 4)], depth_attachment=ctx.depth_renderbuffer(size))
+            self.fbo = fbos[tuple(size)]
         return self.fbo
 
     def _sprite(self, surf):
@@ -832,8 +880,12 @@ def _mvp(size, cam):
     return proj @ view
 
 
-def play_cam(px, py, pz):
-    """The one camera you play with in a live 3D place (PLAY_CAM): behind and above (px, py, pz), facing north."""
+def play_cam(px, py, pz, sc=None):
+    """The one camera you play with in a live 3D place (PLAY_CAM): behind and above (px, py, pz), facing north; with the
+    place's scene sc, kept from looking past its edge (Scene.edge_shift: it stops at the edge as you walk to it)."""
+    if sc is not None:
+        dx, dz = sc.edge_shift(px, py, pz)
+        px, pz = px + dx, pz + dz
     return follow(px, py, pz, PLAY_CAM[0], PLAY_CAM[1], 0.0, PLAY_CAM[2])
 
 

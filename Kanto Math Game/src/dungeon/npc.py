@@ -12,6 +12,8 @@ How someone moves: a map's "moves" {"x,y" of their spot (an N or X tile): spec}.
           "copy"    copies your steps: each step you take, they take one ("v": "same", "opposite", "ccw" turned left,
                     "cw" turned right; "g": only onto tall grass): Route 119's Mimic Circle, Emerald's copy-the-player
     "s":  how far a trainer sees (tiles), else the game's usual
+    "turn": {flag: way}: it faces that way once the flag is set (the last set flag listed wins): Rainbow Rocket's castle's
+          Meowth statues, turned by the button on their backs
 The Hoenn maps take these from Emerald's own people (kanto_handoff/hoenn_rom_tools/hgen.py, MOVES).
 
 Story scenes: a map's "scenes" [scene, ...]. A scene plays once its conditions are met (the same keys as an option's:
@@ -54,6 +56,7 @@ class Motion:
         self.copy_way = spec.get("v", "same")   # (a "copy" person: how they turn your step)
         self.leader = spec.get("who") if self.kind == "trail" else None   # (a "trail" Pokemon: it follows that person, a step behind)
         self.grass = bool(spec.get("g"))
+        self.turns = spec.get("turn") or {}   # ({flag: way}: it faces that way once the flag is set - Alola's Meowth statues)
         self.facing = self.dirs[0] if self.kind in ("face", "march") else (DIRS.get(spec.get("f", ""), facing))
         self.t = 1.0
         self.steps = 0
@@ -402,6 +405,11 @@ class Scenes:
             if trig == "enter":
                 hit = not self.entered and i not in self.done_here
             elif trig == "sight":
+                if m is not None and getattr(m, "turns", None):
+                    m.facing = m.dirs[0]
+                    for _f, _w in m.turns.items():
+                        if h.npc_flagged(_f) and _w in DIRS:
+                            m.facing = DIRS[_w]
                 hit = m is not None and sees(m, me, h.npc_open, reach=int(s.get("reach") or m.sight or 4))
             elif isinstance(trig, dict) and trig.get("zone"):
                 x0, y0, x1, y1 = trig["zone"]
