@@ -332,6 +332,7 @@ back = story._load_pokemon(story._pokemon_record(m), g.loader)
 check(back.size == 240 and back.caught_area == "GRUELING_GROVE" and _pd.size_class(240) == "XXL" and _pd.size_class(0) == "XXXS"
       and _pd.size_class(255) == "XXXL" and _pd.size_class(120) == "M", "saved and loaded: size and catch place; Scarlet / Violet's classes")
 a1, a2 = _mon(95, 50), _mon(95, 50)
+a2.ivs = dict(getattr(a1, "ivs", {}))   # (the same IVs: random ones could hide the boost on HP - flaky, 12-02)
 a2.make_alpha()
 check(a2.alpha and a2.get_stat("ATTACK") == int(a1.get_stat("ATTACK") * _pd.ALPHA_BOOST) and a2.get_max_hp() > a1.get_max_hp(),
       "an alpha: stronger stats (x%.2f)" % _pd.ALPHA_BOOST)
