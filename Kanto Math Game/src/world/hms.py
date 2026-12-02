@@ -51,9 +51,15 @@ RIDE_ITEMS = {"ALOLA": {"HM_SURF": "LAPRAS_PADDLE"}}
 # Charge smashes the ride rocks (Hala, after the grand trial), Machamp Shove moves the boulders (Hapu's grandmother).
 RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ride_machamp"},
               # (X: while you ride Route 9's Rhyhorn or Route 17's Mamoswine, it smashes the rocks in its way; 12-01)
-              "KALOS": {"HM_ROCK_SMASH": ("xy_ride_rhyhorn", "xy_ride_mamoswine")}}
+              "KALOS": {"HM_ROCK_SMASH": ("xy_ride_rhyhorn", "xy_ride_mamoswine")},
+              # (Hisui, 12-01: Legends: Arceus's rides, each called by the Celestica Flute once its warden gives it - Basculegion
+              #  swims (Iscan), Sneasler climbs rock faces (Ingo), Braviary glides - our Fly between the camps (Sabi);
+              #  Wyrdeer is the speed on land (dungeon.skating) and Ursaluna's digging comes with batch 2, where Calaba gives it)
+              "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"}}
 RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
-                        "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")}}
+                        "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")},
+              "HISUI": {"HM_SURF": ("The water is deep here.", "Basculegion could carry you across!"),
+                        "HM_ROCK_CLIMB": ("A sheer rock face.", "Sneasler could climb it!")}}
 
 
 def ride_words(story, item):

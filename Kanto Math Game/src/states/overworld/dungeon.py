@@ -259,9 +259,12 @@ def contest_entry(state):
 
 def skating(game):
     """Roller Skates on (Kalos, Jordan 11-29: X / Y's Roller Skates as faster walking): Rinka's gift in Santalune; every
-    step in Kalos then goes at running speed, Shift or not."""
+    step in Kalos then goes at running speed, Shift or not. Hisui (12-01): on Wyrdeer, called by the Celestica Flute once
+    Mai gives it - the same speed across Hisui's fields."""
     try:
         sm = game.story_manager
+        if sm.get_current_region() == "HISUI":
+            return bool(sm.story_flags.get("hi_ride_wyrdeer"))
         return sm.get_current_region() == "KALOS" and sm.inventory.get("ROLLER_SKATES", 0) > 0
     except Exception:
         return False
@@ -4038,8 +4041,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     and not (self.run.recipe.get("art") or {}).get("smash_wild"):   # (Soaring's Mirage spots: broken one at a time)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon breaks it)
-            elif str(what).startswith("climb:") and (self.game.story_manager.inventory.get("HM_ROCK_CLIMB", 0) > 0
-                                                     or self.game.story_manager.inventory.get("CLIMB_KIT", 0) > 0):   # (Orange 5.7's Climb Kit: the same walls, 11-17)
+            elif str(what).startswith("climb:") and (__import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_CLIMB")
+                                                     or self.game.story_manager.inventory.get("CLIMB_KIT", 0) > 0):   # (field(): Hisui's Sneasler too)   # (Orange 5.7's Climb Kit: the same walls, 11-17)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you scale it)
             elif str(what).startswith("whirl:") and flags.get(self._boulder_flag(t)):
@@ -5572,22 +5575,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)
             draw_frame(screen, view)
             return
-        self._draw_snow(screen, view)
+        self._draw_weather(screen, view)
         self._draw_rest(screen, view, fonts, at)
 
-    def _draw_snow(self, screen, view):
-        """The day's Snow falling over an outdoor route (12-01, src/world/weather_fx.py); not in a room or a cave."""
+    def _draw_weather(self, screen, view):
+        """The day's weather over an outdoor route - rain, harsh sun, sandstorm, snow (12-01, src/world/weather_fx.py:
+        a route's own weather, its climate's roll, the Weather Dial's rocks); not in a room or a cave."""
         from src.world import weather_fx
         lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
         i = getattr(self.run, "index", 0)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
-        if not (weather_fx.snowing(self.game, self.area_key) and weather_fx.outdoor_area(self.game, self.area_key)):
+        w = weather_fx.shown(self.game, self.area_key)
+        if not w:
             return
         _l = self._dl_live()
         if _l and getattr(_l[0], "indoor", False):
             return
-        weather_fx.draw_snow(screen, view)
+        weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
 

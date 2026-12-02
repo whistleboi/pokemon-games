@@ -70,6 +70,28 @@ go(bx - nx, by - ny)
 cur = until(("WildBattleState",), 300)
 check(type(cur).__name__ == "WildBattleState" and 900 in [getattr(p, "id", None) for p in vars(cur).values() if hasattr(p, "id") and hasattr(p, "level")],
       f"walking up to it: the Noble battle ({type(cur).__name__})")
+if type(cur).__name__ == "WildBattleState":
+    from src.world import noble as _nb
+    nb = getattr(cur, "noble", None)
+    check(nb and nb["gauge"] == 4 and nb["balm"] == "FOREST_BALM", f"a Noble battle: a frenzy gauge of 4 ({nb})")
+    story.inventory["FOREST_BALM"] = 10
+    cur.setup_action_menu()
+    labels = [b.text if hasattr(b, "text") else getattr(b, "label", "") for b in cur.action_menu.buttons]
+    check(any("BALM" in str(l) for l in labels), f"a BALM button beside FIGHT / BAG / POKEMON / RUN ({labels})")
+    _nb.throw(cur)
+    check(getattr(cur, "_balm_throw", False) and cur.phase == "BATTLE", "BALM: the math problem comes up")
+    cur.resolve_turn(True)
+    cur.turn_actions.pop(0)()
+    check(nb["gauge"] == 3 and story.inventory["FOREST_BALM"] == 9, f"a right answer: a balm hits, a bar of frenzy gone ({nb['gauge']})")
+    _nb.throw(cur); cur.resolve_turn(False); cur.turn_actions.pop(0)()
+    check(nb["gauge"] == 3 and story.inventory["FOREST_BALM"] == 8, "a wrong answer: the balm misses")
+    cur.opponent_hp = max(1, cur.opp_max_hp // 4)
+    _nb.throw(cur); cur.resolve_turn(True); cur.turn_actions.pop(0)()
+    check(nb["gauge"] == 1, f"worn down to a quarter: a great hit, two bars ({nb['gauge']})")
+    _nb.throw(cur); cur.resolve_turn(True); cur.turn_actions.pop(0)()
+    check(nb["gauge"] == 0 and cur.opponent_hp == 0 and getattr(cur, "_noble_calmed", False) and not cur.turn_actions,
+          "the gauge empty: the Noble calms down - the battle is won")
+    cur.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/hisui_b1_noble.png")
 flags["hi_kleavor_calmed"] = True
 t = walked("DEERTRACK_HEIGHTS", (19, 106))
 t = town("HISUI_JUBILIFE", (35, 10), room="hall_1f")

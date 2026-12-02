@@ -492,8 +492,8 @@ def _more(m, text, opts, last_until):
     raise KeyError(text)
 
 
-LIAN = "sheet:hi_townsfolk_9.png"   # (stand-in: no fan sheet yet - ROADMAP_HISUI People)
-MAI = "sheet:hi_melli.png"          # (stand-in till Mai's recolour of Melli - Jordan 12-01: "mai can be derived from melli")
+LIAN = "sheet:hi_lian.png"   # (the wardens from the clan bases, Jordan 12-01: dev/builders/hisui_wardens.py)
+MAI = "sheet:hi_mai.png"
 IRIDA = "sheet:hi_irida.png"
 _more(_r["hall_3f"], "Commander Kamado", [
     _ev("Commander Kamado", KAMADO, {"flag": "hi_m6", "lines": [
@@ -525,11 +525,13 @@ _add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
 _add(_DH, "DEERTRACK_HEIGHTS", 21, 118, {"text": "Heights Camp", "action": "HEAL", "_look": GUARD_M})
 _GA = FIELD_MAPS["GRANDTREE_ARENA"]
 _add(_GA, "GRANDTREE_ARENA", 24, 46, [
-    _ev("Warden Lian", LIAN, {"flag": "hi_lian_battled", "heal": True, "lines": [
+    _ev("Warden Lian", LIAN, {"flag": "hi_lian_battled", "heal": True, "gift_item": {"FOREST_BALM": 10}, "lines": [
         "Lian: Mai sent you? I'm Lian, Lord Kleavor's warden. If you mean to face him, first face me!"],
         "battle": {"name": "Warden Lian", "class": "WARDEN", "sprite": "kamado.png", "team": [704], "levels": [15],
                    "rewards": {"balls": 3}, "dialogue": {"player_won": [
-                       "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena."]}}},
+                       "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena.",
+                       "Lian: Take these Forest Balms - Lord Kleavor loves them. Throw them at him to calm his frenzy!",
+                       "{player_name} received 10 Forest Balms!"]}}},
         ["hi_mai_met", "not:hi_lian_battled"]),
     _say("Warden Lian", "Lian: Lord Kleavor... please be careful.", _look=LIAN,
          condition=["hi_lian_battled", "not:hi_kleavor_calmed"]),

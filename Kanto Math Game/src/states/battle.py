@@ -1134,7 +1134,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             on_mega=self.activate_player_form if form else None,
             mega_label="PRIMAL" if form and form["form"] == "primal" else "MEGA",
             extra=([("Z-MOVE", self.activate_z, (230, 170, 40))] if self.z_option() else [])
-            + ([("TERA", self.activate_tera, (90, 190, 220))] if self.tera_option() else []),
+            + ([("TERA", self.activate_tera, (90, 190, 220))] if self.tera_option() else [])
+            + self._noble_buttons(),
         )
         self.action_menu.set_visibility(True)
         self._shadow_menu()
@@ -1143,6 +1144,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
             self.game.ui_manager.elements = [e for e in self.game.ui_manager.elements if not isinstance(e, BattleActionMenu)]
             self.game.ui_manager.add_element(self.action_menu)
+
+    def _noble_buttons(self):
+        """A Noble's BALM button (Hisui: src/world/noble.py)."""
+        if not getattr(self, "noble", None):
+            return []
+        from src.world import noble as _noble
+        return _noble.menu_buttons(self)
 
     def _open_bag(self):
         from src.states.systems import BagState
@@ -1496,6 +1504,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._blast_by = None
         if self.math_ui:
             self.math_ui.set_visibility(False)
+        if getattr(self, "_balm_throw", False):   # (a balm thrown at a Noble instead of a move: src/world/noble.py)
+            from src.world import noble as _noble
+            if _noble.take_turn(self, player_was_correct):
+                return
         self._apply_transforms()
         self._flinched = set()
         self._acts_second = None
@@ -2821,6 +2833,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
         self.game.ui_manager.draw(screen)
         self._snag_draw(screen)
+        if getattr(self, "noble", None):   # (a Noble's frenzy gauge: src/world/noble.py, Hisui 12-01)
+            from src.world import noble as _noble
+            _noble.draw(self, screen)
 
     def _draw_raid_allies(self, screen):
         """The Max Raid teammates, small, down the left: each trainer's name and Pokemon."""
@@ -3797,6 +3812,9 @@ class WildBattleState(TrainerBattleState):
 
         self.game.ui_manager.draw(screen)
         self._draw_catch_extras(screen, catching_now)
+        if getattr(self, "noble", None):   # (a Noble's frenzy gauge: src/world/noble.py, Hisui 12-01)
+            from src.world import noble as _noble
+            _noble.draw(self, screen)
 
     def _draw_catch_extras(self, screen, catching_now):
         if self.phase == "CATCH_PROMPT":  # the time left to decide, under YES / NO
