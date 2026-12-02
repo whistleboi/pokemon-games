@@ -2062,9 +2062,14 @@ _add6(JUB, "JUBILIFE_VILLAGE", 80, 31, [
 _CC["boss_spot"] = list(_reach_near(_CC, 75, 65))
 _SH = COAST_MAPS["SEASIDE_HOLLOW"]
 _SH["boss_spot"] = list(_far(_SH, "SEASIDE_HOLLOW"))
-_add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), _say(
-    "A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
-    condition=["beat_hoenn_champion", "not:hi_manaphy_caught"]))
+_add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), [
+    _say("A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
+         condition=["beat_hoenn_champion", "not:hi_phione1"]),
+    # (Jordan 12-02: three Phione at once, in the evening, as PLA - a horde battle; then Manaphy at the back)
+    _ev("Three Phione", "mon:489", {"world": "hisui_requests", "horde": [489, 489, 489], "level": 50, "flag": "hi_phione1",
+                                    "lines": ["The song swells... three Phione rise from the water!"]},
+        ["beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904", "time:night", "not:hi_phione1"]),
+])
 
 # ================================================================================================= batch 8: Daybreak
 # (Numbers in this block are the game's SCRIPT numbers (sub_NNN); the requests' shown numbers: 201-208 = #95-102,
@@ -2173,14 +2178,22 @@ _add6(JUB, "JUBILIFE_VILLAGE", 66, 30, _ev("Warden Arezu", AREZU, {"flag": "hi_d
     "Arezu: Though a Diamond Clan friend swears she saw an outbreak of ALPHAS in the Crimson Mirelands...",
     "Mai: Alphas, gathering? Then the Mirelands are next."]}, ["hi_db_mmo1", "not:hi_db_arezu"]))
 
-# 204: your senior's battle at Ginkgo Landing, and the theory (trdata_trainer13_04A / 14_04A, its Sinnoh starter left out)
-_SR = _senior(["hi_db_mmo3", "not:hi_db_senior"], "{senior}: You fell from the sky, and you've solved so much... I need to"
-              " know I can keep up. Battle me - right here on the beach!",
-              event={"flag": "hi_db_senior", "heal": True,
-                     "battle": {"name": "Survey Corps Senior", "class": "GALAXY_TEAM", "sprite": "akari.png",
-                                "team": [35, 122, 398, 25], "levels": [61, 62, 62, 63], "rewards": {"balls": 5},
-                                "dialogue": {"player_won": ["Senior: Still not enough... Pikachu, you feel it too, right?"]}}})
-for _o, _spr in zip(_SR, ("akari.png", "rei.png")):
+# 204: your senior's battle at Ginkgo Landing, and the theory (trdata_trainer13_04A/B/C, 14_04A/B/C: Jordan 12-02 - the
+# senior brings the Sinnoh starter of your starter's type: Torterra for Rowlet, Infernape for Cyndaquil, Empoleon for
+# Oshawott; the starter screen's flag starter_hisui; none recorded (an old save): the team without it)
+_SR = []
+for _st, _sin in ((722, 389), (155, 392), (501, 395), (None, None)):
+    _SR += _senior(["hi_db_mmo3", "not:hi_db_senior"] + (["world:hisui_requests:starter:%d" % _st] if _st else
+                                                          ["not:starter_hisui"]),
+                   "{senior}: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me"
+                   " - right here on the beach!",
+                   event={"flag": "hi_db_senior", "heal": True,
+                          "battle": {"name": "Survey Corps Senior", "class": "GALAXY_TEAM", "sprite": "akari.png",
+                                     "team": [35, 122, 398] + ([_sin] if _sin else []) + [25],
+                                     "levels": [61, 62, 62] + ([63] if _sin else []) + [63], "rewards": {"balls": 5},
+                                     "dialogue": {"player_won": ["Senior: Still not enough... Pikachu, you feel it too,"
+                                                                 " right?"]}}})
+for _o, _spr in zip(_SR, ("akari.png", "rei.png") * 4):
     _o["event"]["battle"]["sprite"] = _spr
     _o["event"]["battle"]["name"] = _o["text"]
 _SR += _senior(["hi_db_senior"], "{senior}: The professor and I think the outbreaks gather round traces of the rift's energy."
@@ -2596,6 +2609,9 @@ _rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat
     battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
 _dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
 _dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+_show(62, "Dagero", V_M, ("J", 36, 38), 3, 387, ["Dagero: My river photo has a Pokemon with a pair of leaves on its head."
+                                                 " Find it and show me?"],
+      ["Dagero: A Turtwig! That's the one."], cond=["hi_rq44_done"])   # (Jordan 12-02: it's Turtwig)
 # -- the requests on the Hisui session's shop goods (12-02: crafted goods are bought - items.py FIELD, Jubilife and every
 # camp; its keys). PLA's gathered materials (Hearty Grains, Pop Pods, Crunchy Salt, Sand Radishes, Springy Mushrooms...)
 # aren't items in our game: each asks for the cake made from them instead (our pick). Still out: #18 (no Pokeshi Doll),

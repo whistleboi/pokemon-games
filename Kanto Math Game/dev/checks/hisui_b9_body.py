@@ -124,7 +124,7 @@ import re as _re
 from src.world import hisui_requests as HR
 asks = {int(_re.findall(r"\d+", c["event"]["flag"])[0]): (k, c) for k, c in every(
     lambda e: str(e.get("flag", "")).startswith("hi_rq") and str(e.get("flag", "")).endswith("_task"))}
-WAIT = {18, 26, 62}   # (no Pokeshi Doll item / no target-practice minigame / the photo's Pokemon isn't named)
+WAIT = {18, 26}   # (no Pokeshi Doll item yet / no target-practice minigame yet)
 BUILT = {15, 22, 47, 79, 92, 93}   # (earlier: the balloon races, the wisps, Shaymin, Darkrai)
 check(set(asks) | BUILT | WAIT == set(range(1, 95)), f"requests 1-94: {len(asks)} here, the rest built before or waiting"
       f" ({sorted(set(range(1, 95)) - set(asks) - BUILT - WAIT)})")
@@ -174,7 +174,7 @@ check(ch and ch[0]["event"].get("take") == {"GRAIN_CAKE": 3} and "hi_store_wares
       "#23: three Grain Cakes (the Hisui session's shop goods) -> Choy's new wares (hi_store_wares_1)")
 
 print("5) world events: a module that takes a flag or gift applies it itself (common.py hands world events straight on)")
-HANDLED = {"hisui_requests": {"give", "take", "meet"}}
+HANDLED = {"hisui_requests": {"give", "take", "meet", "horde"}}
 bad = []
 for k, c in every(lambda e: e.get("world") in ("hisui_outbreaks", "hisui_training", "hisui_reverie", "hisui_collect",
                                               "hisui_requests")):
@@ -186,5 +186,25 @@ story.player_team[:] = [_mon(25), _mon(548)]
 flags["hi_rq29_task"] = True
 HR.event(_St(), {"world": "hisui_requests", "give": 548, "flag": "hi_rq29_done", "gift": {"STAR_PIECE": 1}}, [], heardq.append)
 check(flags.get("hi_rq29_done") and "Star Piece" in " ".join(heardq[-1]), "a world event's flag and gift: set and given by the module")
+story.player_team[:] = team0
+
+print("6) Jordan's 12-02 picks: #62 is Turtwig; three Phione at once")
+k, c = asks[62]
+d62 = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq62_done"]
+check(d62 and "party_has:387" in d62[0]["condition"], "#62: Dagero's river photo - a Turtwig")
+ph = every(lambda e: e.get("horde") == [489, 489, 489])
+k, c = ph[0]
+x, y = next((xx, yy) for yy, r in enumerate(_tm[k]["art"]) for xx, ch in enumerate(r) if ch == ".")
+st = walked(k, (x, y))
+heard3 = []
+story.player_team[:] = [_mon(418, 50), _mon(458, 50), _mon(904, 50)]
+flags["beat_hoenn_champion"] = True
+HR.event(st, c["event"], [], heard3.append)
+settle(60)
+cur = g.current_state
+foes = getattr(cur, "next_state", None) or cur
+opp = [int(p.id) for p in (getattr(foes, "horde", None) or getattr(foes, "opponent_team", None) or [])]
+check(type(foes).__name__ == "HordeBattleState" or "HordeBattleState" in type(cur).__name__ or opp.count(489) == 3,
+      f"Seaside Hollow: three Phione at once - a horde battle ({type(cur).__name__}, {opp})")
 story.player_team[:] = team0
 print(f"##### {len(fails)} failures")

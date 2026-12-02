@@ -70,11 +70,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
     "SEASIDE_HOLLOW": {"id": 490, "name": "Manaphy", "level": 50, "victory_flag": "hi_manaphy_caught",
                        "condition": "hi_phione1", "won": ["Manaphy's song fades."],
                        "variants": [{"when": ["hi_manaphy_caught"], "id": 489, "name": "Phione", "victory_flag": "hi_phione_again",
-                                     "condition": "hi_manaphy_caught", "won": ["Phione swims off."]},
-                                    {"when": ["not:hi_phione1", "beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904"],
-                                     "id": 489, "name": "Phione", "victory_flag": "hi_phione1",
-                                     "condition": "received_starter_hisui",
-                                     "won": ["The Phione dives - and something bigger answers its call!"]}]},
+                                     "condition": "hi_manaphy_caught", "won": ["Phione swims off."]}]},   # (the first Phione: three at once, a horde - town_maps/hisui.py, Jordan 12-02)
     "GRUELING_GROVE": {"id": 416, "name": "Alpha Vespiquen", "level": 60, "victory_flag": "hi_vespiquen_beaten",
                        "condition": "hi_volo_lead", "won": ["The alpha Vespiquen drops - something gleams where it hovered."]},
     "LAVA_DOME_SANCTUM": {"id": 485, "name": "Heatran", "level": 70, "victory_flag": "hi_heatran_caught",

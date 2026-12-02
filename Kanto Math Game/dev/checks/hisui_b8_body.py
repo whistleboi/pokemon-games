@@ -85,8 +85,11 @@ for i, (area, camp) in enumerate(CAMP.items(), 1):
         check(ev(_tm[camp], "hi_db_mmo2_brief")["event"].get("gift_item") == {"AGUAV_BERRY": 10}, "Melli's Aguav Berries")
     if i == 3:
         sr = [c for c in opts(_tm["GINKGO_LANDING"]) if (c.get("event") or {}).get("flag") == "hi_db_senior"]
-        check(len(sr) == 2 and sr[0]["event"]["battle"]["team"] == [35, 122, 398, 25]
-              and sr[0]["event"]["battle"]["levels"] == [61, 62, 62, 63], "your senior's battle at Ginkgo Landing")
+        flags["starter_hisui"] = 722
+        lv8 = [c for c in sr if live(c)]
+        check(len(sr) == 8 and len(lv8) == 1 and lv8[0]["event"]["battle"]["team"] == [35, 122, 398, 389, 25]
+              and lv8[0]["event"]["battle"]["levels"] == [61, 62, 62, 63, 63],
+              f"your senior's battle at Ginkgo Landing: with Rowlet picked, their Torterra (Jordan 12-02) ({len(sr)}, {len(lv8)})")
         flags["hi_db_senior"] = True
         check(live(ev(J, "hi_db_trick_task")), "205: \"Mai\" asks you to the Secret Hollow")
         flags["hi_db_trick_task"] = True

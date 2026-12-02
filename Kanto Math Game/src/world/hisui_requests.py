@@ -5,10 +5,13 @@ hi_rq<number>_task / _done; the game's own shown request numbers).
 Conditions "world:hisui_requests:<arg>":
 - "item:<KEY>:<n>": at least n of an item (Poke Balls: the story's ball count, "POKE_BALLS").
 - "gender:<id>:<M|F>": a Pokemon of that species and gender with you.
+- "starter:<id>": the Hisui starter you picked was that one (the starter screen's flag "starter_hisui").
 Events {"world": "hisui_requests", ...}:
 - "give": <species>, "flag", "gift", "lines": hand over one of that species from your team (never your last Pokemon).
 - "take": {item: n}, "flag", "gift", "also_flags", "lines": hand over items (Poke Balls: the story's ball count).
 - "meet": <species>, "level", "flag", "at", "shiny": a set Pokemon at a spot meets you on the map (once: the flag).
+- "horde": [species, ...], "level", "flag": several wild Pokemon at once (src/states/battle_horde.py) - Seaside Hollow's
+  three Phione (Jordan 12-02).
 """
 
 
@@ -22,6 +25,8 @@ def condition(story, arg):
     if arg.startswith("item:"):
         _, key, n = arg.split(":")
         return _count(story, key) >= int(n)
+    if arg.startswith("starter:"):
+        return int(story.story_flags.get("starter_hisui") or 0) == int(arg[8:])
     if arg.startswith("gender:"):
         _, sid, g = arg.split(":")
         return any(p and int(p.id) == int(sid) and str(getattr(p, "gender", "")).upper() == g.upper()
@@ -70,6 +75,22 @@ def event(state, ev, lines, show):
             story.story_flags[f] = True
         _gift(game, ev.get("gift"), out)
         return show(out)
+    if ev.get("horde"):
+        from src.pokemon.data import Pokemon
+        from src.states.battle_horde import HordeBattleState
+        mons = []
+        for sid in ev["horde"]:
+            p = Pokemon(game.loader.fetch_specific(int(sid)), game.assets, size_mult=3.125)
+            p.level = int(ev.get("level") or 20)
+            p.current_hp = p.get_max_hp()
+            mons.append(p)
+        if ev.get("flag"):
+            story.story_flags[ev["flag"]] = True
+        battle = HordeBattleState(game, mons, story.current_area_key)
+        if out:
+            from src.states.overworld.common import _say_then
+            return _say_then(state, out, lambda: game.change_state(battle))
+        return game.change_state(battle)
     if ev.get("meet"):
         if ev.get("flag"):
             story.story_flags[ev["flag"]] = True

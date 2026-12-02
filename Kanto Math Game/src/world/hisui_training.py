@@ -69,7 +69,9 @@ def regular_info(game, key):
         from src.world.hisui_story import RUNAWAYS   # (the starter line with you picks the team, as PLA)
         party = {getattr(p, "id", None) for p in game.story_manager.player_team if p}
         evo = {722: (722, 723, 724, 2054), 155: (155, 156, 157, 2043), 501: (501, 502, 503, 2046)}
-        pick = next((str(s) for s in RUNAWAYS if party & set(evo[s])), None)
+        pick = str(game.story_manager.story_flags.get("starter_hisui") or "") or None   # (the starter screen's pick)
+        if pick not in ("722", "155", "501"):   # (an old save: the starter line with you)
+            pick = next((str(s) for s in RUNAWAYS if party & set(evo[s])), None)
         if pick and e.get("by_starter", {}).get(pick):
             e.update(e["by_starter"][pick])
         return battle_info(game, e, name=name, sprite=name.lower() + ".png")
