@@ -285,6 +285,7 @@ class DoubleBattleState(TrainerBattleState):
             self._form_msgs.extend(self.mv_on_entry(mon))
             self._form_msgs.extend(self.entry_hazards(mon))
             self._form_msgs.extend(self.ability_on_entry(mon))
+            self._form_msgs.extend(self.held_on_entry(mon))   # (a terrain seed, 12-02)
         seen.intersection_update({id(m) for m in self.p_slots + self.o_slots if m is not None})
         self._focus(*keep)
 

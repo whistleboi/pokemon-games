@@ -36,7 +36,14 @@ FLINCH_ITEMS = {"KINGS_ROCK", "RAZOR_FANG"}
 HP_BERRIES = {"ORAN_BERRY": 10, "SITRUS_BERRY": 0.25, "BERRY_JUICE": 20}
 STATUS_BERRIES = {"CHERI_BERRY": ("paralysis",), "CHESTO_BERRY": ("sleep",), "PECHA_BERRY": ("poison", "toxic"),
                   "RAWST_BERRY": ("burn",), "ASPEAR_BERRY": ("freeze",)}
+SEEDS = {"GRASSY_SEED": ("grassy", "DEFENSE"), "MISTY_SEED": ("misty", "SPDEF"),   # (12-02: Gen 7's terrain seeds -
+         "ELECTRIC_SEED": ("electric", "DEFENSE"), "PSYCHIC_SEED": ("psychic", "SPDEF")}   #  its terrain up: +1, used up)
 STAT_WORD = {"ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+
+
+def movelib_info(battle, name):
+    from src.pokemon import moves as movelib
+    return movelib.info(battle.game, name)
 
 
 class HeldItemEffects:
@@ -219,6 +226,17 @@ class HeldItemEffects:
             self._lose_item(defender)                                                         #  B2W2: Route 20's autumn Barb, 11-20)
             self._get_item(attacker, "STICKY_BARB")
             lines.append(f"The Sticky Barb stuck to {self._label(attacker)}!")
+        survived = damage < defender_hp and self._hp(defender) > 0
+        if survived and self.held(defender) == "CELL_BATTERY" and                 str(self.held_move_type(attacker, name, movelib_info(self, name)).get("type") or "").upper() == "ELECTRIC":
+            self.consume_held(defender)   # (an Electric move hit it: Attack +1, used up - Gen 5)
+            lines += [f"{self._label(defender)} used its Cell Battery!"] + self.change_stages(defender, [["ATTACK", 1]])
+        if survived and self.held(defender) == "RED_CARD" and self._hp(attacker) > 0:   # (the attacker is sent back,
+            self.consume_held(defender)                                                 #  another comes in at random;
+            lines.append(f"{self._label(defender)} held up its Red Card against {self._label(attacker)}!")   # a wild one flees)
+            lines += self._force_out(defender, attacker, self._label(attacker))
+        elif survived and self.held(defender) == "EJECT_BUTTON" and self._bench(defender)                 and self._queue_switch("pivot", defender):   # (its holder switches out, its trainer picking who's next)
+            self.consume_held(defender)
+            lines.append(f"{self._label(defender)} is switched out with the Eject Button!")
         if self.held(attacker) == "LIFE_ORB" and self._hp(attacker) > 0 and self.ab(attacker) != "MAGICGUARD":
             self._adjust_hp(attacker, -max(1, self._max_hp(attacker) // 10))
             lines.append(f"{self._label(attacker)} lost some of its HP!")
@@ -226,6 +244,33 @@ class HeldItemEffects:
             self._adjust_hp(attacker, max(1, min(damage, defender_hp) // 8))
             lines.append(f"{self._label(attacker)} restored a little HP using its Shell Bell!")
         return lines
+
+    def held_seed(self, mon):
+        """A terrain seed (Grassy, Misty, Electric, Psychic Seed) with its terrain up: a stat +1, used up. Returns lines."""
+        item = self.held(mon) if mon is not None and self._hp(mon) > 0 else None
+        if item not in SEEDS or self.terrain() != SEEDS[item][0]:
+            return []
+        self.consume_held(mon)
+        return [f"{self._label(mon)} used its {self._item_name(item)}!"] + self.change_stages(mon, [[SEEDS[item][1], 1]])
+
+    def held_seeds_all(self):
+        """Every Pokemon out: its seed, now the terrain has changed. Returns lines."""
+        lines = []
+        for side in ("player", "opponent"):
+            for mon in self.battlers(side):
+                lines += self.held_seed(mon)
+        return lines
+
+    def held_on_entry(self, mon):
+        """Coming in: a seed whose terrain is up. Returns lines."""
+        return self.held_seed(mon)
+
+    def held_intimidated(self, mon):
+        """Intimidate turned on it: an Adrenaline Orb raises its Speed (used up - Gen 7). Returns lines."""
+        if self.held(mon) != "ADRENALINE_ORB" or self._hp(mon) <= 0 or self.stages(mon).get("SPEED", 0) >= 6:
+            return []
+        self.consume_held(mon)
+        return [f"{self._label(mon)} used its Adrenaline Orb!"] + self.change_stages(mon, [["SPEED", 1]])
 
     def held_drain_mult(self, mon):
         return 1.3 if self.held(mon) == "BIG_ROOT" else 1.0

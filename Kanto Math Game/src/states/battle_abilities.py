@@ -158,6 +158,7 @@ class AbilityEffects:
                     lines += self.change_stages(foe, [["ATTACK", -1]], by_foe=True)
                 if fa == "RATTLED":
                     lines += self.change_stages(foe, [["SPEED", 1]])
+                lines += self.held_intimidated(foe)   # (an Adrenaline Orb: Speed +1, 12-02)
         elif a == "DOWNLOAD" and foe:
             dfn = foe.stat_value("DEFENSE") * self.stat_mult(foe, "DEFENSE")
             sdf = foe.stat_value("SPDEF") * self.stat_mult(foe, "SPDEF")
