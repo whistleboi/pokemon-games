@@ -37,7 +37,7 @@ JORDAN = {
     "melli": "dm15rbr", "townsfolk_7": "dm1uugk", "townsfolk_8": "dm1uugu", "townsfolk_9": "dm1uugy",
     "townsfolk_10": "dm1uuh5", "townsfolk_11": "dm1uv4f", "cyllene": "dm1uv4m", "beni": "dm1uv4q-2396",
     "townsfolk_14": "dm1uv4q-b8e2", "vessa": "dm1uv4q-d59c", "townsfolk_16": "dm1uv51-302f",
-    "townsfolk_17": "dm1uv51-68b5", "colza": "dm1uv54", "townsfolk_19": "dm1uv5d", "townsfolk_20": "dm1uv5l",
+    "townsfolk_17": "dm1uv51-68b5", "colza": "dm1uv54", "laventon": "dm1uv5d", "townsfolk_20": "dm1uv5l",
     "townsfolk_21": "dm1uv5r-1b12", "townsfolk_22": "dm1uv5r-4784", "townsfolk_23": "dm1uv5r-5dc7",
 }
 
@@ -134,6 +134,10 @@ def main():
         shutil.copyfile(os.path.join(src, hits[0]), os.path.join(out, "hi_%s.png" % name))
     for name, f in APOTHEOSIS.items():
         shutil.copyfile(os.path.join(src, PACK, "Characters", f), os.path.join(out, "hi_%s.png" % name))
+    import hisui_zisu   # (Zisu: sheet 16 with red hair and a big ponytail, Jordan 12-01)
+    hisui_zisu.zisu(os.path.join(out, "hi_zisu.png"))
+    import hisui_recolour   # (Kamado: Jordan's template, colours swapped, 12-01)
+    hisui_recolour.main(out)
     print("wrote %d Zender + Jordan's + %d Apotheosis sheets%s" % (len(ZENDER) + len(JORDAN) - len(bad), len(APOTHEOSIS),
                                                         ("; failed: " + "; ".join(bad)) if bad else ""))
 

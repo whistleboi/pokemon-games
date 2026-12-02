@@ -17,7 +17,7 @@ partner and Volo, a Ginkgo Guild merchant, battles you; in the Obsidian Fieldlan
 boy, Rei for a girl) gives you Kamado's entry trial - catch a Bidoof, a Starly and a Shinx; Kamado makes you a member;
 Cyllene sets you up; Laventon gives the Pokedex and asks for a Buizel; Cyllene's first star; the Training Grounds, where
 your senior battles you. Flags hi_*; conditions and events src/world/hisui_story.py.
-Stand-in sheets until Jordan's fan sheets arrive (ROADMAP_HISUI "People"): Laventon, Kamado, Zisu.
+No stand-in sheets left in the pilot (12-01).
 """
 import json
 import os
@@ -30,9 +30,9 @@ W = "world:hisui_story:"
 KEYS = {"JUBILIFE_VILLAGE": "HISUI_JUBILIFE"}   # (geo key -> map key where the plain name is taken)
 
 # The cast's sheets (hi_*.png: dev/builders/hisui_people.py). Stand-ins marked.
-LAVENTON = "sheet:hi_townsfolk_21.png"   # (stand-in: no fan sheet yet)
-KAMADO = "sheet:hi_townsfolk_23.png"     # (stand-in)
-ZISU = "sheet:hi_security_f.png"         # (stand-in)
+LAVENTON = "sheet:hi_laventon.png"      # (Jordan 12-01: sheet 19 of his saves)
+KAMADO = "sheet:hi_kamado.png"           # (Jordan 12-01: his template, colours swapped - hisui_recolour.py)
+ZISU = "sheet:hi_zisu.png"               # (Jordan 12-01: sheet 16, red hair + a big ponytail: hisui_zisu.py)
 CYLLENE, VOLO, AKARI, REI = "sheet:hi_cyllene.png", "sheet:hi_volo.png", "sheet:hi_akari.png", "sheet:hi_rei.png"
 ANVIN, NURSE, GUARD_M, GUARD_F = "sheet:hi_anvin.png", "sheet:hi_nurse.png", "sheet:hi_security_m.png", "sheet:hi_security_f.png"
 
@@ -242,7 +242,7 @@ _add(JUB, "JUBILIFE_VILLAGE", 74, 27, [
 _add(JUB, "JUBILIFE_VILLAGE", 79, 29, _say(
     "Security Corps", "Guard: Beyond this gate are the Obsidian Fieldlands. Wild Pokemon there aren't like the ones in"
     " the village - stay sharp!", _look=GUARD_M))
-_add(JUB, "JUBILIFE_VILLAGE", 52, 31, {"text": "General Store", "action": "SHOP", "_look": "sheet:hi_townsfolk_19.png"})
+_add(JUB, "JUBILIFE_VILLAGE", 52, 31, {"text": "General Store", "action": "SHOP", "_look": "sheet:hi_townsfolk_22.png"})
 _add(JUB, "JUBILIFE_VILLAGE", 35, 29, _say(
     "Anvin", "Anvin: Welcome to the Craftworks! Come inside if you need Poke Balls - we make 'em fresh.", _look=ANVIN))
 _add(JUB, "JUBILIFE_VILLAGE", 26, 50, _say(
