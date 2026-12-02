@@ -38,6 +38,20 @@ for key, who, plate in (("GRANDTREE_ARENA", "Warden Lian", "INSECT_PLATE"), ("DE
                         ("GINKGO_LANDING", "Warden Iscan", "SPLASH_PLATE"), ("FIRESPIT_ISLAND", "Warden Iscan", "FLAME_PLATE")):
     check(plate in gifts(key, who), f"{who} ({key}): the {plate.replace('_', ' ').title()}")
 
+# (a "world" event's own flag and gifts: the story runner leaves them to hisui_story - Mai's flute and plate, 12-02)
+from src.world import hisui_story as _hsx
+_mai = next(c for c in opts(_tm["DEERTRACK_HEIGHTS"], "Warden Mai") if (c.get("event") or {}).get("flag") == "hi_ride_wyrdeer")
+
+
+class _SX:
+    pass
+
+
+_sx = _SX(); _sx.game = g
+_inv0 = story.inventory.get("MIND_PLATE", 0)
+_hsx.event(_sx, dict(_mai["event"]), [], lambda l: None)
+check(flags.get("hi_ride_wyrdeer") and story.inventory.get("CELESTICA_FLUTE", 0) >= 1 and story.inventory.get("MIND_PLATE", 0) == _inv0 + 1,
+      "Mai's world event: its flag, the Celestica Flute and the Mind Plate")
 print("2) the Celestica Flute picks your ride")
 for _f in ("hi_met_laventon", "hi_to_village", "hi_kamado_met", "hi_rested", "received_starter_hisui", "hi_joined",
            "received_pokedex_hisui", "hi_ride_wyrdeer", "hi_ride_ursaluna", "hi_ride_basculegion"):
