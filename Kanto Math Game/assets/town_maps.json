@@ -2559909,7 +2559909,7 @@
    "<\"cccc.....\".................cccccccc....ccc...............\"c........................cccc......c..........cc",
    "<ccccc.\"....\"................cccccccc....c................\"\"\"\"......\"\"................cccc........c........c",
    "cccccc\"\"..\"\"\"...................ccc.....cc................\"\"....c.c\"cc\".................ccccc...............",
-   "ccccccc.\".\"....................cccc....cc.................\"ccc.ccccccccccc...............cccccccc..cc.......",
+   "ccccccc.\".\"..........N.........cccc....cc.................\"ccc.ccccccccccc...............cccccccc..cc.......",
    "cccccc\"\"\"\"\"....................ccc....c.........c........ccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\"\"\"\"..................ccc....c................ccccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\".\".\"..................cc............cc....cccccccccccccc\"cc\"\".cccccc............cccccccccc........",
@@ -2560015,6 +2560015,44 @@
      "_look": "sheet:hi_mai.png",
      "condition": [
       "hi_ride_wyrdeer"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Taggart: Balloon races, on the wings of a Braviary! Come back once one carries you."
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "not:hi_ride_braviary"
+     ]
+    },
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "minigame": "balloon_race",
+      "course": "ha_area01",
+      "prize_flag": "hi_balloon_ha_area01",
+      "prize": {
+       "STAR_PIECE": 1,
+       "RARE_CANDY": 2
+      },
+      "won": [
+       "Taggart: Splendid flying! Here's your prize."
+      ],
+      "lines": [
+       "Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"
+      ]
+     },
+     "condition": [
+      "hi_ride_braviary"
      ]
     }
    ],
@@ -2595089,7 +2595127,7 @@
    "<.cccc...........c...........cc....ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.c....c...c.....cc............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.N......cc........................ssoooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<.......Ncc....c...............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<.......NccN...c...............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<..............c..c............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<................c.............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.......c.....c....................sssooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2595236,7 +2595274,45 @@
     "condition": [
      "not:world:hisui_story:banished"
     ]
-   }
+   },
+   [
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Taggart: Balloon races, on the wings of a Braviary! Come back once one carries you."
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "not:hi_ride_braviary"
+     ]
+    },
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "minigame": "balloon_race",
+      "course": "ha_area03",
+      "prize_flag": "hi_balloon_ha_area03",
+      "prize": {
+       "STAR_PIECE": 2,
+       "RARE_CANDY": 3
+      },
+      "won": [
+       "Taggart: Splendid flying! Here's your prize."
+      ],
+      "lines": [
+       "Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"
+      ]
+     },
+     "condition": [
+      "hi_ride_braviary"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "0,0": [
@@ -2596209,7 +2596285,7 @@
    "ccccccccccccccccc\"\"........cc........cc................cccc..c.ccc.....cc..ccc...........\"\"\"\"cccccc.ccccccccccccccc..cccccccccc....c.ccccccccccc\"\"..cc",
    "ccccccccccccccccc\"\"\"\"\".....cc........cc....cccc.................c...cc.ccNccccc...............ccccc/cccccccccccccc...ccccccccccccccc/ccccccc....\"\"\"..>",
    "ccccccccccccccccccc\"\"\"ccc...c......ccccc.ccccccc...........c...cc.c.cccc.c....c.................ccc/ccccccccccccc......ccccccccccccc/cccccc..........>",
-   "cccccccccccccccccccccccccccc......ccccccccccccccccc........c........c..N.........................cc/cccccccccccc.........ccccccccccc/cccc............>",
+   "cccccccccccccccccccccccccccc......ccccccccccccccccc........c........c..N....N....................cc/cccccccccccc.........ccccccccccc/cccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N.....................................................\"ccccccccc.ccc.......cc....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc............................................................//..\"\"...cccc.............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.c..cc.....N....................................................cccc\"\"c..cccc.............>",
@@ -2596482,6 +2596558,44 @@
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
    },
+   [
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Taggart: Balloon races, on the wings of a Braviary! Come back once one carries you."
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "not:hi_ride_braviary"
+     ]
+    },
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "minigame": "balloon_race",
+      "course": "ha_area04",
+      "prize_flag": "hi_balloon_ha_area04",
+      "prize": {
+       "COMET_SHARD": 1,
+       "RARE_CANDY": 3
+      },
+      "won": [
+       "Taggart: Splendid flying! Here's your prize."
+      ],
+      "lines": [
+       "Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"
+      ]
+     },
+     "condition": [
+      "hi_ride_braviary"
+     ]
+    }
+   ],
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2606001,7 +2606115,7 @@
    "cccccccccccccccccccc....ccccccc.......ccc.cc..............c/cc....cc....ccccc...............................cc.........>",
    "cccccccccccccccccccc.......cccc/.....cccccccc......cc.......ccc...c........cc.................c............cccc........>",
    "ccccccccccccccccccccc........cc/cc...cccccccc.c......c.......cccc.c........cc.................cc............ccc........>",
-   "cccccccccccccccccccccc........./cc...ccccc.c..cc.....cc.......cccccc.......cc.N................c.............c.........>",
+   "cccccccccccccccccccccc........./cc...ccccc.c..cc.....cc.......cccccc.......cc.NN...............c.............c.........>",
    "cccccccccccccccccccccc/...............ccc.....cc.....cc.........ccccc.....cc...........................................>",
    "cccccccccccccccccccccc/cc..............cc................c.......cccc/....cc.................................../.......>",
    "ccccccccccccccccccccc...ccc...///........................cc........cc/c..ccc..ccccccc...........................ccc....>",
@@ -2606132,7 +2606246,45 @@
     "text": "Icepeak Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
-   }
+   },
+   [
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Taggart: Balloon races, on the wings of a Braviary! Come back once one carries you."
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "not:hi_ride_braviary"
+     ]
+    },
+    {
+     "text": "Balloon race",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "minigame": "balloon_race",
+      "course": "ha_area05",
+      "prize_flag": "hi_balloon_ha_area05",
+      "prize": {
+       "COMET_SHARD": 1,
+       "RARE_CANDY": 5
+      },
+      "won": [
+       "Taggart: Splendid flying! Here's your prize."
+      ],
+      "lines": [
+       "Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"
+      ]
+     },
+     "condition": [
+      "hi_ride_braviary"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "13,0": [
