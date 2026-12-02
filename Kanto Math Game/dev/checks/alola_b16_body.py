@@ -106,8 +106,8 @@ _tot = {(k, r) for k, r, m in _parts for c in _opts_of(m.get("people") or [])
 check(len({k for k, r in _tot}) == 7, f"Sun and Moon's seven Totems, each in its den after the title ({sorted(_tot)})")
 _hid = [v for k, r, m in _parts for v in (m.get("hidden") or {}).values()]
 check(_hid.count("TOTEM_STICKER") >= 90, f"Totem Stickers where Ultra Moon puts them ({_hid.count('TOTEM_STICKER')} of its 98)")
-check(_hid.count("ZYGARDE_CELL") >= 80 and _hid.count("ZYGARDE_CORE") == 5,
-      f"Zygarde Cells and Cores ({_hid.count('ZYGARDE_CELL')} + {_hid.count('ZYGARDE_CORE')})")
+check(_hid.count("ZYGARDE_CELL") == 0 and _hid.count("ZYGARDE_CORE") == 0,   # (12-02, Jordan: Ultra Sun / Ultra Moon only)
+      f"no Zygarde Cells or Cores on the maps, as in Ultra Sun / Ultra Moon ({_hid.count('ZYGARDE_CELL')} + {_hid.count('ZYGARDE_CORE')})")
 _so = [c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and c.get("event")]
 check(len(_so) >= 10 and any("al_samson100" in str(c["condition"]) for c in _so) and len([c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and not c.get("event", {}).get("gift_pokemon")]) == 1, f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
 story.inventory["TOTEM_STICKER"] = 40

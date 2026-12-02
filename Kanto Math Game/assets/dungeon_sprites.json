@@ -143,6 +143,7 @@
     "ALOLA_ROUTE_16:Man": {"sheet": "kx_man.png"},
     "ALOLA_ROUTE_16:Nurse": {"sheet": "al_nurse.png"},
     "ALOLA_ROUTE_16:Old woman": {"sheet": "kx_veteran_f.png"},
+    "ALOLA_ROUTE_16:Reassembly Unit": {"sheet": "obj_power_panel.png"},
     "ALOLA_ROUTE_16:Sina": {"sheet": "kx_sina.png"},
     "ALOLA_ROUTE_16:Swimmer": {"sheet": "kx_swimmer_m.png"},
     "ALOLA_ROUTE_16:Team Skull Grunt": {"sheet": "al_skull_m.png"},

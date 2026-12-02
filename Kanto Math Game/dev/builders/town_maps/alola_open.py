@@ -256,3 +256,15 @@ for _o in _opts19(MAPS["ALTAR_SUNNE_MOONE"]["rooms"]["top"]):
         _o["event"]["travel"] = "ULTRA_MEGALOPOLIS"
         _o["event"]["land_floor"] = [0] + ULTRA_MEGALOPOLIS["landings"][0]
         _o["event"]["lines"][-1] = "(You fly through Ultra Space... and land in a city without light.)"
+
+# ---------------------------------------------------------------- A6: Zygarde as Ultra Sun / Ultra Moon have it (12-02)
+# Jordan: USUM only - no Cells / Cores on the maps (alola.py places none now); the Aether Base's Reassembly Unit splits a
+# Zygarde from your party into Cells (alola_side zygarde_split), once you have the Cube.
+_abr = MAPS["ALOLA_ROUTE_16"]["rooms"]["aether_base"]
+for _o in _opts19(_abr):
+    if _o.get("text") == "Aether Scientist":
+        _o["condition"] = ["not:al_sina_cube"]
+_add_person(_abr, *_art_near(_abr, 12, 6), {"text": "Reassembly Unit", "action": "EVENT", "no_tag": True,
+                                            "_look": "sheet:obj_power_panel.png", "condition": ["al_sina_cube"],
+                                            "event": {"world": "alola_side", "zygarde_split": True,
+                                                      "lines": ["(The Reassembly Unit. Split a Zygarde into Cells?)"]}})
