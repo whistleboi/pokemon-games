@@ -24,7 +24,12 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          # (batch 5: the Icelands)
          "WHITEOUT_VALLEY": "Whiteout Valley", "ICEPEAK_CAMP": "Icepeak Camp", "ICEPEAK_ARENA": "Icepeak Arena",
          "ICE_ROCK": "Arena's Approach", "HISUI_LAKE_ACUITY": "Lake Acuity", "SNOWPOINT_TEMPLE_1F": "Snowpoint Temple 1F",
-         "SNOWPOINT_TEMPLE_2F": "Snowpoint Temple 2F", "SNOWPOINT_TEMPLE_TOP": "Snowpoint Temple (top)"}
+         "SNOWPOINT_TEMPLE_2F": "Snowpoint Temple 2F", "SNOWPOINT_TEMPLE_TOP": "Snowpoint Temple (top)",
+         # (batch 6, hisui-2)
+         "ANCIENT_RETREAT": "Ancient Retreat", "HISUI_VERITY_CAVERN": "Verity Cavern", "HISUI_VALOR_CAVERN": "Valor Cavern",
+         "HISUI_ACUITY_CAVERN": "Acuity Cavern", "STONE_PORTAL": "Stone Portal", "TEMPLE_OF_SINNOH": "Mount Coronet",
+         "TEMPLE_STAIRWAY": "Temple of Sinnoh", "TEMPLE_STAIRWAY_TOP": "Temple of Sinnoh",
+         "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
               ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
@@ -48,6 +53,16 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "condition": "hi_volcano_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "VOLCANO_BALM"},
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
+    # (batch 6, hisui-2: the lake caverns' alphas - catchable, as in the game)
+    "HISUI_VERITY_CAVERN": {"id": 2052, "name": "Alpha Goodra", "level": 58, "victory_flag": "hi_goodra_beaten",
+                            "condition": "hi_cogita_duty",
+                            "won": ["The alpha Goodra settles. Something stirs deeper in the cavern..."]},
+    "HISUI_VALOR_CAVERN": {"id": 904, "name": "Alpha Overqwil", "level": 58, "victory_flag": "hi_overqwil_beaten",
+                           "condition": "hi_cogita_duty",
+                           "won": ["The alpha Overqwil backs off. Something stirs deeper in the cavern..."]},
+    "HISUI_ACUITY_CAVERN": {"id": 2049, "name": "Alpha Zoroark", "level": 58, "victory_flag": "hi_zoroark_beaten",
+                            "condition": "hi_cogita_duty",
+                            "won": ["The alpha Zoroark's illusion fades. Something stirs deeper in the cavern..."]},
     # (batch 4, hisui-2: the Noble Electrode at Moonview Arena)
     "SNOWPOINT_TEMPLE_TOP": {"id": 2050, "name": "Sabi's Braviary", "level": 54, "victory_flag": "hi_braviary_won",
                              "condition": "hi_sabi_battled", "no_catch": True,
