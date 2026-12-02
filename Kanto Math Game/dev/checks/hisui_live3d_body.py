@@ -66,7 +66,7 @@ def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=()):
     return fl
 
 
-def _rooms(pairs):
+def _rooms(pairs, least=15):
     """Rooms that open off a batch's field maps: drawn indoors, 15+ open tiles, and each one's door pairs with the map outside."""
     for k, out in pairs:
         e = _geo[k]
@@ -74,7 +74,7 @@ def _rooms(pairs):
         n = sum(r.count(".") for r in e["rows"])
         to = {d.get("to") for d in e["doors"]}
         back = {d.get("to") for d in _geo[out]["doors"]}
-        check(sc is not None and sc.indoor and n >= 15 and out in to and k in back,   # (15: the Pearl clan's tents)
+        check(sc is not None and sc.indoor and n >= least and out in to and k in back,   # (15: the Pearl clan's tents)
               f"{k}: drawn indoors, {n} open, its door pairs with {out}'s")
 
 
@@ -233,6 +233,9 @@ for _k, _min, _to in (("TEMPLE_STAIRWAY", 250, {"TEMPLE_STAIRWAY_TOP"}), ("TEMPL
           and all(_geo[d["to"]]["rows"][d["arrive"][1]][d["arrive"][0]] == "." for d in _ds),
           f"{_k}: drawn live, walked surface by surface in one piece ({_b} of {_n} tiles, want {_min}+), doors only "
           f"{sorted(_to) or 'none (the story moves you in)'}" + (" - the stairway shortened to half: its landings joined, a link a column" if _to else ""))
+
+print("10) the Clothier and the Hairdresser: their rooms, a door beside each keeper in Jubilife (Jordan 12-02)")
+_rooms([("CLOTHIER", "JUBILIFE_VILLAGE"), ("HAIRDRESSER", "JUBILIFE_VILLAGE")], least=10)   # (the Clothier's shop: 11)
 
 _bad = []   # (the five Noble arenas, at their battle walls' centres (metres): walked into from the map round them)
 for _k, _cx, _cz in (("GRANDTREE_ARENA", 905, 905), ("DIAMOND_SETTLEMENT", 415, 122), ("FIRESPIT_ISLAND", 836, 127),
