@@ -32,7 +32,42 @@ WARDENS = {   # name: (clan base, head donor or None, hair colour or None[, coat
     # (Coin of the Miss Fortune sisters, Jordan 12-01: "use the pearl clan base and swap whatever is needed to match her
     #  look" - dark blue hair with bangs and pointed tufts, a cream jacket over a brown vest)
     "coin": ("pearl_clan", "woman", (46, 70, 150), (196, 150, 96)),
+    # (her sisters, Jordan 12-02 with the game's pictures: Charm, the eldest - grey hair swept to one side, a purple coat
+    #  with a cream fur collar; Clover - black hair in two long pigtails, a yellow coat over a blue vest. Jordan: hair that
+    #  sits naturally over the head - Charm the Diamond member's swept bob; Clover, an ex-Diamond member, the same fuller
+    #  head with its swept fringe, in black (the Pearl base's own head looked squished, Jordan 12-02))
+    "charm": ("pearl_clan", "diamond_clan", (150, 140, 165), (98, 80, 152)),
+    "clover": ("pearl_clan", "diamond_clan", (24, 24, 28), (214, 172, 60)),
 }
+PIGTAILS = {"clover": ((24, 24, 28), (52, 52, 58), (84, 84, 94), (60, 170, 180))}   # (outline, hair, shine, the ties)
+
+
+def _pigtails(out, name):
+    """Two long pigtails hanging from the sides of the head (Clover's): drawn on each frame, both sides facing you or
+    away, the far side's only when turned (row 1 faces left, row 2 right)."""
+    line, hair, shine, tie = PIGTAILS[name]
+    for row in range(4):
+        for col in range(4):
+            cx, cy = col * 64, row * 64
+            bb = _cell_box(out, cx, cy)
+            if not bb:
+                continue
+            top = bb[1]
+            xs = [x for y in range(top, top + 16) for x in range(64) if out.getpixel((cx + x, cy + y))[3]]
+            left, right = min(xs), max(xs)
+            y0 = top + 10
+            sides = {0: (left - 2, right - 1), 3: (left - 2, right - 1), 1: (right - 2,), 2: (left - 1,)}[row]
+            for sx in sides:
+                for dy in range(15):
+                    for dx in range(4):
+                        x, y = sx + dx, y0 + dy
+                        if not (0 <= x < 64 and 0 <= y < 64):
+                            continue
+                        if out.getpixel((cx + x, cy + y))[3] and row in (1, 2):
+                            continue   # (a turned head's far tail stays behind it)
+                        edge = dx in (0, 3) or dy == 14
+                        c = tie if dy in (0, 1) and not edge else line if edge else shine if dx == 1 and dy % 4 < 2 else hair
+                        out.putpixel((cx + x, cy + y), c + (255,))
 
 
 def _skin(c):
@@ -140,6 +175,12 @@ def make(name):
                         if p[3] and p[:3] in shade:
                             out.putpixel((cx + x, cy + y), shade[p[:3]] + (p[3],))
                             neck.add((x, y))
+            if hair and donor is None:   # (the base's own hair: its neck and sideburn pixels go with it)
+                own = _hair_colours(base, cx, cy, bb)
+                for y in range(bb[3] - chin, min(64, bb[3] - chin + 14)):
+                    for x in range(64):
+                        if out.getpixel((cx + x, cy + y))[:3] in own:
+                            neck.add((x, y))
             if hair:
                 th, ts, tv = colorsys.rgb_to_hsv(*(x / 255.0 for x in hair))
                 for y in range(0, min(64, bb[3] - chin + 14)):
@@ -158,6 +199,8 @@ def make(name):
                         if p[3] == 255 and v > 0.14 and s_ > 0.1 and not _skin(p):   # (pastels too: the Pearl outfit)
                             r, g, b = colorsys.hsv_to_rgb(th, ts, min(1, v * (0.45 + tv)))
                             out.putpixel((cx + x, cy + y), (int(r * 255), int(g * 255), int(b * 255), p[3]))
+    if name in PIGTAILS:
+        _pigtails(out, name)
     out.save(os.path.join(CH, "hi_%s.png" % name))
 
 

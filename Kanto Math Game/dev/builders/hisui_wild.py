@@ -37,15 +37,24 @@ def _forms():
     return out
 
 
-def pool(key, geo_key):
+OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE"}   # (a hollow with no spawners of its own in the file: the shore's Pokemon)
+
+
+def pool(key, geo_key, water=False):
+    """The map's wild Pokemon from the file's spawners on its crop (land ones; water ones only for a map that is all
+    sea - Lunker's Lair - met on Basculegion)."""
+    geo_key = OUTSIDE.get(geo_key, geo_key)
     g = GEO[geo_key]
     data = json.load(open(os.path.join(CONTENT, g["area"] + ".json"), encoding="utf-8"))
     tables = {t["TableID"]: t for t in data["wild_tables"]["Table"]}
+    if not tables and "_s" in g["area"]:   # (a sub-area's spawners draw on its parent's tables: Wayward Cave, batch 4)
+        tables = {t["TableID"]: t for t in json.load(open(os.path.join(CONTENT, g["area"].split("_s")[0] + ".json"),
+                                                          encoding="utf-8"))["wild_tables"]["Table"]}
     (ox, oz), w, h = g["origin"], g["w"], g["h"]
     hisuian = _forms()
     weights, levels = {}, []
     for s in data["spawners"]["Table"]:
-        if s.get("IsWater") or s.get("IsSky") or s.get("IsMassOutbreak") or int(s.get("ParentLink") or 0):
+        if (s.get("IsWater") and not water) or s.get("IsSky") or s.get("IsMassOutbreak") or int(s.get("ParentLink") or 0):
             continue
         c = s["Field_02"][0]["Coordinates"]
         tx, tz = c["X"] / 2.0 - ox, c["Z"] / 2.0 - oz
@@ -61,6 +70,8 @@ def pool(key, geo_key):
                 sp = int(slot["Species"])
                 sid = hisuian.get(sp, sp) if int(slot.get("Form") or 0) == 1 else sp
                 weights[sid] = weights.get(sid, 0) + float(slot["BaseProbability"]) * count
+    if not weights and not water:
+        return pool(key, geo_key, water=True)
     total = sum(weights.values()) or 1
     pct = {str(k): max(1, round(100 * v / total)) for k, v in sorted(weights.items(), key=lambda kv: -kv[1])}
     lvl = round(sum(levels) / len(levels)) if levels else 5
