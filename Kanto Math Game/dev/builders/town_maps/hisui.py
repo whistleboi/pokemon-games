@@ -2339,6 +2339,89 @@ _add(_QR, "YOUR_QUARTERS", 4, 12, [
                    ("Wish: restore your team (10)", {"wish": "heal"}), ("Wish: new challenges (10)", {"wish": "reroll"}),
                    ("Leave the Reverie", {"leave": True}))])
 
+# ============================================================================================ batch 9: requests
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) PLA's side requests the earlier batches
+# didn't take, from the game file's own text (common/questlist_sub, script/sub_NNN). Things to find on the maps
+# (src/world/hisui_collect.py; spots from kanto_handoff/hisui_rom_tools/plcollect.py -> town_maps/hisui_collect.json):
+# - request #22 (the game's script sub_033), Vessa's wisps: she meets you in Jubilife at night (from three stars) and gives the Odd Keystone; 107 wisps
+#   on the maps (the file's MKRG_ID_001-107; one Coastlands wisp off our cut maps sits at the nearest edge); her prizes
+#   every 20; then the Shrouded Ruins (the file's MKRG_ID_LAST spot) at night: the last wisp, and Spiritomb.
+# - the Unown search (no request number in the game; Laventon's script sub_029): the file's 28 spots (UNNN_ID_001-028 = A-Z, !, ?), each meets its Unown once; Laventon's prize
+#   for all 28. (Looks: a Litwick stands in for a wisp's flame; the Unown show as themselves.)
+COLLECT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hisui_collect.json"), encoding="utf-8"))
+_COL = "world:hisui_collect:"
+_MAPS9 = dict(JUBILIFE_VILLAGE=JUB, PRELUDE_BEACH=BEACH)
+
+
+def _map9(mk):
+    if mk in _MAPS9:
+        return _MAPS9[mk]
+    return next((d[mk] for d in _ALLMAPS if mk in d), None)
+
+
+def _at9(opt, x, y):
+    for o in (opt if isinstance(opt, list) else [opt]):
+        if isinstance(o, dict) and isinstance(o.get("event"), dict) and "at" in o["event"]:
+            o["event"]["at"] = [x, y]
+
+
+def _spot9(mk, x, y, opt):
+    m = _map9(mk)
+    if m is None:
+        return None
+    if any(c in "".join(m["art"]) for c in "<>^vjkqyzn" + DOOR_LETTERS):
+        try:
+            x, y = _reach_near(m, x, y)
+        except ValueError:
+            x, y = _reach_near(m, x, y, sea=True)
+    _at9(opt, x, y)
+    try:
+        _add(m, mk, x, y, opt)
+    except TypeError:   # (no land at all - Lunker's Lair, a sea map: on the nearest water, reached riding Basculegion)
+        a = m["art"]
+        best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy, r in enumerate(a) for xx, c in enumerate(r) if c == "o"),
+                   default=None)
+        if best is None:
+            print("  (batch 9: no tile for a spot on %s at %d,%d)" % (mk, x, y))
+            return None
+        x, y = best[1], best[2]
+        _at9(opt, x, y)
+        _add(m, mk, x, y, opt, snap=False)
+    return x, y
+
+
+for _mk, _x, _y, _id in COLLECT["wisps"]:
+    if _id == "MKRG_ID_LAST":
+        _spot9(_mk, _x, _y, [
+            _ev("Vessa", "sheet:hi_vessa.png", {"world": "hisui_collect", "seal": True, "lines": [
+                "Vessa: You came! Let's get started, shall we?"]}, ["hi_wisps_all", "time:night", "not:hi_wisps_sealed"]),
+            _ev("A strange presence", "mon:442", {"world": "hisui_collect", "spiritomb": True, "at": []},
+                ["hi_wisps_sealed", "not:hi_spiritomb_met"], no_tag=True),
+        ])
+        continue
+    _n = int(_id.rsplit("_", 1)[1])
+    _spot9(_mk, _x, _y, _ev("A wisp", "mon:607", {"world": "hisui_collect", "wisp": _n, "lines": []},
+                            [_COL + "wisp:%d" % _n], no_tag=True))
+for _mk, _x, _y, _id, _letter in COLLECT["unown"]:
+    _spot9(_mk, _x, _y, _ev("Unown", "mon:201", {"world": "hisui_collect", "unown": _letter, "at": []},
+                            [_COL + "unown:" + _letter], no_tag=True))
+_add6(JUB, "JUBILIFE_VILLAGE", 52, 33, [
+    _ev("Vessa", "sheet:hi_vessa.png", {"flag": "hi_odd_keystone", "gift_item": {"ODD_KEYSTONE": 1}, "lines": [
+        "Vessa: I've been waiting for you... I'm Vessa. Something terrible's happened: long ago a being that brought"
+        " calamity was sealed away - and the seal's come undone.",
+        "Vessa: Its wisps scattered all over Hisui. A hundred and seven! With this Odd Keystone you can see them. Gather"
+        " them all for me? I'll give you rewards as you go!", "{player_name} received the Odd Keystone!"]},
+        [W + "rank:3", "time:night", "not:hi_odd_keystone"]),
+    _ev("Vessa", "sheet:hi_vessa.png", {"world": "hisui_collect", "vessa": True, "lines": []},
+        ["hi_odd_keystone", "time:night", "not:hi_wisps_sealed"]),
+])
+_add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_unown_prize", "gift_item": {"RARE_CANDY": 5}, "lines": [
+        "Laventon: All twenty-eight shapes of Unown! The carvings at the Solaceon Ruins were them all along.",
+        "Laventon: Splendid research - take these. {player_name} received 5 Rare Candies!"]},
+        [_COL + "unown_all", "not:hi_unown_prize"]),
+])
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m

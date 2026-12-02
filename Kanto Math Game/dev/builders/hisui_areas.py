@@ -295,6 +295,7 @@ def main():
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
     data["HISUI_TRAINING"] = training()
     data["HISUI_REVERIE"] = reverie(data)
+    data["HISUI_COLLECT"] = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8"))   # (batch 9)
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()
     hisui_wild.PLACES.update(dict(routes))

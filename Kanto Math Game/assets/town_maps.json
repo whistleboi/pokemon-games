@@ -2552564,7 +2552564,7 @@
    "cccccccccccccccccccccccccccccccc..cc..............cccc...cc...........................c.............cc..ccccccccccccccccccccc",
    "ooooooocccccccccc..c....ccccccccc.c...............cccc.................c...........................cccccccccccccccccccccccccc",
    "oooooooooccccocccc..s...cccc.cc....................ccc....N......ccc...cN.....c........c...........cccccccccccccccccccccccccc",
-   "ooooooooooooooocsssssss.......................................ccccccccccc..........cc.ccc........c..ccccccccccccccccccccccccc",
+   "ooooooooooooooocsssssss..N....................................ccccccccccc..........cc.ccc........c..ccccccccccccccccccccccccc",
    "oooooooooooooooocsssssss......................................ccccccccccccc..cc....cc.ccc........cccccccccccccccccccccccccccc",
    "oooooooooooooooocssssssss....................................cccccccccccccccccccc...............ccccccccccccccccccccccccccccc",
    "oooooooooooccooocccssssssss..................................cccccccccccccccccccccc........cccccccccccccccccccccccccccccccccc",
@@ -2552780,6 +2552780,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 107,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:107"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Rowlet",
     "action": "EVENT",
     "_look": "mon:722",
@@ -2552903,16 +2552917,16 @@
    "cccccccccccccc...ccccccc.......N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.......cc....c...c...ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc...cc....cccc......N.c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccc...cccc.....c.........c.ccccccccccccccccccccc.......cccccc....cccccccccccccccccccccccccccccc",
+   "ccccccccccccc...cccc.....c.........c.cccccccccccccccccccccN......cccccc....cccccccccccccccccccccccccccccc",
    "cccccccccccc....ccccc.....c........c.ccccccccccccccccccccc...c....cccc......ccccccccccccccccccccccccccccc",
    "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc...............cccccccccccccccccccccccccccc",
-   "cccccccccc...ccccccc.........cc......ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
+   "cccccccccc..Nccccccc.........cc......ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
    "cccccccccc...cccccccc..........c.....cccccccccccccccccccc....................cccccccccccccccccccccccccccc",
    "ccccccccc....ccccccccN...N....ccc.....ccccccccccccccccccc....................cccccccccccccccccccccccccccc",
    "ccccccccc...ccccccccN........ccc.....ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
    "cccccccc....cccccccN.........cc......ccccccccccccccccccccc....c...........ccc.ccccccccccccccccccccccccccc",
-   "cccccccc...cccccccc.....N...c...c....ccccccccccccccccccccc..\".ccccccc....cc...ccccccccccccccccccccccccccc",
-   "cccccccc...ccccccc....N.....c...c....ccccc..cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
+   "cccccccc...cccccccc.....N...c...c....ccccccccccccccccccccc..N.ccccccc....cc...ccccccccccccccccccccccccccc",
+   "cccccccc...ccccccc....N.....c...c....cccccN.cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
    "cccccccc.....cc....N.......c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc..............N..cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccc.........NN....c......cN.....cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
@@ -2552921,11 +2552935,11 @@
    "ccccccccccccccc.........c.c..................N.........................c......cc>cccccccccccccccccccccccc",
    "ccccccccccccccccc......ccc............................................N.NNN...NN>cccccccccccccccccccccccc",
    "cccccccccccccccccc.....cc.......................................................>cccccccccccccccccccccccc",
-   "cccccccccccccccccccc..cccccccc.....N....cc..........N........................N.N>cccccccccccccccccccccccc",
+   "cccccccccccccccccccc..cccccccc....NN....cc..........N........................N.N>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc..cc..........cccc..DF...D..N.N.....N...cc>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...NN.Ncccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc........Ncccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...Ncccccccccccccccccccccc.....N....ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc...........cc....ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccc..................ccccccccccccccccccccccc",
@@ -2552934,7 +2552948,7 @@
    "ccccoooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooo...ooooooooocoooooooooooooooooooo",
    "cooooooooooooooooocccccccccccccccooococccccccc...cccccccccoccccc..ccccoc....cccooooocoooooooooooooooooooo",
    "cooooccccccccc...cc..c..................c..............Nc..........................co..c..ccccccccccccc..",
-   "ccccc......c......................c......................c................c.cccc...coc...................",
+   "ccccc......c......................c......................c...N............c.cccc...coc...................",
    "cc.........c..............................................................c.cccc...coc.................c.",
    "ccc..cc..c................................................................c..ccc..coo................c.cc",
    "ccc..cc.............................cccc..........c.cc........cc.........Nc........oo....cc.........cc..c",
@@ -2552945,8 +2552959,8 @@
    "cccccccc....cc..ccc.......N........cccccccccc.....ccccc......ccc....c..........c..coc....c.......cccccccc",
    "cccccccc..ccc......................cccccccccc.....cccccccc....cc....c...cc.....c..coc...........ccccccccc",
    "cccccccc...c......c................cccccccccc.....cccccccc...cccc...c...ccc.......coc...........ccccccccc",
-   "cccccccc...ccc.cc..................cccccccccc.....cccccccc...ccc....c...ccc.ccc...coc..........cccccccccc",
-   "cccccccc...ccc.cc..................cccccccccc.....cccccccc...ccc....c........cc..cooc..........cccccccccc",
+   "cccccccc..Nccc.cc..................cccccccccc.....cccccccc...ccc....c...ccc.ccc...coc..........cccccccccc",
+   "cccccccc...ccc.cc.................Ncccccccccc.....cccccccc...ccc....c........cc..cooc..........cccccccccc",
    "ccccccccc..........................cccccccccc.....cccccccc...ccc....c........c..coooo......cccccccccccccc",
    "cccccccccc.........................cccccccccc.....cccccccc...ccc....c........c..cooooc....cc.cccccccccccc",
    "cccccccccc...c.....................cccccccccc.....cccccccc...ccccc..c.......c...cooooc...cc..cccccccccccc",
@@ -2552967,7 +2552981,7 @@
    "ccccccccccccccccccccccccc.....cc..c.........cc....c................cc...cc..........ccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....ccc..........ccc..ccc.............ccccccccc....cc.ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc......cccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc.....cccccccccccccc...ccc...c......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.....cccccccccccccc.N.ccc...c......ccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc...cccccccccccccc....c.....cc....cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc........c.......cccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc..........ccc...ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2553021,6 +2553035,34 @@
     "condition": [
      "hi_joined"
     ]
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 104,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:104"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 102,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:102"
+    ],
+    "no_tag": true
    },
    [
     {
@@ -2553299,6 +2553341,23 @@
      "not:hi_db_training"
     ]
    },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "?",
+     "at": [
+      60,
+      19
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:?"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Akari",
@@ -2553415,6 +2553474,23 @@
      ]
     }
    ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "w",
+     "at": [
+      42,
+      20
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:w"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Zisu",
@@ -2553946,6 +2554022,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 106,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:106"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Anvin",
     "action": "EVENT",
     "event": {
@@ -2554236,6 +2554326,65 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Vessa",
+     "action": "EVENT",
+     "_look": "sheet:hi_vessa.png",
+     "event": {
+      "flag": "hi_odd_keystone",
+      "gift_item": {
+       "ODD_KEYSTONE": 1
+      },
+      "lines": [
+       "Vessa: I've been waiting for you... I'm Vessa. Something terrible's happened: long ago a being that brought calamity was sealed away - and the seal's come undone.",
+       "Vessa: Its wisps scattered all over Hisui. A hundred and seven! With this Odd Keystone you can see them. Gather them all for me? I'll give you rewards as you go!",
+       "{player_name} received the Odd Keystone!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "time:night",
+      "not:hi_odd_keystone"
+     ]
+    },
+    {
+     "text": "Vessa",
+     "action": "EVENT",
+     "_look": "sheet:hi_vessa.png",
+     "event": {
+      "world": "hisui_collect",
+      "vessa": true,
+      "lines": []
+     },
+     "condition": [
+      "hi_odd_keystone",
+      "time:night",
+      "not:hi_wisps_sealed"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_laventon.png",
+     "event": {
+      "flag": "hi_unown_prize",
+      "gift_item": {
+       "RARE_CANDY": 5
+      },
+      "lines": [
+       "Laventon: All twenty-eight shapes of Unown! The carvings at the Solaceon Ruins were them all along.",
+       "Laventon: Splendid research - take these. {player_name} received 5 Rare Candies!"
+      ]
+     },
+     "condition": [
+      "world:hisui_collect:unown_all",
+      "not:hi_unown_prize"
+     ]
+    }
+   ],
    {
     "text": "Villager",
     "action": "EVENT",
@@ -2554245,6 +2554394,20 @@
      ]
     },
     "_look": "sheet:hi_villager_m.png"
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 101,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:101"
+    ],
+    "no_tag": true
    },
    {
     "text": "Marie",
@@ -2554348,6 +2554511,34 @@
      ]
     }
    ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 103,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:103"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 105,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:105"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Professor Laventon",
@@ -2554364,7 +2554555,24 @@
       "not:hi_kamado_met"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "h",
+     "at": [
+      47,
+      75
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:h"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "80,26": [
@@ -2556047,7 +2556255,7 @@
    "cccccccccc........cccccccccc...c.\"......cc.....\"\"\"\"......\"\"\"\"cccccccccc\"\"\".\".ccc...........cc.c.........ccc....\"......\"\"...ccc.>",
    "cccccccccc........cccccccccc...c............\"\"..\"..\"\"\".\"..\"\".\"\"\"\".\"\"\"\"\"cc.\"ccccc...........cc...........cc............\"..\"ccccc>",
    "ccccccccc..c.......cccccccc....c..\"..cc...\"\"\".\"\"\"\"\"...\".\".\"c\"\"\"..\"\"\"..\"\".cccccc...............cc........cc...............cccccc>",
-   "cccccccc..cc..........c...............c...\".\".\"........\".\"\"\"\"\"\"\".\"\"ccccccccccc\"\"......................c.ccc.............\"ccccccc",
+   "cccccccc..cc..........cN..............c...\".\".\"........\".\"\"\"\"\"\"\".\"\"ccccccccccc\"\"......................c.ccc.............\"ccccccc",
    "ccccccc....c.........\"\".\"\"\".\".........cc\".......\".\".\"\"\"\"\"..\"..\".\"\"\".\"ccccccc\"\"\"\"\"\"\"\".\"\".\".\"\"..........c..cccc....cc..c..cccccccc",
    "cccccc.....cccc....\".\".\"............\".\"\"\"\".\"\"c\".......\".\"\"...\".\"\"\"\"\"\".ccc\"\"\"\"\"\"\"\"..\"\".\"\"\"......\"\".......ccccc...cccc.c..cccccccc",
    "ccc.......ccccccc....\".............\".\"\"...\"......\"\"\"..\"..\"\"\"\"\".\"\"\"\".\"\"\"cc.\"\"\"..\"...\"\"...cc\".\"..\"\".......ccc.......ccc....ccccccc",
@@ -2556345,7 +2556553,21 @@
       "not:hi_db_mmo1"
      ]
     }
-   ]
+   ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 9,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:9"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "127,28": [
@@ -2557217,7 +2557439,7 @@
    "<......................................\".....................cc................................ccccccccc.........>",
    "<.......................................\"\"\"....................................................ccccccccc.........>",
    "<....c...ccc.............................\"...\"...\".\"............................................ccccccc..........>",
-   "<........ccc.............................\"....\".\"....\"....c........................................c.............>",
+   "<........ccc.............................\"....\".\"....\"....c........................................cN............>",
    "<......cccccc.................................\"\"\".\"..\".\"..c....................................c.................>",
    "<....cccccccc.................................\"\"\"\"\"\"\"\"\"..................c.......................................>",
    "<....cccccccc...................................\".\"\".\"\"\"\"\"...............c.......................................>",
@@ -2557346,6 +2557568,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_001"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 4,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:4"
     ],
     "no_tag": true
    },
@@ -2558526,7 +2558762,7 @@
    "<....ooooooooooooooooooooooo.\"....\"................ooooooo..\"..\".......\"\"..\"......\"\"\"\".....\"\"\"\"\"\"\".\"\"\"......\".\"\"oooooooooooooooooccccccccccccccccccccc",
    "<..\".oooooooooooooooooooooooo..\".\"\"\".\"...............ooooo.....\"\".\"..\".cc\"\"\"\"\"...\".\"\"\"......\"\"\"\"\"\"..\"\"\"..\".\".\"\".ooooooooccccoooooccccccccccccccccccccc",
    "<.....oooooooooooooooooooooooo.........\"...............ooo.......\".\"cc.\"cc\"..\".\"..\".\"\"..........\"\"\"\"\".\"..\".\"\".\"\"oooooooocccccooooocccccccccccccccccccc",
-   "<...\"\"ooooooooooooooooooooooooooo.\"\"\"..........................\"....cc.\"\"\"\".\".\".\"\"\"\"\".\"\"\".....\".\"\".....\"\"\"\"..\"\".oooooooocccccooooocccccccccccccccccccc",
+   "<...\"\"ooooooooooooooooooooooooooo.\"\"\"..........................\"....cc.\"\"\"\".\".\".\"\"\"\"\".\"\"\".....\".\"\".....\"\"\"\"..\"\"Noooooooocccccooooocccccccccccccccccccc",
    "<...\"cooooooooooooooooooooooooooooo..\".........................\"...\"\"cc\"\"\"...\"..\"\".\"\"\"\".......\".\".\".\"..\".\".\"...cooooooooccccoooooccccccccccccccccccccc",
    "<......coooooooooooooooooooooooooooo.................................cc\"\"\".....\"\"\".\"\"\"\".\"....\"\"\"\"\"\"\".\"..\"......cooooooooocccoooooccccccccccccccccccccc",
    "<.......cooooooooooooooooooooooooooo................................\"cc.\"\"...\"\"\".cc\"\"..\"\".\".c\"\"\"\"\"\"\"\"...cc..\"\"\"\"oooooooooooooooooccccccccccccccccccccc",
@@ -2558583,7 +2558819,7 @@
    "oooooo\"\"..\".\"\"\".\"\".....cc\"\"\"\"\"\"\".\"......coooooooooooooooccccc..\".\".cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooo.....\".....\".\"\"\"..\".\".\".......\"..\"ccooooooooooooooccc.\"....\"..c.cc....cccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooc..............\"...\"\"..............cooooooooooooooccc.\"\"\".\"...c.cc........ccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ooooooc.....\"............\".......\"......ccooooooooooooooccc\"\"\"...\"....\"....\"....c............c.\"cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooc.....\"............\".......\"......ccooooooooooooooccc\"\"\"...\"....\"....\"....c............cN\"cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooc.............\"\"................cooooooooooooooooccc\"....\"\".\".c..c.......cc...............ccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooo..........\"....\".............ccoooooooooooooooocc\"\"\"\"\"\"..\"\"c...c.\"......................cccc\"....cccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooc\"......\"\"...................cooooooooooooooooocccc\"\"cccc\"ccc......\"\"......................\"\".\"...ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2558678,6 +2558914,37 @@
      "hi_stone_plate",
      "not:hi_plate_tasks"
     ]
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "e",
+     "at": [
+      111,
+      64
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:e"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 17,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:17"
+    ],
+    "no_tag": true
    },
    {
     "text": "Massive mass outbreak",
@@ -2559125,7 +2559392,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccc.................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc..............................................cc...c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.....cc............................................cc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc.....cccc...........................................c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc....Ncccc...........................................c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccc....ccccccc.........................................c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccc.....................................c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................>",
@@ -2559152,7 +2559419,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccoocccooooooooooooooooooooooooooocccccccccccccccccccccccc..cc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccooooocoooooooooooooooooooooooooooooooccccccccccccccccccccc..c.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooccccccccccccccccccccc....c...>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccc....cc..>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccN...cc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccc....c..>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccc.....cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccc",
@@ -2559266,7 +2559533,39 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "i",
+     "at": [
+      71,
+      10
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:i"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 7,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:7"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "67,0": [
     67,
@@ -2559530,7 +2559829,7 @@
    "<............c.........cccccccc...cc.................cccc.................cooooooooooooocc...........ccccccccccc\"ccc..\"\"\"\"\".\"\"............\".\"\"\"\"............cccccc",
    "<............cc....c....ccccccc....cc.........c......cc...........cc.c....coooooooooooooc.............c\"cccccccc.ccc..\"\"\"\"\"\"........c...\"....\".............ccccccc",
    "<...........cc...ccc..c..ccccccc...cc.ccc........cc..................cc...ccooooooooooooc..c.............\"cccccc\"\"\"\"\"\"\"\".\"\".\"...\".\".\"....\"..\"\"\"\"........\"\"cccccccc",
-   "<.....c......c.....c..c.cccccccc....c.ccc.........c............cc..........cooooooooooocc..c...............cccc\"\".\"\"\"\"\"..\".\".\"\".\"\"\"\"\"....\".\"\".\"\".....c..\".\"ccccccc",
+   "<.....c......c.....c..c.cccccccc....c.ccc.........c............cc..........cooooooooooocc..c...............cccc\"\".\"\"\"\"\"..\".\".\"\".\"\"\"\"\"....\".\"\".\"\".....c..\".Nccccccc",
    "<......c.....c....cc......cccccc....c.cc.......cc....................c.....ccooooooooooc...................cccc\"\"\"\"\"..\"...\"\"\"\"\"\"\".\"\"\"......\".\"\"c....ccc..\"\"ccccccc",
    "<......c.....c....c.......ccccccc...c...........c........cc.........cc......cooooooooooc..c..............c.cccc\"\".\".\"\".\".\".\"\"\"\".\"\"\"\".......\"\"\".\"....ccc...\"ccccccc",
    "<......c.........c.......c.cccccccc.c.......cc.......cc.....................coooooooooocc.cc.............cccccc.\"\"\"\"\"\"\"\"\"\"\"\"cccc\"\"\"\"\"......\"\"\"\"...c.......cccccccc",
@@ -2559581,7 +2559880,7 @@
    "ooooooccccccccccc.cc................\"\"..ccccccccccccccccc....oooooooooooooccc.......................cc...c...c.....cc..........cc.......ccc...........ccccccccc..>",
    "ooooooccccccccccc..ccc....c........\"\"\"\".cccccccccccccccc.....ooooooooooooooccc...........c...........cc..c....c....c...........c........ccc............ccccccccc.>",
    "ooooooccccccccccc....ccccc.........\"\"...ccccccccccccccc......ooooooooooooooccc...cc......c...........cc.ccc........c...c......cc........cc..cc...............cccc>",
-   "oooooocccccccccccc................\"\"...\"cccccccccccccc.......ooooooooooooocccc.......................cccc.c........c..cc.....cc.........cc..cc..............cc.ccc",
+   "oooooocccccccccccc................\"\"...\"ccccccccccccccN......ooooooooooooocccc.......................cccc.c........c..cc.....cc.........cc..cc..............cc.ccc",
    "oooooccccccccccccc...............\"\"\"\"\"ccccccccccccccccc...c.oooooooooooooocccc.......................cccc...c......c..cc.....cccccc....ccc..................cc.ccc",
    "ooooocccccccccccccc\"\"\"\".........c\"\"...cccccccccccccccccc..oooooooooooooooocccc........................ccc...cc.....cc.c.....cccc.cc....ccc...........cc.........cc",
    "ooooocccccccccccccc\".\"\"..\"\"\"\"\"\".c\"\"\"\".cccccccccccccccccc..o..oooooooooooooccc.........................ccccc...cc....cc....cccc....c....ccc..c....cccccccc........c",
@@ -2559612,7 +2559911,7 @@
    "ccccccccccccccc...................c..cccccccc....c..........cooooooooooooooo....................................ccc.cccccccccc.ccc.c........ccc..c.......\".\"\"\"\"\"\">",
    "ccccccccccccccc..................c...ccccccc.c...c.........coooooooooooooooo......................................ccccccccccc...cccc.......ccc..cc........\"\"\"\"cc.>",
    "ccccccccccccccc...............c.cc...ccccccc..c..c.........coooooooooooooooo..........................c........c.c.cccccccccc...cccc...c..ccc..cc.........\".\"c\"\"\">",
-   "ccccccccccccccc.................cc...ccccccc..c..c...c.....coooooooooooooooo.........................ccc.......cc...cccccccccc..cccc..........ccc..........c\"\".\"\">",
+   "ccccccccccccccc.................cc...ccccccc..c..c...c.....coooooooooooooooo.........................ccc.......cc...ccccccccccN.cccc..........ccc..........c\"\".\"\">",
    "ccccccccccccc...................c....cccccc......c..c......cooooooooooooooooo..........................c........c...ccccccccccc.cccc.........ccc.......\"..\"c\"\".\"\">",
    "ccccccccccccc..................cc....cccccc....c.c..c......cooooooooooooooooo...................................c...ccccccccccc.cccc........ccc.......\"c.\"cc\"\"\"\"\"c",
    "ccccccccccccc..................cc...cccccccc.....c...c.....cooooooooooooooooo...................................c....cccccccc.c..cccc.......ccc....c.ccc..c.\".\".cc",
@@ -2559690,6 +2559989,20 @@
     "no_tag": true
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 19,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:19"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Clover",
     "action": "EVENT",
     "_look": "sheet:hi_clover.png",
@@ -2559725,6 +2560038,20 @@
     ]
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 11,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:11"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2559738,6 +2560065,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 8,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:8"
     ],
     "no_tag": true
    }
@@ -2560646,7 +2560987,7 @@
    "<............\"\"\".\".\".\"\"\"\"\".\".\"\"..\"\"\"\"\".\"\"\"\"\"\"\".\"\"ccccc.\"\"\"\"\"\"\"\"\"\"\"\"\".\"\".\"\".\"....\".\".\".....ccoocooooooooooooo",
    "<.\"...............\".\"\".\"\".\"...\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"\"\".\".\"\"\"\"\"\".\"\"..\"\".c.cc.......cocccooooooooooo",
    "<............\"..\".\"\"\"\"\"..ccc.ccc\"cccc\"\"\"\"\"\"\".\"\"\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\".\"\".\"c.cccc......ccccooooooooocc",
-   "<..c......c.......\"\"\".\"..ccccccccccccc.c\"..\"\"..\".\".\"\"..\".\"..\"\"\"\"\"\"\"\"\"\".\"\"cc\"\"cc..cccccccccc.\"cccoooooooooccc",
+   "<..c......c.......\"\"\".\"..ccccccccccccc.c\"..\"\"..\".\".\"\"..\".\"..\"\"\"\"\"\"\"\"\"\".\"\"cc\"\"cc..cccccccccc.Ncccoooooooooccc",
    "<.cc......cc......ccc.cccccccccccccccccccc.\"\".\"\"\"...\"\"\"\"\"\"\"\".\"..\"\".\"\"\"\"\"cccccccccccccccccccc\".ccccoooooocccc",
    "<.ccccccccccccccccccccccccccccccccccccccccc\".\"\"\"\".....\"\"\"\"\"\".\"\".\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccc",
    "<ccccccccccccccccccccccccccccccccccccccccccc..\"\".\"\".\"\"\"\"\"\"\"\"\"\"\"...\"\"cccccccccccccccccccccccccccccccccccccccc",
@@ -2560800,6 +2561141,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 2,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:2"
     ],
     "no_tag": true
    },
@@ -2561600,7 +2561955,7 @@
    "<........ccccccccccccccccccccccccooooooooooooooooooooooooooooooocccccccoooooccccccccccc..\"......ccc....\".\"\".cc.....cccc..c",
    "<.......cccccccccccccccccccccccccoooooooooooooooooooooooooooooocccccccooocccccccccccccc.\"...\".ccccccc...\"\".cc\"...c.ccc....",
    "<........ccccccccccccccccccccccooooooooooooooooooooooooooooooocccccccoooccccccccccccccc......cc.\"...cc....\"c.....ccccc....",
-   "<......cccccccccccccccccccccccoooooooooooooooooooooooooooooooocccoooooocccccccccccccccc\"\".\".cc..\"....c.....c.....cccc.....",
+   "<......cccccccccccccccccccccccoooooooooooooooooooooooooooooooocccooooooccccccccccccccccN\".\".cc..\"....c.....c.....cccc.....",
    "<.....cccccccccccccccccccccccooooooooooooooooooooooooooooooooocccooooocccccccccccccccccc\".........\"........c...ccccccc...\"",
    "oo....cccccccccccccccccccccccoooooooooooooooooooooooooooooooooccoooooocccccccccccccccccc.....\"......\"......c.....ccccc....",
    "ccoo.ccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooocccccccccccccccccc.......................cccccccc....",
@@ -2561640,7 +2561995,7 @@
    "cccc......ccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......cc\"c..ccc.\"....c",
    "cccc......ccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......cc\".\".ccc......c",
    "cccc......ccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc.....cc....cccc.....c",
-   "cccc......cccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......c.......c.....c",
+   "cccc......cccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooN.....c.......c.....c",
    "cccc.....ccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccc...c......cc.....c",
    "cccc......ccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc...c......cc.....c",
    "cccc.......ccccccccccccccccooocccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocco..cc.....c......c",
@@ -2561662,7 +2562017,7 @@
    "ccccccccc....c.........ccccccccccccooooooooooooooooccccccccccccccccccc..\"\"\"\"\".......oooooooooooooooo........c........ccccc",
    "cccccccccc...c.........ccccccccccccoooooooooooooooccccccccccccccccccccc.\"\".\"\".........ooooooooooooo.........c........ccccc",
    "cccccccccc...cc........cccccccccccccooooooooooooooccccccccccccccccccccc\"\"\"\".\"..........ooooooooooo.........cc.......cccccc",
-   "cccccccccc...cc........ccccccccccccccooooooooccooocccccccccccccccccccccc\"\".\"............ooooooooo..........c.....ccccccccc",
+   "cccccccccc...cc........ccccccccccccccooooooooccoooccccccccccccccccccccccN\".\"............ooooooooo..........c.....ccccccccc",
    "cccccccccc...cc........ccccccccccccccoooooooccccooccccccccccccccccccccccc..................................c.....ccccccccc",
    "ccccccccccc..cc.......ccccccccccccccccooooooccccooocccccccccccccccccccccccvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcvvvvcccccccccc"
   ],
@@ -2561729,7 +2562084,52 @@
       "not:hi_retreat"
      ]
     }
-   ]
+   ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 3,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "g",
+     "at": [
+      101,
+      105
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:g"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 18,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:18"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "71,0": [
@@ -2562157,7 +2562557,7 @@
    "ccccccccccccccccccccccccccccccc\"..\".............................cccc.cccc...\"...\".c..............\"\"\"\".cc.\".\"\"...........\"\"\"....\"\"\"....................",
    "cccccccccccccccccccccccccccccccc.\"\".....cc.......................cccccccc....\"c\"\"ccc.............\"\"\"..c...c.\"...................\"..................ooo",
    "cccccccccccccccccccccccccccccccc........cc.......................ccccccc..c...cc\"cc............\"\"\"........c.\"\"\"..c.............\"\".............oooooooo",
-   "cccccccccccccccccccccccccccccccc..............c.....c..c..........ccccc...cc....ccc\"....cc......\"\"cc........\"\"\"\".c........................oooooooooooo",
+   "cccccccccccccccccccccccccccccccc..............c.....c..c..........cccccN..cc....ccc\"....cc......\"\"cc........\"\"\"\".c........................oooooooooooo",
    "cccccccccccccccccccccccccccccccc..............c.....c..cc..........ccc....ccc.cccc\".....cc......\"\"\".........\"\"\"\"\"......................ooooooooooooooo",
    "cccccccccccccccccccccccccccccccc....................c......................cccccc\"\"cc......\"\"\".\"\"\"\".........\"\"\"\"...................\"oooooooooooooooooo",
    "ccccccccccccccccccccccccccccccccc...................c...cc....................c.\"..\"c......\"\"\".\"\"\"\"\".\"......\"\".\"\"\"\"...............oooooooooooooooooooo",
@@ -2562241,6 +2562641,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_020"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 6,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:6"
     ],
     "no_tag": true
    }
@@ -2562821,7 +2563235,7 @@
    "c........c.........................oooooooooooooooooooo.......ooooooooooooooooooooooooo............................c.cc..\"\"c\"c....\">",
    "c....c..........................\"\".oooooooooooooooooo..........ooooooooooooooooooooooooo.............................ccc...ccc...\".>",
    "<..c......c........................oooooooooooooooo.............oooooooooooooooooooooooo..........................c..ccc........\"\".>",
-   "<..cc...c......cc..................oooooooooooooooo..............ooooooooooooooooooooooo.........................\"c\"..cc...........>",
+   "<..cc...c......cc.................Noooooooooooooooo..............ooooooooooooooooooooooo.........................\"c\"..cc...........>",
    "<....ccc........c.................oooooooooooooooo................ooooooooooooooooooooooo.........................c...ccc..c.....c..",
    "<.ccc.c...c......................ooooooooooooooooo.................oooooooooooooooooooooo...c.....................c...ccc..c.....c..",
    "ccc...c...c....................coooooooooooooooooo.................oooooooooooooooooooooo.........................cc..ccc..c.c..c..c",
@@ -2562933,6 +2563347,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 13,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:13"
     ],
     "no_tag": true
    }
@@ -2563660,7 +2564088,7 @@
  "NATURES_PANTRY": {
   "art": [
    "ccccccccccccccccccccccccc^^^^^^cccc.^^^^^^^^^^ccc...\"..\"\"\"\"\"cccccc^^^^^^^^^^^^^cccc^^^^^^^^^^^^^^^^^^^^^^^^^cccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccc.cc....cc............ccc\"\"\".\".\"\"..cccccccc..cc...\".....ccc.........................cccocccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccNcc....cc............ccc\"\"\".\".\"\"..cccccccc..cc...\".....ccc.........................cccocccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc..................ccc\"....\".\"\"\"cccccccccc...\"\"......cccc..........c.............cc...ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc............\"...cccc......\"\"..\"ccccccccc.......\"...cccc..........c............ccc....cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc............\"....cccc......\"...cccccccccc......\"....ccc........c........cc.....ccc....cccccccccccccccccccccccc",
@@ -2563744,7 +2564172,7 @@
    "cccc\"c.c..\"c\"..c\"..........................cc.................ccc.ccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "cccc\"cc..\"cc...cc...........c...........ccc.....cc...........cccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
    "ccc..\"cc\".c....c............c.c.........c.......ccc.........cccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
-   "cc\".\"\".c.\"c....c.......................c........cc..........ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooccccc",
+   "cc\".\"N.c.\"c....c.......................c........cc..........ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooccccc",
    "ccc.c..c..c....c.cc...................c.......................ccccccccoooooooooooooooooooooooooooooooooooocoooooooccoooooooccccccccccccccc",
    "ccccc..c..c....c.c............c......c.............c.........ccccccccccoooooooooooooooooooooooooooooooooccccccccccccccccoocccccccccccccccc",
    "cccccccc.cc....c.c............cc.....c........cc..ccc.......cccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccc",
@@ -2563754,7 +2564182,7 @@
    "<.......cc.cccc..............ccc......................ooooooooooooooooooooooooooooooooooooooccccccc........cccccccccccc..ccccccccccccccccc",
    "<..........ccc.............ccccc.....................ooooooooooooooooooooooooooooooooooooocccc....c...........cccccc.........ccccccccc.ccc",
    "c.........ccc.....cc.....ccccccc.....................oooooooooooooocccooooooooooooooooooocccc....cc...........cccc...........cccccccc.....",
-   "ccc.....cccc.c...........cccccc......................oooooooooooocccccooooooooooooooooccccc.....cc........c..ccc.............cccc.........",
+   "ccc.....cccc.c...........cccccc......................oooooooooooocccccooooooooooooooooccccc.....cc........c..ccc..........N..cccc.........",
    "cccccccccc..............cccccc......................ooooooooooocccccccoooooooooooooooccc.........c...........cc.....c........cccc...c.....",
    "ccccc.ccc..............cccccc......................ooooooooooccocccccccoooooooooooooocc..........c............c.........c...ccccc......c..",
    "<...................cc..cccc...................c..oooooooooooccccccccccooooooooooooocc...........c.....c......c............cccc.c.........",
@@ -2563791,6 +2564219,20 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 16,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:16"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2563859,6 +2564301,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 5,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:5"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 20,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:20"
     ],
     "no_tag": true
    }
@@ -2564530,7 +2565000,7 @@
    "ccccccoooooooooooooooooooooocccccccccccccccccccccccccccc....cc.\"...........c...c.ccccccccccc",
    "cccccoooooooooooooooooooooooccccccccccccccccccccccccccc.....cc\".\"..........c...c.ccccccccccc",
    "cccccoooooooooooooooooooooooocccccccccccccccccccccccccc....\"cc..\"\".........c...c.ccccccccccc",
-   "cccccoooooooooooooooooooooooocccccccccccccccccccccccccc.....cc\"\"..........cc...c.ccccccccccc",
+   "cccccoooooooooooooooooooooooocccccccccccccccccccccccccc.....cc\"N..........cc...c.ccccccccccc",
    "ccccooooooooooooooooooooooooooccccccccccccccccccccccccc.....cccccc........cc...c.ccccccccccc",
    "oooooooooooooooooooooooooooooooccccccccccccccccccccccccc....\"ccccc.......cc....c.cccccccccc.",
    "oooooooooooooooooooooooooooooooocccccccccccccccccccccccc....ccccccccccccccc....c..ccccccccc.",
@@ -2564639,6 +2565109,20 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 1,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:1"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2565762,7 +2566246,7 @@
    "c.\"...c.c..ccc..c.........................c...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc....>",
    "<.........cc..............................c...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc.....>",
    "<.\"...........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc......>",
-   "<.............................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc.......>",
+   "<..........N..................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc.......>",
    "<.............................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc....cc..>",
    "<....................................c.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc....c...>",
    "<....................................c.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc.........",
@@ -2565809,7 +2566293,7 @@
    "ooooooooooooooooooooooooooooooooooooooooocc.........................................c....ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooooooooooooooooooooocc....c....................................c....ccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooooooooooooooooooocc..................c.............c............ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ooooooooooooooooooooooooooooooooooooooooc..........c.......................c...........ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooc..N.......c.......................c...........ccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooooooooooooooooooooc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooooooooooooooooooocc.......................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooooooooooooooooooooccccc......c..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2565878,6 +2566362,34 @@
     "condition": [
      "hi_db_anomaly",
      "not:hi_db_zorua_seen"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 14,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:14"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 15,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:15"
     ],
     "no_tag": true
    }
@@ -2566459,7 +2566971,7 @@
    "<............................oooooooooooooooooc....occccccc..oo..............cccccc....ccc..................cc..........c....c.ccccccccccc",
    "<..........................oooooooooooooooooocc.....cccccc..................ccccccc....cc.c......c.........cc...........ccc.....cccccccccc",
    "<..........................oooooooooooooooooccc.....cccccc..................cccc.....ccc..................cc.oo.....\".\"ccccc.....ccccccccc",
-   "<.........................oooooooooooooooooocc......ccc.....................ccc.......c.......c...........c..oo..\"\".\"\".cccccc.....cccccccc",
+   "<.........................ooooooooooooooooooccN.....ccc.....................ccc.......c.......c...........c..oo..\"\".\"\".cccccc.....cccccccc",
    "<.........................ooooooooooooooooooccc......c.....................cccccc...............c........cc.oo..........ccc........ccccccc",
    "<........................oooooooooooooooooooocccc..........................ccccc...ccc...\"...\".\".........cc.oo...........cc.........cccccc",
    "<.......................ooooooooooooooooooooo.cc...........................ccc.....cc.\"\".\"\"\"..\".....cc.\".c..o.........................cccc",
@@ -2566492,7 +2567004,7 @@
    "oooooooooooo.......\"\"...\"\"\"\"\"\"\"\"\"..........\"\"\"ccccccccccccccccccc.cccccc....................\"c\"\"\"\"\"..\"....\"\"....\"\"..\"\"\"c\".\"\"\"\".\"\"...occccc",
    "oooooooooo.........\"\".\"\"\"\"\"\"\".\"\"...........\"\"\"ccccccccccccccccc....cccccc...................\"\".\"\".\"\".\".\"\"\".c..\"......\".c.....\"\"\".\".ooccccc",
    "ooooooooo..............\".....................ccccccccccccccccc......ccccc..................cc\"\"..\"\"\".\"..\"............\".c.....\".c\".cooccccc",
-   "ooooooooo.................................\"\"ccccc\"\"\"\"ccccccc.......cccccc...............\"..\".\"....\"..\"\"\"...\".\"\"\".\".....\"\".......\".cooccccc",
+   "ooooooooo.................................\"\"ccccc\"\"\"\"ccccccc.....N.cccccc...............\"..\".\"....\"..\"\"\"...\".\"\"\".\".....\"\".......\".cooccccc",
    "oooooooo..................c..............\"\"ccccc\"\".....cccc.........ccccc...........\"...\"......\"\".\"\"...\"....\".\"..\".............\".\"cooccccc",
    "oooooooc.................ccc..............cccccc.......ccc...........cccc..................\"..........\"\"....\".\"............\"\".\"...oocccccc",
    "oooooooc..................c.............\"\"cccccc.....................cccc..........\"\"...cc...\".\"\".\"..\"...\"......\"..........cc.....oocccccc",
@@ -2566538,7 +2567050,7 @@
    "<........................cccccc.......ccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<......................ccccccccc....cc.c....c.cc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<............c........ccccccccccccc.c......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "....................ccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "......N.............ccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....cccccc......cccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c...ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.cccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2566596,6 +2567108,37 @@
   "signs": [],
   "people": [
    {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "s",
+     "at": [
+      46,
+      8
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:s"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 10,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:10"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2566626,6 +2567169,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_025"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 12,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:12"
     ],
     "no_tag": true
    }
@@ -2567124,7 +2567681,7 @@
    ".....................ccc......ccccc......c....cc.......ccccccccccccccccccccccccccccccccccccc",
    "...................c...........ccc.......ccc..cc.......ccccccccccccccccccccccccccccccccccccc",
    "................................c.............cc......cccccccccccccccccccccccccccccccccccccc",
-   ".....c.......................................ccc...c..cccccccccccccccccccccccccccccccccccccc",
+   ".....c.............................N.........ccc...c..cccccccccccccccccccccccccccccccccccccc",
    ".............................................cc......ccccccccccccccccccccccccccccccccccccccc",
    ".................c....c.c..............c....ccc......ccccccccccccccccccccccccccccccccccccccc",
    "....................c...cc............cc....cc.......ccccccccccccccccccccccccccccccccccccccc",
@@ -2567388,7 +2567945,24 @@
       "hi_kleavor_calmed"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "x",
+     "at": [
+      35,
+      66
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:x"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "9,0": [
@@ -2568405,7 +2568979,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooocccoooooooocc...ccccccccccccccccccccccc........................c...........cccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooccoooooooooocccc...ccccc...cccccccccccccc........................c..........ccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoooooccoooooooooooocccc....cccc....cccccccccccc...........cc......................cccc...>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccocccooooooooooooooocc.......cc.......cccc........cc...cc..c........c.............cccc...>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccocccooooooooooooooocc....N..cc.......cccc........cc...cc..c........c.............cccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooccc.cc...ccc..............cc.......cc.c.........c.............ccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooocc.cc...ccccc...........cccc................................cccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooccc.c.....ccc.................c............................ccc......>",
@@ -2568417,7 +2568991,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooocc.........ccc...........ccc.....................cccccc..............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooocc.........ccc...........cc...cc.................cccc................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooocc.........ccc.................c..........cc.....cc.........c........>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocc.........cccc...............cc..........cc......cc.........c.......>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocc.........cccc...............cc..........cc......cc....N....c.......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocc..........cccc..................................ccc................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocc......cc.cccc........................cccc.......cc........c.......>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocc......cc.ccccc.....................cccccc........cc....c.....ccc..>",
@@ -2568468,11 +2569042,11 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc.....coooooooooccccccccccccccccccccccccccccccc....................cc.....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccc....c..cooooooooccccccccccccccccccccccccccccccccc...........c....c..c.....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccc....cc.coooooooccccccccccccccccccccccccccccccccccc.........ccc............>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c...cc.coooooooccccccccccccccccccccccccccccccccccc..........c.............>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.N.cc.coooooooccccccccccccccccccccccccccccccccccc..........c.............>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc..........coooooooccccccccccccccccccccccccccccccccccc....................c...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......cc.coooooooccccccccccccccccccccccccccccccccccc..................c.....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.......ccoooooooccccccccccccccccccccccccccccccccccc........cc........c......",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccc.......c.cooooooccccccccccccccccccccccccccccccccccc........................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccc.......cNcooooooccccccccccccccccccccccccccccccccccc........................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc......ccc.ccccc.........coooooocccccccccccccccccccccccccccccccccccc.......................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.......c..cc........ccc.cooooooccccccccccccccccccccccccccccccccccc............cc.......cc.>",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......c....ccc........cc..cooooooccccccccccccccccccccccccccccccccccc.cccc...............ccc>",
@@ -2568534,6 +2569108,34 @@
     "no_tag": true
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 40,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:40"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 30,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:30"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2568547,6 +2569149,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_023"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "d",
+     "at": [
+      67,
+      133
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:d"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 24,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:24"
     ],
     "no_tag": true
    },
@@ -2569021,7 +2569654,7 @@
    "ccccccccc.cccccccccccccccccccccc................c............................c.c.................cc......c..c.........c.....ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.................c..cc..........................c.ccc...........c......................c....cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....c..........c...cc........N...cc....c..ccccc................c.....................c.cc..cccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc...........c....c............cc....cc.c.....cc....c..c.............................cc..cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc...........c....c............cc....cc.c.....cc....c..c............................Ncc..cccccccccccccccccccccc",
    "ccccccccccccccccccccccc...cc....ccc............c..........................c.....c................cc..................c.c...cccccccccccccccccccccc",
    "cccccccccccccccccccccccc.........cc.......................................c.........cc....c......c.......c..........c.....ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc........cc.cc................................c..cc........cc...cc..........c........c...........ccccccccccccccccccccccc",
@@ -2569036,7 +2569669,7 @@
    "cccccccccccccc........ccccc.....ccccc..c.......................................c...........c..cc....c........c.............cccccccccccccccccccccc",
    "cccccccccccccc.......cccc.......c..cccc...cccccccc................................c.......................................ccccccccccccccccccccccc",
    "<.ccccccccccc........ccc........c...cccccccccc...c.............................c....c.....................................cccccccccccccccccccccc>",
-   "<.....ccccccc......cccc.........c.....cccc.........................................ccc.............................cc.c.cccccccccccccccc........>",
+   "<.....ccccccc......cccc..N......c.....cccc.........................................ccc.............................cc.c.cccccccccccccccc........>",
    "<..................ccc..........c........c........cc...............................cc.c.....................cc.....cccccccccccccccccccc..........",
    "<..c...............ccc...........c...............cc.......c.......................cc..........c..........c..cc......cccccccccccccccccc.....c....>",
    "<....c..c...........cccccccc......c.......c...............cc.................................ccN....c...............cccccccccccccccccc..........>",
@@ -2569056,7 +2569689,7 @@
    "<.......................................ccccc......cccc..........................c..............c..........ccccccccccccccccccccc...........cc.ccc",
    "<..........................cc...........ccccc..........cccccc...ccccccc....c..............c.....c..........cccccccccccccccccccc............cc..cc",
    "<.........................ccc..ccc........ccc....cc...ccccccccccccccccccccccc....c.......cc...............ccccccccccccccccccccc............c...cc",
-   "<......................cc.ccc..ccc....cc...cccc.....ccccccccccccccccccccccccccccccc.......cc.............cccccccccccccccccccc.............cc.cccc",
+   "<......................cc.ccc..ccc....cc...cccc.....ccccccccccccccccccccccccccccccc......Ncc.............cccccccccccccccccccc.............cc.cccc",
    "<.......................c.............c....cccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccc.............ccc..ccc",
    "<............c.cc..........................ccccccccccccccccccccccccccccccccccccccccc.....c.c.........ccccccccccccccccccccc..............ccc...ccc",
    "<....cc....c...cc.........................cc...cccccccccccccccccccccccccccccccccccccc...cc..........ccccccccccccccccccccc.............c.cc...cccc",
@@ -2569118,7 +2569751,7 @@
    "cccccccccc.....................cc.........c.......................c.............cc.......cccc......................cccccccccccccccccccooooooooooo",
    "cccccccccc....................ccc.........c......................cc....................ccccccc.............ccc......ccccccccccccccccccooooooooooo",
    "ccccccccccc...................cc.............................c.........................ccccccD..N.........ccccc.....ccccccccccccccccccooooooooooo",
-   "ccccccccccc...................cc.............................cc........................c..cc..............Dcccc......cccccccccccccccccooooooooooo",
+   "ccccccccccc...................cc.............................cc...N....................c..cc..............DccccN.....cccccccccccccccccooooooooooo",
    "cccccccccccccc........c..cc...cc.......c..........cc........cccccccccc.............c.......................cccc.......cccccccccccccccccoooooooooo",
    "ccccccccccccccc.......c.......cc...c..............cc...c....ccccccccccc..................cc.................c..........ccccccccccccccccoooooooooo",
    "cccccccccccccccc.........c....cN...c....................c..cccccccccccccc................cc..c..........................cccccccccccccccoooooooooo",
@@ -2569241,6 +2569874,57 @@
    },
    [
     {
+     "text": "Vessa",
+     "action": "EVENT",
+     "_look": "sheet:hi_vessa.png",
+     "event": {
+      "world": "hisui_collect",
+      "seal": true,
+      "lines": [
+       "Vessa: You came! Let's get started, shall we?"
+      ]
+     },
+     "condition": [
+      "hi_wisps_all",
+      "time:night",
+      "not:hi_wisps_sealed"
+     ]
+    },
+    {
+     "text": "A strange presence",
+     "action": "EVENT",
+     "_look": "mon:442",
+     "event": {
+      "world": "hisui_collect",
+      "spiritomb": true,
+      "at": [
+       118,
+       54
+      ]
+     },
+     "condition": [
+      "hi_wisps_sealed",
+      "not:hi_spiritomb_met"
+     ],
+     "no_tag": true
+    }
+   ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 31,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:31"
+    ],
+    "no_tag": true
+   },
+   [
+    {
      "text": "Cogita",
      "action": "EVENT",
      "_look": "sheet:hi_elder_f2.png",
@@ -2569284,6 +2569968,23 @@
      ]
     }
    ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "k",
+     "at": [
+      89,
+      89
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:k"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2569347,6 +2570048,37 @@
      ]
     },
     "_look": "sheet:hi_diamond_clan.png"
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 38,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:38"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "a",
+     "at": [
+      111,
+      151
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:a"
+    ],
+    "no_tag": true
    },
    [
     {
@@ -2571308,8 +2572040,8 @@
    "<......cc.......cc.ccccc.cc..c..ccccccc......ccc......................cccccccccccccccccccccc.cc......ccc.........................................",
    "<..c....c....c...c..cc...cc..c...ccccccc.....c...................cc...cccccccccccccccccccccccc......ccc......................................cccc",
    "<...............cc...c.......c...ccccccc....c....................cc...ccccccccccccccccc.............cc..................c..................cc...c",
-   "<....c.......ccccc...c.......cc...ccccccc.............................cccccccccccccc.......c........cc.........................................oo",
-   "<...ccc.....ccccc..ccc.......cc.....ccccc.............................ccccccccccccccc......c......c.cc.........................................oo",
+   "<....c.......ccccc...c....N..cc...ccccccc.............................cccccccccccccc.......c........cc.........................................oo",
+   "<...ccc.....ccccc..ccc.......cc.....ccccc.............................ccccccccccccccc..N...c......c.cc.........................................oo",
    "<....cc....ccc....ccc........cccc...cccccc.............................ccccccccccccccc...........cc.cc.........................................oo",
    "<.........cccc...cccc.........cccc..cccccc.............................ccccccccccccccccc..cccc.....ccc....................................c....oo",
    "<.......ccccc...ccccc...........cc...cccccccc..........................ccccccccccccccccccc.......ccccc.............c.....................ccc...oo",
@@ -2571334,7 +2572066,7 @@
    "<..c.ccc.c..............c.cc.c.c.....c........cc...........ccccccccccccccccccccccco.............ccc...cc...\"\"\"\".............ccccccc....ccc...cccc",
    "<...cccccc................ccccc...........................cccccccccccccccccccccccooo......\"....\"ccc\"\"\".c......\"\"\"\"..........cccccccc..cccccc.cccc",
    "<..ccc.cc.......N...........cc.............................cccccccccccccccc...c...c.........\"\"..ccc\".\"\"..\"..........\"\"\"\".ccc..ccccccccccccccccccc",
-   "<.ccc...c....................c.........................c...cccccccccccccccc......................ccc.\"\"\".\"\"\".............ccc\"\"\"cccccccccc..ccc...",
+   "<.ccc...c....................c.........................c...cccccccccccccccc......................ccc.\"\"\".\"\"\".............ccc\"\"\"cccccccccc..ccc..N",
    "c.cc........................cc......c.......................cccccccccccccc............oo.........ccc.......\"........................\"....\".\".....",
    "c.cc........................c...c.............................cccccccccccc............o.....o....ccc\"\"\"\"......\"...........\"\".......\"..\".\"\"......c",
    "<.cc.......................cc..cc.............................cccccccccccc..................o...ccccc\"\"\"\".........................\"\"..........cco",
@@ -2571458,6 +2572190,34 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 28,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:28"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 29,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:29"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2571471,6 +2572231,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 23,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:23"
     ],
     "no_tag": true
    }
@@ -2572266,7 +2573040,7 @@
    "ccccccccccoooooooooocccccccccccccccccccccccccccccccccccc.c...ccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccoooooooooocccccccccccc..ccccccccccccccccccccc................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccooooooooooooc..ccc............ccccccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccoooooooooooo...........c....c....cccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccoooooooooooo.....N.....c....c....cccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccoooooooooooo...............cc.....cccccccccccc.....................cc...c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccooooooooooooc...c..........cc.......cccccccc................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccoooooooooooooc........................cccc...................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2572369,6 +2573143,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 32,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:32"
     ],
     "no_tag": true
    }
@@ -2572574,9 +2573362,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................N.......cccccccoooooooooc..............................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc..........................cccccccoooooooooc...............................cc",
    "ccccccccccccccccccccccccccccccc.....ccc..cccccccccc...........ccc.........................ccccccoooooooooc................................cc",
-   "cccccccccccccccccccccccccccccc..............ccccc........cc....c..........................ccccccooooooooc..................................c",
+   "cccccccccccccccccccccccccccccc..N...........ccccc........cc....c..........................ccccccooooooooc..................................c",
    "cccccccccccccccccccccccccccccccc....cc................c..c.................................cccccooooooooc....................cc............c",
-   "cccccccccccccccccccccccccccccccc.............cc....cc..........................................coooooooo.....................cc............c",
+   "cccccccccccccccccccccccccccccccc.............cc....cc.........................................Ncoooooooo.....................cc............c",
    "ccccccccccccccccccccccccccccccccc............c.....cc..........................................coooooooc.......oooooo......................c",
    "ccccccccccccccccccccccccccccccc.ccc........c.......c....................................c......cooooooc........ooooooo......................",
    "cccccccccccccccccccccccccccccc....cccccccc.c.....c......................................c......coooooo.........oooooocc.....................",
@@ -2572666,7 +2573454,7 @@
    "ccccccccccccccccccccccc.....ccccc...............ccc.c.............cccccccccccccc....ccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "ccccccccccccccccccccccccccccccc.........c.......ccc..............cccccccccccccc....ccooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccc......cc..c.cc.....ccc.........cccccccccccccccc...c.ccooooooooooooooooooooocoooooooooooooooooooooooooooooooooo",
-   "ccccccccccccccccccccccccccccc.......ccc.c.cc.....ccc.........ccccccccccccccc.....cccooooooooooooooooooocccccoooooooooooooooooooooooooooooooo",
+   "ccccccccccccccccccccccccccccc.......ccc.c.cc.....ccc.........cccccccccccccccN....cccooooooooooooooooooocccccoooooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccc.....................cccccccc...cccccccccccccccc..ccccooooooooooccoooooccccccccccccooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccc.....................ccccccccc..cccccccccoocccccccoccooooooooccccccccccccccccc.cccccoooooocoooooccoccccooooooooo",
    "cccccccccccccccccccccccccccc...............cc.......ccccccccccccccooooooocccoooooooooooccccc...c..c.....c.....cccccooccccccccccc..ccoooooooo",
@@ -2572716,6 +2573504,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_004"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 22,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:22"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 21,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:21"
     ],
     "no_tag": true
    },
@@ -2572770,6 +2573586,20 @@
     "condition": [
      "beat_hisui_champion"
     ]
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 37,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:37"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2573463,7 +2574293,7 @@
    "cc.cc......cc.cccc..................oooo.............oooo..................................o..................ccc........cooooooooooooooooocccccc",
    "cc.c........cccccc..................ooooo.............ooo...................c.........cc...ooo.o................ccccc....cooooooooooooooooocccccc",
    "cc.............ccccooooo............ooooo..oo.........ooo..............................c....ooooo.....c.............c....cooooooooooooooooooccccc",
-   "cc............cccccoooooooo..cc.....ooooo..ooo.......oooo..........................o.........ooo......oo...c........ccc.ccooooooooooooooooooocccc",
+   "cc............cccccoooooooo..cc.....oooooN.ooo.......oooo..........................o.........ooo......oo...c........ccc.ccooooooooooooooooooocccc",
    "cc...........ccccc.ooooooooo........ooooo..oooo......oooo......o.......cc.......ooo...........oo......................cccccoooooooooooooooooocccc",
    "cc.....c......cccc..ooooooooo........ooo...ooooo....ooooo....oooo.cc....c..oooooo..........................................cooooooooooooooooocccc",
    "c......c......ccccc..oooooooo..............oooooo..ooooo....ooooo.ccc.....oooooo.....oo......................ooo...........cooooooooooooooooooooc",
@@ -2573582,6 +2574412,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "v",
+     "at": [
+      41,
+      13
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:v"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2574535,7 +2575382,7 @@
   "art": [
    ".ccc^^^^^^^^^^^^^^^^^^^^^^^^^^^^c^^^^^^^^^^^^.ccccccccccccccccccc..cccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".................cc.........................cccccccccccccccccccc......ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".................c..cc.....................ccc..ccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".................cN.cc.....................ccc..ccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".........\".....\"ccccccc.........................cccccccccccc.......c............cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "...\"\"\".\"\"......ccccccc..........N......cc......cccccccccccc........c............cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..............ccccccccc................cc.....ccccccccccccc....cc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2574561,7 +2575408,7 @@
    "oooooooo....\"\"............................ccccccccccccccccccccccccccc.....c..................cc.......ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooocc.................cc.c............ccccccccccccccccccccccccc....cccc................ccc.....cccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooc..............cccc..cccc............ccccccccccccccccccccccccccccc.......cc........c......cccccccccccccccccccccccccccccccccccccccccccc",
-   "ooooooooooocc.............ccccccccc.....c.......cccccccccccccccccccccccccccccccc..cccccc..............ccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooocc.............ccccccccc.....c.......cccccccccccccccccccccccccccccccc.Ncccccc..............ccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooc.............ccccccc.........cc.c.cccccccccccccccccccccccccccccccccccccccc...............c.cccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooc............cccccccc.........c.c.ccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooo.\"\"........cccccccc.............ccccccccccccccccccccccccccccccccccccccccc.c.................ccccccccccccccccccccccccccccccccccccc",
@@ -2574576,7 +2575423,7 @@
    "ccccccccooooooooooooooc\"\"\"\"\"..........\"..........................cccccccccccccc...................ccc....cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccoooooooooooooc.....\".......\"\"...........................cccccccccccccc..c.c.....................cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccoooooooooooooc......\"\"\"\"\"\"\"...........................ccccccccccccccc..c.......................cccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc..ccoooooooooooooc...c....................ccc............ccccccccccccccc.cc.....................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccN.ccoooooooooooooc...c....................ccc............ccccccccccccccc.cc.....................cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc....cooooooooooooc........................ccc.............ccccccccccccc..c.....................ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc..coooooooooooccc...............c.ccc.cc.ccc............cccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc....cooooooooooocc.c................cc.cc....c............ccccc.cccccc.c......ccccc..........ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2574615,7 +2575462,7 @@
    "cc...................coooooooooooc.........ccccccc..........cc.................................cc................cccccccccccccccccccccccccccccccc",
    "cc..c...........c.....cooooooooooc...........ccc..............................................cc..c....ccccc......ccccccccccccccccccccccccccccccc",
    "cc....................cooooooooooc.............c..c.......ccccc..............................ccc.cc...cc..cccccc..ccccccccccccccccccccccccccccccc",
-   "c.....................cooooooooooo.......................cccccc.c.........................cccccc.c....c.....cccc..ccccccccccccccccccccccccccccccc",
+   "c.....................cooooooooooo.......................cccccc.c.........................cccccc.c....c.....cccc.Nccccccccccccccccccccccccccccccc",
    "....cc................coooooooooooc.c...................cccccccccc.............N.......cccccccccc....cc.......ccccccccccccccccccccccccccccccccccc",
    "....c............c...ccooooooooooocc......c..c..........cccccccccccc...................cccccccccccc.cc.........cccccccccccccccccccccccccccccccccc",
    ".......................oooooooooooooc.....c.ccc.cc......cccccccccccc...................cccccccccc.cccc.........cccccccccccccccccccccccccccccccccc",
@@ -2574665,6 +2575512,20 @@
   "signs": [],
   "people": [
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 34,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:34"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2574695,6 +2575556,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_017"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 33,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:33"
     ],
     "no_tag": true
    },
@@ -2574736,6 +2575611,20 @@
     ]
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 27,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:27"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2574749,6 +2575638,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_010"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 35,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:35"
     ],
     "no_tag": true
    },
@@ -2575173,7 +2576076,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccoooooooooooocccccccccccccccccc...c......................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccoooooooooooocccccccccccccccccc...cc.....................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cooooooooooooccccccccccccccccccccoo.cc.....................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................oooooooooccccccccccccccccccccccccoo........................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N........oooooooooccccccccccccccccccccccccoo........................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc............cooooooooocccccccccccccccccccccc........................c...>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc............coooooooocccccccccccccccccccccccc...........................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cooooooocccccccccccccccccccccccc.c..........................>",
@@ -2575286,6 +2576189,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_007"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 39,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:39"
     ],
     "no_tag": true
    }
@@ -2575826,7 +2576743,7 @@
    "<..........................cooooooooooooooocccccoc......c...................\".....c...................c.....................cc..............ccccc",
    "<..........................ccooooooooooooooooooooccccc...............................c..................c..................cc......cc......cccccc",
    "<...........................ccoooooooooooooooooooooooocc....c........................c..............cc...........c.......cccc......c.......cc...>",
-   "<.............................ccooooooooooooooooooooooooococccocc..........................\".............................cccc........c...ccccc.cc",
+   "<.............................ccooooooooooooooooooooooooococccocc..........................\"..N..........................cccc........c...ccccc.cc",
    "<...............................ccooooooooooooooooooooooooooooooocccc.......................c.c.........c..c.............cc.c.............cccc..>",
    "<.....................c..........cc.ccoooooooooooooooooooooooooooooooocc....................ccc...........cc.............cc.c.............cccc..>",
    "<.......................................ccooooooooooooooooooooooooooooooooooc.................c................c.........cc.c.............cccc..>",
@@ -2575875,14 +2576792,14 @@
    "<.........c...........................................................................ooooooooooooooo...................c.........ooooooooooo...>",
    "<.....cccc........o......................................c..............................ooooooooooo...........cc..c....cc..........ooooooooooc..>",
    "<..ccc...cc...................................c...........................................oooo.ooo...........ccc.c.....cc.........cooooooooooc..>",
-   "cccc......cc.................................................................................................cccc..................coooooooooc..>",
+   "cccc......cc................................................................................N................cccc..................coooooooooc..>",
    "c..........cc.................................c.............................................................cccccc..........c......coooooooooc..c",
    "c...........cc..............................................cccc.............cccc..........................ccccccccc....cc........coooooooooooc..",
    "c...........cc............................................ccc..cc..........ccccccc........................ccccccccccc...ccc........oooooooooooc..",
    "..........c.c............................................cc......cc........ccc.cccc....cccc......cc......cccccccccccc.cccc........cooooooooooocc.",
    "....cc...cc.c.c..................................cc......c.........c......ccc...ccccc.cccccccccccccccc...ccccccccccccccccccc.......cooooooooooocc",
    "...ccc..ccccccc.........c.....................ccc...cc...c..........c....ccc.....cccccccc.ccccccccccccc..ccccccccccccccccccc.......cooooooooooccc",
-   "...c...cccccccc........ccccc......ccc.........c...............cccc....ccccc.........cccc....cccccccccccccccccccccccccccccccc.c.....oooooooooocccc",
+   "...c...ccccccccN.......ccccc......ccc.........c...............cccc....ccccc.........cccc....cccccccccccccccccccccccccccccccc.c.....oooooooooocccc",
    "..ccccccccccccc...cccc.cccccccccccccc......c..c.......cc.....cccccc.cccccc..................ccccccccccccccccccccccccccccccc.......coooooooooocccc",
    "ccccccccccccccccccccccccccccccccccccc......c.c.....cccccc..cccc..ccccccc...................ccccccccccccccccccccccccccccccccc...cc.coooooooooccccc",
    "cccccccccccccccccccccccccccccccccccc.......cc.cc..cccccccc.ccc....ccc.....................cccccccccccccccccccccccccccccccccccc.cc.coooooooooccccc",
@@ -2576025,6 +2576942,23 @@
     "_look": "sheet:hi_pearl_clan.png"
    },
    {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "m",
+     "at": [
+      94,
+      30
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:m"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2576038,6 +2576972,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_008"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 26,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:26"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 25,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:25"
     ],
     "no_tag": true
    }
@@ -2576866,7 +2577828,7 @@
    "ccccccccccccccccccc.................cccccccccccccc...cooocooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc..........c.....ccccccccccccccc..cooocooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.c......cccccccccccccc.cccccoooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc....cccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc...Ncccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2576934,6 +2577896,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_009"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 36,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:36"
     ],
     "no_tag": true
    }
@@ -2577748,7 +2578724,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccc.....c..c.........................c.........c.>",
    "cccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccc.....c...c....................................>",
    "cccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc....c...........c..............c.........>",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccc...cc..........cc............cc.........>",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccN..cc..........cc............cc.........>",
    "cccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccc..c...........cc......................>",
    "cccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccc.ccc..c.......cc.....................>",
    "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc....................>",
@@ -2577774,7 +2578750,7 @@
    "ccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccoooooooooooooccccccccccccccccccccccccccccccc..........c.........>",
    "cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccooooooooooooooccccccccccccccccccccccccccccc...................ccc",
    "cccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccooooooooooooooccccccccccccccccccccccccccccc.............c.....ccc",
-   "cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccoooooooooooooocccccccccccccccccccccccccc.....................cccc",
+   "cccccccccccccccccccccccccccccccccccccccc.....Nccccccccccccccccccccccccoooooooooooooocccccccccccccccccccccccccc.....................cccc",
    "ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccoooooooooooooooccccccccccccccccccccccccc..................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccooooooccooccccccccccccccccccccccccccccc....cc............cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccooooocccccccccccccccccccccccccccccccccc.c...c..cc........cccccccc",
@@ -2577816,6 +2578792,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 55,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:55"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "q",
+     "at": [
+      45,
+      119
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:q"
     ],
     "no_tag": true
    }
@@ -2578091,7 +2579098,7 @@
    "ccccccccc.........ssssooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccccc.c........ssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccccc..........ssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
-   "ccccccc...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
+   "cccccccN..........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "cccccc............sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccc..............sssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "ccccc........N....sssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
@@ -2578219,6 +2579226,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_021"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 49,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:49"
     ],
     "no_tag": true
    },
@@ -2579280,7 +2580301,7 @@
    "wooccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooou",
    "woooccccooooooooooooooooooooooooooooooooooooooc..oooooooooooooooooooooooooooooou",
    "wooooooooooooooooooooooooooooooooooooooooooooc...ssssoooooooooooooooooooooooooou",
-   "wooooooooooooooooooooooooooooooooooooooooooo.....sssss.ccoooooooooooooooooooooou",
+   "woooooooooooooooooooooooooooooooooooooooooooN....sssss.ccoooooooooooooooooooooou",
    "wooooooooooooooooooooooooooooooooooooooooooo....sssss....ccoooooooooooooooooooou",
    "woooooooooooooooooooooooooooooooooooooooooo....sssss........coooooooooooooooooou",
    "woooooooooooooooooooooooooooooooooooooooooo....sss...........oooooooooooooooooou",
@@ -2579321,7 +2580342,22 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 56,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:56"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,0": [
     139,
@@ -2580489,7 +2581525,7 @@
    "sss....c............cccccccccccccccccccooccccoco..ccccc............c......ccccccccccccccccccccccccccccccccccccccccccooooooooo",
    "ss.............c.cccccccccccccccccccccoooccccccc....c...............N......cccccccccccccccccccccccccccccccccccccccccooooooooo",
    "ss............cc.cccccccccccccccccccccoocccccccc....ccc...........Ncc.......ccccccccccccccccccccccccccccccccccccccccooooooooo",
-   "s................cccccccccccccccccccccoocccccccccNoooooo...........cc...........ccccccccccccccccccccccccccccccccccccooooooooo",
+   "s................cccccccccccccccccccccoocccccccccNoooooo...........cc..........Nccccccccccccccccccccccccccccccccccccooooooooo",
    "s.........c......ccccccccccccccccccccooooooooccccNcccccoo..........c...........ccccccccccccccccccccccccccccccccccccccoooooooo",
    "..............c..ccccccccccccccccccccooooccccccccNcccccooo.........c.cccc......ccccccccccccccccccccccccccccccccccccccoooooooo",
    "s.........N..cc.ccccccccccccccccccccccoooccccccccccccccooo..........cccc......cccccccccccccccccccccccccccccccccccccccoooooooo",
@@ -2580506,7 +2581542,7 @@
    "....................cccccccccccccccc........o..ccccccccocooocccccccccccccc...o..c...occcccccccccccccccccccccccccccooooooooooo",
    "s........c...............ccccccccccccc.........cccccccccccccoccccccccccccc...........ccccccccccccccccccccccccccccoooooooooooo",
    "ss......................cccccccccccc..........ccccccccccccoccccccccccccccc.....cccc...ccccccccccccccccccccccccccooooooooooooo",
-   "ss.........................cc...cccc..........cccccccccccccoooocccccccccccccccccccc.....ccccccccccccccccccccccccooooooooooooo",
+   "ss.........................cc...cccc.........Ncccccccccccccoooocccccccccccccccccccc.....ccccccccccccccccccccccccooooooooooooo",
    "sss............................ccccc......ooooccccccccccccooooooccccccccccccccccccc.....cccccccccccccccccccccccccoooooooooooo",
    "ss..............................cccc......ooooccccccccccccoooooocccccccccccccccccc.......ccccccccccccccccccccccccoooooooooooo",
    "sss...........................cccccc.....oooooccccccccccccooooooccccccccccccccccccc.......ccccccccccccccccccccccooooooooooooo",
@@ -2580525,7 +2581561,7 @@
    "wosssss.........ccccccccccccccccccc...c..cccoooooooooccc..cccccc..cooooooooooooo......cccccccccccccccccccccccccccccccoooooooo",
    "woosssss...cc..ccccccccccccccccccccc........oooooooocccc..........ccoooooooooooc.....cccccccccccccccccccccccccccccccooooooooo",
    "woossssss..cc....ccccccccccccccccccc.......coooooccccccc...........ccooooooooccc.....cccccccccccccccccccccccccccccccooooooooo",
-   "wooossssss......cccccccccccccccccccc....c..cooooocccccc...........ccccoooooocccc.....ccccccccccccccccccccccccccccccoooooooooo",
+   "wooossssss......cccccccccccccccccccc....c..cooooocccccc.N.........ccccoooooocccc.....ccccccccccccccccccccccccccccccoooooooooo",
    "woooosccsss....ccccccccccccccccccccc.........oooccccc.............ccccoooooccccc.....cccccccccccccccccccccccccccccooooooooooo",
    "woooooccssss.sccccccccccccccccccccccc.......cccccccccc............ccccoooooccccc...cccccccccccccccccccccccccccccccooooooooooo",
    "woooooccossss.cccccccccccccccccccccccc.........cccccccccccccc.....cccccooooc.cc...cccccccccccccccccccccccccccccccoooooooooooo",
@@ -2580670,6 +2581706,20 @@
      ]
     }
    ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 58,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:58"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Coin",
@@ -2580875,6 +2581925,37 @@
      ]
     }
    ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "b",
+     "at": [
+      45,
+      65
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:b"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 57,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:57"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2581763,7 +2582844,7 @@
    "ccccccccccccccccccccccccccccccccccccccccc^^^^^cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^^^^^^^^^^.ccccccccccc",
    "cccccccccccccccccccccccccccccccc..ccccccc.....c.c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc........ccccccccccc",
    "ccccccccccccccccccccccccccccccc....cccccc.....c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.........ccccccccccc",
-   "cccccccccccccccccccccccccccccc.....cccc.......c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccN......c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccc",
    "cccccccccccccccccccccccccccccc.....cccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
    "ccccccccccccccccccccccccccccccc...ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.c.........cccccccccccccccc",
@@ -2581860,7 +2582941,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc............c..ccccccccccccccccccccccccccc.......ccc.ccc..c..c..........ccccccccc.....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccc...........c....cccccccccccccccccccccccc..........cc.ccc..c...........ccccccccccc.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccc........ccccc....cc........cccccccccccc...c.>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.........c.....ccccccccccc........ccccccc.........ccccc...cc........ccccccccccc...cc.>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.........c.....ccccccccccc........ccccccc.........ccccc...cc........cccccccccccN..cc.>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc......cccc...ccccccccccc.........c....cc........c....c.............ccccccccccc......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccc........cc.....c...............cc...........ccccccccc.......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccc.........c.......................c...........ccccccccc.......>",
@@ -2581902,6 +2582983,20 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 60,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:60"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Clover",
     "action": "EVENT",
@@ -2581951,6 +2583046,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_020"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 41,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:41"
     ],
     "no_tag": true
    },
@@ -2582586,7 +2583695,7 @@
   "hidden": {
    "133,93": "BIG_MUSHROOM",
    "132,98": "RARE_BONE",
-   "128,100": "STARDUST"
+   "127,102": "TINY_MUSHROOM"
   }
  },
  "CASTAWAY_SHORE": {
@@ -2582614,8 +2583723,8 @@
    "ccc......cc............cc....c...cc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc..cccccccccoooooooooooooooooocccccccccccc",
    "ccc.c..............c................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccooooooooooooooooccccccccccccc",
    "cc..c..cc..........c...............cc..ccccccccccccccccccc.ccccccccccccccccccccccccccccccccc...........ccccccccooooooooooooooocccccccccccccc",
-   ".........................c..............cccccccccccccccc........................cccccccc................ccccccccoooocccccccocccccccccccccccc",
-   ".....................c.............c......cccccccccccc.......cc...........cc.....ccccc..................cccccccccococccccocccccccccccccccccc",
+   ".........................c..............cccccccccccccccc...............N........cccccccc................ccccccccoooocccccccocccccccccccccccc",
+   ".....................c.............c......cccccccccccc.......cc...........cc.....ccccc.N................cccccccccococccccocccccccccccccccccc",
    ".......c............cc.............c.......ccccccccc............................ccc....c.................cccccccccoccccccccccccccccccccccccc",
    ".......c..............................c...cccccccc..............................cc.....c................cccccccccccccccccccccccccccccccccccc",
    "...c..................................c........................................cc........................ccccccccccccccccccccccccccccccccccc",
@@ -2582660,7 +2583769,7 @@
    "<ccccccccccccccccccccccccccccccc.............cc.cc.c.....................................ccccccccc..c............Ncccccccccccccccccccccccccc",
    "<.ccccccccccccccccccc.ccccccccc..............c.......................c..................cc..cccccc................cccccccccccccccccccccccccc",
    "<..ccccccccccccccccc..c....cc...................c.c............cc......................cc...cccccc.................ccccccccccccccccccccccccc",
-   "ccccccccccccccccccc...c.....cc..c....c..........c.........c.....c.................cc..cc......cccc..................cccccccc.ccccccccccccccc",
+   "ccccccccccccccccccc...c.....cc..c....c..........c.........c.....c.................cc..cc......cccc..................ccccccccNccccccccccccccc",
    "ccccccccccccccccccc...c........cc....c..........cc...............................c..cccc......cccc..................cccccc...ccccccccccccccc",
    "cccccccccccccccccc............................ccc................................c...................................cccccc..ccccccccccccccc",
    "ccccccccccccccccc......c..................................................................sss.......sssss.................c..c.ccccccccccccc",
@@ -2582737,6 +2583846,34 @@
   "signs": [],
   "people": [
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 45,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:45"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 46,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:46"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2582804,6 +2583941,20 @@
     "condition": [
      "beat_hisui_champion"
     ]
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 43,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:43"
+    ],
+    "no_tag": true
    },
    {
     "text": "Massive mass outbreak",
@@ -2584316,7 +2585467,7 @@
    ".......cc.\".\".........c....c..................ccc.......................................................ccccccooooooooop",
    ".........\"..\".\".......cc..c...........cc.......c............c.c.......................................c.ccccccooooooooop",
    "..........c...........ccccc...........cc.......cc..........c...c.........................N..........N.c.ccccccooooooooop",
-   ".........ccccccccccccccccccc....................c.......................................................ccccccooooooooop",
+   ".........ccccccccccccccccccc....................c......................................................Nccccccooooooooop",
    "\"\".....ccccccccccccccccccccccc......cc.......ccccccccc..c..................c......................N.....ccccccooooooooop",
    "c.....ccccccccccccccccccccccccc.....cccc....cccccccccccc.c................ccc...........................ccccccooooooooop",
    "cc..ccccccccccccccccccccccccccc.......cc..cccccccccccc...c.....ccc..........c................N...........ccccccoooooooop",
@@ -2584443,6 +2585594,23 @@
      ]
     }
    ],
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "r",
+     "at": [
+      103,
+      69
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:r"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Pearl Clan",
     "action": "EVENT",
@@ -2586168,7 +2587336,7 @@
    "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccoooooooooooooooooooooooo",
-   "uooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccoooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooooooooooooooooooooooNoooccccccoooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooooocccccccccccccooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooccccccccccccccoooooooooooooooooooooooooo",
@@ -2586301,7 +2587469,22 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 44,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:44"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "0,0": [
     40,
@@ -2587498,7 +2588681,7 @@
    "cccccccccc...ccccccccccccccccccccccccccccccc.cccccc..................................cc..ssssssssssssssssssssssssooooooooooooooooooooow",
    "cccccccc....ccccccccccccccccccccccccccccccc...ccccc.............................c....cc...sssssssssssssssssssssssooooooooooooooooooooow",
    "ccccccc..cc.cccccccccccccccccccccc...ccccc......cccc.....................cc......cccccc...sssssssssssssssssssssssooooooooooooooooooooow",
-   "ccccc...cccccccccccccccccccccccccc.............cccc....c.............c.....c.......ccc....sssssssssssssssssssssssooooooooooooooooooooow",
+   "ccccc...cccccccccccccccccccccccccc..........N..cccc....c.............c.....c.......ccc....sssssssssssssssssssssssooooooooooooooooooooow",
    "cccc...cccccccccccccccccccccccccc..............cccc....c...c...............cc.......cc.....ssssssssssssssssssssssooooooooooooooooooooow",
    "cccc...cccccccccccccccccccccccc.c..........cccccccc........c................cc.c...cccc....ssssssssssssssssssssssooooooooooooooooooooow",
    "ccc..ccccccccccccccccccccccccc.........cccccccccccc.cc.......................c.c....ccc.cc.ssssssssssssssssssssssooooooooooooooooooooow",
@@ -2587535,7 +2588718,7 @@
    "cccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccc......ccc......................cccc......ssssssssss.cc...ssssssssssssow",
    "ccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccc.....cccc......cc...........cc.cc.......ssssssssss..c...sssssssssssssw",
    "ccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc...cccc....c..............c............cssssssss..c...sssssssssssssw",
-   "cccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccc...ccccc..c..........................cccssssssss....ssssssssssssssw",
+   "cccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccN..ccccc..c..........................cccssssssss....ssssssssssssssw",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc...............................cssssssssscssssssssss..csssss",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccc...................................ssssssscssssssssssccc.sss>",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc..................................sssssscssssssssss..cs\"ss>",
@@ -2587896,6 +2589079,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 53,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:53"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2587909,6 +2589106,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 47,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:47"
     ],
     "no_tag": true
    }
@@ -2589062,7 +2590273,7 @@
    "<sssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<ssssssssssssssssssssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<sssssssssssssssssssssssssssNooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
-   "<.ssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
+   "<.sssssssssssssssssssssssssssNoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "<vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvoocopppppppppppppppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea"
   ],
   "exits": {
@@ -2589104,6 +2590315,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_023"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 54,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:54"
     ],
     "no_tag": true
    }
@@ -2591102,7 +2592327,7 @@
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc......oooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc......oooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc......oooooooooooooooooooooooooooooooooooooooooooooooooooooa",
-   "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc.....oooooooooooooooooooooooooooooooooooooooooooooooooooooa",
+   "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc....Noooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc..cooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooa",
@@ -2591204,7 +2592429,22 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 50,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:50"
+    ],
+    "no_tag": true
+   }
+  ],
   "edge_to": {
    "1,0": [
     1,
@@ -2592974,10 +2594214,10 @@
    "uooooooooooooooooooooss.....sssoooooooooooooooss......sssoooooooooooooooooooooooooooo",
    "uooooooooooooooooooooos....ssssoooooooooooooooss.......ssoooooooooooooooooooooooooooo",
    "uooooooooooooooooooooos....sss.oooooooooooooooss......sssoooooooooooooooooooooosooooo",
-   "uoooooooooooooooooooooss...sss.ooooooooooooooss......ssssoooooooooooooooooooossssssoo",
+   "uoooooooooooooooooooooss...sss.ooooooooooooooss......ssssooooooooooooooooooooNsssssoo",
    "uoooooooooooooooooooooos...ss..soooooooooooooss.....ssssooooooooooooooooooosssssssooo",
    "uoooooooooooooooooooooos...ss..soooooooooooooss....ssssoooooooooooooooooooossssssssoo",
-   "uoooooooooooooooooooooos...sss.sooooooooooooos.....ss.ooooooooooooooooooooossssssssoo",
+   "uoooooooooooooooooooooos...sss.sooooooooooooos.....ss.ooooooooooooooooooooossssNsssoo",
    "uoooooooooooooooooooooos...sssssooooooooooooss.....ss.oooooooooooooooooooosssssssssoo",
    "uooooooooooooooooooooooss...ssssooooooooooooss......ssooooooooooooooooooossss.sssssoo",
    "uooooooooooooooooooooosss....sssooooooooooooss......ssooooooooooooooooossss...sssssoo",
@@ -2593045,6 +2594285,37 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "n",
+     "at": [
+      77,
+      72
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:n"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 42,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:42"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2594207,7 +2595478,7 @@
    "ccccccccccccccccccccccccccccccc...........cc......ccccccccccccc.......................c..c.......................................sssssssssssssssssss...ccccccccc",
    "cccccccccccccccccccccccccccccc...c........cc.......ccccccccccccc...ccc.c................cc....................................ccc....sssssssssssssss...ccccccccc",
    "cccccccccccccccccccccccccccccccc.c...........cc.....ccccccccccccccccccccc......................................................cc........sssssssssss..cccccccccc",
-   "cccccccccccccccccccccccccccccccccc............c.....ccccccccccccccccccccc.......c.c....cc.....................................................sssss....ccccccccc",
+   "cccccccccccccccccccccccccccccccccc............c.....ccccccccccccccccccccc.......c.c....cc.....................................................sssss...Nccccccccc",
    "cccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccc........cc............................................................sss.....cccccccc",
    "ccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccc..............................................................................cccccccc",
    "ccccccccccccccccccccccccccccccccccc.c.................ccccccccccccccccccccc......cc........c............................................................cccccccc",
@@ -2594336,6 +2595607,20 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 52,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:52"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2595074,7 +2596359,7 @@
    "cccccccccc.........................................ccc....oooooo.....ooooooooooooooo...ooo...oooooooooo.\".......................c.",
    "cccccccc............................................c.....ooooo......ooooooooooooooooooooo...oooooooooooo................\"........",
    "<....c...................................................ooooo........oooooooooooooooooooo..ooooooooooooo.o.......cc...........ccc",
-   "<.........c.............................................ooooo.........oooooooooooooooooooo...oooooooooooo................\"......cc",
+   "<.........c.............................................ooooo....N....oooooooooooooooooooo...oooooooooooo................\"......cc",
    "........cccc...........................................oooooo.......c.oooooooooooooooooooooooooooooooooooo.o.............\"\"c\"....c",
    "ccc....cccccc..........................................oooooo.....c..ooooooooooooooooooooooooooooooooooooo\"o..............\"......c",
    "ccccccccccccc..........................................oooooo....coooooooooooooooooooooooooooooooooooooooo..\"....................c",
@@ -2595122,7 +2596407,7 @@
    "cc................................................................cccccccccccccccc..................................ccooooooooooop",
    "ccc................................................................ccccccccccccccc.................................ccoooooooooooop",
    "ccc........c...........................sss.....s....................cccccccccccccc................................ccooooooooooooop",
-   "cccccccc..cc........................ssssssssssssssss...................ccccccccccc..............................cccoooooooooooooop",
+   "cccccccc..cc........................ssssssssssssssss...................ccccccccccc.............................Ncccoooooooooooooop",
    "ccccccccc.....................ssssssssssssssssssssssss................ccccccccccc...........................c.cccoooooooooooooooop",
    "ccccccccccc..................ssssssssssssssssssssssssssN..............cccccccccccc....................cc....cccoooooooooooooooooop",
    "ccccccccccc................ssssssssssssssssssssssssssssss............cccccccccccccc.........c........ccccccccoooooooooooooooooooop",
@@ -2595204,6 +2596489,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_006"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 48,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:48"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 51,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:51"
     ],
     "no_tag": true
    },
@@ -2596224,7 +2597537,7 @@
    "coooooooooooossss........ccccc.........ccccc...................................>",
    "ooooooooooooss............cccc..cc....ccccccc....................c.............>",
    "cooooooooosss.............cccc...........ccc.................N..cc.c......c....>",
-   "cooooooooo..............cccccc............c....................................>",
+   "cooooooooo..............ccccccN...........c....................................>",
    "oooooooooo..............cccccc.................................................>",
    "uoooooooo...............cccccc......cc.................c.................c.....>",
    "ooooooo.ss................ccc.....................c...............c......c.....>",
@@ -2596342,6 +2597655,23 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_008"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "z",
+     "at": [
+      30,
+      35
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:z"
     ],
     "no_tag": true
    },
@@ -2597485,7 +2598815,7 @@
    "uoooooooooooooooooooooooooooooocccsso\"sssssssssssssssoooooooooooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooc..ssss\"sssssssssssssssoooooooooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooc..c.....ssssssssssssssssooooooooooooooooooooooooooooooo",
-   "uooooooooooooooooooooooooooocc.cc.....sssssssssssssssssoooooooooooooooooooooooooooooo",
+   "uoooooooooooooooooooooooooooccNcc.....sssssssssssssssssoooooooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooococcc.......ssssssssssssssssssooooooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooococcc.......sssssssssssssssssssoooooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooss.........ssssssssssssssssssssooooooooooooooooooooooooooo",
@@ -2597633,6 +2598963,20 @@
      ]
     }
    ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 59,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:59"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2598592,7 +2599936,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccc/ccccccccc.cccccccc.............cccccc.ccccccc.ccccccc..........",
    "ccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccc...............cccc/ccccccccc.......................c...........c.ccccccc..........",
    "ccccccccccccccccccccccc.c....c.cccccccccccccccccccccccccccccccccccc...............cccc.ccccccc..........................................ccc...........",
-   "cccccccccccccccccc..................ccccccccccccccccccccccccccccccc...............cccc.ccccc.....................................................cc/cc",
+   "cccccccccccccccccc.................Nccccccccccccccccccccccccccccccc...............cccc.ccccc.....................................................cc/cc",
    "cccccccccccccccc.cc.................cccccccccccccccccccccccccccccccccc\"\".........cccccc.//..\"\"\"\"...............................................cccc/cc",
    "ccccccccccccccc..cc..................ccccccccccccccccccccccccccccccccc\"\"\"........cccccccc...\"\"\"\"..................c..........c...............cccccc/cc",
    "ccccccccccccccc..ccc..c......c...cc...cccccccccccccccccccccccccccccccc\"\".........ccccccccc...\"\"\".............................///.........../ccccccc.cc",
@@ -2598610,7 +2599954,7 @@
    "ccccccccccc.............................ccc.cccccccccccccccccccccccccc...................ccccccccc......c....c...c.ccccc................cccccccccccc..",
    "ccccccccccc..c...c...................cc.c./.cccccccccccccccccccccccccccc.................cccccccccc.........\"c\"\".c...ccc..............ccccccccccccccc.",
    "cccccccccccc.....c........................cccccccccccccccccccccccccccccc.................cccccccccc...\"\"\"....ccccc.c.ccc/............ccccccccccc.c..cc",
-   "cccccccccccc.cc.\"\"\"\"\"\"\"\"\"\"..............c.....cccccccccccccccccccccccccccc................cccccccccc..\"\"\"..cc\"..\"c.c..cc/cc.....cccc/cccccccccc.......",
+   "cccccccccccc.cc.\"\"\"\"\"\"\"\"\"\"..............c.....cccccccccccccccccccccccccccc................cccccccccc..\"\"\"..cc\"..\"c.c..cc/cc...N.cccc/cccccccccc.......",
    "ccccccccccc...c\"\"ccc\"\"\"\"\"\"\".........N...ccc.....cccccccccccccccccccccccccccc...............cccccccc........c....c.c..\"\"c/ccccccccccc/ccccccccccccc....",
    "ccccccccccc...cc\"cccc\"\"\"\"\"........N...N....c....cccccccccccccccccccccccccccc/..............cccccccc.\"..............cc.\"\"\"\"cccccccccc/ccccccccccccc....",
    "cccccccccccc\"\"...cccc............N..............cccccccccccccccccccccccccccc/\"..............cccccccccc.............//.....\"...cccccc.ccccccccccccccc..",
@@ -2598706,6 +2600050,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_021"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 78,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:78"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 74,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:74"
     ],
     "no_tag": true
    },
@@ -2599559,7 +2600931,7 @@
    "c.c.cc.c.c.c.....cccccccccc.............\"\"...c.\".......\"\"\"\"\"\"...............c.cc....cc..cccccccccccccccccccccccccccccccccccc...............>",
    "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\".............................c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
    "<...cc.....c....ccccc............c.....\"\"\"...\"\"\"..ccc............................cc\"\"\"...........\"cccccccccccccccc...cc..................cc/",
-   "<...cc............ccc.....cc...cc........\"\"\"..\"\"\"\"ccc\"..\"\".......................cc...c...........\"\"\"\"c.cc.ccc\"c.....c................ccccc/",
+   "<...cc............ccc.....cc...ccN.......\"\"\"..\"\"\"\"ccc\"..\"\".......................cc...c...........\"\"\"\"c.cc.ccc\"c.....c................ccccc/",
    "<.................ccc....cc\"....c.......\"c\"\"cccc\"\"\"cc..\"\"\".......................cc...c............\"\".........\"\"\"...................ccccccc/",
    "<.................cccc.c/cc\"\"\".........c\"\"\"ccc.c.......\"\"\"\"......................c....c.........................\"\"\"................cccccccc>",
    "<.......c....c.....ccccc.\"\".\"\"......cc\"\"\"......cc.......\"\"\"....................cc.....c..........................\"\"\"............cc/ccccc...>",
@@ -2599571,7 +2600943,7 @@
    "/c...../...........ccccc.........c........................................ccc/cccccccccccccccccccccc....................cccc...............>",
    "/cc..../.......cc..cccccc........ccc.......ccc......................ccccccccc.cccccccccccccccccccccc...................ccccc.....c.........>",
    "<cc............cc.cccccc..........cc.......ccc.c...............ccccccccccccc.....c....cc.c..cccccccc..c.cc..cc.........ccccc...............>",
-   "<cc...............cccccc.....ccc..cc...............c........cccccccccccccccc.c..............ccccccccc.c.....c.........cccccc...........c...>",
+   "<cc...............cccccc.....cccN.cc...............c........cccccccccccccccc.c..............ccccccccc.c.....c.........cccccc...........c...>",
    "<cc..c..........cccccccc.....c....cc.........................cccccccccccc.....c...c.......ccccccccc...cc....c./.......c.cccc...............>",
    "<./...............ccccc...........c..................cccccc/cccccccccccc................./ccccccc.....c..ccccc/c.....//.cccc...............>",
    "<.cc..............cccc\"\"\"........c.................cccccccc/cccccccccc.................cc/cccccccc....cccccccc..ccc..ccccccc./.............>",
@@ -2599742,6 +2601114,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "c",
+     "at": [
+      33,
+      105
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:c"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 75,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:75"
     ],
     "no_tag": true
    },
@@ -2600434,8 +2601837,8 @@
    "<....ccccccccc..\"\"\"\"coooocccooooooooocc......\"\"\".....cccc....ccc.....\"\"\"ccc.....c.......c...cccccccccccc..///.ccccccccccccc/cc..........ooooooooooocoo",
    "<.c.cccccccc....\"\"..oooooocccoooooooocc.......\"\"......ccc...cccc........ccc.....c...........cccccccccccccccc..ccccccccccccc/cc.........cooooooooooocoo",
    "<.cccccccccc........ooooooocccccooooocc................ccccccc\"\"\"\".....cccc...........cccccccccccccccccccccc...cccccccccccc.ccc........cooooooooooocoo",
-   "<..ccccccc..........ooooooocccccoooocc.................cccccc\"\"\"\"......cccc....c.cccccccccccccccccccccccccc..c.cccccccccccccccc.c......cooooooooooocoo",
-   "<.///......\"........coooooooccccooooc...................ccccc\"\"\".....c.cccccccccccccccccccccccccccccccccccc..cccccccccccccccccc..c..\"....ooooooooooooo",
+   "<..ccccccc..........ooooooocccccoooocc.................cccccc\"\"\"\"......cccc....c.cccccccccccccccccccccccccc..cNcccccccccccccccc.c......cooooooooooocoo",
+   "<.///......\"........coooooooccccoooocN..................ccccc\"\"\".....c.cccccccccccccccccccccccccccccccccccc..cccccccccccccccccc..c..\"....ooooooooooooo",
    "<cccc......\"........coooooooccccooocc..\"\"...............ccccc....\".....cccccccccccccccccccccccccc.....cccccc...cccccccccccccccc.../...\"..oooooooooooco",
    "cccccc...............ooooooocccooocccc.\"\"...N...........cccccc........ccccccccccccccccccccccccccc......cccccc..c.cccccccccccccc...c..\"..coooooooooooco",
    "cccccc\"\".............coooooooccoocc....................cccccc.........cccccccccccccccccccccccccc..........cccc....cccccccccccccc..c...\"\"coooooooooooco",
@@ -2600484,6 +2601887,34 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 65,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:65"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 66,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:66"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Ingo",
@@ -2600962,7 +2602393,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.................ccccccccccccccccccccccccccccc/c......................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...............ccccccccccccccccccccccccccc..........................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.cc..............cccccccccccccccccccccc...............................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c......c/cc.cc.c......cccccccccccccccccc...................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c...N..c/cc.cc.c......cccccccccccccccccc...................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccc..c/ccccccccccccccccccc.............\"\"..............................ccc.......",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc.cccccccccccccccc...........\"\"\"\"\"\"........ccc................/ccccc.....",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc...c..............cccccccccccccccc............\"\"\"\".......ccccc/..............c/c..cc.....",
@@ -2601002,7 +2602433,7 @@
    "cccccccccccccccccccccc.\"\"\"....cccc.........ccccccccccccc..................................ccc.......cccc\"c........ccccccccccccc.......ccccc/c...c....>",
    "cccccccccccccccccccccc.......cccccc........cccccc.cccccc/ccccc.../ccc.....................///.......cccccc.......ccccccccccccc...cccc/ccc.......c....>",
    "cccccccccccccccccc.ccc......ccccccc........ccccc...ccccc/cccccccc/cc.......................cc........//........cccccccccccccccccccccc/cc.............>",
-   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......ccccccccccccc.ccccccccc.......ccc......>",
+   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......ccccccccccccc.cccccccccN......ccc......>",
    "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc......ccc..N........c.c......>",
    "cccccccccccccccccc........ccccccccc........ccccc...........................\"\"\"\"...........ccc.......ccc.c.ccccccccc..//....c.c.........c.............>",
    "cccccccccccccccccc........ccccccccc.......cccccc...........................\"\"\"\"\"..........ccc.......ccccccccccccccc..cc....c.c.........c..cc\"\"\"\"\"....>",
@@ -2601030,11 +2602461,11 @@
    "ccccccccccccccccccc...c...............cc\"\"\"\"\"\"....c..c.............cccc...................ccccccc..cccc..............ccoooooooo.................cc...c",
    "ccccccccccccccccccc..cc................c\"\"\"....\"..cc...............ccc....................cccccccc..///.c.............coooooooc.................cc.c/c",
    "ccccccccccccccccccc..ccc...............\"\"..\"\"\"\"\"....................cc.....................cccccc...ccccc..............ooooooc...................ccc/c",
-   "ccccccccccccccccccc.....................\"\"\"\"\"..................................cccc.......ccccccc...cccc...............ooooooc.............../cccccc/c",
+   "ccccccccccccccccccc.....................\"\"\"\"\"..................................cccc.......ccccccc...cccc.............N.ooooooc.............../cccccc/c",
    "ccccccccccccccccccc........................N...................................cccc.....cccccccc.....ccc.......cc.....cooooooo.....c./cc...cc/cccccc..",
    "ccccccccccccccccccc...........c................................................cccccccc.cccccccc...cccccc.c....cc....cooooooooc...ccc/ccccccc/cccc....",
    "cccccccccccccccccc...........ccc...............................................ccccccccccccccccc....ccccccc.cc.cc....oooooooooo...ccc/cccccc....c....c",
-   "cccccccccccccccccc......cc..ccccc..ccc.................c...............cc........ccccccccccccccc...cccccccccccc......oooooooooo.ccccc.cc.............c",
+   "cccccccccccccccccc..N...cc..ccccc..ccc.................c...............cc........ccccccccccccccc...cccccccccccc......oooooooooo.ccccc.cc.............c",
    "ccccccccccccccccccc..ccccccccccc..ccccc...cccccc....cccc.......cccccc.cccc.......cccccccccccccccc..c....cccccccc......oooooooooocccc...c...........ccc",
    "cccccccccccccccccccccccccccccc...cccccc...ccccccc..cccccccc.cccccccccccccc.......cccccccccccccccc.......cccccccccc.....oooooooocccc.....c......c..cccc",
    "cccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccc........ccccccccccc.c.ccc.......cccccccc.....oooooooocccc.....c....c.ccccccc",
@@ -2601084,6 +2602515,20 @@
   "signs": [],
   "people": [
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 73,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:73"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2601097,6 +2602542,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 80,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:80"
     ],
     "no_tag": true
    },
@@ -2601136,6 +2602595,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 70,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:70"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2601149,6 +2602622,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_017"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 72,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:72"
     ],
     "no_tag": true
    }
@@ -2601486,7 +2602973,7 @@
    "ccccccccccccccccccccccccccc.........cccccccc...................................cccccccccccccccc...............cc...cccccccc../ccccc.........",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....................//.........ccccccccccccccccc.................c..ccccccccc.c.ccccc........>",
    "ccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccc....cccccccccccccccccc................cc...cccccccc..cccccccc.......>",
-   "cccccccccccccccccccccc.cccc..cccccccccc...ccc................ccccccccccccccccccccccccccccc....cc...........cccc...cccccccc.cccccccc........>",
+   "cccccccccccccccccccccc.cccc.Ncccccccccc...ccc................ccccccccccccccccccccccccccccc....cc...........cccc...cccccccc.cccccccc........>",
    "cccccccccccccccccccc....cc...cccccccccc...c..............cc..ccccccccccccccccccccccccccc......cc.......c.ccccc....cccccccc.cccccccccc......>",
    "cccccccccccccccccccc.........c.cccccccc................cccc..ccccccc.cccccccccccccccccc............c.....cccccccccccccccc..cccccccccc......>",
    "ccccccccccccccccccc...cc........cccccc...............c.cccc..ccccc.....cccccccccccccccc..c.........cc....cccccccccccccc.....ccccccccc......>",
@@ -2601561,7 +2603048,7 @@
    "ccc..c.....................ccccc.c.ccccccccccccc.................................\"ccc\"\".................cc..\"\"\"........................ccccc",
    ".......c.............c.....ccccc...///...ccccccc..................../c...........\"\"cc\"....c/ccccc/......cc/ccccc../cccc.../..c.........ccccc",
    "ccc.cc..................cc/ccccc.ccccc.....ccccc..................cc.cc..................cc/ccccc/c..ccccc/ccccccc/ccccccc/cccc.......cccccc",
-   "ccc..cc.................cc/ccccc.ccccc............................cccccc.................cc/c..cc/cccccccc..cccccc/c....cc/ccccc.....ccccccc",
+   "ccc..cc................Ncc/ccccc.ccccc............................cccccc.................cc/c..cc/cccccccc..cccccc/c....cc/ccccc.....ccccccc",
    ".c..c.c.cc.cccc.cc/cc..ccc/cccccccccc.............................cccccc.................cc.......ccccc....................c.ccc....cccccccc",
    "...c......cccccccc/ccccccc.ccccccccc..............................ccccc.................ccc.........cc........................cc.../cccccccc",
    ".c.......ccccccccc/cccccc..cccccccc...............................ccccc.................//..........................cccc..c..cccccc/ccccccc>",
@@ -2601667,6 +2603154,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 76,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:76"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2601714,6 +2603215,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_023"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 68,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:68"
     ],
     "no_tag": true
    },
@@ -2602624,7 +2604139,7 @@
    "ccccccccc...cccccccccccccccccccccc.cccc........ccccc......ccccc..........ccc............cccc....................ooooo.cc............cccc..............",
    "cccccc.......cc..ccccccccccccccccc.ccc.......ccccc........ccccc..........ccc............cccc...................oooooooocc...........cccc..............",
    "ccccc.............cccccccccccccccc.ccc.......Ncccc........cccc...........///............///...................oooooooooocc..........cccc..............",
-   "cc................cccccccccccccccc.ccc........///.........cccc...........ccc............cccc..................ooooooooooo...........cccc.......c......",
+   "cc................cccccccccccccccc.cccN.......///.........cccc...........ccc............cccc..................ooooooooooo...........cccc.......c......",
    "c..................ccccccccccccccccccc.......cccc.........cccc...........ccc............cccc..................oooooooooooo..........ccccc.............",
    "<...................ccccccccccccccccc.......ccccc.........cccc...........cccc...........ccccc.................oooooooooooo...........cccc.............",
    "<....................cccccccccccccccc.......ccccccc.......cccc.........cccccc.............cccc................ooooooooooooo........ccccccc............",
@@ -2602666,7 +2604181,7 @@
    "<.....ccccc.ccccccc.....................c/ccc.......cccc.........cc...c..........c...c......................ooooocc......ccccccccccccccccccooooooooooo",
    "<.....ccccc...ccccc....................cc/cccc.....cccccc.......ccc...cc.............c......................ooooocc......cccccccccccc..ccooooooooooooo",
    "<...cccccc.....cccc.................ccccc..ccc.....cccccccc.cc..ccc....c....................................ooooccc......cccccccccc...ccoooooooooooooo",
-   "<...cccccc......ccc................cccccc..ccc.....ccccccccccccccccc.c./.ccccccccc......c...................oooocccc.....cccccccc.....cooooooooooooooo",
+   "<...cccccc......cccN...............cccccc..ccc.....ccccccccccccccccc.c./.ccccccccc......c...................oooocccc.....cccccccc.....cooooooooooooooo",
    "....cccccc/c...cccc................cccc.....///...ccccccccccccccccccccccccccccccccc....cc....................oooocccc...///.ccccc....coooooooooooooooo",
    "<..ccccccc/cc..ccc...............cccc.......ccc...cccccccccccccccccccccccccccccccccc.........................oooooccc..cccc..ccccc...coooooooooooooooo",
    "<.cccccccc/ccccccc...............///........ccc.c.cccccccccccccccccccccccccccccccccc..........................oooooccc.ccc.....///..cooooooooooooooooo",
@@ -2602687,7 +2604202,7 @@
    "<.......\"\"..........ccccccccccccccccc...cc/cccc......cc..........................c...c..///..ccccc/..cccccccccccccccccoooooooooooooooooooccccccccccc..",
    "<.........\"\"\".....ccccccccccccccccccc......cc........................c..............cc..cccccccccc/.ccccccccccccccccccoooooooooooooooooooccc....//....",
    "c.........c\"......ccccccccccccccccc..................................c................cc..cccccccc/.ccccccccccccccccccoooooooooooooooooocccc....ccccc.",
-   "<.........c...c...cccccccccccccccc.......................................N..................cccccc..cccccccccccccccc.ccoooooooooooooooocccc.....ccccc.",
+   "<.........c...c...cccccccccccccccc.......................................N..................cccccc..cccccccccccccccc.ccoooooooooooooooocccc.N...ccccc.",
    "<.............c...cccccccccccccc..........c...................................................ccc....ccccccccccccc...ccoooooooooooooooocccc.......cccc",
    "<.................cccccccccccc..........................................................cc..cccccc...cccccccc........ccoooooooooooooooccccc.......cccc",
    "<.....cccccccc....cccccccccccc..............ccooccc.ccc....c...................................cccc.cccccccc..........coooooooooooooocc.cccc.......ccc",
@@ -2602777,6 +2604292,20 @@
     ]
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 67,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:67"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2602825,6 +2604354,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 63,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:63"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2602838,6 +2604381,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 62,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:62"
     ],
     "no_tag": true
    },
@@ -2603629,8 +2605186,8 @@
    ".......\"\"\"ccc..cc...........c.cccc..............cccccccccccccccc\"c.....cccccccc..............coooooooooooooc.........ccccccccccccccccccccc...........>",
    ".........cccc.ccc.................c.......c.c.cccccccccccccccccc.c.....cccccccc..............coooooooooooooc........ccccccccccccccccccccccc..........>",
    ".......cccc..ccc..................c...cc/cccccccccccccc...cccccc.......cccccccc..c......c....coooooooooooooc.....c.cccccccccccccccccccccccccc........>",
-   "c....ccccc...cc....................ccccc/cccccccccccccc....cccccc....ccccccccc...............cooooooooooooc..cc...cccccccccccccccccccccc.cccccc......>",
-   "cc...cccc.....c......c.............ccccc/ccccccccccccc...c..cccccc...ccccccccc/ccc........c.cooooooooooooc...c..cccccccccccccccccc.cccc..ccccccc.....>",
+   "c....ccccc...cc....................ccccc/cccccccccccccc....cccccc....cccccccccN..............cooooooooooooc..cc...cccccccccccccccccccccc.cccccc......>",
+   "cc...cccc.....c......c.............ccccc/ccccccccccccc...c..cccccc...ccccccccc/cccN.......c.cooooooooooooc...c..cccccccccccccccccc.cccc..ccccccc.....>",
    ".cccccc.......c...cc.cc..c......cc.ccccc.ccccccccccccc...c...ccccc...ccccccccc/ccccccc....c.cooooooooooccccc.c/ccccccccccccccccccc/ccc....cccccccc...>",
    ".....c.......cc...cccc.........ccc.cccccccccccccccccc.........cccc...cccc...cc/cccccccc....coooooooooocccccccc/ccccc.ccccccccccccc/cc.....cccccccc...>",
    ".............ccc...ccc........cc...ccccccccccccc.....c......cccccc...///.......cccccccccc..coooooooooocccccccc/ccccc.ccccccccccccc/c...\"\"\"\"\"ccccccccc>",
@@ -2603670,7 +2605227,7 @@
    "..c\"\"\"\"\".......c......................................ccccc.c............oooooooooooooooooooo........c.....\"ccccccccc....cc..cccccccccc/cc..........cc",
    "c\"c\"..c\"\".cc.c......................................cccccc...c.........oooooooooooooooooooooo..............\"ccccccccccccccccccccccccccc.ccc.......cccc",
    ".\"c\"c\"ccc.cccc.......c.c....c.........................cccc............ooooooooooooooooooooooo................ccccccccccccccccccccc.......ccc....cccccc",
-   "c.c...\".ccc.......c..c.c.....cc..c.......c....c.......cccc.cc........oooooooooooooooooooooooo.................cccccccccccccccccc..........cc...ccccccc",
+   "c.c...\".ccc.......c..c.c.....cc..c.......c....c.......cccc.cc........oooooooooooooooooooooooo.................cccccccccccccccccc..........cc.N.ccccccc",
    "c.cc.....cc........cc..cc.....c..c....................cccc.cc........oooooooooooooooooooooooo.....................ccccccccccccc..c........cccccccccccc",
    "........c......cc...cc...c......cc...c..c.............cccc...........ooooooooooooooooooooooooc....c..............c...cc..cc................ccccccccccc",
    ".c.c............c................c......c......\"\"\"\"...cccc..........oooooooooooooooooooooooooo.......c...........c.....\"...................ccccccccccc",
@@ -2603752,6 +2605309,37 @@
     "no_tag": true
    },
    {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "p",
+     "at": [
+      78,
+      38
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:p"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 77,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:77"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2603765,6 +2605353,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 71,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:71"
     ],
     "no_tag": true
    }
@@ -2604078,11 +2605680,11 @@
    "<......cccccccccccc....c....cccccccccc.........\"..ccccccccc..\"\".........................N..........cc..c..........cccc........ccccccccccc..>",
    "<......cccccccc............ccccccccccc...........ccccccccc....\"...................................ccccccccc.......cccc........ccccccccccc..>",
    "<....c.cccccc.c.............cccccccccc..........ccccccccc......................................./ccccccccccccc....///........cccccccccccc..>",
-   "<..........cc.....c..........ccccccc............ccccccccc.................................c...../cccccccccccc....cccc...........ccccccccc..>",
+   "<..........cc.....c..........ccccccc............ccccccccc.................................c...../cccccccccccc....cccc.........N.ccccccccc..>",
    "<..........................cccccc...............cccccccc....\"....................................cccccccccccc.c.ccccc.........c..cccccccc..>",
-   "<..........................cccccccc.............cccccccc................................./c........ccccccccccccccccc........./.ccccccccc...>",
+   "<..........................cccccccc.............cccccccc................................./c.......Nccccccccccccccccc........./.ccccccccc...>",
    "<........................cccccccccc............cccccccc........................c../..cc..........c.cccccccccccccccc.........c...cccccccc...>",
-   "c.........................ccccccc..............cccccccc.............c.........cc.c/ccccc.......c.cccccccccccccccc.........ccc...cccccccc...>",
+   "c.........................ccccccc..............cccccccc.............c.........cc.c/ccccc.......c.cccccccccccccccc..N......ccc...cccccccc...>",
    "c/ccc....................cccccccccc............ccccccc..............cc.......c.ccc/cc.........cc/cccccccccccc.///.......ccc.....ccccc.///..>",
    "c/cccccccc.....N..........cccccccc\"...........//.ccccc...............cc.c/ccc..ccc......ccccc.cc/ccccccccccc..ccc..............cccccc.ccc..>",
    "c/cccc.cc................\"cccccccc.c.........cc.cccccc................ccc......cccc.ccccccccc....cccccccccccccccc...../........ccccc..ccc...",
@@ -2604213,6 +2605815,54 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_005"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "j",
+     "at": [
+      126,
+      39
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:j"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "f",
+     "at": [
+      98,
+      41
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:f"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 79,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:79"
     ],
     "no_tag": true
    },
@@ -2605137,7 +2606787,7 @@
    "<.....................c................cooooooocccccn..cc.cccooooooooooooooooooooooooooc...................cccc/cc........\".\"\"......\"\".....cccccccc...",
    "<.c.................ccc...............cooooooooocccc...c..ccooooooooooooooooooooooooooc.....................ccc............c\"\"\"...\"\"\".....cccccccc....",
    "<c........................cc.........cccoooooooocccc......ccooooooooooooooooooooooooccc....................ccc...................\"\".......ccccccc.....",
-   "<...................................ccccoooooooocc....N...coooooooooooooooooooooooooc...................cccccc............................ccccccc.....",
+   "<...................................ccccooooooooccN...N...coooooooooooooooooooooooooc...................cccccc............................ccccccc.....",
    "<...................ccc............cccccooooooooc........ccooooooooooooooooooooooooc.................c/cccccc.............................cccccc......",
    "<....................cc...........ccccccooooooooccc....cccccooooooooooooooooooooocc................ccc/ccc.......................\"\"\"......cccccc......",
    "<........................cccccccccccccccoooooooooocc.cccccccoooooooooooooooooooocc..............cccccc/cc.....................\"\"\"\"\"\"......cccccc......",
@@ -2605193,7 +2606843,7 @@
    "<..........ccccccccccccc.\"\"\"ccooooooooooooooooccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c..........ccccccccccccc/.\"\".coooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.........cccccccccc\".cc/c...coooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<...\"ccc..cccccccccc...c/c...coooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...\"ccc.Ncccccccccc...c/c...coooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...\"//\"\"\"cccccccccc.....cc..ccooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<cc\"ccc\"\"\"cccccccccccc..cccc..cooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<c.\"cccc..ccccccccccccccccccccoooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2605238,6 +2606888,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_001"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 69,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:69"
     ],
     "no_tag": true
    },
@@ -2605383,6 +2607047,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 64,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:64"
     ],
     "no_tag": true
    }
@@ -2606051,10 +2607729,10 @@
    "ccccccccccccccccccccccccccccccccccccc...cc..............c...ccc......cc...cccccccccccc...........ccccccccccccw",
    "ccccccccccccccccccccccccccccccccccccc...ccc.............c...ccc.....ccc....ccccccccccccc........cccccccccccccw",
    "ccccccccccccccccccccccccccccccccccccc...cccc............cc..c........///...ccccccccccccc........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc....c..............ccc...........cc...cccccccccccccc.......cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc....c..............ccc...........cc...cccccccccccccc......Ncccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc...c..............//............cc....ccccccccccccc...cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc/ccccc...........ccc............cc....cccccccccccccccccccccccccccccccccw",
-   "cccccccccccccccccccccccccccccccccccccc.....cc..........ccc.............c.....ccccccccccccccccccccccccccccccccw",
+   "ccccccccccccccccccccccccccccccccccccccN....cc..........ccc.............c.....ccccccccccccccccccccccccccccccccw",
    "ccccccccccccccccccccccccccccccccccccc.ccc..............ccc............ccc.....cccccccccccccccccccccccccccccccw",
    "ccccccccccccccccccccccccccccccccccccc.cc.cc............ccc.............cccc../.ccccccccccccccccccccccccccccccw",
    "ccccccccccccccccccccccccccccccccccccc....c............cccc..............cc...c.ccccccccccccccccccccccccccccccc",
@@ -2606121,6 +2607799,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_020"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 89,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:89"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 88,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:88"
     ],
     "no_tag": true
    }
@@ -2606618,7 +2608324,7 @@
    ".cccccccccccc....cccc......................ccccccccccccccccccccccccccccccccccccccccccc.//..............c.ccc..",
    "..cccccccccc........c..c.....................ccccccccccccccccccccccccccccccccccccccc....cc..............ccc...",
    "...cccccccc..........ccccc...c................cccccccccccccccccccccccccccccccccccccc.....cc...............c...",
-   "..cccccccccc.........ccccc.cccc................ccccccccccccccccccccccccccccccccccc........................cc..",
+   "..cccccccccc.........ccccc.cccc................ccccccccccccccccccccccccccccccccccc................N.......cc..",
    ".ccccccccccccc.....c.cccccccccccccccc...........ccccccccccccccccccccccccccccccccccc................./......c..",
    "ccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccc...............c........c..",
    "ccccccccc./.ccccccc.....///.c.ccccccccc.............ccccccccccccccccccccccccccccccc....cc.cc..........cccc....",
@@ -2606707,7 +2608413,7 @@
    "wooooooooooooooooocc.............................../ccccccccccccccccccccccccccccc/ccc........\"\"\"\"\"ccc..\"\"\"\"\".c",
    "woooooooooooooooooc..............................cc/ccccccccccccccccccccccccccccc/ccc........\"\"\"\".cccc\"\"\"....c",
    "oooooooooooooooooocc....................ccc.....ccc/cccccccccccccccccc..ccccc..cc/ccc........\"\"\"\".ccc\"\"\"\"./..>",
-   "ooooooooooooooooooocc...................ccc/..ccccc..cccccccccccccccccc.....cc.....cccc/.......\".....\"\"\"\"\"\"..>",
+   "ooooooooooooooooooocc..N................ccc/..ccccc..cccccccccccccccccc.....cc.....cccc/.......\".....\"\"\"\"\"\"..>",
    "ooooooooooooooooooocc..ccc.....cccc....cccc/cccccc...cccccccccccccccccc.............cc...............\"\"\"\"\"...>",
    "oooooooooooooooooooccccccc......///...ccccc/ccccc...cccccccccccccccccc.......//..c...c.................\"\"....>",
    "coooooooooooooooooocccccccc...cccccccccccc..........ccccccccccccccc..........cc..cc..c...........ccc.........>",
@@ -2606761,6 +2608467,20 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 90,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:90"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Warden Sabi",
@@ -2606792,6 +2608512,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_022"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 92,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:92"
     ],
     "no_tag": true
    },
@@ -2607776,7 +2609510,7 @@
    "cccccc......c..ccc/ccc..c..ccccccccccccc.....cccc..c/cc..........cccccccccc..cc....cccc........................../c.........................",
    "cccccc/c.....ccccc.cc...c.ccc.cccccccccc.....ccccc...cc........cccccccccccc/...ccc.cccc......................cccc/..........................",
    "c.cccc/cc.../ccc...........cc.ccccccccc......ccccc...ccc......ccccccccccccc/...ccc.cccc.....................ccc.............................",
-   "c.c.../ccccc/cc........./......cD..............ccccc..//.....ccccccccccccc........ccccc................/.cccccc.............................",
+   "c.c.../ccccc/cc........./......cD..............cccccN.//.....ccccccccccccc........ccccc................/.cccccc.............................",
    "<.......cccc/c....cc.....c.....................ccccc..cc....ccccccccccccccc.......cccc.........../ccccc/.cc.................................",
    "<.........c.......cc.....cc..............N.....Dcccc..cc....cccccccccccc..........cccc........ccc/cc........................................",
    "<..................c..c...ccc....................ccccccc....cccccccccc........c...cccc....c/ccccc/..........................................",
@@ -2607874,6 +2609608,20 @@
      ]
     }
    ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 87,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:87"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Pearl Clan",
     "action": "EVENT",
@@ -2608441,7 +2610189,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........c.....ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccc>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccc.>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c........./....ccccc.>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.N......./....ccccc.>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c........c...cccc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc/.................cccc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc/..................ccc..>",
@@ -2608517,6 +2610265,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "!",
+     "at": [
+      100,
+      65
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:!"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2609164,7 +2610929,7 @@
    "c....../.................ccccc......................ccc.cccccccc.......................................................>",
    "c.......c................cccc....................cc.......cccccc.......................................................>",
    "c/........................cccc...................ccc.......cccc........................................................>",
-   "</........................ccccc....../.....................cc..........................................................>",
+   "</........................ccccc...N../.....................cc..........................................................>",
    "<..........................cccc.....c.........c........................................................................>",
    "<.c........................ccccc...cc........cccc..cc.........cc...............N............................./.........>",
    "<............................/.c..............cc..ccc..........c.......................................................>",
@@ -2609306,6 +2611071,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 98,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:98"
     ],
     "no_tag": true
    },
@@ -2610677,7 +2612456,7 @@
    "<...........................................................................................coooooooooooooooooooooooooou",
    "<....................................................c...................................../ccooooooooooooooooooooooooou",
    "<....................................................cc.....................................cccoooooooooooooooooooooooou",
-   "<....................................................ccc.......................................oooooooooooooooooooooooou",
+   "<....................................................ccc......N................................oooooooooooooooooooooooou",
    "<....................................................cccc...cccc.............................cccooooooooooooooooooooooou",
    "<.........................cccc........................cc....ccccc............................ccccoooooooooooooooooooooou",
    "<.......................cccccc............................c.cccccc............................cccoooooooooooooooooooooou",
@@ -2610693,7 +2612472,7 @@
    "<................................cc............................ccc..................................ccccooooooooooooooou",
    "<...............................cccc........ccc........................................................cccooooooooooooou",
    "<..............................cccc.....cccc...cc....\"..................................................cccoooooooooooou",
-   "<...............................cc.....cc........c....\"\"\"\"................................................cccoooooooooou",
+   "<...............................ccN....cc........c....\"\"\"\"................................................cccoooooooooou",
    "<...............................cc.....cc........c......\"\"\".................................................cccoooooooou",
    "<......................................c..........c......\"N....................................................cooooooou",
    "<...................cc.................c..........c.\".\".........................................................coooooou",
@@ -2610742,7 +2612521,7 @@
    "<..................................................................................................ccc.................>",
    "<..................................................................................................ccc...cccccc........>",
    "<..................................................................................................cc...ccccccccc......>",
-   "<.................................................................................................c.....ccccccccccc....>",
+   "<.................................................................................................c....Nccccccccccc....>",
    "<................................................................................................ccc....cccccccccccc...>",
    "<vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvccccvvvccccccccccccc..>"
   ],
@@ -2610785,6 +2612564,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_024"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 85,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:85"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "t",
+     "at": [
+      34,
+      68
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:t"
     ],
     "no_tag": true
    },
@@ -2610944,6 +2612754,20 @@
      "hi_gaeric_battled",
      "not:hi_ride_braviary"
     ]
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 83,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:83"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
@@ -2612506,7 +2614330,7 @@
    "<Nooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.ooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..oooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<...ooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<..Nooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...ooooooooooooooocccccc.c/..........\"\"\"\"ccc\"\".\"\"\"\"ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....oooooooooooooocccccc...ccccc.../.\"\"\"\"ccc..c/..\"c....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.....oooooooooooccccccccccccccccccc/\"\"...ccc..c..\"c.../cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2612524,7 +2614348,7 @@
    "<..cc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<......cc.cccc..//...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<.......c.ccc..cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<.......c.ccc..cc....Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..............cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....../....cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2612567,6 +2614391,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_007"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "u",
+     "at": [
+      3,
+      95
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:u"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 84,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:84"
     ],
     "no_tag": true
    }
@@ -2612900,7 +2614755,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccc...c..............ccc.......cccc..........c..........................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc....c..............cccc.......cccc....................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccc.............cccc.......cccc...................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccc...................cccc.......cccc...................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...................cccc..N....cccc...................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc..../...............ccc/.......cccc..................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....................ccc/c.......///..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc......................cc/cccc.....cc..................................>",
@@ -2612974,7 +2614829,7 @@
    "ccccccccccccccccccccccccccccccccccccccccc........c.................................................cc....cc......cc./c.>",
    "cccccccccccccccccccccccccccccccccccccccc...........................................................cc....c......ccc..c.c",
    "cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccc.\"ccc",
-   "cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccc\".ccc",
+   "cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccc\"Nccc",
    "ccccccccccccccccccccccccccccccccccccccccc...............................................................cc...cc.cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc/cccc..cc....................................................///...///.cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc/c.....cc............................................c.......c.....cccccccccccc",
@@ -2612989,7 +2614844,7 @@
    "ccccccccccccccccccccccccccccccccccccccc...................................................................cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...cc..................................................................cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc...cc................................cc....c...........................ccccccccccccc",
-   "cccccccccccccccccccccccccccccccc..cc...cccc............c................cccc....................c..........ccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..cc...cccc............c................ccccN...................c..........ccccccccccccc",
    "cccccccccccccccccccccccccccccccc.///....cccc...../.....................ccccc/c.............................ccccccccccccc",
    "ccccccccccccccccccccccccccccccc..cc.......//....c......................ccccc/ccc.................cc......./ccccccccccccc",
    "cccccccccccccccccccccccccccccc...cc........cc................c.c...cc./ccc.c/ccc.................cc......./ccccccccccccc",
@@ -2613026,6 +2614881,20 @@
   "signs": [],
   "people": [
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 94,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:94"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2613039,6 +2614908,34 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 96,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:96"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 93,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:93"
     ],
     "no_tag": true
    },
@@ -2613818,7 +2615715,7 @@
    "<..............cccc....................cccc..........\".....\"..c........................................cccccccccccccc..>",
    "<..............ccccccc................ccccc...........\"\"\"\"\"\"/..........................................ccccccccccccc...>",
    "<.........../.....cccc.................cccc...............c............................................nccccccccccc....>",
-   "<..........c/c..cccccc.................ccc...............c...............................................ccccccccc.....>",
+   "<..........c/c..cccccc........N........ccc...............c...............................................ccccccccc.....>",
    "<...............ccccc................/cccc................................................................cccc.........>",
    "<...............cc../...............c/ccc..............................................................................>",
    "<................c.................../ccc..............................................................................>",
@@ -2613896,7 +2615793,7 @@
    "cccccccc.c............cc.c....cc...ccccccccccccccc/.......c..............c...///.ccc...................................>",
    "ccccccccccc............c....cccccccccccccccccccccc.c.c...................c..cccccc.....................................>",
    "ccccccccccc.............c...cccccccccccccccccccccccccc......................ccc............/...........................>",
-   "cccccc.cccc............./...ccccccccccccccccccccccccccc...c.................cc............./...........................>",
+   "cccccc.cccc............./...ccccccccccccccccccccccccccc...c.................cc..N........../...........................>",
    "cccccc/cccc.............c...ccccccccccccccccccccccccccc.\"\"..................cc............c/...........................>",
    "cccccc/cccccc\"..........c.\".cccccccccccccccccccccccccccc\".....\"............ccc............c............................>",
    "cccccc/.cccccc...........\"\".ccccccccccccccccccccccccccccc.....\"\"...........///.....///....cccccc........./.............>",
@@ -2613956,6 +2615853,20 @@
     ]
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 91,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:91"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2613986,6 +2615897,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_009"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 95,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:95"
     ],
     "no_tag": true
    },
@@ -2615314,7 +2617239,7 @@
    "<.................................................................................................................cccc.............c........",
    "<.............................................................................................................................cccccc......./",
    "<................................................................................................................................cccc.....c/",
-   "<...........................................................................................................N....................cccc/\"\"..\".",
+   "<..............................N............................................................................N....................cccc/\"\"..\".",
    "<...................................................................................................................cc........\"\"...../\"\"\"\"\".",
    "<..................................................................................................................ccc.........\".....\"\".....",
    "<..................................................................................................................cccc..........\"\"\"........",
@@ -2615325,7 +2617250,7 @@
    "<.................................c...................................................................................cc.\"...\"\"\"............",
    "<......................ccccccc....cc..........c........................................................................\"\"\"\"...\".............",
    "<.................c....cccccc......cc.....c..cc..c...........................................................cc.....\"\"c..\"\".\"......../c.....",
-   "<................ccc.........cc....cc....cc.......c.........................................................ccc.......cc..\"...../.....c\"\"\"..",
+   "<................ccc.........cc..N.cc....cc.......c.........................................................ccc.......cc..\"...../.....c\"\"\"..",
    "<................c............cc....cc...c..................................................................cccc.\"...../........cc..........",
    "<..............................cc...........................................................................cccc.\"\"\"...c.......ccccc........",
    "<...............................c............................................................................cccc.......c..\".\"...ccccc.\"....",
@@ -2615462,6 +2617387,20 @@
     "no_tag": true
    },
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 99,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:99"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2615475,6 +2617414,20 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 82,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:82"
     ],
     "no_tag": true
    },
@@ -2616827,8 +2618780,8 @@
    "ccccccccccccc....c./cccccccccccc............................cc..................c..........cccc.cccccccccccccccccccccccc",
    "cccccccccccccc...c..cccccccccc..............................cc..................cc.........ccc..cccccccccccccccccccccccc",
    "ccccccccccccccc..............................................................ccccc.........cc...cccccccccccccccccccccccc",
-   "ccccccccccccccc............................../................................................../.cccccccccccccccccccccc",
-   "ccccccccccccccc............................../.c..............................ccc................ccccccccccccccccccccccc",
+   "ccccccccccccccc............................../.................................................N/.cccccccccccccccccccccc",
+   "ccccccccccccccc..........N.................../.c..............................ccc................ccccccccccccccccccccccc",
    "cccccccccccccccc...........................cc/cccc.............................cc................ccccccccccccccccccccccc",
    "cccccccccccccccc...........................cc.ccccc............................/.c..............cccccccccccccccccccccccc",
    "cccccccccccccccc...............................................................c................cccccccccccccccccccccccc",
@@ -2616931,6 +2618884,37 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_016"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "o",
+     "at": [
+      95,
+      63
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:o"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 97,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:97"
     ],
     "no_tag": true
    },
@@ -2617206,7 +2619190,7 @@
    "ccc.......c.................ccccc...\"\"cccccc....ccccccccccccc.ccccccccccccccccc.....cc.........ccccccccccccccc.........>",
    "ccc.....ccc.................ccccc/.\"\"\"cccccc....ccccccccccccccccccccccccccccccc.....cc.........ccccccccccccccc.........>",
    ".ccc....c..................\"ccccc/....ccccc....ccccccccccccccccccccccccccccccccc....cc........cccccccccccccccc.........>",
-   "..ccc...cc.................cccccc/...ccccc....ccccccccccccccccccccccccccccccccccc...//........ccccccccccccc.//.........>",
+   "..ccc...cc.................cccccc/...ccccc....ccccccccccccccccccccccccccccccccccc...//........ccccccccccccc.//N........>",
    "..ccc...cc..............\"..cccccc...ccccc....cccccccccccccccccccccc.cccccccccccccc.ccc.......ccccccc.ccccccccccc.......>",
    "...cc...cc.....\".\".....\".\"cccccccc..cccc..../ccccccccccccccccccccccccccccccccccccccccc........cccc...cccccccccccc......>",
    "...//...c.....\"\"\"\"........ccccccc...ccc...cc/ccccccccccccccccccccccccccccccccccccccccc........cccc...cccccccccccccc....>",
@@ -2617250,7 +2619234,7 @@
    "..\"..........\"\"....cccccccccccccccccccc..cc....ccc.......ccccc.....ccc.....c............ccccccccccccccccc........///...c",
    "...............\"....ccccccccccccccccccccccc...ccc......./cccc.....ccc......cc......ccc..ccccccccccccccccc........cccc..c",
    "................\"\"...ccccccccccccccccccccccc..ccc.....cc/cc.......ccc......cc......ccc..ccccccccccccccccc.......ccccc..>",
-   "c.....................cccccccccccccccccccccc...ccc...ccc/c......ccccc......cc.......//....cccccccccccccc........ccc....>",
+   "c.....................cccccccccccccccccccccc..Nccc...ccc/c......ccccc......cc.......//....cccccccccccccc........ccc....>",
    ".......................ccccccccccccccccccccc..ccccccccc.........ccccc.....ccc.......cc...ccccccccccccccc.........cc....>",
    "........................cccccccccccccccccccccccccccccc.........ccc........ccc........c...cccccccccccccccc........ccc...>",
    "..........................ccccccccccc..ccccccccccccc..........ccc.........cc........cc....ccccccccccccccccc.....ccc....>",
@@ -2617342,6 +2619326,20 @@
     }
    ],
    {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 81,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:81"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Coin",
     "action": "EVENT",
     "_look": "sheet:hi_coin.png",
@@ -2617390,6 +2619388,23 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_010"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "y",
+     "at": [
+      46,
+      63
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:y"
     ],
     "no_tag": true
    }
@@ -2617775,7 +2619790,7 @@
    "<..ccccc...............c.....................ccc./..............cc.c/ccccccc/ccc.........ccccc/cc...........................................",
    "<c....cc.............c.......................ccc...........ccccccccc/cc..ccc/cccccc..........c/ccc.c........................................",
    "<...c...................................................cccccccccccc......cc/cccccccc..............c........................................",
-   "c..ccc...............cc.....................................cccccccccc...cc..ccccccccccc....................................................",
+   "c..ccc...............cc............................N........cccccccccc...cc..ccccccccccc....................................................",
    "cc.cc..c.............cc...................................ccccccccccc...........cccccccccc........c.........................................",
    "<.cc..cc.............cc................................./cccccccccccccc.............ccccccccccccccc.........................................",
    "<.cc..cc..........ccc................................ccc/ccccc.......cccccccccccccccccccccccc.....cc........................................",
@@ -2617913,6 +2619928,20 @@
      "hi_m13",
      "not:hi_gaeric_battled"
     ]
+   },
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 86,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:86"
+    ],
+    "no_tag": true
    },
    {
     "text": "Back to Jubilife",
@@ -2619589,7 +2621618,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc...cc................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...c!................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.................................N...ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccc........cccccccccccccccccccccccc",
@@ -2619907,7 +2621936,21 @@
       "hi_door_d1"
      ]
     }
-   ]
+   ],
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 100,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:100"
+    ],
+    "no_tag": true
+   }
   ],
   "edge_to": {
    "14,131": [
@@ -2623684,7 +2625727,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc......ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.N...................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc..................ccccccccccccccccccccccccc.ccccccccccccccccccccccccc",
    "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
    "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
@@ -2623697,7 +2625740,7 @@
    "ccccccccc.c.............................ccccccccccccc....cccccccccccccccccccccc",
    "ccccccccc.c..............................ccccccccccc......ccccccccccccccccccccc",
    "ccccccccc.c...............ccc.cc..........cccccccccc.......cccccccccccccccccccc",
-   "ccccccccc................cccccccc.........cccccccccc........cccccccccccc.....cc",
+   "ccccccccc................cccccccc.........cccccccccc........cccccccccccc..N..cc",
    "cccccccccc..............cccccccccc........ccccccccccc..cc.......cccc..c..ccc.cc",
    "cccccccccc.............cccccccccccc.......ccccccccccc..ccc..............c..c.cc",
    "cccccccccccc..........cccccccccccccc.......cccccccccccccccc....c........c..c.cc",
@@ -2623781,6 +2625824,37 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A wisp",
+    "action": "EVENT",
+    "_look": "mon:607",
+    "event": {
+     "world": "hisui_collect",
+     "wisp": 61,
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_collect:wisp:61"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Unown",
+    "action": "EVENT",
+    "_look": "mon:201",
+    "event": {
+     "world": "hisui_collect",
+     "unown": "l",
+     "at": [
+      74,
+      18
+     ]
+    },
+    "condition": [
+     "world:hisui_collect:unown:l"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Ingo",
