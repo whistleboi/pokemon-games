@@ -8,8 +8,8 @@ Reverie ends. Your team is healed only as you enter (and by a wish).
 - The 50th battle is Arceus itself, Lv. 100 (PLA: at a 50-win streak); beating it: flag "hi_rev_arceus".
 - Points: the theme's (PLA's 3-12), spent on wishes: restore your team (10), new challenges (10). (PLA's other wishes -
   change your lead, a status on the foe, HP for double points - aren't in.)
-- Prizes when a Reverie ends: a Rare Candy for every 5 wins; 5 / 5 / 10 more at 30 / 40 / 50 wins (PLA's extra prizes at
-  those streaks); the best streak is kept ("hi_rev_best"). (PLA's Exp. Candy, Grit items, Seeds of Mastery: Rare Candies,
+- Prizes when a Reverie ends: an Exp. Candy L for every 5 wins; 5 / 5 / 10 more at 30 / 40 / 50 wins (PLA's extra prizes at
+  those streaks); the best streak is kept ("hi_rev_best"). (PLA's Exp. Candy, Grit items, Seeds of Mastery: Exp. Candy L,
   Nuggets here.)
 The themes' Pokemon: our pick from the Hisui Pokedex (the file keeps its lists in script bytecode) - area data
 "HISUI_REVERIE" (dev/builders/hisui_areas.py reverie()).
@@ -97,11 +97,11 @@ def _end(game, out):
     wins = int(run.get("wins") or 0)
     prize = wins // 5 + sum(n for at, n in MILESTONES.items() if wins >= at)
     if prize:
-        game.story_manager.add_item("RARE_CANDY", prize)
+        game.story_manager.add_item("EXP_CANDY_L", prize)
     if wins >= 10:
         game.story_manager.add_item("NUGGET", wins // 10)
     return out + ["Thy victories this time number %d." % wins] + (
-        ["{player_name} received %d Rare Cand%s%s." % (prize, "y" if prize == 1 else "ies",
+        ["{player_name} received %d Exp. Candy L%s%s." % (prize, "",
                                                          " and %d Nugget%s" % (wins // 10, "" if wins // 10 == 1 else "s")
                                                          if wins >= 10 else "")] if prize else []) + [
         "Fare thee well. Until we meet again. (You wake in your bed.)"]
