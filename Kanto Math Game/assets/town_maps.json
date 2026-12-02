@@ -2526979,7 +2526979,7 @@
     "until": {
      "condition": [
       "beat_alola_champion",
-      "world:alola_story:version_sun"
+      "not:world:alola_story:version_sun"
      ]
     },
     "look": "unseen",
@@ -2526997,7 +2526997,7 @@
     "until": {
      "condition": [
       "beat_alola_champion",
-      "not:world:alola_story:version_sun"
+      "world:alola_story:version_sun"
      ]
     },
     "look": "unseen",
@@ -2532612,22 +2532612,19 @@
       "trigger": "enter",
       "condition": [
        "beat_alola_champion",
-       "not:al_hall_of_fame"
+       "not:al_hof_gather"
       ],
-      "flag": "al_hall_of_fame",
+      "flag": "al_hof_gather",
       "cast": [],
       "call": [
-       "Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!",
-       "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now."
+       "Kukui: Come on up, Champion - everyone's waiting!",
+       "(Kukui leads you up the stairs, past the throne...)"
       ],
-      "event": {
-       "scene": "hall_of_fame",
-       "travel": "IKI_TOWN",
-       "lines": [
-        "Back in Iki Town, a festival is held in your honour.",
-        "(Team Skull disbands. Gladion sets out to train abroad - and his mother is there at the marina to see him off.)"
-       ]
-      }
+      "room": [
+       "after",
+       10,
+       39
+      ]
      },
      {
       "trigger": "enter",
@@ -2532645,6 +2532642,171 @@
       }
      }
     ]
+   },
+   "after": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc..cc..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc..............ccc",
+     "ccc..............ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc..N.N.N.NN.N....cc",
+     "cc................cc",
+     "cc................cc",
+     "ccc..............ccc",
+     "ccc..............ccc",
+     "cccc............cccc",
+     "ccccc..........ccccc",
+     "ccccccc......ccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "cccccc........cccccc",
+     "cccccc........cccccc",
+     "ccccc.........cccccc",
+     "ccccc..........ccccc",
+     "ccccc.........cccccc",
+     "cccccc........cccccc",
+     "cccccc.......ccccccc",
+     "cccccccc1...cccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_AFTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Elite Four Kahili",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kahili: A champion from across the sea. Alola's League is in good hands."
+       ]
+      },
+      "_look": "sheet:al_kahili.png"
+     },
+     {
+      "text": "Elite Four Acerola",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Acerola: Yay, Champion! I'm gonna tell everyone back at the Aether House!"
+       ]
+      },
+      "_look": "sheet:al_acerola.png"
+     },
+     {
+      "text": "Elite Four Olivia",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Olivia: You earned this. Don't let us catch you slacking!"
+       ]
+      },
+      "_look": "sheet:al_olivia.png"
+     },
+     {
+      "text": "Hau",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hau: Champion! I knew it'd be you. I'm gonna train even harder - next time, the title's mine!"
+       ]
+      },
+      "_look": "sheet:al_hau.png"
+     },
+     {
+      "text": "Professor Kukui",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!"
+       ]
+      },
+      "_look": "sheet:al_kukui.png"
+     },
+     {
+      "text": "Elite Four Molayne",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now."
+       ]
+      },
+      "_look": "sheet:al_molayne.png"
+     }
+    ],
+    "signs": [],
+    "title": "Champion's Chamber",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "beat_alola_champion",
+       "not:al_hall_of_fame"
+      ],
+      "flag": "al_hall_of_fame",
+      "cast": [],
+      "call": [
+       "Hau: Champion! I knew it'd be you. I'm gonna train even harder - next time, the title's mine!",
+       "Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!",
+       "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now.",
+       "Olivia: You earned this. Don't let us catch you slacking!",
+       "Acerola: Yay, Champion! I'm gonna tell everyone back at the Aether House!",
+       "Kahili: A champion from across the sea. Alola's League is in good hands."
+      ],
+      "event": {
+       "scene": "hall_of_fame",
+       "travel": "IKI_TOWN",
+       "lines": [
+        "Back in Iki Town, a festival is held in your honour.",
+        "(Team Skull disbands. Gladion sets out to train abroad - and his mother is there at the marina to see him off.)"
+       ]
+      }
+     }
+    ],
+    "links": {
+     "8,44": [
+      "champion",
+      10,
+      10
+     ]
+    }
    }
   },
   "inside": {
@@ -2534558,28 +2534720,16 @@
       {
        "text": "The lake",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "(Still water, and an altar beyond it. Nothing stirs - not yet.)"
-        ]
-       },
-       "_look": "unseen",
-       "condition": [
-        "not:beat_alola_champion"
-       ]
-      },
-      {
-       "text": "The lake",
-       "action": "EVENT",
        "_look": "unseen",
        "condition": [
         "beat_alola_champion",
+        "world:alola_story:version_sun",
+        "world:alola_side:has_mon:791",
         "not:got_lake_cosmog"
        ],
        "event": {
         "lines": [
-         "Your Solgaleo's cry echoes over the lake - and from the far shore, Lunala answers!",
-         "Solgaleo and Lunala meet above the altar. Light gathers between them...",
+         "Your Solgaleo's cry echoes over the lake... and the altar answers with light.",
          "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
          "Something else shines on the altar. {player_name} found the Lunalium Z!"
         ],
@@ -2534589,6 +2534739,19 @@
         },
         "flag": "got_lake_cosmog"
        }
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Still water, and an altar beyond it. Something stirs when Solgaleo is near...)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:got_lake_cosmog"
+       ]
       },
       {
        "text": "The lake",
@@ -2535067,28 +2535230,16 @@
       {
        "text": "The lake",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "(Still water, and an altar beyond it. Nothing stirs - not yet.)"
-        ]
-       },
-       "_look": "unseen",
-       "condition": [
-        "not:beat_alola_champion"
-       ]
-      },
-      {
-       "text": "The lake",
-       "action": "EVENT",
        "_look": "unseen",
        "condition": [
         "beat_alola_champion",
+        "not:world:alola_story:version_sun",
+        "world:alola_side:has_mon:792",
         "not:got_lake_cosmog"
        ],
        "event": {
         "lines": [
-         "Your Lunala's cry echoes over the lake - and from the far shore, Solgaleo answers!",
-         "Solgaleo and Lunala meet above the altar. Light gathers between them...",
+         "Your Lunala's cry echoes over the lake... and the altar answers with light.",
          "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
          "Something else shines on the altar. {player_name} found the Solganium Z!"
         ],
@@ -2535098,6 +2535249,19 @@
         },
         "flag": "got_lake_cosmog"
        }
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Still water, and an altar beyond it. Something stirs when Lunala is near...)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:got_lake_cosmog"
+       ]
       },
       {
        "text": "The lake",
@@ -2543458,7 +2543622,7 @@
      "cccc....................................",
      "cccc....................................",
      "cccc.......cccc................cccc.....",
-     "ccccc.........c................c........",
+     "ccccc.........c........N.......c........",
      "ccccc.........ccc.............cc........",
      "cccc............c.......................",
      "cccc............ccc........ccc..........",
@@ -2543666,6 +2543830,44 @@
        "condition": [
         "al_beast_balls"
        ]
+      }
+     ],
+     [
+      {
+       "text": "Ultra Wormhole",
+       "action": "EVENT",
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "beat_alola_champion",
+        "world:alola_story:version_sun",
+        "world:alola_side:has_mon:791"
+       ],
+       "event": {
+        "lines": [
+         "(Your Solgaleo gazes at the altar. A small Ultra Wormhole opens - beyond it, a lake you've never seen.)",
+         "(You step through...)"
+        ],
+        "travel": "LAKE_OF_THE_SUNNE_MOONE"
+       }
+      },
+      {
+       "text": "Ultra Wormhole",
+       "action": "EVENT",
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "beat_alola_champion",
+        "not:world:alola_story:version_sun",
+        "world:alola_side:has_mon:792"
+       ],
+       "event": {
+        "lines": [
+         "(Your Lunala gazes at the altar. A small Ultra Wormhole opens - beyond it, a lake you've never seen.)",
+         "(You step through...)"
+        ],
+        "travel": "LAKE_OF_THE_MOONE"
+       }
       }
      ]
     ],

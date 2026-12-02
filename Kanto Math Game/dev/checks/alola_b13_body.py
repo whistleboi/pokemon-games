@@ -80,7 +80,7 @@ check(any(set(b.get("until", {}).get("condition") or []) == {"al_e4_molayne", "a
 hb = _ev(LR["champion"]["people"], "beat_alola_champion")["event"]["battle"]
 t = _team(hb, "beat_alola_champion", "ALOLA_POKEMON_LEAGUE")
 check(len(t) == 6 and t[0] == (2003, 59) and t[-1][1] == 60, f"Hau for the title: six, his starter Lv. 60 ({t})")
-_hof = [sc for sc in LR["champion"].get("scenes") or [] if (sc.get("event") or {}).get("scene") == "hall_of_fame"]
+_hof = [sc for _r in ("champion", "after") for sc in LR.get(_r, {}).get("scenes") or [] if (sc.get("event") or {}).get("scene") == "hall_of_fame"]   # (12-02: the gathering room after the title, alola_open)
 check(len(_hof) == 1 and _hof[0]["condition"][0] == "beat_alola_champion" and _hof[0]["event"]["travel"] == "IKI_TOWN",
       "the Hall of Fame, then the festival in Iki Town")
 
