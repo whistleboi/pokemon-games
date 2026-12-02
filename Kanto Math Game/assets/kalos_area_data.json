@@ -23,7 +23,9 @@
     "6011": { "id": 676, "form": "dandy", "name": "Furfrou - Dandy Trim" },
     "6012": { "id": 676, "form": "la_reine", "name": "Furfrou - La Reine Trim" },
     "6013": { "id": 676, "form": "kabuki", "name": "Furfrou - Kabuki Trim" },
-    "6014": { "id": 676, "form": "pharaoh", "name": "Furfrou - Pharaoh Trim" }
+    "6014": { "id": 676, "form": "pharaoh", "name": "Furfrou - Pharaoh Trim" },
+    "6015": { "id": 701, "form": "mega", "name": "Mega Hawlucha" },
+    "6016": { "id": 718, "form": "mega", "name": "Mega Zygarde" }
   },
   "GAME_TEXT": {
     "kalos_departure_from_unova": [
