@@ -42,7 +42,7 @@ KNOWN = set()   # (Unova's b2_m23 / b2_m29 "Hugh" fixed on region/unova 4392cd97
 KNOWN_SIDE = {(r, i) for r, ids in {   # (SIDE lines sent to their regions 11-24; take each out when its region's fix is on main)
     }.items() for i in ids}
 NOT_YET = set()   # (walked regions with no book yet; Orre's came 11-24, J5)
-OWN_FORMS = {"ORANGE", "SINNOH", "ALOLA", "GALAR", "PALDEA", "HISUI"}
+OWN_FORMS = {"ORANGE", "ALOLA", "GALAR", "PALDEA", "HISUI"}
 RIVALS = {"KALOS": ["Serena", "Calem"], "KANTO": ["Blue", "Gary"], "JOHTO": ["Silver"], "HOENN": ["Brendan", "May"], "SINNOH": ["Barry"],
           "UNOVA": ["Hugh"]}
 
