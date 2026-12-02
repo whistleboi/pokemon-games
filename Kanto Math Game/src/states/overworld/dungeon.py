@@ -915,7 +915,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("kxz_", 58))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -942,7 +942,7 @@ def same_kind(new, old):
 
 def person_scale(sheet, cw, ch):
     """The scale for a person-shaped frame (taller than wide) of a known sprite set, else None."""
-    if ch < cw * 1.4 and not str(sheet).startswith("kx_"):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
+    if ch < cw * 1.4 and not str(sheet).startswith(("kx_", "kxz_")):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
         return None                                          #  held back by this test, they drew twice the player's height)
     ref = next((r for p, r in SET_ADULT if str(sheet).startswith(p)), None)
     return PERSON_H / ref if ref else None
