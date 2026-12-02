@@ -280,3 +280,22 @@ def _statue_turn(state, ev, lines, show):
 
 
 B19["statue_turn"] = _statue_turn
+
+# After Rainbow Rocket's castle: the Janitor outside the mansion gives each castle item you missed (janitor_items
+# {"items": [[its ball's flag, item], ...]}), setting the balls' flags so they're gone from the castle too.
+def _janitor_items(state, ev, lines, show):
+    story = state.game.story_manager
+    got = []
+    for flag, item in ev["janitor_items"]["items"]:
+        if story.story_flags.get(flag):
+            continue
+        story.story_flags[flag] = True
+        story.add_item(item, 1) if hasattr(story, "add_item") else story.inventory.__setitem__(item, story.inventory.get(item, 0) + 1)
+        got.append(_label(item))
+    if not got:
+        return show(list(lines or []) + ["Janitor: ...But it looks like you'd already found the lot. Good eye!"])
+    return show(list(lines or []) + ["Janitor: These must be yours, then - take them!",
+                                     "(You got: %s.)" % ", ".join(got)])
+
+
+B19["janitor_items"] = _janitor_items

@@ -63,6 +63,11 @@ check(all(len(rc[k].get("scenes") or []) == 2 and len(rc[k].get("moves") or {}) 
       "the Northeast Wing's Meowth statues: two a room, each with its gaze")
 check(FIG.get("ROCKET_CASTLE:Team Plasma Ghetsis", {}).get("sheet") == "b2_c301.png", "Ghetsis wears Black 2's own sheet")
 
+ent = T["AETHER_PARADISE"]["rooms"]["entrance"]
+jan = next((o for o in opts(ent) if o.get("text") == "Janitor" and (o.get("event") or {}).get("janitor_items")), None)
+check(jan is not None and len(jan["event"]["janitor_items"]["items"]) >= 17, "the Janitor outside the mansion keeps the castle's missed items")
+lus = [o for o in opts(T["AETHER_PARADISE"]["rooms"]["mansion_room"]) if (o.get("event") or {}).get("flag") == "al_rr_lusamine"]
+check(lus and lus[0]["event"]["battle"]["levels"] == [68] * 5, "Lusamine battles you after the castle (Lv. 68)")
 print("A2) the memory panels and statues, played")
 from src.world import alola_side
 
@@ -85,6 +90,18 @@ alola_side.event(st, {"memory": {"key": "t_mem", "n": 4, "flag": "t_mem_done"}},
 for c in list(f["t_mem"]):
     alola_side.event(st, {"memory_panel": {"key": "t_mem", "colour": c, "flag": "t_mem_done"}}, [], show)
 check(f.get("t_mem_done") is True, "the right order opens the way")
+_its = jan["event"]["janitor_items"]["items"]
+f[_its[0][0]] = True
+_bag0 = dict(story.inventory)
+alola_side.event(st, {"janitor_items": {"items": _its[:3]}}, [], show)
+check(all(f.get(x[0]) for x in _its[:3]) and sum(story.inventory.values()) == sum(_bag0.values()) + 2,
+      "he gives only the ones you missed")
+for x in _its[:3]:
+    f.pop(x[0], None)
+for _k, _v in list(story.inventory.items()):
+    if _bag0.get(_k, 0) != _v:
+        story.inventory[_k] = _bag0.get(_k, 0)
+
 from src.dungeon import npc
 
 

@@ -196,3 +196,35 @@ for _rk in ("d1", "d2", "d3", "d4"):
         _scenes.append({"who": _name, "trigger": "sight", "every": True, "reach": 8,
                         "lines": ["(The Meowth statue's eyes flash!)", "(Whoosh - you're back at the start of the room!)"],
                         "room": [_rk, 9, 10]})
+
+# After the castle (part 31): a Janitor outside the mansion hands over whatever castle items you didn't pick up; Lusamine,
+# back in her room, battles you (Ultra Moon's trainer 644, Lv. 68).
+_RR_ITEMS = []
+for _k, _r in _rc.items():
+    for _o in _opts19(_r):
+        _ev = _o.get("event") or {}
+        _f = str(_ev.get("flag") or "")
+        if _o.get("text") == "Poke Ball" and _f.startswith(("al_item_castle_", "al_item_rr_")):
+            _RR_ITEMS += [[_f, _it] for _it in (_ev.get("gift_item") or {})]
+_ent = _ap["rooms"]["entrance"]
+_add_person(_ent, *_art_near(_ent, 66, 15), [
+    {"text": "Janitor", "action": "EVENT", "_look": "sheet:kx_worker_1.png", "condition": [RR_DONE, "not:al_rr_janitor"],
+     "event": {"world": "alola_side", "janitor_items": {"items": sorted(_RR_ITEMS)}, "flag": "al_rr_janitor",
+               "lines": ["Janitor: Cleaning up after that castle business, I found all sorts of things lying about."]}},
+    _say("Janitor", "Janitor: Back to normal at last. Mostly.", _look="sheet:kx_worker_1.png", condition=["al_rr_janitor"])])
+
+_mr = _ap["rooms"]["mansion_room"]
+_add_person(_mr, *_art_near(_mr, 10, 6), [
+    {"text": "Lusamine", "action": "EVENT", "_look": "sheet:al_lusamine.png", "condition": [RR_DONE, "not:al_rr_lusamine"],
+     "event": {"lines": ["Lusamine: So you're the one who brought my home back. Then show me - battle me, here and now!"],
+               "flag": "al_rr_lusamine",
+               "battle": _fight("Aether President Lusamine", "AETHER_PRESIDENT", "sm_lusamine.png",
+                                [36, 549, 428, 350, 760], [68, 68, 68, 68, 68],
+                                {36: ["MOONBLAST", "CHARM", "PSYCHIC", "HYPER-VOICE"],
+                                 549: ["PETAL-DANCE", "TEETER-DANCE", "STUN-SPORE"],
+                                 428: ["DIZZY-PUNCH", "THUNDER-PUNCH", "ICE-PUNCH", "FIRE-PUNCH"],
+                                 350: ["HYDRO-PUMP", "ICY-WIND", "FLAIL", "DRAGON-PULSE"],
+                                 760: ["ZEN-HEADBUTT", "DRAIN-PUNCH", "TAKE-DOWN", "DUAL-CHOP"]},
+                                "Lusamine: ...Beautiful. Perhaps the world is beautiful just as it is.", balls=5)}},
+    _say("Lusamine", "Lusamine: Faba is an intern now. He'll be mopping floors for a good long while.",
+         _look="sheet:al_lusamine.png", condition=["al_rr_lusamine"])])

@@ -84,6 +84,7 @@
     "AETHER_PARADISE:Girl": {"sheet": "kx_lass.png"},
     "AETHER_PARADISE:Gladion": {"sheet": "al_gladion.png"},
     "AETHER_PARADISE:Hau": {"sheet": "al_hau.png"},
+    "AETHER_PARADISE:Janitor": {"sheet": "kx_worker_1.png"},
     "AETHER_PARADISE:Lillie": {"sheet": "al_lillie.png"},
     "AETHER_PARADISE:Lusamine": {"sheet": "al_lusamine.png"},
     "AETHER_PARADISE:Man": {"sheet": "kx_man_1.png"},

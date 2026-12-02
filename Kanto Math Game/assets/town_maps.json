@@ -2508813,7 +2508813,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccccccchcccccc............cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccc........ccc............cccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccc..................N.................ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc..................N..N..............ccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc.........N................N.......cccccccccccccccccccccccccccccccccccccccc",
@@ -2509015,6 +2509015,109 @@
         "al_aether2",
         "al_faba2",
         "al_a2_guzma"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Janitor",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "al_rr_done",
+        "not:al_rr_janitor"
+       ],
+       "event": {
+        "world": "alola_side",
+        "janitor_items": {
+         "items": [
+          [
+           "al_item_castle_341_2888",
+           "FULL_RESTORE"
+          ],
+          [
+           "al_item_castle_343_2886",
+           "FULL_HEAL"
+          ],
+          [
+           "al_item_castle_345_2887",
+           "X_ATTACK"
+          ],
+          [
+           "al_item_castle_348_2895",
+           "FULL_RESTORE"
+          ],
+          [
+           "al_item_castle_368_2900",
+           "HYPER_POTION"
+          ],
+          [
+           "al_item_castle_369_2897",
+           "REVIVE"
+          ],
+          [
+           "al_item_castle_370_2898",
+           "ZINC"
+          ],
+          [
+           "al_item_castle_371_2899",
+           "HP_UP"
+          ],
+          [
+           "al_item_castle_374_2905",
+           "MAX_REVIVE"
+          ],
+          [
+           "al_item_castle_375_2902",
+           "CALCIUM"
+          ],
+          [
+           "al_item_castle_376_2903",
+           "PP_UP"
+          ],
+          [
+           "al_item_castle_377_2904",
+           "CELL_BATTERY"
+          ],
+          [
+           "al_item_rr_355_2892",
+           "IRON_BALL"
+          ],
+          [
+           "al_item_rr_360_2893",
+           "GUARD_SPEC"
+          ],
+          [
+           "al_item_rr_362_2894",
+           "MAX_POTION"
+          ],
+          [
+           "al_item_rr_364_2891",
+           "RARE_CANDY"
+          ],
+          [
+           "al_item_rr_366_2890",
+           "REVIVE"
+          ]
+         ]
+        },
+        "flag": "al_rr_janitor",
+        "lines": [
+         "Janitor: Cleaning up after that castle business, I found all sorts of things lying about."
+        ]
+       }
+      },
+      {
+       "text": "Janitor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Janitor: Back to normal at last. Mostly."
+        ]
+       },
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "al_rr_janitor"
        ]
       }
      ],
@@ -2510897,7 +2511000,7 @@
      "ccccccc....................ccccccc",
      "cccccc......................cccccc",
      "ccccc........................ccccc",
-     "cccc..........................cccc",
+     "cccc......N...................cccc",
      "ccc............................ccc",
      "cc.............................ccc",
      "cc.......cc............cc......ccc",
@@ -2510950,6 +2511053,94 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_rr_done",
+        "not:al_rr_lusamine"
+       ],
+       "event": {
+        "lines": [
+         "Lusamine: So you're the one who brought my home back. Then show me - battle me, here and now!"
+        ],
+        "flag": "al_rr_lusamine",
+        "battle": {
+         "name": "Aether President Lusamine",
+         "class": "AETHER_PRESIDENT",
+         "sprite": "sm_lusamine.png",
+         "team": [
+          36,
+          549,
+          428,
+          350,
+          760
+         ],
+         "levels": [
+          68,
+          68,
+          68,
+          68,
+          68
+         ],
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Lusamine: ...Beautiful. Perhaps the world is beautiful just as it is."
+          ]
+         },
+         "movesets": {
+          "36": [
+           "MOONBLAST",
+           "CHARM",
+           "PSYCHIC",
+           "HYPER-VOICE"
+          ],
+          "549": [
+           "PETAL-DANCE",
+           "TEETER-DANCE",
+           "STUN-SPORE"
+          ],
+          "428": [
+           "DIZZY-PUNCH",
+           "THUNDER-PUNCH",
+           "ICE-PUNCH",
+           "FIRE-PUNCH"
+          ],
+          "350": [
+           "HYDRO-PUMP",
+           "ICY-WIND",
+           "FLAIL",
+           "DRAGON-PULSE"
+          ],
+          "760": [
+           "ZEN-HEADBUTT",
+           "DRAIN-PUNCH",
+           "TAKE-DOWN",
+           "DUAL-CHOP"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lusamine: Faba is an intern now. He'll be mopping floors for a good long while."
+        ]
+       },
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_rr_lusamine"
+       ]
+      }
+     ],
      [
       {
        "text": "Lusamine",
