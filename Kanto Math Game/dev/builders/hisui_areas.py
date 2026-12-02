@@ -177,6 +177,69 @@ def training():
             "solitude": {k: keep(v) for k, v in src["solitude"].items()}}
 
 
+# The Eternal Battle Reverie's themes (batch 8, hisui-2): the file's 44 names (script/arceus_challenge msg_arceus_list_000-043),
+# in order; the pools are our pick from the Hisui Pokedex (the file keeps its lists in script bytecode). Points: PLA's
+# 3-12 range - plain themes 3, harder ones 5-6, the legends 10-12.
+TYPES = ["NORMAL", "FIRE", "WATER", "ELECTRIC", "GRASS", "ICE", "FIGHTING", "POISON", "GROUND", "FLYING", "PSYCHIC", "BUG",
+         "ROCK", "GHOST", "DRAGON", "DARK", "STEEL", "FAIRY"]
+REVERIE_LISTS = {
+    "Future beginnings": (6, [387, 388, 389, 390, 391, 392, 393, 394, 395]),
+    "Hisuian beginnings": (6, [722, 723, 2054, 155, 156, 2043, 501, 502, 2046]),
+    "Nocturnal Pokemon": (5, [41, 42, 169, 92, 93, 94, 198, 430, 200, 429, 355, 356, 477, 197, 570, 571, 2048, 2049, 442, 425, 426]),
+    "One-eyed Pokemon": (5, [201, 356, 81, 82, 462]),
+    "Large-bodied Pokemon": (5, [143, 95, 208, 713, 2052, 901, 473, 464, 450, 130, 445, 2051]),
+    "Climbing claws": (5, [215, 461, 903, 207, 472, 190, 424]),
+    "Mechanical Pokemon": (5, [81, 82, 462, 137, 233, 474, 479, 436, 437, 100, 101, 2041, 2042, 476]),
+    "Space and time": (12, [483, 484]),
+    "Strange-shaped Pokemon": (6, [201, 442, 437, 433, 358, 476, 122]),
+    "The banished Pokemon": (12, [487]),
+    "Pokemon of the lakes": (10, [480, 481, 482]),
+    "Tropical snow": (5, [459, 460, 712, 713, 361, 362, 478]),
+    "Spear and shield": (6, [408, 409, 410, 411]),
+    "Scythe and axe": (6, [123, 212, 900]),
+    "The forbidden Pokemon": (12, [491]),
+    "The lunar Pokemon": (12, [488]),
+    "The might of Sinnoh": (12, [485, 486]),
+    "Primordial chaos": (12, [483, 484, 487]),
+    "Incarnate Pokemon": (10, [641, 642, 645, 905]),
+    "Therian Pokemon": (10, [641, 642, 645, 905]),
+}
+
+
+def reverie(data):
+    """Batch 8 (hisui-2): the Reverie's themes for src/world/hisui_reverie.py, in the file's order."""
+    ms = json.load(open(os.path.join(GAME, "assets", "pokemon_movesets.json"), encoding="utf-8"))
+    forms = json.load(open(os.path.join(GAME, "assets", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
+    dex = [s for s in data["REGION_START"]["HISUI"]["dex_list"] if s not in (480, 481, 482, 483, 484, 485, 486, 487, 488,
+                                                                              489, 490, 491, 492, 493, 641, 642, 645, 905)]
+
+    def info(s):
+        e = ms.get(str(s)) or {}
+        f = forms.get(str(s)) or {}
+        base = ms.get(str(f.get("id"))) or {}
+        return {"types": f.get("types") or e.get("types") or [], "stats": e.get("stats") or base.get("stats") or {}}
+
+    def total(s):
+        return sum(info(s)["stats"].values())
+    themes = [{"name": t.title() + "-type", "points": 3, "pool": [s for s in dex if t in info(s)["types"]]} for t in TYPES]
+    st = lambda s, *k: max(info(s)["stats"].get(x, 0) for x in k)
+    themes += [{"name": "Strong offense", "points": 5, "pool": [s for s in dex if st(s, "ATTACK", "SPECIAL-ATTACK") >= 110]},
+               {"name": "Impressive speed", "points": 5, "pool": [s for s in dex if st(s, "SPEED") >= 100]},
+               {"name": "Strong defense", "points": 5, "pool": [s for s in dex if st(s, "DEFENSE", "SPECIAL-DEFENSE") >= 110]},
+               {"name": "Male Pokemon", "points": 3, "pool": [s for s in dex if total(s) >= 400]},   # (gender isn't in the
+               {"name": "Female Pokemon", "points": 3, "pool": [s for s in dex if total(s) >= 400]}]   #  data: any evolved one)
+    names = ["Future beginnings", "Hisuian beginnings"]
+    themes += [{"name": n, "points": REVERIE_LISTS[n][0], "pool": REVERIE_LISTS[n][1]} for n in names]
+    themes.append({"name": "Little Pokemon", "points": 4, "pool": [s for s in dex if 0 < total(s) <= 300]})
+    for n in ("Nocturnal Pokemon", "One-eyed Pokemon", "Large-bodied Pokemon", "Climbing claws", "Mechanical Pokemon",
+              "Space and time", "Strange-shaped Pokemon", "The banished Pokemon", "Pokemon of the lakes", "Tropical snow",
+              "Spear and shield", "Scythe and axe", "The forbidden Pokemon", "The lunar Pokemon", "The might of Sinnoh",
+              "Primordial chaos", "Incarnate Pokemon", "Therian Pokemon"):
+        pts, pool = REVERIE_LISTS[n]
+        themes.append({"name": n, "points": pts, "pool": [s for s in pool if s in data["REGION_START"]["HISUI"]["dex_list"]]})
+    return {"themes": [t for t in themes if t["pool"]]}
+
+
 def main():
     from town_maps import hisui
     import hisui_wild
@@ -219,6 +282,7 @@ def main():
         sp[key] = e
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
     data["HISUI_TRAINING"] = training()
+    data["HISUI_REVERIE"] = reverie(data)
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()
     hisui_wild.PLACES.update(dict(routes))

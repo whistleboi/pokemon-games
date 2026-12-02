@@ -2325,6 +2325,20 @@ _add6(JUB, "JUBILIFE_VILLAGE", 23, 22, _ev("Gared", GUARD_M, {"world": "hisui_tr
     "Gared: Have you tried Ingo's Path of Solitude? Here's my challenge: win it with Bidoof, Wormadam, Kleavor, Bastiodon,"
     " Wurmple, Rotom, Magikarp, Lilligant, Eevee, Kricketot, Abra, Roselia, Sneasel, Blissey and Roserade!"]}, _TGO))
 
+# ---- the Eternal Battle Reverie (src/world/hisui_reverie.py): after Daybreak, your bed at night; Arceus's trial in the
+# room while a Reverie is on (three challenges, two wishes, leave)
+_QR = _r["quarters"]
+_REV = "world:hisui_reverie:"
+_add(_QR, "YOUR_QUARTERS", 4, 4, _ev("Your bed", "mon:493", {
+    "world": "hisui_reverie", "enter": True, "lines": ["You can hear a voice calling to you... You answer the call."]},
+    [DAWN, "time:night", _REV + "open"], no_tag=True))
+_add(_QR, "YOUR_QUARTERS", 4, 12, [
+    _ev(_t, "mon:493", dict({"world": "hisui_reverie", "lines": []}, **_e), [_REV + "in_run"])
+    for _t, _e in (("Hear the challenges", {"hear": True}), ("First challenge", {"pick": 0}),
+                   ("Second challenge", {"pick": 1}), ("Third challenge", {"pick": 2}),
+                   ("Wish: restore your team (10)", {"wish": "heal"}), ("Wish: new challenges (10)", {"wish": "reroll"}),
+                   ("Leave the Reverie", {"leave": True}))])
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m

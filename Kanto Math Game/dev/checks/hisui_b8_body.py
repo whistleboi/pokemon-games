@@ -240,4 +240,59 @@ MO.event(st, spot["event"], [], lambda ls: said.extend(ls))
 enc = getattr(st, "encounter", None)
 check(enc is not None and int(enc.payload.id) == int(pk) and getattr(st, "mode", "") == "CHOICE",
       f"walking up to {fl} on {mk}: one of its pack meets you on the map ({pk}, {getattr(enc, 'payload', None) and enc.payload.id})")
+
+print("8) the Eternal Battle Reverie (src/world/hisui_reverie.py)")
+from src.world import hisui_reverie as RV
+from src.states.overworld import common as _cm
+RD = g.loader.area_data.get("HISUI_REVERIE", {})
+check(len(RD.get("themes", [])) == 44 and RD["themes"][0]["name"] == "Normal-type" and RD["themes"][-1]["name"] == "Therian Pokemon",
+      "the file's 44 challenge themes, in its order, each with Pokemon")
+Q = J["rooms"]["quarters"]
+bed = next((c for c in opts(Q) if (c.get("event") or {}).get("enter")), None)
+check(bed is not None and {"hi_daybreak", "time:night", "world:hisui_reverie:open"} <= set(bed["condition"]),
+      "your bed after Daybreak, at night: the voice calls")
+rec = []
+_s0, _b0 = _cm._say_then, _cm._start_event_battle
+_cm._say_then = lambda st_, ls, cb: None
+_cm._start_event_battle = lambda game, area, info, flag: rec.append((info["team"], info["levels"], flag))
+flags.pop(RV.RUN, None)
+heard_r = []
+RV.event(_St2(), {"world": "hisui_reverie", "enter": True}, [], heard_r.append)
+run = flags.get(RV.RUN)
+check(run and len(run["offers"]) == 3 and "Battle number 1" in " ".join(heard_r[-1]), f"entering: three challenges ({heard_r[-1][-3:]})")
+RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)
+check(rec and rec[-1][1] == [60] and rec[-1][2] == RV.WON, f"the first challenge: one Pokemon, Lv. 60 ({rec[-1]})")
+pts = run["offers"][0][2]
+flags[RV.WON] = True
+RV.event(_St2(), {"world": "hisui_reverie", "pick": 1}, [], heard_r.append)
+check(run["wins"] == 1 and run["points"] == pts and "victory is thine" in heard_r[-1][0], "a win: points, new challenges")
+run["points"] = 10
+RV.event(_St2(), {"world": "hisui_reverie", "wish": "heal"}, [], heard_r.append)
+check(run["points"] == 0 and "granted" in " ".join(heard_r[-1]), "a wish: restore your team for 10 points")
+run["wins"] = 48
+run["offers"] = RV.offers(g, run)
+RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)
+flags[RV.WON] = True
+RV.event(_St2(), {"world": "hisui_reverie", "hear": True}, [], heard_r.append)
+check(run["wins"] == 49 and run["offers"] == [[-1, 493, 20]], "the 50th battle: Arceus alone")
+RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)
+check(rec[-1][:2] == ([493], [100]), f"Arceus, Lv. 100 ({rec[-1]})")
+flags[RV.WON] = True
+RV.event(_St2(), {"world": "hisui_reverie", "hear": True}, [], heard_r.append)
+check(flags.get("hi_rev_arceus") and run["wins"] == 50, "Arceus beaten at 50: its mark")
+c0 = story.inventory.get("RARE_CANDY", 0)
+RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)
+RV.event(_St2(), {"world": "hisui_reverie", "hear": True}, [], heard_r.append)   # (that one lost)
+check(not flags.get(RV.RUN) and story.inventory.get("RARE_CANDY", 0) == c0 + 10 + 20 and flags.get(RV.BEST) == 50,
+      f"a loss ends it: 50 wins -> 10 + 5 + 5 + 10 Rare Candies, best 50 ({heard_r[-1][-2:]})")
+_cm._say_then, _cm._start_event_battle = _s0, _b0
+flags[RV.RUN] = {"wins": 3, "points": 0, "offers": [[0, 399, 3], [1, 155, 3], [2, 54, 3]]}
+st = town("HISUI_JUBILIFE", (4, 11), room="quarters")
+ok = talk(st, "First challenge")
+_btn = next((x for x in getattr(st, "hover_buttons", []) if "First challenge" in str(getattr(x, "text", ""))), None)
+if _btn is not None:
+    _btn.callback(); settle(80)
+b = until({"TrainerIntroState", "TrainerBattleState"})
+check(ok and team_of(b) == [(399, 66)], f"in your quarters: Arceus's menu, the first challenge - a Bidoof, Lv. 66 at 3 wins ({team_of(b)})")
+flags.pop(RV.RUN, None)
 print(f"##### {len(fails)} failures")
