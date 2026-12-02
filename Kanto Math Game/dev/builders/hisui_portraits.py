@@ -6,6 +6,8 @@ pokemon-games/sources/hisui/portrait_refs): colour swaps that keep each base's s
 - Security Corps (generic, the request battles' guards): the same base in the corps' navy.
 - Beni: Black 2's Ninja Boy (assets/sprites/trainers/ninja_boy.png) - a white cap, a blue-grey kimono, a navy apron, a
   yellow sash (beni_ref.png).
+- Mai (12-02, the Hisui session: from a sprite we have): Black 2's Battle Girl in her walking sheet's colours - the
+  Diamond Clan's blues, dark grey hair.
 - Cogita: the Lady (cogita_base_lady.png) - a black wide hat and long black dress, white roses and trim, and short yellow
   hair (cogita_hair_ref.png): the Lady's long hair below her chin taken away (cogita_colours_ref.png).
 Cogita's walking sheet, the elder stand-in recoloured to her colours (cogita_sheet).
@@ -120,6 +122,17 @@ def cogita(c, x, y):
     return None
 
 
+def mai(c, x, y):
+    h, l, s = _hls(c)
+    if (h < 0.04 or h > 0.93) and s > 0.3 and 0.15 < l < 0.62:   # (the red outfit -> the Diamond Clan's blues, as her sheet)
+        return _tone(c, (75, 114, 183), 1.0)
+    if 0.02 <= h <= 0.12 and l < 0.35 and s > 0.15:              # (the brown hair -> her dark grey)
+        return _tone(c, (70, 70, 88), 1.0)
+    if 0.12 <= h <= 0.2 and s > 0.4:                              # (the yellow shoes -> dark)
+        return _tone(c, (56, 56, 64), 0.8)
+    return None
+
+
 def cogita_cut(x, y, c):
     """The Lady's long hair, below her chin: taken away (Cogita's is short)."""
     h, l, s = _hls(c)
@@ -153,6 +166,7 @@ def main():
     swap(os.path.join(REFS, "rye_battle_sprite.png"), os.path.join(T, "security.png"), security)
     swap(os.path.join(T, "ninja_boy.png"), os.path.join(T, "beni.png"), beni)
     swap(os.path.join(REFS, "cogita_base_lady.png"), os.path.join(T, "cogita.png"), cogita, cut=cogita_cut)
+    swap(os.path.join(T, "b2_battle_girl.png"), os.path.join(T, "mai.png"), mai)
     cogita_sheet()
     print("ress, security, beni, cogita (+ her walking sheet)")
 

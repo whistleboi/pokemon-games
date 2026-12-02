@@ -116,7 +116,7 @@ def hear(game):
 def _battle(state, game, run, o, lines):
     from src.states.overworld.common import _say_then, _start_event_battle
     lv = 100 if o[0] < 0 else level(run["wins"])
-    info = {"name": "Arceus" if o[0] < 0 else "Arceus's trial", "class": "LEGEND", "sprite": "arceus.png",
+    info = {"name": "Arceus" if o[0] < 0 else "Arceus's trial", "class": "LEGEND", "sprite": "mon:493",   # (Arceus itself, not a trainer picture)
             "team": [int(o[1])], "levels": [lv], "rewards": {"balls": 0},
             "dialogue": {"player_won": ["Thou art truly skilled."]}}
     _flags(game).pop(WON, None)
