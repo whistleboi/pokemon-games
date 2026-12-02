@@ -2555383,7 +2555383,7 @@
      "ccccccccc",
      "cccv.cccc",
      "ccc....cc",
-     "ccc....cc",
+     "ccc.N..cc",
      "cc....ccc",
      "cc.....cc",
      "cc......c",
@@ -2555391,7 +2555391,7 @@
      "cc..cc..c",
      "ccc....cc",
      "ccc...ccc",
-     "cc.....cc",
+     "cc..N..cc",
      "c......cc",
      "cc..cc.cc",
      "cc.....cc",
@@ -2555417,7 +2555417,119 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     {
+      "text": "Your bed",
+      "action": "EVENT",
+      "_look": "mon:493",
+      "event": {
+       "world": "hisui_reverie",
+       "enter": true,
+       "lines": [
+        "You can hear a voice calling to you... You answer the call."
+       ]
+      },
+      "condition": [
+       "hi_daybreak",
+       "time:night",
+       "world:hisui_reverie:open"
+      ],
+      "no_tag": true
+     },
+     [
+      {
+       "text": "Hear the challenges",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "hear": true
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "First challenge",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "pick": 0
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "Second challenge",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "pick": 1
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "Third challenge",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "pick": 2
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "Wish: restore your team (10)",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "wish": "heal"
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "Wish: new challenges (10)",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "wish": "reroll"
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      },
+      {
+       "text": "Leave the Reverie",
+       "action": "EVENT",
+       "_look": "mon:493",
+       "event": {
+        "world": "hisui_reverie",
+        "lines": [],
+        "leave": true
+       },
+       "condition": [
+        "world:hisui_reverie:in_run"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "scenes": [
