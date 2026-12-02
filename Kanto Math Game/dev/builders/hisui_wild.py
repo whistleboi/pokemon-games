@@ -56,6 +56,9 @@ OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE",
            "SNOWPOINT_TEMPLE_TOP": "GLACIER_TERRACE"}   # (a hollow with no spawners of its own in the file: the shore's Pokemon)
 
 
+LEGENDS = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 641, 642, 645, 905}
+
+
 def pool(key, geo_key, water=False):
     """The map's wild Pokemon from the file's spawners on its crop (land ones; water ones only for a map that is all
     sea - Lunker's Lair - met on Basculegion)."""
@@ -88,12 +91,27 @@ def pool(key, geo_key, water=False):
                 weights[sid] = weights.get(sid, 0) + float(slot["BaseProbability"]) * count
     if not weights and not water:
         return pool(key, geo_key, water=True)
+    for _l in LEGENDS:   # (a legend or mythical: met as its boss / request, never in the wild table - 12-02)
+        weights.pop(_l, None)
     if not weights and water == "only":
         return {}, 5
     total = sum(weights.values()) or 1
     pct = {str(k): max(1, round(100 * v / total)) for k, v in sorted(weights.items(), key=lambda kv: -kv[1])}
     lvl = round(sum(levels) / len(levels)) if levels else 5
     return pct, lvl
+
+
+def dump_area_data(data, p):
+    """hisui_area_data.json as it's kept: indent 1, the Journal lane's JOURNAL_MISSIONS one mission a line at the end (its
+    own layout - rewritten the same way so a rebuild doesn't reflow it; 12-02)."""
+    rest = {k: v for k, v in data.items() if k != "JOURNAL_MISSIONS"}
+    s = json.dumps(rest, ensure_ascii=False, indent=1)
+    jm = data.get("JOURNAL_MISSIONS")
+    if jm is not None:
+        nl = chr(10)
+        s = s[:-2] + "," + nl + '  "JOURNAL_MISSIONS": [' + nl + ("," + nl).join("    " + json.dumps(m, ensure_ascii=False)
+                                                                              for m in jm) + nl + "  ]" + nl + "}"
+    open(p, "w", encoding="utf-8").write(s + chr(10))
 
 
 WATER_SKIP = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 641, 642, 645, 905}
@@ -104,10 +122,13 @@ def main():
     data = json.load(open(p, encoding="utf-8"))
     lp = os.path.join(GAME, "assets", "area_levels.json")
     lv = json.load(open(lp, encoding="utf-8"))
+    empty = []
     for key, gk in PLACES.items():
         pct, lvl = pool(key, gk)
         data[key + "_PERCENTAGES"] = pct
         lv[key] = lvl
+        if not pct:
+            empty.append((key, gk))
         print(key, "Lv", lvl, pct)
         # (hisui-2, 12-02: the water spawners - Magikarp, Basculin, Finneon... - met while riding Basculegion on the water:
         #  the dungeon's "surf_pool_percentages" on sea tiles)
@@ -118,7 +139,12 @@ def main():
             data["STORY_PROGRESSION"][key]["surf_pool_percentages"] = key + "_SURF_PERCENTAGES"
         else:
             data.pop(key + "_SURF_PERCENTAGES", None)
-    json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for key, gk in empty:   # (no wild Pokemon of its own: its area's middle level - a cave, a temple floor; 12-02)
+        area = GEO[gk]["area"].split("_s")[0]
+        same = sorted(lv[k] for k, g2 in PLACES.items() if GEO[g2]["area"].split("_s")[0] == area and data.get(k + "_PERCENTAGES"))
+        if same:
+            lv[key] = same[len(same) // 2]
+    dump_area_data(data, p)
     json.dump(lv, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

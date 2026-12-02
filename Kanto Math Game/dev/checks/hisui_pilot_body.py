@@ -155,6 +155,7 @@ check(flags.get("hi_senior_battled"), "the pilot's last battle won")
 _end = next((sc for sc in _tm["HISUI_JUBILIFE"].get("scenes", []) if sc.get("flag") == "hi_pilot_end"), {})
 if not flags.get("hi_pilot_end"):   # (it plays as you're back on the map after the battle; else on your next visit)
     t = town("HISUI_JUBILIFE", (47, 66), face=(0, -1)); settle(200)
-check(flags.get("hi_pilot_end") and any("more of it is on its way" in x for x in _end.get("call", [])),
-      "the pilot's end: Jubilife tells you more of Hisui is coming")
+check(flags.get("hi_pilot_end") and any("next orders" in x for x in _end.get("call", []))
+      and not any("as far as Hisui goes" in x for x in _end.get("call", [])),
+      "after the senior: word from the Galaxy Hall of the next orders (12-02: no more 'as far as Hisui goes')")
 print(f"##### {len(fails)} failures")

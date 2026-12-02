@@ -2554011,9 +2554011,9 @@
       "flag": "hi_senior_battled",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         25
        ],
@@ -2560360,8 +2560360,7 @@
     "flag": "hi_pilot_end",
     "cast": [],
     "call": [
-     "(Word comes down from the Galaxy Hall: the Commander's next orders will take you deeper into Hisui.)",
-     "(That's as far as Hisui goes for now - more of it is on its way! Explore Jubilife and the Fieldlands until then.)"
+     "(Word comes down from the Galaxy Hall: the Commander's next orders will take you deeper into Hisui.)"
     ]
    }
   ],
@@ -2576054,9 +2576053,9 @@
        "{player_name} received 3 Stealth Sprays!"
       ],
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         439,
         25
@@ -2594210,9 +2594209,9 @@
       "flag": "hi_db_senior",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         35,
         122,
@@ -2594300,9 +2594299,9 @@
       "flag": "hi_db_senior",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         35,
         122,
@@ -2594390,9 +2594389,9 @@
       "flag": "hi_db_senior",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         35,
         122,
@@ -2594480,9 +2594479,9 @@
       "flag": "hi_db_senior",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         35,
         122,
@@ -2626662,9 +2626661,9 @@
       "flag": "hi_ice_senior",
       "heal": true,
       "battle": {
-       "name": "Rei",
+       "name": "Akari",
        "class": "GALAXY_TEAM",
-       "sprite": "rei.png",
+       "sprite": "akari.png",
        "team": [
         122,
         397,
