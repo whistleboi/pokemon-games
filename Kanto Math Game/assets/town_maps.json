@@ -2552902,7 +2552902,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccccc.......N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.......cc....c...c...ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccc...cc....cccc........c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...cc....cccc......N.c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc...cccc.....c.........c.ccccccccccccccccccccc.......cccccc....cccccccccccccccccccccccccccccc",
    "cccccccccccc....ccccc.....c........c.ccccccccccccccccccccc...c....cccc......ccccccccccccccccccccccccccccc",
    "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc...............cccccccccccccccccccccccccccc",
@@ -2552915,14 +2552915,14 @@
    "cccccccc...ccccccc....N.....c...c....ccccc..cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
    "cccccccc.....cc....N.......c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc..............N..cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccc.........NN....c......c......cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
+   "ccccccccccc.........NN....c......cN.....cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccc.......cc....cc..........................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
    "cccccccccccccc.....cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
    "ccccccccccccccc.........c.c..................N.........................c......cc>cccccccccccccccccccccccc",
    "ccccccccccccccccc......ccc............................................N.NNN...NN>cccccccccccccccccccccccc",
    "cccccccccccccccccc.....cc.......................................................>cccccccccccccccccccccccc",
    "cccccccccccccccccccc..cccccccc.....N....cc..........N........................N.N>cccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c......N.N.....N...cc>cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc..cc..........cccc..DF...D..N.N.....N...cc>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...NN.Ncccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc........Ncccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
@@ -2552937,7 +2552937,7 @@
    "ccccc......c......................c......................c................c.cccc...coc...................",
    "cc.........c..............................................................c.cccc...coc.................c.",
    "ccc..cc..c................................................................c..ccc..coo................c.cc",
-   "ccc..cc.............................cccc..........c.cc........cc..........c........oo....cc.........cc..c",
+   "ccc..cc.............................cccc..........c.cc........cc.........Nc........oo....cc.........cc..c",
    "ccccc..............................cccccccccc.....cccc.......cccc.......cc.......c.oo...ccc........cccccc",
    "ccccc.......c......................cccccccccCD....ccccc......cccc......cc........ccoo....cc.......ccccccc",
    "cccccc......c...cc.................cccccccccc.....ccccc......cccc......c.....c..c.coc.............ccccccc",
@@ -2552980,7 +2552980,9 @@
   "buildings": {
    "A": "gate",
    "B": "house",
-   "C": "house"
+   "C": "house",
+   "E": "house",
+   "F": "house"
   },
   "roofs": {
    "_picture": {
@@ -2553006,6 +2553008,19 @@
      ]
     },
     "_look": "sheet:hi_villager_f.png"
+   },
+   {
+    "text": "Lucille",
+    "action": "EVENT",
+    "_look": "sheet:hi_elder_f3.png",
+    "event": {
+     "world": "hisui_village",
+     "charm": true,
+     "lines": []
+    },
+    "condition": [
+     "hi_joined"
+    ]
    },
    [
     {
@@ -2553479,6 +2553494,34 @@
      "not:hi_electrode_calmed"
     ]
    },
+   [
+    {
+     "text": "Simona",
+     "action": "EVENT",
+     "_look": "sheet:hi_townsfolk_16.png",
+     "event": {
+      "world": "hisui_village",
+      "trade_give": true,
+      "lines": []
+     },
+     "condition": [
+      "hi_joined"
+     ]
+    },
+    {
+     "text": "Trading Post shelf",
+     "action": "EVENT",
+     "_look": "sheet:hi_townsfolk_16.png",
+     "event": {
+      "world": "hisui_village",
+      "trade_shop": true,
+      "lines": []
+     },
+     "condition": [
+      "hi_joined"
+     ]
+    }
+   ],
    [
     {
      "text": "Adaman",
@@ -2554204,6 +2554247,19 @@
     "_look": "sheet:hi_villager_m.png"
    },
    {
+    "text": "Marie",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_f.png",
+    "event": {
+     "world": "hisui_village",
+     "pastures": true,
+     "lines": []
+    },
+    "condition": [
+     "hi_joined"
+    ]
+   },
+   {
     "text": "Colza",
     "action": "EVENT",
     "event": {
@@ -2554312,7 +2554368,9 @@
   "inside": {
    "47,23": "hall_1f",
    "61,25": "quarters",
-   "45,47": "craftworks"
+   "45,47": "craftworks",
+   "63,30": "clothier",
+   "58,30": "hairdresser"
   },
   "rooms": {
    "hall_1f": {
@@ -2555598,6 +2555656,119 @@
     ],
     "edge_to": {},
     "theme": "room"
+   },
+   "clothier": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccccccN..ccc",
+     "cccccc..cccc",
+     "cccc...ccccc",
+     "cccc.cv.cccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:63,30"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_CLOTHIER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Anthe",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - one day I'll have outfits for everyone."
+       ]
+      },
+      "_look": "sheet:hi_anthe.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "hairdresser": {
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccc....cccc",
+     "ccc...N.cccc",
+     "ccc.....cccc",
+     "ccc.....cccc",
+     "ccc...vccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:58,30"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "la_ground/L_HAIRDRESSER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Hairdresser",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hairdresser: A trim? We're still setting up - come back another day!"
+        ]
+       },
+       "_look": "sheet:hi_townsfolk_17.png",
+       "condition": [
+        "not:hi_daybreak"
+       ]
+      },
+      {
+       "text": "Warden Arezu",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Arezu: Yes, I work here now too. Don't stare. ...Sit, if you want a trim."
+        ]
+       },
+       "_look": "sheet:hi_arezu.png",
+       "condition": [
+        "hi_daybreak"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
    }
   },
   "scenes": [
@@ -2555868,11 +2556039,18 @@
      ]
     }
    ],
-   {
-    "text": "Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_f.png"
-   },
+   [
+    {
+     "text": "Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_f.png"
+    },
+    {
+     "text": "Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_f.png"
+    }
+   ],
    [
     {
      "text": "Akari",
@@ -2559284,7 +2559462,7 @@
    "occccccccccccc...............c.............cccccccccc........oocc.coooooooooocccc...............cc..c...cc..................c.......ccc...cc..........\"cc\"\"\"\"\"\"\"\"\"",
    "occcccccccccccc..............c............ccccccccccccc.......oooccoooooooooocccc...............cc......c..................c.......cc.....cc...........cc.\"\"\"\"\"\"\">",
    "occccccccccccccc.\".....\"...............cc..ccccccccccccc......ooooooooooooooccc..................c..c..cc..................c......cc.......cc..........cc...\"\"\"\"\">",
-   "occcccccccccccccc\".\"\"\"\"\"\".\"\"\".\"........c...cccccccccccccc.....oooooooooooooocc...................c..c..cc..............c..........cc......ccc..........cc..\"..\"\"\">",
+   "occcccccccccccccc\".\"\"\"\"\"\".\"\"\".\"........c...cccccccccccccc.....oooooooooooooocc...................c..c..cc..............c..........cc......ccc..........cc.N\"..\"\"\">",
    "oocccccccccccccccc\".\"....\".\"\"\".\"\"\".....c...cccccccccccccc.....ooooooooooooooccc.....................c...cc..........ccc..........cc.......ccc.......cccccccc..\"\"\">",
    "oocccccccccccccccc\"\"\"...........\"\"...\".c..ccccccccccccccc.....ooooooooooooocccc.....................c...cc.....cc...cc...........cc......cccc......cccccccccc...\">",
    "oooccccccccccccccccc.............\".\"\"\".\"ccccccccccccccccc....oooooooooooooocc.......................cc...c...c.....cc...........cc.......cc.........cccccccccc...>",
@@ -2559398,6 +2559576,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_004"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Clover",
+    "action": "EVENT",
+    "_look": "sheet:hi_clover.png",
+    "event": {
+     "flag": "hi_ambush_clover_ha_area01",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Clover: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Clover",
+      "class": "BANDIT",
+      "sprite": "clover.png",
+      "team": [
+       460
+      ],
+      "levels": [
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Clover: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2560402,7 +2560615,7 @@
    "cccccccccccccc.c\"\"\".cc\"\"\"\"\".\"..\"..c........................cccccccccccc.............cc......................",
    "ccccccccccccccc.......\".\"\".\"\"\"..\".......................ccccccccccc..ccccc..........cc.......ccc............",
    "ccccccccccccccc\"\"....c.\".\"cccccccccc...................cccccccccc.....cccc...........cc......ccc............",
-   "ccccccccccccccc.\".\"......ccccccccccccc.................ccccccccc........cc...........cccc.....ccc...........",
+   "ccccccccccccccc.\".\"......ccccccccccccc.................ccccccccc......N.cc...........cccc.....ccc...........",
    "ccccccccccccccc\"\".\"......ccccccccccccccc...............ccccccccc........ccc...........ccc...................",
    "ccccccccccccccc\"\"\".......cccccc.....ccccc...............cccccc\".........ccc...........cccc..................",
    "cccccccccccccc\"\".\"\"......cccc........cccc.cc.............ccccc...........cc............ccc..................",
@@ -2560511,6 +2560724,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_010"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Coin",
+    "action": "EVENT",
+    "_look": "sheet:hi_coin.png",
+    "event": {
+     "flag": "hi_ambush_coin_ha_area01",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Coin: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Coin",
+      "class": "BANDIT",
+      "sprite": "coin.png",
+      "team": [
+       454
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Coin: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    [
     {
@@ -2560639,11 +2560887,18 @@
      ]
     }
    ],
-   {
-    "text": "Heights Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Heights Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Heights Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Medi",
@@ -2563319,7 +2563574,7 @@
    "cccccccccccccccccccccccccccccccccccc\"......\"\"\"\"\".\".\"\"..........c..\"....\".\".ccc\"\"....................cccc................cc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccc\"...\"\"\".\"\".\"\"\"\"\"\"\"c....\"......\"\"\".\"\"...ccc.\"\"....................ccc.........cc.....cc....cc...ccccocc",
    "cccccccccccccccccccccccccccccccccc\"....\".\"\"\"..\".c..\"\"\"\"......\"......\"....\".ccc.\"......................ccc........ccc..........c....cccoooo",
-   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........N...............cc.........cc...............cccoooo",
+   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........N...............cc.........cc.N.............cccoooo",
    "cccccccccccccccccccccccccccc...\".....\".\"\"\"\"\"\"\"\".ccc.\"\"c....\".\"\".\"...c......cc...........................cc.cc.....................ccccoooo",
    "cccccccccccccccccccccccccccc..........\"\".\"\"\".\"\"\".ccc..c....\"\"\"..\".........ccc............................c.cc.....................cccccooc",
    "<ccccccccccccccccccccccccccc.\"..c.\"\"\".\"\".\".\"....\"ccc.cc.....\"...\".......\"cccc............................c.cc....................ccccccooc",
@@ -2563440,6 +2563695,43 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_012"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Charm",
+    "action": "EVENT",
+    "_look": "sheet:hi_charm.png",
+    "event": {
+     "flag": "hi_ambush_charm_ha_area01",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Charm: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Charm",
+      "class": "BANDIT",
+      "sprite": "charm.png",
+      "team": [
+       112,
+       94
+      ],
+      "levels": [
+       40,
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Charm: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2570185,11 +2570477,18 @@
      "not:world:hisui_story:banished"
     ]
    },
-   {
-    "text": "Mirelands Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Mirelands Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Mirelands Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Akari",
@@ -2572251,7 +2572550,7 @@
    "ccccccccccccccccccccc.............ccccc.......cccccc........................cccc..............cooooooooooooooooooooooooccccccccccc.cc.....cc",
    "cccccccccccccccccccccc...........ccccc.........ccc.....cc....................ccccc..........coooooooooooooooooooooooooooooooooooooooocc....>",
    "cccccccccccccccccccccc.........ccccN...........ccc....ccc.....cc...cc........cccccc....c..ccooooooooooooooooooooooooooooooooooooooooooocc...",
-   "ccccccccccccccccccccccc.......cccc..............cc............c...ccccc.....cccc.c......cccoooooooooooooooooooooooooooooooooooooooooooooocoo",
+   "ccccccccccccccccccccccc.......ccccN.............cc............c...ccccc.....cccc.c......cccoooooooooooooooooooooooooooooooooooooooooooooocoo",
    "ccccccccccccccccccccccc.....ccccc...............ccc.c.............cccccccccccccc....ccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "ccccccccccccccccccccccccccccccc.........c.......ccc..............cccccccccccccc....ccooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccc......cc..c.cc.....ccc.........cccccccccccccccc...c.ccooooooooooooooooooooocoooooooooooooooooooooooooooooooooo",
@@ -2572324,6 +2572623,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_003"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Clover",
+    "action": "EVENT",
+    "_look": "sheet:hi_clover.png",
+    "event": {
+     "flag": "hi_ambush_clover_ha_area02",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Clover: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Clover",
+      "class": "BANDIT",
+      "sprite": "clover.png",
+      "team": [
+       460
+      ],
+      "levels": [
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Clover: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    }
   ],
   "edge_to": {
@@ -2573076,7 +2573410,7 @@
    "<..........ooo....................ccc.....c..ccccc....................cc.....................ccccccccccccccccccccc.cc....ccc.............cccccccc",
    "<..................................ccc....c.c....c...........c.cccc..ccc......................ccccccccccccccccccc..c....cccc.............cccccccc",
    "<..................................cccc...c.c.....c..........c..c..c..c.......................ccccccccccccccccccc.......cccc..............ccccccc",
-   "<..................................cc......c.........ccc...........c....................N.....cccccccccccccccccc......cccccccc.............cccccc",
+   "<..................................cc......c.........ccc.....N.....c....................N.....cccccccccccccccccc......cccccccc.............cccccc",
    "<..................................cc..cc.cc.ccc.....ccc..........cc...........cccc..........ccccccccccccccc.cccc......cc.ccccc....c........ccccc",
    "<.cc.......................cc......ccccccccccccc...cccccc.........c...........c..c.c.........ccccccccccccccc.ccc............ccc.............ccccc",
    "<.........c................cc......ccccccccccccccc.cccccc.....................c....c.........ccccccccccccc......c..........c.ccc.............cccc",
@@ -2573154,6 +2573488,41 @@
     "no_tag": true
    },
    {
+    "text": "Coin",
+    "action": "EVENT",
+    "_look": "sheet:hi_coin.png",
+    "event": {
+     "flag": "hi_ambush_coin_ha_area02",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Coin: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Coin",
+      "class": "BANDIT",
+      "sprite": "coin.png",
+      "team": [
+       454
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Coin: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2573170,11 +2573539,18 @@
     ],
     "no_tag": true
    },
-   {
-    "text": "Bogbound Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Bogbound Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Bogbound Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2574082,7 +2574458,7 @@
    "cccccooooooooooooo.............c.....................ccc......cccccccccccccccccccccccccc....cc.......ccc...cccccccccccccccccccccccccccccccccccccc",
    "ccccccooooooooooooo..............cc...............ccc......c.ccccccccccccccccccccccccccc...cccc............cccccccccccccccccccccccccccccccccccccc",
    "ccccccooooooooooooooo............cc...............ccc.c....c.cc..cccccccccccccccccccccc...ccccc............cccccccccccccccccccccccccccccccccccccc",
-   "ccccccoooooooooooooooo.................\"...........cc......cc....ccccccccccccccccccc.......ccc.............cccccccccccccccccccccccccccccccccccccc",
+   "ccccccoooooooooooooooo.................\"...........cc......cc....ccccccccccccccccccc.......ccc........N....cccccccccccccccccccccccccccccccccccccc",
    "ccccccccooooooooooooooc...............\"\"\"....................c....cccccccccccccccccc....cc...............c..ccccccccccccccccccccccccccccccccccccc",
    "ccccccccooooooooooooooo\"\"..............\"......................c...cccccccccccccccc......cc.cc............cc..cccccccccccccccccccccccccccccccccccc",
    "ccccccccooooooooooooooc\"\"\"\"\"..........\"..........................cccccccccccccc...................ccc....cccccccccccccccccccccccccccccccccccccccc",
@@ -2574209,6 +2574585,43 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_017"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Charm",
+    "action": "EVENT",
+    "_look": "sheet:hi_charm.png",
+    "event": {
+     "flag": "hi_ambush_charm_ha_area02",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Charm: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Charm",
+      "class": "BANDIT",
+      "sprite": "charm.png",
+      "team": [
+       112,
+       94
+      ],
+      "levels": [
+       40,
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Charm: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2581245,7 +2581658,7 @@
    "cccccccccccccccccccccccccccccc...cccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccc.",
    "ccccccccccccccccccccccccccccc....ccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccc.........cc....ccccccccccccccc.",
    "ccccccccccccccccccccccccccccc.....cccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..c.cccccccccccc....",
-   "ccccccccccccccccccccccccccccc.....ccccccc...............cccccccccccccccccccccccccccccccccccccccccccccc.........c.....ccccccccccccc.....",
+   "ccccccccccccccccccccccccccccc.....ccccccc.............N.cccccccccccccccccccccccccccccccccccccccccccccc.........c.....ccccccccccccc.....",
    "ccccccccccccccccccccccccccccc.....cccccccc...............cccccccccccccccccccccccccccccccccccccccccccc..........cc..cccccccccccccc......",
    "cccccccccccccccccccccccccccc.......ccccccccc..............ccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccc.......",
    "ccccccccccccccccccccccccccc......c.cccccccc...............cccccccccccccccccccccccccccccccccccccccc.c............cccccccccccccc.........",
@@ -2581377,6 +2581790,41 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Clover",
+    "action": "EVENT",
+    "_look": "sheet:hi_clover.png",
+    "event": {
+     "flag": "hi_ambush_clover_ha_area03",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Clover: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Clover",
+      "class": "BANDIT",
+      "sprite": "clover.png",
+      "team": [
+       460
+      ],
+      "levels": [
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Clover: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2582097,7 +2582545,7 @@
    "<cccc..c......ccccccccccccccccccccccccccccccccccccccc.cccccccccccc.............c..cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.cccc.......cccccccccccccccccccccc..cccccccc.......c....c.c.cc.....c.......c...........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.cccc.....cccccccccccccccccccccccc..............c.cc...............c....................cccccccccccccccccccc.cc..cccccccccccccccccccccccccc",
-   "<ccccccccccccccccccccccccccccccc.............cc.cc.c.....................................ccccccccc..c.............cccccccccccccccccccccccccc",
+   "<ccccccccccccccccccccccccccccccc.............cc.cc.c.....................................ccccccccc..c............Ncccccccccccccccccccccccccc",
    "<.ccccccccccccccccccc.ccccccccc..............c.......................c..................cc..cccccc................cccccccccccccccccccccccccc",
    "<..ccccccccccccccccc..c....cc...................c.c............cc......................cc...cccccc.................ccccccccccccccccccccccccc",
    "ccccccccccccccccccc...c.....cc..c....c..........c.........c.....c.................cc..cc......cccc..................cccccccc.ccccccccccccccc",
@@ -2582209,6 +2582657,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_015"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Coin",
+    "action": "EVENT",
+    "_look": "sheet:hi_coin.png",
+    "event": {
+     "flag": "hi_ambush_coin_ha_area03",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Coin: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Coin",
+      "class": "BANDIT",
+      "sprite": "coin.png",
+      "team": [
+       454
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Coin: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2587017,11 +2587500,18 @@
      "not:world:hisui_story:banished"
     ]
    },
-   {
-    "text": "Beachside Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Beachside Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Beachside Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Warden Mai",
@@ -2593669,7 +2594159,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccc.c................cccc.......................c..ccccccccccccc......",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccc...................ccc..................cc......cccccccccccccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccc...cc............c......................c.......cccccccccccccc...>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccc....c...........ccccc...ccc......c..............cccccccccccccc...>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccc....c...........ccccc...ccc......c..............cccccccccccccc.N.>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccc.cc.....cc...ccccccccccc..cccc...cc.....c....ccccccccccccccccc...>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.....ccc........c............cc....c...ccc....ccccccccccccccccc..>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccc..................................cc..cccccccccccccccccc...>",
@@ -2593849,7 +2594339,44 @@
       "not:hi_ride_basculegion"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Charm",
+    "action": "EVENT",
+    "_look": "sheet:hi_charm.png",
+    "event": {
+     "flag": "hi_ambush_charm_ha_area03",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Charm: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Charm",
+      "class": "BANDIT",
+      "sprite": "charm.png",
+      "team": [
+       112,
+       94
+      ],
+      "levels": [
+       40,
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Charm: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
+   }
   ],
   "edge_to": {
    "23,0": [
@@ -2596925,11 +2597452,18 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "Coastlands Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Coastlands Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Coastlands Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2598261,11 +2598795,18 @@
      ]
     }
    ],
-   {
-    "text": "Summit Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Summit Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Summit Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Balloon race",
@@ -2600891,7 +2601432,7 @@
    ".c.......ccccccccc/cccccc..cccccccc...............................ccccc.................//..........................cccc..c..cccccc/ccccccc>",
    "<........ccccccccc.ccc....ccccccccc...................cc..........cccc.................ccc.........................cccccc.ccccccccc.cccccc.>",
    "........cccccccccc......cccccccccc...................ccc...................c/ccccc.cccccc.........................cccccccccccccccccccccc...>",
-   "<cc.....cccccccccc...cccccccccccc.....................cc.................ccc/ccccccccccc..........................cccccccccccccccccccccc...>",
+   "<cc.....cccccccccc...cccccccccccc.....................cc............N....ccc/ccccccccccc..........................cccccccccccccccccccccc...>",
    "ccccccccccccccccccccccccccccccc.............................c..........ccccc...c..cccc.......cccc..................ccccccccccccccccccc.....c",
    "cccccccccccccccccccccccccccccc...................c.................c/ccccc....................ccc....................cccccccccccccc.cc.....>",
    "ccccccccccccccccccccccccccccc..................c.c/ccc.............c/cc............c..........ccc....................///...ccccccc.........>",
@@ -2601040,6 +2601581,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_023"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Clover",
+    "action": "EVENT",
+    "_look": "sheet:hi_clover.png",
+    "event": {
+     "flag": "hi_ambush_clover_ha_area04",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Clover: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Clover",
+      "class": "BANDIT",
+      "sprite": "clover.png",
+      "team": [
+       460
+      ],
+      "levels": [
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Clover: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    }
   ],
   "edge_to": {
@@ -2601912,7 +2602488,7 @@
    "ccccccccc....cccccccccccccccccccc..cccc........ccccc......ccccc..........ccc............cccc.....................cccc...........c..ccccc..............",
    "ccccccccc...cccccccccccccccccccccc.cccc........ccccc......ccccc..........ccc............cccc....................ooooo.cc............cccc..............",
    "cccccc.......cc..ccccccccccccccccc.ccc.......ccccc........ccccc..........ccc............cccc...................oooooooocc...........cccc..............",
-   "ccccc.............cccccccccccccccc.ccc........cccc........cccc...........///............///...................oooooooooocc..........cccc..............",
+   "ccccc.............cccccccccccccccc.ccc.......Ncccc........cccc...........///............///...................oooooooooocc..........cccc..............",
    "cc................cccccccccccccccc.ccc........///.........cccc...........ccc............cccc..................ooooooooooo...........cccc.......c......",
    "c..................ccccccccccccccccccc.......cccc.........cccc...........ccc............cccc..................oooooooooooo..........ccccc.............",
    "<...................ccccccccccccccccc.......ccccc.........cccc...........cccc...........ccccc.................oooooooooooo...........cccc.............",
@@ -2602031,6 +2602607,41 @@
     "no_tag": true
    },
    {
+    "text": "Coin",
+    "action": "EVENT",
+    "_look": "sheet:hi_coin.png",
+    "event": {
+     "flag": "hi_ambush_coin_ha_area04",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Coin: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Coin",
+      "class": "BANDIT",
+      "sprite": "coin.png",
+      "team": [
+       454
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Coin: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2602066,11 +2602677,18 @@
      "not:world:hisui_story:banished"
     ]
    },
-   {
-    "text": "Mountain Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Mountain Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Mountain Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2603370,7 +2603988,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.........cccc...................ccccc\"..................................\"\"\"\".c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccc.....c.....cc.......cccc\".................................\"\"\"\".cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c............cc.......cc........cccc..........\"\"\"\".....\"\"\"\"\"...........\"...>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc....c..........cccccc....cc.............\"\"\"....c...........>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N....ccc....c..........cccccc....cc.............\"\"\"....c...........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc...c...c...cc.........ccccccc......................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc./c...............cc..cccccccc........................\"........c...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.c/.......\"\"\"....cccccccccc..........\"\"\"\".....\"\"\"\"\"\"\"\"\"\"....c.c",
@@ -2603479,6 +2604097,43 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_013"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Charm",
+    "action": "EVENT",
+    "_look": "sheet:hi_charm.png",
+    "event": {
+     "flag": "hi_ambush_charm_ha_area04",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Charm: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Charm",
+      "class": "BANDIT",
+      "sprite": "charm.png",
+      "team": [
+       112,
+       94
+      ],
+      "levels": [
+       40,
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Charm: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2604503,11 +2605158,18 @@
      "not:world:hisui_story:banished"
     ]
    },
-   {
-    "text": "Highlands Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Highlands Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Highlands Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Professor Laventon",
@@ -2608445,11 +2609107,18 @@
      "not:world:hisui_story:banished"
     ]
    },
-   {
-    "text": "Icepeak Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   },
+   [
+    {
+     "text": "Icepeak Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Icepeak Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ],
    [
     {
      "text": "Balloon race",
@@ -2612194,7 +2612863,7 @@
    "ccccccccccccccccccccccccccccc.....cccc.....cc....................ccc...cc...cccc..........................cccccccccccccc",
    "ccccccccccccccccccccccccccccc.......///....cccc......c...........cc....cccc.ccc...........................//.ccccccccccc",
    "ccccccccccccccccccccccccccc./........cc.....cccc/....c.........../......ccccccc.........................cccccccccccccccc",
-   "cccccccccccccccccccccccccc.......c...ccc.....ccc/................c.........ccc....................c.....cccccccccccccccc",
+   "cccccccccccccccccccccccccc.......c...ccc.....ccc/................cN........ccc....................c.....cccccccccccccccc",
    "cccccccccccccccccccccccccc......cccc..cc......cc.....c...........cc........./...............n...........cccccccccccccccc",
    "cccccccccccccccccccccccccc...c...ccc..cc.....cccc.................ccc.......c..............ccc..........cccccccccccccccc",
    "ccccccccccccccccccccccccccvvvvvvvvccvvvccvv.ccccvvvvvvvvvvvvv.vvvvvvvvc..vvccvvvvvvvvvv.cccccccc.vvvvvvvcccccccccccccccc"
@@ -2612237,6 +2612906,41 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_014"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Clover",
+    "action": "EVENT",
+    "_look": "sheet:hi_clover.png",
+    "event": {
+     "flag": "hi_ambush_clover_ha_area05",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Clover: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Clover",
+      "class": "BANDIT",
+      "sprite": "clover.png",
+      "team": [
+       460
+      ],
+      "levels": [
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Clover: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    }
   ],
   "edge_to": {
@@ -2614490,7 +2615194,7 @@
    "<................c............cc....cc...c..................................................................cccc.\"...../........cc..........",
    "<..............................cc...........................................................................cccc.\"\"\"...c.......ccccc........",
    "<...............................c............................................................................cccc.......c..\".\"...ccccc.\"....",
-   "<................................c.................c..........................................................ccc.......cc.......cccc......\"",
+   "<................................c..N..............c..........................................................ccc.......cc.......cccc......\"",
    "<................................c...........................................................................ccc...............cccccc/ccc../",
    "<.................................c.....................................................................c......................cccccc/cccc.\"",
    "<.................................c................c.....................................................c..c.................cccccc./c.....",
@@ -2614638,6 +2615342,43 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_003"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Charm",
+    "action": "EVENT",
+    "_look": "sheet:hi_charm.png",
+    "event": {
+     "flag": "hi_ambush_charm_ha_area05",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Charm: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Charm",
+      "class": "BANDIT",
+      "sprite": "charm.png",
+      "team": [
+       112,
+       94
+      ],
+      "levels": [
+       40,
+       41
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Charm: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2616338,7 +2617079,7 @@
    "c...c..cc.cccc.\"...\"\"...\".ccccccc..ccc..cccc....ccccccccc..cccc.ccccccccccccccccccccccc......ccccc...cccccccccccccccc/cc",
    "cc.cc..cccccccc.........\"\"ccccccccccc..cccc......ccccccc....ccc.cccccc...ccccccccccccc.......ccccc...cccccccccccccccc/cc",
    "ccccccccccccccc............cccccccccc.cccc......cccccccc/cccc.....nn.....ccccccccccccc.......cccc...ccccccccccccccccc/cc",
-   ".ccccccccc..cccc...........cccccccccccccccc.....cccccccc/..c.............cccccccccccccc....\".cccc/..cccccccccccccc.....c",
+   ".ccccccccc..cccc...........cccccccccccccccc.....cccccccc/.Nc.............cccccccccccccc....\".cccc/..cccccccccccccc.....c",
    "..cccccc.....///...........ccccccccccccccccc....cccccccc/................cccccccccccccc......cccc/...ccccccccccccc......",
    "....cccc.....ccc.........\"\"ccccccccccccccccccccccccccccc.................ccccccccccccc.......cccc/...ccccccccccccc.....>",
    "c....ccc.....ccc.........\"\"\"ccccccccccccccccccccccccccc\".................cccccccccccc................ccccccccccc.......>",
@@ -2616465,6 +2617206,41 @@
      ]
     }
    ],
+   {
+    "text": "Coin",
+    "action": "EVENT",
+    "_look": "sheet:hi_coin.png",
+    "event": {
+     "flag": "hi_ambush_coin_ha_area05",
+     "daily": true,
+     "heal": true,
+     "lines": [
+      "Coin: Thought you'd stroll by unnoticed? Hand it over!"
+     ],
+     "battle": {
+      "name": "Coin",
+      "class": "BANDIT",
+      "sprite": "coin.png",
+      "team": [
+       454
+      ],
+      "levels": [
+       39
+      ],
+      "rewards": {
+       "balls": 3
+      },
+      "dialogue": {
+       "player_won": [
+        "Coin: Hmph! Lucky again..."
+       ]
+      }
+     }
+    },
+    "condition": [
+     "beat_hisui_champion"
+    ]
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2617181,11 +2617957,18 @@
      ]
     }
    ],
-   {
-    "text": "Snowfields Camp",
-    "action": "HEAL",
-    "_look": "sheet:hi_security_m.png"
-   }
+   [
+    {
+     "text": "Snowfields Camp",
+     "action": "HEAL",
+     "_look": "sheet:hi_security_m.png"
+    },
+    {
+     "text": "Snowfields Camp",
+     "action": "SHOP",
+     "_look": "sheet:hi_security_m.png"
+    }
+   ]
   ],
   "edge_to": {
    "1,0": [

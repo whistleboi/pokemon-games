@@ -1,0 +1,99 @@
+# Hisui batch 9, Jubilife's systems (12-02, Jordan's answers to questions 11-16): src/world/hisui_village.py - Simona's
+# Trading Post (Merit Points for Pokemon given away, its shelf), Marie's Pastures (storage), Lucille's Shiny Charm (a
+# complete Hisui Pokedex); the Clothier and Hairdresser rooms; every camp's supplies; the Miss Fortune sisters' daily
+# ambushes after the credits. Glue after harness_head.py:  bash dev/checks/run.sh hisui_village
+import json
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+flags = story.story_flags
+from src.world import hisui_village as hv
+from src.pokemon.data import Pokemon
+
+
+def opts(m, text):
+    return [c for o in m["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == text]
+
+
+class _S:
+    pass
+
+
+st = _S(); st.game = g
+heard = []
+
+print("1) Simona's Trading Post: Merit Points for Pokemon given away")
+for _f in ("received_starter_hisui", "hi_joined"):
+    flags[_f] = True
+story.get_current_region = lambda: "HISUI"
+st = town("HISUI_JUBILIFE", (40, 30))
+raw = g.loader.fetch_specific(399, "normal")
+extra = Pokemon(raw, g.assets); extra.level = 23
+story.player_team.append(extra)
+n0, mp0 = len([p for p in story.player_team if p]), hv.points(story)
+hv.event(st, {"trade_give": True}, ["Simona: Which one?"], heard.extend)
+settle(20)
+pm = g.current_state
+check(type(pm).__name__ == "PokemonPartyMenuState", f"the party to pick from ({type(pm).__name__})")
+pm.on_select(len(story.player_team) - 1)
+settle(10)
+check(len([p for p in story.player_team if p]) == n0 - 1 and hv.points(story) == mp0 + hv.merit(extra) == mp0 + 9,
+      f"given away: {hv.merit(extra)} Merit Points ({hv.points(story)})")
+heard.clear()
+hv.event(st, {"trade_give": True}, [], heard.extend)
+check(any("only partner" in l for l in heard), "never your last Pokemon")
+flags[hv.MP] = 45
+hv.event(st, {"trade_shop": True}, [], heard.extend)
+settle(20)
+pk = g.current_state
+check(type(pk).__name__ == "PickListState" and [v for _l, v in pk.choices][0] == "RARE_CANDY", "the shelf, Merit Points marked")
+rc = story.inventory.get("RARE_CANDY", 0)
+pk.done("RARE_CANDY"); settle(10)
+check(story.inventory.get("RARE_CANDY", 0) == rc + 1 and hv.points(story) == 5, "a Rare Candy for 40 Merit Points")
+hv.event(st, {"trade_shop": True}, [], heard.extend); settle(10)
+g.current_state.done("COMET_SHARD"); settle(10)
+check(hv.points(story) == 5 and story.inventory.get("COMET_SHARD", 0) == 0, "not enough points: nothing traded")
+
+print("2) Marie's Pastures, Lucille's charm")
+st = town("HISUI_JUBILIFE", (40, 30))
+hv.event(st, {"pastures": True}, [], heard.extend); settle(30)
+check(type(g.current_state).__name__ == "PCState", f"the Pastures: your storage ({type(g.current_state).__name__})")
+heard.clear()
+st = town("HISUI_JUBILIFE", (40, 30))
+hv.event(st, {"charm": True}, [], heard.extend)
+check(not story.inventory.get("SHINY_CHARM") and any("Fill your Pokedex" in l for l in heard), "no charm before the Pokedex is done")
+dex = g.data.data.setdefault("pokedex", {})
+saved = dict(dex)
+from src.world import hisui_story as _hs
+for i in story.get_region_start("HISUI")["dex_list"]:
+    dex[str(i)] = {"id": i, "caught": True}
+hv.event(st, {"charm": True}, [], heard.extend)
+check(story.inventory.get("SHINY_CHARM") == 1, "the Shiny Charm for a complete Hisui Pokedex")
+dex.clear(); dex.update(saved)
+
+print("3) on the maps")
+jub = _tm["HISUI_JUBILIFE"]
+check({"clothier", "hairdresser"} <= set(jub["rooms"]) and opts(jub["rooms"]["clothier"], "Anthe"),
+      "the Clothier and the Hairdresser: rooms with their keepers")
+check(bool(opts(jub, "Simona")) and bool(opts(jub, "Marie")) and bool(opts(jub, "Lucille")), "Simona, Marie and Lucille in the village")
+camps = [k for k, m in _tm.items() if k in g.loader.area_data["STORY_PROGRESSION"]
+         and g.loader.area_data["STORY_PROGRESSION"][k].get("region") == "HISUI"
+         and any(isinstance(o, list) and {c.get("action") for c in o} >= {"HEAL", "SHOP"} for o in m["people"])]
+check(len(camps) >= 10, f"every camp sells supplies ({len(camps)})")
+amb = [(k, c["text"]) for k, m in _tm.items() for o in m.get("people", []) for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and str((c.get("event") or {}).get("flag", "")).startswith("hi_ambush_")]
+check(len(amb) >= 12 and all(c in ("Coin", "Charm", "Clover") for _k, c in amb),
+      f"the Miss Fortune sisters' ambushes ({len(amb)}, once a day each after the credits)")
+print(f"##### {len(fails)} failures")

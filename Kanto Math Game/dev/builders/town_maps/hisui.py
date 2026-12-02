@@ -1264,10 +1264,10 @@ for _k in ICE_CAVES + TEMPLE:
     ICE_MAPS[_k]["theme"] = "cave"
 for _k in list(ICE_MAPS):
     _wire(_k, ICE_MAPS[_k], ICE_MAPS)
-for _door, _room, _name in (("DOOR_AREA05_TO_AREA05_S04", "PEARL_TENT", "tent"), ("DOOR_AREA05_TO_AREA05_S04_a", "PEARL_TENT_A", "tent_a"),
+for _dk, _rk, _name in (("DOOR_AREA05_TO_AREA05_S04", "PEARL_TENT", "tent"), ("DOOR_AREA05_TO_AREA05_S04_a", "PEARL_TENT_A", "tent_a"),
                             ("DOOR_AREA05_TO_AREA05_S04_b", "PEARL_TENT_B", "tent_b"), ("DOOR_AREA05_TO_AREA05_S04_c", "PEARL_TENT_C", "tent_c"),
                             ("DOOR_AREA05_TO_AREA05_S04_d", "PEARL_TENT_D", "tent_d")):
-    _route_room(ICE_MAPS["PEARL_SETTLEMENT"], "PEARL_SETTLEMENT", _door, _room, _name)
+    _route_room(ICE_MAPS["PEARL_SETTLEMENT"], "PEARL_SETTLEMENT", _dk, _rk, _name)
 # (the settlement's two temple doors share one tile in the file: it leads in at 1F; the top floor's door brings you out there)
 _PS = ICE_MAPS["PEARL_SETTLEMENT"]
 _ps_door = next(d for d in GEO["PEARL_SETTLEMENT"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_1F")
@@ -2365,6 +2365,66 @@ for _k, _gk, (_tx, _ty), _course, _prize in (
                                       "lines": ["Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"]},
             ["hi_ride_braviary"]),
     ], snap=False)
+
+# ============================================================================== batch 9: Jubilife's systems (Hisui session)
+# (Jordan 12-02, questions 11-16) Crafting is out - shops sell it: the General Store and the Craftworks stock what PLA
+# crafts by your rank (the Mart's own badge tiers, Hisui's stars), and every camp now has its supplies (the same shelf).
+# Simona's Trading Post: Merit Points for Pokemon given away, spent on its shelf; Marie's Pastures: your storage; Lucille:
+# the Shiny Charm once your Hisui Pokedex is complete (src/world/hisui_village.py). The Clothier and the Hairdresser:
+# walkable rooms with their keepers, cosmetic only (no outfits). The Miss Fortune sisters' ambushes after the credits:
+# each sister once a day at the file's own bandit spots (rematch teams: Bulbapedia's first sets).
+VILLAGE = "hisui_village"
+ANTHE, EDITH = "sheet:hi_anthe.png", "sheet:hi_townsfolk_17.png"
+_add(JUB, "JUBILIFE_VILLAGE", 34, 23, [
+    _ev("Simona", "sheet:hi_townsfolk_16.png", {"world": VILLAGE, "trade_give": True, "lines": []}, ["hi_joined"]),
+    _ev("Trading Post shelf", "sheet:hi_townsfolk_16.png", {"world": VILLAGE, "trade_shop": True, "lines": []}, ["hi_joined"]),
+])
+_add(JUB, "JUBILIFE_VILLAGE", 73, 45, _ev("Marie", "sheet:hi_villager_f.png", {"world": VILLAGE, "pastures": True, "lines": []},
+                                          ["hi_joined"]))
+_add(JUB, "JUBILIFE_VILLAGE", 33, 10, _ev("Lucille", "sheet:hi_elder_f3.png", {"world": VILLAGE, "charm": True, "lines": []},
+                                          ["hi_joined"]))
+_door(JUB, 63, 30, "house", "clothier", _letters)
+_door(JUB, 58, 30, "house", "hairdresser", _letters)
+JUB["rooms"]["clothier"] = _room("CLOTHIER", (63, 30))
+JUB["rooms"]["hairdresser"] = _room("HAIRDRESSER", (58, 30))
+_add(JUB["rooms"]["clothier"], "CLOTHIER", 6, 3, _say(
+    "Anthe", "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - one day I'll have outfits for everyone.",
+    _look=ANTHE))
+_add(JUB["rooms"]["hairdresser"], "HAIRDRESSER", 6, 4, [
+    _say("Hairdresser", "Hairdresser: A trim? We're still setting up - come back another day!", _look=EDITH,
+         condition=["not:hi_daybreak"]),
+    _say("Warden Arezu", "Arezu: Yes, I work here now too. Don't stare. ...Sit, if you want a trim.", _look=AREZU,
+         condition=["hi_daybreak"]),
+])
+# every camp's supplies: its heal person offers the shelf too (a pick of the two)
+for _k, _m in MAPS.items():
+    if _k in ("HISUI_JUBILIFE", "PRELUDE_BEACH"):
+        continue
+    for _i, _o in enumerate(_m.get("people", [])):
+        if isinstance(_o, dict) and _o.get("action") == "HEAL":
+            _m["people"][_i] = [_o, {"text": _o["text"], "action": "SHOP", "_look": _o.get("_look")}]
+# the Miss Fortune sisters' ambushes (post-game): once a day each, where the file sets them
+_AMBUSH = {1: ("Coin", COIN, [454], [39]), 2: ("Charm", CHARM, [112, 94], [40, 41]), 3: ("Clover", CLOVER, [460], [41])}
+_seen = set()
+for _gk, _e in GEO.items():
+    for _p in _e.get("people", []):
+        _n = _p["name"]
+        if "_bandit_" not in _n or "npc" in _n or _key(_gk) not in MAPS:
+            continue
+        _st = next(((s["x"], s["y"]) for s in _p["stages"] if s["x"] >= 0), None)
+        _who = int(_n[-1])
+        if not _st or (_who, _e["area"]) in _seen:
+            continue
+        _seen.add((_who, _e["area"]))
+        _nm, _lk, _team, _lv = _AMBUSH[_who]
+        _m = MAPS[_key(_gk)]
+        _x, _y = _reach_near(_m, *_st)
+        _add(_m, _gk, _x, _y, _ev(_nm, _lk, {"flag": "hi_ambush_%s_%s" % (_nm.lower(), _e["area"]), "daily": True,
+                                              "heal": True, "lines": ["%s: Thought you'd stroll by unnoticed? Hand it over!" % _nm],
+                                              "battle": {"name": _nm, "class": "BANDIT", "sprite": _nm.lower() + ".png",
+                                                         "team": _team, "levels": _lv, "rewards": {"balls": 3},
+                                                         "dialogue": {"player_won": ["%s: Hmph! Lucky again..." % _nm]}}},
+                                   ["beat_hisui_champion"]), snap=False)
 
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)

@@ -370,6 +370,7 @@ hisui_b2               hisui    story,maps
 hisui_b3               hisui    story,maps
 hisui_rides            hisui    story,maps
 hisui_balloons         hisui    minigame
+hisui_village          hisui    story,systems
 hisui_b4               hisui    story,maps
 hisui_b5               hisui    story,maps
 hisui_b6               hisui    story,maps
