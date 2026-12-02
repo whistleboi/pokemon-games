@@ -1855,6 +1855,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -1947,6 +1953,12 @@
      "Arezu: Lord Lilligant!"
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2016,6 +2028,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2100,6 +2118,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2222,6 +2246,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2280,6 +2310,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2350,6 +2386,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2461,6 +2503,12 @@
      }
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2561,6 +2609,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2620,6 +2674,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2690,6 +2750,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2770,6 +2836,12 @@
      "Ursaluna's growling stops. It sniffs the balm... and sits down with a happy huff."
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2818,6 +2890,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -2891,7 +2969,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -2967,7 +3046,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3044,7 +3124,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3155,7 +3236,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3232,7 +3314,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3330,7 +3413,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3429,7 +3513,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3506,7 +3591,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3597,7 +3683,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3737,7 +3824,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3836,7 +3924,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -3930,7 +4019,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4007,7 +4097,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4094,7 +4185,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4171,7 +4263,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4251,7 +4344,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4379,7 +4473,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -4494,6 +4589,12 @@
       ]
      }
     ]
+   },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
    },
    "story_weather": [
     {
@@ -4617,6 +4718,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -4701,6 +4808,12 @@
      }
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -4770,6 +4883,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -4851,6 +4970,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -4945,6 +5070,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5045,6 +5176,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5115,6 +5252,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5198,6 +5341,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5298,6 +5447,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5390,6 +5545,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5471,6 +5632,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5551,6 +5718,12 @@
      "The great Avalugg's frenzy melts away. It settles, quiet as a glacier.",
      "Gaeric: Lord Avalugg..."
     ]
+   },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
    },
    "story_weather": [
     {
@@ -5679,6 +5852,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5813,6 +5992,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5872,6 +6057,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -5953,6 +6144,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6044,6 +6241,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6141,6 +6344,12 @@
      "The wind drops."
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6199,6 +6408,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6268,6 +6483,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6351,6 +6572,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6440,6 +6667,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6487,6 +6720,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6545,6 +6784,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6592,6 +6837,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6639,6 +6890,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6686,6 +6943,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6755,6 +7018,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6814,6 +7083,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -6890,6 +7165,12 @@
     "won": [
      "Braviary folds its wings and looks you over... and lowers its head."
     ]
+   },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
    },
    "story_weather": [
     {
@@ -7075,6 +7356,12 @@
      }
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_sandy": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7154,6 +7441,12 @@
      }
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7212,6 +7505,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7259,6 +7558,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7348,6 +7653,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7421,6 +7732,12 @@
      }
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7466,6 +7783,7 @@
    "area_boss": {
     "id": 484,
     "name": "Origin Palkia",
+    "form": "origin",
     "level": 65,
     "victory_flag": "hi_origin_calmed",
     "condition": "hi_origin_ball",
@@ -7484,6 +7802,7 @@
       ],
       "id": 493,
       "name": "Arceus",
+      "form": "normal",
       "level": 75,
       "victory_flag": "hi_arceus",
       "condition": "hi_azure_flute",
@@ -7501,6 +7820,7 @@
       ],
       "id": 487,
       "name": "Origin Giratina",
+      "form": "origin",
       "level": 70,
       "victory_flag": "hi_giratina2",
       "condition": "hi_giratina1",
@@ -7515,6 +7835,7 @@
       ],
       "id": 487,
       "name": "Giratina",
+      "form": "normal",
       "level": 70,
       "victory_flag": "hi_giratina1",
       "condition": "hi_volo7_battled",
@@ -7529,12 +7850,19 @@
       ],
       "id": 483,
       "name": "Origin Dialga",
+      "form": "origin",
       "noble": {
        "gauge": 6,
        "balm": "SPACE_BALM"
       }
      }
     ]
+   },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
    },
    "story_weather": [
     {
@@ -7604,7 +7932,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
@@ -7665,6 +7994,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7729,6 +8064,12 @@
      "Regigigas goes still."
     ]
    },
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7787,6 +8128,12 @@
      "color": "RED"
     }
    ],
+   "alt_forms": {
+    "enabled": true,
+    "weights": {
+     "412_trash": 1.0
+    }
+   },
    "story_weather": [
     {
      "when": [
@@ -7856,7 +8203,8 @@
     "enabled": true,
     "weights": {
      "422_east": 1.0,
-     "423_east": 1.0
+     "423_east": 1.0,
+     "412_sandy": 1.0
     }
    },
    "story_weather": [
