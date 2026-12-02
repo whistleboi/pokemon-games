@@ -355,4 +355,8 @@ alola_b19_battle       alola    story
 alola_b19_scripts      alola    story
 alola_playthrough      alola    long,playthrough
 alola_totem            alola    battle
+
+# hisui (12-01: step 0 - the Legends: Arceus file readers and live 3D; the engine pieces)
+hisui_tools            hisui    canon,report
+hisui_live3d           hisui    live3d
 hisui_engine           hisui    start,dex
