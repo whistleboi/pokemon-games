@@ -25,7 +25,19 @@
     "6013": { "id": 676, "form": "kabuki", "name": "Furfrou - Kabuki Trim" },
     "6014": { "id": 676, "form": "pharaoh", "name": "Furfrou - Pharaoh Trim" },
     "6015": { "id": 701, "form": "mega", "name": "Mega Hawlucha" },
-    "6016": { "id": 718, "form": "mega", "name": "Mega Zygarde" }
+    "6016": { "id": 718, "form": "mega", "name": "Mega Zygarde" },
+    "6017": { "id": 669, "form": "yellow", "name": "Flabebe" },
+    "6018": { "id": 669, "form": "orange", "name": "Flabebe" },
+    "6019": { "id": 669, "form": "blue", "name": "Flabebe" },
+    "6020": { "id": 669, "form": "white", "name": "Flabebe" },
+    "6021": { "id": 670, "form": "yellow", "name": "Floette" },
+    "6022": { "id": 670, "form": "orange", "name": "Floette" },
+    "6023": { "id": 670, "form": "blue", "name": "Floette" },
+    "6024": { "id": 670, "form": "white", "name": "Floette" },
+    "6025": { "id": 671, "form": "yellow", "name": "Florges" },
+    "6026": { "id": 671, "form": "orange", "name": "Florges" },
+    "6027": { "id": 671, "form": "blue", "name": "Florges" },
+    "6028": { "id": 671, "form": "white", "name": "Florges" }
   },
   "GAME_TEXT": {
     "kalos_departure_from_unova": [
