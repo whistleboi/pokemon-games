@@ -469,11 +469,11 @@ for _q in range(120):
     frames(r)
 check(r.run.player != _p0 and r.run.player != (_p0[0] - _cur[_p0][0], _p0[1] - _cur[_p0][1]), f"Fuego Ironworks: stepping onto a spin tile sends you on past it ({_p0} to {r.run.player})")
 story.inventory.clear(); story.inventory.update(_inv0)
-_data_only = {"JUBILIFE_VILLAGE", "HALL_OF_ORIGIN", "SPEAR_PILLAR_RIFT", "DISTORTION_WORLD", "SEA_TEMPLE", "TURNBACK_CAVE", "SENDOFF_SPRING"}
+_data_only = {"HALL_OF_ORIGIN", "SPEAR_PILLAR_RIFT", "DISTORTION_WORLD", "SEA_TEMPLE", "TURNBACK_CAVE", "SENDOFF_SPRING"}
 _jump = [(k, o.get("target_area")) for k in _sin for o in _prog[k].get("route_menu", []) + _prog[k].get("travel_options", [])
          if o.get("target_area") and o["target_area"] not in {v for f in (_tm[k].get("floors") or [_tm[k]]) + list((_tm[k].get("rooms") or {}).values())
                                                               for v in (f.get("exits") or {}).values()}   # (a gatehouse's far door counts: the Frontier's gate, 11-22)
-         and o["target_area"] in _tm]
+         and o["target_area"] in _tm and o["target_area"] in _sin]   # (a trip to another region is no jump: the Rift to Hisui, 12-01)
 check(not _jump, f"the area data lists no jump between two mapped places that aren't joined on the maps {_jump[:6]}")
 _sv = dict(story.story_flags); _team = list(story.player_team)
 story.story_flags.pop("received_starter_sinnoh", None)
