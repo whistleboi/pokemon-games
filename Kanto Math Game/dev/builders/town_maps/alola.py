@@ -4515,7 +4515,7 @@ _bar(_hall, [_hall_d[305], _hall_d[306]], ["al_rr_archie", "al_rr_maxie"],
 _bed = _RRR["bedroom"]
 _add_person(_bed, *_open_near("CASTLE_339", 7, 9), [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}])
 _add_person(_bed, *_open_near("CASTLE_339", 9, 6), _rr_sided(
-    "al_rr_ghetsis", "sheet:kx_gentleman.png",
+    "al_rr_ghetsis", "sheet:b2_c301.png",   # (Black 2's own Ghetsis, as at Unova's Giant Chasm)
     ["Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"],
     _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
     _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
