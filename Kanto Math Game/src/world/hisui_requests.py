@@ -7,6 +7,8 @@ Conditions "world:hisui_requests:<arg>":
 - "gender:<id>:<M|F>": a Pokemon of that species and gender with you.
 - "move_type:<TYPE>": a Pokemon with you knows a move of that type (#42: a Water-type move).
 - "form:<id>:<form>": a Pokemon of that species and form with you ("normal" = its plain form: West Sea Shellos).
+- "size_over:<id>:<n>": a Pokemon of that species bigger than n (its 0-255 size; #4 Dorian's Buizel).
+- "caught_in:<id>:<AREA>": a Pokemon of that species caught in that area (#57 Almous's Combee).
 - "fresh:<flag>": a daily meeting not had today (a "meet" with "daily": the flag holds the day it was last met).
 - "starter:<id>": the Hisui starter you picked was that one (the starter screen's flag "starter_hisui").
 Events {"world": "hisui_requests", ...}:
@@ -42,6 +44,12 @@ def condition(story, arg):
         _, sid, form = arg.split(":")
         return any(p and int(p.id) == int(sid) and str(getattr(p, "form", "normal") or "normal").lower() == form.lower()
                    for p in story.player_team)
+    if arg.startswith("size_over:"):
+        _, sid, n = arg.split(":")
+        return any(p and int(p.id) == int(sid) and int(getattr(p, "size", 0) or 0) > int(n) for p in story.player_team)
+    if arg.startswith("caught_in:"):
+        _, sid, area = arg.split(":")
+        return any(p and int(p.id) == int(sid) and getattr(p, "caught_area", None) == area for p in story.player_team)
     if arg.startswith("fresh:"):
         import datetime
         return story.story_flags.get(arg[6:]) != datetime.date.today().isoformat()
@@ -72,7 +80,8 @@ def event(state, ev, lines, show):
     if ev.get("give"):
         sid = int(ev["give"])
         team = [p for p in story.player_team if p]
-        mon = next((p for p in reversed(team) if int(p.id) == sid), None)
+        big = int(ev.get("min_size", -1))   # (a size it must beat: #4)
+        mon = next((p for p in reversed(team) if int(p.id) == sid and int(getattr(p, "size", 0) or 0) > big), None)
         if mon is None or len(team) < 2:
             return show(out[:0] + ["(You need a %s with you - and someone else to keep you company.)"
                                    % game.loader.fetch_specific(sid).get("name", "Pokemon").title()])

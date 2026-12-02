@@ -2552704,7 +2552704,7 @@
        "Iscan: Manaphy! The sea's own legend."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2552995,9 +2552995,9 @@
    "cccccccc.N.ccccccc....N.....c...c..N.cccccN.cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
    "cccccccc.....cc....N.......c.........ccccc...ccccc.N.cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc..............N..cc...N.cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccc...N.....NN....c......cN.....cc....sD.....ccc..cccccccccccccc..N....cccccccccccccccccccccccccc",
+   "ccccccccccc.........NN....c......cN.....cc....sD.....ccc..cccccccccccccc..N....cccccccccccccccccccccccccc",
    "cccccccccccc.......cc....cc.........N................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
-   "cccccccccccccc.....cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
+   "cccccccccccccc..N..cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
    "ccccccccccccccc.........c.c...N..............N.........................c......cc>cccccccccccccccccccccccc",
    "ccccccccccccccccc....N.ccc..............N.....................N.......N.NNN...NN>cccccccccccccccccccccccc",
    "cccccccccccccccccc.....cc.................................N.....................>cccccccccccccccccccccccc",
@@ -2553034,7 +2553034,7 @@
    "cccccccccc..cc........N............cccccccccc...N.cccccccc...ccccc..c.N....c....coooc....c..ccccccccccccc",
    "cccccccccc.ccc.......................cccccccc.....cccccccc..cccccc..c......c.....ccc.....c..ccccccccccccc",
    "cccccccccc.ccc........................ccccccc.....cccccccc..cccccc..c.......................ccccccccccccc",
-   "cccccccccc..cc........c...N.........N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
+   "cccccccccc..cc........c...N.....N...N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...N.cccc.......cccc...c..c..c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...........N.....ccc...c..ccc.................cccccccccccccc",
    "cccccccccccc............................cccc........N.......N.cc....c.cccc...ccc..........ccccccccccccccc",
@@ -2553188,15 +2553188,15 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq71_task",
+      "flag": "hi_rq61_task",
       "lines": [
-       "Choy: One last time: three Mushroom Cakes for Tao Hua."
+       "Choy: Tao Hua again! Three Honey Cakes, he says."
       ]
      },
      "condition": [
-      "world:hisui_story:rank:5",
-      "hi_rq61_done",
-      "not:hi_rq71_task"
+      "world:hisui_story:rank:4",
+      "hi_rq43_done",
+      "not:hi_rq61_task"
      ]
     },
     {
@@ -2553206,9 +2553206,9 @@
      "event": {
       "world": "hisui_requests",
       "take": {
-       "MUSHROOM_CAKE": 3
+       "HONEY_CAKE": 3
       },
-      "flag": "hi_rq71_done",
+      "flag": "hi_rq61_done",
       "gift": {
        "STAR_PIECE": 1
       },
@@ -2553216,13 +2553216,13 @@
        "Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"
       ],
       "also_flags": [
-       "hi_store_wares_4"
+       "hi_store_wares_3"
       ]
      },
      "condition": [
-      "hi_rq71_task",
-      "world:hisui_requests:item:MUSHROOM_CAKE:3",
-      "not:hi_rq71_done"
+      "hi_rq61_task",
+      "world:hisui_requests:item:HONEY_CAKE:3",
+      "not:hi_rq61_done"
      ]
     },
     {
@@ -2553230,14 +2553230,14 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Choy: Three Mushroom Cake for Tao Hua, please!"
+       "Choy: Three Honey Cake for Tao Hua, please!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq71_task",
-      "not:hi_rq71_done",
-      "not:world:hisui_requests:item:MUSHROOM_CAKE:3"
+      "hi_rq61_task",
+      "not:hi_rq61_done",
+      "not:world:hisui_requests:item:HONEY_CAKE:3"
      ]
     },
     {
@@ -2553250,7 +2553250,7 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq71_done"
+      "hi_rq61_done"
      ]
     }
    ],
@@ -2553329,7 +2553329,7 @@
        "Dominia: So that's Bergmite! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2553588,15 +2553588,15 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq61_task",
+      "flag": "hi_rq43_task",
       "lines": [
-       "Choy: Tao Hua again! Three Honey Cakes, he says."
+       "Choy: More wares? Tao Hua wants three Bean Cakes this time."
       ]
      },
      "condition": [
-      "world:hisui_story:rank:4",
-      "hi_rq43_done",
-      "not:hi_rq61_task"
+      "world:hisui_story:rank:3",
+      "hi_rq23_done",
+      "not:hi_rq43_task"
      ]
     },
     {
@@ -2553606,9 +2553606,9 @@
      "event": {
       "world": "hisui_requests",
       "take": {
-       "HONEY_CAKE": 3
+       "BEAN_CAKE": 3
       },
-      "flag": "hi_rq61_done",
+      "flag": "hi_rq43_done",
       "gift": {
        "STAR_PIECE": 1
       },
@@ -2553616,13 +2553616,13 @@
        "Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"
       ],
       "also_flags": [
-       "hi_store_wares_3"
+       "hi_store_wares_2"
       ]
      },
      "condition": [
-      "hi_rq61_task",
-      "world:hisui_requests:item:HONEY_CAKE:3",
-      "not:hi_rq61_done"
+      "hi_rq43_task",
+      "world:hisui_requests:item:BEAN_CAKE:3",
+      "not:hi_rq43_done"
      ]
     },
     {
@@ -2553630,14 +2553630,14 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Choy: Three Honey Cake for Tao Hua, please!"
+       "Choy: Three Bean Cake for Tao Hua, please!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq61_task",
-      "not:hi_rq61_done",
-      "not:world:hisui_requests:item:HONEY_CAKE:3"
+      "hi_rq43_task",
+      "not:hi_rq43_done",
+      "not:world:hisui_requests:item:BEAN_CAKE:3"
      ]
     },
     {
@@ -2553650,7 +2553650,7 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq61_done"
+      "hi_rq43_done"
      ]
     }
    ],
@@ -2554289,98 +2554289,72 @@
    },
    [
     {
-     "text": "Choy",
+     "text": "Anvin",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anvin.png",
      "event": {
-      "flag": "hi_rq43_task",
+      "flag": "hi_rq18_task",
       "lines": [
-       "Choy: More wares? Tao Hua wants three Bean Cakes this time."
+       "Anvin: I want to carve Pokeshi Dolls - little wooden Pokemon. Bring me a Tiny Mushroom for the paint and the first one's yours!"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:3",
-      "hi_rq23_done",
-      "not:hi_rq43_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq18_task"
      ]
     },
     {
-     "text": "Choy",
+     "text": "Anvin",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anvin.png",
      "event": {
       "world": "hisui_requests",
       "take": {
-       "BEAN_CAKE": 3
+       "TINY_MUSHROOM": 1
       },
-      "flag": "hi_rq43_done",
+      "flag": "hi_rq18_done",
       "gift": {
-       "STAR_PIECE": 1
+       "POKESHI_DOLL": 1
       },
       "lines": [
-       "Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"
-      ],
-      "also_flags": [
-       "hi_store_wares_2"
+       "Anvin: Here - your very own Pokeshi Doll!"
       ]
      },
      "condition": [
-      "hi_rq43_task",
-      "world:hisui_requests:item:BEAN_CAKE:3",
-      "not:hi_rq43_done"
+      "hi_rq18_task",
+      "world:hisui_requests:item:TINY_MUSHROOM:1",
+      "not:hi_rq18_done"
      ]
     },
     {
-     "text": "Choy",
+     "text": "Anvin",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Choy: Three Bean Cake for Tao Hua, please!"
+       "Anvin: A Tiny Mushroom, for the paint!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anvin.png",
      "condition": [
-      "hi_rq43_task",
-      "not:hi_rq43_done",
-      "not:world:hisui_requests:item:BEAN_CAKE:3"
+      "hi_rq18_task",
+      "not:hi_rq18_done",
+      "not:world:hisui_requests:item:TINY_MUSHROOM:1"
      ]
     },
     {
-     "text": "Choy",
+     "text": "Anvin",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Choy: Thanks again for your help!"
+       "Anvin: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anvin.png",
      "condition": [
-      "hi_rq43_done"
+      "hi_rq18_done"
      ]
     }
    ],
-   {
-    "text": "An Umbreon",
-    "action": "EVENT",
-    "_look": "mon:197",
-    "event": {
-     "world": "hisui_requests",
-     "take": {
-      "BEAN_CAKE": 1
-     },
-     "flag": "hi_rq52_found",
-     "gift": {},
-     "lines": [
-      "The Umbreon nibbles the Bean Cake... it's Canala's Eevee, evolved! It trots home."
-     ]
-    },
-    "condition": [
-     "hi_rq52_task",
-     "time:night",
-     "world:hisui_requests:item:BEAN_CAKE:1"
-    ],
-    "no_tag": true
-   },
    [
     {
      "text": "Ingo",
@@ -2554574,6 +2554548,78 @@
    ],
    [
     {
+     "text": "Choy",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq71_task",
+      "lines": [
+       "Choy: One last time: three Mushroom Cakes for Tao Hua."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_rq61_done",
+      "not:hi_rq71_task"
+     ]
+    },
+    {
+     "text": "Choy",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "MUSHROOM_CAKE": 3
+      },
+      "flag": "hi_rq71_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"
+      ],
+      "also_flags": [
+       "hi_store_wares_4"
+      ]
+     },
+     "condition": [
+      "hi_rq71_task",
+      "world:hisui_requests:item:MUSHROOM_CAKE:3",
+      "not:hi_rq71_done"
+     ]
+    },
+    {
+     "text": "Choy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Choy: Three Mushroom Cake for Tao Hua, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq71_task",
+      "not:hi_rq71_done",
+      "not:world:hisui_requests:item:MUSHROOM_CAKE:3"
+     ]
+    },
+    {
+     "text": "Choy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Choy: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq71_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Adaman",
      "action": "EVENT",
      "_look": "sheet:hi_adaman.png",
@@ -2554667,7 +2554713,7 @@
        "Yeo: So that's Kricketot! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2555276,7 +2555322,7 @@
      "event": {
       "flag": "hi_rq4_task",
       "lines": [
-       "Dorian: My Buizel's tiny. Bring me a bigger one and I'll trade you something good for it."
+       "Dorian: My Buizel's tiny. Bring me a bigger one - bigger than most - and I'll trade you something good for it."
       ]
      },
      "condition": [
@@ -2555297,11 +2555343,12 @@
       },
       "lines": [
        "Dorian: Now that's a Buizel!"
-      ]
+      ],
+      "min_size": 155
      },
      "condition": [
       "hi_rq4_task",
-      "party_has:418",
+      "world:hisui_requests:size_over:418:155",
       "not:hi_rq4_done"
      ]
     },
@@ -2555310,14 +2555357,14 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dorian: Bring me a Buizel, please!"
+       "Dorian: A big Buizel, please - an L or bigger!"
       ]
      },
      "_look": "sheet:hi_security_m.png",
      "condition": [
       "hi_rq4_task",
       "not:hi_rq4_done",
-      "not:party_has:418"
+      "not:world:hisui_requests:size_over:418:155"
      ]
     },
     {
@@ -2555535,12 +2555582,12 @@
       "flag": "hi_db_lian_gift",
       "gift_item": {
        "AGUAV_BERRY": 10,
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       },
       "lines": [
        "Lian: Melli came all the way to the icelands to boast about his berries. So - mine. Far better than his, naturally.",
        "Lian: Oh, and Mai's waiting for you here in the village.",
-       "{player_name} received 10 Aguav Berries and a Rare Candy!"
+       "{player_name} received 10 Aguav Berries and an Exp. Candy L!"
       ]
      },
      "condition": [
@@ -2555685,11 +2555732,11 @@
      "event": {
       "flag": "hi_unown_prize",
       "gift_item": {
-       "RARE_CANDY": 5
+       "EXP_CANDY_L": 5
       },
       "lines": [
        "Laventon: All twenty-eight shapes of Unown! The carvings at the Solaceon Ruins were them all along.",
-       "Laventon: Splendid research - take these. {player_name} received 5 Rare Candies!"
+       "Laventon: Splendid research - take these. {player_name} received 5 Exp. Candy L!"
       ]
      },
      "condition": [
@@ -2555837,7 +2555884,7 @@
        "Bosley: So that's Machoke! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2555885,70 +2555932,28 @@
     },
     "_look": "sheet:hi_villager_m.png"
    },
-   [
-    {
-     "text": "Almous",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
-      "flag": "hi_rq57_task",
-      "lines": [
-       "Almous: Honey from Combee! Show me a Combee, please."
-      ]
+   {
+    "text": "An Umbreon",
+    "action": "EVENT",
+    "_look": "mon:197",
+    "event": {
+     "world": "hisui_requests",
+     "take": {
+      "BEAN_CAKE": 1
      },
-     "condition": [
-      "world:hisui_story:rank:1",
-      "not:hi_rq57_task"
+     "flag": "hi_rq52_found",
+     "gift": {},
+     "lines": [
+      "The Umbreon nibbles the Bean Cake... it's Canala's Eevee, evolved! It trots home."
      ]
     },
-    {
-     "text": "Almous",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
-      "flag": "hi_rq57_done",
-      "lines": [
-       "Almous: Busy little thing. Thank you!"
-      ],
-      "gift_item": {
-       "STAR_PIECE": 1
-      }
-     },
-     "condition": [
-      "hi_rq57_task",
-      "party_has:415",
-      "not:hi_rq57_done"
-     ]
-    },
-    {
-     "text": "Almous",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Almous: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_villager_m.png",
-     "condition": [
-      "hi_rq57_task",
-      "not:hi_rq57_done",
-      "not:party_has:415"
-     ]
-    },
-    {
-     "text": "Almous",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Almous: Thanks again for your help!"
-      ]
-     },
-     "_look": "sheet:hi_villager_m.png",
-     "condition": [
-      "hi_rq57_done"
-     ]
-    }
-   ],
+    "condition": [
+     "hi_rq52_task",
+     "time:night",
+     "world:hisui_requests:item:BEAN_CAKE:1"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Clarissa",
@@ -2556628,65 +2556633,66 @@
    },
    [
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_task",
+      "flag": "hi_rq63_task",
       "lines": [
-       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
+       "Anthe: A Wormadam wears its cloak so well. Show me?"
       ]
      },
      "condition": [
       "world:hisui_story:rank:1",
-      "not:hi_rq25_task"
+      "hi_rq24_done",
+      "not:hi_rq63_task"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_done",
+      "flag": "hi_rq63_done",
       "lines": [
-       "Dagero: A Buneary! That's it."
+       "Anthe: So fashionable!"
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq25_task",
-      "party_has:427",
-      "not:hi_rq25_done"
+      "hi_rq63_task",
+      "party_has:413",
+      "not:hi_rq63_done"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Have you found it yet?"
+       "Anthe: Have you found it yet?"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_task",
-      "not:hi_rq25_done",
-      "not:party_has:427"
+      "hi_rq63_task",
+      "not:hi_rq63_done",
+      "not:party_has:413"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Thanks again for your help!"
+       "Anthe: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_done"
+      "hi_rq63_done"
      ]
     }
    ],
@@ -2556716,7 +2556722,7 @@
        "Kichi: So that's Cherrim! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2556966,7 +2556972,7 @@
        "Ward: So that's Gastly! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2557004,21 +2557010,57 @@
      ]
     }
    ],
-   {
-    "text": "A man from the Mirelands",
-    "action": "EVENT",
-    "_look": "sheet:hi_villager_m.png",
-    "event": {
-     "flag": "hi_rq32_medicine",
-     "lines": [
-      "Man: For Martia's Psyduck? Take this Secret Medicine to her."
+   [
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq57_task",
+      "lines": [
+       "Almous: Honey tastes of where the Combee lives! Bring me three - one caught in Grueling Grove, one on Aipom Hill, one on Ramanas Island."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq57_task"
      ]
     },
-    "condition": [
-     "hi_rq32_task"
-    ],
-    "no_tag": true
-   },
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq57_done",
+      "lines": [
+       "Almous: Three Combee, three kinds of honey. Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq57_task",
+      "world:hisui_requests:caught_in:415:GRUELING_GROVE",
+      "world:hisui_requests:caught_in:415:AIPOM_HILL",
+      "world:hisui_requests:caught_in:415:RAMANAS_ISLAND",
+      "not:hi_rq57_done"
+     ]
+    },
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Almous: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq57_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Pesselle",
@@ -2557390,71 +2557432,21 @@
     ],
     "no_tag": true
    },
-   [
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq63_task",
-      "lines": [
-       "Anthe: A Wormadam wears its cloak so well. Show me?"
-      ]
-     },
-     "condition": [
-      "world:hisui_story:rank:1",
-      "hi_rq24_done",
-      "not:hi_rq63_task"
+   {
+    "text": "A man from the Mirelands",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_m.png",
+    "event": {
+     "flag": "hi_rq32_medicine",
+     "lines": [
+      "Man: For Martia's Psyduck? Take this Secret Medicine to her."
      ]
     },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq63_done",
-      "lines": [
-       "Anthe: So fashionable!"
-      ],
-      "gift_item": {
-       "STAR_PIECE": 1
-      }
-     },
-     "condition": [
-      "hi_rq63_task",
-      "party_has:413",
-      "not:hi_rq63_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq63_task",
-      "not:hi_rq63_done",
-      "not:party_has:413"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Thanks again for your help!"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq63_done"
-     ]
-    }
-   ],
+    "condition": [
+     "hi_rq32_task"
+    ],
+    "no_tag": true
+   },
    {
     "text": "A Bidoof",
     "action": "EVENT",
@@ -2557526,7 +2557518,7 @@
        "Ceci: So that's Magikarp! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2557737,7 +2557729,7 @@
        "Leif: So every cloak is a real Burmy! Argument over."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2557838,7 +2557830,7 @@
        "Laventon: Giratina itself! Remarkable."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2557867,15 +2557859,14 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_task",
+      "flag": "hi_rq25_task",
       "lines": [
-       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
+       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:2",
-      "hi_rq25_done",
-      "not:hi_rq44_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq25_task"
      ]
     },
     {
@@ -2557883,18 +2557874,18 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_done",
+      "flag": "hi_rq25_done",
       "lines": [
-       "Dagero: A Duskull! Spooky."
+       "Dagero: A Buneary! That's it."
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq44_task",
-      "party_has:355",
-      "not:hi_rq44_done"
+      "hi_rq25_task",
+      "party_has:427",
+      "not:hi_rq25_done"
      ]
     },
     {
@@ -2557907,9 +2557898,9 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_task",
-      "not:hi_rq44_done",
-      "not:party_has:355"
+      "hi_rq25_task",
+      "not:hi_rq25_done",
+      "not:party_has:427"
      ]
     },
     {
@@ -2557922,7 +2557913,7 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_done"
+      "hi_rq25_done"
      ]
     }
    ],
@@ -2557952,7 +2557943,7 @@
        "Berra: So that's Roselia! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2558315,6 +2558306,71 @@
    ],
    [
     {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq44_task",
+      "lines": [
+       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "hi_rq25_done",
+      "not:hi_rq44_task"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq44_done",
+      "lines": [
+       "Dagero: A Duskull! Spooky."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq44_task",
+      "party_has:355",
+      "not:hi_rq44_done"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq44_task",
+      "not:hi_rq44_done",
+      "not:party_has:355"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq44_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Pesselle",
      "action": "EVENT",
      "_look": "sheet:hi_pesselle.png",
@@ -2558407,7 +2558463,7 @@
        "Radisa: So that's Octillery! Thank you."
       ],
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       }
      },
      "condition": [
@@ -2560458,7 +2560514,7 @@
    "cccccccccccccccccccccc.....c..........cccccccccc...ccccccccccccccccccccccccccccccccccccc.........\"...\"\".\".......\"...\"\".........>",
    "cccccccccccccccccccccc.c\"..\"c\"\".......ccccccccc.....cccccccccccccccccccccccccccccccccc..........\".\"\"\"\"\".\".........\".\"..........>",
    "ccccccccccccccccccccccccc....c.\"\"......ccccccccc....cccccccccccccccccccccccccccccccc..............\"..\"..........ccc.c..........>",
-   "cccccccccccccccccccccccccc.\".\"c...\"....cccccccccc.c..ccccccccccccccccccccccccccccccc...........................ccccccc.........>",
+   "cccccccccccccccccccccccccc.\".\"c...\"....ccccccccccNc.Nccccccccccccccccccccccccccccccc...........................ccccccc.........>",
    "ccccccccccccccccccccccc.\"\"cc.\"\"c........ccccccccccc.......c\"Nccccccccccc..c.cccccccc...........................ccccccc.........>",
    "cccccccccccccccccccccccc....\"...c....\"...cccccccccc......cc.c..ccccc............ccc............................cccccccc........>",
    "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
@@ -2560605,6 +2560661,73 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Practice field host",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq26_task",
+      "lines": [
+       "Host: Fancy your aim? Score 10,000 at target practice and I'll call you big-league material!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq26_task"
+     ]
+    },
+    {
+     "text": "Practice field host",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq26_done",
+      "lines": [
+       "Host: Ten thousand! The big leagues are calling."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq26_task",
+      "hi_target_won",
+      "not:hi_rq26_done"
+     ]
+    },
+    {
+     "text": "Practice field host",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Practice field host: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq26_done"
+     ]
+    }
+   ],
+   {
+    "text": "Target practice",
+    "action": "EVENT",
+    "_look": "sheet:hi_security_m.png",
+    "event": {
+     "minigame": "target_practice",
+     "prize_flag": "hi_target_won",
+     "prize": {
+      "EXP_CANDY_M": 1
+     },
+     "lines": [
+      "Host: Hit the target with the answer!"
+     ]
+    },
+    "condition": [
+     "world:hisui_story:rank:1"
+    ]
+   },
    [
     {
      "text": "Camp",
@@ -2565722,7 +2565845,7 @@
       "prize_flag": "hi_balloon_ha_area01",
       "prize": {
        "STAR_PIECE": 1,
-       "RARE_CANDY": 2
+       "EXP_CANDY_L": 2
       },
       "won": [
        "Taggart: Splendid flying! Here's your prize."
@@ -2572888,11 +2573011,11 @@
      "event": {
       "flag": "hi_db_kochika",
       "gift_item": {
-       "RARE_CANDY": 1
+       "EXP_CANDY_L": 1
       },
       "lines": [
        "Kochika: It calmed right down... Wait - were you just trying to dig a tunnel? Then we'll dig together, partner!",
-       "Kochika: Take this, for helping. {player_name} received a Rare Candy!"
+       "Kochika: Take this, for helping. {player_name} received an Exp. Candy L!"
       ]
      },
      "condition": [
@@ -2604579,7 +2604702,7 @@
       "prize_flag": "hi_balloon_ha_area03",
       "prize": {
        "STAR_PIECE": 2,
-       "RARE_CANDY": 3
+       "EXP_CANDY_L": 3
       },
       "won": [
        "Taggart: Splendid flying! Here's your prize."
@@ -2605973,7 +2606096,7 @@
       "prize_flag": "hi_balloon_ha_area04",
       "prize": {
        "COMET_SHARD": 1,
-       "RARE_CANDY": 3
+       "EXP_CANDY_L": 3
       },
       "won": [
        "Taggart: Splendid flying! Here's your prize."
@@ -2605996,7 +2606119,7 @@
       "prize_flag": "hi_balloon_ultimate",
       "prize": {
        "COMET_SHARD": 2,
-       "RARE_CANDY": 10
+       "EXP_CANDY_L": 10
       },
       "won": [
        "Taggart: Forty! I've never seen flying like it. The grand prize is yours!"
@@ -2617250,7 +2617373,7 @@
       "prize_flag": "hi_balloon_ha_area05",
       "prize": {
        "COMET_SHARD": 1,
-       "RARE_CANDY": 5
+       "EXP_CANDY_L": 5
       },
       "won": [
        "Taggart: Splendid flying! Here's your prize."

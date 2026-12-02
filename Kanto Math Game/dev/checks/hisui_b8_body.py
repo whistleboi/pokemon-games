@@ -208,9 +208,9 @@ went.clear()
 TG.event(_St2(), {"world": "hisui_training", "solitude": True}, [], said2.append)
 check(went and went[0][1:] == ([122], [84], "hi_solo_63"), f"Solitude with a lone Abra: Mr. Mime 84, mark hi_solo_63 ({went})")
 flags["hi_solo_63"] = True
-c0 = story.inventory.get("RARE_CANDY", 0)
+c0 = story.inventory.get("EXP_CANDY_L", 0)
 TG.event(_St2(), {"world": "hisui_training", "solitude": True}, [], said2.append)
-check(story.inventory.get("RARE_CANDY", 0) == c0 + 1, "a first Solitude win pays a Rare Candy, once")
+check(story.inventory.get("EXP_CANDY_L", 0) == c0 + 3, "a first Solitude win pays 3 Exp. Candy L (PLA's), once")
 story.player_team[:] = team0
 for s_ in TG.GARED:
     flags["hi_solo_%d" % s_] = True
@@ -283,11 +283,11 @@ check(rec[-1][:2] == ([493], [100]), f"Arceus, Lv. 100 ({rec[-1]})")
 flags[RV.WON] = True
 RV.event(_St2(), {"world": "hisui_reverie", "hear": True}, [], heard_r.append)
 check(flags.get("hi_rev_arceus") and run["wins"] == 50, "Arceus beaten at 50: its mark")
-c0 = story.inventory.get("RARE_CANDY", 0)
+c0 = story.inventory.get("EXP_CANDY_L", 0)
 RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)
 RV.event(_St2(), {"world": "hisui_reverie", "hear": True}, [], heard_r.append)   # (that one lost)
-check(not flags.get(RV.RUN) and story.inventory.get("RARE_CANDY", 0) == c0 + 10 + 20 and flags.get(RV.BEST) == 50,
-      f"a loss ends it: 50 wins -> 10 + 5 + 5 + 10 Rare Candies, best 50 ({heard_r[-1][-2:]})")
+check(not flags.get(RV.RUN) and story.inventory.get("EXP_CANDY_L", 0) == c0 + 10 + 20 and flags.get(RV.BEST) == 50,
+      f"a loss ends it: 50 wins -> 10 + 5 + 5 + 10 Exp. Candy L, best 50 ({heard_r[-1][-2:]})")
 _cm._say_then, _cm._start_event_battle = _s0, _b0
 flags[RV.RUN] = {"wins": 3, "points": 0, "offers": [[0, 399, 3], [1, 155, 3], [2, 54, 3]]}
 st = town("HISUI_JUBILIFE", (4, 11), room="quarters")
