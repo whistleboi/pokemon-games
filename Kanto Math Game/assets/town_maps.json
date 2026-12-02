@@ -2552924,7 +2552924,7 @@
    "cccccccccccccccccccc..cccccccc.....N....cc..........N........................N.N>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c..............N...cc>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...N..Ncccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc.........cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc........Ncccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc...........cc....ccccccccccccccccccccccc",
@@ -2553586,6 +2553586,24 @@
       "hi_spooky_plate",
       "world:hisui_story:dex_complete",
       "not:hi_azure_flute"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Cael",
+     "action": "EVENT",
+     "_look": "sheet:hi_pearl_clan.png",
+     "event": {
+      "flag": "hi_darkrai_task",
+      "lines": [
+       "Cael: Every night the same nightmare... a shadow on Clamberclaw Cliffs. Could you look? At night - it only comes then."
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion",
+      "visited_region:SINNOH",
+      "not:hi_darkrai_task"
      ]
     }
    ],
@@ -2557289,7 +2557307,11 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "boss_spot": [
+   78,
+   72
+  ]
  },
  "GRUELING_GROVE": {
   "art": [
@@ -2559463,7 +2559485,7 @@
    "cccccc\"\"\"\"\"\"\"..................ccc....c................ccccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\".\".\"..................cc............cc....cccccccccccccc\"cc\"\".cccccc............cccccccccc........",
    "ccccccc.\".\"\".\"......NN.........ccc..cc........c.....ccccccccccc.\"..c\"....ccccccc..........cccccccccc........",
-   "cccccccc..\"\"\"\"\"\"...ccc.........ccc.ccc........c....cccccccccccc.cc\".....cccccccc...........ccccccccc........",
+   "cccccccc..\"\"\"\"\"\"...cccN........ccc.ccc........c....cccccccccccc.cc\".....cccccccc...........ccccccccc........",
    "ccccccccc\".\"\"\"\"..ccccc.........cccccc.........c...ccccccccccccc.\".......cc\"\".cccc..........cccccccc.........",
    "ccccccccccc......cc............cccccc.........c..cccccccccccccc.........\"....ccccc..........cccccc..........",
    "ccccccccccc...\"..\"\".............ccccc........cc.ccccccccccccccc.....\"\"\"...\"...cccc...cc.....................",
@@ -2559589,7 +2559611,44 @@
     "text": "Heights Camp",
     "action": "HEAL",
     "_look": "sheet:hi_security_m.png"
-   }
+   },
+   [
+    {
+     "text": "Medi",
+     "action": "EVENT",
+     "_look": "sheet:hi_diamond_clan.png",
+     "event": {
+      "flag": "hi_shaymin_task",
+      "gift_item": {
+       "GRACIDEA": 1
+      },
+      "lines": [
+       "Medi: Long ago a little flower Pokemon thanked me for watering its garden - Floaro Gardens, to the north-west.",
+       "Medi: The flowers there have wilted. Take this Gracidea... maybe it will come back for you.",
+       "{player_name} received a Gracidea!"
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion",
+      "visited_region:GALAR",
+      "not:hi_shaymin_task"
+     ]
+    },
+    {
+     "text": "Medi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Medi: A flower Pokemon came to me once... You'd need to have seen far lands to believe me."
+      ]
+     },
+     "_look": "sheet:hi_diamond_clan.png",
+     "condition": [
+      "beat_hisui_champion",
+      "not:visited_region:GALAR"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "0,3": [
@@ -2595243,7 +2595302,7 @@
    "cccccccc....................cccccccc",
    "ccccccccc..................ccccccccc",
    "cccccccccc................cccccccccc",
-   "cccccccccccc............cccccccccccc",
+   "cccccccccccc........N...cccccccccccc",
    "ccccccccccccccc......ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
@@ -2595269,7 +2595328,20 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "A faint song",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+     ]
+    },
+    "condition": [
+     "not:hi_manaphy_caught"
+    ]
+   }
+  ],
   "edge_to": {
    "18,7": [
     118,
@@ -2595277,7 +2595349,11 @@
    ]
   },
   "theme": "cave",
-  "split": true
+  "split": true,
+  "boss_spot": [
+   6,
+   35
+  ]
  },
  "MOONVIEW_ARENA": {
   "art": [
@@ -2597400,6 +2597476,10 @@
    ]
   },
   "split": true,
+  "boss_spot": [
+   51,
+   92
+  ],
   "hidden": {
    "60,95": "NUGGET",
    "51,92": "STAR_PIECE",

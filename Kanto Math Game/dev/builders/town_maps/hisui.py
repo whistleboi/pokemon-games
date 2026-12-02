@@ -2036,6 +2036,34 @@ for _maps, _k, _x, _y, _sea in ((ICE_MAPS, "BONECHILL_WASTES", 33, 59, False), (
                                 (FIELD_MAPS, "RAMANAS_ISLAND", 11, 43, False), (MIRE_MAPS, "SCARLET_BOG", 67, 20, False)):
     _maps[_k]["boss_spot"] = list(_reach_near(_maps[_k], _x, _y, sea=_sea) if _sea else _reach_near(_maps[_k], _x, _y))
 
+# ---- the mythicals (Jordan 12-02: "add the mythicals if they are in the game" - PLA has all four). PLA's requests in our
+# words: Shaymin (request 92: Medi of the Diamond Clan, a Gracidea, Floaro Gardens - PLA asks for a Sword / Shield save:
+# here, having been to Galar), Darkrai (request 93: Cael of the Pearl Clan by Laventon, Clamberclaw Cliffs at night - PLA
+# asks for a Brilliant Diamond / Shining Pearl save: here, having been to Sinnoh), Manaphy and Phione (Buizel, Mantyke and
+# Overqwil with you in Seaside Hollow: a Phione, then Manaphy Lv. 50; a Phione again after - PLA's three Phione at once
+# and its evening hour aren't in: one Phione, any hour). Levels: Serebii's PLA pages (Shaymin's also the file's own table).
+_add6(_DH, "DEERTRACK_HEIGHTS", 22, 119, [
+    _ev("Medi", DIAMOND, {"flag": "hi_shaymin_task", "gift_item": {"GRACIDEA": 1}, "lines": [
+        "Medi: Long ago a little flower Pokemon thanked me for watering its garden - Floaro Gardens, to the north-west.",
+        "Medi: The flowers there have wilted. Take this Gracidea... maybe it will come back for you.",
+        "{player_name} received a Gracidea!"]}, [POST, "visited_region:GALAR", "not:hi_shaymin_task"]),
+    _say("Medi", "Medi: A flower Pokemon came to me once... You'd need to have seen far lands to believe me.", _look=DIAMOND,
+         condition=[POST, "not:visited_region:GALAR"]),
+])
+_FG = FIELD_MAPS["FLOARO_GARDENS"]
+_FG["boss_spot"] = list(_reach_near(_FG, 78, 72))   # (where the file's Shaymin spawner stands)
+_add6(JUB, "JUBILIFE_VILLAGE", 80, 31, [
+    _ev("Cael", PEARL, {"flag": "hi_darkrai_task", "lines": [
+        "Cael: Every night the same nightmare... a shadow on Clamberclaw Cliffs. Could you look? At night - it only comes then."]},
+        [POST, "visited_region:SINNOH", "not:hi_darkrai_task"]),
+])
+_CC["boss_spot"] = list(_reach_near(_CC, 75, 65))
+_SH = COAST_MAPS["SEASIDE_HOLLOW"]
+_SH["boss_spot"] = list(_far(_SH, "SEASIDE_HOLLOW"))
+_add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), _say(
+    "A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
+    condition=["not:hi_manaphy_caught"]))
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m

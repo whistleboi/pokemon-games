@@ -107,4 +107,20 @@ flags.update({"hi_tornadus_caught": True, "hi_thundurus_caught": True, "hi_lando
 en1 = boss("SCARLET_BOG")[4]
 check(forces == [(641, "Tornadus"), (642, "Thundurus"), (645, "Landorus")] and en0 == "hi_forces3" and en1 == "beat_hisui_champion",
       f"Tornadus, Thundurus, Landorus where the file's spawners stand; Enamorus only once they're caught ({forces})")
+print("5) the mythicals (Jordan 12-02: PLA has all four)")
+medi = [c for c in opts(_tm["DEERTRACK_HEIGHTS"], "Medi") if (c.get("event") or {}).get("flag") == "hi_shaymin_task"]
+check(bool(medi) and "visited_region:GALAR" in medi[0]["condition"] and medi[0]["event"]["gift_item"] == {"GRACIDEA": 1},
+      "Medi's Gracidea once you've been to Galar (PLA: a Sword / Shield save)")
+flags["hi_shaymin_task"] = True
+check(boss("FLOARO_GARDENS")[:5] == (492, "Shaymin", 70, "hi_shaymin_caught", "hi_shaymin_task"), "Shaymin in Floaro Gardens, Lv. 70")
+cael = [c for c in opts(_tm["HISUI_JUBILIFE"], "Cael") if (c.get("event") or {}).get("flag") == "hi_darkrai_task"]
+dk = _sp["CLAMBERCLAW_CLIFFS"]["area_boss"]
+check(bool(cael) and "visited_region:SINNOH" in cael[0]["condition"] and dk["id"] == 491 and dk["level"] == 70
+      and dk["condition"] == "hi_darkrai_night" and dk["variants"][0]["when"] == ["hi_darkrai_task", "time:night"],
+      "Cael's nightmare once you've been to Sinnoh (PLA: a BDSP save); Darkrai Lv. 70 on Clamberclaw Cliffs at night only")
+sh = _sp["SEASIDE_HOLLOW"]["area_boss"]
+first = sh["variants"][1]
+check(sh["id"] == 490 and sh["level"] == 50 and sh["condition"] == "hi_phione1" and first["id"] == 489
+      and {"party_has:418", "party_has:458", "party_has:904"} <= set(first["when"]) and sh["variants"][0]["id"] == 489,
+      "Seaside Hollow: with Buizel, Mantyke and Overqwil a Phione, then Manaphy Lv. 50, then a Phione again")
 print(f"##### {len(fails)} failures")

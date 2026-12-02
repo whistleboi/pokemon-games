@@ -562,6 +562,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE SHAYMIN",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_shaymin_task",
+     "flag_condition": "not hi_shaymin_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -587,7 +594,17 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 492,
+    "name": "Shaymin",
+    "level": 70,
+    "victory_flag": "hi_shaymin_caught",
+    "condition": "hi_shaymin_task",
+    "won": [
+     "The flowers bloom again."
+    ]
+   }
   },
   "GRUELING_GROVE": {
    "area_type": "wild_route",
@@ -3401,6 +3418,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE MANAPHY",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_phione1",
+     "flag_condition": "not hi_manaphy_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -3419,7 +3443,46 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 490,
+    "name": "Manaphy",
+    "level": 50,
+    "victory_flag": "hi_manaphy_caught",
+    "condition": "hi_phione1",
+    "won": [
+     "Manaphy's song fades."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_manaphy_caught"
+      ],
+      "id": 489,
+      "name": "Phione",
+      "victory_flag": "hi_phione_again",
+      "condition": "hi_manaphy_caught",
+      "won": [
+       "Phione swims off."
+      ]
+     },
+     {
+      "when": [
+       "not:hi_phione1",
+       "party_has:418",
+       "party_has:458",
+       "party_has:904"
+      ],
+      "id": 489,
+      "name": "Phione",
+      "victory_flag": "hi_phione1",
+      "condition": "received_starter_hisui",
+      "won": [
+       "The Phione dives - and something bigger answers its call!"
+      ]
+     }
+    ]
+   }
   },
   "MOONVIEW_ARENA": {
    "area_type": "wild_route",
@@ -3614,6 +3677,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE DARKRAI",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_darkrai_night",
+     "flag_condition": "not hi_darkrai_caught"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -3639,7 +3709,26 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 491,
+    "name": "Darkrai",
+    "level": 70,
+    "victory_flag": "hi_darkrai_caught",
+    "condition": "hi_darkrai_night",
+    "won": [
+     "The nightmare lifts."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_darkrai_task",
+       "time:night"
+      ],
+      "condition": "hi_darkrai_task"
+     }
+    ]
+   }
   },
   "SACRED_PLAZA": {
    "area_type": "wild_route",
