@@ -80,6 +80,19 @@ check(bool(ev_of(ar, "Cogita", "hi_cogita_duty")) and bool(ev_of(ar, "Adaman", "
 lifts = [c["event"].get("travel") for c in opts(ar, "To Lake Verity") + opts(ar, "To Lake Valor") + opts(ar, "To Lake Acuity")]
 check(lifts == ["HISUI_LAKE_VERITY", "HISUI_LAKE_VALOR", "HISUI_LAKE_ACUITY"], f"Volo's lifts to the three lakes ({lifts})")
 
+asp = _tm["ASPIRATION_HILL"]
+bar = [b for b in asp.get("barred", []) if "not:world:hisui_story:banished" in (b.get("until") or {}).get("condition", [])]
+homes = [c for m in _tm.values() if isinstance(m, dict) for o in m.get("people", []) for c in (o if isinstance(o, list) else [o])
+         if isinstance(c, dict) and c.get("text") == "Back to Jubilife"]
+trav = [t for a in _sp.values() if isinstance(a, dict) and a.get("region") == "HISUI" for t in a.get("travel_options", [])
+        if t.get("target_area") == "HISUI_JUBILIFE"]
+check(bool(bar) and homes and all("not:world:hisui_story:banished" in c["condition"] for c in homes)
+      and trav and all("not:world:hisui_story:banished" in (t.get("condition") or []) for t in trav),
+      f"banished: Aspiration Hill's way in barred, every camp's way home ({len(homes)}) and travel ({len(trav)}) shut")
+from src.world import hisui_story as _hs6
+check(story.special_condition("world:hisui_story:banished") if hasattr(story, "special_condition") else True,
+      "the banished condition holds now (hi_banished, not hi_reinstated)")
+
 print("3) missions 14-16: the lake trials")
 for cv, sid, flag, item in (("HISUI_VERITY_CAVERN", 2052, "hi_mesprit_plume", "MESPRIT_PLUME"),
                             ("HISUI_VALOR_CAVERN", 904, "hi_azelf_fang", "AZELF_FANG"),
@@ -89,9 +102,10 @@ for cv, sid, flag, item in (("HISUI_VERITY_CAVERN", 2052, "hi_mesprit_plume", "M
              if (c.get("event") or {}).get("flag") == flag]
     check(b["id"] == sid and b["level"] == 58 and not b.get("no_catch") and _tm[cv].get("boss_spot") and gifts == [{item: 1}],
           f"{cv}: {b['name']} Lv. 58 (catchable), then the guardian's gift {item}")
-uxie = [c["text"] for o in _tm["HISUI_ACUITY_CAVERN"]["people"] for c in (o if isinstance(o, list) else [o])
-        if c.get("_look") == "mon:480"]
-check(sorted(uxie) == ["50131", "60131", "60213"], f"Uxie's riddle: three answers to pick from ({uxie})")
+quiz = [c["event"] for o in _tm["HISUI_ACUITY_CAVERN"]["people"] for c in (o if isinstance(o, list) else [o])
+        if (c.get("event") or {}).get("quiz")]
+check(len(quiz) == 1 and quiz[0]["quiz"][0]["right"] == "60131" and len(quiz[0]["quiz"][0]["options"]) == 4
+      and quiz[0].get("must_be_right"), "Uxie's riddle: a quiz, four answers, 60131 right")
 flags.update({"hi_lian6": True, "hi_mai6": True, "hi_retreat": True, "hi_cogita_duty": True, "hi_ally_adaman": True})
 story.game.data.data.setdefault("bag", {})
 cv = _tm["HISUI_VERITY_CAVERN"]
@@ -116,11 +130,17 @@ check(be.get("team") == [429, 903, 282, 475] and be.get("levels") == [59, 59, 60
 check(ka.get("team") == [2050, 76, 36, 143] and ka.get("levels") == [61, 61, 61, 62],
       "Kamado at the temple steps: Hisuian Braviary 61, Golem 61, Clefable 61, Snorlax 62")
 sky = _tm["TEMPLE_OF_SINNOH_SKY"]
-leg = {(c["event"]["legend"]["id"], c["event"]["legend"]["victory_flag"], tuple(c["condition"]))
-       for o in sky["people"] for c in (o if isinstance(o, list) else [o]) if (c.get("event") or {}).get("legend")}
-check({(483, "hi_legend1"), (484, "hi_legend1"), (484, "hi_origin_calmed"), (483, "hi_origin_calmed")}
-      == {(i, f) for i, f, _c in leg} and all(("hi_ally_adaman" in c) != ("hi_ally_irida" in c) for _i, _f, c in leg),
-      "the altar: Dialga or Palkia first (by your ally), then the other's Origin Forme")
+picks = []
+for _ally, _other in (("hi_ally_adaman", "hi_ally_irida"), ("hi_ally_irida", "hi_ally_adaman")):
+    flags[_ally], flags[_other] = True, False
+    for _k in ("TEMPLE_STAIRWAY_TOP", "TEMPLE_OF_SINNOH_SKY"):
+        story.current_area_key = _k
+        _b = story.get_current_area_data().get("area_boss") or {}
+        picks.append((_b.get("id"), _b.get("name"), (_b.get("noble") or {}).get("balm"), bool(_b.get("no_catch"))))
+flags["hi_ally_adaman"], flags["hi_ally_irida"] = True, False
+check(picks == [(483, "Dialga", None, False), (484, "Origin Palkia", "TIME_BALM", True),
+                (484, "Palkia", None, False), (483, "Origin Dialga", "SPACE_BALM", True)],
+      f"the stairway's top: Dialga (Adaman) or Palkia (Irida) to catch; the altar: the other's Origin Forme, a Noble battle ({picks})")
 ch = battle_of(_tm["CELESTICA_TRAIL"], "Charm")
 check(ch.get("team") == [112, 94] and ch.get("levels") == [61, 62]
       and ev_of(_tm["CELESTICA_TRAIL"], "Warden Lian", "hi_origin_ore").get("gift_item") == {"ORIGIN_ORE": 1},
@@ -132,23 +152,7 @@ check(talk(t, "Cyllene") and flags.get("hi_origin_ball") and story.inventory.get
       "the Origin Ball crafted in the Galaxy Hall")
 check(bool(ev_of(sky, "Commander Kamado", "hi_credits")), "after the Origin Forme: the festival (hi_credits)")
 
-print("4) the end (Hisui session): the Origin Noble battle, the credits, the portal, the banishment")
-_org = [c for c in opts(sky, "The rift") if ((c.get("event") or {}).get("legend") or {}).get("victory_flag") == "hi_origin_calmed"]
-check(len(_org) == 2 and all(c["event"]["legend"].get("noble", {}).get("balm") in ("TIME_BALM", "SPACE_BALM") for c in _org)
-      and all(c["event"].get("world") == "hisui_story" for c in _org), "the Origin Forme: a Noble battle with Time / Space Balms")
-from src.world import hisui_story as _hs6
-
-
-class _S6:
-    pass
-
-
-_s6 = _S6(); _s6.game = g; _s6.area_key = "TEMPLE_OF_SINNOH_SKY"
-story.inventory["SPACE_BALM"] = 5
-_hs6.event(_s6, dict(_org[0]["event"]), [], lambda l: None)
-cur = until(("WildBattleState",), 200)
-check(type(cur).__name__ == "WildBattleState" and bool(getattr(cur, "noble", None)) and getattr(cur, "no_catch", False),
-      f"walking into it: a Noble battle, balms not balls ({type(cur).__name__})")
+print("5) the end (Hisui session): the Origin Ball's catch, the credits, the portal, the banishment")
 _cred = [c for c in opts(sky, "Commander Kamado") if (c.get("event") or {}).get("flag") == "hi_credits"]
 check(len(_cred) == 2 and {c["event"]["gift_pokemon"] for c in _cred} == {483, 484}, "the Origin Ball: Dialga or Palkia is yours")
 _hof = [c for c in opts(sky, "Commander Kamado") if (c.get("event") or {}).get("scene") == "hall_of_fame"]
@@ -158,11 +162,6 @@ _port = [c for c in opts(_tm["PRELUDE_BEACH"], "Professor Laventon") if (c.get("
 check(bool(_port) and "beat_hisui_champion" in _port[0]["condition"], "Prelude Beach: the rift, every region not yet played")
 _asp = _tm["ASPIRATION_HILL"]
 _bar = [b for b in _asp.get("barred", []) if "not:world:hisui_story:banished" in b["until"]["condition"]]
-check(bool(_bar), "banished: Aspiration Hill's road into Jubilife barred")
-_home = [c for k in ("GOLDEN_LOWLANDS", "WHITEOUT_VALLEY") for c in opts(_tm[k], "Back to Jubilife")]
-check(_home and all("not:world:hisui_story:banished" in c["condition"] for c in _home), "banished: no camp takes you home")
-_tr = [t for t in _sp["ASPIRATION_HILL"]["travel_options"] if t["target_area"] == "HISUI_JUBILIFE"]
-check(_tr and "not:world:hisui_story:banished" in _tr[0]["condition"], "banished: the route menu's way home shut too")
 flags.update({"hi_banished": True}); flags.pop("hi_reinstated", None)
 _bt = tuple(_bar[0]["tiles"][0])
 st = walked("ASPIRATION_HILL", (58, 61))

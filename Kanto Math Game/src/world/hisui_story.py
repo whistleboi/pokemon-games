@@ -54,36 +54,6 @@ def condition(story, arg):
     return False
 
 
-def _legend(state, ev, lines):
-    """{"world": "hisui_story", "legend": {"id", "name", "level", "victory_flag", "noble"?: {"gauge", "balm"}}}: Dialga or
-    Palkia at the Temple of Sinnoh (batch 6) - a wild boss battle you can catch it in; with "noble", the frenzied Origin
-    Forme as a Noble battle (src/world/noble.py: balms and math, no catching - the Origin Ball settles it after). Then
-    back to the map."""
-    from src.pokemon.data import Pokemon
-    from src.states.battle import WildBattleState
-    from src.states.overworld.common import _say_then
-    from src.world import noble
-    b, game = ev["legend"], state.game
-    raw = game.loader.fetch_specific(int(b["id"]), b.get("form") or "normal")
-    raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
-    mon = Pokemon(raw, game.assets, size_mult=2.0)
-    mon.level = int(b["level"])
-    mon.current_hp = mon.get_max_hp()
-
-    def go():
-        battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
-                                 is_boss_battle=True)
-        battle.victory_flag = b["victory_flag"]
-        battle.back_to_town = True
-        if b.get("noble"):
-            battle.noble = noble.setup(b["noble"])
-            battle.no_catch = True
-            battle.setup_action_menu()
-        game.change_state(battle)
-    _say_then(state, list(lines or []), go)
-    return True
-
-
 def event(state, ev, lines, show):
     story = state.game.story_manager
     out = list(lines or [])
@@ -93,8 +63,6 @@ def event(state, ev, lines, show):
         left = sum(1 for s in RUNAWAYS if not story.story_flags.get("hi_runaway_%d" % s))
         out.append("Laventon: Splendid! Only %d more to go!" % left if left else
                    "Laventon: That's all three! Come, come - back to me, if you would!")
-    if ev.get("legend"):   # (a legend met at the Temple of Sinnoh: a boss battle - a Noble one with balms when it has "noble")
-        return _legend(state, ev, out)
     if ev.get("press"):   # (a mark pressed on a temple door: right so far, all of it, or wrong - start again)
         door, mark = ev["press"]
         want = SEALS[door]

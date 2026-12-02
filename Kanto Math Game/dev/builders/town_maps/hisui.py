@@ -1686,16 +1686,16 @@ for _cv, (_name, _sid, _beaten, _flag, _gift, _lines) in GUARD.items():
 # Uxie's riddle (PLA's own): how many eyes - Combee, Zubat, Unown, Magneton, Dusclops - "one by one, yet all at once"
 _cv = "ACUITY_CAVERN"
 _bx, _by = LATE_MAPS[_cv]["boss_spot"]
-_q = ["Uxie: Show me your knowledge. Combee, Zubat, Unown, Magneton, Dusclops - how many eyes has each, one by one,"
-      " yet all at once?"]
 _add6(LATE_MAPS[_cv], _cv, _bx, _by - 2, [
-    _ev("60131", "mon:480", {"flag": "hi_uxie_claw", "gift_item": {"UXIE_CLAW": 1}, "lines": _q + [
-        "Uxie: Six, zero, one, three, one. ...Correct. Take my claw.", "{player_name} received Uxie's Claw!"]},
-        ["hi_zoroark_beaten", "not:hi_uxie_claw"]),
-    _ev("50131", "mon:480", {"lines": _q + ["Uxie: No. Count again - each one, in order."]},
-        ["hi_zoroark_beaten", "not:hi_uxie_claw"]),
-    _ev("60213", "mon:480", {"lines": _q + ["Uxie: No. Count again - each one, in order."]},
-        ["hi_zoroark_beaten", "not:hi_uxie_claw"]),
+    _ev("Uxie", "mon:480", {"quiz": [{
+        "q": "Uxie: Combee, Zubat, Unown, Magneton, Dusclops. How many eyes has each - one by one, yet all at once?",
+        "options": ["60131", "50131", "60213", "61031"], "right": "60131"}],
+        "must_be_right": True, "quiz_flag": "hi_uxie_answer",
+        "wrong": ["Uxie: No. Count again - each one, in order."],
+        "after": ["Uxie: Six, zero, one, three, one. ...Correct."]}, ["hi_zoroark_beaten", "not:hi_uxie_answer"]),
+    _ev("Uxie", "mon:480", {"flag": "hi_uxie_claw", "gift_item": {"UXIE_CLAW": 1}, "lines": [
+        "Uxie: Knowledge, shown. Take my claw.", "{player_name} received Uxie's Claw!"]},
+        ["hi_uxie_answer", "not:hi_uxie_claw"]),
 ])
 
 # ---- the Red Chain (the Shrouded Ruins, Diamond Settlement), back to Jubilife
@@ -1762,47 +1762,60 @@ _add6(SUMMIT, "TEMPLE_OF_SINNOH", 21, 43, [
     _go("Commander Kamado", KAMADO, "TEMPLE_STAIRWAY", *FOOT_LAND, ["Kamado: The temple. We'll be right behind you."],
         ["hi_kamado_battled", "not:hi_credits"]),
 ])
-_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", 32, 98, _go("The Temple of Sinnoh", "sheet:hi_security_m.png", "TEMPLE_OF_SINNOH_SKY",
-                                                  *SKY_LAND, ["The temple's great doors stand open..."], ["hi_kamado_battled"]))
-_ax, _ay = _ALTAR
-_L1 = {"hi_ally_adaman": (483, "Dialga", 484, "Palkia", "TIME_BALM", "Time Balms"),
-       "hi_ally_irida": (484, "Palkia", 483, "Dialga", "SPACE_BALM", "Space Balms")}
-_alt = []
-for _ally_f, (_s1, _n1, _s2, _n2, _balm, _bn) in _L1.items():
-    _alt += [
+STAIR_TOP["boss_spot"] = list(_open_near("TEMPLE_STAIRWAY_TOP", 32, 96))   # (the plaza at the top: Dialga or Palkia)
+SKY["boss_spot"] = list(_ALTAR)                                               # (the altar: the Origin Forme)
+_px, _py = STAIR_TOP["boss_spot"]
+_voice = {"hi_ally_adaman": ("Adaman", "Dialga", "Palkia"), "hi_ally_irida": ("Irida", "Palkia", "Dialga")}
+_plaza = []
+for _ally_f, (_who, _n1, _n2) in _voice.items():
+    _plaza += [
         _ev("Commander Kamado", KAMADO, {"flag": "hi_ultra_balls", "gift_item": {"ULTRA_BALL": 10}, "lines": [
-            "%s: (a voice not their own) You who hold the Red Chain... catch me. For the battle to come." %
-            ("Adaman" if _ally_f == "hi_ally_adaman" else "Irida"),
-            "Kamado: Take these Ultra Balls. Whatever comes through - catch it.", "{player_name} received 10 Ultra Balls!"]},
+            "%s: (in a voice not their own) You who hold the Red Chain... catch me. For the battle to come." % _who,
+            "Kamado: Take these Ultra Balls. Whatever comes through the rift - catch it.",
+            "{player_name} received 10 Ultra Balls!",
+            "The rift tears open above the plaza - %s steps through! The Red Chain wraps it... and it breaks free!" % _n1]},
             ["hi_kamado_battled", _ally_f, "not:hi_ultra_balls"]),
-        _ev("The rift", "mon:%d" % _s1, {"world": "hisui_story", "legend": {
-            "id": _s1, "name": _n1, "level": 65, "victory_flag": "hi_legend1"}, "lines": [
-            "The rift tears open - %s steps through! The Red Chain wraps it... and it breaks free!" % _n1]},
-            ["hi_ultra_balls", _ally_f, "not:hi_legend1"]),
+        _say("Commander Kamado", "Kamado: There - %s! Weaken it and catch it!" % _n1, _look=KAMADO,
+             condition=["hi_ultra_balls", _ally_f, "not:hi_legend1"]),
         _go("Commander Kamado", KAMADO, "MOONVIEW_ARENA", 71, 83, [
-            "(the voice again) Space-time is torn. The frenzied one comes to fight.",
+            "%s: (the voice again) Space-time is torn. The frenzied one comes to fight." % _who,
             "The rift roars - and %s bursts out of it, raging!" % _n2,
             "Kamado: Everyone - back to the Summit Camp! Now!"], ["hi_legend1", _ally_f, "not:hi_m18"], flag="hi_m18"),
-        _ev("The rift", "mon:%d" % _s2, {"world": "hisui_story", "legend": {   # (the Noble battle: balms + math)
-            "id": _s2, "name": "Origin " + _n2, "level": 65, "victory_flag": "hi_origin_calmed",
-            "noble": {"gauge": 6, "balm": "SPACE_BALM" if _s2 == 484 else "TIME_BALM"}}, "lines": [
-            "Light splits the temple in two. %s's Origin Forme - frenzied! Your %s answers it!" % (_n2, _n1)]},
-            ["hi_origin_ball", _ally_f, "not:hi_origin_calmed"]),
     ]
-for _ally_f, (_s1, _n1, _s2, _n2, _balm, _bn) in _L1.items():   # (the Origin Ball catches it: yours, Lv. 65)
-    _alt.append(_ev("Commander Kamado", KAMADO, {"flag": "hi_credits", "gift_pokemon": _s2, "gift_level": 65, "lines": [
-        "The Origin Ball flies true - %s is caught! The sky turns blue again, and the rift closes." % _n2,
-        "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen - the"
-        " Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.", "You look back at the temple one last time..."]},
-        ["hi_origin_calmed", _ally_f, "not:hi_credits"]))
-# The festival: the credits are Hisui's title (beat_hisui_champion) - the Hall of Fame (no call from Mom: Hisui has none
-# of its own), then down to Prelude Beach, where the rift you fell through waits (Agreed 12-01: the space-time portal).
-_alt.append(_ev("Commander Kamado", KAMADO, {"scene": "hall_of_fame", "flag": "beat_hisui_champion", "call": False,
-                                             "travel": "PRELUDE_BEACH", "land": [None, 76, 30], "lines": [
-    "(Jubilife's festival lasts all night. Lanterns, songs, and every clan together.)",
-    "(At dawn, something pulls you back toward the beach where it all began...)"]},
-    ["hi_credits", "not:beat_hisui_champion"]))
-_add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax, _ay, _alt)
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px, _py + 3, _plaza)
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px - 3, _py + 4, _go(
+    "The Temple of Sinnoh", "sheet:hi_security_m.png", "TEMPLE_OF_SINNOH_SKY", *SKY_LAND,
+    ["The temple's great doors stand open. Something waits inside..."], ["hi_origin_ball", "not:hi_credits"]))
+_ax, _ay = _ALTAR
+_add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax, _ay + 3, [
+    _say("Commander Kamado", "Kamado: It's waiting at the altar. Your legend is with you - go.", _look=KAMADO,
+         condition=["hi_origin_ball", "not:hi_origin_calmed"]),
+] + [   # (the Origin Ball catches it - yours, Lv. 65; Hisui session 12-02)
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_credits", "gift_pokemon": _sid, "gift_level": 65, "lines": [
+        "The Origin Ball flies true - %s is caught! The sky turns blue again, and the rift closes." % _nm,
+        "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen -"
+        " the Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.", "You look back at the temple one last time..."]},
+        ["hi_origin_calmed", _ally_f, "not:hi_credits"])
+    for _ally_f, _sid, _nm in (("hi_ally_adaman", 484, "Palkia"), ("hi_ally_irida", 483, "Dialga"))
+] + [
+    # (the festival: the credits are Hisui's title, beat_hisui_champion - its Hall of Fame, with no call from Mom (Hisui
+    #  has none of its own), then down to Prelude Beach, where the rift you fell through waits: Agreed 12-01, the portal)
+    _ev("Commander Kamado", KAMADO, {"scene": "hall_of_fame", "flag": "beat_hisui_champion", "call": False,
+                                     "travel": "PRELUDE_BEACH", "land": [None, 76, 30], "lines": [
+        "(Jubilife's festival lasts all night. Lanterns, songs, and every clan together.)",
+        "(At dawn, something pulls you back toward the beach where it all began...)"]},
+        ["hi_credits", "not:beat_hisui_champion"]),
+])
+
+# ---- the banishment (world:hisui_story:banished - hi_banished and not hi_reinstated): Jubilife shut to you
+ASP.setdefault("barred", []).append({"tiles": [[0, y] for y in range(28, 33)], "look": "unseen",
+                                     "until": {"condition": ["not:world:hisui_story:banished"]},
+                                     "lines": ["Guard: Sorry. The Commander's orders - you're not to set foot in the village."]})
+for _m in MAPS.values():   # (every camp's "Back to Jubilife": not while you're banished)
+    for _o in _m.get("people", []):
+        for _c in (_o if isinstance(_o, list) else [_o]):
+            if isinstance(_c, dict) and _c.get("text") == "Back to Jubilife":
+                _c["condition"] = list(_c.get("condition") or []) + ["not:world:hisui_story:banished"]
 
 # ---- mission 18: the counterpart
 _add6(_MV, "MOONVIEW_ARENA", 70, 84, [
@@ -1843,24 +1856,6 @@ for _k, _m in LATE_MAPS.items():
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
-
-
-# ---- the banishment (batch 6, hisui_story "banished"): Jubilife shut to you - Aspiration Hill's road into it barred,
-# every camp's way back home hidden (the route menus' travel to it: dev/builders/hisui_areas.py)
-_BAN = W + "banished"
-for _k, _m in MAPS.items():
-    if _k == "HISUI_JUBILIFE":
-        continue
-    _jub = [c for c, t in _m.get("exits", {}).items() if t == "HISUI_JUBILIFE"]
-    _tiles = [[x, y] for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _jub]
-    if _tiles:
-        _m.setdefault("barred", []).append({"tiles": _tiles, "until": {"condition": ["not:" + _BAN]}, "look": "unseen",
-                                            "lines": ["Security Corps: Halt. Commander Kamado's orders - you're banished"
-                                                      " from the village."]})
-    for _o in _m.get("people", []):
-        for _c in (_o if isinstance(_o, list) else [_o]):
-            if isinstance(_c, dict) and (_c.get("event") or {}).get("travel") == "HISUI_JUBILIFE":
-                _c["condition"] = list(_c.get("condition", [])) + ["not:" + _BAN]
 
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)

@@ -35,6 +35,7 @@ CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
               ("HISUI_JUBILIFE", "WAYWARD_WOOD"): "world:hisui_story:rank:4",   # (batch 4: the Highlands Camp)
               ("HISUI_JUBILIFE", "WHITEOUT_VALLEY"): "world:hisui_story:rank:5"}   # (batch 5: the Snowfields Camp)
+BANISHED = "not:world:hisui_story:banished"   # (batch 6, hisui-2: every way back to Jubilife shut while you're banished)
 CAMP_MAPS = {"SCARLET_BOG", "TOMBOLO_WALK", "SONOROUS_PATH", "MOONVIEW_ARENA", "ICEPEAK_CAMP"}   # (batch 4: Mountain Camp, Summit Camp)   # (TOMBOLO_WALK: the Coastlands Camp)   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
 BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a Noble battle - src/world/noble.py)
     "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
@@ -53,6 +54,18 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "condition": "hi_volcano_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "VOLCANO_BALM"},
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
+    # (batch 6, hisui-2: Dialga or Palkia at the top of the temple stairway - caught to go on; then the other's Origin Forme
+    #  at the altar, a Noble battle. Which is which: your ally (hi_ally_adaman: Dialga first; hi_ally_irida: Palkia))
+    "TEMPLE_STAIRWAY_TOP": {"id": 483, "name": "Dialga", "level": 65, "victory_flag": "hi_legend1",
+                            "condition": "hi_ultra_balls",
+                            "won": ["The Red Chain flares - and the legend is yours."],
+                            "variants": [{"when": ["hi_ally_irida"], "id": 484, "name": "Palkia"}]},
+    "TEMPLE_OF_SINNOH_SKY": {"id": 484, "name": "Origin Palkia", "level": 65, "victory_flag": "hi_origin_calmed",
+                             "condition": "hi_origin_ball", "no_catch": True,
+                             "noble": {"gauge": 6, "balm": "TIME_BALM"},
+                             "won": ["The frenzy breaks. You throw the Origin Ball..."],
+                             "variants": [{"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
+                                           "noble": {"gauge": 6, "balm": "SPACE_BALM"}}]},
     # (batch 6, hisui-2: the lake caverns' alphas - catchable, as in the game)
     "HISUI_VERITY_CAVERN": {"id": 2052, "name": "Alpha Goodra", "level": 58, "victory_flag": "hi_goodra_beaten",
                             "condition": "hi_cogita_duty",
@@ -102,13 +115,9 @@ def main():
                 targets.append(camp)
         if key in {c for c, _xy, _r, _n in hisui.CAMPS.values()} | CAMP_MAPS and "HISUI_JUBILIFE" not in targets:
             targets.append("HISUI_JUBILIFE")
-        def cond_of(t):   # (back to Jubilife: never while you're banished - batch 6)
-            c = CONDITIONS.get((key, t))
-            if t == "HISUI_JUBILIFE" and key not in TOWNS:
-                return [c, "not:world:hisui_story:banished"] if c else ["not:world:hisui_story:banished"]
-            return c
         travel = [dict({"text": name_of(t, rev.get(t, t), geo), "target_area": t},
-                       **({"condition": cond_of(t)} if cond_of(t) else {})) for t in targets]
+                       **({"condition": CONDITIONS[(key, t)]} if (key, t) in CONDITIONS else
+                          {"condition": [BANISHED]} if t == "HISUI_JUBILIFE" else {})) for t in targets]
         e = {"area_type": "town" if key in TOWNS else "wild_route", "route_name": name_of(key, gk, geo), "region": "HISUI",
              "travel_options": travel, "next_area": targets[0] if targets else None}
         if key not in TOWNS:
