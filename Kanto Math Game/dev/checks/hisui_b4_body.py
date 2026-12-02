@@ -46,7 +46,8 @@ for key in HIGH:
 wc = _tm["WAYWARD_CAVE"]
 check(wc.get("theme") == "cave" and set(wc["exits"].values()) == {"WAYWARD_WOOD", "SONOROUS_PATH"},
       f"Wayward Cave: a cave between Wayward Wood and Sonorous Path ({sorted(set(wc['exits'].values()))})")
-check("TEMPLE_OF_SINNOH" not in _tm and "STONE_PORTAL" not in _tm, "the Temple of Sinnoh and the Stone Portal wait for batch 6")
+check(set(_tm.get("TEMPLE_OF_SINNOH", {}).get("exits", {}).values()) <= {"STONE_PORTAL"},
+      "the Temple of Sinnoh's summit path: reached only through the Stone Portal (batch 6 opens it)")
 
 print("2) travel: Jubilife's front gate and the three camps")
 for _f in ("hi_met_laventon", "hi_to_village", "hi_kamado_met", "hi_rested", "received_starter_hisui", "hi_trial_caught",

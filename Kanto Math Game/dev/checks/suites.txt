@@ -371,3 +371,4 @@ hisui_b3               hisui    story,maps
 hisui_rides            hisui    story,maps
 hisui_b4               hisui    story,maps
 hisui_b5               hisui    story,maps
+hisui_b6               hisui    story,maps

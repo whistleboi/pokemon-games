@@ -639,6 +639,10 @@
     {
      "text": "Deertrack Path",
      "target_area": "DEERTRACK_PATH"
+    },
+    {
+     "text": "Verity Cavern",
+     "target_area": "HISUI_VERITY_CAVERN"
     }
    ],
    "next_area": "FLOARO_GARDENS",
@@ -670,6 +674,13 @@
      "text": "Deertrack Path",
      "action": "EXIT",
      "target_area": "DEERTRACK_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Verity Cavern",
+     "action": "EXIT",
+     "target_area": "HISUI_VERITY_CAVERN",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -1559,6 +1570,10 @@
     {
      "text": "Bolderoll Slope",
      "target_area": "BOLDEROLL_SLOPE"
+    },
+    {
+     "text": "Valor Cavern",
+     "target_area": "HISUI_VALOR_CAVERN"
     }
    ],
    "next_area": "DIAMOND_SETTLEMENT",
@@ -1590,6 +1605,13 @@
      "text": "Bolderoll Slope",
      "action": "EXIT",
      "target_area": "BOLDEROLL_SLOPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Valor Cavern",
+     "action": "EXIT",
+     "target_area": "HISUI_VALOR_CAVERN",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -3375,6 +3397,10 @@
     {
      "text": "Celestica Trail",
      "target_area": "CELESTICA_TRAIL"
+    },
+    {
+     "text": "Stone Portal",
+     "target_area": "STONE_PORTAL"
     }
    ],
    "next_area": "MOONVIEW_ARENA",
@@ -3413,6 +3439,13 @@
      "text": "Celestica Trail",
      "action": "EXIT",
      "target_area": "CELESTICA_TRAIL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Stone Portal",
+     "action": "EXIT",
+     "target_area": "STONE_PORTAL",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -3969,6 +4002,10 @@
     {
      "text": "Avalugg’s Legacy",
      "target_area": "AVALUGGS_LEGACY"
+    },
+    {
+     "text": "Acuity Cavern",
+     "target_area": "HISUI_ACUITY_CAVERN"
     }
    ],
    "next_area": "GLACIER_TERRACE",
@@ -4014,6 +4051,13 @@
      "text": "Avalugg’s Legacy",
      "action": "EXIT",
      "target_area": "AVALUGGS_LEGACY",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Acuity Cavern",
+     "action": "EXIT",
+     "target_area": "HISUI_ACUITY_CAVERN",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -5195,6 +5239,377 @@
      "Braviary folds its wings and looks you over... and lowers its head."
     ]
    }
+  },
+  "ANCIENT_RETREAT": {
+   "area_type": "wild_route",
+   "route_name": "Ancient Retreat",
+   "region": "HISUI",
+   "travel_options": [],
+   "next_area": null,
+   "battle_type": "grass",
+   "wild_pool_percentages": "ANCIENT_RETREAT_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    }
+   ]
+  },
+  "HISUI_VERITY_CAVERN": {
+   "area_type": "wild_route",
+   "route_name": "Verity Cavern",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Verity",
+     "target_area": "HISUI_LAKE_VERITY"
+    }
+   ],
+   "next_area": "HISUI_LAKE_VERITY",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HISUI_VERITY_CAVERN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE ALPHA GOODRA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_cogita_duty",
+     "flag_condition": "not hi_goodra_beaten"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Verity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VERITY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2052,
+    "name": "Alpha Goodra",
+    "level": 58,
+    "victory_flag": "hi_goodra_beaten",
+    "condition": "hi_cogita_duty",
+    "won": [
+     "The alpha Goodra settles. Something stirs deeper in the cavern..."
+    ]
+   }
+  },
+  "HISUI_VALOR_CAVERN": {
+   "area_type": "wild_route",
+   "route_name": "Valor Cavern",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Valor",
+     "target_area": "HISUI_LAKE_VALOR"
+    }
+   ],
+   "next_area": "HISUI_LAKE_VALOR",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HISUI_VALOR_CAVERN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE ALPHA OVERQWIL",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_cogita_duty",
+     "flag_condition": "not hi_overqwil_beaten"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Valor",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VALOR",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 904,
+    "name": "Alpha Overqwil",
+    "level": 58,
+    "victory_flag": "hi_overqwil_beaten",
+    "condition": "hi_cogita_duty",
+    "won": [
+     "The alpha Overqwil backs off. Something stirs deeper in the cavern..."
+    ]
+   }
+  },
+  "HISUI_ACUITY_CAVERN": {
+   "area_type": "wild_route",
+   "route_name": "Acuity Cavern",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Acuity",
+     "target_area": "HISUI_LAKE_ACUITY"
+    }
+   ],
+   "next_area": "HISUI_LAKE_ACUITY",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HISUI_ACUITY_CAVERN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE ALPHA ZOROARK",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_cogita_duty",
+     "flag_condition": "not hi_zoroark_beaten"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Acuity",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_ACUITY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2049,
+    "name": "Alpha Zoroark",
+    "level": 58,
+    "victory_flag": "hi_zoroark_beaten",
+    "condition": "hi_cogita_duty",
+    "won": [
+     "The alpha Zoroark's illusion fades. Something stirs deeper in the cavern..."
+    ]
+   }
+  },
+  "STONE_PORTAL": {
+   "area_type": "wild_route",
+   "route_name": "Stone Portal",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Celestica Ruins",
+     "target_area": "CELESTICA_RUINS"
+    },
+    {
+     "text": "Mount Coronet",
+     "target_area": "TEMPLE_OF_SINNOH"
+    }
+   ],
+   "next_area": "CELESTICA_RUINS",
+   "battle_type": "cave",
+   "wild_pool_percentages": "STONE_PORTAL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Celestica Ruins",
+     "action": "EXIT",
+     "target_area": "CELESTICA_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Mount Coronet",
+     "action": "EXIT",
+     "target_area": "TEMPLE_OF_SINNOH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TEMPLE_OF_SINNOH": {
+   "area_type": "wild_route",
+   "route_name": "Mount Coronet",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Stone Portal",
+     "target_area": "STONE_PORTAL"
+    }
+   ],
+   "next_area": "STONE_PORTAL",
+   "battle_type": "grass",
+   "wild_pool_percentages": "TEMPLE_OF_SINNOH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Stone Portal",
+     "action": "EXIT",
+     "target_area": "STONE_PORTAL",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TEMPLE_STAIRWAY": {
+   "area_type": "wild_route",
+   "route_name": "Temple of Sinnoh",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Temple of Sinnoh",
+     "target_area": "TEMPLE_STAIRWAY_TOP"
+    }
+   ],
+   "next_area": "TEMPLE_STAIRWAY_TOP",
+   "battle_type": "cave",
+   "wild_pool_percentages": "TEMPLE_STAIRWAY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Temple of Sinnoh",
+     "action": "EXIT",
+     "target_area": "TEMPLE_STAIRWAY_TOP",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TEMPLE_STAIRWAY_TOP": {
+   "area_type": "wild_route",
+   "route_name": "Temple of Sinnoh",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Temple of Sinnoh",
+     "target_area": "TEMPLE_STAIRWAY"
+    }
+   ],
+   "next_area": "TEMPLE_STAIRWAY",
+   "battle_type": "cave",
+   "wild_pool_percentages": "TEMPLE_STAIRWAY_TOP_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Temple of Sinnoh",
+     "action": "EXIT",
+     "target_area": "TEMPLE_STAIRWAY",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TEMPLE_OF_SINNOH_SKY": {
+   "area_type": "wild_route",
+   "route_name": "Temple of Sinnoh",
+   "region": "HISUI",
+   "travel_options": [],
+   "next_area": null,
+   "battle_type": "cave",
+   "wild_pool_percentages": "TEMPLE_OF_SINNOH_SKY_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    }
+   ]
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
@@ -6228,5 +6643,20 @@
   "425": 6,
   "2045": 4,
   "207": 4
- }
+ },
+ "ANCIENT_RETREAT_PERCENTAGES": {},
+ "HISUI_VERITY_CAVERN_PERCENTAGES": {
+  "481": 100
+ },
+ "HISUI_VALOR_CAVERN_PERCENTAGES": {
+  "482": 100
+ },
+ "HISUI_ACUITY_CAVERN_PERCENTAGES": {
+  "480": 100
+ },
+ "STONE_PORTAL_PERCENTAGES": {},
+ "TEMPLE_OF_SINNOH_PERCENTAGES": {},
+ "TEMPLE_STAIRWAY_PERCENTAGES": {},
+ "TEMPLE_STAIRWAY_TOP_PERCENTAGES": {},
+ "TEMPLE_OF_SINNOH_SKY_PERCENTAGES": {}
 }
