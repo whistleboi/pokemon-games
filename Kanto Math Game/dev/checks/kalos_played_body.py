@@ -63,7 +63,8 @@ def play(start):
         asked += _fight(b)
         st = g.current_state
         if type(st).__name__ == "PokemonPartyMenuState" and getattr(st, "context", None) == "forced_switch":
-            nxt = next((i for i, p in enumerate(story.player_team) if p and p.current_hp > 0 and p is not getattr(b, "player_pokemon", None)), None)
+            _out = [p for p in (getattr(b, "p_slots", None) or [getattr(b, "player_pokemon", None)]) if p]   # (a double battle: both out)
+            nxt = next((i for i, p in enumerate(story.player_team) if p and p.current_hp > 0 and not any(p is o for o in _out)), None)   # (Checks 12-02: a double's faint picked the one still out - refused, the battle stalled)
             if nxt is None:
                 break
             st.on_select(nxt)
@@ -141,7 +142,7 @@ talk(st, "Rival")
 cur = until(("TrainerIntroState", "TrainerBattleState"), 1500)
 who, foes, asked, won = play(cur)
 check(won and flags.get("xy_kiloude_rival_battled") and len(foes) == 6, f"Kiloude's rival on the walked map: six Pokemon over {asked} turns ({foes})")
-team()
+story.player_team = [ace() for _ in range(4)]   # (Checks 12-02: the Maison's four foes are Lv 100 too - three of mine lost now and then side by side; four (the most it takes in: six never got to the battle room), two on the bench)
 st = town("KILOUDE_CITY", near("KILOUDE_CITY", "maison_hall", "Receptionist: doubles"), room="maison_hall")
 talk(st, "Receptionist: doubles")
 settle(200)
@@ -151,7 +152,8 @@ dbl = type(b).__name__ == "DoubleBattleState"
 who, foes, asked, won = play(cur)
 from src.world import frontier as _fr   # noqa: E402
 check(dbl and won and _fr.wins(g, "kmaison2") >= 1,
-      f"the Battle Maison's double battle, two foes at once, over {asked} turns ({foes})")
+      f"the Battle Maison's double battle, two foes at once, over {asked} turns ({foes}; double {dbl}, won {won}, "
+      f"Maison wins {_fr.wins(g, 'kmaison2')}, ended in {type(g.current_state).__name__} {getattr(b, 'phase', '')}, mine {[p.current_hp for p in story.player_team]})")
 team()
 from src.states.battle import WildBattleState   # noqa: E402
 story.current_area_key = "KALOS_ROUTE_2"

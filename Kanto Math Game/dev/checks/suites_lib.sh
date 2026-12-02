@@ -109,7 +109,7 @@ checks() { grep -cE '^ *(ok|OK|FAIL)( |$)' "$1"; }
 # makes fewer says so (not a fail: a map's door count can change); moving or merging tests must not lower the total.
 # bash dev/checks/run.sh baseline <suite>...  writes the numbers from those suites' last run (out/timings.tsv).
 BASE=$C/baseline.tsv
-base_of() { [ -f "$BASE" ] && sed 's/\r$//' "$BASE" | awk -F'\t' -v n="$1" '$1 == n { print $2 }'; }
+base_of() { [ -f "$BASE" ] && sed 's/\r$//' "$BASE" | awk -F'\t' -v n="$1" '$1 == n { v = $2 } END { if (v != "") print v }'; }   # (one number, the last, if a merge left a name twice: 12-02)
 base_warn() { local b; b=$(base_of "$1"); [ -n "$b" ] && [ -n "$2" ] && [ "$2" -lt "$b" ] && echo "   (made $2 checks, fewer than its baseline $b: dev/checks/baseline.tsv)"; return 0; }
 base_set() {   # base_set <name> <checks>
   touch "$BASE"
