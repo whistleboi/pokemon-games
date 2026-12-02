@@ -2553034,7 +2553034,7 @@
    "cccccccccc..cc........N............cccccccccc...N.cccccccc...ccccc..c.N....c....coooc....c..ccccccccccccc",
    "cccccccccc.ccc.......................cccccccc.....cccccccc..cccccc..c......c.....ccc.....c..ccccccccccccc",
    "cccccccccc.ccc........................ccccccc.....cccccccc..cccccc..c.......................ccccccccccccc",
-   "cccccccccc..cc........c.............N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
+   "cccccccccc..cc........c...N.........N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...N.cccc.......cccc...c..c..c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...........N.....ccc...c..ccc.................cccccccccccccc",
    "cccccccccccc............................cccc........N.......N.cc....c.cccc...ccc..........ccccccccccccccc",
@@ -2554231,7 +2554231,7 @@
      "event": {
       "flag": "hi_rq19_task",
       "lines": [
-       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"
+       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Find it for me?"
       ]
      },
      "condition": [
@@ -2555706,7 +2555706,7 @@
      "event": {
       "flag": "hi_rq7_task",
       "lines": [
-       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - in the evening?"
+       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - after dark?"
       ]
      },
      "condition": [
@@ -2556083,69 +2556083,66 @@
    ],
    [
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq6_task",
+      "flag": "hi_rq62_task",
       "lines": [
-       "Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."
+       "Dagero: My river photo has a Pokemon with a pair of leaves on its head. Find it and show me?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:1",
-      "not:hi_rq6_task"
+      "world:hisui_story:rank:3",
+      "hi_rq44_done",
+      "not:hi_rq62_task"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "world": "hisui_requests",
-      "take": {
-       "TINY_MUSHROOM": 1
-      },
-      "flag": "hi_rq6_done",
-      "gift": {
-       "MUSHROOM_CAKE": 3
-      },
+      "flag": "hi_rq62_done",
       "lines": [
-       "Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."
-      ]
+       "Dagero: A Turtwig! That's the one."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
      },
      "condition": [
-      "hi_rq6_task",
-      "world:hisui_requests:item:TINY_MUSHROOM:1",
-      "not:hi_rq6_done"
+      "hi_rq62_task",
+      "party_has:387",
+      "not:hi_rq62_done"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Morel: One Tiny Mushroom, please!"
+       "Dagero: Have you found it yet?"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq6_task",
-      "not:hi_rq6_done",
-      "not:world:hisui_requests:item:TINY_MUSHROOM:1"
+      "hi_rq62_task",
+      "not:hi_rq62_done",
+      "not:party_has:387"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Morel: Thanks again for your help!"
+       "Dagero: Thanks again for your help!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq6_done"
+      "hi_rq62_done"
      ]
     }
    ],
@@ -2556635,15 +2556632,14 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_task",
+      "flag": "hi_rq25_task",
       "lines": [
-       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
+       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:2",
-      "hi_rq25_done",
-      "not:hi_rq44_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq25_task"
      ]
     },
     {
@@ -2556651,18 +2556647,18 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_done",
+      "flag": "hi_rq25_done",
       "lines": [
-       "Dagero: A Duskull! Spooky."
+       "Dagero: A Buneary! That's it."
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq44_task",
-      "party_has:355",
-      "not:hi_rq44_done"
+      "hi_rq25_task",
+      "party_has:427",
+      "not:hi_rq25_done"
      ]
     },
     {
@@ -2556675,9 +2556671,9 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_task",
-      "not:hi_rq44_done",
-      "not:party_has:355"
+      "hi_rq25_task",
+      "not:hi_rq25_done",
+      "not:party_has:427"
      ]
     },
     {
@@ -2556690,7 +2556686,7 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_done"
+      "hi_rq25_done"
      ]
     }
    ],
@@ -2556760,67 +2556756,69 @@
    ],
    [
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq29_task",
+      "flag": "hi_rq6_task",
       "lines": [
-       "Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the Mirelands. Bring me one?"
+       "Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."
       ]
      },
      "condition": [
-      "world:hisui_story:rank:2",
-      "not:hi_rq29_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq6_task"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "event": {
       "world": "hisui_requests",
-      "give": 548,
-      "flag": "hi_rq29_done",
+      "take": {
+       "TINY_MUSHROOM": 1
+      },
+      "flag": "hi_rq6_done",
       "gift": {
-       "STAR_PIECE": 1
+       "MUSHROOM_CAKE": 3
       },
       "lines": [
-       "Anise: A Petilil! Its leaves are just right."
+       "Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."
       ]
      },
      "condition": [
-      "hi_rq29_task",
-      "party_has:548",
-      "not:hi_rq29_done"
+      "hi_rq6_task",
+      "world:hisui_requests:item:TINY_MUSHROOM:1",
+      "not:hi_rq6_done"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Anise: A three-leaved Pokemon, from the Mirelands!"
+       "Morel: One Tiny Mushroom, please!"
       ]
      },
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq29_task",
-      "not:hi_rq29_done",
-      "not:party_has:548"
+      "hi_rq6_task",
+      "not:hi_rq6_done",
+      "not:world:hisui_requests:item:TINY_MUSHROOM:1"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Anise: Thanks again for your help!"
+       "Morel: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq29_done"
+      "hi_rq6_done"
      ]
     }
    ],
@@ -2557394,65 +2557392,66 @@
    },
    [
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_task",
+      "flag": "hi_rq63_task",
       "lines": [
-       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
+       "Anthe: A Wormadam wears its cloak so well. Show me?"
       ]
      },
      "condition": [
       "world:hisui_story:rank:1",
-      "not:hi_rq25_task"
+      "hi_rq24_done",
+      "not:hi_rq63_task"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_done",
+      "flag": "hi_rq63_done",
       "lines": [
-       "Dagero: A Buneary! That's it."
+       "Anthe: So fashionable!"
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq25_task",
-      "party_has:427",
-      "not:hi_rq25_done"
+      "hi_rq63_task",
+      "party_has:413",
+      "not:hi_rq63_done"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Have you found it yet?"
+       "Anthe: Have you found it yet?"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_task",
-      "not:hi_rq25_done",
-      "not:party_has:427"
+      "hi_rq63_task",
+      "not:hi_rq63_done",
+      "not:party_has:413"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Thanks again for your help!"
+       "Anthe: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_done"
+      "hi_rq63_done"
      ]
     }
    ],
@@ -2557863,69 +2557862,66 @@
    ],
    [
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq60_task",
+      "flag": "hi_rq44_task",
       "lines": [
-       "Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"
+       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:4",
-      "hi_rq42_done",
-      "not:hi_rq60_task"
+      "world:hisui_story:rank:2",
+      "hi_rq25_done",
+      "not:hi_rq44_task"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq60_done",
+      "flag": "hi_rq44_done",
       "lines": [
-       "Miller: Smashed! More fields."
+       "Dagero: A Duskull! Spooky."
       ],
       "gift_item": {
        "STAR_PIECE": 1
-      },
-      "also_flags": [
-       "hi_farm_3"
-      ]
+      }
      },
      "condition": [
-      "hi_rq60_task",
-      "party_move:ROCK-SMASH",
-      "not:hi_rq60_done"
+      "hi_rq44_task",
+      "party_has:355",
+      "not:hi_rq44_done"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Miller: Rock Smash, please!"
+       "Dagero: Have you found it yet?"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq60_task",
-      "not:hi_rq60_done",
-      "not:party_move:ROCK-SMASH"
+      "hi_rq44_task",
+      "not:hi_rq44_done",
+      "not:party_has:355"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Miller: Thanks again for your help!"
+       "Dagero: Thanks again for your help!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq60_done"
+      "hi_rq44_done"
      ]
     }
    ],
@@ -2558092,7 +2558088,7 @@
      },
      "condition": [
       "hi_rq42_task",
-      "party_type:WATER",
+      "world:hisui_requests:move_type:WATER",
       "not:hi_rq42_done"
      ]
     },
@@ -2558108,7 +2558104,7 @@
      "condition": [
       "hi_rq42_task",
       "not:hi_rq42_done",
-      "not:party_type:WATER"
+      "not:world:hisui_requests:move_type:WATER"
      ]
     },
     {
@@ -2558250,6 +2558246,74 @@
    ],
    [
     {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_task",
+      "lines": [
+       "Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "hi_rq42_done",
+      "not:hi_rq60_task"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_done",
+      "lines": [
+       "Miller: Smashed! More fields."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_farm_3"
+      ]
+     },
+     "condition": [
+      "hi_rq60_task",
+      "party_move:ROCK-SMASH",
+      "not:hi_rq60_done"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Rock Smash, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_task",
+      "not:hi_rq60_done",
+      "not:party_move:ROCK-SMASH"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Pesselle",
      "action": "EVENT",
      "_look": "sheet:hi_pesselle.png",
@@ -2558382,73 +2558446,6 @@
    ],
    [
     {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq24_task",
-      "lines": [
-       "Anthe: Hippopotas give me ideas! Show me a male and a female?"
-      ]
-     },
-     "condition": [
-      "world:hisui_story:rank:2",
-      "not:hi_rq24_task"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq24_done",
-      "lines": [
-       "Anthe: Brilliant! New clothes are coming."
-      ],
-      "gift_item": {
-       "STAR_PIECE": 1
-      },
-      "also_flags": [
-       "hi_clothier_open"
-      ]
-     },
-     "condition": [
-      "hi_rq24_task",
-      "party_has:449",
-      "not:hi_rq24_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq24_task",
-      "not:hi_rq24_done",
-      "not:party_has:449"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Thanks again for your help!"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq24_done"
-     ]
-    }
-   ],
-   [
-    {
      "text": "Risa",
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
@@ -2558508,6 +2558505,72 @@
      "_look": "sheet:hi_villager_f.png",
      "condition": [
       "hi_rq37_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq29_task",
+      "lines": [
+       "Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the Mirelands. Bring me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq29_task"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 548,
+      "flag": "hi_rq29_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Anise: A Petilil! Its leaves are just right."
+      ]
+     },
+     "condition": [
+      "hi_rq29_task",
+      "party_has:548",
+      "not:hi_rq29_done"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: A three-leaved Pokemon, from the Mirelands!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_task",
+      "not:hi_rq29_done",
+      "not:party_has:548"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_done"
      ]
     }
    ],
@@ -2558643,7 +2558706,7 @@
      "event": {
       "flag": "hi_rq45_task",
       "lines": [
-       "Anthe: Shellos of the east and west sea - show me?"
+       "Anthe: Shellos of the west sea (the Fieldlands) and the east sea (the Coastlands) - show me both?"
       ]
      },
      "condition": [
@@ -2558667,23 +2558730,9 @@
      },
      "condition": [
       "hi_rq45_task",
-      "party_has:422",
+      "world:hisui_requests:form:422:normal",
+      "world:hisui_requests:form:422:east",
       "not:hi_rq45_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq45_task",
-      "not:hi_rq45_done",
-      "not:party_has:422"
      ]
     },
     {
@@ -2558706,15 +2558755,14 @@
      "action": "EVENT",
      "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq63_task",
+      "flag": "hi_rq24_task",
       "lines": [
-       "Anthe: A Wormadam wears its cloak so well. Show me?"
+       "Anthe: Hippopotas give me ideas! Show me a male and a female - both with you?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:1",
-      "hi_rq24_done",
-      "not:hi_rq63_task"
+      "world:hisui_story:rank:2",
+      "not:hi_rq24_task"
      ]
     },
     {
@@ -2558722,33 +2558770,22 @@
      "action": "EVENT",
      "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq63_done",
+      "flag": "hi_rq24_done",
       "lines": [
-       "Anthe: So fashionable!"
+       "Anthe: Brilliant! New clothes are coming."
       ],
       "gift_item": {
        "STAR_PIECE": 1
-      }
-     },
-     "condition": [
-      "hi_rq63_task",
-      "party_has:413",
-      "not:hi_rq63_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
+      },
+      "also_flags": [
+       "hi_clothier_open"
       ]
      },
-     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq63_task",
-      "not:hi_rq63_done",
-      "not:party_has:413"
+      "hi_rq24_task",
+      "world:hisui_requests:gender:449:M",
+      "world:hisui_requests:gender:449:F",
+      "not:hi_rq24_done"
      ]
     },
     {
@@ -2558761,7 +2558798,7 @@
      },
      "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq63_done"
+      "hi_rq24_done"
      ]
     }
    ],
@@ -2565548,39 +2565585,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq77_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Paras",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        46,
-        46,
-        46
-       ],
-       "levels": [
-        20,
-        20,
-        21
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq77_task",
-      "hi_rq77_won",
-      "not:hi_rq77_won"
-     ]
-    },
-    {
-     "text": "Zeke",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq77_done",
       "lines": [
        "Zeke: Safe again. Thank you!"
@@ -2565591,8 +2565595,7 @@
      },
      "condition": [
       "hi_rq77_task",
-      "hi_rq77_won",
-      "hi_rq77_won",
+      "hi_rq77_met",
       "not:hi_rq77_done"
      ]
     },
@@ -2568460,7 +2568463,7 @@
    "<...c......ccccccccc......c\".\".\"ccc......ccccccccccc\"\"\".\".ccccc..\"..\"....\"ccc..........cc.............cccccccccc........ccc...ccccccccccco",
    "<...cc......cccc.......c.c....\"ccc.\"\"\"\"cccccccccccc\"\"\".\"\".cccc\"\"...........cc\"........ccc.............cccccccccc.........c....ccccccccccoo",
    "<...cc.................ccc....ccc.....\"ccc.cccccc\"\"\"\"\"..c.cccc.............cccc.....ccc...................ccc.cc..............ccccccccoooo",
-   "<...cc..\"....................ccccc\"\"cccc...........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
+   "<...cc..\"....................ccccc\"\"ccccN..........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
    "<....cc...............\".....cccc..\"ccccc......\"......\"..cccccc\"...........\"....ccccc........................c................ccccccccooooo",
    "<.\"..ccc.c......cc......\"\"...cc....cc.\"........\".....cc\"\"ccccc.........\"..........cc.........................................ccccccccooooo",
    "<\"....cc.c....\"cc...\"...c..ccc...ccc.......\"\"........\"...ccc.....\"\"\".\".......................................................ccccccccooooo",
@@ -2568619,6 +2568622,28 @@
     "condition": [
      "beat_hisui_champion"
     ]
+   },
+   {
+    "text": "Wanda and the Paras",
+    "action": "EVENT",
+    "_look": "mon:46",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      46,
+      46,
+      46
+     ],
+     "level": 20,
+     "flag": "hi_rq77_met",
+     "lines": [
+      "Wanda: Paras everywhere! Help!"
+     ]
+    },
+    "condition": [
+     "hi_rq77_task"
+    ],
+    "no_tag": true
    },
    {
     "text": "Massive mass outbreak",
@@ -2575977,9 +2576002,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Melli",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_melli.png",
      "event": {
       "flag": "hi_db_mmo2_brief",
       "lines": [
@@ -2578868,7 +2578893,7 @@
    "<......ccc......................cccc........ccccc......oooooooo....................oooooo...ccc................ccc........cccc...................",
    "<......ccc.cc.........c............cc.......cccccc....ooooooooo...........c......ooooooooo..cc..........................c..ccc...................",
    "<......cccccc.......................c.......cc..cc....oooocoooo.N.........c...c..oooooooo............................c.....ccc...................",
-   "<....cc.ccccc.......................cc......c...ccc.....oooooo.......o...........oooooo.....................................cc...................",
+   "<....cc.ccccc.......................cc......c...ccc....Noooooo......No...........oooooo.....................................cc...................",
    "<.......cccccc.......cc.............ccc.....cc..ccc.................oo............oooo.....................................ccc.................c.",
    "<........ccc......cc.c...............cc......c..cccc................oo...ooo..............................................cccccc.................",
    "<.........ccc..cccccc................ccc.....c..cccc........cc....ooo.ooooooo.............................................cccc.ccc...............",
@@ -2579030,38 +2579055,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_security_m.png",
      "event": {
-      "flag": "hi_rq31_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Stunky pack",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        434,
-        434,
-        434
-       ],
-       "levels": [
-        24,
-        24,
-        25
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq31_task",
-      "not:hi_rq31_won"
-     ]
-    },
-    {
-     "text": "Camp builder",
-     "action": "EVENT",
-     "_look": "sheet:hi_security_m.png",
-     "event": {
       "flag": "hi_rq31_done",
       "lines": [
        "Builder: Fresh air at last! The Bogbound Camp's yours to use."
@@ -2579072,7 +2579065,7 @@
      },
      "condition": [
       "hi_rq31_task",
-      "hi_rq31_won",
+      "hi_rq31_met",
       "not:hi_rq31_done"
      ]
     },
@@ -2579111,35 +2579104,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq36_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Angry Sudowoodo",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        185
-       ],
-       "levels": [
-        26
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "not:hi_rq36_won"
-     ]
-    },
-    {
-     "text": "Odo",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq36_done",
       "lines": [
        "Odo: The 'tree' was a Sudowoodo all along! Thank you."
@@ -2579150,8 +2579114,7 @@
      },
      "condition": [
       "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "hi_rq36_won",
+      "hi_rq36_met",
       "not:hi_rq36_done"
      ]
     },
@@ -2579169,6 +2579132,50 @@
      ]
     }
    ],
+   {
+    "text": "Three Stunky",
+    "action": "EVENT",
+    "_look": "mon:434",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      434,
+      434,
+      434
+     ],
+     "level": 24,
+     "flag": "hi_rq31_met",
+     "lines": []
+    },
+    "condition": [
+     "hi_rq31_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A strange tree",
+    "action": "EVENT",
+    "_look": "mon:185",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 185,
+     "level": 26,
+     "flag": "hi_rq36_met",
+     "at": [
+      68,
+      45
+     ],
+     "shiny": false,
+     "lines": [
+      "You water the 'tree' with Water Pulse - it jumps up, furious! A Sudowoodo!"
+     ]
+    },
+    "condition": [
+     "hi_rq36_task",
+     "party_move:WATER-PULSE"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Coin",
     "action": "EVENT",
@@ -2593394,7 +2593401,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc...c.........................ssccccssssssssssssssooooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..cc..........................ssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....ccc..........................ssssssssssssssssssssssooooooooooooooooooow",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cc.......................c...ssssssssssssssssssssssooooooooooooooooooow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc.........c.................cc...ccc.sssssssssssssssssssssssooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc.......cc................cc..ccc..ssssssssssssssssssssssoooooooooooooooooooow",
@@ -2593514,6 +2593521,27 @@
     ],
     "no_tag": true
    },
+   {
+    "text": "Yorrich and the Chatot",
+    "action": "EVENT",
+    "_look": "mon:441",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      441,
+      441
+     ],
+     "level": 34,
+     "flag": "hi_rq46_met",
+     "lines": [
+      "Yorrich: H-help! These Chatot won't let me be!"
+     ]
+    },
+    "condition": [
+     "hi_rq46_task"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Gully",
@@ -2593535,37 +2593563,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq46_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Chatot flock",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        441,
-        441
-       ],
-       "levels": [
-        34,
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq46_task",
-      "hi_rq46_won",
-      "not:hi_rq46_won"
-     ]
-    },
-    {
-     "text": "Gully",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq46_done",
       "lines": [
        "Gully: Chatot scared him stiff? Thanks for chasing them off!"
@@ -2593576,8 +2593573,7 @@
      },
      "condition": [
       "hi_rq46_task",
-      "hi_rq46_won",
-      "hi_rq46_won",
+      "hi_rq46_met",
       "not:hi_rq46_done"
      ]
     },
@@ -2593628,9 +2593624,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Gaeric",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_gaeric.png",
      "event": {
       "flag": "hi_db_mmo3_brief",
       "lines": [
@@ -2593859,6 +2593855,276 @@
         35,
         122,
         398,
+        389,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:722",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        389,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:722",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        392,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:155",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        392,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:155",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        395,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:501",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        395,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:501",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
         25
        ],
        "levels": [
@@ -2593883,6 +2594149,7 @@
      "condition": [
       "hi_db_mmo3",
       "not:hi_db_senior",
+      "not:starter_hisui",
       "world:hisui_story:male_player"
      ]
     },
@@ -2593925,6 +2594192,7 @@
      "condition": [
       "hi_db_mmo3",
       "not:hi_db_senior",
+      "not:starter_hisui",
       "world:hisui_story:female_player"
      ]
     },
@@ -2604815,19 +2605083,47 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "A faint song",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+   [
+    {
+     "text": "A faint song",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+      ]
+     },
+     "condition": [
+      "beat_hoenn_champion",
+      "not:hi_phione1"
      ]
     },
-    "condition": [
-     "beat_hoenn_champion",
-     "not:hi_manaphy_caught"
-    ]
-   }
+    {
+     "text": "Three Phione",
+     "action": "EVENT",
+     "_look": "mon:489",
+     "event": {
+      "world": "hisui_requests",
+      "horde": [
+       489,
+       489,
+       489
+      ],
+      "level": 50,
+      "flag": "hi_phione1",
+      "lines": [
+       "The song swells... three Phione rise from the water!"
+      ]
+     },
+     "condition": [
+      "beat_hoenn_champion",
+      "party_has:418",
+      "party_has:458",
+      "party_has:904",
+      "time:night",
+      "not:hi_phione1"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "18,7": [
@@ -2606684,6 +2606980,24 @@
    ]
   },
   "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      17,
+      14
+     ]
+    ],
+    "until": {
+     "condition": [
+      "hi_reinstated"
+     ]
+    },
+    "lines": [
+     "Guard: The Stone Portal is shut. No one goes up the mountain without the Galaxy Team's say-so."
+    ]
+   }
+  ],
   "hidden": {
    "108,113": "NUGGET",
    "115,112": "STAR_PIECE",
@@ -2612156,9 +2612470,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Sabi",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_sabi.png",
      "event": {
       "flag": "hi_db_mmo4_brief",
       "lines": [
@@ -2624318,7 +2624632,7 @@
    "ccccccccccc...................ccc.............................................................cc..cccccccccccccccccccccc",
    "cccccccccccc.................ccc................................................/..............ccccccccccccccccccccccccc",
    "cccccccccccc......./c....c..cccc................................................c...........c...cccccccccccccccccccccccc",
-   "ccccccccccccc....c./cccccccccccc............................cc..................c..........cccc.cccccccccccccccccccccccc",
+   "ccccccccccccc....c./cccccccccccc...........................Ncc..................c..........cccc.cccccccccccccccccccccccc",
    "cccccccccccccc...c..cccccccccc..............................cc..................cc.........ccc..cccccccccccccccccccccccc",
    "ccccccccccccccc.....................................................N........ccccc.........cc...cccccccccccccccccccccccc",
    "ccccccccccccccc............................../.................................................N/.cccccccccccccccccccccc",
@@ -2624500,6 +2624814,29 @@
     },
     "condition": [
      "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Zeke and a Glalie",
+    "action": "EVENT",
+    "_look": "mon:362",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 362,
+     "level": 55,
+     "flag": "hi_rq86_met",
+     "at": [
+      59,
+      60
+     ],
+     "shiny": false,
+     "lines": [
+      "Zeke: That Glalie's had me cornered for hours!"
+     ]
+    },
+    "condition": [
+     "hi_rq86_task"
     ],
     "no_tag": true
    },
@@ -2625794,35 +2626131,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq86_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Glalie",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        362
-       ],
-       "levels": [
-        55
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq86_task",
-      "hi_rq86_won",
-      "not:hi_rq86_won"
-     ]
-    },
-    {
-     "text": "Wanda",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq86_done",
       "lines": [
        "Wanda: My brother's safe! Thank you."
@@ -2625833,8 +2626141,7 @@
      },
      "condition": [
       "hi_rq86_task",
-      "hi_rq86_won",
-      "hi_rq86_won",
+      "hi_rq86_met",
       "not:hi_rq86_done"
      ]
     },
@@ -2625854,9 +2626161,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Irida",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_irida.png",
      "event": {
       "flag": "hi_db_mmo5_brief",
       "lines": [
@@ -2631036,13 +2631343,13 @@
    "cccc............................cccc",
    "cccc...........................ccccc",
    "ccccc..........................ccccc",
-   "ccccc..........................ccccc",
+   "ccccc.N........................ccccc",
    "ccccc..........................ccccc",
    "cccccc........................cccccc",
-   "cccccc........................cccccc",
+   "ccccccN..N....................cccccc",
    "ccccccc......................ccccccc",
    "cccccccc....................cccccccc",
-   "ccccccccc..................ccccccccc",
+   "cccccccccN.................ccccccccc",
    "cccccccccc................cccccccccc",
    "cccccccccccc............cccccccccccc",
    "ccccccccccccccc......ccccccccccccccc",
@@ -2631089,6 +2631396,78 @@
      "hi_heatran_caught",
      "not:hi_iron_plate"
     ]
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 3,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 1,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 2,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_2"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 4,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_4"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {
