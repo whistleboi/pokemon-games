@@ -2558706,7 +2558706,7 @@
      "event": {
       "flag": "hi_rq45_task",
       "lines": [
-       "Anthe: Shellos of the east and west sea - show me?"
+       "Anthe: Shellos of the west sea (the Fieldlands) and the east sea (the Coastlands) - show me both?"
       ]
      },
      "condition": [
@@ -2558730,23 +2558730,9 @@
      },
      "condition": [
       "hi_rq45_task",
-      "party_has:422",
+      "world:hisui_requests:form:422:normal",
+      "world:hisui_requests:form:422:east",
       "not:hi_rq45_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq45_task",
-      "not:hi_rq45_done",
-      "not:party_has:422"
      ]
     },
     {
@@ -2558771,7 +2558757,7 @@
      "event": {
       "flag": "hi_rq24_task",
       "lines": [
-       "Anthe: Hippopotas give me ideas! Show me a male and a female?"
+       "Anthe: Hippopotas give me ideas! Show me a male and a female - both with you?"
       ]
      },
      "condition": [
@@ -2558797,23 +2558783,9 @@
      },
      "condition": [
       "hi_rq24_task",
-      "party_has:449",
+      "world:hisui_requests:gender:449:M",
+      "world:hisui_requests:gender:449:F",
       "not:hi_rq24_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq24_task",
-      "not:hi_rq24_done",
-      "not:party_has:449"
      ]
     },
     {
@@ -2631364,13 +2631336,13 @@
    "cccc............................cccc",
    "cccc...........................ccccc",
    "ccccc..........................ccccc",
-   "ccccc..........................ccccc",
+   "ccccc.N........................ccccc",
    "ccccc..........................ccccc",
    "cccccc........................cccccc",
-   "cccccc........................cccccc",
+   "ccccccN..N....................cccccc",
    "ccccccc......................ccccccc",
    "cccccccc....................cccccccc",
-   "ccccccccc..................ccccccccc",
+   "cccccccccN.................ccccccccc",
    "cccccccccc................cccccccccc",
    "cccccccccccc............cccccccccccc",
    "ccccccccccccccc......ccccccccccccccc",
@@ -2631417,6 +2631389,78 @@
      "hi_heatran_caught",
      "not:hi_iron_plate"
     ]
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 3,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 1,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 2,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_2"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 4,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_4"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {

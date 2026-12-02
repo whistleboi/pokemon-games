@@ -74,7 +74,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
     "GRUELING_GROVE": {"id": 416, "name": "Alpha Vespiquen", "level": 60, "victory_flag": "hi_vespiquen_beaten",
                        "condition": "hi_volo_lead", "won": ["The alpha Vespiquen drops - something gleams where it hovered."]},
     "LAVA_DOME_SANCTUM": {"id": 485, "name": "Heatran", "level": 70, "victory_flag": "hi_heatran_caught",
-                          "condition": "hi_heatran_task", "won": ["The fire around Heatran dies down."]},
+                          "condition": "hi_heatran_doused", "won": ["Heatran's glow dims. It's calm."]},   # (its four fires out first: Jordan 12-02)
     "SNOWPOINT_TEMPLE_B2": {"id": 486, "name": "Regigigas", "level": 70, "victory_flag": "hi_regigigas_caught",
                             "condition": "hi_plate_door", "won": ["Regigigas goes still."]},
     "HISUI_TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
@@ -279,6 +279,8 @@ def main():
             e["area_boss"] = b
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
+        if (geo.get(gk) or {}).get("area", "")[:9] == "ha_area03" and key not in TOWNS:   # (Jordan 12-02, #45: the Coastlands'
+            e["alt_forms"] = {"enabled": True, "weights": {"422_east": 1.0, "423_east": 1.0}}   #  Shellos are the East Sea's)
         if (geo.get(gk) or {}).get("area", "")[:9] in MMO_STEP:   # (batch 8: Mai's investigation there - the storm, PLA's)
             ar = geo[gk]["area"][:9]
             e["story_weather"] = [{"when": ["hi_db_mmo%d_brief" % MMO_STEP[ar], "not:hi_mmo_done_" + ar],

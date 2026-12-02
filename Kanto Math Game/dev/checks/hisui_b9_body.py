@@ -207,4 +207,32 @@ opp = [int(p.id) for p in (getattr(foes, "horde", None) or getattr(foes, "oppone
 check(type(foes).__name__ == "HordeBattleState" or "HordeBattleState" in type(cur).__name__ or opp.count(489) == 3,
       f"Seaside Hollow: three Phione at once - a horde battle ({type(cur).__name__}, {opp})")
 story.player_team[:] = team0
+fires = every(lambda e: e.get("douse"))
+for k2 in [k2 for k2 in flags if k2.startswith("hi_fire_")] + ["hi_heatran_doused"]:
+    flags.pop(k2, None)
+heardf = []
+for _k, c in fires:
+    HR.event(_St(), c["event"], [], heardf.append)
+story.current_area_key = "LAVA_DOME_SANCTUM"
+hb = story.get_current_area_data().get("area_boss") or {}
+check(len(fires) == 4 and all(k2 == "LAVA_DOME_SANCTUM" for k2, _c in fires) and flags.get("hi_heatran_doused")
+      and hb.get("condition") == "hi_heatran_doused" and "last fire" in heardf[-1][-1],
+      "Heatran's fire barrier: four fires put out with mud, then Heatran (Jordan 12-02)")
+m = _mon(449); m.gender = "M"
+f2 = _mon(449); f2.gender = "F"
+story.player_team[:] = [m]
+g1 = HR.condition(story, "gender:449:M") and not HR.condition(story, "gender:449:F")
+story.player_team[:] = [m, f2]
+k, c = asks[24]
+d24 = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq24_done"]
+check(g1 and d24 and live(dict(d24[0], condition=[x for x in d24[0]["condition"] if "gender" in x])),
+      "#24: a male AND a female Hippopotas (Jordan 12-02)")
+w = _mon(422); e = _mon(422); e.form = "east"
+story.player_team[:] = [w, e]
+k, c = asks[45]
+d45 = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq45_done"]
+check(d45 and live(dict(d45[0], condition=[x for x in d45[0]["condition"] if "form:" in x]))
+      and (g.loader.area_data["STORY_PROGRESSION"]["GINKGO_LANDING"].get("alt_forms") or {}).get("weights", {}).get("422_east") == 1.0,
+      "#45: West and East Sea Shellos; East Sea Shellos in the Coastlands (Jordan 12-02)")
+story.player_team[:] = team0
 print(f"##### {len(fails)} failures")

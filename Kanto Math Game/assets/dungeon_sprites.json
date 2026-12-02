@@ -400,6 +400,7 @@
     "ICE_ROCK:Volo": {"sheet": "hi_volo.png"},
     "ISLESPY_SHORE:A wisp": {"pokemon": 607},
     "ISLESPY_SHORE:Massive mass outbreak": {"pokemon": 201},
+    "LAVA_DOME_SANCTUM:A wall of fire": {"pokemon": 126},
     "LAVA_DOME_SANCTUM:Warden Iscan": {"sheet": "hi_iscan.png"},
     "LUNKERS_LAIR:A wisp": {"pokemon": 607},
     "MOONVIEW_ARENA:A wisp": {"pokemon": 607},

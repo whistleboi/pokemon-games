@@ -1869,8 +1869,8 @@ for _m in MAPS.values():
 # Thundurus, Landorus; Enamorus once the three are caught). Levels: the game's own tables (the legends Lv. 70; the
 # story's alpha Vespiquen isn't in them: 60), teams its trainer files (trdata_trainer09_02 Kamado, 10_01 Volo).
 # Places opened here (shut till now): the Lava Dome Sanctum off Firespit Island, Turnback Cave off Spring Path, the
-# Snowpoint Temple's B1 / B2 behind the Plate Door. Left out: Heatran's fire barrier that PLA has you break with mud balls
-# before the battle (the Hisui session OK'd it) - Heatran is fought straight away. Arceus is a Noble battle (Azure Balms,
+# Snowpoint Temple's B1 / B2 behind the Plate Door. Heatran's fire barrier (Jordan 12-02): four fires to put out with mud
+# first - in the batch 9 block. Arceus is a Noble battle (Azure Balms,
 # noble.BALMS), then gives itself to you.
 POST = "beat_hisui_champion"
 DEX_DONE = W + "dex_complete"   # (the Hisui Pokedex caught: asked of the Hisui session 12-02)
@@ -2609,6 +2609,18 @@ _rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat
     battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
 _dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
 _dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+# Heatran's fire barrier (Jordan 12-02, PLA's mission 22): four fires ring Heatran in the Lava Dome Sanctum - mud from the
+# cave floor puts each out (PLA: Mud Balls thrown); all four out -> hi_heatran_doused, and Heatran can be fought
+# (hisui_areas LAVA_DOME_SANCTUM's condition).
+_hx, _hy = LAVA["boss_spot"]
+for _i, (_dx, _dy) in enumerate(((-3, 0), (3, 0), (0, -3), (0, 3)), 1):
+    try:
+        _fx, _fy = _reach_near(LAVA, _hx + _dx, _hy + _dy)
+    except ValueError:
+        _fx, _fy = _open_near("LAVA_DOME_SANCTUM", _hx + _dx, _hy + _dy)
+    _add(LAVA, "LAVA_DOME_SANCTUM", _fx, _fy, _ev("A wall of fire", "mon:126", {
+        "world": "hisui_requests", "douse": _i, "of": 4, "prefix": "hi_fire_", "done": "hi_heatran_doused", "lines": []},
+        ["hi_heatran_task", "not:hi_fire_%d" % _i], no_tag=True))
 _show(62, "Dagero", V_M, ("J", 36, 38), 3, 387, ["Dagero: My river photo has a Pokemon with a pair of leaves on its head."
                                                  " Find it and show me?"],
       ["Dagero: A Turtwig! That's the one."], cond=["hi_rq44_done"])   # (Jordan 12-02: it's Turtwig)
@@ -2787,13 +2799,16 @@ _rq(94, "Cogita", COGITA, ("ANCIENT_RETREAT", 41, 27), 5, ["Cogita: Four beings 
     ["Cogita: All four. This Reveal Glass shows their other forms."], gift={"REVEAL_GLASS": 1}, cond=["beat_hisui_champion"])
 # -- people only, for the Hisui session's systems (shops, clothier, hairdresser, farm, photos): the request done sets
 # the flag its system reads; each check is a party check here
-_show(24, "Anthe", "sheet:hi_anthe.png", ("J", 46, 26), 2, 449, ["Anthe: Hippopotas give me ideas! Show me a male and a"
-                                                                 " female?"],
-      ["Anthe: Brilliant! New clothes are coming."], flag_also=["hi_clothier_open"])
+_rq(24, "Anthe", "sheet:hi_anthe.png", ("J", 46, 26), 2, ["Anthe: Hippopotas give me ideas! Show me a male and a female"
+                                                          " - both with you?"],
+    [_RQW + "gender:449:M", _RQW + "gender:449:F"], ["Anthe: Brilliant! New clothes are coming."],
+    gift={"STAR_PIECE": 1}, flag_also=["hi_clothier_open"])   # (Jordan 12-02: the real check - one of each)
 _show(63, "Anthe", "sheet:hi_anthe.png", ("J", 46, 30), 1, 413, ["Anthe: A Wormadam wears its cloak so well. Show me?"],
       ["Anthe: So fashionable!"], cond=["hi_rq24_done"])
-_show(45, "Anthe", "sheet:hi_anthe.png", ("J", 48, 28), 3, 422, ["Anthe: Shellos of the east and west sea - show me?"],
-      ["Anthe: Such colours!"], cond=["hi_rq24_done"])
+_rq(45, "Anthe", "sheet:hi_anthe.png", ("J", 48, 28), 3, ["Anthe: Shellos of the west sea (the Fieldlands) and the east sea"
+                                                          " (the Coastlands) - show me both?"],
+    [_RQW + "form:422:normal", _RQW + "form:422:east"], ["Anthe: Such colours!"], gift={"STAR_PIECE": 1},
+    cond=["hi_rq24_done"])   # (Jordan 12-02: both seas; East Sea Shellos live in the Coastlands - hisui_areas alt_forms)
 _rq(70, "Anthe", "sheet:hi_anthe.png", ("J", 50, 26), 4, ["Anthe: Red, Blue and Green Shards from the distortions - one"
                                                            " of each, for new colours?"],
     [_RQW + "item:RED_SHARD:1", _RQW + "item:BLUE_SHARD:1", _RQW + "item:GREEN_SHARD:1"], ["Anthe: New colours!"],
