@@ -297,7 +297,7 @@ check(d73 and {"world:hisui_requests:form:412:normal", "world:hisui_requests:for
 
 print("10) the missing battle portraits (Jordan's directions via the hub, 12-02)")
 from src.states.overworld.common import _trainer_sprite, _start_event_battle
-for nm in ("ress", "security", "beni", "cogita"):
+for nm in ("ress", "security", "beni", "cogita", "mai"):
     img = _trainer_sprite(g, nm + ".png")
     check(img is not None and img.get_width() > 0, f"{nm}.png loads as a battle portrait")
 used = {c["event"]["battle"].get("sprite") for _k, c in every(lambda e: isinstance(e.get("battle"), dict))}
