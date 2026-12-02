@@ -131,6 +131,43 @@ for _ in range(8):
 check(getattr(t, "player", (0, 99))[1] <= 36, f"you cross the canal on its covered bridge (column {_bx}, now at {getattr(t, 'player', None)})")
 t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/hisui_05_canal_bridge.png")
 
+print("4) the pilot's Obsidian Fieldlands: Aspiration Hill (Fieldlands Camp inside) and Horseshoe Plains, edge to edge")
+_f = {k: _map(k) for k in ("ASPIRATION_HILL", "HORSESHOE_PLAINS")}
+_ga, _gh = _geo["ASPIRATION_HILL"], _geo["HORSESHOE_PLAINS"]
+_grass = sum(r.count('"') for r in _gh["rows"])
+check(_ga["area"] == _gh["area"] == "ha_area01" and _ga["origin"][0] + _ga["w"] == _gh["origin"][0] and _grass > 500,
+      f"both from ha_area01, joined on tile column {_gh['origin'][0]}; Horseshoe Plains' tall grass from the game's detail maps ({_grass} tiles)")
+_camp = [p["name"] for p in _ga["places"]]
+check("Fieldlands Camp" in _camp and "Aspiration Hill" in _camp, f"Aspiration Hill's map holds the camp ({_camp})")
+_wt.custom(g).update(_f)
+for _k, _o in (("ASPIRATION_HILL", "HORSESHOE_PLAINS"), ("HORSESHOE_PLAINS", "ASPIRATION_HILL")):
+    _saved.setdefault(_k, _sp.get(_k))
+    _sp[_k] = {"name": _k.replace("_", " ").title(), "region": "HISUI", "travel_options": [{"text": _o, "target_area": _o}]}
+_maps.update(_f)
+_p = next(p for p in _gh["places"] if p["name"] == "Horseshoe Plains")
+at = _open_near("HORSESHOE_PLAINS", _p["x"], _p["y"])
+t = town("HORSESHOE_PLAINS", at, face=(0, -1))
+if isinstance(t, _WTS):
+    check(t._live() is not None, "Horseshoe Plains draws live (ground, rocks, trees, tall grass clumps)")
+    start = tuple(t.player)
+    for _ in range(3):
+        t.step(0, -1); settle(16)
+    check(tuple(t.player) != start, f"you walk Horseshoe Plains ({start} -> {tuple(t.player)})")
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/hisui_06_horseshoe_plains.png")
+
+print("5) the pilot's rooms at 1 m a tile: the Galaxy Hall's floors, your quarters, the Craftworks")
+for _k in ("GALAXY_HALL_B1", "GALAXY_HALL_1F", "GALAXY_HALL_2F", "GALAXY_HALL_3F", "YOUR_QUARTERS", "CRAFTWORKS"):
+    _e = _geo[_k]
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
+    _open = sum(r.count(".") for r in _e["rows"])
+    _out = [d for d in _e["doors"] if d.get("to") == "JUBILIFE_VILLAGE" or d.get("kind") == "stairs"]
+    check(_sc is not None and _sc.indoor and _open > 40 and _out,
+          f"{_k}: {_e['w']} x {_e['h']} m, {_open} open, drawn indoors; ways out {[d.get('to') for d in _out][:4]}")
+_jd = {d.get("to") for d in _geo["JUBILIFE_VILLAGE"]["doors"]}
+check({"GALAXY_HALL_1F", "GALAXY_HALL_3F", "YOUR_QUARTERS", "CRAFTWORKS"} <= _jd,
+      "Jubilife's doors (the game's own scene links) lead into the Galaxy Hall (front and rooftop), your quarters, the Craftworks")
+
+
 for _k, _v in _saved.items():   # (the stand-ins out again)
     if _v is None:
         _sp.pop(_k, None)
