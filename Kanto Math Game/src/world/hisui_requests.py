@@ -7,6 +7,7 @@ Conditions "world:hisui_requests:<arg>":
 - "gender:<id>:<M|F>": a Pokemon of that species and gender with you.
 - "move_type:<TYPE>": a Pokemon with you knows a move of that type (#42: a Water-type move).
 - "form:<id>:<form>": a Pokemon of that species and form with you ("normal" = its plain form: West Sea Shellos).
+- "fresh:<flag>": a daily meeting not had today (a "meet" with "daily": the flag holds the day it was last met).
 - "starter:<id>": the Hisui starter you picked was that one (the starter screen's flag "starter_hisui").
 Events {"world": "hisui_requests", ...}:
 - "give": <species>, "flag", "gift", "lines": hand over one of that species from your team (never your last Pokemon).
@@ -41,6 +42,9 @@ def condition(story, arg):
         _, sid, form = arg.split(":")
         return any(p and int(p.id) == int(sid) and str(getattr(p, "form", "normal") or "normal").lower() == form.lower()
                    for p in story.player_team)
+    if arg.startswith("fresh:"):
+        import datetime
+        return story.story_flags.get(arg[6:]) != datetime.date.today().isoformat()
     if arg.startswith("starter:"):
         return int(story.story_flags.get("starter_hisui") or 0) == int(arg[8:])
     if arg.startswith("gender:"):
@@ -123,7 +127,8 @@ def event(state, ev, lines, show):
         return game.change_state(battle)
     if ev.get("meet"):
         if ev.get("flag"):
-            story.story_flags[ev["flag"]] = True
+            import datetime
+            story.story_flags[ev["flag"]] = datetime.date.today().isoformat() if ev.get("daily") else True
         from src.pokemon.data import Pokemon
         raw = game.loader.fetch_specific(int(ev["meet"]), is_shiny=bool(ev.get("shiny")))
         p = Pokemon(raw, game.assets, size_mult=3.125)

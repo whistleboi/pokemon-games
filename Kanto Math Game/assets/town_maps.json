@@ -2561712,7 +2561712,7 @@
    "<.......\".\"..\"\"\"\"\"...cc...............cccccccccccc\"........\"\".....\"\".............................................>",
    "<.........\".\".\"...\"...........\"\"\"..\"..\"ccccccccccc.................\".............................................>",
    "<..........\"\"...\"\"......\"\"\"\".\"\"........ccccccccccc\".\".....\".........\"..\".......\".................................>",
-   "<....\"..\"..\"................\"..\"\"..\"..\".ccccccccc...\".............\"\"..\".\"..\"...\"\"\"....\"\"....................\"....>",
+   "<....\"..\"..\".N..............\"..\"\"..\"..\".ccccccccc...\".............\"\"..\".\"..\"...\"\"\"....\"\"....................\"....>",
    "<....\"..\"..........................\"\"\"\"....ccccc....\".\".\"............\"\"\"...\"......\"\"...\"..................\"......>",
    "<......\"\"\"..................c........\".\"\"\"\"......\".\"...................\"..\"........\"\"..........\"ccccc.\"....\".....>",
    "<.......\".................\"\".........\"\"\".\"\"\"......\"...\".............\"......\".\"..........\".\"...cccccccc\"\".........>",
@@ -2561725,7 +2561725,7 @@
    "<\"\"\".\".\"............\"\"..cc.\"\".\"...............\".......\"\"..\"c\".\".................................cc...\"......\"\"\"\".>",
    "<...\"...............\"\"\"ccccc.\"\".......\"..\"\".\"\".\"\".........cccc......................N........................\"..\">",
    "<....\"\"\"...............cccccc................\".\"\"\".......\"ccccc........\".........................................>",
-   "<...\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....>",
+   "<.N.\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....>",
    "<..\"....................ccccc...\"..\"\"\".\"\"\"..\"\"...\"c.......cccccc..\"...\"...\".\"...\"\".........................\".....>",
    "<..\"\"\"\".\".\"\"...........\".ccc...............\"..\"\".\".c.......cccc\"\"\"c\"...\".\"\"..\"\"\".\"...............................>",
    "<...\"c\"....\"\".\"...\"......ccc..................\"\"..\"\".......ccc\"\".\"c\"\"..\"\"..\"\"....\"..\"............................>",
@@ -2561851,6 +2561851,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      0
+     ],
+     "at": [
+      13,
+      74
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:0"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2561864,6 +2561885,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      1
+     ],
+     "at": [
+      2,
+      87
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:1"
     ],
     "no_tag": true
    }
@@ -2564158,13 +2564200,13 @@
    "ooooooooocccccccccc.....................ccccccccc.............coooooooooccc.............................ccc...cc.............ccccccccc............cccccccc.......c",
    "ooooooooocccccccccc.....................ccccccccc.............coooooooooccccc............................ccc..cc....c.........ccccccc.......ccccccccccccc.........",
    "oooooooooccccccccccc.............cc....cccccccccccc...........cooooooooooc...............................ccc..cc....cc..cc....cccccc.......ccccccccccccc..........",
-   "oooooooooccccccccccc...c................cccccccc.ccc..........cooooooooooccc..............................ccc.cc....cc.cccc..ccccc...........cccccc...............",
+   "oooooooooccccccccccc...c................cccccccc.ccc..........cooooooooooccc.........N....................ccc.cc....cc.cccc..ccccc...........cccccc...............",
    "oooooocccccccccccccc...c............c..cccccccc..c.cc.........cooooooooooocc...............................ccccc....cccccccccccccc................................",
    "oooooccccccccccccccc.................cccccccccc........cccc....ooooooooooo...........cc.....................cccc.....cccccccccccc.................................",
    "ooocccccccccccccccccc.c.................cccccc....cc..cc.......coooooooooo...........cc.....................cccc....cccccccccccc..................................",
    "oocccccccccccccccccccc..................cccccc....c..cc........coooooooooo...............................c..ccccc...ccccccccccc............cccc.cc.............ccc",
    "oooccccccccccccccccccc..................cccccc..ccc..cc........coooooooooo..................................cccccc...ccccccccc...c.............cccc...............",
-   "oocccccccccccccccccccc...................ccccc..ccc..c.........coooooooooo................................c....ccc...ccccccc.....cc......ccc...c..................",
+   "oocccccccccccccccccccc...................ccccc..ccc..c.........coooooooooo............................N...c....ccc...ccccccc.....cc......ccc...c..................",
    "ooccccccccccccccccccc................ccccccccc...c...c........cooooooooooo................................c....ccc..cccccccc.c..........ccc.......................",
    "oooccccccccccccccccc...................ccccccc.......c........coooooooooooo..........N....................cc...cc...cccccccc.c...c......cc........................",
    "oocccccccccccccccccc............c..c..cccccccc...c...cc.......coooooooooooo................................c....cc..cccccccc.c...c......c.........................",
@@ -2564313,6 +2564355,48 @@
     },
     "condition": [
      "world:hisui_collect:wisp:11"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      3
+     ],
+     "at": [
+      85,
+      93
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      2
+     ],
+     "at": [
+      102,
+      99
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:2"
     ],
     "no_tag": true
    },
@@ -2568496,7 +2568580,7 @@
    "<\"\"\"\"..\"\"..\"\"\"cc.cc\"..cc.\"\"\".\".c\"..\"\"\"cc.\"\"\"cc.......................cccc..........cccccccccccccccccoooooooooooooooccccccccccccooooooooooo",
    "<.\".\"......\"\".\"\"\"cc..\".c..\"\"\"\"\"\"\"..\"cc.......\"...............cc.....ccc.........cccccoooooooooocooooooooooooooooooooccccccccccoooooooooooo",
    "<........\".\"...\".cc...\"..\"\"..\"\"\".\".cc\"\".\"...\"\"................c..cccccc......cccooooooooooooooooooooooooooooooooooooooocccccccoooooooooooo",
-   "<....\"...\"...\"\"\"\"cc.\"...\"\"\"\"..\"..\"\"cc.......\"..................cccccccc......coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<....\"...\"...\"\"\"\"cc.\"...\"\"\"\"..\"..\"\"cc.N.....\"..................cccccccc......coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "c.....\"\"\"\"\"\"\".\"\"cc....cc\".\".......cc\"\".........................ccccccc......cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "c.\".\"....\"cc\"\"..cc....c.\".\"...\"\".cc\"\"\"\"........................c.........cccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.\".c.\".\"\"..\"\"\"ccc\"\"\"...\".\"\"\"\"\"\"c.\".........................cc..........cccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2568513,7 +2568597,7 @@
    "ccccc..c..c....c.c............c......c.............c.........ccccccccccoooooooooooooooooooooooooooooooooccccccccccccccccoocccccccccccccccc",
    "cccccccc.cc....c.c............cc.....c........cc..ccc.......cccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc...cc..............ccc....c........c....c.......occoooccccccooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccc...cc..............ccc....c...................ooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc...cc..............ccc....c....N..............ooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc",
    "<ccccccccc...ccc..............cc.....c..................oooooooooooooooooooooooooooooooooooocccccccccc.ccccccccccccccccccccccccccccccccccc",
    "<.......cc.cccc..............ccc......................ooooooooooooooooooooooooooooooooooooooccccccc........cccccccccccc..ccccccccccccccccc",
    "<..........ccc.............ccccc.....................ooooooooooooooooooooooooooooooooooooocccc....c...........cccccc.........ccccccccc.ccc",
@@ -2568663,6 +2568747,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      4
+     ],
+     "at": [
+      38,
+      73
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:4"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2568673,6 +2568778,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:5"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      5
+     ],
+     "at": [
+      42,
+      90
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:5"
     ],
     "no_tag": true
    },
@@ -2571420,7 +2571546,7 @@
    "oooooooooooooooooooooooooooooo.......................................c.............\"\"..\"\"............\".c.......\"\"\".\".\"........\"\".\".coocccc",
    "ooooooooooooooooooooooooooooo..........................\"\"\"c\".c...\"................\"\"..................\"..\"..\"\"....\"\".\"\"...........\"coocccc",
    "ooooooooooooooooooooooooooo.............................\"ccccc\"\"ccc\"......cc..\"\"..\"\"\".........c.......\"..............\"\"..\"c.......\"coocccc",
-   "ooooooooooooooooooooooo...............................ccccccccccccccc.....c...\"c\"\"\".....................\"\".......\"\"..\"...cc.\"....\"\"coocccc",
+   "ooooooooooooooooooooooo...............................ccccccccccccccc.....c...\"c\"\"\".....................\"\"..N....\"\"..\"...cc.\"....\"\"coocccc",
    "oooooooooooooooooo.............\"\"..........\"\"\".....ccccccccccccccccccc.......c...\"\"................\"..\"...c.\"...\"\"\"\"..\".\"c\".\"\"...\"\"coocccc",
    "ooooooooooooooo\"..............\"\"\"..........\"\".\"\"\"cccccccccccccccccccccc...........................\"......\".\"..\"...\"\"\"\".c.c..\".......occccc",
    "oooooooooooo.......\"\"...\"\"\"\"\"\"\"\"\"..........\"\"\"ccccccccccccccccccc.cccccc....................\"c\"\"\"\"\"..\"....\"\"....\"\"..\"\"\"c\".\"\"\"\".\"\"...occccc",
@@ -2571543,6 +2571669,30 @@
     },
     "condition": [
      "world:hisui_collect:unown:s"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A sweet-smelling tree",
+    "action": "EVENT",
+    "_look": "mon:420",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 420,
+     "level": 22,
+     "flag": "hi_tree_cherubi",
+     "at": [
+      108,
+      35
+     ],
+     "shiny": false,
+     "daily": true,
+     "lines": [
+      "A Cherubi drops out of the tree!"
+     ]
+    },
+    "condition": [
+     "world:hisui_requests:fresh:hi_tree_cherubi"
     ],
     "no_tag": true
    },
@@ -2577603,7 +2577753,7 @@
    "ccccccooooooooooooooc..................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccoooooooooooocc......c....................c...c..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccooooooooooooocccc.....c...................cccc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccooooooooooooocccc......ccc........ccc.ccccc......................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccooooooooooooocccc......ccc........ccc.ccccc...................N..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccooooooooooooooccc.........cc.....c..cccc...................................c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccoooooooooooooooccc.........ccc..cc..ccc..............................c..c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccooooooooooooooooooc..........ccccccccc.cc...................cc.....c..c....cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2577612,7 +2577762,7 @@
    "ooooooooooooooooooo...........................cc............................cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooo........................ccc..............................cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooo.........c.......ccc...cccc.........................cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooo..........cc......cccccccccc...................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooo..........cc......cccccccccc................N..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc.........cc......cc.cccccc....................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc...........cc.......cccc....................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc....................ccc.......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2577710,6 +2577860,48 @@
     },
     "condition": [
      "world:hisui_collect:wisp:32"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      5
+     ],
+     "at": [
+      67,
+      47
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:5"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      4
+     ],
+     "at": [
+      62,
+      56
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:4"
     ],
     "no_tag": true
    }
@@ -2580176,7 +2580368,7 @@
    "...............ooooooooooooccccccccccccccc.....................ccccccccc..........cccccc......ccccccc.....ccccccccccccccccccccccccccccccccccccccc",
    "...N...........ooooooooooooooocc.................ccccc.........ccccccccc...........ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "........c......oooooooooooooooc.................ccccccc........ccccc.cc............ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
-   "................ooooooooooooooo.................cccccccc.......cccc...........ccc....cc.......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
+   "................ooooooooooooooo.................cccccccc.......cccc...N.......ccc....cc.......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................cccccccc................c....cccc.............cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................ccccccc..............cccccccccccc.............ccccccc.....ccccccccccccccccccccccccccccccccccccccc",
    ".................oooooooooooooo...c..............cccccc............cccccccccccccc.ccccccccc....cccc.......ccccccccccccccccccccccccccccccccccccccc",
@@ -2580189,7 +2580381,7 @@
    "ccc.................coooooooooooo....c......ccccccc.....ccccccccccccccc.................cccccc..cccc..c...ccc..cccccccccccccccccccccccccccccccccc",
    "cc......c............cooooooooooo.c.........ccccccc......cccccc....cc...c.............cc.ccccc..cc.ccccc.......cccccccccccccccccccccccccccccccccc",
    "cc...................cooooooooooo..........cccccccc........cccc.......................cc...cc..cc......c.......cccccccccccccccccccccccccccccccccc",
-   "cc...................coooooooooooc.........ccccccc..........cc.................................cc................cccccccccccccccccccccccccccccccc",
+   "cc...................coooooooooooc.........ccccccc..........cc...................N.............cc................cccccccccccccccccccccccccccccccc",
    "cc..c...........c.....cooooooooooc...........ccc..............................................cc..c....ccccc......ccccccccccccccccccccccccccccccc",
    "cc....................cooooooooooc.............c..c.......ccccc..............................ccc.cc...cc..cccccc..ccccccccccccccccccccccccccccccc",
    "c.....................cooooooooooo.......................cccccc.c.........................cccccc.c....c.....cccc.Nccccccccccccccccccccccccccccccc",
@@ -2580217,7 +2580409,7 @@
    "..cc...........................................ccooooooooooooooc.....ccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "..c.............................................coooooooooooooocc...cccccccccccc...........cc...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".............c...................cc...............coooooooooooooc.....cccccccccc...........cc.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "....c............................cc................ooooooooooooocc.......ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "....c...........N................cc................ooooooooooooocc.......ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..ccc............cc....c.........cc...........c....coooooooooooooc...........ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "vvvvvvvvvvvvvvvvvcc..ccc.vvvvvvvvccvvvvvvvvvv.vvvvvcooooooooooooocccc........vvvvvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
@@ -2580372,6 +2580564,48 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      1
+     ],
+     "at": [
+      70,
+      66
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      0
+     ],
+     "at": [
+      81,
+      79
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:0"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2580399,6 +2580633,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      3
+     ],
+     "at": [
+      16,
+      107
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:3"
     ],
     "no_tag": true
    }
@@ -2581507,7 +2581762,7 @@
    "<.........cc................................................oo............................N.............................cccoooooooooooooooo.....>",
    "<.........c..cc......................................................................................................c.....cooooooooooooooo.....>",
    "<.........cc.....................c...................................c...............c..c................c..............cc..ooooooooooooooo.....>",
-   "<..........cccc.....................................................ccc................................................ccc..ooooooooooooooo.....>",
+   "<..........cccc.................N...................................ccc................................................ccc..ooooooooooooooo.....>",
    "<....................................................................c..............oo..oo..ooo.................c.......cc..ccooooooooooooo.....>",
    "<....................................................................................oooooooooooooo..........cc..............ccoooooooooooo.....>",
    "<..........................................cc........................................oooooooooooooooo........ccc...............ccoooooooooo.....>",
@@ -2581702,6 +2581957,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_008"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      2
+     ],
+     "at": [
+      32,
+      64
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:2"
     ],
     "no_tag": true
    },
@@ -2583433,7 +2583709,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................oooooooooo.............................cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc.....................N.............c..oooooooooo............................cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc......................................ooooooooo.............................c.>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ooooooo................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ooooooo.....................N..........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc..................c..........................oooooo..............................ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc................................................o...................................c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccc..cc............................................>",
@@ -2583522,6 +2583798,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      4
+     ],
+     "at": [
+      123,
+      72
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:4"
     ],
     "no_tag": true
    },
@@ -2583864,7 +2584161,7 @@
    ".............sssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "...........\"ssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<.......\"..\"sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
-   "<...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
+   "<.N.........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<c..........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<.......\"\"\"\"\"sssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
@@ -2583987,6 +2584284,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      5
+     ],
+     "at": [
+      2,
+      69
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:5"
     ],
     "no_tag": true
    }
@@ -2587685,11 +2588003,11 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................sssssssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................ssssss...s>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c..................................................ssssssc.c.>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..ccc................................................sssssssc..\">",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..ccc........................................N.......sssssssc..\">",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cc...c.................................................sssssss.ccc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c................................ccc.........................ssssssssssss>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...c................................ccc........................sssssssssssss>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................ccc........................sssssssssssss>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................ccc...N....................sssssssssssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccvvvvvvvvvvvvvvvv.vvvvvvvccvvvvvvvvvvvvvvvcvvvvvc.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv>"
   ],
   "exits": {
@@ -2587807,6 +2588125,48 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      1
+     ],
+     "at": [
+      115,
+      114
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      0
+     ],
+     "at": [
+      100,
+      118
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:0"
     ],
     "no_tag": true
    }
@@ -2593467,7 +2593827,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc...............................cssssssssscssssssssss..csssss",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccc...................................ssssssscssssssssssccc.sss>",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc..................................sssssscssssssssss..cs\"ss>",
-   "ccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc...cc..cc.........................ss..scssssssssssssss\"\"s>",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc...cc..cc.........................ss..scsssssNssssssss\"\"s>",
    "ccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc.................................ss...ssssssssssssss\"\"\"s>",
    "ccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc.cc..................................ssssssssssssss\"ss\">",
    "cccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccc.....................................ssssssssssss..c\"s>",
@@ -2594327,6 +2594687,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:47"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      2
+     ],
+     "at": [
+      122,
+      106
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:2"
     ],
     "no_tag": true
    }
@@ -2601600,7 +2601981,7 @@
    "..cccccccccccc......c.......c................................c...c..............oooo............ccc..............................>",
    "..cccccccccccc...............................................c...................................c............................c.c>",
    "..ccccccccccccc..............................................cc..................................................................>",
-   "...ccccccccccccc.ccc.........................................c...................................................................>",
+   "...ccccccccccccc.ccc.........................................c.......................................................N...........>",
    "....ccc..cccccccccccc...c...c...............................ccc.cc...............................................................>",
    "..........ccccccccccccc.....................................ccc.ccc..............................................................>",
    "...........ccccccccccccc..cc..............................cc.c..ccc..............................................................>",
@@ -2601730,6 +2602111,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:48"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      3
+     ],
+     "at": [
+      117,
+      55
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:3"
     ],
     "no_tag": true
    },
@@ -2606184,7 +2606586,7 @@
    "<................cc.\"///\"c\"c.............N......c..\"\"\"\"\"\"\"..................ccccccccc/cccccccccccccccccccccccccccccccccccccc...............>",
    "<................cc..ccc\"\"\"\"............................\"\"\"\"\"\".........c..c.ccccccccc.cccccccccccccccccccccccccccccccccccccc...............>",
    "c.c.cc.c.c.c.....cccccccccc.............\"\"...c.\".......\"\"\"\"\"\"...............c.cc....cc..cccccccccccccccccccccccccccccccccccc...............>",
-   "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\".............................c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
+   "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\"..............N..............c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
    "<...cc.....c....ccccc............c.....\"\"\"...\"\"\"..ccc............................cc\"\"\"...........\"cccccccccccccccc...cc..................cc/",
    "<...cc............ccc.....cc...ccN.......\"\"\"..\"\"\"\"ccc\"..\"\".......................cc...c...........\"\"\"\"c.cc.ccc\"c.....c................ccccc/",
    "<.................ccc....cc\"....c.......\"c\"\"cccc\"\"\"cc..\"\"\".......................cc...c............\"\".........\"\"\"...................ccccccc/",
@@ -2606369,6 +2606771,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      3
+     ],
+     "at": [
+      63,
+      103
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:3"
     ],
     "no_tag": true
    },
@@ -2607721,8 +2608144,8 @@
    "cccccccccccccccccccccc.\"\"\"....cccc.........ccccccccccccc..................................ccc.......cccc\"c........ccccccccccccc.......ccccc/c...c....>",
    "cccccccccccccccccccccc.......cccccc........cccccc.cccccc/ccccc.../ccc.....................///.......cccccc.......ccccccccccccc...cccc/ccc.......c....>",
    "cccccccccccccccccc.ccc......ccccccc........ccccc...ccccc/cccccccc/cc.......................cc........//........cccccccccccccccccccccc/cc.............>",
-   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......ccccccccccccc.cccccccccN......ccc......>",
-   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc......ccc..N........c.c......>",
+   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......cccccccccccccNcccccccccN......ccc......>",
+   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc....N.ccc..N........c.c......>",
    "cccccccccccccccccc........ccccccccc........ccccc...........................\"\"\"\"...........ccc.......ccc.c.ccccccccc..//....c.c.........c.............>",
    "cccccccccccccccccc........ccccccccc.......cccccc...........................\"\"\"\"\"..........ccc.......ccccccccccccccc..cc....c.c.........c..cc\"\"\"\"\"....>",
    "ccccccccccccccccccc.......ccccccccc........cccccc...........................\"\"\"..........ccccc......cccccccccc.....cccc...................\"c\"\"\".\"\"\"..>",
@@ -2607834,6 +2608257,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      5
+     ],
+     "at": [
+      123,
+      51
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:5"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2607844,6 +2608288,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:80"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      4
+     ],
+     "at": [
+      124,
+      52
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:4"
     ],
     "no_tag": true
    },
@@ -2608306,14 +2608771,14 @@
    "<...ccccc...ccccc/c......\"\"\"\"\"\"ccccc...........c..ccc......cccccccc........ccccccccccccc......cccccccccccccc..cccccccccccc............ccc..>",
    "<..cccccc....\"ccc/ccc......./ccccccc...........c...///.....cccccccc..c...cccccccccccccccccccccccccccccccccc.c...cccccccccc.................>",
    "<..cccccc......cc/cccc....cc/cccc..............ccc..ccc\"\"\"..ccccccc.......cccccccccccccccccccccccccccccccc.......ccccccccc.................>",
-   "c..ccccc..........cccccc..cc/c.................cccc.cccc\"\"\".cccccccc....cccccccccccccccccccccccccccccccccc.....\"cccccccccc.................>",
+   "c..ccccc..........cccccc..cc/c.................cccc.cccc\"\"\".cccccccc....cccccccccccccccccccccccccccccccccc.....\"cccccccccc..............N..>",
    "<.cccccc........\"\"\"\"ccccc.c................\"\"\".cccccc.cccc...ccccccc...cccccccccccccccccccccccccccccccccc..c.c\"ccccccccccc.................>",
    "<.cccccc........\"\"\"\"\"cccccc..............\"\"\"\"\"cccccc..cccc...cccccccccccccccccccccccccccccccccccccccc......ccc/cccccccccccc................>",
    "<.ccccc...........\"..cccc................\"\"\".ccccccc..cccc...ccccccccccccccccccccccccccccccccccccccc......cccc/ccc..cc..ccc................c",
    "<..cccc.............cccc..................\"\"/cccccccc.///..c.ccccccccccccccccccccccccccccccccccccccccc..cccccc.c.......ccccc..............cc",
    "c..cccc.............cccc...................c/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccc.............cc",
    "c.ccccc.............///..................ccc/c.cccccccccccccccccccc......cccccc..cccccc.ccccc.ccccccccccccccc...cc........cc..............cc",
-   "<.cccccc......c.....ccc......c.........ccccc...cccccccccccccccc..............cc..cccccc.......\"\"..cccccccc................................cc",
+   "<.cccccc......c.....ccc......c.........ccccc...cccccccccccccccc..............cc..cccccc.......\"\"..cccccccc..............N.................cc",
    "<.ccccc.............ccc.......cc/...../ccccc.cccccccccccccccccc............/.....ccccccc......\"\"\"\"...cccc\"\"................................c",
    "<.cccc..............cccc.......c/ccc.c/ccccccccccccccccccccccccc..ccc.....cc.....cccc./.........\"\"\"......\"..................................",
    "<.cccc...............ccc.......c/ccc...ccccccccccccccccccccccccc..ccc.....c.....cccc..ccc.\"\"c...\"\".........................................>",
@@ -2608484,6 +2608949,48 @@
     },
     "condition": [
      "hi_rq87_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      1
+     ],
+     "at": [
+      136,
+      58
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      0
+     ],
+     "at": [
+      120,
+      65
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:0"
     ],
     "no_tag": true
    },
@@ -2611083,7 +2611590,7 @@
    "<....cc......c.......ccccc...................ccc.............c................ccc.ccccc........................c.....cccccccc...........cc/c",
    "<....c..............ccccccc..........cc.....ccccc.............c..............cccccccc.................................ccccccc/cc...........>",
    "<..................cccccccc/......ccccc...ccccccc............./......c.......ccccccc................................/..cccccc/.cccc/cc.....>",
-   "<...cc\"cccccc.cc..ccccccccc/c....cccccc.ccccccccc.............c...c/cccc.....ccc.....................................c.cccccc........cc....c",
+   "<...cc\"cccccc.cc..ccccccccc/c....cccccc.ccccccccc.............c...c/cccc.....ccc..................N..................c.cccccc........cc....c",
    "...\"\"cccccccccccccccccccc...c....cccccccccccccccc............cc...c.cc........cc........................................cccccc........c..ccc",
    "c\"\"\"ccccccccccccccccccc..........ccccccccccccccccc..........ccc..ccc.....................................................ccccc........c..ccc",
    "c\"\"cccccccccccccccccccc\"..\"\"\"\"...ccccccccccccccccc.........cccc.ccc......................................................ccccccc......c...cc",
@@ -2611200,6 +2611707,27 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      2
+     ],
+     "at": [
+      98,
+      10
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:2"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Volo",
@@ -2616512,7 +2617040,7 @@
    "<.............................///.cc/.........cc.......................................................................>",
    "<.............................ccc..c/.........cc........c..............................................................>",
    "..............................cccccc..........cc........c..............................................................>",
-   "<............................ccccccc..........cc.......................................................................>",
+   "<............................ccccccc..........cc............................................N..........................>",
    "<.......................\"\"\"..ccccccc...........c.......................................................................>",
    "<......................\"\"\"\"\"cccccccc............cc.....................................................................>",
    "<....................\"\"\"......ccccccc............ccccn.................................................................>",
@@ -2616780,6 +2617308,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      1
+     ],
+     "at": [
+      92,
+      107
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:1"
     ],
     "no_tag": true
    }
@@ -2620075,7 +2620624,7 @@
    "<ooooooooooooooooo\"\"\"\".../c.c..c/ccc...\"..c.....cooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
    "<ooooooooooooooooocccc.......ccc...c...\".ccc....ccoooooooooooooccccccccccccccccccccccccccccccccccccccccccccccc",
    "<Nooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<.ooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<Nooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.Noooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..Nooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...ooooooooooooooocccccc.c/..........\"\"\"\"ccc\"\".\"\"\"\"ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2620161,6 +2620710,25 @@
     "no_tag": true
    },
    {
+    "text": "A snowy patch",
+    "action": "EVENT",
+    "_look": "mon:220",
+    "event": {
+     "flag": "hi_rq76_b",
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "lines": [
+      "Your Swinub digs... a mushroom!"
+     ]
+    },
+    "condition": [
+     "hi_rq76_task",
+     "party_has:220"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Unown",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2620174,6 +2620742,27 @@
     },
     "condition": [
      "world:hisui_collect:unown:u"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      4
+     ],
+     "at": [
+      12,
+      104
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:4"
     ],
     "no_tag": true
    },
@@ -2620234,25 +2620823,6 @@
     "_look": "mon:220",
     "event": {
      "flag": "hi_rq76_a",
-     "gift_item": {
-      "TINY_MUSHROOM": 1
-     },
-     "lines": [
-      "Your Swinub digs... a mushroom!"
-     ]
-    },
-    "condition": [
-     "hi_rq76_task",
-     "party_has:220"
-    ],
-    "no_tag": true
-   },
-   {
-    "text": "A snowy patch",
-    "action": "EVENT",
-    "_look": "mon:220",
-    "event": {
-     "flag": "hi_rq76_b",
      "gift_item": {
       "TINY_MUSHROOM": 1
      },
@@ -2620668,7 +2621238,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc...c..................................................................cc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccc...c.......................c.............ccccc.......................ccc..>",
    "cccccccccccccccccccccccccccccccccccccccccccc............c..............................cccc..................c.....c...c",
-   "ccccccccccccccccccccccccccccccccccccccccccc.............................................cc........................cc...c",
+   "ccccccccccccccccccccccccccccccccccccccccccc................................N............cc........................cc...c",
    "cccccccccccccccccccccccccccccccccccccccccc...../...............................c.........................c........cc...c",
    "cccccccccccccccccccccccccccccccccccccccccc.....................cc......................................................c",
    "cccccccccccccccccccccccccccccccccccccccccc....c........................................................................>",
@@ -2620763,6 +2621333,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      5
+     ],
+     "at": [
+      75,
+      76
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:5"
     ],
     "no_tag": true
    },
@@ -2621614,7 +2622205,7 @@
    "<................................cc...\"\"\"..............\"....\"........................\"\"\".........\".....................>",
    "<................................cc..\"\".\"\"\".............\"\"...\"\".....................\"..\".......\".......................>",
    "<.................................c..\"\"....\"\".............\"...\"\".cc..........\"\"\".\"..\"\"...\"\"\".\"\"\".......................>",
-   "<........................./...c......\"\"\"...\"\"\"..........c.\"....\"ccc.....\"\"..\"\"\"..\"\".\"\"\"................................>",
+   "<........................./...c......\"\"\"..N\"\"\"..........c.\"....\"ccc.....\"\"..\"\"\"..\"\".\"\"\"................................>",
    "<............................ccc......\"\"\"\"\"\"\"...........c..cc....\".\".\".\"....\"......\"\"\".\"...............................>",
    "<.....................c......cc..........\"\"\"\".............cccc......\".......\".......\"\".\"...............................>",
    "<..................../.......ccc...........\"\"\"\"\".......c..ccc................\"\"......\".................................>",
@@ -2621735,6 +2622326,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      3
+     ],
+     "at": [
+      42,
+      65
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:3"
     ],
     "no_tag": true
    },
@@ -2623088,7 +2623700,7 @@
    "<...................................................................................................cccc...cccccccccccccccc........cc...///.",
    "<....................................................................................................cc.c...ccccccccccccc...............cccc",
    "<.............................................................................................................ccccccccccc.........cc....cccc",
-   "<..............................................................................................................cccccccccc........cccc.....cc",
+   "<..........................................................................N...................................cccccccccc........cccc.....cc",
    "<..........................................N....................................................................cccccccc.........ccc......cc",
    "<................................................................................................................cccccc......../cccc........",
    "<.................................................................................................................cccc.............c........",
@@ -2623184,7 +2623796,7 @@
    "<...........................................................\"\"..\"\"....\"\".............cc.................cccccccccccccccccccccccccccccccccccc",
    "<............................................................\"\".\"\"..................ccc.................cccccccccccccccccccccccccccccccccccc",
    "<.............................................................\"\"\"\"............c/ccc.cc................cccccccccccccccccccccccccccccccccccccc",
-   "<..............................................................\"\".............c/cccccc..............cccccccccccccccccccccccccccccccccccccccc",
+   "<........................N.....................................\"\".............c/cccccc..............cccccccccccccccccccccccccccccccccccccccc",
    "<.............................................................................c/c.cccc..............cccccccccccccccccccccccccccccccccccccccc",
    "<..................................................................c/.........c.................../ccccccccccccccccccccccccccccccccccccccccc",
    "<............................................................./ccccc/cccc...c....................c/ccccccccccccccccccccccccccccccccccccccccc",
@@ -2623224,6 +2623836,27 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      0
+     ],
+     "at": [
+      75,
+      7
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:0"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2623337,6 +2623970,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      2
+     ],
+     "at": [
+      25,
+      103
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:2"
     ],
     "no_tag": true
    }

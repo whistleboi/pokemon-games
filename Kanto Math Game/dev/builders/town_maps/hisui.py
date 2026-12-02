@@ -2615,6 +2615,18 @@ _rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat
     battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
 _dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
 _dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+# The close-out's species gaps (12-02): space-time distortions at the file's wormhole spots (src/world/hisui_distortions.py:
+# some days, one spot per area; the look a Porygon stand-in for the swirl) and Cherubi where the file's spawner stands in
+# The Heartwood (once a day - PLA's tree Pokemon have no tree data in our dumps).
+for _area, _dd in COLLECT.get("distortions", {}).items():
+    for _n, (_mk, _x, _y) in enumerate(_dd["spots"]):
+        _spot9(_mk, _x, _y, _ev("A space-time distortion", "mon:137", {"world": "hisui_distortions", "spot": [_area, _n],
+                                                                           "at": [], "lines": []},
+                                ["world:hisui_distortions:spot:%s:%d" % (_area, _n)], no_tag=True))
+for _mk, _x, _y, _lo, _hi in COLLECT.get("cherubi", []):
+    _spot9(_mk, _x, _y, _ev("A sweet-smelling tree", "mon:420", dict(_meet(420, _lo, "hi_tree_cherubi"), daily=True,
+                                                                     lines=["A Cherubi drops out of the tree!"]),
+                            ["world:hisui_requests:fresh:hi_tree_cherubi"], no_tag=True))
 # Heatran's fire barrier (Jordan 12-02, PLA's mission 22): four fires ring Heatran in the Lava Dome Sanctum - mud from the
 # cave floor puts each out (PLA: Mud Balls thrown); all four out -> hi_heatran_doused, and Heatran can be fought
 # (hisui_areas LAVA_DOME_SANCTUM's condition).
