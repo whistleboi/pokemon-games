@@ -27,7 +27,18 @@ ZENDER = {
     "adaman": "_c_pokemon_legends_arceus_adaman_ow_sprite_by_zender1752_djgc91n-fullview.jpg",
     "irida": "_c_pokemon_legends_arceus_irida_ow_sprite_by_zender1752_djgc91g-fullview.jpg",
     "volo": "_c_pokemon_legends_volo_overoworld_sprite_by_zender1752_dkp59kw-fullview.jpg",
-    # rei: Zender1752's "Pokemon Legends - Rei Overworld sprite" (deviantart 871707362) - not saved in sources yet
+    "rei": "pokemon_legends_rei_overworld_sprite_by_zender1752_deezppe-fullview.jpg",
+}
+
+# Jordan's 12-01 DeviantArt saves in sources/hisui (Essentials 4 x 4 PNGs, 64 px cells, shadows drawn in), named by
+# Jordan from the numbered contact sheet (1-23 in file-name order).
+JORDAN = {
+    "tao_hua": "dm15raz", "rye": "dm15rb5", "ress": "dm15rb8", "anthe": "dm15rbe", "pesselle": "dm15rbm",
+    "melli": "dm15rbr", "townsfolk_7": "dm1uugk", "townsfolk_8": "dm1uugu", "townsfolk_9": "dm1uugy",
+    "townsfolk_10": "dm1uuh5", "townsfolk_11": "dm1uv4f", "cyllene": "dm1uv4m", "beni": "dm1uv4q-2396",
+    "townsfolk_14": "dm1uv4q-b8e2", "vessa": "dm1uv4q-d59c", "townsfolk_16": "dm1uv51-302f",
+    "townsfolk_17": "dm1uv51-68b5", "colza": "dm1uv54", "townsfolk_19": "dm1uv5d", "townsfolk_20": "dm1uv5l",
+    "townsfolk_21": "dm1uv5r-1b12", "townsfolk_22": "dm1uv5r-4784", "townsfolk_23": "dm1uv5r-5dc7",
 }
 
 PACK = "Pokemon Legends Apotheosis Resource Pack"
@@ -115,9 +126,15 @@ def main():
             zender(os.path.join(src, f), os.path.join(out, "hi_%s.png" % name))
         except ValueError as e:
             bad.append(str(e))
+    for name, pre in JORDAN.items():
+        hits = sorted(f for f in os.listdir(src) if f.startswith(pre) and f.endswith(".png"))
+        if len(hits) != 1:
+            bad.append("%s: %d files start %s" % (name, len(hits), pre))
+            continue
+        shutil.copyfile(os.path.join(src, hits[0]), os.path.join(out, "hi_%s.png" % name))
     for name, f in APOTHEOSIS.items():
         shutil.copyfile(os.path.join(src, PACK, "Characters", f), os.path.join(out, "hi_%s.png" % name))
-    print("wrote %d Zender + %d Apotheosis sheets%s" % (len(ZENDER) - len(bad), len(APOTHEOSIS),
+    print("wrote %d Zender + Jordan's + %d Apotheosis sheets%s" % (len(ZENDER) + len(JORDAN) - len(bad), len(APOTHEOSIS),
                                                         ("; failed: " + "; ".join(bad)) if bad else ""))
 
 
