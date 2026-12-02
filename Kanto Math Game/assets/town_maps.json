@@ -2551518,6 +2551518,19 @@
     "call": [
      "(Jubilife Village: wooden houses, busy streets, and a tall hall over everything.)"
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "hi_senior_battled",
+     "not:hi_pilot_end"
+    ],
+    "flag": "hi_pilot_end",
+    "cast": [],
+    "call": [
+     "(Word comes down from the Galaxy Hall: the Commander's next orders will take you deeper into Hisui.)",
+     "(That's as far as Hisui goes for now - more of it is on its way! Explore Jubilife and the Fieldlands until then.)"
+    ]
    }
   ],
   "barred": [

@@ -341,6 +341,11 @@ _add(_r["craftworks"], "CRAFTWORKS", 4, 8, {"text": "Anvin", "action": "SHOP", "
 JUB["scenes"] = [
     {"trigger": "enter", "condition": ["hi_to_village", "not:hi_village_seen"], "flag": "hi_village_seen", "cast": [],
      "call": ["(Jubilife Village: wooden houses, busy streets, and a tall hall over everything.)"]},
+    # (the pilot's end, 12-01 - Jordan: Hisui shows on the start screen now; the rest of Hisui comes batch by batch)
+    {"trigger": "enter", "condition": ["hi_senior_battled", "not:hi_pilot_end"], "flag": "hi_pilot_end", "cast": [],
+     "call": ["(Word comes down from the Galaxy Hall: the Commander's next orders will take you deeper into Hisui.)",
+              "(That's as far as Hisui goes for now - more of it is on its way! Explore Jubilife and the Fieldlands"
+              " until then.)"]},
 ]
 # The front gate closes the Fieldlands till you have a partner (Laventon's there with the three).
 JUB["barred"] = [{"tiles": [[80, y] for y in range(26, 31)], "look": "unseen",

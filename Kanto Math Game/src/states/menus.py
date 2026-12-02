@@ -329,7 +329,7 @@ class RegionSelectionState(GameState):
     COLS = 3
     # The side areas each region opens up later (shown on its card).
     SUB_REGIONS = {"KANTO": ("Sevii Islands",),   # (Orre is a region of its own now, with its own card)
-                   "SINNOH": ("Hisui",), "UNOVA": ("Decolore Islands",),
+                   "UNOVA": ("Decolore Islands",),   # (Hisui: a region of its own from 12-01, its own card)
                    "GALAR": ("Isle of Armor", "Crown Tundra"), "PALDEA": ("Kitakami", "Blueberry Academy")}
 
     def __init__(self, game, mode="new", return_state=None, first=None, host=None):

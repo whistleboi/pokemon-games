@@ -23,7 +23,6 @@ g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
 BATTLES = ("TrainerIntroState", "TrainerBattleState")
-g.loader.area_data["REGION_START"]["HISUI"]["hidden"] = False   # (the region is hidden till Jordan opens it: shown here)
 
 
 def caught(*ids):
@@ -153,5 +152,9 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 settle(300)
 check(flags.get("hi_senior_battled"), "the pilot's last battle won")
-g.loader.area_data["REGION_START"]["HISUI"]["hidden"] = True
+_end = next((sc for sc in _tm["HISUI_JUBILIFE"].get("scenes", []) if sc.get("flag") == "hi_pilot_end"), {})
+if not flags.get("hi_pilot_end"):   # (it plays as you're back on the map after the battle; else on your next visit)
+    t = town("HISUI_JUBILIFE", (47, 66), face=(0, -1)); settle(200)
+check(flags.get("hi_pilot_end") and any("more of it is on its way" in x for x in _end.get("call", [])),
+      "the pilot's end: Jubilife tells you more of Hisui is coming")
 print(f"##### {len(fails)} failures")
