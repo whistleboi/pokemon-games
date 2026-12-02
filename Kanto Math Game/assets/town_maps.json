@@ -2563226,17 +2563226,17 @@
    "<c.............................c..c....................................cccccc................cccc......cc..c.........ccccccccccccccoooooooooooooo",
    "<.........cc......................c...........................ccccccccccc..............cc......ccc.....c.............cccccccccccccccooooooooooooo",
    "<......c..........................c..c...................c..ccccccccccc................cc.......cc....cc.............cccccccccccccccooooooooooooo",
-   "<............................ccc.c.c.cc...................ccc.....cccc..................c......cccc..cc....c.........cccccccccccccccooooooooooooo",
+   "<............................ccc.c.c.cc...................ccc.....cccc..................c.N....cccc..cc....c.........cccccccccccccccooooooooooooo",
    "<.....c......................cccc..cc.............................cc..........................ccccccccc...ccc.....ccccccccccccccccccooooooooooooo",
    "<.....cc.......................cc....................c......c..........................c...........ccccc..........ccccccccccccccccccooooooooooooo",
    "<.....c........................c.................cc...c....cc.......c.......ccc.....................ccccccc.....ccccccccccccccccccccooooooooooooo",
    "cc.............................c.....................cccc..ccc.....cc.......ccc....................cccc...c...c.ccccccccccccccccccccccooooooooooo",
    "cccc...........................c......................c....c.................c....................ccccc.......ccccccccccccccccccccccccooooooooooo",
-   "ccccccc........................cc...............................................c........c...cc...ccccc........c..ccccccccccccccccccccooooooooooo",
+   "ccccccc........................cc...............................................c........c...cc...ccccc.N......c..ccccccccccccccccccccooooooooooo",
    "cccccccc.......................cc..............................................ccc...c...c........ccD.c............ccccccccccccccccccoooooooooooo",
    "cccccccccc.....................cc.........c.......................c.............cc.......cccc......................cccccccccccccccccccooooooooooo",
    "cccccccccc....................ccc.........c......................cc....................ccccccc.............ccc......ccccccccccccccccccooooooooooo",
-   "ccccccccccc...................cc.............................c.........................ccccccD............ccccc.....ccccccccccccccccccooooooooooo",
+   "ccccccccccc...................cc.............................c.........................ccccccD..N.........ccccc.....ccccccccccccccccccooooooooooo",
    "ccccccccccc...................cc.............................cc........................c..cc..............Dcccc......cccccccccccccccccooooooooooo",
    "cccccccccccccc........c..cc...cc.......c..........cc........cccccccccc.............c.......................cccc.......cccccccccccccccccoooooooooo",
    "ccccccccccccccc.......c.......cc...c..............cc...c....ccccccccccc..................cc.................c..........ccccccccccccccccoooooooooo",
@@ -2563268,6 +2563268,36 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Diamond Clan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Diamond Clan: Adaman leads us. Arezu tends Lord Lilligant - don't get between those two and a bad mood!"
+     ]
+    },
+    "_look": "sheet:hi_diamond_clan.png"
+   },
+   {
+    "text": "Diamond Clan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Diamond Clan: Lord Lilligant dances when the bog flowers bloom. Not lately, though..."
+     ]
+    },
+    "_look": "sheet:hi_diamond_clan.png"
+   },
+   {
+    "text": "Diamond Clan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Diamond Clan: We follow the god of time. The Galaxy Team just builds fences and calls it progress."
+     ]
+    },
+    "_look": "sheet:hi_diamond_clan.png"
+   },
    [
     {
      "text": "Warden Arezu",
@@ -2563880,7 +2563910,7 @@
      "cccc.vcccc",
      "cccc...ccc",
      "ccc....ccc",
-     "cccc....cc",
+     "cccc.N..cc",
      "cccc.ccccc",
      "ccc...cccc",
      "ccc....ccc",
@@ -2563905,7 +2563935,18 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     {
+      "text": "Diamond Clan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Diamond Clan: The tent's warm. Sit, if you like - outsiders rarely come in."
+       ]
+      },
+      "_look": "sheet:hi_diamond_clan.png"
+     }
+    ],
     "edge_to": {},
     "theme": "room"
    },
@@ -2564523,7 +2564564,7 @@
     {
      "text": "Coin",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_coin.png",
      "event": {
       "flag": "hi_coin_battled",
       "heal": true,
@@ -2569173,7 +2569214,7 @@
    "<.....................ooooooooooooccccc.........cc.......................cc......ccccc...............cc.....................cccc.c.ccc...cccccccc",
    "<.....................oooooooooooooooc..........cc........................c......c.c..................c......................ccc.c.........cccccc",
    "<......................oooooooooooooooc.........cc...................c...........c.c...................c....c.............c..ccc...........cccccc",
-   "<.........c....c........cooooooooooooocc...........................................c..c................c.....................ccc.c.........cccccc",
+   "<.........c....c........cooooooooooooocc...........................................c..c........N.......c.....................ccc.c.........cccccc",
    "<........cc...c..........coooooooooooooocc................cc.......................c................................c........c.cc..........cccccc",
    "<........cc................coooooooooooooocc...cc.......c.cc.......................cc.......................................cc.............cccccc",
    "<..........................cooooooooooooooocccccoc......c...................\".....c...................c.....................cc..............ccccc",
@@ -2569363,7 +2569404,17 @@
       "hi_ride_ursaluna"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Pearl Clan",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pearl Clan: Calaba's herbs cure anything. Except her temper."
+     ]
+    },
+    "_look": "sheet:hi_pearl_clan.png"
+   }
   ],
   "edge_to": {
    "38,0": [
