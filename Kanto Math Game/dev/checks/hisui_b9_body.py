@@ -391,14 +391,23 @@ check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo L
 print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
 from src.core import music as _mu
 MJ = json.load(open("assets/music/hisui/music.json", encoding="utf-8"))
-check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/music/hisui/%s.ogg" % t) for t in list(MJ["areas"].values()) + list(MJ["rooms"].values())),
-      f"every walked map has its area's own track ({len(MJ['areas'])} maps, {len(set(MJ['areas'].values()))} tracks)")
-day = {MJ["areas"][k] for k in ("HORSESHOE_PLAINS", "GOLDEN_LOWLANDS", "GINKGO_LANDING", "WAYWARD_WOOD", "WHITEOUT_VALLEY")}
+_names = lambda t: list(t.values()) if isinstance(t, dict) else [t]
+_all = [n for t in list(MJ["areas"].values()) + list(MJ["rooms"].values()) for n in _names(t)]
+check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/music/hisui/%s.ogg" % t) for t in _all),
+      f"every walked map has its area's own track ({len(MJ['areas'])} maps, {len(set(_all))} tracks)")
+_fields = [MJ["areas"][k] for k in ("HORSESHOE_PLAINS", "GOLDEN_LOWLANDS", "GINKGO_LANDING", "WAYWARD_WOOD", "WHITEOUT_VALLEY")]
+day = {t.get("DAY") if isinstance(t, dict) else t for t in _fields}
 check(len(day) == 5, f"the five field areas play five different themes (each its own Wwise switch, not their shared parent) ({sorted(day)})")
+check(all(isinstance(t, dict) and t.get("NIGHT") == "ha_fi_cmn_night" and "EVE" not in t for t in _fields),
+      "the field areas: PLA's night theme at night, no evening piece (EVE falls back to DAY; 328fbfb23)")
 mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
 story.current_area_key = "HORSESHOE_PLAINS"
-tr = mm.region_track("route", "HISUI")
-check(tr and tr.replace("\\", "/").endswith("hisui/ha_fi_area01_day.ogg"), f"on the Horseshoe Plains: the Fieldlands' theme ({tr})")
+_tod0 = g.assets.__dict__.get("time_of_day")
+for _tod, _want in (("", "ha_fi_area01_day"), ("eve", "ha_fi_area01_day"), ("night", "ha_fi_cmn_night")):
+    g.assets.time_of_day = (lambda now=None, _t=_tod: _t)
+    tr = mm.region_track("route", "HISUI")
+    check(tr and tr.replace("\\", "/").endswith("hisui/%s.ogg" % _want), f"on the Horseshoe Plains at {_tod or 'day'}: {_want} ({tr})")
+(setattr(g.assets, "time_of_day", _tod0) if _tod0 else g.assets.__dict__.pop("time_of_day", None))
 check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
       "the Galaxy Hall and the clans' tents their own themes")
 print(f"##### {len(fails)} failures")

@@ -4,8 +4,11 @@ src/core/music.py region_track - each walked map plays its Legends: Arceus area'
 The tracks (assets/music/hisui/*.ogg) come from kanto_handoff/hisui_rom_tools/plamusic.py ("ogg"), Legends: Arceus's own
 Wwise banks: each area's field event (AreaSettings' BGM table) -> its own music switch, never its parent (the areas'
 switches share one parent: climbing it reached every area's music). Which map is which area: the builder's
-hisui_geo.json "area" (ha_area01, ha_area02_s01 ...). Our music.json has no time of day, so a field area plays its DAY
-theme (PLA's morning / evening / night pieces aren't used).
+hisui_geo.json "area" (ha_area01, ha_area02_s01 ...). Time of day (12-02, the hub's clock fix 328fbfb23: region_track picks
+DAY / EVE / NIGHT by the game clock): each field area's AreaSettings slots are its own DAY theme, then the five areas'
+shared HA_FI_CMN_MORNING, HA_FI_CMN_NIGHT and HA_FI_CMN_NIGHT_LATE. A field area is {"DAY": its theme, "NIGHT":
+ha_fi_cmn_night}; PLA has no evening piece (EVE falls back to DAY), and our clock has no MORNING or late-night key, so the
+morning and late-night pieces aren't used. No sub-area has time slots: they keep one track.
 Where the file reuses one piece, so does this (TRACK below): the cave theme of ha_area01_s01 also in ha_area02_s02 and
 ha_area05_s03; the settlement theme of ha_area02_s01 (Diamond) also in ha_area05_s04 (Pearl). Areas whose event reaches
 no stream of its own (ha_area03_s01, ha_area03_s04, ha_area04_s04, ha_area05_s02) play their field area's theme.
@@ -20,13 +23,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
+NIGHT = "ha_fi_cmn_night"
+
+
+def _field(day):
+    return {"DAY": day, "NIGHT": NIGHT}
+
+
 TRACK = {"ha_area00": "ha_fi_area00", "ha_area00_s01": "ha_fi_area00_s01",
-         "ha_area01": "ha_fi_area01_day", "ha_area01_s01": "ha_fi_area01_s01",
-         "ha_area02": "ha_fi_area02_day", "ha_area02_s01": "ha_fi_area02_r07", "ha_area02_s02": "ha_fi_area01_s01",
-         "ha_area03": "ha_fi_area03_day", "ha_area03_s02": "ha_fi_area03_s02", "ha_area03_s03": "ha_fi_area03_r08",
-         "ha_area04": "ha_fi_area04_day", "ha_area04_s01": "ha_fi_area04_s01", "ha_area04_s02": "ha_fi_area04_s02",
+         "ha_area01": _field("ha_fi_area01_day"), "ha_area01_s01": "ha_fi_area01_s01",
+         "ha_area02": _field("ha_fi_area02_day"), "ha_area02_s01": "ha_fi_area02_r07", "ha_area02_s02": "ha_fi_area01_s01",
+         "ha_area03": _field("ha_fi_area03_day"), "ha_area03_s02": "ha_fi_area03_s02", "ha_area03_s03": "ha_fi_area03_r08",
+         "ha_area04": _field("ha_fi_area04_day"), "ha_area04_s01": "ha_fi_area04_s01", "ha_area04_s02": "ha_fi_area04_s02",
          "ha_area04_s03": "ha_fi_area04_r16",
-         "ha_area05": "ha_fi_area05_day", "ha_area05_s01": "ha_fi_area05_s01", "ha_area05_s03": "ha_fi_area01_s01",
+         "ha_area05": _field("ha_fi_area05_day"), "ha_area05_s01": "ha_fi_area05_s01", "ha_area05_s03": "ha_fi_area01_s01",
          "ha_area05_s04": "ha_fi_area02_r07",
          "ha_area06": "ha_fi_area06"}
 ROOMS = {"HISUI_JUBILIFE:hall_1f": "GALAXY_HALL_1F", "HISUI_JUBILIFE:hall_b1": "GALAXY_HALL_B1",
@@ -66,9 +76,10 @@ def main():
         if t:
             rooms[room] = t
     out_dir = os.path.join(GAME, "assets", "music", "hisui")
-    missing = sorted({t for t in list(areas.values()) + list(rooms.values())
+    names = [n for t in list(areas.values()) + list(rooms.values()) for n in (t.values() if isinstance(t, dict) else [t])]
+    missing = sorted({t for t in names
                       if not os.path.exists(os.path.join(out_dir, t + ".ogg"))})
-    data = {"_about": "Hisui's soundtrack: Legends: Arceus's own field music, each area's own switch's piece (its DAY theme),"
+    data = {"_about": "Hisui's soundtrack: Legends: Arceus's own field music, each area's own switch's piece (a field area: its DAY theme and, by the clock, PLA's night theme),"
                       " converted by kanto_handoff/hisui_rom_tools/plamusic.py; dev/builders/hisui_music.py (src/core/music.py"
                       " region_track reads this).",
             "areas": dict(sorted(areas.items())), "rooms": rooms}
