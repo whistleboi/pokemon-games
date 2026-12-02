@@ -169,7 +169,7 @@ check({"GALAXY_HALL_1F", "GALAXY_HALL_3F", "YOUR_QUARTERS", "CRAFTWORKS"} <= _jd
 
 
 print("6) batch 1: the whole Obsidian Fieldlands, 16 maps on Jordan's 4 x 4 grid, joined edge to edge")
-_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area01"}
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area01" and e.get("outdoor")}   # (the field maps; the tunnel is a cave)
 check(len(_fl) == 16 and sum(e["w"] * e["h"] for e in _fl.values()) == 512 * 502,
       f"16 maps cover ha_area01 from tile row 10 down, no gap or overlap ({len(_fl)} maps)")
 _bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
@@ -196,6 +196,44 @@ check(len(_pairs) >= 18, f"neighbouring maps meet with open ground on {len(_pair
 _lv = _fl["LAKE_VERITY"]
 check(sum(r.count("o") for r in _lv["rows"]) > 3000 and _fl["GRANDTREE_ARENA"]["places"],
       "Lake Verity's water and Grandtree Arena's place both come from the file")
+
+
+print("7) batch 1's caves: Oreburrow Tunnel (cut from the cave models under the hill) and Verity Cavern (ha_area01_s01)")
+for _k, _ends in (("OREBURROW_TUNNEL", {"OBSIDIAN_FALLS", "THE_HEARTWOOD_NORTH"}), ("VERITY_CAVERN", {"LAKE_VERITY"})):
+    _e = _geo[_k]
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
+    _to = {d.get("to") for d in _e["doors"]}
+    _R = _e["rows"]
+    _d = _e["doors"]
+    _a, _b = (_d[0]["x"], _d[0]["y"]), (_d[-1]["x"], _d[-1]["y"])
+    _seen, _st = {_a}, [_a]
+    while _st:
+        _x, _y = _st.pop()
+        for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            _n = (_x + _dx, _y + _dy)
+            if 0 <= _n[1] < len(_R) and 0 <= _n[0] < len(_R[0]) and _R[_n[1]][_n[0]] == "." and _n not in _seen:
+                _seen.add(_n)
+                _st.append(_n)
+    check(_sc is not None and _sc.indoor and _ends <= _to and _b in _seen,
+          f"{_k}: drawn as a cave, its ways out {sorted(_to)} joined by its own floor ({len(_seen)} tiles)")
+_back = {d.get("to") for k in ("OBSIDIAN_FALLS", "THE_HEARTWOOD_NORTH", "LAKE_VERITY") for d in _geo[k]["doors"]}
+check({"OREBURROW_TUNNEL", "VERITY_CAVERN"} <= _back, "the field maps' own doors lead back in (the tunnel's two mouths, the cavern's door)")
+_gt = [x for x in _geo["GRANDTREE_ARENA"].get("gates", []) if x["cond"] == "FSYS_NS_BTL_WALL_ENABLE"]
+check(_gt and len(_gt[0]["tiles"]) >= 5, f"Grandtree Arena's Noble wall listed as a story gate ({[(x['name'], len(x['tiles'])) for x in _gt]})")
+
+
+print("8) batch 2: the Crimson Mirelands, 12 maps on Jordan's 3 x 4 grid")
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area02" and e.get("outdoor")}
+check(len(_fl) == 12 and sum(e["w"] * e["h"] for e in _fl.values()) == 430 * 485,
+      f"12 maps cover ha_area02's x 60-490, z 15-500 with no gap or overlap ({len(_fl)} maps)")
+_bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
+        or sum(r.count(".") + r.count('"') for r in e["rows"]) < 1000]
+check(not _bad, f"each draws live and has 1,000+ open tiles ({_bad or 'all'})")
+_pairs = [(a, b) for a in _fl for b in _fl if a != b and _joins(a, b) > 0]
+check(len(_pairs) >= 12, f"neighbours meet with open ground on {len(_pairs)} of 17 shared edges")
+_ds = [p["name"] for p in _fl["DIAMOND_SETTLEMENT"]["places"]]
+check("Diamond Settlement" in _ds and sum(r.count("o") for r in _fl["LAKE_VALOR"]["rows"]) > 2000,
+      f"Diamond Settlement's map holds its place ({sorted(set(_ds))}); Lake Valor and the rivers are water")
 
 
 for _k, _v in _saved.items():   # (the stand-ins out again)
