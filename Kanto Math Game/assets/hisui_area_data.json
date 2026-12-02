@@ -389,6 +389,11 @@
     {
      "text": "Prelude Beach",
      "target_area": "PRELUDE_BEACH"
+    },
+    {
+     "text": "Golden Lowlands",
+     "target_area": "GOLDEN_LOWLANDS",
+     "condition": "world:hisui_story:rank:2"
     }
    ],
    "next_area": "ASPIRATION_HILL"
@@ -1396,6 +1401,763 @@
      "color": "RED"
     }
    ]
+  },
+  "CLOUDPOOL_RIDGE": {
+   "area_type": "wild_route",
+   "route_name": "Cloudpool Ridge",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "DIAMOND_SETTLEMENT"
+    },
+    {
+     "text": "Golden Lowlands",
+     "target_area": "GOLDEN_LOWLANDS"
+    }
+   ],
+   "next_area": "DIAMOND_SETTLEMENT",
+   "battle_type": "grass",
+   "wild_pool_percentages": "CLOUDPOOL_RIDGE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "DIAMOND_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Golden Lowlands",
+     "action": "EXIT",
+     "target_area": "GOLDEN_LOWLANDS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "DIAMOND_SETTLEMENT": {
+   "area_type": "wild_route",
+   "route_name": "Solaceon Ruins",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Cloudpool Ridge",
+     "target_area": "CLOUDPOOL_RIDGE"
+    },
+    {
+     "text": "Lake Valor",
+     "target_area": "HISUI_LAKE_VALOR"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "HISUI_SOLACEON_RUINS"
+    }
+   ],
+   "next_area": "CLOUDPOOL_RIDGE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "DIAMOND_SETTLEMENT_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE NOBLE LILLIGANT",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_ride_ursaluna",
+     "flag_condition": "not hi_lilligant_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Cloudpool Ridge",
+     "action": "EXIT",
+     "target_area": "CLOUDPOOL_RIDGE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lake Valor",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VALOR",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "HISUI_SOLACEON_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2047,
+    "name": "Noble Lilligant",
+    "level": 30,
+    "victory_flag": "hi_lilligant_calmed",
+    "condition": "hi_ride_ursaluna",
+    "no_catch": true,
+    "noble": {
+     "gauge": 5,
+     "balm": "MARSH_BALM"
+    },
+    "won": [
+     "Lilligant's wild dance slows... and it bows, calm again.",
+     "Arezu: Lord Lilligant!"
+    ]
+   }
+  },
+  "HISUI_LAKE_VALOR": {
+   "area_type": "wild_route",
+   "route_name": "Lake Valor",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "DIAMOND_SETTLEMENT"
+    },
+    {
+     "text": "Bolderoll Slope",
+     "target_area": "BOLDEROLL_SLOPE"
+    }
+   ],
+   "next_area": "DIAMOND_SETTLEMENT",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HISUI_LAKE_VALOR_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "DIAMOND_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Bolderoll Slope",
+     "action": "EXIT",
+     "target_area": "BOLDEROLL_SLOPE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "GOLDEN_LOWLANDS": {
+   "area_type": "wild_route",
+   "route_name": "Golden Lowlands",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Cloudpool Ridge",
+     "target_area": "CLOUDPOOL_RIDGE"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "HISUI_SOLACEON_RUINS"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "GAPEJAW_BOG"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "CLOUDPOOL_RIDGE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GOLDEN_LOWLANDS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Cloudpool Ridge",
+     "action": "EXIT",
+     "target_area": "CLOUDPOOL_RIDGE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "HISUI_SOLACEON_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "GAPEJAW_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HISUI_SOLACEON_RUINS": {
+   "area_type": "wild_route",
+   "route_name": "Solaceon Ruins",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "DIAMOND_SETTLEMENT"
+    },
+    {
+     "text": "Golden Lowlands",
+     "target_area": "GOLDEN_LOWLANDS"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SCARLET_BOG"
+    },
+    {
+     "text": "Solaceon Ruins Inside",
+     "target_area": "SOLACEON_RUINS_INSIDE"
+    }
+   ],
+   "next_area": "DIAMOND_SETTLEMENT",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HISUI_SOLACEON_RUINS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "DIAMOND_SETTLEMENT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Golden Lowlands",
+     "action": "EXIT",
+     "target_area": "GOLDEN_LOWLANDS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SCARLET_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Solaceon Ruins Inside",
+     "action": "EXIT",
+     "target_area": "SOLACEON_RUINS_INSIDE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "BOLDEROLL_SLOPE": {
+   "area_type": "wild_route",
+   "route_name": "Bolderoll Slope",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lake Valor",
+     "target_area": "HISUI_LAKE_VALOR"
+    },
+    {
+     "text": "Droning Meadow",
+     "target_area": "DRONING_MEADOW"
+    }
+   ],
+   "next_area": "HISUI_LAKE_VALOR",
+   "battle_type": "grass",
+   "wild_pool_percentages": "BOLDEROLL_SLOPE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lake Valor",
+     "action": "EXIT",
+     "target_area": "HISUI_LAKE_VALOR",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Droning Meadow",
+     "action": "EXIT",
+     "target_area": "DRONING_MEADOW",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "GAPEJAW_BOG": {
+   "area_type": "wild_route",
+   "route_name": "Gapejaw Bog",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Golden Lowlands",
+     "target_area": "GOLDEN_LOWLANDS"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SCARLET_BOG"
+    },
+    {
+     "text": "Holm of Trials",
+     "target_area": "HOLM_OF_TRIALS"
+    }
+   ],
+   "next_area": "GOLDEN_LOWLANDS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GAPEJAW_BOG_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Golden Lowlands",
+     "action": "EXIT",
+     "target_area": "GOLDEN_LOWLANDS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SCARLET_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Holm of Trials",
+     "action": "EXIT",
+     "target_area": "HOLM_OF_TRIALS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SCARLET_BOG": {
+   "area_type": "wild_route",
+   "route_name": "Gapejaw Bog",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "HISUI_SOLACEON_RUINS"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "GAPEJAW_BOG"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SLUDGE_MOUND"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "HISUI_SOLACEON_RUINS",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SCARLET_BOG_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "HISUI_SOLACEON_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "GAPEJAW_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SLUDGE_MOUND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "DRONING_MEADOW": {
+   "area_type": "wild_route",
+   "route_name": "Droning Meadow",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Bolderoll Slope",
+     "target_area": "BOLDEROLL_SLOPE"
+    },
+    {
+     "text": "Ursa’s Ring",
+     "target_area": "URSAS_RING"
+    }
+   ],
+   "next_area": "BOLDEROLL_SLOPE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "DRONING_MEADOW_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Bolderoll Slope",
+     "action": "EXIT",
+     "target_area": "BOLDEROLL_SLOPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ursa’s Ring",
+     "action": "EXIT",
+     "target_area": "URSAS_RING",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HOLM_OF_TRIALS": {
+   "area_type": "wild_route",
+   "route_name": "Holm of Trials",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "GAPEJAW_BOG"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SLUDGE_MOUND"
+    }
+   ],
+   "next_area": "GAPEJAW_BOG",
+   "battle_type": "grass",
+   "wild_pool_percentages": "HOLM_OF_TRIALS_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "GAPEJAW_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SLUDGE_MOUND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SLUDGE_MOUND": {
+   "area_type": "wild_route",
+   "route_name": "Gapejaw Bog",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SCARLET_BOG"
+    },
+    {
+     "text": "Holm of Trials",
+     "target_area": "HOLM_OF_TRIALS"
+    },
+    {
+     "text": "Ursa’s Ring",
+     "target_area": "URSAS_RING"
+    }
+   ],
+   "next_area": "SCARLET_BOG",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SLUDGE_MOUND_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SCARLET_BOG",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Holm of Trials",
+     "action": "EXIT",
+     "target_area": "HOLM_OF_TRIALS",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ursa’s Ring",
+     "action": "EXIT",
+     "target_area": "URSAS_RING",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "URSAS_RING": {
+   "area_type": "wild_route",
+   "route_name": "Ursa’s Ring",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Droning Meadow",
+     "target_area": "DRONING_MEADOW"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "target_area": "SLUDGE_MOUND"
+    }
+   ],
+   "next_area": "DRONING_MEADOW",
+   "battle_type": "grass",
+   "wild_pool_percentages": "URSAS_RING_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE CALABA'S URSALUNA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_calaba_task",
+     "flag_condition": "not hi_ursaluna_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Droning Meadow",
+     "action": "EXIT",
+     "target_area": "DRONING_MEADOW",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Gapejaw Bog",
+     "action": "EXIT",
+     "target_area": "SLUDGE_MOUND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 901,
+    "name": "Calaba's Ursaluna",
+    "level": 26,
+    "victory_flag": "hi_ursaluna_calmed",
+    "condition": "hi_calaba_task",
+    "no_catch": true,
+    "noble": {
+     "gauge": 3,
+     "balm": "MARSH_BALM"
+    },
+    "won": [
+     "Ursaluna's growling stops. It sniffs the balm... and sits down with a happy huff."
+    ]
+   }
+  },
+  "SOLACEON_RUINS_INSIDE": {
+   "area_type": "wild_route",
+   "route_name": "Solaceon Ruins Inside",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Solaceon Ruins",
+     "target_area": "HISUI_SOLACEON_RUINS"
+    }
+   ],
+   "next_area": "HISUI_SOLACEON_RUINS",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SOLACEON_RUINS_INSIDE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Solaceon Ruins",
+     "action": "EXIT",
+     "target_area": "HISUI_SOLACEON_RUINS",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
@@ -1592,5 +2354,201 @@
   "440": 6,
   "242": 5,
   "113": 4
+ },
+ "CLOUDPOOL_RIDGE_PERCENTAGES": {
+  "41": 25,
+  "42": 15,
+  "46": 14,
+  "415": 12,
+  "401": 7,
+  "47": 7,
+  "92": 5,
+  "402": 4,
+  "185": 2,
+  "315": 2,
+  "26": 2,
+  "25": 2,
+  "93": 1,
+  "172": 1,
+  "438": 1
+ },
+ "DIAMOND_SETTLEMENT_PERCENTAGES": {
+  "201": 47,
+  "41": 9,
+  "46": 7,
+  "455": 5,
+  "111": 5,
+  "42": 5,
+  "280": 4,
+  "92": 4,
+  "47": 3,
+  "93": 2,
+  "415": 1,
+  "401": 1,
+  "108": 1,
+  "281": 1,
+  "442": 1,
+  "402": 1,
+  "185": 1,
+  "463": 1,
+  "438": 1
+ },
+ "HISUI_LAKE_VALOR_PERCENTAGES": {
+  "415": 38,
+  "92": 19,
+  "42": 12,
+  "93": 12,
+  "75": 11,
+  "95": 4,
+  "455": 4,
+  "416": 1
+ },
+ "GOLDEN_LOWLANDS_PERCENTAGES": {
+  "92": 37,
+  "46": 18,
+  "54": 11,
+  "401": 9,
+  "47": 7,
+  "406": 7,
+  "455": 4,
+  "402": 4,
+  "41": 2,
+  "93": 1,
+  "42": 1
+ },
+ "HISUI_SOLACEON_RUINS_PERCENTAGES": {
+  "201": 52,
+  "92": 7,
+  "41": 5,
+  "42": 5,
+  "401": 4,
+  "434": 4,
+  "75": 4,
+  "455": 3,
+  "93": 3,
+  "402": 2,
+  "114": 2,
+  "449": 1,
+  "111": 1,
+  "74": 1,
+  "108": 1,
+  "95": 1,
+  "435": 1,
+  "450": 1
+ },
+ "BOLDEROLL_SLOPE_PERCENTAGES": {
+  "114": 20,
+  "415": 20,
+  "42": 16,
+  "92": 12,
+  "455": 9,
+  "93": 6,
+  "406": 6,
+  "416": 3,
+  "46": 3,
+  "315": 3,
+  "47": 1
+ },
+ "GAPEJAW_BOG_PERCENTAGES": {
+  "92": 24,
+  "41": 9,
+  "453": 8,
+  "402": 8,
+  "455": 6,
+  "406": 6,
+  "42": 5,
+  "399": 5,
+  "415": 5,
+  "54": 4,
+  "417": 4,
+  "114": 2,
+  "315": 2,
+  "400": 2,
+  "193": 2,
+  "93": 2,
+  "280": 1,
+  "198": 1,
+  "465": 1,
+  "55": 1
+ },
+ "SCARLET_BOG_PERCENTAGES": {
+  "92": 27,
+  "453": 17,
+  "93": 14,
+  "434": 12,
+  "74": 10,
+  "449": 6,
+  "75": 5,
+  "114": 2,
+  "193": 2,
+  "450": 2,
+  "435": 1,
+  "455": 1,
+  "905": 1
+ },
+ "DRONING_MEADOW_PERCENTAGES": {
+  "92": 27,
+  "93": 12,
+  "46": 10,
+  "399": 9,
+  "548": 8,
+  "406": 6,
+  "47": 5,
+  "400": 4,
+  "216": 4,
+  "417": 4,
+  "455": 4,
+  "315": 3,
+  "193": 3,
+  "175": 1
+ },
+ "HOLM_OF_TRIALS_PERCENTAGES": {
+  "92": 26,
+  "453": 13,
+  "93": 11,
+  "406": 10,
+  "54": 10,
+  "454": 9,
+  "315": 5,
+  "55": 5,
+  "399": 4,
+  "455": 4,
+  "280": 3,
+  "400": 2
+ },
+ "SLUDGE_MOUND_PERCENTAGES": {
+  "92": 23,
+  "548": 15,
+  "455": 13,
+  "93": 11,
+  "453": 11,
+  "54": 11,
+  "454": 5,
+  "55": 5,
+  "193": 2,
+  "389": 2
+ },
+ "URSAS_RING_PERCENTAGES": {
+  "92": 25,
+  "74": 15,
+  "93": 11,
+  "193": 11,
+  "415": 9,
+  "75": 8,
+  "46": 5,
+  "399": 5,
+  "216": 3,
+  "47": 2,
+  "400": 2,
+  "387": 2,
+  "217": 2,
+  "388": 1,
+  "416": 1
+ },
+ "SOLACEON_RUINS_INSIDE_PERCENTAGES": {
+  "201": 96,
+  "415": 1,
+  "41": 1,
+  "42": 1
  }
 }

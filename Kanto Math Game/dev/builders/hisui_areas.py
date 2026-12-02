@@ -17,13 +17,22 @@ sys.path.insert(0, GAME)
 TOWNS = {"PRELUDE_BEACH", "HISUI_JUBILIFE"}
 NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tunnel", "HISUI_LAKE_VERITY": "Lake Verity",
          "SANDGEM_FLATS_SOUTH": "Sandgem Flats", "THE_HEARTWOOD_NORTH": "The Heartwood", "NATURES_PANTRY": "Nature's Pantry"}
-CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui"}
-BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot - the balm-math Noble battle is its own engine card)
+CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
+              ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2"}
+CAMP_MAPS = {"SCARLET_BOG"}   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
+BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a Noble battle - src/world/noble.py)
     "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
                         "condition": "hi_irida_battled", "no_catch": True,
                         "noble": {"gauge": 4, "balm": "FOREST_BALM"},
                         "won": ["Kleavor's frenzy fades. It shakes its axes, looks at you... and lowers them.",
                                 "Lian: Lord Kleavor! You're yourself again!"]},
+    "URSAS_RING": {"id": 901, "name": "Calaba's Ursaluna", "level": 26, "victory_flag": "hi_ursaluna_calmed",
+                   "condition": "hi_calaba_task", "no_catch": True, "noble": {"gauge": 3, "balm": "MARSH_BALM"},
+                   "won": ["Ursaluna's growling stops. It sniffs the balm... and sits down with a happy huff."]},
+    "DIAMOND_SETTLEMENT": {"id": 2047, "name": "Noble Lilligant", "level": 30, "victory_flag": "hi_lilligant_calmed",
+                           "condition": "hi_ride_ursaluna", "no_catch": True, "noble": {"gauge": 5, "balm": "MARSH_BALM"},
+                           "won": ["Lilligant's wild dance slows... and it bows, calm again.",
+                                   "Arezu: Lord Lilligant!"]},
 }
 
 
@@ -46,6 +55,11 @@ def main():
     for key, m in hisui.MAPS.items():
         gk = rev.get(key, key)
         targets = list(dict.fromkeys(t for t in m["exits"].values() if not str(t).startswith(("OUT:", "ROOM:", "BOSS"))))
+        for camp, _xy, rank, _name in hisui.CAMPS.values():   # (travel between the areas: Jubilife's gate, the camps)
+            if key == "HISUI_JUBILIFE" and camp not in targets:
+                targets.append(camp)
+        if key in {c for c, _xy, _r, _n in hisui.CAMPS.values()} | CAMP_MAPS and "HISUI_JUBILIFE" not in targets:
+            targets.append("HISUI_JUBILIFE")
         travel = [dict({"text": name_of(t, rev.get(t, t), geo), "target_area": t},
                        **({"condition": CONDITIONS[(key, t)]} if (key, t) in CONDITIONS else {})) for t in targets]
         e = {"area_type": "town" if key in TOWNS else "wild_route", "route_name": name_of(key, gk, geo), "region": "HISUI",
