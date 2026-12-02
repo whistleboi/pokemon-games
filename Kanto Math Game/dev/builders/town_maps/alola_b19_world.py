@@ -548,3 +548,7 @@ for _key, _at, _first, _list in (
         "text": "Berry pile", "action": "EVENT", "_look": "unseen", "no_tag": True,
         "event": {"world": "alola_side", "berry_pile": {"key": _key, "crab": [739, 41, 44], "first": _first, "berries": _list},
                   "lines": ["(A pile of Berries lies under the Berry tree.)"]}})
+
+# (12-01, walk:alola: the gate to Poni Grove - barred till you're Champion on the map - named as a gated way out too, so the
+#  reach walk sees it as the map does)
+MAPS["PONI_BREAKER_COAST"].setdefault("gated_exits", {})["PONI_GROVE"] = ["beat_alola_champion"]

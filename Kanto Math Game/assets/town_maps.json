@@ -2536781,7 +2536781,12 @@
      "(The gate to Poni Grove is closed. Come back once you're Champion.)"
     ]
    }
-  ]
+  ],
+  "gated_exits": {
+   "PONI_GROVE": [
+    "beat_alola_champion"
+   ]
+  }
  },
  "RUINS_OF_HOPE": {
   "art": [

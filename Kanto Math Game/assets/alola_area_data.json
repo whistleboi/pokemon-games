@@ -690,12 +690,6 @@
       "trainer_pool": [],
       "route_menu": [
         {
-          "text": "STORM THE CASTLE",
-          "action": "GALACTIC_GAUNTLET",
-          "flag_condition": "not rocket_castle_cleared",
-          "color": "GOLD"
-        },
-        {
           "text": "Aether Paradise",
           "action": "EXIT",
           "target_area": "AETHER_PARADISE",
