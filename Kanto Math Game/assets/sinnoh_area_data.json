@@ -3905,14 +3905,14 @@
       "id": "sinnoh_hisui",
       "type": "SIDE",
       "title": "The Hisui Region",
-      "description": "Now that you have the Coal Badge, a space-time rift in Jubilife City leads to ancient Hisui. Catch every Hisuian form and they'll start appearing all over the world.",
+      "description": "Since the League, a space-time rift has opened in Jubilife City. Through it lies Prelude Beach, in the ancient Hisui region.",
       "condition": {
         "required_region": "SINNOH",
-        "flag": "visited_JUBILIFE_CITY",
-        "badge": "COAL"
+        "flag": "beat_sinnoh_champion"
       },
-      "reward": "Hisuian forms everywhere",
-      "completed_flag": "forms_complete_hisuian"
+      "target": "JUBILIFE_CITY",
+      "reward": "A journey to ancient Hisui",
+      "completed_flag": "visited_PRELUDE_BEACH"
     },
     {
       "id": "sinnoh_s_trades",

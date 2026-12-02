@@ -18,11 +18,7 @@ check(all(k in tms for k in sgiven) and len(sgiven) == len(set(sgiven)), "Sinnoh
 check(not (set(sgiven) & sused), f"no Sinnoh Feat TM is also on Sinnoh's maps / people ({sorted(set(sgiven) & sused)})")
 check(not (set(sgiven) & set(tutors.tutor_tms(g, "SINNOH"))), "no Sinnoh Feat TM is a Sinnoh tutor's")
 check(all(_items.describe(i) for f in ft["SINNOH"] for t in f["tiers"] for i in (t[1].get("items") or {})), "every Sinnoh reward item is real")
-var = next(f for f in ft["SINNOH"] if f["id"] == "variants")
-hforms = feats._form_ids(story, var)
-spools = json.load(open("assets/sinnoh_area_data.json", encoding="utf-8"))
-caught_at = {int(p) for k, v in spools.items() if k.endswith("PERCENTAGES") and isinstance(v, dict) for p in v if str(p).isdigit()}
-check(len(hforms) == 16 and hforms <= caught_at, f"Hisuian Variants: all 16 forms, each wild somewhere in Sinnoh / Hisui ({sorted(hforms - caught_at)})")
+check(not any(f["id"] == "variants" for f in ft["SINNOH"]), "no Hisuian Variants Feat in Sinnoh (the forms live in the walked Hisui now, past the rift - 12-01)")
 
 print("SINNOH: chapters follow the story, Twinleaf to the Champion (the order the Journal leads)")
 story.starting_region = "SINNOH"
@@ -95,7 +91,7 @@ for fid in ("poffins", "smash", "berry_picks", "contests", "contest_wins"):
     check(flags.get(feats.tier_flag("SINNOH", f_, 0)), f"Sinnoh: {f_['name']} Bronze paid")
 jn.set_tab("FEATS"); jn.draw()
 check(len(jn.rows) == len(ft["SINNOH"]), "FEATS lists Sinnoh's feats")
-jn.selected = next(i for i, r in enumerate(jn.rows) if r["feat"]["id"] == "variants"); jn.draw()
+jn.selected = next(i for i, r in enumerate(jn.rows) if r["feat"]["id"] == "contests"); jn.draw()
 pygame.image.save(g.screen, os.path.join(S, "quest_book_sinnoh_feats.png"))
 g.change_state(city)
 

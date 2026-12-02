@@ -66,11 +66,14 @@ story.current_area_key = next(k for k, a in prog.items() if str(a.get("region", 
 sm = story.region_missions()
 check(sm and {m.get("region") for m in sm} == {"SINNOH"}, f"Sinnoh shows only Sinnoh missions ({len(sm)})")
 hisui = next(m for m in sm if m["id"] == "sinnoh_hisui")
-story.story_flags["visited_JUBILIFE_CITY"] = True
-story.badges["SINNOH"] = []
-check(not story.check_requirements(hisui["condition"], region="SINNOH"), "Hisui waits for the Coal Badge")
+story.story_flags.pop("beat_sinnoh_champion", None)
+check(not story.check_requirements(hisui["condition"], region="SINNOH"), "Hisui waits for the Sinnoh League")
+story.story_flags["beat_sinnoh_champion"] = True
+check(story.check_requirements(hisui["condition"], region="SINNOH"), "Hisui opens once you're Sinnoh's Champion")
+story.story_flags.pop("beat_sinnoh_champion", None)
+check(hisui.get("target") == "JUBILIFE_CITY" and hisui.get("completed_flag") == "visited_PRELUDE_BEACH",
+      "Hisui's mission points to Jubilife's rift and ends at Prelude Beach (the walked Hisui)")
 story.badges["SINNOH"] = ["COAL"]
-check(story.check_requirements(hisui["condition"], region="SINNOH"), "Hisui opens with the Coal Badge")
 story.badges["KANTO"] = ["BOULDER", "CASCADE", "THUNDER", "RAINBOW", "SOUL", "MARSH", "VOLCANO", "EARTH"]
 check(len(story.badges["SINNOH"]) == 1 and story.check_requirements({"badges_less": 2}, region="SINNOH"),
       "a region's missions count that region's badges only")
