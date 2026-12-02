@@ -10,13 +10,18 @@ Conditions:
 - "rank:<n>": the Galaxy Team star rank reached (story.badges["HISUI"] holds "STAR_1".."STAR_10").
 
 Events:
+- {"world": "hisui_story", "press": [door, mark]}: a mark pressed on one of Snowpoint Temple's doors (SEALS): the door
+  opens (flag hi_door_<door>) once the whole order is pressed right; a wrong mark starts it again.
 - {"world": "hisui_story", "runaway": <species>}: one of Laventon's three caught back (Prelude Beach) - a flag each.
 - {"world": "hisui_story", "rank": <n>}: the Galaxy Team rank goes up to n stars (Cyllene; the obedience level and the
   badge case's star page follow: REGION_START "ranks" / "obey_levels").
 """
 from src.world.unova_story import female
 
-RUNAWAYS = (722, 155, 501)   # (Rowlet, Cyndaquil, Oshawott: Laventon's three, lost on Prelude Beach)
+RUNAWAYS = (722, 155, 501)
+# Snowpoint Temple's great doors (2F): the titans' marks in order, as the statues before each show (PLA's own orders)
+SEALS = {"d1": ("ROCK", "STEEL", "ICE"), "d2": ("ICE", "ROCK", "STEEL", "ROCK", "ICE"),
+         "d3": ("STEEL", "ICE", "ROCK", "ICE", "STEEL", "ROCK")}   # (Rowlet, Cyndaquil, Oshawott: Laventon's three, lost on Prelude Beach)
 
 
 def caught_ids(story):
@@ -54,6 +59,20 @@ def event(state, ev, lines, show):
         left = sum(1 for s in RUNAWAYS if not story.story_flags.get("hi_runaway_%d" % s))
         out.append("Laventon: Splendid! Only %d more to go!" % left if left else
                    "Laventon: That's all three! Come, come - back to me, if you would!")
+    if ev.get("press"):   # (a mark pressed on a temple door: right so far, all of it, or wrong - start again)
+        door, mark = ev["press"]
+        want = SEALS[door]
+        seq = list(story.story_flags.get("hi_seq_" + door) or []) + [mark]
+        if tuple(seq) != want[:len(seq)]:
+            story.story_flags["hi_seq_" + door] = []
+            out.append("The panels flash... and go dark. (Start again from the first mark.)")
+        elif len(seq) == len(want):
+            story.story_flags["hi_seq_" + door] = []
+            story.story_flags["hi_door_" + door] = True
+            out.append("The panels glow - and the great door grinds open!")
+        else:
+            story.story_flags["hi_seq_" + door] = seq
+            out.append("The %s panel lights up. (%d of %d)" % (mark.title(), len(seq), len(want)))
     if ev.get("mount") is not None:   # (a ride given: you're on it - src/world/hisui_rides.py)
         story.story_flags["hi_mount"] = ev["mount"]
     if ev.get("rank"):

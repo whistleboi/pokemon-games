@@ -37,7 +37,10 @@ def _forms():
     return out
 
 
-OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE"}   # (a hollow with no spawners of its own in the file: the shore's Pokemon)
+OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE",
+           # (Snowpoint Temple's floors: no spawners of their own in our dumps - the Glacier Terrace beside it, batch 5)
+           "SNOWPOINT_TEMPLE_1F": "GLACIER_TERRACE", "SNOWPOINT_TEMPLE_2F": "GLACIER_TERRACE",
+           "SNOWPOINT_TEMPLE_TOP": "GLACIER_TERRACE"}   # (a hollow with no spawners of its own in the file: the shore's Pokemon)
 
 
 def pool(key, geo_key, water=False):
