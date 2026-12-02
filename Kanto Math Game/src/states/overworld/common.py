@@ -711,6 +711,7 @@ def _run_story_event(state, key, check, show):
         new.current_hp = new.get_max_hp()
         new.caught_region = story.get_current_region()
         new.caught_area = story.current_area_key   # (Hisui 12-02: where it was caught)
+        new.size = __import__("src.pokemon.data", fromlist=["roll_size"]).roll_size()   # (its size, kept from now)
         if tr.get("item"):
             new.held_item = tr["item"]
             from src.pokemon import items as _itemlib

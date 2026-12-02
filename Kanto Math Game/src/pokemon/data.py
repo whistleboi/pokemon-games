@@ -101,8 +101,8 @@ class Pokemon:
         # (Hisui, Jordan 12-02) where it was caught (an area key; None before 12-02), its size (0-255, Scarlet / Violet's
         # scale - SIZE_CLASSES), and whether it's an alpha (bigger, stronger: battles draw it larger, its stats x ALPHA_BOOST)
         self.caught_area = None
-        self.size = roll_size()
-        self.alpha = False
+        self.size = None   # (rolled only where it's kept - a catch, a save: never here, so no region's seeded rolls move)
+        self.alpha = False   # (an alpha loaded from a save has its stats; its sprite isn't scaled up until make_alpha)
         # The day it was caught, met or hatched (11-25, for Black 2's Hip Waders: "caught today"): a new Pokemon is
         # today's; a saved one keeps its own; one from a save made before this has none.
         self.caught_date = __import__("datetime").date.today().isoformat()

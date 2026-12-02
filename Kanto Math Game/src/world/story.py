@@ -32,6 +32,15 @@ class Bag(dict):
         return Bag(self)
 
 
+
+def _kept_size(p):
+    """A Pokemon's 0-255 size as it's saved: rolled now if it has none yet (a catch rolls it; an older save's Pokemon gets
+    its roll at its next save, then keeps it - Hisui, 12-02)."""
+    if getattr(p, "size", None) is None:
+        from src.pokemon.data import roll_size
+        p.size = roll_size()
+    return p.size
+
 class StoryManager:
     """Tracks the player's progress through the story."""
 
@@ -1704,7 +1713,7 @@ class StoryManager:
         return obj
 
     @staticmethod
-    def _pokemon_record(p):
+    def _pokemon_record(p):   # (see _kept_size below: a Pokemon's size is rolled the first time it's kept)
         # (a Mega / Primal form lasts a battle, or a real-time minute: it's saved as the form it goes back to)
         form = (getattr(p, "_form_state", None) or {}).get("form", p.form)
         return {
@@ -1718,7 +1727,7 @@ class StoryManager:
             "caught_region": getattr(p, "caught_region", None), "caught_level": getattr(p, "caught_level", None),
             "met_level": __import__("src.world.alola_ribbons", fromlist=["met_level"]).met_level(p),   # (batch 19: recorded from now on)
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
-            "caught_area": getattr(p, "caught_area", None), "size": getattr(p, "size", None),   # (Hisui, 12-02: where caught;
+            "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "evs": dict(getattr(p, "evs", None) or {}),
             "ability_slot": getattr(p, "ability_slot", 0), "gender": getattr(p, "gender", "?"),

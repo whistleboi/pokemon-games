@@ -313,11 +313,14 @@ check(_os.path.exists("assets/dungeon/characters/hi_cogita.png") and "sheet:hi_c
 print("9) Jordan's 12-02 engine picks: size, where caught, alphas, Exp. Candy, Origin items, target practice")
 from src.pokemon import data as _pd, items as _it
 m = _mon(418, 20)
-check(0 <= m.size <= 255 and m.caught_area is None and m.alpha is False, f"a new Pokemon: a size roll (0-255), no catch place yet ({m.size})")
+check(m.size is None and m.caught_area is None and m.alpha is False,
+      "a new Pokemon: no size until it's kept (no roll in Pokemon() - other regions' seeded rolls don't move), no catch place")
 rec = story._pokemon_record(m)
+check(0 <= rec["size"] <= 255 and m.size == rec["size"], f"kept (saved): its size rolled then, and kept ({rec['size']})")
 rec2 = dict(rec); [rec2.pop(k) for k in ("size", "caught_area", "alpha")]
 old = story._load_pokemon(rec2, g.loader)
-check(0 <= old.size <= 255 and old.caught_area is None and old.alpha is False, "an older save's Pokemon loads: its size rolled, no catch place")
+check(old.size is None and old.caught_area is None and old.alpha is False, "an older save's Pokemon loads: no size yet, no catch place")
+check(0 <= story._pokemon_record(old)["size"] <= 255, "...its size rolled at its next save")
 m.size, m.caught_area = 240, "GRUELING_GROVE"
 back = story._load_pokemon(story._pokemon_record(m), g.loader)
 check(back.size == 240 and back.caught_area == "GRUELING_GROVE" and _pd.size_class(240) == "XXL" and _pd.size_class(0) == "XXXS"
