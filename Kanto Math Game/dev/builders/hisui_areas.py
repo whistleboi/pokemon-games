@@ -240,6 +240,14 @@ def reverie(data):
     return {"themes": [t for t in themes if t["pool"]]}
 
 
+# (batch 9: what PLA crafts, sold in Jubilife and the camps; Choy's new wares as hisui-2's requests 23 / 43 / 61 / 71 win
+#  them: hi_store_wares_1..4)
+EXTRA_STOCK = [{"item": k} for k in ("STEALTH_SPRAY", "SCATTER_BANG", "SMOKE_BOMB", "STICKY_GLOB", "BEAN_CAKE",
+                                     "GRAIN_CAKE", "MUSHROOM_CAKE", "HONEY_CAKE")] + [
+    {"item": "X_ATTACK", "condition": "hi_store_wares_1"}, {"item": "X_DEFENSE", "condition": "hi_store_wares_2"},
+    {"item": "X_SPEED", "condition": "hi_store_wares_3"}, {"item": "MAX_REVIVE", "condition": "hi_store_wares_4"}]
+
+
 def main():
     from town_maps import hisui
     import hisui_wild
@@ -279,10 +287,15 @@ def main():
             ar = geo[gk]["area"][:9]
             e["story_weather"] = [{"when": ["hi_db_mmo%d_brief" % MMO_STEP[ar], "not:hi_mmo_done_" + ar],
                                    "weather": "SNOW" if ar == "ha_area05" else "RAIN", "show": True}]
+        _camp = any(isinstance(c, dict) and c.get("action") == "SHOP" for o in m.get("people", [])
+                    for c in (o if isinstance(o, list) else [o]))   # (a camp: its supplies person)
+        if key == "HISUI_JUBILIFE" or _camp:
+            e["extra_stock"] = EXTRA_STOCK   # (crafting is out: its goods sold - Jordan 12-02; the store's new wares by flag)
         sp[key] = e
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
     data["HISUI_TRAINING"] = training()
     data["HISUI_REVERIE"] = reverie(data)
+    data["HISUI_COLLECT"] = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8"))   # (batch 9)
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()
     hisui_wild.PLACES.update(dict(routes))

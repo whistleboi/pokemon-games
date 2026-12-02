@@ -64,7 +64,7 @@ for key in ("DEERTRACK_HEIGHTS", "TOMBOLO_WALK", "MOONVIEW_ARENA", "ICEPEAK_CAMP
     for o in _tm[key]["people"]:
         for c in (o if isinstance(o, list) else [o]):
             ev = c.get("event") or {}
-            if ev.get("minigame") == "balloon_race":
+            if ev.get("minigame") == "balloon_race" and ev["course"] != "ultimate":
                 hosts[key] = (ev["course"], c["condition"], ev.get("prize_flag"), ev.get("prize"))
 check(len(hosts) == 4 and all("hi_ride_braviary" in v[1] and v[2] and v[3] for v in hosts.values()),
       f"four races, each once Braviary carries you, each with a first-win prize ({sorted(v[0] for v in hosts.values())})")

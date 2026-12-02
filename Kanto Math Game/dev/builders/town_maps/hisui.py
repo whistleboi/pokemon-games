@@ -1264,10 +1264,10 @@ for _k in ICE_CAVES + TEMPLE:
     ICE_MAPS[_k]["theme"] = "cave"
 for _k in list(ICE_MAPS):
     _wire(_k, ICE_MAPS[_k], ICE_MAPS)
-for _door, _room, _name in (("DOOR_AREA05_TO_AREA05_S04", "PEARL_TENT", "tent"), ("DOOR_AREA05_TO_AREA05_S04_a", "PEARL_TENT_A", "tent_a"),
+for _dk, _rk, _name in (("DOOR_AREA05_TO_AREA05_S04", "PEARL_TENT", "tent"), ("DOOR_AREA05_TO_AREA05_S04_a", "PEARL_TENT_A", "tent_a"),
                             ("DOOR_AREA05_TO_AREA05_S04_b", "PEARL_TENT_B", "tent_b"), ("DOOR_AREA05_TO_AREA05_S04_c", "PEARL_TENT_C", "tent_c"),
                             ("DOOR_AREA05_TO_AREA05_S04_d", "PEARL_TENT_D", "tent_d")):
-    _route_room(ICE_MAPS["PEARL_SETTLEMENT"], "PEARL_SETTLEMENT", _door, _room, _name)
+    _route_room(ICE_MAPS["PEARL_SETTLEMENT"], "PEARL_SETTLEMENT", _dk, _rk, _name)
 # (the settlement's two temple doors share one tile in the file: it leads in at 1F; the top floor's door brings you out there)
 _PS = ICE_MAPS["PEARL_SETTLEMENT"]
 _ps_door = next(d for d in GEO["PEARL_SETTLEMENT"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_1F")
@@ -2339,6 +2339,89 @@ _add(_QR, "YOUR_QUARTERS", 4, 12, [
                    ("Wish: restore your team (10)", {"wish": "heal"}), ("Wish: new challenges (10)", {"wish": "reroll"}),
                    ("Leave the Reverie", {"leave": True}))])
 
+# ============================================================================================ batch 9: requests
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) PLA's side requests the earlier batches
+# didn't take, from the game file's own text (common/questlist_sub, script/sub_NNN). Things to find on the maps
+# (src/world/hisui_collect.py; spots from kanto_handoff/hisui_rom_tools/plcollect.py -> town_maps/hisui_collect.json):
+# - request #22 (the game's script sub_033), Vessa's wisps: she meets you in Jubilife at night (from three stars) and gives the Odd Keystone; 107 wisps
+#   on the maps (the file's MKRG_ID_001-107; one Coastlands wisp off our cut maps sits at the nearest edge); her prizes
+#   every 20; then the Shrouded Ruins (the file's MKRG_ID_LAST spot) at night: the last wisp, and Spiritomb.
+# - the Unown search (no request number in the game; Laventon's script sub_029): the file's 28 spots (UNNN_ID_001-028 = A-Z, !, ?), each meets its Unown once; Laventon's prize
+#   for all 28. (Looks: a Litwick stands in for a wisp's flame; the Unown show as themselves.)
+COLLECT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hisui_collect.json"), encoding="utf-8"))
+_COL = "world:hisui_collect:"
+_MAPS9 = dict(JUBILIFE_VILLAGE=JUB, PRELUDE_BEACH=BEACH)
+
+
+def _map9(mk):
+    if mk in _MAPS9:
+        return _MAPS9[mk]
+    return next((d[mk] for d in _ALLMAPS if mk in d), None)
+
+
+def _at9(opt, x, y):
+    for o in (opt if isinstance(opt, list) else [opt]):
+        if isinstance(o, dict) and isinstance(o.get("event"), dict) and "at" in o["event"]:
+            o["event"]["at"] = [x, y]
+
+
+def _spot9(mk, x, y, opt):
+    m = _map9(mk)
+    if m is None:
+        return None
+    if any(c in "".join(m["art"]) for c in "<>^vjkqyzn" + DOOR_LETTERS):
+        try:
+            x, y = _reach_near(m, x, y)
+        except ValueError:
+            x, y = _reach_near(m, x, y, sea=True)
+    _at9(opt, x, y)
+    try:
+        _add(m, mk, x, y, opt)
+    except TypeError:   # (no land at all - Lunker's Lair, a sea map: on the nearest water, reached riding Basculegion)
+        a = m["art"]
+        best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy, r in enumerate(a) for xx, c in enumerate(r) if c == "o"),
+                   default=None)
+        if best is None:
+            print("  (batch 9: no tile for a spot on %s at %d,%d)" % (mk, x, y))
+            return None
+        x, y = best[1], best[2]
+        _at9(opt, x, y)
+        _add(m, mk, x, y, opt, snap=False)
+    return x, y
+
+
+for _mk, _x, _y, _id in COLLECT["wisps"]:
+    if _id == "MKRG_ID_LAST":
+        _spot9(_mk, _x, _y, [
+            _ev("Vessa", "sheet:hi_vessa.png", {"world": "hisui_collect", "seal": True, "lines": [
+                "Vessa: You came! Let's get started, shall we?"]}, ["hi_wisps_all", "time:night", "not:hi_wisps_sealed"]),
+            _ev("A strange presence", "mon:442", {"world": "hisui_collect", "spiritomb": True, "at": []},
+                ["hi_wisps_sealed", "not:hi_spiritomb_met"], no_tag=True),
+        ])
+        continue
+    _n = int(_id.rsplit("_", 1)[1])
+    _spot9(_mk, _x, _y, _ev("A wisp", "mon:607", {"world": "hisui_collect", "wisp": _n, "lines": []},
+                            [_COL + "wisp:%d" % _n], no_tag=True))
+for _mk, _x, _y, _id, _letter in COLLECT["unown"]:
+    _spot9(_mk, _x, _y, _ev("Unown", "mon:201", {"world": "hisui_collect", "unown": _letter, "at": []},
+                            [_COL + "unown:" + _letter], no_tag=True))
+_add6(JUB, "JUBILIFE_VILLAGE", 52, 33, [
+    _ev("Vessa", "sheet:hi_vessa.png", {"flag": "hi_odd_keystone", "gift_item": {"ODD_KEYSTONE": 1}, "lines": [
+        "Vessa: I've been waiting for you... I'm Vessa. Something terrible's happened: long ago a being that brought"
+        " calamity was sealed away - and the seal's come undone.",
+        "Vessa: Its wisps scattered all over Hisui. A hundred and seven! With this Odd Keystone you can see them. Gather"
+        " them all for me? I'll give you rewards as you go!", "{player_name} received the Odd Keystone!"]},
+        [W + "rank:3", "time:night", "not:hi_odd_keystone"]),
+    _ev("Vessa", "sheet:hi_vessa.png", {"world": "hisui_collect", "vessa": True, "lines": []},
+        ["hi_odd_keystone", "time:night", "not:hi_wisps_sealed"]),
+])
+_add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_unown_prize", "gift_item": {"RARE_CANDY": 5}, "lines": [
+        "Laventon: All twenty-eight shapes of Unown! The carvings at the Solaceon Ruins were them all along.",
+        "Laventon: Splendid research - take these. {player_name} received 5 Rare Candies!"]},
+        [_COL + "unown_all", "not:hi_unown_prize"]),
+])
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m
@@ -2364,7 +2447,86 @@ for _k, _gk, (_tx, _ty), _course, _prize in (
                                       "prize": _prize, "won": ["Taggart: Splendid flying! Here's your prize."],
                                       "lines": ["Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"]},
             ["hi_ride_braviary"]),
-    ], snap=False)
+    ] + ([   # (PLA's Ultimate Balloon Race, request 105: 40 balloons - at Moonview once its own course is won)
+        _ev("Ultimate race", TAGGART, {"minigame": "balloon_race", "course": "ultimate", "prize_flag": "hi_balloon_ultimate",
+                                       "prize": {"COMET_SHARD": 2, "RARE_CANDY": 10},
+                                       "won": ["Taggart: Forty! I've never seen flying like it. The grand prize is yours!"],
+                                       "lines": ["Taggart: The Ultimate Balloon Race: forty balloons. Only the best try it!"]},
+            ["hi_balloon_ha_area04"])] if _course == "ha_area04" else []), snap=False)
+
+# ============================================================================== batch 9: Jubilife's systems (Hisui session)
+# (Jordan 12-02, questions 11-16) Crafting is out - shops sell it: the General Store and the Craftworks stock what PLA
+# crafts by your rank (the Mart's own badge tiers, Hisui's stars), and every camp now has its supplies (the same shelf).
+# Simona's Trading Post: Merit Points for Pokemon given away, spent on its shelf; Marie's Pastures: your storage; Lucille:
+# the Shiny Charm once your Hisui Pokedex is complete (src/world/hisui_village.py). The Clothier and the Hairdresser:
+# walkable rooms with their keepers, cosmetic only (no outfits). The Miss Fortune sisters' ambushes after the credits:
+# each sister once a day at the file's own bandit spots (rematch teams: Bulbapedia's first sets).
+VILLAGE = "hisui_village"
+ANTHE, EDITH = "sheet:hi_anthe.png", "sheet:hi_townsfolk_17.png"
+_add(JUB, "JUBILIFE_VILLAGE", 34, 23, [
+    _ev("Simona", "sheet:hi_townsfolk_16.png", {"world": VILLAGE, "trade_give": True, "lines": []}, ["hi_joined"]),
+    _ev("Trading Post shelf", "sheet:hi_townsfolk_16.png", {"world": VILLAGE, "trade_shop": True, "lines": []}, ["hi_joined"]),
+])
+_add(JUB, "JUBILIFE_VILLAGE", 73, 45, _ev("Marie", "sheet:hi_villager_f.png", {"world": VILLAGE, "pastures": True, "lines": []},
+                                          ["hi_joined"]))
+_add(JUB, "JUBILIFE_VILLAGE", 33, 10, _ev("Lucille", "sheet:hi_elder_f3.png", {"world": VILLAGE, "charm": True, "lines": []},
+                                          ["hi_joined"]))
+_door(JUB, 63, 30, "house", "clothier", _letters)
+_door(JUB, 58, 30, "house", "hairdresser", _letters)
+JUB["rooms"]["clothier"] = _room("CLOTHIER", (63, 30))
+JUB["rooms"]["hairdresser"] = _room("HAIRDRESSER", (58, 30))
+_add(JUB["rooms"]["clothier"], "CLOTHIER", 6, 3, [   # (open with hisui-2's request 24: hi_clothier_open)
+    _say("Anthe", "Anthe: We're still sewing the first stock! Come back once the shop's open.", _look=ANTHE,
+         condition=["not:hi_clothier_open"]),
+    _say("Anthe", "Anthe: Welcome to the Clothier! Hisui's colours are inspiring - have a look around.", _look=ANTHE,
+         condition=["hi_clothier_open"]),
+])
+_add(JUB["rooms"]["hairdresser"], "HAIRDRESSER", 6, 4, [   # (open with hisui-2's request 59: hi_hairdresser_open)
+    _say("Hairdresser", "Hairdresser: A trim? We're still setting up - come back another day!", _look=EDITH,
+         condition=["not:hi_hairdresser_open"]),
+    _say("Hairdresser", "Hairdresser: Welcome! Sit down, sit down - a new look for a new land.", _look=EDITH,
+         condition=["hi_hairdresser_open", "not:hi_daybreak"]),
+    _say("Warden Arezu", "Arezu: Yes, I work here now too. Don't stare. ...Sit, if you want a trim.", _look=AREZU,
+         condition=["hi_hairdresser_open", "hi_daybreak"]),
+])
+# the Farm (hisui-2's requests 27 / 42 / 60 open its plots: hi_farm_1..3): Colza's harvest, once a day, more per plot
+_more(JUB, "Colza", [
+    _ev("Colza", "sheet:hi_colza.png", {"flag": "hi_farm_pick", "daily": True, "gift_item": _gifts, "lines": [
+        "Colza: Today's harvest - take your share!"] + ["{player_name} received %d %s!" % (n, k.replace("_", " ").title())
+                                                        for k, n in _gifts.items()],
+        "done": ["Colza: That's today's share. Come back tomorrow!"]}, _cond)
+    for _gifts, _cond in (({"ORAN_BERRY": 3}, ["hi_farm_1", "not:hi_farm_2"]),
+                          ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2}, ["hi_farm_2", "not:hi_farm_3"]),
+                          ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2, "LUM_BERRY": 1}, ["hi_farm_3"]))], "hi_farm_1")
+# every camp's supplies: its heal person offers the shelf too (a pick of the two)
+for _k, _m in MAPS.items():
+    if _k in ("HISUI_JUBILIFE", "PRELUDE_BEACH"):
+        continue
+    for _i, _o in enumerate(_m.get("people", [])):
+        if isinstance(_o, dict) and _o.get("action") == "HEAL":
+            _m["people"][_i] = [_o, {"text": _o["text"], "action": "SHOP", "_look": _o.get("_look")}]
+# the Miss Fortune sisters' ambushes (post-game): once a day each, where the file sets them
+_AMBUSH = {1: ("Coin", COIN, [454], [39]), 2: ("Charm", CHARM, [112, 94], [40, 41]), 3: ("Clover", CLOVER, [460], [41])}
+_seen = set()
+for _gk, _e in GEO.items():
+    for _p in _e.get("people", []):
+        _n = _p["name"]
+        if "_bandit_" not in _n or "npc" in _n or _key(_gk) not in MAPS:
+            continue
+        _st = next(((s["x"], s["y"]) for s in _p["stages"] if s["x"] >= 0), None)
+        _who = int(_n[-1])
+        if not _st or (_who, _e["area"]) in _seen:
+            continue
+        _seen.add((_who, _e["area"]))
+        _nm, _lk, _team, _lv = _AMBUSH[_who]
+        _m = MAPS[_key(_gk)]
+        _x, _y = _reach_near(_m, *_st)
+        _add(_m, _gk, _x, _y, _ev(_nm, _lk, {"flag": "hi_ambush_%s_%s" % (_nm.lower(), _e["area"]), "daily": True,
+                                              "heal": True, "lines": ["%s: Thought you'd stroll by unnoticed? Hand it over!" % _nm],
+                                              "battle": {"name": _nm, "class": "BANDIT", "sprite": _nm.lower() + ".png",
+                                                         "team": _team, "levels": _lv, "rewards": {"balls": 3},
+                                                         "dialogue": {"player_won": ["%s: Hmph! Lucky again..." % _nm]}}},
+                                   ["beat_hisui_champion"]), snap=False)
 
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)

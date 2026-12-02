@@ -24,6 +24,7 @@ COURSES = {
     "ha_area03": ("the Cobalt Coastlands", 16, 60, 1.4, 0.24),
     "ha_area04": ("the Coronet Highlands", 18, 60, 1.3, 0.26),
     "ha_area05": ("the Alabaster Icelands", 20, 60, 1.2, 0.28),
+    "ultimate": ("all of Hisui", 40, 120, 0.9, 0.30),   # (PLA's Ultimate Balloon Race, request 105: forty balloons)
 }
 BEST_FLAG = "balloon_best_%s"
 CLIMB = 1.0 / (0.8 * FPS)         # (Braviary across the whole sky in 0.8 seconds)
