@@ -16,7 +16,7 @@ sys.path.insert(0, GAME)
 
 TOWNS = {"PRELUDE_BEACH", "HISUI_JUBILIFE"}
 NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tunnel", "HISUI_LAKE_VERITY": "Lake Verity",
-         "SANDGEM_FLATS_SOUTH": "Sandgem Flats", "THE_HEARTWOOD_NORTH": "The Heartwood", "NATURES_PANTRY": "Nature's Pantry",
+         "SANDGEM_FLATS_SOUTH": "Sandgem Flats", "THE_HEARTWOOD_NORTH": "The Heartwood (north)", "NATURES_PANTRY": "Nature's Pantry",
          "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing",
          # (batch 4, hisui-2: the Highlands maps whose first place label is a neighbour's)
          "MOONVIEW_ARENA": "Moonview Arena", "SACRED_PLAZA": "Sacred Plaza", "SONOROUS_PATH": "Sonorous Path",
@@ -27,12 +27,16 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "SNOWPOINT_TEMPLE_2F": "Snowpoint Temple 2F", "SNOWPOINT_TEMPLE_TOP": "Snowpoint Temple (top)",
          # (batch 6, hisui-2)
          "ANCIENT_RETREAT": "Ancient Retreat", "HISUI_VERITY_CAVERN": "Verity Cavern", "HISUI_VALOR_CAVERN": "Valor Cavern",
-         "HISUI_ACUITY_CAVERN": "Acuity Cavern", "STONE_PORTAL": "Stone Portal", "TEMPLE_OF_SINNOH": "Mount Coronet",
-         "TEMPLE_STAIRWAY": "Temple of Sinnoh", "TEMPLE_STAIRWAY_TOP": "Temple of Sinnoh",
+         "HISUI_ACUITY_CAVERN": "Acuity Cavern", "STONE_PORTAL": "Stone Portal",
+         "TEMPLE_OF_SINNOH": "Mount Coronet (summit)",   # (12-02, the encyclopedia's #8: four maps had one name)
+         "TEMPLE_STAIRWAY": "Temple Stairway", "TEMPLE_STAIRWAY_TOP": "Temple Stairway (top)",
          "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh",
          # (batch 7, hisui-2)
          "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "HISUI_TURNBACK_CAVE": "Turnback Cave",
-         "SNOWPOINT_TEMPLE_B1": "Snowpoint Temple B1", "SNOWPOINT_TEMPLE_B2": "Snowpoint Temple B2"}
+         "SNOWPOINT_TEMPLE_B1": "Snowpoint Temple B1", "SNOWPOINT_TEMPLE_B2": "Snowpoint Temple B2",
+         # (12-02, the encyclopedia's #2 / #8: maps whose own place isn't among their labels)
+         "WINDSWEPT_RUN": "Windswept Run", "SANDGEM_FLATS_SOUTH": "Sandgem Flats (south)",
+         "ICE_ROCK": "Icebound Falls (east)", "ARENAS_APPROACH": "Arena's Approach"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
               ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
@@ -134,11 +138,21 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
 }
 
 
+def _plain(s):
+    return "".join(c for c in str(s).lower() if c.isalnum())
+
+
 def name_of(key, geo_key, geo):
+    """A map's place name: NAMES, else the file's own place named like the map (a map is cut around its place), else the
+    map's own name - never just the first label it holds, which can be a neighbour's (the encyclopedia's #2 / #8, 12-02)."""
     if key in NAMES:
         return NAMES[key]
-    places = [p["name"] for p in geo[geo_key].get("places", []) if p.get("name") and "?" not in p["name"]]
-    return (places[0] if places else key.replace("_", " ").title()).replace("�", "'")
+    places = [str(p["name"]).replace("\ufffd", "'") for p in geo[geo_key].get("places", []) if p.get("name") and "?" not in p["name"]]
+    own = next((p for p in places if _plain(p) == _plain(geo_key)), None)
+    if own:
+        return own
+    words = geo_key.replace("_", " ").title().split()
+    return " ".join(w.lower() if i and w in ("Of", "The", "And") else w for i, w in enumerate(words))
 
 
 MMO_STEP = {"ha_area01": 1, "ha_area02": 2, "ha_area03": 3, "ha_area04": 4, "ha_area05": 5}

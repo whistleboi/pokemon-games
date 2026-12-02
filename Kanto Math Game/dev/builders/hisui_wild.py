@@ -43,6 +43,9 @@ OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE",
            "SNOWPOINT_TEMPLE_TOP": "GLACIER_TERRACE"}   # (a hollow with no spawners of its own in the file: the shore's Pokemon)
 
 
+LEGENDS = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 641, 642, 645, 905}
+
+
 def pool(key, geo_key, water=False):
     """The map's wild Pokemon from the file's spawners on its crop (land ones; water ones only for a map that is all
     sea - Lunker's Lair - met on Basculegion)."""
@@ -75,6 +78,8 @@ def pool(key, geo_key, water=False):
                 weights[sid] = weights.get(sid, 0) + float(slot["BaseProbability"]) * count
     if not weights and not water:
         return pool(key, geo_key, water=True)
+    for _l in LEGENDS:   # (a legend or mythical: met as its boss / request, never in the wild table - 12-02)
+        weights.pop(_l, None)
     total = sum(weights.values()) or 1
     pct = {str(k): max(1, round(100 * v / total)) for k, v in sorted(weights.items(), key=lambda kv: -kv[1])}
     lvl = round(sum(levels) / len(levels)) if levels else 5
@@ -86,11 +91,19 @@ def main():
     data = json.load(open(p, encoding="utf-8"))
     lp = os.path.join(GAME, "assets", "area_levels.json")
     lv = json.load(open(lp, encoding="utf-8"))
+    empty = []
     for key, gk in PLACES.items():
         pct, lvl = pool(key, gk)
         data[key + "_PERCENTAGES"] = pct
         lv[key] = lvl
+        if not pct:
+            empty.append((key, gk))
         print(key, "Lv", lvl, pct)
+    for key, gk in empty:   # (no wild Pokemon of its own: its area's middle level - a cave, a temple floor; 12-02)
+        area = GEO[gk]["area"].split("_s")[0]
+        same = sorted(lv[k] for k, g2 in PLACES.items() if GEO[g2]["area"].split("_s")[0] == area and data.get(k + "_PERCENTAGES"))
+        if same:
+            lv[key] = same[len(same) // 2]
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(lv, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
