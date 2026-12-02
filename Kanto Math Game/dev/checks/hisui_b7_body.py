@@ -119,8 +119,10 @@ check(bool(cael) and "beat_sinnoh_champion" in cael[0]["condition"] and dk["id"]
       and dk["condition"] == "hi_darkrai_night" and dk["variants"][0]["when"] == ["hi_darkrai_task", "time:night"],
       "Cael's nightmare once you've been to Sinnoh (PLA: a BDSP save); Darkrai Lv. 70 on Clamberclaw Cliffs at night only")
 sh = _sp["SEASIDE_HOLLOW"]["area_boss"]
-first = sh["variants"][1]
-check(sh["id"] == 490 and sh["level"] == 50 and sh["condition"] == "hi_phione1" and first["id"] == 489
-      and {"party_has:418", "party_has:458", "party_has:904"} <= set(first["when"]) and sh["variants"][0]["id"] == 489,
-      "Seaside Hollow: with Buizel, Mantyke and Overqwil a Phione, then Manaphy Lv. 50, then a Phione again")
+three = [c for c in opts(_tm["SEASIDE_HOLLOW"]) if (c.get("event") or {}).get("horde")]
+check(sh["id"] == 490 and sh["level"] == 50 and sh["condition"] == "hi_phione1" and sh["variants"][0]["id"] == 489
+      and three and three[0]["event"]["horde"] == [489, 489, 489] and three[0]["event"]["flag"] == "hi_phione1"
+      and {"beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904", "time:night"} <= set(three[0]["condition"]),
+      "Seaside Hollow: with Buizel, Mantyke and Overqwil, three Phione at night (a horde; Jordan 12-02), then Manaphy Lv. 50,"
+      " then a Phione again")
 print(f"##### {len(fails)} failures")

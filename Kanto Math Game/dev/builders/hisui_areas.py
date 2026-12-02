@@ -74,15 +74,11 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
     "SEASIDE_HOLLOW": {"id": 490, "name": "Manaphy", "level": 50, "victory_flag": "hi_manaphy_caught",
                        "condition": "hi_phione1", "won": ["Manaphy's song fades."],
                        "variants": [{"when": ["hi_manaphy_caught"], "id": 489, "name": "Phione", "victory_flag": "hi_phione_again",
-                                     "condition": "hi_manaphy_caught", "won": ["Phione swims off."]},
-                                    {"when": ["not:hi_phione1", "beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904"],
-                                     "id": 489, "name": "Phione", "victory_flag": "hi_phione1",
-                                     "condition": "received_starter_hisui",
-                                     "won": ["The Phione dives - and something bigger answers its call!"]}]},
+                                     "condition": "hi_manaphy_caught", "won": ["Phione swims off."]}]},   # (the first Phione: three at once, a horde - town_maps/hisui.py, Jordan 12-02)
     "GRUELING_GROVE": {"id": 416, "name": "Alpha Vespiquen", "level": 60, "victory_flag": "hi_vespiquen_beaten",
                        "condition": "hi_volo_lead", "won": ["The alpha Vespiquen drops - something gleams where it hovered."]},
     "LAVA_DOME_SANCTUM": {"id": 485, "name": "Heatran", "level": 70, "victory_flag": "hi_heatran_caught",
-                          "condition": "hi_heatran_task", "won": ["The fire around Heatran dies down."]},
+                          "condition": "hi_heatran_doused", "won": ["Heatran's glow dims. It's calm."]},   # (its four fires out first: Jordan 12-02)
     "SNOWPOINT_TEMPLE_B2": {"id": 486, "name": "Regigigas", "level": 70, "victory_flag": "hi_regigigas_caught",
                             "condition": "hi_plate_door", "won": ["Regigigas goes still."]},
     "HISUI_TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
@@ -166,8 +162,8 @@ def outbreaks(hisui, hisui_wild):
     out = {}
     for area, a in src.items():
         groups = {k: [{"rate": g["rate"], "waves": [{"rate": w["rate"], "levels": w["levels"],
-                                                     "species": hisuian.get(w["species"], w["species"]) if w["form"] == 1
-                                                     else w["species"]} for w in g["waves"]]} for g in v]
+                                                     "species": hisui_wild.our_id(w["species"], w["form"], hisuian)}
+                                                    for w in g["waves"]]} for g in v]
                   for k, v in a["groups"].items()}
         spots = [[hisui._key(mk), x, y, fl] for mk, x, y, fl in a["spots"] if hisui._key(mk) in hisui.MAPS]
         out[area] = {"camp": hisui._key(hisui.CAMPS[area][0]), "spots": spots, "groups": groups}
@@ -218,6 +214,23 @@ REVERIE_LISTS = {
     "Incarnate Pokemon": (10, [641, 642, 645, 905]),
     "Therian Pokemon": (10, [641, 642, 645, 905]),
 }
+
+
+def distortions(hisui_wild):
+    """The close-out's species gaps (hisui-2, 12-02): the file's space-time distortions for src/world/hisui_distortions.py -
+    town_maps/hisui_collect.json "distortions" (plcollect.py), with our map keys and the Hisuian forms' own ids."""
+    from town_maps import hisui
+    src = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8")).get("distortions") or {}
+    hisuian = hisui_wild._forms()
+    out = {}
+    for area, a in src.items():
+        mons = {}
+        for k, v in a["mons"].items():
+            sp, _, form = k.partition("_")
+            sid = hisui_wild.our_id(sp, form or 0, hisuian)
+            mons[str(sid)] = v
+        out[area] = {"spots": [[hisui._key(m), x, y] for m, x, y in a["spots"]], "mons": mons}
+    return out
 
 
 def reverie(data):
@@ -297,6 +310,8 @@ def main():
             e["area_boss"] = b
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
+        if (geo.get(gk) or {}).get("area", "")[:9] == "ha_area03" and key not in TOWNS:   # (Jordan 12-02, #45: the Coastlands'
+            e["alt_forms"] = {"enabled": True, "weights": {"422_east": 1.0, "423_east": 1.0}}   #  Shellos are the East Sea's)
         if (geo.get(gk) or {}).get("area", "")[:9] in MMO_STEP:   # (batch 8: Mai's investigation there - the storm, PLA's)
             ar = geo[gk]["area"][:9]
             e["story_weather"] = [{"when": ["hi_db_mmo%d_brief" % MMO_STEP[ar], "not:hi_mmo_done_" + ar],
@@ -309,6 +324,7 @@ def main():
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
     data["HISUI_TRAINING"] = training()
     data["HISUI_REVERIE"] = reverie(data)
+    data["HISUI_DISTORTIONS"] = distortions(hisui_wild)
     data["HISUI_COLLECT"] = json.load(open(os.path.join(HERE, "town_maps", "hisui_collect.json"), encoding="utf-8"))   # (batch 9)
     hisui_wild.dump_area_data(data, p)   # (the Journal lane's missions kept in their own layout)
     hisui_wild.PLACES.clear()

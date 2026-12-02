@@ -59,6 +59,7 @@
     "2056": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Blaze", "types": ["FIRE", "FIGHTING"] },
     "2057": { "id": 128, "form": "paldean", "name": "Paldean Tauros - Combat", "types": ["FIGHTING"] },
     "2058": { "id": 194, "form": "paldean", "name": "Paldean Wooper", "types": ["POISON", "GROUND"] },
+    "2059": { "id": 550, "form": "hisuian", "name": "Hisuian Basculin", "types": ["WATER"] },
     "3025": { "id": 201, "form": "normal", "name": "Nown", "types": ["PSYCHIC"] },
     "10501": { "id": 93, "form": "black_fog", "name": "Black Fog", "types": ["GHOST", "POISON"] }
   },

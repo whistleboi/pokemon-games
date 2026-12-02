@@ -2553034,7 +2553034,7 @@
    "cccccccccc..cc........N............cccccccccc...N.cccccccc...ccccc..c.N....c....coooc....c..ccccccccccccc",
    "cccccccccc.ccc.......................cccccccc.....cccccccc..cccccc..c......c.....ccc.....c..ccccccccccccc",
    "cccccccccc.ccc........................ccccccc.....cccccccc..cccccc..c.......................ccccccccccccc",
-   "cccccccccc..cc........c.............N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
+   "cccccccccc..cc........c...N.........N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...N.cccc.......cccc...c..c..c.................ccccccccccccc",
    "ccccccccccc...........................ccccccc...........N.....ccc...c..ccc.................cccccccccccccc",
    "cccccccccccc............................cccc........N.......N.cc....c.cccc...ccc..........ccccccccccccccc",
@@ -2554231,7 +2554231,7 @@
      "event": {
       "flag": "hi_rq19_task",
       "lines": [
-       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"
+       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Find it for me?"
       ]
      },
      "condition": [
@@ -2555706,7 +2555706,7 @@
      "event": {
       "flag": "hi_rq7_task",
       "lines": [
-       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - in the evening?"
+       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - after dark?"
       ]
      },
      "condition": [
@@ -2556083,69 +2556083,66 @@
    ],
    [
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq6_task",
+      "flag": "hi_rq62_task",
       "lines": [
-       "Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."
+       "Dagero: My river photo has a Pokemon with a pair of leaves on its head. Find it and show me?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:1",
-      "not:hi_rq6_task"
+      "world:hisui_story:rank:3",
+      "hi_rq44_done",
+      "not:hi_rq62_task"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "world": "hisui_requests",
-      "take": {
-       "TINY_MUSHROOM": 1
-      },
-      "flag": "hi_rq6_done",
-      "gift": {
-       "MUSHROOM_CAKE": 3
-      },
+      "flag": "hi_rq62_done",
       "lines": [
-       "Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."
-      ]
+       "Dagero: A Turtwig! That's the one."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
      },
      "condition": [
-      "hi_rq6_task",
-      "world:hisui_requests:item:TINY_MUSHROOM:1",
-      "not:hi_rq6_done"
+      "hi_rq62_task",
+      "party_has:387",
+      "not:hi_rq62_done"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Morel: One Tiny Mushroom, please!"
+       "Dagero: Have you found it yet?"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq6_task",
-      "not:hi_rq6_done",
-      "not:world:hisui_requests:item:TINY_MUSHROOM:1"
+      "hi_rq62_task",
+      "not:hi_rq62_done",
+      "not:party_has:387"
      ]
     },
     {
-     "text": "Morel",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Morel: Thanks again for your help!"
+       "Dagero: Thanks again for your help!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq6_done"
+      "hi_rq62_done"
      ]
     }
    ],
@@ -2556635,15 +2556632,14 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_task",
+      "flag": "hi_rq25_task",
       "lines": [
-       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
+       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:2",
-      "hi_rq25_done",
-      "not:hi_rq44_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq25_task"
      ]
     },
     {
@@ -2556651,18 +2556647,18 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq44_done",
+      "flag": "hi_rq25_done",
       "lines": [
-       "Dagero: A Duskull! Spooky."
+       "Dagero: A Buneary! That's it."
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq44_task",
-      "party_has:355",
-      "not:hi_rq44_done"
+      "hi_rq25_task",
+      "party_has:427",
+      "not:hi_rq25_done"
      ]
     },
     {
@@ -2556675,9 +2556671,9 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_task",
-      "not:hi_rq44_done",
-      "not:party_has:355"
+      "hi_rq25_task",
+      "not:hi_rq25_done",
+      "not:party_has:427"
      ]
     },
     {
@@ -2556690,7 +2556686,7 @@
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq44_done"
+      "hi_rq25_done"
      ]
     }
    ],
@@ -2556760,67 +2556756,69 @@
    ],
    [
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq29_task",
+      "flag": "hi_rq6_task",
       "lines": [
-       "Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the Mirelands. Bring me one?"
+       "Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."
       ]
      },
      "condition": [
-      "world:hisui_story:rank:2",
-      "not:hi_rq29_task"
+      "world:hisui_story:rank:1",
+      "not:hi_rq6_task"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "event": {
       "world": "hisui_requests",
-      "give": 548,
-      "flag": "hi_rq29_done",
+      "take": {
+       "TINY_MUSHROOM": 1
+      },
+      "flag": "hi_rq6_done",
       "gift": {
-       "STAR_PIECE": 1
+       "MUSHROOM_CAKE": 3
       },
       "lines": [
-       "Anise: A Petilil! Its leaves are just right."
+       "Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."
       ]
      },
      "condition": [
-      "hi_rq29_task",
-      "party_has:548",
-      "not:hi_rq29_done"
+      "hi_rq6_task",
+      "world:hisui_requests:item:TINY_MUSHROOM:1",
+      "not:hi_rq6_done"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Anise: A three-leaved Pokemon, from the Mirelands!"
+       "Morel: One Tiny Mushroom, please!"
       ]
      },
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq29_task",
-      "not:hi_rq29_done",
-      "not:party_has:548"
+      "hi_rq6_task",
+      "not:hi_rq6_done",
+      "not:world:hisui_requests:item:TINY_MUSHROOM:1"
      ]
     },
     {
-     "text": "Anise",
+     "text": "Morel",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Anise: Thanks again for your help!"
+       "Morel: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_f.png",
+     "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq29_done"
+      "hi_rq6_done"
      ]
     }
    ],
@@ -2557394,65 +2557392,66 @@
    },
    [
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_task",
+      "flag": "hi_rq63_task",
       "lines": [
-       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
+       "Anthe: A Wormadam wears its cloak so well. Show me?"
       ]
      },
      "condition": [
       "world:hisui_story:rank:1",
-      "not:hi_rq25_task"
+      "hi_rq24_done",
+      "not:hi_rq63_task"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq25_done",
+      "flag": "hi_rq63_done",
       "lines": [
-       "Dagero: A Buneary! That's it."
+       "Anthe: So fashionable!"
       ],
       "gift_item": {
        "STAR_PIECE": 1
       }
      },
      "condition": [
-      "hi_rq25_task",
-      "party_has:427",
-      "not:hi_rq25_done"
+      "hi_rq63_task",
+      "party_has:413",
+      "not:hi_rq63_done"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Have you found it yet?"
+       "Anthe: Have you found it yet?"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_task",
-      "not:hi_rq25_done",
-      "not:party_has:427"
+      "hi_rq63_task",
+      "not:hi_rq63_done",
+      "not:party_has:413"
      ]
     },
     {
-     "text": "Dagero",
+     "text": "Anthe",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dagero: Thanks again for your help!"
+       "Anthe: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq25_done"
+      "hi_rq63_done"
      ]
     }
    ],
@@ -2557863,69 +2557862,66 @@
    ],
    [
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq60_task",
+      "flag": "hi_rq44_task",
       "lines": [
-       "Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"
+       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:4",
-      "hi_rq42_done",
-      "not:hi_rq60_task"
+      "world:hisui_story:rank:2",
+      "hi_rq25_done",
+      "not:hi_rq44_task"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq60_done",
+      "flag": "hi_rq44_done",
       "lines": [
-       "Miller: Smashed! More fields."
+       "Dagero: A Duskull! Spooky."
       ],
       "gift_item": {
        "STAR_PIECE": 1
-      },
-      "also_flags": [
-       "hi_farm_3"
-      ]
+      }
      },
      "condition": [
-      "hi_rq60_task",
-      "party_move:ROCK-SMASH",
-      "not:hi_rq60_done"
+      "hi_rq44_task",
+      "party_has:355",
+      "not:hi_rq44_done"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Miller: Rock Smash, please!"
+       "Dagero: Have you found it yet?"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq60_task",
-      "not:hi_rq60_done",
-      "not:party_move:ROCK-SMASH"
+      "hi_rq44_task",
+      "not:hi_rq44_done",
+      "not:party_has:355"
      ]
     },
     {
-     "text": "Miller",
+     "text": "Dagero",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Miller: Thanks again for your help!"
+       "Dagero: Thanks again for your help!"
       ]
      },
      "_look": "sheet:hi_villager_m.png",
      "condition": [
-      "hi_rq60_done"
+      "hi_rq44_done"
      ]
     }
    ],
@@ -2558092,7 +2558088,7 @@
      },
      "condition": [
       "hi_rq42_task",
-      "party_type:WATER",
+      "world:hisui_requests:move_type:WATER",
       "not:hi_rq42_done"
      ]
     },
@@ -2558108,7 +2558104,7 @@
      "condition": [
       "hi_rq42_task",
       "not:hi_rq42_done",
-      "not:party_type:WATER"
+      "not:world:hisui_requests:move_type:WATER"
      ]
     },
     {
@@ -2558250,6 +2558246,74 @@
    ],
    [
     {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_task",
+      "lines": [
+       "Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "hi_rq42_done",
+      "not:hi_rq60_task"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_done",
+      "lines": [
+       "Miller: Smashed! More fields."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_farm_3"
+      ]
+     },
+     "condition": [
+      "hi_rq60_task",
+      "party_move:ROCK-SMASH",
+      "not:hi_rq60_done"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Rock Smash, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_task",
+      "not:hi_rq60_done",
+      "not:party_move:ROCK-SMASH"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Pesselle",
      "action": "EVENT",
      "_look": "sheet:hi_pesselle.png",
@@ -2558382,73 +2558446,6 @@
    ],
    [
     {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq24_task",
-      "lines": [
-       "Anthe: Hippopotas give me ideas! Show me a male and a female?"
-      ]
-     },
-     "condition": [
-      "world:hisui_story:rank:2",
-      "not:hi_rq24_task"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "_look": "sheet:hi_anthe.png",
-     "event": {
-      "flag": "hi_rq24_done",
-      "lines": [
-       "Anthe: Brilliant! New clothes are coming."
-      ],
-      "gift_item": {
-       "STAR_PIECE": 1
-      },
-      "also_flags": [
-       "hi_clothier_open"
-      ]
-     },
-     "condition": [
-      "hi_rq24_task",
-      "party_has:449",
-      "not:hi_rq24_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq24_task",
-      "not:hi_rq24_done",
-      "not:party_has:449"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Thanks again for your help!"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq24_done"
-     ]
-    }
-   ],
-   [
-    {
      "text": "Risa",
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
@@ -2558508,6 +2558505,72 @@
      "_look": "sheet:hi_villager_f.png",
      "condition": [
       "hi_rq37_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq29_task",
+      "lines": [
+       "Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the Mirelands. Bring me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq29_task"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 548,
+      "flag": "hi_rq29_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Anise: A Petilil! Its leaves are just right."
+      ]
+     },
+     "condition": [
+      "hi_rq29_task",
+      "party_has:548",
+      "not:hi_rq29_done"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: A three-leaved Pokemon, from the Mirelands!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_task",
+      "not:hi_rq29_done",
+      "not:party_has:548"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_done"
      ]
     }
    ],
@@ -2558643,7 +2558706,7 @@
      "event": {
       "flag": "hi_rq45_task",
       "lines": [
-       "Anthe: Shellos of the east and west sea - show me?"
+       "Anthe: Shellos of the west sea (the Fieldlands) and the east sea (the Coastlands) - show me both?"
       ]
      },
      "condition": [
@@ -2558667,23 +2558730,9 @@
      },
      "condition": [
       "hi_rq45_task",
-      "party_has:422",
+      "world:hisui_requests:form:422:normal",
+      "world:hisui_requests:form:422:east",
       "not:hi_rq45_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
-      ]
-     },
-     "_look": "sheet:hi_anthe.png",
-     "condition": [
-      "hi_rq45_task",
-      "not:hi_rq45_done",
-      "not:party_has:422"
      ]
     },
     {
@@ -2558706,15 +2558755,14 @@
      "action": "EVENT",
      "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq63_task",
+      "flag": "hi_rq24_task",
       "lines": [
-       "Anthe: A Wormadam wears its cloak so well. Show me?"
+       "Anthe: Hippopotas give me ideas! Show me a male and a female - both with you?"
       ]
      },
      "condition": [
-      "world:hisui_story:rank:1",
-      "hi_rq24_done",
-      "not:hi_rq63_task"
+      "world:hisui_story:rank:2",
+      "not:hi_rq24_task"
      ]
     },
     {
@@ -2558722,33 +2558770,22 @@
      "action": "EVENT",
      "_look": "sheet:hi_anthe.png",
      "event": {
-      "flag": "hi_rq63_done",
+      "flag": "hi_rq24_done",
       "lines": [
-       "Anthe: So fashionable!"
+       "Anthe: Brilliant! New clothes are coming."
       ],
       "gift_item": {
        "STAR_PIECE": 1
-      }
-     },
-     "condition": [
-      "hi_rq63_task",
-      "party_has:413",
-      "not:hi_rq63_done"
-     ]
-    },
-    {
-     "text": "Anthe",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Anthe: Have you found it yet?"
+      },
+      "also_flags": [
+       "hi_clothier_open"
       ]
      },
-     "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq63_task",
-      "not:hi_rq63_done",
-      "not:party_has:413"
+      "hi_rq24_task",
+      "world:hisui_requests:gender:449:M",
+      "world:hisui_requests:gender:449:F",
+      "not:hi_rq24_done"
      ]
     },
     {
@@ -2558761,7 +2558798,7 @@
      },
      "_look": "sheet:hi_anthe.png",
      "condition": [
-      "hi_rq63_done"
+      "hi_rq24_done"
      ]
     }
    ],
@@ -2561675,7 +2561712,7 @@
    "<.......\".\"..\"\"\"\"\"...cc...............cccccccccccc\"........\"\".....\"\".............................................>",
    "<.........\".\".\"...\"...........\"\"\"..\"..\"ccccccccccc.................\".............................................>",
    "<..........\"\"...\"\"......\"\"\"\".\"\"........ccccccccccc\".\".....\".........\"..\".......\".................................>",
-   "<....\"..\"..\"................\"..\"\"..\"..\".ccccccccc...\".............\"\"..\".\"..\"...\"\"\"....\"\"....................\"....>",
+   "<....\"..\"..\".N..............\"..\"\"..\"..\".ccccccccc...\".............\"\"..\".\"..\"...\"\"\"....\"\"....................\"....>",
    "<....\"..\"..........................\"\"\"\"....ccccc....\".\".\"............\"\"\"...\"......\"\"...\"..................\"......>",
    "<......\"\"\"..................c........\".\"\"\"\"......\".\"...................\"..\"........\"\"..........\"ccccc.\"....\".....>",
    "<.......\".................\"\".........\"\"\".\"\"\"......\"...\".............\"......\".\"..........\".\"...cccccccc\"\".........>",
@@ -2561688,7 +2561725,7 @@
    "<\"\"\".\".\"............\"\"..cc.\"\".\"...............\".......\"\"..\"c\".\".................................cc...\"......\"\"\"\".>",
    "<...\"...............\"\"\"ccccc.\"\".......\"..\"\".\"\".\"\".........cccc......................N........................\"..\">",
    "<....\"\"\"...............cccccc................\".\"\"\".......\"ccccc........\".........................................>",
-   "<...\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....>",
+   "<.N.\".\".\"\"..............ccccc...............\"\".\"\"\"\".......cccccc.....\"..\".\".\"............................\".\".....>",
    "<..\"....................ccccc...\"..\"\"\".\"\"\"..\"\"...\"c.......cccccc..\"...\"...\".\"...\"\".........................\".....>",
    "<..\"\"\"\".\".\"\"...........\".ccc...............\"..\"\".\".c.......cccc\"\"\"c\"...\".\"\"..\"\"\".\"...............................>",
    "<...\"c\"....\"\".\"...\"......ccc..................\"\"..\"\".......ccc\"\".\"c\"\"..\"\"..\"\"....\"..\"............................>",
@@ -2561814,6 +2561851,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      0
+     ],
+     "at": [
+      13,
+      74
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:0"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2561827,6 +2561885,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      1
+     ],
+     "at": [
+      2,
+      87
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:1"
     ],
     "no_tag": true
    }
@@ -2564121,13 +2564200,13 @@
    "ooooooooocccccccccc.....................ccccccccc.............coooooooooccc.............................ccc...cc.............ccccccccc............cccccccc.......c",
    "ooooooooocccccccccc.....................ccccccccc.............coooooooooccccc............................ccc..cc....c.........ccccccc.......ccccccccccccc.........",
    "oooooooooccccccccccc.............cc....cccccccccccc...........cooooooooooc...............................ccc..cc....cc..cc....cccccc.......ccccccccccccc..........",
-   "oooooooooccccccccccc...c................cccccccc.ccc..........cooooooooooccc..............................ccc.cc....cc.cccc..ccccc...........cccccc...............",
+   "oooooooooccccccccccc...c................cccccccc.ccc..........cooooooooooccc.........N....................ccc.cc....cc.cccc..ccccc...........cccccc...............",
    "oooooocccccccccccccc...c............c..cccccccc..c.cc.........cooooooooooocc...............................ccccc....cccccccccccccc................................",
    "oooooccccccccccccccc.................cccccccccc........cccc....ooooooooooo...........cc.....................cccc.....cccccccccccc.................................",
    "ooocccccccccccccccccc.c.................cccccc....cc..cc.......coooooooooo...........cc.....................cccc....cccccccccccc..................................",
    "oocccccccccccccccccccc..................cccccc....c..cc........coooooooooo...............................c..ccccc...ccccccccccc............cccc.cc.............ccc",
    "oooccccccccccccccccccc..................cccccc..ccc..cc........coooooooooo..................................cccccc...ccccccccc...c.............cccc...............",
-   "oocccccccccccccccccccc...................ccccc..ccc..c.........coooooooooo................................c....ccc...ccccccc.....cc......ccc...c..................",
+   "oocccccccccccccccccccc...................ccccc..ccc..c.........coooooooooo............................N...c....ccc...ccccccc.....cc......ccc...c..................",
    "ooccccccccccccccccccc................ccccccccc...c...c........cooooooooooo................................c....ccc..cccccccc.c..........ccc.......................",
    "oooccccccccccccccccc...................ccccccc.......c........coooooooooooo..........N....................cc...cc...cccccccc.c...c......cc........................",
    "oocccccccccccccccccc............c..c..cccccccc...c...cc.......coooooooooooo................................c....cc..cccccccc.c...c......c.........................",
@@ -2564276,6 +2564355,48 @@
     },
     "condition": [
      "world:hisui_collect:wisp:11"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      3
+     ],
+     "at": [
+      85,
+      93
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      2
+     ],
+     "at": [
+      102,
+      99
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:2"
     ],
     "no_tag": true
    },
@@ -2565548,39 +2565669,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq77_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Paras",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        46,
-        46,
-        46
-       ],
-       "levels": [
-        20,
-        20,
-        21
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq77_task",
-      "hi_rq77_won",
-      "not:hi_rq77_won"
-     ]
-    },
-    {
-     "text": "Zeke",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq77_done",
       "lines": [
        "Zeke: Safe again. Thank you!"
@@ -2565591,8 +2565679,7 @@
      },
      "condition": [
       "hi_rq77_task",
-      "hi_rq77_won",
-      "hi_rq77_won",
+      "hi_rq77_met",
       "not:hi_rq77_done"
      ]
     },
@@ -2568460,7 +2568547,7 @@
    "<...c......ccccccccc......c\".\".\"ccc......ccccccccccc\"\"\".\".ccccc..\"..\"....\"ccc..........cc.............cccccccccc........ccc...ccccccccccco",
    "<...cc......cccc.......c.c....\"ccc.\"\"\"\"cccccccccccc\"\"\".\"\".cccc\"\"...........cc\"........ccc.............cccccccccc.........c....ccccccccccoo",
    "<...cc.................ccc....ccc.....\"ccc.cccccc\"\"\"\"\"..c.cccc.............cccc.....ccc...................ccc.cc..............ccccccccoooo",
-   "<...cc..\"....................ccccc\"\"cccc...........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
+   "<...cc..\"....................ccccc\"\"ccccN..........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
    "<....cc...............\".....cccc..\"ccccc......\"......\"..cccccc\"...........\"....ccccc........................c................ccccccccooooo",
    "<.\"..ccc.c......cc......\"\"...cc....cc.\"........\".....cc\"\"ccccc.........\"..........cc.........................................ccccccccooooo",
    "<\"....cc.c....\"cc...\"...c..ccc...ccc.......\"\"........\"...ccc.....\"\"\".\".......................................................ccccccccooooo",
@@ -2568493,7 +2568580,7 @@
    "<\"\"\"\"..\"\"..\"\"\"cc.cc\"..cc.\"\"\".\".c\"..\"\"\"cc.\"\"\"cc.......................cccc..........cccccccccccccccccoooooooooooooooccccccccccccooooooooooo",
    "<.\".\"......\"\".\"\"\"cc..\".c..\"\"\"\"\"\"\"..\"cc.......\"...............cc.....ccc.........cccccoooooooooocooooooooooooooooooooccccccccccoooooooooooo",
    "<........\".\"...\".cc...\"..\"\"..\"\"\".\".cc\"\".\"...\"\"................c..cccccc......cccooooooooooooooooooooooooooooooooooooooocccccccoooooooooooo",
-   "<....\"...\"...\"\"\"\"cc.\"...\"\"\"\"..\"..\"\"cc.......\"..................cccccccc......coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<....\"...\"...\"\"\"\"cc.\"...\"\"\"\"..\"..\"\"cc.N.....\"..................cccccccc......coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "c.....\"\"\"\"\"\"\".\"\"cc....cc\".\".......cc\"\".........................ccccccc......cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "c.\".\"....\"cc\"\"..cc....c.\".\"...\"\".cc\"\"\"\"........................c.........cccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.\".c.\".\"\"..\"\"\"ccc\"\"\"...\".\"\"\"\"\"\"c.\".........................cc..........cccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2568510,7 +2568597,7 @@
    "ccccc..c..c....c.c............c......c.............c.........ccccccccccoooooooooooooooooooooooooooooooooccccccccccccccccoocccccccccccccccc",
    "cccccccc.cc....c.c............cc.....c........cc..ccc.......cccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc...cc..............ccc....c........c....c.......occoooccccccooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccc...cc..............ccc....c...................ooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc...cc..............ccc....c....N..............ooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccc",
    "<ccccccccc...ccc..............cc.....c..................oooooooooooooooooooooooooooooooooooocccccccccc.ccccccccccccccccccccccccccccccccccc",
    "<.......cc.cccc..............ccc......................ooooooooooooooooooooooooooooooooooooooccccccc........cccccccccccc..ccccccccccccccccc",
    "<..........ccc.............ccccc.....................ooooooooooooooooooooooooooooooooooooocccc....c...........cccccc.........ccccccccc.ccc",
@@ -2568621,6 +2568708,28 @@
     ]
    },
    {
+    "text": "Wanda and the Paras",
+    "action": "EVENT",
+    "_look": "mon:46",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      46,
+      46,
+      46
+     ],
+     "level": 20,
+     "flag": "hi_rq77_met",
+     "lines": [
+      "Wanda: Paras everywhere! Help!"
+     ]
+    },
+    "condition": [
+     "hi_rq77_task"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2568638,6 +2568747,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      4
+     ],
+     "at": [
+      38,
+      73
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:4"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2568648,6 +2568778,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:5"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area01",
+      5
+     ],
+     "at": [
+      42,
+      90
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area01:5"
     ],
     "no_tag": true
    },
@@ -2571395,7 +2571546,7 @@
    "oooooooooooooooooooooooooooooo.......................................c.............\"\"..\"\"............\".c.......\"\"\".\".\"........\"\".\".coocccc",
    "ooooooooooooooooooooooooooooo..........................\"\"\"c\".c...\"................\"\"..................\"..\"..\"\"....\"\".\"\"...........\"coocccc",
    "ooooooooooooooooooooooooooo.............................\"ccccc\"\"ccc\"......cc..\"\"..\"\"\".........c.......\"..............\"\"..\"c.......\"coocccc",
-   "ooooooooooooooooooooooo...............................ccccccccccccccc.....c...\"c\"\"\".....................\"\".......\"\"..\"...cc.\"....\"\"coocccc",
+   "ooooooooooooooooooooooo...............................ccccccccccccccc.....c...\"c\"\"\".....................\"\"..N....\"\"..\"...cc.\"....\"\"coocccc",
    "oooooooooooooooooo.............\"\"..........\"\"\".....ccccccccccccccccccc.......c...\"\"................\"..\"...c.\"...\"\"\"\"..\".\"c\".\"\"...\"\"coocccc",
    "ooooooooooooooo\"..............\"\"\"..........\"\".\"\"\"cccccccccccccccccccccc...........................\"......\".\"..\"...\"\"\"\".c.c..\".......occccc",
    "oooooooooooo.......\"\"...\"\"\"\"\"\"\"\"\"..........\"\"\"ccccccccccccccccccc.cccccc....................\"c\"\"\"\"\"..\"....\"\"....\"\"..\"\"\"c\".\"\"\"\".\"\"...occccc",
@@ -2571518,6 +2571669,30 @@
     },
     "condition": [
      "world:hisui_collect:unown:s"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A sweet-smelling tree",
+    "action": "EVENT",
+    "_look": "mon:420",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 420,
+     "level": 22,
+     "flag": "hi_tree_cherubi",
+     "at": [
+      108,
+      35
+     ],
+     "shiny": false,
+     "daily": true,
+     "lines": [
+      "A Cherubi drops out of the tree!"
+     ]
+    },
+    "condition": [
+     "world:hisui_requests:fresh:hi_tree_cherubi"
     ],
     "no_tag": true
    },
@@ -2575977,9 +2576152,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Melli",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_melli.png",
      "event": {
       "flag": "hi_db_mmo2_brief",
       "lines": [
@@ -2577578,7 +2577753,7 @@
    "ccccccooooooooooooooc..................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccoooooooooooocc......c....................c...c..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccooooooooooooocccc.....c...................cccc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccooooooooooooocccc......ccc........ccc.ccccc......................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccooooooooooooocccc......ccc........ccc.ccccc...................N..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccooooooooooooooccc.........cc.....c..cccc...................................c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccoooooooooooooooccc.........ccc..cc..ccc..............................c..c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccooooooooooooooooooc..........ccccccccc.cc...................cc.....c..c....cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2577587,7 +2577762,7 @@
    "ooooooooooooooooooo...........................cc............................cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooo........................ccc..............................cc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooo.........c.......ccc...cccc.........................cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooo..........cc......cccccccccc...................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooo..........cc......cccccccccc................N..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc.........cc......cc.cccccc....................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc...........cc.......cccc....................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooc....................ccc.......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2577685,6 +2577860,48 @@
     },
     "condition": [
      "world:hisui_collect:wisp:32"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      5
+     ],
+     "at": [
+      67,
+      47
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:5"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      4
+     ],
+     "at": [
+      62,
+      56
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:4"
     ],
     "no_tag": true
    }
@@ -2578868,7 +2579085,7 @@
    "<......ccc......................cccc........ccccc......oooooooo....................oooooo...ccc................ccc........cccc...................",
    "<......ccc.cc.........c............cc.......cccccc....ooooooooo...........c......ooooooooo..cc..........................c..ccc...................",
    "<......cccccc.......................c.......cc..cc....oooocoooo.N.........c...c..oooooooo............................c.....ccc...................",
-   "<....cc.ccccc.......................cc......c...ccc.....oooooo.......o...........oooooo.....................................cc...................",
+   "<....cc.ccccc.......................cc......c...ccc....Noooooo......No...........oooooo.....................................cc...................",
    "<.......cccccc.......cc.............ccc.....cc..ccc.................oo............oooo.....................................ccc.................c.",
    "<........ccc......cc.c...............cc......c..cccc................oo...ooo..............................................cccccc.................",
    "<.........ccc..cccccc................ccc.....c..cccc........cc....ooo.ooooooo.............................................cccc.ccc...............",
@@ -2579030,38 +2579247,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_security_m.png",
      "event": {
-      "flag": "hi_rq31_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Stunky pack",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        434,
-        434,
-        434
-       ],
-       "levels": [
-        24,
-        24,
-        25
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq31_task",
-      "not:hi_rq31_won"
-     ]
-    },
-    {
-     "text": "Camp builder",
-     "action": "EVENT",
-     "_look": "sheet:hi_security_m.png",
-     "event": {
       "flag": "hi_rq31_done",
       "lines": [
        "Builder: Fresh air at last! The Bogbound Camp's yours to use."
@@ -2579072,7 +2579257,7 @@
      },
      "condition": [
       "hi_rq31_task",
-      "hi_rq31_won",
+      "hi_rq31_met",
       "not:hi_rq31_done"
      ]
     },
@@ -2579111,35 +2579296,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq36_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Angry Sudowoodo",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        185
-       ],
-       "levels": [
-        26
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "not:hi_rq36_won"
-     ]
-    },
-    {
-     "text": "Odo",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq36_done",
       "lines": [
        "Odo: The 'tree' was a Sudowoodo all along! Thank you."
@@ -2579150,8 +2579306,7 @@
      },
      "condition": [
       "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "hi_rq36_won",
+      "hi_rq36_met",
       "not:hi_rq36_done"
      ]
     },
@@ -2579169,6 +2579324,50 @@
      ]
     }
    ],
+   {
+    "text": "Three Stunky",
+    "action": "EVENT",
+    "_look": "mon:434",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      434,
+      434,
+      434
+     ],
+     "level": 24,
+     "flag": "hi_rq31_met",
+     "lines": []
+    },
+    "condition": [
+     "hi_rq31_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A strange tree",
+    "action": "EVENT",
+    "_look": "mon:185",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 185,
+     "level": 26,
+     "flag": "hi_rq36_met",
+     "at": [
+      68,
+      45
+     ],
+     "shiny": false,
+     "lines": [
+      "You water the 'tree' with Water Pulse - it jumps up, furious! A Sudowoodo!"
+     ]
+    },
+    "condition": [
+     "hi_rq36_task",
+     "party_move:WATER-PULSE"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Coin",
     "action": "EVENT",
@@ -2580169,7 +2580368,7 @@
    "...............ooooooooooooccccccccccccccc.....................ccccccccc..........cccccc......ccccccc.....ccccccccccccccccccccccccccccccccccccccc",
    "...N...........ooooooooooooooocc.................ccccc.........ccccccccc...........ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "........c......oooooooooooooooc.................ccccccc........ccccc.cc............ccccc......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
-   "................ooooooooooooooo.................cccccccc.......cccc...........ccc....cc.......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
+   "................ooooooooooooooo.................cccccccc.......cccc...N.......ccc....cc.......cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................cccccccc................c....cccc.............cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "................ooooooooooooooo.................ccccccc..............cccccccccccc.............ccccccc.....ccccccccccccccccccccccccccccccccccccccc",
    ".................oooooooooooooo...c..............cccccc............cccccccccccccc.ccccccccc....cccc.......ccccccccccccccccccccccccccccccccccccccc",
@@ -2580182,7 +2580381,7 @@
    "ccc.................coooooooooooo....c......ccccccc.....ccccccccccccccc.................cccccc..cccc..c...ccc..cccccccccccccccccccccccccccccccccc",
    "cc......c............cooooooooooo.c.........ccccccc......cccccc....cc...c.............cc.ccccc..cc.ccccc.......cccccccccccccccccccccccccccccccccc",
    "cc...................cooooooooooo..........cccccccc........cccc.......................cc...cc..cc......c.......cccccccccccccccccccccccccccccccccc",
-   "cc...................coooooooooooc.........ccccccc..........cc.................................cc................cccccccccccccccccccccccccccccccc",
+   "cc...................coooooooooooc.........ccccccc..........cc...................N.............cc................cccccccccccccccccccccccccccccccc",
    "cc..c...........c.....cooooooooooc...........ccc..............................................cc..c....ccccc......ccccccccccccccccccccccccccccccc",
    "cc....................cooooooooooc.............c..c.......ccccc..............................ccc.cc...cc..cccccc..ccccccccccccccccccccccccccccccc",
    "c.....................cooooooooooo.......................cccccc.c.........................cccccc.c....c.....cccc.Nccccccccccccccccccccccccccccccc",
@@ -2580210,7 +2580409,7 @@
    "..cc...........................................ccooooooooooooooc.....ccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "..c.............................................coooooooooooooocc...cccccccccccc...........cc...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".............c...................cc...............coooooooooooooc.....cccccccccc...........cc.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "....c............................cc................ooooooooooooocc.......ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "....c...........N................cc................ooooooooooooocc.......ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..ccc............cc....c.........cc...........c....coooooooooooooc...........ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "vvvvvvvvvvvvvvvvvcc..ccc.vvvvvvvvccvvvvvvvvvv.vvvvvcooooooooooooocccc........vvvvvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
@@ -2580365,6 +2580564,48 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      1
+     ],
+     "at": [
+      70,
+      66
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      0
+     ],
+     "at": [
+      81,
+      79
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:0"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2580392,6 +2580633,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      3
+     ],
+     "at": [
+      16,
+      107
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:3"
     ],
     "no_tag": true
    }
@@ -2581500,7 +2581762,7 @@
    "<.........cc................................................oo............................N.............................cccoooooooooooooooo.....>",
    "<.........c..cc......................................................................................................c.....cooooooooooooooo.....>",
    "<.........cc.....................c...................................c...............c..c................c..............cc..ooooooooooooooo.....>",
-   "<..........cccc.....................................................ccc................................................ccc..ooooooooooooooo.....>",
+   "<..........cccc.................N...................................ccc................................................ccc..ooooooooooooooo.....>",
    "<....................................................................c..............oo..oo..ooo.................c.......cc..ccooooooooooooo.....>",
    "<....................................................................................oooooooooooooo..........cc..............ccoooooooooooo.....>",
    "<..........................................cc........................................oooooooooooooooo........ccc...............ccoooooooooo.....>",
@@ -2581695,6 +2581957,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA02_008"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area02",
+      2
+     ],
+     "at": [
+      32,
+      64
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area02:2"
     ],
     "no_tag": true
    },
@@ -2583426,7 +2583709,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................oooooooooo.............................cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc.....................N.............c..oooooooooo............................cc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cc......................................ooooooooo.............................c.>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ooooooo................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................ooooooo.....................N..........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc..................c..........................oooooo..............................ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc................................................o...................................c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccc..cc............................................>",
@@ -2583515,6 +2583798,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      4
+     ],
+     "at": [
+      123,
+      72
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:4"
     ],
     "no_tag": true
    },
@@ -2583857,7 +2584161,7 @@
    ".............sssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "...........\"ssssssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<.......\"..\"sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
-   "<...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
+   "<.N.........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<...........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<c..........sssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
    "<.......\"\"\"\"\"sssooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooow",
@@ -2583980,6 +2584284,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_018"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      5
+     ],
+     "at": [
+      2,
+      69
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:5"
     ],
     "no_tag": true
    }
@@ -2587678,11 +2588003,11 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................sssssssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................ssssss...s>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c..................................................ssssssc.c.>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..ccc................................................sssssssc..\">",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..ccc........................................N.......sssssssc..\">",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cc...c.................................................sssssss.ccc>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c................................ccc.........................ssssssssssss>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...c................................ccc........................sssssssssssss>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................ccc........................sssssssssssss>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................ccc...N....................sssssssssssss>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccvvvvvvvvvvvvvvvv.vvvvvvvccvvvvvvvvvvvvvvvcvvvvvc.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv>"
   ],
   "exits": {
@@ -2587800,6 +2588125,48 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      1
+     ],
+     "at": [
+      115,
+      114
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      0
+     ],
+     "at": [
+      100,
+      118
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:0"
     ],
     "no_tag": true
    }
@@ -2593394,7 +2593761,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc...c.........................ssccccssssssssssssssooooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..cc..........................ssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....ccc..........................ssssssssssssssssssssssooooooooooooooooooow",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cc.......................c...ssssssssssssssssssssssooooooooooooooooooow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc.........c.................cc...ccc.sssssssssssssssssssssssooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc.......cc................cc..ccc..ssssssssssssssssssssssoooooooooooooooooooow",
@@ -2593460,7 +2593827,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc...............................cssssssssscssssssssss..csssss",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccc...................................ssssssscssssssssssccc.sss>",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc..................................sssssscssssssssss..cs\"ss>",
-   "ccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc...cc..cc.........................ss..scssssssssssssss\"\"s>",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc...cc..cc.........................ss..scsssssNssssssss\"\"s>",
    "ccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc.................................ss...ssssssssssssss\"\"\"s>",
    "ccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc.cc..................................ssssssssssssss\"ss\">",
    "cccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccc.....................................ssssssssssss..c\"s>",
@@ -2593514,6 +2593881,27 @@
     ],
     "no_tag": true
    },
+   {
+    "text": "Yorrich and the Chatot",
+    "action": "EVENT",
+    "_look": "mon:441",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      441,
+      441
+     ],
+     "level": 34,
+     "flag": "hi_rq46_met",
+     "lines": [
+      "Yorrich: H-help! These Chatot won't let me be!"
+     ]
+    },
+    "condition": [
+     "hi_rq46_task"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Gully",
@@ -2593535,37 +2593923,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq46_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Chatot flock",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        441,
-        441
-       ],
-       "levels": [
-        34,
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq46_task",
-      "hi_rq46_won",
-      "not:hi_rq46_won"
-     ]
-    },
-    {
-     "text": "Gully",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq46_done",
       "lines": [
        "Gully: Chatot scared him stiff? Thanks for chasing them off!"
@@ -2593576,8 +2593933,7 @@
      },
      "condition": [
       "hi_rq46_task",
-      "hi_rq46_won",
-      "hi_rq46_won",
+      "hi_rq46_met",
       "not:hi_rq46_done"
      ]
     },
@@ -2593628,9 +2593984,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Gaeric",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_gaeric.png",
      "event": {
       "flag": "hi_db_mmo3_brief",
       "lines": [
@@ -2593859,6 +2594215,276 @@
         35,
         122,
         398,
+        389,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:722",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        389,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:722",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Akari",
+       "class": "GALAXY_TEAM",
+       "sprite": "akari.png",
+       "team": [
+        35,
+        122,
+        398,
+        392,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:155",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        392,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:155",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Akari",
+       "class": "GALAXY_TEAM",
+       "sprite": "akari.png",
+       "team": [
+        35,
+        122,
+        398,
+        395,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Akari: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:501",
+      "world:hisui_story:male_player"
+     ]
+    },
+    {
+     "text": "Rei",
+     "action": "EVENT",
+     "_look": "sheet:hi_rei.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Rei",
+       "class": "GALAXY_TEAM",
+       "sprite": "rei.png",
+       "team": [
+        35,
+        122,
+        398,
+        395,
+        25
+       ],
+       "levels": [
+        61,
+        62,
+        62,
+        63,
+        63
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Senior: Still not enough... Pikachu, you feel it too, right?"
+        ]
+       }
+      },
+      "lines": [
+       "Rei: You fell from the sky, and you've solved so much... I need to know I can keep up. Battle me - right here on the beach!"
+      ]
+     },
+     "condition": [
+      "hi_db_mmo3",
+      "not:hi_db_senior",
+      "world:hisui_requests:starter:501",
+      "world:hisui_story:female_player"
+     ]
+    },
+    {
+     "text": "Akari",
+     "action": "EVENT",
+     "_look": "sheet:hi_akari.png",
+     "event": {
+      "flag": "hi_db_senior",
+      "heal": true,
+      "battle": {
+       "name": "Akari",
+       "class": "GALAXY_TEAM",
+       "sprite": "akari.png",
+       "team": [
+        35,
+        122,
+        398,
         25
        ],
        "levels": [
@@ -2593883,6 +2594509,7 @@
      "condition": [
       "hi_db_mmo3",
       "not:hi_db_senior",
+      "not:starter_hisui",
       "world:hisui_story:male_player"
      ]
     },
@@ -2593925,6 +2594552,7 @@
      "condition": [
       "hi_db_mmo3",
       "not:hi_db_senior",
+      "not:starter_hisui",
       "world:hisui_story:female_player"
      ]
     },
@@ -2594059,6 +2594687,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:47"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      2
+     ],
+     "at": [
+      122,
+      106
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:2"
     ],
     "no_tag": true
    }
@@ -2601332,7 +2601981,7 @@
    "..cccccccccccc......c.......c................................c...c..............oooo............ccc..............................>",
    "..cccccccccccc...............................................c...................................c............................c.c>",
    "..ccccccccccccc..............................................cc..................................................................>",
-   "...ccccccccccccc.ccc.........................................c...................................................................>",
+   "...ccccccccccccc.ccc.........................................c.......................................................N...........>",
    "....ccc..cccccccccccc...c...c...............................ccc.cc...............................................................>",
    "..........ccccccccccccc.....................................ccc.ccc..............................................................>",
    "...........ccccccccccccc..cc..............................cc.c..ccc..............................................................>",
@@ -2601462,6 +2602111,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:48"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area03",
+      3
+     ],
+     "at": [
+      117,
+      55
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area03:3"
     ],
     "no_tag": true
    },
@@ -2604815,19 +2605485,47 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "A faint song",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+   [
+    {
+     "text": "A faint song",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+      ]
+     },
+     "condition": [
+      "beat_hoenn_champion",
+      "not:hi_phione1"
      ]
     },
-    "condition": [
-     "beat_hoenn_champion",
-     "not:hi_manaphy_caught"
-    ]
-   }
+    {
+     "text": "Three Phione",
+     "action": "EVENT",
+     "_look": "mon:489",
+     "event": {
+      "world": "hisui_requests",
+      "horde": [
+       489,
+       489,
+       489
+      ],
+      "level": 50,
+      "flag": "hi_phione1",
+      "lines": [
+       "The song swells... three Phione rise from the water!"
+      ]
+     },
+     "condition": [
+      "beat_hoenn_champion",
+      "party_has:418",
+      "party_has:458",
+      "party_has:904",
+      "time:night",
+      "not:hi_phione1"
+     ]
+    }
+   ]
   ],
   "edge_to": {
    "18,7": [
@@ -2605888,7 +2606586,7 @@
    "<................cc.\"///\"c\"c.............N......c..\"\"\"\"\"\"\"..................ccccccccc/cccccccccccccccccccccccccccccccccccccc...............>",
    "<................cc..ccc\"\"\"\"............................\"\"\"\"\"\".........c..c.ccccccccc.cccccccccccccccccccccccccccccccccccccc...............>",
    "c.c.cc.c.c.c.....cccccccccc.............\"\"...c.\".......\"\"\"\"\"\"...............c.cc....cc..cccccccccccccccccccccccccccccccccccc...............>",
-   "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\".............................c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
+   "<.cccc.c...c....cccccc.cc........c.c...\"\"\"\"....\"\"..............N..............c...\"\"\"\".cc.c\"c\"\"\"cccccccccccccccccc....ccccc................>",
    "<...cc.....c....ccccc............c.....\"\"\"...\"\"\"..ccc............................cc\"\"\"...........\"cccccccccccccccc...cc..................cc/",
    "<...cc............ccc.....cc...ccN.......\"\"\"..\"\"\"\"ccc\"..\"\".......................cc...c...........\"\"\"\"c.cc.ccc\"c.....c................ccccc/",
    "<.................ccc....cc\"....c.......\"c\"\"cccc\"\"\"cc..\"\"\".......................cc...c............\"\".........\"\"\"...................ccccccc/",
@@ -2606073,6 +2606771,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_011"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      3
+     ],
+     "at": [
+      63,
+      103
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:3"
     ],
     "no_tag": true
    },
@@ -2606684,6 +2607403,24 @@
    ]
   },
   "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      17,
+      14
+     ]
+    ],
+    "until": {
+     "condition": [
+      "hi_reinstated"
+     ]
+    },
+    "lines": [
+     "Guard: The Stone Portal is shut. No one goes up the mountain without the Galaxy Team's say-so."
+    ]
+   }
+  ],
   "hidden": {
    "108,113": "NUGGET",
    "115,112": "STAR_PIECE",
@@ -2607407,8 +2608144,8 @@
    "cccccccccccccccccccccc.\"\"\"....cccc.........ccccccccccccc..................................ccc.......cccc\"c........ccccccccccccc.......ccccc/c...c....>",
    "cccccccccccccccccccccc.......cccccc........cccccc.cccccc/ccccc.../ccc.....................///.......cccccc.......ccccccccccccc...cccc/ccc.......c....>",
    "cccccccccccccccccc.ccc......ccccccc........ccccc...ccccc/cccccccc/cc.......................cc........//........cccccccccccccccccccccc/cc.............>",
-   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......ccccccccccccc.cccccccccN......ccc......>",
-   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc......ccc..N........c.c......>",
+   "cccccccccccccccccc..c.......ccccccc.........cccc...ccccc/cccccccc/........................cccc.......cc.......cccccccccccccNcccccccccN......ccc......>",
+   "cccccccccccccccccc.cc......cccccccc.........cccc.....c.c.......cc.........................ccc.......ccc...cccccccccccccc....N.ccc..N........c.c......>",
    "cccccccccccccccccc........ccccccccc........ccccc...........................\"\"\"\"...........ccc.......ccc.c.ccccccccc..//....c.c.........c.............>",
    "cccccccccccccccccc........ccccccccc.......cccccc...........................\"\"\"\"\"..........ccc.......ccccccccccccccc..cc....c.c.........c..cc\"\"\"\"\"....>",
    "ccccccccccccccccccc.......ccccccccc........cccccc...........................\"\"\"..........ccccc......cccccccccc.....cccc...................\"c\"\"\".\"\"\"..>",
@@ -2607520,6 +2608257,27 @@
     "no_tag": true
    },
    {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      5
+     ],
+     "at": [
+      123,
+      51
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:5"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2607530,6 +2608288,27 @@
     },
     "condition": [
      "world:hisui_collect:wisp:80"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      4
+     ],
+     "at": [
+      124,
+      52
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:4"
     ],
     "no_tag": true
    },
@@ -2607992,14 +2608771,14 @@
    "<...ccccc...ccccc/c......\"\"\"\"\"\"ccccc...........c..ccc......cccccccc........ccccccccccccc......cccccccccccccc..cccccccccccc............ccc..>",
    "<..cccccc....\"ccc/ccc......./ccccccc...........c...///.....cccccccc..c...cccccccccccccccccccccccccccccccccc.c...cccccccccc.................>",
    "<..cccccc......cc/cccc....cc/cccc..............ccc..ccc\"\"\"..ccccccc.......cccccccccccccccccccccccccccccccc.......ccccccccc.................>",
-   "c..ccccc..........cccccc..cc/c.................cccc.cccc\"\"\".cccccccc....cccccccccccccccccccccccccccccccccc.....\"cccccccccc.................>",
+   "c..ccccc..........cccccc..cc/c.................cccc.cccc\"\"\".cccccccc....cccccccccccccccccccccccccccccccccc.....\"cccccccccc..............N..>",
    "<.cccccc........\"\"\"\"ccccc.c................\"\"\".cccccc.cccc...ccccccc...cccccccccccccccccccccccccccccccccc..c.c\"ccccccccccc.................>",
    "<.cccccc........\"\"\"\"\"cccccc..............\"\"\"\"\"cccccc..cccc...cccccccccccccccccccccccccccccccccccccccc......ccc/cccccccccccc................>",
    "<.ccccc...........\"..cccc................\"\"\".ccccccc..cccc...ccccccccccccccccccccccccccccccccccccccc......cccc/ccc..cc..ccc................c",
    "<..cccc.............cccc..................\"\"/cccccccc.///..c.ccccccccccccccccccccccccccccccccccccccccc..cccccc.c.......ccccc..............cc",
    "c..cccc.............cccc...................c/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccc.............cc",
    "c.ccccc.............///..................ccc/c.cccccccccccccccccccc......cccccc..cccccc.ccccc.ccccccccccccccc...cc........cc..............cc",
-   "<.cccccc......c.....ccc......c.........ccccc...cccccccccccccccc..............cc..cccccc.......\"\"..cccccccc................................cc",
+   "<.cccccc......c.....ccc......c.........ccccc...cccccccccccccccc..............cc..cccccc.......\"\"..cccccccc..............N.................cc",
    "<.ccccc.............ccc.......cc/...../ccccc.cccccccccccccccccc............/.....ccccccc......\"\"\"\"...cccc\"\"................................c",
    "<.cccc..............cccc.......c/ccc.c/ccccccccccccccccccccccccc..ccc.....cc.....cccc./.........\"\"\"......\"..................................",
    "<.cccc...............ccc.......c/ccc...ccccccccccccccccccccccccc..ccc.....c.....cccc..ccc.\"\"c...\"\".........................................>",
@@ -2608170,6 +2608949,48 @@
     },
     "condition": [
      "hi_rq87_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      1
+     ],
+     "at": [
+      136,
+      58
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      0
+     ],
+     "at": [
+      120,
+      65
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:0"
     ],
     "no_tag": true
    },
@@ -2610769,7 +2611590,7 @@
    "<....cc......c.......ccccc...................ccc.............c................ccc.ccccc........................c.....cccccccc...........cc/c",
    "<....c..............ccccccc..........cc.....ccccc.............c..............cccccccc.................................ccccccc/cc...........>",
    "<..................cccccccc/......ccccc...ccccccc............./......c.......ccccccc................................/..cccccc/.cccc/cc.....>",
-   "<...cc\"cccccc.cc..ccccccccc/c....cccccc.ccccccccc.............c...c/cccc.....ccc.....................................c.cccccc........cc....c",
+   "<...cc\"cccccc.cc..ccccccccc/c....cccccc.ccccccccc.............c...c/cccc.....ccc..................N..................c.cccccc........cc....c",
    "...\"\"cccccccccccccccccccc...c....cccccccccccccccc............cc...c.cc........cc........................................cccccc........c..ccc",
    "c\"\"\"ccccccccccccccccccc..........ccccccccccccccccc..........ccc..ccc.....................................................ccccc........c..ccc",
    "c\"\"cccccccccccccccccccc\"..\"\"\"\"...ccccccccccccccccc.........cccc.ccc......................................................ccccccc......c...cc",
@@ -2610886,6 +2611707,27 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area04",
+      2
+     ],
+     "at": [
+      98,
+      10
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area04:2"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Volo",
@@ -2612156,9 +2612998,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Sabi",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_sabi.png",
      "event": {
       "flag": "hi_db_mmo4_brief",
       "lines": [
@@ -2616198,7 +2617040,7 @@
    "<.............................///.cc/.........cc.......................................................................>",
    "<.............................ccc..c/.........cc........c..............................................................>",
    "..............................cccccc..........cc........c..............................................................>",
-   "<............................ccccccc..........cc.......................................................................>",
+   "<............................ccccccc..........cc............................................N..........................>",
    "<.......................\"\"\"..ccccccc...........c.......................................................................>",
    "<......................\"\"\"\"\"cccccccc............cc.....................................................................>",
    "<....................\"\"\"......ccccccc............ccccn.................................................................>",
@@ -2616466,6 +2617308,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_019"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      1
+     ],
+     "at": [
+      92,
+      107
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:1"
     ],
     "no_tag": true
    }
@@ -2619761,7 +2620624,7 @@
    "<ooooooooooooooooo\"\"\"\".../c.c..c/ccc...\"..c.....cooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
    "<ooooooooooooooooocccc.......ccc...c...\".ccc....ccoooooooooooooccccccccccccccccccccccccccccccccccccccccccccccc",
    "<Nooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<.ooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<Nooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.Noooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..Nooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...ooooooooooooooocccccc.c/..........\"\"\"\"ccc\"\".\"\"\"\"ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2619847,6 +2620710,25 @@
     "no_tag": true
    },
    {
+    "text": "A snowy patch",
+    "action": "EVENT",
+    "_look": "mon:220",
+    "event": {
+     "flag": "hi_rq76_b",
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "lines": [
+      "Your Swinub digs... a mushroom!"
+     ]
+    },
+    "condition": [
+     "hi_rq76_task",
+     "party_has:220"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Unown",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2619860,6 +2620742,27 @@
     },
     "condition": [
      "world:hisui_collect:unown:u"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      4
+     ],
+     "at": [
+      12,
+      104
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:4"
     ],
     "no_tag": true
    },
@@ -2619920,25 +2620823,6 @@
     "_look": "mon:220",
     "event": {
      "flag": "hi_rq76_a",
-     "gift_item": {
-      "TINY_MUSHROOM": 1
-     },
-     "lines": [
-      "Your Swinub digs... a mushroom!"
-     ]
-    },
-    "condition": [
-     "hi_rq76_task",
-     "party_has:220"
-    ],
-    "no_tag": true
-   },
-   {
-    "text": "A snowy patch",
-    "action": "EVENT",
-    "_look": "mon:220",
-    "event": {
-     "flag": "hi_rq76_b",
      "gift_item": {
       "TINY_MUSHROOM": 1
      },
@@ -2620354,7 +2621238,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc...c..................................................................cc..>",
    "ccccccccccccccccccccccccccccccccccccccccccccc...c.......................c.............ccccc.......................ccc..>",
    "cccccccccccccccccccccccccccccccccccccccccccc............c..............................cccc..................c.....c...c",
-   "ccccccccccccccccccccccccccccccccccccccccccc.............................................cc........................cc...c",
+   "ccccccccccccccccccccccccccccccccccccccccccc................................N............cc........................cc...c",
    "cccccccccccccccccccccccccccccccccccccccccc...../...............................c.........................c........cc...c",
    "cccccccccccccccccccccccccccccccccccccccccc.....................cc......................................................c",
    "cccccccccccccccccccccccccccccccccccccccccc....c........................................................................>",
@@ -2620449,6 +2621333,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      5
+     ],
+     "at": [
+      75,
+      76
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:5"
     ],
     "no_tag": true
    },
@@ -2621300,7 +2622205,7 @@
    "<................................cc...\"\"\"..............\"....\"........................\"\"\".........\".....................>",
    "<................................cc..\"\".\"\"\".............\"\"...\"\".....................\"..\".......\".......................>",
    "<.................................c..\"\"....\"\".............\"...\"\".cc..........\"\"\".\"..\"\"...\"\"\".\"\"\".......................>",
-   "<........................./...c......\"\"\"...\"\"\"..........c.\"....\"ccc.....\"\"..\"\"\"..\"\".\"\"\"................................>",
+   "<........................./...c......\"\"\"..N\"\"\"..........c.\"....\"ccc.....\"\"..\"\"\"..\"\".\"\"\"................................>",
    "<............................ccc......\"\"\"\"\"\"\"...........c..cc....\".\".\".\"....\"......\"\"\".\"...............................>",
    "<.....................c......cc..........\"\"\"\".............cccc......\".......\".......\"\".\"...............................>",
    "<..................../.......ccc...........\"\"\"\"\".......c..ccc................\"\"......\".................................>",
@@ -2621421,6 +2622326,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      3
+     ],
+     "at": [
+      42,
+      65
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:3"
     ],
     "no_tag": true
    },
@@ -2622774,7 +2623700,7 @@
    "<...................................................................................................cccc...cccccccccccccccc........cc...///.",
    "<....................................................................................................cc.c...ccccccccccccc...............cccc",
    "<.............................................................................................................ccccccccccc.........cc....cccc",
-   "<..............................................................................................................cccccccccc........cccc.....cc",
+   "<..........................................................................N...................................cccccccccc........cccc.....cc",
    "<..........................................N....................................................................cccccccc.........ccc......cc",
    "<................................................................................................................cccccc......../cccc........",
    "<.................................................................................................................cccc.............c........",
@@ -2622870,7 +2623796,7 @@
    "<...........................................................\"\"..\"\"....\"\".............cc.................cccccccccccccccccccccccccccccccccccc",
    "<............................................................\"\".\"\"..................ccc.................cccccccccccccccccccccccccccccccccccc",
    "<.............................................................\"\"\"\"............c/ccc.cc................cccccccccccccccccccccccccccccccccccccc",
-   "<..............................................................\"\".............c/cccccc..............cccccccccccccccccccccccccccccccccccccccc",
+   "<........................N.....................................\"\".............c/cccccc..............cccccccccccccccccccccccccccccccccccccccc",
    "<.............................................................................c/c.cccc..............cccccccccccccccccccccccccccccccccccccccc",
    "<..................................................................c/.........c.................../ccccccccccccccccccccccccccccccccccccccccc",
    "<............................................................./ccccc/cccc...c....................c/ccccccccccccccccccccccccccccccccccccccccc",
@@ -2622910,6 +2623836,27 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      0
+     ],
+     "at": [
+      75,
+      7
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:0"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2623023,6 +2623970,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_002"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A space-time distortion",
+    "action": "EVENT",
+    "_look": "mon:137",
+    "event": {
+     "world": "hisui_distortions",
+     "spot": [
+      "ha_area05",
+      2
+     ],
+     "at": [
+      25,
+      103
+     ],
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_distortions:spot:ha_area05:2"
     ],
     "no_tag": true
    }
@@ -2624318,7 +2625286,7 @@
    "ccccccccccc...................ccc.............................................................cc..cccccccccccccccccccccc",
    "cccccccccccc.................ccc................................................/..............ccccccccccccccccccccccccc",
    "cccccccccccc......./c....c..cccc................................................c...........c...cccccccccccccccccccccccc",
-   "ccccccccccccc....c./cccccccccccc............................cc..................c..........cccc.cccccccccccccccccccccccc",
+   "ccccccccccccc....c./cccccccccccc...........................Ncc..................c..........cccc.cccccccccccccccccccccccc",
    "cccccccccccccc...c..cccccccccc..............................cc..................cc.........ccc..cccccccccccccccccccccccc",
    "ccccccccccccccc.....................................................N........ccccc.........cc...cccccccccccccccccccccccc",
    "ccccccccccccccc............................../.................................................N/.cccccccccccccccccccccc",
@@ -2624500,6 +2625468,29 @@
     },
     "condition": [
      "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Zeke and a Glalie",
+    "action": "EVENT",
+    "_look": "mon:362",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 362,
+     "level": 55,
+     "flag": "hi_rq86_met",
+     "at": [
+      59,
+      60
+     ],
+     "shiny": false,
+     "lines": [
+      "Zeke: That Glalie's had me cornered for hours!"
+     ]
+    },
+    "condition": [
+     "hi_rq86_task"
     ],
     "no_tag": true
    },
@@ -2625794,35 +2626785,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq86_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Glalie",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        362
-       ],
-       "levels": [
-        55
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq86_task",
-      "hi_rq86_won",
-      "not:hi_rq86_won"
-     ]
-    },
-    {
-     "text": "Wanda",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq86_done",
       "lines": [
        "Wanda: My brother's safe! Thank you."
@@ -2625833,8 +2626795,7 @@
      },
      "condition": [
       "hi_rq86_task",
-      "hi_rq86_won",
-      "hi_rq86_won",
+      "hi_rq86_met",
       "not:hi_rq86_done"
      ]
     },
@@ -2625854,9 +2626815,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Irida",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_irida.png",
      "event": {
       "flag": "hi_db_mmo5_brief",
       "lines": [
@@ -2631036,13 +2631997,13 @@
    "cccc............................cccc",
    "cccc...........................ccccc",
    "ccccc..........................ccccc",
-   "ccccc..........................ccccc",
+   "ccccc.N........................ccccc",
    "ccccc..........................ccccc",
    "cccccc........................cccccc",
-   "cccccc........................cccccc",
+   "ccccccN..N....................cccccc",
    "ccccccc......................ccccccc",
    "cccccccc....................cccccccc",
-   "ccccccccc..................ccccccccc",
+   "cccccccccN.................ccccccccc",
    "cccccccccc................cccccccccc",
    "cccccccccccc............cccccccccccc",
    "ccccccccccccccc......ccccccccccccccc",
@@ -2631089,6 +2632050,78 @@
      "hi_heatran_caught",
      "not:hi_iron_plate"
     ]
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 3,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_3"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 1,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_1"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 2,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_2"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A wall of fire",
+    "action": "EVENT",
+    "_look": "mon:126",
+    "event": {
+     "world": "hisui_requests",
+     "douse": 4,
+     "of": 4,
+     "prefix": "hi_fire_",
+     "done": "hi_heatran_doused",
+     "lines": []
+    },
+    "condition": [
+     "hi_heatran_task",
+     "not:hi_fire_4"
+    ],
+    "no_tag": true
    }
   ],
   "edge_to": {

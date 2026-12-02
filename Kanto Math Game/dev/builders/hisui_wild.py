@@ -32,9 +32,22 @@ def _forms():
     names = json.load(open(os.path.join(GAME, "assets", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
     out = {}
     for k, v in names.items():
-        if str(v.get("form", "")).lower() == "hisuian":
+        if str(v.get("form", "")).lower() == "hisuian" and int(v["id"]) not in FORM_IDS_BY_NUMBER:
             out[int(v["id"])] = int(k)
     return out
+
+
+# (species, the file's form number) -> our id, where form 1 isn't the Hisuian one: Basculin's 1 is Blue-Striped (Unova's
+#  5010), 2 White-Striped (FORM_MAP 2059, Jordan 12-02 - it evolves into Basculegion)
+FORM_IDS_BY_NUMBER = {550: {1: 5010, 2: 2059}}
+
+
+def our_id(sp, form, hisuian=None):
+    """Our id for the file's species + form number (form 1 = the Hisuian form, bar FORM_IDS_BY_NUMBER's)."""
+    sp, form = int(sp), int(form or 0)
+    if sp in FORM_IDS_BY_NUMBER:
+        return FORM_IDS_BY_NUMBER[sp].get(form, sp)
+    return (hisuian if hisuian is not None else _forms()).get(sp, sp) if form == 1 else sp
 
 
 OUTSIDE = {"SEASIDE_HOLLOW": "CASTAWAY_SHORE",
@@ -60,7 +73,7 @@ def pool(key, geo_key, water=False):
     hisuian = _forms()
     weights, levels = {}, []
     for s in data["spawners"]["Table"]:
-        if (s.get("IsWater") and not water) or s.get("IsSky") or s.get("IsMassOutbreak") or int(s.get("ParentLink") or 0):
+        if (s.get("IsWater") and not water) or (water == "only" and not s.get("IsWater")) or s.get("IsSky")                 or s.get("IsMassOutbreak") or int(s.get("ParentLink") or 0):
             continue
         c = s["Field_02"][0]["Coordinates"]
         tx, tz = c["X"] / 2.0 - ox, c["Z"] / 2.0 - oz
@@ -74,12 +87,14 @@ def pool(key, geo_key, water=False):
             levels += [int(t["MinLevel"]), int(t["MaxLevel"])]
             for slot in t["Table"]:
                 sp = int(slot["Species"])
-                sid = hisuian.get(sp, sp) if int(slot.get("Form") or 0) == 1 else sp
+                sid = our_id(sp, slot.get("Form"), hisuian)
                 weights[sid] = weights.get(sid, 0) + float(slot["BaseProbability"]) * count
     if not weights and not water:
         return pool(key, geo_key, water=True)
     for _l in LEGENDS:   # (a legend or mythical: met as its boss / request, never in the wild table - 12-02)
         weights.pop(_l, None)
+    if not weights and water == "only":
+        return {}, 5
     total = sum(weights.values()) or 1
     pct = {str(k): max(1, round(100 * v / total)) for k, v in sorted(weights.items(), key=lambda kv: -kv[1])}
     lvl = round(sum(levels) / len(levels)) if levels else 5
@@ -93,14 +108,13 @@ def dump_area_data(data, p):
     s = json.dumps(rest, ensure_ascii=False, indent=1)
     jm = data.get("JOURNAL_MISSIONS")
     if jm is not None:
-        s = s[:-2] + ',
-  "JOURNAL_MISSIONS": [
-' + ",
-".join("    " + json.dumps(m, ensure_ascii=False) for m in jm) + "
-  ]
-}"
-    open(p, "w", encoding="utf-8").write(s + "
-")
+        nl = chr(10)
+        s = s[:-2] + "," + nl + '  "JOURNAL_MISSIONS": [' + nl + ("," + nl).join("    " + json.dumps(m, ensure_ascii=False)
+                                                                              for m in jm) + nl + "  ]" + nl + "}"
+    open(p, "w", encoding="utf-8").write(s + chr(10))
+
+
+WATER_SKIP = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 641, 642, 645, 905}
 
 
 def main():
@@ -116,6 +130,15 @@ def main():
         if not pct:
             empty.append((key, gk))
         print(key, "Lv", lvl, pct)
+        # (hisui-2, 12-02: the water spawners - Magikarp, Basculin, Finneon... - met while riding Basculegion on the water:
+        #  the dungeon's "surf_pool_percentages" on sea tiles)
+        wpct, _wl = pool(key, gk, water="only")
+        wpct = {k: v for k, v in wpct.items() if int(k) not in WATER_SKIP}   # (a legend's spawner is its boss, not a wild slot)
+        if wpct and key in data.get("STORY_PROGRESSION", {}):
+            data[key + "_SURF_PERCENTAGES"] = wpct
+            data["STORY_PROGRESSION"][key]["surf_pool_percentages"] = key + "_SURF_PERCENTAGES"
+        else:
+            data.pop(key + "_SURF_PERCENTAGES", None)
     for key, gk in empty:   # (no wild Pokemon of its own: its area's middle level - a cave, a temple floor; 12-02)
         area = GEO[gk]["area"].split("_s")[0]
         same = sorted(lv[k] for k, g2 in PLACES.items() if GEO[g2]["area"].split("_s")[0] == area and data.get(k + "_PERCENTAGES"))
