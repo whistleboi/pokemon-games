@@ -30,9 +30,11 @@ SIZE_CLASSES = ((0, "XXXS"), (24, "XXS"), (59, "XS"), (99, "S"), (155, "M"), (19
 ALPHA_BOOST = 1.25   # (an alpha's stats; ours - Legends: Arceus gives alphas higher levels and effort levels instead)
 
 
+_SIZE_RNG = random.Random()   # (its own: a size roll never moves the shared random stream any region's seeded rolls use)
+
+
 def roll_size(rng=None):
-    import random
-    rng = rng or random
+    rng = rng or _SIZE_RNG
     return rng.randint(0, 128) + rng.randint(0, 127)
 
 

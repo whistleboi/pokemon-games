@@ -321,6 +321,12 @@ rec2 = dict(rec); [rec2.pop(k) for k in ("size", "caught_area", "alpha")]
 old = story._load_pokemon(rec2, g.loader)
 check(old.size is None and old.caught_area is None and old.alpha is False, "an older save's Pokemon loads: no size yet, no catch place")
 check(0 <= story._pokemon_record(old)["size"] <= 255, "...its size rolled at its next save")
+import random as _random
+old2 = story._load_pokemon(rec2, g.loader)   # (loading rolls its own IVs: not the size's business)
+from src.world.story import _kept_size
+_st0 = _random.getstate()
+_kept_size(old2); _pd.roll_size()
+check(_random.getstate() == _st0, "a size roll never moves the shared random stream (its own RNG - the hub, 12-02)")
 m.size, m.caught_area = 240, "GRUELING_GROVE"
 back = story._load_pokemon(story._pokemon_record(m), g.loader)
 check(back.size == 240 and back.caught_area == "GRUELING_GROVE" and _pd.size_class(240) == "XXL" and _pd.size_class(0) == "XXXS"
