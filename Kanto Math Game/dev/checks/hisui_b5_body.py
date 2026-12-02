@@ -46,8 +46,9 @@ print("2) Snowpoint Temple's doors")
 t2 = _tm["SNOWPOINT_TEMPLE_2F"]
 check(len(t2.get("barred", [])) == 3 and all(b["until"]["condition"][0].startswith("hi_door_d") for b in t2["barred"]),
       "2F: three great doors, shut till their marks are pressed")
-statues = [c for o in t2["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Statue"]
-check(len(statues) == 14, f"14 statues before them, each with a titan's mark ({len(statues)})")
+_marks = [l[0].split("mark of ")[1].rstrip(".").upper() for l in t2.get("signs", []) if "mark of" in l[0]]
+check(len(_marks) == 14 and sum(r.count("!") for r in t2["art"]) == 14,
+      f"the game's 14 statues read like signs, each with a titan's mark ({len(_marks)})")
 from src.world import hisui_story as _hs
 
 

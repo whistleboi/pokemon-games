@@ -1218,7 +1218,7 @@ for _m in MAPS.values():
 # the caves by their mouths (Icepeak Cavern, the Secret Hollow, the Ice Column Chamber, Bonechill Cave, Hibernal Cave,
 # Crevasse Passage); Snowpoint Temple's 1F, 2F and top floor, from the settlement (its sealed Plate Door down to B1 / B2
 # and Acuity Cavern stay shut till the post-game). The temple's 2F: three great doors that open to the titans' marks
-# pressed in order - the order read off the statues you pass on the way to each (PLA's own orders).
+# pressed in order - the order read off the game's own statues on the way to each (PLA's own orders).
 # Story (mission 13, in our words): Kamado: the last Noble, Avalugg; your senior's test at the Snowfields Camp; Adaman and
 # Irida bickering; Gaeric at Avalugg's Legacy (a double battle); only Braviary can reach the Eternal Ice - Sabi, its warden,
 # makes you chase her: Icebound Falls, Lake Acuity, the Pearl Settlement, then through Snowpoint Temple to its top; her
@@ -1318,14 +1318,6 @@ for _code, (_gname, _seq) in SEALS.items():
     _p = _path(_T2, _start, _goal, through=_all_doors)
     _p = [t for t in _p if t not in _all_doors]   # (the walk up to the door, not through it)
     _ahead = [t for t in _gates[_gname] if t not in _p]
-    for _j, _mark in enumerate(_seq):   # (the statues, spread along the way, each to the side)
-        _spot = _beside(_T2, _p, max(1, int(len(_p) * (0.15 + 0.7 * _j / max(1, len(_seq) - 1)))) - 1, _taken)
-        if _spot:
-            _taken.add(_spot)
-            _sid, _tn = TITAN[_mark]
-            _add(_T2, "SNOWPOINT_TEMPLE_2F", _spot[0], _spot[1], _say(
-                "Statue", "An old statue of %s. Its chest bears the mark of %s." % (_tn, _mark.title()),
-                _look="mon:%d" % _sid), snap=False)
     _panel = _beside(_T2, _p, len(_p) - 2, _taken) or _p[-2]
     _taken.add(_panel)
     _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [
@@ -1338,11 +1330,28 @@ for _code, (_gname, _seq) in SEALS.items():
                                                                      " Rock, Steel and Ice."]})
     _start = _gates[_gname][len(_gates[_gname]) // 2]
 
+# The statues themselves: the game's own 14 (hisui-2's points, from their placement names "<door>_statue_<mark>_<n>"),
+# read like signs - walk up to one and it tells its mark and the way it looks (the way on to the next).
+_WAY = {"u": "north", "d": "south", "l": "west", "r": "east"}
+_sg = []
+for _pt in GEO["SNOWPOINT_TEMPLE_2F"].get("points", []):
+    if _pt.get("kind") == "statue":
+        _tn = TITAN[_pt["mark"].upper()][1]
+        _a2 = _T2["art"]
+        _by = lambda t: any(0 <= t[1] + dy < len(_a2) and 0 <= t[0] + dx < len(_a2[0]) and _a2[t[1] + dy][t[0] + dx] in OPEN
+                            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        _sx, _sy = min(((x, y) for y in range(_pt["y"] - 3, _pt["y"] + 4) for x in range(_pt["x"] - 3, _pt["x"] + 4)
+                        if 0 <= y < len(_a2) and 0 <= x < len(_a2[0]) and _a2[y][x] == "c" and _by((x, y))),
+                       key=lambda t: abs(t[0] - _pt["x"]) + abs(t[1] - _pt["y"]))   # (the statue's tile, or the
+        _set(_T2, _sx, _sy, "!")                                                      #  plinth beside it you can reach)
+        _sg.append((_sy, _sx, ["An old statue of %s. Its chest bears the mark of %s." % (_tn, _pt["mark"].title()),
+                                         "It gazes %s." % _WAY.get(_pt.get("dir"), "ahead")]))
+_T2["signs"] = [l for _y, _x, l in sorted(_sg)]
+
 # ---- travel: Jubilife's gate to the Snowfields Camp (five stars); both camps back to Jubilife
 _WV, _IC = ICE_MAPS["WHITEOUT_VALLEY"], ICE_MAPS["ICEPEAK_CAMP"]
 CAMPS["ha_area05"] = ("WHITEOUT_VALLEY", _open_near("WHITEOUT_VALLEY", 7, 74), 5, "the Alabaster Icelands")
 _gate_add("ha_area05")
-_WV["landings"] = [list(CAMPS["ha_area05"][1])]   # (where the gate guard sets you down; hisui-2 is checking the camp's ground, 12-02)
 _add(_WV, "WHITEOUT_VALLEY", 8, 76, {"text": "Snowfields Camp", "action": "HEAL", "_look": GUARD_M})
 _camp_home(_WV, "WHITEOUT_VALLEY", 5, 69)
 _add(_IC, "ICEPEAK_CAMP", 78, 39, {"text": "Icepeak Camp", "action": "HEAL", "_look": GUARD_M})
