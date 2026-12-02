@@ -4832,6 +4832,9 @@ for _ak, _av in _AREAS16.items():
         _BY_NAME.setdefault(str(_av.get("route_name", "")).replace("’", "'").lower(), _ak)
 _zc_placed, _zc_missed = 0, []
 _per = {}
+# (12-02, Jordan: Ultra Sun / Ultra Moon only - no Cells or Cores on the maps; Dexio's Cube starts with 40, the Aether
+#  Base's Reassembly Unit splits Zygarde into more: alola_open.py. _ZC kept for the record, none placed.)
+_ZC = []
 for _c in _ZC:
     _nm = _c["place"].replace("Alola Route", "Route").replace(" (Alola)", "").replace("’", "'").lower()
     _per.setdefault(_BY_NAME.get(_nm), []).append(_c)
@@ -4863,7 +4866,7 @@ _add_person(_ab, *_art_near(_ab, 6, 6), [
                                        "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
                                        "65": ["PSYCHIC", "PSYSHOCK", "FOCUS-BLAST", "ENERGY-BALL"],
                                        "6001": ["CRUNCH", "EARTHQUAKE", "CAMOUFLAGE", "DRAGON-PULSE"]}}}},
-    _say("Dexio", "Dexio: Gather Cells all over Alola - Sina's Cube will do the rest.", _look="sheet:kx_dexio.png",
+    _say("Dexio", "Dexio: Zygarde from Resolution Cave make good Cells - the Reassembly Unit will split them for you.", _look="sheet:kx_dexio.png",
          condition=["al_dexio_cube"])])
 _add_person(_ab, *_art_near(_ab, 9, 6), [
     {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_sina.png", "condition": ["al_dexio_cube", "not:al_sina_cube"],
@@ -4876,7 +4879,7 @@ _add_person(_ab, *_art_near(_ab, 9, 6), [
     {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_sina.png", "condition": ["al_sina_cube", "world:alola_side:cells_100", "not:al_cube100"],
      "event": {"lines": ["Sina: All 100! A Zygarde that knows Power Construct - its Complete Forme waits inside!"],
                "gift_pokemon": 6002, "gift_level": 70, "flag": "al_cube100"}},
-    _say("Sina", "Sina: Zygarde Cells glow green - day or night, look all around Alola!", _look="sheet:kx_sina.png")])
+    _say("Sina", "Sina: More Cells? Bring a Zygarde to the Reassembly Unit over there - it splits them back into Cells.", _look="sheet:kx_sina.png")])
 
 print("  (batch 16b: %d Totem Stickers, %d Zygarde Cells / Cores placed; cells' places not walked: %s)" % (_stk_placed, _zc_placed, sorted(set(_zc_missed))))
 

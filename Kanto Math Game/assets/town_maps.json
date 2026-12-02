@@ -2486678,9 +2486678,7 @@
   ],
   "split": true,
   "hidden": {
-   "33,44": "TOTEM_STICKER",
-   "40,22": "ZYGARDE_CELL",
-   "70,38": "ZYGARDE_CORE"
+   "33,44": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_1": {
@@ -2486882,13 +2486880,7 @@
      }
     ]
    }
-  ],
-  "hidden": {
-   "110,2": "ZYGARDE_CELL",
-   "7,9": "ZYGARDE_CELL",
-   "29,14": "ZYGARDE_CORE",
-   "36,23": "ZYGARDE_CELL"
-  }
+  ]
  },
  "HAUOLI_OUTSKIRTS": {
   "art": [
@@ -2488074,8 +2488066,7 @@
     "hidden": {
      "13,21": "GREAT_BALL",
      "43,25": "POKE_BALLS",
-     "42,2": "FLAME_PLATE",
-     "2,22": "ZYGARDE_CELL"
+     "42,2": "FLAME_PLATE"
     },
     "hidden_when": {
      "42,2": [
@@ -2491977,9 +2491968,7 @@
    "75,22": "TOTEM_STICKER",
    "65,45": "TOTEM_STICKER",
    "16,46": "TOTEM_STICKER",
-   "14,34": "TOTEM_STICKER",
-   "81,26": "ZYGARDE_CELL",
-   "4,53": "ZYGARDE_CELL"
+   "14,34": "TOTEM_STICKER"
   },
   "hidden_when": {
    "69,23": [
@@ -2493131,8 +2493120,7 @@
   },
   "hidden": {
    "54,31": "TOTEM_STICKER",
-   "18,83": "TOTEM_STICKER",
-   "11,57": "ZYGARDE_CELL"
+   "18,83": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_3": {
@@ -2493636,9 +2493624,7 @@
    }
   },
   "hidden": {
-   "16,32": "STARDUST",
-   "21,24": "ZYGARDE_CELL",
-   "38,49": "ZYGARDE_CELL"
+   "16,32": "STARDUST"
   }
  },
  "KALAE_BAY": {
@@ -2493851,7 +2493837,6 @@
   },
   "hidden": {
    "10,86": "PEARL",
-   "4,88": "ZYGARDE_CELL",
    "24,76": "BIG_PEARL"
   }
  },
@@ -2494140,8 +2494125,7 @@
   },
   "hidden": {
    "10,28": "GREAT_BALL",
-   "23,25": "ETHER",
-   "15,26": "ZYGARDE_CELL"
+   "23,25": "ETHER"
   }
  },
  "MELEMELE_MEADOW": {
@@ -2495564,8 +2495548,7 @@
    }
   ],
   "hidden": {
-   "25,35": "REVIVE",
-   "18,29": "ZYGARDE_CELL"
+   "25,35": "REVIVE"
   }
  },
  "BIG_WAVE_BEACH": {
@@ -2496747,8 +2496730,7 @@
     ],
     "signs": [],
     "hidden": {
-     "9,13": "TOTEM_STICKER",
-     "17,15": "ZYGARDE_CELL"
+     "9,13": "TOTEM_STICKER"
     }
    },
    "hotel_3f": {
@@ -2498074,8 +2498056,7 @@
    "61,3": "TOTEM_STICKER",
    "112,32": "TOTEM_STICKER",
    "107,39": "TOTEM_STICKER",
-   "81,43": "TOTEM_STICKER",
-   "70,44": "ZYGARDE_CELL"
+   "81,43": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_4": {
@@ -2498264,8 +2498245,7 @@
   "hidden": {
    "11,1": "DIRE_HIT",
    "45,8": "BIG_MUSHROOM",
-   "13,18": "SUPER_POTION",
-   "36,13": "ZYGARDE_CELL"
+   "13,18": "SUPER_POTION"
   }
  },
  "PANIOLA_TOWN": {
@@ -2499519,9 +2499499,7 @@
    "17,41": "SUPER_REPEL",
    "29,38": "SODA_POP",
    "51,32": "BIG_MUSHROOM",
-   "31,32": "TOTEM_STICKER",
-   "10,29": "ZYGARDE_CELL",
-   "33,41": "ZYGARDE_CELL"
+   "31,32": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_5": {
@@ -2500048,8 +2500026,7 @@
    }
   },
   "hidden": {
-   "21,22": "TOTEM_STICKER",
-   "41,23": "ZYGARDE_CELL"
+   "21,22": "TOTEM_STICKER"
   }
  },
  "BROOKLET_HILL": {
@@ -2502459,9 +2502436,7 @@
   "hidden": {
    "64,32": "SODA_POP",
    "62,0": "TOTEM_STICKER",
-   "36,50": "TOTEM_STICKER",
-   "30,21": "ZYGARDE_CELL",
-   "14,43": "ZYGARDE_CELL"
+   "36,50": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_6": {
@@ -2503056,7 +2503031,6 @@
   ],
   "hidden": {
    "19,35": "NET_BALL",
-   "10,27": "ZYGARDE_CELL",
    "20,15": "PEARL",
    "32,0": "STAR_PIECE"
   }
@@ -2503852,8 +2503826,7 @@
    }
   },
   "hidden": {
-   "49,65": "TOTEM_STICKER",
-   "31,43": "ZYGARDE_CELL"
+   "49,65": "TOTEM_STICKER"
   }
  },
  "DIGLETTS_TUNNEL": {
@@ -2504255,9 +2504228,6 @@
     "d": "d",
     "s": 3
    }
-  },
-  "hidden": {
-   "41,35": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_9": {
@@ -2506015,9 +2505985,7 @@
   "hidden": {
    "30,12": "BIG_PEARL",
    "18,16": "TOTEM_STICKER",
-   "5,52": "TOTEM_STICKER",
-   "10,24": "ZYGARDE_CORE",
-   "17,55": "ZYGARDE_CELL"
+   "5,52": "TOTEM_STICKER"
   }
  },
  "MEMORIAL_HILL": {
@@ -2506474,8 +2506442,7 @@
   "hidden": {
    "5,21": "BIG_MUSHROOM",
    "14,24": "TINY_MUSHROOM",
-   "6,31": "TINY_MUSHROOM",
-   "12,26": "ZYGARDE_CELL"
+   "6,31": "TINY_MUSHROOM"
   }
  },
  "RUINS_OF_LIFE": {
@@ -2508244,9 +2508211,7 @@
    "9,49": "PEARL",
    "10,34": "SODA_POP",
    "24,33": "TOTEM_STICKER",
-   "51,19": "TOTEM_STICKER",
-   "57,23": "ZYGARDE_CELL",
-   "31,42": "ZYGARDE_CELL"
+   "51,19": "TOTEM_STICKER"
   }
  },
  "AETHER_PARADISE": {
@@ -2511399,14 +2511364,7 @@
      ]
     }
    }
-  ],
-  "hidden": {
-   "40,8": "ZYGARDE_CELL",
-   "39,22": "ZYGARDE_CELL",
-   "44,31": "ZYGARDE_CELL",
-   "39,40": "ZYGARDE_CELL",
-   "45,51": "ZYGARDE_CELL"
-  }
+  ]
  },
  "DIVIDING_PEAK_TUNNEL": {
   "art": [
@@ -2512652,9 +2512610,7 @@
   },
   "hidden": {
    "49,6": "ADRENALINE_ORB",
-   "89,6": "TOTEM_STICKER",
-   "42,12": "ZYGARDE_CELL",
-   "4,46": "ZYGARDE_CELL"
+   "89,6": "TOTEM_STICKER"
   }
  },
  "LUSH_JUNGLE": {
@@ -2513983,8 +2513939,7 @@
   ],
   "hidden": {
    "28,24": "BIG_MUSHROOM",
-   "9,36": "TINY_MUSHROOM",
-   "42,28": "ZYGARDE_CELL"
+   "9,36": "TINY_MUSHROOM"
   }
  },
  "MALIE_CITY": {
@@ -2516939,8 +2516894,7 @@
    }
   },
   "hidden": {
-   "37,56": "TINY_MUSHROOM",
-   "30,47": "ZYGARDE_CELL"
+   "37,56": "TINY_MUSHROOM"
   },
   "boss_spot": [
    26,
@@ -2518328,8 +2518282,7 @@
   "hidden": {
    "39,1": "STAR_PIECE",
    "22,6": "STARDUST",
-   "33,10": "STARDUST",
-   "73,8": "ZYGARDE_CELL"
+   "33,10": "STARDUST"
   }
  },
  "ALOLA_ROUTE_12": {
@@ -2518608,10 +2518561,6 @@
     "d": "r",
     "s": 3
    }
-  },
-  "hidden": {
-   "50,36": "ZYGARDE_CELL",
-   "63,84": "ZYGARDE_CELL"
   },
   "barred": [
    {
@@ -2523167,9 +2523116,7 @@
   "hidden": {
    "41,19": "RARE_CANDY",
    "10,31": "TOTEM_STICKER",
-   "49,19": "TOTEM_STICKER",
-   "61,25": "ZYGARDE_CELL",
-   "10,40": "ZYGARDE_CELL"
+   "49,19": "TOTEM_STICKER"
   }
  },
  "ULAULA_BEACH": {
@@ -2523369,9 +2523316,7 @@
    "38,16": "PEARL",
    "23,25": "PEARL",
    "15,29": "BIG_PEARL",
-   "21,18": "DIVE_BALL",
-   "3,8": "ZYGARDE_CELL",
-   "33,20": "ZYGARDE_CELL"
+   "21,18": "DIVE_BALL"
   }
  },
  "BLUSH_MOUNTAIN": {
@@ -2523715,8 +2523660,7 @@
   },
   "hidden": {
    "33,42": "ZINC",
-   "27,30": "TOTEM_STICKER",
-   "24,41": "ZYGARDE_CELL"
+   "27,30": "TOTEM_STICKER"
   }
  },
  "TAPU_VILLAGE": {
@@ -2524936,10 +2524880,7 @@
       }
      ]
     ],
-    "signs": [],
-    "hidden": {
-     "8,5": "ZYGARDE_CELL"
-    }
+    "signs": []
    },
    "aether_house_236": {
     "theme": "room",
@@ -2525020,8 +2524961,7 @@
    }
   },
   "hidden": {
-   "60,51": "TOTEM_STICKER",
-   "96,70": "ZYGARDE_CELL"
+   "60,51": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_14": {
@@ -2525270,9 +2525210,7 @@
    "75,31": "BIG_PEARL",
    "52,5": "PEARL",
    "84,23": "TOTEM_STICKER",
-   "66,14": "TOTEM_STICKER",
-   "91,18": "ZYGARDE_CELL",
-   "80,27": "ZYGARDE_CELL"
+   "66,14": "TOTEM_STICKER"
   },
   "boss_spot": [
    70,
@@ -2526320,7 +2526258,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "ccccccccNNcccc",
-     "ccccccc...cccc",
+     "ccccccc..Ncccc",
      "ccc.....c.cccc",
      "ccc.....c.cccc",
      "ccc.......cccc",
@@ -2526434,7 +2526372,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Dexio: Gather Cells all over Alola - Sina's Cube will do the rest."
+         "Dexio: Zygarde from Resolution Cave make good Cells - the Reassembly Unit will split them for you."
         ]
        },
        "_look": "sheet:kx_dexio.png",
@@ -2526507,12 +2526445,28 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Sina: Zygarde Cells glow green - day or night, look all around Alola!"
+         "Sina: More Cells? Bring a Zygarde to the Reassembly Unit over there - it splits them back into Cells."
         ]
        },
        "_look": "sheet:kx_sina.png"
       }
      ],
+     {
+      "text": "Reassembly Unit",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_power_panel.png",
+      "condition": [
+       "al_sina_cube"
+      ],
+      "event": {
+       "world": "alola_side",
+       "zygarde_split": true,
+       "lines": [
+        "(The Reassembly Unit. Split a Zygarde into Cells?)"
+       ]
+      }
+     },
      {
       "text": "Aether Scientist",
       "action": "EVENT",
@@ -2526520,7 +2526474,10 @@
        "lines": [
         "Scientist: This is the Aether Base. Our Reassembly Unit works with a certain Cube... Not that we have one yet."
        ]
-      }
+      },
+      "condition": [
+       "not:al_sina_cube"
+      ]
      }
     ],
     "signs": []
@@ -2526579,8 +2526536,7 @@
   "hidden": {
    "7,29": "NORMAL_GEM",
    "40,38": "PEARL",
-   "52,25": "TOTEM_STICKER",
-   "39,29": "ZYGARDE_CELL"
+   "52,25": "TOTEM_STICKER"
   }
  },
  "ULAULA_MEADOW": {
@@ -2526857,11 +2526813,7 @@
      "(A tunnel leads east. Something tells you to come back once you're Champion.)"
     ]
    }
-  ],
-  "hidden": {
-   "39,18": "ZYGARDE_CELL",
-   "44,38": "ZYGARDE_CELL"
-  }
+  ]
  },
  "ALOLA_ROUTE_17": {
   "art": [
@@ -2527166,10 +2527118,7 @@
    "56,55": "X_ATTACK",
    "51,19": "DIRE_HIT",
    "24,60": "TOTEM_STICKER",
-   "34,30": "TOTEM_STICKER",
-   "46,22": "ZYGARDE_CORE",
-   "67,44": "ZYGARDE_CELL",
-   "18,65": "ZYGARDE_CELL"
+   "34,30": "TOTEM_STICKER"
   }
  },
  "PO_TOWN": {
@@ -2531129,11 +2531078,7 @@
     19
    ]
   ],
-  "split": true,
-  "hidden": {
-   "23,23": "ZYGARDE_CELL",
-   "29,39": "ZYGARDE_CELL"
-  }
+  "split": true
  },
  "ALOLA_POKEMON_LEAGUE": {
   "art": [
@@ -2532813,9 +2532758,6 @@
   },
   "inside": {
    "13,5": "hall"
-  },
-  "hidden": {
-   "11,17": "ZYGARDE_CELL"
   }
  },
  "RUINS_OF_ABUNDANCE": {
@@ -2533089,9 +2533031,6 @@
   },
   "inside": {
    "18,11": "hall"
-  },
-  "hidden": {
-   "14,20": "ZYGARDE_CELL"
   }
  },
  "HAINA_DESERT": {
@@ -2533948,9 +2533887,6 @@
     33,
     17
    ]
-  },
-  "hidden": {
-   "0,18": "ZYGARDE_CELL"
   }
  },
  "LAKE_OF_THE_SUNNE_MOONE": {
@@ -2536816,10 +2536752,7 @@
    }
   },
   "hidden": {
-   "66,78": "TOTEM_STICKER",
-   "12,27": "ZYGARDE_CELL",
-   "30,44": "ZYGARDE_CELL",
-   "60,55": "ZYGARDE_CELL"
+   "66,78": "TOTEM_STICKER"
   }
  },
  "ANCIENT_PONI_PATH": {
@@ -2537404,11 +2537337,7 @@
   },
   "hidden": {
    "9,61": "REVIVAL_HERB",
-   "41,46": "MAX_POTION",
-   "35,47": "ZYGARDE_CORE",
-   "6,63": "ZYGARDE_CELL",
-   "30,71": "ZYGARDE_CELL",
-   "29,78": "ZYGARDE_CELL"
+   "41,46": "MAX_POTION"
   }
  },
  "PONI_BREAKER_COAST": {
@@ -2537531,9 +2537460,7 @@
   "hidden": {
    "16,10": "PP_UP",
    "29,30": "CALCIUM",
-   "34,21": "PEARL_STRING",
-   "16,17": "ZYGARDE_CELL",
-   "19,28": "ZYGARDE_CELL"
+   "34,21": "PEARL_STRING"
   },
   "barred": [
    {
@@ -2537865,9 +2537792,6 @@
   },
   "inside": {
    "23,10": "hall"
-  },
-  "hidden": {
-   "27,17": "ZYGARDE_CELL"
   }
  },
  "EXEGGUTOR_ISLAND": {
@@ -2538588,11 +2538512,6 @@
   },
   "inside": {
    "54,48": "inner"
-  },
-  "hidden": {
-   "61,17": "ZYGARDE_CELL",
-   "33,36": "ZYGARDE_CELL",
-   "24,52": "ZYGARDE_CELL"
   }
  },
  "BATTLE_TREE": {
@@ -2541949,9 +2541868,7 @@
    }
   },
   "hidden": {
-   "37,35": "MAX_ELIXIR",
-   "36,33": "ZYGARDE_CELL",
-   "78,44": "ZYGARDE_CELL"
+   "37,35": "MAX_ELIXIR"
   }
  },
  "PONI_PLAINS": {
@@ -2542378,10 +2542295,7 @@
    }
   },
   "hidden": {
-   "67,62": "PP_MAX",
-   "42,30": "ZYGARDE_CELL",
-   "37,50": "ZYGARDE_CELL",
-   "64,67": "ZYGARDE_CELL"
+   "67,62": "PP_MAX"
   }
  },
  "PONI_COAST": {
@@ -2542547,9 +2542461,7 @@
    }
   },
   "hidden": {
-   "33,31": "MAX_REVIVE",
-   "33,24": "ZYGARDE_CELL",
-   "56,46": "ZYGARDE_CELL"
+   "33,31": "MAX_REVIVE"
   }
  },
  "PONI_GAUNTLET": {
@@ -2542778,9 +2542690,7 @@
   },
   "hidden": {
    "29,33": "PP_UP",
-   "7,27": "TOTEM_STICKER",
-   "43,28": "ZYGARDE_CELL",
-   "70,41": "ZYGARDE_CELL"
+   "7,27": "TOTEM_STICKER"
   }
  },
  "PONI_MEADOW": {
@@ -2543025,9 +2542935,6 @@
     "d": "d",
     "s": 3
    }
-  },
-  "hidden": {
-   "29,58": "ZYGARDE_CELL"
   }
  },
  "ALTAR_SUNNE_MOONE": {

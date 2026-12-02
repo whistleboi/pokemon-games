@@ -130,6 +130,17 @@ check(mo.facing == (0, -1) and not npc.sees(mo, (2, 5), h.npc_open, reach=8), "i
 for k in ("t_mem", "t_mem_at", "t_mem_done", "t_st", "t_st_1", "t_st_2", "t_st_3"):
     f.pop(k, None)
 
+print("A6) Zygarde as Ultra Sun / Ultra Moon have it")
+_abr = T["ALOLA_ROUTE_16"]["rooms"]["aether_base"]
+check(any((o.get("event") or {}).get("zygarde_split") for o in opts(_abr)), "the Aether Base's Reassembly Unit")
+from src.pokemon.data import Pokemon
+_team0 = list(story.player_team)
+_cells0 = story.inventory.get("ZYGARDE_CELL", 0)
+story.player_team[:] = [_team0[0], Pokemon(g.loader.fetch_specific(6001), g.assets)] if _team0 else [Pokemon(g.loader.fetch_specific(25), g.assets), Pokemon(g.loader.fetch_specific(6001), g.assets)]
+alola_side.event(st, {"zygarde_split": True}, [], show)
+check(story.inventory.get("ZYGARDE_CELL", 0) == _cells0 + 10 and len(story.player_team) == 1, "a 10% Zygarde splits into 10 Cells")
+story.player_team[:] = _team0
+story.inventory["ZYGARDE_CELL"] = _cells0
 print("pictures of the new rooms (dev/checks/out/.../alola_open_*.png)")
 import os
 import pygame

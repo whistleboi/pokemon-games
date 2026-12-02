@@ -299,3 +299,30 @@ def _janitor_items(state, ev, lines, show):
 
 
 B19["janitor_items"] = _janitor_items
+
+# The Aether Base's Reassembly Unit (Ultra Sun / Ultra Moon: no Cells on the maps - Dexio's Cube starts with 40 and a 10%
+# Zygarde; more come from splitting Zygarde, the ones caught in Resolution Cave). zygarde_split {}: the last Zygarde in
+# your party that isn't the Power Construct one (6002) comes apart into its Cells - 10% Forme 10, 50% Forme 50.
+ZYGARDE_CELLS = {6001: 10, 718: 50}
+
+
+def _zygarde_split(state, ev, lines, show):
+    story = state.game.story_manager
+    party = story.player_team
+    left = [p for p in party if p is not None]
+    i = next((k for k in range(len(party) - 1, -1, -1)
+              if party[k] is not None and int(getattr(party[k], "id", 0) or 0) in ZYGARDE_CELLS), None)
+    if i is None:
+        return show(list(lines or []) + ["Scientist: Bring a Zygarde in your party - not the Complete one - and the Unit "
+                                         "can break it down into Cells for your Cube."])
+    if len(left) <= 1:
+        return show(["Scientist: That Zygarde is the only Pokemon with you. Bring another along first!"])
+    p = party.pop(i)
+    n = ZYGARDE_CELLS[int(p.id)]
+    story.add_item("ZYGARDE_CELL", n) if hasattr(story, "add_item") else story.inventory.__setitem__(
+        "ZYGARDE_CELL", story.inventory.get("ZYGARDE_CELL", 0) + n)
+    return show(list(lines or []) + ["(The Reassembly Unit hums... %s comes apart into %d Zygarde Cells!)" % (p.display_name, n),
+                                     "(The Cells flow into your Zygarde Cube.)"])
+
+
+B19["zygarde_split"] = _zygarde_split
