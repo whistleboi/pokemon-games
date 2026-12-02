@@ -75,6 +75,16 @@ BATTLE = {
     "RED_FLUTE": {"cure_vol": "infatuated", "keep": True, "price": 200, "text": "A red glass flute. In battle, its tune snaps a Pokemon out of infatuation."},
 }
 FIELD = {
+    # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
+    #  ask for them. No effect of their own here.)
+    "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
+    "BEAN_CAKE": {"price": 200, "text": "A cake of beans. Some of Hisui's Pokemon can't resist it."},
+    "GRAIN_CAKE": {"price": 250, "text": "A cake of grains, for the Pokemon of the plains."},
+    "HONEY_CAKE": {"price": 400, "text": "A sweet honey cake. Pokemon follow its scent."},
+    "STICKY_GLOB": {"price": 300, "text": "A sticky glob. In Hisui, thrown to slow a Pokemon down."},
+    "SMOKE_BOMB": {"price": 300, "text": "A smoke bomb. In Hisui, thrown to slip away unseen."},
+    "SCATTER_BANG": {"price": 200, "text": "A scatter bang. In Hisui, thrown to startle a Pokemon."},
+    "STEALTH_SPRAY": {"price": 600, "text": "A stealth spray. In Hisui, it keeps Pokemon from noticing you for a while."},
     "REPEL": {"repel": 2, "price": 400, "text": "Keeps wild Pokemon away: leave the next 2 routes without battling."},
     "SUPER_REPEL": {"repel": 4, "price": 700, "text": "Keeps wild Pokemon away for the next 4 routes."},
     "MAX_REPEL": {"repel": 5, "price": 900, "text": "Keeps wild Pokemon away for the next 5 routes."},

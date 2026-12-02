@@ -62,6 +62,7 @@ drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
 weather_snow           systems  world,walk
 rides                  systems  world,walk
+world_events           systems  story,quick
 catch_date             systems  saves,quick
 battle_intros          systems  battle,look
 medal_rally            systems  items,quick
@@ -370,6 +371,7 @@ hisui_b2               hisui    story,maps
 hisui_b3               hisui    story,maps
 hisui_rides            hisui    story,maps
 hisui_balloons         hisui    minigame
+hisui_village          hisui    story,systems
 hisui_b4               hisui    story,maps
 hisui_b5               hisui    story,maps
 hisui_b6               hisui    story,maps

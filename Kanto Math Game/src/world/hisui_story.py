@@ -66,9 +66,19 @@ def condition(story, arg):
     return False
 
 
+# (12-02: what of a world event this module sees to itself - common._run_story_event does the rest: Mai's flute and the ranks: set here)
+EVENT_HANDLES = ("flag", "gift_item")
+
+
 def event(state, ev, lines, show):
     story = state.game.story_manager
     out = list(lines or [])
+    # (the story-event runner hands a "world" event straight here, before its own "flag" / "gift_item" handling - so set
+    #  them here: Mai's Celestica Flute and Mind Plate, Cyllene's rank flags; 12-02)
+    if ev.get("flag"):
+        story.story_flags[ev["flag"]] = True
+    for _k, _n in (ev.get("gift_item") or {}).items():
+        story.add_item(_k, int(_n))
     if ev.get("runaway"):
         sid = int(ev["runaway"])
         story.story_flags["hi_runaway_%d" % sid] = True
