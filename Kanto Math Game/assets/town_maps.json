@@ -2596472,6 +2596472,7 @@
   },
   "split": true,
   "hidden": {
+   "60,95": "NUGGET",
    "51,92": "STAR_PIECE",
    "65,87": "BIG_MUSHROOM",
    "62,100": "TINY_MUSHROOM",
@@ -2600911,7 +2600912,7 @@
    "83,85": "NUGGET",
    "82,81": "BIG_MUSHROOM",
    "76,86": "STARDUST",
-   "92,82": "STAR_PIECE",
+   "92,85": "NUGGET",
    "85,84": "COMET_SHARD",
    "33,9": "RARE_BONE",
    "29,10": "NUGGET",
