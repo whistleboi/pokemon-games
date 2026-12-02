@@ -224,11 +224,15 @@ check(_l3.scene_of(g, "la_ground/%s.png" % _ar["scene"], at=(0, 0)) is not None 
       and {d.get("to") for d in _ar["doors"]} == {"COGITAS_HOME"},
       f"the Ancient Retreat drawn live, its walled clearing one piece ({_one_piece('ANCIENT_RETREAT')}), its door to Cogita's home")
 _rooms([("COGITAS_HOME", "ANCIENT_RETREAT")])
-for _k, _min in (("TEMPLE_STAIRWAY", 3000), ("TEMPLE_OF_SINNOH_SKY", 15000)):
+for _k, _min, _to in (("TEMPLE_STAIRWAY", 250, {"TEMPLE_STAIRWAY_TOP"}), ("TEMPLE_STAIRWAY_TOP", 2500, {"TEMPLE_STAIRWAY"}),
+                     ("TEMPLE_OF_SINNOH_SKY", 15000, set())):
     _sc = _l3.scene_of(g, "la_ground/%s.png" % _geo[_k]["scene"], at=(0, 0))
     _n, _b = _one_piece(_k)
-    check(_sc is not None and _sc.indoor and _b >= _min and _b == _n and not _geo[_k]["doors"],
-          f"{_k}: drawn live, walked surface by surface in one piece ({_b} of {_n} tiles, want {_min}+), no doors (the story moves you in)")
+    _ds = _geo[_k]["doors"]
+    check(_sc is not None and _sc.indoor and _b >= _min and _b == _n and {d["to"] for d in _ds} == _to
+          and all(_geo[d["to"]]["rows"][d["arrive"][1]][d["arrive"][0]] == "." for d in _ds),
+          f"{_k}: drawn live, walked surface by surface in one piece ({_b} of {_n} tiles, want {_min}+), doors only "
+          f"{sorted(_to) or 'none (the story moves you in)'}" + (" - the stairway shortened to half: its landings joined, a link a column" if _to else ""))
 
 _bad = []   # (the five Noble arenas, at their battle walls' centres (metres): walked into from the map round them)
 for _k, _cx, _cz in (("GRANDTREE_ARENA", 905, 905), ("DIAMOND_SETTLEMENT", 415, 122), ("FIRESPIT_ISLAND", 836, 127),
