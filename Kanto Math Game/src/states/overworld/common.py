@@ -219,11 +219,37 @@ def rival_image(game, char_key):
     return img or _scaled_player_image(game, char_key)
 
 
+def overworld_portrait(game, pid, height=76):
+    """A Pokemon's overworld (following) sprite facing you, scaled up by whole steps to about a trainer portrait's height:
+    what a lone Pokemon's story battle shows in its intro ("ow:<species>"). None when it has no sheet."""
+    import os
+    from src.states.overworld.dungeon import follower_names, region_sheet_paths
+
+    class _Mon:
+        id, form, is_shiny, gender = int(pid), "normal", False, None
+    for path in region_sheet_paths(game, follower_names(game, _Mon()), False):
+        if os.path.isfile(path):
+            sheet = pygame.image.load(path).convert_alpha()
+            cw, ch = sheet.get_width() // 4, sheet.get_height() // 4
+            cell = sheet.subsurface((0, 0, cw, ch))
+            box = cell.get_bounding_rect()
+            if not (box.w and box.h):
+                return None
+            cell = cell.subsurface(box)
+            k = max(1, round(height / box.h))
+            return pygame.transform.scale(cell, (box.w * k, box.h * k))
+    return None
+
+
 def _trainer_sprite(game, sprite_name):
     """Trainer art; "{rival_character}" / "{friend_character}" are this region's rival and friend."""
     if sprite_name == "{friend_character}":
         img = rival_image(game, getattr(game, "friend_character", None))
         if img:
+            return img
+    elif str(sprite_name or "").startswith("ow:") and str(sprite_name)[3:].isdigit():   # (Kalos 12-01, Jordan: a Rogue Mega's /
+        img = overworld_portrait(game, int(str(sprite_name)[3:]))                          #  a legend's fight opens on the Pokemon's
+        if img:                                                                            #  own overworld sprite, a little larger)
             return img
     elif str(sprite_name or "").startswith("mon:") and str(sprite_name)[4:].isdigit():   # (a lone Pokemon's story battle - Necrozma
         img = game.assets.get_pokemon_image(int(str(sprite_name)[4:]), "normal", False)   #  at the altar: itself in the intro,

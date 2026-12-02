@@ -268,6 +268,92 @@ def _alexa(out):
                 sheet.blit(fig, (c * 64 + (64 - fig.get_width()) // 2, r * 64 + 60 - fig.get_height()))
     pygame.image.save(sheet, os.path.join(out, "kx_alexa.png"))
 
+# Legends Z-A's cast, full walking sheets (Jordan 12-01: saved in sources/kalos, named by him) -> kxz_<name>.png. Drawn
+# bigger than the kx_ townsfolk (an adult about 58 px; AZ 100 and Ivor 72 on taller cells, as the artist drew them), so
+# they have their own set in src/states/overworld/dungeon.py's SET_ADULT ("kxz_"): the same height on the map as everyone
+# else, AZ and Ivor still taller.
+ZA_HD = {"player_m": "dkknxey", "naveen": "dkknymu", "lida": "dkknz1t", "taunie": "dkknzhd", "urbain": "dkknzrg",
+         "emma_za": "dkko0ad", "mable_za": "dkko12g", "corbeau": "dkko1gf", "jett": "dkko27m", "vinnie": "dkko360",
+         "az_za": "dkko45n", "canari": "dkqjz0w", "tarragon": "dkqjz1j", "philippe": "dkqjz2b", "ivor": "dkqjznv",
+         "l_za": "dkr7um2", "gwynn": "dkrhnja", "lebanne": "dkrhnkl", "jacinthe": "dkrhnkt", "griselle": "dkrhnkv",
+         "grisham": "dkrhq5o"}
+# Josee: Ivor's sheet, his pale hair turned her orange-gold (Jordan's "use for josee hair swap.png"), the trousers white
+JOSEE_FROM_IVOR = {(255, 248, 180): (255, 206, 128), (255, 240, 159): (255, 216, 146), (216, 181, 127): (224, 142, 72),
+                   (130, 97, 89): (140, 70, 54), (175, 159, 153): (242, 238, 238), (146, 125, 116): (204, 196, 198),
+                   (107, 80, 80): (150, 140, 144)}
+# Asami: Jordan's kimono sheet ("use for asami.png") in her Z-A colours - black hair, a navy gi with light blue trim
+ASAMI_COLOURS = {(96, 112, 144): (46, 46, 60), (56, 80, 72): (26, 26, 36), (232, 232, 248): (250, 228, 212),
+                 (238, 238, 247): (252, 232, 218), (248, 248, 248): (255, 240, 228), (248, 56, 48): (38, 56, 124),
+                 (192, 56, 56): (26, 36, 86), (120, 64, 64): (30, 34, 70), (120, 64, 48): (42, 48, 92),
+                 (72, 160, 48): (76, 118, 196), (72, 120, 56): (50, 82, 150), (232, 216, 40): (120, 180, 236),
+                 (192, 176, 16): (70, 124, 196)}
+
+
+def _recolour(path, colours, out, face=None, brows=False):
+    """A sheet with its colours swapped; face (colours, cheek, lips): the kimono sheet's makeup marks (one light red,
+    shared with the trim) become a blush where they touch the face, its lips rose."""
+    from PIL import Image
+    im = Image.open(path).convert("RGBA")
+    src = im.copy().load()
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            p = src[x, y]
+            if p[3] and p[:3] in colours:
+                px[x, y] = colours[p[:3]] + (p[3],)
+    if brows:   # (Gurkinn: the white brows over his eyes blonde; the same white higher up is his head's shine)
+        for y in range(im.height):
+            for x in range(im.width):
+                if src[x, y][3] and src[x, y][:3] in GURKINN_BROWS and y % 64 >= 28:
+                    px[x, y] = GURKINN_BROWS[src[x, y][:3]] + (src[x, y][3],)
+    if face:
+        skin, mark, cheek, lips = face
+        near = lambda x, y, cols: any(0 <= x + dx < im.width and 0 <= y + dy < im.height and src[x + dx, y + dy][3]
+                                      and src[x + dx, y + dy][:3] in cols for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        for y in range(im.height):
+            for x in range(im.width):
+                if src[x, y][3] and src[x, y][:3] == mark:
+                    px[x, y] = (cheek if near(x, y, skin) else ASAMI_TRIM) + (255,)
+        for y in range(im.height):   # (the trim colour left touching the face: the lips)
+            for x in range(im.width):
+                if px[x, y][:3] == ASAMI_TRIM and any(0 <= x + dx < im.width and 0 <= y + dy < im.height
+                                                      and px[x + dx, y + dy][:3] in SKIN_AFTER
+                                                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    px[x, y] = lips + (255,)
+    im.save(out)
+
+
+ASAMI_TRIM = (96, 138, 206)
+GURKINN_BROWS = {(232, 232, 248): (246, 220, 128), (168, 160, 200): (206, 170, 74)}
+SKIN_AFTER = {(250, 228, 212), (252, 232, 218), (255, 240, 228), (238, 196, 178), (248, 208, 184), (240, 192, 168),
+              (247, 207, 182)}
+
+# The Battle Maison's four Chatelaines (X; 12-01): the Kalos lady's sheet in each sister's colours from her own battle portrait
+# (sd_<name>.png) - Nita gold, Evelyn blue, Dana pink, Morgan green - coat, hat and hair
+_LADY_CLOTH = [(208, 184, 157), (177, 154, 127), (129, 102, 97), (70, 56, 53)]
+_LADY_HAIR = [(238, 233, 154), (168, 183, 106), (105, 115, 68)]
+CHATELAINES = {"nita": ([(250, 222, 116), (224, 172, 62), (170, 122, 40), (92, 64, 24)], [(255, 238, 150), (236, 198, 84), (170, 128, 40)]),
+               "evelyn": ([(132, 172, 222), (72, 120, 182), (46, 80, 132), (26, 40, 72)], [(96, 134, 194), (52, 88, 152), (28, 48, 92)]),
+               "dana": ([(242, 164, 174), (208, 102, 122), (152, 62, 82), (82, 30, 46)], [(248, 174, 184), (216, 114, 132), (152, 66, 86)]),
+               "morgan": ([(142, 202, 172), (72, 152, 122), (40, 102, 82), (20, 58, 46)], [(152, 212, 182), (82, 162, 132), (40, 102, 82)])}
+
+
+def _chatelaines(out):
+    for name, (cloth, hair) in CHATELAINES.items():
+        colours = dict(zip(_LADY_CLOTH, cloth))
+        colours[(127, 110, 119)] = cloth[2]
+        colours.update(zip(_LADY_HAIR, hair))
+        _recolour(os.path.join(out, "kx_lady.png"), colours, os.path.join(out, "kx_chatelaine_%s.png" % name))
+
+
+def _za_hd(src, out):
+    for name, f in ZA_HD.items():
+        path = next(os.path.join(src, n) for n in os.listdir(src) if n.startswith(f + "-"))
+        shutil.copyfile(path, os.path.join(out, "kxz_%s.png" % name))
+    _recolour(os.path.join(out, "kxz_ivor.png"), JOSEE_FROM_IVOR, os.path.join(out, "kxz_josee.png"))
+    _recolour(os.path.join(src, "use for asami.png"), ASAMI_COLOURS, os.path.join(out, "kxz_asami.png"),
+              face=({(232, 232, 248), (238, 238, 247), (248, 248, 248)}, (248, 120, 88), (238, 196, 178), (198, 118, 118)))
+
 
 def main():
     src = _sources()
@@ -278,6 +364,9 @@ def main():
         _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
     _za_cast(src, out)
     _alexa(out)
+    _za_hd(src, out)
+    _chatelaines(out)
+    _recolour(os.path.join(src, "use for gurkinn, blonde eyebrows.png"), {}, os.path.join(out, "kx_gurkinn.png"), brows=True)
     for name, (_who, stand_in) in MISSING.items():
         shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))
