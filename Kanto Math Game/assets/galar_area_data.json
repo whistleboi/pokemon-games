@@ -1124,20 +1124,6 @@
       "next_area": "CROWN_TUNDRA",
         "can_fish": true
     },
-    "SPACE_TIME_DISTORTION": {
-      "area_type": "dungeon",
-      "route_name": "Space-Time Distortion",
-      "region": "SINNOH",
-      "battle_type": "grass",
-      "backgrounds": { "main": "space_time_distortion.png" },
-      "min_rounds": 1,
-      "trainer_pool": [],
-      "wild_pool_percentages": "GALAR_SPACE_TIME_DISTORTION_PERCENTAGES",
-      "area_boss": { "id": 905, "name": "Enamorus", "victory_flag": "SPACE_TIME_DISTORTION_boss_defeated" },
-      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Face Enamorus", "action": "BOSS", "condition": ["boss_not_defeated"], "color": "GOLD"}, {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"}, {"text": "Obsidian Fieldlands", "action": "EXIT", "target_area": "OBSIDIAN_FIELDLANDS", "condition": "can_exit", "color": "RED"}],
-      "next_area": "SLUMBERING_WEALD",
-        "subregion": "HISUI"
-    },
     "WEALD_ALTAR": {
       "area_type": "dungeon",
       "route_name": "Slumbering Weald Altar",
@@ -1257,7 +1243,7 @@
       "intro_text": "galar_leon_starter_intro",
       "starter_text": "galar_leon_starter",
       "newgame_text": "galar_newgame_intro",
-      "dex_range": [810, 905],
+      "dex_range": [810, 898],
       "mom_newstart_text": ["galar_mom_newstart_1", "galar_mom_newstart_2", "galar_mom_newstart_3"],
       "mom_home_text": ["galar_mom_home_1", "galar_mom_home_2", "galar_mom_home_3"],
       "dex_extra": [1011, 1018, 1019],
@@ -1286,6 +1272,5 @@
   "GALAR_CROWN_TUNDRA_PERCENTAGES": {"531": 9, "439": 8, "437": 4, "819": 3, "872": 3, "29": 2, "32": 2, "344": 2, "436": 2, "713": 2, "712": 2, "363": 2, "124": 2, "698": 2, "238": 2, "333": 2, "615": 2, "583": 2, "582": 2, "752": 2, "751": 2, "832": 1, "831": 1, "856": 1, "874": 1, "616": 1, "879": 1, "566": 1, "878": 1, "446": 1, "221": 1, "778": 1, "564": 1, "836": 1, "696": 1, "835": 1, "220": 1, "126": 1, "240": 1, "460": 1, "459": 1, "857": 1, "873": 1, "820": 1, "708": 1, "125": 1, "239": 1, "361": 1, "359": 1, "596": 1, "829": 1, "546": 1, "875": 1, "215": 1, "41": 1, "703": 1, "621": 1, "715": 1, "533": 1, "133": 1, "2033": 1, "608": 1, "631": 1, "632": 1, "860": 1, "35": 1, "851": 1, "850": 1, "614": 1, "623": 1, "822": 1, "213": 1, "876": 1, "877": 1, "838": 1, "859": 1, "575": 1, "578": 1, "574": 1, "577": 1, "447": 1, "871": 1, "304": 1, "597": 1, "371": 1, "443": 1, "633": 1, "246": 1, "303": 1, "302": 1},
   "GALAR_SPLIT_DECISION_RUINS_PERCENTAGES": { "854": 40, "867": 30, "2037": 30 },
   "GALAR_CROWN_OLD_CEMETERY_PERCENTAGES": {"854": 26, "29": 13, "32": 13, "886": 7, "531": 7, "439": 7, "588": 7, "608": 2, "708": 2, "752": 2, "751": 2, "615": 2, "583": 2, "582": 2, "596": 1, "125": 1, "239": 1, "359": 1, "126": 1, "631": 1, "632": 1, "240": 1, "857": 1, "778": 1, "856": 1, "2020": 1},
-  "GALAR_CROWN_SNOWSLIDE_SLOPE_PERCENTAGES": {"872": 18, "374": 18, "698": 9, "531": 9, "439": 9, "832": 3, "621": 3, "831": 3, "708": 3, "615": 3, "361": 3, "583": 3, "614": 3, "582": 3, "215": 1, "225": 1, "359": 1, "126": 1, "240": 1, "860": 1, "778": 1, "35": 1, "2034": 1},
-  "GALAR_SPACE_TIME_DISTORTION_PERCENTAGES": { "899": 20, "900": 15, "901": 15, "902": 20, "903": 15, "904": 15 }
+  "GALAR_CROWN_SNOWSLIDE_SLOPE_PERCENTAGES": {"872": 18, "374": 18, "698": 9, "531": 9, "439": 9, "832": 3, "621": 3, "831": 3, "708": 3, "615": 3, "361": 3, "583": 3, "614": 3, "582": 3, "215": 1, "225": 1, "359": 1, "126": 1, "240": 1, "860": 1, "778": 1, "35": 1, "2034": 1}
 }

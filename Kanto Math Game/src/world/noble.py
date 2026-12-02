@@ -15,7 +15,8 @@ import pygame
 
 BALMS = {"FOREST_BALM": "Forest Balm", "MARSH_BALM": "Marsh Balm", "VOLCANO_BALM": "Volcano Balm",
          "MOUNTAIN_BALM": "Mountain Balm", "SNOW_BALM": "Snow Balm",
-         "SPACE_BALM": "Space Balm", "TIME_BALM": "Time Balm"}   # (Origin Palkia / Dialga at the Temple of Sinnoh: Hisui batch 6)
+         "SPACE_BALM": "Space Balm", "TIME_BALM": "Time Balm",   # (Origin Palkia / Dialga at the Temple of Sinnoh: Hisui batch 6)
+         "AZURE_BALM": "Azure Balm"}   # (Arceus at the Temple of Sinnoh: Hisui batch 7, given with the Azure Flute)
 BALM_COLOR = (120, 170, 70)
 
 
