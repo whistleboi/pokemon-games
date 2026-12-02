@@ -708,6 +708,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 self._form_msgs.extend(self.mv_on_entry(mon))  # (Healing Wish, Lunar Dance)
                 self._form_msgs.extend(self.entry_hazards(mon))
                 self._form_msgs.extend(self.ability_on_entry(mon))  # Intimidate, Drizzle...
+                self._form_msgs.extend(self.held_on_entry(mon))  # (a terrain seed with its terrain up, 12-02)
         seen.intersection_update({id(self.player_pokemon), id(self.opponent_pokemon)})
         if self.weather_primal and self.weather_primal not in (self.player_pokemon, self.opponent_pokemon):
             self._form_msgs.append(self.WEATHER_TEXT[self.weather][2])

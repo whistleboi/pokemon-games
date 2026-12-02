@@ -141,7 +141,7 @@ class MoveEffects:
         if self.terrain() == kind:
             return ["But it failed!"]
         self.field()["terrain"] = (kind, 5)
-        return [next(t[1] for t in TERRAINS.values() if t[0] == kind)]
+        return [next(t[1] for t in TERRAINS.values() if t[0] == kind)] + self.held_seeds_all()   # (a terrain seed: 12-02)
 
     def terrain_power_mult(self, attacker, defender, d):
         """Electric / Grassy / Psychic Terrain power up their type (user on the ground); Misty Terrain
