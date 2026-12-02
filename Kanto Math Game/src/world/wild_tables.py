@@ -15,7 +15,10 @@ from src.world import seasons
 
 # (species, the file's form number) -> our id for that form: Blue-Striped Basculin (Unova's FORM_MAP 5010; its pictures from
 # Black 2's own palettes, dev/builders/basculin_blue.py). The Pokedex lists (pool) still go by species.
-FORM_IDS = {(550, 1): 5010}
+FORM_IDS = {(550, 1): 5010,
+            # (X / Y's flower patches: Flabebe's colour by its slot's form number - 1 yellow, 2 orange, 3 blue, 4 white;
+            #  0 is the plain red. Kalos's FORM_MAP 6017-6020, dev/builders/import_flower_forms.py, 12-01)
+            (669, 1): 6017, (669, 2): 6018, (669, 3): 6019, (669, 4): 6020}
 
 
 def _our_id(sp, form):
