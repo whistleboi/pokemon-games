@@ -3191,10 +3191,12 @@ class WalkTownState(TownWalkUps, CityState):
             for t, opt in part["people"].items():   # (whoever runs a way out from inside its building: the harbour's sailor and the boats)
                 for o in (opt["any"] if "any" in opt else [opt]):
                     to = guide.leads_to(game, self.area_key, o) if self._shown(o) else None
-                    _tv = (o.get("event") or {}).get("travel") if isinstance(o.get("event"), dict) else None
-                    if not to and isinstance(_tv, str) and _tv != self.area_key and self._shown(o) \
-                            and str(game.story_manager.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:
-                        to = _tv   # (someone whose event takes you there - Hau'oli's marina ferry to Heahea: the guide's way on; Alola 12-01)
+                    _tvs = [x for x in guide.travel_targets(game, o.get("event"), self.area_key) if x != self.area_key]   # (a lift, or
+                    if not to and _tvs and self._shown(o) \
+                            and str(game.story_manager.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:   # a pick of places)
+                        for _tv in _tvs[1:]:   # (someone whose event takes you there - Hau'oli's marina ferry to Heahea: the guide's
+                            ways.setdefault(_tv, set()).add((room, t))   # way on; Alola 12-01 - or each place of a pick: Hisui 12-03)
+                        to = _tvs[0]
                     if to:
                         ways.setdefault(to, set()).add((room, t))
         if None in reach:
