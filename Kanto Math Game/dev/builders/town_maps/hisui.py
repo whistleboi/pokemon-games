@@ -2206,10 +2206,10 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), [
 # 12_05 Irida). An area's outbreaks done = flag "hi_mmo_done_<area>" (set by the outbreak spots - the Hisui session's
 # engine call); 3 spots each, as PLA.
 # Left out / changed: PLA's crafting (questions 10 open): Mai's fake errand wants no Mushroom Cakes - the Zorua just runs;
-# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is an Exp. Candy L. The senior's starter
-# (PLA picks a Sinnoh starter against yours) is left out of the team. The alpha Onix's level isn't in the file's tables
-# (a scripted spawn): Lv. 70, the post-game's legends' level. The balloon race (257), the Training Grounds' new formats
-# and the Eternal Battle Reverie wait on the Hisui session (engine).
+# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is an Exp. Candy L. The senior brings the
+# Sinnoh starter of your starter's type (below, 12-02). The alpha Onix's level isn't in the file's tables (a scripted
+# spawn): Lv. 70, the post-game's legends' level. The balloon race, the Training Grounds' formats and the Eternal Battle
+# Reverie are built (12-02).
 DAWN = "hi_daybreak"
 MMO_AREAS = ["ha_area01", "ha_area02", "ha_area03", "ha_area04", "ha_area05"]
 
@@ -2565,10 +2565,9 @@ _add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
 # request opens at the star rank its area opens (Fieldlands 1, Mirelands 2, Coastlands 3, Highlands 4, Icelands 5).
 # Rewards: the text's where it names one; otherwise ours (a Star Piece; an Exp. Candy L for a finished Pokedex entry; a
 # Nugget after a battle). "Pokedex entry finished" = that species caught (our Pokedex has no research tasks). Levels of
-# the request battles aren't in the text: ours, by area (Fieldlands 15 .. Icelands 55). Left out / changed: sizes (#4
-# takes any Buizel), where a Pokemon was caught (#57: any Combee), alphas (no alphas: any one is "normal"), the Burmy /
-# Shellos cloaks and seas (#45, #73: the species), #62's photo Pokemon (the text doesn't name it), #26's target practice
-# (no minigame yet). Requests feeding the Hisui session's systems set the flags it reads: hi_store_wares_1-4 (#23,
+# the request battles aren't in the text: ours, by area (Fieldlands 15 .. Icelands 55). Sizes (#4), where caught (#57),
+# alphas, the Burmy / Shellos cloaks and seas (#45, #73), #62's Pokemon (Turtwig, Jordan) and #26's target practice are
+# all built (12-02, hisui-2's engine pieces). Requests feeding the Hisui session's systems set the flags it reads: hi_store_wares_1-4 (#23,
 # #43, #61, #71), hi_clothier_open (#24), hi_hairdresser_open (#59), hi_farm_1-3 (#27, #42, #60); crafted goods are
 # bought from its shops (MUSHROOM_CAKE, BEAN_CAKE, GRAIN_CAKE, HONEY_CAKE...: see "the requests on the shop goods").
 _RQW = "world:hisui_requests:"
@@ -2773,8 +2772,8 @@ _show(62, "Dagero", V_M, ("J", 36, 38), 3, 387, ["Dagero: My river photo has a P
       ["Dagero: A Turtwig! That's the one."], cond=["hi_rq44_done"])   # (Jordan 12-02: it's Turtwig)
 # -- the requests on the Hisui session's shop goods (12-02: crafted goods are bought - items.py FIELD, Jubilife and every
 # camp; its keys). PLA's gathered materials (Hearty Grains, Pop Pods, Crunchy Salt, Sand Radishes, Springy Mushrooms...)
-# aren't items in our game: each asks for the cake made from them instead (our pick). Still out: #18 (no Pokeshi Doll),
-# #26 (target practice), #62 (the photo's Pokemon isn't named).
+# aren't items in our game: each asks for the cake made from them instead (our pick). #18 (the Pokeshi Doll), #26
+# (target practice) and #62 (Turtwig) are built (12-02).
 _rq(6, "Morel", V_M, ("J", 32, 40), 1, ["Morel: I've a cake idea - mushrooms! Bring me one Tiny Mushroom to try."],
     [_RQW + "item:TINY_MUSHROOM:1"], ["Morel: It works! Here - Mushroom Cakes for you. Pokemon love them."],
     take={"TINY_MUSHROOM": 1}, gift={"MUSHROOM_CAKE": 3}, wait="Morel: One Tiny Mushroom, please!")
