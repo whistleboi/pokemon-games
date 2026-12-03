@@ -225,7 +225,8 @@ def _fp_for(areas, mid):
     h = hashlib.sha1()
     h.update(json.dumps([[k, AREAS.get(k), _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
     h.update(json.dumps(ms, sort_keys=True, default=str).encode())
-    for _src in ("src/world/story.py", "src/world/guide.py"):
+    for _src in ("src/world/story.py",):   # (12-03, Hisui: not guide.py - the Journal's marker code changes often and a save's
+        #  game state doesn't depend on it; each change made every save stale and cost a 45-min replay)
         try:
             h.update(open(_src, "rb").read())
         except OSError:
