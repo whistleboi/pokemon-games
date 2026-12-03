@@ -1360,9 +1360,9 @@ for _code, (_gname, _seq) in SEALS.items():
     _ahead = [t for t in _gates[_gname] if t not in _p]
     _panel = _beside(_T2, _p, len(_p) - 2, _taken) or _p[-2]
     _taken.add(_panel)
-    _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [
-        _ev("Press %s" % _mark, PEARL, {"world": "hisui_story", "press": [_code, _mark], "lines": []},
-            ["not:hi_door_" + _code]) for _mark in ("ROCK", "STEEL", "ICE")]
+    _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [   # (one figure, a pick of the three marks: a map spot shows one
+        _ev("Door panels", PEARL, {"world": "hisui_story", "panel": _code, "lines": []},   #  person at a time - three
+            ["not:hi_door_" + _code])]                                                    #  "Press" people only ever pressed Rock; 12-02)
         + [_say("Pearl Clan", "Pearl Clan: The great door stands open. The titans approve!", _look=PEARL,
                 condition=["hi_door_" + _code])], snap=False)
     _T2.setdefault("barred", []).append({"tiles": [list(t) for t in _gates[_gname]], "until": {"condition": ["hi_door_" + _code]},
@@ -3061,13 +3061,16 @@ _more(JUB, "Colza", [
     for _gifts, _cond in (({"ORAN_BERRY": 3}, ["hi_farm_1", "not:hi_farm_2"]),
                           ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2}, ["hi_farm_2", "not:hi_farm_3"]),
                           ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2, "LUM_BERRY": 1}, ["hi_farm_3"]))], "hi_farm_1")
-# every camp's supplies: its heal person offers the shelf too (a pick of the two)
+# every camp's supplies: a shopkeeper beside its heal person (12-02: the two had shared one spot, where only the first -
+# the heal - could ever be met; a map spot shows one person at a time)
 for _k, _m in MAPS.items():
     if _k in ("HISUI_JUBILIFE", "PRELUDE_BEACH"):
         continue
-    for _i, _o in enumerate(_m.get("people", [])):
-        if isinstance(_o, dict) and _o.get("action") == "HEAL":
-            _m["people"][_i] = [_o, {"text": _o["text"], "action": "SHOP", "_look": _o.get("_look")}]
+    _ns = sorted((y, x) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c == "N")
+    _heal = [(_ns[_i][1], _ns[_i][0], _o) for _i, _o in enumerate(_m.get("people", []))
+             if isinstance(_o, dict) and _o.get("action") == "HEAL" and _i < len(_ns)]
+    for _x, _y, _o in _heal:
+        _add(_m, _k, _x + 1, _y, {"text": _o["text"] + " supplies", "action": "SHOP", "_look": _o.get("_look")})
 # the Miss Fortune sisters' ambushes (post-game): once a day each, where the file sets them
 _AMBUSH = {1: ("Coin", COIN, [454], [39]), 2: ("Charm", CHARM, [112, 94], [40, 41]), 3: ("Clover", CLOVER, [460], [41])}
 _seen = set()

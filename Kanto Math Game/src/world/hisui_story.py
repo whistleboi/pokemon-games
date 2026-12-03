@@ -70,6 +70,21 @@ def condition(story, arg):
 EVENT_HANDLES = ("flag", "gift_item")
 
 
+def press(story, door, mark):
+    """A mark pressed on a temple door (SEALS): right so far, all of it, or wrong - start again. -> what it says."""
+    want = SEALS[door]
+    seq = list(story.story_flags.get("hi_seq_" + door) or []) + [mark]
+    if tuple(seq) != want[:len(seq)]:
+        story.story_flags["hi_seq_" + door] = []
+        return "The panels flash... and go dark. (Start again from the first mark.)"
+    if len(seq) == len(want):
+        story.story_flags["hi_seq_" + door] = []
+        story.story_flags["hi_door_" + door] = True
+        return "The panels glow - and the great door grinds open!"
+    story.story_flags["hi_seq_" + door] = seq
+    return "The %s panel lights up. (%d of %d)" % (mark.title(), len(seq), len(want))
+
+
 def event(state, ev, lines, show):
     story = state.game.story_manager
     out = list(lines or [])
@@ -86,19 +101,19 @@ def event(state, ev, lines, show):
         out.append("Laventon: Splendid! Only %d more to go!" % left if left else
                    "Laventon: That's all three! Come, come - back to me, if you would!")
     if ev.get("press"):   # (a mark pressed on a temple door: right so far, all of it, or wrong - start again)
-        door, mark = ev["press"]
-        want = SEALS[door]
-        seq = list(story.story_flags.get("hi_seq_" + door) or []) + [mark]
-        if tuple(seq) != want[:len(seq)]:
-            story.story_flags["hi_seq_" + door] = []
-            out.append("The panels flash... and go dark. (Start again from the first mark.)")
-        elif len(seq) == len(want):
-            story.story_flags["hi_seq_" + door] = []
-            story.story_flags["hi_door_" + door] = True
-            out.append("The panels glow - and the great door grinds open!")
-        else:
-            story.story_flags["hi_seq_" + door] = seq
-            out.append("The %s panel lights up. (%d of %d)" % (mark.title(), len(seq), len(want)))
+        out.append(press(story, *ev["press"]))
+    if ev.get("panel"):   # (a temple door's three panels: pick the one to press - one person on the map, a pick of three; a map
+        door = ev["panel"]   #  spot can't hold three people at once, 12-02)
+        from src.states.systems.pick_list import PickListState
+        game = state.game
+
+        def pushed(mark):
+            if mark:
+                show([press(story, door, mark)])
+        pick = PickListState(game, state, "PRESS WHICH MARK?", [(m.title(), m) for m in ("ROCK", "STEEL", "ICE")], pushed)
+        pick.panel_door = door   # (which door's panels: the checks read it)
+        game.change_state(pick)
+        return
     if ev.get("mount") is not None:   # (a ride given: you're on it - src/world/hisui_rides.py)
         story.story_flags["hi_mount"] = ev["mount"]
     if ev.get("rank"):

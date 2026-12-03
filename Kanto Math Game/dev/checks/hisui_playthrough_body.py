@@ -543,6 +543,11 @@ def settle(limit=9000):
                 st.back._lift_plan = None
                 st.pick(_lp)
                 continue
+            if isinstance(st, _PLS) and getattr(st, "panel_door", None):   # (Snowpoint Temple: a door's panels - the next mark in
+                _mk = _next_mark(st.panel_door)                                  #  the statues' order, hisui_story.SEALS; 12-02)
+                _say(f"[panels: {_mk}]")
+                st.pick(_mk)
+                continue
             if isinstance(st, _PLS):   # (a list to pick from: a tutor's "who should learn it?": BACK, no thanks)
                 if str(st.title).endswith("?") and str(st.title) != str(st.title).upper() and st.choices:   # (Johto: the Elder's quiz)
                     _qw = [w for w in str(st.title).lower().replace("?", " ").split() if len(w) > 3]   # (an answer someone told
