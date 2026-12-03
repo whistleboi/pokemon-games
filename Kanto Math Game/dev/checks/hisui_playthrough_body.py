@@ -243,7 +243,8 @@ def _fp_ok(s, mid):
     try:
         import subprocess as _sp2
         old = _sp2.run(["git", "show", f"{s.get('commit')}:./src/world/guide.py"], capture_output=True, timeout=30).stdout
-        return bool(old) and s.get("fp") == _fp_for(s.get("areas"), mid, old)
+        crlf = old.replace(bytes([13, 10]), bytes([10])).replace(bytes([10]), bytes([13, 10]))   # (the working copy may be CRLF where git keeps LF)
+        return bool(old) and s.get("fp") in (_fp_for(s.get("areas"), mid, old), _fp_for(s.get("areas"), mid, crlf))
     except Exception:
         return False
 
