@@ -365,6 +365,9 @@ def part_trip(game, here, tile, hop, goal, limit=40):
                 break
             if prev[cur] >= limit:
                 continue
+            if len(prev) > 20000:   # (a guard: a table this search can't finish quickly - told as "can't be told")
+                out = None
+                break
             nexts = outs(area, at) if at else [st for n in neighbours(game, area, True) for st in node(area, None, n)]
             for s in nexts:
                 if s not in prev:
