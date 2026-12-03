@@ -161,4 +161,54 @@ print(f"   {len(_v)} ways out: {_first:.2f} s the first time, {_again:.3f} s the
 check(_first < 15 and _again < 0.5, f"every way out of Aspiration Hill, part by part to Jubilife, in time ({_first:.1f} s, then {_again:.2f} s)")
 check(any(v not in (None, float("inf")) for v in _v), "and the trips are told (not all given up)")
 
+print("Hisui: home from the Highlands by Moonview's lift (12-03: the marker bounced Celestica Ruins <-> Moonview Arena)")
+from src.states.overworld.dungeon import DungeonState
+for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui"))]:
+    flags.pop(k, None)
+for _m in main:
+    if _m["id"] == "hisui_m12":
+        for _s in _m["steps"]:
+            if _s["done"] == "hi_rank5":
+                break
+            set_flag(_s["done"])
+        break
+    for _s in _m.get("steps") or []:
+        set_flag(_s["done"])
+    set_flag(_m["completed_flag"])
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 5)]
+guide._TRIPS.clear()
+
+
+def _way(area, came, at):
+    story.current_area_key, story.last_area_key = area, came
+    g.arrive_floor = at
+    st = DungeonState(g)
+    return st._guide_way(at, guide.next_hop(g, area), guide.tracked_mission(g))
+
+
+check(guide.goal_area(g) == "HISUI_JUBILIFE", f"after Electrode the marker heads home to Cyllene ({guide.goal_area(g)})")
+_w = _way("CELESTICA_RUINS", "CELESTICA_TRAIL", (0, 138, 128))
+check(_w and _w[1] == "Moonview Arena", f"Celestica Ruins, in from the Trail: on to Moonview Arena, Sneasler climbing ({_w})")
+_w = _way("MOONVIEW_ARENA", "CELESTICA_RUINS", (0, 148, 94))
+check(_w and _w[0] == (68, 82), f"Moonview Arena, in from the Ruins: to the Summit Camp guard's lift home ({_w})")
+
+print("Hisui: Volo's pick of the lakes is a way on (12-03: no marker in the Ancient Retreat at mission 16)")
+for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui"))]:
+    flags.pop(k, None)
+for _m in main:
+    if _m["id"] == "hisui_m16":
+        for _s in _m["steps"]:
+            if _s["done"] == "hi_goodra_beaten":
+                break
+            set_flag(_s["done"])
+        break
+    for _s in _m.get("steps") or []:
+        set_flag(_s["done"])
+    set_flag(_m["completed_flag"])
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 7)]
+guide._TRIPS.clear()
+check(guide.goal_area(g) == "HISUI_VERITY_CAVERN", f"after the ally's pick the Journal leads to Lake Verity's cavern ({guide.goal_area(g)})")
+_w = _way("ANCIENT_RETREAT", "OBSIDIAN_FALLS", (0, 46, 26))
+check(_w and _w[0] == (47, 27), f"the Ancient Retreat's marker: Volo, whose pick of the lakes goes there ({_w})")
+
 print(f"##### {fails} failures")

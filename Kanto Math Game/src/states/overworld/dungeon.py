@@ -6312,9 +6312,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             for i in {n[0] for n in reach}:                                       #  Paradise's dock, Gladion's boat to Poni:
                 for m in run.made(i).movers:                                      #  the guide's way on, so the marker's too;
                     ev = m.payload.get("event") if m.kind == "figure" and isinstance(m.payload, dict) else None   # Alola 12-01)
-                    t = ev.get("travel") if isinstance(ev, dict) else None
-                    if isinstance(t, str) and t in prog and t != self.area_key and (i, m.x, m.y) in reach:
-                        outs.setdefault(t, []).append((i, m.x, m.y))
+                    for t in guide.travel_targets(self.game, ev, self.area_key):   # (a lift, or a pick of places - Volo's lakes; Hisui 12-03)
+                        if t in prog and t != self.area_key and (i, m.x, m.y) in reach:
+                            outs.setdefault(t, []).append((i, m.x, m.y))
         if not outs:
             return None
         came = getattr(story, "last_area_key", None)
@@ -6492,7 +6492,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         clears = {k for k, on in (("falls", _hms.field(story, "HM_WATERFALL")), ("cut", _hms.usable(story, "HM_CUT")),
                                   ("whirl", _hms.field(story, "HM_WHIRLPOOL")),   # (a whirlpool you can clear: the way on, as a waterfall is; 11-23 Johto's Route 41 to the Whirl Islands)
                                   ("crack", _hms.field(story, "HM_ROCK_SMASH") and not art.get("smash_wild")),
-                                  ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0),
+                                  ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0
+                                   or _hms.usable(story, "HM_ROCK_CLIMB")),   # (a ride that climbs - Hisui's Sneasler, a story flag: the walk lets you, so the marker's reach does too; 12-03)
                                   ("slope", story.inventory.get("BICYCLE", 0) > 0), ("stones", story.inventory.get("BICYCLE", 0) > 0)) if on}
         # (what a floor drawn before you had the HM still shows, cleared the next time you stand on it: Icefall Cave's
         #  entrance falls, seen first without Waterfall; 11-17)

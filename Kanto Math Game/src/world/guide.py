@@ -312,6 +312,16 @@ def part_trip(game, here, tile, hop, goal, limit=40):
             _LANDS[k] = _landing(game, frm_area, t, n, kit)
         return _LANDS[k]
 
+    lifts = {}
+
+    def LIFTS(n):
+        """Where a place's people take you (not its map's own ways out): its lifts, as they stand now."""
+        if n not in lifts:
+            own = map_ways(game, n) or set()
+            people = str(game.story_manager.area_region(n)).upper() in PEOPLE_LINKS
+            lifts[n] = [t for t in neighbours(game, n, True) if t not in own] if people else []
+        return lifts[n]
+
     def SIG(n, at):
         """The number of what a way in at (floor, x, y) reaches in n (ways in reaching the same ways out: one state)."""
         k = (n, kit)
@@ -369,6 +379,8 @@ def part_trip(game, here, tile, hop, goal, limit=40):
                 out = None
                 break
             nexts = outs(area, at) if at else [st for n in neighbours(game, area, True) for st in node(area, None, n)]
+            if at:   # (a place in parts' lifts - a camp guard's "Back to Jubilife", Volo's hideout: one step on from any part of
+                nexts = nexts + [st for n in LIFTS(area) for st in node(area, None, n)]   # it; Hisui 12-03, Moonview's guard)
             for s in nexts:
                 if s not in prev:
                     prev[s] = prev[cur] + 1
@@ -594,6 +606,19 @@ def leads_to(game, area_key, opt):
     return None
 
 
+def travel_targets(game, ev, area_key=None, open_only=True):
+    """Where a person's event takes you: its "travel", and each of its "travel_choices" ([{"text", "to", "requires"}] -
+    a pick of places: Volo's lakes, Hisui 12-03) you may take now (open_only: its "requires", as common.py checks)."""
+    if not isinstance(ev, dict):
+        return []
+    out = [ev["travel"]] if isinstance(ev.get("travel"), str) else []
+    for c in ev.get("travel_choices") or []:
+        if isinstance(c, dict) and isinstance(c.get("to"), str) and c["to"] not in out \
+                and (not open_only or _ok(game.story_manager, c.get("requires"), area_key)):
+            out.append(c["to"])
+    return out
+
+
 def neighbours(game, area_key, open_only=True, came=None):
     """Areas you can go to from area_key (town travel / explore travel / route exits). (came: the area you came in
     from, when the place is rooms that don't all join up: only where that part of it leads.)"""
@@ -602,7 +627,8 @@ def neighbours(game, area_key, open_only=True, came=None):
         mine = [p for p in parts if came in p]
         if mine:   # (every part a way in from there opens into: Mt. Coronet has two from Route 207)
             joined = set().union(*mine)
-            return [n for n in neighbours(game, area_key, open_only) if n in joined]
+            own = map_ways(game, area_key) or set()   # (and its lifts, from any part: a camp guard's "Back to Jubilife"
+            return [n for n in neighbours(game, area_key, open_only) if n in joined or n not in own]   # - Hisui 12-03, Moonview)
     story = game.story_manager
     area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
     ways = map_ways(game, area_key)  # (a walked map: only where its own ways out and doors lead, not the menu's jumps)
@@ -632,9 +658,7 @@ def neighbours(game, area_key, open_only=True, came=None):
             for who in (part.get("people") or []) if isinstance(part, dict) else []:
                 for o in (who if isinstance(who, list) else [who]):
                     _ev = (o.get("event") or {}) if isinstance(o, dict) else {}
-                    _ch = _ev.get("travel_choices") if isinstance(_ev, dict) else None   # (a pick of places: Volo's lakes, Hisui 12-03)
-                    for t in ([_ev.get("travel")] if isinstance(_ev, dict) else []) + [c.get("to") for c in (_ch or []) if isinstance(c, dict)
-                                                                                        and (not open_only or _ok(story, c.get("requires"), area_key))]:   # (a choice's own "requires", as common.py checks)
+                    for t in travel_targets(game, _ev, area_key, open_only):   # (a lift, or a pick of places: Volo's lakes)
                         if _g and _past(t) != _past(area_key) and _past(_g) == _past(area_key):
                             continue
                         if isinstance(t, str) and t in prog and t != area_key and t not in out                             and (not open_only or _ok(story, o.get("condition"), area_key)):
