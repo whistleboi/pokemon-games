@@ -547,7 +547,8 @@ def neighbours(game, area_key, open_only=True, came=None):
                 for o in (who if isinstance(who, list) else [who]):
                     _ev = (o.get("event") or {}) if isinstance(o, dict) else {}
                     _ch = _ev.get("travel_choices") if isinstance(_ev, dict) else None   # (a pick of places: Volo's lakes, Hisui 12-03)
-                    for t in ([_ev.get("travel")] if isinstance(_ev, dict) else []) + [c.get("to") for c in (_ch or []) if isinstance(c, dict)]:
+                    for t in ([_ev.get("travel")] if isinstance(_ev, dict) else []) + [c.get("to") for c in (_ch or []) if isinstance(c, dict)
+                                                                                        and (not open_only or _ok(story, c.get("requires"), area_key))]:   # (a choice's own "requires", as common.py checks)
                         if _g and _past(t) != _past(area_key) and _past(_g) == _past(area_key):
                             continue
                         if isinstance(t, str) and t in prog and t != area_key and t not in out                             and (not open_only or _ok(story, o.get("condition"), area_key)):
