@@ -1189,6 +1189,9 @@ def things(st):
                     continue
                 if isinstance(m.payload.get("event"), dict) and m.payload["event"].get("stock"):   # (a shop made as an event, as above)
                     continue
+                _pr = (m.payload.get("event") or {}).get("press") if isinstance(m.payload.get("event"), dict) else None
+                if _pr and _pr[1] != _next_mark(_pr[0]):   # (a temple door's panel: only the next mark in its order - a wrong one starts it over; 12-02)
+                    continue
                 out_.append((0, ("F", (m.x, m.y), str(m.payload.get("text"))), [(m.x, m.y)], f"walk up to {m.payload.get('text')}", None))
         rest, ways = {}, {}
         for t, tg in f.exits.items():
@@ -2260,6 +2263,14 @@ def _other_stretch(st, L, tile, to_area, label):
         if n_[(STATE["mission"], L, to_area)] <= 6 and _nearest(st, mine, prev):
             return do("marker", tuple(tile), "follow the marker (the only way out of this part of the map)", label)
     return None
+
+
+def _next_mark(door):
+    """The next mark to press on a Snowpoint Temple door (hisui_story.SEALS, the statues' order)."""
+    from src.world import hisui_story as _hs
+    want = _hs.SEALS.get(door) or ()
+    seq = list(story.story_flags.get("hi_seq_" + door) or [])
+    return want[len(seq) % len(want)] if want else None
 
 
 def _door_mark(btns):
