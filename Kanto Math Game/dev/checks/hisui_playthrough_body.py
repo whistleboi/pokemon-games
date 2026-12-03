@@ -357,7 +357,7 @@ def here():
 
 def world():
     """What the story knows: flags (not the "been here" ones), what's in the Bag, badges, trainers beaten."""
-    flags = frozenset(k for k, v in story.story_flags.items() if v and not k.startswith(("visited_", "gate_used_", "zone_", "ferry_from_")))
+    flags = frozenset(k for k, v in story.story_flags.items() if v and not k.startswith(("visited_", "gate_used_", "zone_", "ferry_from_", "hi_seq_")))
     return (flags, frozenset(k for k, v in story.inventory.items() if v), tuple(story.badges.get("HISUI", [])),
             sum(len(v) for v in story.defeated_trainers.values()), len(story.player_team))
 
@@ -456,7 +456,7 @@ def _pick_hover(st):
     if not btns:
         st.clear_hover_menu()
         return
-    _press = _door_mark(btns)
+    _press = _door_mark(btns) or _travel_choice(st, btns)
     if _press is not None:
         _say(f"[chose: {_press.text}]")
         st.clear_hover_menu()
@@ -1786,17 +1786,66 @@ def put_at(area):
         st = PlayState(g); g.states["play"] = st
     g.change_state(st)
     settle()
+    _lift_land(area)
     return came
+
+
+def _lift_land(area):
+    """Hisui: where a lift to area sets you down ((floor, x, y) from any walked map's people), if one does; the player put
+    there (the game's own _warp)."""
+    if story.get_current_region() != "HISUI" or not is_dun(g.current_state):
+        return
+    lands = []
+
+    def walk_(o):
+        if isinstance(o, dict):
+            ev = o.get("event") or {}
+            if isinstance(ev, dict) and ev.get("travel") == area and isinstance(ev.get("land_floor"), list):
+                lands.append(ev["land_floor"])
+            for v in o.values():
+                walk_(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk_(v)
+    _tm("HISUI_JUBILIFE")
+    for _k in list(_TM):
+        if str((AREAS.get(_k) or {}).get("region") or "").upper() == "HISUI":
+            walk_(_TM[_k].get("people"))
+    if not lands:
+        return
+    f_, x_, y_ = lands[0][:3]
+    st = g.current_state
+    try:
+        st._warp(int(f_), int(x_), int(y_), land=True)
+        st.run.player = (int(x_), int(y_))
+        settle()
+    except Exception:
+        crash(f"setting the player down at {area}'s lift landing")
 
 
 def force(m):
     """The last resort: the mission's own end, set by hand (written down as the whole mission skipped)."""
     c = m.get("condition") or {}
     done = []
+    if story.get_current_region() == "HISUI":   # (every step's own flag first; Hisui 12-02)
+        for s_ in m.get("steps") or []:
+            d_ = s_.get("done")
+            d_ = (d_.get("any") or [None])[0] if isinstance(d_, dict) else d_
+            if isinstance(d_, str) and not d_.startswith(("visited_", "has_item:")) and ":" not in d_ and not story.story_flags.get(d_):
+                story.story_flags[d_] = True
+                done.append("flag " + d_)
     for f in story.mission_flags(m):
         if not story.story_flags.get(f):
             story.story_flags[f] = True
             done.append("flag " + f)
+    for f in [x for x in done if x.startswith("flag hi_rank") and x[12:].isdigit()]:   # (Hisui: the rank itself, as Cyllene gives it)
+        n_ = int(f[12:])
+        have = story.badges.setdefault("HISUI", [])
+        for i in range(1, n_ + 1):
+            if "STAR_%d" % i not in have:
+                have.append("STAR_%d" % i)
+        story.story_flags["unlocked_hisui_badges"] = True
+        done.append("badges STAR_1..STAR_%d" % n_)
     if not done and c.get("visited_not"):
         story.story_flags["visited_" + c["visited_not"]] = True
         done.append("flag visited_" + c["visited_not"])
@@ -1864,6 +1913,9 @@ def stuck(why, m, spot):
         came = put_at(area)
         skip = f"put the player at {area} again (as if walked in from {came})"
         st = g.current_state
+        if s and is_dun(st) and s.get("floor") is None and s.get("at") and not s.get("room") and st.run.n_floors == 1 \
+                and story.get_current_region() == "HISUI":
+            s = dict(s, floor=0)   # (Hisui: one-floor fields, steps with no floor; 12-02)
         if s and is_dun(st) and s.get("floor") is not None and 0 <= s["floor"] < st.run.n_floors:
             f = st.run.made(s["floor"])
             spot2 = next(((s["at"][0] + dx, s["at"][1] + dy) for dx, dy in DIRS if f.walkable(s["at"][0] + dx, s["at"][1] + dy)
@@ -1978,6 +2030,47 @@ def catch_trip(st, m):
     return True
 
 
+def _travel_choice(st, btns):
+    """Hisui: a pick-one menu of lifts (Jubilife's gate guard: "To <area>"; camps' "back to Jubilife") with no gold
+    option: the lift whose landing is nearest the Journal's next stop (guide.path_to), as a player reading the Journal
+    would. A GAP is written down (the menu shows no gold option for the mission's way). None elsewhere."""
+    if story.get_current_region() != "HISUI" or any(str(b.text).startswith("> ") for b in btns) or len(btns) < 2:
+        return None
+    m_ = mission()
+    obj = objective(m_) if m_ else None
+    if not obj or obj not in AREAS:
+        return None
+    lifts = {}
+
+    def walk_(o):
+        if isinstance(o, dict):
+            ev = o.get("event") or {}
+            if o.get("text") and isinstance(ev, dict) and isinstance(ev.get("travel"), str):
+                lifts.setdefault(str(o["text"]), ev["travel"])
+            for v in o.values():
+                walk_(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk_(v)
+    walk_(_tm(story.current_area_key))
+    best = None
+    for b in btns:
+        tv = lifts.get(str(b.text))
+        if not tv:
+            continue
+        try:
+            pth = [tv] if tv == obj else guide.path_to(g, tv, obj)
+        except Exception:
+            pth = None
+        if pth and (best is None or len(pth) < best[0]):
+            best = (len(pth), b, tv)
+    if best is None:
+        return None
+    gap(f"a menu of lifts with no gold option for the Journal's way ({', '.join(str(b.text) for b in btns)}): took"
+        f" '{best[1].text}' (lands at {best[2]}, nearest {obj})")
+    return best[1]
+
+
 _TM = {}
 _REACH = {}   # (area, story) -> [the map screen built for it, its ways out {(floor, x, y): area}, {way in: the ways out it reaches}]
 
@@ -2001,6 +2094,15 @@ def _area_reach(area):
     try:
         story.current_area_key = area
         st2 = DungeonState(g)
+        _i0 = st2.run.index
+        for i in range(st2.run.n_floors):   # (what your rides clear, as the map screen does on each floor you stand on:
+            st2.run.made(i)                  #  _clear_boulders - Sneasler's climbs count through hms.field there, while
+            st2.run.index = i                #  _step_route's own "climb" test reads the Bag only)
+            try:
+                st2._clear_boulders()
+            except Exception:
+                pass
+        st2.run.index = _i0
         outs = {(i, x, y): t for i in range(st2.run.n_floors) for (x, y), t in st2.run.made(i).exits.items() if isinstance(t, str)}
         res = [st2, outs, {}]
     except Exception:
