@@ -49,6 +49,23 @@ def open_path(a, b):
     return None
 
 
+def hop_walk(a, b, came):
+    """Follow the marker from a to b one place at a time, as a player does (guide.path_to with the place you came in
+    from: the part of a cliff-cut map you stand in - assets/journal_parts.json). (the place you arrive from, or None: a
+    loop or no way.)"""
+    seen = set()
+    while a != b:
+        if (a, came) in seen or len(seen) > 40:
+            return None
+        seen.add((a, came))
+        p = guide.path_to(g, a, b, came=came)
+        if not p or len(p) < 2:
+            return None
+        came, a = a, p[1]
+        story.current_area_key = a
+    return came
+
+
 def set_flag(f):
     if isinstance(f, dict):
         f = (f.get("any") or [None])[0]
@@ -80,7 +97,7 @@ story.badges["HISUI"] = []
 story.starting_region = "HISUI"
 story.current_area_key = here = "PRELUDE_BEACH"
 flags["male_player"] = True
-stuck, order = [], []
+stuck, order, came = [], [], None
 byid = {m["id"]: m for m in main}
 for _ in range(len(main) + 2):   # (follow the mission the Journal tracks, as a player would: the last open story mission)
     story.current_area_key = here
@@ -97,7 +114,15 @@ for _ in range(len(main) + 2):   # (follow the mission the Journal tracks, as a 
             stuck.append((m["id"], s["label"], "shown", cur and (cur.get("area"), cur.get("at"))))
         if open_path(here, s["area"]) is None:
             stuck.append((m["id"], s["label"], "no way", here, "->", s["area"]))
-        here = lift(s) or s["area"]   # (a step whose person takes you somewhere - Volo's hideout, the summit lift)
+        elif here != s["area"]:
+            c = hop_walk(here, s["area"], came)
+            if c is None:
+                stuck.append((m["id"], s["label"], "marker loops", here, "->", s["area"]))
+            came = c
+        to = lift(s)   # (a step whose person takes you somewhere - Volo's hideout, the summit lift)
+        if to:
+            came = None
+        here = to or s["area"]
         story.current_area_key = here
         set_flag(s["done"])
     set_flag(m["completed_flag"])
