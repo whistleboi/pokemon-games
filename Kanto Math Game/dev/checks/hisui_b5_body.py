@@ -68,6 +68,11 @@ st = walked("SNOWPOINT_TEMPLE_2F", tuple(t2["barred"][0]["tiles"][0]))
 check(st.run.floor.walkable(*t2["barred"][0]["tiles"][0]) and not st.run.floor.walkable(*t2["barred"][1]["tiles"][0]),
       "door one open, door two still shut")
 flags.pop("hi_door_d1", None)
+_ns = sorted((y, x) for y, r in enumerate(t2["art"]) for x, c in enumerate(r) if c == "N")
+_shut = {tuple(t) for b in t2["barred"] for t in b["tiles"]}
+_pan = [(x, y) for (y, x), o in zip(_ns, t2["people"]) if any(c.get("text") == "Door panels" for c in (o if isinstance(o, list) else [o]))]
+check(len(_pan) == 3 and not any(t in _shut for t in _pan),
+      f"each door's panels stand outside its shut tiles, where a player can reach them ({_pan})")
 
 print("3) mission 13")
 for _f in ("hi_met_laventon", "hi_to_village", "hi_kamado_met", "hi_rested", "received_starter_hisui", "hi_joined",

@@ -203,72 +203,7 @@ except Exception:
     _COMMIT = "?"
 
 
-def _fp_for(areas, mid):
-    """What a save at mission mid depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps
-    or the shared story code changed is stale - trainers are kept by their place in an area's list, gates and flags move).
-    Checks 11-29 (Jordan): only what the run had met by then - the areas it had been to (the save's "areas"), their walked
-    maps (town_maps.json), the MAIN missions up to mid and the other missions aimed at those areas (or at none) - plus
-    src/world/story.py and src/world/guide.py. A patch to a later place leaves the saves before it good."""
-    import hashlib
-    reg = str(story.starting_region or "KANTO").upper()
-    mine = {reg, "SEVII"} if reg == "KANTO" else {reg}
-    keys = sorted(set(areas or ()))
-    try:
-        _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
-        _tmf = _tmf.get("maps", _tmf)
-    except (OSError, ValueError):
-        _tmf = {}
-    upto = set(MAIN_ORDER[:MAIN_ORDER.index(mid) + 1]) if mid in MAIN_ORDER else set(MAIN_ORDER)
-    ms = [m for m in g.loader.area_data.get("JOURNAL_MISSIONS", [])
-          if str(m.get("region") or (m.get("condition") or {}).get("required_region") or (m.get("condition") or {}).get("start_region") or "KANTO").upper() in mine
-          and (m.get("id") in upto if str(m.get("type")).upper() == "MAIN" else (not m.get("target") or m.get("target") in keys))]
-    h = hashlib.sha1()
-    h.update(json.dumps([[k, AREAS.get(k), _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
-    h.update(json.dumps(ms, sort_keys=True, default=str).encode())
-    for _src in ("src/world/story.py", "src/world/guide.py"):
-        try:
-            h.update(open(_src, "rb").read())
-        except OSError:
-            pass
-    return h.hexdigest()[:12]
-
-
-def _areas_now():
-    """The areas this game has been to (the "been here" flags) and the one it stands in."""
-    return sorted({k[len("visited_"):] for k, v in story.story_flags.items() if v and k.startswith("visited_")}
-                  | {str(story.current_area_key or "")} - {""})
-
-
-def _load_save(mid):
-    """The save at mission mid: the newest clean one that still matches today's game, else the newest of any."""
-    found = []
-    for _p in glob.glob(os.path.join(SAVES, mid + ".*json")):
-        try:
-            found.append(json.load(open(_p, encoding="utf-8")))
-        except (OSError, ValueError):
-            pass
-    found.sort(key=lambda s: str(s.get("when")), reverse=True)
-    for s in found:
-        if s.get("clean") and s.get("fp") == _fp_for(s.get("areas"), mid):
-            return s
-    return found[0] if found else None
-
-
-if PT_FROM:
-    _sv = _load_save(PT_FROM)
-    if _sv and _sv.get("clean") and _sv.get("fp") != _fp_for(_sv.get("areas"), PT_FROM):   # (made before this region's story, maps or the story code changed)
-        print(f"== STALE SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the region or the story code changed since"
-              " - the run starts at the beginning and makes fresh saves", flush=True)
-        _sv = dict(_sv, clean=False, stale=True)
-    if _sv and _sv.get("clean"):
-        g.data.data = _sv["data"]
-        g.load_game_data()
-        g.player_name, g.player_character = _sv["player"]
-        story = g.story_manager
-        FROM_SAVE = PT_FROM
-        print(f"== FROM SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the run plays on from there", flush=True)
-    elif not (_sv or {}).get("stale"):
-        print(f"== no clean save at {PT_FROM} yet ({'not clean' if _sv else 'none'}): the run starts at the beginning and makes the saves", flush=True)
+exec(open("dev/checks/playthrough_saves_lib.py", encoding="utf-8").read())   # (the shared save rules: Checks 12-03)
 print(f"== STOP: {'none (the whole story)' if STOP_FROM is None else MAIN_ORDER[STOP_FROM] + ' (not built yet) and every MAIN mission after it'}", flush=True)
 
 
@@ -358,8 +293,10 @@ def here():
 def world():
     """What the story knows: flags (not the "been here" ones), what's in the Bag, badges, trainers beaten."""
     flags = frozenset(k for k, v in story.story_flags.items() if v and not k.startswith(("visited_", "gate_used_", "zone_", "ferry_from_", "hi_seq_")))
+    seqs = tuple(sorted((k, len(v)) for k, v in story.story_flags.items() if k.startswith("hi_seq_") and isinstance(v, list)))
     return (flags, frozenset(k for k, v in story.inventory.items() if v), tuple(story.badges.get("HISUI", [])),
-            sum(len(v) for v in story.defeated_trainers.values()), len(story.player_team))
+            sum(len(v) for v in story.defeated_trainers.values()), len(story.player_team), seqs)   # (a temple door's marks
+            # pressed so far count as the story moving: each right mark is a step, 12-03)
 
 
 def snap():
@@ -568,6 +505,16 @@ def settle(limit=9000):
                 if str(st.title) == "WHICH BUTTON?" and st.choices:   # (Xerosic's red and blue buttons, Lysandre Labs B3F: X has you
                     _say(f"[list: {st.title}: {st.choices[0][0]}]")   #  push one to go on - either wakes the weapon; 11-30)
                     st.pick(st.choices[0][1])
+                    continue
+                if str(st.title) in ("WHERE TO?", "WHICH LAKE?") and st.choices:   # (a guide's pick of places - travel_choices, Volo's
+                    _m = mission()                                                  #  lakes: the one the Journal's words name, by its
+                    _ob = str((objective(_m) if _m else None) or "")                #  words; else each in turn; Hisui 12-03)
+                    _w = {t for t in _ob.upper().split("_") if len(t) > 3 and t not in ("HISUI", "CAVERN")}
+                    _hit = [c for c in st.choices if _w & set(str(c[0]).upper().replace("'", " ").split())]
+                    _qn = QUIZ_TRIED[str(st.title)] = QUIZ_TRIED.get(str(st.title), -1) + 1
+                    _qc = _hit[0] if _hit else st.choices[_qn % len(st.choices)]
+                    _say(f"[list: {st.title}: {_qc[0]}]")
+                    st.pick(_qc[1])
                     continue
                 _say(f"[list: {st.title}: BACK]")
                 st.pick(None)
@@ -1197,9 +1144,12 @@ def things(st):
                 _pr = (m.payload.get("event") or {}).get("press") if isinstance(m.payload.get("event"), dict) else None
                 if _pr and _pr[1] != _next_mark(_pr[0]):   # (a temple door's panel: only the next mark in its order - a wrong one starts it over; 12-02)
                     continue
-                _lift = (m.payload.get("event") or {}).get("travel") if isinstance(m.payload.get("event"), dict) else None
-                if isinstance(_lift, str) and _lift in AREAS and _lift != area:   # (Hisui: someone who takes you there - a camp's "Back to
-                    out_.append((2, ("X", _lift, (m.x, m.y)), [(m.x, m.y)], f"{m.payload.get('text')} (a lift to {_lift})", (_lift, None)))   # Jubilife", Lian, Ingo, Volo; 12-02)
+                _ev0 = m.payload.get("event") if isinstance(m.payload.get("event"), dict) else {}
+                _lifts = [_ev0.get("travel")] + [c.get("to") for c in (_ev0.get("travel_choices") or []) if isinstance(c, dict)]
+                _lifts = [t for t in _lifts if isinstance(t, str) and t in AREAS and t != area]
+                if _lifts:   # (Hisui: someone who takes you there - a camp's "Back to Jubilife", Lian, Ingo; a pick of places: Volo's lakes; 12-02/03)
+                    for _lift in _lifts:
+                        out_.append((2, ("X", _lift, (m.x, m.y)), [(m.x, m.y)], f"{m.payload.get('text')} (a lift to {_lift})", (_lift, None)))
                     continue
                 out_.append((0, ("F", (m.x, m.y), str(m.payload.get("text"))), [(m.x, m.y)], f"walk up to {m.payload.get('text')}", None))
         rest, ways = {}, {}
@@ -1503,6 +1453,9 @@ def _map_graph():
             ev = o.get("event")
             if isinstance(ev, dict) and isinstance(ev.get("travel"), str) and ev["travel"] in AREAS and ev["travel"] != k:
                 gr[k].add(ev["travel"])
+            for c in (ev.get("travel_choices") or []) if isinstance(ev, dict) else []:   # (a pick of places: Volo's lakes)
+                if isinstance(c, dict) and c.get("to") in AREAS and c["to"] != k:
+                    gr[k].add(c["to"])
             for v in o.values():
                 _lifts(v, k)
         elif isinstance(o, list):
@@ -2355,6 +2308,7 @@ def play_through():
         mid = m.get("id") if m else None
         if mid != last_id:
             if _not_built(mid):   # (the batches not built yet start here: the run ends, passed - save points, above)
+                _save_point(mid)   # (the stop's own save too: the next leg starts here - 12-03, a leg to m13 left no m13 save)
                 if last_id in PER:
                     PER[last_id]["ended"] = here()
                     PER[last_id]["done"] = True
@@ -2509,6 +2463,77 @@ if PAST_ONLY:
         print(f"== FROM THE CHAMPION SAVE (saved {_cs.get('when')} at commit {_cs.get('commit')}): Black 2 skipped, the past leg plays", flush=True)
     else:
         print(f"== no Champion save for today's Unova as it stands ({'stale' if _cs else 'none'}): the whole story, and a fresh save", flush=True)
+
+
+def marker_check():
+    """PT_MARKERS=1 (Jordan 12-03): the Journal's marker, mission by mission, in seconds - each hisui_mN save loaded, the
+    marker followed hop by hop (each hop: the player set beside the marker's way out and stepped through, no walking),
+    till it points at someone or something in the mission's place. Fails: no marker, a loop (the same spot twice), or the
+    way leading back into an area it already passed through - the Moonview back-and-forth, the circling after the summit."""
+    global story
+    bad = 0
+    for mid in [x for x in MAIN_ORDER if str(x).startswith("hisui_")]:   # (Hisui's own: MAIN_ORDER holds every region's)
+        sv, _svf, _svw = _load_save(mid)
+        if not sv:
+            print(f"   --   {mid}: no usable save", flush=True)
+            continue
+        g.data.data = sv["data"]
+        g.load_game_data()
+        g.player_name, g.player_character = sv["player"]
+        story = g.story_manager
+        st = settle()
+        m = mission()
+        goal = objective(m) if m else None
+        seen, areas, trail, why = set(), [], [], None
+        for _hop in range(30):
+            st = settle()
+            if not is_map(st):
+                why = f"not on a map ({type(st).__name__})"
+                break
+            mk = marker(st)
+            if not mk:
+                why = f"no marker at {here()}"
+                break
+            tile, label = tuple(mk[0]), mk[1]
+            key = (loc(), tile)
+            if key in seen:
+                why = f"a loop: the marker points at {label} {tile} in {loc()} again"
+                break
+            seen.add(key)
+            area = st.area_key
+            if not areas or areas[-1] != area:
+                if area in areas[:-1] and area != goal:
+                    why = f"back into {area}, passed through before ({' > '.join(areas)})"
+                    break
+                areas.append(area)
+            ex = st.exits if is_town(st) else st.run.floor.exits
+            tg = ex.get(tile)
+            trail.append(f"{area}:{label}")
+            if tg is None or not isinstance(tg, str) or tg in ("BOSS",):
+                break   # (someone or something to do here: the marker has led you to it)
+            before = loc()
+            try:
+                if is_town(st):
+                    st.player = tile
+                    st._try_exit(tg) if hasattr(st, "_try_exit") else None
+                else:
+                    st.run.player = tile
+                    st._try_exit(tg)
+            except Exception as e:
+                why = f"stepping through {tile} to {tg}: {type(e).__name__}: {e}"
+                break
+            settle()
+            if loc() == before:   # (it didn't take you: walk the last step as a player would)
+                go(tile, f"the marker's way out to {tg}")
+        ok = why is None
+        bad += not ok
+        print(f"   {'ok ' if ok else 'FAIL'} {mid}: {' > '.join(trail)}" + ("" if ok else f" - {why}"), flush=True)
+    print(f"##### {bad} failures (marker check)", flush=True)
+
+
+if os.environ.get("PT_MARKERS") == "1":
+    marker_check()
+    sys.exit(0)
 ENDED = "crashed"
 if CHAMP_LOADED:
     ENDED = "CHAMPION"
