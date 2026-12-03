@@ -66,7 +66,7 @@ mb = [b for k, m in T.items() if str((A.get(k) or {}).get("region", "")).upper()
 for who, want in (("Trevor", "trevor.png"), ("Mable", "mable.png"), ("Aliana", "exdy_teamflare_aliana.png")):
     got = {b["sprite"] for b in mb if who in str(b.get("name")) and b.get("class") != "POKEMON"}
     check(got == {want}, f"the maps' own battles too: {who} ({got})")
-for who, want in (("Xerosic", "sd_xerosic.png"), ("Taunie", "sd_taunie.png"), ("Corbeau", "sd_corbeau.png"), ("Celosia", "da_celosia.png"), ("Vinnie", "px_vinnie.png"), ("Philippe", "px_philippe.png")):
+for who, want in (("Xerosic", "sd_xerosic.png"), ("Taunie", "sd_taunie.png"), ("Corbeau", "sd_corbeau.png"), ("Celosia", "da_celosia.png"), ("Vinnie", "px_vinnie.png"), ("Philippe", "sd_philippe.png")):
     got = {b["sprite"] for b in mb if who in str(b.get("name")) and b.get("class") != "POKEMON"}
     check(got == {want}, f"Showdown's (or DeviantArt's) sprite where Everlasting X Devastating Y has none: {who} ({got})")
 from src.world import frontier as _fr
