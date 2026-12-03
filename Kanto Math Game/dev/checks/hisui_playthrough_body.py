@@ -1209,9 +1209,12 @@ def things(st):
                 _pr = (m.payload.get("event") or {}).get("press") if isinstance(m.payload.get("event"), dict) else None
                 if _pr and _pr[1] != _next_mark(_pr[0]):   # (a temple door's panel: only the next mark in its order - a wrong one starts it over; 12-02)
                     continue
-                _lift = (m.payload.get("event") or {}).get("travel") if isinstance(m.payload.get("event"), dict) else None
-                if isinstance(_lift, str) and _lift in AREAS and _lift != area:   # (Hisui: someone who takes you there - a camp's "Back to
-                    out_.append((2, ("X", _lift, (m.x, m.y)), [(m.x, m.y)], f"{m.payload.get('text')} (a lift to {_lift})", (_lift, None)))   # Jubilife", Lian, Ingo, Volo; 12-02)
+                _ev0 = m.payload.get("event") if isinstance(m.payload.get("event"), dict) else {}
+                _lifts = [_ev0.get("travel")] + [c.get("to") for c in (_ev0.get("travel_choices") or []) if isinstance(c, dict)]
+                _lifts = [t for t in _lifts if isinstance(t, str) and t in AREAS and t != area]
+                if _lifts:   # (Hisui: someone who takes you there - a camp's "Back to Jubilife", Lian, Ingo; a pick of places: Volo's lakes; 12-02/03)
+                    for _lift in _lifts:
+                        out_.append((2, ("X", _lift, (m.x, m.y)), [(m.x, m.y)], f"{m.payload.get('text')} (a lift to {_lift})", (_lift, None)))
                     continue
                 out_.append((0, ("F", (m.x, m.y), str(m.payload.get("text"))), [(m.x, m.y)], f"walk up to {m.payload.get('text')}", None))
         rest, ways = {}, {}
@@ -1515,6 +1518,9 @@ def _map_graph():
             ev = o.get("event")
             if isinstance(ev, dict) and isinstance(ev.get("travel"), str) and ev["travel"] in AREAS and ev["travel"] != k:
                 gr[k].add(ev["travel"])
+            for c in (ev.get("travel_choices") or []) if isinstance(ev, dict) else []:   # (a pick of places: Volo's lakes)
+                if isinstance(c, dict) and c.get("to") in AREAS and c["to"] != k:
+                    gr[k].add(c["to"])
             for v in o.values():
                 _lifts(v, k)
         elif isinstance(o, list):
