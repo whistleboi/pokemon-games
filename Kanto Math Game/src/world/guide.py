@@ -312,6 +312,16 @@ def part_trip(game, here, tile, hop, goal, limit=40):
             _LANDS[k] = _landing(game, frm_area, t, n, kit)
         return _LANDS[k]
 
+    lifts = {}
+
+    def LIFTS(n):
+        """Where a place's people take you (not its map's own ways out): its lifts, as they stand now."""
+        if n not in lifts:
+            own = map_ways(game, n) or set()
+            people = str(game.story_manager.area_region(n)).upper() in PEOPLE_LINKS
+            lifts[n] = [t for t in neighbours(game, n, True) if t not in own] if people else []
+        return lifts[n]
+
     def SIG(n, at):
         """The number of what a way in at (floor, x, y) reaches in n (ways in reaching the same ways out: one state)."""
         k = (n, kit)
@@ -369,6 +379,8 @@ def part_trip(game, here, tile, hop, goal, limit=40):
                 out = None
                 break
             nexts = outs(area, at) if at else [st for n in neighbours(game, area, True) for st in node(area, None, n)]
+            if at:   # (a place in parts' lifts - a camp guard's "Back to Jubilife", Volo's hideout: one step on from any part of
+                nexts = nexts + [st for n in LIFTS(area) for st in node(area, None, n)]   # it; Hisui 12-03, Moonview's guard)
             for s in nexts:
                 if s not in prev:
                     prev[s] = prev[cur] + 1
@@ -602,7 +614,8 @@ def neighbours(game, area_key, open_only=True, came=None):
         mine = [p for p in parts if came in p]
         if mine:   # (every part a way in from there opens into: Mt. Coronet has two from Route 207)
             joined = set().union(*mine)
-            return [n for n in neighbours(game, area_key, open_only) if n in joined]
+            own = map_ways(game, area_key) or set()   # (and its lifts, from any part: a camp guard's "Back to Jubilife"
+            return [n for n in neighbours(game, area_key, open_only) if n in joined or n not in own]   # - Hisui 12-03, Moonview)
     story = game.story_manager
     area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
     ways = map_ways(game, area_key)  # (a walked map: only where its own ways out and doors lead, not the menu's jumps)
