@@ -5548,7 +5548,7 @@ _add_person(RUST, 6, 6, _za_fight(
     ["za_mm19"], done=["Grunt: Philippe does the talking here."]))
 _add_person(RUST, 10, 6, _za_fight(
     "Philippe", "kxz_philippe.png", ["Philippe: Your partner borrowed $100,000 for hotel adverts. With interest it's a million now. You'll work it off."],
-    "za_mm20_philippe", _za_battle("Philippe", "PKMN_TRAINER", "px_philippe.png", [208, 212, 227], [46, 46, 47],
+    "za_mm20_philippe", _za_battle("Philippe", "PKMN_TRAINER", "sd_philippe.png", [208, 212, 227], [46, 46, 47],
                                    "Philippe: Strong. Good - you'll need it for the jobs.", mega=227),
     ["za_mm20_grunt"], done=["Philippe: Jobs after your Rogue Megas. Corbeau's patient. Mostly."]))
 _MAW = _door_spot(LUMIOSE_SOUTH_W, 64, 124)
@@ -5747,7 +5747,7 @@ _BLEU = (170, 100)
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _BLEU[0] - 4, _BLEU[1]), _za_fight(
     "Philippe", "kxz_philippe.png", ["Rust Grunt: Bleu District's closed, kid.",
                                     "Philippe: Let them through - if they can get past me. The Syndicate doesn't hand its business to weaklings."],
-    "za_philippe", _za_battle("Philippe", "PKMN_TRAINER", "px_philippe.png", [208, 212, 306, 227], [56, 56, 56, 57], mega=227,
+    "za_philippe", _za_battle("Philippe", "PKMN_TRAINER", "sd_philippe.png", [208, 212, 306, 227], [56, 56, 56, 57], mega=227,
                               won="Philippe: Fine. The Starmie's yours - go on through."),
     ["za_mm31"], done=["Philippe: Corbeau will hear you did the Syndicate a favour."]))
 ZA_ROGUE.setdefault("starmie", "za_rogue_starmie")
@@ -6071,7 +6071,7 @@ ROYALE = [("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [9, 10, 10],
           ("Corbeau", "PKMN_TRAINER", "sd_corbeau.png", [24, 689, 407, 130, 569, 545], [69, 70, 70, 70, 70, 71], 545),
           None,   # (15: your partner, outside Hotel Z - MM39's end)
           ("Ivor", "BLACK_BELT", "sd_ivor.png", [214, 308, 68, 701, 475, 870], [69, 70, 70, 70, 70, 71], 870),
-          ("Philippe", "PKMN_TRAINER", "px_philippe.png", [208, 212, 306, 707, 227], [69, 69, 69, 69, 70], 227),
+          ("Philippe", "PKMN_TRAINER", "sd_philippe.png", [208, 212, 306, 707, 227], [69, 69, 69, 69, 70], 227),
           ("Lady Jacinthe", "LADY", "sd_jacinthe.png", [703, 303, 699, 282, 700, 36], [69, 70, 70, 70, 70, 71], 36),
           ("Grisham", "PKMN_TRAINER", "sd_grisham.png", [675, 687, 668, 248, 373, 6], [70, 70, 70, 71, 71, 72], 6),
           ("Vinnie", "PKMN_TRAINER", "px_vinnie.png", [229, 319, 362, 428, 780], [69, 69, 69, 69, 71], 780)]
@@ -6699,7 +6699,7 @@ def _b15r_unperson(m, text):
 # Here: X's rough ground (kind 0x25, and its rocky rims 0x20 / 0x31) is barred till you ride; the Rhyhorn kneels for you
 # as you come onto the route (from the gate or the cave), and you get off going into the gate or the cave. X's ten rocks
 # (model 8205) are cracked rocks Rhyhorn smashes. Not X-exact: X mounts by talking to Rhyhorn and lets you get off on
-# plain ground anywhere; there's no rider sheet, so you're drawn on foot.
+# plain ground anywhere. (You're drawn seated on it: src/world/rides.py, region/systems 12-02.)
 _R9 = ROUTE_9
 _R9["barred"] = list(_R9.get("barred") or []) + [{
     "tiles": [[x, y] for x, y in _RIDES["route9_rough"] if _R9["art"][y][x] == "."], "look": "unseen",
