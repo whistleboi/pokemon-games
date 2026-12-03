@@ -6492,7 +6492,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         clears = {k for k, on in (("falls", _hms.field(story, "HM_WATERFALL")), ("cut", _hms.usable(story, "HM_CUT")),
                                   ("whirl", _hms.field(story, "HM_WHIRLPOOL")),   # (a whirlpool you can clear: the way on, as a waterfall is; 11-23 Johto's Route 41 to the Whirl Islands)
                                   ("crack", _hms.field(story, "HM_ROCK_SMASH") and not art.get("smash_wild")),
-                                  ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0),
+                                  ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0
+                                   or _hms.usable(story, "HM_ROCK_CLIMB")),   # (a ride that climbs - Hisui's Sneasler, a story flag: the walk lets you, so the marker's reach does too; 12-03)
                                   ("slope", story.inventory.get("BICYCLE", 0) > 0), ("stones", story.inventory.get("BICYCLE", 0) > 0)) if on}
         # (what a floor drawn before you had the HM still shows, cleared the next time you stand on it: Icefall Cave's
         #  entrance falls, seen first without Waterfall; 11-17)
