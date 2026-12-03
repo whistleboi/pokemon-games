@@ -1806,6 +1806,7 @@ def play_through():
         mid = m.get("id") if m else None
         if mid != last_id:
             if _not_built(mid):   # (the batches not built yet start here: the run ends, passed - save points, above)
+                _save_point(mid)   # (the stop's own save too: the next leg starts here - Hisui 12-03, a leg to m13 left no m13 save)
                 if last_id in PER:
                     PER[last_id]["ended"] = here()
                     PER[last_id]["done"] = True

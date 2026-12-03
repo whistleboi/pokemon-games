@@ -5,6 +5,7 @@
 # the region's FROM, PT_FROM=..., or a patch run's pick) that can't load it - none there, not clean, stale, unreadable -
 # STOPS within seconds and says why. It never plays from the start instead. Every run says which save it loaded.
 # To play from the start on purpose: PT_FROM= (empty) for one run, or PT_FULL=1 (the long run that makes the saves).
+# PT_DRY=1 (Hisui 12-03): load the save, say where it stands, stop (0 failures) - try it before a long leg.
 import glob as _g_sv
 import hashlib as _h_sv
 import json as _j_sv
@@ -141,3 +142,7 @@ if PT_FROM:
     print(f"== FROM SAVE {PT_FROM}: {_svp} (fp {_sv.get('fp')}, saved {_sv.get('when')} at commit {_sv.get('commit')}): the run plays on from there", flush=True)
 else:
     print("== FROM THE START (no PT_FROM): the run plays the story from a new game and makes the saves", flush=True)
+if _os_sv.environ.get("PT_DRY") == "1":   # (a dry run: nothing is played)
+    print(f"== DRY RUN: {PT_FROM + ' loads, at ' + str(story.current_area_key) if PT_FROM else 'no PT_FROM - a run would start from a new game'}. Stopping.", flush=True)
+    print("##### 0 failures (dry run)", flush=True)
+    _os_sv._exit(0)
