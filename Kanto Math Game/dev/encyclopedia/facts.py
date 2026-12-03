@@ -342,7 +342,7 @@ def with_forms(rows, place):
 
 REGION_OF_DEX = [(151, "KANTO"), (251, "JOHTO"), (386, "HOENN"), (493, "SINNOH"), (649, "UNOVA"), (721, "KALOS"),
                  (809, "ALOLA"), (905, "GALAR"), (1025, "PALDEA")]
-FORM_HOME = {"alolan": "ALOLA", "galarian": "GALAR", "hisuian": "SINNOH", "paldean": "PALDEA"}
+FORM_HOME = {"alolan": "ALOLA", "galarian": "GALAR", "hisuian": "HISUI", "paldean": "PALDEA"}   # (as src/world/regional_forms.py: Hisuian forms are at home in Hisui, 12-03)
 
 
 def later(r, region):
@@ -354,7 +354,7 @@ def later(r, region):
         if home and home != (region if region not in ("SEVII", "KANTO") else "KANTO") and region != "PALDEA":
             return home   # (form_allowed: another region's forms wait for that region; its own home and Paldea have them)
         pid = str(FORMS[pid]["id"])
-    if r.get("form") in FORM_HOME:
+    if r.get("form") in FORM_HOME and FORM_HOME[r["form"]] != region:
         return FORM_HOME[r["form"]]
     if region not in ("KANTO", "SEVII", "JOHTO", "ORANGE"):
         return None   # (species_allowed: only Kanto, Johto and the Orange Islands keep later regions' Pokemon out)
