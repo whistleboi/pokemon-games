@@ -6312,9 +6312,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             for i in {n[0] for n in reach}:                                       #  Paradise's dock, Gladion's boat to Poni:
                 for m in run.made(i).movers:                                      #  the guide's way on, so the marker's too;
                     ev = m.payload.get("event") if m.kind == "figure" and isinstance(m.payload, dict) else None   # Alola 12-01)
-                    t = ev.get("travel") if isinstance(ev, dict) else None
-                    if isinstance(t, str) and t in prog and t != self.area_key and (i, m.x, m.y) in reach:
-                        outs.setdefault(t, []).append((i, m.x, m.y))
+                    for t in guide.travel_targets(self.game, ev, self.area_key):   # (a lift, or a pick of places - Volo's lakes; Hisui 12-03)
+                        if t in prog and t != self.area_key and (i, m.x, m.y) in reach:
+                            outs.setdefault(t, []).append((i, m.x, m.y))
         if not outs:
             return None
         came = getattr(story, "last_area_key", None)

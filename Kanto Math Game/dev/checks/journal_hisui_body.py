@@ -192,4 +192,23 @@ check(_w and _w[1] == "Moonview Arena", f"Celestica Ruins, in from the Trail: on
 _w = _way("MOONVIEW_ARENA", "CELESTICA_RUINS", (0, 148, 94))
 check(_w and _w[0] == (68, 82), f"Moonview Arena, in from the Ruins: to the Summit Camp guard's lift home ({_w})")
 
+print("Hisui: Volo's pick of the lakes is a way on (12-03: no marker in the Ancient Retreat at mission 16)")
+for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui"))]:
+    flags.pop(k, None)
+for _m in main:
+    if _m["id"] == "hisui_m16":
+        for _s in _m["steps"]:
+            if _s["done"] == "hi_goodra_beaten":
+                break
+            set_flag(_s["done"])
+        break
+    for _s in _m.get("steps") or []:
+        set_flag(_s["done"])
+    set_flag(_m["completed_flag"])
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 7)]
+guide._TRIPS.clear()
+check(guide.goal_area(g) == "HISUI_VERITY_CAVERN", f"after the ally's pick the Journal leads to Lake Verity's cavern ({guide.goal_area(g)})")
+_w = _way("ANCIENT_RETREAT", "OBSIDIAN_FALLS", (0, 46, 26))
+check(_w and _w[0] == (47, 27), f"the Ancient Retreat's marker: Volo, whose pick of the lakes goes there ({_w})")
+
 print(f"##### {fails} failures")
