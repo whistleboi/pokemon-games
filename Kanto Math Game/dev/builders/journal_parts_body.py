@@ -25,9 +25,12 @@ base_flags, base_inv = dict(story.story_flags), dict(story.inventory)
 saved = {k: getattr(g, k, None) for k in ("arrive_edge", "arrive_floor", "walk_town_pos", "walk_town_room")}
 
 
-def groups(area, kit, open_bars=False):
+def groups(area, kit, open_bars=True):
     """open_bars: every story bar on the place's floors taken away (its gates, doors and people that stand aside later), so
-    what stays in parts is split by its own walls (11-29: Twist Mountain's floors, split the same with every HM and none)."""
+    what stays in parts is split by its own walls (11-29: Twist Mountain's floors, split the same with every HM and none).
+    (12-03: the default - a bar shut on a new game is a way the story opens later, and read as a wall it made a part never
+    reach it: Hisui's Stone Portal door, barred till you're taken back, cut every part of Celestica Ruins off from it, so
+    the marker sent you home by the Summit Camp's lift at mission 17. The planner tells a shut way by its conditions.)"""
     story.story_flags.clear(); story.story_flags.update(base_flags)
     story.inventory.clear(); story.inventory.update(base_inv)
     for h in kit:

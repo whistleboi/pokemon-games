@@ -211,4 +211,23 @@ check(guide.goal_area(g) == "HISUI_VERITY_CAVERN", f"after the ally's pick the J
 _w = _way("ANCIENT_RETREAT", "OBSIDIAN_FALLS", (0, 46, 26))
 check(_w and _w[0] == (47, 27), f"the Ancient Retreat's marker: Volo, whose pick of the lakes goes there ({_w})")
 
+print("Hisui: after Volo at the summit, on to the Stone Portal (12-03: the marker sent you home by the Summit Camp's lift)")
+for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui"))]:
+    flags.pop(k, None)
+for _m in main:
+    if _m["id"] == "hisui_m17":
+        for _s in _m["steps"]:
+            if _s["done"] == "hi_beni_battled":
+                break
+            set_flag(_s["done"])
+        break
+    for _s in _m.get("steps") or []:
+        set_flag(_s["done"])
+    set_flag(_m["completed_flag"])
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 7)]
+guide._TRIPS.clear()
+check(guide.goal_area(g) == "STONE_PORTAL", f"the Journal leads to Beni at the Stone Portal ({guide.goal_area(g)})")
+_w = _way("MOONVIEW_ARENA", "SACRED_PLAZA", (0, 73, 80))
+check(_w and _w[1] == "Celestica Ruins", f"Moonview Arena, in from the Sacred Plaza: on to Celestica Ruins, not the lift home ({_w})")
+
 print(f"##### {fails} failures")
