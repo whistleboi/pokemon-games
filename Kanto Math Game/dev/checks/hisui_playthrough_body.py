@@ -1675,7 +1675,8 @@ def step_to_next(st, m, here_a, nxt, area, kind="words", label=None):
         _, key, tile, words = min(other)
         row = do(kind, tile, f"{tag} (no way to {nxt} from this side: round by) {words}", label)
         TRIED[(L, key)] += 1
-        return row
+        SHUT[(here_a, nxt)] += 2   # (so the next plan goes round by another area, not straight back here - Obsidian Falls ->
+        return row                 #  the Heartwood's north side bounced between two areas; Hisui 12-02)
     if last and SHUT[(here_a, nxt)] < 2:
         _, _, key, tile, words = min(last)
         row = do(kind, tile, f"{tag}: back out by {words}", label)
