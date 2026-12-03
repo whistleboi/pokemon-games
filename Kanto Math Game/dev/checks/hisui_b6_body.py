@@ -107,7 +107,7 @@ for cv, sid, flag, item in (("HISUI_VERITY_CAVERN", 2052, "hi_mesprit_plume", "M
           f"{cv}: {b['name']} Lv. 58 (catchable), then the guardian's gift {item}")
 quiz = [c["event"] for o in _tm["HISUI_ACUITY_CAVERN"]["people"] for c in (o if isinstance(o, list) else [o])
         if (c.get("event") or {}).get("quiz")]
-check(len(quiz) == 1 and quiz[0]["quiz"][0]["right"] == "60131" and len(quiz[0]["quiz"][0]["options"]) == 4
+check(len(quiz) == 1 and quiz[0]["quiz"][0]["options"][quiz[0]["quiz"][0]["right"]] == "60131" and len(quiz[0]["quiz"][0]["options"]) == 4
       and quiz[0].get("must_be_right"), "Uxie's riddle: a quiz, four answers, 60131 right")
 flags.update({"hi_lian6": True, "hi_mai6": True, "hi_retreat": True, "hi_cogita_duty": True, "hi_ally_adaman": True})
 story.game.data.data.setdefault("bag", {})
