@@ -203,7 +203,7 @@ except Exception:
     _COMMIT = "?"
 
 
-def _fp_for(areas, mid, old_guide=None):
+def _fp_for(areas, mid, old_guide=None, raw=False):
     """What a save at mission mid depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps
     or the shared story code changed is stale - trainers are kept by their place in an area's list, gates and flags move).
     Checks 11-29 (Jordan): only what the run had met by then - the areas it had been to (the save's "areas"), their walked
@@ -228,8 +228,9 @@ def _fp_for(areas, mid, old_guide=None):
     for _src in ("src/world/story.py",):   # (12-03, Hisui: not guide.py - the Journal's marker code changes often and a save's
         #  game state doesn't depend on it; each change made every save stale and cost a 45-min replay)
         try:
-            h.update(open(_src, "rb").read())
-        except OSError:
+            _b = open(_src, "rb").read()
+            h.update(_b if raw else _b.replace(bytes([13, 10]), bytes([10])))   # (12-03: line ends don't count - a CRLF / LF copy
+        except OSError:                                                             #  of the same file is the same file)
             pass
     if old_guide is not None:   # (a save made before 12-03 hashed guide.py too: its own commit's copy)
         h.update(old_guide)
@@ -237,14 +238,17 @@ def _fp_for(areas, mid, old_guide=None):
 
 
 def _fp_ok(s, mid):
-    """A save still matches today's game: by today's hash, or (made before 12-03) by the old one with its own guide.py."""
+    """A save still matches today's game: by today's hash (only what a save holds: the areas met, their maps, the missions
+    so far, story.py - line ends normalized), or by the hash made before 12-03 (raw story.py plus its own commit's guide.py,
+    LF or CRLF)."""
     if s.get("fp") == _fp_for(s.get("areas"), mid):
         return True
     try:
         import subprocess as _sp2
         old = _sp2.run(["git", "show", f"{s.get('commit')}:./src/world/guide.py"], capture_output=True, timeout=30).stdout
-        crlf = old.replace(bytes([13, 10]), bytes([10])).replace(bytes([10]), bytes([13, 10]))   # (the working copy may be CRLF where git keeps LF)
-        return bool(old) and s.get("fp") in (_fp_for(s.get("areas"), mid, old), _fp_for(s.get("areas"), mid, crlf))
+        lf = old.replace(bytes([13, 10]), bytes([10]))
+        crlf = lf.replace(bytes([10]), bytes([13, 10]))
+        return bool(old) and s.get("fp") in {_fp_for(s.get("areas"), mid, v, raw=True) for v in (old, lf, crlf)}
     except Exception:
         return False
 
@@ -260,7 +264,7 @@ def _load_save(mid):
     found = []
     for _p in glob.glob(os.path.join(SAVES, mid + ".*json")):
         try:
-            found.append(json.load(open(_p, encoding="utf-8")))
+            found.append(dict(json.load(open(_p, encoding="utf-8")), _file=os.path.basename(_p)))
         except (OSError, ValueError):
             pass
     found.sort(key=lambda s: str(s.get("when")), reverse=True)
@@ -272,10 +276,18 @@ def _load_save(mid):
 
 if PT_FROM:
     _sv = _load_save(PT_FROM)
-    if _sv and _sv.get("clean") and not _fp_ok(_sv, PT_FROM):   # (made before this region's story, maps or the story code changed)
-        print(f"== STALE SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the region or the story code changed since"
-              " - the run starts at the beginning and makes fresh saves", flush=True)
-        _sv = dict(_sv, clean=False, stale=True)
+    _why = None
+    if not _sv:
+        _why = f"no save at {PT_FROM} in {SAVES}"
+    elif not _sv.get("clean"):
+        _why = f"the newest save at {PT_FROM} ({_sv.get('_file')}) isn't clean - something got stuck before it in its run"
+    elif not _fp_ok(_sv, PT_FROM):
+        _why = (f"the save at {PT_FROM} ({_sv.get('_file')}, {_sv.get('when')}, commit {_sv.get('commit')}) no longer matches"
+                " the game - its areas' maps, the missions so far or story.py changed")
+    if _why:   # (Jordan 12-03: a leg asked to start from a save never plays from the beach instead - three such replays cost
+        print(f"== NO START SAVE: {_why}. Stopping (a leg never plays from the beach instead).", flush=True)   # 25 min each)
+        print("##### 1 failures (no start save)", flush=True)
+        sys.exit(0)
     if _sv and _sv.get("clean"):
         g.data.data = _sv["data"]
         g.load_game_data()
@@ -283,6 +295,11 @@ if PT_FROM:
         story = g.story_manager
         FROM_SAVE = PT_FROM
         print(f"== FROM SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the run plays on from there", flush=True)
+        print(f"== loaded {PT_FROM} ({_sv.get('_file')})", flush=True)
+        if os.environ.get("PT_DRY") == "1":   # (a dry run: the save loads, nothing is played - before a long leg; Jordan 12-03)
+            print(f"== DRY RUN: {PT_FROM} loads, at {story.current_area_key}. Stopping.", flush=True)
+            print("##### 0 failures (dry run)", flush=True)
+            sys.exit(0)
     elif not (_sv or {}).get("stale"):
         print(f"== no clean save at {PT_FROM} yet ({'not clean' if _sv else 'none'}): the run starts at the beginning and makes the saves", flush=True)
 print(f"== STOP: {'none (the whole story)' if STOP_FROM is None else MAIN_ORDER[STOP_FROM] + ' (not built yet) and every MAIN mission after it'}", flush=True)
@@ -2544,6 +2561,77 @@ if PAST_ONLY:
         print(f"== FROM THE CHAMPION SAVE (saved {_cs.get('when')} at commit {_cs.get('commit')}): Black 2 skipped, the past leg plays", flush=True)
     else:
         print(f"== no Champion save for today's Unova as it stands ({'stale' if _cs else 'none'}): the whole story, and a fresh save", flush=True)
+
+
+def marker_check():
+    """PT_MARKERS=1 (Jordan 12-03): the Journal's marker, mission by mission, in seconds - each hisui_mN save loaded, the
+    marker followed hop by hop (each hop: the player set beside the marker's way out and stepped through, no walking),
+    till it points at someone or something in the mission's place. Fails: no marker, a loop (the same spot twice), or the
+    way leading back into an area it already passed through - the Moonview back-and-forth, the circling after the summit."""
+    global story
+    bad = 0
+    for mid in [x for x in MAIN_ORDER if str(x).startswith("hisui_")]:   # (Hisui's own: MAIN_ORDER holds every region's)
+        sv = _load_save(mid)
+        if not sv or not sv.get("clean") or not _fp_ok(sv, mid):
+            print(f"   --   {mid}: no usable save", flush=True)
+            continue
+        g.data.data = sv["data"]
+        g.load_game_data()
+        g.player_name, g.player_character = sv["player"]
+        story = g.story_manager
+        st = settle()
+        m = mission()
+        goal = objective(m) if m else None
+        seen, areas, trail, why = set(), [], [], None
+        for _hop in range(30):
+            st = settle()
+            if not is_map(st):
+                why = f"not on a map ({type(st).__name__})"
+                break
+            mk = marker(st)
+            if not mk:
+                why = f"no marker at {here()}"
+                break
+            tile, label = tuple(mk[0]), mk[1]
+            key = (loc(), tile)
+            if key in seen:
+                why = f"a loop: the marker points at {label} {tile} in {loc()} again"
+                break
+            seen.add(key)
+            area = st.area_key
+            if not areas or areas[-1] != area:
+                if area in areas[:-1] and area != goal:
+                    why = f"back into {area}, passed through before ({' > '.join(areas)})"
+                    break
+                areas.append(area)
+            ex = st.exits if is_town(st) else st.run.floor.exits
+            tg = ex.get(tile)
+            trail.append(f"{area}:{label}")
+            if tg is None or not isinstance(tg, str) or tg in ("BOSS",):
+                break   # (someone or something to do here: the marker has led you to it)
+            before = loc()
+            try:
+                if is_town(st):
+                    st.player = tile
+                    st._try_exit(tg) if hasattr(st, "_try_exit") else None
+                else:
+                    st.run.player = tile
+                    st._try_exit(tg)
+            except Exception as e:
+                why = f"stepping through {tile} to {tg}: {type(e).__name__}: {e}"
+                break
+            settle()
+            if loc() == before:   # (it didn't take you: walk the last step as a player would)
+                go(tile, f"the marker's way out to {tg}")
+        ok = why is None
+        bad += not ok
+        print(f"   {'ok ' if ok else 'FAIL'} {mid}: {' > '.join(trail)}" + ("" if ok else f" - {why}"), flush=True)
+    print(f"##### {bad} failures (marker check)", flush=True)
+
+
+if os.environ.get("PT_MARKERS") == "1":
+    marker_check()
+    sys.exit(0)
 ENDED = "crashed"
 if CHAMP_LOADED:
     ENDED = "CHAMPION"
