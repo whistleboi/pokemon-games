@@ -19,6 +19,7 @@ import pygame
 RADIUS = 7.0         # (tiles: the dome's reach on the ground)
 BANDS = ((255, 60, 170), (255, 80, 140), (255, 140, 90), (240, 120, 200), (140, 130, 255), (90, 180, 255))
 MOTES = 26
+FORCE_SPARK = False   # (checks / screenshots: always one spark showing)
 _FX = {}             # spot -> its motes and sparks
 _VIG = {}            # view size -> the inside tint
 
@@ -71,16 +72,15 @@ def _vignette(size):
     if v is None:
         w, h = size
         v = pygame.Surface(size, pygame.SRCALPHA)
-        v.fill((70, 20, 120, 70))
-        steps = 14
-        for i in range(steps):   # (darker toward the edges: rings of rising alpha, drawn at the view's own size)
-            k = i / steps
-            r = pygame.Rect(0, 0, int(w * (1.25 - 0.55 * k)), int(h * (1.25 - 0.55 * k)))
+        v.fill((20, 0, 40, 190))   # (the rim: deep violet, almost dark - Jordan's third shot)
+        steps = 40
+        for i in range(steps):   # (toward the middle: ellipses of falling darkness and alpha, each replacing the one
+            k = (i + 1) / steps  #  outside it - a smooth fall, drawn at the view's own size)
+            r = pygame.Rect(0, 0, int(w * 1.5 * (1 - 0.72 * k)), int(h * 1.5 * (1 - 0.72 * k)))
             r.center = (w // 2, h // 2)
-            edge = pygame.Surface(size, pygame.SRCALPHA)
-            edge.fill((25, 0, 45, int(10 + 5 * (steps - i) / steps)))
-            pygame.draw.ellipse(edge, (0, 0, 0, 0), r)
-            v.blit(edge, (0, 0))
+            e = k ** 1.4
+            col = (int(20 + 60 * e), int(0 + 18 * e), int(40 + 90 * e), int(190 - 140 * e))
+            pygame.draw.ellipse(v, col, r)
         _VIG[size] = v
     return v
 
@@ -90,7 +90,7 @@ def _bolt(rng, x, y, ppt):
     pts, ang = [(x, y)], rng.uniform(0, 2 * math.pi)
     for _ in range(rng.randint(5, 7)):
         ang += rng.uniform(-1.4, 1.4)
-        step = rng.uniform(0.25, 0.55) * ppt
+        step = rng.uniform(0.4, 0.8) * ppt
         x, y = x + math.cos(ang) * step, y + math.sin(ang) * step
         pts.append((x, y))
     return pts
@@ -123,19 +123,24 @@ def _draw(ds, screen, at):
         ppt = _ppt(at, cx, cy)
         here = math.hypot(px - cx, py - cy) <= RADIUS
         inside = inside or here
-        n = 40
+        n = 48
+        K = 30   # (many thin latitudes, each its colour blended from BANDS: a soap bubble's sheen, no hard rings)
         rings = []
-        for k in range(len(BANDS) + 1):   # (latitudes: foot to crown)
-            phi = (math.pi / 2) * k / len(BANDS)
+        for k in range(K + 1):   # (latitudes: foot to crown)
+            phi = (math.pi / 2) * k / K
             r, up = RADIUS * math.cos(phi), RADIUS * 0.75 * math.sin(phi)
             rings.append([(x - ox, y - oy) for x, y in (_point(at, cx, cy, max(r, 0.05), 2 * math.pi * i / n, up, ppt) for i in range(n))])
         if any(x < -500 or y < -500 for ring in rings for x, y in ring):   # (part of it behind the live camera: skip the
             continue                                                          #  dome this frame rather than draw it wrong)
-        a = 34 if here else 78   # (fainter from inside: you look through it)
-        for k, col in enumerate(BANDS):   # (the sheen: a band of colour between each two latitudes, see-through)
-            band = rings[k] + rings[k + 1][::-1]
-            pygame.draw.polygon(layer, col + (a,), band)
-            pygame.draw.lines(layer, col + (min(255, a * 2),), True, rings[k + 1], max(1, int(ppt / 16)))
+        top = 45 if here else 80   # (fainter from inside: you look through it)
+        for k in range(K):   # (the sheen: strong colour at the rim, fading to almost clear over the crown)
+            f = (k / K) ** 0.55 * (len(BANDS) - 1)   # (the colours turn early: pink at the foot, orange, then blue)
+            i0 = int(f)
+            c0, c1 = BANDS[i0], BANDS[min(i0 + 1, len(BANDS) - 1)]
+            col = tuple(int(c0[j] + (c1[j] - c0[j]) * (f - i0)) for j in range(3))
+            a = int(6 + top * (1 - k / K) ** 2.0)
+            pygame.draw.polygon(layer, col + (a,), rings[k] + rings[k + 1][::-1])
+        pygame.draw.lines(layer, (255, 200, 240, 90 if here else 150), True, rings[0], max(2, int(ppt / 8)))   # (the rim's glow)
         foot = rings[0]   # (the bright dashed ring on the ground, crawling slowly round)
         shift = (now // 90) % 4
         for i in range(n):
@@ -152,7 +157,7 @@ def _draw(ds, screen, at):
             pygame.draw.circle(layer, col + (200,), (int(x - ox), int(y - oy)), rr)
             pygame.draw.circle(layer, (240, 248, 255, 255), (int(x - ox), int(y - oy)), max(1, rr // 2))
         rng, sparks = st["rng"], st["sparks"]
-        if rng.random() < 0.12 and len(sparks) < 5:   # (a spark pops up somewhere mid-air in the dome)
+        if (rng.random() < 0.12 and len(sparks) < 5) or (FORCE_SPARK and not sparks):   # (a spark pops up somewhere mid-air in the dome)
             sparks.append({"ang": rng.uniform(0, 6.3), "rad": math.sqrt(rng.random()) * RADIUS * 0.8,
                            "h": rng.uniform(0.6, RADIUS * 0.6), "born": now, "life": rng.randint(350, 700), "pts": None, "at": 0})
         for s in list(sparks):
@@ -166,9 +171,13 @@ def _draw(ds, screen, at):
                 s["ang"] += rng.uniform(-0.05, 0.05)
                 s["h"] += rng.uniform(-0.15, 0.15)
             fade = 1.0 - age / s["life"]
-            pygame.draw.lines(layer, (150, 60, 255, int(110 * fade)), False, s["pts"], max(5, int(ppt / 4)))
-            pygame.draw.lines(layer, (200, 120, 255, int(200 * fade)), False, s["pts"], max(3, int(ppt / 8)))
-            pygame.draw.lines(layer, (255, 245, 255, int(255 * fade)), False, s["pts"], max(1, int(ppt / 16)))
+            fade = max(fade, 0.85) if FORCE_SPARK else fade
+            mx, my = s["pts"][len(s["pts"]) // 2]
+            for gi in range(4):   # (its glow: soft, rings of falling alpha)
+                pygame.draw.circle(layer, (180, 100, 255, int((22 + 14 * gi) * fade)), (int(mx), int(my)), int(ppt * (1.1 - 0.22 * gi)))
+            pygame.draw.lines(layer, (160, 70, 255, int(200 * fade)), False, s["pts"], max(9, int(ppt / 2.5)))
+            pygame.draw.lines(layer, (225, 170, 255, int(255 * fade)), False, s["pts"], max(5, int(ppt / 5)))
+            pygame.draw.lines(layer, (255, 255, 255, int(255 * fade)), False, s["pts"], max(3, int(ppt / 8)))
     if inside:   # (in the distortion: the whole view purple, darker at the edges)
         screen.blit(_vignette(view.size), view.topleft)
     screen.blit(layer, view.topleft)
