@@ -6319,11 +6319,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         came = getattr(story, "last_area_key", None)
         _goal = guide.goal_area(self.game)   # (11-29: in or next to a place in parts, the next stop by place can be a dead end -
+        _pgoal = getattr(story, "_guide_part_goal", None)   # (the part of the goal its way-point is in, as the goal told it)
+        _cs = guide.current_step(self.game, mission) if mission else None
+        if not (_pgoal and _pgoal[0] == _goal and _cs and _cs.get("area") == _goal and list(_pgoal[1][1:]) == list(_cs.get("at") or [])):
+            _pgoal = None
         if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
                 for tl in ts_:                   #  part: the next stop is the one with the shortest trip on;
-                    if t_ == _goal:                  #  every floor's ways - Route 213's gate room, floor 6, is its
+                    if t_ == _goal and _pgoal:       # (back into the goal's own part: the way in that lands where the
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal,
+                                            goal_tiles=_pgoal[2])   # way-point can be walked to - Hisui's Diamond Settlement, 12-03)
+                    elif t_ == _goal:                #  every floor's ways - Route 213's gate room, floor 6, is its
                         v = 0                        #  only way on to Pastoria: Sinnoh 11-29)
                     elif guide.place_groups(self.game, t_):
                         v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal)
@@ -6332,13 +6339,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         v = len(p_) - 1 if p_ else None
                     if v is not None:
                         _trips[tl] = (v, t_)
-            _trips = {tl: va for tl, va in _trips.items() if va[1] != came} or _trips   # (not back out where you came in: a
+            _trips = {tl: va for tl, va in _trips.items() if va[1] != came or (_pgoal and va[1] == _goal)} or _trips   # (not back out where you came in: a
             if _trips:                                                                    #  town's trip back in can't tell the part)
                 _bv = min(v for v, _a in _trips.values())
                 _on_hop = [v for tl, (v, a) in _trips.items() if a == hop]
                 _told = all(tl in _trips for tl in outs.get(hop, []) if tl[0] == 0)   # (the next stop's own ways: switch only
                 if _bv != float("inf") and _told and (not _on_hop or min(_on_hop) > _bv):   #  off them when each is told, and
                     hop = min((a for v, a in _trips.values() if v == _bv), key=lambda a: (a == came, a))
+                if _pgoal and hop == _goal:   # (back into the goal's own part: only its ways in with the shortest trip there)
+                    _gb = min((v for tl, (v, a) in _trips.items() if a == hop), default=float("inf"))
+                    if _gb != float("inf"):
+                        outs = dict(outs, **{hop: [tl for tl in outs[hop] if _trips.get(tl, (None,))[0] == _gb]})
         if hop in outs:
             tiles = outs[hop]
             (e_i, e_x, e_y), e_mid = run._guide_entry
@@ -6442,6 +6453,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and t != self.area_key and (i, x, y) != start:
                 outs.setdefault(t, set()).add((i, x, y))
+        if guide.place_from(self.game, self.area_key) is not None:   # (a place in the parts table: part by part, out and
+            gt = frozenset((i, x, y) for i, x, y in there        #  back in where the way-point's part can be walked to - Hisui's
+                           if isinstance(run.made(i).exits.get((x, y)), str))   # Diamond Settlement: out to Cloudpool Ridge led back
+            self.game.story_manager._guide_part_goal = (self.area_key, tuple(goal), gt)   # into the part you'd left, round and
+            trips = {}                                                           # round; the next place's marker reads it; 12-03)
+            for o, tiles in outs.items():
+                for tl in tiles:
+                    if tl[0] == 0:
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]), o, self.area_key, goal_tiles=gt)
+                        if v is not None and v != float("inf"):
+                            trips[tl] = (v, o)
+            if trips:
+                bv = min(v for v, o in trips.values())
+                pick = [tl for tl, (v, o) in trips.items() if v == bv]
+                return self._guide_route(start, frozenset(pick), self._exit_label(trips[pick[0]][1]))
         best = None
         for o in sorted(outs):
             for a in sorted(ins):

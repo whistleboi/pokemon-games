@@ -278,12 +278,14 @@ def landing_part(game, here, tile, hop):
     return None if got is None else got[3]
 
 
-def part_trip(game, here, tile, hop, goal, limit=40):
+def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
     """How many places it is from where here's way out at tile lands in hop, to goal, going part by part through places
     in parts (11-29, past Twist Mountain: its floors are pockets, and two ways out of the middle floor's bottom pocket
     both go to Twist Mountain - one back to where you came in, one on round to the far side; place by place they look
     the same). Where the table has a place's one-way reach, from the way in you landed by (going back south, a ledge
-    drops you into a pocket whose only way out is back up). None: the landing can't be told; inf: no way on from it."""
+    drops you into a pocket whose only way out is back up). None: the landing can't be told; inf: no way on from it.
+    (goal_tiles: a part of goal, by its own ways out (floor, x, y) - the trip ends only on coming into goal where those can
+    be walked to: back round into the part of a place a way-point is in; Hisui's Diamond Settlement 12-03.)"""
 
     # (12-03, Hisui froze on Aspiration Hill: its cut maps have a "from" entry for every edge tile, so each tile was a state
     #  of its own - thousands, each reading the Bag again - and the marker asks for every way out, every frame. Now: the
@@ -291,7 +293,8 @@ def part_trip(game, here, tile, hop, goal, limit=40):
     #  out of a state go by place and landing part, not tile by tile; and a trip, once worked out, is kept.)
     kit = _kit(game)
     flags = game.story_manager.story_flags or {}
-    key = (here, tile, hop, goal, limit, kit, len(flags))
+    gt = frozenset(goal_tiles) if goal_tiles else None
+    key = (here, tile, hop, goal, limit, kit, len(flags), gt)
     if key in _TRIPS:
         return _TRIPS[key]
     pg, pf = {}, {}
@@ -358,8 +361,14 @@ def part_trip(game, here, tile, hop, goal, limit=40):
                     got.append(st)
         _OUTS[k] = got
         return got
+    def arrived(area, at):
+        """In goal, in the part goal_tiles are in (a state that can't be told: taken as there)."""
+        if not at:
+            return True
+        ways = _SIGS[(area, kit)][1].get(at[1], []) if at[0] == "x" else PG(area)[at[1]]
+        return any((e[0], e[1], e[2]) in gt for e in ways)
     start = node(here, tile, hop)
-    skey = (tuple(start), goal, limit, kit, len(flags))   # (tiles landing in the same state: one search)
+    skey = (tuple(start), goal, limit, kit, len(flags), gt)   # (tiles landing in the same state: one search)
     if start == [(hop, None)] and PG(hop):
         out = None
     elif skey in _TRIPS:
@@ -370,7 +379,7 @@ def part_trip(game, here, tile, hop, goal, limit=40):
         while q:
             cur = q.popleft()
             area, at = cur
-            if area == goal:
+            if area == goal and (gt is None or arrived(area, at)):
                 out = prev[cur]
                 break
             if prev[cur] >= limit:
