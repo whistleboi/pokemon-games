@@ -2744,11 +2744,11 @@ _rq(18, "Anvin", ANVIN, ("J", 33, 30), 1, ["Anvin: I want to carve Pokeshi Dolls
     [_RQW + "item:TINY_MUSHROOM:1"], ["Anvin: Here - your very own Pokeshi Doll!"], take={"TINY_MUSHROOM": 1},
     gift={"POKESHI_DOLL": 1}, wait="Anvin: A Tiny Mushroom, for the paint!")
 # The close-out's species gaps (12-02): space-time distortions at the file's wormhole spots (src/world/hisui_distortions.py:
-# some days, one spot per area; the look a Porygon stand-in for the swirl) and Cherubi where the file's spawner stands in
+# some days, one spot per area; drawn by src/world/hisui_distortion_fx.py - the dome, motes and sparks, 12-03) and Cherubi where the file's spawner stands in
 # The Heartwood (once a day - PLA's tree Pokemon have no tree data in our dumps).
 for _area, _dd in COLLECT.get("distortions", {}).items():
     for _n, (_mk, _x, _y) in enumerate(_dd["spots"]):
-        _spot9(_mk, _x, _y, _ev("A space-time distortion", "mon:137", {"world": "hisui_distortions", "spot": [_area, _n],
+        _spot9(_mk, _x, _y, _ev("A space-time distortion", "none", {"world": "hisui_distortions", "spot": [_area, _n],
                                                                            "at": [], "lines": []},
                                 ["world:hisui_distortions:spot:%s:%d" % (_area, _n)], no_tag=True))
 for _mk, _x, _y, _lo, _hi in COLLECT.get("cherubi", []):

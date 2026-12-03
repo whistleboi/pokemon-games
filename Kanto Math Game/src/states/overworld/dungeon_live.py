@@ -320,6 +320,7 @@ class RouteLive:
         _radar.draw(self, screen, at)
         _dexnav.draw(self, screen, at)
         _phen.draw(self, screen, at)
+        __import__("src.world.hisui_distortion_fx", fromlist=["draw"]).draw(self, screen, at)   # (Hisui's space-time distortions, 12-03)
         __import__("src.world.ambush", fromlist=["draw"]).draw(self, screen, at)   # (ambush spots, 11-24)
         for ex, ey in emotes:
             r = at(int(round(ex)), int(round(ey)))

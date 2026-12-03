@@ -2562215,7 +2562215,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2562253,7 +2562253,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2564723,7 +2564723,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2564744,7 +2564744,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2569122,7 +2569122,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2569157,7 +2569157,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2577690,7 +2577690,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2577711,7 +2577711,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2580388,7 +2580388,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2580409,7 +2580409,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2580461,7 +2580461,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2581785,7 +2581785,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2583386,7 +2583386,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2583872,7 +2583872,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2587713,7 +2587713,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2587734,7 +2587734,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2594273,7 +2594273,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2601697,7 +2601697,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2606353,7 +2606353,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2607835,7 +2607835,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2607870,7 +2607870,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2608531,7 +2608531,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2608552,7 +2608552,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2611291,7 +2611291,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2616895,7 +2616895,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2620329,7 +2620329,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2620920,7 +2620920,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2621913,7 +2621913,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2623420,7 +2623420,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [
@@ -2623557,7 +2623557,7 @@
    {
     "text": "A space-time distortion",
     "action": "EVENT",
-    "_look": "mon:137",
+    "_look": "none",
     "event": {
      "world": "hisui_distortions",
      "spot": [

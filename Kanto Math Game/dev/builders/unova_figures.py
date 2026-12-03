@@ -34,6 +34,8 @@ def looks(region="unova"):
                         out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][8:])}
                     elif isinstance(o, dict) and str(o.get("_look", "")).startswith("mon:"):   # (Kalos's spelling of the same)
                         out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][4:])}
+                    elif isinstance(o, dict) and o.get("_look") == "none":   # (nothing drawn: the map draws it itself - Hisui's
+                        out[f"{key}:{o['text']}"] = {"draw": "none"}            #  distortions, 12-03)
     return out
 
 
