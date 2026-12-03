@@ -358,8 +358,10 @@ def here():
 def world():
     """What the story knows: flags (not the "been here" ones), what's in the Bag, badges, trainers beaten."""
     flags = frozenset(k for k, v in story.story_flags.items() if v and not k.startswith(("visited_", "gate_used_", "zone_", "ferry_from_", "hi_seq_")))
+    seqs = tuple(sorted((k, len(v)) for k, v in story.story_flags.items() if k.startswith("hi_seq_") and isinstance(v, list)))
     return (flags, frozenset(k for k, v in story.inventory.items() if v), tuple(story.badges.get("HISUI", [])),
-            sum(len(v) for v in story.defeated_trainers.values()), len(story.player_team))
+            sum(len(v) for v in story.defeated_trainers.values()), len(story.player_team), seqs)   # (a temple door's marks
+            # pressed so far count as the story moving: each right mark is a step, 12-03)
 
 
 def snap():

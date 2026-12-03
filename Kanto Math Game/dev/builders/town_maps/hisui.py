@@ -1345,8 +1345,8 @@ def _beside(m, path, i, taken):
     for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2), (1, 0), (-1, 0), (0, 1), (0, -1)):
         n = (x + dx, y + dy)
         if 0 <= n[1] < len(m["art"]) and 0 <= n[0] < len(m["art"][0]) and m["art"][n[1]][n[0]] in OPEN and n not in on \
-                and n not in taken:
-            return n
+                and n not in taken and n not in _all_doors:   # (never on a door's own shut tiles: the third door's
+            return n                                          #  panels stood inside it and could never be reached; 12-03)
     return None
 
 
@@ -1358,7 +1358,7 @@ for _code, (_gname, _seq) in SEALS.items():
     _p = _path(_T2, _start, _goal, through=_all_doors)
     _p = [t for t in _p if t not in _all_doors]   # (the walk up to the door, not through it)
     _ahead = [t for t in _gates[_gname] if t not in _p]
-    _panel = _beside(_T2, _p, len(_p) - 2, _taken) or _p[-2]
+    _panel = _beside(_T2, _p, len(_p) - 2, _taken) or next(t for t in reversed(_p[:-1]) if t not in _all_doors)
     _taken.add(_panel)
     _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [   # (one figure, a pick of the three marks: a map spot shows one
         _ev("Door panels", PEARL, {"world": "hisui_story", "panel": _code, "lines": []},   #  person at a time - three
