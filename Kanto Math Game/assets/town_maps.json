@@ -2572549,12 +2572549,19 @@
     {
      "text": "Warden Lian",
      "action": "EVENT",
+     "_look": "sheet:hi_lian.png",
      "event": {
       "lines": [
-       "Lian: Lord Kleavor is himself again. Thank you, truly."
+       "Lian: Lord Kleavor is himself again. Thank you, truly.",
+       "Lian: The way back up is all cliffs. Come on - I know the forest path to the Heights camp."
+      ],
+      "travel": "DEERTRACK_HEIGHTS",
+      "land_floor": [
+       0,
+       21,
+       117
       ]
      },
-     "_look": "sheet:hi_lian.png",
      "condition": [
       "hi_insect_plate",
       "not:hi_escorted"
@@ -2586695,11 +2586702,11 @@
    "sss..........cc...cccccccccccccccccccccccocccoco....................cccccccccccccccccccccccccccccccccccccccccccccccoooooooooo",
    "sss....c..........ccccccccccccccccccccccoocccooo..ccc...............ccc...ccccccccccccccccccccccccccccccccccccccccccooooooooo",
    "sss....c............cccccccccccccccccccooccccoco..ccccc............c......ccccccccccccccccccccccccccccccccccccccccccooooooooo",
-   "ss.............c.cccccccccccccccccccccoooccccccc....c...............N......cccccccccccccccccccccccccccccccccccccccccooooooooo",
-   "ss............cc.cccccccccccccccccccccoocccccccc....ccc...........Ncc.......ccccccccccccccccccccccccccccccccccccccccooooooooo",
-   "s................cccccccccccccccccccccoocccccccccNoooooo...........cc..........Nccccccccccccccccccccccccccccccccccccooooooooo",
+   "ss.............c.cccccccccccccccccccccoooccccccc...Nc...............N......cccccccccccccccccccccccccccccccccccccccccooooooooo",
+   "ss............cc.cccccccccccccccccccccoocccccccc...Nccc...........Ncc.......ccccccccccccccccccccccccccccccccccccccccooooooooo",
+   "s................cccccccccccccccccccccooccccccccc.oooooo...........cc..........Nccccccccccccccccccccccccccccccccccccooooooooo",
    "s.........c......ccccccccccccccccccccooooooooccccNcccccoo..........c...........ccccccccccccccccccccccccccccccccccccccoooooooo",
-   "..............c..ccccccccccccccccccccooooccccccccNcccccooo.........c.cccc......ccccccccccccccccccccccccccccccccccccccoooooooo",
+   "..............c..ccccccccccccccccccccoooocccccccc.cccccooo.........c.cccc......ccccccccccccccccccccccccccccccccccccccoooooooo",
    "s.........N..cc.ccccccccccccccccccccccoooccccccccccccccooo..........cccc......cccccccccccccccccccccccccccccccccccccccoooooooo",
    "................cccccccccccccccccccccoooocccccccocccccoooo..........cccco.....ccccccccccccccccccccccccccccccccccccccccooooooo",
    "................cccccccccccccccccccccoooooccccccocccccooo...cc..c.cccccoo.......coocccccccccccccccccccccccccccccccccccooooooo",
@@ -2586799,6 +2586806,59 @@
   "people": [
    [
     {
+     "text": "Charm",
+     "action": "EVENT",
+     "_look": "sheet:hi_charm.png",
+     "event": {
+      "flag": "hi_fs_sisters",
+      "heal": true,
+      "lines": [
+       "Charm: Oh, look. The pest again. I have a score to settle with the Galaxy Team - and you'll pay it."
+      ],
+      "battle": {
+       "name": "Charm",
+       "class": "BANDIT",
+       "sprite": "charm.png",
+       "team": [
+        112,
+        94
+       ],
+       "levels": [
+        34,
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Charm: No fair!"
+        ]
+       }
+      }
+     },
+     "condition": [
+      "hi_fs_clover",
+      "not:hi_fs_sisters"
+     ]
+    },
+    {
+     "text": "Charm",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Charm: That Growlithe... it's glowing!"
+      ]
+     },
+     "_look": "sheet:hi_charm.png",
+     "condition": [
+      "hi_fs_sisters",
+      "not:hi_arcanine_calmed"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Warden Palina",
      "action": "EVENT",
      "event": {
@@ -2586807,21 +2586867,6 @@
       ]
      },
      "_look": "sheet:hi_palina.png",
-     "condition": [
-      "hi_arcanine_calmed"
-     ]
-    }
-   ],
-   [
-    {
-     "text": "Irida",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Irida: I took over the clan so young, I never knew what kind of leader to be. Now I do: one who protects Hisui. Battle me again some day - we'll both get stronger."
-      ]
-     },
-     "_look": "sheet:hi_irida.png",
      "condition": [
       "hi_arcanine_calmed"
      ]
@@ -2586875,6 +2586920,21 @@
      "condition": [
       "hi_fs_clover",
       "not:hi_arcanine_calmed"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Irida: I took over the clan so young, I never knew what kind of leader to be. Now I do: one who protects Hisui. Battle me again some day - we'll both get stronger."
+      ]
+     },
+     "_look": "sheet:hi_irida.png",
+     "condition": [
+      "hi_arcanine_calmed"
      ]
     }
    ],
@@ -2586939,59 +2586999,6 @@
      "_look": "sheet:hi_coin.png",
      "condition": [
       "hi_fs_coin",
-      "not:hi_arcanine_calmed"
-     ]
-    }
-   ],
-   [
-    {
-     "text": "Charm",
-     "action": "EVENT",
-     "_look": "sheet:hi_charm.png",
-     "event": {
-      "flag": "hi_fs_sisters",
-      "heal": true,
-      "lines": [
-       "Charm: Oh, look. The pest again. I have a score to settle with the Galaxy Team - and you'll pay it."
-      ],
-      "battle": {
-       "name": "Charm",
-       "class": "BANDIT",
-       "sprite": "charm.png",
-       "team": [
-        112,
-        94
-       ],
-       "levels": [
-        34,
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Charm: No fair!"
-        ]
-       }
-      }
-     },
-     "condition": [
-      "hi_fs_clover",
-      "not:hi_fs_sisters"
-     ]
-    },
-    {
-     "text": "Charm",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Charm: That Growlithe... it's glowing!"
-      ]
-     },
-     "_look": "sheet:hi_charm.png",
-     "condition": [
-      "hi_fs_sisters",
       "not:hi_arcanine_calmed"
      ]
     }
@@ -2615589,8 +2615596,8 @@
    "cccccccccccccccccccccccccccccccccccc...c.......................................................................\"\"\".\"\"\"\"\".\"\"\"\"\"\".............",
    "cccccccccccccccccccccccccccccccccccc..cc......................................................................\"\"....\"\"\"\"\"\"..................",
    "cccccccccccccccccccccccccccccccccccccccc...........................................................\"\"\"\"\"....................................",
-   "nccccccccccccccccccccccccccccccccccccccc.......................................................\"\"\"\"\"\"\"\"\"\"...................................",
-   "cccccccccccccccccccccccccccccccccccccccc..................................................\"\"\"\"\"\"\"\"\"\"\"\"\".....................................",
+   "cccccccccccccccccccccccccccccccccccccccn.......................................................\"\"\"\"\"\"\"\"\"\"...................................",
+   "cccccccccccccccccccccccccccccccccccccccg..................................................\"\"\"\"\"\"\"\"\"\"\"\"\".....................................",
    "ccccccccccccccccccccccccccccccccccccccc................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".......................................",
    "ccccccccccccccccccccccccccccccccccccccc................................................\"\"\"\"\"\"\"\"\"\"\"\"\"........................................",
    "ccccccccccccccccccccccccccccccccccccccc.....................................................\"\"..............................................",
@@ -2615602,7 +2615609,7 @@
    "ccccccccccccccccccccccccccccccccccccc...........cccc....cccc..cc..cc........................................................................",
    "cccccccccccccccccccccccccccccccccccccc..........c.cc..cc..ccc.cc...c........................................................................",
    "ccccccccccccccccccccccccccccccccccccc..............c.ccc..ccc...............\"\"\".............................................................",
-   "ccccccccccccccccccccccccccccccccccccc.c..............ccc....ccc.....ccc....\"\"c.................................c..........c...c..c../.c.cc/.",
+   "ccccccccccccccccccccccccccccccccccccc.c.N............ccc....ccc.....ccc....\"\"c.................................c..........c...c..c../.c.cc/.",
    "cccccccccccccccccccccccccccccccccccc....cc..................ccccc...ccc...\"\"\"\"/.............................................................",
    "ccccccccccccccccccccccccccccccccccc.ccc...cc.....ccc...........cc..ccc......\"\"..............................................................",
    "cccccccccccccccccccccccccccccccccc..cccccc..cc..ccccc..........c....cc........c.............................................................",
@@ -2615618,15 +2615625,15 @@
    "ccccccccccccccccccccccccc......cccccccccccccc......\"\"\"\"cc\"\"\"\"\"ccccccccccccccc......ccc......................................................",
    "ccccccccccccccccccccccccc.....ccccccccccccc.c....\"\"\"\"\"\"cc\"\"\"\"..ccccccccccc..........///........................................c............",
    "ccccccccccccccccccccccccc/....cccccccc.//.......\"\"\"\"\"\"\"\"\"\"\"........//........c....cc.cc.....................................................",
-   "ccccccccccccccc.cccccc\"cc/c\"ccccccccc...N.......\"\"\"\"\"\"\"\"cc..........cc......cc...cccccc.....................................................",
+   "ccccccccccccccc.cccccc\"cc/c\"ccccccccc...........\"\"\"\"\"\"\"\"cc..........cc......cc...cccccc.....................................................",
    "ccccccccccccccc\"ccccc\"\"\"\"/cccccc...c.............\"\"\"\"..ccccc........ccccc/cccc....ccccc.....................................................",
    "ccccccccccccccc/cccc\"\"\"\"\"\".....c\"\"\"\"\"cc\"\"\".............cccccc........cccc/ccccc..c..ccc.....................................................",
    "ccccccccccccccc/ccc\".ccc.c....\"c\"\"\"cccccc\"\"\"............cc.c./.......cccc/cccc...cc.ccc....................................................\"",
    "ccccccccccc.c...cc...ccc.cc.\"\"//\"\"cccccccc\"\"...........c....ccc......cccc..ccc.ccc...///................................................\"\"\"\"",
    "cccccccccc.......ccc.cc.\"ccc\"\"cc\"\"ccccccc.............cccc..cccc......ccc..ccc.cc....ccc.................................................\"\"\"",
    "cccccc.c./.......ccc.....ccc......cc...../..c........cccccc..ccc..cc..cccccccc....cccccc..................................................\"\"",
-   "NccccN...........ccc......cc...c..ccc..c....c.......cccccccc..c...cc..///..ccc.ccccccccc....................................................",
-   "/ccc..............c............c.cccc.c.....c.......ccccccc.......cccc.ccccccc..cc...ccc....................................................",
+   "Ncccc............ccc......cc...c..ccc..c....c.......cccccccc..c...cc..///..ccc.ccccccccc....................................................",
+   "/cccN.............c............c.cccc.c.....c.......ccccccc.......cccc.ccccccc..cc...ccc....................................................",
    "/ccc.........c....................cc.c..............cccccccc.......ccc.ccccccc..ccc..ccc....................................................",
    "/cc.........ccc.............cccc....//......c......ccccccccc.........ccccccccc..ccc..///....................................................",
    "<.......cc...c../ccccc/ccccccccc....c......./......cccccccccc........ccccccccc...c..cccc....................................................",
@@ -2616142,9 +2616149,13 @@
     107,
     0
    ],
-   "0,27": [
+   "39,27": [
     75,
     63
+   ],
+   "39,28": [
+    66,
+    35
    ]
   },
   "inside": {
@@ -2628301,7 +2628312,7 @@
   ],
   "edge_to": {
    "75,63": [
-    0,
+    39,
     27
    ],
    "66,174": [
@@ -2629615,8 +2629626,8 @@
   ],
   "edge_to": {
    "66,35": [
-    0,
-    27
+    39,
+    28
    ],
    "14,132": [
     14,
@@ -2631270,7 +2631281,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccnnnnnnccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccc",
