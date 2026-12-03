@@ -203,7 +203,7 @@ except Exception:
     _COMMIT = "?"
 
 
-def _fp_for(areas, mid):
+def _fp_for(areas, mid, old_guide=None):
     """What a save at mission mid depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps
     or the shared story code changed is stale - trainers are kept by their place in an area's list, gates and flags move).
     Checks 11-29 (Jordan): only what the run had met by then - the areas it had been to (the save's "areas"), their walked
@@ -231,7 +231,21 @@ def _fp_for(areas, mid):
             h.update(open(_src, "rb").read())
         except OSError:
             pass
+    if old_guide is not None:   # (a save made before 12-03 hashed guide.py too: its own commit's copy)
+        h.update(old_guide)
     return h.hexdigest()[:12]
+
+
+def _fp_ok(s, mid):
+    """A save still matches today's game: by today's hash, or (made before 12-03) by the old one with its own guide.py."""
+    if s.get("fp") == _fp_for(s.get("areas"), mid):
+        return True
+    try:
+        import subprocess as _sp2
+        old = _sp2.run(["git", "show", f"{s.get('commit')}:./src/world/guide.py"], capture_output=True, timeout=30).stdout
+        return bool(old) and s.get("fp") == _fp_for(s.get("areas"), mid, old)
+    except Exception:
+        return False
 
 
 def _areas_now():
@@ -250,14 +264,14 @@ def _load_save(mid):
             pass
     found.sort(key=lambda s: str(s.get("when")), reverse=True)
     for s in found:
-        if s.get("clean") and s.get("fp") == _fp_for(s.get("areas"), mid):
+        if s.get("clean") and _fp_ok(s, mid):
             return s
     return found[0] if found else None
 
 
 if PT_FROM:
     _sv = _load_save(PT_FROM)
-    if _sv and _sv.get("clean") and _sv.get("fp") != _fp_for(_sv.get("areas"), PT_FROM):   # (made before this region's story, maps or the story code changed)
+    if _sv and _sv.get("clean") and not _fp_ok(_sv, PT_FROM):   # (made before this region's story, maps or the story code changed)
         print(f"== STALE SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the region or the story code changed since"
               " - the run starts at the beginning and makes fresh saves", flush=True)
         _sv = dict(_sv, clean=False, stale=True)
