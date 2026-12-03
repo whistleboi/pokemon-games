@@ -1705,6 +1705,7 @@ GATES = []   # ways out the game refused while the script was heading somewhere 
 # ---------------------------------------------------------------- one thing done, written down
 def do(kind, tile, words, label=None):
     m = STATE["mission"]
+    STATE["label"] = label   # (the marker's words: a menu of lifts picks the one landing there - _travel_choice)
     a, s0, at0 = snap(), len(said), here()
     p0 = part_of(g.current_state)
     how, n = go(tile, words)
@@ -2038,8 +2039,6 @@ def _travel_choice(st, btns):
         return None
     m_ = mission()
     obj = objective(m_) if m_ else None
-    if not obj or obj not in AREAS:
-        return None
     lifts = {}
 
     def walk_(o):
@@ -2053,6 +2052,13 @@ def _travel_choice(st, btns):
             for v in o:
                 walk_(v)
     walk_(_tm(story.current_area_key))
+    lab = guide._plain(STATE.get("label") or "")
+    for b in btns:   # (the marker names the place: the lift that lands there, as a player reading the marker would)
+        tv = lifts.get(str(b.text))
+        if tv and lab and lab == guide._plain(AREAS.get(tv, {}).get("route_name") or tv.replace("_", " ").title()):
+            return b
+    if not obj or obj not in AREAS:
+        return None
     best = None
     for b in btns:
         tv = lifts.get(str(b.text))
