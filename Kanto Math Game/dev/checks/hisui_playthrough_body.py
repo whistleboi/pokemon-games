@@ -1192,6 +1192,10 @@ def things(st):
                 _pr = (m.payload.get("event") or {}).get("press") if isinstance(m.payload.get("event"), dict) else None
                 if _pr and _pr[1] != _next_mark(_pr[0]):   # (a temple door's panel: only the next mark in its order - a wrong one starts it over; 12-02)
                     continue
+                _lift = (m.payload.get("event") or {}).get("travel") if isinstance(m.payload.get("event"), dict) else None
+                if isinstance(_lift, str) and _lift in AREAS and _lift != area:   # (Hisui: someone who takes you there - a camp's "Back to
+                    out_.append((2, ("X", _lift, (m.x, m.y)), [(m.x, m.y)], f"{m.payload.get('text')} (a lift to {_lift})", (_lift, None)))   # Jubilife", Lian, Ingo, Volo; 12-02)
+                    continue
                 out_.append((0, ("F", (m.x, m.y), str(m.payload.get("text"))), [(m.x, m.y)], f"walk up to {m.payload.get('text')}", None))
         rest, ways = {}, {}
         for t, tg in f.exits.items():
@@ -1489,6 +1493,21 @@ def _map_graph():
                 for tg in ((room or {}).get("exits") or {}).values():
                     if isinstance(tg, str) and tg in AREAS and tg != k:
                         gr[k].add(tg)
+    def _lifts(o, k):   # (Hisui: the walked maps' people who take you somewhere count as ways - camps, wardens, Volo; 12-02)
+        if isinstance(o, dict):
+            ev = o.get("event")
+            if isinstance(ev, dict) and isinstance(ev.get("travel"), str) and ev["travel"] in AREAS and ev["travel"] != k:
+                gr[k].add(ev["travel"])
+            for v in o.values():
+                _lifts(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                _lifts(v, k)
+    for k, m in _TM.items():
+        if k in AREAS and isinstance(m, dict):
+            _lifts(m.get("people") or [], k)
+            for room in (m.get("rooms") or {}).values():
+                _lifts((room or {}).get("people") or [], k)
     for k, a in AREAS.items():
         if not isinstance(a, dict):
             continue
