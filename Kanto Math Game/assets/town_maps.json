@@ -2565710,7 +2565710,14 @@
       "lines": [
        "Mai: You're the one from the Galaxy Team? I'm Mai, warden of the Diamond Clan's Wyrdeer.",
        "Mai: Lord Kleavor is the Noble of these woods. Something has driven it wild - it won't even know its own warden.",
-       "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him."
+       "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him.",
+       "Mai: The falls cut the Heights off from the forest below. Come - I'll show you the clan's trail down."
+      ],
+      "travel": "GRANDTREE_ARENA",
+      "land_floor": [
+       0,
+       24,
+       48
       ]
      },
      "condition": [
@@ -2565721,12 +2565728,18 @@
     {
      "text": "Warden Mai",
      "action": "EVENT",
+     "_look": "sheet:hi_mai.png",
      "event": {
       "lines": [
-       "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!"
+       "Mai: Grandtree Arena, then? Follow me - the clan's trail down."
+      ],
+      "travel": "GRANDTREE_ARENA",
+      "land_floor": [
+       0,
+       24,
+       48
       ]
      },
-     "_look": "sheet:hi_mai.png",
      "condition": [
       "hi_mai_met",
       "not:hi_kleavor_calmed"

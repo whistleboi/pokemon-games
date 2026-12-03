@@ -519,10 +519,15 @@ _add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
     _ev("Warden Mai", MAI, {"flag": "hi_mai_met", "lines": [
         "Mai: You're the one from the Galaxy Team? I'm Mai, warden of the Diamond Clan's Wyrdeer.",
         "Mai: Lord Kleavor is the Noble of these woods. Something has driven it wild - it won't even know its own warden.",
-        "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him."]},
+        "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him.",
+        "Mai: The falls cut the Heights off from the forest below. Come - I'll show you the clan's trail down."],
+        "travel": "GRANDTREE_ARENA", "land_floor": [0, *_open_near("GRANDTREE_ARENA", 24, 48)]},
         ["hi_m6", "not:hi_mai_met"]),
-    _say("Warden Mai", "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!", _look=MAI,
-         condition=["hi_mai_met", "not:hi_kleavor_calmed"]),
+    # (hisui-2 12-02, the playthrough: the Heights' side of Obsidian Falls has no walk down to the Heartwood - rock and the
+    #  falls' basin between, no way in the file - so Mai takes you to Grandtree Arena, when you meet her and after)
+    _ev("Warden Mai", MAI, {"lines": ["Mai: Grandtree Arena, then? Follow me - the clan's trail down."],
+                            "travel": "GRANDTREE_ARENA", "land_floor": [0, *_open_near("GRANDTREE_ARENA", 24, 48)]},
+        ["hi_mai_met", "not:hi_kleavor_calmed"]),
     _ev("Warden Mai", MAI, {"flag": "hi_ride_wyrdeer", "gift_item": {"CELESTICA_FLUTE": 1, "MIND_PLATE": 1},
                             "world": "hisui_story", "mount": "wyrdeer", "lines": [
         "Mai: You calmed Lord Kleavor! The whole clan owes you.",
