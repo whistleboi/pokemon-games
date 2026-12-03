@@ -203,105 +203,7 @@ except Exception:
     _COMMIT = "?"
 
 
-def _fp_for(areas, mid, old_guide=None, raw=False):
-    """What a save at mission mid depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps
-    or the shared story code changed is stale - trainers are kept by their place in an area's list, gates and flags move).
-    Checks 11-29 (Jordan): only what the run had met by then - the areas it had been to (the save's "areas"), their walked
-    maps (town_maps.json), the MAIN missions up to mid and the other missions aimed at those areas (or at none) - plus
-    src/world/story.py and src/world/guide.py. A patch to a later place leaves the saves before it good."""
-    import hashlib
-    reg = str(story.starting_region or "KANTO").upper()
-    mine = {reg, "SEVII"} if reg == "KANTO" else {reg}
-    keys = sorted(set(areas or ()))
-    try:
-        _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
-        _tmf = _tmf.get("maps", _tmf)
-    except (OSError, ValueError):
-        _tmf = {}
-    upto = set(MAIN_ORDER[:MAIN_ORDER.index(mid) + 1]) if mid in MAIN_ORDER else set(MAIN_ORDER)
-    ms = [m for m in g.loader.area_data.get("JOURNAL_MISSIONS", [])
-          if str(m.get("region") or (m.get("condition") or {}).get("required_region") or (m.get("condition") or {}).get("start_region") or "KANTO").upper() in mine
-          and (m.get("id") in upto if str(m.get("type")).upper() == "MAIN" else (not m.get("target") or m.get("target") in keys))]
-    h = hashlib.sha1()
-    h.update(json.dumps([[k, AREAS.get(k), _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
-    h.update(json.dumps(ms, sort_keys=True, default=str).encode())
-    for _src in ("src/world/story.py",):   # (12-03, Hisui: not guide.py - the Journal's marker code changes often and a save's
-        #  game state doesn't depend on it; each change made every save stale and cost a 45-min replay)
-        try:
-            _b = open(_src, "rb").read()
-            h.update(_b if raw else _b.replace(bytes([13, 10]), bytes([10])))   # (12-03: line ends don't count - a CRLF / LF copy
-        except OSError:                                                             #  of the same file is the same file)
-            pass
-    if old_guide is not None:   # (a save made before 12-03 hashed guide.py too: its own commit's copy)
-        h.update(old_guide)
-    return h.hexdigest()[:12]
-
-
-def _fp_ok(s, mid):
-    """A save still matches today's game: by today's hash (only what a save holds: the areas met, their maps, the missions
-    so far, story.py - line ends normalized), or by the hash made before 12-03 (raw story.py plus its own commit's guide.py,
-    LF or CRLF)."""
-    if s.get("fp") == _fp_for(s.get("areas"), mid):
-        return True
-    try:
-        import subprocess as _sp2
-        old = _sp2.run(["git", "show", f"{s.get('commit')}:./src/world/guide.py"], capture_output=True, timeout=30).stdout
-        lf = old.replace(bytes([13, 10]), bytes([10]))
-        crlf = lf.replace(bytes([10]), bytes([13, 10]))
-        return bool(old) and s.get("fp") in {_fp_for(s.get("areas"), mid, v, raw=True) for v in (old, lf, crlf)}
-    except Exception:
-        return False
-
-
-def _areas_now():
-    """The areas this game has been to (the "been here" flags) and the one it stands in."""
-    return sorted({k[len("visited_"):] for k, v in story.story_flags.items() if v and k.startswith("visited_")}
-                  | {str(story.current_area_key or "")} - {""})
-
-
-def _load_save(mid):
-    """The save at mission mid: the newest clean one that still matches today's game, else the newest of any."""
-    found = []
-    for _p in glob.glob(os.path.join(SAVES, mid + ".*json")):
-        try:
-            found.append(dict(json.load(open(_p, encoding="utf-8")), _file=os.path.basename(_p)))
-        except (OSError, ValueError):
-            pass
-    found.sort(key=lambda s: str(s.get("when")), reverse=True)
-    for s in found:
-        if s.get("clean") and _fp_ok(s, mid):
-            return s
-    return found[0] if found else None
-
-
-if PT_FROM:
-    _sv = _load_save(PT_FROM)
-    _why = None
-    if not _sv:
-        _why = f"no save at {PT_FROM} in {SAVES}"
-    elif not _sv.get("clean"):
-        _why = f"the newest save at {PT_FROM} ({_sv.get('_file')}) isn't clean - something got stuck before it in its run"
-    elif not _fp_ok(_sv, PT_FROM):
-        _why = (f"the save at {PT_FROM} ({_sv.get('_file')}, {_sv.get('when')}, commit {_sv.get('commit')}) no longer matches"
-                " the game - its areas' maps, the missions so far or story.py changed")
-    if _why:   # (Jordan 12-03: a leg asked to start from a save never plays from the beach instead - three such replays cost
-        print(f"== NO START SAVE: {_why}. Stopping (a leg never plays from the beach instead).", flush=True)   # 25 min each)
-        print("##### 1 failures (no start save)", flush=True)
-        sys.exit(0)
-    if _sv and _sv.get("clean"):
-        g.data.data = _sv["data"]
-        g.load_game_data()
-        g.player_name, g.player_character = _sv["player"]
-        story = g.story_manager
-        FROM_SAVE = PT_FROM
-        print(f"== FROM SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the run plays on from there", flush=True)
-        print(f"== loaded {PT_FROM} ({_sv.get('_file')})", flush=True)
-        if os.environ.get("PT_DRY") == "1":   # (a dry run: the save loads, nothing is played - before a long leg; Jordan 12-03)
-            print(f"== DRY RUN: {PT_FROM} loads, at {story.current_area_key}. Stopping.", flush=True)
-            print("##### 0 failures (dry run)", flush=True)
-            sys.exit(0)
-    elif not (_sv or {}).get("stale"):
-        print(f"== no clean save at {PT_FROM} yet ({'not clean' if _sv else 'none'}): the run starts at the beginning and makes the saves", flush=True)
+exec(open("dev/checks/playthrough_saves_lib.py", encoding="utf-8").read())   # (the shared save rules: Checks 12-03)
 print(f"== STOP: {'none (the whole story)' if STOP_FROM is None else MAIN_ORDER[STOP_FROM] + ' (not built yet) and every MAIN mission after it'}", flush=True)
 
 
@@ -2571,8 +2473,8 @@ def marker_check():
     global story
     bad = 0
     for mid in [x for x in MAIN_ORDER if str(x).startswith("hisui_")]:   # (Hisui's own: MAIN_ORDER holds every region's)
-        sv = _load_save(mid)
-        if not sv or not sv.get("clean") or not _fp_ok(sv, mid):
+        sv, _svf, _svw = _load_save(mid)
+        if not sv:
             print(f"   --   {mid}: no usable save", flush=True)
             continue
         g.data.data = sv["data"]
