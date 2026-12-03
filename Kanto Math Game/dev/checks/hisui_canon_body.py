@@ -93,4 +93,12 @@ for key, (sid, lv, balm) in want.items():
     b = (P.get(key) or {}).get("area_boss") or {}
     check(b.get("id") == sid and b.get("level") == lv and (b.get("noble") or {}).get("balm") == balm,
           f"{key}: {b.get('name')} Lv. {b.get('level')} with {(b.get('noble') or {}).get('balm')}")
+_hd = json.load(open("assets/hisui_area_data.json", encoding="utf-8"))   # (12-03, the encyclopedia's #2-#4)
+_surf = {k: v for k, v in _hd.items() if k.endswith("_SURF_PERCENTAGES")}
+check(not any(x in v for v in _surf.values() for x in ("425", "426", "627", "628")),
+      "no flyer (Drifloon, Drifblim, Rufflet, Braviary) met by surfing - they hover over the water")
+check(not [k for k in _surf if k.startswith(("SNOWPOINT_TEMPLE", "SEASIDE_HOLLOW"))], "no surf Pokemon inside Snowpoint Temple or Seaside Hollow")
+_bur = [k for k, v in _hd.items() if k.endswith("_PERCENTAGES") and not k.endswith("SURF_PERCENTAGES") and isinstance(v, dict) and "412" in v]
+check(any(k.startswith("HORSESHOE") for k in _bur) and any(k.startswith("GOLDEN_LOWLANDS") for k in _bur),
+      f"Burmy in the grass (PLA's tree Pokemon): Fieldlands (Plant) and Mirelands (Sandy) - request #73 ({len(_bur)} maps)")
 print(f"##### {len(fails)} failures")

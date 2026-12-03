@@ -117,7 +117,36 @@ def dump_area_data(data, p):
 WATER_SKIP = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 641, 642, 645, 905}
 
 
+def _flyers():
+    """Species that fly: the file's water spawners also hold what hovers over the water (Drifloon, Rufflet) - not met by
+    surfing (12-03, the encyclopedia's #4)."""
+    ms = json.load(open(os.path.join(GAME, "assets", "pokemon_movesets.json"), encoding="utf-8"))
+    ty = {int(k): [str(t).upper() for t in (v.get("types") or [])] for k, v in ms.items() if str(k).isdigit()}
+    return {k for k, t in ty.items() if "FLYING" in t and "WATER" not in t}   # (Gyarados, Mantine: water birds, still surfed)
+
+
+def _tree_species(area, sp):
+    """True when the area's file has sp only in tables no spawner draws on - PLA's tree tables (a tree shaken: Burmy,
+    Combee...)."""
+    try:
+        data = json.load(open(os.path.join(CONTENT, area + ".json"), encoding="utf-8"))
+    except OSError:
+        return False
+    used = {r.get("EncounterTableID") for s in data["spawners"]["Table"] for r in (s.get("Field_20") or [])}
+    return any(t["TableID"] not in used and any(int(x["Species"]) == sp for x in t["Table"])
+               for t in data["wild_tables"]["Table"])
+
+
+TREE_ADD = {412: 4}   # (Burmy: PLA has it only from shaken trees - no tree shaking here, so it waits in the grass of the
+#  lands' wooded maps, 4%; its cloak by land: hisui_areas alt_forms. 12-03, the encyclopedia's #2: request #73 needed it)
+
+
 def main():
+    flyers = _flyers()
+    try:
+        _tm = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        _tm = {}
     p = os.path.join(GAME, "assets", "hisui_area_data.json")
     data = json.load(open(p, encoding="utf-8"))
     lp = os.path.join(GAME, "assets", "area_levels.json")
@@ -125,6 +154,12 @@ def main():
     empty = []
     for key, gk in PLACES.items():
         pct, lvl = pool(key, gk)
+        _area = GEO[OUTSIDE.get(gk, gk)]["area"].split("_s")[0]
+        _cave = ((_tm.get(key) or {}).get("theme") == "cave") or gk in OUTSIDE
+        for _sp, _p in TREE_ADD.items():   # (a tree's Pokemon in the land's grass, not caves)
+            if pct and not _cave and str(_sp) not in pct and _tree_species(_area, _sp):
+                pct = {k: max(1, round(v * (100 - _p) / 100)) for k, v in pct.items()}
+                pct[str(_sp)] = _p
         data[key + "_PERCENTAGES"] = pct
         lv[key] = lvl
         if not pct:
@@ -133,7 +168,13 @@ def main():
         # (hisui-2, 12-02: the water spawners - Magikarp, Basculin, Finneon... - met while riding Basculegion on the water:
         #  the dungeon's "surf_pool_percentages" on sea tiles)
         wpct, _wl = pool(key, gk, water="only")
-        wpct = {k: v for k, v in wpct.items() if int(k) not in WATER_SKIP}   # (a legend's spawner is its boss, not a wild slot)
+        wpct = {k: v for k, v in wpct.items() if int(k) not in WATER_SKIP and int(k) not in flyers}   # (a legend's spawner is
+        #  its boss, not a wild slot; a flyer hovers over the water - not surfed into: 12-03)
+        if gk in OUTSIDE:   # (a cave / temple floor with no spawners of its own borrows the outside's land Pokemon, never
+            wpct = {}       #  its water ones: Snowpoint Temple had Glacier Terrace's Basculin; 12-03, the encyclopedia's #3)
+        if wpct:
+            _t = sum(wpct.values()) or 1
+            wpct = {k: max(1, round(100 * v / _t)) for k, v in wpct.items()}
         if wpct and key in data.get("STORY_PROGRESSION", {}):
             data[key + "_SURF_PERCENTAGES"] = wpct
             data["STORY_PROGRESSION"][key]["surf_pool_percentages"] = key + "_SURF_PERCENTAGES"
