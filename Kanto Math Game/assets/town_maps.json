@@ -2560515,7 +2560515,7 @@
    "cccccccccccccccccccccc.c\"..\"c\"\".......ccccccccc.....cccccccccccccccccccccccccccccccccc..........\".\"\"\"\"\".\".........\".\"..........>",
    "ccccccccccccccccccccccccc....c.\"\"......ccccccccc....cccccccccccccccccccccccccccccccc..............\"..\"..........ccc.c..........>",
    "cccccccccccccccccccccccccc.\".\"c...\"....ccccccccccNc.Nccccccccccccccccccccccccccccccc...........................ccccccc.........>",
-   "ccccccccccccccccccccccc.\"\"cc.\"\"c........ccccccccccc.......c\"Nccccccccccc..c.cccccccc...........................ccccccc.........>",
+   "ccccccccccccccccccccccc.\"\"cc.\"\"c........ccccccccccc.......cNNccccccccccc..c.cccccccc...........................ccccccc.........>",
    "cccccccccccccccccccccccc....\"...c....\"...cccccccccc......cc.c..ccccc............ccc............................cccccccc........>",
    "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
    "ccccccccccccccccc\"\"ccccccc\".....ccc.\"\"....ccccccccc.............cc.c.cccc.......ccc.............................cccccc.........>",
@@ -2560728,18 +2560728,16 @@
      "world:hisui_story:rank:1"
     ]
    },
-   [
-    {
-     "text": "Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_f.png"
-    },
-    {
-     "text": "Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_f.png"
-    }
-   ],
+   {
+    "text": "Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_f.png"
+   },
+   {
+    "text": "Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_f.png"
+   },
    [
     {
      "text": "Akari",
@@ -2565566,7 +2565564,7 @@
    "cccccc\"\"\"\"\"....................ccc....c.........c........ccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\"\"\"\"..................ccc....c................ccccccccccccccccccccc.............cccccccccccc.......",
    "cccccc\"\"\"\".\".\"..................cc............cc....cccccccccccccc\"cc\"\".cccccc............cccccccccc........",
-   "ccccccc.\".\"\".\"......NN.........ccc..cc........c.....ccccccccccc.\"..c\"....ccccccc..........cccccccccc........",
+   "ccccccc.\".\"\".\"......NNN........ccc..cc........c.....ccccccccccc.\"..c\"....ccccccc..........cccccccccc........",
    "cccccccc..\"\"\"\"\"\"...cccN........ccc.ccc........c....cccccccccccc.cc\".....cccccccc...........ccccccccc........",
    "ccccccccc\".\"\"\"\"..ccccc.........cccccc.........c...ccccccccccccc.\".......cc\"\".cccc..........cccccccc.........",
    "ccccccccccc......cc............cccccc.........c..cccccccccccccc.........\"....ccccc..........cccccc..........",
@@ -2565890,18 +2565888,16 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Heights Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Heights Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Heights Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Heights Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Medi",
@@ -2576055,7 +2576051,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.c........cc..................cooooc..................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc.........c.................cooooooc.................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc.c...c.............c.............cooooooc.................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc..ccc..c..c...........................coooooc..................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc..cccN.c..c...........................coooooc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cN..ccccc.........................coooooc........................oooo......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc............Nc..ccccc..........................cooooc.......................oooooo.....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc.........................cooooooc.....................oooooooo....>",
@@ -2576157,6 +2576153,11 @@
     "no_tag": true
    },
    {
+    "text": "Mirelands Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
     "text": "Back to Jubilife",
     "action": "EVENT",
     "_look": "sheet:hi_security_f.png",
@@ -2576175,18 +2576176,11 @@
      "not:world:hisui_story:banished"
     ]
    },
-   [
-    {
-     "text": "Mirelands Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Mirelands Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Mirelands Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Akari",
@@ -2579274,7 +2579268,7 @@
    "<...............................................c.cc........................c...............cccccccccc....cc...................cc..........cccccc",
    "<...............................................c.ccc.......................c...............cccccccccc.........................cc..........cccccc",
    "<................................................cccc........c...............c......c.......cccccccccc....................c...ccc..........cccccc",
-   "<..................c....................cc........cccc.................cc.....cc...cc.......ccccccccccc..................Nc...cc...........cccccc",
+   "<..................c....................cc........cccc.................cc.....cc...cc.......ccccccccccc.................NNc...cc...........cccccc",
    "<.................ccc..................cc.........ccccc..........cc.....c.........c........ccccccccccc.................N..c...cc...........cccccc",
    "<..................c...c..................o........ccccc............................c......ccccccccccc.................cccc...cc...........cccccc",
    "<.................o......................oo........c.cccccccc...............................ccccccccccc...............ccccc...c..........cccccccc",
@@ -2579571,18 +2579565,16 @@
     ],
     "no_tag": true
    },
-   [
-    {
-     "text": "Bogbound Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Bogbound Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Bogbound Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Bogbound Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2593925,7 +2593917,7 @@
    "ccccccccccc.....c...ccccccc..cccccccccccccccc.\"cc\"cc\"...\"..............c............c.......ssssscssssssssssssssssoooooooooooooooooooow",
    "cccccccccc...cc.c..cccccccc..Nccccccccccccccc...\"...\"............\"\"\"................c.......ssssssssss.cssssssssssoooooooooooooooooooow",
    "ccccccccccc..cc....ccccc..N....ccccccccccccc.....\"..................\"...............c.......ssssssssssccsssssssssssooooooooooooooooooow",
-   "ccccccccccccc.....N...c.........ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
+   "ccccccccccccc.....NN..c.........ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
    "ccccccccccccc............................\"...........................\"....\"\"\"...............ssssss....cssssssssssssooooooooooooooooooow",
    "cccccccccccc............................\"\".........................................\"........ssssss....csssssssssssoooooooooooooooooooow",
    "cccccccccccc...........N..........N.........................................................sssssss...ssssssssssssoooooooooooooooooooow",
@@ -2594121,18 +2594113,16 @@
      "not:world:hisui_story:banished"
     ]
    },
-   [
-    {
-     "text": "Beachside Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Beachside Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Beachside Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Beachside Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Warden Gaeric",
@@ -2604549,7 +2604539,7 @@
    "<ccc.cc............................sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.cccc...........c...........cc....ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.c....c...c.....cc............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<.N......cc........................ssoooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<.NN.....cc........................ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<.......NccN...c...............c...ssoooooooooooooooooooooooooooooooooooooooooooooooo",
    "<..............c..c............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
    "<................c.............c...sssooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2604674,18 +2604664,16 @@
   },
   "signs": [],
   "people": [
-   [
-    {
-     "text": "Coastlands Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Coastlands Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Coastlands Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Coastlands Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2605774,7 +2605762,7 @@
    "ccccccccccccccccc\"\"........cc........cc................cccc..c.ccc.....cc..ccc...........\"\"\"\"cccccc.ccccccccccccccc..cccccccccc....c.ccccccccccc\"\"..cc",
    "ccccccccccccccccc\"\"\"\"\".....cc........cc....cccc.................c...cc.ccNccccc...............ccccc/cccccccccccccc...ccccccccccccccc/ccccccc....\"\"\"..>",
    "ccccccccccccccccccc\"\"\"ccc...c......ccccc.ccccccc...........c...cc.c.cccc.c....c.................ccc/ccccccccccccc......ccccccccccccc/cccccc..........>",
-   "cccccccccccccccccccccccccccc......ccccccccccccccccc........c........c..N....N....................cc/cccccccccccc.........ccccccccccc/cccc............>",
+   "cccccccccccccccccccccccccccc......ccccccccccccccccc........c........c..NN...N....................cc/cccccccccccc.........ccccccccccc/cccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N.....................................................\"ccccccccc.ccc.......cc....>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc............................................................//..\"\"...cccc.............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.c..cc.....N....................................................cccc\"\"c..cccc.............>",
@@ -2606087,18 +2606075,16 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Summit Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Summit Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Summit Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Summit Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Balloon race",
@@ -2610129,7 +2610115,7 @@
    "<......cc.......c..ccccccccccc........\"\".......................\"\"\"\"\"\"\"\"\"\"\"\".....................cc...ccoooooccc.cc...................ccccccccccccccccc",
    "<...............cccccccccccccc......c/cc\"\".........c../c..\"\"\"\"\"\"\"\"\"\"\"\"\"\"........................cc....coooooocc..c.....\"\"\"..........cccccccccccccccccc",
    ".............ccccccccccccccccc......c.\"c\"\"\"........c........\"\"\"..\"\"\".........................N...cc...ccooooo./\"....c..\"\"\"\"\"\".....c/cccccccccccccccccc",
-   "c...........cccccccccccccccc.......cc..c\"\"\"........ccc.c\"\"......\"\"..............................Nccc...cooooooccc.......\"\"\"\"\"....cc/cccccccccccccccooo",
+   "c...........cccccccccccccccc.......cc..c\"\"\"........ccc.c\"\"......\"\".............................NNccc...cooooooccc.......\"\"\"\"\"....cc/cccccccccccccccooo",
    "cc.........ccccccccccccccc..........c.cc..............c..\"..\"\"\"\"\"......................................ccoooooocc..c............ccc/cccccccccccccccooo",
    "cc........ccccccccccccc.............ccc........................ccc/..............................c.......cooooocc..............cccc.ccccccccccccccoooo",
    "cc.......ccccccccccc...........................................ccc/c........................\".\"\"\"\".........oooocc..............cccc.ccccccccccccccoooo",
@@ -2610415,18 +2610401,16 @@
      "not:world:hisui_story:banished"
     ]
    },
-   [
-    {
-     "text": "Mountain Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Mountain Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Mountain Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Mountain Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2612940,7 +2612924,7 @@
    "<....c..cccc....cccc..coooooooooooooooc....ccccc.c...................................c.....................cccccccccc........cccc.......ccccc.....\".\"\"",
    "c...c...ccccc....///..cooooooooooooooocc..ccccc........c...................................................ccccccccccccc.......N.......cccccc.......\"\"",
    "<.......ccccc...cccc..cooooooooooooooooccccccccc....................................................../cccccccccccccccccccc..cc........cccccc.c.......",
-   "<.......ccccc...cccc..ccoooooooooooooooccccc..c.............cc.......................c.............ccc/ccccccccccccccccccccc.ccc...N..cccccccc........",
+   "<.......ccccc...cccc..ccoooooooooooooooccccc..c.............cc.......................c.............ccc/ccccccccccccccccccccc.ccc...NN.cccccccc........",
    "<...c...ccccc...cccc...coooooooooooooooocccc.........................................c..............cc/ccccccccccccccccccccc.Ncc...N....cccccc........",
    "<..cc...ccccc...cccc...ccooooooooooooooooccc.........c..............................................cc.ccccccccccccccccccccc.....cccc...ccccccc.......",
    "<..c....ccccc...cccc....cooooooooooooooooccc..............N.......................................ccccccccccccccccccccccccccccc.ccccc...cccccccc......",
@@ -2613125,18 +2613109,16 @@
      "not:world:hisui_story:banished"
     ]
    },
-   [
-    {
-     "text": "Highlands Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Highlands Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Highlands Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Highlands Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Professor Laventon",
@@ -2617133,7 +2617115,7 @@
    "ccccccccccccccccccc..cccccccccc.......ccc................cc.......c....ccccc...........................................>",
    "cccccccccccccccccccc....ccccccc.......ccc.cc..............c/cc....cc....ccccc...............................cc.........>",
    "cccccccccccccccccccc.......cccc/.....cccccccc......cc.......ccc...c........cc.................c............cccc........>",
-   "ccccccccccccccccccccc........cc/cc...cccccccc.c......c.......cccc.c........cc.................cc............ccc........>",
+   "ccccccccccccccccccccc........cc/cc...cccccccc.c......c.......cccc.c........cc..N..............cc............ccc........>",
    "cccccccccccccccccccccc........./cc...ccccc.c..cc.....cc.......cccccc.......cc.NN...............c.............c.........>",
    "cccccccccccccccccccccc/...............ccc.....cc.....cc.........ccccc.....cc...........................................>",
    "cccccccccccccccccccccc/cc..............cc................c.......cccc/....cc.................................../.......>",
@@ -2617375,18 +2617357,16 @@
      "not:world:hisui_story:banished"
     ]
    },
-   [
-    {
-     "text": "Icepeak Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Icepeak Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ],
+   {
+    "text": "Icepeak Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Icepeak Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
    [
     {
      "text": "Balloon race",
@@ -2626605,7 +2626585,7 @@
    "ccccc...............c...cccccccccccc.....cccc.cccccccc................................ccccccc...............................................",
    "cccccc.....c......Nccc..cccccccccccccccc........cccc......................................cccc/cc...........................................",
    "ccccccc..N.............ccccccccccccc.........................................................c/ccccc........................................",
-   "ccccccccN.c............ccccccccccc................................................................cccc......................................",
+   "ccccccccNNc............ccccccccccc................................................................cccc......................................",
    "ccccccc..ccc..........cccccccccc....................................................................cccc.c......c...........................",
    "cccc.....ccc/..........cccccccc..........................................................................cc.................................",
    "cccccccccccc...........cccccccc....................................................................c.........c..c...........................",
@@ -2627022,18 +2627002,16 @@
      ]
     }
    ],
-   [
-    {
-     "text": "Snowfields Camp",
-     "action": "HEAL",
-     "_look": "sheet:hi_security_m.png"
-    },
-    {
-     "text": "Snowfields Camp",
-     "action": "SHOP",
-     "_look": "sheet:hi_security_m.png"
-    }
-   ]
+   {
+    "text": "Snowfields Camp",
+    "action": "HEAL",
+    "_look": "sheet:hi_security_m.png"
+   },
+   {
+    "text": "Snowfields Camp supplies",
+    "action": "SHOP",
+    "_look": "sheet:hi_security_m.png"
+   }
   ],
   "edge_to": {
    "1,0": [
@@ -2628651,47 +2628629,12 @@
   "people": [
    [
     {
-     "text": "Press ROCK",
+     "text": "Door panels",
      "action": "EVENT",
      "_look": "sheet:hi_pearl_clan.png",
      "event": {
       "world": "hisui_story",
-      "press": [
-       "d3",
-       "ROCK"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d3"
-     ]
-    },
-    {
-     "text": "Press STEEL",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d3",
-       "STEEL"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d3"
-     ]
-    },
-    {
-     "text": "Press ICE",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d3",
-       "ICE"
-      ],
+      "panel": "d3",
       "lines": []
      },
      "condition": [
@@ -2628714,47 +2628657,12 @@
    ],
    [
     {
-     "text": "Press ROCK",
+     "text": "Door panels",
      "action": "EVENT",
      "_look": "sheet:hi_pearl_clan.png",
      "event": {
       "world": "hisui_story",
-      "press": [
-       "d2",
-       "ROCK"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d2"
-     ]
-    },
-    {
-     "text": "Press STEEL",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d2",
-       "STEEL"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d2"
-     ]
-    },
-    {
-     "text": "Press ICE",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d2",
-       "ICE"
-      ],
+      "panel": "d2",
       "lines": []
      },
      "condition": [
@@ -2628777,47 +2628685,12 @@
    ],
    [
     {
-     "text": "Press ROCK",
+     "text": "Door panels",
      "action": "EVENT",
      "_look": "sheet:hi_pearl_clan.png",
      "event": {
       "world": "hisui_story",
-      "press": [
-       "d1",
-       "ROCK"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d1"
-     ]
-    },
-    {
-     "text": "Press STEEL",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d1",
-       "STEEL"
-      ],
-      "lines": []
-     },
-     "condition": [
-      "not:hi_door_d1"
-     ]
-    },
-    {
-     "text": "Press ICE",
-     "action": "EVENT",
-     "_look": "sheet:hi_pearl_clan.png",
-     "event": {
-      "world": "hisui_story",
-      "press": [
-       "d1",
-       "ICE"
-      ],
+      "panel": "d1",
       "lines": []
      },
      "condition": [
