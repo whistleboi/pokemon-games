@@ -90,8 +90,8 @@ check({"clothier", "hairdresser"} <= set(jub["rooms"]) and opts(jub["rooms"]["cl
 check(bool(opts(jub, "Simona")) and bool(opts(jub, "Marie")) and bool(opts(jub, "Lucille")), "Simona, Marie and Lucille in the village")
 camps = [k for k, m in _tm.items() if k in g.loader.area_data["STORY_PROGRESSION"]
          and g.loader.area_data["STORY_PROGRESSION"][k].get("region") == "HISUI"
-         and any(isinstance(o, list) and {c.get("action") for c in o} >= {"HEAL", "SHOP"} for o in m["people"])]
-check(len(camps) >= 10, f"every camp sells supplies ({len(camps)})")
+         and {o.get("action") for o in m["people"] if isinstance(o, dict)} >= {"HEAL", "SHOP"}]   # (each on its own tile: a
+check(len(camps) >= 10, f"every camp sells supplies, a shopkeeper beside the healer ({len(camps)})")   #  shared spot shows only the first; 12-02)
 amb = [(k, c["text"]) for k, m in _tm.items() for o in m.get("people", []) for c in (o if isinstance(o, list) else [o])
        if isinstance(c, dict) and str((c.get("event") or {}).get("flag", "")).startswith("hi_ambush_")]
 check(len(amb) >= 12 and all(c in ("Coin", "Charm", "Clover") for _k, c in amb),

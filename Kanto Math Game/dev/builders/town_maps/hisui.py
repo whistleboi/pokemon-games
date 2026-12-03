@@ -1360,9 +1360,9 @@ for _code, (_gname, _seq) in SEALS.items():
     _ahead = [t for t in _gates[_gname] if t not in _p]
     _panel = _beside(_T2, _p, len(_p) - 2, _taken) or _p[-2]
     _taken.add(_panel)
-    _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [
-        _ev("Press %s" % _mark, PEARL, {"world": "hisui_story", "press": [_code, _mark], "lines": []},
-            ["not:hi_door_" + _code]) for _mark in ("ROCK", "STEEL", "ICE")]
+    _add(_T2, "SNOWPOINT_TEMPLE_2F", _panel[0], _panel[1], [   # (one figure, a pick of the three marks: a map spot shows one
+        _ev("Door panels", PEARL, {"world": "hisui_story", "panel": _code, "lines": []},   #  person at a time - three
+            ["not:hi_door_" + _code])]                                                    #  "Press" people only ever pressed Rock; 12-02)
         + [_say("Pearl Clan", "Pearl Clan: The great door stands open. The titans approve!", _look=PEARL,
                 condition=["hi_door_" + _code])], snap=False)
     _T2.setdefault("barred", []).append({"tiles": [list(t) for t in _gates[_gname]], "until": {"condition": ["hi_door_" + _code]},
@@ -1771,10 +1771,15 @@ _LANDS = {"VERITY_CAVERN": "Lake Verity", "VALOR_CAVERN": "Lake Valor", "ACUITY_
 _opts = []
 for _cv, (_maps, _lake) in LAKES.items():
     _d = next(d for d in GEO[_lake]["doors"] if d.get("to") == _cv)
-    _lx, _ly = _open_near(_lake, _d["x"], _d["y"] + 2)
-    _opts.append(_go("To " + _LANDS[_cv], VOLO, _lake, _lx, _ly, [
-        "Volo: %s, then! Off we go." % _LANDS[_cv]], _ALLY))
-_add6(AR, "ANCIENT_RETREAT", 47, 27, _opts)   # (Volo by the way out: a lake each, a pick-one menu)
+    _la = _maps[_lake]["art"]   # (the nearest open tile to the door on the map as built - its cut way in front; the file's
+    _lx, _ly = min(((abs(x - _d["x"]) + abs(y - _d["y"]), x, y) for y, r in enumerate(_la) for x, c in enumerate(r)   # spot
+                    if c in OPEN))[1:]                                                                                 # was rock)
+    _opts.append({"text": _LANDS[_cv], "to": _key(_lake), "land_floor": [0, _lx, _ly]})
+# (Volo by the way out: one Volo and the engine's pick-list - on a field map a list at one spot isn't a menu, only the first
+#  whose condition holds shows, so the old three always went to Lake Verity; the hisui main session, 12-03)
+_add6(AR, "ANCIENT_RETREAT", 47, 27, _ev("Volo", VOLO, {"lines": ["Volo: Which lake shall it be? I know the way to all three."],
+                                                        "travel_choices": _opts, "ask": "WHICH LAKE?",
+                                                        "cancel": ["Volo: Whenever you're ready, then!"]}, _ALLY))
 
 # ---- the lake trials (missions 14-16)
 GUARD = {"VERITY_CAVERN": ("Mesprit", 481, "hi_goodra_beaten", "hi_mesprit_plume", {"MESPRIT_PLUME": 1}, [
@@ -2176,12 +2181,13 @@ _CC["boss_spot"] = list(_reach_near(_CC, 75, 65))
 _SH = COAST_MAPS["SEASIDE_HOLLOW"]
 _SH["boss_spot"] = list(_far(_SH, "SEASIDE_HOLLOW"))
 _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), [
-    _say("A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
-         condition=["beat_hoenn_champion", "not:hi_phione1"]),
     # (Jordan 12-02: three Phione at once, in the evening, as PLA - a horde battle; then Manaphy at the back)
     _ev("Three Phione", "mon:489", {"world": "hisui_requests", "horde": [489, 489, 489], "level": 50, "flag": "hi_phione1",
                                     "lines": ["The song swells... three Phione rise from the water!"]},
         ["beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904", "time:night", "not:hi_phione1"]),
+    # (the hint after it: on a field map only the first whose condition holds shows - hisui-2 12-03)
+    _say("A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",
+         condition=["beat_hoenn_champion", "not:hi_phione1"]),
 ])
 
 # ================================================================================================= batch 8: Daybreak
@@ -3061,13 +3067,16 @@ _more(JUB, "Colza", [
     for _gifts, _cond in (({"ORAN_BERRY": 3}, ["hi_farm_1", "not:hi_farm_2"]),
                           ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2}, ["hi_farm_2", "not:hi_farm_3"]),
                           ({"ORAN_BERRY": 3, "SITRUS_BERRY": 2, "LUM_BERRY": 1}, ["hi_farm_3"]))], "hi_farm_1")
-# every camp's supplies: its heal person offers the shelf too (a pick of the two)
+# every camp's supplies: a shopkeeper beside its heal person (12-02: the two had shared one spot, where only the first -
+# the heal - could ever be met; a map spot shows one person at a time)
 for _k, _m in MAPS.items():
     if _k in ("HISUI_JUBILIFE", "PRELUDE_BEACH"):
         continue
-    for _i, _o in enumerate(_m.get("people", [])):
-        if isinstance(_o, dict) and _o.get("action") == "HEAL":
-            _m["people"][_i] = [_o, {"text": _o["text"], "action": "SHOP", "_look": _o.get("_look")}]
+    _ns = sorted((y, x) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c == "N")
+    _heal = [(_ns[_i][1], _ns[_i][0], _o) for _i, _o in enumerate(_m.get("people", []))
+             if isinstance(_o, dict) and _o.get("action") == "HEAL" and _i < len(_ns)]
+    for _x, _y, _o in _heal:
+        _add(_m, _k, _x + 1, _y, {"text": _o["text"] + " supplies", "action": "SHOP", "_look": _o.get("_look")})
 # the Miss Fortune sisters' ambushes (post-game): once a day each, where the file sets them
 _AMBUSH = {1: ("Coin", COIN, [454], [39]), 2: ("Charm", CHARM, [112, 94], [40, 41]), 3: ("Clover", CLOVER, [460], [41])}
 _seen = set()
