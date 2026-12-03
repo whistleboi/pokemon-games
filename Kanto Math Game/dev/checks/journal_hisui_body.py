@@ -136,4 +136,29 @@ check(not open_now, f"the Journal leads through Hisui's story, Prelude Beach to 
 for k, why in sorted(KNOWN.items()):
     print(f"   open  {k[0]} {k[1]}: {why}")
 
+print("Hisui: the marker's part-by-part trip is quick (12-03: it froze the game on Aspiration Hill after the trial)")
+import time
+for k in [k for k in flags if str(k).startswith(("hi_", "beat_hisui"))]:
+    flags.pop(k, None)
+for f in ("hi_met_laventon", "hi_to_village", "hi_village_seen", "hi_kamado_met", "hi_rested", "received_starter_hisui",
+          "hi_volo_battled", "hi_trial_brief", "hi_trial_given", "hi_trial_caught"):
+    flags[f] = True
+story.badges["HISUI"] = []
+story.current_area_key = "ASPIRATION_HILL"
+guide._TRIPS.clear(); guide._LANDS.clear(); guide._SIGS.clear(); guide._OUTS.clear()
+_art = tm["ASPIRATION_HILL"]["art"]
+_edge = [(x, y) for y in range(len(_art)) for x in range(len(_art[0])) if x in (0, len(_art[0]) - 1) or y in (0, len(_art) - 1)]
+_hops = [h for h in sorted(set(guide.neighbours(g, "ASPIRATION_HILL", True))) if guide.place_groups(g, h)]
+_t0 = time.time()
+_v = [guide.part_trip(g, "ASPIRATION_HILL", t, h, "HISUI_JUBILIFE") for h in _hops for t in _edge]
+_first = time.time() - _t0
+_t0 = time.time()
+for h in _hops:
+    for t in _edge:
+        guide.part_trip(g, "ASPIRATION_HILL", t, h, "HISUI_JUBILIFE")
+_again = time.time() - _t0
+print(f"   {len(_v)} ways out: {_first:.2f} s the first time, {_again:.3f} s the next frame")
+check(_first < 15 and _again < 0.5, f"every way out of Aspiration Hill, part by part to Jubilife, in time ({_first:.1f} s, then {_again:.2f} s)")
+check(any(v not in (None, float("inf")) for v in _v), "and the trips are told (not all given up)")
+
 print(f"##### {fails} failures")

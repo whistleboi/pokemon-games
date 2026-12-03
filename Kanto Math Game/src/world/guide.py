@@ -151,10 +151,31 @@ def _season_entry(game, entry):
     return entry
 
 
-def place_groups(game, area_key):
+_KIT_HMS = ("HM_SURF", "HM_STRENGTH", "HM_CUT", "HM_ROCK_SMASH", "HM_WATERFALL", "HM_ROCK_CLIMB", "HM_DIVE", "HM_WHIRLPOOL",
+            "HM_DEFOG", "HM_FLASH", "BICYCLE")   # (the parts builder's kit: dev/builders/journal_parts_body.py HMS)
+
+
+def _kit(game):
+    """The HMs you carry now, as the parts table's sets go by them (12-03): items, and Hisui's rides - its story flags,
+    hms.RIDE_FLAGS: Basculegion swims, Sneasler climbs, anywhere in Hisui (other regions' rides are one route's)."""
+    story = game.story_manager
+    inv = story.inventory
+    out = {h for h in _KIT_HMS if inv.get(h, 0) > 0}
+    try:
+        from src.world import hms
+        if str(story.get_current_region()).upper() == "HISUI":
+            flags = story.story_flags or {}
+            out |= {h for h, f in hms.RIDE_FLAGS.get("HISUI", {}).items() if isinstance(f, str) and flags.get(f)}
+    except Exception:
+        pass
+    return frozenset(out)
+
+
+def place_groups(game, area_key, kit=None):
     """A walked place whose ways out don't all join (assets/journal_parts.json, made by dev/builders/journal_parts_body.py
     with the walker's own reach; Jordan 11-24): its groups of ways out as they stand with the HMs you carry now -
-    [[[floor, x, y, area], ...], ...]. None: the place is all one (or isn't in the table)."""
+    [[[floor, x, y, area], ...], ...]. None: the place is all one (or isn't in the table). (kit: _kit(game), worked out
+    once by a caller asking many times - part_trip.)"""
     if "table" not in _GROUPS:
         import json, os
         try:
@@ -165,8 +186,8 @@ def place_groups(game, area_key):
     entry = _season_entry(game, _GROUPS["table"].get(area_key))
     if not entry or map_ways(game, area_key) is None:
         return None
-    inv = game.story_manager.inventory
-    held = sorted(h for h in entry.get("hms") or [] if inv.get(h, 0) > 0)
+    kit = _kit(game) if kit is None else kit
+    held = sorted(h for h in entry.get("hms") or [] if h in kit)
     return (entry.get("sets") or {}).get(",".join(held))
 
 
@@ -211,21 +232,21 @@ def good_ways(game, here, tiles, hop, nxt):
     return keep if keep and len(keep) < len(tiles) else None
 
 
-def place_from(game, area_key):
+def place_from(game, area_key, kit=None):
     """A place in parts' one-way reach (journal_parts.json "from", 11-29): {"floor,x,y": [[floor, x, y, area], ...]} - from
     each way in, the ways out you can walk to with the HMs you carry (ledges drop you into pockets). None: not in the table."""
-    if place_groups(game, area_key) is None:
+    kit = _kit(game) if kit is None else kit
+    if place_groups(game, area_key, kit) is None:
         return None
     entry = _season_entry(game, _GROUPS["table"].get(area_key)) or {}
-    inv = game.story_manager.inventory
-    held = sorted(h for h in entry.get("hms") or [] if inv.get(h, 0) > 0)
+    held = sorted(h for h in entry.get("hms") or [] if h in kit)
     return (entry.get("from") or {}).get(",".join(held))
 
 
-def _landing(game, here, tile, hop):
+def _landing(game, here, tile, hop, kit=None):
     """Where here's ground-floor way out at tile lands in hop (a place in parts): hop's way back to here nearest the
     landing, as (floor, x, y, part index), as good_ways tells the landing. None: can't be told."""
-    groups = place_groups(game, hop)
+    groups = place_groups(game, hop, kit)
     if not groups:
         return None
     from src.states.overworld.walk_town import story_map
@@ -264,37 +285,102 @@ def part_trip(game, here, tile, hop, goal, limit=40):
     the same). Where the table has a place's one-way reach, from the way in you landed by (going back south, a ledge
     drops you into a pocket whose only way out is back up). None: the landing can't be told; inf: no way on from it."""
 
+    # (12-03, Hisui froze on Aspiration Hill: its cut maps have a "from" entry for every edge tile, so each tile was a state
+    #  of its own - thousands, each reading the Bag again - and the marker asks for every way out, every frame. Now: the
+    #  HMs worked out once; a way in is told by where it reaches (tiles reaching the same ways are one state); the ways
+    #  out of a state go by place and landing part, not tile by tile; and a trip, once worked out, is kept.)
+    kit = _kit(game)
+    flags = game.story_manager.story_flags or {}
+    key = (here, tile, hop, goal, limit, kit, len(flags))
+    if key in _TRIPS:
+        return _TRIPS[key]
+    pg, pf = {}, {}
+
+    def PG(n):
+        if n not in pg:
+            pg[n] = place_groups(game, n, kit)
+        return pg[n]
+
+    def PF(n):
+        if n not in pf:
+            pf[n] = place_from(game, n, kit) if PG(n) else None
+        return pf[n]
+
+    def LAND(frm_area, t, n):
+        k = (frm_area, t, n, kit)
+        if k not in _LANDS:
+            _LANDS[k] = _landing(game, frm_area, t, n, kit)
+        return _LANDS[k]
+
+    def SIG(n, at):
+        """The number of what a way in at (floor, x, y) reaches in n (ways in reaching the same ways out: one state)."""
+        k = (n, kit)
+        if k not in _SIGS:
+            ids, by = {}, {}
+            for fk, reach in (PF(n) or {}).items():
+                ids[fk] = by.setdefault(tuple(tuple(e) for e in reach), len(by))
+            _SIGS[k] = (ids, {i: [list(r) for r in rs] for rs, i in by.items()})
+        return _SIGS[k][0].get("%d,%d,%d" % tuple(at))
+
     def node(frm_area, t, n):
         """The states you can be in, in n, come in from frm_area by its way out at t."""
-        if not place_groups(game, n) or place_from(game, n) is None:   # (an entry built before its one-way reach, 11-29: as one
-            return [(n, None)]                                           #  place - its old groups miss ledges; Sinnoh's Route 213)
-        got = _landing(game, frm_area, t, n) if t else None
+        if not PG(n) or PF(n) is None:   # (an entry built before its one-way reach, 11-29: as one place - its old groups
+            return [(n, None)]              #  miss ledges; Sinnoh's Route 213)
+        got = LAND(frm_area, t, n) if t else None
         if got is not None:
-            return [(n, ("x", got[:3]) if place_from(game, n) else ("p", got[3]))]
-        return [(n, ("p", i)) for i, grp in enumerate(place_groups(game, n)) if any(e[3] == frm_area for e in grp)] or [(n, None)]
+            if PF(n):
+                return [(n, ("x", SIG(n, got[:3])))]   # (by what it reaches, not by its tile)
+            return [(n, ("p", got[3]))]
+        return [(n, ("p", i)) for i, grp in enumerate(PG(n)) if any(e[3] == frm_area for e in grp)] or [(n, None)]
+
+    def outs(area, at):
+        """A state's next states (the ways out of it, each landing told; an edge's many tiles landing in the same state
+        count once). Kept: the table doesn't change."""
+        k = (area, kit, at)
+        if k in _OUTS:
+            return _OUTS[k]
+        ways = (_SIGS[(area, kit)][1].get(at[1], []) if at[0] == "x" else PG(area)[at[1]])
+        got, seen = [], set()
+        for e in ways:
+            for st in node(area, (e[1], e[2]) if e[0] == 0 else None, e[3]):
+                if st not in seen:
+                    seen.add(st)
+                    got.append(st)
+        _OUTS[k] = got
+        return got
     start = node(here, tile, hop)
-    if start == [(hop, None)] and place_groups(game, hop):
-        return None
-    prev, q = {s: 0 for s in start}, deque(start)
-    while q:
-        cur = q.popleft()
-        area, at = cur
-        if area == goal:
-            return prev[cur]
-        if prev[cur] >= limit:
-            continue
-        if at and at[0] == "x":
-            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in (place_from(game, area) or {}).get("%d,%d,%d" % at[1], [])]
-        elif at and at[0] == "p":
-            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in place_groups(game, area)[at[1]]]
-        else:
-            ways = [(n, None) for n in neighbours(game, area, True)]
-        for n, t in ways:
-            for s in node(area, t, n):
+    skey = (tuple(start), goal, limit, kit, len(flags))   # (tiles landing in the same state: one search)
+    if start == [(hop, None)] and PG(hop):
+        out = None
+    elif skey in _TRIPS:
+        out = _TRIPS[skey]
+    else:
+        out = float("inf")   # (no way on from that landing: a dead end, told apart from None - can't be told)
+        prev, q = {s: 0 for s in start}, deque(start)
+        while q:
+            cur = q.popleft()
+            area, at = cur
+            if area == goal:
+                out = prev[cur]
+                break
+            if prev[cur] >= limit:
+                continue
+            if len(prev) > 20000:   # (a guard: a table this search can't finish quickly - told as "can't be told")
+                out = None
+                break
+            nexts = outs(area, at) if at else [st for n in neighbours(game, area, True) for st in node(area, None, n)]
+            for s in nexts:
                 if s not in prev:
                     prev[s] = prev[cur] + 1
                     q.append(s)
-    return float("inf")   # (no way on from that landing: a dead end, told apart from None - can't be told)
+    if len(_TRIPS) > 4000:
+        _TRIPS.clear()
+    _TRIPS[key] = _TRIPS[skey] = out
+    return out
+
+
+_TRIPS = {}   # (part_trip's answers, kept while the flags and the HMs you carry stand: the marker asks every frame)
+_LANDS, _SIGS, _OUTS = {}, {}, {}   # (part_trip's table work, kept for good: landings, reach numbers, a state's ways out)
 
 
 def map_parts(game, area_key):
