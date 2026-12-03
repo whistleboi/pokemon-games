@@ -77,8 +77,11 @@ check(bool(ev_of(_tm["GRANDTREE_ARENA"], "Warden Lian", "hi_lian6")) and bool(ev
 ar = _tm["ANCIENT_RETREAT"]
 check(bool(ev_of(ar, "Cogita", "hi_cogita_duty")) and bool(ev_of(ar, "Adaman", "hi_ally_adaman"))
       and bool(ev_of(ar, "Irida", "hi_ally_irida")), "Cogita's duty; Adaman or Irida")
-lifts = [c["event"].get("travel") for c in opts(ar, "To Lake Verity") + opts(ar, "To Lake Valor") + opts(ar, "To Lake Acuity")]
-check(lifts == ["HISUI_LAKE_VERITY", "HISUI_LAKE_VALOR", "HISUI_LAKE_ACUITY"], f"Volo's lifts to the three lakes ({lifts})")
+_vc = [o for c in opts(ar, "Volo") for o in (c.get("event") or {}).get("travel_choices") or []]   # (one Volo, a pick-list: 12-03)
+lifts = [o["to"] for o in _vc]
+_lk = all(_tm[o["to"]]["art"][o["land_floor"][2]][o["land_floor"][1]] in '.",s' for o in _vc)
+check(lifts == ["HISUI_LAKE_VERITY", "HISUI_LAKE_VALOR", "HISUI_LAKE_ACUITY"] and _lk,
+      f"Volo's lifts to the three lakes, one pick-list, each landing on open ground ({lifts})")
 
 asp = _tm["ASPIRATION_HILL"]
 bar = [b for b in asp.get("barred", []) if "not:world:hisui_story:banished" in (b.get("until") or {}).get("condition", [])]
