@@ -1453,9 +1453,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _sync_boss_spot(self):
         _art = self.recipe.get("art") or {}
         _has = _art.get("boss_spot") or any(f.get("boss_spot") for f in (_art.get("floors") or []))
-        if _has and hasattr(self, "run") and not self._boss_spot():
+        if not (_has and hasattr(self, "run")):
+            return
+        spot = self._boss_spot()
+        if not spot:
             for t in [t for t, v in self.run.floor.exits.items() if v == "BOSS"]:  # (beaten: the way is clear)
                 del self.run.floor.exits[t]
+        elif spot not in self.run.floor.exits and (_art.get("boss_spot") or (_art.get("floors") or [{}])[self.run.index].get("boss_spot")):
+            # (there now: its "condition" met while you stood on the map - Hisui's Nobles wake once their warden's battle is
+            #  won; before, the tile stayed bare till you left and came back. Hisui playthrough, 12-02)
+            self.run.floor.exits[spot] = "BOSS"
 
     def _sync_gate(self):
         self._sync_boss_spot()

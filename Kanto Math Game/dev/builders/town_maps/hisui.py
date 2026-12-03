@@ -519,10 +519,15 @@ _add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
     _ev("Warden Mai", MAI, {"flag": "hi_mai_met", "lines": [
         "Mai: You're the one from the Galaxy Team? I'm Mai, warden of the Diamond Clan's Wyrdeer.",
         "Mai: Lord Kleavor is the Noble of these woods. Something has driven it wild - it won't even know its own warden.",
-        "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him."]},
+        "Mai: Lian, its warden, is at Grandtree Arena, south-east past The Heartwood. Please - help him.",
+        "Mai: The falls cut the Heights off from the forest below. Come - I'll show you the clan's trail down."],
+        "travel": "GRANDTREE_ARENA", "land_floor": [0, *_open_near("GRANDTREE_ARENA", 24, 48)]},
         ["hi_m6", "not:hi_mai_met"]),
-    _say("Warden Mai", "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!", _look=MAI,
-         condition=["hi_mai_met", "not:hi_kleavor_calmed"]),
+    # (hisui-2 12-02, the playthrough: the Heights' side of Obsidian Falls has no walk down to the Heartwood - rock and the
+    #  falls' basin between, no way in the file - so Mai takes you to Grandtree Arena, when you meet her and after)
+    _ev("Warden Mai", MAI, {"lines": ["Mai: Grandtree Arena, then? Follow me - the clan's trail down."],
+                            "travel": "GRANDTREE_ARENA", "land_floor": [0, *_open_near("GRANDTREE_ARENA", 24, 48)]},
+        ["hi_mai_met", "not:hi_kleavor_calmed"]),
     _ev("Warden Mai", MAI, {"flag": "hi_ride_wyrdeer", "gift_item": {"CELESTICA_FLUTE": 1, "MIND_PLATE": 1},
                             "world": "hisui_story", "mount": "wyrdeer", "lines": [
         "Mai: You calmed Lord Kleavor! The whole clan owes you.",
@@ -549,8 +554,15 @@ _add(_GA, "GRANDTREE_ARENA", 24, 46, [
     _ev("Warden Lian", LIAN, {"flag": "hi_insect_plate", "gift_item": {"INSECT_PLATE": 1}, "lines": [
         "Lian: Lord Kleavor is himself again. Thank you, truly.",
         "Lian: Before he ran off, he left this for you - an old stone plate. He wants you to have it.",
-        "{player_name} received the Insect Plate!"]}, ["hi_kleavor_calmed", "not:hi_insect_plate"]),
-    _say("Warden Lian", "Lian: Lord Kleavor is himself again. Thank you, truly.", _look=LIAN, condition=["hi_insect_plate"]),
+        "{player_name} received the Insect Plate!",
+        "Lian: The way back up is all cliffs. Come on - I know the forest path to the Heights camp."],
+        "travel": "DEERTRACK_HEIGHTS", "land_floor": [0, *_open_near("DEERTRACK_HEIGHTS", 21, 117)]},
+        ["hi_kleavor_calmed", "not:hi_insect_plate"]),   # (hisui-2 12-02, run 2: the plate and the walk back in one talk)
+    # (hisui-2 12-02, the playthrough's stuck spot: the Heartwood side only drops down - no way back up to the Heights
+    #  on foot before Basculegion - so Lian walks you back to the Heights camp, where Mai waits with Wyrdeer)
+    _ev("Warden Lian", LIAN, {"lines": ["Lian: Lord Kleavor is himself again. Thank you, truly.",
+        "Lian: The way back up is all cliffs. Come on - I know the forest path to the Heights camp."],
+        "travel": "DEERTRACK_HEIGHTS", "land_floor": [0, *_open_near("DEERTRACK_HEIGHTS", 21, 117)]}, ["hi_insect_plate"]),
 ])
 _add(_GA, "GRANDTREE_ARENA", 26, 47, [
     _ev("Irida", IRIDA, {"flag": "hi_irida_battled", "heal": True, "lines": [
@@ -967,7 +979,8 @@ _SIS = (("Coin", COIN, [454], [33], "hi_ride_basculegion", "hi_fs_coin",
          "Clover: Stand back, sisters - I'll handle this one. Go, Abomasnow!"),
         ("Charm", CHARM, [112, 94], [34, 35], "hi_fs_clover", "hi_fs_sisters",
          "Charm: Oh, look. The pest again. I have a score to settle with the Galaxy Team - and you'll pay it."))
-for (_n, _look, _sid, _lv, _need, _flag, _line), (_x, _y) in zip(_SIS, ((47, 49), (46, 49), (48, 50))):
+for (_n, _look, _sid, _lv, _need, _flag, _line), (_x, _y) in zip(_SIS, ((49, 49), (51, 47), (51, 46))):   # (hisui-2 12-02: round Molten Arena's floor, each with
+    # an open side - the old spots were rock, so all three snapped into a one-tile niche: Clover and Charm walled in)
     _add(_FS, "FIRESPIT_ISLAND", _x, _y, [
         _ev(_n, _look, {"flag": _flag, "heal": True, "lines": [_line],
                         "battle": {"name": _n, "class": "BANDIT", "sprite": _n.lower() + ".png", "team": _sid,
@@ -1150,9 +1163,13 @@ _add(_SP, "SONOROUS_PATH", _wd["x"] + 2, _wd["y"] - 3, [
                        "Melli: ...A tactical retreat! That's all this is!"]}}},
         ["hi_wayward_lit", "not:hi_melli1_battled"]),
 ])
-_add(_SP, "SONOROUS_PATH", _wd["x"] - 1, _wd["y"] - 3, _say(
-    "Ingo", "Ingo: The Ancient Quarry is south-west. Then Clamberclaw Cliffs - I will wait for you there.", _look=INGO,
-    condition=["hi_melli1_battled", "not:hi_ingo_battled"]))
+# (hisui-2 12-02, the playthrough's run 2: Clamberclaw's ledge where Ingo waits joins only the Celestica Ruins, and
+#  before Sneasler no walk reaches it from here - the cheapest climbs 11 rock tiles on four maps. Ingo leads the way.)
+_add(_SP, "SONOROUS_PATH", _wd["x"] - 1, _wd["y"] - 3, _ev(
+    "Ingo", INGO, {"lines": ["Ingo: Clamberclaw Cliffs are past the Ancient Quarry - a hard way for a person on foot.",
+                             "Ingo: Follow me. I know a path the Pearl Clan uses."],
+                   "travel": "CLAMBERCLAW_CLIFFS", "land_floor": [0, *_open_near("CLAMBERCLAW_CLIFFS", 44, 106)]},
+    ["hi_melli1_battled", "not:hi_ingo_battled"]))
 _AQ = HIGH_MAPS["ANCIENT_QUARRY"]
 _add(_AQ, "ANCIENT_QUARRY", 119, 35, [
     _ev("Volo", VOLO, {"flag": "hi_volo4_met", "lines": [
@@ -1272,6 +1289,24 @@ _PS = ICE_MAPS["PEARL_SETTLEMENT"]
 _ps_door = next(d for d in GEO["PEARL_SETTLEMENT"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_1F")
 _set(_PS, _ps_door["x"], _ps_door["y"], next(c for c, t in _PS["exits"].items() if t == "SNOWPOINT_TEMPLE_1F"))
 _PS["edge_to"]["%d,%d" % (_ps_door["x"], _ps_door["y"])] = list(_ps_door["arrive"])
+# (hisui-2 12-02, the playthrough's stuck spot: the file's door tile, (0, 27), is the grid's west edge - the temple stands
+#  outside the settlement's grid, so the door was clamped into solid rock and nothing reached Snowpoint Temple. Its row
+#  kept, it moves east to the first rock of that row, on the open plain's west cliff: 1F's door there, the top floor's
+#  way out just below it; each temple side lands you by its own.)
+_ps_old = (_ps_door["x"], _ps_door["y"])
+_ps_row = _PS["art"][_ps_old[1]]
+_ps_x = next(x for x in range(len(_ps_row) - 1) if _ps_row[x] == "c" and _ps_row[x + 1] in OPEN) if _ps_old[0] == 0 else None
+if _ps_x is not None:
+    _ps_top = next(d for d in GEO["PEARL_SETTLEMENT"]["doors"] if d["to"] == "SNOWPOINT_TEMPLE_TOP")
+    _set(_PS, _ps_old[0], _ps_old[1], "c")
+    _PS["edge_to"].pop("%d,%d" % _ps_old, None)
+    for (_dx, _dy), _to, _arr in (((_ps_x, _ps_old[1]), "SNOWPOINT_TEMPLE_1F", _ps_door["arrive"]),
+                                   ((_ps_x, _ps_old[1] + 1), "SNOWPOINT_TEMPLE_TOP", _ps_top["arrive"])):
+        _set(_PS, _dx, _dy, next(c for c, t in _PS["exits"].items() if t == _to))
+        _PS["edge_to"]["%d,%d" % (_dx, _dy)] = list(_arr)
+        for _k, _v in list(ICE_MAPS[_to].get("edge_to", {}).items()):
+            if tuple(_v) == _ps_old:
+                ICE_MAPS[_to]["edge_to"][_k] = [_dx, _dy]
 
 # ---- Snowpoint Temple's three doors (2F): the titans' marks, pressed in the order the statues before each show
 SEALS = {"d1": ("EVDOOR_01", ("ROCK", "STEEL", "ICE")), "d2": ("EVDOOR_02", ("ICE", "ROCK", "STEEL", "ROCK", "ICE")),
@@ -1508,6 +1543,30 @@ LAKES = {"VERITY_CAVERN": (FIELD_MAPS, "LAKE_VERITY"), "VALOR_CAVERN": (MIRE_MAP
          "ACUITY_CAVERN": (ICE_MAPS, "LAKE_ACUITY")}
 LATE_MAPS = {}
 
+# (hisui-2 12-02, the playthrough's run 2: each lake's cavern door sits in the island rock the file's walk grid gives it -
+#  Verity's behind a one-tile ledge, Valor's and Acuity's boxed in. A way is cut from the door straight to the nearest
+#  ground or water in front of it, the shortest of the four ways, so you walk - or swim - up to it.)
+def _carve_door(m, to):
+    a = m["art"]
+    H, W = len(a), len(a[0])
+    chars = {c for c, t in m["exits"].items() if t == to}
+    for y, row in enumerate(a):
+        for x, c in enumerate(row):
+            if c not in chars:
+                continue
+            best = None
+            for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)):
+                k, run = 1, []
+                while 0 <= x + dx * k < W and 0 <= y + dy * k < H and a[y + dy * k][x + dx * k] == "c":
+                    run.append((x + dx * k, y + dy * k))
+                    k += 1
+                end = (x + dx * k, y + dy * k)
+                if run and 0 <= end[0] < W and 0 <= end[1] < H and a[end[1]][end[0]] in OPEN + "o" and (best is None or len(run) < len(best)):
+                    best = run
+            for tx, ty in best or ():
+                _set(m, tx, ty, ".")
+
+
 
 def _far(m, key):
     """The open tile farthest from a map's ways in (a cavern's back: where its guardian waits)."""
@@ -1545,6 +1604,48 @@ def _add6(m, key, x, y, opt):
 
 
 # ---- maps
+def _shore(m, starts):
+    """(hisui-2 12-02, run 2) The ground you can walk to from starts; if none of it touches the water, the shortest
+    straight cut through the rock rim to it - a beach to swim from (the lakes' walk grids ring their water with rock)."""
+    a = m["art"]
+    H, W = len(a), len(a[0])
+    walk = set(OPEN) | set(m["exits"]) | {"N"}
+    seen, todo = set(starts), list(starts)
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and a[n[1]][n[0]] in walk:
+                seen.add(n)
+                todo.append(n)
+    if any(0 <= x + dx < W and 0 <= y + dy < H and a[y + dy][x + dx] == "o"
+           for x, y in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+        return None
+    best = None
+    for x, y in seen:
+        if a[y][x] not in OPEN:
+            continue
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            k, run = 1, []
+            while 0 <= x + dx * k < W and 0 <= y + dy * k < H and a[y + dy * k][x + dx * k] == "c":
+                run.append((x + dx * k, y + dy * k))
+                k += 1
+            end = (x + dx * k, y + dy * k)
+            if run and 0 <= end[0] < W and 0 <= end[1] < H and a[end[1]][end[0]] == "o" and (best is None or len(run) < len(best)):
+                best = run
+    for tx, ty in best or ():
+        _set(m, tx, ty, ".")
+    return best
+
+
+def _lake_shores(m, door_to):
+    """A lake's cavern-door side and its ways-out side each reach the water (Basculegion between them)."""
+    a = m["art"]
+    door = [(x, y) for y, r in enumerate(a) for x, c in enumerate(r) if m["exits"].get(c) == door_to]
+    outs = [(x, y) for y, r in enumerate(a) for x, c in enumerate(r) if c in m["exits"] and m["exits"][c] != door_to]
+    return _shore(m, door), _shore(m, outs)
+
+
 AR = _base("ANCIENT_RETREAT")
 _route_room(AR, "ANCIENT_RETREAT", "DOOR_AREA06_TO_AREA06_S01", "COGITAS_HOME", "home")
 LATE_MAPS["ANCIENT_RETREAT"] = AR
@@ -1554,6 +1655,7 @@ for _cv, (_maps, _lake) in LAKES.items():
     _wire(_cv, _c, {_lake: 1})
     _wire(_lake, _maps[_lake], {_cv: 1})
     LATE_MAPS[_cv] = _c
+    _carve_door(_maps[_lake], KEYS[_cv])   # (hisui-2 12-02: its door walked up to - _carve_door)
 PORTAL = _base("STONE_PORTAL")
 PORTAL["theme"] = "cave"
 SUMMIT = _base("TEMPLE_OF_SINNOH")
@@ -1570,6 +1672,13 @@ for _m in (STAIR_FOOT, STAIR_TOP, SKY):
     _m["theme"] = "cave"
 _wire("TEMPLE_STAIRWAY", STAIR_FOOT, {"TEMPLE_STAIRWAY_TOP": 1})
 _wire("TEMPLE_STAIRWAY_TOP", STAIR_TOP, {"TEMPLE_STAIRWAY": 1})
+# (hisui-2 12-02, the playthrough's stuck spot: the top's way down sits inside the map with a strip of open ground above
+#  it, and an edge arrival steps north off an inside door - into that 6-tile pocket, not the climb to the plaza.
+#  Rock over the strip, so you land on the stairs' own side.)
+for _y, _row in enumerate(STAIR_TOP["art"]):
+    for _x, _c in enumerate(_row):
+        if _c == "n" and _y > 0 and STAIR_TOP["art"][_y - 1][_x] in OPEN:
+            _set(STAIR_TOP, _x, _y - 1, "c")
 LATE_MAPS.update({"STONE_PORTAL": PORTAL, "TEMPLE_OF_SINNOH": SUMMIT, "TEMPLE_STAIRWAY": STAIR_FOOT,
                   "TEMPLE_STAIRWAY_TOP": STAIR_TOP, "TEMPLE_OF_SINNOH_SKY": SKY})
 AR_LAND = _open_near("ANCIENT_RETREAT", 46, 26)       # (where the story's lifts set you down: the builder starts from them)
@@ -3054,3 +3163,10 @@ def _dig_spots():
 
 
 DIG_COUNT = _dig_spots()
+
+
+# (hisui-2 12-02, the playthrough's run 2: each lake's cavern side and its ways-out side reach the water, a beach cut
+#  through the rock rim where they don't - Lake Verity's north shore, Valor's island. Last of all, after everyone's
+#  placed, so no one snaps onto a beach.)
+for _cv, (_maps, _lake) in LAKES.items():
+    _lake_shores(_maps[_lake], KEYS[_cv])
