@@ -571,6 +571,16 @@ def settle(limit=9000):
                     _say(f"[list: {st.title}: {st.choices[0][0]}]")   #  push one to go on - either wakes the weapon; 11-30)
                     st.pick(st.choices[0][1])
                     continue
+                if str(st.title) in ("WHERE TO?", "WHICH LAKE?") and st.choices:   # (a guide's pick of places - travel_choices, Volo's
+                    _m = mission()                                                  #  lakes: the one the Journal's words name, by its
+                    _ob = str((objective(_m) if _m else None) or "")                #  words; else each in turn; Hisui 12-03)
+                    _w = {t for t in _ob.upper().split("_") if len(t) > 3 and t not in ("HISUI", "CAVERN")}
+                    _hit = [c for c in st.choices if _w & set(str(c[0]).upper().replace("'", " ").split())]
+                    _qn = QUIZ_TRIED[str(st.title)] = QUIZ_TRIED.get(str(st.title), -1) + 1
+                    _qc = _hit[0] if _hit else st.choices[_qn % len(st.choices)]
+                    _say(f"[list: {st.title}: {_qc[0]}]")
+                    st.pick(_qc[1])
+                    continue
                 _say(f"[list: {st.title}: BACK]")
                 st.pick(None)
                 continue

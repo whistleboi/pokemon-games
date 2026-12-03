@@ -1808,7 +1808,7 @@ _bx, _by = LATE_MAPS[_cv]["boss_spot"]
 _add6(LATE_MAPS[_cv], _cv, _bx, _by - 2, [
     _ev("Uxie", "mon:480", {"quiz": [{
         "q": "Uxie: Combee, Zubat, Unown, Magneton, Dusclops. How many eyes has each - one by one, yet all at once?",
-        "options": ["60131", "50131", "60213", "61031"], "right": "60131"}],
+        "options": ["60131", "50131", "60213", "61031"], "right": 0}],   # (by its place in the list, as the quiz checks it - "60131" could never be right; 12-03)
         "must_be_right": True, "quiz_flag": "hi_uxie_answer",
         "wrong": ["Uxie: No. Count again - each one, in order."],
         "after": ["Uxie: Six, zero, one, three, one. ...Correct."]}, ["hi_zoroark_beaten", "not:hi_uxie_answer"]),
