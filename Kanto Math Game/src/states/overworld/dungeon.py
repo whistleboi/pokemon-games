@@ -5761,6 +5761,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _dexnav.draw(self, screen, at)   # (a hidden Pokemon's tail in the grass, ripples on the water)
         from src.world import phenomena as _phen
         _phen.draw(self, screen, at)   # (rustling grass, rippling water: B2W2's phenomena)
+        __import__("src.world.hisui_distortion_fx", fromlist=["draw"]).draw(self, screen, at)   # (Hisui's space-time distortions, 12-03)
         from src.world import ambush as _amb
         _amb.draw(self, screen, at)   # (an ambush spot: shaking grass, dust, ripples)
         bob = int(3 * math.sin(pygame.time.get_ticks() / 180))
