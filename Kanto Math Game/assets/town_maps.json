@@ -2605638,19 +2605638,6 @@
   "people": [
    [
     {
-     "text": "A faint song",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
-      ]
-     },
-     "condition": [
-      "beat_hoenn_champion",
-      "not:hi_phione1"
-     ]
-    },
-    {
      "text": "Three Phione",
      "action": "EVENT",
      "_look": "mon:489",
@@ -2605673,6 +2605660,19 @@
       "party_has:458",
       "party_has:904",
       "time:night",
+      "not:hi_phione1"
+     ]
+    },
+    {
+     "text": "A faint song",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil."
+      ]
+     },
+     "condition": [
+      "beat_hoenn_champion",
       "not:hi_phione1"
      ]
     }
@@ -2629929,68 +2629929,53 @@
      ]
     }
    ],
-   [
-    {
-     "text": "To Lake Verity",
-     "action": "EVENT",
-     "_look": "sheet:hi_volo.png",
-     "event": {
-      "lines": [
-       "Volo: Lake Verity, then! Off we go."
-      ],
-      "travel": "HISUI_LAKE_VERITY",
-      "land_floor": [
-       0,
-       72,
-       83
-      ]
-     },
-     "condition": [
-      "hi_cogita_duty",
-      "not:hi_red_chain"
+   {
+    "text": "Volo",
+    "action": "EVENT",
+    "_look": "sheet:hi_volo.png",
+    "event": {
+     "lines": [
+      "Volo: Which lake shall it be? I know the way to all three."
+     ],
+     "travel_choices": [
+      {
+       "text": "Lake Verity",
+       "to": "HISUI_LAKE_VERITY",
+       "land_floor": [
+        0,
+        72,
+        82
+       ]
+      },
+      {
+       "text": "Lake Valor",
+       "to": "HISUI_LAKE_VALOR",
+       "land_floor": [
+        0,
+        27,
+        138
+       ]
+      },
+      {
+       "text": "Lake Acuity",
+       "to": "HISUI_LAKE_ACUITY",
+       "land_floor": [
+        0,
+        14,
+        60
+       ]
+      }
+     ],
+     "ask": "WHICH LAKE?",
+     "cancel": [
+      "Volo: Whenever you're ready, then!"
      ]
     },
-    {
-     "text": "To Lake Valor",
-     "action": "EVENT",
-     "_look": "sheet:hi_volo.png",
-     "event": {
-      "lines": [
-       "Volo: Lake Valor, then! Off we go."
-      ],
-      "travel": "HISUI_LAKE_VALOR",
-      "land_floor": [
-       0,
-       28,
-       138
-      ]
-     },
-     "condition": [
-      "hi_cogita_duty",
-      "not:hi_red_chain"
-     ]
-    },
-    {
-     "text": "To Lake Acuity",
-     "action": "EVENT",
-     "_look": "sheet:hi_volo.png",
-     "event": {
-      "lines": [
-       "Volo: Lake Acuity, then! Off we go."
-      ],
-      "travel": "HISUI_LAKE_ACUITY",
-      "land_floor": [
-       0,
-       14,
-       59
-      ]
-     },
-     "condition": [
-      "hi_cogita_duty",
-      "not:hi_red_chain"
-     ]
-    }
-   ],
+    "condition": [
+     "hi_cogita_duty",
+     "not:hi_red_chain"
+    ]
+   },
    {
     "text": "Cogita",
     "action": "EVENT",
