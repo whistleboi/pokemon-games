@@ -1,0 +1,175 @@
+# Galar roadmap
+
+Status (12-03): **PLAN ONLY** - nothing built. Galar goes from menu style to **walkable from Jordan's own Pokemon Shield
+file**, the way Hisui was (ROADMAP_HISUI.md: step 0 tools, a pilot, batches in story order, close-out). No pilot build
+until Jordan answers `questions/GALAR.md` 1-10.
+Branch: `region/galar` (from main be81f284f). Main session: this roadmap, questions, the pilot's game side, merges.
+Helper (when Jordan says go, questions 10): galar-2 on `region/galar-ahead` - step 0 first, then one batch ahead.
+Copy of this file + the questions committed on region/galar in `dev/galar/` (this folder is the live copy).
+Source: `C:\Users\Dad\Desktop\pokemon switch rom\Pokemon Shield [01008DB008C2C000][v0][US].nsp` (v1.0.0, 10.2 GB),
+unpacked with the keys in Ryujinx's system folder (Jordan's own Switch, as Hisui). **Probed 12-03:** hisui_rom_tools'
+`plafs.py` opens it unchanged (base NCA + ticket, 41,702 RomFS files). The two DLC NSPs on the Desktop are 150 KB each:
+licences only. Isle of Armor / Crown Tundra maps ship in the game's **update** (v1.2.0 / v1.3.x), not on disk
+(questions 2). No Sword file: Sword's differences come from pkNX tables / walkthroughs (questions 3).
+Look (carried from Hisui): **live 3D from Shield's own ground and models, 2D fan sprites on it**, camera B
+(58 / 28 / 30, already the only live camera everywhere), follower 2 tiles back, sprites scale but never stretch, areas cut
+by the game's own named places. Story: Sword/Shield to Leon, post-game, Battle Tower (+ DLC if questions 2). Levels:
+SwSh (fixed, canon_levels). Dex: questions 9. Start: own region at a new game (Postwick) - REGION_START.GALAR exists from
+the menu era (questions 4).
+
+## Menu-era Galar (kept until the walked region replaces it)
+- REGION_START.GALAR, own starters + opening (10-18); dex audit 96/96; Max Raid dens (`MAX_RAID` table + per-area
+  `max_raid_den`, 5% Gigantamax slot); unpicked starters at 6% pre-League (10-23); title -> Postwick check (11-17).
+- Data: `assets/galar_area_data.json`. One area tagged `subregion: "HISUI"` - goes with the rewrite.
+- Old open items folded into the batches: Team Yell / Rail Staff stand-ins (People), Hop at Galar Mine No. 2 (batch 4).
+
+## Lessons carried over (ROADMAP_HISUI, memory notes)
+- Block-out pictures (top view + the game's named places + our cuts) shown to Jordan before each area is built.
+- Live 3D: models made for one camera break under ours - holes, missing back faces, sky past edges; draw the neighbour
+  as scenery at every edge, check every place from many angles and walk it (UNOVA_BATCH_CHECKLIST 6b).
+- Textures can decode flipped (Trinity's V ran up): check a known texture (signs, stairs) first.
+- Only compact scenes are committed (Hisui's 101 MB history had to be squashed). Pictures 256 px, ground painted from the
+  game's own layers (Jordan's pick 12-01).
+- Check a place in the walker the game hands out (`PlayState(g)`), not opened as a town; door arrivals land at the room's
+  way out; `unova_figures.py <region>` after people change.
+- Lean checks (feedback_lean_checks): the batch's suite + galar_tools / galar_live3d + `run_par.sh quick` when shared
+  code changed. Playthrough **stretches from saves** with the shared `playthrough_saves_lib` (stops at once if a save is
+  missing); a quick `PT_MARKERS` marker check per mission; no long runs unless asked (feedback_full_playthrough).
+- Merge into main only through `kanto_handoff/merge_main.sh`; each green tip to the hub. Issues to the hub.
+- Close only when: every place walkable, Region Checklist column all yes / n/a, Journal complete, encyclopedia
+  walkthrough complete (feedback_close_criteria).
+
+## What Shield's file holds (probe 12-03; step 0 confirms)
+- Field: **12 big outdoor areas** `a_0101 .. a_1201` (+ `a_0802`, `a_1106`) - towns and routes share an area, so our
+  maps are cut from them by named place; **the Wild Area** `a_wr0101` (+ `_s0101`); battle stages `a_btl01..41`, each
+  naming its home (`a_btl02_r0101` = Route 1, `a_btl25_wr01` = Wild Area) - our battle backgrounds.
+- Rooms: `a_<place>_<kind><nn>`: places c = city, t = town, r = route, d = dungeon (d01-d06), pl (pl0101/0102/0110),
+  tr / bt (Battle Tower?); kinds g = Gym (g01xx front, g02xx, gx10 pitch), i = house / room, pc = Pokemon Center,
+  s = shop, h = hotel, b = ? (names from the text in 0a).
+- Per area: `bin/archive/field/area/{other,shader,texture}/a_*.gfpak` (GFLXPACK: gfpak.py) + loose
+  `bin/field/model/a_*/*.gfbmdl` / `.gfbmdli` (instanced; `coord_encountweed` = tall grass).
+- Resident: `placement.gfpak` (pkNX's SwSh placement zones: objects, NPCs, items, warps, wild spawns), `terrain.gfpak`,
+  `instance_obj.gfpak` (13 MB), skybox, lightpreset, data_table; `bin/field/param/symbol_encount*` (overworld wild
+  Pokemon), `bin/appli/townmap`, `bin/trainer/*` (315 trainers), `bin/script/amx`, `bin/message/English`.
+- Models are **GFBMDL** (Gen 8's older format, before PLA's Trinity): a new reader, the one big new tool.
+
+## Step 0. Tools (helper's first job; folder `kanto_handoff/galar_rom_tools/`)
+Carried from `hisui_rom_tools` (imported, not copied): plafs (NSP / NCA / RomFS - add Shield's paths, and the update's
+BKTR patch when it exists), gfpak + ooz (Oodle), bntx (BC1-7), pltext (Gen 8 text), fbs / fbpeek (pkNX schemas - SwSh's
+are in pkNX too), plview (live3d offscreen), plblockout's picture style. No new downloads expected.
+- 0a `swfs.py`: Shield's RomFS listing / extract to a cache outside git; place names so every area code has its name.
+- 0b `gfbmdl.py`: GFBMDL models + materials + `.gfbmdli` instances (pkNX / Switch-Toolbox layouts as reference only).
+  Check a sign's texture first (flip).
+- 0c Ground: how SwSh stores the ground (terrain.gfpak tiles vs one model per area) and where you can stand (collision /
+  navmesh) - **the biggest unknown**. Fallback: the walk grid from model geometry, as plagrid did.
+- 0d `swplace.py`: placement zones -> people (with story flags), items, hidden items, warps / doors, wild symbol
+  spawners, Max Raid dens, Gym puzzle objects.
+- 0e `swexport3d.py` -> `assets/sw_3d/<name>.npz` (compact format, camera B); `swgrid.py` walk grid; `galar_import.py`
+  PLACES -> `dev/builders/town_maps/galar_geo.json`.
+- 0f `swcontent.py`: trainers + teams, items, per-area wild tables (Wild Area by weather), dens.
+- 0g `swmusic.py`: area BGM (Wwise, as plamusic) - Postwick / Route 1 / Wedgehurst first.
+- 0h `swpeople.py`: every area's people (label, model) -> `galar_check/PEOPLE_LOOKS.md` (feeds People).
+- Suites `galar_tools`, `galar_live3d` (lean; lines in suites.txt).
+
+## Engine / main cards (shared; on main first)
+- `scene_of` "sw_3d/" + loader; REGION_START.GALAR rewired to the walked Postwick; menu-era Galar retired after the
+  pilot (as Hisui's item 5). Already there: compact live3d, camera B, follower gap, overworld wild + MATH catch, swarm-on-
+  the-map battles, walkable Gyms, BP facility, Hall of Fame.
+- New only if picked (questions 6): **Dynamax / Gigantamax** (3 turns, Max Moves) in Gym / League / raid battles; **Max
+  Raid dens on the Wild Area map** (menu-era MAX_RAID moves onto real dens); **Rotom Bike** on the shared rides (water
+  later); **Wild Area weather** per zone; Camp / curry, Watts, Digging Duo.
+
+## The batches (Sword/Shield story order; each closes its "not done yet" list before the next)
+Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild spawners there, its Gym
+walkable with its mission (feedback walkable Gyms), music, Journal chapter (Journal lane card), checks, encyclopedia notes.
+- **Pilot - Postwick + Route 1 + Wedgehurst:** your house (Mum), Hop's house, Leon's arrival + the starter pick
+  (Grookey / Scorbunny / Sobble), the first Hop battle, Route 1's wild + trainers, Wedgehurst (Center with its Mart
+  counter, the station, the way to Route 2), the Slumbering Weald gate (shut). Block-out first, then build. Suite
+  `galar_pilot` + a PT_MARKERS stretch.
+- **Batch 1 - Route 2, Professor Magnolia, Slumbering Weald, the train:** Magnolia's house + Sonia, the Weald's mist
+  battle, Hop battle 2, Wedgehurst station.
+- **Batch 2 - Wild Area south + Motostoke:** Rolling Fields, Dappled Grove, Watchtower Ruins, East / West Lake Axewell,
+  Axew's Eye, South Lake Miloch, Giant's Seat, Motostoke Riverbank; Motostoke (Budew Drop Inn, the opening ceremony,
+  Rose), Marnie + Team Yell, dens (if picked).
+- **Batch 3 - Route 3, Galar Mine, Route 4, Turffield (Milo, Grass):** the Wooloo-herding pitch, Bede, the geoglyph.
+- **Batch 4 - Route 5, Hulbury (Nessa, Water), Galar Mine No. 2:** the water-switch puzzle, Hop at Mine No. 2.
+- **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty
+  Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap, North Lake Miloch, Lake of Outrage; Hammerlocke first visit.
+- **Batch 6 - Route 6, Stow-on-Side (Allister, Ghost - Shield), Glimwood Tangle, Ballonlea (Opal, Fairy):** the masks
+  maze / Opal's quiz, the mural (Bede), the Tangle's light mushrooms.
+- **Batch 7 - Routes 7-8 (+ Steamdrift Way), Circhester (Melony, Ice - Shield), Route 9, Spikemuth (Piers, Dark):** the
+  pit-fall Gym, the alley run with Team Yell, Route 9 Tunnel, Circhester's Hero's Bath.
+- **Batch 8 - Hammerlocke Gym (Raihan, Dragon) to the Champion:** the double-battle pitch, Route 10, Wyndon (Rose Tower,
+  stadium, hotel), semi-finals (Marnie, Hop, Bede), Rose Tower + Oleana, the Energy Plant + Eternatus, the final vs Leon,
+  Hall of Fame + credits.
+- **Batch 9 - post-game:** Sordward + Shielbert across the stadiums, the Weald's legend (Shield: Zamazenta), Hop,
+  Champion Tournament rematches, the Battle Tower (BP, Leon), Sonia's lab, Ball Guy.
+- **Batches 10-11 (only if the update is dumped, questions 2): Isle of Armor** (Master Dojo, Mustard, Klara / Avery, Kubfu
+  -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
+  Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
+
+## People (fan 2D walking sheets; Jordan supplies or picks)
+Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
+(Gloria), Hop, Leon (a commission - check terms), Marnie (+ Izzyvicious' Gen 5 Marnie), Bea, Nessa, Sonia (+ v2,
+professor coat), Klara, Chairman Rose, Oleana, a Lass; `galarian overworld sprites.png` (+ shiny) for followers / wild;
+class sheets trCafemaster, trCameraman, trDancer_F, trDocotrF, trDoctorM, trFisherF, trGentleman, trMadame, trModel,
+trPokemonbreederF / M, trPostman, trReporter (source to note). Battle portraits: Showdown's Gen 8 set (credited).
+
+| Who | Role | Sheet? |
+|---|---|---|
+| Victor / Gloria | player (picked at start) | yes |
+| Hop | rival | yes |
+| Leon | Champion | yes (check terms) |
+| Mum; Hop's mum + grandparents | Postwick | **need** |
+| Professor Magnolia | Route 2 | **need** |
+| Sonia | assistant -> professor | yes (2 looks) |
+| Marnie | rival | yes |
+| Bede | rival -> Fairy Leader | **need** |
+| Chairman Rose, Oleana | Macro Cosmos | yes |
+| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | Nessa, Bea yes; **need** the rest |
+| Team Yell grunts M / F | Marnie's fans | **need** (stand-in today) |
+| Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | **need** (Rail Staff stand-in today) |
+| Sordward, Shielbert | post-game | **need** |
+| Ball Guy, Cara Liss, Digging Duo, Boutique / Hairdresser clerks, Battle Tower staff | services | **need** |
+| Center nurse + Mart clerk (Galar uniforms) | Centers | **need** |
+| Classes: Youngster, Lass (yes), Hiker, Backpacker, Worker, Pokemon Breeder (yes), Fisher F (yes), Gentleman (yes), Madame (yes), Model (yes), Cameraman (yes), Reporter (yes), Doctor (yes), Dancer F (yes), Cafe Master (yes), Postman (yes), Schoolkids, Musician, Police, Swimmers, office workers | trainers / townsfolk | partly |
+| DLC (questions 2): Mustard, Honey, Avery, Hyde, Peony, Peonia (+ Klara yes) | IoA / CT | **need** |
+Exact names and who stands where come from the file (0h) before Jordan is asked for sheets.
+
+## Region Checklist (artifact 61uNN8boZjeTBwRSFLyDyB): how Galar meets each row
+- **Battle backgrounds, the game's way:** Shield's own battle stages `a_btl01-41` live, else the field behind you. -> yes.
+- **Trainer battle portraits:** Showdown's Gen 8 set (credited). -> yes.
+- **Overworld sprites, no stand-ins:** People above; none left at close (Team Yell / Rail Staff today).
+- **Own music:** Shield's area BGM (0g). -> yes.
+- **Live 3D from the game's models:** 0b-0e. -> yes.
+- **Centers / Marts, one builder, own people:** SwSh's Center holds the Mart counter: one builder from `a_*_pc0101`,
+  each town's own people. -> yes.
+- **Walkable Gyms:** 8 Gyms with their missions + stadium. -> yes.
+- **Journal leads / Quest Book:** GALAR in guide.WALKED_REGIONS after the pilot (Journal lane); arcs per Gym + Darkest
+  Day + post-game; SIDE quests; Feats.
+- **Old menu buttons cleared:** menu-era Galar retired once replaced.
+- **Story gates checked:** badges, endorsement, Wild Area dens' star levels by badges, `galar_gates`.
+- **Canon content checker:** trainers / teams, items, hidden items, wild tables vs the file (`galar_canon`).
+- **Scripted playthrough to Champion:** Postwick to Leon, stretches from saves, 0 stuck.
+- **Post-title events played:** Sordward / Shielbert, the Weald legend, Hop.
+- **League rematch / Gym Leader rematches:** the Champion Tournament (no level scaling). -> yes.
+- **Battles turn by turn:** Hop, a Gym Leader, Eternatus, Leon, a raid (if picked).
+- **Old saves loaded:** menu-era Galar saves load (`galar_engine`).
+- **Hall of Fame record:** yes (Wyndon).
+- **Swarms / outbreaks:** Wild Area weather + dens + brilliant Pokemon on our swarm system. -> yes.
+- **Every species in one playthrough:** the dex picked (questions 9), `canon_species_galar`.
+- **Game Corner:** n/a.
+- **Battle facility with BP:** the Battle Tower + BP shop. -> yes.
+
+## Open questions for Jordan
+`questions/GALAR.md` 1-10, asked as cards by the hub.
+
+## Risks (honest)
+- Ground / collision: SwSh's field format is less studied than PLA's (0c). Fallback = geometry grid (worked for PLA).
+- GFBMDL is a second model reader (Trinity's doesn't carry over): 1-2 session-days for 0b.
+- The Wild Area is one huge area: cut by its named zones; the scene size cap matters.
+- DLC needs the update NSP dumped from Jordan's own Switch (questions 2); Sword-only Leaders need sheets with no file.
+- Sprites: ~25 named people without sheets.
+
+## Parked / out of scope
+- Camp / curry, Pokemon Jobs, Rotom Rally, League Card customising, online raids - unless questions 6 picks them.
