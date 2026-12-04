@@ -17,6 +17,31 @@ by the game's own named places. Story: Sword/Shield to Leon, post-game, Battle T
 SwSh (fixed, canon_levels). Dex: questions 9. Start: own region at a new game (Postwick) - REGION_START.GALAR exists from
 the menu era (questions 4).
 
+## Agreed (Jordan 12-03 by cards, questions/GALAR.md 1-11)
+- 1 Ryujinx's keys (his own Switch) unpack Shield. 2 Main game first; Jordan dumps the Shield update later -> DLC =
+  batches 10-11. 3 Shield is the base, with Sword's exclusives added (Bea, Gordie, Sword-only species).
+- 4 Galar has its own start at Postwick, its own team and storage; the menu-era Galar is retired once the walked one
+  replaces it. 5 Everything: story, post-game, Champion Tournament, Battle Tower.
+- 6 Built: **Dynamax / Gigantamax**, **Max Raid dens on the Wild Area** + **Wild Area weather changes the wild
+  Pokemon**, **Rotom Bike**. Not for now: Camp / curry, Watts / Digging Duo.
+- 7 Tiles are **2 m outdoors, 1 m in rooms and Gyms**; the measurement picture (Postwick at 2 m) is shown before the pilot.
+  8 The Wild Area is cut by its named zones. 9 The Galar dex (400).
+- 10 Helper galar-2 on step 0 (brief: side-session-notes/galar2_step0_brief.md). 11 Jordan gathers sheets; exact names
+  come from the file first (0h); stand-ins only until close.
+- Status: step 0 + pilot plan GO (12-03).
+
+## Pilot plan (after step 0's 0a-0e and the measurement picture)
+1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
+   the 2 m measurement picture -> Jordan OK (hub card).
+2. galar-2: export the three maps + rooms (your house, Hop's house, Wedgehurst Center, station, lab path; 1 m) with
+   doors from the file's warps, tall grass, walls; galar_tools / galar_live3d green.
+3. This session: engine card to main first (scene_of "sw_3d/", REGION_START.GALAR -> walked Postwick, hidden until the
+   pilot plays), then `town_maps/galar.py` + `src/world/galar_story.py`: Mum, Leon's arrival, the starter pick, Hop
+   battle 1, Route 1's trainers + wild (file tables), Wedgehurst to the Route 2 gate (shut). People from 0h's names;
+   stand-ins logged.
+4. Checks: suite `galar_pilot`, PT_MARKERS for the pilot's missions, a playthrough stretch from a save. Then the Journal
+   lane card, Region Checklist cells, and a tip to the hub.
+
 ## Menu-era Galar (kept until the walked region replaces it)
 - REGION_START.GALAR, own starters + opening (10-18); dex audit 96/96; Max Raid dens (`MAX_RAID` table + per-area
   `max_raid_den`, 5% Gigantamax slot); unpicked starters at 6% pre-League (10-23); title -> Postwick check (11-17).
