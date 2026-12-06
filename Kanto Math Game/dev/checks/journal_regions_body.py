@@ -147,8 +147,8 @@ check(story.feat_counts.get("JOHTO", {}).get("swarm", 0) == _before + 1, "a swar
 _sw.today = _real_today
 check(any(f["id"] == "swarm" for f in ft["JOHTO"]) and any(f["id"] == "rematches" for f in ft["ORRE"]),
       "Swarm Chaser where a region has swarms; Old Rivals in every region")
-check(all(any(f["id"] == "rematches" for f in ft[r]) for r in ft if not r.startswith("_") and r not in ("LUMIOSE", "HISUI")),
-      "every region has Old Rivals (not Lumiose or Hisui: Z-A and Legends: Arceus have no rematches)")
+check(all(any(f["id"] == "rematches" for f in ft[r]) for r in ft if not r.startswith("_") and r not in ("LUMIOSE", "HISUI", "GALAR")),
+      "every region has Old Rivals (not Lumiose, Hisui or Galar: Z-A, Legends: Arceus and Sword / Shield have no rematches)")
 
 print("Pokedex and Type Feats count only Pokemon caught in that region (Jordan 11-24)")
 at("NEW_BARK_TOWN")

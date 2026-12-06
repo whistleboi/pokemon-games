@@ -109,14 +109,7 @@ check(st._boss_spot() == tuple(_fl["boss_spot"]), f"Tapu Koko waits on the altar
 if hasattr(st, "draw"):
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_02_conflict.png")
 
-print("5) every place draws live: no walked tile over a gap in its 3D scene")
-from src.dungeon import live3d as _l3
-for _key in ("RUINS_OF_CONFLICT", "RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE", "HAINA_DESERT", "LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE"):
-    for _k, _m in [(_key, _tm[_key])] + [(_key + "/" + r, v) for r, v in (_tm[_key].get("rooms") or {}).items()]:
-        _p = (_m.get("roofs") or {}).get("_picture") or {}
-        _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-        _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-        check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
 
 print("6) 14b: Resolution Cave and the Battle Tree")
 RC = _tm["RESOLUTION_CAVE"]
@@ -148,11 +141,6 @@ _ent = next(((x, y) for y, r in enumerate(RC["art"]) for x, c in enumerate(r) if
 st = walked("RESOLUTION_CAVE", (_ent[0], _ent[1] + 1))
 if hasattr(st, "draw"):
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_03_resolution.png")
-for _k, _m in [("RESOLUTION_CAVE", RC), ("RESOLUTION_CAVE/inner", RC["rooms"]["inner"]), ("BATTLE_TREE", BT)]:
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
 
 print("7) 14c: Looker and Anabel's Ultra Beasts")
 _flags_at = {}
@@ -231,12 +219,6 @@ for _i, _w in enumerate(("ULTRA_SPACE_CLIFF", "ULTRA_SPACE_WATER", "ULTRA_SPACE_
     _ex = next((x, y) for y, r in enumerate(_tm[_w]["art"]) for x, c in enumerate(r) if c == "e")
     st = walked(_w, (_ex[0], _ex[1] - 1))
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_05_wilds{_i + 1}.png")
-for _w in _worlds:
-    _m = _tm[_w]
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-    check(not _h, f"{_w}: its scene covers every walked tile ({_h[:4]})")
 
 print("9) 14d: the title defenses")
 from src.world import alola_title as _at
@@ -300,9 +282,46 @@ for _i, _k in enumerate(_PN):
     st = walked(_k, _e)
     if hasattr(st, "draw"):
         st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_1{_i}_{_k.lower()}.png")
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_a4_lakes_plaza():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    print("A4) the Lakes, as Ultra Sun / Ultra Moon have them")
+    _um = {tuple(b["tiles"][0]): b["until"]["condition"] for b in T["ULAULA_MEADOW"].get("barred") or [] if "beat_alola_champion" in b["until"]["condition"]}
+    _ex = T["ULAULA_MEADOW"]["exits"]
+    _tile_of = lambda ch: next((x, y) for y, r in enumerate(T["ULAULA_MEADOW"]["art"]) for x, c in enumerate(r) if c == ch)   # noqa: E731
+    check("not:world:alola_story:version_sun" in _um[_tile_of("g")] and "world:alola_story:version_sun" in _um[_tile_of("h")],
+          "the meadow's path leads to the other side's lake (Moon side: the Sunne's; Sun side: the Moone's)")
+    _wh = [o for o in opts(T["ALTAR_SUNNE_MOONE"]["rooms"]["top"]) if o.get("text") == "Ultra Wormhole"]
+    check(sorted(o["event"]["travel"] for o in _wh) == ["LAKE_OF_THE_MOONE", "LAKE_OF_THE_SUNNE_MOONE"], "the altar's wormhole to your own side's lake")
+    _cz = [o for k in ("LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE") for o in opts(T[k]["rooms"]["lake4"]) if (o.get("event") or {}).get("flag") == "got_lake_cosmog"]
+    check(len(_cz) == 2 and all(any(c.startswith("world:alola_side:has_mon:79") for c in o["condition"]) for o in _cz),
+          "Cosmog only with your own legend in the party")
+    print("A4) Ultra Megalopolis's plaza, the gathering after the title")
+    um = T["ULTRA_MEGALOPOLIS"]
+    check(um["exits"].get("e") == "MEGALO_TOWER" and um.get("landings"), "the plaza, walked: the Warp Ride lands you there, the lift up the tower")
+    _af = T["ALOLA_POKEMON_LEAGUE"]["rooms"]["after"]
+    check(sum(1 for o in opts(_af) if o.get("text")) == 6 and any((sc.get("event") or {}).get("scene") == "hall_of_fame" for sc in _af.get("scenes") or []),
+          "the gathering after the title: Hau, Kukui and the Elite Four, then the Hall of Fame")
+
+
+_fold_a4_lakes_plaza()
 
 print(f"\n##### {len(fails)} failures")

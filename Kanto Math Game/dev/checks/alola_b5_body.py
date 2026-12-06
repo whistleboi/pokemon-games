@@ -241,16 +241,7 @@ _cmx = next((x, y) for y, r in enumerate(T8["art"]) for x, c in enumerate(r) if 
 check(getattr(g.current_state, "area_key", None) == "ALOLA_ROUTE_8" and _pl and abs(_pl[0] - _cmx[0]) + abs(_pl[1] - _cmx[1]) <= 2,
       f"out of the cave onto Route 8 by its mouth ({_pl}, the mouth at {_cmx})")
 
-print("7) every batch 5 map and room draws live: no walked tile over a gap in its 3D scene")
-from src.dungeon import live3d as _l3
-for _k in ("ALOLA_ROUTE_6", "ROYAL_AVENUE", "ALOLA_ROUTE_7", "WELA_VOLCANO_PARK", "DIVIDING_PEAK_TUNNEL", "ALOLA_ROUTE_8", "LUSH_JUNGLE"):
-    for _rk, _m in [(_k, _tm[_k])] + [(_k + "/" + r, v) for r, v in (_tm[_k].get("rooms") or {}).items()]:
-        _p = (_m.get("roofs") or {}).get("_picture") or {}
-        _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-        _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s']) if _sc else ["no scene"]
-        if _h:
-            check(False, f"{_rk}: {len(_h)} walked tiles over gaps ({_h[:4]})")
-check(True, "the scenes cover every walked tile (the maps and their rooms)")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
 
 print("8) the Battle Royal (Jordan 11-30): four Trainers at once - you, the Royal, Gladion, Hau")
 from src.states.battle_royal import BattleRoyalState

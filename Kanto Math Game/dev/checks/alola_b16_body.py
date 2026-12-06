@@ -42,12 +42,7 @@ def _team(battle, flag, area):
         return repr(e)
 
 
-def _scene_ok(key, m):
-    from src.dungeon import live3d as _l3
-    _p = (m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-    check(not _h, f"{key}: its scene covers every walked tile ({_h[:4]})")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
 
 
 print("1) 16a: Pikachu Valley, the Kantonian Gym")
@@ -95,8 +90,6 @@ from src.world import frontier as _fr
 _ag = _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency")
 _t = _fr.next_trainer(g, "agency")
 check(_ag and len(_t["team"]) == 3 and _t.get("levels") == [50, 50, 50], f"the Battle Agency: three a side at Lv. 50 ({_t.get('levels')})")
-for _k, _m in (("PIKACHU_VALLEY", PV), ("MALIE_CITY/kantonian_gym", KG)):
-    _scene_ok(_k, _m)
 
 print("3) 16b: the SM Totems' rematches, Totem Stickers, Zygarde Cells")
 _parts = [(k, None, m) for k, m in _tm.items()] + [(k, r, v) for k, m in _tm.items() for r, v in (m.get("rooms") or {}).items()]
@@ -145,5 +138,48 @@ _gt = [c for c in _hc if (c.get("event") or {}).get("flag") == "al_gren_calm"]
 _gg = [c for c in _hc if (c.get("event") or {}).get("flag") == "al_gren_done"]
 check(_gt and _gt[0]["event"]["battle"].get("totem") and _gg and _gg[0]["event"]["gift_ability"] == "BATTLEBOND",
       "Hau'oli's traveller: calm his Totem-sized Greninja, and it's yours - with Battle Bond")
+
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_a6_zygarde():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    from src.world import alola_side
+
+    class _S:
+        pass
+
+    st = _S(); st.game = g
+    said = []
+    show = lambda ls: said.append(list(ls))   # noqa: E731
+    print("A6) Zygarde as Ultra Sun / Ultra Moon have it")
+    _abr = T["ALOLA_ROUTE_16"]["rooms"]["aether_base"]
+    check(any((o.get("event") or {}).get("zygarde_split") for o in opts(_abr)), "the Aether Base's Reassembly Unit")
+    from src.pokemon.data import Pokemon
+    _team0 = list(story.player_team)
+    _cells0 = story.inventory.get("ZYGARDE_CELL", 0)
+    story.player_team[:] = [_team0[0], Pokemon(g.loader.fetch_specific(6001), g.assets)] if _team0 else [Pokemon(g.loader.fetch_specific(25), g.assets), Pokemon(g.loader.fetch_specific(6001), g.assets)]
+    alola_side.event(st, {"zygarde_split": True}, [], show)
+    check(story.inventory.get("ZYGARDE_CELL", 0) == _cells0 + 10 and len(story.player_team) == 1, "a 10% Zygarde splits into 10 Cells")
+    story.player_team[:] = _team0
+    story.inventory["ZYGARDE_CELL"] = _cells0
+
+
+_fold_a6_zygarde()
 
 print(f"\n##### {len(fails)} failures")

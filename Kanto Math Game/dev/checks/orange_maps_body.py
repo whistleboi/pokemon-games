@@ -1594,4 +1594,105 @@ story.inventory.pop("HM_CUT", None)
 if _had_cut:
     story.inventory["HM_CUT"] = _had_cut
 
+# ---------------------------------------------------------------- 32. sea ways in land on open water (12-06, hub)
+# A route's edge tiles are ways out when you step on them, so where 5.7's seam runs beside a line of rocks they cut the
+# strip into closed bits: from Shamouti you came out on Route 67 at (56,40) between two exits and rocks, and could only
+# go back (Route 56 into Route 66's north corner the same). Those seam tiles are left out; every way onto a route must
+# open onto more than a small nook, or onto another way out that goes somewhere else.
+from src.states.overworld import dungeon as _dg
+import json as _js
+_tm = _js.load(open("assets/town_maps.json", encoding="utf-8"))
+_D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+_boxed = []
+for _k, _m in _tm.items():
+    if not (isinstance(_m, dict) and _k.startswith("ORANGE_ROUTE_") and _m.get("art")):
+        continue
+    _f = _core.drawn_floor(_dg.art_recipe(_m), 0)
+    _ex = dict(_f.exits)
+    for _e, _to in _ex.items():
+        _best, _outs = 0, set()
+        for _dx, _dy in _D4:
+            _s = (_e[0] + _dx, _e[1] + _dy)
+            if _s in _ex or not _f.walkable(*_s):
+                continue
+            _seen, _todo = {_s}, [_s]
+            while _todo and len(_seen) <= 8:
+                _x, _y = _todo.pop()
+                for _ex2, _ey2 in _D4:
+                    _n = (_x + _ex2, _y + _ey2)
+                    if _n in _ex and _n != _e:
+                        _outs.add(str(_ex[_n]))
+                    if _n in _seen or _n in _ex or not _f.walkable(*_n):
+                        continue
+                    _seen.add(_n); _todo.append(_n)
+            _best = max(_best, len(_seen))
+        if _best and _best <= 8 and all(_o == str(_to) for _o in _outs):
+            _boxed.append((_k, _e))
+check(not _boxed, f"every way onto an Orange route opens onto its water, not a closed nook ({_boxed[:6]})")
+_r67 = _tm["ORANGE_ROUTE_67"]
+check(not any(f"56,{_y}" in _r67["edge_to"] for _y in (27, 33, 40, 41, 44))
+      and not any(f"47,{_y}" in _tm["SHAMOUTI_ISLAND"]["edge_to"] for _y in (27, 34, 40, 43)),
+      "...Shamouti and Route 67 meet only where the sea runs on (north of the rocks, and south of them from row 53)")
+
+# The islands the same (12-06, Jordan "Yes, check them"), walked as towns: a door, a ledge you hop down or a way out to
+# another place counts as a way on. Tangelo, Mikan, Mandarin North, Navel, Trovita, Pummelo and Tarroco had edge bits
+# of sea or sand reached only by their seam (Tarroco's east sand strip, Mikan's north strip); Pinkan, Seven Grapefruits
+# and Valencia's park gate (a ledge down) were already fine.
+_hms = {_h: story.inventory.get(_h) for _h in ("HM_SURF", "HM_CUT", "HM_ROCK_CLIMB", "HM_WATERFALL", "HM_STRENGTH")}
+for _h in _hms:
+    story.inventory[_h] = 1
+_iboxed = []
+for _k in BUILT:
+    if _area.get(_k, {}).get("area_type") != "town":
+        continue
+    _t = open_map(_k, next((v for v in _tm[_k]["exits"].values() if v in _area), None))
+    if not isinstance(_t, _WTS) or _t.area_key != _k:
+        continue
+    _pp, _t._people = _t._people, (lambda: {})
+    _ex = dict(_t.exits)
+    _gr = getattr(_t, "grid", None) or _t.rows
+    for _e, _to in _ex.items():
+        if str(_to).startswith(("ROOM", "OUT")):
+            continue
+        _best, _outs = 0, set()
+        for _dx, _dy in _D4:
+            _s = (_e[0] + _dx, _e[1] + _dy)
+            if _s in _ex or not _t._open(_s):
+                continue
+            _seen, _todo = {_s}, [_s]
+            while _todo and len(_seen) <= 12:
+                _x, _y = _todo.pop()
+                for _ex2, _ey2 in _D4:
+                    _n = (_x + _ex2, _y + _ey2)
+                    if _n in _ex and _n != _e:
+                        _outs.add(str(_ex[_n]))
+                    elif 0 <= _n[1] < len(_gr) and 0 <= _n[0] < len(_gr[_n[1]]) and _gr[_n[1]][_n[0]] in _dart.LEDGES:
+                        _outs.add("ledge")
+                    if _n in _seen or _n in _ex or not _t._open(_n):
+                        continue
+                    _seen.add(_n); _todo.append(_n)
+            _best = max(_best, len(_seen))
+        if _best and _best <= 12 and all(_o == str(_to) for _o in _outs):
+            _iboxed.append((_k, _e))
+    _t._people = _pp
+for _h, _v in _hms.items():
+    if _v:
+        story.inventory[_h] = _v
+    else:
+        story.inventory.pop(_h, None)
+check(not _iboxed, f"...and every way onto an Orange island opens onto the island, not a closed bit of its edge ({_iboxed[:6]})")
+check("47,13" not in _tm["TARROCO_ISLAND"]["edge_to"] and "40,0" not in _tm["MIKAN_ISLAND"]["edge_to"],
+      "...Tarroco's east sand strip and Mikan's north strip are no longer ways in from the sea")
+
+
+# ---------------------------------------------------------------- 33. swimmers in the water, the rest on land (12-06, Jordan)
+# Kanto's scan (kanto_maps 12-06), with one change: 5.7's Fishermen stand on a sandbar's edge tile with the sea on two
+# sides (Barny on Route 50, Ned on Route 53, Chip on Route 54 - checked on 5.7's own picture), so a land trainer is wrong
+# only with no land beside them at all, a Swimmer only with no water beside them.
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _seen_tr = ls_trainers(BUILT, _tm, ls_pool_classes(), rule="none_beside")
+_mon_wrong, _ = ls_mons(BUILT, _tm, rule="none_beside")
+check(_seen_tr > 100 and not _wrong, f"Orange: every Swimmer is in the water and every other trainer on land ({_seen_tr} looked at) {_wrong[:6]}")
+check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
+
 print(f"##### {len(fails)} failures")

@@ -106,9 +106,14 @@ class RouteLive:
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
         py = self._dl_height(fx, fy)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
-        yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if getattr(sc, "indoor", False):   # (indoors: looking north, never turned - third_cam.fixed, 12-06)
+            yaw = self._tp_yaw = 0.0
+        else:
+            yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         self._dl_yaw = yaw
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        m = getattr(self, "_live_map", None) or {}
+        fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self)   # (a map's fog; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
@@ -206,10 +211,10 @@ class RouteLive:
         h = self._dl_height
         sprites, shadows, emotes = [], [], []
 
-        def put(img, fx, fy, lift=0.0):
+        def put(img, fx, fy, lift=0.0, tall=None):
             if img is not None:
                 from src.states.overworld.dungeon import live_height
-                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
         for (x, y), what in f.decor.items():   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
@@ -271,7 +276,7 @@ class RouteLive:
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
         _keep = self.facing
-        self.facing = _third.facing(self.facing, getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
+        self.facing = _third.facing(_third.face8(self), getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         finally:
@@ -294,7 +299,14 @@ class RouteLive:
             (ax, ay), (bx, by) = self.partner_from, self.partner
             way = (self.run.player[0] - bx, self.run.player[1] - by)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            put(self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way), ax + (bx - ax) * k, ay + (by - ay) * k)
+            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
+            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
+            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
+            if _dn > 0.1:
+                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
+            _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
+            from src.states.overworld.dungeon import follower_height
+            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []

@@ -374,7 +374,151 @@ _after["scenes"] = [{"trigger": "enter", "condition": [ALOLA_CHAMP, "not:al_hall
 _lg["rooms"]["after"] = _after
 _abx, _aby = max(((x, y) for y, r in enumerate(_after["art"]) for x, c in enumerate(r) if c in '."s'), key=lambda t: (t[1], -t[0]))
 _pad15(_after, (_abx, _aby), "champion", _art_near(_cr, 10, 10))   # (the stairs back down to the chamber)
-_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather"],
+_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather", "not:al_hall_of_fame"],   # (the first title only:
+             #  a save Champion before the gathering, and every title defense after, skip it - Checks found b18's defense Hall of Fame cut off, 12-06)
              "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
              "room": ["after", _ax, _ay]})
 _hof.pop("event", None)
+
+# (12-06, Jordan: an item ball drew as a stand-in scientist - Alola's balls had no look of their own, so the figure
+#  lookup fell back to a townsperson. Every "Poke Ball" on Alola's maps - the Electrode posing as one too - wears Black
+#  2's item ball, as Kalos's do.)
+_balls_n = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("text") == "Poke Ball" and not _o.get("_look"):
+                _o["_look"] = "sheet:b2_item_ball.png"
+                _balls_n += 1
+print("  (after closing: %d item balls given the item-ball look)" % _balls_n)
+
+# (12-06, Jordan: who's the Magikarp ferry man? In USUM the S.S. Magikarp is the Seafolk Village chief's boat, and he
+#  takes you across himself: the Exeggutor Island "Boatman" is the chief now. Both wear SoulSilver's old ship captain,
+#  Jordan's pick of the sheets we have.)
+for _mk in ("SEAFOLK_VILLAGE", "EXEGGUTOR_ISLAND"):
+    for _o in _opts19(MAPS[_mk]):
+        if _o.get("text") in ("Boatman", "Seafolk Chief"):
+            _o["text"] = "Seafolk Chief"
+            _o["_look"] = "sheet:hg_captain.png"
+            _ev = _o.get("event") or {}
+            _ev["lines"] = [l.replace("Boatman:", "Chief:") for l in _ev.get("lines") or []]
+# (Faba at Aether Paradise wore the Employees' sheet; his own everywhere else.)
+for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("rooms") or {}).values()):
+    for _o in _opts19(_part):
+        if str(_o.get("text", "")).startswith("Aether Branch Chief Faba"):
+            _o["_look"] = "sheet:al_faba.png"
+
+# (12-06, alola_pilot's one live-scene loop over every place: a walked tile past the scene's edge in the Shady House's
+#  north-west room - beside its doorway - would drop the room to its flat picture. Shut, as alola_holes.json does outdoors.)
+_snw = MAPS["PO_TOWN"]["rooms"]["shady_nw"]
+_snw["art"][7] = _snw["art"][7][:11] + "c" + _snw["art"][7][12:]
+
+# (12-06, Jordan: Mina says she's on the roof - USUM part 22: she greets you "from the roof of the Wailord ship", the
+#  restaurant ship on the village's west side. Ultra Moon's own spot for her is the deck by the village middle. Her spot
+#  now: the deck beside the Wailord ship, drawn up on its roof in 3D (walk_town "perch": [x, y, height] - the roof's
+#  top from the ship's model, about 6.7 tiles over the deck).)
+def _move_person(m, frm, to, extra):
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    i = ns.index((frm[1], frm[0]))
+    opt = m["people"].pop(i)
+    m["art"][frm[1]] = m["art"][frm[1]][:frm[0]] + "." + m["art"][frm[1]][frm[0] + 1:]
+    for c in (opt if isinstance(opt, list) else [opt]):
+        if isinstance(c, dict):
+            c.update(extra)
+    _add_person(m, to[0], to[1], opt)
+
+
+_sv = MAPS["SEAFOLK_VILLAGE"]
+_mina_at = next((x, y) for y, r in enumerate(_sv["art"]) for x, c in enumerate(r) if c == "N"
+                and any(isinstance(o, dict) and o.get("text") == "Mina" for o in (lambda q: q if isinstance(q, list) else [q])(
+                    _sv["people"][sorted((b, a) for b, rr in enumerate(_sv["art"]) for a, cc in enumerate(rr) if cc == "N").index((y, x))])))
+_move_person(_sv, _mina_at, (15, 29), {"perch": [11, 31, -5.9]})
+# ... and when you reach the village middle the camera looks up at her on the roof for her greeting (Jordan's pick:
+# walk_town's scene "look" takes a height now - [x, y, height]), then comes back to you.
+_mina_opt = next(c for o in _sv["people"] for c in (o if isinstance(o, list) else [o])
+                 if isinstance(c, dict) and c.get("text") == "Mina" and "not:al_seafolk_mina" in (c.get("condition") or []))
+_sv.setdefault("scenes", []).append(
+    {"trigger": {"zone": [29, 18, 38, 28]}, "condition": ["not:al_seafolk_mina"], "flag": "al_seafolk_mina",
+     "cast": [{"person": "Mina", "look": [11, 34, -5.9], "lines": list(_mina_opt["event"]["lines"])}]})
+
+# (12-06, Jordan: the Centers' Mart clerks were stand-ins - no look of their own, so the townsperson fallback. No fan-made
+#  Sun / Moon clerk sheet found (sources, PokeCommunity); Alola's townsfolk wear Kalos's fan sheets, so the Mart clerks
+#  (Centers, the Thrifty Megamart, every "Shop" counter) wear Kalos's Mart clerk, as Seafolk's Z-Noodles already does.)
+_clerks = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("action") == "SHOP" and str(_o.get("text", "")).strip() == "Shop" and not _o.get("_look"):
+                _o["_look"] = "sheet:kx_clerk.png"
+                _clerks += 1
+print("  (after closing: %d Mart clerks in Kalos's clerk sheet)" % _clerks)
+
+# ---------------------------------------------------------------- swimmers in the water, everyone else on land (12-06)
+# Jordan (via the hub): "swimming trainers and pokemon cannot be on land, and vice versa". Alola's route trainers stand
+# where the build put them (Ultra Moon's own spots are parked, A1), and a few landed wrong:
+#  - Swimmers on dry ground move to the nearest open water (Route 14's Keoni beside him; Route 12's Sara to its southern
+#    sea). In USUM a Swimmer is always out in the sea; a Surfer walks the beach with a board (stays on land).
+#  - Black Belts out at sea: Hano Beach's Ross to the nearest sand; Melemele Sea's Francis onto the rock islet beside him
+#    (USUM's Black Belts train on rocks out at sea; the sea map has no shore).
+#  - Poni Breaker Coast's Swimmer Derek stays on the shore: the coast's sea isn't walked. (Swimsuit walker, as on a beach.)
+# Every Swimmer standing in the water draws as Platinum's swimmer - a head in the water - not Kalos's beach walker
+# (dungeon_sprites trainers_ALOLA "name:" sheets / a person's look).
+def _move_spot(m, name, to, gk):
+    rows = [list(r) for r in m["art"]]
+    _g = GEO[gk]["rows"]
+    xs = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "X"]
+    spots = list(zip(xs, m["trainer_spots"]))
+    moves = dict(m.get("moves") or {})
+    out = []
+    for (x, y), n in spots:
+        if n == name:
+            rows[y][x] = _g[y][x] if _g[y][x] in '."so' else "."   # (the ground the file has there: the sea stays sea)
+            mv = moves.pop("%d,%d" % (x, y), None)
+            x, y = to
+            rows[y][x] = "X"
+            if mv is not None:
+                moves["%d,%d" % (x, y)] = mv
+        out.append((y, x, n))
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted(out)]
+    m["moves"] = moves
+
+
+def _nearest(m, at, ok):
+    return min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in ok),
+               key=lambda t: (abs(t[0] - at[0]) + abs(t[1] - at[1]), t[1], t[0]))
+
+
+_move_spot(MAPS["ALOLA_ROUTE_14"], "Swimmer Keoni", _nearest(MAPS["ALOLA_ROUTE_14"], (68, 24), "o"), "ALOLA_ROUTE_14")
+_move_spot(MAPS["ALOLA_ROUTE_12"], "Swimmer Sara", _nearest(MAPS["ALOLA_ROUTE_12"], (75, 85), "o"), "ALOLA_ROUTE_12")
+_move_spot(MAPS["HANO_BEACH"], "Black Belt Ross", _nearest(MAPS["HANO_BEACH"], (50, 41), '."s'), "HANO_BEACH")
+_move_spot(MAPS["MELEMELE_SEA"], "Black Belt Francis", (70, 41), "MELEMELE_SEA")   # (the islet's rock, sea all round)
+MAPS["MELEMELE_SEA"].setdefault("rock_spots", []).append([70, 41])   # (a trainer standing on a rock out at sea: the land check)
+# (Hau'oli Outskirts' Swimmer Natasha out into the sea off the beach; Route 8's Karate Family stand on the rock out in the
+#  sea there, as in USUM - reached by Lapras.)
+_ho = MAPS["HAUOLI_OUTSKIRTS"]
+_nat = next((x, y) for y, r in enumerate(_ho["art"]) for x, c in enumerate(r) if c == "N" and (x, y) == (47, 42))
+_move_person(_ho, _nat, _nearest(_ho, _nat, "o"), {})
+MAPS["ALOLA_ROUTE_8"].setdefault("rock_spots", []).append([2, 65])
+# the Swimmers who are people (a battle of their own) and stand in the water: Platinum's swimmer sheet
+_SWIM_SEA = "o"
+_sw_people = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        _a = _part["art"]
+        _ns = sorted((y, x) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N")
+        for (y, x), _p in zip(_ns, _part.get("people") or []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if not isinstance(_o, dict):
+                    continue
+                _b = (_o.get("event") or {}).get("battle") or {}
+                if "SWIMMER" not in str(_b.get("class") or "").upper():
+                    continue
+                _sea = sum(1 for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                           if 0 <= v < len(_a) and 0 <= u < len(_a[v]) and _a[v][u] in _SWIM_SEA)
+                if _sea >= 2:
+                    _o["_look"] = "sheet:pt_swimmerw.png" if "swimmerf" in str(_b.get("sprite") or "") else "sheet:pt_swimmerm.png"
+                    _sw_people += 1
+print("  (swimmers: %d in the water as Platinum's swimmer)" % _sw_people)
+# Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
+_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (37, 25), {})

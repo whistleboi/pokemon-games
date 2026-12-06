@@ -9,6 +9,7 @@ empty save slot as ALL CHAMPIONS; no other file is touched.
 
     python dev/tools/make_all_champions_save.py [--to ALOLA]
 """
+import json
 import os
 import re
 import sys
@@ -39,6 +40,8 @@ CODE_FLAGS = {
 }
 # Key items the story gives in code.
 CODE_ITEMS = {"KANTO": ["SILPH_SCOPE", "POKE_FLUTE"]}
+# Key items the story takes back in code (grant_gifts leaves them out): Oak takes his parcel (town_story).
+CODE_TAKEN = {"KANTO": ["OAKS_PARCEL"]}
 # Optional legendary battles a gate somewhere mentions, but the story doesn't need (no post-game, no extras).
 SKIP_FLAGS = {"UNOVA_ROUTE_22_boss_defeated", "MISTRALTON_CAVE_boss_defeated", "VICTORY_ROAD_UNOVA_boss_defeated"}
 HOENN_VERSION = "OMEGA_RUBY"
@@ -302,6 +305,64 @@ def finish_story(game, region):
     return [m["id"] for m in left]
 
 
+def _events(o):
+    """Every event (a dict with "gift_item" or "take_item") inside o."""
+    if isinstance(o, dict):
+        if isinstance(o.get("gift_item"), dict) or isinstance(o.get("take_item"), dict):
+            yield o
+        for v in o.values():
+            yield from _events(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _events(v)
+
+
+def grant_gifts(game, regions):
+    """What the finished story steps hand you (12-06, Jordan found no Route 19 in Kanto: finish_story marks the steps done
+    but never ran their gifts, so HM Surf and the rest were missing). Every event whose "flag" is set gives its gift_item
+    (and takes its take_item back, as in play: Oak's Parcel is delivered); every HM an event of a beaten region gives goes
+    in even if its own flag wasn't set (HMs are all before the title: Johto's Surf at the theatre, Hoenn's from Wally's
+    dad, Sinnoh's at Celestic); Alola's ride Pokemon too (hms.RIDE_FLAGS / RIDE_ITEMS). Returns the items added."""
+    from src.world import hms
+    story = game.story_manager
+    flags, bag = story.story_flags, story.inventory
+    prog = game.loader.area_data.get("STORY_PROGRESSION", {})
+    try:
+        maps = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        maps = maps.get("maps", maps)
+    except (OSError, ValueError):
+        maps = {}
+    beaten = set(regions)
+    give, take = {}, {}
+    for area in set(prog) | set(maps):
+        here = story.area_region(area) in beaten
+        for ev in list(_events(prog.get(area))) + list(_events(maps.get(area))):
+            done = bool(ev.get("flag")) and bool(flags.get(ev["flag"]))
+            for item, n in (ev.get("gift_item") or {}).items():
+                if item in ("balls", "money") or not isinstance(n, int):
+                    continue
+                if done or (here and item.startswith("HM_")):
+                    give[item] = max(give.get(item, 0), n)
+            for item, n in (ev.get("take_item") or {}).items():
+                if done or here:   # (a beaten region took it back somewhere in its story: Oak's Parcel)
+                    take[item] = take.get(item, 0) + (n if isinstance(n, int) else 1)
+    for region in beaten:
+        take.update({it: 1 for it in CODE_TAKEN.get(region, [])})
+        give.update({it: 1 for it in (hms.RIDE_ITEMS.get(region) or {}).values()})
+        if region == "ALOLA":
+            for f in (hms.RIDE_FLAGS.get(region) or {}).values():
+                for one in ([f] if isinstance(f, str) else f):
+                    flags[one] = True
+    added = []
+    for item, n in give.items():
+        if item in take:
+            continue   # (given, then handed back in the story)
+        if bag.get(item, 0) <= 0:
+            bag[item] = n
+            added.append(item)
+    return added
+
+
 def team_for(game, region, starter, starters=()):
     """The first partner (fully evolved), then the region's strongest of five other types (not
     the other first partners)."""
@@ -393,6 +454,8 @@ def main():
     story.current_area_key = story.get_region_start(last).get("start_area")
     story.use_region_store(last)
     story.active_badge_region = last
+    got = grant_gifts(g, order)   # (12-06, Jordan: no Route 19 - the steps were marked done but their gifts never handed over)
+    print(f"gifts handed over: {len(got)} {sorted(got)}")
     g.update_save_data()
     g.data.data["save_name"] = NAME
     g.data.data["save_area"] = prog[story.current_area_key].get("route_name", story.current_area_key.title())

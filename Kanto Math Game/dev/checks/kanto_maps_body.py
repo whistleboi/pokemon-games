@@ -2163,6 +2163,19 @@ _shiny = next(o for o in _tm["PALLET_TOWN"]["rooms"]["lab"]["people"][0] if o.ge
 check(not _shiny.get("color") and _shiny.get("condition") == "received_pokedex_kanto",
       "Oak's Shiny Charm offer (all 251) is plain, not gold, and only once you have a Pokedex (hub 11-29)")
 
+# Swimmers in the water, everyone else on land (Jordan 12-06: FireRed stood Route 19's Swimmers on the beach). A trainer's
+# own spot (X) hides its ground, so its four neighbours decide: water on most sides is the sea. Swimmers, Tubers, Sis and Bro (their
+# sprites are a head in the water, a child in a float ring) must be in the sea; any other trainer, and every Pokemon or
+# person standing on a map (N), must not be - except Water and Flying Pokemon, and sea-only kinds stay off the land.
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _ = ls_trainers(BUILT, _tm, ls_pool_classes())
+check(not _wrong, f"Kanto and Sevii: every Swimmer and Tuber is in the water and every other trainer on land {_wrong[:6]}")
+check([tuple(_xs) for _xs in [[(x, y) for y, r in enumerate(_tm["KANTO_ROUTE_19"]["art"]) for x, c in enumerate(r) if c == "X"][:2]]] == [((16, 11), (12, 14))]
+      and _tm["KANTO_ROUTE_19"]["trainer_spots"][:2] == ["Reece", "Richard"],
+      "Route 19's Swimmers Reece and Richard swim off the beach (16, 11) and (12, 14), not on the sand (Jordan 12-06)")
+_mon_wrong, _ = ls_mons(BUILT, _tm)
+check(not _mon_wrong, f"Kanto and Sevii: no sea Pokemon standing on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
+
 
 print(f"##### {len(fails)} failures")
 for m in fails:

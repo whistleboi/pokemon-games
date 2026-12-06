@@ -36,6 +36,38 @@ check(_sc is not None and list(_sc.cam)[:3] == [52.0, 22.0, 30.0], "Iki Town dra
 _open = sum(r.count(".") + r.count('"') for r in _tm["IKI_TOWN"]["art"])
 check(_open > 1000, f"Iki Town's walk area from the game's floor and walls ({_open} open tiles)")
 
+# (12-06, Checks' review: ONE live-scene test for all of Alola - every town map with Ultra Moon's scene and every room of
+#  it: the scene has ground under every walked tile, else the place drops to its flat picture. Was copied in b5, b10,
+#  b13, b14 x4, b15, b16. Also the check that Scene.holes' vectorised rewrite answers as before.)
+_gaps, _n3d = [], 0
+for _key, _mm in _tm.items():
+    for _rk, _m in [(_key, _mm)] + [(_key + "/" + r, v) for r, v in (_mm.get("rooms") or {}).items()]:
+        _p = (_m.get("roofs") or {}).get("_picture") or {}
+        if not str(_p.get("f") or "").startswith("sm_ground/"):
+            continue
+        _n3d += 1
+        _s3 = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+        _h = _s3.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _s3 else ["no scene"]
+        if _h:
+            _gaps.append((_rk, _h[:4]))
+check(_n3d > 300 and not _gaps, f"every Alola place and room ({_n3d}) has its scene's ground under every walked tile ({_gaps[:5]})")
+# (12-06: an Alola scene shows the sky past its edge, not the dark gap SoulSilver's block seams need)
+_cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
+_img = _sc.render((96, 64), _cam)
+check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)), "the sky behind Alola's 3D view, not the gap colour")
+
+# (12-06, Jordan via the hub: swimmers in the water and everyone else on land - the shared scan, dev/checks/land_sea_lib.py.
+#  Alola's own: a Surfer is USUM's beach class (either ground); Poni Breaker Coast's Swimmer Derek stays ashore (that
+#  coast's sea isn't walked) - not looked at; rock_spots (Francis's, the Karate Family's) are land; battling people too; Wishiwashi, Bruxish and Dhelmise are sea-only too.)
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
+KEYS = [k for k, m in _tm.items() if str(((m.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")]
+_cls12 = ls_pool_classes()
+_cls12.get("PONI_BREAKER_COAST", {}).pop("Swimmer Derek", None)   # (ashore: not looked at; Francis's rock is in rock_spots)
+_wrong, _n = ls_trainers(KEYS, _tm, _cls12, free=("TUBER", "SURFER", "POKEMON"), people=True)   # (POKEMON: a wild one met on the map - ls_mons looks at those)
+check(not _wrong, f"Alola: every Swimmer in the water, every other trainer on land ({_n}) {_wrong[:6]}")
+_mw, _ = ls_mons(KEYS, _tm, sea_only=LS_SEA_ONLY | {746, 779, 781})
+check(not _mw, f"Alola: no sea Pokemon on land, no land Pokemon out on the sea {_mw[:6]}")
+
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))
 check(isinstance(t, _WTS) and t.area_key == "IKI_TOWN" and t.own_map, f"in Iki Town on its own map ({type(t).__name__})")
@@ -264,5 +296,37 @@ check(set(_r1d) == {"734", "10", "427"} and set(_r1n) == {"2001", "10", "427"},
 _os = _ad["STORY_PROGRESSION"]["HAUOLI_OUTSKIRTS"]["grass_pool_percentages"]
 check(_os == "HAUOLI_OUTSKIRTS_PERCENTAGES" and {"731", "736", "172"} <= set(_ad[_os]),
       f"the outskirts' grass: Pikipek, Grubbin, Pichu and the rest ({_ad[_os]})")
+
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_looks():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    print("12-06) looks: Alola's people sized as people, item balls as balls")
+    from src.states.overworld import dungeon as _dg
+    check(_dg.person_scale("al_lillie.png", 64, 64) == _dg.PERSON_H / 44, "Alola's fan sheets (al_) scale to one adult height, as Kalos's")
+    _bare = [(k, rk) for k, m in T.items() for rk, r in [(None, m)] + list((m.get("rooms") or {}).items())
+             if str(((r.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")
+             for o in opts(r) if o.get("text") == "Poke Ball" and not o.get("_look")]
+    check(not _bare and FIG.get("ROCKET_CASTLE:Poke Ball", {}).get("sheet") == "b2_item_ball.png",
+          f"every Alola item ball wears the item-ball look, not a stand-in person ({_bare[:3]})")
+
+
+_fold_looks()
 
 print(f"\n##### {len(fails)} failures")

@@ -1,6 +1,6 @@
 # Every check suite: name, owner (the Dev Map lane that writes and fixes it), tags. Read by run.sh / run_par.sh / run_all.sh
 # (suites_lib.sh). Checks branch, 11-24: kanto_handoff/ROADMAP_CHECKS.md.
-#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos
+#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos, galar
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
@@ -65,6 +65,7 @@ rides                  systems  world,walk
 world_events           systems  story,quick
 held_more              systems  battle
 eight_ways             systems  world,live3d
+fog3d                  systems  world,live3d
 catch_date             systems  saves,quick
 battle_intros          systems  battle,look
 medal_rally            systems  items,quick
@@ -357,7 +358,7 @@ alola_b15              alola    story
 alola_b16              alola    story
 alola_b17              alola    story
 alola_b18              alola    story
-alola_open             alola    story
+gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
 alola_b19_world        alola    story
 alola_b19_battle       alola    story
 alola_b19_scripts      alola    story
@@ -385,3 +386,8 @@ hisui_b7               hisui    story,maps
 hisui_b8               hisui    story,maps
 hisui_b9               hisui    story,maps
 hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, Prelude Beach to the credits by the marker; default leg to hisui_m8, PT_FULL=1 the whole story)
+
+# galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
+galar_tools            galar    canon,report
+galar_live3d           galar    live3d
+galar_story            galar    story,start   # (12-06: Galar walked from a new game - the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (the Weald, Route 2, Magnolia); only what galar_playthrough can't show, once it exists)

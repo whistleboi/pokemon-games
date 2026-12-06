@@ -1,0 +1,115 @@
+"""Galar's own story mechanics on its walked maps (12-06, batch 1: Sword / Shield's opening, in our words).
+
+{"world": "galar_story", "wild_fixed": [species, level]}: a wild Pokemon that jumps out at a set spot (the Slumbering
+Weald's Skwovet and Rookidee, as Shield's script has them on the way in) - a wild battle you can win, run from or catch in.
+
+{"world": "galar_story", "mist": {"id", "level"}}: the Slumbering Weald's mist battle (Shield's MAIN_EV0160). A
+Pokemon shown only as "?????" stands in the fog: no move of yours touches it, you can't run, the Bag stays shut, it only
+howls, and after three turns the mist swallows everything and the battle ends (Bulbapedia's walkthrough, part 1). Shield's
+is Zamazenta. Nothing is won or lost; the event's flag says it happened.
+
+{"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
+item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
+"""
+MIST_TURNS = 3
+
+
+def event(state, ev, lines, show):
+    if ev.get("wild_fixed"):
+        return _wild_fixed(state, ev, lines)
+    if ev.get("mist"):
+        return _mist(state, ev, lines)
+    if ev.get("starter_item"):
+        return _starter_item(state, ev, lines, show)
+    show(lines or ["..."])
+    return True
+
+
+def _back(state, battle):
+    if hasattr(state, "_play_data"):   # (a walked route: back to it as it was)
+        battle.play_state_data = state._play_data()
+    else:
+        battle.back_to_town = True
+
+
+def _wild_fixed(state, ev, lines):
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    pid, level = ev["wild_fixed"][:2]
+    mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
+    mon.level = int(level)
+    mon.current_hp = mon.get_max_hp()
+
+    def go():
+        battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key)
+        _back(state, battle)
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+    return True
+
+
+def mist_battle_class():
+    from src.states.battle import WildBattleState
+
+    class MistBattle(WildBattleState):
+        """The Weald's fog battle: see the module's notes."""
+        mist_turns = MIST_TURNS
+
+        def _use_move(self, attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp):
+            used = self.game.assets.get_text("used_move", name=att_label, move=name.replace("-", " "))
+            if attacker is self.opponent_pokemon:
+                return 0, [f"{att_label} let out a piercing howl!", "The mist grew thicker..."], False
+            return 0, [used, "...but it passed straight through, as if into the mist!"], False
+
+        def handle_run(self):
+            self.show_message("You can't escape! The mist is everywhere!", callback=self.return_to_menu)
+
+        def _open_bag(self):
+            self.show_message("There's no time for that!", callback=self.return_to_menu)
+
+        def resolve_turn(self, player_was_correct):
+            super().resolve_turn(player_was_correct)
+            if self.turn_count >= self.mist_turns:
+                self.turn_actions.append(self._mist_over)
+
+        def _mist_over(self):
+            self.turn_actions.clear()
+            self.show_message(["The mist rolled in thicker than ever...", "Everything went white..."],
+                              callback=self.on_flee_complete)
+
+    return MistBattle
+
+
+def _mist(state, ev, lines):
+    from src.pokemon.data import Pokemon
+    from src.states.overworld.common import _say_then
+    game, b = state.game, ev["mist"]
+    raw = dict(game.loader.fetch_specific(int(b["id"])))
+    raw["name"] = raw["display_name"] = b.get("name") or "?????"
+    mon = Pokemon(raw, game.assets, size_mult=2.0)
+    mon.level = int(b.get("level", 70))
+    mon.current_hp = mon.get_max_hp()
+
+    def go():
+        battle = mist_battle_class()(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
+                                     is_boss_battle=True)
+        _back(state, battle)
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+    return True
+
+
+def _starter_item(state, ev, lines, show):
+    from src.states.overworld.common import _region_starter_id
+    game = state.game
+    sid = _region_starter_id(game)
+    fam = {811: 810, 812: 810, 814: 813, 815: 813, 817: 816, 818: 816}
+    item = ev["starter_item"].get(str(fam.get(int(sid or 0), sid))) or "CHARCOAL"
+    bag = game.story_manager.inventory
+    bag[item] = bag.get(item, 0) + 1
+    name = item.replace("_", " ").title()
+    show(list(lines or []) + ["Leon: Here - a little something for your partner. It'll power up its moves!",
+                              "{} received a {}!".format(getattr(game, "player_name", None) or "You", name)])
+    return True

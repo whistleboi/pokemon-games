@@ -119,13 +119,40 @@ for _flags, _want in (((), "docks"), (("al_a2_dock1", "al_a2_dock2", "al_a2_dock
     _now = (_names[_i] if _i < len(_names) else "") or "docks"
     check((_want == "docks") == (_i == 0), f"into the lift {'before' if not _flags else 'after'} the six: floor {_i} ({_now})")
 
-print("5) every new room draws live: no walked tile over a gap in its 3D scene")
-from src.dungeon import live3d as _l3
-for _rk in ("b2_lift", "b2_hall", "lab_a", "lab_b", "mansion_hall", "mansion_room"):
-    _m = R[_rk]
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s']) if _sc else ["no scene"]
-    check(not _h, f"{_rk}: its scene covers every walked tile ({_h[:4]})")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
+
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_a3_aether():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    print("A3) Aether Paradise")
+    ap = T["AETHER_PARADISE"]
+    check(sorted(set(gifts(ap)) & {"RARE_CANDY", "X_SP_ATK", "TM175"}) == ["RARE_CANDY", "TM175", "X_SP_ATK"],
+          "the docks' Rare Candy, X Sp. Atk and TM06 Toxic (ours TM175)")
+    check(any("al_darkinium" in (o.get("condition") or []) for o in opts(ap) if "TM175" in json.dumps(o)),
+          "the TM waits for Nanu's grand trial")
+    check("MAX_REVIVE" in gifts(ap["rooms"]["b2_lift"]), "Hau's Max Revive on B2F")
+    check("STICK" in gifts(ap["rooms"]["entrance"]), "the Employee's Stick on 1F")
+    check(any(s.get("flag") == "al_a2_morning" for s in ap.get("scenes") or []), "the morning after, Lillie on the docks")
+
+
+
+_fold_a3_aether()
 
 print(f"\n##### {len(fails)} failures")

@@ -240,6 +240,88 @@ mn = g.current_state
 next(b for b in mn.tiles if b.label == "BAG").callback()
 check(g.area_wipe is None, "no wipe with the fades off")
 g.FADE_FRAMES = keep
+print("the MENU pops up over the map (12-06, Jordan: a pop up menu on screen like the games)")
+story.current_area_key = "PALLET_TOWN"
+g.change_state(CityState(g)); _t = g.current_state
+for _ in range(10):
+    _t.update(); _t.draw()
+next(b for b in _t.hud_buttons if getattr(b, "text", "") == "MENU").callback()
+_m = g.current_state
+_rows = _m._rows()
+check(type(_m).__name__ == "HomeMenuState" and g.screen.get_rect().contains(_m.panel) and _m.panel.w < g.width // 2,
+      f"a small panel over the map, not a full screen ({_m.panel})")
+check(all(_m.panel.contains(b.rect) for b in _rows) and _rows[-1] is _m.btn_close, f"its rows in the panel, EXIT last ({len(_rows)} rows)")
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_UP, mod=0, unicode="")])
+check(_m.cursor == len(_rows) - 1, "up from the top wraps to EXIT")
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_DOWN, mod=0, unicode="")])
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="")])
+check(type(g.current_state).__name__ == "PokemonPartyMenuState", f"ENTER on POKEMON opens the party ({type(g.current_state).__name__})")
+g.change_state(_m)
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE, mod=0, unicode="")])
+check(g.current_state is _t, "ESC closes it, back on the map")
+
+print("a pick list keeps its buttons (12-06: a tutor's WHICH MOVE? came up empty)")
+from src.states.systems.pick_list import PickListState
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], lambda v: None))
+g.ui_manager.elements.clear(); g.current_state.update()
+check(len(g.ui_manager.elements) == 3, f"cleared by whatever ran after it: put back ({len(g.ui_manager.elements)} buttons)")
+_pl = g.current_state
+_pl.draw()
+check(all(_pl.panel.contains(_b.rect) for _b in [_pl.btn_back] + _pl.rows),
+      "...and each one sits in the pop-up box (12-06, Jordan: a game-style pop-up), CANCEL last")
+_K = lambda k: pygame.event.Event(pygame.KEYDOWN, key=k, mod=0, unicode="")
+_got = []
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], _got.append))
+g.current_state.handle_events([_K(pygame.K_DOWN), _K(pygame.K_RETURN)])
+check(_got == [2] and g.current_state is _t, f"DOWN then ENTER picks the second, back on the map ({_got})")
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], _got.append))
+g.current_state.handle_events([_K(pygame.K_UP), _K(pygame.K_RETURN)])
+check(_got[-1] is None, "UP from the top wraps to CANCEL")
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1)], _got.append))
+g.current_state.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(5, 5))])
+check(_got[-1] is None and g.current_state is _t, "a tap off the box cancels")
+_long = PickListState(g, _t, "WHICH MOVE?", [(f"MOVE {i}", i) for i in range(40)], _got.append)
+g.change_state(_long)
+check(_long.panel.bottom <= g.height and _long.shown < 41, f"a long list fits the screen ({_long.shown} rows shown)")
+_long.handle_events([_K(pygame.K_DOWN)] * 30)
+check(_long.top > 0 and _long.panel.contains(_long.rows[30].rect) and not _long.panel.contains(_long.rows[0].rect),
+      f"...and scrolls with the cursor (top {_long.top})")
+_long.draw()
+_long.handle_events([_K(pygame.K_RETURN)])
+check(_got[-1] == 30, f"...and picks the one shown ({_got[-1]})")
+from src.states.systems.yes_no_quiz import YesNoQuizState
+_q = YesNoQuizState(g, _t, 1, lambda won: None)
+_seen = []
+for _b in (_q.btn_yes, _q.btn_no):
+    _b.draw = (lambda surf, _b=_b: _seen.append(_b))
+_q.draw()
+check(len(_seen) == 2, f"the yes / no quiz draws its YES and NO ({len(_seen)})")
+print("a talk never soft locks (12-06, Jordan: stuck at Seafolk's Dragon Ascent tutor)")
+from src.ui.dialogue import ClassicDialogueBox
+_hit = []
+_box = ClassicDialogueBox(pygame.Rect(0, 540, 1280, 180), [], g.assets.fonts["med"], callback=lambda: _hit.append(1))
+_box.update()
+check(_box.is_finished and _hit == [1], "an empty text box ends at once, its callback run")
+g.change_state(CityState(g)); _t = g.current_state
+for _ in range(5):
+    _t.update(); _t.draw()
+_t.show_message(["Hello."])
+_t.npc_dialogue.callback = None
+_t.npc_dialogue.is_finished = True
+for _ in range(50):
+    _t.update()
+check(not _t.npc_active and not _t._busy(), f"a finished box that waits on nothing: the talk ends, you can walk ({_t.npc_active})")
+_t.show_message(["Hello again."])
+for _ in range(50):
+    _t.update()
+check(_t.npc_active, "a box still waiting for its click stays up")
+import json as _json
+from src.pokemon import tutors as _tut
+_TL = _json.load(open("assets/tm_learners.json", encoding="utf-8"))
+_tmoves = sorted(set().union(*_tut.moves_by_region(g).values()))
+check(len(_tmoves) > 50 and not [m for m in _tmoves if not _TL.get(m)],
+      f"every tutor move has Pokemon that can learn it ({len(_tmoves)} moves; none: {[m for m in _tmoves if not _TL.get(m)]}) - 12-06, build_tutor_learners")
+check(25 in _TL.get("VOLT-TACKLE", []) and 143 in _TL.get("SNORE", []), "...Pikachu's Volt Tackle, Snorlax's Snore (tutor-only learners)")
 print(f"\n##### {len(fails)} failures")
 for f in fails:
     print("FAIL " + f)

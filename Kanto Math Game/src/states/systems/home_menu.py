@@ -1,5 +1,9 @@
 """The MENU (Jordan, 11-08): a trainer's home screen. Your party on the left, your journey in the middle, everything you
-can open on the right. Math Stats and Journal progress are here too."""
+can open on the right. Math Stats and Journal progress are here too.
+
+12-06, Jordan: "could it open up as a pop up menu on screen like the games" (FireRed's start menu as the picture): the
+MENU is a list that pops up over the map - the arrows move its cursor, ENTER / X / SPACE open, ESC / M close (EXIT too),
+a tap opens a row, a tap off it closes. The party and journey cards are left to POKEMON and STATS."""
 import math as _math
 import types
 
@@ -88,6 +92,17 @@ class HomeMenuState(MenuGridState):
         self.info = pygame.Rect(342, top, 306, h - top - 16)
         self.quitting, self.quit_buttons = False, []
         f = game.assets.fonts
+        # (the pop-up: a column of rows over the map's right side, the map itself behind it, not dimmed)
+        self.backdrop = getattr(previous_state, "_menu_backdrop", None) or game.screen.copy()
+        row_h = 36 if len(self.tiles) <= 15 else 32
+        pw = 300
+        ph = (len(self.tiles) + 1) * row_h + 28
+        self.panel = pygame.Rect(w - 176 - pw, max(12, min(84, h - ph - 12)), pw, ph)
+        for i, b in enumerate(self.tiles):
+            b.rect = pygame.Rect(self.panel.x + 10, self.panel.y + 14 + i * row_h, pw - 20, row_h)
+        self.btn_close.rect = pygame.Rect(self.panel.x + 10, self.panel.y + 14 + len(self.tiles) * row_h, pw - 20, row_h)
+        self.row_h = row_h
+        self.cursor = 0
         self.quit_buttons = [
             CommandButton((w // 2 - 200, 270, 400, 62), "SAVE & QUIT TO TITLE", f["label"], lambda: self._quit(True), bg_color=theme.POKEMON, autosize=False),
             CommandButton((w // 2 - 200, 344, 400, 62), "QUIT TO TITLE (NO SAVE)", f["label"], lambda: self._quit(False), bg_color=theme.FIGHT, autosize=False),
@@ -130,6 +145,9 @@ class HomeMenuState(MenuGridState):
         for b in self.tiles + [self.btn_close]:
             ui.add_element(b)
 
+    def _rows(self):
+        return self.tiles + [self.btn_close]
+
     def _party_screen(self):
         tile = next((b for b in self.tiles if b.label == "POKEMON"), None)
         if tile is not None:
@@ -143,10 +161,22 @@ class HomeMenuState(MenuGridState):
                 elif any(b.handle_event(e) for b in self.quit_buttons):
                     return
                 continue
-            if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
-                return self.close()
-            if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1 and any(r.collidepoint(e.pos) for r in self.party_rects[:len(self.game.story_manager.player_team)]):
-                return self._party_screen()
+            rows = self._rows()
+            if e.type == pygame.KEYDOWN:
+                if e.key in (pygame.K_ESCAPE, pygame.K_m):
+                    return self.close()
+                if e.key in (pygame.K_UP, pygame.K_w):
+                    self.cursor = (self.cursor - 1) % len(rows)
+                elif e.key in (pygame.K_DOWN, pygame.K_s):
+                    self.cursor = (self.cursor + 1) % len(rows)
+                elif e.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE, pygame.K_x, pygame.K_z):
+                    return rows[self.cursor].callback()
+            elif e.type == pygame.MOUSEMOTION:
+                hit = next((i for i, b in enumerate(rows) if b.rect.collidepoint(e.pos)), None)
+                if hit is not None:
+                    self.cursor = hit
+            elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1 and not self.panel.collidepoint(e.pos):
+                return self.close()   # (a tap off the menu closes it, as before)
 
     def _mission(self):
         if self.mission_fn:
@@ -155,6 +185,32 @@ class HomeMenuState(MenuGridState):
         return guide.tracked_mission(self.game)
 
     def draw(self):
+        """The pop-up over the map (12-06): a dark panel of rows, a cursor at the one picked."""
+        screen, f = self.game.screen, self.game.assets.fonts
+        screen.blit(self.backdrop, (0, 0))
+        theme.draw_panel(screen, self.panel, radius=12)
+        for i, b in enumerate(self._rows()):
+            label = "EXIT" if b is self.btn_close else b.label
+            r = b.rect
+            if i == self.cursor:
+                sel = pygame.Surface(r.size, pygame.SRCALPHA)
+                sel.fill((255, 255, 255, 34))
+                screen.blit(sel, r.topleft)
+                cy = r.centery
+                pygame.draw.polygon(screen, (255, 214, 64), [(r.x + 10, cy - 9), (r.x + 10, cy + 9), (r.x + 22, cy)])
+            col = theme.theme_color(b.bg_color) if b is not self.btn_close else (200, 70, 70)
+            pygame.draw.rect(screen, col, (r.x + 30, r.centery - 7, 6, 14), border_radius=2)
+            Utils.draw_text_outline(screen, label, f["label"], (255, 255, 255), r.x + 46, r.centery - f["label"].get_height() // 2, align="left",
+                                    outline_color=(14, 14, 18), thickness=2)
+        if self.quitting:
+            shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+            shade.fill((0, 0, 0, 170))
+            screen.blit(shade, (0, 0))
+            for b in self.quit_buttons:
+                b.draw(screen)
+
+    def _draw_full(self):
+        """The full-screen home MENU (11-08), kept for reference: party, journey, tiles."""
         screen, f, story = self.game.screen, self.game.assets.fonts, self.game.story_manager
         theme.menu_background(screen, theme.ACCENT["options"], "MENU", f["button"], title_x=24)
         self.btn_close.draw(screen)

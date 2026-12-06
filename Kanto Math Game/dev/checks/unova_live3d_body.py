@@ -88,16 +88,16 @@ t = g.current_state
 c2 = t._live_cam()
 _f = tuple(t.facing)
 _px, _pz = t.player[0] + 0.5, t.player[1] + 0.5
-check(_f == (0, 1) and (c2["eye"][0] - _px) * _f[0] + (c2["eye"][2] - _pz) * _f[1] < -3,
-      f"walking south, the camera is behind you, to the north (12-06: the camera behind your back) ({c2['eye']}, you at {t.player})")
+check(_f == (0, 1) and c2["eye"][2] - _pz > 1 and abs(c2["eye"][0] - _px) < 0.5,
+      f"walking south in a town, the camera stays south of you looking north (12-06, Jordan: towns and indoors north-south) ({c2['eye']}, you at {t.player})")
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_01_street.png")
 v = t._view()
 tile = t._tile_at((v.centerx, v.bottom - 20))
-check(tile is not None and (tile[0] - t.player[0]) * _f[0] + (tile[1] - t.player[1]) * _f[1] <= 0,
-      f"a tap low on the screen picks a tile behind you, the camera's side ({tile}, you at {t.player} facing {_f})")
+check(tile is not None and tile[1] >= t.player[1],
+      f"a tap low on the screen picks a tile south of you, the camera's side ({tile}, you at {t.player} facing {_f})")
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_02_avenue_pre.png")
 
-print("3) the avenue: the camera behind you, turning with you (12-06); the arrows go by where you face")
+print("3) the avenue, a town: the camera south of you looking north whichever way you face (12-06); the arrows by the screen")
 t = town(None, (64, 67))
 settle(40)
 t.facing = (0, -1); t._tp_yaw = None; settle(30)
@@ -108,14 +108,16 @@ _t0 = tuple(t.player)
 t.step(-1, 0, by_key=True); settle(20)
 check(tuple(t.facing) == (-1, 0), f"left: you turn left - west, facing north ({tuple(t.facing)})")
 t.step(0, -1, by_key=True); settle(20)
-check(tuple(t.facing) == (-1, 0), f"up: you walk on the way you face ({tuple(t.facing)}, {_t0} -> {tuple(t.player)})")
+check(tuple(t.facing) == (0, -1), f"up: you walk north, up the screen ({tuple(t.facing)}, {_t0} -> {tuple(t.player)})")
+_c = g.current_state._live_cam()
+check(_c["eye"][2] > _c["target"][2] and abs(_c["eye"][0] - _c["target"][0]) < 0.5, f"...the camera still looking north (eye {tuple(round(v, 1) for v in _c['eye'])})")
 path = [tuple(t.player)]
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_02_avenue.png")
-print("3b) you're seen from behind, whichever way you face (12-06)")
+print("3b) in a town you're drawn facing the way you face, the camera looking north (12-06)")
 t = town(None, (34, 74)); settle(60)
 for key in ((-1, 0), (0, -1), (1, 0), (0, 1)):
     t.facing = key; t._tp_yaw = None; settle(10); t = g.current_state
-    check(t._live_me_face() == (0, -1), f"facing {key}: drawn from behind ({t._live_me_face()})")
+    check(t._live_me_face() == key, f"facing {key}: drawn that way ({t._live_me_face()})")
 t = town(None, (34, 74)); settle(60)   # (on the bend, clear of doors: "up" by a doorway now walks in, 11-21)
 start = tuple(t.player)
 _open = [(start[0] + dx, start[1] + dy) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)) if t._open((start[0] + dx, start[1] + dy))]

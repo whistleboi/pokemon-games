@@ -93,3 +93,5 @@ class YesNoQuizState(GameState):
         theme.math_text(screen, self.q, f["big"], box.centerx, box.centery)
         if self.note:
             Utils.draw_text_outline(screen, self.note, f["med"], WHITE, w // 2, int(h * 0.56), outline_color=theme.shade(ACCENT, 0.45))
+        for b in (self.btn_yes, self.btn_no):   # (12-06: the game draws no screen's buttons for it - each draws its own)
+            b.draw(screen)

@@ -925,7 +925,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58))   # (gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44))   # (gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -943,6 +943,33 @@ def live_height(img, live_sprite):
     return img.get_height() / TILE * live_sprite
 
 
+_DEX_H = {}
+
+
+def follower_height(mon, img, live_sprite):
+    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
+    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
+    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
+    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+    if not _DEX_H:
+        try:
+            with open(os.path.join("assets", "dex_info.json"), encoding="utf-8") as f:
+                _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
+        except Exception:
+            _DEX_H[0] = 0.0
+    try:   # (a form or colour variant past 1025: its species, when it carries one; else by the picture)
+        pid = int(getattr(mon, "id", 0) or 0)
+        base = int(getattr(mon, "meta_id", 0) or getattr(mon, "species_id", 0) or 0)
+    except (TypeError, ValueError):
+        pid = base = 0
+    metres = _DEX_H.get(pid) or _DEX_H.get(base)
+    if not metres or img is None:
+        return live_height(img, live_sprite)
+    tall = LIVE_PERSON * max(0.35, min(1.4, metres / 1.6))
+    box = img.get_bounding_rect()
+    return tall * img.get_height() / max(1, box.height)
+
+
 def same_kind(new, old):
     """new (a pose's scaled copy of old, say) counts as a person when old does. Returns new."""
     if old is not None and new is not None and old in PERSON_FRAMES:
@@ -950,7 +977,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height)
 
 
 def person_scale(sheet, cw, ch):
@@ -2146,7 +2173,25 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """This floor's own "wild_tables" (a room of the map with its own wild Pokemon), else None."""
         layout = self.recipe.get("layout") if isinstance(getattr(self, "recipe", None), dict) else None
         f = layout[core.CURRENT_FLOOR] if layout and 0 <= core.CURRENT_FLOOR < len(layout) else None
-        return (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        own = (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        return own or self._part_tables()
+
+    def _part_tables(self):
+        """The wild tables of the part of the map you stand in, for today's weather (12-06, Galar's Wild Area: one map of
+        many parts, each with Shield's own grass and fishing per weather). The area's "wild_parts": {"rows": a character a
+        tile (the outdoor floor's grid), "tables": {character: {weather: {kind: slots}}}} - weather_fx.today's RAIN / SUN /
+        SAND / SNOW, "NONE" when clear (and for any weather a part has no table of). None off the parts, or in a room."""
+        parts = (getattr(self, "area_data", None) or {}).get("wild_parts")   # (a map without its area's data - the dungeon check's stand-in: no parts)
+        run = getattr(self, "run", None)
+        if not parts or run is None or core.CURRENT_FLOOR != 0:
+            return None
+        x, y = tuple(run.player)[:2]
+        rows = parts.get("rows") or []
+        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        if not own:
+            return None
+        from src.world import weather_fx
+        return {"ALL": own.get(weather_fx.today(self.game, self.area_key) or "NONE") or own.get("NONE") or {}}
 
     def _from_wild_tables(self, rng):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark
@@ -2444,7 +2489,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if dx and dy:   # (a diagonal, 12-06: walked where it's plain ground, else the straight step along where you face)
             if not self._diag_ok(dx, dy):
                 from src.world import third_cam as _tc
-                for s in _tc.side_step(self.facing, (dx, dy)):
+                for s in _tc.side_step(_tc.face8(self), (dx, dy)):
                     if self.run.floor.walkable(self.run.player[0] + s[0], self.run.player[1] + s[1]):
                         return self.step(*s)
                 return
@@ -2456,10 +2501,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.flash("Your team fainted: stay close to a friend.")
             return
         if roster.world.occupied(self.game, (self.run.player[0] + dx, self.run.player[1] + dy)):
-            self.walk_goal, self.facing = None, (dx, dy)  # (a friend or their Pokemon is standing there)
+            self.walk_goal = None  # (a friend or their Pokemon is standing there)
+            __import__("src.world.third_cam", fromlist=["turn8"]).turn8(self, dx, dy)
             return
-        if not (dx and dy):   # (a diagonal keeps your facing: walked facing ahead)
-            self.facing = (dx, dy)
+        __import__("src.world.third_cam", fromlist=["turn8"]).turn8(self, dx, dy)   # (a diagonal turns you to it, drawn side on: 12-06)
         if not getattr(self, "_rolling", False):
             self.braking = False  # (you moved yourself: off the brake)
         self._clear_boulders()  # (one already pushed aside isn't in the way)
@@ -3754,9 +3799,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _grav_way(self, way):
         """An arrow pressed on the screen -> the way to walk on the map (the view turned on a wall: up is up on screen)."""
         q = self._grav_q()
-        if not q and way and self._dl_live():   # (12-06: the camera behind you - up walks on, left / right turn, down turns round)
+        live = self._dl_live() if not q and way else None
+        if live:   # (12-06: the camera behind you - up walks on, left / right turn, down turns round; indoors by the screen)
+            if getattr(live[0], "indoor", False):
+                return way
             from src.world import third_cam
-            return third_cam.key_way(self.facing, way)
+            return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
             return way
         from src.dungeon import gravity as _gv
@@ -3836,7 +3884,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif e.key in (pygame.K_PERIOD, pygame.K_z):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
-                _cw = self._companion_at((self.run.player[0] + self.facing[0], self.run.player[1] + self.facing[1]))
+                _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
+                _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
                     self._talk_companion(_cw)
                     return
