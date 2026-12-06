@@ -22887,6 +22887,11 @@
     "sailor.png": "oi_62.png",
     "jessie_james.png": "oi_49.png"
   },
+  "trainers_KALOS": {
+    "name:Swimmer Coral": "kx_swimmer_f.png",
+    "name:Swimmer Genevieve": "kx_swimmer_f.png",
+    "name:Swimmer Marissa": "kx_swimmer_f.png"
+  },
   "trainers_ALOLA": {
     "name:Swimmer Alexandria": "pt_swimmerw.png",
     "name:Swimmer Alicia": "pt_swimmerw.png",
