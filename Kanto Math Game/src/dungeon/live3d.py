@@ -206,6 +206,9 @@ class Scene:
             ox, oz = ox + float(data["at_fix"][0]), oz + float(data["at_fix"][1])   # Olivine Lighthouse 2F and 5F, 11-22)
         self.origin = (ox, oz)
         self.bdhc = data["bdhc"] if "bdhc" in data.files else None   # (SoulSilver's own floor heights per zone tile: surfaces())
+        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("ss_3d", "pt_3d")   # (the dark
+        #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
+        #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
         self.parts = []
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
@@ -342,7 +345,7 @@ class Scene:
         offending pixels from the middle (screen right, screen down), [] when the view is whole."""
         img = self.render(size, cam)
         a = pygame.surfarray.pixels3d(img)
-        sky = (0, 0, 0) if self.indoor else GAP if self.bdhc is not None else (150, 190, 235)
+        sky = (0, 0, 0) if self.indoor else GAP if self.gap else (150, 190, 235)
         bad = np.argwhere((a[:, :, 0] == sky[0]) & (a[:, :, 1] == sky[1]) & (a[:, :, 2] == sky[2]))
         del a
         if not len(bad):   # (12-02: even a pixel - Solaceon's north-west corner showed one sliver)
@@ -727,8 +730,7 @@ class Scene:
         fog = cam.get("fog")
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
-        elif self.bdhc is not None and not (self.indoor or cam.get("indoor")) and "sm_3d" not in str(self.path):   # (12-06: not
-            #  Alola's - its scenes carry the floor heights too, and the dark gap hid the sky behind you; SoulSilver's places, 11-22: where two world-map blocks meet at different heights
+        elif self.gap and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
@@ -818,7 +820,7 @@ class Scene:
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
-        if self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
+        if self.gap and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
