@@ -265,6 +265,19 @@ from src.states.systems.pick_list import PickListState
 g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], lambda v: None))
 g.ui_manager.elements.clear(); g.current_state.update()
 check(len(g.ui_manager.elements) == 3, f"cleared by whatever ran after it: put back ({len(g.ui_manager.elements)} buttons)")
+_pl = g.current_state
+_drawn = []
+for _b in [_pl.btn_back] + _pl.rows:
+    _b.draw = (lambda surf, _b=_b: _drawn.append(_b))
+_pl.draw()
+check(len(_drawn) == 3, f"...and drawn on screen: the game draws no screen's buttons for it ({len(_drawn)} drawn)")
+from src.states.systems.yes_no_quiz import YesNoQuizState
+_q = YesNoQuizState(g, _t, 1, lambda won: None)
+_seen = []
+for _b in (_q.btn_yes, _q.btn_no):
+    _b.draw = (lambda surf, _b=_b: _seen.append(_b))
+_q.draw()
+check(len(_seen) == 2, f"the yes / no quiz draws its YES and NO ({len(_seen)})")
 print(f"\n##### {len(fails)} failures")
 for f in fails:
     print("FAIL " + f)
