@@ -2532906,7 +2532906,8 @@
       "trigger": "enter",
       "condition": [
        "beat_alola_champion",
-       "not:al_hof_gather"
+       "not:al_hof_gather",
+       "not:al_hall_of_fame"
       ],
       "flag": "al_hof_gather",
       "cast": [],

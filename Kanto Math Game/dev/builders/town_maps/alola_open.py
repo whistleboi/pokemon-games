@@ -374,7 +374,8 @@ _after["scenes"] = [{"trigger": "enter", "condition": [ALOLA_CHAMP, "not:al_hall
 _lg["rooms"]["after"] = _after
 _abx, _aby = max(((x, y) for y, r in enumerate(_after["art"]) for x, c in enumerate(r) if c in '."s'), key=lambda t: (t[1], -t[0]))
 _pad15(_after, (_abx, _aby), "champion", _art_near(_cr, 10, 10))   # (the stairs back down to the chamber)
-_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather"],
+_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather", "not:al_hall_of_fame"],   # (the first title only:
+             #  a save Champion before the gathering, and every title defense after, skip it - Checks found b18's defense Hall of Fame cut off, 12-06)
              "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
              "room": ["after", _ax, _ay]})
 _hof.pop("event", None)
