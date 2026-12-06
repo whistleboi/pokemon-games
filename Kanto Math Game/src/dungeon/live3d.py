@@ -50,7 +50,8 @@ out vec2 v_uv;
 out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; }
+out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
+void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -70,8 +71,13 @@ in vec2 v_uv;
 in vec3 v_dark;
 in float v_y;
 in vec2 v_wp;
-out vec4 color;
-void main() {
+in float v_dist;
+uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"})
+uniform vec3 fog_col;
+uniform vec2 fog_range;
+out vec4 frag_out;
+vec4 color;
+void base() {
     if (terrain == 1) {   // (each layer's weight from the splat pictures, its picture repeating every reps[i] metres)
         vec4 a = texture(splat_a, v_uv);
         vec4 b = texture(splat_b, v_uv);
@@ -101,6 +107,14 @@ void main() {
     if (c.a < (kind < 2 ? 0.95 : 0.5)) discard;
     if (kind == 2) { color = vec4(0.0, 0.0, 0.0, 0.38); return; }   // (a shadow sheet: darkens what's under it)
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
+}
+void main() {
+    base();
+    if (fog_on == 1) {
+        float f = smoothstep(fog_range.x, fog_range.y, v_dist);
+        color = vec4(mix(color.rgb, fog_col, f), color.a);
+    }
+    frag_out = color;
 }
 """
 
@@ -641,6 +655,9 @@ class Scene:
             sky = (0, 0, 0)
         elif cam.get("sky"):   # (12-06: the camera behind you sees the horizon - the sky past the scene, every region)
             sky = (150, 190, 235)
+        fog = cam.get("fog")
+        if fog:   # (a map's fog: everything past its far fades into it, the sky too)
+            sky = tuple(int(c) for c in fog[0])
         elif self.bdhc is not None:   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
@@ -652,6 +669,10 @@ class Scene:
         prog["tint"].value = (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
+        prog["fog_on"].value = 1 if fog else 0
+        if fog:
+            prog["fog_col"].value = tuple(c / 255 for c in fog[0])
+            prog["fog_range"].value = (float(fog[1]), float(fog[2]))
         light = []
         for kind, tex, vao in self.parts:
             if kind == 3:
@@ -1010,7 +1031,7 @@ def _close_seams(raw, size, col=GAP, width=3):
     return a.tobytes()
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0):
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky")."""
@@ -1035,7 +1056,15 @@ def play_cam(px, py, pz, sc=None, yaw=0.0):
         if g is not None and ey < g + CAM_CLEAR:
             cam["eye"] = (ex, g + CAM_CLEAR, ez)
     cam["sky"] = True
-    cam["clip"] = (0.25, THIRD["far"])   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
+    cam["clip"] = (0.25, THIRD["far"])
+    if fog:   # (a map's "fog3d" {"color": [r, g, b], "near", "far"}: nothing drawn past its far - 12-06, Galar's Weald)
+        try:
+            col = tuple(int(c) for c in fog.get("color", (200, 200, 205)))[:3]
+            near, far = float(fog.get("near", 6)), float(fog.get("far", 22))
+            cam["fog"] = (col, near, max(near + 0.5, far))
+            cam["clip"] = (0.25, min(THIRD["far"], far + 1.0))
+        except (TypeError, ValueError, AttributeError):
+            pass   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
     return cam
 
 

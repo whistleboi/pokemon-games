@@ -108,7 +108,9 @@ class RouteLive:
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         self._dl_yaw = yaw
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        m = getattr(self, "_live_map", None) or {}
+        fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"))   # (a map's fog, 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
