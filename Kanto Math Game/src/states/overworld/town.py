@@ -499,6 +499,19 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
                 if self.npc_slide_offset > 0:
                     self.npc_slide_offset = max(0, self.npc_slide_offset - 40)
 
+            # (12-06, Jordan: soft locked at Seafolk's Dragon Ascent tutor - an empty, finished text box left the talk open
+            #  with nothing to click: a talk whose box is done (or gone) and that waits on no answer ends by itself)
+            box = self.npc_dialogue
+            stuck = (box is None or not box.visible or (box.is_finished and not box.callback)) and not self.choice_active                 and not getattr(self, "hover_menu_active", False)
+            self._npc_stuck = (getattr(self, "_npc_stuck", 0) + 1) if stuck else 0
+            if self._npc_stuck > 30:
+                self._npc_stuck = 0
+                self.is_npc_exiting = True
+                self.npc_slide_offset = 400
+                return
+            if box is None:
+                return
+
             self.npc_dialogue.update()
 
             if self.current_npc == "oldman" and self.npc_dialogue.current_line == 2 and self.npc_dialogue.is_waiting_for_click:

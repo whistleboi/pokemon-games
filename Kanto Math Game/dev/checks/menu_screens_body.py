@@ -266,11 +266,29 @@ g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], lambda 
 g.ui_manager.elements.clear(); g.current_state.update()
 check(len(g.ui_manager.elements) == 3, f"cleared by whatever ran after it: put back ({len(g.ui_manager.elements)} buttons)")
 _pl = g.current_state
-_drawn = []
-for _b in [_pl.btn_back] + _pl.rows:
-    _b.draw = (lambda surf, _b=_b: _drawn.append(_b))
 _pl.draw()
-check(len(_drawn) == 3, f"...and drawn on screen: the game draws no screen's buttons for it ({len(_drawn)} drawn)")
+check(all(_pl.panel.contains(_b.rect) for _b in [_pl.btn_back] + _pl.rows),
+      "...and each one sits in the pop-up box (12-06, Jordan: a game-style pop-up), CANCEL last")
+_K = lambda k: pygame.event.Event(pygame.KEYDOWN, key=k, mod=0, unicode="")
+_got = []
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], _got.append))
+g.current_state.handle_events([_K(pygame.K_DOWN), _K(pygame.K_RETURN)])
+check(_got == [2] and g.current_state is _t, f"DOWN then ENTER picks the second, back on the map ({_got})")
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], _got.append))
+g.current_state.handle_events([_K(pygame.K_UP), _K(pygame.K_RETURN)])
+check(_got[-1] is None, "UP from the top wraps to CANCEL")
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1)], _got.append))
+g.current_state.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(5, 5))])
+check(_got[-1] is None and g.current_state is _t, "a tap off the box cancels")
+_long = PickListState(g, _t, "WHICH MOVE?", [(f"MOVE {i}", i) for i in range(40)], _got.append)
+g.change_state(_long)
+check(_long.panel.bottom <= g.height and _long.shown < 41, f"a long list fits the screen ({_long.shown} rows shown)")
+_long.handle_events([_K(pygame.K_DOWN)] * 30)
+check(_long.top > 0 and _long.panel.contains(_long.rows[30].rect) and not _long.panel.contains(_long.rows[0].rect),
+      f"...and scrolls with the cursor (top {_long.top})")
+_long.draw()
+_long.handle_events([_K(pygame.K_RETURN)])
+check(_got[-1] == 30, f"...and picks the one shown ({_got[-1]})")
 from src.states.systems.yes_no_quiz import YesNoQuizState
 _q = YesNoQuizState(g, _t, 1, lambda won: None)
 _seen = []
@@ -278,6 +296,25 @@ for _b in (_q.btn_yes, _q.btn_no):
     _b.draw = (lambda surf, _b=_b: _seen.append(_b))
 _q.draw()
 check(len(_seen) == 2, f"the yes / no quiz draws its YES and NO ({len(_seen)})")
+print("a talk never soft locks (12-06, Jordan: stuck at Seafolk's Dragon Ascent tutor)")
+from src.ui.dialogue import ClassicDialogueBox
+_hit = []
+_box = ClassicDialogueBox(pygame.Rect(0, 540, 1280, 180), [], g.assets.fonts["med"], callback=lambda: _hit.append(1))
+_box.update()
+check(_box.is_finished and _hit == [1], "an empty text box ends at once, its callback run")
+g.change_state(CityState(g)); _t = g.current_state
+for _ in range(5):
+    _t.update(); _t.draw()
+_t.show_message(["Hello."])
+_t.npc_dialogue.callback = None
+_t.npc_dialogue.is_finished = True
+for _ in range(50):
+    _t.update()
+check(not _t.npc_active and not _t._busy(), f"a finished box that waits on nothing: the talk ends, you can walk ({_t.npc_active})")
+_t.show_message(["Hello again."])
+for _ in range(50):
+    _t.update()
+check(_t.npc_active, "a box still waiting for its click stays up")
 print(f"\n##### {len(fails)} failures")
 for f in fails:
     print("FAIL " + f)
