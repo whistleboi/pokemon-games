@@ -57,6 +57,15 @@ the menu era (questions 4).
   camera sees to ~60 tiles in every direction (hills, tree lines, far sides of buildings), with no edge holes in any direction
   (told galar-2, with batch 1's go). (3) Every area is checked in-game with this camera, a screenshot facing each of the 4
   ways, before it's done.
+- 12-06 **Batch 1 export merged** (galar-2 ccb5ebd60, fast-forward): ROUTE_2 (z_r0201+z_r0202), ROUTE_2_LAKESIDE,
+  SLUMBERING_WEALD (all of a_d0101, trails opened, both doors, 5 people), MAGNOLIA_HOUSE + _2; every scene keeps a 60-tile
+  ring, the pilot re-exported the same way; grey tree cards gone (billboard shader skipped). galar_live3d 24/0, every map
+  shot from its middle facing 4 ways (looked at: ground + horizon all round). Scenes 12-15 MB outdoors.
+  Open for the game side: the Weald's east trail end (104,85) has nothing past it in the file (Shield fogs it) -> give the
+  Weald fog when it's walked; 2 of its 7 items lie off the path; a hidden item at area tile 137,185 falls in Wedgehurst's
+  box (place it by hand); Route 1's east edge facing north puts camera B inside the hill (camera collision with terrain:
+  Systems' clip_eye, not the export). Next: batch 1's game side (town_maps/galar.py: Route 2, Magnolia, the Weald + Zacian
+  scene; gates opened from the pilot's bars).
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
