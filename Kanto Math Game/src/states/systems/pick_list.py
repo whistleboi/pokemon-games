@@ -41,7 +41,13 @@ class PickListState(GameState):
                 self.pick(None)
 
     def update(self):
-        pass
+        # (12-06, Jordan: a tutor's "WHICH MOVE?" came up empty - started while a talk was still ending, whatever ran after
+        #  cleared the screen's buttons: they're put back whenever they're missing)
+        els = self.game.ui_manager.elements
+        if self.game.current_state is self and self.btn_back not in els:
+            for b in [self.btn_back] + self.rows:
+                if b not in els:
+                    els.append(b)
 
     def draw(self):
         theme.menu_background(self.game.screen, ACCENT, self.title, self.game.assets.fonts["button"], title_x=176)

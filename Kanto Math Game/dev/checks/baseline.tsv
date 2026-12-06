@@ -51,7 +51,7 @@ events	138	2026-11-30
 exp_mode	8	2026-11-24
 faces	8	2026-11-24
 flyrule	10	2026-11-24
-fog3d	9	2026-12-06
+fog3d	10	2026-12-06
 followers	524	2026-11-24
 guide_exits	12	2026-11-24
 gym_tms	10	2026-11-24
@@ -121,7 +121,7 @@ level_cap	9	2026-11-24
 loops	20	2026-11-24
 map_attacks	59	2026-11-29
 medal_rally	9	2026-11-25
-menu_screens	272	2026-11-24
+menu_screens	278	2026-12-06
 menus	85	2026-11-24
 moveeffects	60	2026-11-24
 movepool	12	2026-11-24
