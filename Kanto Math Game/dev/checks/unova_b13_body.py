@@ -540,30 +540,8 @@ check(any("unova_version:WHITE_2" in a["condition"] and a["event"]["trade"]["nic
       "the past's trades follow the past's version: Black's Lillil for a White 2 player")
 
 print("20) land and sea (12-06, Jordan's check from Kanto): swimmers in the water, everyone else on land; bridges over water walkable")
-_SEA_C = "o[]{}:~q"
-
-
-def _ground(a, x, y):   # (as kanto_maps_body's: what most of the four tiles around are)
-    s_ = l_ = 0
-    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-        if 0 <= v < len(a) and 0 <= u < len(a[v]):
-            c_ = a[v][u]
-            s_, l_ = (s_ + 1, l_) if c_ in _SEA_C else (s_, l_ + 1) if c_ not in "cX#N" else (s_, l_)
-    return "sea" if s_ > l_ else "land" if l_ > s_ else "edge"
-
-
-_wrong = []
-for _key in SP:
-    _t0 = tmaps.get(_key) or {}
-    _parts = [(_key, _t0)] + [(f"{_key}@{_rn}", _r) for _rn, _r in (_t0.get("rooms") or {}).items()]         + [(f"{_key}~{_i}", _sm["map"]) for _i, _sm in enumerate(_t0.get("story_maps") or [])]
-    for _nm, _m in _parts:
-        _a = _m.get("art") or []
-        _xs = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"]
-        for (x, y), _w in zip(_xs, _m.get("trainer_spots") or []):
-            _w = _w if isinstance(_w, str) else str((_w or {}).get("name", _w))
-            _swim, _gr = any(k in _w.upper() for k in ("SWIMMER", "TUBER", "SIS AND BRO")), _ground(_a, x, y)
-            if (_swim and _gr == "land") or (not _swim and _gr == "sea"):
-                _wrong.append(f"{_nm} {_w} ({x}, {y}) on {_gr}")
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _ = ls_trainers(SP, tmaps, cls=lambda k, w: w.upper())
 check(not _wrong, f"Unova, both eras: every Swimmer in the water and every other trainer on land {_wrong[:6]}")
 _r13 = tmaps["PAST_UNOVA_ROUTE_13"]["art"]
 check(all(_r13[y][x] in "|X" for x in (46, 47, 48) for y in (65, 66, 67)) and _r13[66][48] == "X"

@@ -480,53 +480,12 @@ check(not _jump, f"the area data lists no jump between two mapped places that ar
 # beaches (pt_beachboy / pt_beachgirl: on foot in a float ring; Routes 213, 219, 222, their spots from Platinum's own people), so
 # they may stand on the sand; Swimmers must be in the sea, any other trainer out of it. Pokemon standing on a map: no sea-only
 # kind on land, no land kind out on the sea (Water and Flying ones may).
-_SEA_C = "o[]{}:~q"
-_cls12 = {k: {t["name"]: str(t.get("class") or "").upper() for t in (_prog[k].get("trainer_pool") or []) if isinstance(t, dict) and t.get("name")}
-          for k in _sin}
-
-
-def _ground12(a, x, y):
-    s = l = 0
-    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-        if 0 <= v < len(a) and 0 <= u < len(a[v]):
-            c = a[v][u]
-            s, l = (s + 1, l) if c in _SEA_C else (s, l + 1) if c not in "cX#N" else (s, l)
-    return "sea" if s > l else "land" if l > s else "edge"
-
-
-def _parts12(k):
-    m = _tm.get(k) or {}
-    return ([(k, m)] + [(f"{k}@{rn}", r) for rn, r in (m.get("rooms") or {}).items()]
-            + [(f"{k}#{i}", f) for i, f in enumerate(m.get("floors") or [])])
-
-
-_wrong12, _seen12 = [], 0
-for _k in _sin:
-    for _nm, _m in _parts12(_k):
-        _a = _m.get("art") or []
-        for (x, y), _w in zip([(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"], _m.get("trainer_spots") or []):
-            _w = _w if isinstance(_w, str) else ""
-            _c = _cls12.get(_k, {}).get(_w, "") or _w.split(" ")[0].upper()
-            _gr = _ground12(_a, x, y)
-            _seen12 += 1
-            if ("SWIMMER" in _c and _gr == "land") or ("SWIMMER" not in _c and "TUBER" not in _c and _gr == "sea"):
-                _wrong12.append(f"{_nm} {_w} ({x}, {y}) on {_gr}")
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_cls12 = ls_pool_classes()
+_wrong12, _seen12 = ls_trainers(_sin, _tm, cls=lambda k, w: _cls12.get(k, {}).get(w, "") or w.split(" ")[0].upper(),
+                                swim=("SWIMMER",), free=("TUBER",))
 check(_seen12 > 300 and not _wrong12, f"Sinnoh: every Swimmer in the water, every other trainer out of it ({_seen12} trainers) {_wrong12[:6]}")
-_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170, 171, 211, 222, 223, 224, 226, 230, 318, 319, 320, 321,
-             349, 350, 366, 367, 368, 369, 370, 382, 456, 457, 458, 489, 490}   # (fish, jellyfish, shells, Lapras, Finneon, Mantyke, Phione, Manaphy)
-_monw12 = []
-for _k in _sin:
-    for _nm, _m in _parts12(_k):
-        _a = _m.get("art") or []
-        for (x, y), _p in zip([(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N"], _m.get("people") or []):
-            for _o in (_p if isinstance(_p, list) else [_p]):
-                _lk = str(_o.get("_look") or "") if isinstance(_o, dict) else ""
-                _id = _lk[4:].split(":")[0].split("_")[0]
-                if not _lk.startswith("mon:") or not _id.isdigit():
-                    continue
-                _gr, _ty = _ground12(_a, x, y), {str(t).lower() for t in (mk(int(_id)).types or [])}
-                if (int(_id) in _SEA_ONLY and _gr == "land") or (_gr == "sea" and int(_id) not in _SEA_ONLY and not {"water", "flying"} & _ty):
-                    _monw12.append(f"{_nm} {_o.get('text')} #{_id} ({x}, {y}) on {_gr}")
+_monw12, _ = ls_mons(_sin, _tm)
 check(not _monw12, f"Sinnoh: no sea Pokemon standing on land and no land Pokemon out on the sea {_monw12[:6]}")
 _sv = dict(story.story_flags); _team = list(story.player_team)
 story.story_flags.pop("received_starter_sinnoh", None)
