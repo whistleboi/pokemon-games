@@ -59,6 +59,7 @@ uniform int kind;
 uniform vec3 tint;
 uniform float alpha;
 uniform int glass;
+uniform int glowcol;   // (12-06, Kalos: a scene whose glows take their corners' colour - X tints its additive light pictures)
 uniform int terrain;   // (12-01, Hisui: the ground painted from the game's own layers - see Scene._terrain_part)
 uniform sampler2D splat_a;
 uniform sampler2D splat_b;
@@ -95,7 +96,7 @@ void main() {
     }
     if (kind == 3 && c.a < 0.999) {   // (a glow with its own see-through level: SoulSilver's stage spotlights, 11-22)
         if (c.a < 0.02) discard;
-        color = vec4(c.rgb * tint, c.a);
+        color = vec4(c.rgb * (glowcol == 1 ? 1.0 - v_dark : vec3(1.0)) * tint, c.a);
         return;
     }
     if (c.a < (kind < 2 ? 0.95 : 0.5)) discard;
@@ -236,6 +237,7 @@ class Scene:
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
+        self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
 
@@ -652,6 +654,7 @@ class Scene:
         prog["tint"].value = (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
+        prog["glowcol"].value = 0
         light = []
         for kind, tex, vao in self.parts:
             if kind == 3:
@@ -721,6 +724,7 @@ class Scene:
         if light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
+            prog["glowcol"].value = self.glow_col
             for tex, vao in light:
                 tex.use(0)
                 vao.render()
