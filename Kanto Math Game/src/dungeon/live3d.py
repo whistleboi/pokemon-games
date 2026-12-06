@@ -29,6 +29,8 @@ KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
 PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01: Hisui's camera B, facing north from high up - replaced 12-06, see THIRD)
 CAM_CLEAR = 1.0   # (tiles the camera keeps above the ground under it)
+INDOOR = {"pitch": 50.0, "dist": 7.0}   # (12-06, Galar's rooms: indoors the camera stands higher and looks down more -
+#   the low outdoor camera saw past a room's walls into the black; no sky, play_cam(indoor=True))
 THIRD = {"pitch": 24.0, "dist": 8.5, "lift": 1.3, "fov": 55.0, "ahead": 2.0, "far": 60.0}   # (12-06, Jordan, after playing Kalos and Hisui:
 #   "the camera does not stay behind the player's back in a 3rd person ... if the camera needs to come down at a better angle and
 #   move further back, that is ok" - with Legends Z-A's and Legends: Arceus's over-the-shoulder views as the picture. Every live
@@ -255,8 +257,9 @@ class Scene:
 
     CELL = 4.0
 
-    def ground_under(self, x, z):
-        """The highest upward-facing surface of the ground, buildings or scenery under (x, z) (tiles), or None."""
+    def ground_under(self, x, z, below=None):
+        """The highest upward-facing surface of the ground, buildings or scenery under (x, z) (tiles), or None; with below,
+        the highest at or under that height (12-06, Galar's Slumbering Weald: not the treetops over a forest path)."""
         T = self.__dict__.get("_solid3")
         if T is None or not len(T):
             return None
@@ -274,9 +277,12 @@ class Scene:
         v = ((c[:, 2] - a[:, 2]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (z - c[:, 2])) / d
         w = 1 - u - v
         hit = ok & (u >= -1e-4) & (v >= -1e-4) & (w >= -1e-4)
+        ys = (u * a[:, 1] + v * b[:, 1] + w * c[:, 1])
+        if below is not None:
+            hit &= ys <= below
         if not hit.any():
             return None
-        return float((u * a[:, 1] + v * b[:, 1] + w * c[:, 1])[hit].max())
+        return float(ys[hit].max())
 
     def _solid_near(self, lo, hi):
         """Indices of the solid triangles whose box meets the cells of the box (lo, hi) (x, z only)."""
@@ -651,7 +657,7 @@ class Scene:
         fbo.use()
         ctx.enable(_CTX["mgl"].DEPTH_TEST | _CTX["mgl"].BLEND)
         ctx.blend_func = _CTX["mgl"].SRC_ALPHA, _CTX["mgl"].ONE_MINUS_SRC_ALPHA
-        if self.indoor:
+        if self.indoor or cam.get("indoor"):
             sky = (0, 0, 0)
         elif cam.get("sky"):   # (12-06: the camera behind you sees the horizon - the sky past the scene, every region)
             sky = (150, 190, 235)
@@ -1031,16 +1037,22 @@ def _close_seams(raw, size, col=GAP, width=3):
     return a.tobytes()
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None):
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
-    where something stands between it and you. Outdoors the sky shows past the scene ("sky")."""
+    where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
+    exported as one) none, and the camera higher, looking down more (INDOOR)."""
     t = THIRD
+    indoor = bool(indoor or getattr(sc, "indoor", False))
+    pitches = (t["pitch"], 34.0, 44.0, 56.0, 68.0)
+    dist = t["dist"]
+    if indoor:
+        pitches, dist = (INDOOR["pitch"], 60.0, 70.0), INDOOR["dist"]
     a = math.radians(yaw)
     tx, ty, tz = px - math.sin(a) * t["ahead"], py + t["lift"], pz - math.cos(a) * t["ahead"]
     cam = None
-    for pitch in (t["pitch"], 34.0, 44.0, 56.0, 68.0):   # (something behind you in the way: the camera rises over it first,
-        cam = follow(tx, ty, tz, pitch, t["dist"], yaw, t["fov"])   # keeping its distance, before it comes in closer)
+    for pitch in pitches:   # (something behind you in the way: the camera rises over it first,
+        cam = follow(tx, ty, tz, pitch, dist, yaw, t["fov"])   # keeping its distance, before it comes in closer)
         if sc is None:
             break
         eye = sc.clip_eye((px, py + t["lift"], pz), cam["eye"])
@@ -1050,12 +1062,14 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None):
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:
-            g = sc.ground_under(ex, ez)
+            g = sc.ground_under(ex, ez, below=py + t["lift"])   # (the ground under the eye, not a canopy over it: 12-06, the Weald)
         except Exception:
             g = None
         if g is not None and ey < g + CAM_CLEAR:
             cam["eye"] = (ex, g + CAM_CLEAR, ez)
-    cam["sky"] = True
+    cam["sky"] = not indoor
+    if indoor:
+        cam["indoor"] = True
     cam["clip"] = (0.25, THIRD["far"])
     if fog:   # (a map's "fog3d" {"color": [r, g, b], "near", "far"}: nothing drawn past its far - 12-06, Galar's Weald)
         try:
