@@ -34,7 +34,8 @@ os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
 _TOWNS = ("POSTWICK", "WEDGEHURST")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
-                  ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald")):
+                  ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
+                  ("MOTOSTOKE", "motostoke")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -59,5 +60,19 @@ _rooms([("PLAYER_HOUSE", "POSTWICK"), ("HOP_HOUSE", "POSTWICK"), ("HOP_HOUSE_2F"
 
 print("3) batch 1: the Slumbering Weald (a_d0101, an area of its own)")
 _field_batch("a_d0101", 1, 0, least=700)
+
+print("4) batch 2: the Wild Area's south half (one map, its zones' own pools), Motostoke and its rooms")
+_field_batch("a_wr0101", 1, 0, least=20000)
+_wa = _geo["WILD_AREA_SOUTH"]
+_zr = {c for r in _wa["zone_rows"] for c in r} - {"-"}
+check(len(_wa["zone_rows"]) == _wa["h"] and len(_zr) == len(_wa["zones"]) and set(_wa["wild"]) == set(_wa["zones"])
+      and sum(len(v["walking"]) for v in _wa["wild"].values()) >= 20,
+      f"WILD_AREA_SOUTH: every tile knows its zone ({len(_zr)} of {len(_wa['zones'])} zones on the floor), each zone its own pools")
+_field_batch("a_0201", 1, 0, least=2000)
+_rooms([("MOTOSTOKE_INN", "MOTOSTOKE"), ("MOTOSTOKE_STADIUM", "MOTOSTOKE"), ("MOTOSTOKE_CENTER", "MOTOSTOKE"),
+        ("MOTOSTOKE_CENTER_2", "MOTOSTOKE"), ("MOTOSTOKE_STATION", "MOTOSTOKE"), ("MOTOSTOKE_BOUTIQUE", "MOTOSTOKE"),
+        ("MOTOSTOKE_SALON", "MOTOSTOKE"), ("MOTOSTOKE_RESTAURANT", "MOTOSTOKE"), ("WILD_AREA_STATION", "WILD_AREA_SOUTH"),
+        ("MOTOSTOKE_INN_ROOM_1", "MOTOSTOKE_INN_HALL"), ("MOTOSTOKE_INN_ROOM_2", "MOTOSTOKE_INN_HALL"),
+        ("MOTOSTOKE_INN_ROOM_3", "MOTOSTOKE_INN_HALL"), ("MOTOSTOKE_INN_ROOM_4", "MOTOSTOKE_INN_HALL")])
 
 print(f"\n##### {len(fails)} failures")
