@@ -70,6 +70,29 @@ _md = os.path.join(_handoff(), "kalos_check", "CANON.md")
 K.write_md(_md)
 check(os.path.isfile(_md), f"the report: {_md}")
 
+# Land and sea (Jordan 12-06: "swimming trainers and pokemon cannot be on land, and vice versa"; the shared scan,
+# dev/checks/land_sea_lib.py). X's Swimmers are two kinds: model 163 out in the sea (exdy_swimmer_*), model 82 a beach
+# walker in a swimsuit (kx_swimmer_*: Route 8's Marissa and Genevieve, Route 19's Coral) - the beach walkers belong on land.
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
+town_maps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_own = json.load(open("assets/dungeon_sprites.json", encoding="utf-8")).get("trainers_KALOS", {})   # (the route walker's "name:" sheets)
+_pc = ls_pool_classes()
+KEYS = sorted(k for k, a in g.loader.area_data.get("STORY_PROGRESSION", {}).items()
+              if isinstance(a, dict) and a.get("region") == "KALOS" and k in town_maps)
+
+
+def _ls_cls(key, name):
+    c = _pc.get(key, {}).get(name, "")
+    if "SWIMMER" in c and str(_own.get("name:" + name, "")).startswith("kx_swimmer"):
+        return "BEACH"   # (a swimsuit on the sand: X's model 82 - a land trainer)
+    return c
+
+
+_wrong, _n = ls_trainers(KEYS, town_maps, cls=_ls_cls)
+check(not _wrong, f"Kalos: every Swimmer in the water (beach walkers on the sand), every other trainer on land ({_n}) {_wrong[:6]}")
+_mw, _nm = ls_mons(KEYS, town_maps)
+check(not _mw, f"Kalos: no sea Pokemon on land, no land Pokemon out on the sea ({_nm}) {_mw[:6]}")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
