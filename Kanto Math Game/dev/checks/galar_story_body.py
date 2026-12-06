@@ -6,7 +6,8 @@
 # Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up, Bede), Team Yell at
 # the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3. Batch 3: the joins (Route 3, the mine's
 # doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's Gym (sign-up, the field, the Leader's game,
-# Milo, the Grass Badge back on the pitch).
+# Milo, the Grass Badge back on the pitch). Batch 4: Route 5 (Team Yell, the bike, Hop), Hulbury (Rose, Nessa, her Gym,
+# dinner), Galar Mine No. 2 (Bede, Team Yell with Hop, Kabu).
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
 # Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
@@ -350,4 +351,68 @@ if type(cur).__name__ in BATTLES:
 check("GRASS" in story.badges.get("GALAR", []) and getattr(g.current_state, "room", None) == "gym_pitch",
       f"the Grass Badge, back on the pitch ({story.badges.get('GALAR')}, {getattr(g.current_state, 'room', None)})")
 shot("p16_pitch")
+print("17) Route 5: Team Yell and the doctor's bike, Hop on the viaduct")
+r5, hu, m2 = (_tm[k] for k in ("GALAR_ROUTE_5", "HULBURY", "GALAR_MINE_NO_2"))
+check(tf["exits"].get(">") == "GALAR_ROUTE_5" and r5["exits"].get("<") == "TURFFIELD" and r5["exits"].get("k") == "HULBURY"
+      and hu["exits"].get("k") == "GALAR_ROUTE_5" and hu["exits"].get("g") == "GALAR_MINE_NO_2" and m2["exits"].get("h") == "HULBURY"
+      and tf["barred"][0]["until"]["condition"] == ["has_grass_badge"]
+      and all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("GALAR_ROUTE_5", "GALAR_MINE_NO_2")
+              for n in _tm[k]["trainer_spots"]),
+      "batch 4's joins: Turffield - Route 5 (after the badge) - Hulbury - Galar Mine No. 2; Shield's trainers")
+t = walked("GALAR_ROUTE_5", (37, 34)); settle(300)
+for _team, _fl in (([(2032, 17), (828, 18)], "gl_r5_yell_1"), ([(302, 18)], "gl_r5_yell_2")):
+    cur = until(BATTLES, 900)
+    check(team_of(cur) == _team, f"a Team Yell grunt: {_team} ({team_of(cur)})")
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(300)
+check(flags.get("gl_r5_bike"), f"the doctor's bike ({said[-2:]})")
+shot("p17_route5")
+t = walked("GALAR_ROUTE_5", (77, 34)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(831, 18), (822, 19), (811, 21)], f"Hop on the viaduct: Wooloo, Corvisquire, Thwackey ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check(flags.get("gl_hop_battle_4"), "Hop beaten")
+
+print("18) Hulbury: Rose in disguise, Nessa at the lighthouse, the Gym mission, Nessa on the pitch, dinner")
+t = town("HULBURY", (8, 35)); settle(1200)
+check(flags.get("gl_hu_rose"), f"the Chairman in disguise, Bede, Hop ({said[-1:]})")
+shot("p18_hulbury")
+t = town("HULBURY", (62, 22))
+check(talk(t, "Nessa") and flags.get("gl_hu_nessa"), f"Nessa at the lighthouse ({said[-1:]})")
+t = town("HULBURY", (18, 10), room="stadium")
+ok = talk(t, "Receptionist"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into the water Gym ({said[-1:]})")
+shot("p18_gym")
+t = town("HULBURY", (24, 20), room="gym"); settle(400)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Nessa waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(118, 22), (846, 23), (834, 24)], f"Nessa: Goldeen, Arrokuda, Drednaw ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("WATER" in story.badges.get("GALAR", []), f"the Water Badge ({story.badges.get('GALAR')})")
+t = town("HULBURY", (10, 5), room="restaurant")
+check(talk(t, "Sonia") and flags.get("gl_hu_dinner"), f"dinner at the Captain's Table: Sonia's TM ({said[-1:]})")
+
+print("19) Galar Mine No. 2: Bede, Team Yell with Hop, Kabu")
+t = walked("GALAR_MINE_NO_2", (33, 7)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(577, 21), (574, 22), (2020, 22), (856, 23)], f"Bede: Solosis, Gothita, Ponyta, Hatenna ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+t = walked("GALAR_MINE_NO_2", (29, 31)); settle(300)
+cur = until(BATTLES, 900)
+check(type(cur).__name__ in BATTLES, f"Team Yell side by side with Hop ({type(cur).__name__}, {team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check(flags.get("gl_m2_yell"), "the grunts beaten")
+shot("p19_mine2")
+t = walked("GALAR_MINE_NO_2", (18, 48)); settle(400)
+check(flags.get("gl_m2_kabu"), f"Kabu sends the grunts off ({said[-1:]})")
 print(f"##### {len(fails)} failures")

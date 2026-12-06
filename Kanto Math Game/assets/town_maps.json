@@ -2640128,8 +2640128,8 @@
    "cc.c.cccccccccccccccc..cccccccc...ccccc........ccccc....ooooo",
    "cNN....ccccccccccccc...ccccccccc..cccccc.......ccccc....ooooc",
    "........ccccccccccccc...N.cccccc..ccccc....c.....c.....oooocc",
-   ".....N..ccccNcccccccccc.....ccc...cccccc..cccc........N...occ",
-   "........cccc...cccccccccc.........cccccccccccccc...........cc",
+   ".....N..ccccNcccccccccc.....ccc...cccccc..cccc........N...o.>",
+   "........cccc...cccccccccc.........cccccccccccccc............>",
    "c.......Nccc...ccccccccccccc......cccccccccccccc...cccccccccc",
    "c..N.......ccc..ccccccccccccccc..cccccccccccccc...ccccccccccc",
    "cccc.cccc...c..cccccccccccccccc..ccccccccccccc...cccccccccccc",
@@ -2640143,7 +2640143,8 @@
    "cccccccccccccccccccccccccccccccvvcccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "v": "GALAR_ROUTE_4"
+   "v": "GALAR_ROUTE_4",
+   ">": "GALAR_ROUTE_5"
   },
   "buildings": {
    "A": "stadium",
@@ -2640475,6 +2640476,14 @@
    "32,45": [
     13,
     0
+   ],
+   "60,33": [
+    0,
+    33
+   ],
+   "60,34": [
+    0,
+    34
    ]
   },
   "rooms": {
@@ -2641403,6 +2641412,2553 @@
    "45,37": "ENERGY_ROOT",
    "40,33": "EVERSTONE",
    "5,30": "FRESH_WATER"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      60,
+      33
+     ],
+     [
+      60,
+      34
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "has_grass_badge"
+     ]
+    },
+    "lines": [
+     "(Route 5 lies ahead. Milo's Grass Badge first!)"
+    ]
+   }
+  ]
+ },
+ "GALAR_ROUTE_5": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"..................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c..\"\"\"\"\".....X...........",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\".............k...",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"..................",
+   "ccccccccccccccccccccc.ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\".....cccccccccccccc",
+   "ccccccccccccccc\"\"\"\"\"\"....N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"......cccccccccccccc",
+   "ccccccccccccccc\"\"\"\"\"..........N...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\".......ccccccccccccccc",
+   "ccccccccccc...c\"\"\"\"\".c..c.c....D..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......Xc.cccccccccccccccc",
+   "<.......X.................................N.......................N..........................................................Nccccccccccccccccc",
+   "<..........................................N..................................................................................ccccccccccccccccc",
+   "...........................................N.................................................................................cccccccccccccccccc",
+   "ccc................................................N.........................................................................cccccccccccccccccc",
+   "cccccccccccc....c.ccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccc",
+   "ccccccccccccc.....ccccccccccccX...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc....cccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc\"\"..ccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc\"\"\"..c.......c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"N\"\"\"\".cc......c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"\"\"\"\"..........c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"\"\"\"...........c..Xccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"\"..\"\"\"o...N.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.....\"\".ooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.X....\"\"\"ooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.......\"\"\"\"ooo....\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.......\"\"\"\"\"......\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......\"\"\"......\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc...............\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...........\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..........\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.....\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.cc...\".N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "k": "HULBURY",
+   "<": "TURFFIELD"
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_ROUTE_5.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_r5_shed",
+    "event": {
+     "lines": [
+      "You found a Shed Shell!"
+     ],
+     "gift_item": {
+      "SHED_SHELL": 1
+     },
+     "flag": "gl_r5_shed"
+    }
+   },
+   {
+    "text": "Girl",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Nursery looks after Pokemon. Sometimes an Egg turns up - nobody knows how!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Doctor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Doctor: Please, I need to get past! These two won't budge."
+      ]
+     },
+     "_look": "sheet:pt_doctor.png",
+     "condition": [
+      "not:gl_r5_yell_2"
+     ]
+    },
+    {
+     "text": "Doctor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Doctor: That bike's yours now. Ride it over the viaduct to Hulbury!"
+      ]
+     },
+     "_look": "sheet:pt_doctor.png",
+     "condition": [
+      "gl_r5_bike"
+     ]
+    }
+   ],
+   {
+    "text": "Man",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hulbury's at the far end - fish and chips by the harbour. Lovely!"
+     ]
+    },
+    "_look": "sheet:kx_man.png",
+    "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_r5_xspatk",
+    "event": {
+     "lines": [
+      "You found 3 X Sp. Atks!"
+     ],
+     "gift_item": {
+      "X_SP_ATK": 3
+     },
+     "flag": "gl_r5_xspatk"
+    }
+   },
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Oi! This road's closed. Team Yell's orders!"
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "not:gl_r5_yell_1"
+    ]
+   },
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Turn round, Challenger!"
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "not:gl_r5_yell_2"
+    ]
+   },
+   {
+    "text": "Girl",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The viaduct's ever so long. You can see the sea from the middle!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_r5_heal",
+    "event": {
+     "lines": [
+      "You found 3 Heal Balls!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 3
+     },
+     "flag": "gl_r5_heal"
+    }
+   },
+   {
+    "text": "Breeder",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Raising Pokemon is all about patience. The Nursery up the hill knows that best."
+     ]
+    },
+    "_look": "sheet:kx_breeder_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_r5_tm31",
+    "event": {
+     "lines": [
+      "You found TM31 (Attract)!"
+     ],
+     "gift_item": {
+      "TM240": 1
+     },
+     "flag": "gl_r5_tm31"
+    }
+   }
+  ],
+  "edge_to": {
+   "139,27": [
+    7,
+    36
+   ],
+   "0,33": [
+    60,
+    33
+   ],
+   "0,34": [
+    60,
+    34
+   ]
+  },
+  "inside": {
+   "31,32": "nursery"
+  },
+  "rooms": {
+   "nursery": {
+    "art": [
+     "ccccccccccccc",
+     "c.cc....ccccc",
+     "c.....N.c.ccc",
+     "c.c..ccc..ccc",
+     "c.c......N.cc",
+     "c.c...v....cc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:31,32"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_ROUTE_5_NURSERY.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Nursery lady",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nursery lady: Leave a pair of Pokemon with us and who knows - an Egg might turn up!"
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     },
+     [
+      {
+       "text": "Breeder",
+       "action": "EVENT",
+       "_look": "sheet:kx_breeder_f.png",
+       "condition": [
+        "not:gl_r5_toxel"
+       ],
+       "event": {
+        "lines": [
+         "Breeder: An Egg hatched here, but we've no room for another little one.",
+         "Breeder: Would you raise this Toxel? It's full of spark! Oh, and some Exp. Candy for it."
+        ],
+        "gift_pokemon": 848,
+        "gift_level": 1,
+        "gift_item": {
+         "EXP_CANDY_XS": 5
+        },
+        "requires": [
+         "party_room"
+        ],
+        "fail": [
+         "Breeder: Your party's full! Make some room and come back."
+        ],
+        "flag": "gl_r5_toxel"
+       }
+      },
+      {
+       "text": "Breeder",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Breeder: How's Toxel? It'll evolve into Toxtricity one day - amped or low key, depending on its nature!"
+        ]
+       },
+       "_look": "sheet:kx_breeder_f.png",
+       "condition": [
+        "gl_r5_toxel"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "trainer_spots": [
+   "Office Worker Gabrielle",
+   "Pokemon Breeder Denise",
+   "Interviewers Gillian and Cam",
+   "Pokemon Breeder Adrian",
+   "Pokemon Breeder Debra",
+   "Cook Stuart"
+  ],
+  "moves": {
+   "8,33": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "31,44": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "30,38": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "13,47": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "131,26": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "124,32": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      35,
+      33,
+      44,
+      36
+     ]
+    },
+    "condition": [
+     "not:gl_r5_yell_1"
+    ],
+    "flag": "gl_r5_yell_s1",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       43,
+       34
+      ],
+      "to": "player",
+      "lines": [
+       "Grunt: Oi, you! Another Challenger? Team Yell's stopping you right here!",
+       "Grunt: Fewer Challengers, better chances for Marnie!"
+      ],
+      "then": "event:galar_r5_yell_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      35,
+      33,
+      44,
+      36
+     ]
+    },
+    "condition": [
+     "gl_r5_yell_1",
+     "not:gl_r5_yell_2"
+    ],
+    "flag": "gl_r5_yell_s2",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       43,
+       35
+      ],
+      "to": "player",
+      "lines": [
+       "Grunt: My mate lost? Then it's down to me!"
+      ],
+      "then": "event:galar_r5_yell_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      35,
+      33,
+      44,
+      36
+     ]
+    },
+    "condition": [
+     "gl_r5_yell_2",
+     "not:gl_r5_bike"
+    ],
+    "flag": "gl_r5_bike_s",
+    "cast": [
+     {
+      "sheet": "pt_doctor.png",
+      "from": [
+       42,
+       33
+      ],
+      "to": "player",
+      "lines": [
+       "Doctor: Thank you! Those two had me stuck here for ages."
+      ],
+      "then": "event:galar_r5_bike"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      74,
+      33,
+      79,
+      36
+     ]
+    },
+    "condition": [
+     "not:gl_hop_battle_4"
+    ],
+    "flag": "gl_hop_r5",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       81,
+       35
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: There you are! Nice view from up here, eh? Hulbury's just ahead.",
+       "Hop: I've been training since Turffield. Let's see if it shows!"
+      ],
+      "then": "event:galar_hop_battle_4"
+     }
+    ]
+   }
+  ],
+  "hidden": {
+   "113,36": "PRETTY_WING",
+   "109,34": "PRETTY_WING",
+   "100,36": "PRETTY_WING",
+   "92,32": "PRETTY_WING",
+   "84,36": "PRETTY_WING",
+   "71,34": "PRETTY_WING",
+   "68,36": "PRETTY_WING",
+   "54,32": "PRETTY_WING",
+   "46,35": "PRETTY_WING",
+   "62,34": "PRETTY_WING",
+   "22,42": "BIG_MUSHROOM"
   }
+ },
+ "HULBURY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.D.cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccN..cccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.......cccccccccccccc.....ccccccccccccccccccccccccccccc",
+   "ccccccccccccccLD..D...ccccccccccccccc....ccccccccccccccccccccccccccccc",
+   "cccccccccc....c.......cccccccccccccc.....ccccccccccccccccccccccccccccc",
+   "ccccccccccc...........cccccccccccccc.....ccccccccccccccccccccccccccccc",
+   "cccccccccED............ccccccccccccc.....ccccccccccccccccccccccccccccc",
+   "cccccccccccN............cccccccccccc.....ccccccccccccccccccccccccccccc",
+   "cccccccccc...cccccccc..Ncccccc.................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.cccc.....................cccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cc......................cccccccccccccccccccccc",
+   "cccccccccccccccccccccc..c.....N.................cccccccccccccccccccccc",
+   "cccccccccccccccccccccc..c....ccccccccccccccccc..cccccccccccccccccccccc",
+   "ccccccccccccccccccc.D.......ccccccccccccccccc...cccccc..cccc..Nccccccc",
+   "ccccccccccccccccccccc.......cccccc................cccc......N..ccccccc",
+   "ccccccccccccccccccc........ccccccc.ccc.ccccccc...Ncccc.........ccccccc",
+   "ccccccccccccccccccc.......cccccccc.ccc.ccccccc......cc.........ccccccc",
+   "ccccccccccccccccccc......ccccccccc.ccc.cccccccc.......c.......Nccccccc",
+   "ccccccccccccccccccID.....ccccccccc......N..ccccc...............ccccccc",
+   "cccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccHD.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.D....ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.D.....ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......ccCDCccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc...........D...........cccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........................cccccc......ccccccccccccccccccccccccccccccc",
+   "cc.....k......................ccN......ccccccccccccccccccccccccccccccc",
+   "cc.............................c.......ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.ccc..............ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.cccccc...........ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.ccccccc.....c..N.ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...ccccccc.........ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....N..Nccc....c...ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........cc........ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...................ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...................ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.................c..ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.N.cccccccc.c....c..ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....c.ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc..........N.g..ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.........N....ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "g": "GALAR_MINE_NO_2",
+   "k": "GALAR_ROUTE_5"
+  },
+  "buildings": {
+   "A": "center",
+   "B": "stadium",
+   "C": "house",
+   "E": "gate",
+   "F": "house",
+   "G": "house",
+   "H": "house",
+   "I": "house",
+   "J": "house",
+   "K": "house",
+   "L": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_HULBURY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Gym Trainer",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Gym Trainer: Nessa's not in. She's usually down by the lighthouse, east of town."
+     ]
+    },
+    "_look": "sheet:kx_swimmer_f.png",
+    "condition": [
+     "not:gl_hu_nessa"
+    ]
+   },
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Marnie'll win the Champion Cup! You'll see!"
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png"
+   },
+   {
+    "text": "Sailor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Ships from all over the world come into Hulbury harbour."
+     ]
+    },
+    "_look": "sheet:kx_blackbelt.png",
+    "no_tag": true
+   },
+   {
+    "text": "Boy",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The lighthouse is at the end of the north jetty. Nessa trains there!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hu_tm82",
+    "event": {
+     "lines": [
+      "You found TM82 (Electroweb)!"
+     ],
+     "gift_item": {
+      "TM211": 1
+     },
+     "flag": "gl_hu_tm82"
+    }
+   },
+   {
+    "text": "Man",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The lighthouse keeps the ships off the rocks. Grand old thing."
+     ]
+    },
+    "_look": "sheet:kx_blackbelt.png",
+    "no_tag": true
+   },
+   {
+    "text": "Boy",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "My big sister says Galar Mine No. 2 goes all the way to Motostoke!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Nessa",
+     "action": "EVENT",
+     "_look": "sheet:gl_nessa.png",
+     "event": {
+      "lines": [
+       "Nessa: You're a Challenger, right? I'm Nessa - Hulbury's Gym Leader.",
+       "Nessa: I train here by the lighthouse. Come find me at the stadium - I'll be waiting!"
+      ],
+      "flag": "gl_hu_nessa"
+     },
+     "condition": [
+      "not:gl_hu_nessa"
+     ],
+     "_from_event": "galar_hu_nessa"
+    },
+    {
+     "text": "Nessa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nessa: See you in the stadium, Challenger. Don't keep me waiting!"
+      ]
+     },
+     "_look": "sheet:gl_nessa.png",
+     "condition": [
+      "gl_hu_nessa",
+      "not:has_water_badge"
+     ]
+    }
+   ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hu_net",
+    "event": {
+     "lines": [
+      "You found 5 Net Balls!"
+     ],
+     "gift_item": {
+      "NET_BALL": 5
+     },
+     "flag": "gl_hu_net"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hu_shellbell",
+    "event": {
+     "lines": [
+      "You found a Shell Bell!"
+     ],
+     "gift_item": {
+      "SHELL_BELL": 1
+     },
+     "flag": "gl_hu_shellbell"
+    }
+   },
+   {
+    "text": "Fisher",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hook a Water type here, and Nessa's Gym won't seem so scary!"
+     ]
+    },
+    "_look": "sheet:kx_fisher.png",
+    "no_tag": true
+   },
+   {
+    "text": "Market",
+    "action": "SHOP",
+    "_look": "sheet:kx_woman_1.png"
+   },
+   {
+    "text": "Breeder",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Water types love the sea air. Mine's never been happier!"
+     ]
+    },
+    "_look": "sheet:kx_breeder_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hu_magnet",
+    "event": {
+     "lines": [
+      "You found a Magnet!"
+     ],
+     "gift_item": {
+      "MAGNET": 1
+     },
+     "flag": "gl_hu_magnet"
+    }
+   },
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: No one's going in the mine. Not till you've got the Water Badge - Marnie's orders! ...Well, our orders."
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "not:has_water_badge"
+    ]
+   },
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: No one's going in the mine. Not till you've got the Water Badge - Marnie's orders! ...Well, our orders."
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "not:has_water_badge"
+    ]
+   }
+  ],
+  "edge_to": {
+   "46,51": [
+    24,
+    3
+   ],
+   "7,36": [
+    139,
+    27
+   ]
+  },
+  "rooms": {
+   "center": {
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccc....ccccN....ccc",
+     "ccc....ccccc.N..ccc",
+     "ccc.N...........ccc",
+     "ccc...........c.ccc",
+     "ccc............cccc",
+     "ccccc..........cccc",
+     "cccc..c....ccN.cccc",
+     "ccccccc..vccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:14,34"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Cafe waiter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Waiter: A sea breeze and a hot cuppa - nothing better!"
+       ]
+      },
+      "_look": "sheet:kx_butler.png"
+     },
+     [
+      {
+       "text": "Lady",
+       "action": "EVENT",
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "not:gl_hu_trade"
+       ],
+       "event": {
+        "lines": [
+         "Lady: My Cottonee's sweet, but I've always wanted a Minccino. Would you trade one with me?"
+        ],
+        "trade": {
+         "want": 572,
+         "give": 546
+        },
+        "flag": "gl_hu_trade",
+        "fail": [
+         "Lady: No Minccino? They live on Route 5, I hear."
+        ],
+        "done": [
+         "Lady: Oh, it's so tidy! Look after my Cottonee, won't you?"
+        ]
+       }
+      },
+      {
+       "text": "Lady",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lady: Minccino has tidied my whole bag already!"
+        ]
+       },
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "gl_hu_trade"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "stadium": {
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "cccccccccccc....cccccccccc",
+     "cccccccc.cc....ccccccccccc",
+     "ccccc....cc.....c....ccccc",
+     "ccccc....cc.....c....ccccc",
+     "cccccc....c.....c.N..ccccc",
+     "cccccc.N.ccc..ccc...cccccc",
+     "ccccccc............c.ccccc",
+     "ccccc...............c.cccc",
+     "cccc.................ccccc",
+     "ccc...................cccc",
+     "ccc.c.................cccc",
+     "ccc.................N.cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "cccc..................cccc",
+     "cccc..c.c........ccc..cccc",
+     "cccc.....c............cccc",
+     "cccccccccc......cccccccccc",
+     "cccccccccc...v..cccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:38,5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_STADIUM.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "event": {
+        "lines": [
+         "Receptionist: Welcome to the Hulbury Stadium! Nessa's Gym mission is ready.",
+         "Receptionist: Into your uniform - and mind the water!"
+        ],
+        "travel": "HULBURY",
+        "land": [
+         "gym",
+         24,
+         83
+        ]
+       },
+       "condition": [
+        "not:has_water_badge"
+       ],
+       "_from_event": "galar_hu_mission"
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: The Water Badge! Kabu's Fire Gym in Motostoke is next - out through the mine."
+        ]
+       },
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "has_water_badge"
+       ]
+      }
+     ],
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     [
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "not:gl_hu_ball_guy"
+       ],
+       "event": {
+        "lines": [
+         "Ball Guy: Ball Guy by the sea! A Lure Ball - for fishing out Pokemon!"
+        ],
+        "gift_item": {
+         "LURE_BALL": 1
+        },
+        "flag": "gl_hu_ball_guy"
+       }
+      },
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ball Guy: Nessa's tough! Ball Guy believes in you!"
+        ]
+       },
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "gl_hu_ball_guy"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "restaurant": {
+    "art": [
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cc...cNNcNN.cccc",
+     "cc...c......cccc",
+     "cc.ccccc....cccc",
+     "cc.ccccccc..cccc",
+     "ccc..ccc....cccc",
+     "ccc..ccc....cccc",
+     "ccc........Ncccc",
+     "ccccc...cccccccc",
+     "ccccccvccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,33"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_RESTAURANT.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Boy",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Chairman eats here! I saw him once!"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png"
+     },
+     {
+      "text": "Oleana",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Oleana: The Chairman's schedule is very full. Do be brief."
+       ]
+      },
+      "_look": "sheet:gl_oleana.png",
+      "condition": [
+       "has_water_badge",
+       "not:gl_hu_dinner"
+      ]
+     },
+     {
+      "text": "Rose",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Rose: The Water Badge! Splendid. Sit, sit - the seafood here is the finest in Galar."
+       ]
+      },
+      "_look": "sheet:gl_rose.png",
+      "condition": [
+       "has_water_badge",
+       "not:gl_hu_dinner"
+      ]
+     },
+     {
+      "text": "Sonia",
+      "action": "EVENT",
+      "_look": "sheet:gl_sonia.png",
+      "event": {
+       "lines": [
+        "Chairman Rose: The Water Badge! Well done. Galar needs strong Trainers, you know.",
+        "Oleana: Chairman, your next meeting. We must go.",
+        "Sonia: Ah well - more food for us! Oh, and take this. A gift from the sea air.",
+        "{player_name} received TM79 (Retaliate)!"
+       ],
+       "gift_item": {
+        "TM257": 1
+       },
+       "flag": "gl_hu_dinner"
+      },
+      "condition": [
+       "has_water_badge",
+       "not:gl_hu_dinner"
+      ],
+      "_from_event": "galar_hu_dinner"
+     },
+     {
+      "text": "Chef",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Chef: Fresh off the boats this morning! Nothing beats Hulbury seafood."
+       ]
+      },
+      "_look": "sheet:kx_butler.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "station": {
+    "art": [
+     "cccccccccccccc",
+     "cc.ccc..c....c",
+     "c.........N..c",
+     "cN...........c",
+     "c............c",
+     "c...........cc",
+     "ccccccccccv.cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:10,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_STATION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Station staff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Staff: Trains run to Motostoke, once the line's clear. Flying Taxi's quicker!"
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Student",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "We came on a school trip to see Nessa's Gym!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_1": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.....cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.cN.cc",
+     "cc.....cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:17,30"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My husband fishes off the jetty every morning. He never catches much!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_2": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.N...cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.c..cc",
+     "cc.....cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,28"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Old lady",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hulbury's lighthouse has guided ships home for a hundred years."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_3": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.....cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.c..cc",
+     "cc.....cc",
+     "cc..N.ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,26"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Fisher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nessa's Gym is all water and pipes. Mind you don't get wet!"
+       ]
+      },
+      "_look": "sheet:kx_fisher.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_4": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.....cc",
+     "cc....ccc",
+     "ccc.cN.cc",
+     "ccc.c..cc",
+     "cc.....cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:19,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nessa's a model too! She's on posters all over Galar!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_5": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc..N..cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.c..cc",
+     "cc.....cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_5.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The sea air does wonders for your Pokemon. And your appetite!"
+       ]
+      },
+      "_look": "sheet:kx_man.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_6": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.....cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.c..cc",
+     "cc...N.cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,9"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_6.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Team Yell were hanging round the old mine. Marnie's fans, they say."
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_7": {
+    "art": [
+     "ccccccccc",
+     "ccccccccc",
+     "cc.....cc",
+     "cc....ccc",
+     "ccc.c..cc",
+     "ccc.cN.cc",
+     "cc.....cc",
+     "cc....ccc",
+     "cccvccccc",
+     "ccccccccc",
+     "ccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:15,9"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_HOUSE_7.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The market sells all sorts. Have a look round!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "gym": {
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc..ccccccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "cccccccccccccccccccc.........cccccccccccccccccccc",
+     "cccccccccccccccccccc.........cccccccccccccccccccc",
+     "cccccccccccccccccccc.........cccccccccccccccccccc",
+     "cccccccccccccccccccc.........cccccccccccccccccccc",
+     "ccccccccc..........c.........c..........ccccccccc",
+     "ccccccccc...............................ccccccccc",
+     "ccccccccc...............................ccccccccc",
+     "ccccccccc...............................ccccccccc",
+     "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
+     "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
+     "ccccccccc...ccccccccccc...cccc..Nccccc..ccccccccc",
+     "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
+     "c...ccccc...ccccccccccc...cccc..................c",
+     "c...ccccc..........cccc...cccc..................c",
+     "c...ccccc..........cccc...cccc..................c",
+     "c...ccccc..........cccc...cccc...cccccccccccc...c",
+     "c...ccccc..........cccc...cccc...cccccccccccc...c",
+     "c...ccccc...ccccccccccc...cccc...cccccccccccc...c",
+     "c...ccccc...ccccccccccc...cccc...cccccccccccc...c",
+     "c.........................cccc..................c",
+     "c.........................cccc..................c",
+     "c.......N..........cccc...cccc..................c",
+     "ccccccccc..cccccccccccc...ccccccccccccccc...ccccc",
+     "ccccccccc..cccccccccccc...ccccccccccccccc...ccccc",
+     "ccccccccc..cccccccccccc...ccccccccccccccc...ccccc",
+     "ccccccccc..cccccccccccc...ccccccccccccccc...ccccc",
+     "ccccc..........cccccccc...ccccccccccccccc.......c",
+     "ccccc..........cccccccc...ccccccccccccccc.......c",
+     "ccccc..........cccccccc...ccccccccccccccc.......c",
+     "ccccc...cccc...cccccccc...ccccccccccccccccccc...c",
+     "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
+     "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
+     "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
+     "ccccc..............cccc...cccccccc...cccccccc...c",
+     "ccccc..............cccc...cccccccc...cccccccc...c",
+     "ccccc..............cccc...cccccccc...cccccccc...c",
+     "ccccccccccccccccccccccc...cccccccc...cccccccc...c",
+     "ccccccccccccccccccccccc...cccccccc..............c",
+     "ccccccccccccccccccccccc...cccccccc..............c",
+     "ccccccccccccccccccccccc...ccccccccN.............c",
+     "cccccccccccccccccccc..c...c.............ccccccccc",
+     "ccccccccccccccccccc.....................ccccccccc",
+     "ccccccccccccccccccc.....................ccccccccc",
+     "ccccccccccccccccccc.....................ccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "ccccccccccccccccccc...........ccccccccccccccccccc",
+     "cccccccccccccccccccc......N..cccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc.v.ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:38,5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_GYM.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Gym Trainer Lynn",
+      "action": "EVENT",
+      "_look": "sheet:kx_swimmer_f.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Lynn: Last stop before Nessa! Dive in!"
+       ],
+       "flag": "gym_trainer_HULBURY_2",
+       "battle": {
+        "name": "Gym Trainer Lynn",
+        "class": "GYM_TRAINER",
+        "sprite": "swimmer_f.png",
+        "team": [
+         223,
+         833
+        ],
+        "levels": [
+         20,
+         21
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Lynn: Sunk..."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Lynn: The pitch is straight up from here."
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Heather",
+      "action": "EVENT",
+      "_look": "sheet:kx_swimmer_f.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Heather: Pinch, pinch! My crabs won't let go!"
+       ],
+       "flag": "gym_trainer_HULBURY_1",
+       "battle": {
+        "name": "Gym Trainer Heather",
+        "class": "GYM_TRAINER",
+        "sprite": "swimmer_f.png",
+        "team": [
+         98,
+         341
+        ],
+        "levels": [
+         20,
+         20
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Heather: Shell-shocked!"
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Heather: Nessa's waiting at the end. Good luck!"
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Julia",
+      "action": "EVENT",
+      "_look": "sheet:kx_swimmer_f.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Julia: Ready to get soaked? Nessa's Gym makes a splash!"
+       ],
+       "flag": "gym_trainer_HULBURY_0",
+       "battle": {
+        "name": "Gym Trainer Julia",
+        "class": "GYM_TRAINER",
+        "sprite": "swimmer_f.png",
+        "team": [
+         535
+        ],
+        "levels": [
+         21
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Julia: Washed out..."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Julia: Round to the right - follow the dry floor."
+       ]
+      }
+     },
+     {
+      "text": "Referee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Referee: The water in the pipes blocks the middle way. Find your way round to the far end!"
+       ]
+      },
+      "_look": "sheet:kx_worker_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "barred": [
+     {
+      "tiles": [
+       [
+        23,
+        61
+       ],
+       [
+        24,
+        61
+       ],
+       [
+        25,
+        61
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "has_water_badge"
+       ]
+      },
+      "lines": [
+       "(Water rushes out of the pipes here. There must be another way round.)"
+      ]
+     }
+    ],
+    "moves": {
+     "33,64": {
+      "m": "face",
+      "d": "d",
+      "s": 4
+     },
+     "8,46": {
+      "m": "face",
+      "d": "d",
+      "s": 4
+     },
+     "32,35": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     }
+    },
+    "scenes": [
+     {
+      "who": "Gym Trainer Julia",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_HULBURY_0_spotted",
+      "flag_condition": "not gym_trainer_HULBURY_0"
+     },
+     {
+      "who": "Gym Trainer Heather",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_HULBURY_1_spotted",
+      "flag_condition": "not gym_trainer_HULBURY_1"
+     },
+     {
+      "who": "Gym Trainer Lynn",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_HULBURY_2_spotted",
+      "flag_condition": "not gym_trainer_HULBURY_2"
+     },
+     {
+      "trigger": {
+       "zone": [
+        19,
+        15,
+        29,
+        24
+       ]
+      },
+      "condition": [
+       "not:has_water_badge"
+      ],
+      "flag": "gl_hu_field",
+      "cast": [
+       {
+        "sheet": "kx_worker_1.png",
+        "from": [
+         24,
+         13
+        ],
+        "to": "player",
+        "lines": [
+         "Referee: Mission cleared! You found your way through.",
+         "Referee: Nessa's waiting for you on the pitch."
+        ],
+        "then": "event:galar_hu_pitch"
+       }
+      ]
+     }
+    ]
+   },
+   "gym_pitch": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc................................................................................N...........................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..v.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:38,5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HULBURY_PITCH.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Gym",
+       "action": "GYM",
+       "_look": "sheet:gl_nessa.png",
+       "condition": [
+        "not:has_water_badge"
+       ]
+      },
+      {
+       "text": "Nessa",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nessa: You swept me away! Keep that current going all the way to the Champion Cup."
+        ]
+       },
+       "_look": "sheet:gl_nessa.png",
+       "condition": [
+        "has_water_badge"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "inside": {
+   "14,34": "center",
+   "38,5": "stadium",
+   "25,33": "restaurant",
+   "10,12": "station",
+   "17,30": "house_1",
+   "18,28": "house_2",
+   "18,26": "house_3",
+   "19,24": "house_4",
+   "20,19": "house_5",
+   "18,9": "house_6",
+   "15,9": "house_7"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      2,
+      33,
+      13,
+      38
+     ]
+    },
+    "condition": [
+     "not:gl_hu_rose"
+    ],
+    "flag": "gl_hu_rose",
+    "cast": [
+     {
+      "sheet": "gl_rose.png",
+      "from": [
+       18,
+       34
+      ],
+      "to": "player",
+      "lines": [
+       "(A crowd's gathered round a man in a cap and dark glasses...)",
+       "Chairman Rose: Ah - a Challenger! Shh, I'm here in disguise. Just a quiet day by the sea.",
+       "Chairman Rose: Beat Nessa, and let's have dinner at the Captain's Table. My treat!"
+      ],
+      "leave": [
+       25,
+       33
+      ]
+     },
+     {
+      "sheet": "kx_schoolboy.png",
+      "from": [
+       20,
+       34
+      ],
+      "to": "player",
+      "lines": [
+       "Bede: Chairman, I'll have that badge before dinner. Watch me."
+      ],
+      "leave": [
+       28,
+       36
+      ]
+     },
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       24,
+       36
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: Was that really the Chairman? Brilliant! Right - I'm off to find Nessa!"
+      ],
+      "leave": [
+       29,
+       37
+      ]
+     }
+    ]
+   }
+  ],
+  "hidden": {
+   "27,46": "X_SP_DEF",
+   "13,10": "X_SPEED",
+   "21,19": "FULL_HEAL",
+   "51,23": "SUPER_POTION"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      46,
+      51
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "has_water_badge"
+     ]
+    },
+    "lines": [
+     "(Team Yell grunts are blocking the mine's entrance.)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      38,
+      5
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "gl_hu_nessa"
+     ]
+    },
+    "lines": [
+     "(The stadium's doors are shut. Nessa must be somewhere in town.)"
+    ]
+   }
+  ]
+ },
+ "GALAR_MINE_NO_2": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.........ccccccccccccccccccccccccc",
+   "ccccccccccccccccc...........ccccccccccccccccccccccc",
+   "ccccccccccccccccc.......h....cc..cccccccccccccccccc",
+   "ccccccccccccccccc.................coooocccccccccccc",
+   "cccccccccccccccccccccccccccc.......oooooccccccccccc",
+   "ccccccccccccccccccccccccccccc......oooooccccccccccc",
+   "cccccccccccccccccccccccccccccc.....oooooccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ooocccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc....X.Nccccccccc",
+   "cccccccccccccccccccccccccccccccccccc......cccc...cc",
+   "ccccccccccccccccccccccccccccccccccccc.....cccc.o.cc",
+   "ccccccccccccccccccccccccccccccccccccoooo..ccccooocc",
+   "ccccccccccccccccccccccccccccccccccccoooo..ccccooooc",
+   "cccccccccccccccccccccccccccccccccccooooo..ccccooooc",
+   "ccccccccccccccccccccccccccccccccccccooo...ccccooocc",
+   "ccccccccccccccccccccccccccccccccccccco...cccc..cccc",
+   "cccccccccccccccccccccccccccccccccccccc..cccoo..cccc",
+   "ccccccccccccccccccccccccccccccccccccc..ccccoooocccc",
+   "ccccccccccccccccccccccccccccccccccccc.......ooocccc",
+   "cccccccccccccccccccccccccccccccccccccX..ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccN...cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccccccccc...ccc...ccccccccccccc",
+   "cccccccccccccccccccccccccccc.........cccccccccccccc",
+   "cccccccccccccccccccccccccc.......N.cccccccccccccccc",
+   "cccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccc....cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..cccccccccccccccccccccc",
+   "cccccccccccccccccccc..ccc....cccccccccccccccccccccc",
+   "cccccccccccccccccccccc........Xcccccccccccccccccccc",
+   "ccccccccccccccccccccccccccooocc....Nccccccccccccccc",
+   "ccccccccccccccccccccccccccooocc.ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccooocc.ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccooocc..cccccccccccccccccc",
+   "ccccccccccccccccccccccccccoocc...cccccccccccccccccc",
+   "cccccccccccccccc.cccccccccc....cccccccccccccccccccc",
+   "ccccccccccccccc..c....ccc....cccccccccccccccccccccc",
+   "cccccccccccccc............ccccccccccccccccccccccccc",
+   "ccccccccccccc.......c.ccccccccccccccccccccccccccccc",
+   "cccccccccccc....N....cccccccccccccccccccccccccccccc",
+   "cc..................ccccccccccccccccccccccccccccccc",
+   "cc..........ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "h": "HULBURY"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_GALAR_MINE_2.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_m2_dusk",
+    "event": {
+     "lines": [
+      "You found 3 Dusk Balls!"
+     ],
+     "gift_item": {
+      "DUSK_BALL": 3
+     },
+     "flag": "gl_m2_dusk"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_m2_grip",
+    "event": {
+     "lines": [
+      "You found a Grip Claw!"
+     ],
+     "gift_item": {
+      "GRIP_CLAW": 1
+     },
+     "flag": "gl_m2_grip"
+    }
+   },
+   {
+    "text": "Hop",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hop: Kabu's Gym is next - Motostoke! Let's get out of this mine, mate."
+     ]
+    },
+    "_look": "sheet:gl_hop.png",
+    "condition": [
+     "gl_m2_yell",
+     "not:gl_m2_kabu"
+    ]
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_m2_tm49",
+    "event": {
+     "lines": [
+      "You found TM49 (Sand Tomb)!"
+     ],
+     "gift_item": {
+      "TM176": 1
+     },
+     "flag": "gl_m2_tm49"
+    }
+   },
+   {
+    "text": "Kabu",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kabu: The Outskirts are just ahead. I will see you at my Gym, Challenger."
+     ]
+    },
+    "_look": "sheet:kx_gentleman.png",
+    "condition": [
+     "gl_m2_kabu"
+    ]
+   }
+  ],
+  "edge_to": {
+   "24,3": [
+    46,
+    51
+   ]
+  },
+  "trainer_spots": [
+   "Worker Francis",
+   "Worker Yvonne",
+   "Rail Staff Vincent"
+  ],
+  "moves": {
+   "39,11": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "37,22": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "30,39": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "22,39": "SOFT_SAND",
+   "26,32": "STAR_PIECE"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      30,
+      4,
+      35,
+      9
+     ]
+    },
+    "condition": [
+     "not:gl_bede_mine2"
+    ],
+    "flag": "gl_bede_mine2_s",
+    "cast": [
+     {
+      "sheet": "kx_schoolboy.png",
+      "from": [
+       36,
+       11
+      ],
+      "to": "player",
+      "lines": [
+       "Bede: You again. The Chairman asked me to find Wishing Pieces in this mine.",
+       "Bede: I've no time for you - but I'll make time to beat you."
+      ],
+      "then": "event:galar_bede_mine2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      26,
+      28,
+      36,
+      33
+     ]
+    },
+    "condition": [
+     "not:gl_m2_yell"
+    ],
+    "flag": "gl_m2_yell_s",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       34,
+       30
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: Team Yell again? Not this lot! Come on, mate - together!"
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       32,
+       30
+      ],
+      "to": "player",
+      "lines": [
+       "Grunts: Oi! The mine's closed to Challengers. Team Yell says so!"
+      ],
+      "then": "event:galar_m2_yell"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      10,
+      45,
+      21,
+      51
+     ]
+    },
+    "condition": [
+     "gl_m2_yell",
+     "not:gl_m2_kabu"
+    ],
+    "flag": "gl_m2_kabu",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       14,
+       48
+      ],
+      "to": "player",
+      "lines": [
+       "Grunt: Not you again! Block the way out, quick!",
+       "Grunt: Wait - that's Kabu! The Gym Leader! Scarper!"
+      ],
+      "leave": [
+       4,
+       50
+      ]
+     },
+     {
+      "sheet": "kx_gentleman.png",
+      "from": [
+       16,
+       49
+      ],
+      "to": "player",
+      "lines": [
+       "Kabu: Hmph. Blocking the Challengers' way is not the Gym Challenge spirit.",
+       "Kabu: I am Kabu, Motostoke's Gym Leader. They will not trouble you again.",
+       "Kabu: Challenger - I look forward to our battle."
+      ],
+      "leave": [
+       16,
+       49
+      ]
+     }
+    ]
+   }
+  ]
  }
 }
