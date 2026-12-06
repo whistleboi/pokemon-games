@@ -92,6 +92,8 @@ class ClassicDialogueBox(UIElement):
     def update(self):
         if self.is_finished or self.is_waiting_for_click:
             return
+        if self.visible and not any(str(t).strip() for t in self.text_lines):   # (12-06, Jordan: soft locked at Seafolk's
+            return self._finish()                                                #  Dragon Ascent tutor - an empty box never ended)
         if self.visible and self.page == 0 and self.current_line < len(self.text_lines):
             key = (id(self.text_lines), self.current_line, self.text_lines[self.current_line])
             if getattr(self, "_spoken", None) != key:  # character lines speak in their own voice
@@ -112,7 +114,8 @@ class ClassicDialogueBox(UIElement):
         if not self.is_waiting_for_click:
             if self.current_line < len(self.text_lines):
                 self._line_done()
-            return
+                return
+            return self._finish()   # (nothing left to show: done, not stuck)
 
         self.is_waiting_for_click = False
         self.visible_chars = 0
@@ -123,14 +126,17 @@ class ClassicDialogueBox(UIElement):
         self.current_line += 1
         self.line_finish_triggered = False
         if self.current_line >= len(self.text_lines):
-            self.is_finished = True
-            if self.auto_hide:
-                self.visible = False
-            if self.callback:
-                # One-shot: a callback belongs to the text it was set for, so it must not
-                # fire again when the box is reused (that ended battle turns early).
-                callback, self.callback = self.callback, None
-                callback()
+            self._finish()
+
+    def _finish(self):
+        self.is_finished = True
+        if self.auto_hide:
+            self.visible = False
+        if self.callback:
+            # One-shot: a callback belongs to the text it was set for, so it must not
+            # fire again when the box is reused (that ended battle turns early).
+            callback, self.callback = self.callback, None
+            callback()
 
     def _speak_rect(self):
         return pygame.Rect(self.rect.right - 110, self.rect.bottom - 62, 44, 44)
