@@ -34,11 +34,12 @@ os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
 _SKY_MAX = {"ROUTE_5": 0.25}   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
                                #  south of it - only the game's sky; 0.21 looking east along it)
-_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY")   # (area_type town: third_cam.fixed - the camera never turns there)
+_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
                   ("MOTOSTOKE", "motostoke"), ("ROUTE_3", "route3"), ("GALAR_MINE", "mine"), ("TURFFIELD", "turffield"),
-                  ("ROUTE_4", "route4"), ("ROUTE_5", "route5"), ("HULBURY", "hulbury"), ("GALAR_MINE_2", "mine2")):
+                  ("ROUTE_4", "route4"), ("ROUTE_5", "route5"), ("HULBURY", "hulbury"), ("GALAR_MINE_2", "mine2"),
+                  ("MOTOSTOKE_OUTSKIRTS", "outskirts"), ("WILD_AREA_NORTH", "wild_north"), ("HAMMERLOCKE", "hammerlocke")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -65,13 +66,13 @@ print("3) batch 1: the Slumbering Weald (a_d0101, an area of its own)")
 _field_batch("a_d0101", 1, 0, least=700)
 
 print("4) batch 2: the Wild Area's south half (one map, its zones' own pools), Motostoke and its rooms")
-_field_batch("a_wr0101", 1, 0, least=20000)
+_field_batch("a_wr0101", 2, 1, least=20000)   # (+ batch 5's north half, meeting the south at z 338)
 _wa = _geo["WILD_AREA_SOUTH"]
 _zr = {c for r in _wa["zone_rows"] for c in r} - {"-"}
 check(len(_wa["zone_rows"]) == _wa["h"] and len(_zr) == len(_wa["zones"]) and set(_wa["wild"]) == set(_wa["zones"])
       and sum(len(v["walking"]) for v in _wa["wild"].values()) >= 20,
       f"WILD_AREA_SOUTH: every tile knows its zone ({len(_zr)} of {len(_wa['zones'])} zones on the floor), each zone its own pools")
-_field_batch("a_0201", 2, 1, least=800)   # (Motostoke 2,194 + batch 3's Route 3 833, meeting at the town's west road)
+_field_batch("a_0201", 3, 2, least=350)   # (Motostoke 2,194 + batch 3's Route 3 833 (the west road) + batch 5's Outskirts 382 (the east road))
 _rooms([("MOTOSTOKE_INN", "MOTOSTOKE"), ("MOTOSTOKE_STADIUM", "MOTOSTOKE"), ("MOTOSTOKE_CENTER", "MOTOSTOKE"),
         ("MOTOSTOKE_CENTER_2", "MOTOSTOKE"), ("MOTOSTOKE_STATION", "MOTOSTOKE"), ("MOTOSTOKE_BOUTIQUE", "MOTOSTOKE"),
         ("MOTOSTOKE_SALON", "MOTOSTOKE"), ("MOTOSTOKE_RESTAURANT", "MOTOSTOKE"), ("WILD_AREA_STATION", "WILD_AREA_SOUTH"),
@@ -95,5 +96,15 @@ _hul = {d.get("to") for d in _geo["HULBURY"]["doors"]}
 check({"ROUTE_5", "GALAR_MINE_2"} <= _hul and "HULBURY" in {d.get("to") for d in _geo["ROUTE_5"]["doors"]}
       and "HULBURY" in {d.get("to") for d in _geo["GALAR_MINE_2"]["doors"]},
       f"Hulbury: the bridge from Route 5 and Mine No. 2's door pair both ways ({sorted(map(str, _hul))})")
+
+print("7) batch 5: the Wild Area's north half (above), Hammerlocke, the Motostoke Outskirts (above), Kabu's and Hammerlocke's rooms")
+_field_batch("a_0501", 1, 0, least=800)    # (Hammerlocke 1,001; Routes 6 / 7 off its west and east gates: batches 6-7)
+_rooms([("MOTOSTOKE_GYM", "MOTOSTOKE"), ("HAMMERLOCKE_STADIUM", "HAMMERLOCKE"), ("HAMMERLOCKE_VAULT_HALL", "HAMMERLOCKE"),
+        ("HAMMERLOCKE_VAULT", "HAMMERLOCKE"), ("HAMMERLOCKE_CENTER", "HAMMERLOCKE"), ("HAMMERLOCKE_STATION", "HAMMERLOCKE"),
+        ("HAMMERLOCKE_STORE", "HAMMERLOCKE"), ("HAMMERLOCKE_HOUSE_1", "HAMMERLOCKE")])
+_hall = sorted(tuple(d["arrive"]) for d in _geo["HAMMERLOCKE_VAULT_HALL"]["doors"])
+check("WILD_AREA_NORTH" in {d.get("to") for d in _geo["HAMMERLOCKE"]["doors"]} and len(set(_hall)) == 2
+      and "MOTOSTOKE_OUTSKIRTS" in {d.get("to") for d in _geo["GALAR_MINE_2"]["doors"]},
+      f"Hammerlocke's bridge from the Wild Area, the Vault hall's two doors each to its own spot ({_hall}), Mine No. 2 to the Outskirts")
 
 print(f"\n##### {len(fails)} failures")
