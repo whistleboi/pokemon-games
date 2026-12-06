@@ -664,7 +664,7 @@ class Scene:
         fog = cam.get("fog")
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
-        elif self.bdhc is not None:   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
+        elif self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
@@ -754,7 +754,7 @@ class Scene:
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
-        if self.bdhc is not None and not self.indoor:   # (12-02: a hairline seam between two of the game's blocks, seen by the
+        if self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
