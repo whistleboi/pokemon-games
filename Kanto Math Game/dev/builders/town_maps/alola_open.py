@@ -406,3 +406,8 @@ for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("room
     for _o in _opts19(_part):
         if str(_o.get("text", "")).startswith("Aether Branch Chief Faba"):
             _o["_look"] = "sheet:al_faba.png"
+
+# (12-06, alola_pilot's one live-scene loop over every place: a walked tile past the scene's edge in the Shady House's
+#  north-west room - beside its doorway - would drop the room to its flat picture. Shut, as alola_holes.json does outdoors.)
+_snw = MAPS["PO_TOWN"]["rooms"]["shady_nw"]
+_snw["art"][7] = _snw["art"][7][:11] + "c" + _snw["art"][7][12:]
