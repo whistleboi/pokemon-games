@@ -378,3 +378,15 @@ _hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gat
              "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
              "room": ["after", _ax, _ay]})
 _hof.pop("event", None)
+
+# (12-06, Jordan: an item ball drew as a stand-in scientist - Alola's balls had no look of their own, so the figure
+#  lookup fell back to a townsperson. Every "Poke Ball" on Alola's maps - the Electrode posing as one too - wears Black
+#  2's item ball, as Kalos's do.)
+_balls_n = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("text") == "Poke Ball" and not _o.get("_look"):
+                _o["_look"] = "sheet:b2_item_ball.png"
+                _balls_n += 1
+print("  (after closing: %d item balls given the item-ball look)" % _balls_n)

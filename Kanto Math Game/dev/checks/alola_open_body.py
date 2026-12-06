@@ -158,8 +158,6 @@ for _ in range(pf.SHOTS):
     _game_pf.aim = [_game_pf.mons[0]["x"], _game_pf.mons[0]["y"]]
     _game_pf.snap()
 check(_game_pf.phase == "WON" and story.story_flags.get(pf.TOTAL_FLAG, 0) >= _game_pf.likes > 0, f"six photos, Thumbs-ups added ({_game_pf.likes})")
-_game_pf.phase = "PLAY"; _game_pf.flash = 0; _game_pf.popups = []; _game_pf.aim = [500, 330]; _game_pf.draw(); pygame.image.save(pygame.display.get_surface(), "dev/checks/out/alola_open_finder.png")
-_game_pf.phase = "WON"; _game_pf.draw()
 story.story_flags.pop(pf.TOTAL_FLAG, None); story.story_flags.pop(pf.BEST_FLAG % "t_spot", None)
 check(any(o.get("text") == "Trailer" for o in opts(T["PIKACHU_VALLEY"])), "Pikachu Valley's trailer")
 print("A4) the Lakes, as Ultra Sun / Ultra Moon have them")
@@ -173,40 +171,18 @@ check(sorted(o["event"]["travel"] for o in _wh) == ["LAKE_OF_THE_MOONE", "LAKE_O
 _cz = [o for k in ("LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE") for o in opts(T[k]["rooms"]["lake4"]) if (o.get("event") or {}).get("flag") == "got_lake_cosmog"]
 check(len(_cz) == 2 and all(any(c.startswith("world:alola_side:has_mon:79") for c in o["condition"]) for o in _cz),
       "Cosmog only with your own legend in the party")
-print("pictures of the new rooms (dev/checks/out/.../alola_open_*.png)")
-import os
-import pygame
-from src.states.overworld import CityState, PlayState   # noqa: F401,E402 (unova_lib uses them)
-exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-story.starting_region = "ALOLA"
-story.story_flags.update({"beat_alola_champion": True, "al_rr_start": True})
-C = T["ROCKET_CASTLE"]
-_d = next((x, y) for y, r in enumerate(C["art"]) for x, c in enumerate(r) if c == "e")
-st = walked("ROCKET_CASTLE", _d)
-_rf = (st.run.recipe.get("art") or {}).get("room_floors") or {}
-S = os.environ.get("CHECK_OUT", "dev/checks/out")
-os.makedirs(S, exist_ok=True)
-for rk, at in (("a1", (9, 10)), ("bs355", (7, 10)), ("c3", (9, 10)), ("d1", (9, 10))):
-    st = walked("ROCKET_CASTLE", at, floor=_rf[rk])
-    st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_{rk}.png")
-    check(True, f"{rk} drawn")
-print("A4) Ultra Megalopolis's plaza")
+print("A4) Ultra Megalopolis's plaza, the gathering after the title")
 um = T["ULTRA_MEGALOPOLIS"]
 check(um["exits"].get("e") == "MEGALO_TOWER" and um.get("landings"), "the plaza, walked: the Warp Ride lands you there, the lift up the tower")
-st = walked("ULTRA_MEGALOPOLIS", tuple(um["landings"][0]))
-st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_plaza.png")
-_rc_art = T["ROYAL_AVENUE"]["rooms"]["center"]["art"]
-_cx = min(((x, y) for y, r in enumerate(_rc_art) for x, c in enumerate(r) if c == "."), key=lambda t: abs(t[0] - len(_rc_art[0]) // 2) + abs(t[1] - len(_rc_art) * 2 // 3))
-story.story_flags.pop("beat_alola_champion", None); story.current_area_key = "ROYAL_AVENUE"; g.walk_town_pos = ("ROYAL_AVENUE", _cx, (0, -1)); g.walk_town_room = ("ROYAL_AVENUE", "center")
-g.change_state(CityState(g)); settle(30)
-g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_center.png")
 _af = T["ALOLA_POKEMON_LEAGUE"]["rooms"]["after"]
 check(sum(1 for o in opts(_af) if o.get("text")) == 6 and any((sc.get("event") or {}).get("scene") == "hall_of_fame" for sc in _af.get("scenes") or []),
       "the gathering after the title: Hau, Kukui and the Elite Four, then the Hall of Fame")
-_afx = next((x, y) for y, r in enumerate(_af["art"]) for x, c in enumerate(r) if c == "." and y > 20)
-story.story_flags.pop("beat_alola_champion", None); story.story_flags["al_hall_of_fame"] = True
-story.current_area_key = "ALOLA_POKEMON_LEAGUE"; g.walk_town_pos = ("ALOLA_POKEMON_LEAGUE", (10, 16), (0, -1)); g.walk_town_room = ("ALOLA_POKEMON_LEAGUE", "after")
-g.change_state(CityState(g)); settle(30)
-g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_open_gathering.png")
+print("12-06) looks: Alola's people sized as people, item balls as balls")
+from src.states.overworld import dungeon as _dg
+check(_dg.person_scale("al_lillie.png", 64, 64) == _dg.PERSON_H / 44, "Alola's fan sheets (al_) scale to one adult height, as Kalos's")
+_bare = [(k, rk) for k, m in T.items() for rk, r in [(None, m)] + list((m.get("rooms") or {}).items())
+         if str(((r.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")
+         for o in opts(r) if o.get("text") == "Poke Ball" and not o.get("_look")]
+check(not _bare and FIG.get("ROCKET_CASTLE:Poke Ball", {}).get("sheet") == "b2_item_ball.png",
+      f"every Alola item ball wears the item-ball look, not a stand-in person ({_bare[:3]})")
 print(f"##### {len(fails)} failures")

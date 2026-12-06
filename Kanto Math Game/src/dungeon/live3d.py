@@ -603,22 +603,85 @@ class Scene:
         return self._covers[key]
 
     def holes(self, tiles):
-        """The tiles given with nothing of the scene under their middles."""
+        """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -
+        the tile-by-tile test over every triangle took seconds on Alola's big towns, enough for a frame to freeze past
+        the hang watch on a slower machine. The old test agreed on every map's tiles.)"""
+        tiles = list(tiles)
         tris = self._flat
-        out = []
-        for x, y in tiles:
-            p = np.array([x + 0.5, y + 0.5], "f4")
-            a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
-            v0, v1, v2 = c - a, b - a, p - a
-            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
-            d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+        if not tiles:
+            return []
+        if len(tris) == 0:
+            return tiles
+        xs = np.array([t[0] for t in tiles], "i8")
+        ys = np.array([t[1] for t in tiles], "i8")
+        x0, y0 = int(xs.min()), int(ys.min())
+        W, H = int(xs.max()) - x0 + 1, int(ys.max()) - y0 + 1
+        hit = np.zeros(H * W, bool)
+        a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   # (32-bit, as the old test: its rounding
+        #  counts a sliver of floor along a seam as ground, and the maps were checked with that)
+        lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")
+        hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")
+        gx0, gy0 = np.maximum(lo[:, 0], x0), np.maximum(lo[:, 1], y0)
+        gx1, gy1 = np.minimum(hi[:, 0], x0 + W - 1), np.minimum(hi[:, 1], y0 + H - 1)
+        nx, ny = gx1 - gx0 + 1, gy1 - gy0 + 1
+        keep = (nx > 0) & (ny > 0)
+        idx = np.nonzero(keep)[0]
+        n = (nx * ny)[idx]
+        CHUNK = 2000000   # (candidate tiles a pass: the memory stays small even for a whole sea's triangles)
+        start = 0
+        while start < len(idx):
+            stop, tot = start, 0
+            while stop < len(idx) and (tot + n[stop] <= CHUNK or stop == start):
+                tot += int(n[stop])
+                stop += 1
+            ii, nn = idx[start:stop], n[start:stop]
+            t = np.repeat(ii, nn)
+            k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+            px = gx0[t] + k % nx[t]
+            py = gy0[t] + k // nx[t]
+            v0, v1 = c[t] - a[t], b[t] - a[t]
+            w0, w1 = (px + 0.5).astype("f4") - a[t, 0], (py + 0.5).astype("f4") - a[t, 1]
+            d00 = (v0 * v0).sum(1)
+            d01 = (v0 * v1).sum(1)
+            d11 = (v1 * v1).sum(1)
+            d20 = w0 * v0[:, 0] + w1 * v0[:, 1]
+            d21 = w0 * v1[:, 0] + w1 * v1[:, 1]
             den = d00 * d11 - d01 * d01
             ok = np.abs(den) > 1e-9
             den = np.where(ok, den, 1.0)
             u, v = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
-            if not (ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any():
-                out.append((x, y))
-        return out
+            ins = ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)
+            hit[(py[ins] - y0) * W + (px[ins] - x0)] = True
+            start = stop
+        # (flat slivers along seams - zero area, a triangle in name only: the old test's 32-bit rounding counted them as
+        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.)
+        e1, e2 = b - a, c - a
+        cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
+        edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
+        flat = (cross < 1e-3) | (cross < 1e-2 * edge)   # (no area, or long and thin: rounding's playground)
+        left = ~hit[(ys - y0) * W + (xs - x0)]
+        if flat.any() and left.any():
+            P = np.stack([xs[left] + 0.5, ys[left] + 0.5], 1).astype("f4")
+            got_flat = np.zeros(len(P), bool)
+            fa, fb, fc = a[flat], b[flat], c[flat]
+            v0, v1 = fc - fa, fb - fa
+            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+            den = d00 * d11 - d01 * d01
+            ok = np.abs(den) > 1e-9
+            fa, v0, v1, d00, d01, d11, den = fa[ok], v0[ok], v1[ok], d00[ok], d01[ok], d11[ok], den[ok]
+            step = max(1, 4000000 // max(1, len(P)))
+            for s0 in range(0, len(fa), step):
+                sl = slice(s0, s0 + step)
+                w0 = P[None, :, 0] - fa[sl, None, 0]
+                w1 = P[None, :, 1] - fa[sl, None, 1]
+                d20 = w0 * v0[sl, None, 0] + w1 * v0[sl, None, 1]
+                d21 = w0 * v1[sl, None, 0] + w1 * v1[sl, None, 1]
+                u = (d11[sl, None] * d20 - d01[sl, None] * d21) / den[sl, None]
+                v = (d00[sl, None] * d21 - d01[sl, None] * d20) / den[sl, None]
+                got_flat |= ((u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any(0)
+            hit[(ys[left][got_flat] - y0) * W + (xs[left][got_flat] - x0)] = True
+        got = hit[(ys - y0) * W + (xs - x0)]
+        return [t for t, k in zip(tiles, got) if not k]
 
     def _target(self, size):
         ctx = _context()
@@ -664,7 +727,8 @@ class Scene:
         fog = cam.get("fog")
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
-        elif self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
+        elif self.bdhc is not None and not (self.indoor or cam.get("indoor")) and "sm_3d" not in str(self.path):   # (12-06: not
+            #  Alola's - its scenes carry the floor heights too, and the dark gap hid the sky behind you; SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
