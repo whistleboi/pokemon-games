@@ -85,7 +85,7 @@ def ls_trainers(keys, tm, classes=None, cls=None, swim=LS_SWIM, free=(), rule="m
 def ls_mons(keys, tm, rule="most", sea_only=None):
     """Pokemon standing on maps (a person whose look is mon:<id>) on the wrong ground: no sea-only kind on land, no land
     kind out on the sea (Water and Flying kinds, and Unown, may be over it). sea_only: a region's own list in place of
-    LS_SEA_ONLY (Hisui's Phione stand by Seaside Hollow's pool). (wrong list, how many looked at)."""
+    LS_SEA_ONLY (Hisui's: Legends: Arceus puts its Phione on Seaside Hollow's dry floor). (wrong list, how many looked at)."""
     sea_only = LS_SEA_ONLY if sea_only is None else sea_only
     wrong, seen = [], 0
     for key in keys:
