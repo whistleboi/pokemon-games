@@ -196,7 +196,12 @@ check(len(_told) == 1, "...and only the first time")
 g.show_dialogue = _sd
 _bag.open_pocket(_bag.pages.index("KEY ITEMS"))
 _keys = [b.key for b in _bag.item_buttons]
-check("TM_CASE" in _keys and "Z_CRYSTAL_CASE" in _keys and "TM001" not in _keys, f"Key Items: one TM Case card, not the TMs ({_keys})")
+check(not any(_cs.is_case(k) for k in _keys) and "TM001" not in _keys, f"Key Items: no cases, no TMs (12-06: cases have their own tab) ({_keys})")
+_bag.open_pocket(_bag.pages.index("CASES"))
+_keys = [b.key for b in _bag.item_buttons]
+check("TM_CASE" in _keys and "Z_CRYSTAL_CASE" in _keys and "TM001" not in _keys, f"CASES: one TM Case card, not the TMs ({_keys})")
+_names = [_cs.name(k).lower() for k in _keys]
+check(_names == sorted(_names) and all(_cs.is_case(k) for k in _keys), f"...every case there, in name order ({_names})")
 _tmc = next(b for b in _bag.item_buttons if b.key == "TM_CASE")
 check(_tmc.qty == 3 if hasattr(_tmc, "qty") else True, "the card counts the kinds inside")
 _tmc.callback()
@@ -206,9 +211,15 @@ _bag.draw()
 _bag.go_back()
 check(_bag.case_open is None and g.current_state is _bag, "BACK closes the case first, staying in the Bag")
 _bag.open_pocket(0)
+_ikeys = [b.key for b in _bag.item_buttons]
+check(not any(_cs.is_case(k) for k in _ikeys) and "FIRE_STONE" not in _ikeys, f"Items: no case cards, nothing that's in a case ({_ikeys})")
+_bag.open_pocket(_bag.pages.index("CASES"))
 _keys = [b.key for b in _bag.item_buttons]
 check({"STONE_CASE", "FOSSIL_CASE", "APRICORN_BOX"} <= set(_keys) and "FIRE_STONE" not in _keys and "POTION" not in _keys,
-      f"Items: stones, fossils and Apricorns each in their own case ({_keys})")
+      f"Cases: stones, fossils and Apricorns each in their own case ({_keys})")
+for _p in [p for p in _bag.pages if p != "CASES"]:
+    _n = [_bag.sort_name(k) for k, _q in _bag.pocket_items(_p)]
+    check(_n == sorted(_n), f"{_p}: in name order (12-06) ({_n[:8]})")
 _bag.open_case("STONE_CASE")
 check(_bag.pocket_items("ITEMS") == [("FIRE_STONE", 2), ("WATER_STONE", 1)], "the stone case lists its stones with their counts")
 _bag.use_item("WATER_STONE")

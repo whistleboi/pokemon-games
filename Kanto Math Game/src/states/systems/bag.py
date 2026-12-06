@@ -68,8 +68,9 @@ class BagState(GameState):
         self.case_open = None   # (a collection case opened: its contents instead of the pocket's; src/pokemon/cases.py)
         self.refresh_buttons()
 
-    # (TMs and HMs are kept in the TM Case, in Key Items, as in FireRed: Jordan 11-18, collection cases)
-    POCKETS = ("ITEMS", "MEDICINE", "POKE BALLS", "BERRIES", "KEY ITEMS")
+    # (TMs and HMs are kept in the TM Case, as in FireRed: Jordan 11-18, collection cases; 12-06, Jordan: "could all item
+    #  cases be in their own tab?" - every case sits in CASES, and every pocket is in name order)
+    POCKETS = ("ITEMS", "MEDICINE", "POKE BALLS", "BERRIES", "KEY ITEMS", "CASES")
     BATTLE_POCKETS = ("MEDICINE", "POKE BALLS", "BERRIES", "BATTLE ITEMS")
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
@@ -102,16 +103,23 @@ class BagState(GameState):
         return "ITEMS"
 
     def pocket_items(self, pocket):
-        """(item, qty) in a pocket, in a fixed order. Out of battle, each collection case with anything in it stands
-        for its items as one card (qty: how many kinds); an open case lists what's inside."""
+        """(item, qty) in a pocket, by name. Out of battle, the CASES pocket holds each collection case with anything in
+        it as one card (qty: how many kinds), and the other pockets leave out what's in a case; an open case lists
+        what's inside."""
         inv = self.game.story_manager.inventory
         if self.case_open:
-            return cases.contents(self.case_open, inv)
+            return sorted(cases.contents(self.case_open, inv), key=lambda kq: self.sort_name(kq[0]))
+        if pocket == "CASES":
+            return sorted(((c, len(cases.contents(c, inv))) for c in cases.owned(inv)), key=lambda kq: cases.name(kq[0]).lower())
         out = self._pocket_items(pocket)
         if self.context == "battle":
             return out
-        have = [(c, len(cases.contents(c, inv))) for c in cases.owned(inv) if cases.pocket(c) == pocket]
-        return have + [(k, q) for k, q in out if not cases.case_of(k)]
+        return [(k, q) for k, q in out if not cases.case_of(k)]
+
+    @staticmethod
+    def sort_name(key):
+        from src.world import hms
+        return (hms.item_name(key) or key).lower()
 
     def _pocket_items(self, pocket):
         inv = self.game.story_manager.inventory
@@ -122,11 +130,9 @@ class BagState(GameState):
             held = any(getattr(p, "everstone", False) for p in self.game.story_manager.player_team)
             if held and not inv.get("EVERSTONE"):
                 out.append(("EVERSTONE", 0))  # (to take it back)
-        order = list(self.MEDICINE) + self.evo_keys + list(POKEBLOCKS)
-        keys = sorted((k for k, q in inv.items() if q and q > 0 and k != "POKE_BALLS"),
-                      key=lambda k: (order.index(k) if k in order else len(order), k))
+        keys = [k for k, q in inv.items() if q and q > 0 and k != "POKE_BALLS"]
         out += [(k, inv[k]) for k in keys if self.pocket_of(k) == pocket]
-        return [(k, q) for k, q in out if q > 0 or k == "EVERSTONE"]
+        return sorted(((k, q) for k, q in out if q > 0 or k == "EVERSTONE"), key=lambda kq: self.sort_name(kq[0]))
 
     def usable(self, key):
         from src.pokemon import catching
