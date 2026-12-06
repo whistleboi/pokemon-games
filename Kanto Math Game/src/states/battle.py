@@ -116,9 +116,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         bg_raw = None
         import os as _os
         from src.world import battle_bg as _bbg
+        _bg_path = None   # (the region's own picture, by path: platforms drawn on it where its game's scenes have none, 12-06)
         if background_image and _os.path.isfile(str(background_image)):   # (a region's own game background, by path: battle_bg)
             try:
                 bg_raw = pygame.image.load(str(background_image)).convert()
+                _bg_path = str(background_image)
             except Exception:
                 bg_raw = None
         elif battle_type == "gym":   # (a Gym's own battles: the region's index "gym" / "leader" picture if it names one - Unova's
@@ -127,6 +129,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if _own:                                                                              # before, the area's own: Kanto's custom Gyms)
                 try:
                     bg_raw = pygame.image.load(_own).convert()
+                    _bg_path = _own
                 except Exception:
                     bg_raw = None
         else:   # (11-23: in a walked region, its own game's background first, the way that game picks it)
@@ -144,6 +147,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if _own:
                 try:
                     bg_raw = pygame.image.load(_own).convert()
+                    _bg_path = _own
                 except Exception:
                     bg_raw = None
         if background_image and not bg_raw:
@@ -172,6 +176,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if bg_raw:
             box_top = Utils.get_full_dialogue_rect(self.game).top
             self.background = pygame.transform.scale(bg_raw, (self.game.width, box_top))
+            if _bg_path and _bbg.wants_platforms(self.game, _bg_path):   # (Kalos, Alola, Hisui: DS-style platforms, 12-06)
+                try:
+                    _bbg.add_platforms(self.game, self.background)
+                except Exception:
+                    pass
 
         self.trainer_sprite = (
             trainer_sprite

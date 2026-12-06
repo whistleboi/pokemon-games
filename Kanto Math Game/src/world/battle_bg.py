@@ -118,3 +118,84 @@ def pick(game, area_key, *, trainer=False, gym=False, leader=False, elite_index=
         return None
     path = os.path.join(folder(game, region), _timed(game, region, name, now))
     return path if os.path.isfile(path) else None
+
+
+# Platforms under both sides (12-06, Jordan: "for the regions who's battle backgrounds you rendered from the world map,
+# could you generate the circular platforms similar the ones in games like platinum and heart gold?"): the regions whose
+# battle scenes have no platform of their own - X's, Ultra Moon's and Legends: Arceus's fields - get a DS-style one drawn
+# under each side, made from the ground it stands on (lighter top, a ring, a darker rim and its shadow). A region's
+# index can say "platforms": true / false to change it (Galar: add it to its index).
+PLATFORMS = {"KALOS", "ALOLA", "HISUI"}
+FOE_PLATFORM = (0.30, 0.085)      # (width, height of the foe's, as parts of the screen)
+PLAYER_PLATFORM = (0.44, 0.115)   # (yours, nearer: bigger, mostly under the text box as the DS draws it)
+
+
+def wants_platforms(game, path):
+    """True if a background picture (a path) is one of a region's own that gets platforms drawn on it."""
+    if not path:
+        return False
+    try:
+        root = os.path.normcase(os.path.abspath(os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "battle_bg")))
+        here = os.path.normcase(os.path.abspath(str(path)))
+    except (TypeError, ValueError):
+        return False
+    if not here.startswith(root + os.sep):
+        return False
+    region = os.path.relpath(here, root).split(os.sep)[0].upper()
+    ix = index(game, region) or {}
+    return bool(ix.get("platforms", region in PLATFORMS))
+
+
+def _platform(surf, cx, cy, w, h):
+    """One platform on surf, its top centred on (cx, cy): the ground under it, lightened, with a ring, a rim and a shadow."""
+    import pygame
+    W, H = surf.get_size()
+    w, h = max(8, int(w)), max(4, int(h))
+    rim = max(4, h // 5)
+    box = pygame.Rect(0, 0, w, h)
+    box.center = (int(cx), int(cy))
+    # the ground under it, softened (its own texture and colour: grass, sand, snow, a hall's floor)
+    src = box.clip(surf.get_rect())
+    if src.w < 4 or src.h < 4:
+        return
+    patch = pygame.Surface((w, h)).convert()
+    patch.fill((120, 120, 110))
+    patch.blit(surf, (src.x - box.x, src.y - box.y), src)
+    small = pygame.transform.smoothscale(patch, (max(2, w // 6), max(2, h // 6)))
+    top = pygame.transform.smoothscale(small, (w, h))
+    avg = pygame.transform.average_color(patch)[:3]
+    dark = tuple(int(c * 0.5) for c in avg)
+    edge = tuple(int(c * 0.3) for c in avg)
+    lay = pygame.Surface((w + 12, h + rim + 14), pygame.SRCALPHA)
+    ox, oy = 6, 4
+    pygame.draw.ellipse(lay, (0, 0, 0, 70), pygame.Rect(ox - 4, oy + rim + 2, w + 8, h + 6))   # (its shadow on the ground)
+    pygame.draw.ellipse(lay, dark + (255,), pygame.Rect(ox, oy + rim, w, h))                   # (the rim: the disc's side)
+    pygame.draw.ellipse(lay, edge + (255,), pygame.Rect(ox, oy + rim, w, h), 2)
+    # the top: the ground's own picture, a little lighter, a lighter middle and a ring as Platinum's and HeartGold's have
+    top.fill((44, 44, 36), special_flags=pygame.BLEND_RGB_ADD)
+    mask = pygame.Surface((w, h), pygame.SRCALPHA)
+    pygame.draw.ellipse(mask, (255, 255, 255, 255), mask.get_rect())
+    face = top.convert_alpha()
+    face.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+    glow = pygame.Surface((w, h), pygame.SRCALPHA)
+    pygame.draw.ellipse(glow, (255, 255, 240, 40), pygame.Rect(w * 0.16, h * 0.14, w * 0.68, h * 0.62))
+    face.blit(glow, (0, 0))
+    pygame.draw.ellipse(face, (255, 255, 255, 46), pygame.Rect(w * 0.08, h * 0.08, w * 0.84, h * 0.84), max(1, h // 22))
+    pygame.draw.ellipse(face, (0, 0, 0, 40), pygame.Rect(w * 0.08, h * 0.12, w * 0.84, h * 0.84), max(1, h // 30))
+    lay.blit(face, (ox, oy))
+    pygame.draw.ellipse(lay, edge + (255,), pygame.Rect(ox, oy, w, h), 3)
+    surf.blit(lay, (box.x - ox, box.y - oy))
+
+
+def add_platforms(game, surf):
+    """surf (the battle's background, scaled to the field above the text box) with a platform under each side's feet."""
+    from src.vfx import animations as an
+    W = surf.get_width()
+    Hs = game.height
+    fx, fy = an.feet_spot(game, "opponent")
+    px, py = an.feet_spot(game, "player")
+    fw, fh = FOE_PLATFORM[0] * W, FOE_PLATFORM[1] * Hs
+    pw, ph = PLAYER_PLATFORM[0] * W, PLAYER_PLATFORM[1] * Hs
+    _platform(surf, fx, fy + fh * 0.12, fw, fh)          # (the foe stands a little behind its middle)
+    _platform(surf, px, py - ph * 0.3, pw, ph)           # (yours: its far half above the text box)
+    return surf
