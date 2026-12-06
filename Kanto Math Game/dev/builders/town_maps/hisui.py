@@ -2514,14 +2514,22 @@ def _spot9(mk, x, y, opt):
     _at9(opt, x, y)
     try:
         _add(m, mk, x, y, opt)
-    except TypeError:   # (no land at all - Lunker's Lair, a sea map: on the nearest water, reached riding Basculegion)
-        a = m["art"]
-        best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy, r in enumerate(a) for xx, c in enumerate(r) if c == "o"),
-                   default=None)
+    except TypeError:   # (no land at all - Lunker's Lair, a sea map. A land Pokemon never stands on the water (Jordan
+        a = m["art"]    #  12-06): on the rock islet the spot sits on, at its water's edge - a little shelf of open ground
+        H, W = len(a), len(a[0])   # there, met from the water riding Basculegion)
+
+        def _wet(xx, yy):
+            return any(0 <= yy + v < H and 0 <= xx + u < W and a[yy + v][xx + u] == "o"
+                       for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy, r in enumerate(a) for xx, c in enumerate(r)
+                    if c == "c" and _wet(xx, yy)), default=None)
         if best is None:
             print("  (batch 9: no tile for a spot on %s at %d,%d)" % (mk, x, y))
             return None
         x, y = best[1], best[2]
+        for u, v in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            if 0 <= y + v < H and 0 <= x + u < W and a[y + v][x + u] == "c":
+                _set(m, x + u, y + v, ".")
         _at9(opt, x, y)
         _add(m, mk, x, y, opt, snap=False)
     return x, y
