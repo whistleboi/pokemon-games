@@ -240,6 +240,31 @@ mn = g.current_state
 next(b for b in mn.tiles if b.label == "BAG").callback()
 check(g.area_wipe is None, "no wipe with the fades off")
 g.FADE_FRAMES = keep
+print("the MENU pops up over the map (12-06, Jordan: a pop up menu on screen like the games)")
+story.current_area_key = "PALLET_TOWN"
+g.change_state(CityState(g)); _t = g.current_state
+for _ in range(10):
+    _t.update(); _t.draw()
+next(b for b in _t.hud_buttons if getattr(b, "text", "") == "MENU").callback()
+_m = g.current_state
+_rows = _m._rows()
+check(type(_m).__name__ == "HomeMenuState" and g.screen.get_rect().contains(_m.panel) and _m.panel.w < g.width // 2,
+      f"a small panel over the map, not a full screen ({_m.panel})")
+check(all(_m.panel.contains(b.rect) for b in _rows) and _rows[-1] is _m.btn_close, f"its rows in the panel, EXIT last ({len(_rows)} rows)")
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_UP, mod=0, unicode="")])
+check(_m.cursor == len(_rows) - 1, "up from the top wraps to EXIT")
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_DOWN, mod=0, unicode="")])
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="")])
+check(type(g.current_state).__name__ == "PokemonPartyMenuState", f"ENTER on POKEMON opens the party ({type(g.current_state).__name__})")
+g.change_state(_m)
+_m.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE, mod=0, unicode="")])
+check(g.current_state is _t, "ESC closes it, back on the map")
+
+print("a pick list keeps its buttons (12-06: a tutor's WHICH MOVE? came up empty)")
+from src.states.systems.pick_list import PickListState
+g.change_state(PickListState(g, _t, "WHICH MOVE?", [("A", 1), ("B", 2)], lambda v: None))
+g.ui_manager.elements.clear(); g.current_state.update()
+check(len(g.ui_manager.elements) == 3, f"cleared by whatever ran after it: put back ({len(g.ui_manager.elements)} buttons)")
 print(f"\n##### {len(fails)} failures")
 for f in fails:
     print("FAIL " + f)
