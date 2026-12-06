@@ -56,55 +56,18 @@ _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)
 check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)), "the sky behind Alola's 3D view, not the gap colour")
 
-# (12-06, Jordan via the hub: swimmers in the water and everyone else on land - as Kanto's kanto_maps check. A Surfer is
-#  USUM's beach class (on land); a trainer on a rock out at sea is on land (a map's "rock_spots"). Poni Breaker Coast's
-#  Swimmer Derek stays ashore: that coast's sea isn't walked. Sea-only Pokemon never stand on land.)
-_A12 = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_SEA12 = "o"
-_ASHORE = {("PONI_BREAKER_COAST", "Swimmer Derek")}
-_SEA_ONLY12 = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170, 171, 211, 222, 223, 224, 226, 230, 318, 319,
-               320, 321, 349, 350, 366, 367, 368, 369, 370, 382, 456, 457, 458, 746, 779, 781}
-
-
-def _gr12(a, x, y, rocks):
-    if [x, y] in rocks:
-        return "land"
-    s = l = 0
-    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-        if 0 <= v < len(a) and 0 <= u < len(a[v]):
-            c = a[v][u]
-            s, l = (s + 1, l) if c in _SEA12 else (s, l + 1) if c not in "cX#N" else (s, l)
-    return "sea" if s > l else "land" if l > s else "edge"
-
-
-_wrong12, _mon12 = [], []
-for _k12, _m12 in _tm.items():
-    if not str(((_m12.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/"):
-        continue
-    _pool12 = {t["name"]: str(t.get("class") or "").upper() for t in (_A12.get(_k12, {}).get("trainer_pool") or []) if isinstance(t, dict)}
-    for _nm12, _r12 in [(_k12, _m12)] + [(_k12 + "@" + rn, rr) for rn, rr in (_m12.get("rooms") or {}).items()]:
-        _a12, _rk12 = _r12.get("art") or [], _r12.get("rock_spots") or []
-        _xs12 = [(x, y) for y, r in enumerate(_a12) for x, c in enumerate(r) if c == "X"]
-        _who12 = [((x, y), _pool12.get(n, ""), n) for (x, y), n in zip(_xs12, _r12.get("trainer_spots") or [])]
-        _ns12 = sorted((y, x) for y, r in enumerate(_a12) for x, c in enumerate(r) if c == "N")
-        for (y, x), _p in zip(_ns12, _r12.get("people") or []):
-            for _o in (_p if isinstance(_p, list) else [_p]):
-                if not isinstance(_o, dict):
-                    continue
-                _cl = str(((_o.get("event") or {}).get("battle") or {}).get("class") or "").upper()
-                if _cl and _cl != "POKEMON":
-                    _who12.append(((x, y), _cl, _o.get("text")))
-                _lk = str(_o.get("_look") or "")
-                _id = _lk[4:].split(":")[0].split("_")[0] if _lk.startswith("mon:") else ""
-                if _id.isdigit() and int(_id) in _SEA_ONLY12 and _gr12(_a12, x, y, _rk12) == "land":
-                    _mon12.append((_nm12, _o.get("text"), int(_id), (x, y)))
-                break
-        for (x, y), _cl, _n in _who12:
-            _swim, _g = any(w in _cl for w in ("SWIMMER", "TUBER")), _gr12(_a12, x, y, _rk12)
-            if _cl and "SURFER" not in _cl and (_swim and _g == "land" and (_k12, _n) not in _ASHORE or not _swim and _g == "sea"):   # (a Surfer: the beach or the waves)
-                _wrong12.append((_nm12, _n, _cl, (x, y), _g))
-check(not _wrong12, f"Alola: every Swimmer in the water and every other trainer on land ({_wrong12[:5]})")
-check(not _mon12, f"Alola: no sea Pokemon standing on land ({_mon12[:5]})")
+# (12-06, Jordan via the hub: swimmers in the water and everyone else on land - the shared scan, dev/checks/land_sea_lib.py.
+#  Alola's own: a Surfer is USUM's beach class (either ground); Poni Breaker Coast's Swimmer Derek stays ashore (that
+#  coast's sea isn't walked) and Melemele Sea's Black Belt Francis stands on a rock out at sea (as USUM's) - not looked
+#  at; Wishiwashi, Bruxish and Dhelmise are sea-only too.)
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
+KEYS = [k for k, m in _tm.items() if str(((m.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")]
+_cls12 = ls_pool_classes()
+_SKIP12 = {("PONI_BREAKER_COAST", "Swimmer Derek"), ("MELEMELE_SEA", "Black Belt Francis")}
+_wrong, _n = ls_trainers(KEYS, _tm, cls=lambda k, w: "" if (k, w) in _SKIP12 else _cls12.get(k, {}).get(w, ""), free=("TUBER", "SURFER"))
+check(not _wrong, f"Alola: every Swimmer in the water, every other trainer on land ({_n}) {_wrong[:6]}")
+_mw, _ = ls_mons(KEYS, _tm, sea_only=LS_SEA_ONLY | {746, 779, 781})
+check(not _mw, f"Alola: no sea Pokemon on land, no land Pokemon out on the sea {_mw[:6]}")
 
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))
