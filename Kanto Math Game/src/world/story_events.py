@@ -148,6 +148,52 @@ EVENTS = {
                          "travel": "TURFFIELD", "land": ["gym", 53, 284]},
     "galar_tf_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
                        "travel": "TURFFIELD", "land": ["gym_pitch", 103, 76]},
+    "galar_r5_yell_1": {"flag": "gl_r5_yell_1", "battle": {   # (Bulbapedia, part 6: Route 5's two grunts)
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [2032, 828], "levels": [17, 18],
+        "rewards": {"balls": 2}, "dialogue": {"player_won": ["Grunt: Nooo! Marnie's gonna hear about this!"],
+                                              "player_lost": ["Grunt: Ha! Road's still closed!"]}}},
+    "galar_r5_yell_2": {"flag": "gl_r5_yell_2", "battle": {
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [302], "levels": [18],
+        "rewards": {"balls": 2}, "dialogue": {"player_won": ["Grunt: Fine! Have your silly road. We're off!"],
+                                              "player_lost": ["Grunt: Team Yell never loses! ...Today."]}}},
+    "galar_r5_bike": {"lines": ["Doctor: I'm testing a bike that runs with a Rotom in its motor. I'd like you to have it.",
+                                "{player_name} received the Bicycle! (Galar's Rotom Bike.)"],
+                      "gift_item": {"BICYCLE": 1}, "flag": "gl_r5_bike"},
+    "galar_hop_battle_4": {"flag": "gl_hop_battle_4", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [831, 822, 817], "levels": [18, 19, 21],
+        "team_choice": {"810": [831, 822, 817], "813": [831, 822, 811], "816": [831, 822, 814]},   # (Bulbapedia, part 6)
+        "rewards": {"balls": 4, "REVIVE": 1},
+        "dialogue": {"player_won": ["Hop: Gah! You're too good, mate. See you in Hulbury - Nessa's Gym is next!"],
+                     "player_lost": ["Hop: Yes! All that training paid off!"]}}},
+    "galar_hu_nessa": {"lines": ["Nessa: You're a Challenger, right? I'm Nessa - Hulbury's Gym Leader.",
+                                 "Nessa: I train here by the lighthouse. Come find me at the stadium - I'll be waiting!"],
+                       "flag": "gl_hu_nessa"},
+    "galar_hu_mission": {"lines": ["Receptionist: Welcome to the Hulbury Stadium! Nessa's Gym mission is ready.",
+                                   "Receptionist: Into your uniform - and mind the water!"],
+                         "travel": "HULBURY", "land": ["gym", 24, 83]},
+    "galar_hu_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
+                       "travel": "HULBURY", "land": ["gym_pitch", 103, 76]},
+    "galar_hu_dinner": {"lines": ["Chairman Rose: The Water Badge! Well done. Galar needs strong Trainers, you know.",
+                                  "Oleana: Chairman, your next meeting. We must go.",
+                                  "Sonia: Ah well - more food for us! Oh, and take this. A gift from the sea air.",
+                                  "{player_name} received TM79 (Retaliate)!"],
+                        "gift_item": {"TM257": 1}, "flag": "gl_hu_dinner"},
+    "galar_bede_mine2": {"flag": "gl_bede_mine2", "heal": True, "battle": {
+        "name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": True,
+        "team": [577, 574, 2020, 856], "levels": [21, 22, 22, 23], "rewards": {"balls": 6},   # (Bulbapedia, part 7)
+        "dialogue": {"player_won": ["Bede: ...I'm only here for the Chairman's Wishing Pieces. Remember that."],
+                     "player_lost": ["Bede: Just as I thought. Pathetic."]}}},
+    "galar_m2_yell": {"flag": "gl_m2_yell", "heal": True, "battle": {
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [2033, 674], "levels": [22, 21],
+        "rewards": {"balls": 3}, "battle_options": {
+            "double": True,
+            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}",
+                        "team": [831, 822, 817], "levels": [20, 21, 23],
+                        "team_choice": {"810": [831, 822, 817], "813": [831, 822, 811], "816": [831, 822, 814]}},
+            "second_trainer": {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png",
+                               "team": [828, 510], "levels": [21, 22]}},
+        "dialogue": {"player_won": ["Grunts: Not again! Scarper!"], "player_lost": ["Grunts: Team Yell rules the mine!"]}}},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {

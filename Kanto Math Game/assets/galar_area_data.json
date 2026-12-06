@@ -182,10 +182,9 @@
       "wild_pool_percentages": "GALAR_MINE_NO_2_PERCENTAGES",
       "min_rounds": 1,
       "trainer_pool": [
-        {"name": "Worker Francis", "class": "ENGINEER", "sprite": "engineer.png", "team": [838], "rewards": {"balls": 3}},
-        {"name": "Worker Yvonne", "class": "ENGINEER", "sprite": "engineer.png", "team": [524, 532], "rewards": {"balls": 4}},
-        {"name": "Team Yell Grunt", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [828, 510], "rewards": {"balls": 4}},
-        {"name": "Team Yell Grunt", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [264, 674], "rewards": {"balls": 4}}
+        {"name": "Worker Francis", "class": "WORKER", "sprite": "engineer.png", "team": [838], "rewards": {"balls": 3}, "levels": [21]},
+        {"name": "Worker Yvonne", "class": "WORKER", "sprite": "engineer.png", "team": [524, 532], "rewards": {"balls": 3}, "levels": [20, 21]},
+        {"name": "Rail Staff Vincent", "class": "RAIL_STAFF", "sprite": "engineer.png", "team": [529, 95], "rewards": {"balls": 3}, "levels": [22, 23]}
       ],
       "route_menu": [
         {
@@ -227,11 +226,7 @@
           "color": "RED"
         }
       ],
-      "next_area": "MOTOSTOKE_OUTSKIRTS",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [831, 822, 817], "levels": [22, 21, 24], "team_choice": {"813": [831, 822, 817], "816": [831, 822, 811], "810": [831, 822, 814]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_mine2", "dialogue": {"intro": ["{rival_name}: I've been training down here! Ready?"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_mine2"},
-          {"type": "trainer_battle", "trainer": {"name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": true, "team": [577, 574, 856], "levels": [21, 22, 22], "rewards": {"balls": 6}, "victory_flag": "defeated_bede_mine2", "dialogue": {"intro": ["Bede: You again? I'll show you what a real challenger looks like."], "player_won": ["Bede: ...That was a fluke."]}}, "flag_check": "defeated_bede_mine2"}
-        ]
+      "next_area": "MOTOSTOKE_OUTSKIRTS"
     },
     "MOTOSTOKE_OUTSKIRTS": {
       "area_type": "wild_route",
@@ -1054,13 +1049,12 @@
       "wild_pool_percentages": "GALAR_ROUTE_5_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Helena", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [846, 847], "rewards": {"balls": 3}},
-        {"name": "Reporter Gillian", "class": "REPORTER", "sprite": "pokefan_f.png", "team": [694], "rewards": {"balls": 2}, "levels": [18]},
-        {"name": "Cameraman Cam", "class": "CAMERAMAN", "sprite": "pokefan_m.png", "team": [599], "rewards": {"balls": 2}, "levels": [18]},
-        {"name": "Cook Stuart", "class": "COOK", "sprite": "veteran.png", "team": [840], "rewards": {"balls": 2}, "levels": [20]},
+        {"name": "Interviewers Gillian and Cam", "class": "REPORTER", "sprite": "pokefan_f.png", "team": [694, 599], "rewards": {"balls": 2}, "levels": [18, 18]},
         {"name": "Pokemon Breeder Debra", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [572, 762], "rewards": {"balls": 2}, "levels": [17, 19]},
-        {"name": "Pokemon Breeder Adrian", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [759, 742, 280], "rewards": {"balls": 2}, "levels": [17, 18, 19]},
-        {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [828], "rewards": {"balls": 2}, "levels": [17]}
+        {"name": "Cook Stuart", "class": "COOK", "sprite": "veteran.png", "team": [840], "rewards": {"balls": 2}, "levels": [20]},
+        {"name": "Pokemon Breeder Adrian", "class": "POKEMON_BREEDER", "sprite": "pokefan_m.png", "team": [759, 742, 280], "rewards": {"balls": 2}, "levels": [17, 18, 19]},
+        {"name": "Pokemon Breeder Denise", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [420, 527], "rewards": {"balls": 2}, "levels": [18, 19]},
+        {"name": "Office Worker Gabrielle", "class": "OFFICE_WORKER", "sprite": "lass.png", "team": [453], "rewards": {"balls": 2}, "levels": [19]}
       ],
       "route_menu": [
         { "text": "POKéMON NURSERY", "action": "DAYCARE", "color": "ORANGE" },
@@ -1074,8 +1068,7 @@
         {"text": "Turffield", "action": "EXIT", "target_area": "TURFFIELD", "condition": ["can_exit"], "color": "RED"}
       ],
       "next_area": "MOTOSTOKE",
-        "can_fish": true,
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [831, 822, 817], "levels": [18, 19, 21], "team_choice": {"813": [831, 822, 817], "816": [831, 822, 811], "810": [831, 822, 814]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_route5", "dialogue": {"intro": ["{rival_name}: Two badges for me too! Let's battle!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_route5"}]
+        "can_fish": true
     },
     "GALAR_ROUTE_6": {
       "area_type": "wild_route",

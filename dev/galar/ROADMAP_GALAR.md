@@ -199,9 +199,21 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Motostoke's way to Route 3 opens after Hop's battle. Jaime's team as Shield's (Galarian Meowth, Seedot, Butterfree).
   Left out for now (with why): the Wooloo herding itself (the trainers stand on the field; herding needs pushable
   Wooloo - a mechanic to build), Heavy-Duty Boots in the mine and the Grass Uniform (not in the game's items yet),
-  TM11 Solar Beam (on Route 5's side of Turffield: with batch 4), the menu-only Hiker Alastair / Worker Russell / Dancer
+  TM11 Solar Beam (left out with batch 4: see there), the menu-only Hiker Alastair / Worker Russell / Dancer
   Mathis (not in Shield's file), Milo's League Card (no League Cards yet).
 - **Batch 4 - Route 5, Hulbury (Nessa, Water), Galar Mine No. 2:** the water-switch puzzle, Hop at Mine No. 2.
+  **Built 12-06:** Route 5 (143 x 60, opens from Turffield with the Grass Badge; the Nursery: Toxel Lv 1 + 5 Exp. Candy
+  XS; 6 trainers where Shield stands them; Team Yell's two grunts and the doctor's bike - the Rotom Bike as the Bicycle;
+  Hop on the viaduct; 4 balls + 11 hidden), Hulbury (70 x 56) + Center (Minccino-Cottonee trade), station, the Captain's
+  Table, 7 houses, stadium, the Gym mission and the pitch: Rose in disguise with Bede and Hop on arrival, Nessa at the
+  lighthouse opens the stadium, Gym Trainers Julia / Heather / Lynn, Nessa (Water Badge, TM Whirlpool), Ball Guy's Lure
+  Ball, dinner after the badge (Sonia: TM79 Retaliate), the market; 4 balls + 4 hidden; Team Yell guard the mine till
+  the badge. Galar Mine No. 2 (3 trainers, Bede, Team Yell side by side with Hop, Kabu at the far end; 3 balls + 2
+  hidden). Leon's oversized sprite on Motostoke's pitch fixed (gl_ in SQUARE_CELL_SETS).
+  Left out for now (with why): the coloured pipe switches (the middle channel is shut by water, so the way runs round
+  past the trainers - a switch mechanic to build, like Turffield's herding), the Absorb Bulb (not in the game's items),
+  TM53 Mud Shot (over the water: the bike's upgrade), Turffield's TM11 (a nook the walk grid can't reach), League Cards
+  (none yet), the Water Uniform. Mine No. 2's west exit waits for the Motostoke Outskirts (batch 5).
 - **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty
   Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap, North Lake Miloch, Lake of Outrage; Hammerlocke first visit.
 - **Batch 6 - Route 6, Stow-on-Side (Allister, Ghost - Shield), Glimwood Tangle, Ballonlea (Opal, Fairy):** the masks

@@ -32,11 +32,13 @@ _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
-_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD")   # (area_type town: third_cam.fixed - the camera never turns there)
+_SKY_MAX = {"ROUTE_5": 0.25}   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
+                               #  south of it - only the game's sky; 0.21 looking east along it)
+_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
                   ("MOTOSTOKE", "motostoke"), ("ROUTE_3", "route3"), ("GALAR_MINE", "mine"), ("TURFFIELD", "turffield"),
-                  ("ROUTE_4", "route4")):
+                  ("ROUTE_4", "route4"), ("ROUTE_5", "route5"), ("HULBURY", "hulbury"), ("GALAR_MINE_2", "mine2")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -48,9 +50,9 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
         pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
         _a = pygame.surfarray.array3d(_pic)[:, 360 * 45 // 100:].reshape(-1, 3)   # (the ground round you; sky past the horizon is meant)
         _sky = float(((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30) | (_np.abs(_a - _np.array(_l3.GAP)).sum(1) < 12)).mean())
-        if _sky > 0.1:
+        if _sky > _SKY_MAX.get(_key, 0.1):
             _bad.append((_wn, round(_sky, 2)))
-    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground {'looking north (a town)' if _key in _TOWNS else 'facing all four ways'} - a tenth of sky at most ({_bad})")
+    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground {'looking north (a town)' if _key in _TOWNS else 'facing all four ways'} - a tenth of sky at most, Route 5's viaduct a quarter ({_bad})")
 
 print("2) a_0101: the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (Route 2 and its lakeside), and their rooms")
 _field_batch("a_0101", 5, 2, least=80)   # (2 m maps cut small: Route 2's lakeside strip 83, Postwick 190 - raise it if the cuts grow)
@@ -78,10 +80,20 @@ _rooms([("MOTOSTOKE_INN", "MOTOSTOKE"), ("MOTOSTOKE_STADIUM", "MOTOSTOKE"), ("MO
 
 print("5) batch 3: Route 3 (with Motostoke above), the Galar Mine, Turffield and Route 4, Turffield's rooms")
 _field_batch("a_d0201", 1, 0, least=200)   # (the mine at 2 m: 249)
-_field_batch("a_0301", 2, 1, least=350)    # (Turffield 401, Route 4 940; Route 5 joins in batch 4)
+_field_batch("a_0301", 3, 2, least=350)    # (Turffield 401, Route 4 940, batch 4's Route 5 1,018: both meet Turffield)
 _rooms([("TURFFIELD_STADIUM", "TURFFIELD"), ("TURFFIELD_CENTER", "TURFFIELD")])
 _mine = {d.get("to"): d.get("arrive") for d in _geo["GALAR_MINE"]["doors"]}
 check(len({tuple(d["arrive"]) for d in _geo["ROUTE_3"]["doors"] if d.get("to") == "GALAR_MINE"}) == 2 and "ROUTE_4" in _mine,
       f"the Galar Mine: Route 3's two doors each arrive by their own door; its far end opens on Route 4 ({_mine})")
+
+print("6) batch 4: Route 5, Hulbury and its rooms, Galar Mine No. 2")
+_field_batch("a_0401", 1, 0, least=600)    # (Hulbury 748; Route 5 reaches it by the bridge's warp, not an edge)
+_field_batch("a_d0302", 1, 0, least=250)   # (Mine No. 2 at 2 m: 304 + 77 water)
+_rooms([("ROUTE_5_NURSERY", "ROUTE_5"), ("HULBURY_STADIUM", "HULBURY"), ("HULBURY_CENTER", "HULBURY"),
+        ("HULBURY_STATION", "HULBURY"), ("HULBURY_RESTAURANT", "HULBURY"), ("HULBURY_HOUSE_1", "HULBURY")])
+_hul = {d.get("to") for d in _geo["HULBURY"]["doors"]}
+check({"ROUTE_5", "GALAR_MINE_2"} <= _hul and "HULBURY" in {d.get("to") for d in _geo["ROUTE_5"]["doors"]}
+      and "HULBURY" in {d.get("to") for d in _geo["GALAR_MINE_2"]["doors"]},
+      f"Hulbury: the bridge from Route 5 and Mine No. 2's door pair both ways ({sorted(map(str, _hul))})")
 
 print(f"\n##### {len(fails)} failures")
