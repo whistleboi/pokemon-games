@@ -28,6 +28,7 @@ _SCENES = {}
 KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
 PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01: Hisui's camera B, facing north from high up - replaced 12-06, see THIRD)
+CAM_CLEAR = 1.0   # (tiles the camera keeps above the ground under it)
 THIRD = {"pitch": 24.0, "dist": 8.5, "lift": 1.3, "fov": 55.0, "ahead": 2.0, "far": 60.0}   # (12-06, Jordan, after playing Kalos and Hisui:
 #   "the camera does not stay behind the player's back in a 3rd person ... if the camera needs to come down at a better angle and
 #   move further back, that is ok" - with Legends Z-A's and Legends: Arceus's over-the-shoulder views as the picture. Every live
@@ -1000,6 +1001,14 @@ def play_cam(px, py, pz, sc=None, yaw=0.0):
         if eye == cam["eye"]:
             break
         cam["eye"] = eye
+    if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
+        ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
+        try:
+            g = sc._top(math.floor(ex), math.floor(ez), "_kind0", max)
+        except Exception:
+            g = None
+        if g is not None and ey < g + CAM_CLEAR:
+            cam["eye"] = (ex, g + CAM_CLEAR, ez)
     cam["sky"] = True
     cam["clip"] = (0.25, THIRD["far"])   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
     return cam
