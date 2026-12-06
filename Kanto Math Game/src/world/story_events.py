@@ -127,7 +127,7 @@ EVENTS = {
                                   "(You fall asleep the moment your head hits the pillow...)", "(The next morning...)"],
                         "flag": "gl_inn_night", "heal": True},
     "galar_to_pitch": {"lines": ["League staff: Challengers, this way! Out onto the pitch - the crowd's waiting!"],
-                       "travel": "MOTOSTOKE", "land": ["pitch", 103, 113]},
+                       "travel": "MOTOSTOKE", "land": ["pitch", 102, 75]},
     "galar_ceremony_done": {"lines": ["(The ceremony ends to a roar from the stands.)",
                                       "League staff: Every Challenger can use the Flying Taxi now - anywhere you've been!"],
                             "flag": "gl_ceremony", "travel": "MOTOSTOKE", "land": [None, 56, 36]},
