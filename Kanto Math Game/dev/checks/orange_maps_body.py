@@ -1685,4 +1685,57 @@ check("47,13" not in _tm["TARROCO_ISLAND"]["edge_to"] and "40,0" not in _tm["MIK
       "...Tarroco's east sand strip and Mikan's north strip are no longer ways in from the sea")
 
 
+# ---------------------------------------------------------------- 33. swimmers in the water, the rest on land (12-06, Jordan)
+# Kanto's scan (kanto_maps 12-06), with one change: 5.7's Fishermen stand on a sandbar's edge tile with the sea on two
+# sides (Barny on Route 50, Ned on Route 53, Chip on Route 54 - checked on 5.7's own picture), so a land trainer is wrong
+# only with no land beside them at all, a Swimmer only with no water beside them.
+_SEA_C = "o[]{}:~q"
+_pool_cls = {}
+for _sec in g.loader.area_data.values():
+    for _k, _a in (_sec.items() if isinstance(_sec, dict) else []):
+        for _t in (_a.get("trainer_pool") or []) if isinstance(_a, dict) else []:
+            if isinstance(_t, dict) and _t.get("name"):
+                _pool_cls.setdefault(_k, {})[_t["name"]] = str(_t.get("class") or "").upper()
+
+
+def _sides(a, x, y):
+    s = l = 0
+    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+        if 0 <= v < len(a) and 0 <= u < len(a[v]):
+            c = a[v][u]
+            s, l = (s + 1, l) if c in _SEA_C else (s, l + 1) if c not in "cX#N" else (s, l)
+    return s, l
+
+
+_wrong, _mon_wrong, _seen_tr = [], [], 0
+_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170, 171, 211, 223, 224, 226, 230, 318, 319, 320, 321,
+             349, 350, 366, 367, 368, 369, 370, 382}
+for _key in BUILT:
+    _t0 = _tm.get(_key) or {}
+    for _nm, _m in [(_key, _t0)] + [(f"{_key}@{_rn}", _r) for _rn, _r in (_t0.get("rooms") or {}).items()]:
+        _a = _m.get("art") or []
+        _xs = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"]
+        for (x, y), _w in zip(_xs, _m.get("trainer_spots") or []):
+            _c = _pool_cls.get(_key, {}).get(_w if isinstance(_w, str) else "", "")
+            if not _c:
+                continue
+            _seen_tr += 1
+            _s, _l = _sides(_a, x, y)
+            _swim = any(k in _c for k in ("SWIMMER", "TUBER", "SIS_AND_BRO"))
+            if (_swim and _l and not _s) or (not _swim and _s and not _l):
+                _wrong.append(f"{_nm} {_w} ({x}, {y})")
+        _ns = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N"]
+        for (x, y), _p in zip(_ns, _m.get("people") or []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                _lk = str(_o.get("_look") or "") if isinstance(_o, dict) else ""
+                if not _lk.startswith("mon:") or not _lk[4:].split(":")[0].split("_")[0].isdigit():
+                    continue
+                _i = int(_lk[4:].split(":")[0].split("_")[0])
+                _ty = [str(t).lower() for t in (mk(_i).types or [])]
+                _s, _l = _sides(_a, x, y)
+                if (_i in _SEA_ONLY and _l and not _s) or (_s and not _l and _i not in _SEA_ONLY and not {"water", "flying"} & set(_ty)):
+                    _mon_wrong.append(f"{_nm} {_o.get('text')} #{_i} ({x}, {y})")
+check(_seen_tr > 100 and not _wrong, f"Orange: every Swimmer is in the water and every other trainer on land ({_seen_tr} looked at) {_wrong[:6]}")
+check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
+
 print(f"##### {len(fails)} failures")
