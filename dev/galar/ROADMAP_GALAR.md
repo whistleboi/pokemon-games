@@ -29,6 +29,8 @@ the menu era (questions 4).
 - 10 Helper galar-2 on step 0 (brief: side-session-notes/galar2_step0_brief.md). 11 Jordan gathers sheets; exact names
   come from the file first (0h); stand-ins only until close.
 - Status: step 0 + pilot plan GO (12-03).
+- 12-06 (Jordan by card, via the hub): **2 m tiles OK'd** from the measurement picture, and the **pilot cuts OK'd**:
+  Postwick, Route 1, Wedgehurst. galar-2 exports the pilot; this session merges its tip, then builds pilot step 3.
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
