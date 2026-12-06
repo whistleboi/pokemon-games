@@ -49,6 +49,14 @@ the menu era (questions 4).
   Galar dex 400 into REGION_START, item-ball contents (scripts), the player's own Galar walking sheet.
   Checks (12-06): OK as is; when galar_playthrough exists, trim the pilot to what it can't show (scenes, the starter
   pick, the shut gates). Tell Checks when galar_pilot reaches main - it sets the baseline.
+- 12-06 (Jordan, via the hub): **Galar is built for the behind-you camera** (Systems' THIRD: pitch 24, dist 8.5, lift
+  1.3, fov 55, ahead 2, far 60; play_cam(px,py,pz,sc,yaw) turns with you, src/world/third_cam.py, clip_eye at walls), not
+  Hisui's north-facing PLAY_CAM (58,28,30). Galar already draws through play_cam, so it comes with Systems' merge into main.
+  (1) galar_live3d lines 30/34 move to play_cam/THIRD as johto/sinnoh/unova_live3d did: sample the lower view, turn
+  the player into the place, allow a tenth sky slivers - after Systems reaches main. (2) Exports keep everything a low
+  camera sees to ~60 tiles in every direction (hills, tree lines, far sides of buildings), with no edge holes in any direction
+  (told galar-2, with batch 1's go). (3) Every area is checked in-game with this camera, a screenshot facing each of the 4
+  ways, before it's done.
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
