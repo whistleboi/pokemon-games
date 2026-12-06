@@ -3732,6 +3732,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _grav_way(self, way):
         """An arrow pressed on the screen -> the way to walk on the map (the view turned on a wall: up is up on screen)."""
         q = self._grav_q()
+        if not q and way and self._dl_live():   # (12-06: the camera behind you - up walks on, left / right turn, down turns round)
+            from src.world import third_cam
+            return third_cam.key_way(self.facing, way)
         if not q or not way:
             return way
         from src.dungeon import gravity as _gv

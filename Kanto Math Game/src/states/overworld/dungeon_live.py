@@ -15,6 +15,7 @@ import math
 import pygame
 
 from src.ui import theme
+from src.world import third_cam as _third
 
 SS_THINGS = {"crack": "breakrock", "cut": "tree", "boulder": "rock"}   # (a map's obstacle -> SoulSilver's own picture, assets/tiles/ss/ow_<name>.png)
 THING_FOLDER = {"SINNOH": "pt"}   # (a region whose own game's things to draw: Platinum's boulder and cracked rock, 11-24)
@@ -104,7 +105,10 @@ class RouteLive:
         fx, fy = focus if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
         py = self._dl_height(fx, fy)
-        return live3d.play_cam(px, py, pz, None if getattr(self, "_cam_focus", None) else sc)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
+        yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        self._dl_yaw = yaw
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
@@ -247,25 +251,31 @@ class RouteLive:
             fx, fy = mo.at() if mo is not None else (m.x, m.y)
             if mo is not None and mo.emote > 0:
                 emotes.append((fx, fy))
+            _tf = lambda f: _third.facing(f, getattr(self, "_dl_yaw", None)) if f else f   # (as the camera behind you sees it)
             if m.kind in ("wild", "walkup"):   # (walkup: drawn in by Honey or a swarm, src/states/overworld/wild_walkup.py)
-                img = self._icon(m.payload, TILE, flip=(fx < self.run.player[0]), facing=getattr(m, "facing", None))
+                img = self._icon(m.payload, TILE, flip=(fx < self.run.player[0]), facing=_tf(getattr(m, "facing", None)))
             elif m.kind == "escort":
                 from src.world import escorts as _esc
                 _lm = getattr(_esc.leader_of(m), "motion", None)
                 img = _esc.image(self, m, _lm.frame() if _lm is not None else 0)
             elif m.kind == "figure":
-                img = self._figure_img(m.payload, mo.facing, mo.frame()) if mo is not None else self._figure_img(m.payload)
+                img = self._figure_img(m.payload, _tf(mo.facing), mo.frame()) if mo is not None else self._figure_img(m.payload)
             else:
-                img = self._trainer_img(m.payload[1], m.facing, mo.frame() if mo is not None else 0)
+                img = self._trainer_img(m.payload[1], _tf(m.facing), mo.frame() if mo is not None else 0)
             put(img, fx, fy)
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
-            put(self._actor_img(a["sheet"], a["m"].facing, a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+            put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
         # you, with your lead Pokemon a step behind (a hop over a ledge: up and down again)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
-        me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+        _keep = self.facing
+        self.facing = _third.facing(self.facing, getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
+        try:
+            me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+        finally:
+            self.facing = _keep
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         from src.world import rides as _rides
