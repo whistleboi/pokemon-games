@@ -66,4 +66,11 @@ check(c.get("sky") and not c.get("indoor"), "outdoors: the sky past the scene")
 c = _l3.play_cam(0.5, 0.0, 0.5, _Stub([0.0]), indoor=True)
 p = _np2.degrees(_np2.arcsin((c["eye"][1] - c["target"][1]) / _np2.linalg.norm(_np2.array(c["eye"]) - _np2.array(c["target"]))))
 check(not c.get("sky") and c.get("indoor") and p >= 45, f"a room: no sky, the camera looking down more ({p:.0f} degrees)")
+print("4) under a roof: the camera stays low and comes in, not top-down (12-06, Jordan, Seafolk's boats)")
+class _Roofed(_Stub):
+    clip_eye = _l3.Scene.clip_eye
+roof = _Roofed([0.0, 3.5])   # (the deck at 0, a roof over you at 3.5)
+c = _l3.play_cam(0.5, 0.0, 0.5, roof)
+p = _np2.degrees(_np2.arcsin((c["eye"][1] - c["target"][1]) / _np2.linalg.norm(_np2.array(c["eye"]) - _np2.array(c["target"]))))
+check(p <= _l3.CAM_RISE + 0.5 and c["eye"][1] < 3.5, f"the camera low behind you, under the roof ({p:.0f} degrees, eye at {c['eye'][1]:.1f})")
 print(f"##### {fails} failures")
