@@ -106,7 +106,10 @@ class RouteLive:
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
         py = self._dl_height(fx, fy)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
-        yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if getattr(sc, "indoor", False):   # (indoors: looking north, never turned - third_cam.fixed, 12-06)
+            yaw = self._tp_yaw = 0.0
+        else:
+            yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         self._dl_yaw = yaw
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
@@ -273,7 +276,7 @@ class RouteLive:
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
         _keep = self.facing
-        self.facing = _third.facing(self.facing, getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
+        self.facing = _third.facing(_third.face8(self), getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         finally:

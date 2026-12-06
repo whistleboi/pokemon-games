@@ -7,10 +7,44 @@ back, that is ok"; Legends Z-A's and Legends: Arceus's over-the-shoulder views a
   down turns round; two held together walk the diagonal between them (12-06, Jordan: "pressing left+up would move
   diagonally forward to the left") - you keep facing ahead, and never cut a wall's corner. A tapped spot is walked to.
 - Everyone on the map is drawn facing the way they face as this camera sees them (facing()): you, from behind.
+- In towns and indoors the camera doesn't follow your back (12-06, Jordan: "For indoors, interiors, and for towns, the
+  camera perspective should not follow the player behind the shoulder. Keep it north south oriented"): it stays south of
+  you looking north, and the arrows go by the screen - up is north (fixed()).
+- You face 8 ways (12-06, Jordan: "could the character also turn along those 8 directions with the arrow keys?"; picked:
+  face 8 ways, side sprite): a diagonal step turns you to it - the camera on a route swings behind it, the tile ahead is the
+  diagonal one (face8) - while the map's facing, and the sprite, is the side view of it (turn8).
 Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes and caves)."""
 import math
 
 TURN = 0.16   # (how far the camera swings toward behind you each frame)
+
+
+def fixed(game, area_key, indoor=False):
+    """True where the camera stays looking north instead of following your back: indoors, and in a town or city."""
+    if indoor:
+        return True
+    try:
+        area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key) or {}
+    except AttributeError:
+        return False
+    return area.get("area_type") in ("town", "city")
+
+
+def turn8(state, dx, dy):
+    """state turned to the way it steps (dx, dy): a diagonal kept as its 8-way facing, the map's facing the side of it."""
+    if dx and dy:
+        state.facing = (dx, 0)
+        state._face8 = ((dx, dy), (dx, 0))
+    elif dx or dy:
+        state.facing = (dx, dy)
+        state._face8 = None
+
+
+def face8(state):
+    """The way state faces, 8 ways: the diagonal it last stepped while its facing hasn't been turned since, else facing."""
+    f8 = getattr(state, "_face8", None)
+    face = tuple(getattr(state, "facing", None) or (0, 1))
+    return f8[0] if f8 and face == f8[1] else face
 
 
 def goal(face):

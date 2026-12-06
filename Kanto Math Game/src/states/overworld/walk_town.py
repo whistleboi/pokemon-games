@@ -1074,13 +1074,13 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import third_cam
             self._key_face = None
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
-            if not hold or hold[0] != (dx, dy):
-                hold = self._tp_hold = ((dx, dy), third_cam.key_way(self.facing, (dx, dy)))
+            if not hold or hold[0] != (dx, dy):   # (a town or a room: the camera looks north, the arrows go by the screen)
+                hold = self._tp_hold = ((dx, dy), (dx, dy) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
             wx, wy = hold[1]
             if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
                 if self._diag_ok(wx, wy):
                     return self._step_tile(wx, wy)
-                for s in third_cam.side_step(self.facing, (wx, wy)):
+                for s in third_cam.side_step(third_cam.face8(self), (wx, wy)):
                     if self._open((self.player[0] + s[0], self.player[1] + s[1])):
                         return self._step_tile(*s)
                 return
@@ -1095,17 +1095,26 @@ class WalkTownState(TownWalkUps, CityState):
         self._key_face = None
         return self._step_tile(dx, dy)
 
+    def _tp_fixed(self):
+        """True here if the live camera stays looking north (a room, a town - third_cam.fixed, 12-06)."""
+        from src.world import third_cam
+        live = self._live()
+        return third_cam.fixed(self.game, getattr(self, "area_key", None), bool(getattr(self, "room", None)) or bool(live and getattr(live[0], "indoor", False)))
+
     def _live_me_face(self):
         """The way you're drawn facing in the live view: the arrow key you pressed (while the map's facing is still the one
         it gave), else your facing turned with the camera."""
         kf = getattr(self, "_key_face", None)
-        return kf[0] if kf and kf[1] == tuple(self.facing) else self._live_face(tuple(self.facing))
+        from src.world import third_cam
+        return kf[0] if kf and kf[1] == tuple(self.facing) else self._live_face(tuple(third_cam.face8(self)))
 
     def _live_face(self, face):
         """A facing on the map as the live camera shows it: turned with the avenue's camera, to the nearest of four."""
         yaw = getattr(self, "_live_yaw", None)
-        if not yaw or not face:
+        if not face:
             return face
+        if not yaw:
+            return (face[0], 0) if face[0] and face[1] else face   # (a diagonal: its side view)
         a = math.radians(yaw)
         wx, wz = face
         dx, dy = wx * math.cos(a) - wz * math.sin(a), wx * math.sin(a) + wz * math.cos(a)
@@ -1176,8 +1185,8 @@ class WalkTownState(TownWalkUps, CityState):
         return not any(self._level_edge(p, q) for p, q in ((here, a), (a, t), (here, b), (b, t)))
 
     def _step_tile(self, dx, dy):
-        if not (dx and dy):   # (a diagonal keeps your facing: you walk it facing ahead, 12-06)
-            self.facing = (dx, dy)
+        from src.world import third_cam as _tc   # (a diagonal turns you to it, drawn side on: 12-06, the 8 ways)
+        _tc.turn8(self, dx, dy)
         to = (self.player[0] + dx, self.player[1] + dy)
         _coc = getattr(self, "cocoons", None) and self.cocoons.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
         if _coc and (len(_coc) < 5 or not _coc[4] or self._check_menu_condition(_coc[4])):
@@ -1938,7 +1947,9 @@ class WalkTownState(TownWalkUps, CityState):
         return int((pos[0] - ox) // TILE), int((pos[1] - oy) // TILE)
 
     def _facing_tile(self):
-        return (self.player[0] + self.facing[0], self.player[1] + self.facing[1])
+        from src.world import third_cam   # (facing a diagonal: the tile that way, 12-06)
+        f = third_cam.face8(self)
+        return (self.player[0] + f[0], self.player[1] + f[1])
 
     def handle_events(self, events):
         if self.mode in ("WALKUP", "SWARM") and not self.npc_active:   # (a swarm walking up, or battling you on the map)
@@ -2748,7 +2759,10 @@ class WalkTownState(TownWalkUps, CityState):
         py = self._live_height(fx, fy)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         focus = getattr(self, "_cam_focus", None)
-        yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if self._tp_fixed():   # (a town or a room: looking north, never turned - 12-06)
+            yaw = self._tp_yaw = 0.0
+        else:
+            yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
