@@ -15,57 +15,7 @@ g.player_character = "red"
 said = []
 
 
-def check(c, m):
-    global fails
-    print(("   ok  " if c else "   FAIL ") + m)
-    fails += 0 if c else 1
-
-
-def frames(n=1):
-    for _ in range(n):
-        g.current_state.update()
-        g.current_state.draw()
-
-
-def _note(st):
-    box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
-    if box is not None and getattr(box, "visible", True):
-        for line in getattr(box, "text_lines", []) or []:
-            if not said or said[-1] != line:
-                said.append(line)
-
-
-exec(open("dev/checks/events_lib.py", encoding="utf-8").read())   # (meet, play, _fight, route: shared, Checks C5)
-
-
-def town(area, came, room=None):
-    g.walk_town_pos = g.walk_town_exit = g.walk_town_room = None
-    story.current_area_key, story.last_area_key = area, came
-    t = _CS(g); g.change_state(t); frames(2); play()
-    if room:
-        t._go(room, ""); frames(2)
-    return t
-
-
-def place(area, came):
-    """Open an area the way the game does: a town's walking map, or a route's."""
-    a = g.loader.area_data["STORY_PROGRESSION"].get(area, {})
-    return town(area, came) if a.get("area_type") == "town" else route(area, came)
-
-
-def team(*ids, level=50):
-    story.player_team = [mk(i) for i in ids]
-    for p in story.player_team:
-        p.level = level
-        p.heal_full()
-    return story.player_team
-
-
-def ace():
-    """A team that wins (as kanto_maps' Mewtwo): Lv 100, Psychic and Ice Beam."""
-    a = mk(150); a.level = 100; a.moves = ["PSYCHIC", "ICE-BEAM"]; a.heal_full()
-    story.player_team = [a]
-    return a
+exec(open("dev/checks/events_lib.py", encoding="utf-8").read())   # (check, frames, _note, town, place, team, ace, meet, play, _fight, route: shared, Checks C5 / 12-06)
 
 
 _flags0, _inv0, _team0, _money0 = dict(story.story_flags), dict(story.inventory), list(story.player_team), story.money
