@@ -47,6 +47,8 @@ the menu era (questions 4).
   Stand-ins (kx_ townsfolk, Mum = kx_woman, Hop's mum = kx_woman_1) until sheets come; gl_ sheets: galar_people.py (12;
   Bea cut by hand at batch 6). Left for later: PT_MARKERS stretch (when Checks adds the shared base), Journal lane card,
   Galar dex 400 into REGION_START, item-ball contents (scripts), the player's own Galar walking sheet.
+  Checks (12-06): OK as is; when galar_playthrough exists, trim the pilot to what it can't show (scenes, the starter
+  pick, the shut gates). Tell Checks when galar_pilot reaches main - it sets the baseline.
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
