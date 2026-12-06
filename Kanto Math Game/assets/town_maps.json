@@ -2604905,7 +2604905,7 @@
    "cccc............................cccc",
    "cccc............................cccc",
    "cccc............................cccc",
-   "cccc............................cccc",
+   "cccc..............N.............cccc",
    "cccc............................cccc",
    "cccc...........................ccccc",
    "ccccc..........................ccccc",
@@ -2604917,7 +2604917,7 @@
    "cccccccc....................cccccccc",
    "ccccccccc..................ccccccccc",
    "cccccccccc................cccccccccc",
-   "cccccccccccc........N...cccccccccccc",
+   "cccccccccccc............cccccccccccc",
    "ccccccccccccccc......ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
@@ -2604959,7 +2604959,7 @@
       "level": 50,
       "flag": "hi_phione1",
       "lines": [
-       "The song swells... three Phione rise from the water!"
+       "The song swells... three Phione appear before you!"
       ]
      },
      "condition": [

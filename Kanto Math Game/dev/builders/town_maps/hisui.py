@@ -2180,10 +2180,11 @@ _add6(JUB, "JUBILIFE_VILLAGE", 80, 31, [
 _CC["boss_spot"] = list(_reach_near(_CC, 75, 65))
 _SH = COAST_MAPS["SEASIDE_HOLLOW"]
 _SH["boss_spot"] = list(_far(_SH, "SEASIDE_HOLLOW"))
-_add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), [
+_add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20 - 2, 40 - 12), [   # (12-06: the file's spawners stand at
+    # (20, 40) in the world (its origin 2, 12 off the grid), on the cave floor - no pool in the room model, IsWater off)
     # (Jordan 12-02: three Phione at once, in the evening, as PLA - a horde battle; then Manaphy at the back)
     _ev("Three Phione", "mon:489", {"world": "hisui_requests", "horde": [489, 489, 489], "level": 50, "flag": "hi_phione1",
-                                    "lines": ["The song swells... three Phione rise from the water!"]},
+                                    "lines": ["The song swells... three Phione appear before you!"]},
         ["beat_hoenn_champion", "party_has:418", "party_has:458", "party_has:904", "time:night", "not:hi_phione1"]),
     # (the hint after it: on a field map only the first whose condition holds shows - hisui-2 12-03)
     _say("A faint song", "A faint song echoes in the hollow... as if it's waiting for a Buizel, a Mantyke and an Overqwil.",

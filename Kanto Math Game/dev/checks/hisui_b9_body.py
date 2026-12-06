@@ -451,4 +451,8 @@ _LL = _tm["LUNKERS_LAIR"]
 _wx = [(x, y) for y, r in enumerate(_LL["art"]) for x, c in enumerate(r) if c == "N"]
 check(_wx and _ground(_LL["art"], *_wx[0]) == "land" and _LL["people"][0].get("text") == "A wisp",
       f"Lunker's Lair's wisp stands on the rock islet's shelf, met from the water - not out on the sea ({_wx})")
+_SHo = _tm["SEASIDE_HOLLOW"]
+_px = [(x, y) for y, r in enumerate(_SHo["art"]) for x, c in enumerate(r) if c == "N"]
+check(_px == [(18, 28)] and _ground(_SHo["art"], 18, 28) == "land" and "o" not in "".join(_SHo["art"]),
+      f"Seaside Hollow's three Phione where the file's spawners stand, (20, 40) in the world = (18, 28) on the cave floor - PLA's room has no pool ({_px})")
 print(f"##### {len(fails)} failures")
