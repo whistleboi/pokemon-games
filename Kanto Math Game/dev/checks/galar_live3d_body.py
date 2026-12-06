@@ -31,7 +31,8 @@ _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
-for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst")):
+for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
+                  ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
