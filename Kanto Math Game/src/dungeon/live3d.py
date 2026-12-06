@@ -27,10 +27,12 @@ _CTX = {}
 _SCENES = {}
 KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
-PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01, Jordan: "make the hisui version of the camera be the only one ... only 3rd person
-#   pov ... all 3d areas": Hisui's camera B - 58 degrees down, 28 tiles back, a 30-degree view, always facing north, following
-#   you - in every live 3D place (Johto, Sinnoh, Unova and its past, Kalos, Alola, Hisui), in place of each scene's own game
-#   camera, its rails turning round a city's middle, its moving strips and zooms. play_cam() below.)
+PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01: Hisui's camera B, facing north from high up - replaced 12-06, see THIRD)
+THIRD = {"pitch": 24.0, "dist": 8.5, "lift": 1.3, "fov": 55.0, "ahead": 2.0, "far": 60.0}   # (12-06, Jordan, after playing Kalos and Hisui:
+#   "the camera does not stay behind the player's back in a 3rd person ... if the camera needs to come down at a better angle and
+#   move further back, that is ok" - with Legends Z-A's and Legends: Arceus's over-the-shoulder views as the picture. Every live
+#   3D place: low behind your back, turned with you (src/world/third_cam.py), looking a little ahead of you; pulled in where a
+#   wall or a hill stands between it and you (Scene.clip_eye). play_cam() below.)
 YOU_ALPHA = 0.45       # (you, where something in front hides you: Scene.render's `you`, 11-22)
 GAP = (26, 30, 38)     # (behind a SoulSilver scene outdoors: see Scene.render)
 FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they stand, in SoulSilver's scenes: over the chair it sits on, 11-23)
@@ -222,7 +224,9 @@ class Scene:
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
-        self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")   # (seen from above: for covers())
+        self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
+        self._solid3 = np.concatenate(solid).astype("f8") if solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
+        self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
         self._covers = {}
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
@@ -231,6 +235,61 @@ class Scene:
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
         self.fbo = None
         self._sprites = {}
+
+    CELL = 4.0
+
+    def _solid_near(self, lo, hi):
+        """Indices of the solid triangles whose box meets the cells of the box (lo, hi) (x, z only)."""
+        grid = self.__dict__.get("_solid_grid")
+        if grid is None:
+            grid = {}
+            b0, b1 = self._solid_box
+            c0 = np.floor(b0[:, [0, 2]] / self.CELL).astype(int)
+            c1 = np.floor(b1[:, [0, 2]] / self.CELL).astype(int)
+            for i in range(len(c0)):
+                for cx in range(c0[i, 0], c1[i, 0] + 1):
+                    for cz in range(c0[i, 1], c1[i, 1] + 1):
+                        grid.setdefault((cx, cz), []).append(i)
+            grid = {k: np.array(v, int) for k, v in grid.items()}
+            self._solid_grid = grid
+        out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
+               for cz in range(int(np.floor(lo[2] / self.CELL)), int(np.floor(hi[2] / self.CELL)) + 1) if (cx, cz) in grid]
+        return np.unique(np.concatenate(out)) if out else np.zeros(0, int)
+
+    def clip_eye(self, target, eye, margin=0.35):
+        """eye, brought in toward target where the scene's walls, hills or buildings stand between them: the camera
+        never sees you through a wall (12-06, the camera behind you). target, eye: (x, y, z) tiles."""
+        T = self.__dict__.get("_solid3")
+        if T is None or not len(T):
+            return eye
+        o = np.array(target, "f8"); d = np.array(eye, "f8") - o
+        L = float(np.linalg.norm(d))
+        if L < 1e-6:
+            return eye
+        lo, hi = np.minimum(o, o + d) - 0.5, np.maximum(o, o + d) + 0.5
+        near = self._solid_near(lo, hi)   # (only the triangles near the line: a grid of 4-tile cells, built once)
+        if not len(near):
+            return eye
+        box = self.__dict__.get("_solid_box")
+        near = near[np.all(box[1][near] >= lo, 1) & np.all(box[0][near] <= hi, 1)]
+        if not len(near):
+            return eye
+        P = T[near]
+        P0, E1, E2 = P[:, 0], P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]
+        p = np.cross(d, E2)
+        det = (E1 * p).sum(1)
+        ok = np.abs(det) > 1e-9
+        inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+        sv = o - P0
+        u = (sv * p).sum(1) * inv
+        q = np.cross(sv, E1)
+        v = (q * d).sum(1) * inv
+        tt = (q * E2).sum(1) * inv
+        hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 0.05) & (tt < 1.0)
+        if not hit.any():
+            return eye
+        k = max(0.12, float(tt[hit].min()) - margin / L)
+        return tuple(float(x) for x in o + d * k)
 
     def _uncovered(self, cam, size=(160, 120)):
         """Where the camera cam sees past the scene - its edge, or a hole in it - in a small test picture: (dx, dy) of the
@@ -554,6 +613,8 @@ class Scene:
         ctx.blend_func = _CTX["mgl"].SRC_ALPHA, _CTX["mgl"].ONE_MINUS_SRC_ALPHA
         if self.indoor:
             sky = (0, 0, 0)
+        elif cam.get("sky"):   # (12-06: the camera behind you sees the horizon - the sky past the scene, every region)
+            sky = (150, 190, 235)
         elif self.bdhc is not None:   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
@@ -641,7 +702,7 @@ class Scene:
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
         if self.bdhc is not None and not self.indoor:   # (12-02: a hairline seam between two of the game's blocks, seen by the
-            raw = _close_seams(raw, size)                #  higher camera - Solaceon's: filled from the pixels beside it)
+            raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
     def _draw_sprites(self, ctx, prog, cam, sprites):
@@ -889,12 +950,12 @@ def _mvp(size, cam):
     return proj @ view
 
 
-def _close_seams(raw, size, width=3):
+def _close_seams(raw, size, col=GAP, width=3):
     """The picture (RGB bytes, size) with every run of the gap's colour (GAP) at most width pixels across, across or
     down, filled with the pixel before it: a thin crack between two blocks of the game's map, never a wide gap past an
     edge (that one the edge stop keeps out of view)."""
     a = np.frombuffer(raw, np.uint8).reshape(size[1], size[0], 3)
-    gap = (a[:, :, 0] == GAP[0]) & (a[:, :, 1] == GAP[1]) & (a[:, :, 2] == GAP[2])
+    gap = (a[:, :, 0] == col[0]) & (a[:, :, 1] == col[1]) & (a[:, :, 2] == col[2])
     if not gap.any():
         return raw
     a = a.copy()
@@ -923,13 +984,25 @@ def _close_seams(raw, size, width=3):
     return a.tobytes()
 
 
-def play_cam(px, py, pz, sc=None):
-    """The one camera you play with in a live 3D place (PLAY_CAM): behind and above (px, py, pz), facing north; with the
-    place's scene sc, kept from looking past its edge (Scene.edge_shift: it stops at the edge as you walk to it)."""
-    if sc is not None:
-        dx, dz = sc.edge_shift(px, py, pz)
-        px, pz = px + dx, pz + dz
-    return follow(px, py, pz, PLAY_CAM[0], PLAY_CAM[1], 0.0, PLAY_CAM[2])
+def play_cam(px, py, pz, sc=None, yaw=0.0):
+    """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
+    looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
+    where something stands between it and you. Outdoors the sky shows past the scene ("sky")."""
+    t = THIRD
+    a = math.radians(yaw)
+    tx, ty, tz = px - math.sin(a) * t["ahead"], py + t["lift"], pz - math.cos(a) * t["ahead"]
+    cam = None
+    for pitch in (t["pitch"], 34.0, 44.0, 56.0, 68.0):   # (something behind you in the way: the camera rises over it first,
+        cam = follow(tx, ty, tz, pitch, t["dist"], yaw, t["fov"])   # keeping its distance, before it comes in closer)
+        if sc is None:
+            break
+        eye = sc.clip_eye((px, py + t["lift"], pz), cam["eye"])
+        if eye == cam["eye"]:
+            break
+        cam["eye"] = eye
+    cam["sky"] = True
+    cam["clip"] = (0.25, THIRD["far"])   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
+    return cam
 
 
 def follow(px, py, pz, pitch_deg, dist, yaw_deg=0.0, fov=30.0):

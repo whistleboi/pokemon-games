@@ -92,13 +92,13 @@ for key, rooms in PILOT.items():
     pygame.image.save(pygame.display.get_surface(), f"{S}/johto_live3d_{key}.png")
     img = pygame.display.get_surface()
     v = t._view()
-    sky = sum(1 for px in range(v.x + 4, v.right - 4, 16) for py in range(v.y + 4, v.bottom - 4, 16) if tuple(img.get_at((px, py)))[:3] in ((150, 190, 235), live3d.GAP))
+    sky = sum(1 for px in range(v.x + 4, v.right - 4, 16) for py in range(v.y + v.h * 45 // 100, v.bottom - 4, 16) if tuple(img.get_at((px, py)))[:3] in ((150, 190, 235), live3d.GAP))
     check(sky == 0, f"{key}: no sky showing where you arrive ({sky} sampled points)")
     for nm, (cx, cy) in (("north-west", (0, 0)), ("north-east", (t.w, 0)), ("south-west", (0, t.h)), ("south-east", (t.w, t.h))):
         at = min(opens, key=lambda q: (q[0] - cx) ** 2 + (q[1] - cy) ** 2)
-        t.player = t.anim_from = t.partner = t.partner_from = at; settle(3)
+        t.player = t.anim_from = t.partner = t.partner_from = at; t.facing = ((1 if cx < t.w / 2 else -1), 0) if abs(cx - t.w / 2) * t.h >= abs(cy - t.h / 2) * t.w else (0, (1 if cy < t.h / 2 else -1)); t._tp_yaw = None; settle(3)   # (12-06, the camera behind you: the ground round you - the lower part of the view - and you facing into the place; the sky past the horizon is meant)
         img = pygame.display.get_surface()
-        sky = sum(1 for px in range(v.x + 4, v.right - 4, 16) for py in range(v.y + 4, v.bottom - 4, 16) if tuple(img.get_at((px, py)))[:3] in ((150, 190, 235), live3d.GAP))
+        sky = sum(1 for px in range(v.x + 4, v.right - 4, 16) for py in range(v.y + v.h * 45 // 100, v.bottom - 4, 16) if tuple(img.get_at((px, py)))[:3] in ((150, 190, 235), live3d.GAP))
         check(sky == 0, f"{key}: no sky past its {nm} edge, standing at {at} ({sky} sampled points)")
     for room in rooms:
         t = town(key, room)
