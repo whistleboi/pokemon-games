@@ -2592023,9 +2592023,9 @@
    "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccoooooooooooooooooooooooo",
-   "uooooooooooooooooooooooooooooooooooooooooooooooooooNoooccccccoooooooooooooooooooooooo",
-   "uoooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooooooooooooooooooooo",
-   "uoooooooooooooooooooooooooooooooooooooooooooooocccccccccccccooooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccoooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooooooooooooooooooooo.N.cccccccooooooooooooooooooooooooo",
+   "uoooooooooooooooooooooooooooooooooooooooooooooocccc.ccccccccooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooccccccccccccccoooooooooooooooooooooooooo",
    "uoooooooooooooooooooooooooooooooooooooooooooocccccccccccccooooooooooooooooooooooooooo",
    "uooooooooooooooooooooooooooooooooooooooooooooccccccccccccoooooooooooooooooooooooooooo",
@@ -2593299,7 +2593299,10 @@
    "u",
    "a"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "50,9": "BIG_MUSHROOM"
+  }
  },
  "GINKGO_LANDING": {
   "art": [
