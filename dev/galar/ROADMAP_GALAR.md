@@ -39,6 +39,14 @@ the menu era (questions 4).
   (21 MB compact) + dev/builders/town_maps/galar_geo.json (Hisui's shape). Engine: e42738953 "sw_ground/" scene kind
   (shared, quick set green; sent to the hub for main). Next: galar-2 rooms at 1 m + warp arrivals + doors / signs; this
   session town_maps/galar.py + galar_story.py (pilot step 3).
+- 12-06 **Pilot walked** (10297ea51; engine 2d5ba57b1 SET_ADULT gl_ 54 px, sent to the hub for main): a new Galar game
+  wakes at home in Postwick -> Mum -> Hop outside -> Route 1 -> Wedgehurst, Leon's arrival -> Hop's garden, Leon's three
+  (Lv 5) -> Hop's battle (counter-pick) -> Leon's word. Nine rooms with doors, the file's townsfolk at their own spots,
+  Route 1's wild table from the file. Route 2 / Wild Area open after Hop's battle (menu till batch 1); the Weald gate shut.
+  Story lives in town_maps/galar.py scenes + story_events galar_* (no galar_story.py needed yet). Suite galar_pilot 26/0.
+  Stand-ins (kx_ townsfolk, Mum = kx_woman, Hop's mum = kx_woman_1) until sheets come; gl_ sheets: galar_people.py (12;
+  Bea cut by hand at batch 6). Left for later: PT_MARKERS stretch (when Checks adds the shared base), Journal lane card,
+  Galar dex 400 into REGION_START, item-ball contents (scripts), the player's own Galar walking sheet.
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
