@@ -2532806,7 +2532806,8 @@
       "trigger": "enter",
       "condition": [
        "beat_alola_champion",
-       "not:al_hof_gather"
+       "not:al_hof_gather",
+       "not:al_hall_of_fame"
       ],
       "flag": "al_hof_gather",
       "cast": [],
@@ -2535506,7 +2535507,7 @@
    "cccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......N..cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc....N......ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.....c.....ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.....cc.....cccccccccccccccccccccccccccccccc",
@@ -2535516,7 +2535517,7 @@
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc...........N.......cccc............N.....cccccccccccccccccc",
+   "cccccccccccccccN..........N.......cccc............N.....cccccccccccccccccc",
    "ccccccccccc..D....................cccc...................NDccccccccccccccc",
    "ccccccccccc.......................cccc.....................ccccccccccccccc",
    "ccccccccccccccc...................ccc...................c..ccccccDcccccccc",
@@ -2535606,6 +2535607,19 @@
      6
     ]
    },
+   {
+    "text": "Lillie",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lillie: A village built from ships... Let's find the kahuna. Nebby and I are counting on you!"
+     ]
+    },
+    "_look": "sheet:al_lillie.png",
+    "condition": [
+     "not:al_hope_hapu"
+    ]
+   },
    [
     {
      "text": "Mina",
@@ -2535620,7 +2535634,12 @@
        "Mina: I'm Mina, a trial captain. You're looking for Poni's kahuna? Hmm... go see Hapu. Her house is up the path past Poni Wilds - the only one still standing."
       ],
       "flag": "al_seafolk_mina"
-     }
+     },
+     "perch": [
+      11,
+      31,
+      -5.9
+     ]
     },
     {
      "text": "Mina",
@@ -2535633,22 +2535652,14 @@
      "_look": "sheet:al_mina.png",
      "condition": [
       "al_seafolk_mina"
+     ],
+     "perch": [
+      11,
+      31,
+      -5.9
      ]
     }
    ],
-   {
-    "text": "Lillie",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Lillie: A village built from ships... Let's find the kahuna. Nebby and I are counting on you!"
-     ]
-    },
-    "_look": "sheet:al_lillie.png",
-    "condition": [
-     "not:al_hope_hapu"
-    ]
-   },
    {
     "text": "Woman",
     "action": "EVENT",
@@ -2536964,7 +2536975,37 @@
    "48,43": "TOTEM_STICKER",
    "10,50": "TOTEM_STICKER",
    "48,12": "TOTEM_STICKER"
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      29,
+      18,
+      38,
+      28
+     ]
+    },
+    "condition": [
+     "not:al_seafolk_mina"
+    ],
+    "flag": "al_seafolk_mina",
+    "cast": [
+     {
+      "person": "Mina",
+      "look": [
+       11,
+       34,
+       -5.9
+      ],
+      "lines": [
+       "???: Heeey! Up here! On the roof!",
+       "Mina: I'm Mina, a trial captain. You're looking for Poni's kahuna? Hmm... go see Hapu. Her house is up the path past Poni Wilds - the only one still standing."
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PONI_WILDS": {
   "art": [
