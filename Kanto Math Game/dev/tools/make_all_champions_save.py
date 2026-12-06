@@ -7,7 +7,7 @@ legendary battle only counts where a gate needs it (the story ones). Each region
 team of six, led by its first partner, a little above its Champion's level. Written to the first
 empty save slot as ALL CHAMPIONS; no other file is touched.
 
-    python dev/tools/make_all_champions_save.py
+    python dev/tools/make_all_champions_save.py [--to ALOLA]
 """
 import os
 import re
@@ -247,6 +247,61 @@ def run(game, region, extra_flags=()):
     return seen
 
 
+def finish_story(game, region):
+    """Every Gym won and every Journal MAIN step before the title done (12-06: the walked regions' stories are flags the
+    flood in run() can't all reach). A step counts when every flag its condition names is set; the title flag itself is
+    held back, so nothing that waits on the title (the post-game) is ever reached."""
+    from src.world import hms
+    story = game.story_manager
+    prog = game.loader.area_data["STORY_PROGRESSION"]
+    title = story.champion_flag(region)
+    gyms, _league = league_redo.gyms(story, region)
+    for key, badge in gyms:
+        gym = prog[key]["gym"]
+        for t in gym.get("trainers", []) + [gym.get("leader") or {}]:
+            if t.get("victory_flag") and not is_champ_cond(t["victory_flag"]):
+                story.story_flags[t["victory_flag"]] = True
+        if badge not in story.badges.setdefault(region, []):
+            story.badges[region].append(badge)
+        story.story_flags[f"badge_{hms._norm(badge).lower()}_earned"] = True
+    hms.give_for_badges(story)
+    mains = [m for m in game.loader.area_data.get("JOURNAL_MISSIONS", [])
+             if str(m.get("type", "")).upper() == "MAIN" and str(m.get("region", "")).upper() == region]
+    # the story's last step before the title: nothing after it in the list counts (Unova's past, Z-A after its end)
+    last = {"UNOVA": "b2_hall_of_fame"}.get(region, title)
+    cut = next((i for i, m in enumerate(mains) if last in conds(m.get("completed_flag"))), None)
+    if cut is not None:
+        after = mains[cut + 1:]
+        mains = mains[:cut + 1] if last != title else mains[:cut]
+        keep = {f for m in mains for f in conds(m.get("completed_flag"))}
+        for m in after:   # (the flood in run() can reach post-title steps whose gate isn't the title flag: undo them)
+            for f in conds(m.get("completed_flag")):
+                if f not in keep and f != title:
+                    story.story_flags.pop(f, None)
+    made = {f for m in mains for f in conds(m.get("completed_flag"))}   # (flags a step sets; others the game sets in code)
+    changed = True
+    while changed:
+        changed = False
+        for m in mains:
+            fs = conds(m.get("completed_flag"))
+            if not fs or any(f == title or is_champ_cond(f) for f in fs) or all(story.story_flags.get(f) for f in fs):
+                continue
+            c = m.get("condition") or {}
+            need = conds(c.get("flag")) if isinstance(c, dict) else []
+            if any(n == title or is_champ_cond(n) for n in need):
+                continue
+            if all(story.story_flags.get(n) or (n not in made and isinstance(n, str) and not n.startswith("not")) for n in need):
+                for n in need:
+                    story.story_flags[n] = True
+                for f in fs:
+                    story.story_flags[f] = True
+                changed = True
+    left = [m for m in mains if conds(m.get("completed_flag")) and not all(story.story_flags.get(f) for f in conds(m["completed_flag"]))]
+    for m in left[:6]:
+        print("   open:", m["id"], m.get("completed_flag"), m.get("condition"))
+    return [m["id"] for m in left]
+
+
 def team_for(game, region, starter, starters=()):
     """The first partner (fully evolved), then the region's strongest of five other types (not
     the other first partners)."""
@@ -280,8 +335,12 @@ def main():
     prog = g.loader.area_data["STORY_PROGRESSION"]
     from src.states.overworld import is_league
     order = [r for r, _c in story.get_region_starts()]
+    if "--to" in sys.argv:   # (stop after this region, e.g. --to ALOLA: Kanto through Alola; Jordan 12-06)
+        last = sys.argv[sys.argv.index("--to") + 1].upper()
+        order = order[:order.index(last) + 1]
     story.starting_region = order[0]
     story.story_flags["hoenn_version"] = HOENN_VERSION
+    story.story_flags.update(unova_version="BLACK_2", kalos_version="X", alola_version="SUN")   # (picked, so no version screen on load)
     report = []
     for region in order:
         cfg = story.get_region_start(region)
@@ -298,6 +357,7 @@ def main():
         if region != order[0] and not cfg.get("travel_only"):
             story.story_flags[f"moved_to_{r}"] = True
         seen = run(g, region, CODE_FLAGS.get(region, []))
+        left = finish_story(g, region)   # (MAIN steps still open here wait on the title: the post-game)
         # the League, then the title
         _gyms, league = league_redo.gyms(story, region)
         gym = (prog.get(league) or {}).get("gym") or {}
@@ -327,6 +387,7 @@ def main():
         story.player_team = team
         story.balls_left = max(story.balls_left, 30)
         report.append((region, len(story.badges.get(region, [])), len(seen), [(p.display_name, p.level) for p in team]))
+        print(f"{region}: MAIN steps left after the title (post-game): {len(left)} {left[:8]}")
     story.link_champion_regions()
     last = order[-1]
     story.current_area_key = story.get_region_start(last).get("start_area")
