@@ -413,42 +413,13 @@ check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["ro
 print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the water, no sea Pokemon on land)")
 # (kanto_maps' scan: a figure's own tile (N) hides its ground, so its four neighbours decide; Water and Flying kinds may
 # be over the water, and Unown float)
-_SEA_C = "o[]{}:~q"
-_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 129, 130, 131, 170, 171, 211, 222, 223, 224, 226, 230, 318, 319, 320, 321,
-             349, 350, 366, 367, 368, 369, 370, 456, 457, 458, 550, 902, 904}
-_FLOAT = {201}
-
-
-def _ground(a, x, y):
-    s = l = 0
-    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-        if 0 <= v < len(a) and 0 <= u < len(a[v]):
-            c = a[v][u]
-            s, l = (s + 1, l) if c in _SEA_C else (s, l + 1) if c not in "cX#N" else (s, l)
-    return "sea" if s > l else "land" if l > s else "edge"
-
-
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
 _HK = set(json.load(open("assets/hisui_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
-_mon_wrong, _seen_mons = [], 0
-for _key in sorted(k for k in _tm if k in _HK or k.startswith("HISUI_")):
-    _t0 = _tm[_key] if isinstance(_tm[_key], dict) else {}
-    for _nm, _m in [(_key, _t0)] + [(f"{_key}@{_rn}", _r) for _rn, _r in (_t0.get("rooms") or {}).items()]:
-        _a = _m.get("art") or []
-        _ns = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N"]
-        for (x, y), _p in zip(_ns, _m.get("people") or []):
-            for _o in (_p if isinstance(_p, list) else [_p]):
-                _lk = str(_o.get("_look") or "") if isinstance(_o, dict) else ""
-                _id = _lk[4:].split(":")[0].split("_")[0]
-                if not _lk.startswith("mon:") or not _id.isdigit():
-                    continue
-                _i, _seen_mons = int(_id), _seen_mons + 1
-                _ty = {str(t).lower() for t in (mk(_i).types or [])}
-                _gr = _ground(_a, x, y)
-                if (_i in _SEA_ONLY and _gr == "land") or (_gr == "sea" and _i not in _SEA_ONLY | _FLOAT and not {"water", "flying"} & _ty):
-                    _mon_wrong.append(f"{_nm} {_o.get('text')} #{_i} ({x}, {y}) on {_gr}")
+_mon_wrong, _seen_mons = ls_mons(sorted(k for k in _tm if k in _HK or k.startswith("HISUI_")), _tm,
+                                 sea_only=LS_SEA_ONLY - {120, 121, 382, 489, 490})   # (Hisui's list: its Phione stand by the pool)
 check(_seen_mons > 100 and not _mon_wrong, f"Hisui: every Pokemon on a map stands on the right ground ({_seen_mons} looked at) {_mon_wrong[:6]}")
 _LL = _tm["LUNKERS_LAIR"]
 _wx = [(x, y) for y, r in enumerate(_LL["art"]) for x, c in enumerate(r) if c == "N"]
-check(_wx and _ground(_LL["art"], *_wx[0]) == "land" and _LL["people"][0].get("text") == "A wisp",
+check(_wx and ls_ground(_LL["art"], *_wx[0]) == "land" and _LL["people"][0].get("text") == "A wisp",
       f"Lunker's Lair's wisp stands on the rock islet's shelf, met from the water - not out on the sea ({_wx})")
 print(f"##### {len(fails)} failures")
