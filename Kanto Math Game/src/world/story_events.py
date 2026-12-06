@@ -61,11 +61,36 @@ EVENTS = {
     # dev/builders/town_maps/galar.py; Shield's own teams and levels, kanto_handoff/galar_rom_tools/swcontent.py)
     "galar_starter": {"starter": "GALAR"},
     "galar_hop_battle": {"flag": "gl_hop_battled", "heal": True, "battle": {
-        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [813], "levels": [5],
-        "team_choice": {"810": [813], "813": [816], "816": [810]},   # (Hop takes the one strong against yours)
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [831, 810], "levels": [3, 5],
+        "team_choice": {"810": [831, 816], "813": [831, 810], "816": [831, 813]},   # (Wooloo first, then the one weak to yours: Bulbapedia's walkthrough, part 1)
         "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Hop: Aw, no way! You're a natural - Lee was right about you!"],
                      "player_lost": ["Hop: Yes! My first win! Don't worry, mate - you'll get me next time."]}}},
+    # (Galar batch 1, 12-06: the Slumbering Weald, Sonia's Pokedex, Route 2, Magnolia, Hop's second battle; src/world/galar_story.py)
+    "galar_weald_wild_1": {"world": "galar_story", "wild_fixed": [819, 3], "flag": "gl_weald_w1"},
+    "galar_weald_wild_2": {"world": "galar_story", "wild_fixed": [821, 4], "flag": "gl_weald_w2"},
+    "galar_weald_wild_3": {"world": "galar_story", "wild_fixed": [819, 4], "flag": "gl_weald_w3"},
+    "galar_weald_mist": {"world": "galar_story", "mist": {"id": 889, "level": 70}, "flag": "gl_weald_mist"},   # (Shield's: Zamazenta)
+    "galar_weald_home": {"lines": ["(You wake up in your own bed. Leon carried you both home.)",
+                                   "(Mum says Leon will be waiting at the research lab in Wedgehurst.)"],
+                         "flag": "gl_weald_done", "heal": True, "travel": "POSTWICK", "land": ["home", 24, 9]},
+    "galar_pokedex": {"lines": ["{player_name}'s Rotom Phone got the Pokedex app!"], "flag": "gl_pokedex"},
+    "galar_r2_balls": {"gift_item": {"balls": 20}, "flag": "gl_r2_balls"},
+    "galar_hop_battle_2": {"flag": "gl_hop_battle_2", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [831, 821, 816], "levels": [6, 5, 8],
+        "team_choice": {"810": [831, 821, 816], "813": [831, 821, 810], "816": [831, 821, 813]},   # (Bulbapedia, part 2)
+        "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Hop: Aw, man! You're the real deal, mate!"],
+                     "player_lost": ["Hop: Yes! See, Lee? I'm ready for the Gym Challenge!"]}}},
+    "galar_band": {"lines": ["(The next morning...)",
+                             "Professor Magnolia: Good morning! I set to work on those Wishing Stars the moment they fell.",
+
+                             "Professor Magnolia: With that band, your Pokemon can Dynamax wherever there's Galar particles -"
+                             " in the stadiums and the Wild Area's dens."],
+                   "gift_item": {"DYNAMAX_BAND": 1}, "flag": "gl_dynamax_band", "heal": True},
+    "galar_swift": {"gift_item": {"TM032": 1}, "flag": "gl_swift"},
+    "galar_train": {"lines": ["(All aboard for Motostoke! The train rattles out of Wedgehurst...)"], "travel": "WILD_AREA"},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {

@@ -389,4 +389,4 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
 galar_live3d           galar    live3d
-galar_pilot            galar    story,start   # (12-06: the walked pilot from a new game - Postwick, Route 1, Wedgehurst; folds into galar_story at batch 1)
+galar_story            galar    story,start   # (12-06: Galar walked from a new game - the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (the Weald, Route 2, Magnolia); only what galar_playthrough can't show, once it exists)

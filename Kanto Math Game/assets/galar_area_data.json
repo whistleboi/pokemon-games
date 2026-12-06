@@ -322,16 +322,14 @@
       "has_gym": false,
       "travel_options": [
         { "text": "Route 1 (to Postwick)", "target_area": "GALAR_ROUTE_1" },
-        { "text": "Route 2 (to Wild Area)", "target_area": "GALAR_ROUTE_2", "condition": ["gl_hop_battled"] },
-        { "text": "Wild Area", "target_area": "WILD_AREA", "condition": ["gl_hop_battled"] },
+        { "text": "Route 2", "target_area": "GALAR_ROUTE_2", "condition": ["gl_pokedex"] },
+        { "text": "Wild Area (Train)", "target_area": "WILD_AREA", "condition": ["gl_dynamax_band"] },
         { "text": "Isle of Armor (Train)", "target_area": "ISLE_OF_ARMOR", "condition": "beat_galar_champion" },
         { "text": "Crown Tundra (Train)", "target_area": "CROWN_TUNDRA", "condition": "beat_galar_champion" }
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
-        { "text": "Visit Professor Magnolia", "action": "NPC", "target": "galar_magnolia_intro", "flag_condition": "not met_magnolia", "condition": ["gl_hop_battled"] },
-        { "text": "Meet Sonia", "action": "NPC", "target": "galar_sonia_intro", "flag_condition": "not met_sonia", "condition": ["gl_hop_battled"] }
+        { "text": "Shop", "action": "SHOP" }
       ],
       "next_area": "GALAR_ROUTE_2",
         "on_enter_event": [
@@ -669,6 +667,7 @@
       "region": "GALAR",
       "battle_type": "grass",
       "wild_pool_percentages": "GALAR_ROUTE_1_PERCENTAGES",
+      "grass_pool_percentages": "GALAR_ROUTE_1_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [],
       "route_menu": [
@@ -686,9 +685,9 @@
       "region": "GALAR",
       "battle_type": "grass",
       "wild_pool_percentages": "GALAR_ROUTE_2_PERCENTAGES",
+      "grass_pool_percentages": "GALAR_ROUTE_2_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Lass Esther", "class": "LASS", "sprite": "lass.png", "team": [831, 859], "rewards": {"balls": 2}},
         {"name": "Youngster Jake", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [819], "rewards": {"balls": 2}, "levels": [6]},
         {"name": "Lass Lauren", "class": "LASS", "sprite": "lass.png", "team": [833], "rewards": {"balls": 2}, "levels": [6]},
         {"name": "Youngster Benjamin", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [824, 827], "rewards": {"balls": 2}, "levels": [5, 7]}
@@ -696,15 +695,29 @@
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "Wedgehurst", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED"},
-        {"text": "Wild Area", "action": "EXIT", "target_area": "WILD_AREA", "condition": "can_exit", "color": "RED"}
+        {"text": "Wedgehurst", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "WILD_AREA",
-        "can_fish": true,
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [831, 821, 816], "levels": [6, 5, 8], "team_choice": {"813": [831, 821, 816], "816": [831, 821, 810], "810": [831, 821, 813]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_route2", "dialogue": {"intro": ["{rival_name}: Before we see the Professor, let's have another go!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_route2"}]
+        "can_fish": true
+    },
+    "GALAR_ROUTE_2_LAKESIDE": {
+      "area_type": "wild_route",
+      "route_name": "Route 2 (Lakeside)",
+      "region": "GALAR",
+      "battle_type": "grass",
+      "wild_pool_percentages": "GALAR_ROUTE_2_PERCENTAGES",
+      "grass_pool_percentages": "GALAR_ROUTE_2_PERCENTAGES",
+      "min_rounds": 2,
+      "trainer_pool": [],
+      "route_menu": [
+        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
+        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
+        {"text": "Route 2", "action": "EXIT", "target_area": "GALAR_ROUTE_2", "condition": "can_exit", "color": "RED"}
+      ],
+      "next_area": "GALAR_ROUTE_2",
+      "can_fish": true
     },
     "GALAR_ROUTE_3": {
       "area_type": "wild_route",
@@ -1184,7 +1197,7 @@
     }
   ],
   "GALAR_ROUTE_1_PERCENTAGES": {"819": 47, "821": 21, "831": 11, "827": 4, "824": 9, "10": 4, "736": 3, "163": 1},
-  "GALAR_ROUTE_2_PERCENTAGES": {"824": 15, "821": 10, "827": 10, "833": 10, "835": 10, "2032": 10, "509": 10, "819": 5, "273": 5, "163": 5, "270": 5, "829": 5},
+  "GALAR_ROUTE_2_PERCENTAGES": {"821": 25, "819": 19, "824": 17, "270": 8, "273": 8, "827": 8, "833": 5, "509": 4, "835": 2, "163": 2, "2032": 1},
   "GALAR_ROUTE_3_PERCENTAGES": {"2032": 8, "829": 8, "434": 8, "568": 8, "236": 8, "821": 8, "66": 8, "674": 8, "749": 8, "599": 8, "850": 8, "37": 4, "58": 4},
   "GALAR_ROUTE_4_PERCENTAGES": {"710": 25, "2019": 12, "309": 6, "835": 6, "25": 6, "133": 6, "831": 6, "868": 6, "595": 6, "742": 6, "406": 6, "597": 6},
   "GALAR_ROUTE_5_PERCENTAGES": {"759": 8, "684": 8, "572": 8, "202": 8, "425": 8, "682": 8, "825": 8, "677": 8, "751": 8, "840": 8, "290": 8, "2024": 4, "274": 4, "271": 4},
