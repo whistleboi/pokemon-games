@@ -57,6 +57,9 @@ the menu era (questions 4).
   camera sees to ~60 tiles in every direction (hills, tree lines, far sides of buildings), with no edge holes in any direction
   (told galar-2, with batch 1's go). (3) Every area is checked in-game with this camera, a screenshot facing each of the 4
   ways, before it's done.
+  Revised 12-06 (Jordan, main 88de14f92): towns, cities and rooms keep the camera south of you looking north
+  (third_cam.fixed, area_type town/city or indoor); only routes and dungeons turn behind you. So a town or room needs
+  only the north view; routes, caves and the Weald still need all 4 (galar_live3d _TOWNS, 22bd4e53c). You face 8 ways.
 - 12-06 **Batch 1 export merged** (galar-2 ccb5ebd60, fast-forward): ROUTE_2 (z_r0201+z_r0202), ROUTE_2_LAKESIDE,
   SLUMBERING_WEALD (all of a_d0101, trails opened, both doors, 5 people), MAGNOLIA_HOUSE + _2; every scene keeps a 60-tile
   ring, the pilot re-exported the same way; grey tree cards gone (billboard shader skipped). galar_live3d 24/0, every map
