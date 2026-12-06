@@ -603,12 +603,67 @@ class Scene:
         return self._covers[key]
 
     def holes(self, tiles):
-        """The tiles given with nothing of the scene under their middles."""
-        tris = self._flat
-        out = []
-        for x, y in tiles:
-            p = np.array([x + 0.5, y + 0.5], "f4")
-            a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+        """The tiles given with nothing of the scene under their middles (looked up in _cover_grid)."""
+        grid, ox, oy, flat = self._cover_grid()
+        h, w = grid.shape
+        out = [(x, y) for x, y in tiles if not (0 <= x - ox < w and 0 <= y - oy < h and grid[y - oy, x - ox])]
+        if out and len(flat):   # (the flat triangles: the old float32 test itself, as it always ran - see _cover_grid)
+            p = np.array(out, "f4") + np.float32(0.5)
+            a, b, c = flat[None, :, 0], flat[None, :, 1], flat[None, :, 2]
+            v0, v1, v2 = c - a, b - a, p[:, None, :] - a
+            d00, d01, d11 = (v0 * v0).sum(2), (v0 * v1).sum(2), (v1 * v1).sum(2)
+            d20, d21 = (v2 * v0).sum(2), (v2 * v1).sum(2)
+            den = d00 * d11 - d01 * d01
+            ok = np.abs(den) > 1e-9
+            den = np.where(ok, den, 1.0)
+            u, v = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+            hit = (ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any(1)
+            out = [t for t, h_ in zip(out, hit) if not h_]
+        return out
+
+    def _cover_grid(self):
+        """Every tile middle (x + 0.5, y + 0.5) with a triangle of the scene under it, worked out once per scene: each
+        triangle tests only the tile middles inside its own box, all at once in numpy (12-06: tile by tile against every
+        triangle took minutes on Galar's 306 x 259 Wild Area, every frame)."""
+        got = self.__dict__.get("_cgrid")
+        if got is not None:
+            return got
+        f4 = self._flat
+        flat = f4[:0]
+        if len(f4):   # (the old tile-by-tile test ran in float32, where a flat triangle - three points in a row - can still
+            # count as a triangle and then passes for nearly any point (u = v = 0): about 75 Kalos / Alola / Galar scenes
+            # have one and have never had holes found. Kept as it was: those few go through that same test in holes())
+            e0, e1 = f4[:, 2] - f4[:, 0], f4[:, 1] - f4[:, 0]
+            e0, e1 = e0.astype("f8"), e1.astype("f8")
+            area = np.abs(e0[:, 0] * e1[:, 1] - e0[:, 1] * e1[:, 0])
+            e2 = e0 - e1
+            long2 = np.maximum(np.maximum((e0 * e0).sum(1), (e1 * e1).sum(1)), (e2 * e2).sum(1))
+            flat = f4[(area < 1e-6) | (area < 1e-3 * long2)]   # (flat, or a thin sliver)
+        tris = np.asarray(f4, "f8")
+        if not len(tris):
+            self._cgrid = (np.zeros((0, 0), bool), 0, 0, flat)
+            return self._cgrid
+        lo = np.ceil(tris.min(1) - 0.5 - 1e-3).astype(np.int64)    # (the first and last tile index whose middle is in
+        hi = np.floor(tris.max(1) - 0.5 + 1e-3).astype(np.int64)   # the triangle's box, x and y)
+        keep = (hi >= lo).all(1)
+        tris, lo, hi = tris[keep], lo[keep], hi[keep]
+        ox, oy = (int(lo[:, 0].min()), int(lo[:, 1].min())) if len(lo) else (0, 0)
+        w = int(hi[:, 0].max()) - ox + 1 if len(hi) else 0
+        h = int(hi[:, 1].max()) - oy + 1 if len(hi) else 0
+        grid = np.zeros((max(h, 0), max(w, 0)), bool)
+        nx, ny = hi[:, 0] - lo[:, 0] + 1, hi[:, 1] - lo[:, 1] + 1
+        cnt = nx * ny
+        start = 0
+        while start < len(tris):   # (in chunks of about two million tests)
+            end = start + max(1, int(np.searchsorted(np.cumsum(cnt[start:]), 2_000_000)))
+            sl = slice(start, end)
+            n = cnt[sl]
+            ti = np.repeat(np.arange(start, end), n)
+            k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
+            px = lo[ti, 0] + k % nx[ti]
+            py = lo[ti, 1] + k // nx[ti]
+            p = np.stack([px + 0.5, py + 0.5], 1)
+            a, b, c = tris[ti, 0], tris[ti, 1], tris[ti, 2]
             v0, v1, v2 = c - a, b - a, p - a
             d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
             d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
@@ -616,9 +671,11 @@ class Scene:
             ok = np.abs(den) > 1e-9
             den = np.where(ok, den, 1.0)
             u, v = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
-            if not (ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any():
-                out.append((x, y))
-        return out
+            hit = ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)
+            grid[py[hit] - oy, px[hit] - ox] = True
+            start = end
+        self._cgrid = (grid, ox, oy, flat)
+        return self._cgrid
 
     def _target(self, size):
         ctx = _context()
