@@ -66,6 +66,15 @@ the menu era (questions 4).
   box (place it by hand); Route 1's east edge facing north puts camera B inside the hill (camera collision with terrain:
   Systems' clip_eye, not the export). Next: batch 1's game side (town_maps/galar.py: Route 2, Magnolia, the Weald + Zacian
   scene; gates opened from the pilot's bars).
+- 12-06 **Batch 1 walked** (0ee1d3af1): crash -> Slumbering Weald (Hop, 3 wild at Shield's spots, the mist battle:
+  src/world/galar_story.py MistBattle, Zamazenta as ?????, untouchable, 3 turns) -> Leon takes you home -> Wedgehurst lab
+  (Leon + Sonia: Pokedex; Route 2 opens) -> Route 2 (Leon's 20 balls, Jake / Lauren / Benjamin, items + hidden, grass wild
+  from Bulbapedia's Shield tables) -> Magnolia's (Hop battle 2, endorsement, Wishing Stars, Dynamax Band) -> station (Hop's
+  TM032 Swift, Mum, the train to WILD_AREA's menu). Fixed from the walkthrough: Hop takes the starter WEAK to yours and
+  leads with Wooloo; walked Route 1 had no grass encounters. galar_pilot -> galar_story 49/0 (Checks told).
+  Lesson: on a walked route, a scene after a battle needs a zone trigger ("enter" doesn't replay - the route resumes).
+  Open: Weald canopy + rooms under the low camera (Systems), room far walls (galar-2), Weald fog3d (Systems), player
+  Dynamax in battle (galar_engine; the band is a key item for now), Mum's Camping Gear left out (camp = no, Q6).
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
