@@ -30,9 +30,9 @@ def _joins(a, b, fl=None):
     return n
 
 
-def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=()):
-    """One batch's field maps: count, no overlap (and the exact tile total when given), each drawn live with 1,000+
-    ground tiles, and at least min_pairs shared edges with open ground on both sides. skip: maps of the area that stand
+def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=(), least=1000):
+    """One batch's field maps: count, no overlap (and the exact tile total when given), each drawn live with least
+    (default 1,000; Galar's small 2 m maps ~150) ground tiles, and at least min_pairs shared edges with open ground on both sides. skip: maps of the area that stand
     apart (Hisui's Temple of Sinnoh). Returns the maps."""
     global _fl
     fl = {k: e for k, e in _geo.items() if e["area"] == area and e.get("outdoor") and k not in skip}
@@ -45,8 +45,8 @@ def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=()):
                 cells.add((x, z))
     check(len(fl) == n_maps and over == 0 and (tiles is None or len(cells) == tiles),
           f"{area}: {len(fl)} maps, none overlapping, {len(cells)} tiles" + (f" (want {tiles})" if tiles else ""))
-    bad = [k for k, e in fl.items() if _scene(e) is None or sum(sum(r.count(c) for c in ground) for r in e["rows"]) < 1000]
-    check(not bad, f"{area}: each draws live from its own scene, 1,000+ tiles of {ground!r} ({bad or 'all'})")
+    bad = [k for k, e in fl.items() if _scene(e) is None or sum(sum(r.count(c) for c in ground) for r in e["rows"]) < least]
+    check(not bad, f"{area}: each draws live from its own scene, {least:,}+ tiles of {ground!r} ({bad or 'all'})")
     _fl = fl
     pairs = [(a, b) for a in fl for b in fl if a != b and _joins(a, b, fl) > 0]
     check(len(pairs) >= min_pairs, f"{area}: neighbours meet with open ground on {len(pairs)} shared edges (want {min_pairs}+)")
