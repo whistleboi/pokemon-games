@@ -2146,7 +2146,25 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """This floor's own "wild_tables" (a room of the map with its own wild Pokemon), else None."""
         layout = self.recipe.get("layout") if isinstance(getattr(self, "recipe", None), dict) else None
         f = layout[core.CURRENT_FLOOR] if layout and 0 <= core.CURRENT_FLOOR < len(layout) else None
-        return (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        own = (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        return own or self._part_tables()
+
+    def _part_tables(self):
+        """The wild tables of the part of the map you stand in, for today's weather (12-06, Galar's Wild Area: one map of
+        many parts, each with Shield's own grass and fishing per weather). The area's "wild_parts": {"rows": a character a
+        tile (the outdoor floor's grid), "tables": {character: {weather: {kind: slots}}}} - weather_fx.today's RAIN / SUN /
+        SAND / SNOW, "NONE" when clear (and for any weather a part has no table of). None off the parts, or in a room."""
+        parts = self.area_data.get("wild_parts")
+        run = getattr(self, "run", None)
+        if not parts or run is None or core.CURRENT_FLOOR != 0:
+            return None
+        x, y = tuple(run.player)[:2]
+        rows = parts.get("rows") or []
+        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        if not own:
+            return None
+        from src.world import weather_fx
+        return {"ALL": own.get(weather_fx.today(self.game, self.area_key) or "NONE") or own.get("NONE") or {}}
 
     def _from_wild_tables(self, rng):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark
