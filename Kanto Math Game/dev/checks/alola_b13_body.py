@@ -80,7 +80,7 @@ check(any(set(b.get("until", {}).get("condition") or []) == {"al_e4_molayne", "a
 hb = _ev(LR["champion"]["people"], "beat_alola_champion")["event"]["battle"]
 t = _team(hb, "beat_alola_champion", "ALOLA_POKEMON_LEAGUE")
 check(len(t) == 6 and t[0] == (2003, 59) and t[-1][1] == 60, f"Hau for the title: six, his starter Lv. 60 ({t})")
-_hof = [sc for _r in ("champion", "after") for sc in LR.get(_r, {}).get("scenes") or [] if (sc.get("event") or {}).get("scene") == "hall_of_fame"]   # (12-02: the gathering room after the title, alola_open)
+_hof = [sc for _r in ("champion", "after") for sc in LR.get(_r, {}).get("scenes") or [] if (sc.get("event") or {}).get("scene") == "hall_of_fame"]   # (12-02: the gathering room after the title, alola_open.py's)
 check(len(_hof) == 1 and _hof[0]["condition"][0] == "beat_alola_champion" and _hof[0]["event"]["travel"] == "IKI_TOWN",
       "the Hall of Fame, then the festival in Iki Town")
 
@@ -111,13 +111,6 @@ check(getattr(g.current_state, "room", None) in ("molayne", "olivia", "acerola",
 if hasattr(g.current_state, "draw"):
     g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b13_02_e4.png")
 
-print("4) every place draws live: no walked tile over a gap in its 3D scene")
-from src.dungeon import live3d as _l3
-for _k, _m in [("MOUNT_LANAKILA", M)] + [("MOUNT_LANAKILA/" + r, v) for r, v in R.items()] + \
-        [("ALOLA_POKEMON_LEAGUE", L)] + [("ALOLA_POKEMON_LEAGUE/" + r, v) for r, v in LR.items()]:
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s']) if _sc else ["no scene"]
-    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
 
 print(f"\n##### {len(fails)} failures")

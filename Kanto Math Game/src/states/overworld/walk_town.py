@@ -2835,7 +2835,12 @@ class WalkTownState(TownWalkUps, CityState):
             way = (tx - bx, ty - by)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
             way = self._live_face(way)
-            put(self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way), ax + (bx - ax) * k, ay + (by - ay) * k)
+            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
+            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
+            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
+            if _dn > 0.1:
+                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
+            put(self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way), _fx, _fy)
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)

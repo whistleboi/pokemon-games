@@ -49,7 +49,7 @@ _home = _evs(_tm["HAUOLI_OUTSKIRTS"]["rooms"]["home"]["people"], "al_rr_start")
 check(len(_home) == 1 and _home[0]["condition"][0] == "beat_alola_champion" and _home[0]["event"]["travel"] == "ROCKET_CASTLE",
       "after the title: Lillie at your door, off to Aether Paradise")
 _want = {"hall", "bedroom", "giovanni"} | {"a%d" % i for i in range(7)} | {w + str(i) for w in "bcd" for i in range(6)}
-_want |= {"bs%d" % z for z in (352, 353, 354, 355, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366)}   # (12-01 after closing: the West Wing's side rooms, alola_open)
+_want |= {"bs%d" % z for z in (352, 353, 354, 355, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366)}   # (12-01 after closing: the West Wing's side rooms, the builder's alola_open.py)
 check(set(R) == _want, f"the courtyard walked, the castle's rooms from Ultra Moon's zones ({len(R)} rooms)")
 check(not _sp["ROCKET_CASTLE"]["trainer_pool"], "the old menu's trainers gone: everyone stands in the castle")
 
@@ -109,12 +109,123 @@ st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b15_01_co
 st = walked("ROCKET_CASTLE", tuple(next((x, y) for y, r in enumerate(R["hall"]["art"]) for x, c in enumerate(r) if c == ".")), floor=_rf["hall"])
 st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b15_02_hall.png")
 
-print("5) every place draws live")
-from src.dungeon import live3d as _l3
-for _k, _m in [("ROCKET_CASTLE", C)] + [("ROCKET_CASTLE/" + r, v) for r, v in R.items()]:
-    _p = (_m.get("roofs") or {}).get("_picture") or {}
-    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
-    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
-    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+# (12-06, Checks' review: the live-scene test is one loop over every Alola place in alola_pilot section 1)
+
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_a2_castle():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    print("A2) Rainbow Rocket's castle")
+    rc = T["ROCKET_CASTLE"]["rooms"]
+    side = [k for k in rc if k.startswith("bs")]
+    got = sorted(k for r in side for k in gifts(rc[r]))
+    check(all(i in got for i in ("IRON_BALL", "GUARD_SPEC", "MAX_POTION", "RARE_CANDY", "REVIVE")), f"their items: {got}")
+    elec = [r for r in rc if any("al_rr_electrode" in json.dumps(o.get("event") or {}) for o in opts(rc[r]))]
+    check(sorted(elec) == ["a4", "bs353", "bs363"], f"three Electrode posing as items ({elec})")
+
+
+    def linked(frm, to):
+        return any(v[0] == to for v in (rc[frm].get("links") or {}).values())
+
+
+    check(all(linked(k, v[0]) for k in side for v in rc[k]["links"].values()), "every side room's panels lead somewhere real")
+    check(all(any(v[0] == "b1" or v[0].startswith("bs") or v[0] in ("b2", "b3") for v in rc[k]["links"].values()) for k in side),
+          "every side room has a panel back")
+    for rk in ("a1", "a2", "a3"):
+        b = [x for x in rc[rk].get("barred") or [] if x["tiles"] == [[9, 3]]]
+        check(len(b) == 1 and sum(1 for o in opts(rc[rk]) if "memory_panel" in json.dumps(o)) == 4,
+              f"{rk}: four panels, the way on shut till the run is done")
+    check(all(sum(r.count(c) for r in rc[k]["art"] for c in "3456") >= 9 for k in ("c1", "c2", "c3", "c4")),
+          "the Northwest Wing's spin tiles")
+    check(all(len(rc[k].get("scenes") or []) == 2 and len(rc[k].get("moves") or {}) == 2 for k in ("d1", "d2", "d3", "d4")),
+          "the Northeast Wing's Meowth statues: two a room, each with its gaze")
+    check(FIG.get("ROCKET_CASTLE:Team Plasma Ghetsis", {}).get("sheet") == "b2_c301.png", "Ghetsis wears Black 2's own sheet")
+
+    ent = T["AETHER_PARADISE"]["rooms"]["entrance"]
+    jan = next((o for o in opts(ent) if o.get("text") == "Janitor" and (o.get("event") or {}).get("janitor_items")), None)
+    check(jan is not None and len(jan["event"]["janitor_items"]["items"]) >= 17, "the Janitor outside the mansion keeps the castle's missed items")
+    lus = [o for o in opts(T["AETHER_PARADISE"]["rooms"]["mansion_room"]) if (o.get("event") or {}).get("flag") == "al_rr_lusamine"]
+    check(lus and lus[0]["event"]["battle"]["levels"] == [68] * 5, "Lusamine battles you after the castle (Lv. 68)")
+    print("A2) the memory panels and statues, played")
+    from src.world import alola_side
+
+
+    class _S:
+        pass
+
+
+    st = _S(); st.game = g
+    said = []
+    show = lambda ls: said.append(list(ls))   # noqa: E731
+    f = story.story_flags
+    alola_side.event(st, {"memory": {"key": "t_mem", "n": 4, "flag": "t_mem_done"}}, [], show)
+    run = list(f["t_mem"])
+    check(len(run) == 4, f"the button lights a run of four ({run})")
+    wrong = next(c for c in alola_side.MEMORY_COLOURS if c != run[0])
+    alola_side.event(st, {"memory_panel": {"key": "t_mem", "colour": wrong, "flag": "t_mem_done"}}, [], show)
+    check(not f.get("t_mem") and not f.get("t_mem_done"), "a wrong panel starts it over")
+    alola_side.event(st, {"memory": {"key": "t_mem", "n": 4, "flag": "t_mem_done"}}, [], show)
+    for c in list(f["t_mem"]):
+        alola_side.event(st, {"memory_panel": {"key": "t_mem", "colour": c, "flag": "t_mem_done"}}, [], show)
+    check(f.get("t_mem_done") is True, "the right order opens the way")
+    _its = jan["event"]["janitor_items"]["items"]
+    f[_its[0][0]] = True
+    _bag0 = dict(story.inventory)
+    alola_side.event(st, {"janitor_items": {"items": _its[:3]}}, [], show)
+    check(all(f.get(x[0]) for x in _its[:3]) and sum(story.inventory.values()) == sum(_bag0.values()) + 2,
+          "he gives only the ones you missed")
+    for x in _its[:3]:
+        f.pop(x[0], None)
+    for _k, _v in list(story.inventory.items()):
+        if _bag0.get(_k, 0) != _v:
+            story.inventory[_k] = _bag0.get(_k, 0)
+
+    from src.dungeon import npc
+
+
+    class _H:
+        def npc_flagged(self, n):
+            return bool(f.get(n))
+
+        def npc_open(self, t):
+            return 0 <= t[0] < 10 and 0 <= t[1] < 10
+
+        def npc_player(self):
+            return (2, 5)
+
+
+    mo = npc.Motion((5, 5), {"m": "face", "d": "l", "s": 8, "turn": {"t_st_1": "u", "t_st_2": "r", "t_st_3": "d"}})
+    h = _H()
+    check(npc.sees(mo, (2, 5), h.npc_open, reach=8), "a statue looking your way sees you")
+    alola_side.event(st, {"statue_turn": {"key": "t_st"}}, [], show)
+    sc = npc.Scenes([{"who": "x", "trigger": "sight", "every": True}], h)
+    h.npc_person = lambda w: mo
+    h.npc_shown = lambda s: True
+    sc.pending = lambda s: True
+    sc.start = lambda s, m: None
+    sc.check()
+    check(mo.facing == (0, -1) and not npc.sees(mo, (2, 5), h.npc_open, reach=8), "its button turns it: now it looks up")
+    for k in ("t_mem", "t_mem_at", "t_mem_done", "t_st", "t_st_1", "t_st_2", "t_st_3"):
+        f.pop(k, None)
+
+
+
+_fold_a2_castle()
 
 print(f"\n##### {len(fails)} failures")

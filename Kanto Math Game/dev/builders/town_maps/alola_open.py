@@ -378,3 +378,36 @@ _hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gat
              "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
              "room": ["after", _ax, _ay]})
 _hof.pop("event", None)
+
+# (12-06, Jordan: an item ball drew as a stand-in scientist - Alola's balls had no look of their own, so the figure
+#  lookup fell back to a townsperson. Every "Poke Ball" on Alola's maps - the Electrode posing as one too - wears Black
+#  2's item ball, as Kalos's do.)
+_balls_n = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("text") == "Poke Ball" and not _o.get("_look"):
+                _o["_look"] = "sheet:b2_item_ball.png"
+                _balls_n += 1
+print("  (after closing: %d item balls given the item-ball look)" % _balls_n)
+
+# (12-06, Jordan: who's the Magikarp ferry man? In USUM the S.S. Magikarp is the Seafolk Village chief's boat, and he
+#  takes you across himself: the Exeggutor Island "Boatman" is the chief now. Both wear SoulSilver's old ship captain,
+#  Jordan's pick of the sheets we have.)
+for _mk in ("SEAFOLK_VILLAGE", "EXEGGUTOR_ISLAND"):
+    for _o in _opts19(MAPS[_mk]):
+        if _o.get("text") in ("Boatman", "Seafolk Chief"):
+            _o["text"] = "Seafolk Chief"
+            _o["_look"] = "sheet:hg_captain.png"
+            _ev = _o.get("event") or {}
+            _ev["lines"] = [l.replace("Boatman:", "Chief:") for l in _ev.get("lines") or []]
+# (Faba at Aether Paradise wore the Employees' sheet; his own everywhere else.)
+for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("rooms") or {}).values()):
+    for _o in _opts19(_part):
+        if str(_o.get("text", "")).startswith("Aether Branch Chief Faba"):
+            _o["_look"] = "sheet:al_faba.png"
+
+# (12-06, alola_pilot's one live-scene loop over every place: a walked tile past the scene's edge in the Shady House's
+#  north-west room - beside its doorway - would drop the room to its flat picture. Shut, as alola_holes.json does outdoors.)
+_snw = MAPS["PO_TOWN"]["rooms"]["shady_nw"]
+_snw["art"][7] = _snw["art"][7][:11] + "c" + _snw["art"][7][12:]

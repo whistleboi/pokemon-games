@@ -299,7 +299,12 @@ class RouteLive:
             (ax, ay), (bx, by) = self.partner_from, self.partner
             way = (self.run.player[0] - bx, self.run.player[1] - by)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            put(self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way), ax + (bx - ax) * k, ay + (by - ay) * k)
+            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
+            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
+            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
+            if _dn > 0.1:
+                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
+            put(self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way), _fx, _fy)
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
