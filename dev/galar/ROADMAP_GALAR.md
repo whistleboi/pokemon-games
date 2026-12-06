@@ -65,9 +65,14 @@ the menu era (questions 4).
 - Merge into main only through `kanto_handoff/merge_main.sh`; each green tip to the hub. Issues to the hub.
 - **Checks stay lean with the Checks branch (Jordan 12-06):** before adding a suite or a batch of checks, tell
   region-checks what it covers; no suite for a one-off (fold it into galar_pilot / the batch suite or a shared helper),
-  no check that repeats one a shared suite already runs (doors, live3d table, playthrough markers). Planned suites
-  only: galar_tools, galar_live3d, galar_pilot then one per batch (galar_bN), galar_canon, galar_gates, canon_species_galar,
-  galar_engine, galar_playthrough. Checks' advice wins on splitting, merging or trimming them.
+  no check that repeats one a shared suite already runs (doors, live3d table, playthrough markers). Suites agreed
+  with Checks (12-06), about 8, never per-batch suites (Hisui ended with 19): galar_tools (file cache, skips without it,
+  seconds), galar_live3d (map tables via the shared dev/checks/maps3d_lib.py), **galar_maps** (map data + walking, one
+  table row per batch), **galar_story** (one section per batch, only what the playthrough can't show: puzzles, scenes;
+  galar_pilot folds into it once batch 1 lands), galar_canon, canon_species_galar (canon_species_lib.py), galar_engine,
+  galar_playthrough (generated from kanto_playthrough_body.py: playthrough_saves_lib, saves at the stop mission,
+  `run.sh patch:galar:<AREA>`; gates are proved here + galar_maps, no galar_gates). Each new suite's one-line purpose
+  goes to Checks first; a suites.txt line each; Checks sets baselines.
 - Close only when: every place walkable, Region Checklist column all yes / n/a, Journal complete, encyclopedia
   walkthrough complete (feedback_close_criteria).
 
