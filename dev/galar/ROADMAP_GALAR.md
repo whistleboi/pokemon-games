@@ -29,6 +29,9 @@ the menu era (questions 4).
 - 10 Helper galar-2 on step 0 (brief: side-session-notes/galar2_step0_brief.md). 11 Jordan gathers sheets; exact names
   come from the file first (0h); stand-ins only until close.
 - Status: step 0 + pilot plan GO (12-03).
+- 12-06 step 0 tools done (galar-2, region/galar-ahead): 0a-0h in kanto_handoff/galar_rom_tools (README lists each,
+  with what the file holds); suites galar_tools + galar_live3d. Measurement + block-out pictures sent for Jordan's OK
+  (cuts: Postwick 38x29, Route 1 15x31, Wedgehurst 34x38 tiles of 2 m); the pilot export waits on that OK.
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
