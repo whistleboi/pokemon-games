@@ -29,6 +29,10 @@ the menu era (questions 4).
 - 10 Helper galar-2 on step 0 (brief: side-session-notes/galar2_step0_brief.md). 11 Jordan gathers sheets; exact names
   come from the file first (0h); stand-ins only until close.
 - Status: step 0 + pilot plan GO (12-03).
+- 12-06 step 0 tools done (galar-2, region/galar-ahead 550a0e1da, merged into region/galar): 0a-0h in
+  kanto_handoff/galar_rom_tools (README lists each, with what the file holds); suites galar_tools 10 + galar_live3d 4.
+  Cuts: Postwick 38x29, Route 1 15x31, Wedgehurst 34x38 tiles of 2 m. Gaps: item-ball contents are in the scripts, not
+  the placement; some trees draw grey impostor cards; doors / gates / signs not exported yet.
 - 12-06 (Jordan by card, via the hub): **2 m tiles OK'd** from the measurement picture, and the **pilot cuts OK'd**:
   Postwick, Route 1, Wedgehurst. galar-2 exports the pilot; this session merges its tip, then builds pilot step 3.
 

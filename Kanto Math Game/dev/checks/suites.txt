@@ -1,6 +1,6 @@
 # Every check suite: name, owner (the Dev Map lane that writes and fixes it), tags. Read by run.sh / run_par.sh / run_all.sh
 # (suites_lib.sh). Checks branch, 11-24: kanto_handoff/ROADMAP_CHECKS.md.
-#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos
+#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos, galar
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
@@ -384,3 +384,7 @@ hisui_b7               hisui    story,maps
 hisui_b8               hisui    story,maps
 hisui_b9               hisui    story,maps
 hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, Prelude Beach to the credits by the marker; default leg to hisui_m8, PT_FULL=1 the whole story)
+
+# galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
+galar_tools            galar    canon,report
+galar_live3d           galar    live3d
