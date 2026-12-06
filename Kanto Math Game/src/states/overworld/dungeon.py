@@ -2444,7 +2444,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if dx and dy:   # (a diagonal, 12-06: walked where it's plain ground, else the straight step along where you face)
             if not self._diag_ok(dx, dy):
                 from src.world import third_cam as _tc
-                for s in _tc.side_step(self.facing, (dx, dy)):
+                for s in _tc.side_step(_tc.face8(self), (dx, dy)):
                     if self.run.floor.walkable(self.run.player[0] + s[0], self.run.player[1] + s[1]):
                         return self.step(*s)
                 return
@@ -2456,10 +2456,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.flash("Your team fainted: stay close to a friend.")
             return
         if roster.world.occupied(self.game, (self.run.player[0] + dx, self.run.player[1] + dy)):
-            self.walk_goal, self.facing = None, (dx, dy)  # (a friend or their Pokemon is standing there)
+            self.walk_goal = None  # (a friend or their Pokemon is standing there)
+            __import__("src.world.third_cam", fromlist=["turn8"]).turn8(self, dx, dy)
             return
-        if not (dx and dy):   # (a diagonal keeps your facing: walked facing ahead)
-            self.facing = (dx, dy)
+        __import__("src.world.third_cam", fromlist=["turn8"]).turn8(self, dx, dy)   # (a diagonal turns you to it, drawn side on: 12-06)
         if not getattr(self, "_rolling", False):
             self.braking = False  # (you moved yourself: off the brake)
         self._clear_boulders()  # (one already pushed aside isn't in the way)
@@ -3754,9 +3754,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _grav_way(self, way):
         """An arrow pressed on the screen -> the way to walk on the map (the view turned on a wall: up is up on screen)."""
         q = self._grav_q()
-        if not q and way and self._dl_live():   # (12-06: the camera behind you - up walks on, left / right turn, down turns round)
+        live = self._dl_live() if not q and way else None
+        if live:   # (12-06: the camera behind you - up walks on, left / right turn, down turns round; indoors by the screen)
+            if getattr(live[0], "indoor", False):
+                return way
             from src.world import third_cam
-            return third_cam.key_way(self.facing, way)
+            return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
             return way
         from src.dungeon import gravity as _gv
@@ -3836,7 +3839,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif e.key in (pygame.K_PERIOD, pygame.K_z):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
-                _cw = self._companion_at((self.run.player[0] + self.facing[0], self.run.player[1] + self.facing[1]))
+                _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
+                _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
                     self._talk_companion(_cw)
                     return
