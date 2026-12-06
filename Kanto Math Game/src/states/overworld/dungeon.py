@@ -977,7 +977,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
