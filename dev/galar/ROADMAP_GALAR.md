@@ -190,6 +190,17 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   limit - the game has no catch caps yet), TR13 / the trade NPC / Max Raid dens (dens not picked), Kabu's Gym (batch 5),
   Route 3 (batch 3).
 - **Batch 3 - Route 3, Galar Mine, Route 4, Turffield (Milo, Grass):** the Wooloo-herding pitch, Bede, the geoglyph.
+  **Built 12-06:** Route 3 (98 x 33; 6 trainers where Shield stands them; Sonia's heal + Escape Rope; the camper's
+  Cheri Berry; 4 balls + 4 hidden; its west end reached only through the mine, as in Shield), the Galar Mine (4 workers,
+  Rose's secretary, Bede at the far end; 3 balls + 7 hidden; each door back out by its own), Route 4 (6 trainers, Milo
+  after his Wooloo; 5 balls + 10 hidden), Turffield (61 x 46) + Center, stadium, the mission field and the pitch: sign-up,
+  Gym Trainers Samuel / Mark / Leah on the field, Milo (Grass Badge, TM Magical Leaf); Hop by the stadium, Ball Guy's
+  Friend Ball, the stones riddle (Expert Belt), Sonia at the geoglyph after the badge (2 Revives); 3 balls + 4 hidden.
+  Motostoke's way to Route 3 opens after Hop's battle. Jaime's team as Shield's (Galarian Meowth, Seedot, Butterfree).
+  Left out for now (with why): the Wooloo herding itself (the trainers stand on the field; herding needs pushable
+  Wooloo - a mechanic to build), Heavy-Duty Boots in the mine and the Grass Uniform (not in the game's items yet),
+  TM11 Solar Beam (on Route 5's side of Turffield: with batch 4), the menu-only Hiker Alastair / Worker Russell / Dancer
+  Mathis (not in Shield's file), Milo's League Card (no League Cards yet).
 - **Batch 4 - Route 5, Hulbury (Nessa, Water), Galar Mine No. 2:** the water-switch puzzle, Hop at Mine No. 2.
 - **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty
   Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap, North Lake Miloch, Lake of Outrage; Hammerlocke first visit.

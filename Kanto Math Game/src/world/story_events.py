@@ -138,6 +138,16 @@ EVENTS = {
         "rewards": {"balls": 6},
         "dialogue": {"player_won": ["Hop: Gah! Beaten again! Right - Turffield's Gym is mine first, you'll see!"],
                      "player_lost": ["Hop: Yes! The Gym Challenge has started and I'm already ahead!"]}}},
+    "galar_bede_mine": {"flag": "gl_bede_mine", "heal": True, "battle": {
+        "name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": True, "team": [577, 574, 856],
+        "levels": [13, 15, 16], "rewards": {"balls": 6},   # (Bulbapedia, part 5)
+        "dialogue": {"player_won": ["Bede: ...Hmph. A fluke. The Chairman chose me, and I won't forget it."],
+                     "player_lost": ["Bede: As expected. Out of my way."]}}},
+    "galar_tf_mission": {"lines": ["Receptionist: Welcome to the Turffield Stadium! Milo's Gym mission is about to start.",
+                                   "Receptionist: Change into your uniform, and out you go onto the field!"],
+                         "travel": "TURFFIELD", "land": ["gym", 53, 284]},
+    "galar_tf_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
+                       "travel": "TURFFIELD", "land": ["gym_pitch", 103, 76]},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {

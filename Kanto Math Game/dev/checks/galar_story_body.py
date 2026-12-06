@@ -4,7 +4,9 @@
 # Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's Poke Balls,
 # its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild Area Station,
 # Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up, Bede), Team Yell at
-# the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3.
+# the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3. Batch 3: the joins (Route 3, the mine's
+# doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's Gym (sign-up, the field, the Leader's game,
+# Milo, the Grass Badge back on the pitch).
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
 # Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
@@ -25,8 +27,16 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 
 
-def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last: a live 3D frame each step was most of the
-    for i in range(n):   #  suite's time, 12-06 - the game moves on in update, not draw)
+def _busy(st):   # (anything still going on: words up, a scene playing or someone walking off, a step, a screen change)
+    sc = getattr(st, "scenes", None) or getattr(st, "_scene_run", None)
+    box = getattr(st, "dialogue_box", None)
+    return (getattr(st, "npc_active", False) or (box is not None and getattr(box, "visible", False))
+            or (sc is not None and (sc.playing or sc.departing)) or getattr(st, "anim", 0) or getattr(g, "transitioning", False))
+
+
+def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last - the game moves on in update, not draw - and
+    quiet, last = 0, None   #  done early once nothing has moved for 45 frames: most waits were idle frames, 12-06)
+    for i in range(n):
         st = g.current_state
         box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
         if box is not None and getattr(box, "visible", True):
@@ -39,8 +49,15 @@ def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last: a
         elif getattr(st, "npc_active", False):
             st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
         st.update()
-        if i % 8 == 7 or i == n - 1:
-            st.draw()
+        now = (id(g.current_state), tuple(getattr(getattr(g.current_state, "run", None), "player", None)
+                                          or getattr(g.current_state, "player", None) or ()), getattr(g.current_state, "room", None))
+        quiet = quiet + 1 if now == last and not _busy(g.current_state) else 0
+        last = now
+        if i % 8 == 7 or i == n - 1 or quiet >= 45:
+            g.current_state.draw()
+        if quiet >= 45:
+            break
+
 
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
@@ -289,4 +306,48 @@ check(team_of(cur) == [(831, 11), (821, 12), (810, 14)], f"Hop's battle: Wooloo,
 if type(cur).__name__ in BATTLES:
     win(cur)
 check(flags.get("gl_hop_battle_3"), "Hop beaten, Route 3 ahead")
+print("14) batch 3's joins: Route 3 - Motostoke, the Galar Mine's doors, Route 4 - Turffield")
+r3, gm, r4, tf = (_tm[k] for k in ("GALAR_ROUTE_3", "GALAR_MINE", "GALAR_ROUTE_4", "TURFFIELD"))
+check(r3["exits"].get(">") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["exits"].get("<") == "GALAR_ROUTE_3"
+      and _tm["MOTOSTOKE"]["barred"][0]["until"]["condition"] == ["gl_hop_battle_3"], "Route 3 west of Motostoke, open after Hop")
+check(gm["edge_to"].get("29,61") == [9, 1] and gm["edge_to"].get("16,65") == [2, 9] and r3["edge_to"].get("2,9") == [16, 65]
+      and gm["exits"].get("q") == "GALAR_ROUTE_4" and r4["exits"].get("^") == "TURFFIELD", "the mine's doors each lead back by their own")
+_pools = g.loader.area_data["STORY_PROGRESSION"]
+check(all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("GALAR_ROUTE_3", "GALAR_MINE", "GALAR_ROUTE_4")
+          for n in _tm[k]["trainer_spots"]) and len(r3["trainer_spots"]) == 6 and len(gm["trainer_spots"]) == 4
+      and len(r4["trainer_spots"]) == 6 and not _pools["GALAR_MINE"].get("on_enter_event"),
+      "Shield's trainers where the file stands them, each from the area's own list")
+
+print("15) the Galar Mine: Bede at the far end")
+t = walked("GALAR_MINE", (5, 12)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(577, 13), (574, 15), (856, 16)], f"Bede at the mine's far end: Solosis, Gothita, Hatenna ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check(flags.get("gl_bede_mine"), "Bede beaten")
+shot("p15_mine")
+
+print("16) Route 4: Milo; Turffield: the Gym mission, Milo on the pitch")
+t = walked("GALAR_ROUTE_4", (12, 11)); settle(400)
+check(flags.get("gl_r4_milo"), f"Milo after his Wooloo ({said[-1:]})")
+t = town("TURFFIELD", (32, 28)); settle(60)
+shot("p16_turffield")
+t = town("TURFFIELD", (18, 11), room="stadium")
+ok = talk(t, "Receptionist"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: out onto the mission field ({said[-1:]})")
+shot("p16_field")
+t = town("TURFFIELD", (33, 22), room="gym"); settle(400)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Milo waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):   # (the Leader's game before the battle, every Gym: counted as won)
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(829, 19), (830, 20)], f"Milo: Gossifleur, Eldegoss ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("GRASS" in story.badges.get("GALAR", []) and getattr(g.current_state, "room", None) == "gym_pitch",
+      f"the Grass Badge, back on the pitch ({story.badges.get('GALAR')}, {getattr(g.current_state, 'room', None)})")
+shot("p16_pitch")
 print(f"##### {len(fails)} failures")

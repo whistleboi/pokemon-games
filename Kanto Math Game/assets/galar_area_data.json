@@ -891,8 +891,7 @@
         { "text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE" },
         { "text": "Route 3", "action": "EXIT", "target_area": "GALAR_ROUTE_3", "condition": "can_exit", "color": "RED" },
         { "text": "Route 4", "action": "EXIT", "target_area": "GALAR_ROUTE_4", "condition": "can_exit", "color": "RED" }
-      ],
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": true, "team": [577, 574, 856], "levels": [13, 15, 16], "rewards": {"balls": 6}, "victory_flag": "defeated_bede_mine", "dialogue": {"intro": ["Bede: You again? I'll show you what a real challenger looks like."], "player_won": ["Bede: ...That was a fluke."]}}, "flag_check": "defeated_bede_mine"}]
+      ]
     },
     "GLIMWOOD_TANGLE": {
       "area_type": "dungeon",
@@ -1027,7 +1026,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [840, 841], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [273, 12], "rewards": {"balls": 2}, "levels": [14, 14]},
+        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
         {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
         {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
         {"name": "Poke Kid Mia", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [133], "rewards": {"balls": 2}, "levels": [15]},
