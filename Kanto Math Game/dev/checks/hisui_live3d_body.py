@@ -3,7 +3,7 @@
 # kanto_handoff/hisui_rom_tools/hisui_import.py from Jordan's own file (2 m a tile outdoors, 1 m in rooms). The pilot's
 # maps are in town_maps.json (town_maps/hisui.py) and hisui_pilot walks them through the story; this suite walks what
 # that doesn't (the canal's covered bridge, Horseshoe Plains) and checks every batch's geo: the maps of each area
-# (one table line a batch: _field_batch, from the Checks lane 12-01), their rooms (_rooms) and doors.
+# (one table line a batch: _field_batch, from the Checks lane 12-01), their rooms (_rooms) and doors - in dev/checks/maps3d_lib.py since 12-06.
 # Screenshots: dev/checks/out/hisui_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh hisui_live3d
 import json
@@ -25,76 +25,8 @@ exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _geo = json.load(open("dev/builders/town_maps/hisui_geo.json", encoding="utf-8"))
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_fl = {}
-
-
-def _joins(a, b):
-    """Tiles open on both sides of the line two maps of _fl share."""
-    ea, eb = _fl[a], _fl[b]
-    (ax, az), (bx, bz) = ea["origin"], eb["origin"]
-    n = 0
-    if az + ea["h"] == bz:
-        for x in range(max(ax, bx), min(ax + ea["w"], bx + eb["w"])):
-            n += ea["rows"][-1][x - ax] in '.s"' and eb["rows"][0][x - bx] in '.s"'
-    elif ax + ea["w"] == bx:
-        for z in range(max(az, bz), min(az + ea["h"], bz + eb["h"])):
-            n += ea["rows"][z - az][-1] in '.s"' and eb["rows"][z - bz][0] in '.s"'
-    return n
-
-
-def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=()):
-    """One batch's field maps (Checks lane 12-01): count, no overlap (and the exact tile total when given), each drawn
-    live with 1,000+ ground tiles, and at least min_pairs shared edges with open ground on both sides. skip: maps of
-    the area that stand apart (the Temple of Sinnoh). Returns the maps."""
-    fl = {k: e for k, e in _geo.items() if e["area"] == area and e.get("outdoor") and k not in skip}
-    cells, over = set(), 0
-    for e in fl.values():
-        x0, z0 = e["origin"]
-        for z in range(z0, z0 + e["h"]):
-            for x in range(x0, x0 + e["w"]):
-                over += (x, z) in cells
-                cells.add((x, z))
-    check(len(fl) == n_maps and over == 0 and (tiles is None or len(cells) == tiles),
-          f"{area}: {len(fl)} maps, none overlapping, {len(cells)} tiles" + (f" (want {tiles})" if tiles else ""))
-    bad = [k for k, e in fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
-           or sum(sum(r.count(c) for c in ground) for r in e["rows"]) < 1000]
-    check(not bad, f"{area}: each draws live from its own scene, 1,000+ tiles of {ground!r} ({bad or 'all'})")
-    global _fl
-    _fl = fl   # (_joins reads _fl)
-    pairs = [(a, b) for a in fl for b in fl if a != b and _joins(a, b) > 0]
-    check(len(pairs) >= min_pairs, f"{area}: neighbours meet with open ground on {len(pairs)} shared edges (want {min_pairs}+)")
-    return fl
-
-
-def _rooms(pairs, least=15):
-    """Rooms that open off a batch's field maps: drawn indoors, 15+ open tiles, and each one's door pairs with the map outside."""
-    for k, out in pairs:
-        e = _geo[k]
-        sc = _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0))
-        n = sum(r.count(".") for r in e["rows"])
-        to = {d.get("to") for d in e["doors"]}
-        back = {d.get("to") for d in _geo[out]["doors"]}
-        check(sc is not None and sc.indoor and n >= least and out in to and k in back,   # (15: the Pearl clan's tents)
-              f"{k}: drawn indoors, {n} open, its door pairs with {out}'s")
-
-
-def _caves(pairs):
-    """Caves cut as their own maps: drawn indoors, and every way out named reached across their own floor."""
-    for k, outs in pairs:
-        e = _geo[k]
-        sc = _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0))
-        R, ds = e["rows"], [d for d in e["doors"] if d.get("to") in outs]
-        seen, st = {(ds[0]["x"], ds[0]["y"])} if ds else set(), [(ds[0]["x"], ds[0]["y"])] if ds else []
-        while st:
-            x, y = st.pop()
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                n = (x + dx, y + dy)
-                if 0 <= n[1] < len(R) and 0 <= n[0] < len(R[0]) and R[n[1]][n[0]] == "." and n not in seen:
-                    seen.add(n)
-                    st.append(n)
-        ok = {d["to"] for d in ds if (d["x"], d["y"]) in seen}
-        check(sc is not None and sc.indoor and ok == set(outs),
-              f"{k}: drawn as a cave, its ways out {sorted(ok)} joined by its own floor ({len(seen)} tiles)")
+M3D_SCENES = "la_ground"
+exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())   # (_field_batch, _rooms, _caves: shared, Checks 12-06)
 
 
 print("1) the live scenes on the real maps: over Jubilife's canal, across Horseshoe Plains")
