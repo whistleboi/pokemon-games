@@ -47,10 +47,14 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
             _bad.append((_wn, round(_sky, 2)))
     check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground facing all four ways - a tenth of sky at most ({_bad})")
 
-print("2) the pilot (a_0101): Postwick, Route 1, Wedgehurst and their rooms")
-_field_batch("a_0101", 3, 2, least=150)   # (2 m maps cut small: Postwick 190 open, Route 1 170 - raise it if the cuts grow)
+print("2) a_0101: the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (Route 2 and its lakeside), and their rooms")
+_field_batch("a_0101", 5, 2, least=80)   # (2 m maps cut small: Route 2's lakeside strip 83, Postwick 190 - raise it if the cuts grow)
 _rooms([("PLAYER_HOUSE", "POSTWICK"), ("HOP_HOUSE", "POSTWICK"), ("HOP_HOUSE_2F", "HOP_HOUSE"),
         ("WEDGEHURST_LAB", "WEDGEHURST"), ("WEDGEHURST_CENTER", "WEDGEHURST"), ("WEDGEHURST_STATION", "WEDGEHURST"),
-        ("WEDGEHURST_BOUTIQUE", "WEDGEHURST"), ("WEDGEHURST_HOUSE_1", "WEDGEHURST"), ("WEDGEHURST_HOUSE_2", "WEDGEHURST")])
+        ("WEDGEHURST_BOUTIQUE", "WEDGEHURST"), ("WEDGEHURST_HOUSE_1", "WEDGEHURST"), ("WEDGEHURST_HOUSE_2", "WEDGEHURST"),
+        ("MAGNOLIA_HOUSE", "ROUTE_2"), ("MAGNOLIA_HOUSE_2", "MAGNOLIA_HOUSE")])
+
+print("3) batch 1: the Slumbering Weald (a_d0101, an area of its own)")
+_field_batch("a_d0101", 1, 0, least=700)
 
 print(f"\n##### {len(fails)} failures")
