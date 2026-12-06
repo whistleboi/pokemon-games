@@ -74,7 +74,7 @@ def _ls_battlers(m, a):
     for (x, y), p in zip(ns, m.get("people") or []):
         for o in (p if isinstance(p, list) else [p]):
             b = ((o.get("event") or {}).get("battle") or {}) if isinstance(o, dict) else {}
-            if isinstance(b, dict) and b.get("class"):
+            if isinstance(b, dict) and b.get("class") and str(b["class"]).upper() != "POKEMON":   # (a wild battle: ls_mons)
                 yield x, y, str(o.get("text") or b.get("name") or ""), str(b["class"]).upper()
                 break
 
@@ -83,7 +83,8 @@ def ls_trainers(keys, tm, classes=None, cls=None, swim=LS_SWIM, free=(), rule="m
     """Trainers on the wrong ground: (["MAP name (x, y)", ...], how many looked at). A trainer's class is cls(key, name)
     if given, else classes[key][name]; none = not looked at. swim: classes that belong in the water; free: classes
     that may stand either way (Platinum's Tubers walk the beaches). people=True: battling people (N with
-    event.battle.class) are looked at too, their own class (cls, if given, still decides: return "" to skip one).
+    event.battle.class, not POKEMON - a wild one is ls_mons's) are looked at too: cls(key, name) if it gives a class,
+    else their own (Alola 12-06: a cls that knows only trainer_spots no longer hides them).
     A map's "rock_spots" count as land."""
     wrong, seen = [], 0
     for key in keys:
@@ -95,7 +96,7 @@ def ls_trainers(keys, tm, classes=None, cls=None, swim=LS_SWIM, free=(), rule="m
                 w = w if isinstance(w, str) else str((w or {}).get("name", "")) if isinstance(w, dict) else ""
                 todo.append((x, y, w, cls(key, w) if cls else (classes or {}).get(key, {}).get(w, "")))
             if people:
-                todo += [(x, y, w, cls(key, w) if cls else c) for x, y, w, c in _ls_battlers(m, a)]
+                todo += [(x, y, w, (cls(key, w) if cls else "") or c) for x, y, w, c in _ls_battlers(m, a)]
             for x, y, w, c in todo:
                 if not c:
                     continue
