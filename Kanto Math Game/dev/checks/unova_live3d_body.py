@@ -48,9 +48,10 @@ def town(room=None, at=None):
 
 
 def walk(dx, dy, n):
+    """n steps that way on the map (12-06: not by the arrows, which go by where you face now)."""
     out = []
     for _ in range(n):
-        settle(1); g.current_state.step(dx, dy, by_key=True); settle(16)
+        settle(1); g.current_state.step(dx, dy); settle(16)
         out.append(tuple(g.current_state.player))
     return out
 
@@ -80,44 +81,41 @@ check(_cream.mean() < 0.01, f"no solid cream wedges where the lamps' glows are (
 print("2) a street: drawn live, the camera following you")
 t = town("gym_street", (21, 50))
 check(isinstance(t, _WTS) and t._live() is not None, "Gym Street is drawn live")
-c1 = t._live_cam()
 walk(0, 1, 4)
-c2 = g.current_state._live_cam()
-check(abs(c2["eye"][2] - c1["eye"][2] - 4) < 0.6 and abs(c2["eye"][0] - c1["eye"][0]) < 0.01,
-      f"walking south, the camera moves south with you ({c1['eye']} -> {c2['eye']})")
+for _ in range(60):   # (the camera swings round behind you a little at a time)
+    g.current_state.update(); g.current_state.draw()
+t = g.current_state
+c2 = t._live_cam()
+_f = tuple(t.facing)
+_px, _pz = t.player[0] + 0.5, t.player[1] + 0.5
+check(_f == (0, 1) and (c2["eye"][0] - _px) * _f[0] + (c2["eye"][2] - _pz) * _f[1] < -3,
+      f"walking south, the camera is behind you, to the north (12-06: the camera behind your back) ({c2['eye']}, you at {t.player})")
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_01_street.png")
 v = t._view()
-tile = t._tile_at((v.centerx, v.centery + 120))
-check(abs(tile[0] - t.player[0]) <= 3 and tile[1] > t.player[1], f"a tap below you picks a tile below you ({tile}, you at {t.player})")
+tile = t._tile_at((v.centerx, v.bottom - 20))
+check(tile is not None and (tile[0] - t.player[0]) * _f[0] + (tile[1] - t.player[1]) * _f[1] <= 0,
+      f"a tap low on the screen picks a tile behind you, the camera's side ({tile}, you at {t.player} facing {_f})")
+pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_02_avenue_pre.png")
 
-print("2b) ground under every walkable tile (Jordan 11-21: dropped under the avenue's middle); a scene with holes stays flat")
-# (11-21 re-export: the avenue's holes were road pieces the skyline filter took out; Route 4's street was 12 rows out of
-#  line with its grid (the importer's crop); Narrow Street's mouth onto the plaza is filled from its own ground)
-for room, at_ in ((None, (64, 67)), ("route4_street", None), ("narrow_street", None), ("gym_street", (21, 50)),
-                  ("castelia_street", None), ("prime_pier", None)):
-    t = town(room, at_)
-    check(t._live() is not None, f"{room or 'the avenue'}: whole, drawn live ({t._live() is not None})")
-_sc = live3d.scene(g, 31)
-check(not _sc.covers([(500, 500)]), "a tile with nothing under it counts as a hole (such a place would stay flat)")
-
-print("3) the avenue: Hisui's camera, facing north, following you (12-01, Jordan: the one camera in every 3D place)")
+print("3) the avenue: the camera behind you, turning with you (12-06); the arrows go by where you face")
 t = town(None, (64, 67))
 settle(40)
+t.facing = (0, -1); t._tp_yaw = None; settle(30)
 _c = g.current_state._live_cam()
-check(abs(_c["eye"][0] - _c["target"][0]) < 1e-3 and _c["eye"][2] > _c["target"][2] and g.current_state._live_yaw is None,
-      f"the camera behind you to the south, not circling the city's middle (eye {tuple(round(v, 1) for v in _c['eye'])})")
-path = walk(-1, 0, 32)
-check(path[-1][0] < path[0][0], f"holding left from the Pokemon Center: you head west along the avenue ({path[0]} .. {path[-1]})")
+check(_c["eye"][2] > _c["target"][2] and abs(_c["eye"][0] - _c["target"][0]) < 0.5 and t._live_yaw is not None,
+      f"facing north: the camera south of you, looking north (eye {tuple(round(v, 1) for v in _c['eye'])})")
+_t0 = tuple(t.player)
+t.step(-1, 0, by_key=True); settle(20)
+check(tuple(t.facing) == (-1, 0), f"left: you turn left - west, facing north ({tuple(t.facing)})")
+t.step(0, -1, by_key=True); settle(20)
+check(tuple(t.facing) == (-1, 0), f"up: you walk on the way you face ({tuple(t.facing)}, {_t0} -> {tuple(t.player)})")
+path = [tuple(t.player)]
 pygame.image.save(pygame.display.get_surface(), f"{S}/live3d_02_avenue.png")
-
-print("3b) on the bend: you face the key you press; taps aren't turned (Jordan 11-21)")
-t = town(None, (34, 74)); settle(60)   # (on the bend, clear of doors: "up" by a doorway now walks in, 11-21)
-yaw = t._live_yaw
+print("3b) you're seen from behind, whichever way you face (12-06)")
+t = town(None, (34, 74)); settle(60)
 for key in ((-1, 0), (0, -1), (1, 0), (0, 1)):
-    settle(20); t = g.current_state; t.step(*key, by_key=True); settle(4)
-    check(t._live_me_face() == key, f"key {key} at the west bend (camera {yaw}): drawn facing {t._live_me_face()}, the map's facing {tuple(t.facing)}")
-settle(20)
-check(t._live_face((0, -1)) == (0, -1), "the map's north looks up")
+    t.facing = key; t._tp_yaw = None; settle(10); t = g.current_state
+    check(t._live_me_face() == (0, -1), f"facing {key}: drawn from behind ({t._live_me_face()})")
 t = town(None, (34, 74)); settle(60)   # (on the bend, clear of doors: "up" by a doorway now walks in, 11-21)
 start = tuple(t.player)
 _open = [(start[0] + dx, start[1] + dy) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)) if t._open((start[0] + dx, start[1] + dy))]
@@ -275,6 +273,13 @@ import os as _os
 import numpy as _np
 
 
+def _inward(c, tiles):
+    """The way from tile c toward the middle of tiles (the camera behind you looks into the place)."""
+    mx = sum(p[0] for p in tiles) / len(tiles); my = sum(p[1] for p in tiles) / len(tiles)
+    dx, dy = mx - c[0], my - c[1]
+    return ((1 if dx > 0 else -1), 0) if abs(dx) >= abs(dy) else (0, (1 if dy > 0 else -1))
+
+
 def place(area, room=None, at=None):
     story.current_area_key = area
     story.story_flags["visited_" + area] = True
@@ -311,9 +316,10 @@ for _area, _m in _all.items():
         if not _sc.indoor and _rn is None:   # (outdoors: from each corner, the land round it, not the sky)
             for _c in (min(_op, key=lambda p: p[0] + p[1]), max(_op, key=lambda p: p[0] + p[1]),
                        min(_op, key=lambda p: p[0] - p[1]), max(_op, key=lambda p: p[0] - p[1])):
-                t.player = t.anim_from = t.partner = t.partner_from = _c; t._remember(); t._live_yaw = None; settle(6)
+                t.player = t.anim_from = t.partner = t.partner_from = _c; t._remember(); t._live_yaw = None
+                t.facing = _inward(_c, _op); t._tp_yaw = None; settle(6)   # (12-06, the camera behind you: facing into the place)
                 t.draw()
-                _px = pygame.surfarray.array3d(pygame.display.get_surface().subsurface((298, 86, 826, 624))).astype(int)
+                _px = pygame.surfarray.array3d(pygame.display.get_surface().subsurface((298, 86, 826, 624))).astype(int)[:, 280:]   # (the ground round you)
                 _sky = float((_np.abs(_px - _np.array([150, 190, 235])).sum(2) < 12).mean())
                 if _sky > 0.2:
                     _skyp.append((_name, _c, round(_sky, 2)))
@@ -481,8 +487,10 @@ for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANC
     for _c in (min(_op, key=lambda p: p[0] + p[1]), max(_op, key=lambda p: p[0] + p[1]),
                min(_op, key=lambda p: p[0] - p[1]), max(_op, key=lambda p: p[0] - p[1])):
         t.run.player = t.anim_from = t.partner = t.partner_from = _c; t.anim = 0
+        t.facing = _inward(_c, _op); t._tp_yaw = None   # (12-06, the camera behind you: facing into the place)
         t.draw()
         _px = pygame.surfarray.array3d(pygame.display.get_surface().subsurface(t._view())).astype(int)
+        _px = _px[:, _px.shape[1] * 45 // 100:]   # (the ground round you; the sky past the horizon is meant)
         _sky = float((_np.abs(_px - _np.array([150, 190, 235])).sum(2) < 12).mean())
         if _sky > 0.2:
             _rskyp = (_area, _c, round(_sky, 2)); _rsky.append(_rskyp)

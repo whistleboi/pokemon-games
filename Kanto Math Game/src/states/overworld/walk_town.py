@@ -1070,6 +1070,13 @@ class WalkTownState(TownWalkUps, CityState):
         own ways, never turned)."""
         if self._busy() or self.anim > 0:
             return
+        if by_key and self._live():   # (12-06: the camera behind you - up walks on, left / right turn, down turns round)
+            from src.world import third_cam
+            self._key_face = None
+            hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
+            if not hold or hold[0] != (dx, dy):
+                hold = self._tp_hold = ((dx, dy), third_cam.key_way(self.facing, (dx, dy)))
+            return self._step_tile(*hold[1])
         turned = self._curve_step(dx, dy) if by_key else None   # (the avenue: along its curve, by the camera's way)
         if turned is not None:
             key = (dx, dy)
@@ -1917,6 +1924,7 @@ class WalkTownState(TownWalkUps, CityState):
             if e.type == pygame.KEYDOWN:
                 if e.key in KEYS:
                     self.walk_goal = None
+                    self._tp_hold = None   # (a new press: its way from where you face now)
                     self.step(*KEYS[e.key], by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
@@ -2706,7 +2714,11 @@ class WalkTownState(TownWalkUps, CityState):
             fx, fy = self._live_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5   # (wz: a Johto room's moved grid put back on the real room, 11-21)
         py = self._live_height(fx, fy)
-        return live3d.play_cam(px, py, pz, None if getattr(self, "_cam_focus", None) else sc)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
+        focus = getattr(self, "_cam_focus", None)
+        yaw = third_cam.yaw(self, self.facing) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
