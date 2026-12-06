@@ -63,6 +63,11 @@ the menu era (questions 4).
   code changed. Playthrough **stretches from saves** with the shared `playthrough_saves_lib` (stops at once if a save is
   missing); a quick `PT_MARKERS` marker check per mission; no long runs unless asked (feedback_full_playthrough).
 - Merge into main only through `kanto_handoff/merge_main.sh`; each green tip to the hub. Issues to the hub.
+- **Checks stay lean with the Checks branch (Jordan 12-06):** before adding a suite or a batch of checks, tell
+  region-checks what it covers; no suite for a one-off (fold it into galar_pilot / the batch suite or a shared helper),
+  no check that repeats one a shared suite already runs (doors, live3d table, playthrough markers). Planned suites
+  only: galar_tools, galar_live3d, galar_pilot then one per batch (galar_bN), galar_canon, galar_gates, canon_species_galar,
+  galar_engine, galar_playthrough. Checks' advice wins on splitting, merging or trimming them.
 - Close only when: every place walkable, Region Checklist column all yes / n/a, Journal complete, encyclopedia
   walkthrough complete (feedback_close_criteria).
 
