@@ -2154,7 +2154,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         many parts, each with Shield's own grass and fishing per weather). The area's "wild_parts": {"rows": a character a
         tile (the outdoor floor's grid), "tables": {character: {weather: {kind: slots}}}} - weather_fx.today's RAIN / SUN /
         SAND / SNOW, "NONE" when clear (and for any weather a part has no table of). None off the parts, or in a room."""
-        parts = self.area_data.get("wild_parts")
+        parts = (getattr(self, "area_data", None) or {}).get("wild_parts")   # (a map without its area's data - the dungeon check's stand-in: no parts)
         run = getattr(self, "run", None)
         if not parts or run is None or core.CURRENT_FLOOR != 0:
             return None
