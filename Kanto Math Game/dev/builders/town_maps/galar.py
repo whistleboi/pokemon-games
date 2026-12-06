@@ -20,6 +20,9 @@ fog (src/world/galar_story.py), you black out and Leon brings you home. Next day
 Pokedex), Route 2 (Leon's 20 Poke Balls, three trainers), Professor Magnolia's house: Hop's second battle, Leon's
 endorsement, the Wishing Stars - the Dynamax Band next morning; Hop's TM at the station, Mum's goodbye, the train (on to
 the Wild Area, its menu till batch 2). Flags gl_*; events src/world/story_events.py (galar_*).
+Batch 2: the Wild Area south, Motostoke (sign-up, Team Yell, the opening ceremony, Hop). Batch 3: Route 3, the Galar Mine
+(Bede), Route 4 (Milo), Turffield and its Gym (the mission field, Milo on the pitch: rooms named gym* take the walked-Gym
+flow, gym_lobby.leader_in_room).
 """
 import json
 import os
@@ -33,7 +36,7 @@ LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 OPEN = '.",s'
 STARTED = "received_starter_galar"
 KEYS = {"ROUTE_1": "GALAR_ROUTE_1", "ROUTE_2": "GALAR_ROUTE_2", "ROUTE_2_LAKESIDE": "GALAR_ROUTE_2_LAKESIDE",
-        "WILD_AREA_SOUTH": "WILD_AREA"}   # (geo key -> map key where the plain name is taken)
+        "WILD_AREA_SOUTH": "WILD_AREA", "ROUTE_3": "GALAR_ROUTE_3", "ROUTE_4": "GALAR_ROUTE_4"}   # (geo key -> map key where the plain name is taken)
 
 # The cast's sheets (gl_*.png: dev/builders/galar_people.py).
 HOP, LEON, SONIA = "sheet:gl_hop.png", "sheet:gl_leon.png", "sheet:gl_sonia.png"
@@ -94,9 +97,12 @@ def _say(text, *lines, **kw):
 
 
 def _ev(text, look, event, cond=(), **kw):
-    if isinstance(event, str):   # (a story_events key: its data, as a person's event must be a dict)
-        event = json.loads(json.dumps(_se.EVENTS[event]))
+    key = None
+    if isinstance(event, str):   # (a story_events key: its data, as a person's event must be a dict; the key kept as
+        key, event = event, json.loads(json.dumps(_se.EVENTS[event]))   #  _from_event, for the events check)
     out = {"text": text, "action": "EVENT", "_look": look, "event": event, "condition": list(cond)}
+    if key:
+        out["_from_event"] = key
     out.update(kw)
     return out
 
@@ -168,7 +174,7 @@ def _link(a_key, a, b_key, b, chars=None):
     a["exits"][ca], b["exits"][cb] = KEYS.get(b_key, b_key), KEYS.get(a_key, a_key)
 
 
-OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE")
+OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE", "TURFFIELD")
 
 
 def _room(key, out_xy, links=()):
@@ -814,6 +820,223 @@ _mx, _my = _mdoors["WILD_AREA_SOUTH"]
 MO["art"][_my][_mx] = "m"
 MO["exits"]["m"] = "WILD_AREA"
 
+# ============================================================================================================== Route 3
+# Batch 3 (Bulbapedia's walkthrough, parts 5-6): west out of Motostoke, past the factories and down into the dip, six
+# trainers where Shield's file stands them; Sonia by the path (a heal and an Escape Rope); a girl at her camp (a Cheri
+# Berry). The Galar Mine's two doors at the route's west end (each comes back out by its own: edge_to).
+MILO = "sheet:kx_gardener.png"   # (stand-in till his sheet: PEOPLE_LOOKS.md)
+R3 = _base("ROUTE_3")
+R3["split"] = True   # (its west end - the TM54 ball - is reached only through the mine's second door, as in Shield)
+_trainers(R3, [(75, 29, "Lass Rei", "r"), (66, 27, "Schoolgirl Hannah", "d"), (55, 17, "Schoolboy Marvin", "d"),
+               (45, 26, "Schoolgirl Kayleigh", "r"), (35, 17, "Postman Tad", "d"), (19, 17, "Schoolboy Peter", "d")])
+_add(R3, 50, 13, [
+    {"text": "Sonia", "action": "EVENT", "_look": SONIA, "condition": ["not:gl_r3_sonia"],
+     "event": {"lines": ["Sonia: Fancy meeting you here! I'm off to look at the old ruins and stones round Galar.",
+                         "Sonia: Your team looks tired - let me patch them up. And take this, for the mine!"],
+               "heal": True, "gift_item": {"ESCAPE_ROPE": 1}, "flag": "gl_r3_sonia"}},
+    {"text": "Sonia", "action": "HEAL", "_look": SONIA, "condition": ["gl_r3_sonia"],
+     "lines": ["Sonia: The Galar Mine's dark and twisty. Rest a bit before you go in!"]},
+])
+_add(R3, 29, 16, [
+    {"text": "Camper", "action": "EVENT", "_look": STAND_INS["tr0148_00_childrenF"], "condition": ["not:gl_r3_berry"],
+     "event": {"lines": ["Girl: I'm camping out with my Pokemon! Curry tastes better outdoors.",
+                         "Girl: Here, I picked too many of these."], "gift_item": {"CHERI_BERRY": 1}, "flag": "gl_r3_berry"}},
+    _say("Camper", "Girl: Set up camp with your Pokemon sometime - they love it!",
+         _look=STAND_INS["tr0148_00_childrenF"], condition=["gl_r3_berry"]),
+])
+_add(R3, 85, 21, _say("Man", "Those factories run day and night. Galar's power comes from the mines, see.",
+                      _look=STAND_INS["tr0155_00_muscle"], no_tag=True))
+_add(R3, 89, 24, _say("League staff", "League staff: Challengers! Turffield's that way - through the Galar Mine and up"
+                      " Route 4.", _look=STAFF))
+_add(R3, 7, 3, _say("Woman", "The mine's just there. Mind your step - the workers battle anyone they meet!",
+                    _look=STAND_INS["tr0150_00_youngF"], no_tag=True))
+for _x, _y, _f, _g, _nm in ((71, 27, "gl_r3_heal", {"HEAL_BALL": 3}, "3 Heal Balls"),
+                            (54, 30, "gl_r3_tm37", {"TM242": 1}, "TM37 (Beat Up)"),
+                            (5, 14, "gl_r3_tm54", {"TM076": 1}, "TM54 (Rock Blast)"),
+                            (11, 18, "gl_r3_super", {"SUPER_POTION": 1}, "a Super Potion")):
+    _ball(R3, _x, _y, _f, _g, _nm)
+R3["hidden"] = {"81,20": "BIG_MUSHROOM", "45,17": "REVIVE", "11,3": "X_DEFENSE", "55,29": "BURN_HEAL"}
+
+# ========================================================================================================== Galar Mine
+# Shield's a_d0201, drawn as a cave. Four workers; Chairman Rose's secretary watching the work; Bede at the far end -
+# off to find Wishing Pieces for the Chairman - battles you before the way out to Route 4.
+GM = _base("GALAR_MINE")
+_trainers(GM, [(16, 47, "Worker Keith", "d"), (15, 36, "Worker Georgia", "r"), (23, 30, "Worker Sandra", "l"),
+               (19, 20, "Worker Russel", "d")])
+_add(GM, 9, 39, _say("Secretary", "Secretary: Chairman Rose's company owns this mine. The ore here keeps Galar's lights"
+                     " on.", "Secretary: Do be careful, Challenger. The workers take their battles seriously.",
+                     _look="sheet:gl_oleana.png"))
+for _x, _y, _f, _g, _nm in ((17, 53, "gl_gm_great", {"GREAT_BALL": 3}, "3 Great Balls"),
+                            (7, 37, "gl_gm_tm26", {"TM006": 1}, "TM26 (Scary Face)"),
+                            (6, 17, "gl_gm_super", {"SUPER_POTION": 2}, "2 Super Potions")):
+    _ball(GM, _x, _y, _f, _g, _nm)   # (the ball at 20,19 is Heavy-Duty Boots in Shield: not in the game yet - left out)
+GM["hidden"] = {"17,46": "REVIVE", "10,35": "STARDUST", "25,32": "HARD_STONE", "15,21": "ETHER", "16,18": "REVIVE",
+                "28,49": "STAR_PIECE", "3,8": "STARDUST"}
+_add(GM, 4, 8, _say("Bede", "Bede: The Chairman needs Wishing Pieces, and I'll be the one to find them.", _look=BEDE,
+                    condition=["gl_bede_mine"]))
+GM["scenes"] = [
+    {"trigger": {"zone": [2, 9, 8, 13]}, "condition": ["not:gl_bede_mine"], "flag": "gl_bede_mine_s",
+     "cast": [_cast(BEDE[6:], (5, 9), ["Bede: You again. Still playing at the Gym Challenge?",
+                                       "Bede: I was endorsed by Chairman Rose himself. Let me show you the difference"
+                                       " between us."], then="event:galar_bede_mine")]},
+]
+# The mine's doors: Route 3's two (each back out by its own) and Route 4's.
+for _key, _m, _to, _tm in (("ROUTE_3", R3, "GALAR_MINE", GM), ("GALAR_MINE", GM, "ROUTE_3", R3),
+                           ("GALAR_MINE", GM, "ROUTE_4", None)):
+    for _d in GEO[_key]["doors"]:
+        if _d.get("to") != _to:
+            continue
+        _ch = {"GALAR_MINE": "g", "ROUTE_3": "k", "ROUTE_4": "q"}[_to]
+        _m["art"][_d["y"]][_d["x"]] = _ch
+        _m["exits"][_ch] = KEYS.get(_to, _to)
+        _back = next((b for b in GEO[_to]["doors"] if b.get("to") == _key and abs(b["x"] - _d["arrive"][0]) +
+                      abs(b["y"] - _d["arrive"][1]) <= 2), None)
+        if _back:
+            _m["edge_to"]["%d,%d" % (_d["x"], _d["y"])] = [_back["x"], _back["y"]]
+
+# ============================================================================================================== Route 4
+# From the mine's north door up to Turffield: six trainers; Milo, Turffield's Gym Leader, out after a runaway Wooloo.
+R4 = _base("ROUTE_4")
+_trainers(R4, [(13, 17, "Pokemon Breeder Jaime", "d"), (18, 13, "Poke Kid Shane", "d"), (10, 4, "Poke Kid Mia", "u"),
+               (27, 9, "Pokemon Breeder Bradley", "d"), (20, 3, "Poke Kid Sunny", "d"), (29, 5, "Poke Kid Rhys", "u")])
+_rx, _ry = _door_of("ROUTE_4", "GALAR_MINE")
+R4["art"][_ry][_rx] = "g"
+R4["exits"]["g"] = "GALAR_MINE"
+_add(R4, 6, 21, _say("Man", "Turffield's just up the hill. Farms as far as you can see - and Milo's Gym!",
+                     _look=STAND_INS["tr0151_00_middleM"], no_tag=True))
+_add(R4, 5, 31, _say("Woman", "Did you come through the mine? You look like you could use some fresh air!",
+                     _look=STAND_INS["tr0150_00_youngF"], no_tag=True))
+for _x, _y, _f, _g, _nm in ((2, 0, "gl_r4_silver", {"SILVER_POWDER": 1}, "Silver Powder"),
+                            (34, 10, "gl_r4_beak", {"SHARP_BEAK": 1}, "a Sharp Beak"),
+                            (30, 5, "gl_r4_tm07", {"TM234": 1}, "TM07 (Pin Missile)"),
+                            (23, 15, "gl_r4_nest", {"NEST_BALL": 3}, "3 Nest Balls"),
+                            (16, 10, "gl_r4_cleanse", {"CLEANSE_TAG": 1}, "a Cleanse Tag")):
+    _ball(R4, _x, _y, _f, _g, _nm)
+R4["hidden"] = {"12,11": "ETHER", "8,9": "REPEL", "1,4": "ENERGY_ROOT", "11,1": "X_ACCURACY", "32,12": "ENERGY_POWDER",
+                "30,17": "RARE_CANDY", "14,6": "REVIVAL_HERB", "19,15": "PARALYZE_HEAL", "13,21": "ENERGY_POWDER",
+                "21,3": "PARALYZE_HEAL"}
+R4["scenes"] = [
+    {"trigger": {"zone": [7, 6, 18, 12]}, "condition": ["not:gl_r4_milo"], "flag": "gl_r4_milo",
+     "cast": [_cast(MILO[6:], (12, 8), ["???: Oh! Hello there. You haven't seen a Wooloo come this way, have you?",
+                                       "???: It's always wandering off... There it is! Thank you kindly.",
+                                       "Milo: I'm Milo, the Gym Leader in Turffield. You're a Challenger? Then I'll"
+                                       " see you at the stadium!"], leave=[12, 0])]},
+]
+
+# ============================================================================================================ Turffield
+# The farming town on the hill (Shield's a_0301): the stadium (sign up for Milo's Gym mission), the Pokemon Center, the
+# old geoglyph on the hill west of town (Sonia, after the badge). A girl's riddle about the old stones (an Expert Belt).
+# The Gym (Bulbapedia, part 6): the mission field - herd the Wooloo past Gym Trainers Samuel, Mark and Leah - then Milo
+# on the pitch. Shield's Wooloo herding itself is left out for now: the trainers stand on the field (ROADMAP_GALAR.md).
+TF = _base("TURFFIELD")
+_letters = iter(LETTERS)
+_tdoors = {}
+for d in GEO["TURFFIELD"]["doors"]:
+    if d.get("to"):
+        _tdoors.setdefault(d["to"], (d["x"], d["y"]))
+TF["rooms"] = {}
+for _to, (_kind, _rn) in {"TURFFIELD_STADIUM": ("stadium", "stadium"), "TURFFIELD_CENTER": ("center", "center")}.items():
+    _door(TF, *_tdoors[_to], _kind, _rn, _letters)
+    TF["rooms"][_rn] = _room(_to, _tdoors[_to])
+_TSTAD = _tdoors["TURFFIELD_STADIUM"]
+_tr = TF["rooms"]
+_add(_tr["center"], 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+_add(_tr["center"], 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_tr["center"], 4, 7, _say("Cafe waiter", "Waiter: Fresh milk from Turffield's own Moomoo... er, Wooloo farms!",
+                               _look=STAND_INS["tr0035_00_waiter"]))
+_add(_tr["center"], 7, 11, _say("Breeder", "Milo's Gym mission is all about Wooloo. Herd 'em gently - no rushing!",
+                                _look=STAND_INS["tr0043_00_breederF"]))
+# The stadium's front hall: the Gym mission's sign-up.
+_add(_tr["stadium"], 18, 9, [
+    _ev("Receptionist", STAFF, "galar_tf_mission", ["not:has_grass_badge"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Grass Badge! Hulbury's Gym is next - by way of Route 5.",
+         _look=STAFF, condition=["has_grass_badge"]),
+])
+_add(_tr["stadium"], 7, 10, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_tr["stadium"], 16, 16, _say("Fan", "Milo's so strong - and he's a farmer too! He carries the hay bales himself.",
+                                  _look=STAND_INS["tr0150_00_youngF"]))
+# The Gym's mission field (Shield's g0102): in from the south end, by the referee; the way on to the pitch at the north end.
+_tr["gym"] = _room("TURFFIELD_GYM", _TSTAD)
+_gm = _tr["gym"]
+_gy = next(y for y in range(len(_gm["art"]) - 1, 0, -1) if _gm["art"][y][53] in OPEN)
+_gm["art"][_gy][53] = "v"
+_gm["exits"]["v"] = "OUT:%d,%d" % _TSTAD
+_add(_gm, 53, 286, _say("Referee", "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to"
+                        " stop you.", _look=STAFF))
+_gm["moves"], _gm["scenes"] = {}, []
+for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumerate((
+        (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [830], [16],
+         "Gym Trainer Samuel: These Wooloo aren't going anywhere while I'm here!", "Gym Trainer Samuel: Baa-d luck...",
+         "Gym Trainer Samuel: Keep the Wooloo moving! Milo's waiting at the end."),
+        (58, 161, "Gym Trainer Mark", "r", "GYM_TRAINER", "youngster.png", [406, 43], [16, 17],
+         "Gym Trainer Mark: Grass types grow strong in Turffield's soil. Let me show you!", "Gym Trainer Mark: Uprooted!",
+         "Gym Trainer Mark: The field gets narrower ahead. Watch the Yamper!"),
+        (53, 83, "Gym Trainer Leah", "d", "GYM_TRAINER", "lass.png", [761, 43], [17, 17],
+         "Gym Trainer Leah: Last one before the Leader! I won't let you through!", "Gym Trainer Leah: Milo will win for"
+         " us, I just know it.", "Gym Trainer Leah: Go on - the pitch is just ahead."))):
+    _fl = "gym_trainer_TURFFIELD_%d" % _i
+    _add(_gm, _x, _y, {"text": _nm, "action": "EVENT", "_look": STAND_INS["tr0149_00_youngM"] if _spr == "youngster.png"
+                       else STAND_INS["tr0150_00_youngF"],
+                       "event": {"lines": [_intro], "flag": _fl, "battle": {
+                           "name": _nm, "class": _cls, "sprite": _spr, "team": _team, "levels": _lv, "rewards": {"balls": 2},
+                           "dialogue": {"player_won": [_won]}}, "done": [_done]}})
+    _gm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
+    _gm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
+                          "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+_gm["scenes"].append({"trigger": {"zone": [21, 4, 46, 26]}, "condition": ["not:has_grass_badge"], "flag": "gl_tf_field",
+                      "cast": [_cast(STAFF[6:], (33, 20), ["Referee: Mission cleared! Well herded, Challenger.",
+                                                         "Referee: Milo's waiting for you on the pitch."],
+                                     then="event:galar_tf_pitch")]})
+# The pitch (Shield's g0110): Milo at the centre circle. The players' tunnel at its south end back out.
+_tr["gym_pitch"] = _room("TURFFIELD_PITCH", _TSTAD)   # ("gym...": the Leader's walked-Gym flow, gym_lobby.leader_in_room)
+_tp = _tr["gym_pitch"]
+_py = next(y for y in range(len(_tp["art"]) - 1, 0, -1) if _tp["art"][y][103] in OPEN)
+_tp["art"][_py][103] = "v"
+_tp["exits"]["v"] = "OUT:%d,%d" % _TSTAD
+_add(_tp, 105, 73, [
+    {"text": "Gym", "action": "GYM", "_look": MILO, "condition": ["not:has_grass_badge"]},
+    _say("Milo", "Milo: That was a lovely battle. You and your Pokemon grow together, just like my crops!", _look=MILO,
+         condition=["has_grass_badge"]),
+])
+# Turffield itself.
+_add(TF, 32, 27, _say("Hop", "Hop: Turffield! Milo's Gym mission's all about herding Wooloo - I grew up with Wooloo,"
+                      " mate. Easy!", _look=HOP, condition=["not:has_grass_badge"]))
+_add(TF, 5, 33, [
+    {"text": "Sonia", "action": "EVENT", "_look": SONIA, "condition": ["has_grass_badge", "not:gl_tf_sonia"],
+     "event": {"lines": ["Sonia: The Turffield geoglyph! A giant Pokemon drawn into the hillside, ages and ages ago.",
+                         "Sonia: Nobody knows which Pokemon it is... but I mean to find out. Oh - these are for you."],
+               "gift_item": {"REVIVE": 2}, "flag": "gl_tf_sonia"}},
+    _say("Sonia", "Sonia: I'll be off to Hulbury next - it's by the sea. See you there!", _look=SONIA,
+         condition=["gl_tf_sonia"]),
+])
+_add(TF, 8, 35, [
+    {"text": "Girl", "action": "EVENT", "_look": STAND_INS["tr0146_00_infantF"], "condition": ["not:gl_tf_stones"],
+     "event": {"lines": ["Girl: The old stones by the geoglyph have pictures on them. Do you know the order?"],
+               "quiz": [{"q": "The stones' order?", "options": ["Fire, Water, Grass", "Grass, Water, Fire",
+                                                                "Water, Grass, Fire"], "right": 1}],
+               "quiz_flag": "gl_tf_stones", "must_be_right": True,
+               "wrong": ["Girl: Hmm, no... look at the stones again!"], "after": ["Girl: That's it! You're clever."]}},
+    {"text": "Girl", "action": "EVENT", "_look": STAND_INS["tr0146_00_infantF"],
+     "condition": ["gl_tf_stones", "not:gl_tf_belt"],
+     "event": {"lines": ["Girl: My big brother said to give this to whoever solved it!"],
+               "gift_item": {"EXPERT_BELT": 1}, "flag": "gl_tf_belt"}},
+    _say("Girl", "Girl: Grass, Water, Fire - like the starter Pokemon!", _look=STAND_INS["tr0146_00_infantF"],
+         condition=["gl_tf_belt"]),
+])
+_add(TF, 54, 33, [
+    {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_tf_ball_guy"],
+     "event": {"lines": ["Ball Guy: Challenger! Ball Guy's here in Turffield too! A Friend Ball, for a friendly town!"],
+               "gift_item": {"FRIEND_BALL": 1}, "flag": "gl_tf_ball_guy"}},
+    _say("Ball Guy", "Ball Guy: Good luck with Milo! Ball Guy believes in you!", _look=BALL_GUY,
+         condition=["gl_tf_ball_guy"]),
+])
+_folk(TF, "TURFFIELD", skip=("z_t0301_SUB_003",))
+for _x, _y, _f, _g, _nm in ((40, 25, "gl_tf_tm97", {"TM261": 1}, "TM97 (Brutal Swing)"),
+                            (25, 24, "gl_tf_maxrevive", {"MAX_REVIVE": 1}, "a Max Revive"),
+                            (12, 33, "gl_tf_xattack", {"X_ATTACK": 3}, "3 X Attacks")):
+    _ball(TF, _x, _y, _f, _g, _nm)   # (TM11 Solar Beam at 59,11 is on Route 5's side of town: with Route 5)
+TF["hidden"] = {"12,42": "LEAF_STONE", "45,37": "ENERGY_ROOT", "40,33": "EVERSTONE", "5,30": "FRESH_WATER"}
+
 # ================================================================================================================ joins
 _link("POSTWICK", PW, "ROUTE_1", R1)
 _link("ROUTE_1", R1, "WEDGEHURST", WH)
@@ -823,9 +1046,16 @@ _link("ROUTE_2_LAKESIDE", LK, "ROUTE_2", R2, chars=("h", "j"))
 WH["barred"] = [{"tiles": [[x, y] for y, r in enumerate(WH["art"]) for x, c in enumerate(r) if c == ">"],
                  "look": "unseen", "until": {"condition": ["gl_pokedex"]},
                  "lines": ["(Route 2 lies ahead. Leon said to meet him at the research lab first.)"]}]
+_link("ROUTE_3", R3, "MOTOSTOKE", MO)
+_link("ROUTE_4", R4, "TURFFIELD", TF)
+# Route 3 opens once the ceremony's over and Hop's had his battle (Bulbapedia, part 4).
+MO["barred"] = [{"tiles": [[x, y] for y, r in enumerate(MO["art"]) for x, c in enumerate(r) if c == "<"],
+                 "look": "unseen", "until": {"condition": ["gl_hop_battle_3"]},
+                 "lines": ["(Route 3 lies ahead. The Gym Challenge hasn't started yet.)"]}]
 
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
-        "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO}
+        "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
+        "GALAR_ROUTE_4": R4, "TURFFIELD": TF}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

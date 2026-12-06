@@ -891,8 +891,7 @@
         { "text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE" },
         { "text": "Route 3", "action": "EXIT", "target_area": "GALAR_ROUTE_3", "condition": "can_exit", "color": "RED" },
         { "text": "Route 4", "action": "EXIT", "target_area": "GALAR_ROUTE_4", "condition": "can_exit", "color": "RED" }
-      ],
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": true, "team": [577, 574, 856], "levels": [13, 15, 16], "rewards": {"balls": 6}, "victory_flag": "defeated_bede_mine", "dialogue": {"intro": ["Bede: You again? I'll show you what a real challenger looks like."], "player_won": ["Bede: ...That was a fluke."]}}, "flag_check": "defeated_bede_mine"}]
+      ]
     },
     "GLIMWOOD_TANGLE": {
       "area_type": "dungeon",
@@ -1027,7 +1026,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [840, 841], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [273, 12], "rewards": {"balls": 2}, "levels": [14, 14]},
+        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
         {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
         {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
         {"name": "Poke Kid Mia", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [133], "rewards": {"balls": 2}, "levels": [15]},
@@ -1395,78 +1394,17 @@
     }
   },
   "JOURNAL_MISSIONS": [
-    {
-      "id": "galar_m1",
-      "type": "MAIN",
-      "title": "Welcome to Galar",
-      "description": "Leon gave you an invitation to the Galar Championship Cup! Register at Motostoke and start collecting badges.",
-      "condition": { "start_region": "GALAR", "badges_less": 1 },
-      "reward": "Starter Pokémon + Pokédex"
-    },
-    {
-      "id": "galar_m2",
-      "type": "MAIN",
-      "title": "Grass, Water, Fire",
-      "description": "Earn the first three badges from Milo (Grass), Nessa (Water), and Kabu (Fire).",
-      "condition": { "start_region": "GALAR", "badges_less": 3 },
-      "reward": "3 Gym Badges"
-    },
-    {
-      "id": "galar_m3",
-      "type": "MAIN",
-      "title": "The Mainland Gyms",
-      "description": "Challenge Bea/Allister (Fighting/Ghost) at Stow-on-Side, then Opal (Fairy) at Ballonlea.",
-      "condition": { "start_region": "GALAR", "badges_min": 3, "badges_less": 5 },
-      "reward": "2 more Gym Badges"
-    },
-    {
-      "id": "galar_m4",
-      "type": "MAIN",
-      "title": "The Northern Gyms",
-      "description": "Head to Circhester for Gordie/Melony (Rock/Ice), then confront Piers in Spikemuth (Dark).",
-      "condition": { "start_region": "GALAR", "badges_min": 5, "badges_less": 7 },
-      "reward": "2 more Gym Badges"
-    },
-    {
-      "id": "galar_m5",
-      "type": "MAIN",
-      "title": "Raihan's Challenge",
-      "description": "The final gym — Raihan's Dragon gym in Hammerlocke! Earn the Dragon Badge to enter the Championship Cup.",
-      "condition": { "start_region": "GALAR", "badges_min": 7, "badges_less": 8 },
-      "reward": "Dragon Badge"
-    },
-    {
-      "id": "galar_m6",
-      "type": "MAIN",
-      "title": "Stop Chairman Rose",
-      "description": "Rose has activated the Darkest Day early! Stop him at Rose Tower and face Eternatus!",
-      "condition": { "start_region": "GALAR", "badges_min": 7, "flag_not": "rose_tower_cleared" },
-      "reward": "Galar saved"
-    },
-    {
-      "id": "galar_m7",
-      "type": "MAIN",
-      "title": "Champion Cup — Wyndon Stadium",
-      "description": "Defeat Marnie, then Hop, then Champion Leon! The whole of Galar is watching!",
-      "condition": { "start_region": "GALAR", "badges_min": 8, "flag_not": "beat_galar_champion" },
-      "reward": "Galar Champion Title"
-    },
-    {
-      "id": "galar_s1",
-      "type": "SIDE",
-      "title": "The Hero Pokémon",
-      "description": "After becoming Champion, return to the Slumbering Weald. Zacian and Zamazenta await those proven worthy.",
-      "condition": { "start_region": "GALAR", "flag": "beat_galar_champion", "flag_not": "SLUMBERING_WEALD_boss_defeated" },
-      "reward": "Zacian + Zamazenta encounters"
-    },
-    {
-      "id": "galar_s2",
-      "type": "SIDE",
-      "title": "The Wild Area",
-      "description": "The Wild Area is home to powerful Pokémon and Max Raid Battles. Rare finds await — including Gigantamax forms!",
-      "condition": { "start_region": "GALAR", "badges_min": 1 },
-      "reward": "Rare wild Pokémon"
-    }
+    {"id": "galar_m1", "type": "MAIN", "title": "The Champion Comes Home", "description": "Postwick, a quiet farming town. Hop is waiting outside, and his brother Leon, the Champion, comes home on today's train.", "condition": {"required_region": "GALAR", "flag_not": "gl_leon_arrived"}, "completed_flag": "gl_leon_arrived", "target": "WEDGEHURST", "steps": [{"area": "POSTWICK", "at": [5, 19], "label": "Hop", "done": "gl_hop_met"}]},
+    {"id": "galar_m2", "type": "MAIN", "title": "A Partner from Leon", "description": "Back in Postwick, Leon has three Pokemon in Hop's garden. One of them is yours to keep.", "condition": {"required_region": "GALAR", "flag": "gl_leon_arrived", "flag_not": "gl_hop_battled"}, "completed_flag": "gl_hop_battled", "target": "POSTWICK", "steps": [{"area": "POSTWICK", "at": [29, 10], "label": "Leon", "done": "received_starter_galar"}, {"area": "POSTWICK", "at": [24, 12], "label": "Hop", "done": "gl_hop_battled"}], "reward": "Your first partner"},
+    {"id": "galar_m3", "type": "MAIN", "title": "The Slumbering Weald", "description": "The Wooloo broke the gate and ran into the misty forest past Postwick. Hop has gone in after it.", "condition": {"required_region": "GALAR", "flag": "gl_hop_battled", "flag_not": "gl_weald_done"}, "completed_flag": "gl_weald_done", "target": "SLUMBERING_WEALD", "steps": [{"area": "SLUMBERING_WEALD", "at": [56, 113], "label": "Into the mist", "done": "gl_weald_w1"}, {"area": "SLUMBERING_WEALD", "at": [41, 124], "label": "Deeper in", "done": "gl_weald_w2"}, {"area": "SLUMBERING_WEALD", "at": [31, 126], "label": "Deeper in", "done": "gl_weald_w3"}, {"area": "SLUMBERING_WEALD", "at": [24, 94], "label": "Something in the fog", "done": "gl_weald_mist"}, {"area": "SLUMBERING_WEALD", "at": [24, 94], "label": "Leon", "done": "gl_weald_done"}]},
+    {"id": "galar_m4", "type": "MAIN", "title": "Sonia's Lab", "description": "Leon wants you both at the Pokemon research lab in Wedgehurst, where Sonia has something for you.", "condition": {"required_region": "GALAR", "flag": "gl_weald_done", "flag_not": "gl_pokedex"}, "completed_flag": "gl_pokedex", "target": "WEDGEHURST", "reward": "Pokedex"},
+    {"id": "galar_m5", "type": "MAIN", "title": "Professor Magnolia", "description": "Route 2 runs past the lake to Professor Magnolia's house. Leon has Poke Balls for the road, and Hop wants a rematch.", "condition": {"required_region": "GALAR", "flag": "gl_pokedex", "flag_not": "gl_dynamax_band"}, "completed_flag": "gl_dynamax_band", "target": "GALAR_ROUTE_2", "steps": [{"area": "GALAR_ROUTE_2", "at": [7, 88], "label": "Leon", "done": "gl_r2_balls"}, {"area": "GALAR_ROUTE_2", "at": [50, 39], "label": "Hop", "done": "gl_hop_battle_2"}, {"area": "GALAR_ROUTE_2", "at": [50, 39], "label": "Professor Magnolia", "done": "gl_dynamax_band"}], "reward": "Dynamax Band"},
+    {"id": "galar_m6", "type": "MAIN", "title": "The Wild Area", "description": "A train from Wedgehurst runs north to the Wild Area. Motostoke and the Gym Challenge lie on the far side.", "condition": {"required_region": "GALAR", "flag": "gl_dynamax_band", "flag_not": "gl_moto_in"}, "completed_flag": "gl_moto_in", "target": "MOTOSTOKE", "steps": [{"area": "WEDGEHURST", "at": [7, 28], "label": "Wedgehurst", "done": "gl_swift"}, {"area": "WEDGEHURST", "room": "station", "at": [10, 2], "label": "The train", "done": "gl_train"}, {"area": "WILD_AREA", "at": [155, 241], "label": "The Wild Area", "done": "gl_wa_met"}, {"area": "MOTOSTOKE", "at": [56, 101], "label": "Motostoke", "done": "gl_moto_in"}]},
+    {"id": "galar_m7", "type": "MAIN", "title": "The Gym Challenge", "description": "Registration at the Pokemon Center, a night at the hotel, and the opening ceremony in Motostoke Stadium.", "condition": {"required_region": "GALAR", "flag": "gl_moto_in", "flag_not": "gl_ceremony"}, "completed_flag": "gl_ceremony", "target": "MOTOSTOKE", "steps": [{"area": "MOTOSTOKE", "room": "center", "at": [9, 9], "label": "The Pokemon Center", "done": "gl_moto_center"}, {"area": "MOTOSTOKE", "at": [57, 50], "label": "Leon", "done": "gl_leon_item"}, {"area": "MOTOSTOKE", "room": "stadium", "at": [23, 6], "label": "Registration", "done": "gl_registered"}, {"area": "MOTOSTOKE", "room": "inn", "at": [9, 21], "label": "Team Yell", "done": "gl_yell_1"}, {"area": "MOTOSTOKE", "room": "inn", "at": [9, 19], "label": "Team Yell", "done": "gl_yell_2"}, {"area": "MOTOSTOKE", "room": "inn", "at": [9, 19], "label": "Team Yell", "done": "gl_yell_3"}, {"area": "MOTOSTOKE", "room": "inn", "at": [2, 15], "label": "The hotel", "done": "gl_inn_night"}, {"area": "MOTOSTOKE", "room": "stadium", "at": [23, 12], "label": "The opening ceremony", "done": "gl_ceremony"}]},
+    {"id": "galar_m8", "type": "MAIN", "title": "Hop on Route 3", "description": "Hop is waiting on the way out of Motostoke, before Route 3.", "condition": {"required_region": "GALAR", "flag": "gl_ceremony", "flag_not": "gl_hop_battle_3"}, "completed_flag": "gl_hop_battle_3", "target": "MOTOSTOKE", "steps": [{"area": "MOTOSTOKE", "at": [7, 41], "label": "Hop", "done": "gl_hop_battle_3"}]},
+    {"id": "galar_m9", "type": "MAIN", "title": "On to Turffield", "description": "Route 3 climbs past the Galar Mine to Turffield, home of the first Gym.", "condition": {"required_region": "GALAR", "flag": "gl_hop_battle_3", "flag_not": "visited_TURFFIELD"}, "completed_flag": "visited_TURFFIELD", "target": "TURFFIELD"},
+    {"id": "galar_s1", "type": "SIDE", "title": "The Hero Pokémon", "description": "After becoming Champion, return to the Slumbering Weald. Zacian and Zamazenta await those proven worthy.", "condition": {"start_region": "GALAR", "flag": "beat_galar_champion", "flag_not": "SLUMBERING_WEALD_boss_defeated"}, "reward": "Zacian + Zamazenta encounters"},
+    {"id": "galar_s2", "type": "SIDE", "title": "The Wild Area", "description": "The Wild Area is home to strong Pokemon and Max Raid Battles, Gigantamax forms among them.", "condition": {"required_region": "GALAR", "flag": "gl_wa_met", "flag_not": "visited_WILD_AREA_NORTH"}, "reward": "Rare wild Pokémon", "completed_flag": "visited_WILD_AREA_NORTH", "target": "WILD_AREA_NORTH"}
   ],
   "GALAR_ROUTE_1_PERCENTAGES": {"819": 47, "821": 21, "831": 11, "827": 4, "824": 9, "10": 4, "736": 3, "163": 1},
   "GALAR_ROUTE_2_PERCENTAGES": {"821": 25, "819": 19, "824": 17, "270": 8, "273": 8, "827": 8, "833": 5, "509": 4, "835": 2, "163": 2, "2032": 1},
