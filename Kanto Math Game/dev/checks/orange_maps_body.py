@@ -1594,4 +1594,44 @@ story.inventory.pop("HM_CUT", None)
 if _had_cut:
     story.inventory["HM_CUT"] = _had_cut
 
+# ---------------------------------------------------------------- 32. sea ways in land on open water (12-06, hub)
+# A route's edge tiles are ways out when you step on them, so where 5.7's seam runs beside a line of rocks they cut the
+# strip into closed bits: from Shamouti you came out on Route 67 at (56,40) between two exits and rocks, and could only
+# go back (Route 56 into Route 66's north corner the same). Those seam tiles are left out; every way onto a route must
+# open onto more than a small nook, or onto another way out that goes somewhere else.
+from src.states.overworld import dungeon as _dg
+import json as _js
+_tm = _js.load(open("assets/town_maps.json", encoding="utf-8"))
+_D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+_boxed = []
+for _k, _m in _tm.items():
+    if not (isinstance(_m, dict) and _k.startswith("ORANGE_ROUTE_") and _m.get("art")):
+        continue
+    _f = _core.drawn_floor(_dg.art_recipe(_m), 0)
+    _ex = dict(_f.exits)
+    for _e, _to in _ex.items():
+        _best, _outs = 0, set()
+        for _dx, _dy in _D4:
+            _s = (_e[0] + _dx, _e[1] + _dy)
+            if _s in _ex or not _f.walkable(*_s):
+                continue
+            _seen, _todo = {_s}, [_s]
+            while _todo and len(_seen) <= 8:
+                _x, _y = _todo.pop()
+                for _ex2, _ey2 in _D4:
+                    _n = (_x + _ex2, _y + _ey2)
+                    if _n in _ex and _n != _e:
+                        _outs.add(str(_ex[_n]))
+                    if _n in _seen or _n in _ex or not _f.walkable(*_n):
+                        continue
+                    _seen.add(_n); _todo.append(_n)
+            _best = max(_best, len(_seen))
+        if _best and _best <= 8 and all(_o == str(_to) for _o in _outs):
+            _boxed.append((_k, _e))
+check(not _boxed, f"every way onto an Orange route opens onto its water, not a closed nook ({_boxed[:6]})")
+_r67 = _tm["ORANGE_ROUTE_67"]
+check(not any(f"56,{_y}" in _r67["edge_to"] for _y in (27, 33, 40, 41, 44))
+      and not any(f"47,{_y}" in _tm["SHAMOUTI_ISLAND"]["edge_to"] for _y in (27, 34, 40, 43)),
+      "...Shamouti and Route 67 meet only where the sea runs on (north of the rocks, and south of them from row 53)")
+
 print(f"##### {len(fails)} failures")

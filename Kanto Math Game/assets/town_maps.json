@@ -386866,7 +386866,7 @@
    "oooooooooo~~~~oooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "oooooooooo~~oooooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
-   ">oooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "oo~~oooooo~~oooooXoooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "~~~~~~oo~~~~oooooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "~~oo~~~~~~ooooooooooooo~~ooooooooooooooocccccccccccccccccccccccccccccccccccccccc",
@@ -387346,10 +387346,6 @@
    "0,51": [
     63,
     39
-   ],
-   "0,68": [
-    31,
-    0
    ],
    "0,72": [
     31,
@@ -404755,7 +404751,7 @@
  },
  "ORANGE_ROUTE_66": {
   "art": [
-   "oooooooooooooooooooo~~cc~~ooooo>",
+   "oooooooooooooooooooo~~cc~~oooooo",
    "oooooooooooooo~~oo~~~~~~~~~~oo~~",
    "oooooooooooo~~~~~~~~oo~~oo~~~~~~",
    "oooooooooo~~~~oo~~oooooooooo~~oo",
@@ -404872,10 +404868,6 @@
    "16,39": [
     24,
     0
-   ],
-   "31,0": [
-    0,
-    68
    ],
    "31,4": [
     0,
@@ -405271,24 +405263,24 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooooo~~~~~~c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~~~ooooooooooooo~~oo~~c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~o~~ooooooooooo~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~ooooooooo~~~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooo~~ooooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~ooooooooooX~~oooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~oooooooooo~~oooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~ooooooooooo~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooo~~oooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~ooooooooooo~~ooooooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~ooooooooo~~~~ooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooo~~ooooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooX~~oooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooo~~oooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~ooooooooooo~~ooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooo~~oooooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~o===ooooooo~~oooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~oo=.=ooooooo~~oooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~oo====ooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~o==c=ooooooo~~~~ooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oo===ooooooooo~~ooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooooo~~ooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooooo~~ooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooooooo~~ooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooooooo~~ooo",
@@ -405455,46 +405447,6 @@
    "56,23": [
     47,
     23
-   ],
-   "56,27": [
-    47,
-    27
-   ],
-   "56,28": [
-    47,
-    28
-   ],
-   "56,29": [
-    47,
-    29
-   ],
-   "56,30": [
-    47,
-    30
-   ],
-   "56,31": [
-    47,
-    31
-   ],
-   "56,32": [
-    47,
-    32
-   ],
-   "56,33": [
-    47,
-    33
-   ],
-   "56,40": [
-    47,
-    40
-   ],
-   "56,41": [
-    47,
-    41
-   ],
-   "56,44": [
-    47,
-    44
    ],
    "56,53": [
     47,
@@ -406466,23 +406418,23 @@
    "ccccccccccccccNNNccccccccccccccccccccccc~~~~oo~~",
    "ccccccccccccc......cccccccccccccccccccccco~~~~~~",
    "ccccccccccccc.....ccccccccc.......cccccccooo~~oo",
-   "cccccccccccc................c...c.cccccccoooooo>",
-   "cccccccccccc.........................ccccoooooo>",
-   "cccccccccccc........cccc.............ccccoooooo>",
-   "cccccccccccc........cccc.c..c!!!c..c.cccooooooo>",
-   "cccccccccccc......cccccc..........NN.cccooooooo>",
-   "cccccccccGcc......cccccc.............cccooooooo>",
-   "cccccccccDccc.....ccccccc.........N..cccooooooo>",
-   "cccccccc..........ccccccc...c...c....cooooooooo>",
+   "cccccccccccc................c...c.cccccccooooooo",
+   "cccccccccccc.........................ccccooooooo",
+   "cccccccccccc........cccc.............ccccooooooo",
+   "cccccccccccc........cccc.c..c!!!c..c.cccoooooooo",
+   "cccccccccccc......cccccc..........NN.cccoooooooo",
+   "cccccccccGcc......cccccc.............cccoooooooo",
+   "cccccccccDccc.....ccccccc.........N..cccoooooooo",
+   "cccccccc..........ccccccc...c...c....coooooooooo",
    "cccccccc..........cccccccc....N....cccoooooooooo",
    "cccccccc..........cccccccc.........cccoooooooooo",
    "cccccccccccccc...ccccccccccc.....cccccoooooooooo",
    "cccccccccoo=========ooooooocc...ccoo~~oooooooooo",
-   "oooooo~~oooo=======ooooooooo=====ooo~~ooooooooo>",
-   "oooooo~~ooooooooooooooooooooooooooo~~oooooooooo>",
-   "ooooo~~oooooooooooooooooooooooooooo~~oooooooooo>",
-   "ooooo~~ooooooooooooooooooooooooooo~~oooooccccoo>",
-   "oooooo~~oooooooooooooooooooooooooo~~oooccccccoo>",
+   "oooooo~~oooo=======ooooooooo=====ooo~~oooooooooo",
+   "oooooo~~ooooooooooooooooooooooooooo~~ooooooooooo",
+   "ooooo~~oooooooooooooooooooooooooooo~~ooooooooooo",
+   "ooooo~~ooooooooooooooooooooooooooo~~oooooccccooo",
+   "oooooo~~oooooooooooooooooooooooooo~~oooccccccooo",
    "oooooo~~ooooooooooooooooooooooooocccccccccccccco",
    "ooooooo~~oooooooooooooooooooooocccccccccccccccco",
    "ooooooo~~oooooooooooooooooooooccccccccccccccccco",
@@ -406729,58 +406681,6 @@
    "47,23": [
     56,
     23
-   ],
-   "47,27": [
-    56,
-    27
-   ],
-   "47,28": [
-    56,
-    28
-   ],
-   "47,29": [
-    56,
-    29
-   ],
-   "47,30": [
-    56,
-    30
-   ],
-   "47,31": [
-    56,
-    31
-   ],
-   "47,32": [
-    56,
-    32
-   ],
-   "47,33": [
-    56,
-    33
-   ],
-   "47,34": [
-    56,
-    34
-   ],
-   "47,39": [
-    56,
-    39
-   ],
-   "47,40": [
-    56,
-    40
-   ],
-   "47,41": [
-    56,
-    41
-   ],
-   "47,42": [
-    56,
-    42
-   ],
-   "47,43": [
-    56,
-    43
    ],
    "47,54": [
     56,
