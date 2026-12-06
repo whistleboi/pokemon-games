@@ -139,4 +139,10 @@ st = walked("VAST_PONI_CANYON", (67, 108))
 check(getattr(st, "area_key", None) == "VAST_PONI_CANYON", f"the canyon walks ({type(st).__name__})")
 if hasattr(st, "draw"):
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b11_02_canyon.png")
+# (12-06, Jordan: Mina greets you from the Wailord ship's roof, USUM part 22 - drawn up there, the camera looking up at her)
+_sv12 = json.load(open("assets/town_maps.json", encoding="utf-8"))["SEAFOLK_VILLAGE"]
+_mina12 = [c for o in _sv12["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and c.get("text") == "Mina"]
+_sc12 = [s for s in _sv12.get("scenes") or [] if s.get("flag") == "al_seafolk_mina"]
+check(_mina12 and all((c.get("perch") or [0, 0, -99])[2] > -8 for c in _mina12) and _sc12 and len(_sc12[0]["cast"][0]["look"]) == 3,
+      "Mina on the Wailord ship's roof, the camera looking up at her for her greeting")
 print(f"\n##### {len(fails)} failures")

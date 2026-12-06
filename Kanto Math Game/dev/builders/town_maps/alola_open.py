@@ -411,3 +411,31 @@ for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("room
 #  north-west room - beside its doorway - would drop the room to its flat picture. Shut, as alola_holes.json does outdoors.)
 _snw = MAPS["PO_TOWN"]["rooms"]["shady_nw"]
 _snw["art"][7] = _snw["art"][7][:11] + "c" + _snw["art"][7][12:]
+
+# (12-06, Jordan: Mina says she's on the roof - USUM part 22: she greets you "from the roof of the Wailord ship", the
+#  restaurant ship on the village's west side. Ultra Moon's own spot for her is the deck by the village middle. Her spot
+#  now: the deck beside the Wailord ship, drawn up on its roof in 3D (walk_town "perch": [x, y, height] - the roof's
+#  top from the ship's model, about 6.7 tiles over the deck).)
+def _move_person(m, frm, to, extra):
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    i = ns.index((frm[1], frm[0]))
+    opt = m["people"].pop(i)
+    m["art"][frm[1]] = m["art"][frm[1]][:frm[0]] + "." + m["art"][frm[1]][frm[0] + 1:]
+    for c in (opt if isinstance(opt, list) else [opt]):
+        if isinstance(c, dict):
+            c.update(extra)
+    _add_person(m, to[0], to[1], opt)
+
+
+_sv = MAPS["SEAFOLK_VILLAGE"]
+_mina_at = next((x, y) for y, r in enumerate(_sv["art"]) for x, c in enumerate(r) if c == "N"
+                and any(isinstance(o, dict) and o.get("text") == "Mina" for o in (lambda q: q if isinstance(q, list) else [q])(
+                    _sv["people"][sorted((b, a) for b, rr in enumerate(_sv["art"]) for a, cc in enumerate(rr) if cc == "N").index((y, x))])))
+_move_person(_sv, _mina_at, (15, 29), {"perch": [11, 31, -5.9]})
+# ... and when you reach the village middle the camera looks up at her on the roof for her greeting (Jordan's pick:
+# walk_town's scene "look" takes a height now - [x, y, height]), then comes back to you.
+_mina_opt = next(c for o in _sv["people"] for c in (o if isinstance(o, list) else [o])
+                 if isinstance(c, dict) and c.get("text") == "Mina" and "not:al_seafolk_mina" in (c.get("condition") or []))
+_sv.setdefault("scenes", []).append(
+    {"trigger": {"zone": [29, 18, 38, 28]}, "condition": ["not:al_seafolk_mina"], "flag": "al_seafolk_mina",
+     "cast": [{"person": "Mina", "look": [11, 34, -5.9], "lines": list(_mina_opt["event"]["lines"])}]})
