@@ -2,7 +2,8 @@
 # The scenes are assets/sw_3d/G_<PLACE>.npz and the walk grids dev/builders/town_maps/galar_geo.json, both written by
 # kanto_handoff/galar_rom_tools/galar_import.py from Jordan's own file (2 m a tile outdoors, 1 m in rooms). The map
 # tables come from the shared dev/checks/maps3d_lib.py (one line a batch: _field_batch, _rooms); this file adds only the
-# scene format and the camera behind you (THIRD, 12-06). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png. Glue after harness_head.py:
+# scene format and the cameras (12-06): behind you on routes and in the Weald (THIRD, all four ways), fixed looking north in
+# towns (third_cam.fixed, main 88de14f92). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png (towns: _n only). Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_live3d
 import json
 import numpy as _np
@@ -25,12 +26,13 @@ _geo = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8")
 M3D_SCENES = "sw_ground"
 exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
-print("1) the scene format; the camera behind you (THIRD, 12-06), facing each of the four ways")
+print("1) the scene format; the camera behind you on routes (THIRD, four ways), looking north in towns (12-06)")
 _pw = _geo["POSTWICK"]
 _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
+_TOWNS = ("POSTWICK", "WEDGEHURST")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald")):
     _gm = _geo[_key]
@@ -38,7 +40,7 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
     _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
     _bad = []
-    for _wn, _f in _WAYS.items():
+    for _wn, _f in (_WAYS.items() if _key not in _TOWNS else [("n", (0, -1))]):
         _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f))
         _pic = _sc.render((640, 360), _cam)
         pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
@@ -46,7 +48,7 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
         _sky = float(((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30) | (_np.abs(_a - _np.array(_l3.GAP)).sum(1) < 12)).mean())
         if _sky > 0.1:
             _bad.append((_wn, round(_sky, 2)))
-    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground facing all four ways - a tenth of sky at most ({_bad})")
+    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground {'looking north (a town)' if _key in _TOWNS else 'facing all four ways'} - a tenth of sky at most ({_bad})")
 
 print("2) a_0101: the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (Route 2 and its lakeside), and their rooms")
 _field_batch("a_0101", 5, 2, least=80)   # (2 m maps cut small: Route 2's lakeside strip 83, Postwick 190 - raise it if the cuts grow)
