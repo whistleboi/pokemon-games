@@ -171,6 +171,9 @@ def _rides(area, st):
             to = ev.get("travel")
             if isinstance(to, str):
                 out += _travel_to(area, to)
+            for c in ev.get("cab") or []:   # (a fare that sets you down elsewhere: Kalos's Lumi Cabs, Gogoat Shuttle and the TMV
+                if isinstance(c, (list, tuple)) and len(c) > 1 and c[1] in PROG:   #  to Kiloude - kalos_story's "cab", 12-06)
+                    out.append(c[1])
             for ch in ev.get("travel_choices") or []:
                 if ch.get("to") in PROG and (st is None or _cond_ok(st, ch.get("requires"))):
                     out.append(ch["to"])
