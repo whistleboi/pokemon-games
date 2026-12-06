@@ -35,6 +35,10 @@ the menu era (questions 4).
   the placement; some trees draw grey impostor cards; doors / gates / signs not exported yet.
 - 12-06 (Jordan by card, via the hub): **2 m tiles OK'd** from the measurement picture, and the **pilot cuts OK'd**:
   Postwick, Route 1, Wedgehurst. galar-2 exports the pilot; this session merges its tip, then builds pilot step 3.
+- 12-06 Pilot export merged (galar-2 e4c5fb868): assets/sw_3d G_POSTWICK 38x29, G_ROUTE_1 15x29, G_WEDGEHURST 34x38
+  (21 MB compact) + dev/builders/town_maps/galar_geo.json (Hisui's shape). Engine: e42738953 "sw_ground/" scene kind
+  (shared, quick set green; sent to the hub for main). Next: galar-2 rooms at 1 m + warp arrivals + doors / signs; this
+  session town_maps/galar.py + galar_story.py (pilot step 3).
 
 ## Pilot plan (after step 0's 0a-0e and the measurement picture)
 1. galar-2: Postwick / Route 1 / Wedgehurst cut out of their field area(s) by place name; a block-out picture of each +
