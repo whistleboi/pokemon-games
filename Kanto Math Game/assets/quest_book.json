@@ -862,5 +862,24 @@
       {"mission": "hisui_db4", "title": "A Trick of the Light", "say": "Two Mais in Jubilife. One leads to the Secret Hollow."},
       {"mission": "hisui_db5", "title": "Daybreak", "say": "Outbreaks in the mountains and the snow, and then a sunrise on Aspiration Hill with Irida."}
     ]}
+  ],
+  "GALAR": [
+    {"title": "A Champion Comes Home", "chapters": [
+      {"mission": "galar_m1", "title": "The Champion Comes Home", "say": "Postwick, and Hop at the door. Down Route 1 to Wedgehurst, where the Champion steps off the train to a crowd."},
+      {"mission": "galar_m2", "title": "A Partner from Leon", "say": "Leon's three in Hop's garden: Grookey, Scorbunny and Sobble. Hop takes the one yours beats, and wants a battle at once."}
+    ]},
+    {"title": "The Slumbering Weald", "chapters": [
+      {"mission": "galar_m3", "title": "The Slumbering Weald", "say": "A broken gate, a runaway Wooloo, and a forest full of mist. Something there can't be touched."}
+    ]},
+    {"title": "Wedgehurst and Route 2", "chapters": [
+      {"mission": "galar_m4", "title": "Sonia's Lab", "say": "Sonia's lab in Wedgehurst, and a Pokedex of your own."},
+      {"mission": "galar_m5", "title": "Professor Magnolia", "say": "Leon's Poke Balls on Route 2, Hop's rematch at Professor Magnolia's, and a wish on two falling stars."}
+    ]},
+    {"title": "The Gym Challenge", "chapters": [
+      {"mission": "galar_m6", "title": "The Wild Area", "say": "The train north, and the Wild Area's long walk to Motostoke."},
+      {"mission": "galar_m7", "title": "The Gym Challenge", "say": "A Pokemon Center, a registration desk, Team Yell in the hotel lobby, and the opening ceremony."},
+      {"mission": "galar_m8", "title": "Hop on Route 3", "say": "Hop again, at the edge of Motostoke."},
+      {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym."}
+    ]}
   ]
 }
