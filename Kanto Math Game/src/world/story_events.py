@@ -617,10 +617,7 @@ EVENTS = {
         "done": ["Professor Cozmo: I'll keep studying meteorites. Come by anytime!"]},
 
     # ---------------- Kalos / Alola / Galar ----------------
-    "alola_looker": {"lines": ["Looker: I am Looker of the International Police.",
-                               "Creatures called Ultra Beasts have been sighted in Alola.",
-                               "If you see anything strange, let me know."],
-                     "flag": "met_alola_looker"},
+    # (alola_looker retired 12-06: the menu era's Looker intro - the walked maps have USUM's Looker, batch 14c)
     "galar_magnolia_intro": {"lines": ["Professor Magnolia: Welcome to Wedgehurst. I study Dynamax.",
                                        "Pokemon grow giant in Galar thanks to a strange energy underground.",
                                        "Sonia will help you with anything else. Off you go!"],
