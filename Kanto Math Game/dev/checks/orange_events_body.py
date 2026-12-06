@@ -1,6 +1,6 @@
 # Orange Islands events PLAYED on their maps (11-23, batch O4; AUDIT_GUIDE step 8): walk up to whoever it is, talk, tap
 # through, pick, fight; then look at what you got. The data side is checked by orange_canon / orange_maps; this is the
-# player's side. Helpers (play, meet, place, team, ace) copied from kanto_events_body.py.
+# player's side. Helpers: events_lib.py + orange_events_lib.py (shared, Checks 12-06).
 #   bash dev/checks/run_par.sh orange_events
 import json, os
 from src.states.overworld import PlayState, CityState as _CS
@@ -15,122 +15,8 @@ g.player_character = "red"   # (any look will do)
 said = []
 
 
-def check(c, m):
-    global fails
-    print(("   ok  " if c else "   FAIL ") + m)
-    fails += 0 if c else 1
-
-
-def frames(n=1):
-    for _ in range(n):
-        g.current_state.update()
-        g.current_state.draw()
-
-
-def _note(st):
-    box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
-    if box is not None and getattr(box, "visible", True):
-        for line in getattr(box, "text_lines", []) or []:
-            if not said or said[-1] != line:
-                said.append(line)
-
-
-exec(open("dev/checks/events_lib.py", encoding="utf-8").read())   # (meet, play, _fight, route: shared, Checks C5)
-
-
-def town(area, came, room=None):
-    g.walk_town_pos = g.walk_town_exit = g.walk_town_room = None
-    story.current_area_key, story.last_area_key = area, came
-    t = _CS(g); g.change_state(t); frames(2); play()
-    if room:
-        t._go(room, ""); frames(2)
-    return t
-
-
-def place(area, came):
-    """Open an area the way the game does: a town's walking map, or a route's."""
-    a = g.loader.area_data["STORY_PROGRESSION"].get(area, {})
-    return town(area, came) if a.get("area_type") == "town" else route(area, came)
-
-
-def team(*ids, level=50):
-    story.player_team = [mk(i) for i in ids]
-    for p in story.player_team:
-        p.level = level
-        p.heal_full()
-    return story.player_team
-
-
-def ace():
-    """A team that wins (as kanto_maps' Mewtwo): Lv 100, Psychic and Ice Beam."""
-    a = mk(150); a.level = 100; a.moves = ["PSYCHIC", "ICE-BEAM"]; a.heal_full()
-    story.player_team = [a]
-    return a
-
-
-# ---------------------------------------------------------------- Orange (11-23, batch O4; AUDIT_GUIDE step 8)
-from src.pokemon import tms as _tmsmod
-story.enter_region("ORANGE") if hasattr(story, "enter_region") else None
-_P = g.loader.area_data["STORY_PROGRESSION"]
-_DEX = g.loader.area_data["REGION_START"]["ORANGE"]["dex_list"]
-_flags0, _inv0, _team0, _money0 = dict(story.story_flags), dict(story.inventory), list(story.player_team), story.money
-story.balls_left = 20
-
-
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
-story.story_flags["received_starter_orange"] = True
-
-
-def _scenes_seen(area):
-    """A player who comes back to a place has seen its story scenes: mark the map's scenes (and its rooms' and floors')
-    as played, so none holds you on arrival (the test starts from a fresh Orange save)."""
-    m = _TM.get(area) or {}
-    parts = [m] + list(m.get("floors") or []) + list((m.get("rooms") or {}).values())
-    for part in parts:
-        for sc in part.get("scenes") or []:
-            if sc.get("flag"):
-                story.story_flags[sc["flag"]] = True
-
-
-_place = place
-
-
-def place(area, came):
-    _scenes_seen(area)
-    return _place(area, came)
-
-
-def _came(area):
-    """A neighbour to arrive from: the first area the map's own exits name (else Valencia)."""
-    m = json.load(open("assets/town_maps.json", encoding="utf-8")).get(area) or {}
-    for f in (m.get("floors") or [m]):
-        for v in (f.get("exits") or {}).values():
-            v = str(v)
-            if v and not v.startswith(("OUT", "ROOM")) and v in _P:
-                return v
-    return "VALENCIA_ISLAND"
-
-
-_meet = meet
-
-
-def meet(st, text, picks=(), n=3000):
-    """As kanto_events' meet, tried again when nothing was said (a Feat pop-up on arrival can swallow the first step)."""
-    for _ in range(3):
-        w = _meet(g.current_state if g.current_state is not st and type(g.current_state) is type(st) else st, text, picks, n)
-        if w:
-            return w
-    return w
-
-
-def _learner(move):
-    """A young Pokemon from Orange's dex that can learn this move and doesn't know it yet."""
-    tm = _tmsmod.key_for_move(g, move)
-    for pid in _DEX:
-        p = mk(pid); p.level = 5
-        if tm and _tmsmod.can_learn(g, p, tm) and move not in _mv.move_pool(g, p):
-            return pid
-    return None
+exec(open("dev/checks/events_lib.py", encoding="utf-8").read())   # (check, frames, _note, town, place, team, ace, meet, play, _fight, route: shared, Checks C5 / 12-06)
+exec(open("dev/checks/orange_events_lib.py", encoding="utf-8").read())   # (Orange's setup, place, _came, meet, _learner: shared, Checks 12-06)
 
 
 print("1) 5.7's twelve move tutors: walk up, LEARN IT NOW, and the move is learned (each sells its TM too: orange suite 6b)")
