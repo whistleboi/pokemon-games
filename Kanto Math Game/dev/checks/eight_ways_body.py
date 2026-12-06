@@ -55,8 +55,10 @@ else:
     if at:
         t_set(t, at); t.facing = (0, -1); t.anim = 0; t._tp_hold = None
         t.step(-1, -1, by_key=True)
-        check(tuple(t.player) == (at[0] - 1, at[1] - 1) and tuple(t.facing) == (0, -1),
-              f"up + left: one step forward-left, still facing ahead ({at} -> {tuple(t.player)}, {tuple(t.facing)})")
+        check(tuple(t.player) == (at[0] - 1, at[1] - 1) and _tc.face8(t) == (-1, -1),
+              f"up + left: one step north-west, turned to face it ({at} -> {tuple(t.player)}, {_tc.face8(t)})")
+        check(tuple(t.facing) == (-1, 0) and t._live_me_face() == (-1, 0) and t._facing_tile() == (at[0] - 2, at[1] - 2),
+              f"...drawn side on, the tile ahead the diagonal one ({tuple(t.facing)}, {t._live_me_face()}, {t._facing_tile()})")
         # (a wall's corner in the way: find a spot whose up-left is blocked but up is open)
         blocked = None
         for y in range(1, t.h - 1):
@@ -70,6 +72,14 @@ else:
             t.step(-1, -1, by_key=True)
             check(tuple(t.player) == (blocked[0], blocked[1] - 1),
                   f"a wall beside the way: no cutting its corner - the straight step ahead instead ({blocked} -> {tuple(t.player)})")
+
+        # (12-06, Jordan: "For indoors, interiors, and for towns ... Keep it north south oriented")
+        t_set(t, at); t.facing = (1, 0); t.anim = 0; t._tp_hold = None; t._tp_yaw = None
+        c = t._live_cam()
+        check(c["eye"][2] > c["target"][2] + 2 and abs(c["eye"][0] - c["target"][0]) < 0.5,
+              f"in a town facing east, the camera stays south of you looking north (eye {tuple(round(v, 1) for v in c['eye'])})")
+        t.step(0, -1, by_key=True)
+        check(tuple(t.player) == (at[0], at[1] - 1), f"...and up walks north, up the screen ({at} -> {tuple(t.player)})")
 
     print("3) on a route (Kalos's Route 2)")
     story.current_area_key = "KALOS_ROUTE_2"; story.story_flags["visited_KALOS_ROUTE_2"] = True
@@ -87,8 +97,16 @@ else:
         if at:
             t_set(d, at); d.facing = (0, -1); d.anim = 0
             d.step(*d._grav_way((1, -1)))
-            check(tuple(d.run.player) == (at[0] + 1, at[1] - 1) and tuple(d.facing) == (0, -1),
-                  f"up + right: one step forward-right, still facing ahead ({at} -> {tuple(d.run.player)})")
+            check(tuple(d.run.player) == (at[0] + 1, at[1] - 1) and _tc.face8(d) == (1, -1),
+                  f"up + right: one step forward-right, turned to face it ({at} -> {tuple(d.run.player)}, {_tc.face8(d)})")
+            d._tp_yaw = None
+            c = d._dl_cam()
+            check(c["eye"][0] < c["target"][0] - 1 and c["eye"][2] > c["target"][2] + 1,
+                  f"...the camera swung behind the diagonal, to the south-west (eye {tuple(round(v, 1) for v in c['eye'])})")
+            check(_tc.key_way(_tc.face8(d), (0, -1)) == (1, -1), "...and up walks on along it")
+            d.facing = (1, 0); d._tp_yaw = None
+            c = d._dl_cam()
+            check(c["eye"][0] < c["target"][0] - 2, f"on a route facing east, the camera behind you, to the west (eye {tuple(round(v, 1) for v in c['eye'])})")
     else:
         check(False, f"Route 2 walked live ({type(d).__name__})")
 print(f"##### {fails} failures")
