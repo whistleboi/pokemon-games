@@ -2,7 +2,9 @@
 # new game. The pilot: you wake in Postwick (Mum), Hop outside, Route 1 to Wedgehurst for Leon's arrival, back to Hop's
 # garden for the starter, Hop's first battle; Wedgehurst's Center, shop and rooms. Batch 1: the crash, the Slumbering
 # Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's Poke Balls,
-# its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train.
+# its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild Area Station,
+# Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up, Bede), Team Yell at
+# the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3.
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
 # Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
@@ -24,7 +26,7 @@ exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
-BATTLES = ("TrainerIntroState", "TrainerBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
 
 
 def shot(name):
@@ -46,6 +48,10 @@ check(_tm["WEDGEHURST"]["exits"].get(">") == "GALAR_ROUTE_2" and _tm["GALAR_ROUT
       and _tm["POSTWICK"]["exits"].get("g") == "SLUMBERING_WEALD" and _tm["SLUMBERING_WEALD"]["exits"].get("g") == "POSTWICK"
       and set(_tm["GALAR_ROUTE_2"].get("rooms", {})) == {"magnolia", "magnolia_2"},
       "batch 1's joins: Wedgehurst - Route 2 (its lakeside), Postwick - the Weald; Magnolia's house and back room")
+check(_tm["WILD_AREA"]["exits"].get("m") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["exits"].get("m") == "WILD_AREA"
+      and set(_tm["MOTOSTOKE"].get("rooms", {})) >= {"center", "center_2", "stadium", "inn", "inn_hall", "pitch", "station"}
+      and set(_tm["WILD_AREA"].get("rooms", {})) == {"station"},
+      "batch 2's joins: the Wild Area (its station) - Motostoke (Centers, stadium, pitch, inn and its rooms, station...)")
 
 print("2) a new game in Galar: your room, Mum")
 from src.states.menus import StarterSelectionState as _SSS, region_opening_state
@@ -198,4 +204,70 @@ t = town("WEDGEHURST", (7, 24), room="station")
 talk(t, "Station staff"); settle(300)
 check(story.current_area_key == "WILD_AREA", f"the train to the Wild Area ({story.current_area_key})")
 
+
+print("10) the Wild Area: the train stops at its station; Sonia and Hop; each part's own wild Pokemon")
+t = g.current_state
+check(flags.get("gl_train") and flags.get("gl_wa_station") and getattr(getattr(t, "run", None), "index", None) == 1,
+      f"the train stops at the Wild Area Station - Wooloo on the tracks ({said[-2:]})")
+shot("p10_station")
+wp = g.loader.area_data["STORY_PROGRESSION"]["WILD_AREA"]["wild_parts"]
+t = walked("WILD_AREA", (156, 247)); settle(400)
+check(flags.get("gl_wa_met") and flags.get("gl_box_link"), f"Sonia and Hop where the fields begin: the Box Link ({said[-2:]})")
+shot("p10_wild_area")
+import random as _rnd
+got = {}
+for (x, y) in ((140, 225), (136, 100)):   # (tall grass in Rolling Fields and in East Lake Axewell)
+    c = wp["rows"][y][x]
+    t.run.player = [x, y]
+    tb = t._part_tables() or {}
+    mon = t._from_wild_tables(_rnd.Random(1))
+    got[wp["names"].get(c, c)] = (sorted({s[0] for s in tb.get("ALL", {}).get("grass", [])}), getattr(mon, "id", None))
+vals = list(got.values())
+check(len(vals) == 2 and all(v[0] and v[1] in v[0] for v in vals) and vals[0][0] != vals[1][0],
+      f"each part of the Wild Area has its own wild Pokemon, from Shield's tables ({got})")
+
+print("11) Motostoke: Sonia, the Pokemon Center, Leon's present, signing up (Bede)")
+t = town("MOTOSTOKE", (56, 104)); settle(400)
+check(flags.get("gl_moto_in"), f"Sonia meets you at the gate ({said[:1]})")
+shot("p11_motostoke")
+t = town("MOTOSTOKE", (9, 11), room="center"); settle(400)
+check(flags.get("gl_moto_center"), f"Sonia at the Pokemon Center ({said[-1:]})")
+t = town("MOTOSTOKE", (56, 53)); settle(400)
+check(flags.get("gl_leon_item") and story.inventory.get("CHARCOAL"), f"Leon by the lift: Charcoal for Scorbunny ({said[-1:]})")
+t = town("MOTOSTOKE", (23, 25), room="stadium"); settle(400)
+check(flags.get("gl_bede_met") and talk(t, "Receptionist") and flags.get("gl_registered"),
+      f"a rude boy on his way out; signed up for the Gym Challenge ({said[-1:]})")
+
+print("12) the Budew Drop Inn: Team Yell, Hop's tag battle, Marnie, the night")
+t = town("MOTOSTOKE", (9, 23), room="inn"); settle(300)
+seen = []
+for flag in ("gl_yell_1", "gl_yell_2", "gl_yell_3"):
+    cur = until(BATTLES, 900)
+    b = getattr(cur, "next_state", None) or cur
+    seen.append((team_of(cur), bool((getattr(b, "battle_options", None) or {}).get("partner"))))
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(300)
+check([x[0][:1] for x in seen] == [[(2032, 9)], [(827, 9)], [(2032, 9)]] and seen[2][1] and not seen[0][1],
+      f"two Team Yell grunts, then two more with Hop at your side ({seen})")
+settle(300)
+check(flags.get("gl_yell_done") and getattr(g.current_state, "room", None) == "inn", f"Marnie sends her fans off ({said[-1:]})")
+shot("p12_inn")
+t = town("MOTOSTOKE", (9, 23), room="inn")
+check(talk(t, "Receptionist") and flags.get("gl_inn_night"), "a night at the inn")
+
+print("13) the opening ceremony on the pitch; Hop's battle by Route 3")
+t = town("MOTOSTOKE", (23, 20), room="stadium"); settle(300)
+check(getattr(g.current_state, "room", None) == "pitch" or flags.get("gl_ceremony"), f"out onto the pitch ({said[-1:]})")
+shot("p13_pitch")
+settle(600)
+t = g.current_state
+check(flags.get("gl_ceremony") and getattr(t, "area_key", None) == "MOTOSTOKE" and getattr(t, "room", None) is None,
+      f"Rose, Leon, the crowd; back out in front of the stadium ({getattr(t, 'room', None)}, {said[-1:]})")
+t = town("MOTOSTOKE", (6, 42)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(831, 11), (821, 12), (810, 14)], f"Hop's battle: Wooloo, Rookidee, Grookey Lv 14 ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check(flags.get("gl_hop_battle_3"), "Hop beaten, Route 3 ahead")
 print(f"##### {len(fails)} failures")

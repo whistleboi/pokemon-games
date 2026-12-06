@@ -180,6 +180,15 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
 - **Batch 2 - Wild Area south + Motostoke:** Rolling Fields, Dappled Grove, Watchtower Ruins, East / West Lake Axewell,
   Axew's Eye, South Lake Miloch, Giant's Seat, Motostoke Riverbank; Motostoke (Budew Drop Inn, the opening ceremony,
   Rose), Marnie + Team Yell, dens (if picked).
+  **Built 12-06:** the Wild Area south as ONE walked map (306 x 259, its 11 parts each with Shield's own grass and
+  fishing table per weather - wild_parts, dungeon._part_tables), the Wild Area Station (shop, Poke Dolls), Sonia + Hop's
+  Box Link, 8 item balls + 114 hidden items, Breeder Chloe; Motostoke (86 x 118) + 15 rooms: Sonia at the gate, the
+  Center, Leon's present (the starter's type item), sign-up, Bede, Team Yell x3 at the Budew Drop Inn (Hop's tag battle,
+  Marnie), the night's rest, the opening ceremony (Rose, Leon), Hop's battle by Route 3; 5 balls + 8 hidden items.
+  Left out for now (with why): the Dappled Grove ball (no spot on our map yet), the roaming Pokemon you see in the grass
+  (next: walking spawners), the Rotom Bike lakes (bike comes later in the story), the badge level cap (Lv 20 catch
+  limit - the game has no catch caps yet), TR13 / the trade NPC / Max Raid dens (dens not picked), Kabu's Gym (batch 5),
+  Route 3 (batch 3).
 - **Batch 3 - Route 3, Galar Mine, Route 4, Turffield (Milo, Grass):** the Wooloo-herding pitch, Bede, the geoglyph.
 - **Batch 4 - Route 5, Hulbury (Nessa, Water), Galar Mine No. 2:** the water-switch puzzle, Hop at Mine No. 2.
 - **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty

@@ -7,6 +7,9 @@ Weald's Skwovet and Rookidee, as Shield's script has them on the way in) - a wil
 Pokemon shown only as "?????" stands in the fog: no move of yours touches it, you can't run, the Bag stays shut, it only
 howls, and after three turns the mist swallows everything and the battle ends (Bulbapedia's walkthrough, part 1). Shield's
 is Zamazenta. Nothing is won or lost; the event's flag says it happened.
+
+{"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
+item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
 """
 MIST_TURNS = 3
 
@@ -16,6 +19,8 @@ def event(state, ev, lines, show):
         return _wild_fixed(state, ev, lines)
     if ev.get("mist"):
         return _mist(state, ev, lines)
+    if ev.get("starter_item"):
+        return _starter_item(state, ev, lines, show)
     show(lines or ["..."])
     return True
 
@@ -93,4 +98,18 @@ def _mist(state, ev, lines):
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+def _starter_item(state, ev, lines, show):
+    from src.states.overworld.common import _region_starter_id
+    game = state.game
+    sid = _region_starter_id(game)
+    fam = {811: 810, 812: 810, 814: 813, 815: 813, 817: 816, 818: 816}
+    item = ev["starter_item"].get(str(fam.get(int(sid or 0), sid))) or "CHARCOAL"
+    bag = game.story_manager.inventory
+    bag[item] = bag.get(item, 0) + 1
+    name = item.replace("_", " ").title()
+    show(list(lines or []) + ["Leon: Here - a little something for your partner. It'll power up its moves!",
+                              "{} received a {}!".format(getattr(game, "player_name", None) or "You", name)])
     return True
