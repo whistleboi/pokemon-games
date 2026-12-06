@@ -378,9 +378,11 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
             t = (d[0] + step[0], d[1] + step[1]) if step else None
             return t if t and floor.walkable(*t) and t not in exits else None
 
-        def beside(d):
-            return next(((d[0] + dx, d[1] + dy) for dx, dy in DIRS if floor.walkable(d[0] + dx, d[1] + dy)
-                         and (d[0] + dx, d[1] + dy) not in exits), None)
+        def beside(d):   # (a door inside the map: its sides in beside_order - never into a small dead-end nook while
+            #  open ground lies on another side: Hisui's door-landing card, 12-06 - Jagged Pass into Magma Hideout, Route 214's
+            #  Maniac Tunnel, Alola's Route 9 into Diglett's Tunnel came out in a one-tile nook north of the door)
+            return next(((d[0] + dx, d[1] + dy) for dx, dy in beside_order(floor, d)
+                         if (d[0] + dx, d[1] + dy) not in exits), None)
         if door:
             on_edge = door[0] in (0, w - 1) or door[1] in (0, h - 1)
             if on_edge and len(doors) > 1 and not inward(door):
@@ -501,15 +503,34 @@ def pick_tm(seed, spot_id, tm_table, owned, badges):
 
 
 # ---------------------------------------------------------------- a walk through an area
+NOOK = 8   # (tiles: a side of a passage this small, with no other way out of it, is a dead end - beside_order)
+
+
 def beside_order(floor, spot):
-    """The sides of a passage you come out on, in the order tried: north, east, south, west, but a one-tile nook whose
-    only way on is back through the passage last (Mt. Silver 2F's mouth at (38,20) has one to its north: you come out
-    on the side the path goes on from, as in SoulSilver; 11-22). Run._beside and the guide's search both use it."""
-    def pocket(t):
-        return not any(floor.walkable(t[0] + ex, t[1] + ey) for ex, ey in DIRS if (t[0] + ex, t[1] + ey) != spot)
+    """The sides of a passage you come out on, in the order tried: north, east, south, west, but a dead-end nook - at most
+    NOOK tiles whose only way on is back through the passage - after the open sides, the bigger nook first (Mt. Silver
+    2F's mouth at (38,20) has one to its north: you come out on the side the path goes on from, as in SoulSilver; 11-22.
+    12-06, Hisui's door-landing card: a nook of a few tiles too - Cerulean Cave 2F's ladder at (5,6), Magma Hideout's
+    passage at (20,21) set you in a 3-tile corner you could only leave by going back; every region's 2013 passage landings
+    and 1950 inner doors scanned, only such nooks changed). Run._beside, core's doors and the guide's search use it."""
+    def nook(t):   # (its size if it's a dead end: walked from t without the passage, no way out and at most NOOK tiles)
+        seen, todo = {t}, [t]
+        while todo:
+            x, y = todo.pop()
+            for ex, ey in DIRS:
+                n = (x + ex, y + ey)
+                if n == spot or n in seen or not floor.walkable(*n):
+                    continue
+                if n in floor.exits:
+                    return 0
+                seen.add(n)
+                todo.append(n)
+                if len(seen) > NOOK:
+                    return 0
+        return len(seen)
     sides = [d for d in DIRS if floor.walkable(spot[0] + d[0], spot[1] + d[1])]
-    open_ = [d for d in sides if not pocket((spot[0] + d[0], spot[1] + d[1]))]
-    return open_ + [d for d in sides if d not in open_]
+    size = {d: nook((spot[0] + d[0], spot[1] + d[1])) for d in sides}
+    return [d for d in sides if not size[d]] + sorted((d for d in sides if size[d]), key=lambda d: -size[d])
 
 
 class Run:

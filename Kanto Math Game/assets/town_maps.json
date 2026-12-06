@@ -379599,7 +379599,7 @@
  },
  "TANGELO_ISLAND": {
   "art": [
-   "^o~~^^^^^^^^^o~~cc^^ccc^cccccccccccccccccccccccc",
+   "oo~~^^^^^^^^^o~~ccooccc.cccccccccccccccccccccccc",
    "oo~~oooooooooo~~~~ooccc..ccccccccccccccccccccccc",
    "o~~ooooooooooooo~~c..ccccccccccccccccccccccccccc",
    "o~~oooo========ooccccccccccccccccccccccccccccccc",
@@ -379839,10 +379839,6 @@
     35,
     0
    ],
-   "0,0": [
-    0,
-    39
-   ],
    "4,0": [
     4,
     39
@@ -379877,18 +379873,6 @@
    ],
    "12,0": [
     12,
-    39
-   ],
-   "18,0": [
-    18,
-    39
-   ],
-   "19,0": [
-    19,
-    39
-   ],
-   "23,0": [
-    23,
     39
    ]
   },
@@ -381089,7 +381073,7 @@
  },
  "ORANGE_ROUTE_50": {
   "art": [
-   "^^o~~^^^^^^^^^^^^^o~~^oo",
+   "^^o~~^^^^^^^^^^^^^o~~ooo",
    "ooo~~oooooooooooooo~~ooo",
    "oooo~~oooooooooooooo~~oo",
    "oo~~~~oooooooooooo~~~~oo",
@@ -381128,7 +381112,7 @@
    "oo~~oooooooooo~~oooooooo",
    "oo~~oooooooooo~~oooooooo",
    "o~~oooooooooo~~ooooooooo",
-   "v~~ovvvvvvvvv~~ooovvooov"
+   "~~~ovvvvvvvvv~~ooooooooo"
   ],
   "exits": {
    "v": "TANGELO_ISLAND",
@@ -381159,10 +381143,6 @@
    "Barny"
   ],
   "edge_to": {
-   "0,39": [
-    0,
-    0
-   ],
    "4,39": [
     4,
     0
@@ -381197,18 +381177,6 @@
    ],
    "12,39": [
     12,
-    0
-   ],
-   "18,39": [
-    18,
-    0
-   ],
-   "19,39": [
-    19,
-    0
-   ],
-   "23,39": [
-    23,
     0
    ],
    "0,0": [
@@ -381270,10 +381238,6 @@
    "17,0": [
     17,
     39
-   ],
-   "21,0": [
-    21,
-    39
    ]
   },
   "moves": {
@@ -381330,7 +381294,7 @@
  },
  "MIKAN_ISLAND": {
   "art": [
-   "^o~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^o~~^^^^^^^^^^^^",
+   "oo~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^o~~oooooooooooo",
    "oo~~oooooooooooooo==============oo~~oooooooooooo",
    "o~~ooooooo=================.=======~cccccccccccc",
    "o~~ooooo=============cccccccc.c===cccccccccccccc",
@@ -381369,7 +381333,7 @@
    "ooo~~oooooooooooo~~ccccccccccccccccccccccccccccc",
    "ooo~~oooooooooooo~~ooccccccccccccccccccccccccccc",
    "oo~~oooooooooooooo~~oocccccccccccccccccccccccccc",
-   "vv~~ovvvvvvvvvvvvv~~ovcccccccccccccccccccccccccc"
+   "vv~~ovvvvvvvvvvvvv~~oocccccccccccccccccccccccccc"
   ],
   "exits": {
    "v": "ORANGE_ROUTE_50",
@@ -381508,14 +381472,6 @@
     17,
     0
    ],
-   "21,39": [
-    21,
-    0
-   ],
-   "0,0": [
-    0,
-    31
-   ],
    "4,0": [
     4,
     31
@@ -381630,54 +381586,6 @@
    ],
    "32,0": [
     32,
-    31
-   ],
-   "36,0": [
-    36,
-    31
-   ],
-   "37,0": [
-    37,
-    31
-   ],
-   "38,0": [
-    38,
-    31
-   ],
-   "39,0": [
-    39,
-    31
-   ],
-   "40,0": [
-    40,
-    31
-   ],
-   "41,0": [
-    41,
-    31
-   ],
-   "42,0": [
-    42,
-    31
-   ],
-   "43,0": [
-    43,
-    31
-   ],
-   "44,0": [
-    44,
-    31
-   ],
-   "45,0": [
-    45,
-    31
-   ],
-   "46,0": [
-    46,
-    31
-   ],
-   "47,0": [
-    47,
     31
    ]
   },
@@ -382377,7 +382285,7 @@
  },
  "ORANGE_ROUTE_53": {
   "art": [
-   "cccccc~~cc~~cccccccc~~ccccccccccc~~oooooooooooooooooooooooooooo>",
+   "cccccc~~cc~~cccccccc~~ccccccccccc~~ooooooooooooooooooooooooooooo",
    "cccc~~~~~~~~~~cccc~~~~~~cc~~cc~~c~~~~ooooooooooooo~~oooooooo~~oo",
    "cc~~~~oo~~oo~~cccc~~oo~~~~~~~~~~~~o~~ooooooo~~oo~~~~~~oooo~~~~~~",
    "cc~~ooooooooo~~cc~~ooooo~~oo~~oo~~oo~~oooo~~~~~~~~oo~~oooo~~oo~~",
@@ -382408,7 +382316,7 @@
    "oo~~oooooooooooooooooooooo~~oo~~~~oooooooooooooooooooooooooooooo",
    "oo~~oooooooooooooooooooooooooooo~~oooooooooooooooooooooooooooooo",
    "o~~oooooooooooooooooooooooooooooo~~ooooooooooooooooooooooooooooo",
-   "v~~ovvvvvvvvvvvvvvvvvvvvvvvvvvvvv~~ovvvvvvvvvvvvoooooooooooooooo"
+   "~~~ovvvvvvvvvvvvvvvvvvvvvvvvvvvvv~~ooooooooooooooooooooooooooooo"
   ],
   "exits": {
    "v": "MIKAN_ISLAND",
@@ -382442,10 +382350,6 @@
    "Ned"
   ],
   "edge_to": {
-   "0,31": [
-    0,
-    0
-   ],
    "4,31": [
     4,
     0
@@ -382561,58 +382465,6 @@
    "32,31": [
     32,
     0
-   ],
-   "36,31": [
-    36,
-    0
-   ],
-   "37,31": [
-    37,
-    0
-   ],
-   "38,31": [
-    38,
-    0
-   ],
-   "39,31": [
-    39,
-    0
-   ],
-   "40,31": [
-    40,
-    0
-   ],
-   "41,31": [
-    41,
-    0
-   ],
-   "42,31": [
-    42,
-    0
-   ],
-   "43,31": [
-    43,
-    0
-   ],
-   "44,31": [
-    44,
-    0
-   ],
-   "45,31": [
-    45,
-    0
-   ],
-   "46,31": [
-    46,
-    0
-   ],
-   "47,31": [
-    47,
-    0
-   ],
-   "63,0": [
-    0,
-    21
    ],
    "63,4": [
     0,
@@ -382748,7 +382600,7 @@
    "oocccc........ccccccc..........ccccccc.......ccc",
    "ooocccc...N...ccccccccccc..ccccccccccc.......ccc",
    "ooocccccc.....ccccccccccc..ccccccccccc.......ccc",
-   "<o~~ccccc.....cccccccccc....cccccccccc.......ccc",
+   "oo~~ccccc.....cccccccccc....cccccccccc.......ccc",
    "~~~~cccc......cccccccEcc....ccFcc........N...ccc",
    "~~oo=ccc...........ccDcc....ccDcc............ccc",
    "oooo=cc.....................................cccc",
@@ -382868,10 +382720,6 @@
    "30,23": "house_2"
   },
   "edge_to": {
-   "0,21": [
-    63,
-    0
-   ],
    "0,25": [
     63,
     4
@@ -386866,7 +386714,7 @@
    "oooooooooo~~~~oooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "oooooooooo~~oooooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
-   ">oooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo~~oooooooooooo~~ooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "oo~~oooooo~~oooooXoooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "~~~~~~oo~~~~oooooooooooo~~oooooooooooooocccccccccccccccccccccccccccccccccccccccc",
    "~~oo~~~~~~ooooooooooooo~~ooooooooooooooocccccccccccccccccccccccccccccccccccccccc",
@@ -387346,10 +387194,6 @@
    "0,51": [
     63,
     39
-   ],
-   "0,68": [
-    31,
-    0
    ],
    "0,72": [
     31,
@@ -392001,7 +391845,7 @@
    "<o~~~~~~oooo~~oo~~oo~~ooooooooooooooo~~ooooooooo",
    "~~~~oo~~oooo~~~~~~~~~~ooooooooooooooo~~ooooooooo",
    "~~oooooooooooo~~oo~~o~~ooooooooooooo~~oooooooooo",
-   "oooooooooooooooovvccv~~ovvvvvvvvvvvo~~vvvvvvvvvv"
+   "oooooooooooooooooocco~~ovvvvvvvvvvvo~~vvvvvvvvvv"
   ],
   "exits": {
    "<": "ORANGE_ROUTE_58",
@@ -392225,18 +392069,6 @@
    "31,0": [
     31,
     55
-   ],
-   "16,39": [
-    0,
-    0
-   ],
-   "17,39": [
-    1,
-    0
-   ],
-   "20,39": [
-    4,
-    0
    ],
    "24,39": [
     8,
@@ -393199,7 +393031,7 @@
  },
  "ORANGE_ROUTE_59": {
   "art": [
-   "^^oo^o~~^^^^^^^^^^^~~o^^^^^^^^^^",
+   "oooooo~~^^^^^^^^^^^~~o^^^^^^^^^^",
    "oooooo~~ooooooooooo~~ooooooooooo",
    "ooooooo~~ooooooooooo~~oooooooooo",
    "ooooooo~~ooooooooooo~~oooooooooo",
@@ -393258,18 +393090,6 @@
    "Andy"
   ],
   "edge_to": {
-   "0,0": [
-    16,
-    39
-   ],
-   "1,0": [
-    17,
-    39
-   ],
-   "4,0": [
-    20,
-    39
-   ],
    "8,0": [
     24,
     39
@@ -403750,8 +403570,8 @@
    "~~oo~~~~~~~~~~oooooooooccccccccccccccccc",
    "~~~~~~oo~~oo~~ooooooo==ccccccccccccccccc",
    "oo~~ooooooooooooooo=====c=.ccccccccccccc",
-   "<oooooooooooooooo===cc=.==cccccccccccccc",
-   "<ooooooooooooooo==.=cc====cccccccccccccc"
+   "ooooooooooooooooo===cc=.==cccccccccccccc",
+   "oooooooooooooooo==.=cc====cccccccccccccc"
   ],
   "exits": {
    ">": "TROVITOPOLIS",
@@ -403837,14 +403657,6 @@
    "0,34": [
     47,
     34
-   ],
-   "0,38": [
-    47,
-    38
-   ],
-   "0,39": [
-    47,
-    39
    ]
   },
   "moves": {
@@ -403899,7 +403711,7 @@
  },
  "TROVITA_ISLAND": {
   "art": [
-   "oooooooo^c^^^~~cc^^^^^^^^o~~~~~~~~~~~~~~~~~~~~~~",
+   "oooooooo^cooo~~cc^^^^^^^^o~~~~~~~~~~~~~~~~~~~~~~",
    "oooc.....cooo~~~~ooooooooo~~~~~~~~~~~~~~~~~~~~~~",
    "ooccoooooccoooo~coooooooocccc~~~~~~~cc~~cc~~~~~~",
    "occcooooocccoooccc~=ooo=~cccc~~~~cc~cc~~cc~~~~~~",
@@ -403937,8 +403749,8 @@
    "ccccccc..cc...........ccccccc~~ooooooooooooooooo",
    "ccccccccccc.........cccccccccc~~oooooooooooooo~~",
    "cccccccccccccccccccccccccccccc~~~~oo~~oo~~oo~~~~",
-   "cccccccccccccccccccccccccccccccc~~~~~~~~~~~~~~o>",
-   "cccccccccccccccccccccccccccccccccc~~cc~~cc~~ooo>"
+   "cccccccccccccccccccccccccccccccc~~~~~~~~~~~~~~oo",
+   "cccccccccccccccccccccccccccccccccc~~cc~~cc~~oooo"
   ],
   "exits": {
    ">": "ORANGE_ROUTE_65",
@@ -404098,28 +403910,8 @@
     0,
     34
    ],
-   "47,38": [
-    0,
-    38
-   ],
-   "47,39": [
-    0,
-    39
-   ],
    "8,0": [
     0,
-    39
-   ],
-   "10,0": [
-    2,
-    39
-   ],
-   "11,0": [
-    3,
-    39
-   ],
-   "12,0": [
-    4,
     39
    ],
    "17,0": [
@@ -404755,7 +404547,7 @@
  },
  "ORANGE_ROUTE_66": {
   "art": [
-   "oooooooooooooooooooo~~cc~~ooooo>",
+   "oooooooooooooooooooo~~cc~~oooooo",
    "oooooooooooooo~~oo~~~~~~~~~~oo~~",
    "oooooooooooo~~~~~~~~oo~~oo~~~~~~",
    "oooooooooo~~~~oo~~oooooooooo~~oo",
@@ -404794,7 +404586,7 @@
    "ooooooo~~ooooooooo~~oooooooooooo",
    "ooooooo~~ooooooooo~~oooooooooooo",
    "oooooo~~ooooooooo~~ooooooooooooo",
-   "vovvvo~~ovvvvvvvv~~ooooooooooooo"
+   "vooooo~~ovvvvvvvv~~ooooooooooooo"
   ],
   "exits": {
    "v": "TROVITA_ISLAND",
@@ -404829,18 +404621,6 @@
     8,
     0
    ],
-   "2,39": [
-    10,
-    0
-   ],
-   "3,39": [
-    11,
-    0
-   ],
-   "4,39": [
-    12,
-    0
-   ],
    "9,39": [
     17,
     0
@@ -404872,10 +404652,6 @@
    "16,39": [
     24,
     0
-   ],
-   "31,0": [
-    0,
-    68
    ],
    "31,4": [
     0,
@@ -405271,24 +405047,24 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooooo~~~~~~c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~~~ooooooooooooo~~oo~~c",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~o~~ooooooooooo~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~ooooooooo~~~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooo~~ooooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~ooooooooooX~~oooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~oooooooooo~~oooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<oo~~ooooooooooo~~ooooo>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooo~~oooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~ooooooooooo~~ooooooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~ooooooooo~~~~ooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooo~~ooooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooX~~oooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooo~~oooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~ooooooooooo~~ooooo>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooo~~oooooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~ooooooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~o===ooooooo~~oooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~oo=.=ooooooo~~oooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc~~oo====ooooooo~~ooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~o==c=ooooooo~~~~ooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oo===ooooooooo~~ooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooooo~~ooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccco~~oooooooooooooo~~ooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc<o~~oooooooooooooo~~oooo",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoo~~oooooooooooooo~~oooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooooooo~~ooo",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooo~~oooooooooooooo~~ooo",
@@ -405455,46 +405231,6 @@
    "56,23": [
     47,
     23
-   ],
-   "56,27": [
-    47,
-    27
-   ],
-   "56,28": [
-    47,
-    28
-   ],
-   "56,29": [
-    47,
-    29
-   ],
-   "56,30": [
-    47,
-    30
-   ],
-   "56,31": [
-    47,
-    31
-   ],
-   "56,32": [
-    47,
-    32
-   ],
-   "56,33": [
-    47,
-    33
-   ],
-   "56,40": [
-    47,
-    40
-   ],
-   "56,41": [
-    47,
-    41
-   ],
-   "56,44": [
-    47,
-    44
    ],
    "56,53": [
     47,
@@ -406466,23 +406202,23 @@
    "ccccccccccccccNNNccccccccccccccccccccccc~~~~oo~~",
    "ccccccccccccc......cccccccccccccccccccccco~~~~~~",
    "ccccccccccccc.....ccccccccc.......cccccccooo~~oo",
-   "cccccccccccc................c...c.cccccccoooooo>",
-   "cccccccccccc.........................ccccoooooo>",
-   "cccccccccccc........cccc.............ccccoooooo>",
-   "cccccccccccc........cccc.c..c!!!c..c.cccooooooo>",
-   "cccccccccccc......cccccc..........NN.cccooooooo>",
-   "cccccccccGcc......cccccc.............cccooooooo>",
-   "cccccccccDccc.....ccccccc.........N..cccooooooo>",
-   "cccccccc..........ccccccc...c...c....cooooooooo>",
+   "cccccccccccc................c...c.cccccccooooooo",
+   "cccccccccccc.........................ccccooooooo",
+   "cccccccccccc........cccc.............ccccooooooo",
+   "cccccccccccc........cccc.c..c!!!c..c.cccoooooooo",
+   "cccccccccccc......cccccc..........NN.cccoooooooo",
+   "cccccccccGcc......cccccc.............cccoooooooo",
+   "cccccccccDccc.....ccccccc.........N..cccoooooooo",
+   "cccccccc..........ccccccc...c...c....coooooooooo",
    "cccccccc..........cccccccc....N....cccoooooooooo",
    "cccccccc..........cccccccc.........cccoooooooooo",
    "cccccccccccccc...ccccccccccc.....cccccoooooooooo",
    "cccccccccoo=========ooooooocc...ccoo~~oooooooooo",
-   "oooooo~~oooo=======ooooooooo=====ooo~~ooooooooo>",
-   "oooooo~~ooooooooooooooooooooooooooo~~oooooooooo>",
-   "ooooo~~oooooooooooooooooooooooooooo~~oooooooooo>",
-   "ooooo~~ooooooooooooooooooooooooooo~~oooooccccoo>",
-   "oooooo~~oooooooooooooooooooooooooo~~oooccccccoo>",
+   "oooooo~~oooo=======ooooooooo=====ooo~~oooooooooo",
+   "oooooo~~ooooooooooooooooooooooooooo~~ooooooooooo",
+   "ooooo~~oooooooooooooooooooooooooooo~~ooooooooooo",
+   "ooooo~~ooooooooooooooooooooooooooo~~oooooccccooo",
+   "oooooo~~oooooooooooooooooooooooooo~~oooccccccooo",
    "oooooo~~ooooooooooooooooooooooooocccccccccccccco",
    "ooooooo~~oooooooooooooooooooooocccccccccccccccco",
    "ooooooo~~oooooooooooooooooooooccccccccccccccccco",
@@ -406729,58 +406465,6 @@
    "47,23": [
     56,
     23
-   ],
-   "47,27": [
-    56,
-    27
-   ],
-   "47,28": [
-    56,
-    28
-   ],
-   "47,29": [
-    56,
-    29
-   ],
-   "47,30": [
-    56,
-    30
-   ],
-   "47,31": [
-    56,
-    31
-   ],
-   "47,32": [
-    56,
-    32
-   ],
-   "47,33": [
-    56,
-    33
-   ],
-   "47,34": [
-    56,
-    34
-   ],
-   "47,39": [
-    56,
-    39
-   ],
-   "47,40": [
-    56,
-    40
-   ],
-   "47,41": [
-    56,
-    41
-   ],
-   "47,42": [
-    56,
-    42
-   ],
-   "47,43": [
-    56,
-    43
    ],
    "47,54": [
     56,
@@ -414376,7 +414060,7 @@
  },
  "PUMMELO_ISLAND": {
   "art": [
-   "oooooooo^^^^^^^^^^~~cc^^^^^^^^^^^cc~~^cccccccccccccccccc",
+   "oooooooo^^^^^^^^^^~~cc^^^^^^^^^^^cc~~occcccccccccccccccc",
    "oooooooooooooooooo~~~~oo=======oo~~~~occcccccccccccccccc",
    "oooooooooooooooooooocco==.======occccccccccccccccccccccc",
    "oooooooooooocccccccccccccc===ccccccccccccccccccccccccccc",
@@ -414770,10 +414454,6 @@
    ],
    "32,0": [
     24,
-    31
-   ],
-   "37,0": [
-    29,
     31
    ]
   },
@@ -416123,7 +415803,7 @@
    "oooooooooo~~ooooooooooo~~~~oooooooooooooooooooooooooooooooooooooooooooooooooooo>",
    "oooooooooo~~ooooooooooooo~~oooooooooooooooooooooooooooooooooooooooooooooooooooo>",
    "ooooooooooo~~ooooooooooooo~~oooooooooccccccccccccccccoooooooooooooooooooooooooo>",
-   "vvvvvvvvvvo~~ovvvvvvvvvvvo~~ovoooooooccccccccccccccccoooooooooooooooooooooooooo>"
+   "vvvvvvvvvvo~~ovvvvvvvvvvvo~~oooooooooccccccccccccccccoooooooooooooooooooooooooo>"
   ],
   "exits": {
    "v": "PUMMELO_ISLAND",
@@ -416238,10 +415918,6 @@
    ],
    "24,31": [
     32,
-    0
-   ],
-   "29,31": [
-    37,
     0
    ],
    "79,4": [
@@ -416415,12 +416091,12 @@
    "=ccccc..cccccccccccDccc...ccccccccccccccccccccco",
    "=ccccc..ccccccccc..........cCcccccccccccccccccco",
    "=ccccc..ccccccc.........c..cDccc.cccccccccccccco",
-   "=ccccc..ccccccc..................ccccccccccccc=>",
-   "=cccc...cccccc.....N..............cccccccccccc=>",
-   "<=ccc....ccccc.........!..........cccccccccccc=>",
-   "<=cccc...ccccc...................ccccccccccccc=>",
-   "<==ccccc2cccc.......cccc..cccccccccccccccccccco>",
-   "<o=ccccc..ccc.......cccc..cccccccccccccccccccco>",
+   "=ccccc..ccccccc..................ccccccccccccc==",
+   "=cccc...cccccc.....N..............cccccccccccc==",
+   "<=ccc....ccccc.........!..........cccccccccccc==",
+   "<=cccc...ccccc...................ccccccccccccc==",
+   "<==ccccc2cccc.......cccc..ccccccccccccccccccccoo",
+   "<o=ccccc..ccc.......cccc..ccccccccccccccccccccoo",
    "oooocccc..cccc....ccccc..........cccccccccccc~~c",
    "~~oooccc...ccc....ccccc.....ccc.cccccccc=oooo~~c",
    "~~~~occcc..ccc...cccccc....ccBcccccc==.==ooooo~~",
@@ -416616,30 +416292,6 @@
    "47,4": [
     0,
     4
-   ],
-   "47,11": [
-    0,
-    11
-   ],
-   "47,12": [
-    0,
-    12
-   ],
-   "47,13": [
-    0,
-    13
-   ],
-   "47,14": [
-    0,
-    14
-   ],
-   "47,15": [
-    0,
-    15
-   ],
-   "47,16": [
-    0,
-    16
    ],
    "47,21": [
     0,
@@ -417047,12 +416699,12 @@
    "oooooooooooooooooooooo~~oooooooooooooooo",
    "oooooooooooooooooooo~~~~~~oooooooooooooo",
    "<ooooooooooooo~~oo~~~~oo~~~~oo~~oooooooo",
-   "<ooooooo~~oo~~~~~~~~oooooo~~~~~~~~oooooo",
-   "<ooooo~~~~~~~~oo~~oooooooooo~~oo~~~~oooo",
-   "<ooo~~~~oo~~ooooooooooo====ooooooo~~ooo>",
-   "<ooo~~oooooooooooooooooX===oooooooo~~oo>",
-   "<oo~~oo=====oooooooooooo==ooooooooo~~~~c",
-   "<oo~~o==ccX=ooooooooooooooooooooooooo~~c",
+   "oooooooo~~oo~~~~~~~~oooooo~~~~~~~~oooooo",
+   "oooooo~~~~~~~~oo~~oooooooooo~~oo~~~~oooo",
+   "oooo~~~~oo~~ooooooooooo====ooooooo~~ooo>",
+   "oooo~~oooooooooooooooooX===oooooooo~~oo>",
+   "ooo~~oo=====oooooooooooo==ooooooooo~~~~c",
+   "ooo~~o==ccX=ooooooooooooooooooooooooo~~c",
    "oo~~oo==!===oooooooooooooooooooooooooo~~",
    "~~~~o======ooooooooooooooooooooooooooo~~",
    "~~ooo=c==ooooooooooooooooooooooXoooooooo",
@@ -417125,30 +416777,6 @@
    "0,10": [
     47,
     10
-   ],
-   "0,11": [
-    47,
-    11
-   ],
-   "0,12": [
-    47,
-    12
-   ],
-   "0,13": [
-    47,
-    13
-   ],
-   "0,14": [
-    47,
-    14
-   ],
-   "0,15": [
-    47,
-    15
-   ],
-   "0,16": [
-    47,
-    16
    ],
    "0,21": [
     47,
@@ -2486994,7 +2486622,8 @@
       "AWAKENING": 1
      },
      "flag": "al_item_outskirts_2525"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2487754,7 +2487383,8 @@
         "ANTIDOTE": 1
        },
        "flag": "al_item_school_2596"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2487769,7 +2487399,8 @@
         "POTION": 1
        },
        "flag": "al_item_school_2595"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2487784,7 +2487415,8 @@
         "POTION": 1
        },
        "flag": "al_item_school_2597"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2487799,7 +2487431,8 @@
         "PARALYZE_HEAL": 1
        },
        "flag": "al_item_school_2666"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2489843,7 +2489476,8 @@
       "ETHER": 1
      },
      "flag": "al_item_hauoli_2555"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2490307,7 +2489941,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_hauoli_2556"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2492232,7 +2491867,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_alola_route_2_2534"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2492288,7 +2491924,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_alola_route_2_2535"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Woman",
@@ -2492317,7 +2491954,8 @@
       "HEAL_BALL": 1
      },
      "flag": "al_item_alola_route_2_2537"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2492434,7 +2492072,8 @@
         "SILVER_POWDER": 1
        },
        "flag": "al_item_berry_fields_2585"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2492449,7 +2492088,8 @@
         "BIG_MUSHROOM": 1
        },
        "flag": "al_item_berry_fields_2586"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2493269,7 +2492909,8 @@
       "HEAL_BALL": 1
      },
      "flag": "al_item_alola_route_3_2541"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2493404,7 +2493045,8 @@
       "SHARP_BEAK": 1
      },
      "flag": "al_item_alola_route_3_2540"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2493419,7 +2493061,8 @@
       "TM285": 1
      },
      "flag": "al_item_alola_route_3_2539"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2493822,7 +2493465,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_kalae_bay_2927"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2493859,7 +2493503,8 @@
       "DIVE_BALL": 1
      },
      "flag": "al_item_kalae_bay_2547"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2493874,7 +2493519,8 @@
       "TM172": 1
      },
      "flag": "al_item_kalae_bay_2545"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2493889,7 +2493535,8 @@
       "PRISM_SCALE": 1
      },
      "flag": "al_item_kalae_bay_2546"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2493983,7 +2493630,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_hauoli_cemetery_2568"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2494020,7 +2493668,8 @@
       "BIG_MUSHROOM": 1
      },
      "flag": "al_item_hauoli_cemetery_2569"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2494035,7 +2493684,8 @@
       "TM288": 1
      },
      "flag": "al_item_hauoli_cemetery_2566"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2494186,7 +2493836,8 @@
       "PARALYZE_HEAL": 1
      },
      "flag": "al_item_hauoli_cemetery_2567"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2494298,7 +2493949,8 @@
       "NET_BALL": 1
      },
      "flag": "al_item_melemele_meadow_2573"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Sparkling flowers",
@@ -2494362,7 +2494014,8 @@
       "GREAT_BALL": 1
      },
      "flag": "al_item_melemele_meadow_2574"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2494463,7 +2494116,8 @@
       "ESCAPE_ROPE": 1
      },
      "flag": "al_item_seaward_cave_2580"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2494478,7 +2494132,8 @@
       "HEAL_BALL": 1
      },
      "flag": "al_item_seaward_cave_2581"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Lillie",
@@ -2494580,7 +2494235,8 @@
       "NEVER_MELT_ICE": 1
      },
      "flag": "al_item_seaward_cave_2579"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2494595,7 +2494251,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_seaward_cave_2553"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2494870,7 +2494527,8 @@
       "TM058": 1
      },
      "flag": "al_item_verdant_cavern_2589"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2495067,7 +2494725,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_verdant_cavern_2588"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2495175,7 +2494834,8 @@
         "TM018": 1
        },
        "flag": "al_item_verdant_cavern_den_2593"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2495881,7 +2495541,8 @@
       "WHITE_HERB": 1
      },
      "flag": "al_item_big_wave_beach_2862"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "rooms": {},
@@ -2496073,7 +2495734,8 @@
       "X_ATTACK": 1
      },
      "flag": "al_item_ten_carat_hill_2557"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2496201,7 +2495863,8 @@
       "BURN_HEAL": 1
      },
      "flag": "al_item_farthest_hollow_2565"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2496216,7 +2495879,8 @@
       "NUGGET": 1
      },
      "flag": "al_item_farthest_hollow_2550"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2496231,7 +2495895,8 @@
       "HARD_STONE": 1
      },
      "flag": "al_item_farthest_hollow_2564"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2496246,7 +2495911,8 @@
       "GREAT_BALL": 1
      },
      "flag": "al_item_farthest_hollow_2561"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2496261,7 +2495927,8 @@
       "TM179": 1
      },
      "flag": "al_item_farthest_hollow_2560"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2497025,7 +2496692,8 @@
         "SWIFT_WING": 1
        },
        "flag": "al_item_heahea_room_127_2932"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": []
@@ -2497190,7 +2496858,8 @@
         "HEALTH_WING": 1
        },
        "flag": "al_item_heahea_room_129_2933"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2497205,7 +2496874,8 @@
         "REVIVE": 1
        },
        "flag": "al_item_heahea_room_129_2867"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": []
@@ -2498249,7 +2497919,8 @@
       "ADRENALINE_ORB": 1
      },
      "flag": "al_item_route4_2620"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2498264,7 +2497935,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_route4_2619"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2498279,7 +2497951,8 @@
       "ENERGY_ROOT": 1
      },
      "flag": "al_item_route4_2622"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2498294,7 +2497967,8 @@
       "GREAT_BALL": 1
      },
      "flag": "al_item_route4_2618"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2499244,7 +2498918,8 @@
       "AMULET_COIN": 1
      },
      "flag": "al_item_ranch_2797"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2499259,7 +2498934,8 @@
       "HEAL_BALL": 1
      },
      "flag": "al_item_ranch_2663"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Worker",
@@ -2499311,7 +2498987,8 @@
       "PARALYZE_HEAL": 1
      },
      "flag": "al_item_ranch_2664"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Worker",
@@ -2499721,7 +2499398,8 @@
       "TM276": 1
      },
      "flag": "al_item_route5_2624"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2499736,7 +2499414,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_route5_2623"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2499751,7 +2499430,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_route5_2627"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2500351,7 +2500031,8 @@
       "NET_BALL": 1
      },
      "flag": "al_item_brooklet_2600"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2500366,7 +2500047,8 @@
       "RARE_CANDY": 1
      },
      "flag": "al_item_brooklet_2599"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2500381,7 +2500063,8 @@
       "X_SP_ATK": 1
      },
      "flag": "al_item_brooklet_2602"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2500552,7 +2500235,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_brooklet_2604"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2500936,7 +2500620,8 @@
         "HYPER_POTION": 1
        },
        "flag": "al_item_brooklet_den_2606"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": []
@@ -2501101,7 +2500786,8 @@
       "HP_UP": 1
      },
      "flag": "al_item_royal_2652"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Gentleman",
@@ -2501159,7 +2500845,8 @@
       "ULTRA_BALL": 1
      },
      "flag": "al_item_royal_2653"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2502727,7 +2502414,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_route6_2632"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Mudsdale",
@@ -2502828,7 +2502516,8 @@
       "RARE_CANDY": 1
      },
      "flag": "al_item_route6_2633"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2503484,7 +2503173,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_wela_2688"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2504146,7 +2503836,8 @@
       "FIRE_STONE": 1
      },
      "flag": "al_item_digletts_2658"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Kahuna Olivia",
@@ -2504174,7 +2503865,8 @@
       "DUSK_BALL": 1
      },
      "flag": "al_item_digletts_2659"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Black Belt",
@@ -2504266,7 +2503958,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_digletts_2660"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2504560,7 +2504253,8 @@
       "NET_BALL": 1
      },
      "flag": "al_item_route9_2647"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2504988,7 +2504682,8 @@
       "TM107": 1
      },
      "flag": "al_item_konikoni_2649"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2505003,7 +2504698,8 @@
       "EVIOLITE": 1
      },
      "flag": "al_item_konikoni_2648"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2506253,7 +2505949,8 @@
       "SPELL_TAG": 1
      },
      "flag": "al_item_memorial_2654"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2506268,7 +2505965,8 @@
       "DUSK_BALL": 1
      },
      "flag": "al_item_memorial_2852"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2506283,7 +2505981,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_memorial_2656"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2506298,7 +2505997,8 @@
       "CLEANSE_TAG": 1
      },
      "flag": "al_item_memorial_2655"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2506564,7 +2506264,8 @@
       "TM095": 1
      },
      "flag": "al_item_outskirts_akala_2690"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2507840,7 +2507541,8 @@
       "SODA_POP": 1
      },
      "flag": "al_item_heahea_beach_2936"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2508531,7 +2508233,8 @@
       "RARE_CANDY": 1
      },
      "flag": "al_item_aether_docks_rc"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Scientist",
@@ -2508885,7 +2508588,8 @@
       "TM175": 1
      },
      "flag": "al_item_aether_docks_tm06"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2508952,7 +2508656,8 @@
       "X_SP_ATK": 1
      },
      "flag": "al_item_aether_docks_xspa"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2509381,7 +2509086,7 @@
       {
        "text": "Aether Branch Chief Faba",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_a2_multi1",
@@ -2509507,7 +2509212,7 @@
          "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!"
         ]
        },
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_a2_multi1",
@@ -2509881,7 +2509586,7 @@
       {
        "text": "Aether Branch Chief Faba",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "not:al_faba1"
@@ -2509924,7 +2509629,7 @@
          "Faba: Whatever you're looking for... it's down in the labs. Take the lift to B2F and leave me be."
         ]
        },
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_faba1"
@@ -2509958,7 +2509663,8 @@
         "FULL_HEAL": 1
        },
        "flag": "al_item_aether_1f_2925"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2509973,7 +2509679,8 @@
         "FULL_HEAL": 1
        },
        "flag": "al_item_aether_1f_2831"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2509988,7 +2509695,8 @@
         "HEAL_BALL": 1
        },
        "flag": "al_item_aether_1f_2926"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2510003,7 +2509711,8 @@
         "HYPER_POTION": 1
        },
        "flag": "al_item_aether_1f_2832"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Scientist",
@@ -2510829,7 +2510538,8 @@
         "FULL_RESTORE": 1
        },
        "flag": "al_item_aether_lab_a_2833"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2511802,7 +2511512,8 @@
       "ULTRA_BALL": 1
      },
      "flag": "al_item_route8_2640"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2511817,7 +2511528,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_route8_2642"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2511900,7 +2511612,8 @@
       "MIRACLE_SEED": 1
      },
      "flag": "al_item_route8_2872"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2511915,7 +2511628,8 @@
       "TM119": 1
      },
      "flag": "al_item_route8_2646"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Hau",
@@ -2512528,7 +2512242,8 @@
         "RARE_BONE": 1
        },
        "flag": "al_item_fossil_center_2662"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Pokemon Breeder",
@@ -2513003,7 +2512718,8 @@
       "PP_UP": 1
      },
      "flag": "al_item_lush_jungle_2609"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2513018,7 +2512734,8 @@
       "X_ATTACK": 1
      },
      "flag": "al_item_lush_jungle_2608"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2513379,7 +2513096,8 @@
         "TM081": 1
        },
        "flag": "al_item_lush_jungle_nw_2611"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2513453,7 +2513171,8 @@
         "SUPER_POTION": 1
        },
        "flag": "al_item_lush_jungle_nw_2613"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2513624,7 +2513343,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_lush_jungle_n_2614"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2513859,7 +2513579,8 @@
         "X_DEFENSE": 1
        },
        "flag": "al_item_lush_jungle_e_2615"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2514082,7 +2513803,8 @@
         "HYPER_POTION": 1
        },
        "flag": "al_item_lush_jungle_cave_2617"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2514347,7 +2514069,8 @@
       "X_SPEED": 1
      },
      "flag": "al_item_malie_2708"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Swimmer",
@@ -2514376,7 +2514099,8 @@
       "ANTIDOTE": 1
      },
      "flag": "al_item_malie_2712"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2514441,7 +2514165,8 @@
       "NUGGET": 1
      },
      "flag": "al_item_malie_2713"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2516621,7 +2516346,8 @@
       "BIG_MUSHROOM": 1
      },
      "flag": "al_item_malie_garden_2785"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2516636,7 +2516362,8 @@
       "GRASSY_SEED": 1
      },
      "flag": "al_item_malie_garden_2784"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2516651,7 +2516378,8 @@
       "RAGE_CANDY_BAR": 1
      },
      "flag": "al_item_malie_garden_2786"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2516772,7 +2516500,8 @@
       "LUXURY_BALL": 1
      },
      "flag": "al_item_malie_garden_2787"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2517053,7 +2516782,8 @@
       "MAX_REVIVE": 1
      },
      "flag": "al_item_route10_2692"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Woman",
@@ -2517082,7 +2516812,8 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_route10_2691"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Boy",
@@ -2517366,7 +2517097,8 @@
       "LEVEL_BALL": 1
      },
      "flag": "al_item_hokulani_2858"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2517490,7 +2517222,8 @@
       "TM048": 1
      },
      "flag": "al_item_hokulani_2779"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Worker",
@@ -2517519,7 +2517252,8 @@
       "FAST_BALL": 1
      },
      "flag": "al_item_hokulani_2704"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2517534,7 +2517268,8 @@
       "HEAVY_BALL": 1
      },
      "flag": "al_item_hokulani_2705"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2518452,7 +2518187,8 @@
       "TINY_MUSHROOM": 1
      },
      "flag": "al_item_route11_2674"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2518467,7 +2518203,8 @@
       "TM180": 1
      },
      "flag": "al_item_route11_2695"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2518482,7 +2518219,8 @@
       "BIG_MUSHROOM": 1
      },
      "flag": "al_item_route11_2548"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Girl",
@@ -2518525,7 +2518263,8 @@
       "BIG_MUSHROOM": 1
      },
      "flag": "al_item_route11_2686"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2518745,7 +2518484,8 @@
       "BURN_HEAL": 1
      },
      "flag": "al_item_route12_2720"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2518760,7 +2518500,8 @@
       "ELIXIR": 1
      },
      "flag": "al_item_route12_2699"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2518775,7 +2518516,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_route12_2698"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2518790,7 +2518532,8 @@
       "X_ATTACK": 1
      },
      "flag": "al_item_route12_2700"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2523082,7 +2522825,8 @@
       "MOON_STONE": 1
      },
      "flag": "al_item_route13_2800"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2523111,7 +2522855,8 @@
       "GUARD_SPEC": 1
      },
      "flag": "al_item_route13_2859"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Swimmer",
@@ -2523574,7 +2523319,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_ulaula_beach_2873"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2523728,7 +2523474,8 @@
       "TIMER_BALL": 1
      },
      "flag": "al_item_blush_2717"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Finder spot",
@@ -2523780,7 +2523527,8 @@
       "SUN_STONE": 1
      },
      "flag": "al_item_blush_2716"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2524578,7 +2524326,8 @@
       "TM014": 1
      },
      "flag": "al_item_route15_2802"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Man",
@@ -2524607,7 +2524356,8 @@
       "HYPER_POTION": 1
      },
      "flag": "al_item_route15_2707"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2525458,7 +2525208,8 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_route14_2702"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2525473,7 +2525224,8 @@
       "MAX_REVIVE": 1
      },
      "flag": "al_item_route14_2915"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2526063,7 +2525815,8 @@
       "TM105": 1
      },
      "flag": "al_item_route16_2709"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Swimmer",
@@ -2526120,7 +2525873,8 @@
       "PP_UP": 1
      },
      "flag": "al_item_route16_2803"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2527018,7 +2526772,8 @@
       "ADRENALINE_ORB": 1
      },
      "flag": "al_item_meadow_2840"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2527033,7 +2526788,8 @@
       "X_SP_DEF": 1
      },
      "flag": "al_item_meadow_2714"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2527048,7 +2526804,8 @@
       "REPEAT_BALL": 1
      },
      "flag": "al_item_meadow_2841"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Sparkling flowers",
@@ -2527276,7 +2527033,8 @@
       "FULL_HEAL": 1
      },
      "flag": "al_item_route17_2710"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2527334,7 +2527092,8 @@
       "LEMONADE": 1
      },
      "flag": "al_item_route17_2834"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2527637,7 +2527396,8 @@
       "SMOKE_BALL": 1
      },
      "flag": "al_item_potown_2808"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2527652,7 +2527412,8 @@
       "FULL_RESTORE": 1
      },
      "flag": "al_item_potown_2807"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Team Skull Grunt",
@@ -2527687,7 +2527448,8 @@
       "MAX_REPEL": 1
      },
      "flag": "al_item_potown_2806"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2527956,7 +2527718,8 @@
         "HEAL_POWDER": 1
        },
        "flag": "al_item_shady212_2811"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2528020,7 +2527783,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_shady213_2812"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2528036,7 +2527800,7 @@
      "ccccccccccccccc",
      "ccccccc..cccccc",
      "ccccc......cccc",
-     "ccccc.....^.ccc",
+     "ccccc.....^cccc",
      "cccc........ccc",
      "ccccccccccccccc",
      "ccccccccccccccc",
@@ -2528272,7 +2528036,8 @@
         "TM148": 1
        },
        "flag": "al_item_shady215_2813"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2528459,7 +2528224,8 @@
         "IRON": 1
        },
        "flag": "al_item_shady217_2814"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2529530,7 +2529296,8 @@
         "PP_MAX": 1
        },
        "flag": "al_item_lanakila_reaches_2876"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2529588,7 +2529355,8 @@
         "TM083": 1
        },
        "flag": "al_item_lanakila_reaches_2875"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2529603,7 +2529371,8 @@
         "ESCAPE_ROPE": 1
        },
        "flag": "al_item_lanakila_reaches_2721"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2529767,7 +2529536,8 @@
         "MAX_ELIXIR": 1
        },
        "flag": "al_item_lanakila_cave_206_2878"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2529782,7 +2529552,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_lanakila_cave_206_2879"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2530657,7 +2530428,8 @@
         "TM135": 1
        },
        "flag": "al_item_lanakila_icy_left_2731"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2530913,7 +2530685,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_lanakila_middle_2722"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2532761,7 +2532534,8 @@
       "trigger": "enter",
       "condition": [
        "beat_alola_champion",
-       "not:al_hof_gather"
+       "not:al_hof_gather",
+       "not:al_hall_of_fame"
       ],
       "flag": "al_hof_gather",
       "cast": [],
@@ -2533634,7 +2533408,8 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_haina177_2781"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2533826,7 +2533601,8 @@
         "TM270": 1
        },
        "flag": "al_item_haina179_2783"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2534611,7 +2534387,8 @@
         "TM054": 1
        },
        "flag": "al_item_lake_sunne_2_2719"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2535121,7 +2534898,8 @@
         "TM054": 1
        },
        "flag": "al_item_lake_moone_2_2719"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2535457,7 +2535235,7 @@
    "cccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......N..cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc....N......ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.....c.....ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.....cc.....cccccccccccccccccccccccccccccccc",
@@ -2535467,7 +2535245,7 @@
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc...........N.......cccc............N.....cccccccccccccccccc",
+   "cccccccccccccccN..........N.......cccc............N.....cccccccccccccccccc",
    "ccccccccccc..D....................cccc...................NDccccccccccccccc",
    "ccccccccccc.......................cccc.....................ccccccccccccccc",
    "ccccccccccccccc...................ccc...................c..ccccccDcccccccc",
@@ -2535557,6 +2535335,19 @@
      6
     ]
    },
+   {
+    "text": "Lillie",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lillie: A village built from ships... Let's find the kahuna. Nebby and I are counting on you!"
+     ]
+    },
+    "_look": "sheet:al_lillie.png",
+    "condition": [
+     "not:al_hope_hapu"
+    ]
+   },
    [
     {
      "text": "Mina",
@@ -2535571,7 +2535362,12 @@
        "Mina: I'm Mina, a trial captain. You're looking for Poni's kahuna? Hmm... go see Hapu. Her house is up the path past Poni Wilds - the only one still standing."
       ],
       "flag": "al_seafolk_mina"
-     }
+     },
+     "perch": [
+      11,
+      31,
+      -5.9
+     ]
     },
     {
      "text": "Mina",
@@ -2535584,22 +2535380,14 @@
      "_look": "sheet:al_mina.png",
      "condition": [
       "al_seafolk_mina"
+     ],
+     "perch": [
+      11,
+      31,
+      -5.9
      ]
     }
    ],
-   {
-    "text": "Lillie",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Lillie: A village built from ships... Let's find the kahuna. Nebby and I are counting on you!"
-     ]
-    },
-    "_look": "sheet:al_lillie.png",
-    "condition": [
-     "not:al_hope_hapu"
-    ]
-   },
    {
     "text": "Woman",
     "action": "EVENT",
@@ -2535707,7 +2535495,8 @@
      },
      "condition": [
       "not:al_hope_hapu"
-     ]
+     ],
+     "_look": "sheet:hg_captain.png"
     },
     {
      "text": "Seafolk Chief",
@@ -2535725,7 +2535514,8 @@
        21,
        72
       ]
-     }
+     },
+     "_look": "sheet:hg_captain.png"
     }
    ]
   ],
@@ -2536913,7 +2536703,37 @@
    "48,43": "TOTEM_STICKER",
    "10,50": "TOTEM_STICKER",
    "48,12": "TOTEM_STICKER"
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      29,
+      18,
+      38,
+      28
+     ]
+    },
+    "condition": [
+     "not:al_seafolk_mina"
+    ],
+    "flag": "al_seafolk_mina",
+    "cast": [
+     {
+      "person": "Mina",
+      "look": [
+       11,
+       34,
+       -5.9
+      ],
+      "lines": [
+       "???: Heeey! Up here! On the roof!",
+       "Mina: I'm Mina, a trial captain. You're looking for Poni's kahuna? Hmm... go see Hapu. Her house is up the path past Poni Wilds - the only one still standing."
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PONI_WILDS": {
   "art": [
@@ -2537067,7 +2536887,8 @@
       "RARE_CANDY": 1
      },
      "flag": "al_item_poni_wilds_2769"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2537082,7 +2536903,8 @@
       "MAX_REPEL": 1
      },
      "flag": "al_item_poni_wilds_2883"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Berry pile",
@@ -2537126,7 +2536948,8 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_poni_wilds_2771"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Berry pile",
@@ -2537184,7 +2537007,8 @@
       "DUSK_STONE": 1
      },
      "flag": "al_item_poni_wilds_2882"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Mantine Surf attendant",
@@ -2537502,7 +2537326,8 @@
       "SHINY_STONE": 1
      },
      "flag": "al_item_poni_path_2737"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2537613,7 +2537438,8 @@
       "ADRENALINE_ORB": 1
      },
      "flag": "al_item_poni_path_2735"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2537953,7 +2537779,8 @@
       "TM188": 1
      },
      "flag": "al_item_breaker_2736"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2538435,7 +2538262,8 @@
       "REVIVE": 1
      },
      "flag": "al_item_exeggutor_2766"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2538711,11 +2538539,11 @@
    ],
    [
     {
-     "text": "Boatman",
+     "text": "Seafolk Chief",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Boatman: Back to Seafolk? All aboard the S.S. Magikarp!"
+       "Chief: Back to Seafolk? All aboard the S.S. Magikarp!"
       ],
       "travel": "SEAFOLK_VILLAGE",
       "land": [
@@ -2538723,7 +2538551,8 @@
        40,
        59
       ]
-     }
+     },
+     "_look": "sheet:hg_captain.png"
     }
    ]
   ],
@@ -2538960,7 +2538789,8 @@
         "ADRENALINE_ORB": 1
        },
        "flag": "al_item_resolution_in_2825"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2538975,7 +2538805,8 @@
         "TOXIC_ORB": 1
        },
        "flag": "al_item_resolution_in_2827"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2538990,7 +2538821,8 @@
         "LIGHT_BALL": 1
        },
        "flag": "al_item_resolution_in_2826"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2540704,7 +2540536,8 @@
       "DUSK_BALL": 1
      },
      "flag": "al_item_canyon_2773"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2540719,7 +2540552,8 @@
       "FULL_HEAL": 1
      },
      "flag": "al_item_canyon_2753"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2540734,7 +2540568,8 @@
       "TM147": 1
      },
      "flag": "al_item_canyon_2756"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    [
     {
@@ -2540990,7 +2540825,8 @@
         "MAX_POTION": 1
        },
        "flag": "al_item_poni_cave_276_2758"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2541223,7 +2541059,8 @@
         "DUSK_BALL": 1
        },
        "flag": "al_item_poni_cave_275_2773"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2541238,7 +2541075,8 @@
         "TM079": 1
        },
        "flag": "al_item_poni_cave_275_2774"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2541253,7 +2541091,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_poni_cave_275_2775"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2541442,7 +2541281,8 @@
         "X_DEFENSE": 1
        },
        "flag": "al_item_poni_cave_277_2923"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2541457,7 +2541297,8 @@
         "ESCAPE_ROPE": 1
        },
        "flag": "al_item_poni_cave_277_2760"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2541628,7 +2541469,8 @@
         "NUGGET": 1
        },
        "flag": "al_item_poni_cave_278_2922"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2541643,7 +2541485,8 @@
         "FULL_RESTORE": 1
        },
        "flag": "al_item_poni_cave_278_2763"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2542383,7 +2542226,8 @@
       "X_SP_ATK": 1
      },
      "flag": "al_item_poni_grove_2742"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2542398,7 +2542242,8 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_poni_grove_2741"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2542716,7 +2542561,8 @@
       "X_DEFENSE": 1
      },
      "flag": "al_item_poni_plains_2745"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2542800,7 +2542646,8 @@
         "KOMMONIUM_Z": 1
        },
        "flag": "al_grotto_kommonium"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2542988,7 +2542835,8 @@
       "POWER_BRACER": 1
      },
      "flag": "al_item_poni_coast_2747"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2543144,7 +2542992,8 @@
       "MISTY_SEED": 1
      },
      "flag": "al_item_poni_gauntlet_2821"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543159,7 +2543008,8 @@
       "FULL_RESTORE": 1
      },
      "flag": "al_item_poni_gauntlet_2920"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543174,7 +2543024,8 @@
       "POWER_BAND": 1
      },
      "flag": "al_item_poni_gauntlet_2921"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543189,7 +2543040,8 @@
       "METAL_COAT": 1
      },
      "flag": "al_item_poni_gauntlet_2749"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543204,7 +2543056,8 @@
       "GUARD_SPEC": 1
      },
      "flag": "al_item_poni_gauntlet_2778"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2543421,7 +2543274,8 @@
       "MAX_REVIVE": 1
      },
      "flag": "al_item_poni_meadow_2919"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543436,7 +2543290,8 @@
       "TM157": 1
      },
      "flag": "al_item_poni_meadow_2752"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Sparkling flowers",
@@ -2543487,7 +2543342,8 @@
       "POWER_LENS": 1
      },
      "flag": "al_item_poni_meadow_2751"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2543502,7 +2543358,8 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_poni_meadow_2931"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Hiker",
@@ -2546352,7 +2546209,8 @@
         "FULL_HEAL": 1
        },
        "flag": "al_item_castle_343_2886"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2546810,7 +2546668,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:b2_item_ball.png"
       }
      ],
      [
@@ -2546874,7 +2546733,8 @@
         "X_ATTACK": 1
        },
        "flag": "al_item_castle_345_2887"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2546968,7 +2546828,8 @@
         "FULL_RESTORE": 1
        },
        "flag": "al_item_castle_341_2888"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2547869,7 +2547730,8 @@
         "FULL_RESTORE": 1
        },
        "flag": "al_item_castle_348_2895"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2548260,7 +2548122,8 @@
         "REVIVE": 1
        },
        "flag": "al_item_castle_369_2897"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2548441,7 +2548304,8 @@
         "ZINC": 1
        },
        "flag": "al_item_castle_370_2898"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2548672,7 +2548536,8 @@
         "HP_UP": 1
        },
        "flag": "al_item_castle_371_2899"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2548908,7 +2548773,8 @@
         "HYPER_POTION": 1
        },
        "flag": "al_item_castle_368_2900"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2549421,7 +2549287,8 @@
         "CALCIUM": 1
        },
        "flag": "al_item_castle_375_2902"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Meowth statue",
@@ -2549696,7 +2549563,8 @@
         "PP_UP": 1
        },
        "flag": "al_item_castle_376_2903"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Meowth statue",
@@ -2549921,7 +2549789,8 @@
         "CELL_BATTERY": 1
        },
        "flag": "al_item_castle_377_2904"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      [
       {
@@ -2550223,7 +2550092,8 @@
         "MAX_REVIVE": 1
        },
        "flag": "al_item_castle_374_2905"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2550735,7 +2550605,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:b2_item_ball.png"
       }
      ]
     ],
@@ -2550904,7 +2550775,8 @@
         "IRON_BALL": 1
        },
        "flag": "al_item_rr_355_2892"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2551219,7 +2551091,8 @@
         "GUARD_SPEC": 1
        },
        "flag": "al_item_rr_360_2893"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2551382,7 +2551255,8 @@
         "MAX_POTION": 1
        },
        "flag": "al_item_rr_362_2894"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2551504,7 +2551378,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:b2_item_ball.png"
       }
      ]
     ],
@@ -2551597,7 +2551472,8 @@
         "RARE_CANDY": 1
        },
        "flag": "al_item_rr_364_2891"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2551760,7 +2551636,8 @@
         "REVIVE": 1
        },
        "flag": "al_item_rr_366_2890"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "signs": [],
@@ -2551913,7 +2551790,8 @@
       "MAGNET": 1
      },
      "flag": "al_item_pikachu_valley_2937"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Trailer",

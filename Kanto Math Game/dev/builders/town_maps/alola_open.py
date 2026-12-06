@@ -374,7 +374,69 @@ _after["scenes"] = [{"trigger": "enter", "condition": [ALOLA_CHAMP, "not:al_hall
 _lg["rooms"]["after"] = _after
 _abx, _aby = max(((x, y) for y, r in enumerate(_after["art"]) for x, c in enumerate(r) if c in '."s'), key=lambda t: (t[1], -t[0]))
 _pad15(_after, (_abx, _aby), "champion", _art_near(_cr, 10, 10))   # (the stairs back down to the chamber)
-_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather"],
+_hof.update({"flag": "al_hof_gather", "condition": [ALOLA_CHAMP, "not:al_hof_gather", "not:al_hall_of_fame"],   # (the first title only:
+             #  a save Champion before the gathering, and every title defense after, skip it - Checks found b18's defense Hall of Fame cut off, 12-06)
              "call": ["Kukui: Come on up, Champion - everyone's waiting!", "(Kukui leads you up the stairs, past the throne...)"],
              "room": ["after", _ax, _ay]})
 _hof.pop("event", None)
+
+# (12-06, Jordan: an item ball drew as a stand-in scientist - Alola's balls had no look of their own, so the figure
+#  lookup fell back to a townsperson. Every "Poke Ball" on Alola's maps - the Electrode posing as one too - wears Black
+#  2's item ball, as Kalos's do.)
+_balls_n = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("text") == "Poke Ball" and not _o.get("_look"):
+                _o["_look"] = "sheet:b2_item_ball.png"
+                _balls_n += 1
+print("  (after closing: %d item balls given the item-ball look)" % _balls_n)
+
+# (12-06, Jordan: who's the Magikarp ferry man? In USUM the S.S. Magikarp is the Seafolk Village chief's boat, and he
+#  takes you across himself: the Exeggutor Island "Boatman" is the chief now. Both wear SoulSilver's old ship captain,
+#  Jordan's pick of the sheets we have.)
+for _mk in ("SEAFOLK_VILLAGE", "EXEGGUTOR_ISLAND"):
+    for _o in _opts19(MAPS[_mk]):
+        if _o.get("text") in ("Boatman", "Seafolk Chief"):
+            _o["text"] = "Seafolk Chief"
+            _o["_look"] = "sheet:hg_captain.png"
+            _ev = _o.get("event") or {}
+            _ev["lines"] = [l.replace("Boatman:", "Chief:") for l in _ev.get("lines") or []]
+# (Faba at Aether Paradise wore the Employees' sheet; his own everywhere else.)
+for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("rooms") or {}).values()):
+    for _o in _opts19(_part):
+        if str(_o.get("text", "")).startswith("Aether Branch Chief Faba"):
+            _o["_look"] = "sheet:al_faba.png"
+
+# (12-06, alola_pilot's one live-scene loop over every place: a walked tile past the scene's edge in the Shady House's
+#  north-west room - beside its doorway - would drop the room to its flat picture. Shut, as alola_holes.json does outdoors.)
+_snw = MAPS["PO_TOWN"]["rooms"]["shady_nw"]
+_snw["art"][7] = _snw["art"][7][:11] + "c" + _snw["art"][7][12:]
+
+# (12-06, Jordan: Mina says she's on the roof - USUM part 22: she greets you "from the roof of the Wailord ship", the
+#  restaurant ship on the village's west side. Ultra Moon's own spot for her is the deck by the village middle. Her spot
+#  now: the deck beside the Wailord ship, drawn up on its roof in 3D (walk_town "perch": [x, y, height] - the roof's
+#  top from the ship's model, about 6.7 tiles over the deck).)
+def _move_person(m, frm, to, extra):
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    i = ns.index((frm[1], frm[0]))
+    opt = m["people"].pop(i)
+    m["art"][frm[1]] = m["art"][frm[1]][:frm[0]] + "." + m["art"][frm[1]][frm[0] + 1:]
+    for c in (opt if isinstance(opt, list) else [opt]):
+        if isinstance(c, dict):
+            c.update(extra)
+    _add_person(m, to[0], to[1], opt)
+
+
+_sv = MAPS["SEAFOLK_VILLAGE"]
+_mina_at = next((x, y) for y, r in enumerate(_sv["art"]) for x, c in enumerate(r) if c == "N"
+                and any(isinstance(o, dict) and o.get("text") == "Mina" for o in (lambda q: q if isinstance(q, list) else [q])(
+                    _sv["people"][sorted((b, a) for b, rr in enumerate(_sv["art"]) for a, cc in enumerate(rr) if cc == "N").index((y, x))])))
+_move_person(_sv, _mina_at, (15, 29), {"perch": [11, 31, -5.9]})
+# ... and when you reach the village middle the camera looks up at her on the roof for her greeting (Jordan's pick:
+# walk_town's scene "look" takes a height now - [x, y, height]), then comes back to you.
+_mina_opt = next(c for o in _sv["people"] for c in (o if isinstance(o, list) else [o])
+                 if isinstance(c, dict) and c.get("text") == "Mina" and "not:al_seafolk_mina" in (c.get("condition") or []))
+_sv.setdefault("scenes", []).append(
+    {"trigger": {"zone": [29, 18, 38, 28]}, "condition": ["not:al_seafolk_mina"], "flag": "al_seafolk_mina",
+     "cast": [{"person": "Mina", "look": [11, 34, -5.9], "lines": list(_mina_opt["event"]["lines"])}]})

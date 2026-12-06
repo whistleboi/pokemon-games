@@ -290,4 +290,46 @@ check(not any(t in ("SECLUDED_SHORE", "ULTRA_SPACE") for a in _sp.values() if is
               for t in [a.get("next_area")] + [o.get("target_area") for o in a.get("route_menu") or [] if isinstance(o, dict)]),
       "nothing leads to them")
 
+
+
+# (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
+#  in the suite that owns it)
+def _fold_a5_finder():
+    import json
+    import pygame
+    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+
+
+    def opts(m):
+        for o in m.get("people") or []:
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict):
+                    yield c
+
+
+    def gifts(m):
+        return [k for o in opts(m) for k in ((o.get("event") or {}).get("gift_item") or {})]
+    print("A5) the Poke Finder")
+    _spots = [(k, o) for k, m in T.items() for o in opts(m) if (o.get("event") or {}).get("minigame") == "poke_finder"]
+    check(len(_spots) == 20, f"USUM's photo spots on the walked maps ({len(_spots)} of 21: the Megamart's is Acerola's trial)")
+    from src.minigames import poke_finder as pf
+    _fr = pygame.Rect(100, 100, 360, 240)
+    check(pf.photo_score([{"x": 280, "y": 220}], _fr, 1.0) > pf.photo_score([{"x": 120, "y": 110}], _fr, 1.0) > 0
+          and pf.photo_score([{"x": 900, "y": 900}], _fr, 1.0) == 0, "a photo scores by how near the middle (none outside the frame)")
+    check(pf.version(0) == 1 and pf.version(1500) == 2 and pf.version(10000) == 3 and pf.version(100000) == 4,
+          "Ver. 2 / 3 / 4 at 1,500 / 10,000 / 100,000 Thumbs-ups")
+    _game_pf = pf.PokeFinder(g, lambda w: None, spot="t_spot", mons=[25, 54])
+    _game_pf._play()
+    for _ in range(pf.SHOTS):
+        _game_pf.flash = 0
+        _game_pf.aim = [_game_pf.mons[0]["x"], _game_pf.mons[0]["y"]]
+        _game_pf.snap()
+    check(_game_pf.phase == "WON" and story.story_flags.get(pf.TOTAL_FLAG, 0) >= _game_pf.likes > 0, f"six photos, Thumbs-ups added ({_game_pf.likes})")
+    story.story_flags.pop(pf.TOTAL_FLAG, None); story.story_flags.pop(pf.BEST_FLAG % "t_spot", None)
+    check(any(o.get("text") == "Trailer" for o in opts(T["PIKACHU_VALLEY"])), "Pikachu Valley's trailer")
+
+
+_fold_a5_finder()
+
 print(f"\n##### {len(fails)} failures")

@@ -1849,7 +1849,7 @@ class WalkTownState(TownWalkUps, CityState):
     def _camera(self):
         px, py = self.player
         if getattr(self, "_cam_focus", None):   # (a scene looking somewhere else: 5.7's camera pans)
-            px, py = self._cam_focus
+            px, py = self._cam_focus[:2]
         elif self.anim > 0:
             k = 1 - self.anim / STEP
             fx, fy = self.anim_from
@@ -2752,11 +2752,13 @@ class WalkTownState(TownWalkUps, CityState):
         sc, _cam = self._live()
         c = [float(v) for v in sc.cam]
         if getattr(self, "_cam_focus", None):   # (a scene looking somewhere else)
-            fx, fy = self._cam_focus
+            fx, fy = self._cam_focus[:2]
         else:
             fx, fy = self._live_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5   # (wz: a Johto room's moved grid put back on the real room, 11-21)
         py = self._live_height(fx, fy)
+        if getattr(self, "_cam_focus", None) and len(self._cam_focus) > 2:   # (a scene's "look": [x, y, height] - up at someone
+            py = float(self._cam_focus[2])                                   #  on a roof: Mina on Seafolk's Wailord ship, 12-06)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         focus = getattr(self, "_cam_focus", None)
         if self._tp_fixed():   # (a town or a room: looking north, never turned - 12-06)
@@ -2766,7 +2768,7 @@ class WalkTownState(TownWalkUps, CityState):
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)))   # (a map's fog; a room indoors - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self)   # (a map's fog; a room indoors; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
@@ -2803,7 +2805,12 @@ class WalkTownState(TownWalkUps, CityState):
             mo = by_pos.get(spot)
             img = self._figure_img(opt, self._live_face(mo.facing if mo else (0, 1)), mo.frame() if mo else 0)
             fx, fy = mo.at() if mo else spot
-            put(img, fx, fy)
+            _perch = opt.get("perch") if isinstance(opt, dict) else None
+            if _perch and img is not None:   # (someone up out of reach - Mina on the Wailord ship's roof, 12-06: drawn up there at
+                _qx, _qy, _qh = float(_perch[0]), float(_perch[1]), float(_perch[2])   # [x, y, height] in 3D; talked to from their spot below)
+                sprites.append((img, (_qx + 0.5, _qh, sc.wz(_qx, _qy) + 0.55), dn.live_height(img, LIVE_SPRITE)))
+            else:
+                put(img, fx, fy)
             if mo and mo.emote > 0:   # (they've noticed you: a "!" over them)
                 emotes.append((fx, fy))
             _ev = next((o["event"] for o in ((opt.get("any") or [opt]) if isinstance(opt, dict) else [])
@@ -2835,7 +2842,12 @@ class WalkTownState(TownWalkUps, CityState):
             way = (tx - bx, ty - by)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
             way = self._live_face(way)
-            put(self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way), ax + (bx - ax) * k, ay + (by - ay) * k)
+            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
+            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
+            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
+            if _dn > 0.1:
+                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
+            put(self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way), _fx, _fy)
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)

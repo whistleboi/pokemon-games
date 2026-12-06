@@ -112,6 +112,7 @@ void base() {
 }
 void main() {
     base();
+    if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
         color = vec4(mix(color.rgb, fog_col, f), color.a);
@@ -206,6 +207,9 @@ class Scene:
             ox, oz = ox + float(data["at_fix"][0]), oz + float(data["at_fix"][1])   # Olivine Lighthouse 2F and 5F, 11-22)
         self.origin = (ox, oz)
         self.bdhc = data["bdhc"] if "bdhc" in data.files else None   # (SoulSilver's own floor heights per zone tile: surfaces())
+        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("ss_3d", "pt_3d")   # (the dark
+        #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
+        #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
         self.parts = []
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
@@ -342,7 +346,7 @@ class Scene:
         offending pixels from the middle (screen right, screen down), [] when the view is whole."""
         img = self.render(size, cam)
         a = pygame.surfarray.pixels3d(img)
-        sky = (0, 0, 0) if self.indoor else GAP if self.bdhc is not None else (150, 190, 235)
+        sky = (0, 0, 0) if self.indoor else GAP if self.gap else (150, 190, 235)
         bad = np.argwhere((a[:, :, 0] == sky[0]) & (a[:, :, 1] == sky[1]) & (a[:, :, 2] == sky[2]))
         del a
         if not len(bad):   # (12-02: even a pixel - Solaceon's north-west corner showed one sliver)
@@ -603,79 +607,85 @@ class Scene:
         return self._covers[key]
 
     def holes(self, tiles):
-        """The tiles given with nothing of the scene under their middles (looked up in _cover_grid)."""
-        grid, ox, oy, flat = self._cover_grid()
-        h, w = grid.shape
-        out = [(x, y) for x, y in tiles if not (0 <= x - ox < w and 0 <= y - oy < h and grid[y - oy, x - ox])]
-        if out and len(flat):   # (the flat triangles: the old float32 test itself, as it always ran - see _cover_grid)
-            p = np.array(out, "f4") + np.float32(0.5)
-            a, b, c = flat[None, :, 0], flat[None, :, 1], flat[None, :, 2]
-            v0, v1, v2 = c - a, b - a, p[:, None, :] - a
-            d00, d01, d11 = (v0 * v0).sum(2), (v0 * v1).sum(2), (v1 * v1).sum(2)
-            d20, d21 = (v2 * v0).sum(2), (v2 * v1).sum(2)
-            den = d00 * d11 - d01 * d01
-            ok = np.abs(den) > 1e-9
-            den = np.where(ok, den, 1.0)
-            u, v = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
-            hit = (ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any(1)
-            out = [t for t, h_ in zip(out, hit) if not h_]
-        return out
-
-    def _cover_grid(self):
-        """Every tile middle (x + 0.5, y + 0.5) with a triangle of the scene under it, worked out once per scene: each
-        triangle tests only the tile middles inside its own box, all at once in numpy (12-06: tile by tile against every
-        triangle took minutes on Galar's 306 x 259 Wild Area, every frame)."""
-        got = self.__dict__.get("_cgrid")
-        if got is not None:
-            return got
-        f4 = self._flat
-        flat = f4[:0]
-        if len(f4):   # (the old tile-by-tile test ran in float32, where a flat triangle - three points in a row - can still
-            # count as a triangle and then passes for nearly any point (u = v = 0): about 75 Kalos / Alola / Galar scenes
-            # have one and have never had holes found. Kept as it was: those few go through that same test in holes())
-            e0, e1 = f4[:, 2] - f4[:, 0], f4[:, 1] - f4[:, 0]
-            e0, e1 = e0.astype("f8"), e1.astype("f8")
-            area = np.abs(e0[:, 0] * e1[:, 1] - e0[:, 1] * e1[:, 0])
-            e2 = e0 - e1
-            long2 = np.maximum(np.maximum((e0 * e0).sum(1), (e1 * e1).sum(1)), (e2 * e2).sum(1))
-            flat = f4[(area < 1e-6) | (area < 1e-3 * long2)]   # (flat, or a thin sliver)
-        tris = np.asarray(f4, "f8")
-        if not len(tris):
-            self._cgrid = (np.zeros((0, 0), bool), 0, 0, flat)
-            return self._cgrid
-        lo = np.ceil(tris.min(1) - 0.5 - 1e-3).astype(np.int64)    # (the first and last tile index whose middle is in
-        hi = np.floor(tris.max(1) - 0.5 + 1e-3).astype(np.int64)   # the triangle's box, x and y)
-        keep = (hi >= lo).all(1)
-        tris, lo, hi = tris[keep], lo[keep], hi[keep]
-        ox, oy = (int(lo[:, 0].min()), int(lo[:, 1].min())) if len(lo) else (0, 0)
-        w = int(hi[:, 0].max()) - ox + 1 if len(hi) else 0
-        h = int(hi[:, 1].max()) - oy + 1 if len(hi) else 0
-        grid = np.zeros((max(h, 0), max(w, 0)), bool)
-        nx, ny = hi[:, 0] - lo[:, 0] + 1, hi[:, 1] - lo[:, 1] + 1
-        cnt = nx * ny
+        """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -
+        the tile-by-tile test over every triangle took seconds on Alola's big towns, enough for a frame to freeze past
+        the hang watch on a slower machine. The old test agreed on every map's tiles.)"""
+        tiles = list(tiles)
+        tris = self._flat
+        if not tiles:
+            return []
+        if len(tris) == 0:
+            return tiles
+        xs = np.array([t[0] for t in tiles], "i8")
+        ys = np.array([t[1] for t in tiles], "i8")
+        x0, y0 = int(xs.min()), int(ys.min())
+        W, H = int(xs.max()) - x0 + 1, int(ys.max()) - y0 + 1
+        hit = np.zeros(H * W, bool)
+        a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   # (32-bit, as the old test: its rounding
+        #  counts a sliver of floor along a seam as ground, and the maps were checked with that)
+        lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")
+        hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")
+        gx0, gy0 = np.maximum(lo[:, 0], x0), np.maximum(lo[:, 1], y0)
+        gx1, gy1 = np.minimum(hi[:, 0], x0 + W - 1), np.minimum(hi[:, 1], y0 + H - 1)
+        nx, ny = gx1 - gx0 + 1, gy1 - gy0 + 1
+        keep = (nx > 0) & (ny > 0)
+        idx = np.nonzero(keep)[0]
+        n = (nx * ny)[idx]
+        CHUNK = 2000000   # (candidate tiles a pass: the memory stays small even for a whole sea's triangles)
         start = 0
-        while start < len(tris):   # (in chunks of about two million tests)
-            end = start + max(1, int(np.searchsorted(np.cumsum(cnt[start:]), 2_000_000)))
-            sl = slice(start, end)
-            n = cnt[sl]
-            ti = np.repeat(np.arange(start, end), n)
-            k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
-            px = lo[ti, 0] + k % nx[ti]
-            py = lo[ti, 1] + k // nx[ti]
-            p = np.stack([px + 0.5, py + 0.5], 1)
-            a, b, c = tris[ti, 0], tris[ti, 1], tris[ti, 2]
-            v0, v1, v2 = c - a, b - a, p - a
-            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
-            d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+        while start < len(idx):
+            stop, tot = start, 0
+            while stop < len(idx) and (tot + n[stop] <= CHUNK or stop == start):
+                tot += int(n[stop])
+                stop += 1
+            ii, nn = idx[start:stop], n[start:stop]
+            t = np.repeat(ii, nn)
+            k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+            px = gx0[t] + k % nx[t]
+            py = gy0[t] + k // nx[t]
+            v0, v1 = c[t] - a[t], b[t] - a[t]
+            w0, w1 = (px + 0.5).astype("f4") - a[t, 0], (py + 0.5).astype("f4") - a[t, 1]
+            d00 = (v0 * v0).sum(1)
+            d01 = (v0 * v1).sum(1)
+            d11 = (v1 * v1).sum(1)
+            d20 = w0 * v0[:, 0] + w1 * v0[:, 1]
+            d21 = w0 * v1[:, 0] + w1 * v1[:, 1]
             den = d00 * d11 - d01 * d01
             ok = np.abs(den) > 1e-9
             den = np.where(ok, den, 1.0)
             u, v = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
-            hit = ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)
-            grid[py[hit] - oy, px[hit] - ox] = True
-            start = end
-        self._cgrid = (grid, ox, oy, flat)
-        return self._cgrid
+            ins = ok & (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)
+            hit[(py[ins] - y0) * W + (px[ins] - x0)] = True
+            start = stop
+        # (flat slivers along seams - zero area, a triangle in name only: the old test's 32-bit rounding counted them as
+        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.)
+        e1, e2 = b - a, c - a
+        cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
+        edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
+        flat = (cross < 1e-3) | (cross < 1e-2 * edge)   # (no area, or long and thin: rounding's playground)
+        left = ~hit[(ys - y0) * W + (xs - x0)]
+        if flat.any() and left.any():
+            P = np.stack([xs[left] + 0.5, ys[left] + 0.5], 1).astype("f4")
+            got_flat = np.zeros(len(P), bool)
+            fa, fb, fc = a[flat], b[flat], c[flat]
+            v0, v1 = fc - fa, fb - fa
+            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+            den = d00 * d11 - d01 * d01
+            ok = np.abs(den) > 1e-9
+            fa, v0, v1, d00, d01, d11, den = fa[ok], v0[ok], v1[ok], d00[ok], d01[ok], d11[ok], den[ok]
+            step = max(1, 4000000 // max(1, len(P)))
+            for s0 in range(0, len(fa), step):
+                sl = slice(s0, s0 + step)
+                w0 = P[None, :, 0] - fa[sl, None, 0]
+                w1 = P[None, :, 1] - fa[sl, None, 1]
+                d20 = w0 * v0[sl, None, 0] + w1 * v0[sl, None, 1]
+                d21 = w0 * v1[sl, None, 0] + w1 * v1[sl, None, 1]
+                u = (d11[sl, None] * d20 - d01[sl, None] * d21) / den[sl, None]
+                v = (d00[sl, None] * d21 - d01[sl, None] * d20) / den[sl, None]
+                got_flat |= ((u >= -1e-3) & (v >= -1e-3) & (u + v <= 1 + 1e-3)).any(0)
+            hit[(ys[left][got_flat] - y0) * W + (xs[left][got_flat] - x0)] = True
+        got = hit[(ys - y0) * W + (xs - x0)]
+        return [t for t, k in zip(tiles, got) if not k]
 
     def _target(self, size):
         ctx = _context()
@@ -721,7 +731,7 @@ class Scene:
         fog = cam.get("fog")
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
-        elif self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
+        elif self.gap and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
@@ -811,7 +821,7 @@ class Scene:
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
-        if self.bdhc is not None and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
+        if self.gap and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
@@ -1094,28 +1104,78 @@ def _close_seams(raw, size, col=GAP, width=3):
     return a.tobytes()
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False):
+CAM_KEEP = 0.6    # (12-06, Jordan: "opt for the angle to shift lower as little as possible instead of snapping to top-down":
+CAM_RISE = 44.0   #  the lowest angle that keeps CAM_KEEP of the camera's distance, never above CAM_RISE outdoors - past
+CAM_NEAR = 4.0    #  that it comes in closer, low behind you, CAM_NEAR tiles at least - rising further only where it must, so
+                  #  you stay in sight; eased - see play_cam)
+CAM_EASE = 0.18
+CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
+
+
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
-    exported as one) none, and the camera higher, looking down more (INDOOR)."""
+    exported as one) none, and the camera higher, looking down more (INDOOR). Something behind you in the way: the
+    lowest angle that keeps most of its distance (CAM_KEEP), rising only to CAM_RISE; past that it stays low and comes in
+    closer (12-06, Jordan: not snapping to top-down, "to allow the player visibility and control for fluid movement").
+    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently."""
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
-    pitches = (t["pitch"], 34.0, 44.0, 56.0, 68.0)
-    dist = t["dist"]
-    if indoor:
-        pitches, dist = (INDOOR["pitch"], 60.0, 70.0), INDOOR["dist"]
+    base, dist = (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"])
+    top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
-    tx, ty, tz = px - math.sin(a) * t["ahead"], py + t["lift"], pz - math.cos(a) * t["ahead"]
-    cam = None
-    for pitch in pitches:   # (something behind you in the way: the camera rises over it first,
-        cam = follow(tx, ty, tz, pitch, dist, yaw, t["fov"])   # keeping its distance, before it comes in closer)
+    me = (px, py + t["lift"], pz)
+
+    def _try(pitch, d):
+        k = min(1.0, d / dist)   # (closer in: looking at you more than ahead of you, so you stay in the picture)
+        tx, ty, tz = px - math.sin(a) * t["ahead"] * k, py + t["lift"], pz - math.cos(a) * t["ahead"] * k
+        c = follow(tx, ty, tz, pitch, d, yaw, t["fov"])
         if sc is None:
-            break
-        eye = sc.clip_eye((px, py + t["lift"], pz), cam["eye"])
-        if eye == cam["eye"]:
-            break
-        cam["eye"] = eye
+            return c, d
+        full = math.dist(c["eye"], me)
+        e = sc.clip_eye(me, c["eye"])
+        c["eye"] = e
+        got = math.dist(e, me)
+        return c, d * (got / full if full > 1e-6 else 1.0)
+
+    pitch, keep = base, dist
+    if sc is not None:
+        tries = []
+        c, got = _try(base, dist)
+        tries.append((base, dist, got))
+        if got < dist * CAM_KEEP and not indoor and not getattr(sc, "gap", False):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
+            for p, d in CAM_LOW:                   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
+                                                   #  Platinum's block worlds, where a low look sees past the edge)
+                c, g2 = _try(p, d)
+                tries.append((p, d, g2))
+                if g2 >= dist * CAM_KEEP:
+                    break
+        if tries[-1][2] < dist * CAM_KEEP:
+            p = base + 4.0
+            while p <= 72.01:
+                c, g2 = _try(p, dist)
+                tries.append((p, dist, g2))
+                if g2 >= dist * CAM_KEEP and p <= top + 0.01:
+                    break
+                p += 4.0
+        ok = [q for q in tries if q[2] >= dist * CAM_KEEP and q[0] <= top + 0.01]
+        near = [q for q in tries if q[2] >= min(CAM_NEAR, dist * CAM_KEEP)]
+        if ok:
+            pitch, keep = ok[0][0], ok[0][2]
+        elif near:   # (nothing clear enough below CAM_RISE: the lowest angle that still keeps CAM_NEAR tiles, coming in closer)
+            q = min(near, key=lambda q: (q[0] > base, abs(q[0] - base)))
+            pitch, keep = q[0], q[2]
+        else:
+            q = max(tries, key=lambda q: (q[2], -q[0]))
+            pitch, keep = q[0], q[2]
+    if state is not None:   # (eased: up and out a little at a time, in at once so it never sees through a wall)
+        was = getattr(state, "_cam_pd", None)
+        if was and abs(was[2] - yaw) < 90 and was[3] == indoor:
+            pitch = was[0] + (pitch - was[0]) * CAM_EASE
+            keep = keep if keep < was[1] else was[1] + (keep - was[1]) * CAM_EASE
+        state._cam_pd = (pitch, keep, yaw, indoor)
+    cam, _got = _try(pitch, keep)
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:

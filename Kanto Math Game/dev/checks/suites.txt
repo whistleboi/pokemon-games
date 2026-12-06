@@ -358,7 +358,7 @@ alola_b15              alola    story
 alola_b16              alola    story
 alola_b17              alola    story
 alola_b18              alola    story
-alola_open             alola    story
+gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
 alola_b19_world        alola    story
 alola_b19_battle       alola    story
 alola_b19_scripts      alola    story
