@@ -50,4 +50,9 @@ class PickListState(GameState):
                     els.append(b)
 
     def draw(self):
-        theme.menu_background(self.game.screen, ACCENT, self.title, self.game.assets.fonts["button"], title_x=176)
+        screen = self.game.screen
+        theme.menu_background(screen, ACCENT, self.title, self.game.assets.fonts["button"], title_x=176)
+        # (12-06, Jordan: "WHICH MOVE?" showed no moves - the game draws no screen's buttons for it, each screen draws its
+        #  own; this one never did, so its choices were there to tap but unseen)
+        for b in [self.btn_back] + self.rows:
+            b.draw(screen)
