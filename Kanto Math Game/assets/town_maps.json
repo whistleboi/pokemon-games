@@ -2635415,6 +2635415,15 @@
   "signs": [],
   "people": [],
   "edge_to": {},
+  "fog3d": {
+   "color": [
+    190,
+    202,
+    210
+   ],
+   "near": 5,
+   "far": 20
+  },
   "scenes": [
    {
     "trigger": "enter",

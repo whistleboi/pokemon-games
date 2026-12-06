@@ -480,9 +480,10 @@ LK = _base("ROUTE_2_LAKESIDE")
 # =================================================================================================== Slumbering Weald
 # Through the gate at Postwick's south-west corner (Shield's a_d0101): Hop runs ahead into the thickening mist; three wild
 # Pokemon on the way (MAIN_EV0140's ENCOUNT_1ST..3RD); the deepest clearing (MAIN_EV0160): the Pokemon in the fog
-# (galar_weald_mist). The east trail end runs into nothing in the file (Shield's own fog hides it): fog3d once the engine
-# has it (asked of Systems, 12-06). The way on to a_d0102 (the deeper Weald, later in the story) is left shut.
+# (galar_weald_mist). The Weald's own mist (fog3d, Systems 12-06): it also hides the east trail end, which runs into
+# nothing in the file - Shield fogs it too. The way on to a_d0102 (the deeper Weald, later in the story) is left shut.
 WD = _base("SLUMBERING_WEALD")
+WD["fog3d"] = {"color": [190, 202, 210], "near": 5, "far": 20}
 _ex, _ey = _door_of("SLUMBERING_WEALD", "POSTWICK")
 WD["art"][_ey][_ex] = "g"
 WD["exits"]["g"] = "POSTWICK"
