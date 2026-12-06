@@ -64,6 +64,7 @@ weather_snow           systems  world,walk
 rides                  systems  world,walk
 world_events           systems  story,quick
 held_more              systems  battle
+eight_ways             systems  world,live3d
 catch_date             systems  saves,quick
 battle_intros          systems  battle,look
 medal_rally            systems  items,quick

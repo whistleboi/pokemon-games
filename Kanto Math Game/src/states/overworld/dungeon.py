@@ -2424,9 +2424,30 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._stops_key, self._stops = key, {tuple(t) for t in (src.get("stops") or [])}
         return self._stops
 
+    def _diag_ok(self, dx, dy):
+        """A diagonal step (12-06, the 8 ways on the 3D maps) is walked only between plain open tiles: the tile and both
+        beside the way walkable, nobody on them, no ledge, crate, ice, current, bridge, water's edge or level edge - never
+        cutting a wall's corner."""
+        f = self.run.floor
+        x, y = self.run.player
+        here, a, b, t = (x, y), (x + dx, y), (x, y + dy), (x + dx, y + dy)
+        for q in (a, b, t):
+            if not f.walkable(*q) or f.mover_at(*q) is not None or f.decor.get(q) or q in f.exits or q in f.bridge                     or q in getattr(f, "ice", ()) or q in getattr(f, "current", {}) or q in (getattr(self, "_stones", None) or ()):
+                return False
+        if here in f.bridge or len({bool(self._on_surf(q)) for q in (here, a, b, t)}) > 1:
+            return False
+        return not any(self._level_edge(p, q) or self._height_edge(p, q) for p, q in ((here, a), (a, t), (here, b), (b, t)))
+
     def step(self, dx, dy):
         if not self._ready():
             return
+        if dx and dy:   # (a diagonal, 12-06: walked where it's plain ground, else the straight step along where you face)
+            if not self._diag_ok(dx, dy):
+                from src.world import third_cam as _tc
+                for s in _tc.side_step(self.facing, (dx, dy)):
+                    if self.run.floor.walkable(self.run.player[0] + s[0], self.run.player[1] + s[1]):
+                        return self.step(*s)
+                return
         if self.sliding and (dx, dy) != self.sliding:  # (no turning on the ice)
             return
         from src.coop import roster
@@ -2437,7 +2458,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if roster.world.occupied(self.game, (self.run.player[0] + dx, self.run.player[1] + dy)):
             self.walk_goal, self.facing = None, (dx, dy)  # (a friend or their Pokemon is standing there)
             return
-        self.facing = (dx, dy)
+        if not (dx and dy):   # (a diagonal keeps your facing: walked facing ahead)
+            self.facing = (dx, dy)
         if not getattr(self, "_rolling", False):
             self.braking = False  # (you moved yourself: off the brake)
         self._clear_boulders()  # (one already pushed aside isn't in the way)
@@ -3805,7 +3827,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if e.type == pygame.KEYDOWN:
             if e.key in self.KEYS:
                 self.walk_goal = None
-                self.step(*self._grav_way(self.KEYS[e.key]))
+                _w = self.KEYS[e.key]
+                if self._dl_live() and not self._grav_q():   # (two arrows held: the diagonal between them, 12-06)
+                    from src.world import third_cam as _tc
+                    _w = _tc.screen_way(self.KEYS, _w)
+                self._grav_hold = None
+                self.step(*self._grav_way(_w))
             elif e.key in (pygame.K_PERIOD, pygame.K_z):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
@@ -3868,6 +3895,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.dialogue_box.visible or self.anim > 0:
             return
         way = held_way(self.KEYS)
+        if way and self._dl_live() and not self._grav_q():   # (two arrows held: the diagonal, 12-06)
+            from src.world import third_cam as _tc
+            way = _tc.screen_way(self.KEYS, way)
         if way:
             self.walk_goal = None
             if self.mode == "MAP":

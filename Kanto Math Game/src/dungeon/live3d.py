@@ -191,7 +191,7 @@ class Scene:
         self.origin = (ox, oz)
         self.bdhc = data["bdhc"] if "bdhc" in data.files else None   # (SoulSilver's own floor heights per zone tile: surfaces())
         self.parts = []
-        solid = []
+        solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
@@ -203,6 +203,8 @@ class Scene:
             kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
+            if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
+                cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
             if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
                 self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
                 # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
@@ -226,7 +228,7 @@ class Scene:
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
         self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
-        self._solid3 = np.concatenate(solid).astype("f8") if solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
+        self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
         self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
         self._covers = {}
         self.lo, self.hi = lo, hi
@@ -238,6 +240,29 @@ class Scene:
         self._sprites = {}
 
     CELL = 4.0
+
+    def ground_under(self, x, z):
+        """The highest upward-facing surface of the ground, buildings or scenery under (x, z) (tiles), or None."""
+        T = self.__dict__.get("_solid3")
+        if T is None or not len(T):
+            return None
+        near = self._solid_near(np.array((x, 0.0, z)), np.array((x, 0.0, z)))
+        if not len(near):
+            return None
+        P = T[near]
+        a, b, c = P[:, 0], P[:, 1], P[:, 2]
+        n = np.cross(b - a, c - a)
+        up = np.abs(n[:, 1]) > 0.35 * np.maximum(1e-9, np.linalg.norm(n, axis=1))
+        d = (b[:, 2] - c[:, 2]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 2] - c[:, 2])
+        ok = up & (np.abs(d) > 1e-9)
+        d = np.where(ok, d, 1.0)
+        u = ((b[:, 2] - c[:, 2]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (z - c[:, 2])) / d
+        v = ((c[:, 2] - a[:, 2]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (z - c[:, 2])) / d
+        w = 1 - u - v
+        hit = ok & (u >= -1e-4) & (v >= -1e-4) & (w >= -1e-4)
+        if not hit.any():
+            return None
+        return float((u * a[:, 1] + v * b[:, 1] + w * c[:, 1])[hit].max())
 
     def _solid_near(self, lo, hi):
         """Indices of the solid triangles whose box meets the cells of the box (lo, hi) (x, z only)."""
@@ -1004,7 +1029,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0):
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:
-            g = sc._top(math.floor(ex), math.floor(ez), "_kind0", max)
+            g = sc.ground_under(ex, ez)
         except Exception:
             g = None
         if g is not None and ey < g + CAM_CLEAR:
