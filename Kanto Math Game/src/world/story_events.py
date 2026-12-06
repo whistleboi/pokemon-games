@@ -57,6 +57,87 @@ EVENTS = {
     # ---------------- Kalos (Pokemon X / Y's opening, the walked pilot 11-29: Vaniville, Aquacorde, Route 2; the scenes:
     # dev/builders/town_maps/kalos.py; X's own teams and levels, kanto_handoff/kalos_map_tools/xcontent.py)
     "xy_starter": {"starter": "KALOS"},
+    # ---------------- Galar (Sword / Shield's opening, the walked pilot 12-06: Postwick, Route 1, Wedgehurst; the scenes:
+    # dev/builders/town_maps/galar.py; Shield's own teams and levels, kanto_handoff/galar_rom_tools/swcontent.py)
+    "galar_starter": {"starter": "GALAR"},
+    "galar_hop_battle": {"flag": "gl_hop_battled", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [831, 810], "levels": [3, 5],
+        "team_choice": {"810": [831, 816], "813": [831, 810], "816": [831, 813]},   # (Wooloo first, then the one weak to yours: Bulbapedia's walkthrough, part 1)
+        "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Hop: Aw, no way! You're a natural - Lee was right about you!"],
+                     "player_lost": ["Hop: Yes! My first win! Don't worry, mate - you'll get me next time."]}}},
+    # (Galar batch 1, 12-06: the Slumbering Weald, Sonia's Pokedex, Route 2, Magnolia, Hop's second battle; src/world/galar_story.py)
+    "galar_weald_wild_1": {"world": "galar_story", "wild_fixed": [819, 3], "flag": "gl_weald_w1"},
+    "galar_weald_wild_2": {"world": "galar_story", "wild_fixed": [821, 4], "flag": "gl_weald_w2"},
+    "galar_weald_wild_3": {"world": "galar_story", "wild_fixed": [819, 4], "flag": "gl_weald_w3"},
+    "galar_weald_mist": {"world": "galar_story", "mist": {"id": 889, "level": 70}, "flag": "gl_weald_mist"},   # (Shield's: Zamazenta)
+    "galar_weald_home": {"lines": ["(You wake up in your own bed. Leon carried you both home.)",
+                                   "(Mum says Leon will be waiting at the research lab in Wedgehurst.)"],
+                         "flag": "gl_weald_done", "heal": True, "travel": "POSTWICK", "land": ["home", 24, 9]},
+    "galar_pokedex": {"lines": ["{player_name}'s Rotom Phone got the Pokedex app!"], "flag": "gl_pokedex"},
+    "galar_r2_balls": {"gift_item": {"balls": 20}, "flag": "gl_r2_balls"},
+    "galar_hop_battle_2": {"flag": "gl_hop_battle_2", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [831, 821, 816], "levels": [6, 5, 8],
+        "team_choice": {"810": [831, 821, 816], "813": [831, 821, 810], "816": [831, 821, 813]},   # (Bulbapedia, part 2)
+        "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Hop: Aw, man! You're the real deal, mate!"],
+                     "player_lost": ["Hop: Yes! See, Lee? I'm ready for the Gym Challenge!"]}}},
+    "galar_band": {"lines": ["(The next morning...)",
+                             "Professor Magnolia: Good morning! I set to work on those Wishing Stars the moment they fell.",
+
+                             "Professor Magnolia: With that band, your Pokemon can Dynamax wherever there's Galar particles -"
+                             " in the stadiums and the Wild Area's dens."],
+                   "gift_item": {"DYNAMAX_BAND": 1}, "flag": "gl_dynamax_band", "heal": True},
+    "galar_swift": {"gift_item": {"TM032": 1}, "flag": "gl_swift"},
+    "galar_train": {"lines": ["(All aboard for Motostoke! The train rattles out of Wedgehurst...)",
+                              "(...then brakes hard, and stops at a little station in the middle of the fields.)"],
+                    "travel": "WILD_AREA", "land_floor": [1, 10, 5], "flag": "gl_train"},
+    # (Galar batch 2, 12-06: the Wild Area south, Motostoke, the opening ceremony; Bulbapedia's walkthrough parts 3-4)
+    "galar_box_link": {"lines": ["{player_name}'s Rotom Phone got the Pokemon Box Link!",
+                                 "(Your boxed Pokemon are a few taps away, wherever you are.)"], "flag": "gl_box_link"},
+    "galar_moto_center": {"lines": ["(Sonia shows you the Rotomi in the corner: your boxes, League Cards and more.)"],
+                          "flag": "gl_moto_center"},
+    "galar_leon_item": {"world": "galar_story", "starter_item": {"810": "MIRACLE_SEED", "813": "CHARCOAL",
+                                                                 "816": "MYSTIC_WATER"}, "flag": "gl_leon_item"},
+    "galar_registered": {"lines": ["(You hand over your endorsement. The receptionist taps a screen...)",
+                                   "Receptionist: You're all signed up for the Gym Challenge! The opening ceremony's here"
+                                   " tomorrow morning. Challengers stay at the Budew Drop Inn - just west of here."],
+                         "flag": "gl_registered"},
+    "galar_yell_1": {"flag": "gl_yell_1", "battle": {
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [2032], "levels": [9],
+        "rewards": {"balls": 2}, "dialogue": {"player_won": ["Grunt: Oi! That's not how it's meant to go!"],
+                                              "player_lost": ["Grunt: Ha! Go home, Challenger!"]}}},
+    "galar_yell_2": {"flag": "gl_yell_2", "battle": {
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [827], "levels": [9],
+        "rewards": {"balls": 2}, "dialogue": {"player_won": ["Grunt: Wha-? You beat me?!"],
+                                              "player_lost": ["Grunt: Team Yell's got this inn sorted!"]}}},
+    "galar_yell_3": {"flag": "gl_yell_3", "heal": True, "battle": {
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [2032], "levels": [9],
+        "rewards": {"balls": 2}, "battle_options": {
+            "double": True,
+            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}",
+                        "team": [831, 821, 816], "levels": [9, 9, 11],
+                        "team_choice": {"810": [831, 821, 816], "813": [831, 821, 810], "816": [831, 821, 813]}},
+            "second_trainer": {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [827],
+                               "levels": [9]}},
+        "dialogue": {"player_won": ["Grunts: Nooo! Not in front of everyone!"],
+                     "player_lost": ["Grunts: Team Yell wins! Again!"]}}},
+    "galar_inn_night": {"lines": ["Receptionist: Welcome to the Budew Drop Inn! Your room's ready, Challenger.",
+                                  "(You fall asleep the moment your head hits the pillow...)", "(The next morning...)"],
+                        "flag": "gl_inn_night", "heal": True},
+    "galar_to_pitch": {"lines": ["League staff: Challengers, this way! Out onto the pitch - the crowd's waiting!"],
+                       "travel": "MOTOSTOKE", "land": ["pitch", 102, 75]},
+    "galar_ceremony_done": {"lines": ["(The ceremony ends to a roar from the stands.)",
+                                      "League staff: Every Challenger can use the Flying Taxi now - anywhere you've been!"],
+                            "flag": "gl_ceremony", "travel": "MOTOSTOKE", "land": [None, 56, 36]},
+    "galar_hop_battle_3": {"flag": "gl_hop_battle_3", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [831, 821, 816], "levels": [11, 12, 14],
+        "team_choice": {"810": [831, 821, 816], "813": [831, 821, 810], "816": [831, 821, 813]},   # (Bulbapedia, part 4)
+        "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Hop: Gah! Beaten again! Right - Turffield's Gym is mine first, you'll see!"],
+                     "player_lost": ["Hop: Yes! The Gym Challenge has started and I'm already ahead!"]}}},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {

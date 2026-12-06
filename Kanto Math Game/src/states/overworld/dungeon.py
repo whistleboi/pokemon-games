@@ -943,6 +943,33 @@ def live_height(img, live_sprite):
     return img.get_height() / TILE * live_sprite
 
 
+_DEX_H = {}
+
+
+def follower_height(mon, img, live_sprite):
+    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
+    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
+    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
+    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+    if not _DEX_H:
+        try:
+            with open(os.path.join("assets", "dex_info.json"), encoding="utf-8") as f:
+                _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
+        except Exception:
+            _DEX_H[0] = 0.0
+    try:   # (a form or colour variant past 1025: its species, when it carries one; else by the picture)
+        pid = int(getattr(mon, "id", 0) or 0)
+        base = int(getattr(mon, "meta_id", 0) or getattr(mon, "species_id", 0) or 0)
+    except (TypeError, ValueError):
+        pid = base = 0
+    metres = _DEX_H.get(pid) or _DEX_H.get(base)
+    if not metres or img is None:
+        return live_height(img, live_sprite)
+    tall = LIVE_PERSON * max(0.35, min(1.4, metres / 1.6))
+    box = img.get_bounding_rect()
+    return tall * img.get_height() / max(1, box.height)
+
+
 def same_kind(new, old):
     """new (a pose's scaled copy of old, say) counts as a person when old does. Returns new."""
     if old is not None and new is not None and old in PERSON_FRAMES:
@@ -2146,7 +2173,25 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """This floor's own "wild_tables" (a room of the map with its own wild Pokemon), else None."""
         layout = self.recipe.get("layout") if isinstance(getattr(self, "recipe", None), dict) else None
         f = layout[core.CURRENT_FLOOR] if layout and 0 <= core.CURRENT_FLOOR < len(layout) else None
-        return (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        own = (f.get("wild_tables") or None) if isinstance(f, dict) else None
+        return own or self._part_tables()
+
+    def _part_tables(self):
+        """The wild tables of the part of the map you stand in, for today's weather (12-06, Galar's Wild Area: one map of
+        many parts, each with Shield's own grass and fishing per weather). The area's "wild_parts": {"rows": a character a
+        tile (the outdoor floor's grid), "tables": {character: {weather: {kind: slots}}}} - weather_fx.today's RAIN / SUN /
+        SAND / SNOW, "NONE" when clear (and for any weather a part has no table of). None off the parts, or in a room."""
+        parts = (getattr(self, "area_data", None) or {}).get("wild_parts")   # (a map without its area's data - the dungeon check's stand-in: no parts)
+        run = getattr(self, "run", None)
+        if not parts or run is None or core.CURRENT_FLOOR != 0:
+            return None
+        x, y = tuple(run.player)[:2]
+        rows = parts.get("rows") or []
+        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        if not own:
+            return None
+        from src.world import weather_fx
+        return {"ALL": own.get(weather_fx.today(self.game, self.area_key) or "NONE") or own.get("NONE") or {}}
 
     def _from_wild_tables(self, rng):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark

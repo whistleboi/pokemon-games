@@ -1676,7 +1676,8 @@ def _tutor_candidates(game, tu, ev):
     from src.pokemon import moves as _mv
     story = game.story_manager
     try:
-        learners = set(_json.load(open(_os.path.join("assets", "tm_learners.json"), encoding="utf-8")).get(tu.get("like") or tu["move"], []))
+        _all = _json.load(open(_os.path.join("assets", "tm_learners.json"), encoding="utf-8"))   # (its "like" move's list and its
+        learners = set(_all.get(tu.get("like") or tu["move"], [])) | set(_all.get(tu["move"], []))   #  own: 12-06, build_tutor_learners)
     except (OSError, ValueError):
         learners = set()
     can = [p for p in story.player_team if p and not getattr(p, "is_egg", False)

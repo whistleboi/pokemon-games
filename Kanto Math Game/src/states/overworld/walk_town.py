@@ -2794,9 +2794,9 @@ class WalkTownState(TownWalkUps, CityState):
         sprites, shadows, emotes = [], [], []
         h = self._live_height
 
-        def put(img, fx, fy):
+        def put(img, fx, fy, tall=None):
             if img is not None:
-                sprites.append((img, (fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55), dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                sprites.append((img, (fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
         people = self._people()
         mos = getattr(self, "motions", {})
@@ -2847,7 +2847,8 @@ class WalkTownState(TownWalkUps, CityState):
             _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
             if _dn > 0.1:
                 _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            put(self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way), _fx, _fy)
+            _li = self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way)
+            put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
