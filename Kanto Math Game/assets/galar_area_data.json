@@ -309,37 +309,10 @@
       "has_gym": false,
       "travel_options": [
         { "text": "Route 1 (to Wedgehurst)", "target_area": "GALAR_ROUTE_1" },
-        { "text": "Slumbering Weald", "target_area": "SLUMBERING_WEALD" }
+        { "text": "Slumbering Weald", "target_area": "SLUMBERING_WEALD", "condition": ["gl_weald_open"] }
       ],
-      "explore_options": [
-        { "text": "Visit Mom", "action": "NPC", "target": "galar_mom_home_1" },
-        {
-          "text": "Chat with Mom (random)",
-          "action": "RANDOM_NPC",
-          "targets": ["galar_mom_home_1", "galar_mom_home_2", "galar_mom_home_3"]
-        },
-        { "text": "Meet Leon", "action": "NPC", "target": "galar_leon_intro", "flag_condition": "not met_leon" }
-      ],
-      "next_area": "GALAR_ROUTE_1",
-      "on_enter_event": {
-        "type": "trainer_battle",
-        "trainer": {
-          "name": "{rival_name}",
-          "class": "PKMN_TRAINER",
-          "sprite": "{rival_character}",
-          "team": [813],
-          "team_choice": { "810": [813], "813": [816], "816": [810] },
-          "rewards": { "balls": 5 },
-          "victory_flag": "defeated_hop_postwick",
-          "dialogue": {
-            "intro": ["galar_hop_intro"],
-            "player_won": ["galar_hop_won"],
-            "player_lost": ["galar_hop_lost"]
-          }
-        },
-        "condition": "has_galar_starter",
-        "flag_check": "defeated_hop_postwick"
-      }
+      "explore_options": [],
+      "next_area": "GALAR_ROUTE_1"
     },
     "WEDGEHURST": {
       "area_type": "town",
@@ -349,16 +322,16 @@
       "has_gym": false,
       "travel_options": [
         { "text": "Route 1 (to Postwick)", "target_area": "GALAR_ROUTE_1" },
-        { "text": "Route 2 (to Wild Area)", "target_area": "GALAR_ROUTE_2" },
-        { "text": "Wild Area", "target_area": "WILD_AREA" },
+        { "text": "Route 2 (to Wild Area)", "target_area": "GALAR_ROUTE_2", "condition": ["gl_hop_battled"] },
+        { "text": "Wild Area", "target_area": "WILD_AREA", "condition": ["gl_hop_battled"] },
         { "text": "Isle of Armor (Train)", "target_area": "ISLE_OF_ARMOR", "condition": "beat_galar_champion" },
         { "text": "Crown Tundra (Train)", "target_area": "CROWN_TUNDRA", "condition": "beat_galar_champion" }
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" },
-        { "text": "Visit Professor Magnolia", "action": "NPC", "target": "galar_magnolia_intro", "flag_condition": "not met_magnolia" },
-        { "text": "Meet Sonia", "action": "NPC", "target": "galar_sonia_intro", "flag_condition": "not met_sonia" }
+        { "text": "Visit Professor Magnolia", "action": "NPC", "target": "galar_magnolia_intro", "flag_condition": "not met_magnolia", "condition": ["gl_hop_battled"] },
+        { "text": "Meet Sonia", "action": "NPC", "target": "galar_sonia_intro", "flag_condition": "not met_sonia", "condition": ["gl_hop_battled"] }
       ],
       "next_area": "GALAR_ROUTE_2",
         "on_enter_event": [
@@ -697,19 +670,10 @@
       "battle_type": "grass",
       "wild_pool_percentages": "GALAR_ROUTE_1_PERCENTAGES",
       "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Youngster Rhys",
-          "class": "YOUNGSTER",
-          "sprite": "youngster.png",
-          "team": [831, 810],
-          "rewards": { "balls": 2 }
-        }
-      ],
+      "trainer_pool": [],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
         { "text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE" },
         { "text": "Postwick", "action": "EXIT", "target_area": "POSTWICK", "condition": "can_exit", "color": "RED" },
         { "text": "Wedgehurst", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED" }
@@ -1219,7 +1183,7 @@
       "reward": "Rare wild Pokémon"
     }
   ],
-  "GALAR_ROUTE_1_PERCENTAGES": {"819": 22, "821": 11, "831": 11, "827": 11, "824": 11, "10": 11, "736": 11, "163": 11},
+  "GALAR_ROUTE_1_PERCENTAGES": {"819": 47, "821": 21, "831": 11, "827": 4, "824": 9, "10": 4, "736": 3, "163": 1},
   "GALAR_ROUTE_2_PERCENTAGES": {"824": 15, "821": 10, "827": 10, "833": 10, "835": 10, "2032": 10, "509": 10, "819": 5, "273": 5, "163": 5, "270": 5, "829": 5},
   "GALAR_ROUTE_3_PERCENTAGES": {"2032": 8, "829": 8, "434": 8, "568": 8, "236": 8, "821": 8, "66": 8, "674": 8, "749": 8, "599": 8, "850": 8, "37": 4, "58": 4},
   "GALAR_ROUTE_4_PERCENTAGES": {"710": 25, "2019": 12, "309": 6, "835": 6, "25": 6, "133": 6, "831": 6, "868": 6, "595": 6, "742": 6, "406": 6, "597": 6},
@@ -1238,6 +1202,9 @@
       "order": 8,
       "subtitle": "GEN 8 / SWORD / SHIELD",
       "start_area": "POSTWICK",
+      "starter_in_town": true,
+      "start_room": ["home", 24, 9],
+      "starter_level": 5,
       "starters": [810, 813, 816],
       "professor": "Leon",
       "intro_text": "galar_leon_starter_intro",

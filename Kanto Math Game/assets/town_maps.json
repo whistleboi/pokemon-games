@@ -2632891,5 +2632891,1525 @@
   },
   "people": [],
   "signs": []
+ },
+ "POSTWICK": {
+  "art": [
+   "ccccccccccccccccccccccc^cccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccc...............",
+   "ccccccccccccccccccccccc...............",
+   "ccccccccccccccccccccccc..N............",
+   "ccccccccccccccccccccccc..c............",
+   "ccccccccccccccccccccccc......NcN......",
+   "ccccccccccccccccccccccc........N..D...",
+   "ccccccccccccccccccccccc.N.............",
+   "cccccccccccccccccccccc................",
+   "cccccccccccccccccccccc...ccccccccccccc",
+   "ccccccccccccccccccccc...cccccccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccc",
+   "cccAD.cccccccccccccN..cccccccccccccccc",
+   "cccc..cccccccccccc...ccccccccccccccccc",
+   "ccccc..ccccccccc....cccccccccccccccccc",
+   "cccccc............cccccccccccccccccccc",
+   "ccccccc.........cccccccccccccccccccccc",
+   "ccccccc.cccccccccccccccccccccccccccccc",
+   "ccccc..ccccccccccccccccccccccccccccccc",
+   "cccc.ccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccccccccccccccccccc",
+   "c...cccccccccccccccccccccccccccccccccc",
+   "...ccccccccccccccccccccccccccccccccccc",
+   "c.cccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "GALAR_ROUTE_1"
+  },
+  "buildings": {
+   "A": "home",
+   "B": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_POSTWICK.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Boy",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "My dad says Leon used to train his Charmander right here in the fields!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_m.png",
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Leon",
+     "action": "EVENT",
+     "_look": "sheet:gl_leon.png",
+     "event": {
+      "starter": "GALAR"
+     },
+     "condition": [
+      "gl_leon_arrived",
+      "not:received_starter_galar"
+     ]
+    },
+    {
+     "text": "Leon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Leon: Have a champion time out there! Wedgehurst first - then Route 2 and the Professor."
+      ]
+     },
+     "_look": "sheet:gl_leon.png",
+     "condition": [
+      "received_starter_galar"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Mum",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mum: Leon's home! Go on, love - he's got a surprise for you both."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "condition": [
+      "gl_leon_arrived",
+      "not:received_starter_galar"
+     ]
+    },
+    {
+     "text": "Mum",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mum: Your very own Pokemon! I'm so proud. Come home whenever you need a rest."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "condition": [
+      "received_starter_galar"
+     ]
+    }
+   ],
+   {
+    "text": "Hop's mum",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hop's mum: Two Trainers from Postwick! Galar had better watch out."
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png",
+    "condition": [
+     "gl_leon_arrived"
+    ]
+   },
+   [
+    {
+     "text": "Hop",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hop: Took your time! Lee's train's due - Wedgehurst, up Route 1!"
+      ]
+     },
+     "_look": "sheet:gl_hop.png",
+     "condition": [
+      "gl_hop_met",
+      "not:gl_leon_arrived"
+     ]
+    },
+    {
+     "text": "Hop",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hop: Lee's got something for us in the garden - go on, you first!"
+      ]
+     },
+     "_look": "sheet:gl_hop.png",
+     "condition": [
+      "gl_leon_arrived",
+      "not:received_starter_galar"
+     ]
+    },
+    {
+     "text": "Hop",
+     "action": "EVENT",
+     "_look": "sheet:gl_hop.png",
+     "event": {
+      "flag": "gl_hop_battled",
+      "heal": true,
+      "battle": {
+       "name": "{rival_name}",
+       "class": "PKMN_TRAINER",
+       "sprite": "{rival_character}",
+       "team": [
+        813
+       ],
+       "levels": [
+        5
+       ],
+       "team_choice": {
+        "810": [
+         813
+        ],
+        "813": [
+         816
+        ],
+        "816": [
+         810
+        ]
+       },
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Hop: Aw, no way! You're a natural - Lee was right about you!"
+        ],
+        "player_lost": [
+         "Hop: Yes! My first win! Don't worry, mate - you'll get me next time."
+        ]
+       }
+      }
+     },
+     "condition": [
+      "received_starter_galar",
+      "not:gl_hop_battled"
+     ]
+    },
+    {
+     "text": "Hop",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hop: Next time I'll win for sure! See you in Wedgehurst!"
+      ]
+     },
+     "_look": "sheet:gl_hop.png",
+     "condition": [
+      "gl_hop_battled"
+     ]
+    }
+   ],
+   {
+    "text": "Farmer",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Mind the Wooloo! They wander all over the village roads."
+     ]
+    },
+    "_look": "sheet:kx_man.png",
+    "no_tag": true
+   }
+  ],
+  "edge_to": {
+   "23,0": [
+    1,
+    28
+   ]
+  },
+  "inside": {
+   "4,17": "home",
+   "34,11": "hop_house"
+  },
+  "rooms": {
+   "home": {
+    "art": [
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "cc.......ccccc.......cccccccc",
+     "cc..cccc.ccccc.cccccccccccccc",
+     "ccc...cccccccc......c......cc",
+     "ccc.cccc.ccccc...cc.c.c...ccc",
+     "ccc...cccccccc....c........cc",
+     "ccc.....ccc...c..N...c.....cc",
+     "ccc........................cc",
+     "ccc........................cc",
+     "ccc.....cccvccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:4,17"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_PLAYER_HOUSE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mum: Morning, love! Hop's been by already - he's waiting for you outside.",
+         "Mum: His brother Leon's coming home today. The Champion himself! Off you go and meet him with Hop."
+        ]
+       },
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "not:gl_hop_met"
+       ]
+      },
+      {
+       "text": "Mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mum: Leon's train gets into Wedgehurst soon. Route 1 is just north of the village!"
+        ]
+       },
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "gl_hop_met",
+        "not:received_starter_galar"
+       ]
+      },
+      {
+       "text": "Mum",
+       "action": "HEAL",
+       "_look": "sheet:kx_woman.png",
+       "condition": [
+        "received_starter_galar"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_woke"
+      ],
+      "flag": "gl_woke",
+      "cast": [],
+      "call": [
+       "(Morning in Postwick. On the telly downstairs, Champion Leon lifts another trophy to a roaring crowd.)"
+      ]
+     }
+    ]
+   },
+   "hop_house": {
+    "art": [
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc",
+     "cc.....ccccccccccccc.cc",
+     "cc.......cccccc......cc",
+     "cc.N.c..cccccc....c.Ncc",
+     "cc..ccc.ccccc^...cc..cc",
+     "cc...c..cc.c..cc....ccc",
+     "cc..................ccc",
+     "ccc......c...cc....cccc",
+     "cccccccccccvccccccccccc",
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:34,11",
+     "^": "ROOM:hop_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HOP_HOUSE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Hop's mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hop's mum: Leon's home at last! Hop's been bouncing off the walls all week."
+        ]
+       },
+       "_look": "sheet:kx_woman_1.png",
+       "condition": [
+        "not:received_starter_galar"
+       ]
+      },
+      {
+       "text": "Hop's mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hop's mum: Both of you with your own Pokemon now! Look after each other out there."
+        ]
+       },
+       "_look": "sheet:kx_woman_1.png",
+       "condition": [
+        "received_starter_galar"
+       ]
+      }
+     ],
+     {
+      "text": "Hop's grandad",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grandad: Leon's trophies take up half the house. Mind you don't knock any over!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "hop_2f": {
+    "art": [
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "c..c...c..^.cccc..ccc",
+     "cc........ccccc...ccc",
+     "cc.........ccc.....cc",
+     "cc.....c....Nc.....cc",
+     "ccc...............ccc",
+     "ccc.................c",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hop_house"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_HOP_HOUSE_2F.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Hop's gran",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gran: Hop dreams of beating his brother one day. He's got a long way to go!"
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      2,
+      17,
+      9,
+      22
+     ]
+    },
+    "condition": [
+     "not:gl_hop_met"
+    ],
+    "flag": "gl_hop_met",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       8,
+       21
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Hop: There you are! Took your time, mate!",
+       "Hop: Lee's train gets into Wedgehurst any minute. The Champion, coming home - let's go and meet him!",
+       "Hop: Route 1's up the top of the village. Race you there!"
+      ],
+      "leave": [
+       24,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_leon_arrived",
+     "not:gl_garden"
+    ],
+    "flag": "gl_garden",
+    "cast": [],
+    "call": [
+     "(Back in Postwick. Leon heads for Hop's garden, a big grin on his face.)"
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      26,
+      8,
+      33,
+      13
+     ]
+    },
+    "condition": [
+     "gl_leon_arrived",
+     "not:received_starter_galar"
+    ],
+    "flag": "gl_gift_shown",
+    "cast": [
+     {
+      "sheet": "gl_leon.png",
+      "from": [
+       29,
+       10
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Leon: Right then! I've brought something back for the two of you.",
+       "Leon: Three Pokemon, all from Galar: Grookey, Scorbunny and Sobble. One each - and you choose first!"
+      ],
+      "then": "event:galar_starter"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "received_starter_galar",
+     "not:gl_hop_battled",
+     "not:gl_hop_battle_on"
+    ],
+    "flag": "gl_hop_battle_on",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       24,
+       12
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Hop: Then I'll take this one - it's got the edge on yours!",
+       "Hop: Come on, our first ever battle! Lee, watch this!"
+      ],
+      "then": "event:galar_hop_battle"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_hop_battled",
+     "not:gl_pilot_end"
+    ],
+    "flag": "gl_pilot_end",
+    "cast": [
+     {
+      "sheet": "gl_leon.png",
+      "from": [
+       29,
+       10
+      ],
+      "to": "player",
+      "heal": true,
+      "lines": [
+       "Leon: What a battle! You two are going to keep each other on your toes.",
+       "Leon: Here - your Pokemon could do with a rest. Good as new!",
+       "Leon: The Gym Challenge needs an endorsement, and that's not something I hand out lightly.",
+       "Leon: Prove yourselves first. Wedgehurst's the place to start - the Pokemon Center, the lab, and Route 2 beyond, where Professor Magnolia lives."
+      ]
+     }
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      4,
+      24
+     ],
+     [
+      2,
+      25
+     ],
+     [
+      3,
+      25
+     ],
+     [
+      1,
+      26
+     ],
+     [
+      2,
+      26
+     ],
+     [
+      3,
+      26
+     ],
+     [
+      0,
+      27
+     ],
+     [
+      1,
+      27
+     ],
+     [
+      2,
+      27
+     ],
+     [
+      1,
+      28
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "gl_weald_open"
+     ]
+    },
+    "lines": [
+     "(A sign on the gate: SLUMBERING WEALD - KEEP OUT. The mist beyond is thick and still.)"
+    ]
+   }
+  ]
+ },
+ "GALAR_ROUTE_1": {
+  "art": [
+   "c.^.ccccccccccc",
+   "c...ccccccccccc",
+   "c...ccccccccccc",
+   "c....cccccccccc",
+   "c.....\"\"\"\".cccc",
+   "c....\"\"\"\"\"...cc",
+   "c...ccc\"\"\"\"\"..c",
+   "c..ccccccc\"\"\"..",
+   "...cccccccc\"\"..",
+   "...ccccccccc\"..",
+   "...ccccccccc\"..",
+   "...ccccccccc...",
+   "...ccccccccc...",
+   "...ccccccccc...",
+   "...ccccccccc...",
+   "...cccccccc\"...",
+   "...ccccccc\"\"\"\".",
+   "...cccccc\"\"\"\"\"c",
+   "...cccc\".\"\"\"\"cc",
+   "c..cc\"\"\"..\"\"ccc",
+   "c...\"\"\"\"\"cccccc",
+   "c...\"\"\"cccccccc",
+   "c...ccccccccccc",
+   "c..cccccccccccc",
+   "c..cccccccccccc",
+   "c..cccccccccccc",
+   "....ccccccccccc",
+   "....ccccccccccc",
+   ".v.cccccccccccc"
+  ],
+  "exits": {
+   "v": "POSTWICK",
+   "^": "WEDGEHURST"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_ROUTE_1.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "1,28": [
+    23,
+    0
+   ],
+   "2,0": [
+    8,
+    37
+   ]
+  }
+ },
+ "WEDGEHURST": {
+  "art": [
+   "cccccccccccccccccccccc>>cccccocccc",
+   "ccccccccccccccccccc...N..ccccocccc",
+   "cccccccccccccccc.N..N....ccccocc.>",
+   "cccccccccccccc...N...........N...c",
+   "ccccccccccccc....N............cccc",
+   "ccccccccccccGD.........ccccccccccc",
+   "ccccccccccc........ccccccccccccccc",
+   "cccccccccccc......cccccccccccccccc",
+   "ccc...ccccccc....ccccccccccccccccc",
+   "c.......cccccc...ccccccccccccccccc",
+   "c................ccccccccccccccccc",
+   "....DN....N.....cccccccccccccccccc",
+   "..........N.....cccccccccccccccccc",
+   "................cccccccccccccccccc",
+   "....N........N...ccccccccccccccccc",
+   ".............N......cccccccccccccc",
+   "cc..cccccccc......D..ccccccccccccc",
+   "cccccccccccc......NNcccccccccc.ccc",
+   "cccccccccccc......c.c...........cc",
+   "ccccccccccccc...cc..............cc",
+   "cccccccccccc....c...............cc",
+   "cccccccccccc...c.................c",
+   "cccccccccccc...c.................c",
+   "cccccccccccc.....................c",
+   "cc......c.......D.......D........c",
+   "cc.....DC.......................cc",
+   "cc..NN..N.cc.NN....NN...........cc",
+   "cc......N...NN.....cc...........cc",
+   "ccc.............cccccccccc......cc",
+   "cccc..........cccccccccccccc....cc",
+   "ccccc......NNccccccccccccccccccccc",
+   "cccccc.....ccccccccccccccccccccccc",
+   "ccccccc....ccccccccccccccccccccccc",
+   "ccccccc....ccccccccccccccccccccccc",
+   "ccccccc...cccccccccccccccccccccccc",
+   "ccccccc..ccccccccccccccccccccccccc",
+   "ccccccc..ccccccccccccccccccccccccc",
+   "ccccccccvccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "GALAR_ROUTE_1",
+   ">": "GALAR_ROUTE_2"
+  },
+  "buildings": {
+   "A": "center",
+   "B": "lab",
+   "C": "gate",
+   "E": "mart",
+   "F": "house",
+   "G": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_WEDGEHURST.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Galar loves its Pokemon battles. Stadiums in every big city!"
+     ]
+    },
+    "_look": "sheet:kx_man_1.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "When I was young, there were no stadiums. Just Trainers and the open fields."
+     ]
+    },
+    "_look": "sheet:kx_gentleman.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Pokemon Center here sells stuff too - the counter's on the right."
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Leon's Charizard is the coolest Pokemon in the whole world!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_f.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Every kid in Galar wants an endorsement for the Gym Challenge."
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Wooloo are soooo fluffy!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Champion grew up just down the road in Postwick, you know."
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Wild Area's past the station. Grown-ups say it's full of strong Pokemon!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "When I was young, there were no stadiums. Just Trainers and the open fields."
+     ]
+    },
+    "_look": "sheet:kx_gentleman.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Raising Pokemon is all about patience. And a good brush."
+     ]
+    },
+    "_look": "sheet:kx_breeder_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Wedgehurst's a quiet town, but we love a good battle on the telly."
+     ]
+    },
+    "_look": "sheet:kx_lady.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "There's an old tale about a hero and two great Pokemon..."
+     ]
+    },
+    "_look": "sheet:kx_lady.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Slumbering Weald? Best stay well clear of it."
+     ]
+    },
+    "_look": "sheet:kx_gentleman.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Pokemon Center here sells stuff too - the counter's on the right."
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Professor Magnolia lives up on Route 2. She studies Dynamax!"
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Pokemon Center here sells stuff too - the counter's on the right."
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Slumbering Weald? Best stay well clear of it."
+     ]
+    },
+    "_look": "sheet:kx_gentleman.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Wild Area's past the station. Grown-ups say it's full of strong Pokemon!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Training's all about the basics. Run, battle, eat, sleep!"
+     ]
+    },
+    "_look": "sheet:kx_blackbelt.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Postwick's sheep farms go back generations. Wooloo wool's the best in Galar."
+     ]
+    },
+    "_look": "sheet:kx_man.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "My Yamper always barks at the trains. Silly thing."
+     ]
+    },
+    "_look": "sheet:kx_woman.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Do you have a Pokemon? Can I see?"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_f.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I watched Leon's match on telly three times!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm gonna be Champion like Leon when I grow up!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm gonna be Champion like Leon when I grow up!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_m.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Wild Area's past the station. Grown-ups say it's full of strong Pokemon!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png",
+    "no_tag": true
+   }
+  ],
+  "edge_to": {
+   "8,37": [
+    2,
+    0
+   ]
+  },
+  "rooms": {
+   "center": {
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccc....ccccN....ccc",
+     "ccc....ccccc.N..ccc",
+     "ccc.N...........ccc",
+     "ccc...N......Nc.ccc",
+     "ccc............cccc",
+     "ccccc..........cccc",
+     "cccc..c....cc..cccc",
+     "ccccccc..vccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,16"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Cafe waiter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Waiter: Every Pokemon Center in Galar has a little cafe. Do stop for a cuppa!"
+       ]
+      },
+      "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Young man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "That big screen shows the Champion Cup matches. The whole town crowds in!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The shop counter sells Poke Balls and Potions. And you can heal for free!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "lab": {
+    "art": [
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccc....ccccccc.cccccccccc",
+     "ccccccc....ccccccc.ccc.cccccc",
+     "ccccccc............cc.N.ccccc",
+     "ccccccc....cccccc.....ccccccc",
+     "cccccccc..c.........ccccccccc",
+     "cccccccc.c.............cccccc",
+     "cccccccc.c...........cccccccc",
+     "cccccccc.c...cccccccc.ccccccc",
+     "cccccccc.c...cccccccccccccccc",
+     "cccccccc.c...cccccccccccccccc",
+     "cccccccc.c...cccccccccccccccc",
+     "ccccccccc....cccccccccccccccc",
+     "ccc.cccc.....cccccccccccccccc",
+     "ccc.c.c......cccccccccccccccc",
+     "ccc.cccc.....cccccccccccccccc",
+     "ccc.cccc.....cccccccccccccccc",
+     "ccc..c.cc....cccccccccccccccc",
+     "ccccccccc....cccccccccccccccc",
+     "cccccccccc.vccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:24,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_LAB.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Lab notice",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Pokemon Research Lab, Wedgehurst. The professor's assistant is out on Route 2 today.)"
+       ]
+      },
+      "_look": "unseen"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "station": {
+    "art": [
+     "cccccccccccccc",
+     "cc.ccc..c....c",
+     "c.........N..c",
+     "c............c",
+     "c............c",
+     "c...N.......cc",
+     "ccccccccccv.cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:7,25"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_STATION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Station staff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Staff: Trains to Motostoke run from here - but the line's for Gym Challengers and ticket holders today."
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Traveller",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I came all the way from Hammerlocke to see the Champion step off the train!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "boutique": {
+    "art": [
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccc..cccc",
+     "ccc......c..c.cc",
+     "ccc....N.c...ccc",
+     "ccc....ccc...ccc",
+     "ccc....ccc...ccc",
+     "ccc.cc....cc.ccc",
+     "ccc..N....c..ccc",
+     "ccc...........cc",
+     "ccccccc.vccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:4,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_BOUTIQUE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Boutique clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome! New clothes come in once you've been on a journey or two. Do come back!"
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm getting a cap just like Leon's. Except not as big."
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_1": {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccc.ccccccc",
+     "ccc....ccccccc",
+     "ccc.cc.......c",
+     "cccNcc.cc...cc",
+     "cc..........cc",
+     "cc.v........cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:16,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_HOUSE_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My Yamper sleeps under the table all day. Then barks all night!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "house_2": {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccc.ccccccc",
+     "ccc....ccccccc",
+     "ccc.cc.......c",
+     "ccc.ccNcc.N.cc",
+     "cc..........cc",
+     "cc.v........cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:13,5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_WEDGEHURST_HOUSE_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Wild Area's beyond the station, past Route 2's lake. Wild weather, wild Pokemon!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Old woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Leon used to come past here every day as a boy, Charmander at his heels."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "inside": {
+   "18,16": "center",
+   "24,24": "lab",
+   "7,25": "station",
+   "4,11": "boutique",
+   "16,24": "house_1",
+   "13,5": "house_2"
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "gl_hop_met",
+     "not:gl_leon_arrived"
+    ],
+    "flag": "gl_leon_arrived",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       9,
+       29
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Hop: You made it! Look at the crowd - the whole town's turned out for Lee!",
+       "(The train pulls in. The station doors open, and out steps a man in a bright cape.)"
+      ]
+     },
+     {
+      "sheet": "gl_leon.png",
+      "from": [
+       8,
+       25
+      ],
+      "to": "player",
+      "lines": [
+       "Leon: Hop! Look at you, you've grown! And you must be the friend he never stops talking about.",
+       "Leon: Everyone, thanks for the welcome! But I've a little surprise waiting back in Postwick.",
+       "Leon: Come on, you two - to Hop's garden! I'll see you there."
+      ],
+      "leave": [
+       8,
+       37
+      ]
+     },
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       9,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: A surprise! Back to Postwick - come on!"
+      ],
+      "leave": [
+       8,
+       37
+      ]
+     }
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      22,
+      0
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      33,
+      2
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "gl_hop_battled"
+     ]
+    },
+    "lines": [
+     "(Route 2 lies ahead. Better meet Leon first - and get a Pokemon of your own!)"
+    ]
+   }
+  ]
  }
 }

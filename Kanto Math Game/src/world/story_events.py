@@ -57,6 +57,15 @@ EVENTS = {
     # ---------------- Kalos (Pokemon X / Y's opening, the walked pilot 11-29: Vaniville, Aquacorde, Route 2; the scenes:
     # dev/builders/town_maps/kalos.py; X's own teams and levels, kanto_handoff/kalos_map_tools/xcontent.py)
     "xy_starter": {"starter": "KALOS"},
+    # ---------------- Galar (Sword / Shield's opening, the walked pilot 12-06: Postwick, Route 1, Wedgehurst; the scenes:
+    # dev/builders/town_maps/galar.py; Shield's own teams and levels, kanto_handoff/galar_rom_tools/swcontent.py)
+    "galar_starter": {"starter": "GALAR"},
+    "galar_hop_battle": {"flag": "gl_hop_battled", "heal": True, "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [813], "levels": [5],
+        "team_choice": {"810": [813], "813": [816], "816": [810]},   # (Hop takes the one strong against yours)
+        "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Hop: Aw, no way! You're a natural - Lee was right about you!"],
+                     "player_lost": ["Hop: Yes! My first win! Don't worry, mate - you'll get me next time."]}}},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {
