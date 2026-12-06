@@ -76,7 +76,7 @@
     ]
   },
   "figures": {
-    "AETHER_PARADISE:Aether Branch Chief Faba": {"sheet": "al_aether_m.png"},
+    "AETHER_PARADISE:Aether Branch Chief Faba": {"sheet": "al_faba.png"},
     "AETHER_PARADISE:Aether Employee": {"sheet": "al_aether_m.png"},
     "AETHER_PARADISE:Boy": {"sheet": "kx_schoolboy.png"},
     "AETHER_PARADISE:Clerk": {"sheet": "kx_clerk.png"},
@@ -257,6 +257,7 @@
     "EXEGGUTOR_ISLAND:Exeggutor": {"pokemon": 2017},
     "EXEGGUTOR_ISLAND:Kahuna Hapu": {"sheet": "al_hapu.png"},
     "EXEGGUTOR_ISLAND:Poke Ball": {"sheet": "b2_item_ball.png"},
+    "EXEGGUTOR_ISLAND:Seafolk Chief": {"sheet": "hg_captain.png"},
     "FARTHEST_HOLLOW:Poke Ball": {"sheet": "b2_item_ball.png"},
     "HAINA_DESERT:Poke Ball": {"sheet": "b2_item_ball.png"},
     "HANO_BEACH:Leafeon User Linnea": {"sheet": "kx_ace_f.png"},
@@ -592,6 +593,7 @@
     "SEAFOLK_VILLAGE:Mina": {"sheet": "al_mina.png"},
     "SEAFOLK_VILLAGE:Nanu": {"sheet": "al_nanu.png"},
     "SEAFOLK_VILLAGE:Nurse": {"sheet": "al_nurse.png"},
+    "SEAFOLK_VILLAGE:Seafolk Chief": {"sheet": "hg_captain.png"},
     "SEAFOLK_VILLAGE:Sylveon User Kira": {"sheet": "kx_ace_f.png"},
     "SEAFOLK_VILLAGE:Teen": {"sheet": "kx_teenager.png"},
     "SEAFOLK_VILLAGE:Veteran": {"sheet": "kx_veteran_f.png"},

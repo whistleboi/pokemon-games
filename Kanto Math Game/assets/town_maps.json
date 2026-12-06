@@ -2509458,7 +2509458,7 @@
       {
        "text": "Aether Branch Chief Faba",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_a2_multi1",
@@ -2509584,7 +2509584,7 @@
          "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!"
         ]
        },
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_a2_multi1",
@@ -2509958,7 +2509958,7 @@
       {
        "text": "Aether Branch Chief Faba",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "not:al_faba1"
@@ -2510001,7 +2510001,7 @@
          "Faba: Whatever you're looking for... it's down in the labs. Take the lift to B2F and leave me be."
         ]
        },
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_aether2",
         "al_faba1"
@@ -2535856,7 +2535856,8 @@
      },
      "condition": [
       "not:al_hope_hapu"
-     ]
+     ],
+     "_look": "sheet:hg_captain.png"
     },
     {
      "text": "Seafolk Chief",
@@ -2535874,7 +2535875,8 @@
        21,
        72
       ]
-     }
+     },
+     "_look": "sheet:hg_captain.png"
     }
    ]
   ],
@@ -2538868,11 +2538870,11 @@
    ],
    [
     {
-     "text": "Boatman",
+     "text": "Seafolk Chief",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Boatman: Back to Seafolk? All aboard the S.S. Magikarp!"
+       "Chief: Back to Seafolk? All aboard the S.S. Magikarp!"
       ],
       "travel": "SEAFOLK_VILLAGE",
       "land": [
@@ -2538880,7 +2538882,8 @@
        40,
        59
       ]
-     }
+     },
+     "_look": "sheet:hg_captain.png"
     }
    ]
   ],

@@ -390,3 +390,19 @@ for _mk, _mm in MAPS.items():
                 _o["_look"] = "sheet:b2_item_ball.png"
                 _balls_n += 1
 print("  (after closing: %d item balls given the item-ball look)" % _balls_n)
+
+# (12-06, Jordan: who's the Magikarp ferry man? In USUM the S.S. Magikarp is the Seafolk Village chief's boat, and he
+#  takes you across himself: the Exeggutor Island "Boatman" is the chief now. Both wear SoulSilver's old ship captain,
+#  Jordan's pick of the sheets we have.)
+for _mk in ("SEAFOLK_VILLAGE", "EXEGGUTOR_ISLAND"):
+    for _o in _opts19(MAPS[_mk]):
+        if _o.get("text") in ("Boatman", "Seafolk Chief"):
+            _o["text"] = "Seafolk Chief"
+            _o["_look"] = "sheet:hg_captain.png"
+            _ev = _o.get("event") or {}
+            _ev["lines"] = [l.replace("Boatman:", "Chief:") for l in _ev.get("lines") or []]
+# (Faba at Aether Paradise wore the Employees' sheet; his own everywhere else.)
+for _part in [MAPS["AETHER_PARADISE"]] + list((MAPS["AETHER_PARADISE"].get("rooms") or {}).values()):
+    for _o in _opts19(_part):
+        if str(_o.get("text", "")).startswith("Aether Branch Chief Faba"):
+            _o["_look"] = "sheet:al_faba.png"
