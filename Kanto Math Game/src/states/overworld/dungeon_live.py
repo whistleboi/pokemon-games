@@ -211,10 +211,10 @@ class RouteLive:
         h = self._dl_height
         sprites, shadows, emotes = [], [], []
 
-        def put(img, fx, fy, lift=0.0):
+        def put(img, fx, fy, lift=0.0, tall=None):
             if img is not None:
                 from src.states.overworld.dungeon import live_height
-                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
         for (x, y), what in f.decor.items():   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
@@ -304,7 +304,9 @@ class RouteLive:
             _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
             if _dn > 0.1:
                 _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            put(self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way), _fx, _fy)
+            _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
+            from src.states.overworld.dungeon import follower_height
+            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []

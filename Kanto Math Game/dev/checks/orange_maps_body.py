@@ -1685,4 +1685,14 @@ check("47,13" not in _tm["TARROCO_ISLAND"]["edge_to"] and "40,0" not in _tm["MIK
       "...Tarroco's east sand strip and Mikan's north strip are no longer ways in from the sea")
 
 
+# ---------------------------------------------------------------- 33. swimmers in the water, the rest on land (12-06, Jordan)
+# Kanto's scan (kanto_maps 12-06), with one change: 5.7's Fishermen stand on a sandbar's edge tile with the sea on two
+# sides (Barny on Route 50, Ned on Route 53, Chip on Route 54 - checked on 5.7's own picture), so a land trainer is wrong
+# only with no land beside them at all, a Swimmer only with no water beside them.
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _seen_tr = ls_trainers(BUILT, _tm, ls_pool_classes(), rule="none_beside")
+_mon_wrong, _ = ls_mons(BUILT, _tm, rule="none_beside")
+check(_seen_tr > 100 and not _wrong, f"Orange: every Swimmer is in the water and every other trainer on land ({_seen_tr} looked at) {_wrong[:6]}")
+check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
+
 print(f"##### {len(fails)} failures")

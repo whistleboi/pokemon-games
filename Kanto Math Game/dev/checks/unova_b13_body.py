@@ -539,6 +539,24 @@ _tr = [a for p in tmaps["PAST_NACRENE_CITY"]["rooms"]["house_se"]["people"] for 
 check(any("unova_version:WHITE_2" in a["condition"] and a["event"]["trade"]["nickname"] == "Lillil" for a in _tr),
       "the past's trades follow the past's version: Black's Lillil for a White 2 player")
 
+print("20) land and sea (12-06, Jordan's check from Kanto): swimmers in the water, everyone else on land; bridges over water walkable")
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _ = ls_trainers(SP, tmaps, cls=lambda k, w: w.upper())
+check(not _wrong, f"Unova, both eras: every Swimmer in the water and every other trainer on land {_wrong[:6]}")
+_r13 = tmaps["PAST_UNOVA_ROUTE_13"]["art"]
+check(all(_r13[y][x] in "|X" for x in (46, 47, 48) for y in (65, 66, 67)) and _r13[66][48] == "X"
+      and all(tmaps[k]["art"][y][x] == c for k, x, y, c in (("UNOVA_ROUTE_13", 47, 66, "|"), ("HUMILAU_CITY", 23, 11, ";"),
+                                                          ("UNOVA_ROUTE_23", 106, 23, "|"))),
+      "the file's decks over water are bridges (bridges.decks, 12-06): Artist Zach on Route 13's planks, Humilau's pier, Route 23's crossings")
+
+_st = town("PAST_UNOVA_ROUTE_13", (46, 64))
+_path = []
+for _ in range(4):   # (south along the planks, over the river, to the island)
+    _st.npc_active = False; _st.anim = 0; _st.walk_goal = None
+    _st._step_tile(0, 1); _path.append(tuple(_st.player))
+_uts("past_r13_bridge.png")
+check(_path[-1] == (46, 68), f"...walked across it: south over the river to the island ({_path})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

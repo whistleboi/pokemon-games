@@ -59,6 +59,7 @@ galar_tools	10	2026-12-06
 guide_exits	12	2026-11-24
 gym_tms	10	2026-11-24
 held_more	16	2026-12-02
+hisui_b9	92	2026-12-06
 hisui_engine	20	2026-12-01
 hisui_live3d	93	2026-12-06
 hisui_tools	13	2026-12-01
@@ -133,7 +134,7 @@ orange_canon	0	2026-11-24
 orange_events	45	2026-12-06
 orange_forms	38	2026-12-06
 orange_gates	94	2026-11-24
-orange_maps	873	2026-12-06
+orange_maps	875	2026-12-06
 orange_postgame	14	2026-12-06
 orange_story	31	2026-12-06
 orre_b1	49	2026-11-24
@@ -184,7 +185,7 @@ sinnoh_barry	19	2026-11-24
 sinnoh_folk	74	2026-11-24
 sinnoh_gates	77	2026-11-24
 sinnoh_live3d	1446	2026-12-06
-sinnoh_maps	206	2026-11-25
+sinnoh_maps	220	2026-12-06
 sinnoh_played	17	2026-11-24
 sinnoh_start	41	2026-11-24
 slots	28	2026-11-24
@@ -202,7 +203,7 @@ unova_b11c	14	2026-11-25
 unova_b12a	43	2026-11-25
 unova_b12b	14	2026-11-25
 unova_b12c	284	2026-11-29
-unova_b13	9	2026-11-29
+unova_b13	130	2026-12-06
 unova_b2	62	2026-11-24
 unova_b3a	68	2026-11-24
 unova_b4a	50	2026-11-24

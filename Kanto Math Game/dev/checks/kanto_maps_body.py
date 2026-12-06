@@ -2167,57 +2167,13 @@ check(not _shiny.get("color") and _shiny.get("condition") == "received_pokedex_k
 # own spot (X) hides its ground, so its four neighbours decide: water on most sides is the sea. Swimmers, Tubers, Sis and Bro (their
 # sprites are a head in the water, a child in a float ring) must be in the sea; any other trainer, and every Pokemon or
 # person standing on a map (N), must not be - except Water and Flying Pokemon, and sea-only kinds stay off the land.
-_SEA_C = art_sea = "o[]{}:~q"
-_pool_cls = {}
-for _sec in g.loader.area_data.values():
-    for _k, _a in (_sec.items() if isinstance(_sec, dict) else []):
-        for _t in (_a.get("trainer_pool") or []) if isinstance(_a, dict) else []:
-            if isinstance(_t, dict) and _t.get("name"):
-                _pool_cls.setdefault(_k, {})[_t["name"]] = str(_t.get("class") or "").upper()
-
-
-def _ground(a, x, y):
-    s = l = 0
-    for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-        if 0 <= v < len(a) and 0 <= u < len(a[v]):
-            c = a[v][u]
-            s, l = (s + 1, l) if c in _SEA_C else (s, l + 1) if c not in "cX#N" else (s, l)
-    return "sea" if s > l else "land" if l > s else "edge"
-
-
-_wrong = []
-for _key in BUILT:
-    _t0 = _tm.get(_key) or {}
-    for _nm, _m in [(_key, _t0)] + [(f"{_key}@{_rn}", _r) for _rn, _r in (_t0.get("rooms") or {}).items()]:
-        _a = _m.get("art") or []
-        _xs = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"]
-        for (x, y), _w in zip(_xs, _m.get("trainer_spots") or []):
-            _c = _pool_cls.get(_key, {}).get(_w if isinstance(_w, str) else "", "")
-            _swim, _gr = any(k in _c for k in ("SWIMMER", "TUBER", "SIS_AND_BRO")), _ground(_a, x, y)   # (Sis and Bro: a swimming pair)
-            if _c and ((_swim and _gr == "land") or (not _swim and _gr == "sea")):
-                _wrong.append(f"{_nm} {_w} ({x}, {y}) on {_gr}")
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_wrong, _ = ls_trainers(BUILT, _tm, ls_pool_classes())
 check(not _wrong, f"Kanto and Sevii: every Swimmer and Tuber is in the water and every other trainer on land {_wrong[:6]}")
 check([tuple(_xs) for _xs in [[(x, y) for y, r in enumerate(_tm["KANTO_ROUTE_19"]["art"]) for x, c in enumerate(r) if c == "X"][:2]]] == [((16, 11), (12, 14))]
       and _tm["KANTO_ROUTE_19"]["trainer_spots"][:2] == ["Reece", "Richard"],
       "Route 19's Swimmers Reece and Richard swim off the beach (16, 11) and (12, 14), not on the sand (Jordan 12-06)")
-_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170, 171, 211, 223, 224, 226, 230, 318, 319, 320, 321,
-             349, 350, 366, 367, 368, 369, 370, 382}   # (fish, jellyfish, shells, Lapras: none of them walks on land)
-_mon_wrong = []
-for _key in BUILT:
-    _t0 = _tm.get(_key) or {}
-    for _nm, _m in [(_key, _t0)] + [(f"{_key}@{_rn}", _r) for _rn, _r in (_t0.get("rooms") or {}).items()]:
-        _a = _m.get("art") or []
-        _ns = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N"]
-        for (x, y), _p in zip(_ns, _m.get("people") or []):
-            for _o in (_p if isinstance(_p, list) else [_p]):
-                _lk = str(_o.get("_look") or "") if isinstance(_o, dict) else ""
-                if not _lk.startswith("mon:") or not _lk[4:].split(":")[0].split("_")[0].isdigit():
-                    continue
-                _i = int(_lk[4:].split(":")[0].split("_")[0])
-                _ty = [str(t).lower() for t in (mk(_i).types or [])]
-                _gr = _ground(_a, x, y)
-                if (_i in _SEA_ONLY and _gr == "land") or (_gr == "sea" and _i not in _SEA_ONLY and not {"water", "flying"} & set(_ty)):
-                    _mon_wrong.append(f"{_nm} {_o.get('text')} #{_i} ({x}, {y}) on {_gr}")
+_mon_wrong, _ = ls_mons(BUILT, _tm)
 check(not _mon_wrong, f"Kanto and Sevii: no sea Pokemon standing on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
 
 
