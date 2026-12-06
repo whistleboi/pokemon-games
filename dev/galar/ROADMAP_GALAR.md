@@ -77,6 +77,11 @@ the menu era (questions 4).
   `instance_obj.gfpak` (13 MB), skybox, lightpreset, data_table; `bin/field/param/symbol_encount*` (overworld wild
   Pokemon), `bin/appli/townmap`, `bin/trainer/*` (315 trainers), `bin/script/amx`, `bin/message/English`.
 - Models are **GFBMDL** (Gen 8's older format, before PLA's Trinity): a new reader, the one big new tool.
+- **12-06 (galar-2, side-session-notes/galar2_step0_findings.md):** units are cm; V runs up (as PLA). Shield ships **real
+  collision**: `a_XXXX_00_floor.gfbcol` = the mesh you can stand on, tagged by surface (dirt, cobbles, grass, lawn, rock,
+  pond, river...), + `_wall.gfbcol` sheets (plain, surf edge / entry). The walk grid = floor (not water) under the tile
+  and no wall across it; no geometry guessing. **The pilot is one field area, a_0101** (Postwick, Route 1, Wedgehurst +
+  station, Route 2, Slumbering Weald); zones named by FNV-1a-64 of "z_t0101" etc. Paths are 4-8 m = 2-4 tiles at 2 m.
 
 ## Step 0. Tools (helper's first job; folder `kanto_handoff/galar_rom_tools/`)
 Carried from `hisui_rom_tools` (imported, not copied): plafs (NSP / NCA / RomFS - add Shield's paths, and the update's
@@ -190,7 +195,8 @@ Exact names and who stands where come from the file (0h) before Jordan is asked 
 `questions/GALAR.md` 1-10, asked as cards by the hub.
 
 ## Risks (honest)
-- Ground / collision: SwSh's field format is less studied than PLA's (0c). Fallback = geometry grid (worked for PLA).
+- Ground / collision: solved 12-06 (the file's own floor / wall collision). Still to watch: 2-4 tile wide paths at 2 m
+  may feel narrow - the measurement picture shows it.
 - GFBMDL is a second model reader (Trinity's doesn't carry over): 1-2 session-days for 0b.
 - The Wild Area is one huge area: cut by its named zones; the scene size cap matters.
 - DLC needs the update NSP dumped from Jordan's own Switch (questions 2); Sword-only Leaders need sheets with no file.
