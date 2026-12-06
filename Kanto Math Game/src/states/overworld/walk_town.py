@@ -1076,7 +1076,15 @@ class WalkTownState(TownWalkUps, CityState):
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
             if not hold or hold[0] != (dx, dy):
                 hold = self._tp_hold = ((dx, dy), third_cam.key_way(self.facing, (dx, dy)))
-            return self._step_tile(*hold[1])
+            wx, wy = hold[1]
+            if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
+                if self._diag_ok(wx, wy):
+                    return self._step_tile(wx, wy)
+                for s in third_cam.side_step(self.facing, (wx, wy)):
+                    if self._open((self.player[0] + s[0], self.player[1] + s[1])):
+                        return self._step_tile(*s)
+                return
+            return self._step_tile(wx, wy)
         turned = self._curve_step(dx, dy) if by_key else None   # (the avenue: along its curve, by the camera's way)
         if turned is not None:
             key = (dx, dy)
@@ -1148,10 +1156,30 @@ class WalkTownState(TownWalkUps, CityState):
         self.walk_goal = None
         return True
 
+    def _diag_ok(self, dx, dy):
+        """A diagonal step (12-06, the 8 ways) is walked only between plain open tiles: the tile and both beside the way,
+        no door, way out, sign, person, bar, bridge, ledge, ice or level edge - never cutting a wall's corner."""
+        x, y = self.player
+        here, a, b, t = (x, y), (x + dx, y), (x, y + dy), (x + dx, y + dy)
+        if getattr(self, "turnstiles", None) or getattr(self, "cocoons", None) or getattr(self, "_slide", None):
+            return False
+        people = self._people()
+        spans = getattr(self, "bridge", None) or {}
+        for q in (a, b, t):
+            if not self._open(q) or q in self.exits or q in self.doors or q in self.signs or q in people                     or q in getattr(self, "barred", {}) or q in spans:
+                return False
+            ch = self.grid[q[1]][q[0]] if getattr(self, "grid", None) else "."
+            if ch in "%0279$/m" or ch in __import__("src.dungeon.art", fromlist=["LEDGES"]).LEDGES:
+                return False
+        if here in spans:
+            return False
+        return not any(self._level_edge(p, q) for p, q in ((here, a), (a, t), (here, b), (b, t)))
+
     def _step_tile(self, dx, dy):
-        self.facing = (dx, dy)
+        if not (dx and dy):   # (a diagonal keeps your facing: you walk it facing ahead, 12-06)
+            self.facing = (dx, dy)
         to = (self.player[0] + dx, self.player[1] + dy)
-        _coc = getattr(self, "cocoons", None) and self.cocoons.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}[(dx, dy)]))
+        _coc = getattr(self, "cocoons", None) and self.cocoons.get("%d,%d,%s" % (to[0], to[1], {(0, -1): "u", (0, 1): "d", (-1, 0): "l", (1, 0): "r"}.get((dx, dy), "")))
         if _coc and (len(_coc) < 5 or not _coc[4] or self._check_menu_condition(_coc[4])):
             return self._cocoon_ride(_coc)
         if getattr(self, "turnstiles", None):
@@ -1925,7 +1953,8 @@ class WalkTownState(TownWalkUps, CityState):
                 if e.key in KEYS:
                     self.walk_goal = None
                     self._tp_hold = None   # (a new press: its way from where you face now)
-                    self.step(*KEYS[e.key], by_key=True)
+                    from src.world import third_cam as _tc   # (two arrows held: the diagonal, 12-06)
+                    self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
                     if t in self.signs:
@@ -2015,6 +2044,9 @@ class WalkTownState(TownWalkUps, CityState):
             return self._slide_on()
         if not self._busy():  # held down: keep walking (a key), or keep heading for the finger
             way = held_way(KEYS)
+            if way and self._live():   # (two arrows held: the diagonal, 12-06)
+                from src.world import third_cam as _tc
+                way = _tc.screen_way(KEYS, way)
             if way:
                 self.walk_goal = None
                 return self.step(*way, by_key=True)

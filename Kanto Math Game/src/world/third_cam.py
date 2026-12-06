@@ -4,7 +4,8 @@ back, that is ok"; Legends Z-A's and Legends: Arceus's over-the-shoulder views a
 
 - The camera (live3d.play_cam, live3d.THIRD) sits low behind you and swings round, a little at a time, to the way you face.
 - The arrows go by where you face, as in Kalos's Hyperspace (12-01): up walks on, left / right turn that way and walk,
-  down turns round. A tapped spot is walked to as before.
+  down turns round; two held together walk the diagonal between them (12-06, Jordan: "pressing left+up would move
+  diagonally forward to the left") - you keep facing ahead, and never cut a wall's corner. A tapped spot is walked to.
 - Everyone on the map is drawn facing the way they face as this camera sees them (facing()): you, from behind.
 Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes and caves)."""
 import math
@@ -28,11 +29,40 @@ def yaw(state, face, snap=False):
 
 
 def key_way(face, way):
-    """An arrow (a way on screen) -> the way to walk on the map: up on, down back round, left / right turned."""
+    """An arrow, or two held together (a way on screen) -> the way to walk on the map: up on, down back round, left /
+    right turned; up + left forward to the left, up + right forward to the right (12-06, the 8 ways)."""
     if not way or not any(way):
         return way
     fx, fy = face if face and any(face) else (0, -1)
-    return {(0, -1): (fx, fy), (0, 1): (-fx, -fy), (-1, 0): (fy, -fx), (1, 0): (-fy, fx)}.get(tuple(way), tuple(way))
+    sx, sy = way
+    rx, ry = -fy, fx   # (your right, facing face)
+    wx, wy = fx * -sy + rx * sx, fy * -sy + ry * sx
+    return (max(-1, min(1, wx)), max(-1, min(1, wy)))
+
+
+def screen_way(keys_map, fallback=None):
+    """The way the arrows held down point on screen, two together for a diagonal (12-06), else fallback."""
+    import pygame
+    try:
+        pressed = pygame.key.get_pressed()
+    except pygame.error:
+        return fallback
+    sx = sy = 0
+    seen = set()
+    for key, (kx, ky) in keys_map.items():
+        if pressed[key] and (kx, ky) not in seen:
+            seen.add((kx, ky))
+            sx += kx; sy += ky
+    sx, sy = max(-1, min(1, sx)), max(-1, min(1, sy))
+    return (sx, sy) if (sx or sy) else fallback
+
+
+def side_step(face, way):
+    """A diagonal way that can't be taken -> the straight step to try instead: the one along where you face first."""
+    dx, dy = way
+    fx, fy = face if face and any(face) else (0, -1)
+    first, second = ((dx, 0), (0, dy)) if fx else ((0, dy), (dx, 0))
+    return first, second
 
 
 def facing(face, yaw_deg):
