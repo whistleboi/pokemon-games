@@ -379599,7 +379599,7 @@
  },
  "TANGELO_ISLAND": {
   "art": [
-   "^o~~^^^^^^^^^o~~cc^^ccc^cccccccccccccccccccccccc",
+   "oo~~^^^^^^^^^o~~ccooccc.cccccccccccccccccccccccc",
    "oo~~oooooooooo~~~~ooccc..ccccccccccccccccccccccc",
    "o~~ooooooooooooo~~c..ccccccccccccccccccccccccccc",
    "o~~oooo========ooccccccccccccccccccccccccccccccc",
@@ -379839,10 +379839,6 @@
     35,
     0
    ],
-   "0,0": [
-    0,
-    39
-   ],
    "4,0": [
     4,
     39
@@ -379877,18 +379873,6 @@
    ],
    "12,0": [
     12,
-    39
-   ],
-   "18,0": [
-    18,
-    39
-   ],
-   "19,0": [
-    19,
-    39
-   ],
-   "23,0": [
-    23,
     39
    ]
   },
@@ -381089,7 +381073,7 @@
  },
  "ORANGE_ROUTE_50": {
   "art": [
-   "^^o~~^^^^^^^^^^^^^o~~^oo",
+   "^^o~~^^^^^^^^^^^^^o~~ooo",
    "ooo~~oooooooooooooo~~ooo",
    "oooo~~oooooooooooooo~~oo",
    "oo~~~~oooooooooooo~~~~oo",
@@ -381128,7 +381112,7 @@
    "oo~~oooooooooo~~oooooooo",
    "oo~~oooooooooo~~oooooooo",
    "o~~oooooooooo~~ooooooooo",
-   "v~~ovvvvvvvvv~~ooovvooov"
+   "~~~ovvvvvvvvv~~ooooooooo"
   ],
   "exits": {
    "v": "TANGELO_ISLAND",
@@ -381159,10 +381143,6 @@
    "Barny"
   ],
   "edge_to": {
-   "0,39": [
-    0,
-    0
-   ],
    "4,39": [
     4,
     0
@@ -381197,18 +381177,6 @@
    ],
    "12,39": [
     12,
-    0
-   ],
-   "18,39": [
-    18,
-    0
-   ],
-   "19,39": [
-    19,
-    0
-   ],
-   "23,39": [
-    23,
     0
    ],
    "0,0": [
@@ -381270,10 +381238,6 @@
    "17,0": [
     17,
     39
-   ],
-   "21,0": [
-    21,
-    39
    ]
   },
   "moves": {
@@ -381330,7 +381294,7 @@
  },
  "MIKAN_ISLAND": {
   "art": [
-   "^o~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^o~~^^^^^^^^^^^^",
+   "oo~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^o~~oooooooooooo",
    "oo~~oooooooooooooo==============oo~~oooooooooooo",
    "o~~ooooooo=================.=======~cccccccccccc",
    "o~~ooooo=============cccccccc.c===cccccccccccccc",
@@ -381369,7 +381333,7 @@
    "ooo~~oooooooooooo~~ccccccccccccccccccccccccccccc",
    "ooo~~oooooooooooo~~ooccccccccccccccccccccccccccc",
    "oo~~oooooooooooooo~~oocccccccccccccccccccccccccc",
-   "vv~~ovvvvvvvvvvvvv~~ovcccccccccccccccccccccccccc"
+   "vv~~ovvvvvvvvvvvvv~~oocccccccccccccccccccccccccc"
   ],
   "exits": {
    "v": "ORANGE_ROUTE_50",
@@ -381508,14 +381472,6 @@
     17,
     0
    ],
-   "21,39": [
-    21,
-    0
-   ],
-   "0,0": [
-    0,
-    31
-   ],
    "4,0": [
     4,
     31
@@ -381630,54 +381586,6 @@
    ],
    "32,0": [
     32,
-    31
-   ],
-   "36,0": [
-    36,
-    31
-   ],
-   "37,0": [
-    37,
-    31
-   ],
-   "38,0": [
-    38,
-    31
-   ],
-   "39,0": [
-    39,
-    31
-   ],
-   "40,0": [
-    40,
-    31
-   ],
-   "41,0": [
-    41,
-    31
-   ],
-   "42,0": [
-    42,
-    31
-   ],
-   "43,0": [
-    43,
-    31
-   ],
-   "44,0": [
-    44,
-    31
-   ],
-   "45,0": [
-    45,
-    31
-   ],
-   "46,0": [
-    46,
-    31
-   ],
-   "47,0": [
-    47,
     31
    ]
   },
@@ -382377,7 +382285,7 @@
  },
  "ORANGE_ROUTE_53": {
   "art": [
-   "cccccc~~cc~~cccccccc~~ccccccccccc~~oooooooooooooooooooooooooooo>",
+   "cccccc~~cc~~cccccccc~~ccccccccccc~~ooooooooooooooooooooooooooooo",
    "cccc~~~~~~~~~~cccc~~~~~~cc~~cc~~c~~~~ooooooooooooo~~oooooooo~~oo",
    "cc~~~~oo~~oo~~cccc~~oo~~~~~~~~~~~~o~~ooooooo~~oo~~~~~~oooo~~~~~~",
    "cc~~ooooooooo~~cc~~ooooo~~oo~~oo~~oo~~oooo~~~~~~~~oo~~oooo~~oo~~",
@@ -382408,7 +382316,7 @@
    "oo~~oooooooooooooooooooooo~~oo~~~~oooooooooooooooooooooooooooooo",
    "oo~~oooooooooooooooooooooooooooo~~oooooooooooooooooooooooooooooo",
    "o~~oooooooooooooooooooooooooooooo~~ooooooooooooooooooooooooooooo",
-   "v~~ovvvvvvvvvvvvvvvvvvvvvvvvvvvvv~~ovvvvvvvvvvvvoooooooooooooooo"
+   "~~~ovvvvvvvvvvvvvvvvvvvvvvvvvvvvv~~ooooooooooooooooooooooooooooo"
   ],
   "exits": {
    "v": "MIKAN_ISLAND",
@@ -382442,10 +382350,6 @@
    "Ned"
   ],
   "edge_to": {
-   "0,31": [
-    0,
-    0
-   ],
    "4,31": [
     4,
     0
@@ -382561,58 +382465,6 @@
    "32,31": [
     32,
     0
-   ],
-   "36,31": [
-    36,
-    0
-   ],
-   "37,31": [
-    37,
-    0
-   ],
-   "38,31": [
-    38,
-    0
-   ],
-   "39,31": [
-    39,
-    0
-   ],
-   "40,31": [
-    40,
-    0
-   ],
-   "41,31": [
-    41,
-    0
-   ],
-   "42,31": [
-    42,
-    0
-   ],
-   "43,31": [
-    43,
-    0
-   ],
-   "44,31": [
-    44,
-    0
-   ],
-   "45,31": [
-    45,
-    0
-   ],
-   "46,31": [
-    46,
-    0
-   ],
-   "47,31": [
-    47,
-    0
-   ],
-   "63,0": [
-    0,
-    21
    ],
    "63,4": [
     0,
@@ -382748,7 +382600,7 @@
    "oocccc........ccccccc..........ccccccc.......ccc",
    "ooocccc...N...ccccccccccc..ccccccccccc.......ccc",
    "ooocccccc.....ccccccccccc..ccccccccccc.......ccc",
-   "<o~~ccccc.....cccccccccc....cccccccccc.......ccc",
+   "oo~~ccccc.....cccccccccc....cccccccccc.......ccc",
    "~~~~cccc......cccccccEcc....ccFcc........N...ccc",
    "~~oo=ccc...........ccDcc....ccDcc............ccc",
    "oooo=cc.....................................cccc",
@@ -382868,10 +382720,6 @@
    "30,23": "house_2"
   },
   "edge_to": {
-   "0,21": [
-    63,
-    0
-   ],
    "0,25": [
     63,
     4
@@ -391997,7 +391845,7 @@
    "<o~~~~~~oooo~~oo~~oo~~ooooooooooooooo~~ooooooooo",
    "~~~~oo~~oooo~~~~~~~~~~ooooooooooooooo~~ooooooooo",
    "~~oooooooooooo~~oo~~o~~ooooooooooooo~~oooooooooo",
-   "oooooooooooooooovvccv~~ovvvvvvvvvvvo~~vvvvvvvvvv"
+   "oooooooooooooooooocco~~ovvvvvvvvvvvo~~vvvvvvvvvv"
   ],
   "exits": {
    "<": "ORANGE_ROUTE_58",
@@ -392221,18 +392069,6 @@
    "31,0": [
     31,
     55
-   ],
-   "16,39": [
-    0,
-    0
-   ],
-   "17,39": [
-    1,
-    0
-   ],
-   "20,39": [
-    4,
-    0
    ],
    "24,39": [
     8,
@@ -393195,7 +393031,7 @@
  },
  "ORANGE_ROUTE_59": {
   "art": [
-   "^^oo^o~~^^^^^^^^^^^~~o^^^^^^^^^^",
+   "oooooo~~^^^^^^^^^^^~~o^^^^^^^^^^",
    "oooooo~~ooooooooooo~~ooooooooooo",
    "ooooooo~~ooooooooooo~~oooooooooo",
    "ooooooo~~ooooooooooo~~oooooooooo",
@@ -393254,18 +393090,6 @@
    "Andy"
   ],
   "edge_to": {
-   "0,0": [
-    16,
-    39
-   ],
-   "1,0": [
-    17,
-    39
-   ],
-   "4,0": [
-    20,
-    39
-   ],
    "8,0": [
     24,
     39
@@ -403746,8 +403570,8 @@
    "~~oo~~~~~~~~~~oooooooooccccccccccccccccc",
    "~~~~~~oo~~oo~~ooooooo==ccccccccccccccccc",
    "oo~~ooooooooooooooo=====c=.ccccccccccccc",
-   "<oooooooooooooooo===cc=.==cccccccccccccc",
-   "<ooooooooooooooo==.=cc====cccccccccccccc"
+   "ooooooooooooooooo===cc=.==cccccccccccccc",
+   "oooooooooooooooo==.=cc====cccccccccccccc"
   ],
   "exits": {
    ">": "TROVITOPOLIS",
@@ -403833,14 +403657,6 @@
    "0,34": [
     47,
     34
-   ],
-   "0,38": [
-    47,
-    38
-   ],
-   "0,39": [
-    47,
-    39
    ]
   },
   "moves": {
@@ -403895,7 +403711,7 @@
  },
  "TROVITA_ISLAND": {
   "art": [
-   "oooooooo^c^^^~~cc^^^^^^^^o~~~~~~~~~~~~~~~~~~~~~~",
+   "oooooooo^cooo~~cc^^^^^^^^o~~~~~~~~~~~~~~~~~~~~~~",
    "oooc.....cooo~~~~ooooooooo~~~~~~~~~~~~~~~~~~~~~~",
    "ooccoooooccoooo~coooooooocccc~~~~~~~cc~~cc~~~~~~",
    "occcooooocccoooccc~=ooo=~cccc~~~~cc~cc~~cc~~~~~~",
@@ -403933,8 +403749,8 @@
    "ccccccc..cc...........ccccccc~~ooooooooooooooooo",
    "ccccccccccc.........cccccccccc~~oooooooooooooo~~",
    "cccccccccccccccccccccccccccccc~~~~oo~~oo~~oo~~~~",
-   "cccccccccccccccccccccccccccccccc~~~~~~~~~~~~~~o>",
-   "cccccccccccccccccccccccccccccccccc~~cc~~cc~~ooo>"
+   "cccccccccccccccccccccccccccccccc~~~~~~~~~~~~~~oo",
+   "cccccccccccccccccccccccccccccccccc~~cc~~cc~~oooo"
   ],
   "exits": {
    ">": "ORANGE_ROUTE_65",
@@ -404094,28 +403910,8 @@
     0,
     34
    ],
-   "47,38": [
-    0,
-    38
-   ],
-   "47,39": [
-    0,
-    39
-   ],
    "8,0": [
     0,
-    39
-   ],
-   "10,0": [
-    2,
-    39
-   ],
-   "11,0": [
-    3,
-    39
-   ],
-   "12,0": [
-    4,
     39
    ],
    "17,0": [
@@ -404790,7 +404586,7 @@
    "ooooooo~~ooooooooo~~oooooooooooo",
    "ooooooo~~ooooooooo~~oooooooooooo",
    "oooooo~~ooooooooo~~ooooooooooooo",
-   "vovvvo~~ovvvvvvvv~~ooooooooooooo"
+   "vooooo~~ovvvvvvvv~~ooooooooooooo"
   ],
   "exits": {
    "v": "TROVITA_ISLAND",
@@ -404823,18 +404619,6 @@
   "edge_to": {
    "0,39": [
     8,
-    0
-   ],
-   "2,39": [
-    10,
-    0
-   ],
-   "3,39": [
-    11,
-    0
-   ],
-   "4,39": [
-    12,
     0
    ],
    "9,39": [
@@ -414276,7 +414060,7 @@
  },
  "PUMMELO_ISLAND": {
   "art": [
-   "oooooooo^^^^^^^^^^~~cc^^^^^^^^^^^cc~~^cccccccccccccccccc",
+   "oooooooo^^^^^^^^^^~~cc^^^^^^^^^^^cc~~occcccccccccccccccc",
    "oooooooooooooooooo~~~~oo=======oo~~~~occcccccccccccccccc",
    "oooooooooooooooooooocco==.======occccccccccccccccccccccc",
    "oooooooooooocccccccccccccc===ccccccccccccccccccccccccccc",
@@ -414670,10 +414454,6 @@
    ],
    "32,0": [
     24,
-    31
-   ],
-   "37,0": [
-    29,
     31
    ]
   },
@@ -416023,7 +415803,7 @@
    "oooooooooo~~ooooooooooo~~~~oooooooooooooooooooooooooooooooooooooooooooooooooooo>",
    "oooooooooo~~ooooooooooooo~~oooooooooooooooooooooooooooooooooooooooooooooooooooo>",
    "ooooooooooo~~ooooooooooooo~~oooooooooccccccccccccccccoooooooooooooooooooooooooo>",
-   "vvvvvvvvvvo~~ovvvvvvvvvvvo~~ovoooooooccccccccccccccccoooooooooooooooooooooooooo>"
+   "vvvvvvvvvvo~~ovvvvvvvvvvvo~~oooooooooccccccccccccccccoooooooooooooooooooooooooo>"
   ],
   "exits": {
    "v": "PUMMELO_ISLAND",
@@ -416138,10 +415918,6 @@
    ],
    "24,31": [
     32,
-    0
-   ],
-   "29,31": [
-    37,
     0
    ],
    "79,4": [
@@ -416315,12 +416091,12 @@
    "=ccccc..cccccccccccDccc...ccccccccccccccccccccco",
    "=ccccc..ccccccccc..........cCcccccccccccccccccco",
    "=ccccc..ccccccc.........c..cDccc.cccccccccccccco",
-   "=ccccc..ccccccc..................ccccccccccccc=>",
-   "=cccc...cccccc.....N..............cccccccccccc=>",
-   "<=ccc....ccccc.........!..........cccccccccccc=>",
-   "<=cccc...ccccc...................ccccccccccccc=>",
-   "<==ccccc2cccc.......cccc..cccccccccccccccccccco>",
-   "<o=ccccc..ccc.......cccc..cccccccccccccccccccco>",
+   "=ccccc..ccccccc..................ccccccccccccc==",
+   "=cccc...cccccc.....N..............cccccccccccc==",
+   "<=ccc....ccccc.........!..........cccccccccccc==",
+   "<=cccc...ccccc...................ccccccccccccc==",
+   "<==ccccc2cccc.......cccc..ccccccccccccccccccccoo",
+   "<o=ccccc..ccc.......cccc..ccccccccccccccccccccoo",
    "oooocccc..cccc....ccccc..........cccccccccccc~~c",
    "~~oooccc...ccc....ccccc.....ccc.cccccccc=oooo~~c",
    "~~~~occcc..ccc...cccccc....ccBcccccc==.==ooooo~~",
@@ -416516,30 +416292,6 @@
    "47,4": [
     0,
     4
-   ],
-   "47,11": [
-    0,
-    11
-   ],
-   "47,12": [
-    0,
-    12
-   ],
-   "47,13": [
-    0,
-    13
-   ],
-   "47,14": [
-    0,
-    14
-   ],
-   "47,15": [
-    0,
-    15
-   ],
-   "47,16": [
-    0,
-    16
    ],
    "47,21": [
     0,
@@ -416947,12 +416699,12 @@
    "oooooooooooooooooooooo~~oooooooooooooooo",
    "oooooooooooooooooooo~~~~~~oooooooooooooo",
    "<ooooooooooooo~~oo~~~~oo~~~~oo~~oooooooo",
-   "<ooooooo~~oo~~~~~~~~oooooo~~~~~~~~oooooo",
-   "<ooooo~~~~~~~~oo~~oooooooooo~~oo~~~~oooo",
-   "<ooo~~~~oo~~ooooooooooo====ooooooo~~ooo>",
-   "<ooo~~oooooooooooooooooX===oooooooo~~oo>",
-   "<oo~~oo=====oooooooooooo==ooooooooo~~~~c",
-   "<oo~~o==ccX=ooooooooooooooooooooooooo~~c",
+   "oooooooo~~oo~~~~~~~~oooooo~~~~~~~~oooooo",
+   "oooooo~~~~~~~~oo~~oooooooooo~~oo~~~~oooo",
+   "oooo~~~~oo~~ooooooooooo====ooooooo~~ooo>",
+   "oooo~~oooooooooooooooooX===oooooooo~~oo>",
+   "ooo~~oo=====oooooooooooo==ooooooooo~~~~c",
+   "ooo~~o==ccX=ooooooooooooooooooooooooo~~c",
    "oo~~oo==!===oooooooooooooooooooooooooo~~",
    "~~~~o======ooooooooooooooooooooooooooo~~",
    "~~ooo=c==ooooooooooooooooooooooXoooooooo",
@@ -417025,30 +416777,6 @@
    "0,10": [
     47,
     10
-   ],
-   "0,11": [
-    47,
-    11
-   ],
-   "0,12": [
-    47,
-    12
-   ],
-   "0,13": [
-    47,
-    13
-   ],
-   "0,14": [
-    47,
-    14
-   ],
-   "0,15": [
-    47,
-    15
-   ],
-   "0,16": [
-    47,
-    16
    ],
    "0,21": [
     47,
