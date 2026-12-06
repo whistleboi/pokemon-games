@@ -2,12 +2,13 @@
 # The scenes are assets/sw_3d/G_<PLACE>.npz and the walk grids dev/builders/town_maps/galar_geo.json, both written by
 # kanto_handoff/galar_rom_tools/galar_import.py from Jordan's own file (2 m a tile outdoors, 1 m in rooms). The map
 # tables come from the shared dev/checks/maps3d_lib.py (one line a batch: _field_batch, _rooms); this file adds only the
-# scene format and camera B. Screenshot: dev/checks/out/galar_postwick_camB.png. Glue after harness_head.py:
+# scene format and the camera behind you (THIRD, 12-06). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_live3d
 import json
 import numpy as _np
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 from src.dungeon import live3d as _l3
+from src.world import third_cam as _t3
 
 fails = []
 
@@ -24,22 +25,27 @@ _geo = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8")
 M3D_SCENES = "sw_ground"
 exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
-print("1) the scene format and camera B (Postwick)")
+print("1) the scene format; the camera behind you (THIRD, 12-06), facing each of the four ways")
 _pw = _geo["POSTWICK"]
 _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
-check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]) and tuple(_d["cam"][:3]) == (58, 28, 30),
-      f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']}) and it carries camera B")
-_sc = _scene(_pw)
-_x, _y = next((x, y) for y, r in enumerate(_pw["rows"]) for x, c in enumerate(r) if c == "." and x > _pw["w"] // 2)
-_cam = _l3.follow(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, 58.0, 28.0, 0.0, 30.0)
-_cam["clip"] = (0.5, 400.0)
-_pic = _sc.render((640, 360), _cam)
+check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
-pygame.image.save(_pic, "dev/checks/out/galar_postwick_camB.png")
-_a = pygame.surfarray.array3d(_pic).reshape(-1, 3)
-_sky = float((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30).mean())
-_green = float(((_a[:, 1] > _a[:, 0]) & (_a[:, 1] > _a[:, 2])).mean())
-check(_sky < 0.2 and _green > 0.3, f"camera B over Postwick draws ground, not sky ({_green:.0%} green, {_sky:.0%} sky)")
+_WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
+for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst")):
+    _gm = _geo[_key]
+    _sc = _scene(_gm)
+    _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
+    _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
+    _bad = []
+    for _wn, _f in _WAYS.items():
+        _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f))
+        _pic = _sc.render((640, 360), _cam)
+        pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
+        _a = pygame.surfarray.array3d(_pic)[:, 360 * 45 // 100:].reshape(-1, 3)   # (the ground round you; sky past the horizon is meant)
+        _sky = float(((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30) | (_np.abs(_a - _np.array(_l3.GAP)).sum(1) < 12)).mean())
+        if _sky > 0.1:
+            _bad.append((_wn, round(_sky, 2)))
+    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground facing all four ways - a tenth of sky at most ({_bad})")
 
 print("2) the pilot (a_0101): Postwick, Route 1, Wedgehurst and their rooms")
 _field_batch("a_0101", 3, 2, least=150)   # (2 m maps cut small: Postwick 190 open, Route 1 170 - raise it if the cuts grow)
