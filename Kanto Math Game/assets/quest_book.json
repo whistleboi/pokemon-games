@@ -879,7 +879,9 @@
       {"mission": "galar_m6", "title": "The Wild Area", "say": "The train north, and the Wild Area's long walk to Motostoke."},
       {"mission": "galar_m7", "title": "The Gym Challenge", "say": "A Pokemon Center, a registration desk, Team Yell in the hotel lobby, and the opening ceremony."},
       {"mission": "galar_m8", "title": "Hop on Route 3", "say": "Hop again, at the edge of Motostoke."},
-      {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym."}
+      {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym. Bede is in the mine."},
+      {"mission": "galar_m10", "title": "Milo's Gym Mission", "say": "A field of Wooloo to herd through Turffield Stadium, then Milo on the pitch."},
+      {"mission": "galar_m11", "title": "The Turffield Geoglyph", "say": "Sonia on the hill behind Turffield, and the geoglyph no one can name."}
     ]}
   ]
 }
