@@ -112,6 +112,7 @@ void base() {
 }
 void main() {
     base();
+    if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
         color = vec4(mix(color.rgb, fog_col, f), color.a);
@@ -1103,28 +1104,78 @@ def _close_seams(raw, size, col=GAP, width=3):
     return a.tobytes()
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False):
+CAM_KEEP = 0.6    # (12-06, Jordan: "opt for the angle to shift lower as little as possible instead of snapping to top-down":
+CAM_RISE = 44.0   #  the lowest angle that keeps CAM_KEEP of the camera's distance, never above CAM_RISE outdoors - past
+CAM_NEAR = 4.0    #  that it comes in closer, low behind you, CAM_NEAR tiles at least - rising further only where it must, so
+                  #  you stay in sight; eased - see play_cam)
+CAM_EASE = 0.18
+CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
+
+
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
-    exported as one) none, and the camera higher, looking down more (INDOOR)."""
+    exported as one) none, and the camera higher, looking down more (INDOOR). Something behind you in the way: the
+    lowest angle that keeps most of its distance (CAM_KEEP), rising only to CAM_RISE; past that it stays low and comes in
+    closer (12-06, Jordan: not snapping to top-down, "to allow the player visibility and control for fluid movement").
+    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently."""
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
-    pitches = (t["pitch"], 34.0, 44.0, 56.0, 68.0)
-    dist = t["dist"]
-    if indoor:
-        pitches, dist = (INDOOR["pitch"], 60.0, 70.0), INDOOR["dist"]
+    base, dist = (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"])
+    top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
-    tx, ty, tz = px - math.sin(a) * t["ahead"], py + t["lift"], pz - math.cos(a) * t["ahead"]
-    cam = None
-    for pitch in pitches:   # (something behind you in the way: the camera rises over it first,
-        cam = follow(tx, ty, tz, pitch, dist, yaw, t["fov"])   # keeping its distance, before it comes in closer)
+    me = (px, py + t["lift"], pz)
+
+    def _try(pitch, d):
+        k = min(1.0, d / dist)   # (closer in: looking at you more than ahead of you, so you stay in the picture)
+        tx, ty, tz = px - math.sin(a) * t["ahead"] * k, py + t["lift"], pz - math.cos(a) * t["ahead"] * k
+        c = follow(tx, ty, tz, pitch, d, yaw, t["fov"])
         if sc is None:
-            break
-        eye = sc.clip_eye((px, py + t["lift"], pz), cam["eye"])
-        if eye == cam["eye"]:
-            break
-        cam["eye"] = eye
+            return c, d
+        full = math.dist(c["eye"], me)
+        e = sc.clip_eye(me, c["eye"])
+        c["eye"] = e
+        got = math.dist(e, me)
+        return c, d * (got / full if full > 1e-6 else 1.0)
+
+    pitch, keep = base, dist
+    if sc is not None:
+        tries = []
+        c, got = _try(base, dist)
+        tries.append((base, dist, got))
+        if got < dist * CAM_KEEP and not indoor and not getattr(sc, "gap", False):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
+            for p, d in CAM_LOW:                   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
+                                                   #  Platinum's block worlds, where a low look sees past the edge)
+                c, g2 = _try(p, d)
+                tries.append((p, d, g2))
+                if g2 >= dist * CAM_KEEP:
+                    break
+        if tries[-1][2] < dist * CAM_KEEP:
+            p = base + 4.0
+            while p <= 72.01:
+                c, g2 = _try(p, dist)
+                tries.append((p, dist, g2))
+                if g2 >= dist * CAM_KEEP and p <= top + 0.01:
+                    break
+                p += 4.0
+        ok = [q for q in tries if q[2] >= dist * CAM_KEEP and q[0] <= top + 0.01]
+        near = [q for q in tries if q[2] >= min(CAM_NEAR, dist * CAM_KEEP)]
+        if ok:
+            pitch, keep = ok[0][0], ok[0][2]
+        elif near:   # (nothing clear enough below CAM_RISE: the lowest angle that still keeps CAM_NEAR tiles, coming in closer)
+            q = min(near, key=lambda q: (q[0] > base, abs(q[0] - base)))
+            pitch, keep = q[0], q[2]
+        else:
+            q = max(tries, key=lambda q: (q[2], -q[0]))
+            pitch, keep = q[0], q[2]
+    if state is not None:   # (eased: up and out a little at a time, in at once so it never sees through a wall)
+        was = getattr(state, "_cam_pd", None)
+        if was and abs(was[2] - yaw) < 90 and was[3] == indoor:
+            pitch = was[0] + (pitch - was[0]) * CAM_EASE
+            keep = keep if keep < was[1] else was[1] + (keep - was[1]) * CAM_EASE
+        state._cam_pd = (pitch, keep, yaw, indoor)
+    cam, _got = _try(pitch, keep)
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:

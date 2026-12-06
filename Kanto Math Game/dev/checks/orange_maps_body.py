@@ -1634,4 +1634,55 @@ check(not any(f"56,{_y}" in _r67["edge_to"] for _y in (27, 33, 40, 41, 44))
       and not any(f"47,{_y}" in _tm["SHAMOUTI_ISLAND"]["edge_to"] for _y in (27, 34, 40, 43)),
       "...Shamouti and Route 67 meet only where the sea runs on (north of the rocks, and south of them from row 53)")
 
+# The islands the same (12-06, Jordan "Yes, check them"), walked as towns: a door, a ledge you hop down or a way out to
+# another place counts as a way on. Tangelo, Mikan, Mandarin North, Navel, Trovita, Pummelo and Tarroco had edge bits
+# of sea or sand reached only by their seam (Tarroco's east sand strip, Mikan's north strip); Pinkan, Seven Grapefruits
+# and Valencia's park gate (a ledge down) were already fine.
+_hms = {_h: story.inventory.get(_h) for _h in ("HM_SURF", "HM_CUT", "HM_ROCK_CLIMB", "HM_WATERFALL", "HM_STRENGTH")}
+for _h in _hms:
+    story.inventory[_h] = 1
+_iboxed = []
+for _k in BUILT:
+    if _area.get(_k, {}).get("area_type") != "town":
+        continue
+    _t = open_map(_k, next((v for v in _tm[_k]["exits"].values() if v in _area), None))
+    if not isinstance(_t, _WTS) or _t.area_key != _k:
+        continue
+    _pp, _t._people = _t._people, (lambda: {})
+    _ex = dict(_t.exits)
+    _gr = getattr(_t, "grid", None) or _t.rows
+    for _e, _to in _ex.items():
+        if str(_to).startswith(("ROOM", "OUT")):
+            continue
+        _best, _outs = 0, set()
+        for _dx, _dy in _D4:
+            _s = (_e[0] + _dx, _e[1] + _dy)
+            if _s in _ex or not _t._open(_s):
+                continue
+            _seen, _todo = {_s}, [_s]
+            while _todo and len(_seen) <= 12:
+                _x, _y = _todo.pop()
+                for _ex2, _ey2 in _D4:
+                    _n = (_x + _ex2, _y + _ey2)
+                    if _n in _ex and _n != _e:
+                        _outs.add(str(_ex[_n]))
+                    elif 0 <= _n[1] < len(_gr) and 0 <= _n[0] < len(_gr[_n[1]]) and _gr[_n[1]][_n[0]] in _dart.LEDGES:
+                        _outs.add("ledge")
+                    if _n in _seen or _n in _ex or not _t._open(_n):
+                        continue
+                    _seen.add(_n); _todo.append(_n)
+            _best = max(_best, len(_seen))
+        if _best and _best <= 12 and all(_o == str(_to) for _o in _outs):
+            _iboxed.append((_k, _e))
+    _t._people = _pp
+for _h, _v in _hms.items():
+    if _v:
+        story.inventory[_h] = _v
+    else:
+        story.inventory.pop(_h, None)
+check(not _iboxed, f"...and every way onto an Orange island opens onto the island, not a closed bit of its edge ({_iboxed[:6]})")
+check("47,13" not in _tm["TARROCO_ISLAND"]["edge_to"] and "40,0" not in _tm["MIKAN_ISLAND"]["edge_to"],
+      "...Tarroco's east sand strip and Mikan's north strip are no longer ways in from the sea")
+
+
 print(f"##### {len(fails)} failures")
