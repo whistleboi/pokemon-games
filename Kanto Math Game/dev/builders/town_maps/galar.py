@@ -723,17 +723,18 @@ _mr["stadium"]["scenes"] = [
      "cast": [_cast(STAFF[6:], (25, 10), ["League staff: Challenger! The ceremony's about to start - this way, quick!"],
                     then="event:galar_to_pitch")]},
 ]
-# The opening ceremony (the file's pitch, g0210; Bulbapedia, part 4): Chairman Rose, the Champion, the Gym Leaders.
+# The opening ceremony (the file's pitch, g0210; Bulbapedia, part 4): Chairman Rose, the Champion, the Gym Leaders - at the
+# centre circle, where Shield's file stands them (CHAMPION 102,69; RIVAL 100,73; LEADER_HONO 104,73).
 _mr["pitch"]["scenes"] = [
     {"trigger": "enter", "condition": ["gl_inn_night", "not:gl_ceremony"], "flag": "gl_ceremony_seen",
-     "cast": [_cast(ROSE[6:], (103, 108), ["(The stands roar as the Challengers walk out onto the pitch.)",
+     "cast": [_cast(ROSE[6:], (104, 73), ["(The stands roar as the Challengers walk out onto the pitch.)",
                                           "Chairman Rose: Welcome, everyone, to the opening ceremony of the Gym"
                                           " Challenge!", "Chairman Rose: Let me introduce our Gym Leaders - and the"
                                           " unbeatable Champion, Leon!"], stay=True),
-              _cast("gl_leon.png", (102, 106), ["Leon: Challengers! Beat the Gym Leaders, win the Champion Cup, and"
+              _cast("gl_leon.png", (102, 69), ["Leon: Challengers! Beat the Gym Leaders, win the Champion Cup, and"
                                                " face me in the final. I'll be waiting!",
                                                "Leon: Now - let's all have a champion time!"], stay=True),
-              _cast("gl_hop.png", (100, 112), ["Hop: Did you hear that crowd?! This is it, mate - the Gym Challenge"
+              _cast("gl_hop.png", (100, 73), ["Hop: Did you hear that crowd?! This is it, mate - the Gym Challenge"
                                               " starts now!"], then="event:galar_ceremony_done")]},
 ]
 _add(_mr["inn"], 2, 8, [

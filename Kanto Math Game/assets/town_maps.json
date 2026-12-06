@@ -2639014,8 +2639014,8 @@
        {
         "sheet": "gl_rose.png",
         "from": [
-         103,
-         108
+         104,
+         73
         ],
         "to": "player",
         "lines": [
@@ -2639029,7 +2639029,7 @@
         "sheet": "gl_leon.png",
         "from": [
          102,
-         106
+         69
         ],
         "to": "player",
         "lines": [
@@ -2639042,7 +2639042,7 @@
         "sheet": "gl_hop.png",
         "from": [
          100,
-         112
+         73
         ],
         "to": "player",
         "lines": [
