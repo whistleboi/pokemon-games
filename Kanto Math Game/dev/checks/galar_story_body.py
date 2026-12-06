@@ -23,6 +23,25 @@ def check(c, m):
 
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+
+
+def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last: a live 3D frame each step was most of the
+    for i in range(n):   #  suite's time, 12-06 - the game moves on in update, not draw)
+        st = g.current_state
+        box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", True):
+            for line in getattr(box, "text_lines", []) or []:
+                if not said or said[-1] != line:
+                    said.append(line)
+        db = getattr(st, "dialogue_box", None)
+        if db is not None and getattr(db, "visible", False):
+            db.advance()
+        elif getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        st.update()
+        if i % 8 == 7 or i == n - 1:
+            st.draw()
+
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
