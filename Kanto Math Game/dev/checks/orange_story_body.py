@@ -119,7 +119,7 @@ check(raw["name"] == "CRYSTAL ONIX" and raw["types"] == ["ROCK", "ICE"], f"Cryst
 # (11-17: Pinkan is 5.7's one wild island now; the old Reserve, its permit and its Rocket battle are gone: DECISIONS)
 _pk = g.loader.area_data.get(prog["PINKAN_ISLAND"].get("wild_pool_percentages"), {})
 check(prog["PINKAN_ISLAND"]["area_type"] == "wild_route" and "PINKAN_RESERVE" not in prog, "Pinkan: one wild island (5.7's Preserve)")
-check(sum(1 for s in _pk if 9101 <= int(s) <= 9135) == 35, "our 35 Pinkan forms live on Pinkan Island")
+# (the Pinkan forms in Pinkan Island's pool: orange_forms checks all 36, 12-06)
 # (11-18, batch 22: 5.7's spheres story replaces the menu's treasures and shrine: the shrine is Shamouti's own, Lugia sings
 #  and is not battled, the three birds are wild bosses on their islands afterwards: orange_maps section 17 plays it)
 check("SHAMOUTI_SHRINE" not in prog and all(prog[k]["area_boss"]["level"] == 50 and prog[k]["area_boss"]["catchable"]
@@ -155,17 +155,8 @@ check(prog["TANGELO_ISLAND"]["explore_options"][1].get("stock", [])[:2] == ["POK
       not any(str(i).startswith("TM") for k, t, st in _shops if t != "TM clerk" for i in st),
       "Tangelo's Mart: 5.7's Poke Balls, Potions...; no TMs in an Orange Mart but Trovitopolis's TM counter")
 
-print("7) Visiting every Orange area")
-for k in ORANGE:
-    story.current_area_key = k
-    try:
-        st = ow.CityState(g) if prog[k]["area_type"] == "town" else ow.PlayState(g)
-        g.change_state(st)
-        for _ in range(3):
-            g.current_state.update()
-        g.current_state.draw()
-    except Exception as e:
-        check(False, f"{k}: {type(e).__name__} {e}")
+# (7: every Orange area opened on the old menu screens - gone 12-06, Checks: all 69 are walked maps, and orange_maps
+#  section 1 opens each the way a player meets it: size, 5.7's picture, ways out, rooms)
 print("9) Trainer portraits from 5.7's file (11-24, Region Checklist): every Orange trainer's own picture, and its walking sheet")
 import json as _json
 _ds = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
