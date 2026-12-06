@@ -440,3 +440,85 @@ _mina_opt = next(c for o in _sv["people"] for c in (o if isinstance(o, list) els
 _sv.setdefault("scenes", []).append(
     {"trigger": {"zone": [29, 18, 38, 28]}, "condition": ["not:al_seafolk_mina"], "flag": "al_seafolk_mina",
      "cast": [{"person": "Mina", "look": [11, 34, -5.9], "lines": list(_mina_opt["event"]["lines"])}]})
+
+# (12-06, Jordan: the Centers' Mart clerks were stand-ins - no look of their own, so the townsperson fallback. No fan-made
+#  Sun / Moon clerk sheet found (sources, PokeCommunity); Alola's townsfolk wear Kalos's fan sheets, so the Mart clerks
+#  (Centers, the Thrifty Megamart, every "Shop" counter) wear Kalos's Mart clerk, as Seafolk's Z-Noodles already does.)
+_clerks = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("action") == "SHOP" and str(_o.get("text", "")).strip() == "Shop" and not _o.get("_look"):
+                _o["_look"] = "sheet:kx_clerk.png"
+                _clerks += 1
+print("  (after closing: %d Mart clerks in Kalos's clerk sheet)" % _clerks)
+
+# ---------------------------------------------------------------- swimmers in the water, everyone else on land (12-06)
+# Jordan (via the hub): "swimming trainers and pokemon cannot be on land, and vice versa". Alola's route trainers stand
+# where the build put them (Ultra Moon's own spots are parked, A1), and a few landed wrong:
+#  - Swimmers on dry ground move to the nearest open water (Route 14's Keoni beside him; Route 12's Sara to its southern
+#    sea). In USUM a Swimmer is always out in the sea; a Surfer walks the beach with a board (stays on land).
+#  - Black Belts out at sea: Hano Beach's Ross to the nearest sand; Melemele Sea's Francis onto the rock islet beside him
+#    (USUM's Black Belts train on rocks out at sea; the sea map has no shore).
+#  - Poni Breaker Coast's Swimmer Derek stays on the shore: the coast's sea isn't walked. (Swimsuit walker, as on a beach.)
+# Every Swimmer standing in the water draws as Platinum's swimmer - a head in the water - not Kalos's beach walker
+# (dungeon_sprites trainers_ALOLA "name:" sheets / a person's look).
+def _move_spot(m, name, to, gk):
+    rows = [list(r) for r in m["art"]]
+    _g = GEO[gk]["rows"]
+    xs = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "X"]
+    spots = list(zip(xs, m["trainer_spots"]))
+    moves = dict(m.get("moves") or {})
+    out = []
+    for (x, y), n in spots:
+        if n == name:
+            rows[y][x] = _g[y][x] if _g[y][x] in '."so' else "."   # (the ground the file has there: the sea stays sea)
+            mv = moves.pop("%d,%d" % (x, y), None)
+            x, y = to
+            rows[y][x] = "X"
+            if mv is not None:
+                moves["%d,%d" % (x, y)] = mv
+        out.append((y, x, n))
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted(out)]
+    m["moves"] = moves
+
+
+def _nearest(m, at, ok):
+    return min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in ok),
+               key=lambda t: (abs(t[0] - at[0]) + abs(t[1] - at[1]), t[1], t[0]))
+
+
+_move_spot(MAPS["ALOLA_ROUTE_14"], "Swimmer Keoni", _nearest(MAPS["ALOLA_ROUTE_14"], (68, 24), "o"), "ALOLA_ROUTE_14")
+_move_spot(MAPS["ALOLA_ROUTE_12"], "Swimmer Sara", _nearest(MAPS["ALOLA_ROUTE_12"], (75, 85), "o"), "ALOLA_ROUTE_12")
+_move_spot(MAPS["HANO_BEACH"], "Black Belt Ross", _nearest(MAPS["HANO_BEACH"], (50, 41), '."s'), "HANO_BEACH")
+_move_spot(MAPS["MELEMELE_SEA"], "Black Belt Francis", (70, 41), "MELEMELE_SEA")   # (the islet's rock, sea all round)
+MAPS["MELEMELE_SEA"].setdefault("rock_spots", []).append([70, 41])   # (a trainer standing on a rock out at sea: the land check)
+# (Hau'oli Outskirts' Swimmer Natasha out into the sea off the beach; Route 8's Karate Family stand on the rock out in the
+#  sea there, as in USUM - reached by Lapras.)
+_ho = MAPS["HAUOLI_OUTSKIRTS"]
+_nat = next((x, y) for y, r in enumerate(_ho["art"]) for x, c in enumerate(r) if c == "N" and (x, y) == (47, 42))
+_move_person(_ho, _nat, _nearest(_ho, _nat, "o"), {})
+MAPS["ALOLA_ROUTE_8"].setdefault("rock_spots", []).append([2, 65])
+# the Swimmers who are people (a battle of their own) and stand in the water: Platinum's swimmer sheet
+_SWIM_SEA = "o"
+_sw_people = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        _a = _part["art"]
+        _ns = sorted((y, x) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N")
+        for (y, x), _p in zip(_ns, _part.get("people") or []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if not isinstance(_o, dict):
+                    continue
+                _b = (_o.get("event") or {}).get("battle") or {}
+                if "SWIMMER" not in str(_b.get("class") or "").upper():
+                    continue
+                _sea = sum(1 for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                           if 0 <= v < len(_a) and 0 <= u < len(_a[v]) and _a[v][u] in _SWIM_SEA)
+                if _sea >= 2:
+                    _o["_look"] = "sheet:pt_swimmerw.png" if "swimmerf" in str(_b.get("sprite") or "") else "sheet:pt_swimmerm.png"
+                    _sw_people += 1
+print("  (swimmers: %d in the water as Platinum's swimmer)" % _sw_people)
+# Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
+_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (37, 25), {})

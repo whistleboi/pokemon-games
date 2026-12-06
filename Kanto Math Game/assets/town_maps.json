@@ -2486554,14 +2486554,14 @@
    "coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
    "ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
    "soooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
-   "sssoooooooooooooooocoooooooc...................N.........cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
+   "sssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
    "sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
    "ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
    "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ssssssssscccccccccc",
    "ssssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
    "osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
    "ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
-   "ooooosssssssssssoooooooooossssooooooooo....coocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"\"...oooooooosssscccccccccccc",
+   "ooooosssssssssssoooooooooossssooooooooo....coNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"\"...oooooooosssscccccccccccc",
    "oooooossssssssssssooooooossssooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"N\"\"\"\"\"..ooooooosssccccccccccccc",
    "oooooooosssssssssssooooossssooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc\"\"\"\"\"\"\"\"..ooooooosssccccccccccccc",
    "oooooooooosssssssssssssssssoooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc........c.\"\"\"\"\"\"\"\"..oooooossssccccccccccccc",
@@ -2486729,7 +2486729,7 @@
     {
      "text": "Swimmer Natasha",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_swimmerw.png",
      "condition": [
       "received_starter_alola",
       "not:sm_tr_natasha"
@@ -2488396,7 +2488396,8 @@
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2488512,7 +2488513,8 @@
      ],
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Woman",
@@ -2490293,11 +2490295,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Woman",
@@ -2492469,11 +2492473,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Man",
@@ -2497068,11 +2497074,13 @@
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Man",
@@ -2498583,11 +2498591,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2499607,11 +2499617,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Old man",
@@ -2500389,7 +2500401,7 @@
      "cccccccccccccccccccccccccccccccccccccccssccsscc",
      "ccccccccccccccccccccccccccccccccccccccssscssscc",
      "ccccccccccccccccccccccccccccccccccsssssoooooocc",
-     "ccccccccccccccccccccccccccccccccNssssoooooooccc",
+     "cccccccccccccccccccccccccccccccc.ssssNooooooccc",
      "ccccccccccccccccccccccccccccccccsssNooooooooccc",
      "ccccccccccccccccccccccccccccccccsssoooooooooccc",
      "ccccccccccccccccccccccccccccccccssooooNoooooccc",
@@ -2501285,11 +2501297,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Woman",
@@ -2501433,7 +2501447,8 @@
      },
      {
       "text": "Shop  ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Teen",
@@ -2501776,7 +2501791,8 @@
      },
      {
       "text": "Shop   ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Clerk",
@@ -2501794,7 +2501810,8 @@
      },
      {
       "text": "Shop    ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Hiker",
@@ -2502071,19 +2502088,23 @@
      },
      {
       "text": "Shop  ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop     ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      }
     ],
     "signs": []
@@ -2502657,7 +2502678,7 @@
     {
      "text": "Swimmer Casey",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_m.png",
+     "_look": "sheet:pt_swimmerm.png",
      "condition": [
       "not:al_r7_casey"
      ],
@@ -2502719,7 +2502740,7 @@
     {
      "text": "Swimmer Dakota",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_m.png",
+     "_look": "sheet:pt_swimmerm.png",
      "condition": [
       "not:al_r7_dakota"
      ],
@@ -2502783,7 +2502804,7 @@
     {
      "text": "Swimmer Tiare",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_swimmerw.png",
      "condition": [
       "not:al_r7_tiare"
      ],
@@ -2502831,7 +2502852,7 @@
     {
      "text": "Swimmer Vanessa",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_swimmerw.png",
      "condition": [
       "not:al_r7_vanessa"
      ],
@@ -2504977,11 +2504998,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Scientist",
@@ -2507940,11 +2507963,11 @@
    "ccccc<sscsssssssscccsssssscccss..ssssssssssssssooooooooooooooooo",
    "ccccc<sssssssssccssssccsssccsssssssssssssssssssooooooooooooooooo",
    "ccccc<sssssssscccsssscccssssssssssssssssssssssoooooooooooooooooo",
-   "ccccc<sssssssssccssssccsssssssssccssssssssssssoooooooooooooooooo",
+   "ccccc<sssssssssccssssccsssssssssccsssssssssssXoooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssscccsssssssssssooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssssccssssssssssoooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssscssssssssssssssoooooooooooooooooooooo",
-   "ccccc<ssscccsssssssssssssscccssssssssssssoooooooooXoooocoooooooo",
+   "ccccc<ssscccsssssssssssssscccssssssssssssooooooooo.oooocoooooooo",
    "ccccc<ssscccssssssccsssssscccsssssssssssoooooooooooooccccooooooo",
    "ccccc<ssssccsssssccccsssssscsssssssssssoooooooooooooocccccoooooo",
    "ccccc<ssssssssssssccssssssssssssssssssooooooooooooooocccccoooooo",
@@ -2508096,14 +2508119,14 @@
     "d": "l",
     "s": 3
    },
-   "50,41": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "44,47": {
     "m": "face",
     "d": "u",
+    "s": 3
+   },
+   "45,37": {
+    "m": "face",
+    "d": "l",
     "s": 3
    }
   },
@@ -2512330,11 +2512353,13 @@
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2512549,7 +2512574,13 @@
   "hidden": {
    "49,6": "ADRENALINE_ORB",
    "89,6": "TOTEM_STICKER"
-  }
+  },
+  "rock_spots": [
+   [
+    2,
+    65
+   ]
+  ]
  },
  "LUSH_JUNGLE": {
   "art": [
@@ -2515395,11 +2515426,13 @@
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2517899,11 +2517932,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Hiker",
@@ -2518383,7 +2518418,7 @@
    "cccccccccccccccccccccccccccccccccccccccc...........>..............................cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc..........................\"\"\"\"\"....X......cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..........................\"\"\"\"\"...........cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc....cccccccccc...........\"\"\"\"\"\"\".........cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...........\"\"\"\"\"\"\"\"\"\".......cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc............\"\"\"...\"\"\"\"\"......cccccccccccc",
@@ -2518401,7 +2518436,7 @@
    "ccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\".ccccccccc...c.....cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc..............\"\".\"...ccccccccccc.......cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccc..........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.f............^occcccccccccccc.........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.f............^Xcccccccccccccc.........cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc............ooooocccccccccccccc........cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.............ooooccccccccccccccc.....cccccccccccccccc"
   ],
@@ -2518542,8 +2518577,8 @@
    "Rising Star Matthew",
    "Scientist Jayson",
    "Surfer Robert",
-   "Swimmer Sara",
-   "Collector Andrew"
+   "Collector Andrew",
+   "Swimmer Sara"
   ],
   "moves": {
    "30,18": {
@@ -2518566,14 +2518601,14 @@
     "d": "l",
     "s": 3
    },
-   "75,85": {
-    "m": "face",
-    "d": "u",
-    "s": 3
-   },
    "51,90": {
     "m": "face",
     "d": "r",
+    "s": 3
+   },
+   "56,103": {
+    "m": "face",
+    "d": "u",
     "s": 3
    }
   },
@@ -2523971,11 +2524006,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2525058,7 +2525095,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......cccccc.X...c............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......N..cc.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccssooooocc..........c.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooccX..................c...ccccccccccNoscccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsoooooXcc...................c...ccccccccccNoscccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsoooooocccc.................c...ccccccccccooscccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooocccccc...c.........ccX..ccccccccccooscccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooocccccccccc....cccccc...cccccccccoooscccccccccccccccccccccccccccccccccccc",
@@ -2525270,7 +2525307,7 @@
     "d": "l",
     "s": 3
    },
-   "68,24": {
+   "65,24": {
     "m": "face",
     "d": "u",
     "s": 3
@@ -2526138,7 +2526175,8 @@
      },
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2531057,11 +2531095,13 @@
     "people": [
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2535603,11 +2535643,13 @@
      ],
      {
       "text": "Shop",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      {
       "text": "Shop ",
-      "action": "SHOP"
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
      },
      [
       {
@@ -2551996,8 +2552038,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccooooooccccccccccoccccccccccccoccccocccccoooooooooooococccccccccccccccccccoooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooccccccccoocccccccccccoccccccocccoooooooooooooooccccccccccccccccccooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccooooooooccccoooooocccccccoooocccccccoooooooooooooooooccccccccccccccccccoooooooooooooooooooooooooooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooocccoooooccccccccooooooooooooooooooccccccoocccccccoooooooooooooooooooooooooooooooo",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooXoooooocccccccooooooooooooooooooocccccoooooocoooooXooooooooooooooooooooooooooooo",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooocXcoooooccccccccooooooooooooooooooccccccoocccccccoooooooooooooooooooooooooooooooo",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooocccccccooooooooooooooooooocccccoooooocoooooXooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooocccccccoooooooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooocccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2552393,17 +2552435,23 @@
     "d": "l",
     "s": 3
    },
-   "70,42": {
-    "m": "face",
-    "d": "u",
-    "s": 3
-   },
    "120,42": {
     "m": "face",
     "d": "l",
     "s": 3
+   },
+   "70,41": {
+    "m": "face",
+    "d": "u",
+    "s": 3
    }
-  }
+  },
+  "rock_spots": [
+   [
+    70,
+    41
+   ]
+  ]
  },
  "ULTRA_MEGALOPOLIS": {
   "art": [

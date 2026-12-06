@@ -19,23 +19,30 @@ LS_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170,
 LS_FLOAT = {201}   # (Unown float: anywhere)
 
 
-def ls_sides(a, x, y):
-    """(sea, land) among the four tiles around (x, y); doors, figures and walls (c X # N) count for neither."""
+def ls_sides(a, x, y, rocks=()):
+    """(sea, land) among the four tiles around (x, y); doors, figures and walls (c X # N) count for neither. rocks: the
+    map's "rock_spots" (a rock out at sea: land; Alola 12-06). A figure standing on one is on land: (0, 4)."""
+    if (x, y) in rocks:
+        return 0, 4
     s = l = 0
     for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
         if 0 <= v < len(a) and 0 <= u < len(a[v]):
             c = a[v][u]
-            s, l = (s + 1, l) if c in LS_SEA else (s, l + 1) if c not in "cX#N" else (s, l)
+            s, l = (s, l + 1) if (u, v) in rocks else (s + 1, l) if c in LS_SEA else (s, l + 1) if c not in "cX#N" else (s, l)
     return s, l
 
 
-def ls_ground(a, x, y):
-    s, l = ls_sides(a, x, y)
+def ls_ground(a, x, y, rocks=()):
+    s, l = ls_sides(a, x, y, rocks)
     return "sea" if s > l else "land" if l > s else "edge"
 
 
-def _ls_wrong(a, x, y, in_sea, rule):
-    s, l = ls_sides(a, x, y)
+def _ls_rocks(m):
+    return {tuple(p) for p in (m.get("rock_spots") or [])}
+
+
+def _ls_wrong(a, x, y, in_sea, rule, rocks=()):
+    s, l = ls_sides(a, x, y, rocks)
     if rule == "none_beside":
         return (l and not s) if in_sea else (s and not l)
     return (l > s) if in_sea else (s > l)
@@ -60,37 +67,55 @@ def ls_pool_classes():
     return out
 
 
-def ls_trainers(keys, tm, classes=None, cls=None, swim=LS_SWIM, free=(), rule="most"):
+def _ls_battlers(m, a):
+    """People (N) who battle: (x, y, name, CLASS) for an option with event.battle.class (Alola's Natasha, Route 8's
+    Karate Family)."""
+    ns = [(x, y) for y, r in enumerate(a) for x, c in enumerate(r) if c == "N"]
+    for (x, y), p in zip(ns, m.get("people") or []):
+        for o in (p if isinstance(p, list) else [p]):
+            b = ((o.get("event") or {}).get("battle") or {}) if isinstance(o, dict) else {}
+            if isinstance(b, dict) and b.get("class"):
+                yield x, y, str(o.get("text") or b.get("name") or ""), str(b["class"]).upper()
+                break
+
+
+def ls_trainers(keys, tm, classes=None, cls=None, swim=LS_SWIM, free=(), rule="most", people=False):
     """Trainers on the wrong ground: (["MAP name (x, y)", ...], how many looked at). A trainer's class is cls(key, name)
     if given, else classes[key][name]; none = not looked at. swim: classes that belong in the water; free: classes
-    that may stand either way (Platinum's Tubers walk the beaches)."""
+    that may stand either way (Platinum's Tubers walk the beaches). people=True: battling people (N with
+    event.battle.class) are looked at too, their own class (cls, if given, still decides: return "" to skip one).
+    A map's "rock_spots" count as land."""
     wrong, seen = [], 0
     for key in keys:
         for nm, m in ls_parts(key, tm.get(key)):
-            a = m.get("art") or []
+            a, rocks = m.get("art") or [], _ls_rocks(m)
             xs = [(x, y) for y, r in enumerate(a) for x, c in enumerate(r) if c == "X"]
+            todo = []
             for (x, y), w in zip(xs, m.get("trainer_spots") or []):
                 w = w if isinstance(w, str) else str((w or {}).get("name", "")) if isinstance(w, dict) else ""
-                c = cls(key, w) if cls else (classes or {}).get(key, {}).get(w, "")
+                todo.append((x, y, w, cls(key, w) if cls else (classes or {}).get(key, {}).get(w, "")))
+            if people:
+                todo += [(x, y, w, cls(key, w) if cls else c) for x, y, w, c in _ls_battlers(m, a)]
+            for x, y, w, c in todo:
                 if not c:
                     continue
                 seen += 1
                 if any(k in c for k in free):
                     continue
-                if _ls_wrong(a, x, y, any(k in c for k in swim), rule):
-                    wrong.append(f"{nm} {w} ({x}, {y}) on {ls_ground(a, x, y)}")
+                if _ls_wrong(a, x, y, any(k in c for k in swim), rule, rocks):
+                    wrong.append(f"{nm} {w} ({x}, {y}) on {ls_ground(a, x, y, rocks)}")
     return wrong, seen
 
 
 def ls_mons(keys, tm, rule="most", sea_only=None):
     """Pokemon standing on maps (a person whose look is mon:<id>) on the wrong ground: no sea-only kind on land, no land
     kind out on the sea (Water and Flying kinds, and Unown, may be over it). sea_only: a region's own list in place of
-    LS_SEA_ONLY (Hisui's Phione stand by Seaside Hollow's pool). (wrong list, how many looked at)."""
+    LS_SEA_ONLY (Hisui's: Legends: Arceus puts its Phione on Seaside Hollow's dry floor). (wrong list, how many looked at)."""
     sea_only = LS_SEA_ONLY if sea_only is None else sea_only
     wrong, seen = [], 0
     for key in keys:
         for nm, m in ls_parts(key, tm.get(key)):
-            a = m.get("art") or []
+            a, rocks = m.get("art") or [], _ls_rocks(m)
             ns = [(x, y) for y, r in enumerate(a) for x, c in enumerate(r) if c == "N"]
             for (x, y), p in zip(ns, m.get("people") or []):
                 for o in (p if isinstance(p, list) else [p]):
@@ -102,7 +127,7 @@ def ls_mons(keys, tm, rule="most", sea_only=None):
                     if i in LS_FLOAT:
                         continue
                     ty = {str(t).lower() for t in (mk(i).types or [])}
-                    if (i in sea_only and _ls_wrong(a, x, y, True, rule)) or \
-                       (i not in sea_only and not {"water", "flying"} & ty and _ls_wrong(a, x, y, False, rule)):
-                        wrong.append(f"{nm} {o.get('text')} #{i} ({x}, {y}) on {ls_ground(a, x, y)}")
+                    if (i in sea_only and _ls_wrong(a, x, y, True, rule, rocks)) or \
+                       (i not in sea_only and not {"water", "flying"} & ty and _ls_wrong(a, x, y, False, rule, rocks)):
+                        wrong.append(f"{nm} {o.get('text')} #{i} ({x}, {y}) on {ls_ground(a, x, y, rocks)}")
     return wrong, seen

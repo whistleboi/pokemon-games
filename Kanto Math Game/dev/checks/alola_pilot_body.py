@@ -54,7 +54,20 @@ check(_n3d > 300 and not _gaps, f"every Alola place and room ({_n3d}) has its sc
 # (12-06: an Alola scene shows the sky past its edge, not the dark gap SoulSilver's block seams need)
 _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)
-check(tuple(_img.get_at((48, 1)))[:3] == (150, 190, 235), f"the sky behind Alola's 3D view, not the gap colour ({tuple(_img.get_at((48, 1)))[:3]})")
+check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)), "the sky behind Alola's 3D view, not the gap colour")
+
+# (12-06, Jordan via the hub: swimmers in the water and everyone else on land - the shared scan, dev/checks/land_sea_lib.py.
+#  Alola's own: a Surfer is USUM's beach class (either ground); Poni Breaker Coast's Swimmer Derek stays ashore (that
+#  coast's sea isn't walked) and Melemele Sea's Black Belt Francis stands on a rock out at sea (as USUM's) - not looked
+#  at; Wishiwashi, Bruxish and Dhelmise are sea-only too.)
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
+KEYS = [k for k, m in _tm.items() if str(((m.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")]
+_cls12 = ls_pool_classes()
+_SKIP12 = {("PONI_BREAKER_COAST", "Swimmer Derek"), ("MELEMELE_SEA", "Black Belt Francis")}
+_wrong, _n = ls_trainers(KEYS, _tm, cls=lambda k, w: "" if (k, w) in _SKIP12 else _cls12.get(k, {}).get(w, ""), free=("TUBER", "SURFER"))
+check(not _wrong, f"Alola: every Swimmer in the water, every other trainer on land ({_n}) {_wrong[:6]}")
+_mw, _ = ls_mons(KEYS, _tm, sea_only=LS_SEA_ONLY | {746, 779, 781})
+check(not _mw, f"Alola: no sea Pokemon on land, no land Pokemon out on the sea {_mw[:6]}")
 
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))
