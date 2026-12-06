@@ -97,9 +97,12 @@ def _say(text, *lines, **kw):
 
 
 def _ev(text, look, event, cond=(), **kw):
-    if isinstance(event, str):   # (a story_events key: its data, as a person's event must be a dict)
-        event = json.loads(json.dumps(_se.EVENTS[event]))
+    key = None
+    if isinstance(event, str):   # (a story_events key: its data, as a person's event must be a dict; the key kept as
+        key, event = event, json.loads(json.dumps(_se.EVENTS[event]))   #  _from_event, for the events check)
     out = {"text": text, "action": "EVENT", "_look": look, "event": event, "condition": list(cond)}
+    if key:
+        out["_from_event"] = key
     out.update(kw)
     return out
 

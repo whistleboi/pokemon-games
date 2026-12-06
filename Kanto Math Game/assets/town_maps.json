@@ -2634206,7 +2634206,8 @@
        "condition": [
         "gl_dynamax_band",
         "not:gl_moto_in"
-       ]
+       ],
+       "_from_event": "galar_train"
       },
       {
        "text": "Station staff",
@@ -2638022,7 +2638023,8 @@
        "condition": [
         "gl_leon_item",
         "not:gl_registered"
-       ]
+       ],
+       "_from_event": "galar_registered"
       },
       {
        "text": "Receptionist",
@@ -2638201,7 +2638203,8 @@
        "condition": [
         "gl_yell_done",
         "not:gl_inn_night"
-       ]
+       ],
+       "_from_event": "galar_inn_night"
       },
       {
        "text": "Receptionist",
@@ -2640549,7 +2640552,8 @@
        },
        "condition": [
         "not:has_grass_badge"
-       ]
+       ],
+       "_from_event": "galar_tf_mission"
       },
       {
        "text": "Receptionist",

@@ -709,10 +709,6 @@ EVENTS = {
 
     # ---------------- Kalos / Alola / Galar ----------------
     # (alola_looker retired 12-06: the menu era's Looker intro - the walked maps have USUM's Looker, batch 14c)
-    "galar_magnolia_intro": {"lines": ["Professor Magnolia: Welcome to Wedgehurst. I study Dynamax.",
-                                       "Pokemon grow giant in Galar thanks to a strange energy underground.",
-                                       "Sonia will help you with anything else. Off you go!"],
-                             "flag": "met_magnolia"},
     "galar_sonia_murals": {"lines": ["Sonia: The mural in Stow-on-Side... it shows two heroes, and two Pokemon!",
                                      "The history books only talk about the heroes. That isn't the whole story."],
                            "flag": "saw_stow_murals"},
