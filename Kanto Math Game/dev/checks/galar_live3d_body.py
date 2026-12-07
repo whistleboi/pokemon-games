@@ -130,7 +130,7 @@ _field_batch("a_0802", 1, 0, least=300)    # (Route 8: 347)
 _field_batch("a_d0501", 1, 0, least=60)    # (the tunnel at 2 m: 87)
 _field_batch("a_0901", 4, 2, least=300)    # (Circhester 942, Steamdrift Way + Route 9, the Bay (+ 2,148 water), Outer Spikemuth;
                                            #  Route 9 meets the Bay over water - the bike - so 2 land edges)
-_field_batch("a_1001", 1, 0, least=2000)   # (Spikemuth's alley: 2,484)
+_field_batch("a_1001", 1, 0, least=300)   # (Spikemuth's street, walled by galar_import.WALL_FILL: 359)
 _rooms([("CIRCHESTER_GYM_GORDIE", "CIRCHESTER"), ("CIRCHESTER_GYM_MELONY", "CIRCHESTER"), ("CIRCHESTER_CENTER", "CIRCHESTER"),
         ("CIRCHESTER_HOUSE_2", "CIRCHESTER"), ("CIRCHESTER_HOTEL", "CIRCHESTER"), ("CIRCHESTER_HOTEL_ROOM_1", "CIRCHESTER_HOTEL_HALL"),
         ("SPIKEMUTH_CENTER", "SPIKEMUTH")])
