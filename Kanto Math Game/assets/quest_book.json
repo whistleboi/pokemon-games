@@ -928,5 +928,13 @@
       {"mission": "galar_m41", "title": "The Darkest Day", "say": "The Energy Plant, Chairman Rose, and Eternatus on the summit."},
       {"mission": "galar_m42", "title": "The Champion", "say": "The final at last: you and Leon, for the title of Champion."}
     ]}
+  ],
+  "PALDEA": [
+    {"title": "A New Home", "chapters": [
+      {"mission": "paldea_m1", "title": "Cabo Poco", "say": "Cabo Poco, the academy's Director at the door, a partner from Nemona's gate, and her first battle."},
+      {"mission": "paldea_m2", "title": "Poco Path", "say": "Poke Balls from Nemona on Poco Path, a Lechonk to catch, and a strange cry by the broken fence."},
+      {"mission": "paldea_m3", "title": "The Dragon on the Beach", "say": "A weak dragon on the beach, a Houndoom in Inlet Grotto, a ride up the cliff, and Arven at the lighthouse."},
+      {"mission": "paldea_m4", "title": "Los Platos", "say": "Los Platos, the first town, with its Pokemon Center and shop."}
+    ]}
   ]
 }

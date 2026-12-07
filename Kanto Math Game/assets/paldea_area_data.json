@@ -2699,125 +2699,13 @@
     }
   },
   "JOURNAL_MISSIONS": [
-    {
-      "id": "paldea_main_01",
-      "title": "A New Land, Three Paths",
-      "description": "Arrive in Paldea and visit Naranja Academy in Mesagoza. Meet Professor Sada, your rival Nemona, and the mysterious Arven.",
-      "type": "main",
-      "reward": "Academy enrollment"
-    },
-    {
-      "id": "paldea_main_02",
-      "title": "Victory Road — The Bug Badge",
-      "description": "Challenge Gym Leader Katy in Cortondo. Complete the olive-rolling gym test and defeat her Bug-type team.",
-      "type": "main",
-      "reward": "Bug Badge",
-      "flag_condition": "met_professor_paldea"
-    },
-    {
-      "id": "paldea_main_03",
-      "title": "Victory Road — The Grass Badge",
-      "description": "Challenge Gym Leader Brassius in Artazon. Appreciate the art, then battle the gallery's most passionate exhibit.",
-      "type": "main",
-      "reward": "Grass Badge",
-      "flag_condition": "beat_gym_cortondo"
-    },
-    {
-      "id": "paldea_main_04",
-      "title": "Victory Road — The Electric Badge",
-      "description": "Challenge Gym Leader Iono in Levincia. Find her partner and then face her in a battle livestreamed to millions.",
-      "type": "main",
-      "reward": "Electric Badge",
-      "flag_condition": "beat_gym_artazon"
-    },
-    {
-      "id": "paldea_main_05",
-      "title": "Victory Road — The Water Badge",
-      "description": "Challenge Gym Leader Kofu in Cascarrafa. Win a market auction before the real battle begins.",
-      "type": "main",
-      "reward": "Water Badge",
-      "flag_condition": "beat_gym_levincia"
-    },
-    {
-      "id": "paldea_main_06",
-      "title": "Victory Road — The Normal Badge",
-      "description": "Challenge Gym Leader Larry in Medali. Decipher the secret menu item before entering the gym.",
-      "type": "main",
-      "reward": "Normal Badge",
-      "flag_condition": "beat_gym_cascarrafa"
-    },
-    {
-      "id": "paldea_main_07",
-      "title": "Victory Road — The Ghost Badge",
-      "description": "Challenge Gym Leader Ryme in Montenevera. Face her Ghost-type double battles with rhymes and attitude.",
-      "type": "main",
-      "reward": "Ghost Badge",
-      "flag_condition": "beat_gym_medali"
-    },
-    {
-      "id": "paldea_main_08",
-      "title": "Victory Road — The Psychic Badge",
-      "description": "Challenge Gym Leader Tulip in Alfornada. Read the signs hidden in the gym's psychic-powered maze.",
-      "type": "main",
-      "reward": "Psychic Badge",
-      "flag_condition": "beat_gym_montenevera"
-    },
-    {
-      "id": "paldea_main_09",
-      "title": "Victory Road — The Ice Badge",
-      "description": "Challenge Gym Leader Grusha in Glaseado. Reach his peak and prove you can handle the cold.",
-      "type": "main",
-      "reward": "Ice Badge",
-      "flag_condition": "beat_gym_alfornada"
-    },
-    {
-      "id": "paldea_main_10",
-      "title": "The Champion Road",
-      "description": "Challenge the Elite Four at Naranja Academy — Rika, Poppy, Larry, and Hassel — then face Champion Geeta herself.",
-      "type": "main",
-      "reward": "Paldea Championship",
-      "flag_condition": "beat_gym_glaseado"
-    },
-    {
-      "id": "paldea_main_11",
-      "title": "Into Area Zero",
-      "description": "Finish all three paths (Victory Road, Path of Legends and Starfall Street), then descend into the Great Crater of Paldea with Arven, Penny and Nemona to find Professor Sada.",
-      "type": "main",
-      "reward": "Koraidon or Miraidon",
-      "flag_condition": "beat_paldea_champion"
-    },
-    {
-      "id": "paldea_main_12",
-      "title": "Shut Down the Paradox Machine",
-      "description": "Defeat Professor Sada and destroy the machine before the time rift becomes permanent.",
-      "type": "main",
-      "reward": "Peace for Paldea",
-      "flag_condition": "beat_paldea_champion"
-    },
-    {
-      "id": "paldea_side_01",
-      "title": "Path of Legends — Help Arven",
-      "description": "Help Arven find the five Herba Mystica guarded by Titan Pokémon scattered across Paldea: Stony Cliff, Open Sky, Lurking Steel, Quaking Earth, and False Dragon.",
-      "type": "side",
-      "reward": "Titan Herba Mystica",
-      "condition": { "flag": "met_arven", "flag_not": "path_of_legends_complete" }
-    },
-    {
-      "id": "paldea_side_02",
-      "title": "Starfall Street — Dismantle Team Star",
-      "description": "Challenge all five Team Star bases: Fire (Mela), Poison (Atticus), Fairy (Ortega), Fighting (Eri), and Dark (Giacomo). Find out who Cassiopeia really is.",
-      "type": "side",
-      "reward": "TM rewards and the truth about Team Star",
-      "condition": { "flag": "met_team_star", "flag_not": "starfall_street_complete" }
-    },
-    {
-      "id": "paldea_side_03",
-      "title": "The Ruin Legendaries",
-      "description": "Seek out the four Treasures of Ruin sealed across Paldea: Wo-Chien (Grass), Chien-Pao (Ice), Ting-Lu (Dark/Ground), and Chi-Yu (Fire/Dark).",
-      "type": "side",
-      "reward": "Four Ruin Legendary Pokémon",
-      "flag_condition": "cleared_area_zero"
-    }
+    {"id": "paldea_m1", "type": "MAIN", "title": "Cabo Poco", "description": "A new home at the tip of Paldea. The academy's Director is coming to the door, and a partner Pokemon is waiting.", "condition": {"required_region": "PALDEA", "flag_not": "pd_sendoff"}, "completed_flag": "pd_sendoff", "target": "CABO_POCO", "steps": [{"area": "CABO_POCO", "room": "home", "at": [10, 11], "label": "Wake up", "done": "pd_woke"}, {"area": "CABO_POCO", "at": [26, 33], "label": "The front door", "done": "pd_clavell"}, {"area": "CABO_POCO", "at": [99, 38], "label": "Nemona's gate", "done": "received_starter_paldea"}, {"area": "CABO_POCO", "at": [136, 39], "label": "Nemona", "done": "pd_nemona_battled"}, {"area": "CABO_POCO", "at": [88, 38], "label": "Mum", "done": "pd_sendoff"}]},
+    {"id": "paldea_m2", "type": "MAIN", "title": "Poco Path", "description": "Nemona is waiting on Poco Path to show you how to catch Pokemon.", "condition": {"required_region": "PALDEA", "flag": "pd_sendoff", "flag_not": "pd_fell"}, "completed_flag": "pd_fell", "target": "PALDEA_ROUTE_1", "steps": [{"area": "PALDEA_ROUTE_1", "at": [75, 86], "label": "Nemona", "done": "pd_balls"}, {"area": "PALDEA_ROUTE_1", "at": [77, 81], "label": "The Lechonk", "done": "pd_lechonk"}, {"area": "PALDEA_ROUTE_1", "at": [75, 86], "label": "Nemona", "done": "pd_more_balls"}, {"area": "INLET_GROTTO", "at": [46, 83], "label": "A cry by the fence", "done": "pd_fell"}]},
+    {"id": "paldea_m3", "type": "MAIN", "title": "The Dragon on the Beach", "description": "You've fallen down to the beach, and something there is hurt. It needs your help.", "condition": {"required_region": "PALDEA", "flag": "pd_fell", "flag_not": "pd_legend"}, "completed_flag": "pd_legend", "target": "INLET_GROTTO", "steps": [{"area": "PALDEA_ROUTE_1", "at": [161, 53], "label": "The beach", "done": "pd_beach"}, {"area": "INLET_GROTTO", "at": [44, 58], "label": "Inlet Grotto", "done": "pd_houndoom"}, {"area": "INLET_GROTTO", "at": [49, 56], "label": "Up the cliff", "done": "pd_climbed"}, {"area": "INLET_GROTTO", "at": [73, 47], "label": "Nemona", "done": "pd_swift"}, {"area": "INLET_GROTTO", "at": [80, 45], "label": "Arven", "done": "pd_legend"}]},
+    {"id": "paldea_m4", "type": "MAIN", "title": "Los Platos", "description": "Back up on Poco Path, the road runs on to Los Platos, the first town.", "condition": {"required_region": "PALDEA", "flag": "pd_legend", "flag_not": "pd_lp"}, "completed_flag": "pd_lp", "target": "LOS_PLATOS", "steps": [{"area": "LOS_PLATOS", "at": [78, 46], "label": "Nemona", "done": "pd_lp"}]},
+    {"id": "paldea_side_01", "title": "Path of Legends — Help Arven", "description": "Help Arven find the five Herba Mystica guarded by Titan Pokémon scattered across Paldea: Stony Cliff, Open Sky, Lurking Steel, Quaking Earth, and False Dragon.", "type": "side", "reward": "Titan Herba Mystica", "condition": {"flag": "met_arven", "flag_not": "path_of_legends_complete"}},
+    {"id": "paldea_side_02", "title": "Starfall Street — Dismantle Team Star", "description": "Team Star have five bases across Paldea: Fire (Mela), Poison (Atticus), Fairy (Ortega), Fighting (Eri) and Dark (Giacomo). And who is Cassiopeia?", "type": "side", "reward": "TM rewards and the truth about Team Star", "condition": {"flag": "met_team_star", "flag_not": "starfall_street_complete"}},
+    {"id": "paldea_side_03", "title": "The Ruin Legendaries", "description": "Seek out the four Treasures of Ruin sealed across Paldea: Wo-Chien (Grass), Chien-Pao (Ice), Ting-Lu (Dark/Ground), and Chi-Yu (Fire/Dark).", "type": "side", "reward": "Four Ruin Legendary Pokémon", "condition": {"flag": "cleared_area_zero", "flag_not": "pd_ruin_legends_caught"}}
   ],
   "PALDEA_ROUTE_1_PERCENTAGES": { "915": 25, "917": 20, "921": 20, "661": 15, "924": 10, "926": 10 },
   "SOUTH_PROVINCE_AREA_1_PERCENTAGES": {"54": 1, "56": 1, "79": 1, "92": 1, "129": 1, "172": 1, "174": 1, "183": 1, "187": 1, "191": 1, "2058": 1, "198": 1, "200": 1, "206": 1, "234": 1, "278": 1, "280": 1, "283": 1, "284": 1, "287": 1, "296": 1, "298": 1, "371": 1, "396": 1, "415": 1, "417": 1, "418": 1, "425": 1, "438": 1, "440": 1, "550": 1, "585": 1, "627": 1, "661": 1, "662": 1, "664": 1, "665": 1, "667": 1, "669": 1, "670": 1, "672": 1, "704": 1, "734": 1, "741": 1, "744": 1, "749": 1, "753": 1, "761": 1, "775": 1, "819": 1, "821": 1, "822": 1, "833": 1, "840": 1, "846": 1, "856": 1, "885": 1, "915": 1, "917": 1, "921": 1, "922": 1, "926": 1, "931": 1, "938": 1, "942": 1, "944": 1, "948": 1, "955": 1, "960": 1, "973": 1},
