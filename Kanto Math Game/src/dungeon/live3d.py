@@ -1039,13 +1039,14 @@ def scene_of(game, pic, at=None, screen=False):
     kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/sm_3d
     (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/la_3d
     (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), Pokemon Shield's "sw_ground/<NAME>.png" -> assets/sw_3d (12-06:
-    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
+    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), Pokemon Scarlet's "sv_ground/<NAME>.png" -> assets/sv_3d (12-06:
+    kanto_handoff/paldea_rom_tools/svexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
     pic = str(pic or "")
     name = os.path.splitext(os.path.basename(pic))[0]
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         key = (kind, name, at)
