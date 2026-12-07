@@ -912,6 +912,21 @@
       {"mission": "galar_m31", "title": "Outer Spikemuth", "say": "Across Circhester Bay to Spikemuth's shuttered gate, and Marnie."},
       {"mission": "galar_m32", "title": "Piers", "say": "Spikemuth's street of Team Yell, and Piers at the end of it."},
       {"mission": "galar_m33", "title": "Leon at Spikemuth", "say": "Leon outside the gate, with seven badges."}
+    ]},
+    {"title": "The Dragon and the Cup", "chapters": [
+      {"mission": "galar_m34", "title": "The Route 9 Tunnel", "say": "The tunnel off Route 7, and Hop waiting at it."},
+      {"mission": "galar_m35", "title": "Raihan's Gym Mission", "say": "Professor Magnolia at Hammerlocke Stadium, Raihan's Double Battles, and the eighth badge."}
+    ]},
+    {"title": "The Champion Cup", "chapters": [
+      {"mission": "galar_m36", "title": "Route 10", "say": "A new coat outside the stadium, and the train up snowy Route 10."},
+      {"mission": "galar_m37", "title": "The Semifinals", "say": "Wyndon, the semifinals against Marnie and Hop, and Leon on the pitch."},
+      {"mission": "galar_m38", "title": "Rose Tower", "say": "Team Yell on Wyndon's streets, then up Rose Tower floor by floor to the Chairman."},
+      {"mission": "galar_m39", "title": "The Finals", "say": "Four Gym Leaders in a row in the finals - then the sky turns red."}
+    ]},
+    {"title": "The Darkest Day", "chapters": [
+      {"mission": "galar_m40", "title": "The Hero's Sword and Shield", "say": "Sonia in Postwick, and the shrine deep in the Slumbering Weald: a rusted sword and shield."},
+      {"mission": "galar_m41", "title": "The Darkest Day", "say": "The Energy Plant, Chairman Rose, and Eternatus on the summit."},
+      {"mission": "galar_m42", "title": "The Champion", "say": "The final at last: you and Leon, for the title of Champion."}
     ]}
   ]
 }
