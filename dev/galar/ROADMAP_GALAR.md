@@ -332,21 +332,26 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
 
-## Where Galar stopped (12-06 night, main e70335a02)
-- Done tonight: batch 9 (post-game, by version), Jordan's people sheets, galar-ahead's Isle / Tundra / Isle sea / battle
-  backgrounds, and **Shield's own camera angles** (Jordan: "use their angles", 13 m back outdoors, the Wild Area ours, rooms
-  as now): kanto_handoff/galar_rom_tools/swcams.py -> dev/builders/town_maps/galar_cams.json -> each map's "cam";
-  live3d.zone_cam + play_cam(zone=). galar_live3d 212 checks (72 s alone).
-- Next, in order: (1) merge galar-2's tip f5df22fff (region/galar-ahead: battle platforms on, Crown Tundra's snow stage, doors + 263
-  placed things drawn in 91 scenes) - galar-2 saw galar_story at 75 checks (baseline 76): look why; it also says a fresh
-  galar_import run now differs from the committed galar_geo.json (people / triggers / file_gates / wild, WILD_AREA_SOUTH
-  rows) - the committed geo is kept, decide before any re-import;
-  (2) the encyclopedia's ~25 Galar oddities (side-session notes: encyclopedia-galar-oddities.md) - first the item-ball /
-  gift TM labels (say our TM key, "You found TM247 Payback!", as the other regions), unplaced trainer_pool trainers,
-  Wyndon's old Champion Cup gym list, mojibake, Milo's "Razor Leaf" line, galar_m26's east gate, the brothers filed under
-  "Professor Sonia"; ask Jordan about Opal's quiz / Circhester's pitfalls (build or reword) and the Weald's level 47;
-  (3) the Isle / Tundra cameras: read the v1.3.2 update's area_resident (they use the Wild Area's for now);
-  (4) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17, 19/20, 24, 34-36: ask Jordan).
+## Where Galar stands (12-07)
+- Done 12-07: galar-2's f5df22fff + c25f9e789 merged (galar_story's 75 was galar-2's older base; the fresh import is
+  committed - Jordan "Update for all": swfs reads the v1.3.2 update since 12-06 17:43, so 14 early maps changed; the DLC
+  people sit in the geo only - the builder takes townsfolk). The walkthrough's oddities fixed: TM labels say our TM key,
+  Milo's TM033, ten Shield-less pool trainers kept off the maps (when_flags gl_not_in_shield, indices kept), menu-era exits,
+  plain quotes, Hulbury's incense stall, small text; batch 9's: the Battle Tower desk names Leon (frontier TOWERS), Type:
+  Null without Memories, no signed book, the Lucky Egg "faster". Jordan's cards: **Opal's quiz built** (a question
+  before each Gym Trainer: Speed +1 / -1; three before Opal: Sp. Atk + Sp. Def, or Speed -1 - battle option quiz_stages),
+  **Circhester's pitfalls built** (Shield's own Hole_NN spots, 46 hidden pits a hall; fall and climb back to that field's
+  start - pits by_row), **the Weald's first visit low** (Lv 3, Skwovet / Rookidee / Hoothoot / Blipbug / Grubbin till
+  beat_galar_champion, then Lv 47 with Shield's post-game pool - an area's "early").
+- Left as they are (on purpose or harmless): Wyndon's old Champion Cup gym list (Leon's beat_galar_champion lives there);
+  the altar / lab battles filed under Sonia (her talk starts them); Nessa's and Kabu's stadium partners (one-on-one by
+  design); town trainer_pools (Ballonlea's old Bede, Wyndon's old Leon) - towns don't place pool trainers; Basculin's two
+  names; DYNAMAX_BAND unused; Stow's Leaders share one battle picture (no separate one on disk - Jordan's files?); the
+  tower's trainers have no fixed levels (the facility's own). Journal step spots a few tiles off (m43 altar 5,11 vs 6,11;
+  m44/m45 lab 12,12 vs 14,12; m45 Hammerlocke 7,19 vs Raihan mid-room) -> region-journal.
+- Next, in order: (1) batch 10, the Isle of Armor story (maps are in); (2) Isle / Tundra cameras from the v1.3.2 update's
+  area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17,
+  19/20, 24, 34-36: ask Jordan).
 
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
