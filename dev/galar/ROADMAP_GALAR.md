@@ -332,6 +332,19 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
 
+## Where Galar stopped (12-06 night, main e70335a02)
+- Done tonight: batch 9 (post-game, by version), Jordan's people sheets, galar-ahead's Isle / Tundra / Isle sea / battle
+  backgrounds, and **Shield's own camera angles** (Jordan: "use their angles", 13 m back outdoors, the Wild Area ours, rooms
+  as now): kanto_handoff/galar_rom_tools/swcams.py -> dev/builders/town_maps/galar_cams.json -> each map's "cam";
+  live3d.zone_cam + play_cam(zone=). galar_live3d 212 checks (72 s alone).
+- Next, in order: (1) merge galar-2's tip feedf79ef (region/galar-ahead: battle platforms on, Crown Tundra's snow stage);
+  (2) the encyclopedia's ~25 Galar oddities (side-session notes: encyclopedia-galar-oddities.md) - first the item-ball /
+  gift TM labels (say our TM key, "You found TM247 Payback!", as the other regions), unplaced trainer_pool trainers,
+  Wyndon's old Champion Cup gym list, mojibake, Milo's "Razor Leaf" line, galar_m26's east gate, the brothers filed under
+  "Professor Sonia"; ask Jordan about Opal's quiz / Circhester's pitfalls (build or reword) and the Weald's level 47;
+  (3) the Isle / Tundra cameras: read the v1.3.2 update's area_resident (they use the Wild Area's for now);
+  (4) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17, 19/20, 24, 34-36: ask Jordan).
+
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
 (Gloria), Hop, Leon (a commission - check terms), Marnie (+ Izzyvicious' Gen 5 Marnie), Bea, Nessa, Sonia (+ v2,
