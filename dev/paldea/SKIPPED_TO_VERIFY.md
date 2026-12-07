@@ -33,8 +33,15 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Cabo Poco's pilot balls stand on Scarlet's event_hidden_item spots. In Scarlet those 32 spots (Cabo Poco 19, Poco Path 11, Inlet Grotto 2) are respawning draws. Only the pilot's 4 story balls are placed on them.
 
 ## Batch 2 block-out (B, proposal only)
-- Area Three's south-east part (about 3000-3300 / 1560-1700): not cut. It's off the path to Klawf.
-- Area One's east field: still not cut. It isn't on the way to either gate.
+- Cuts redrawn 12-07 (Jordan: every walkable tile assigned; one map per file area). Area Three's south-east corner is now in AREA_THREE, and Area One's east field is AREA_ONE_EAST (Batch 2). Notes: paldea2/batch2/BATCH2_CUTS_V2.md and coverage_south.png. To check at the end:
+  - 18 stray 4 m cells at outline seams have no map (about 290 m²).
+  - a_d02, a small unnamed area in a_w05, is given to Batch 3 unless it turns out to be a den.
+  - The coverage's "walkable" is terrain only (land, slope at most 0.9). Models (buildings, rocks) aren't counted.
+  - The built maps grow by their own outline leftovers (a_w01 / a_w02 strips) when Batch 2 exports. Until then those strips are unowned in the game.
+- Whole-area map sizes, measured off-game only (scene load, frames, covers and walk_heights): AREA_TWO enters in about 6.8 s against Mesagoza Plaza's 2.0 s. Still to measure:
+  - the real walk in the game, after the OK;
+  - the game's 512x512 grid setup;
+  - a slow PC (Mesa).
 - The olive-roll course: Jordan 12-07 chose a walkable push puzzle (engine card by region-paldea). The course is in tiles in the notes (paldea2/batch2/OLIVE_COURSE.md). Guesses to check:
   - The block walls open when their trainer is beaten.
   - The north basket is decoration.
