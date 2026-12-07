@@ -614,6 +614,7 @@ class WalkTownState(TownWalkUps, CityState):
         self.facing = (t[0] - self.player[0], t[1] - self.player[1])
         self.anim_from, self.anim = self.player, STEP
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
+        self._trail_step()
         self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
         self.player = t
         self._remember()
@@ -1190,6 +1191,7 @@ class WalkTownState(TownWalkUps, CityState):
                     continue   # (no cutting a wall's corner)
                 self.facing = face
                 self.anim_from, self.anim = self.player, STEP
+                self._trail_step()
                 self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
                 self.player = t
                 self.steps += 1
@@ -1342,6 +1344,7 @@ class WalkTownState(TownWalkUps, CityState):
         if grid and 0 <= to[1] < len(grid) and 0 <= to[0] < len(grid[to[1]]) and grid[to[1]][to[0]] in "89":
             self.anim = STEP * 2  # (deep snow, marsh mud: each step takes twice as long)
         self.rui_from, self.rui = getattr(self, "rui", self.partner), self.partner   # (Orre: Rui, a step behind your Pokemon)
+        self._trail_step()
         self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, self.player)
         if self._live():
             self._note_level(self.player, to)   # (which floor you're on, where the game has two: _stack_level)
@@ -2141,6 +2144,48 @@ class WalkTownState(TownWalkUps, CityState):
         team = self.game.story_manager.player_team
         return next((p for p in team if p and p.current_hp > 0), team[0] if team else None)
 
+    # ---- Pokemon walking in a line behind your own (Paldea 12-07: Artazon's Sunflora, Brassius's Gym test). The map's
+    # "trail_followers": {"species": id, "flags": [...], "while": [flags], "until": flag}: one of that species for each of
+    # its flags set, while "while" all hold and till "until". Each steps where the one ahead of it stood.
+    TRAIL_MAX = 12
+
+    def trail_followers(self):
+        tf = (getattr(self, "town_map", None) or {}).get("trail_followers")
+        if not tf:
+            return []
+        fl = self.game.story_manager.story_flags
+        if not all(fl.get(f) for f in tf.get("while") or []) or (tf.get("until") and fl.get(tf["until"])):
+            return []
+        return [int(tf["species"])] * min(self.TRAIL_MAX, sum(1 for f in tf.get("flags") or [] if fl.get(f)))
+
+    def _trail_step(self):
+        """Your Pokemon is about to step on: the line behind it moves up a place (the first takes its spot)."""
+        t = getattr(self, "_ftrail", None)
+        if not t or abs(t[0][0] - self.partner[0]) + abs(t[0][1] - self.partner[1]) > 2:
+            t = [tuple(self.partner)] * self.TRAIL_MAX
+        self._ftrail_from = list(t)
+        self._ftrail = [tuple(self.partner)] + t[:-1]
+
+    def _trail_spots(self, k, back=0):
+        """[(species, x, y, facing)] for the line behind your Pokemon, part way (k) through the step, nearest first; back:
+        each drawn that many places further down the line (3D, where your Pokemon itself is drawn a tile back)."""
+        mons = self.trail_followers()
+        t, tf = getattr(self, "_ftrail", None), getattr(self, "_ftrail_from", None)
+        if not mons or not t or not tf or abs(t[0][0] - self.partner[0]) + abs(t[0][1] - self.partner[1]) > 2:
+            return []
+        out = []
+        for i, sp in enumerate(mons):
+            if i + back >= len(t):
+                break
+            (ax, ay), (bx, by) = tf[i + back], t[i + back]
+            if (bx, by) in (tuple(self.partner), tuple(self.player)) or (i and (bx, by) == t[i - 1]):
+                continue   # (not out yet: they come out from behind)
+            ahead = t[i + back - 1] if i + back else tuple(self.partner)
+            way = (ahead[0] - bx, ahead[1] - by)
+            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
+            out.append((sp, ax + (bx - ax) * k, ay + (by - ay) * k, way))
+        return out
+
     def follower(self):
         """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
         from src.pokemon import rowdy
@@ -2552,6 +2597,14 @@ class WalkTownState(TownWalkUps, CityState):
                 drawn.append((_key, img, img.get_rect(midbottom=(r.centerx, r.bottom - 2))))
                 feet[id(drawn[-1][2])] = (r.centerx, r.bottom - 3)
                 _mine_rects.append((drawn[-1][2], tuple(self.partner_from), tuple(self.partner)))
+        for _sp, _x, _y, _way in (self._trail_spots(k) if me is not None and lead else ()):   # (Artazon's Sunflora in a line)
+            _tr = pygame.Rect(int(ox + _x * TILE), int(oy + _y * TILE), TILE, TILE)
+            _key = _tr.bottom
+            _tr.y -= lp(_x, _y)
+            _ti = self._mon_img(_sp, _way)
+            if _ti is not None:
+                drawn.append((_key, _ti, _ti.get_rect(midbottom=(_tr.centerx, _tr.bottom - 2))))
+                feet[id(drawn[-1][2])] = (_tr.centerx, _tr.bottom - 3)
         from src.world import rui as _rui
         if me is not None and _rui.active(self.game.story_manager):   # (Rui walking with you through Orre, Q4)
             rb, ra = tuple(getattr(self, "rui", self.partner)), tuple(getattr(self, "rui_from", self.partner))
@@ -2925,6 +2978,10 @@ class WalkTownState(TownWalkUps, CityState):
                 _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
             _li = self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way)
             put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+            for _sp, _x, _y, _way in self._trail_spots(k, back=1):   # (Artazon's Sunflora in a line behind it)
+                _ti = self._mon_img(_sp, self._live_face(_way))
+                if _ti is not None:
+                    put(_ti, _x, _y, tall=dn.follower_height(type("_M", (), {"id": _sp})(), _ti, LIVE_SPRITE))
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
