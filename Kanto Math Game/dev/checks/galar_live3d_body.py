@@ -45,7 +45,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
                   ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
                   ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit"),
-                  ("WEALD_SHRINE", "weald_shrine"), ("ISLE_OF_ARMOR_NORTH", "isle_north"), ("ISLE_OF_ARMOR_SOUTH", "isle_south")):
+                  ("WEALD_SHRINE", "weald_shrine"), ("ISLE_OF_ARMOR_NORTH", "isle_north"), ("ISLE_OF_ARMOR_SOUTH", "isle_south"),
+                  ("CROWN_TUNDRA_NORTH", "ct_north"), ("CROWN_TUNDRA_SOUTH", "ct_south"), ("CROWN_TUNDRA_EAST", "ct_east")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -169,5 +170,11 @@ _tw = [_geo["TOWER_OF_WATERS_%d" % i] for i in range(1, 6)] + [_geo["TOWER_OF_DA
 check(all(any(d.get("to") == ("TOWER_OF_%s_%d" % (t, i + 1)) for d in _geo["TOWER_OF_%s_%d" % (t, i)]["doors"])
           for t in ("WATERS", "DARKNESS") for i in range(1, 5)) and "MASTER_DOJO_2" in {d.get("to") for d in _geo["MASTER_DOJO"]["doors"]},
       "both towers climb floor by floor (1 -> 5); the Master Dojo opens on its yard")
+
+print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
+_field_batch("a_wr0301", 3, 1, least=3000)
+_rooms([("CROWN_TUNDRA_STATION", "CROWN_TUNDRA_NORTH"), ("FREEZINGTON_HOUSE_1", "CROWN_TUNDRA_NORTH"), ("MAX_LAIR", "CROWN_TUNDRA_NORTH"),
+        ("CROWN_SHRINE", "CROWN_TUNDRA_NORTH"), ("ICEBERG_RUINS", "CROWN_TUNDRA_NORTH"), ("ROCK_PEAK_RUINS", "CROWN_TUNDRA_SOUTH"),
+        ("IRON_RUINS", "CROWN_TUNDRA_SOUTH"), ("SPLIT_DECISION_RUINS", "CROWN_TUNDRA_EAST")])
 
 print(f"\n##### {len(fails)} failures")
