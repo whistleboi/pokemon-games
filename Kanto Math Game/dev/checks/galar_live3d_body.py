@@ -32,14 +32,15 @@ _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
-_SKY_MAX = {"ROUTE_5": 0.25}   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
+_SKY_MAX = {"ROUTE_5": 0.25, "ROUTE_6": 0.3}   # (batch 6: Route 6 starts on the bridge off Hammerlocke's west gate - 0.28 east)   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
                                #  south of it - only the game's sky; 0.21 looking east along it)
-_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE")   # (area_type town: third_cam.fixed - the camera never turns there)
+_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
                   ("MOTOSTOKE", "motostoke"), ("ROUTE_3", "route3"), ("GALAR_MINE", "mine"), ("TURFFIELD", "turffield"),
                   ("ROUTE_4", "route4"), ("ROUTE_5", "route5"), ("HULBURY", "hulbury"), ("GALAR_MINE_2", "mine2"),
-                  ("MOTOSTOKE_OUTSKIRTS", "outskirts"), ("WILD_AREA_NORTH", "wild_north"), ("HAMMERLOCKE", "hammerlocke")):
+                  ("MOTOSTOKE_OUTSKIRTS", "outskirts"), ("WILD_AREA_NORTH", "wild_north"), ("HAMMERLOCKE", "hammerlocke"),
+                  ("ROUTE_6", "route6"), ("STOW_ON_SIDE", "stow"), ("GLIMWOOD_TANGLE", "tangle"), ("BALLONLEA", "ballonlea")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -53,7 +54,7 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
         _sky = float(((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30) | (_np.abs(_a - _np.array(_l3.GAP)).sum(1) < 12)).mean())
         if _sky > _SKY_MAX.get(_key, 0.1):
             _bad.append((_wn, round(_sky, 2)))
-    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground {'looking north (a town)' if _key in _TOWNS else 'facing all four ways'} - a tenth of sky at most, Route 5's viaduct a quarter ({_bad})")
+    check(not _bad, f"{_key}: from its middle {(_x, _y)}, the lower view is ground {'looking north (a town)' if _key in _TOWNS else 'facing all four ways'} - a tenth of sky at most, Route 5's viaduct / Route 6's bridge up to 0.3 ({_bad})")
 
 print("2) a_0101: the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (Route 2 and its lakeside), and their rooms")
 _field_batch("a_0101", 5, 2, least=80)   # (2 m maps cut small: Route 2's lakeside strip 83, Postwick 190 - raise it if the cuts grow)
@@ -106,5 +107,16 @@ _hall = sorted(tuple(d["arrive"]) for d in _geo["HAMMERLOCKE_VAULT_HALL"]["doors
 check("WILD_AREA_NORTH" in {d.get("to") for d in _geo["HAMMERLOCKE"]["doors"]} and len(set(_hall)) == 2
       and "MOTOSTOKE_OUTSKIRTS" in {d.get("to") for d in _geo["GALAR_MINE_2"]["doors"]},
       f"Hammerlocke's bridge from the Wild Area, the Vault hall's two doors each to its own spot ({_hall}), Mine No. 2 to the Outskirts")
+
+print("8) batch 6: Route 6 and Stow-on-Side (with Route 6's west corner), Glimwood Tangle, Ballonlea, both Stow Gyms, Opal's rooms")
+_field_batch("a_0601", 2, 1, least=180)    # (Route 6's desert stretch 201, Stow 941: they meet at x 134)
+_field_batch("a_d0401", 1, 0, least=300)   # (the Tangle at 2 m: 347)
+_field_batch("a_0701", 1, 0, least=120)    # (Ballonlea: 148)
+_rooms([("STOW_GYM_BEA", "STOW_ON_SIDE"), ("STOW_GYM_ALLISTER", "STOW_ON_SIDE"), ("STOW_CENTER", "STOW_ON_SIDE"),
+        ("STOW_HOUSE_1", "STOW_ON_SIDE"), ("BALLONLEA_STADIUM", "BALLONLEA"), ("BALLONLEA_CENTER", "BALLONLEA"),
+        ("BALLONLEA_HOUSE_1", "BALLONLEA"), ("BALLONLEA_GYM_2", "BALLONLEA_GYM_1")])
+_tg = {d.get("to") for d in _geo["GLIMWOOD_TANGLE"]["doors"]}
+check({"STOW_ON_SIDE", "BALLONLEA"} <= _tg and "ROUTE_6" in {d.get("to") for d in _geo["HAMMERLOCKE"]["doors"]},
+      f"Hammerlocke's west gate opens on Route 6; the Tangle joins Stow-on-Side and Ballonlea ({sorted(map(str, _tg))})")
 
 print(f"\n##### {len(fails)} failures")
