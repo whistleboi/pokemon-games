@@ -315,10 +315,18 @@ class Scene:
             b0, b1 = self._solid_box
             c0 = np.floor(b0[:, [0, 2]] / self.CELL).astype(int)
             c1 = np.floor(b1[:, [0, 2]] / self.CELL).astype(int)
-            for i in range(len(c0)):
+            one = np.all(c0 == c1, 1)   # (12-07: most triangles sit in one cell - grouped at once; Paldea's whole areas hold
+            ids = np.nonzero(one)[0]    #  two million, seconds tile by tile)
+            if len(ids):
+                order = np.lexsort((c0[ids, 1], c0[ids, 0]))
+                ks, ids = c0[ids][order], ids[order]
+                cut = np.nonzero(np.any(np.diff(ks, axis=0) != 0, axis=1))[0] + 1
+                for k, part in zip(ks[np.r_[0, cut]], np.split(ids, cut)):
+                    grid[(int(k[0]), int(k[1]))] = list(part)
+            for i in np.nonzero(~one)[0]:
                 for cx in range(c0[i, 0], c1[i, 0] + 1):
                     for cz in range(c0[i, 1], c1[i, 1] + 1):
-                        grid.setdefault((cx, cz), []).append(i)
+                        grid.setdefault((cx, cz), []).append(int(i))
             grid = {k: np.array(v, int) for k, v in grid.items()}
             self._solid_grid = grid
         out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
@@ -619,25 +627,21 @@ class Scene:
         return H
 
     def _pre_heights(self, tiles, hint, high, low):
-        """walk_heights() as stored at export (svexport3d.prebake), when asked the same: every tile of the grid, no bridge
-        tiles, the same water tiles, no height hints. None: work it out."""
+        """walk_heights() as stored at export (svexport3d.prebake: over the map's own open tiles), when asked with no bridge
+        tiles, the same water tiles and no height hints. None: work it out."""
         wh = self._pre.get("pre_wh")
         if wh is None or high or self.zshift is not None or self.origin != (0.0, 0.0):
             return None
         H, W = wh.shape
-        if len(tiles) != H * W or not all(0 <= x < W and 0 <= y < H for x, y in tiles):
+        if not all(0 <= x < W and 0 <= y < H for x, y in tiles):
             return None
-        lm = np.zeros((H, W), bool)
-        for x, y in low:
-            if not (0 <= x < W and 0 <= y < H):
-                return None
-            lm[y, x] = True
-        if not np.array_equal(lm, self._pre["pre_low"]):
+        pl = self._pre["pre_low"]
+        low = set(low)
+        if any(bool(pl[y, x]) != ((x, y) in low) for x, y in tiles):
             return None
         if hint and any(hint(x, y) is not None for x, y in tiles):
             return None
-        ys, xs = np.nonzero(np.isfinite(wh))
-        return {(int(x), int(y)): float(wh[y, x]) for x, y in zip(xs, ys)}
+        return {(x, y): float(wh[y, x]) for x, y in tiles if wh[y, x] == wh[y, x]}
 
     def covers(self, tiles):
         """True when every tile (x, y) given has the scene's ground (or a building's floor) under its middle: a scene
