@@ -244,6 +244,7 @@
             835,
             528
           ],
+          "levels": [22, 24],
           "rewards": {
             "balls": 4
           }
@@ -251,10 +252,11 @@
         {
           "name": "Police Officer Raymond",
           "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_f.png",
+          "sprite": "pt_policeman.png",
           "team": [
             58
           ],
+          "levels": [23],
           "rewards": {
             "balls": 3
           }
@@ -392,10 +394,7 @@
         { "text": "Meet Chairman Rose", "action": "NPC", "target": "galar_rose_intro", "flag_condition": "not met_rose" }
       ],
       "next_area": "GALAR_ROUTE_6",
-        "can_fish": true,
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": true, "team": [453, 559, 877], "levels": [24, 24, 26], "rewards": {"balls": 6}, "victory_flag": "defeated_marnie_motostoke", "dialogue": {"intro": ["Marnie: You're the one Leon's always on about. Let's battle."], "player_won": ["Marnie: Hm. You're good."]}}, "flag_check": "defeated_marnie_motostoke", "condition": "has_water_badge"}
-        ]
+        "can_fish": true
     },
     "STOW_ON_SIDE": {
       "area_type": "town",
@@ -546,7 +545,7 @@
       "area_boss": { "id": 888, "name": "Zacian", "victory_flag": "SLUMBERING_WEALD_boss_defeated" },
         "can_fish": true
     },
-    "WILD_AREA_NORTH": {"area_type": "dungeon", "route_name": "Wild Area (North)", "zones": [{"key": "bridge_field", "name": "Bridge Field"}, {"key": "hammerlocke_hills", "name": "Hammerlocke Hills"}], "region": "GALAR", "battle_type": "field", "level": 26, "wild_pool_percentages": "GALAR_WILD_AREA_NORTH_PERCENTAGES", "min_rounds": 2, "description": "The northern half of the Wild Area: Bridge Field, Stony Wilderness, Dusty Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap and the Lake of Outrage.", "route_menu": [
+    "WILD_AREA_NORTH": {"area_type": "dungeon", "route_name": "Wild Area (North)", "zones": [{"key": "bridge_field", "name": "Bridge Field"}, {"key": "hammerlocke_hills", "name": "Hammerlocke Hills"}], "region": "GALAR", "battle_type": "field", "level": 26, "wild_pool_percentages": "GALAR_WILD_AREA_NORTH_PERCENTAGES", "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [814, 817, 811], "levels": [30, 30, 30], "rewards": {"balls": 4}, "dialogue": {"player_won": ["Chloe: Three badges already? My little ones have grown, and so have you!"], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}], "min_rounds": 2, "description": "The northern half of the Wild Area: Bridge Field, Stony Wilderness, Dusty Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap and the Lake of Outrage.", "route_menu": [
       { "text": "POKéMON NURSERY", "action": "DAYCARE", "color": "ORANGE", "zone": "bridge_field" },
       {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
       {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},

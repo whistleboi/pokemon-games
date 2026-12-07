@@ -194,6 +194,21 @@ EVENTS = {
             "second_trainer": {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png",
                                "team": [828, 510], "levels": [21, 22]}},
         "dialogue": {"player_won": ["Grunts: Not again! Scarper!"], "player_lost": ["Grunts: Team Yell rules the mine!"]}}},
+    "galar_marnie_inn": {"flag": "defeated_marnie_motostoke", "heal": True, "battle": {   # (Bulbapedia, part 8)
+        "name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": True,
+        "team": [453, 559, 877], "levels": [24, 24, 26], "rewards": {"balls": 6, "BURN_HEAL": 2},
+        "dialogue": {"player_won": ["Marnie: Hm. You're good. Take these - Kabu's flames burn.",
+                                    "Marnie: Get some sleep. Big day tomorrow, for both of us."],
+                     "player_lost": ["Marnie: Not bad. Get some rest and try again."]}}},
+    "galar_mo_mission": {"lines": ["Gym Trainer: Kabu's Gym mission! Three patches of grass, three of us Gym Trainers.",
+                                   "Gym Trainer: Into your uniform - and mind the heat!"],
+                         "travel": "MOTOSTOKE", "land": ["gym", 11, 23]},
+    "galar_mo_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
+                       "travel": "MOTOSTOKE", "land": ["gym_pitch", 103, 76]},
+    "galar_hl_sonia": {"lines": ["Sonia: Oh, hello! I'm reading up on Galar's history. This tapestry shows two heroes"
+                                 " who saved Galar from the Darkest Day.", "Sonia: Something doesn't add up, though..."
+                                 " Here - take these for the road.", "{player_name} received 2 Revives!"],
+                       "gift_item": {"REVIVE": 2}, "flag": "gl_hl_sonia"},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {

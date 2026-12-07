@@ -213,9 +213,29 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Left out for now (with why): the coloured pipe switches (the middle channel is shut by water, so the way runs round
   past the trainers - a switch mechanic to build, like Turffield's herding), the Absorb Bulb (not in the game's items),
   TM53 Mud Shot (over the water: the bike's upgrade), Turffield's TM11 (a nook the walk grid can't reach), League Cards
-  (none yet), the Water Uniform. Mine No. 2's west exit waits for the Motostoke Outskirts (batch 5).
+  (none yet), the Water Uniform. Mine No. 2's west exit: joined in batch 5.
 - **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty
   Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap, North Lake Miloch, Lake of Outrage; Hammerlocke first visit.
+  **Built 12-06:** the Motostoke Outskirts (58 x 26, Shield's a_0201 east end: Madame Caroline, Police Officer Raymond;
+  Hop by the mine; Amulet Coin + 3 Great Balls, PP Up + 3 feathers hidden; Mine No. 2's far door joined; Motostoke's
+  east road shut till Kabu's seen Team Yell off). Motostoke again: Marnie at the Budew Drop Inn (Croagunk, Scraggy,
+  Morpeko; 2 Burn Heals - the menu's arrival battle dropped), Kabu's Gym (front room at 31,78, sign-up after Marnie; the
+  mission field with Gym Trainers Darren / Chaka / Elle; Kabu on the pitch - Fire Badge, TM Will-O-Wisp). The Wild Area
+  north (292 x 276, one map joined to the south half; the bridge opens with the Fire Badge): the Bridge Field Nursery,
+  the Digging Duo (talk only), Breeder Chloe again (Raboot, Drizzile, Thwackey 30), Bede at the Hammerlocke Hills
+  stairs; 4 balls (Water, Moon, Sun, Dawn Stones) + 93 hidden (the file's own; Large Leek given as a Leek). Hammerlocke
+  (148 x 54) + 3 Centers, stadium, station, boutique, salon, store, 5 houses, the Vault's hall (two doors: street and
+  courtyard) and the Vault: Bede, Oleana and Rose on arrival; Rose's stadium tour; Leon lost on his way west; Raihan
+  in the hall; Sonia in the Vault (2 Revives); Ball Guy's Level Ball; Black Belt Brian (Focus Sash), the Soothe Bell
+  girl, the Heat Rock gentleman, the Togepi-for-Toxel trade; 5 balls (TM Charm atop the Vault) + 5 hidden. Shared
+  engine: a map's own "labels" for a door kind (every Galar stadium was tagged "Pummelo Stadium").
+  Left out for now (with why): cut off by water till the bike's water mode - the Lake of Outrage's shore (8 evolution
+  stones, Assault Vest, Focus Sash, 21 hidden), the TMs on Bridge Field's island and across Dusty Bowl's pond; the
+  Gym mission's catch-or-KO scoring (its Gym Trainers battled instead, like Hulbury's); Bede vs Hop in the Wild Area
+  (Bede tells it); Milo / Nessa / Kabu's send-off; the Strawberry Sweet (no Alcremie sweets yet), Paula's Old Letter
+  (its delivery comes later), the Applin lend (Shield's Sweet Apple), Watts / the Digging Duo, League Cards, the Fire
+  Uniform; Raihan's Gym rooms (built by galar-2, wired in batch 8); Route 6 / Route 7 gates (Team Yell / League staff
+  stand there till batches 6-7).
 - **Batch 6 - Route 6, Stow-on-Side (Allister, Ghost - Shield), Glimwood Tangle, Ballonlea (Opal, Fairy):** the masks
   maze / Opal's quiz, the mural (Bede), the Tangle's light mushrooms.
 - **Batch 7 - Routes 7-8 (+ Steamdrift Way), Circhester (Melony, Ice - Shield), Route 9, Spikemuth (Piers, Dark):** the
