@@ -312,12 +312,13 @@ check(len(jn.rows) == len(ft["UNOVA"]), "FEATS lists Unova's feats")
 pygame.image.save(g.screen, os.path.join(S, "quest_book_unova_feats.png"))
 g.change_state(city)
 
-print("Other regions: no book yet, each story mission an arc of its own")
-story.current_area_key = next(k for k, a in prog.items() if str(a.get("region", "")).upper() == "PALDEA")   # (Paldea: Galar has its book now, 12-06)
-a = quest_book.arcs(g)
-check(a and all(c.get("title") for x in a for c in x["chapters"]), f"Paldea's missions show as arcs ({len(a)})")
+print("Paldea: its own book and Feats (the walked pilot, 12-07 - every region has a book now)")
+story.current_area_key = next(k for k, a in prog.items() if str(a.get("region", "")).upper() == "PALDEA")
+a = quest_book.arcs(g, "PALDEA")
+check(a and a[0]["title"] == "A New Home" and all(c.get("title") and c.get("say") for x in a for c in x["chapters"]),
+      f"Paldea's book opens on its own arc ({[x['title'] for x in a]})")
 jn = JournalState(g, city); g.change_state(jn); jn.draw()
 jn.set_tab("FEATS"); jn.draw()
-check(jn.rows == [], "no Feats in a region without its list yet")
+check(len(jn.rows) == len(ft["PALDEA"]), "FEATS lists Paldea's feats")
 
 print(f"##### {fails} failures")
