@@ -79,6 +79,36 @@ Ryujinx's, Jordan's own Switch. Tools: `kanto_handoff/paldea_rom_tools` (README,
   moves onto the field), **the Koraidon / Miraidon ride** with its Titan-unlocked moves; **the version pick at the start**
   (Scarlet / Violet characters and story, questions 7).
 
+## Pilot plan (game side, from Bulbapedia's SV walkthrough Parts 1-2 in sources\paldea; 12-06)
+paldea-2 sends the Cabo Poco measurement picture + the pilot block-outs first (Jordan's OK by card), then exports;
+this session builds the story on them. Story steps, in order (S = Scarlet, V = Violet):
+1. **Version pick** at a new Paldea game, before the opening (`src/world/paldea_version.py` + a pick screen in
+   `src/states/paldea.py`, the same shape as kalos_version / alola_version, hooked where menus.py and town.py ask the
+   others). Then Clavell's welcome and the dragon flying out of the crater (S red Koraidon / V purple Miraidon). The
+   Academy's name follows the pick (S Naranja / V Uva), the professor too (S Sada / V Turo).
+2. **Your house** (a_t01_i01): wake at the desk upstairs; Mum and her Skwovet downstairs; Clavell arrives with the
+   enrolment papers; back up for the bag and hat; outside, Clavell's three partners; Mum's Rotom Phone. Cabo Poco's
+   items: Poke Ball behind the big tree, Potion behind the house, Antidote past the garden, Poke Ball north of the white
+   stairway. The three partners follow you down the hill.
+3. **Nemona's house** (a_t01_i02 + its garden): the partners run ahead; pick Sprigatito / Fuecoco / Quaxly; Nemona takes
+   the one weak to yours (as Galar's Hop); **battle 1 on the beach** (Lv 5); Nemona adds the Pokedex; Mum's send-off
+   (money, the Sandwich, 5 Potions).
+4. **Poco Path**: Nemona's 5 Poke Balls, the forced Lechonk catch, 10 more balls, free catching (the file's wild table),
+   meet at the lighthouse.
+5. **The cry**: the broken rope fence -> the fall to the beach (scene), two Houndour scared off, the weak dragon, Mum's
+   Sandwich; **Inlet Grotto** (a_d01): follow the dragon, its rock smashes, the Houndour packs, the **Houndoom (Lv 40)**
+   scripted battle (your partner retreats; the dragon steps in), the dragon carries you up the cliff to Nemona.
+6. Nemona's number + **TM032 Swift**; **the lighthouse** (a_w01_i01): Arven, the dragon's name, its Poke Ball, Arven runs
+   north; the lighthouse top looking at Mesagoza.
+7. **Los Platos**: the outdoor Center / Mart / TM Machine counters, Nemona's 5,000 LP + TM materials (LP as money until
+   LP exist), the Sugar-N-Ice cart as scenery (meal powers not picked). Los Platos's north and west roads shut until
+   batch 1 (the road to Mesagoza, Nemona's battle 2 at the south gate and **the Tera Orb** there, the League
+   representative's four trainers for TM082).
+Engine already there (12-06): Terastallization (src/pokemon/zpower.py: the Tera Orb today comes on reaching Paldea - for
+the walked region it moves to Nemona's gift at Mesagoza's gate, a main card), the battle's TERA button, Tera Shards.
+Not there: Tera Raid crystals (Galar's dens use the MAX_RAID table; Paldea has no raid table yet -> paldea-2 reads the
+file's raid tables in 0f), the version pick for Paldea, the Koraidon / Miraidon ride (Systems' shared rides).
+
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
 with its test, Team Star base with its 30-Pokemon rush, Titan with its den, music, Journal chapter (lane "journal"
