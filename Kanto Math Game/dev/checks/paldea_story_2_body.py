@@ -112,5 +112,6 @@ check(flags.get("pd_ceremony"), f"Clavell: the Treasure Hunt {said[:3]}")
 t = town("PALDEA_ACADEMY", (47, 89)); settle(1500)
 check(flags.get("pd_treasure_hunt"), f"Nemona and Arven at the stairs' top, Cassiopeia {said[-3:]}")
 shot("p12_treasure_hunt")
+gs_write_save(2)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

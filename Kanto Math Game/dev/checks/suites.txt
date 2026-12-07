@@ -401,3 +401,4 @@ galar_version          galar    story,after=galar_story_2   # (12-06: the Sword/
 paldea_tools           paldea   canon,report
 paldea_story           paldea   story,start   # (12-06: Paldea walked from a new game, part 1: the pilot (Cabo Poco to Los Platos), as Violet; writes the save part 2 starts from; keep it under ~90 s)
 paldea_story_2         paldea   story,after=paldea_story   # (12-07: part 2, batch 1 (Area One North, Mesagoza, the Academy, to the Treasure Hunt), from part 1's save; under ~90 s)
+paldea_story_3         paldea   story,after=paldea_story_2   # (12-07: part 3, batch 2 (Cortondo: Katy's olive-roll Gym Test, its trainers and reset, Katy and the Bug Badge), from part 2's save)

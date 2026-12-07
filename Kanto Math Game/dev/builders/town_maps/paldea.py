@@ -809,8 +809,78 @@ for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE")):
         _add(_m, _h["x"], _h["y"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
         _add(_m, _s["x"], _s["y"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
 KATY_COURT = next((p["x"], p["y"]) for p in GEO["AREA_TWO"]["points"] if p["name"].startswith("event_npc_gym_mushi"))
-_add(AT, *KATY_COURT, _say("Katy", "Katy: Welcome to Cortondo! Before we battle, you'll want to try my Gym Test - the olive roll!",
-                           "Katy: Ask at the Gym lobby to sign up.", _look="sheet:pd_katy.png"))
+# ---- Katy's Gym Test, the olive roll (Jordan 12-07: "Walkable push puzzle"). The course from Scarlet's file
+# (paldea_olive_course.json, paldea-2: rows[r][c] is AREA_TWO tile (c0 + c, r0 + r)): the olive is a crate you push a tile
+# at a time (dungeon.py "boxes", its picture "box_look"); into the goal basket and it's in. Scarlet's four invisible walls
+# round the course become a shut ring; you're let in and out by the Gym staff's pads (sign up at the lobby first). Hurdles,
+# nets and the second basket are shut; the trainers' block walls stay shut (what's behind them is the Smoliv's pen). The
+# staff puts the olive back at the start if it sticks.
+_OC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_olive_course.json"), encoding="utf-8"))
+_C0, _R0 = _OC["c0"], _OC["r0"]
+_COURSE = {(_C0 + c, _R0 + r): ch for r, row in enumerate(_OC["rows"]) for c, ch in enumerate(row) if ch not in " K"}
+_SHUT = set("#hXB")
+OLIVE_GOAL = sorted(t for t, ch in _COURSE.items() if ch == "G")
+OLIVE_START = (110, 270)                     # (paldea-2's spots in AREA_TWO tiles: olive_course_spots_area_two.json)
+for (_x, _y), _ch in _COURSE.items():
+    AT["art"][_y][_x] = "c" if _ch in _SHUT else "."
+OLIVE_RING = sorted({(_x + dx, _y + dy) for (_x, _y) in _COURSE for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - set(_COURSE))
+for _x, _y in OLIVE_RING:
+    AT["art"][_y][_x] = "c"
+OLIVE_STAFF = (113, 276)
+OLIVE_LAND = (115, 273)                      # (in: by the start bridge)
+OLIVE_EXIT = (117, 276)                      # (out: the course's corner nearest the staff)
+_ring = set(OLIVE_RING)
+OLIVE_PAD = min(((x, y) for x in range(105, 125) for y in range(270, 285) if AT["art"][y][x] in OPEN and (x, y) not in _ring
+                 and abs(x - OLIVE_STAFF[0]) + abs(y - OLIVE_STAFF[1]) > 1
+                 and any((x + dx, y + dy) in _ring for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))),
+                key=lambda t: abs(t[0] - OLIVE_STAFF[0]) + abs(t[1] - OLIVE_STAFF[1]) * 2)
+OLIVE_OUT = min(((x, y) for x in range(105, 125) for y in range(270, 285) if AT["art"][y][x] in OPEN and (x, y) not in _ring
+                 and (x, y) != OLIVE_PAD and (x, y) not in _COURSE and abs(x - OLIVE_STAFF[0]) + abs(y - OLIVE_STAFF[1]) > 0),
+                key=lambda t: abs(t[0] - OLIVE_PAD[0]) + abs(t[1] - OLIVE_PAD[1]) + (t[1] < OLIVE_PAD[1]))
+AT["boxes"] = [list(OLIVE_START)]
+AT["box_look"] = "img:tiles/paldea/olive.png"
+AT["box_switches"] = [{"on": list(t), "flag": "pd_olive_goal", "gone": True, "lines": [
+    "The giant olive rolled into the goal basket!", "Gym Staff: Goal! You've cleared Katy's Gym Test! Katy's waiting on her court."]}
+    for t in OLIVE_GOAL]
+AT.setdefault("warps", []).extend([
+    {"at": list(OLIVE_PAD), "to": list(OLIVE_LAND), "kind": "lift", "lines": ["Gym Staff: Roll the olive into the goal basket. Good luck!"]},
+    {"at": list(OLIVE_EXIT), "to": list(OLIVE_OUT), "kind": "lift"}])
+AT.setdefault("barred", []).append({"tiles": [list(OLIVE_PAD)], "look": "unseen", "until": {"flag_condition": "pd_katy_signup"},
+                                    "lines": ["Gym Staff: The olive course is for Gym challengers. Sign up at the Gym lobby first!"]})
+OLIVE_BOX_FLAG = "boxes_PALDEA_AREA_TWO_0"
+_add(AT, *OLIVE_STAFF, [
+    _say("Gym Staff", "Gym Staff: This is Katy's olive course. Sign up at the Gym lobby to take the test!",
+         _look="sheet:kx_gym_guide.png", condition=["not:pd_katy_signup"]),
+    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_katy_signup", "not:pd_olive_goal"],
+     "event": {"lines": ["Gym Staff: Step on the pad to go onto the course. Push the olive into the goal basket up the hill!",
+                         "Gym Staff: Olive stuck? I've put it back at the start for you."], "unset_flags": [OLIVE_BOX_FLAG]}},
+    _say("Gym Staff", "Gym Staff: Great rolling! Katy's waiting for you on her court.", _look="sheet:kx_gym_guide.png",
+         condition=["pd_olive_goal"])])
+_add(AT["rooms"]["gym"], 8, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_katy_signup"], "event": {
+        "lines": ["Receptionist: Welcome to the Cortondo Gym! You're signed up for Katy's Gym Test.",
+                  "Receptionist: Roll a giant olive into the goal basket on the course west of town. The Gym staff there will let you on."],
+        "flag": "pd_katy_signup"}},
+    _say("Receptionist", "Receptionist: Katy's Gym Test is the olive roll, on the course west of town.", _look=CLERK,
+         condition=["pd_katy_signup"])])
+# The course's two Gym Trainers (Scarlet's gym01 trainers: talk to battle, as everywhere in Paldea). Teams as Scarlet's.
+for _nm, _sp, _sh, (_x, _y), _tm, _lv, _won in (
+        ("Gym Trainer Esmeralda", "acetrainer_f.png", "kx_ace_f.png", (135, 265), [402], [13],
+         "Kricketune and I got rolled right over!"),
+        ("Gym Trainer Antonio", "acetrainer_m.png", "kx_ace_m.png", (127, 251), [48], [13],
+         "Bugs, olives... I lost on both counts!")):
+    _fl = "pd_katy_" + _nm.split()[-1].lower()
+    _add(AT, _x, _y, {"text": _nm, "action": "EVENT", "_look": "sheet:" + _sh, "event": {
+        "lines": ["%s: Katy's Gym Test isn't just about olives! Let's battle!" % _nm.split()[-1]], "flag": _fl,
+        "battle": {"name": _nm, "class": "GYM_TRAINER", "sprite": _sp, "team": _tm, "levels": _lv, "rewards": {"balls": 1},
+                   "dialogue": {"player_won": ["%s: %s" % (_nm.split()[-1], _won)]}},
+        "done": ["%s: Push that olive with all you've got!" % _nm.split()[-1]]}})
+_add(AT, *KATY_COURT, [
+    _say("Katy", "Katy: Welcome to Cortondo! Before we battle, you'll want to try my Gym Test - the olive roll!",
+         "Katy: Ask at the Gym lobby to sign up.", _look="sheet:pd_katy.png", condition=["not:pd_olive_goal"]),
+    _ev("Katy", "sheet:pd_katy.png", "paldea_katy", ["pd_olive_goal", "not:pd_katy"]),
+    _say("Katy", "Katy: You were sweet as pie out there! Good luck at the next Gym!", _look="sheet:pd_katy.png",
+         condition=["pd_katy"])])
 _HOUSE_FOLK = [
     ("kx_woman.png", "Woman", ["Woman: Cortondo's olives are the best in Paldea. Even the Smoliv think so."]),
     ("kx_man_1.png", "Old Man", ["Old Man: I've grown olives on these slopes all my life. The trees are older than I am!"]),

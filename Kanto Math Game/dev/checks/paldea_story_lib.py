@@ -1,8 +1,9 @@
 # Paldea's walked story in parts (Checks 12-06): the shared code is story_parts_lib.py (how the parts and saves work).
 #   paldea_story    part 1: the pilot (Cabo Poco to Los Platos)
 #   paldea_story_2  part 2: batch 1 (Area One North, Mesagoza, the Academy, to the Treasure Hunt)
+#   paldea_story_3  part 3: batch 2 (Cortondo: Katy's Gym Test, the olive roll, and Katy)
 # A new part: its body, its name below, its suites.txt line with after=.
-SP_PARTS = ["paldea_story", "paldea_story_2"]
+SP_PARTS = ["paldea_story", "paldea_story_2", "paldea_story_3"]
 SP_LIB = "dev/checks/paldea_story_lib.py"
 SP_CODE = ["src/world/paldea_story.py", "src/world/paldea_version.py"]
 SP_RIVAL = ("Nemona", "nemona")
