@@ -138,6 +138,15 @@ Not done yet (close before batch 1 is built):
   Stand-in sheets (Jordan 12-07: keep, noted in questions/PALDEA.md): Team Star grunts kx_punk_f/m, Jacq
   kx_scientist_m. Area One's east field -> a later batch; SOUTH_PROVINCE_AREA_1 (menu-era key) left alone.
 
+- Pilot close-out (12-07, paldea-2 1bf45bbe6): Nemona's house in live 3D; the ladder keeps its textured stand-in (the
+  file's only ladder model is a white placeholder at the foot and top - Scarlet's climb is a camera scene); the pilot
+  maps checked against the file (world balls, hidden items, Scarlet's Area One wild table). Pilot list CLOSED.
+
+## Skipped or stood in: verify at the region's end (Jordan 12-07)
+"Note anything skipped for the end of the region to verify. Nothing is fully signed off as skipped until the final
+pass." The list: dev/paldea/SKIPPED_TO_VERIFY.md (paldea-2 adds lines with every report; region-paldea keeps it
+in the repo). Walk it line by line before Paldea closes.
+
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
 with its test, Team Star base with its 30-Pokemon rush, Titan with its den, music, Journal chapter (lane "journal"

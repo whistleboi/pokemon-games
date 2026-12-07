@@ -2663576,32 +2663576,32 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........./ccccccccccccccccccccccccccccccccccccccc..................c......../.....cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/cccccccc/ccccccccccccccccccccccccccccccccccccc............c................/......ccccccccc",
    "ccccccccccccccccccc^^^^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/..ccc.../cccccccccccccccccccccccccccccccc................c........................ccccccccc",
-   "cccccccccccccc..//^..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccc./.................c........................ccccccccc",
-   "ccccccccc..cc..ccc...c..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccc.///.............../ccccc..........................cccccccc",
+   "cccccccccccccc..//^..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccc./.................c...N....................ccccccccc",
+   "ccccccccc..cc..ccc...c.........Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccc.///.............../ccccc..........................cccccccc",
    "cccccccc....c..cc...c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccc...c....ccccc/cccccc/...............................cccccccc",
-   "ccccccc.....c.cc...c.c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccc..cc..ccc............................................ccccccc",
+   "ccccccc.....c.cc...c.c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N.........................ccccc..cc..ccc............................................ccccccc",
    "ccccccc.....c.c...c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccc.............................................ccccccc",
    "ccccccc.....ccc..c..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccc/ccc..............cc...................................................ccccccc",
    "cccccc....cccc..c....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc..................................................................cccccc",
    "cccccc.../c..c..cc.............cc......^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....cccccccc.ccccc/cc...............................................................cccccc",
    "cccccc..c/.....c...............cc......^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...cccccccccccccccc..cc..............................................................cccccc",
-   "cccccc.cc.....c...............c.c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....cccccccccccccccc..ccc..............................................................ccccc",
+   "cccccc.cc.....c...............c.c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..N.cccccccccccccccc..ccc..............................................................ccccc",
    "cccccc.cccc...c...................c......ccccccccccccccccccccccccccccccccccccccccccccccccccccc^c..ccccccc.........cc..cccc.............................................................ccccc",
-   "ccccccccccc..c....................c..........cccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc..............cccccccc.........................................................ccccc",
-   "cccccccc.cc..c....................c............^cccccccccccccccccc.^^^^^^^/^cccccccccccccccc..cc.cccc...................cccccccc/.......................................................cccc",
-   "cccccccc.....c....................c.......c.....^^ccccccccccccccc.........cc^...cccc..^^.//..ccccccc.....................ccccccc/cc.....................................................cccc",
+   "ccccccccccc..c....................c..........cccccccccccccccccccccccccccccccccccccccccccccccc..N.ccccccc..............cccccccc.........................................................ccccc",
+   "ccccccccNcc..c....................c............^cccccccccccccccccc.^^^^^^^/^cccccccccccccccc..cc.cccc...................cccccccc/.......................................................cccc",
+   "cccccccc.....c....................c.......c.....^^ccccccccccccccc.........cc^...cccc..^^.//..ccccccc....................Nccccccc/cc.....................................................cccc",
    "cccc.cccc./.c....c.....cccc.......c...............................cc......c.............cc...cccccc.....................c...cccc..c..c...................................................ccc",
    "cccc.cccccc.c.........cccccc....N..c..................................................cccc..cccccc..................c.......cccc..c......................................................ccc",
    "ccc..cccc.c.c...c...cccccccc.......c................................N.......ccc/cccccccccc....ccc...................c.........c..c..c....................................................ccc",
    "ccc.ccccc...c.......ccccccc........c..........................................................ccc..........cc................//.cc........................................................cc",
-   "ccc.ccccc...c........ccccc.c......................................................c......N...ccccc.........cc.....c.........ccccc.........................................................cc",
+   "ccc.ccccc...c......NNccccc.c......................................................c......N...ccccc.........cc.....c.........ccccc.........................................................cc",
    "ccc.cccc....c........ccccAD..................................................................ccc.............cccccc........cc.............................................................cc",
    "ccc.///.....c........cccccc........c.....................................................................cc..cccccc........cc..............................................................c",
    "cc..ccc.....c........cccccc........c.........................................................cc.........cc...cccccc.......cc...............................................................c",
-   "cc..ccc..............cccccc........c........................................................ccc........cc....cccccc.......cc...............................................................c",
+   "cc..ccc..............cccccc........c........................................................ccc........cc....ccccccN......cc...............................................................c",
    "cc..ccc......c.......cccccc........c.......................................................cccc........ccc.cccccccccc...../.................................................................",
    "cc..cccc.....c.......ccccccc........cc...............cc...................................ccccc........c...cccccccccc.....c.................................................................",
-   "ccc.cccc......c.......ccccc.........cc.......c.cccccccccccc..c..........................NNcccc......N..cc.DBccccccccc.....c.................................................................",
+   "ccc.cccc......c.......ccccc.........cc.......c.cccccccccccc..c..........................NNcccc......N..cc.DBcccccccccN....c.................................................................",
    "ccc.ccccc.....c.....................ccccccccccccccccccccccccccc..ccc.....................cccccc........c...cccccccccc.....c.............N..................................................c",
    "c.c/ccccc......c...................cccccccccccccccccccccccccccc/ccccccc...................ccccc........cc...ccccccccc..c..c................................................................c",
    "c../ccccc/cccc..c.................c.ccccccccccccccccccccccccccc/cccccc.cccc.................ccc........cc.....ccccc.......c................................................................c",
@@ -2663610,19 +2663610,19 @@
    "ccccccc....cccccc/.c...............cccccc.................................cccc/cc............ccc.cc.........c.cccccccccccc................................................................cc",
    "ccccc.......ccccc..cc..........c.cccccccc...................................../cccc..........ccc.c.........ccc............................................................................cc",
    "ccccccc......cccc...ccc...N...cccccccccc.......................................ccccccc.......cccc...........c.............................................................................cc",
-   "cccccccc.....cccc....ccc.....cccccccccc.......cccccccccccccccccc...................ccccc...ccccccc............cc.ccc......................................................................cc",
+   "cccccccc.....cccc....ccc...N.cccccccccc.......cccccccccccccccccc...................ccccc...ccccccc............cc.ccc......................................................................cc",
    "cccccccccc....ccc......ccccccccccccccc......cccccccccccccccccccccccccccc.............ccccc..cccccc............ccccccccc..................................................................ccc",
    "ccccccccccc...cccc.......ccccccccccc.......cccccccccccccccccccccccccccccccccc..........ccc/cccccccc................cc....................................................................ccc",
    "cccccccccccc...ccc/cc.....ccccccccc.......cccccccccccccccccccccccccccccccccccccccc......../cccccccccc....................................................................................ccc",
    "cccccccccccccc...c/ccc....ccccccc........ccccccccccccccccccccccccccccccccccccccccc...........ccccccccc............./c..c.................................................................ccc",
    "ccccccccccccccc.../ccccc/ccccccc.......cccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccc............cc..................................................................ccc",
    "ccccccccccccccccc...cccc/cccccc.......cccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc.............c.................................................................cccc",
-   "cccccccccccccccccc....cc/ccccc.......ccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc/...........cc.................................................................cccc",
+   "cccccccccccccccccc....cc/ccccc.......ccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc/..........Ncc.................................................................cccc",
    "ccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccc..cc.........cc.................................................................cccc",
    "ccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccc..ccc......cc..................................................................cccc",
    "cccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccc...cc/cccccc..................................................................cccc",
    "ccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccc.........cc.................................................................ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccc........cc.................................................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccc..N.....cc.................................................................ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc.....ccc.................................................................ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccc.cc................................................................ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccc../................................................................ccccc",
@@ -2663632,7 +2663632,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................................................cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................................................................cccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................................................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................N...........................................................cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................................................cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................................cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................cccccccccccccccccccc",
@@ -2663672,6 +2663672,118 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_3",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cabo_poco_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_12",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cabo_poco_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_14",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cabo_poco_14"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_8",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cabo_poco_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_7",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cabo_poco_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_2",
+    "event": {
+     "lines": [
+      "You found Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "pd_cabo_poco_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_9",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cabo_poco_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_cp_ball_1",
     "event": {
      "lines": [
@@ -2663704,6 +2663816,38 @@
     "action": "EVENT",
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_15",
+    "event": {
+     "lines": [
+      "You found TM049!"
+     ],
+     "gift_item": {
+      "TM049": 1
+     },
+     "flag": "pd_cabo_poco_15"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_1",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cabo_poco_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
     "flag_condition": "not pd_cp_ball_2",
     "event": {
      "lines": [
@@ -2663713,6 +2663857,22 @@
       "balls": 1
      },
      "flag": "pd_cp_ball_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_6",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_cabo_poco_6"
     }
    },
    [
@@ -2663824,6 +2663984,22 @@
      ]
     }
    ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_10",
+    "event": {
+     "lines": [
+      "You found Iron!"
+     ],
+     "gift_item": {
+      "IRON": 1
+     },
+     "flag": "pd_cabo_poco_10"
+    }
+   },
    [
     {
      "text": "Nemona",
@@ -2663901,6 +2664077,70 @@
       "POTION": 1
      },
      "flag": "pd_cp_potion"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_11",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_cabo_poco_11"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_13",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cabo_poco_13"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_5",
+    "event": {
+     "lines": [
+      "You found Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "pd_cabo_poco_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cabo_poco_4",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cabo_poco_4"
     }
    }
   ],
@@ -2664151,7 +2664391,7 @@
     "art": [
      "cccccccccccccccccccccccccccccc",
      "c............................c",
-     "c......cc.ccccccccccccc......c",
+     "cccc...cc.ccccccccccccc.....cc",
      "c......cc.............c......c",
      "c......ccc..c...cc....c......c",
      "c.....cccc..ccccccc...c......c",
@@ -2664433,14 +2664673,14 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....N........ccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..c.cccccccc...ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..c.ccccccccN..ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...DAccccccccc..cccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.cccccccccc.//...cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^ccccccccccc.cc...cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.../ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc..N.ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccNcc.../ccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc..ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc.ccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c",
@@ -2664456,65 +2664696,65 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............../ccccc.....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............c/...c.......^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.//........cccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc....N.......^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc......c.....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................//..cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................ccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cc.ccc/cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc.cc..cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccc...cc....^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccc.N.cc....^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccc.....cc./.^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccc......../cc^cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccc....c.......^ccccccccccccccccccccccccccccccccccccccccccccccccccccc......c........................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc.......cccc............^cccccccccccccccccccccccccccccccccccccccccccccccccccc........c.......................ccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cc......ccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............Ncc......ccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cc......ccccc.............^ccccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccc..............^ccccccccccccccccccccccccccccccccccccccccccccccc...................................ccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccc..............^cccccccccccccccccccccccccccccccccccccccccccccc.....c..............................ccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................///.cc................^cccccccccccccccccccccccccccccccccccccccccccc.....................................ccccccccccc",
    "ccccccc.....cccccccccccccccccccccccccccccccccc................................ccccc.................^ccccccccccccccccccccccccccccccccccccccccccc......................................ccccccccccc",
-   "ccccccc......cccccccccccccccccccccccccccc....................................cccccc..................^ccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccc",
+   "cccccccN.....cccccccccccccccccccccccccccc....................................cccccc..................^ccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccc",
    "cccccccc.......cccccccccccccccccccccccc......................................ccccc....................cccccccccccccccccccccccccccccccccccccccc.......................................cccccccccccc",
    "ccccccccc.......ccccccccccccccccccccccc...................................ccccccc.....................ccccccccccccccccccccccccccccccccccccccc......................N.................cccccccccccc",
    "ccccccccc........ccccccccccccccc.........................................ccccccc.................c....cc^cccccccccccccccccccccccccccccccccccc........................................cccccccccccc",
    "cccccccccc........ccccccccccccc.........................................ccccccc......................../^ccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
    "ccc.cccccc........cccccccccc..........................................cccccc.//........................ccccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
    "ccc.ccccccc......//..cccccc...........................................///....cc........................ccccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
-   "ccc.cccccccc....cc...cccccc..........................................cccc....cc.........................cccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
+   "ccc.cccccccc....cc...cccccc..........................................cccc....cc...............N.........cccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
    "ccc.ccccccccc...cc....ccccc..........................................cccc....cc...........................ccccccccccccccccccccccccccccccccc........................c.................cccccccccccc",
    "ccc.ccccccccc...cc........//.......................................cccccccccccc..............................ccccccccccccccccc^^^^^^^cccccc..........................................cccccccccccc",
-   "cc..cccccccccc...cc.......ccc.......cc............................cccc....ccc.................................^cccccccccc^^^^^.......cccccc..........................................cccccccccccc",
+   "cc..cccccccccc...cc.......ccc.......cc............................cccc....ccc............................N....^cccccccccc^^^^^.......cccccc..........................................cccccccccccc",
    "cc...cccccccccc..cc........ccc.......c...........................ccc.....cc....................................^cccc^^^^^.............ccccc..........................................cccccccccccc",
    "cc...ccccccccccc../........ccc...c............................cccc.......................................c......^^^^..................ccccc...................................//.....cccccccccccc",
    "cc...ccccccccccc............ccc..............................cccc....../c.......c..c...................................................cccc/ccccccccccccccc/cccc.cccccccccccccccc....cccccccccccc",
-   "cc...ccccccccccccccc........cccc.............................///......c/........c..c....................................................ccc/ccccccccccccccc/cccc.cccccccccccccccc...ccccccccccccc",
+   "cc...ccccccccccccccc........cccc.............................///......c/........c..c...........N........................................ccc/ccccccccccccccc/cccc.cccccccccccccccc...ccccccccccccc",
    "c.....cccccccccccccc.........cccc............................ccc.....cc..................................................................cc/ccccccccccccccc/cccc.cccccccccccccccc.c.ccccccccccccc",
-   "c.....ccccccccccccccc........cccc/c.........................cccc.....c......................................................................cccccccccccccc.......ccccccccccccccccc..ccccccccccccc",
+   "c.....ccccccccccccccc........cccc/c.........................cccc.....c....................................................................N.cccccccccccccc.......ccccccccccccccccc..ccccccccccccc",
    "c......cccccccccccccc.........ccc/cc........................ccc.....cc................................................................................................cccccccccccc..ccccccccccccc",
    "c........///....///.cc..........c/ccc......................cccc....//.............................................N.....................................................ccccccccccc.ccccccccccccc",
-   "c................cc..c/c..........ccc.....................ccccc....c.....................................................................................................ccccccccc..ccccccccccccc",
+   "c................cc..c/c..........ccc.....................ccccc....c...........N.........................................................................................ccccccccc..ccccccccccccc",
    ".........ccc.....cc..c.cc.........ccc....................cccc....ccc.....................................................................................................ccccccccc..ccccccccccccc",
-   "..........cc......cc.c..c..........///...................///...ccc.....................................................................................................c.ccccccccc..ccccccccccccc",
+   "..........cc......cc.c..c..........///...................///...ccc.....................................................................................................cNccccccccc..ccccccccccccc",
    "...........c......ccc...c..........ccc..................ccc....cc......................................................................................................c.cccccccccc.ccccccccccccc",
-   "c..........c......cc................cccc.................cc....c.........................................................................................................ccccccccccvccccccccccccc",
+   "c.........Nc......cc................cccc.................cc....c.........................................................................................................ccccccccccvccccccccccccc",
    "cc........./..............//.........ccc/................cc..../....................................................c...................................................ccccccccccccccccccccccccc",
-   "cc.........c.......cc......ccc.........c/cc..............cc....c................................................c...c..................................................cccccccccccccccccccccccccc",
+   "cc.........c.......cc......ccc.........c/cc..............cc....c...N............................................c...c..................................................cccccccccccccccccccccccccc",
    "ccc........c.......ccc.......ccc......../ccc.............ccc...c................................................c...............................................ccccccccccccccccccccccccccccccccc",
-   "cccc.......c.......ccccc.......cc.........cc.............///..cc............................................................................................ccc.ccccccccccccccccccccccccccccccccc",
-   "ccccc......c........cc.cc........./c.......c.............ccc..cccc..........................c............................................................cc..cc/ccccccccccccccccccccccccccccccccc",
+   "cccc.......c.......ccccc.......cc.........cc.............///..cc......................................................N.....................................ccc.ccccccccccccccccccccccccccccccccc",
+   "ccccc......c........cc.cc........./c.......c.............ccc..cccc..........................c............N...............................................cc..cc/ccccccccccccccccccccccccccccccccc",
    "ccccc......cc.......cc...c.........cc......cc.......c....ccc...ccc.....................................ccccccc........................................cc..ccccvvccccccccccccccccccccccccccccccccc",
-   "cccccc....../.......//....cccc.......ccc/..ccc.....cc....ccc...../....................................ccccccccccccc................................ccc..//.vvcccccccccccccccccccccccccccccccccccc",
-   "ccccccc.....c.......cc.......c........../c..cc/...........ccc....c...........N.......................cccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc....../.......//....cccc.......ccc/..ccc.....cc....ccc...../....................................ccccccccccccc...............................Nccc..//.vvcccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....c.......cc.......c........../c..cc/.....N.....ccc....c...........N.......................cccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc....c.......ccccc/ccccc..........cc..c/c...........cc....cc.........................../ccc..ccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc....c........cccc/..cccccc........c....ccc..........c...cccc.........................c/ccc..cccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc...c.......ccc.vvvvvvc../........c.....cccc.......//...cc.c............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccc.cc.....cccc.vccccccccccccccccc.c.....cccc...cccccc..ccc.cc.........................c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....c....N...cccc/..cccccc........c....ccc..........c...cccc.........................c/ccc..cccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc...c.......ccc.vvvvvvc../..N.....c.....cccc.......//...cc.c...........................Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc.cc.....cccc.vccccccccccccccccc.c.....cccc...cccccc..ccc.cc...............N.........c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc...c..ccccccccc....ccc../......N..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc/c.........cc......ccc................../...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc./..........cc......c................c..c.........../ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc/.c.../...........ccc..................c............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc/.c.../...........ccc..................c...........Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc..cccc.c.c......cccc..................cc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc........c..c...cccccc..................c.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc........c..c...cccccc..................c.........N...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc......cccc/ccccc................./...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccv..................../............c.....c.........ccc...vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccv.....ccc.........ccc....c........c...............cccc.vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2664561,6 +2664801,118 @@
      "not:pd_lp"
     ]
    },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_10",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_poco_path_10"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_21",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_poco_path_21"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_25",
+    "event": {
+     "lines": [
+      "You found TM096!"
+     ],
+     "gift_item": {
+      "TM096": 1
+     },
+     "flag": "pd_poco_path_25"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_8",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_poco_path_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_7",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_poco_path_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_23",
+    "event": {
+     "lines": [
+      "You found TM113!"
+     ],
+     "gift_item": {
+      "TM113": 1
+     },
+     "flag": "pd_poco_path_23"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_3",
+    "event": {
+     "lines": [
+      "You found Exp. Candy S!"
+     ],
+     "gift_item": {
+      "EXP_CANDY_S": 1
+     },
+     "flag": "pd_poco_path_3"
+    }
+   },
    [
     {
      "text": "Koraidon",
@@ -2664596,6 +2664948,70 @@
     }
    ],
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_18",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_poco_path_18"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_22",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_poco_path_22"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_13",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_poco_path_13"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_5",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_poco_path_5"
+    }
+   },
+   {
     "text": "Nemona",
     "action": "EVENT",
     "event": {
@@ -2664608,6 +2665024,134 @@
      "pd_more_balls",
      "not:pd_fell"
     ]
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_11",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_poco_path_11"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_19",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_poco_path_19"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_24",
+    "event": {
+     "lines": [
+      "You found TM103!"
+     ],
+     "gift_item": {
+      "TM103": 1
+     },
+     "flag": "pd_poco_path_24"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_6",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_poco_path_6"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_20",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_poco_path_20"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_12",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_poco_path_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_16",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "pd_poco_path_16"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_1",
+    "event": {
+     "lines": [
+      "You found Honey!"
+     ],
+     "gift_item": {
+      "HONEY": 1
+     },
+     "flag": "pd_poco_path_1"
+    }
    },
    {
     "text": "Lechonk",
@@ -2664625,6 +2665169,70 @@
       3
      ],
      "flag": "pd_lechonk"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_4",
+    "event": {
+     "lines": [
+      "You found Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "pd_poco_path_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_2",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_poco_path_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_15",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_poco_path_15"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_14",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_poco_path_14"
     }
    },
    [
@@ -2664694,7 +2665302,39 @@
       "not:pd_fell"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_9",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_poco_path_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_poco_path_17",
+    "event": {
+     "lines": [
+      "You found Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "pd_poco_path_17"
+    }
+   }
   ],
   "edge_to": {
    "170,7": [
@@ -2665195,18 +2665835,25 @@
     ]
    }
   ],
+  "hidden": {
+   "81,22": "ORAN_BERRY",
+   "145,78": "ASPEAR_BERRY",
+   "100,59": "ORAN_BERRY",
+   "68,41": "RAWST_BERRY",
+   "61,73": "PECHA_BERRY"
+  },
   "rock_climb": true
  },
  "INLET_GROTTO": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.......^^/.^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^c^.c^^^^^^^^^^^^^^^^ccccccc",
-   "ccc........ccccc........cccc...../cccc..........................................^ccccccc",
+   "ccc........ccccc........cccc.N.../cccc..........................................^ccccccc",
    "ccc/......cc..ccc..../ccccccccccc/cccc..........................................^ccccccc",
    "ccc/cccccccc...cccccc/ccccccccccc/cccc..........................................^ccccccc",
    "ccc/ccccccccc.........cccccccccc....cc..........................................^ccccccc",
    "ccc..cccccccc..........ccccccccc....ccc.....................................cc..^ccccccc",
-   "ccc.....cccccc........ccccccccccccccccccc...................................cc..^ccccccc",
+   "ccc.....cccccc........ccccccccccccccccccc...................................ccN.^ccccccc",
    "ccc......ccccc.......cccccccccccc...cccccc.......................................^cccccc",
    "ccc.......cccc..../cccc.ccc..ccccc..cccccc.......cccccc..........................^cccccc",
    "ccc.......cccccccc/.....cc......cc/cccccccc......cccccc..........................^cccccc",
@@ -2665218,14 +2665865,14 @@
    "ccc.....cccc........................cc................cccc.....................cc/cccccc",
    "ccc......///........................cc................ccccc....................cc.^ccccc",
    "ccc......ccc.......................cc..................cccc.....................c.^ccccc",
-   "ccc.....cccc.......................cc..................cccc.....................cc^ccccc",
+   "ccc....Ncccc.......................cc..................cccc.....................cc^ccccc",
    "ccc.....ccc.............................................///.........N...........//^ccccc",
    "ccc.....cc........................./....................ccc....................cc..^cccc",
-   "ccc....ccc........................cc....................ccccc/cc................cc.^cccc",
+   "ccc....ccc...N....................cc....................ccccc/cc................cc.^cccc",
    "ccc...ccccc.......................cc....................cc.....cc...............cc.^cccc",
    "ccc.cccccc........................c.....................cc......cc...............cc^cccc",
    "cccccccccc........................c......................c.......cc...............c^cccc",
-   "cccccccccc........................cc.....................cc.......c...............cccccc",
+   "cccccccccc........................cc..........N..........cc.......c...............cccccc",
    "ccccccccc..........................//....................//......./................/^ccc",
    "cccccc.............................cc.....................cc......c................ccccc",
    "ccc......./ccccc/cc................cc......................c.....c..................cccc",
@@ -2665234,19 +2665881,19 @@
    "cc....cccc...........c/c.ccc/cc...c..........................c.......................ccc",
    "cc../ccccc.............ccc....ccccc..........................//......................ccc",
    "cc.c/ccccc......................cc............................cc......................cc",
-   "cc.....cc.............................................cc.......cc.....................cc",
+   "cc.....cc.............................................cc.......cc..N..................cc",
    "cc.....ccc............................................cc.............................vcc",
-   "cc......cc/.....................................................cc....c..............vcc",
-   "cc.......c/c.....................................................c/..................vcc",
-   "cc.........cc...................................................../c.................vcc",
+   "cc......cc/...............................................N.....cc....c..............vcc",
+   "cc.......c/c....................................................Nc/..................vcc",
+   "cc.........cc..............N....................................../c.................vcc",
    "cc.........cc..............................................c....../c.................vcc",
    "c...........c......................................................c..................vc",
-   "c.........../.....................................................cc..................vc",
-   "c...........c.....................................................//...................c",
+   "c.........../...................................................N.cc..................vc",
+   "c.........N.c..................N..................................//...................c",
    "c...........c....................................................cc....................c",
-   "c...........c..........cc......................................cccc.............N......c",
+   "c...........c.N........cc......................................cccc.............N......c",
    "c...........c.........ccc.............................../ccccccccc.....................c",
-   "c...........c..........c......................../ccccccc/cccccc..........N............cc",
+   "c...........c.....N...Nc......................../ccccccc/cccccc..........N............cc",
    "c.........../.................................cc/ccccccc/c...........................ccc",
    "c/.........cc................................ccc/....................................ccc",
    "v/cc......cccc...............................cc.....................................cccc",
@@ -2665256,28 +2665903,28 @@
    "ccccvv.........../cccccc....................ccc......c..................cccccccccccccccc",
    "ccccccv.............ccccc/.................cccc......c................cccccccccccccccccc",
    "cccccccvccc..........cccc/cc........c....cccc....N..c...............cccccccccccccccccccc",
-   "cccccccccccc.........cccc.cccc..........cccc.....Nccc..............ccccccccccccccccccccc",
+   "cccccccccccc........Ncccc.cccc..........cccc.....Nccc..............ccccccccccccccccccccc",
    "ccccccccccccc/ccccc/cccccc..ccc/cc.....cccccNcNcc.c..............ccccccccccccccccccccccc",
    "ccccccccccccc/ccc....c.ccc....c/ccccc/ccccc.cc..................cccccccccccccccccccccccc",
-   "cccccccccccccvv..........cc.......ccc/c.ccc....................ccccccccccccccccccccccccc",
+   "cccccccccccccvv..........cc..N....ccc/c.ccc....................ccccccccccccccccccccccccc",
    "cccccccccccccccv..........///...........cc...................c.ccccccccccccccccccccccccc",
    "ccccccccccccccv............ccc.........cc....N..............cccccccccccccccccccccccccccc",
    "ccccccccccccccv..............cc.......ccc....c.NN..........ccccccccccccccccccccccccccccc",
    "cccccccccccccv...............cc/ccccccc...................cccccccccccccccccccccccccccccc",
    "ccccccccccccccc...............c.........................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccc........................................ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc.........................................cccccccccccccccccccccccccccccccc",
-   "cccccccccccccv..........................................cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc...........................N.............cccccccccccccccccccccccccccccccc",
+   "cccccccccccccvN.........................................cccccccccccccccccccccccccccccccc",
    "cccccccccccccv..........................................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccv....................................cc..ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccv/...................................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccv/cc..................................cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccv.c................................cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccv.c.............cc.................cccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccvc..............c.................cccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccv//...............................cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccvc..............c........N........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccv//.............N.................cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccvc...............................cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccvc...............................cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccvc.N.............................cccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccv..c.........................ccccccccccccccccccccccccccccccccccccccc",
@@ -2665313,6 +2665960,54 @@
   "signs": [],
   "people": [
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_18",
+    "event": {
+     "lines": [
+      "You found TM047!"
+     ],
+     "gift_item": {
+      "TM047": 1
+     },
+     "flag": "pd_inlet_grotto_18"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_16",
+    "event": {
+     "lines": [
+      "You found X Defense!"
+     ],
+     "gift_item": {
+      "X_DEFENSE": 1
+     },
+     "flag": "pd_inlet_grotto_16"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_17",
+    "event": {
+     "lines": [
+      "You found Rare Bone!"
+     ],
+     "gift_item": {
+      "RARE_BONE": 1
+     },
+     "flag": "pd_inlet_grotto_17"
+    }
+   },
+   {
     "text": "Elian",
     "action": "EVENT",
     "_look": "sheet:kx_youngster.png",
@@ -2665346,6 +2666041,166 @@
     }
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_8",
+    "event": {
+     "lines": [
+      "You found Max Revive!"
+     ],
+     "gift_item": {
+      "MAX_REVIVE": 1
+     },
+     "flag": "pd_inlet_grotto_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_19",
+    "event": {
+     "lines": [
+      "You found TM131!"
+     ],
+     "gift_item": {
+      "TM131": 1
+     },
+     "flag": "pd_inlet_grotto_19"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_5",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_inlet_grotto_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_7",
+    "event": {
+     "lines": [
+      "You found Dusk Ball!"
+     ],
+     "gift_item": {
+      "DUSK_BALL": 1
+     },
+     "flag": "pd_inlet_grotto_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_22",
+    "event": {
+     "lines": [
+      "You found TM151!"
+     ],
+     "gift_item": {
+      "TM151": 1
+     },
+     "flag": "pd_inlet_grotto_22"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_11",
+    "event": {
+     "lines": [
+      "You found Ultra Ball!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "pd_inlet_grotto_11"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_10",
+    "event": {
+     "lines": [
+      "You found Poke Ball x2!"
+     ],
+     "gift_item": {
+      "balls": 2
+     },
+     "flag": "pd_inlet_grotto_10"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_6",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_inlet_grotto_6"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_4",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_inlet_grotto_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_21",
+    "event": {
+     "lines": [
+      "You found TM100!"
+     ],
+     "gift_item": {
+      "TM100": 1
+     },
+     "flag": "pd_inlet_grotto_21"
+    }
+   },
+   {
     "text": "Arven",
     "action": "EVENT",
     "_look": "sheet:pd_arven.png",
@@ -2665359,6 +2666214,38 @@
      "pd_swift",
      "not:pd_legend"
     ]
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_3",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_inlet_grotto_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_9",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_inlet_grotto_9"
+    }
    },
    [
     {
@@ -2665421,6 +2666308,22 @@
     "no_tag": true
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_20",
+    "event": {
+     "lines": [
+      "You found TM081!"
+     ],
+     "gift_item": {
+      "TM081": 1
+     },
+     "flag": "pd_inlet_grotto_20"
+    }
+   },
+   {
     "text": "Koraidon",
     "action": "EVENT",
     "_look": "mon:1007",
@@ -2665479,18 +2666382,19 @@
     }
    },
    {
-    "text": "Houndour",
+    "text": "Item ball",
     "action": "EVENT",
-    "_look": "mon:228",
     "no_tag": true,
-    "condition": [
-     "pd_beach",
-     "not:pd_houndoom"
-    ],
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_15",
     "event": {
      "lines": [
-      "Houndour: Grrrr...!"
-     ]
+      "You found Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "pd_inlet_grotto_15"
     }
    },
    {
@@ -2665521,6 +2666425,101 @@
      "lines": [
       "Houndour: Grrrr...!"
      ]
+    }
+   },
+   {
+    "text": "Houndour",
+    "action": "EVENT",
+    "_look": "mon:228",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "lines": [
+      "Houndour: Grrrr...!"
+     ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_14",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_inlet_grotto_14"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_12",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_inlet_grotto_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_1",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_inlet_grotto_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_13",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_inlet_grotto_13"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_inlet_grotto_2",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_inlet_grotto_2"
     }
    }
   ],
@@ -2666228,6 +2667227,14 @@
     "m": "face",
     "d": "d"
    }
+  },
+  "hidden": {
+   "74,38": "CHERI_BERRY",
+   "14,26": "ORAN_BERRY",
+   "39,85": "ASPEAR_BERRY",
+   "66,14": "CHERI_BERRY",
+   "48,54": "CHERI_BERRY",
+   "74,16": "LEPPA_BERRY"
   },
   "rock_climb": true
  },
