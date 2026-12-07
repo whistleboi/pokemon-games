@@ -2227,7 +2227,27 @@
    "water": 0,
    "joined": 29
   },
-  "bgm": "SET_STATE_SOUTH_R01"
+  "bgm": "SET_STATE_SOUTH_R01",
+  "climbs": {
+   "174,11": {
+    "room": "POCO_PATH_LIGHTHOUSE",
+    "step_on": [
+     172.68,
+     16.51
+    ],
+    "ladder": [
+     174.93,
+     16.51
+    ],
+    "foot": 39.68,
+    "top": 59.36,
+    "yaw": -90.0,
+    "out": [
+     176,
+     9
+    ]
+   }
+  }
  },
  "AREA_ONE_ROAD": {
   "name": "AREA_ONE_ROAD",

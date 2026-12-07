@@ -36,6 +36,8 @@ def _base(key, room=False):
          "people": [], "edge_to": {}}
     if room:
         m["theme"] = "room"
+    if g.get("climbs"):   # (a ladder inside a building, climbed in sight: src/world/ladder_climb.py, 12-06)
+        m["climbs"] = g["climbs"]
     return m
 
 
