@@ -1476,6 +1476,35 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Arven: Here, your partner gets one too. It looks so happy!",
                                     "Arven: That's one Titan down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
+    "paldea_brassius": {"flag": "pd_brassius", "heal": True,   # (Artazon's Gym Leader on the windmill court, once the ten Sunflora are back: 12-07)
+                        "lines": ["Brassius: You found every Sunflora! Now - let us make art together, in battle!"], "battle": {
+        "name": "Brassius", "class": "GYM_LEADER", "sprite": "brassius.png", "team": [548, 928, 185], "levels": [16, 16, 17],
+        "tera": [None, None, "GRASS"], "badge_reward": "GRASS", "is_boss_battle": True, "rewards": {"balls": 5, "TM020": 1},
+        "dialogue": {"player_won": ["Brassius: Magnificent! Your battle was a masterpiece. Take the Grass Badge - and my TM, Trailblaze."],
+                     "player_lost": ["Brassius: The canvas isn't finished yet. Come back when your art has grown!"]}}},
+    "paldea_giacomo": {"flag": "pd_giacomo_1", "heal": True, "battle": {   # (the Segin Squad's boss, after the Star Barrage: 12-07)
+        "name": "Giacomo", "class": "BOSS", "sprite": "giacomo.png", "team": [624], "levels": [21], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Giacomo: Hm. That track had a beat I didn't expect.", "Giacomo: But the show's not over. Starmobile - drop in!"],
+                     "player_lost": ["Giacomo: That's the end of your set. Come back when you've got rhythm."]}}},
+    "paldea_starmobile": {"flag": "pd_giacomo", "battle": {   # (his Starmobile, the Segin Squad's Revavroom, Tera Dark)
+        "name": "Segin Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [20], "tera": ["DARK"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM062": 1},
+        "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
+                                    "Giacomo: Take this TM, Foul Play. You earned it.", "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."],
+                     "player_lost": ["Giacomo: The Starmobile hits the high notes. Try again when you're ready."]}}},
+    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {   # (the Open Sky Titan, first round: 12-07)
+        "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Bombirdier flapped off toward the cliff above!", "Arven: It's going back to its nest - come on!"],
+                     "player_lost": ["Arven: You okay? Let's rest up and give it another go."]}}},
+    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {   # (round two at its nest: the Herba Mystica - a Titan's aura)
+        "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
+        "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
+                                    "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+                                    "Arven: That's two Titans down. I'll mark the next one on your map."],
+                     "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},

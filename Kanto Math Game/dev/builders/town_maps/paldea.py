@@ -999,6 +999,111 @@ _add(_SW, *_spot(_SW, len(_SW["art"][0]) // 2, 3), _say(
     "Sandwich Shop", "Clerk: Welcome to the sandwich shop! Our Artazon special is stacked with fresh greens.",
     "Clerk: (Making sandwiches isn't open yet - come back another time!)", _look=CLERK))
 
+# ---- Batch 3 story (12-07). Spots from Scarlet's file (paldea_batch3_spots.json, paldea-2: tiles in the built maps).
+_B3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_batch3_spots.json"), encoding="utf-8"))
+# Artazon: Brassius's Gym Test, the Sunflora hunt. Sign up at the Gym lobby, find ten Sunflora round town (the file has 30
+# spots: every third is used - on the skip list), each falls in behind you (the map's "trail_followers"), then the staff by
+# the Gym sends them home and Brassius battles you on the windmill court (Tera Grass Sudowoodo) for the Grass Badge, TM020.
+SUNFLORA = [tuple(sp["stand"]) for sp in _B3["ARTAZON"]["sunflora"]][::3][:10]
+SUNFLORA_FLAGS = ["pd_sunflora_%d" % i for i in range(1, len(SUNFLORA) + 1)]
+BRASSIUS_COURT = tuple(_B3["ARTAZON"]["court"])
+SUNFLORA_STAFF = tuple(_B3["ARTAZON"]["gym_staff"])
+AZ["trail_followers"] = {"species": 192, "flags": SUNFLORA_FLAGS, "while": ["pd_brassius_signup"], "until": "pd_sunflora_done"}
+for _i, ((_x, _y), _fl) in enumerate(zip(SUNFLORA, SUNFLORA_FLAGS), 1):
+    _add(AZ, _x, _y, [
+        _say("Sunflora", "Sunflora: Flora! (It's soaking up the sun.)", _look="mon:192", no_tag=True,
+             condition=["not:pd_brassius_signup"]),
+        {"text": "Sunflora", "action": "EVENT", "_look": "mon:192", "no_tag": True, "condition": ["pd_brassius_signup", "not:" + _fl],
+         "event": {"lines": ["Sunflora: Flora flora! (It hopped up to follow you!)", "Sunflora found: %d of %d." % (_i, len(SUNFLORA))],
+                   "flag": _fl}}])
+_add(AZ["rooms"]["gym"], 15, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_brassius_signup"], "event": {
+        "lines": ["Receptionist: Welcome to the Artazon Gym! You're signed up for Brassius's Gym Test.",
+                  "Receptionist: Ten Sunflora are hiding all over town. Find them all and bring them to the Gym staff outside."],
+        "flag": "pd_brassius_signup"}},
+    _say("Receptionist", "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside.", _look=CLERK,
+         condition=["pd_brassius_signup"])])
+_add(AZ, *SUNFLORA_STAFF, [
+    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
+     "event": {"stages": [{"flag": "pd_sunflora_done", "requires": SUNFLORA_FLAGS, "lines": [
+         "Gym Staff: All ten Sunflora! They look so happy following you.",
+         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"]}],
+         "done": ["Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"]}},
+    _say("Gym Staff", "Gym Staff: Sign up at the Gym lobby to take Brassius's test.", _look="sheet:kx_gym_guide.png",
+         condition=["not:pd_brassius_signup"]),
+    _say("Gym Staff", "Gym Staff: Brassius is on the court by the windmill. Go show him your art!", _look="sheet:kx_gym_guide.png",
+         condition=["pd_sunflora_done"])])
+_add(AZ, *BRASSIUS_COURT, [
+    _say("Brassius", "Brassius: Ah, a challenger. First, my Gym Test - the Sunflora of Artazon await you.",
+         _look="sheet:pd_brassius.png", condition=["not:pd_sunflora_done"]),
+    _ev("Brassius", "sheet:pd_brassius.png", "paldea_brassius", ["pd_sunflora_done", "not:pd_brassius"]),
+    _say("Brassius", "Brassius: Our battle still inspires me. Go and paint all of Paldea with your Pokemon!",
+         _look="sheet:pd_brassius.png", condition=["pd_brassius"])])
+# The Segin base: Team Star's Dark crew. Once Cassiopeia's called, a grunt at either gate starts the Star Barrage (the file's
+# first visit: 30 of the base's Pokemon, Lv10-15, ten minutes - wild_walkup.barrage_start, Jordan 12-07 "build them now"),
+# then Giacomo comes down and battles you, and his Starmobile (Revavroom, Tera Dark) after.
+_BD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_star_barrage_dark.json"), encoding="utf-8"))
+_lv = next(l for l in _BD["levels"] if l["ajitoDifficultEnum"] == 0)
+_rng = __import__("random").Random(20231118)
+_bag = [sp["national"] for sp in _BD["species"] for _ in range(sp["slots"])]
+SEGIN_POOL = [[_bag.pop(_rng.randrange(len(_bag))), _rng.randint(_lv["minPokemonLv"], _lv["maxPokemonLv"])]
+              for _ in range(_lv["clearPokemonNum"])]
+SEGIN_BARRAGE = {"count": _lv["clearPokemonNum"], "seconds": 600, "pool": SEGIN_POOL, "flag": "pd_segin_barrage",
+                 "win": ["Star Barrage cleared! Every Pokemon in the base is down!", "Grunt: No way... Boss! Boss, they got through!"],
+                 "lose": ["Time's up! The base's Pokemon scattered back inside.", "Grunt: Ha! Come back when you're faster!"]}
+_SEGIN = _B3["SEGIN_BASE"]
+for _g in ("east", "west"):
+    _gt = _SEGIN["gates"][_g]
+    _add(SB, *_gt["grunts"][0], [
+        _say("Team Star Grunt", "Grunt: This is the Segin Squad's base. Team Star business - beat it!", _look="sheet:kx_punk_m.png",
+             condition=["not:pd_cassiopeia_1"]),
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+         "condition": ["pd_cassiopeia_1", "not:pd_segin_barrage"], "event": {
+             "lines": ["Grunt: You wanna raid our base? Then it's a Star Barrage!",
+                       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"],
+             "barrage": SEGIN_BARRAGE}},
+        _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:kx_punk_m.png",
+             condition=["pd_segin_barrage"])])
+    _pl = tuple(_gt["player"])
+    SB.setdefault("scenes", []).extend([
+        {"trigger": {"zone": _zone(SB, *_pl, 6)}, "condition": ["pd_segin_barrage", "not:pd_giacomo_1"], "flag": "pd_giacomo_1_on_" + _g,
+         "cast": [_cast(SB, "kx_punk_m.png", (_pl[0] + 4, _pl[1] + 2),
+                        ["Giacomo: So you're the one who knocked out my whole crew.",
+                         "Giacomo: I'm Giacomo, boss of the Segin Squad. Let's see if you can keep up with the beat."],
+                        stay=True, then="event:paldea_giacomo")]},
+        {"trigger": {"zone": _zone(SB, *_pl, 6)}, "condition": ["pd_giacomo_1", "not:pd_giacomo"], "flag": "pd_giacomo_2_on_" + _g,
+         "cast": [_cast(SB, "kx_punk_m.png", (_pl[0] + 4, _pl[1] + 2),
+                        ["Giacomo: The Starmobile's revving up. Final track!"], stay=True, then="event:paldea_starmobile")]}])
+_add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
+    _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_giacomo", ["pd_segin_barrage", "not:pd_giacomo_1"]),
+    _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_starmobile", ["pd_giacomo_1", "not:pd_giacomo"]),
+    _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:kx_punk_m.png",
+         condition=["pd_giacomo"])])
+# The Open Sky Titan: Bombirdier, with Arven (West Province Area One, north; Scarlet's nushi_hiko spots). It fights at the
+# cliff, flies up to its nest, eats the Herba Mystica there and fights again stronger. Its rock drops are on the skip list.
+_BB = {k: tuple(v["stand"]) for k, v in _B3["WEST_ONE_NORTH"].items()}
+BOMBIRDIER_ONE, BOMBIRDIER_TWO = _BB["battle_nushi_point"], _BB["pos_event_nushi_hikou_020"]
+ARVEN_SKY = _BB["npc_event_nushi_hikou_030_friend"]
+WN.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(WN, *BOMBIRDIER_ONE, 4)}, "condition": ["pd_treasure_hunt", "not:pd_bombirdier_1"],
+     "flag": "pd_bombirdier_1_on",
+     "cast": [_cast(WN, "pd_arven.png", _BB["battle_nushi_start_point"],
+                    ["Arven: Up there - that's the Open Sky Titan, Bombirdier!",
+                     "Arven: It drops rocks on anyone who gets close to its nest. Careful!",
+                     "Arven: There's a Herba Mystica up there, I know it. Can you battle it?"],
+                    stay=True, then="event:paldea_bombirdier_1")]},
+    {"trigger": {"zone": _zone(WN, *BOMBIRDIER_TWO, 3)}, "condition": ["pd_bombirdier_1", "not:pd_bombirdier"],
+     "flag": "pd_bombirdier_2_on",
+     "cast": [_cast(WN, "pd_arven.png", ARVEN_SKY,
+                    ["Arven: Its nest! And there's the Herba Mystica!",
+                     "Arven: Oh no, it's eating it! Bombirdier's glowing - here it comes!"],
+                    stay=True, then="event:paldea_bombirdier_2")]},
+])
+_add(WN, *ARVEN_SKY, [
+    _ev("Arven", ARVEN, "paldea_bombirdier_2", ["pd_bombirdier_1", "not:pd_bombirdier"]),
+    _say("Arven", "Arven: Two Herba Mystica down. Mabosstiff's getting stronger every day - thanks.", _look=ARVEN,
+         condition=["pd_bombirdier"])])
+
 # ---- Batch 1 content (paldea-2)
 # Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
 # paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).

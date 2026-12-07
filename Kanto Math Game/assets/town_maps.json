@@ -2695483,7 +2695483,7 @@
    "cccccccccccccccccccccccccccccccc...............cc.cccc.c/..c....cc..c.cc.c..c....cc......................cccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.........cc.....c...cc.../.....c....c...c..c.cc....c...c..................cccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc........cc....cc.........cccc.c.cc..cc..c.c..c..................c.........ccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc..............c...............cc..cccc..cccc.cc.......cc.......ccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..............c........N......cc..cccc..cccc.cc.......cc.......ccc.........cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.............cc..N...ccc....cccc...cc....ccc../.......cc.......ccc.........cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.......c.....cc./cc..c./...cc.../c.......ccc..c........c.......c............ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.......cc.....c../.c..c.c..ccccc..cc.../c..c.c..c............................ccccccccccccccccccccccccc",
@@ -2695511,7 +2695511,7 @@
    "cccccccc^......cc..........................................................cc..............................c.............cccccccccccc",
    "cccccccc^......cc...........................................................................................cc...........cccccccccccc",
    "ccccccc^......cc........................................c....................................................cc...........ccccccccccc",
-   "cccccc^......cc...............................................................................................c............cccccccccc",
+   "cccccc^......cc.........................................N.......................................N.............c............cccccccccc",
    "cccccc^......c......cc..c.....................c................................................................c...........cccccccccc",
    "ccccc^......cc......ccccccc...................c.................................c......................cc......cc...........ccccccccc",
    "cccc^.......c......cccccccc/c...........................c......................ccc..................ccccc.......c...........ccccccccc",
@@ -2695526,7 +2695526,7 @@
    "c^cc.c...ccc....cc......ccccccc.ccc...cccc..........................................cccccccccccccccccc.....c.....c....c.c......cccccc",
    "c^...N....cc....cc.......ccccc..ccccc..ccccc..................cc................./ccc..ccccccccccccc.......c.....c....N.N......cccccc",
    "c^........cc....cc.........ccc.ccccccc...c.c.............c....ccccc............../cc..ccccccc.ccED.........c.....c....ccc......cccccc",
-   "c^........cc...................ccccccc...c...................ccccccc............./cc...cccccc....................c....N.N.......ccccc",
+   "c^........cc...................ccccccc...c...................ccccccc............./cc...cccccc.........N..........c....N.N.......ccccc",
    "c^........cc...................cccccc..ccc../.............cc....cccccc.............cc..cccccc....................c.....c........ccccc",
    "c^........cc....cc...............cccc.ccc...c............c........cc............c..ccc..cc.................c.....c....ccc.......ccccc",
    "c^........cc....cc......................c..c............c...........c.........../...c......................c.....c..............ccccc",
@@ -2695534,7 +2695534,7 @@
    "c^.........cccccc.........................c.c........................c..........cccc........................ccccc...............ccccc",
    "c^.......................................cc.c.........c..............c..........cccc............................................ccccc",
    "c^......................................./............c..............c..........c................................................cccc",
-   "c^.......................................c............c..............c..........c................................................cccc",
+   "c^.......................................c............c.......N......c..........c................................................cccc",
    "c^.......................................c.c..........c..............c........../................................................cccc",
    "c^.......................................ccc..........c..............c..........cccc.............................................cccc",
    "c^.........ccccccc........................cc.........................c..........cccc........................ccccc................cccc",
@@ -2695544,12 +2695544,12 @@
    "c^..ccc...cc....................ccccc..ccc.c...........c..cc....cc.............../.cc..cccccc....................c................ccc",
    "c^...c....cc...................ccccccc...c.c............cc./.ccc..................cc...cccccc....................c................ccc",
    "c^..N.N...cc....cc........DBcc.ccccccc...ccc..............ccccc...c...............cc..ccccccc.ccc..........c.....c................ccc",
-   "c^..N.N...cc....cc.......ccccccccccccc....cc................cc.....................cc..cccccc.ccccc........c.....c................ccc",
+   "c^..N.N...cc...Ncc.......ccccccccccccc....cc................cc.....................cc..cccccc.ccccc........c.....c................ccc",
    "c^..ccc...cc....cc.....cccccccccccc........c......................................cc.cc..ccc..cccccc.......c.....c................ccc",
    "c^..ccc...cc....cc...ccccccccccc...........cc.........................................cc.....ccccccc.cc....c.....c.................cc",
    "c^........cc....cccccccccccccccc..........ccc...........................................cc....cccccc.cccc..c.....c.................cc",
    "c^........cc....cccccccc.cccc...........cc...............................................cc.....ccc.....cccc.....c.................cc",
-   "c^........cc.....ccccccc.cc............cc..................................................cc.....c.c.....cc....cc.................cc",
+   "c^........cc.....ccccccc.cc............cc..................N...............................cc.....c.c.....cc....cc.................cc",
    "c^.........c.....ccccccc.............cc.....................................................ccc.....ccc..cc.....cc.................cc",
    "c^.........c.....ccccc.............ccccccc....................................................ccc......cccc.....cc.................cc",
    "cc^........c......cc..............cc..cccc......................................................ccc......cc.....c...................c",
@@ -2695560,20 +2695560,20 @@
    "ccccccccccc^.cc......cc...cc..................................................................................c.....................c",
    "ccccccccccccc.cc......cc.cc.......ccc..........................................ccc...........................cc.....................c",
    "cccccccccccc..cc.......cc.........ccc..................cccc.....................ccc.........................cc...cc................cc",
-   "cccccccccccc...cc.......................................cc.......................c.........................cc.....................ccc",
-   "cccccccccccc....cc.....................................cccc...............................................cc.....................cccc",
+   "cccccccccccc...cc.......................................cc....................N..c.........................cc.....................ccc",
+   "cccccccccccc....cc.....................................cccc...............N...............................cc.....................cccc",
    "ccccccccccc......cc....................................ccc.........................................cc....cc......................cccc",
-   "ccccccccccc.......cc...................................c.........................................ccccc...c......................ccccc",
+   "ccccccccccc.......cc...................................c.........................................cccccN..c......................ccccc",
    "cccccccccc.........cc....................................cccADAcccc..............................cccccccc......................cccccc",
    "cccccccccc..........c....................................cccccccccc...............................ccccccc.....................ccccccc",
-   "cccccccccc...........c...................................cccccccccc..............................ccccccc.....................cccccccc",
+   "cccccccccc...........c...................N...............cccccccccc..............................ccccccc.....................cccccccc",
    "ccccccccc............cc..................................cccccccccc.............................ccccccc......................cccccccc",
    "ccccccccc.............cc...............c.................cccccccccc.............................ccccc.......................ccccccccc",
    "cccccccc...............cc................................cccccccccc............................ccccc.......................cccccccccc",
    "cccccccc................cc................................cccccccc.............................ccccc......................ccccccccccc",
    "cccccccc.................cc...............................cccccccc...............................cc......................cccccccccccc",
    "ccccccc...................................................cccccccc...............................N......................ccccccccccccc",
-   "ccccccc................cc..................c..............ccc.cccc......................................ccc.............ccccccccccccc",
+   "ccccccc................cc..................c..............cccNcccc......................................ccc.............ccccccccccccc",
    "cccccc..N..............cc....................c.c.............................................cc.........cc.............cccccccccccccc",
    "cccccc..........................c...........................................................ccc.......................ccccccccccccccc",
    "ccccccc.........................c............................................................cc.....c................cccccccccccccccc",
@@ -2695659,6 +2695659,39 @@
      "flag": "pd_artazon_6"
     }
    },
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_10"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 10 of 10."
+      ],
+      "flag": "pd_sunflora_10"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2695691,6 +2695724,72 @@
      "flag": "pd_artazon_2"
     }
    },
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_3"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 3 of 10."
+      ],
+      "flag": "pd_sunflora_3"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_8"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 8 of 10."
+      ],
+      "flag": "pd_sunflora_8"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2695717,6 +2695816,39 @@
     "action": "SHOP",
     "_look": "sheet:kx_clerk.png"
    },
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_7"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 7 of 10."
+      ],
+      "flag": "pd_sunflora_7"
+     }
+    }
+   ],
    {
     "text": "Pokemon Center",
     "action": "HEAL",
@@ -2695727,6 +2695859,85 @@
     "action": "HEAL",
     "_look": "sheet:kx_nurse.png"
    },
+   [
+    {
+     "text": "Brassius",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Brassius: Ah, a challenger. First, my Gym Test - the Sunflora of Artazon await you."
+      ]
+     },
+     "_look": "sheet:pd_brassius.png",
+     "condition": [
+      "not:pd_sunflora_done"
+     ]
+    },
+    {
+     "text": "Brassius",
+     "action": "EVENT",
+     "_look": "sheet:pd_brassius.png",
+     "event": {
+      "flag": "pd_brassius",
+      "heal": true,
+      "lines": [
+       "Brassius: You found every Sunflora! Now - let us make art together, in battle!"
+      ],
+      "battle": {
+       "name": "Brassius",
+       "class": "GYM_LEADER",
+       "sprite": "brassius.png",
+       "team": [
+        548,
+        928,
+        185
+       ],
+       "levels": [
+        16,
+        16,
+        17
+       ],
+       "tera": [
+        null,
+        null,
+        "GRASS"
+       ],
+       "badge_reward": "GRASS",
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5,
+        "TM020": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Brassius: Magnificent! Your battle was a masterpiece. Take the Grass Badge - and my TM, Trailblaze."
+        ],
+        "player_lost": [
+         "Brassius: The canvas isn't finished yet. Come back when your art has grown!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_brassius",
+     "condition": [
+      "pd_sunflora_done",
+      "not:pd_brassius"
+     ]
+    },
+    {
+     "text": "Brassius",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Brassius: Our battle still inspires me. Go and paint all of Paldea with your Pokemon!"
+      ]
+     },
+     "_look": "sheet:pd_brassius.png",
+     "condition": [
+      "pd_brassius"
+     ]
+    }
+   ],
    {
     "text": "Pokemon Center",
     "action": "HEAL",
@@ -2695747,6 +2695958,234 @@
     "action": "SHOP",
     "_look": "sheet:kx_clerk.png"
    },
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_6"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 6 of 10."
+      ],
+      "flag": "pd_sunflora_6"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_2"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 2 of 10."
+      ],
+      "flag": "pd_sunflora_2"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Gym Staff",
+     "action": "EVENT",
+     "_look": "sheet:kx_gym_guide.png",
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_done"
+     ],
+     "event": {
+      "stages": [
+       {
+        "flag": "pd_sunflora_done",
+        "requires": [
+         "pd_sunflora_1",
+         "pd_sunflora_2",
+         "pd_sunflora_3",
+         "pd_sunflora_4",
+         "pd_sunflora_5",
+         "pd_sunflora_6",
+         "pd_sunflora_7",
+         "pd_sunflora_8",
+         "pd_sunflora_9",
+         "pd_sunflora_10"
+        ],
+        "lines": [
+         "Gym Staff: All ten Sunflora! They look so happy following you.",
+         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"
+        ]
+       }
+      ],
+      "done": [
+       "Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"
+      ]
+     }
+    },
+    {
+     "text": "Gym Staff",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gym Staff: Sign up at the Gym lobby to take Brassius's test."
+      ]
+     },
+     "_look": "sheet:kx_gym_guide.png",
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Gym Staff",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gym Staff: Brassius is on the court by the windmill. Go show him your art!"
+      ]
+     },
+     "_look": "sheet:kx_gym_guide.png",
+     "condition": [
+      "pd_sunflora_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_1"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 1 of 10."
+      ],
+      "flag": "pd_sunflora_1"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_9"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 9 of 10."
+      ],
+      "flag": "pd_sunflora_9"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_4"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 4 of 10."
+      ],
+      "flag": "pd_sunflora_4"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2695763,6 +2696202,39 @@
      "flag": "pd_artazon_3"
     }
    },
+   [
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sunflora: Flora! (It's soaking up the sun.)"
+      ]
+     },
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "not:pd_brassius_signup"
+     ]
+    },
+    {
+     "text": "Sunflora",
+     "action": "EVENT",
+     "_look": "mon:192",
+     "no_tag": true,
+     "condition": [
+      "pd_brassius_signup",
+      "not:pd_sunflora_5"
+     ],
+     "event": {
+      "lines": [
+       "Sunflora: Flora flora! (It hopped up to follow you!)",
+       "Sunflora found: 5 of 10."
+      ],
+      "flag": "pd_sunflora_5"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2696036,7 +2696508,7 @@
      "cccccccccc...........ccccccccc",
      "cccccccccc...........ccccccccc",
      "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
+     "cccccccccc.....N....cccccccccc",
      "cccccccccc..........cccccccccc",
      "cccccccccc..........cccccccccc",
      "ccccccccc............ccccccccc",
@@ -2696070,7 +2696542,38 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "not:pd_brassius_signup"
+       ],
+       "event": {
+        "lines": [
+         "Receptionist: Welcome to the Artazon Gym! You're signed up for Brassius's Gym Test.",
+         "Receptionist: Ten Sunflora are hiding all over town. Find them all and bring them to the Gym staff outside."
+        ],
+        "flag": "pd_brassius_signup"
+       }
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside."
+        ]
+       },
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_brassius_signup"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -2696296,6 +2696799,25 @@
    "gym": "ARTAZON GYM"
   },
   "split": true,
+  "trail_followers": {
+   "species": 192,
+   "flags": [
+    "pd_sunflora_1",
+    "pd_sunflora_2",
+    "pd_sunflora_3",
+    "pd_sunflora_4",
+    "pd_sunflora_5",
+    "pd_sunflora_6",
+    "pd_sunflora_7",
+    "pd_sunflora_8",
+    "pd_sunflora_9",
+    "pd_sunflora_10"
+   ],
+   "while": [
+    "pd_brassius_signup"
+   ],
+   "until": "pd_sunflora_done"
+  },
   "rock_climb": true
  },
  "PALDEA_SEGIN_BASE": {
@@ -2696321,7 +2696843,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............cc............cccccc.......cc....cccc...............................................................ccc..............c/c................................cc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............cc..............cccc.......///....ccccc...............................................................ccc............../c..................N.............cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............cc...............ccc/....cccc.....ccccc...............................................................///...............cc...............................cc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc^^.............cc.................cc/.c.cccc......ccccc...........c....................................................ccc..............cc...............................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc^^...........N.cc.................cc/.c.cccc......ccccc...........c....................................................ccc..............cc...............................cc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc^...............c..................../.ccccc......cccccc........cccc.....................................................cc...............//..............................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............c.......................ccc.........c..cc......ccccccc....................................cc./............cc............c..cc..............................cc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc^...........cc...............c......................c.....ccccccccc/.................................ccccc/............cc................c.............................ccc",
@@ -2696353,7 +2696875,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................c.cc.ccccc......................ccc............N.....c..cc....................cc......................cc..cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccc.ccccc..........................................ccccc....................cc......................cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............c....c............ccccc.ccc.....................................................................//.......................ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c...ccc..cc.............cccc.........................................................................cc.......................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c...ccc..cc.............cccc..............N..........................................................cc.......................ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c....ccc...c.............ccc..........................................................................ccc.....................cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c....c...........................................................................................c...ccc....................ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccc...............................................cccc............................................c.cc.ccc...................ccccccccccccccccccccccccccccccccccc",
@@ -2696377,7 +2696899,7 @@
    "ccc^.......................cc..........c...c.................................................................................................................ccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc........................cc...............c.....................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.......................ccc............cc.cc....................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccc......................cc.............c.......................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.................N....cc.............c.......................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.....................cc.....................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc...................cc.....................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.........................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2696468,6 +2696990,184 @@
      "flag": "pd_segin_base_2"
     }
    },
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: This is the Segin Squad's base. Team Star business - beat it!"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "not:pd_cassiopeia_1"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_cassiopeia_1",
+      "not:pd_segin_barrage"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: You wanna raid our base? Then it's a Star Barrage!",
+       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"
+      ],
+      "barrage": {
+       "count": 30,
+       "seconds": 600,
+       "pool": [
+        [
+         302,
+         14
+        ],
+        [
+         624,
+         13
+        ],
+        [
+         434,
+         11
+        ],
+        [
+         570,
+         13
+        ],
+        [
+         919,
+         12
+        ],
+        [
+         624,
+         10
+        ],
+        [
+         434,
+         14
+        ],
+        [
+         215,
+         11
+        ],
+        [
+         919,
+         14
+        ],
+        [
+         430,
+         13
+        ],
+        [
+         198,
+         15
+        ],
+        [
+         624,
+         10
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         302,
+         11
+        ],
+        [
+         570,
+         15
+        ],
+        [
+         919,
+         14
+        ],
+        [
+         434,
+         12
+        ],
+        [
+         198,
+         13
+        ],
+        [
+         302,
+         13
+        ],
+        [
+         430,
+         12
+        ],
+        [
+         552,
+         14
+        ],
+        [
+         430,
+         11
+        ],
+        [
+         198,
+         11
+        ],
+        [
+         570,
+         15
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         551,
+         15
+        ],
+        [
+         302,
+         10
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         624,
+         12
+        ]
+       ],
+       "flag": "pd_segin_barrage",
+       "win": [
+        "Star Barrage cleared! Every Pokemon in the base is down!",
+        "Grunt: No way... Boss! Boss, they got through!"
+       ],
+       "lose": [
+        "Time's up! The base's Pokemon scattered back inside.",
+        "Grunt: Ha! Come back when you're faster!"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Our boss... he's really calling it quits?"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_segin_barrage"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2696484,6 +2697184,281 @@
      "flag": "pd_segin_base_3"
     }
    },
+   [
+    {
+     "text": "Giacomo",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "event": {
+      "flag": "pd_giacomo_1",
+      "heal": true,
+      "battle": {
+       "name": "Giacomo",
+       "class": "BOSS",
+       "sprite": "giacomo.png",
+       "team": [
+        624
+       ],
+       "levels": [
+        21
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Giacomo: Hm. That track had a beat I didn't expect.",
+         "Giacomo: But the show's not over. Starmobile - drop in!"
+        ],
+        "player_lost": [
+         "Giacomo: That's the end of your set. Come back when you've got rhythm."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_giacomo",
+     "condition": [
+      "pd_segin_barrage",
+      "not:pd_giacomo_1"
+     ]
+    },
+    {
+     "text": "Giacomo",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "event": {
+      "flag": "pd_giacomo",
+      "battle": {
+       "name": "Segin Starmobile",
+       "class": "POKEMON",
+       "sprite": "mon:966",
+       "team": [
+        966
+       ],
+       "levels": [
+        20
+       ],
+       "tera": [
+        "DARK"
+       ],
+       "is_boss_battle": true,
+       "no_catch": true,
+       "rewards": {
+        "balls": 5,
+        "TM062": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "The Starmobile sputtered to a stop!",
+         "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
+         "Giacomo: Take this TM, Foul Play. You earned it.",
+         "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."
+        ],
+        "player_lost": [
+         "Giacomo: The Starmobile hits the high notes. Try again when you're ready."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_starmobile",
+     "condition": [
+      "pd_giacomo_1",
+      "not:pd_giacomo"
+     ]
+    },
+    {
+     "text": "Giacomo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound."
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_giacomo"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: This is the Segin Squad's base. Team Star business - beat it!"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "not:pd_cassiopeia_1"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_cassiopeia_1",
+      "not:pd_segin_barrage"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: You wanna raid our base? Then it's a Star Barrage!",
+       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"
+      ],
+      "barrage": {
+       "count": 30,
+       "seconds": 600,
+       "pool": [
+        [
+         302,
+         14
+        ],
+        [
+         624,
+         13
+        ],
+        [
+         434,
+         11
+        ],
+        [
+         570,
+         13
+        ],
+        [
+         919,
+         12
+        ],
+        [
+         624,
+         10
+        ],
+        [
+         434,
+         14
+        ],
+        [
+         215,
+         11
+        ],
+        [
+         919,
+         14
+        ],
+        [
+         430,
+         13
+        ],
+        [
+         198,
+         15
+        ],
+        [
+         624,
+         10
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         302,
+         11
+        ],
+        [
+         570,
+         15
+        ],
+        [
+         919,
+         14
+        ],
+        [
+         434,
+         12
+        ],
+        [
+         198,
+         13
+        ],
+        [
+         302,
+         13
+        ],
+        [
+         430,
+         12
+        ],
+        [
+         552,
+         14
+        ],
+        [
+         430,
+         11
+        ],
+        [
+         198,
+         11
+        ],
+        [
+         570,
+         15
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         551,
+         15
+        ],
+        [
+         302,
+         10
+        ],
+        [
+         624,
+         14
+        ],
+        [
+         624,
+         12
+        ]
+       ],
+       "flag": "pd_segin_barrage",
+       "win": [
+        "Star Barrage cleared! Every Pokemon in the base is down!",
+        "Grunt: No way... Boss! Boss, they got through!"
+       ],
+       "lose": [
+        "Time's up! The base's Pokemon scattered back inside.",
+        "Grunt: Ha! Come back when you're faster!"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Our boss... he's really calling it quits?"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_segin_barrage"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2696651,6 +2697626,130 @@
     309
    ]
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      59,
+      15,
+      71,
+      27
+     ]
+    },
+    "condition": [
+     "pd_segin_barrage",
+     "not:pd_giacomo_1"
+    ],
+    "flag": "pd_giacomo_1_on_east",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       69,
+       23
+      ],
+      "to": "player",
+      "lines": [
+       "Giacomo: So you're the one who knocked out my whole crew.",
+       "Giacomo: I'm Giacomo, boss of the Segin Squad. Let's see if you can keep up with the beat."
+      ],
+      "stay": true,
+      "then": "event:paldea_giacomo"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      59,
+      15,
+      71,
+      27
+     ]
+    },
+    "condition": [
+     "pd_giacomo_1",
+     "not:pd_giacomo"
+    ],
+    "flag": "pd_giacomo_2_on_east",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       69,
+       23
+      ],
+      "to": "player",
+      "lines": [
+       "Giacomo: The Starmobile's revving up. Final track!"
+      ],
+      "stay": true,
+      "then": "event:paldea_starmobile"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      12,
+      70,
+      24,
+      82
+     ]
+    },
+    "condition": [
+     "pd_segin_barrage",
+     "not:pd_giacomo_1"
+    ],
+    "flag": "pd_giacomo_1_on_west",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       22,
+       78
+      ],
+      "to": "player",
+      "lines": [
+       "Giacomo: So you're the one who knocked out my whole crew.",
+       "Giacomo: I'm Giacomo, boss of the Segin Squad. Let's see if you can keep up with the beat."
+      ],
+      "stay": true,
+      "then": "event:paldea_giacomo"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      12,
+      70,
+      24,
+      82
+     ]
+    },
+    "condition": [
+     "pd_giacomo_1",
+     "not:pd_giacomo"
+    ],
+    "flag": "pd_giacomo_2_on_west",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       22,
+       78
+      ],
+      "to": "player",
+      "lines": [
+       "Giacomo: The Starmobile's revving up. Final track!"
+      ],
+      "stay": true,
+      "then": "event:paldea_starmobile"
+     }
+    ]
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_AREA_FOUR": {
@@ -2709322,7 +2710421,7 @@
    "ccccccccooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccc............cccccccc.............................................ccccccc.........c...............c..................................ccccc.....................cccc.......................................................................................................................................................................................cccccccccccc..........................................................................................cccccc..................cccccccccc...............cN....................................cccc......ccccc....................................................ccccccccccccccccccccccccccc..............vvvccccccccccccccccccccccccccccvvv......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccc..........ccccccccc..............................................ccccccc....................c....c...................................ccccc...................c.ccccc..................................................................................................................................................................................cccccccccccccc..........................................................................................cccccc....................cccccccc.....................................................ccc..........cc..................................................cccccccccccccccccccccccccccc.............vvvccccccccccccccccccccccccccccccccccvvv...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccc........ccccccccc................................................ccccccc.........................c....................................cccc......................ccccc..........................................................................................................................................................................cc...cccccccccccccccc.........................................................................................cccccc......................cccccc......................................................cc..............................................................ccccccccccccccccccccccccccc............vvvccccccccccccccccccccccccccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccoooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccc......ccccccccc............................................cc...cccccccc...........c..................................................ccccc.....................cccccc.....................................................................................................................................................................ccccccccccccccccccccccccc........................................................................................cccccc........................ccccc.....................................................................................................................ccccccccccccccccccccccccc............vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccoooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccc......ccccccccc............................................cc...cccccccc..........Nc..................................................ccccc.....................cccccc.....................................................................................................................................................................ccccccccccccccccccccccccc........................................................................................cccccc........................ccccc.....................................................................................................................ccccccccccccccccccccccccc............vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccc...cccccccccc..........................................cccccccccccc.ccc.........................c.....................................ccccc...................Nc..ccc......................................................ccc........ccc..............................................................................................ccccccccccccccccccccccccccc..............ccccccccc..................................................................ccccc........................ccccccc...........................................................................................................ccc....ccccccccccccccc.....................vvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccc.ccccccccccc.......................................ccccccccccccccc..ccc.............cc.........cc......................................ccccc..................cc...ccc...................................................ccccc........cc.cc.......................................................c......./..........................cccccccccccccccccccccccccc............cccccccccccccccc...............................................................ccccc.........................cccccccc.......................................................................................................cccccccccccccccccc..........................vvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccc......................................ccccccccccccccccc...ccc............cc..........cc........................c..............ccccc................cc.....ccc.................................................ccccc.........c....cccc....c............................c.......................N./c.....................ccccccccccccccccccccccccccc.............................cccc............................................................ccccc..........................cccccccccc....................................................................................................ccccccccccccccccc.........................vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2711153,6 +2712252,67 @@
      "flag": "pd_west_one_north_57"
     }
    },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_bombirdier",
+      "heal": true,
+      "battle": {
+       "name": "Bombirdier",
+       "class": "POKEMON",
+       "sprite": "mon:962",
+       "team": [
+        962
+       ],
+       "levels": [
+        20
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "SPA": 1,
+         "SPE": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Bombirdier shrank back down and flew away.",
+         "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+         "Arven: That's two Titans down. I'll mark the next one on your map."
+        ],
+        "player_lost": [
+         "Arven: The herb made it way tougher. Rest up and we'll try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_bombirdier_2",
+     "condition": [
+      "pd_bombirdier_1",
+      "not:pd_bombirdier"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: Two Herba Mystica down. Mabosstiff's getting stronger every day - thanks."
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_bombirdier"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2712522,6 +2713682,71 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      157,
+      411,
+      165,
+      419
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_bombirdier_1"
+    ],
+    "flag": "pd_bombirdier_1_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       162,
+       420
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Up there - that's the Open Sky Titan, Bombirdier!",
+       "Arven: It drops rocks on anyone who gets close to its nest. Careful!",
+       "Arven: There's a Herba Mystica up there, I know it. Can you battle it?"
+      ],
+      "stay": true,
+      "then": "event:paldea_bombirdier_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      151,
+      402,
+      157,
+      408
+     ]
+    },
+    "condition": [
+     "pd_bombirdier_1",
+     "not:pd_bombirdier"
+    ],
+    "flag": "pd_bombirdier_2_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       153,
+       407
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Its nest! And there's the Herba Mystica!",
+       "Arven: Oh no, it's eating it! Bombirdier's glowing - here it comes!"
+      ],
+      "stay": true,
+      "then": "event:paldea_bombirdier_2"
+     }
+    ]
+   }
+  ],
   "moves": {
    "102,426": {
     "m": "face",

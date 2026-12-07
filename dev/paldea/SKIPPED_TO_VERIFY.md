@@ -121,3 +121,13 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - New trainer classes' stand-in art: researcher (exdy_scientist_m, kx_scientist_m), dragon tamer (dragon_tamer, kx_ace_m), taxi driver (sd_cabbie, kx_man_2), school children (school_kid_m/f, kx_school_boy_t / kx_school_girl_t), senior student f (exdy_schoolgirl, kx_schoolgirl).
 - Wild pools: Scarlet's area tables 5, 7 and 9 (version S), at the levels' median (16, 18, 16). As in Batch 2, the file's biomes and time of day are not used.
 - The Open Sky den: fought outdoors at the file's spot, as Klawf was. The file's a_w09_nushi room is not built.
+
+## Batch 3 story (region-paldea, 12-07)
+- The Sunflora hunt uses 10 of the file's 30 Sunflora spots (every third), so the test is ten to find, as Scarlet's. Which ten Scarlet places on a visit isn't read from the file.
+- The Sunflora go home when you report to the Gym staff by the door; in Scarlet you hand them over in the Gym. Their lines are ours.
+- Brassius: Petilil 16, Smoliv 16, Sudowoodo 17 (Tera Grass), from the menu-era Gym data; prize 5 Poke Balls and TM020. Moves are level-up moves, not the file's.
+- Star Barrage: the file's first-visit numbers (30 Pokemon, Lv10-15, from the Dark crew's species weighted by their slots, drawn once in a fixed order). The ten minutes is Scarlet's; the file's lpCoefficient (League Points) isn't used. The grunts' rush at the gate and the boss's stage scene are lines only.
+- Giacomo: Pawniard Lv21, then the Starmobile as Revavroom Lv20 (Tera Dark, its normal sprite: there's no Starmobile form). TM062 Foul Play as his prize is from memory, not from the file; check it.
+- Giacomo and the grunts use the kx_punk_m walking sheet (no Giacomo overworld sprite yet). Cassiopeia's call after is one line.
+- Bombirdier: two battles at the file's nushi_hiko spots (Lv20, then Lv20 with a +1 Sp. Atk/Speed aura); its aura stats and moves aren't checked against the file. The rock drops on the climb aren't built.
+- After Bombirdier, your ride doesn't learn to swim: the engine has no ride swimming in Paldea yet. Arven's sandwich is only lines.
