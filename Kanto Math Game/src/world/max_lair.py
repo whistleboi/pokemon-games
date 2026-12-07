@@ -31,6 +31,23 @@ import os
 import random
 
 AREA = "MAX_LAIR"
+# (Galar's story flags: the first run done, Legendary Clue 3 done, Clue? - "They Came From The Ultra Beyond!" - done)
+ADVENTURE1, CLUE3, CLUE4 = "gl_ct_adventure1", "gl_ct_clue3", "gl_ct_clue4"
+ULTRA = {793, 794, 795, 796, 797, 798, 799, 800, 805, 806}   # (the Ultra Beasts and Necrozma)
+NECROZMA, POIPOLE = 800, 803
+SAVED, UBS, ORE = "max_lair_saved", "max_lair_ultra_beasts", "DYNITE_ORE"
+TIP_COST = 5
+# The Dynite Ore trader's goods, as in the game (Bulbapedia's Max Lair page), those we have: (item, ore)
+TRADES = (("EXP_CANDY_L", 1), ("EXP_CANDY_XL", 3), ("HP_UP", 2), ("PROTEIN", 2), ("IRON", 2), ("CALCIUM", 2),
+          ("ZINC", 2), ("CARBOS", 2), ("PREMIER_BALL", 1), ("ABILITY_CAPSULE", 50), ("BEAST_BALL", 150),
+          ("ABILITY_PATCH", 200))
+# Peony's daily battle in the foyer (after "They Came From The Ultra Beyond!"; his team as Bulbapedia gives it)
+PEONY_TEAM = ((863, 74, ["U-TURN", "IRON-HEAD", "SEED-BOMB", "THROAT-CHOP"]),
+              (437, 73, ["EXTRASENSORY", "FLASH-CANNON", "CALM-MIND", "SHADOW-BALL"]),
+              (212, 73, ["X-SCISSOR", "BULLET-PUNCH", "WING-ATTACK", "DOUBLE-HIT"]),
+              (306, 74, ["BODY-PRESS", "STONE-EDGE", "CRUNCH", "IRON-HEAD"]),
+              (879, 74, ["HIGH-HORSEPOWER", "HEAVY-SLAM", "PLAY-ROUGH", "SUPERPOWER"]))
+PEONY_DAY = "max_lair_peony_day"
 KOS = 4
 ROWS = (2, 3, 2)                       # (the battles before the legend: one per row on any path, 3 + the legend = 4)
 EDGES = ({0: [0, 1], 1: [1, 2]},       # (row 0 -> row 1)
@@ -103,8 +120,29 @@ def current(game):
     return game.story_manager.__dict__.get("max_lair_run")
 
 
-def new_run(game, spot=None, seed=None):
-    """Three rentals to choose from, three partners (each with a rental), the path map and its legend."""
+def legends(game):
+    """The legends a run can end with: the Ultra Beasts and Necrozma only once Legendary Clue 3 is done (gl_ct_clue3:
+    "They Came From The Ultra Beyond!", as in the game)."""
+    out = list(data(game).get("legends") or [])
+    if not game.story_manager.story_flags.get(CLUE3):
+        out = [s for s in out if int(s["id"]) not in ULTRA]
+    return out or [{"id": 150, "level": 70, "moves": []}]
+
+
+def saved(game):
+    """Legends the scientist can send you to: reached and lost, or told of by Peonia ([species ids])."""
+    return [int(x) for x in (game.story_manager.story_flags.get(SAVED) or [])]
+
+
+def _save(game, pid, on=True):
+    flags = game.story_manager.story_flags
+    ids = [x for x in saved(game) if x != int(pid)]
+    flags[SAVED] = ids + [int(pid)] if on else ids
+
+
+def new_run(game, spot=None, seed=None, target=None):
+    """Three rentals to choose from, three partners (each with a rental), the path map and its legend (target: a
+    legend's species id to end with - one the scientist remembers for you)."""
     rng = random.Random(seed)
     d = data(game)
     pool = list(d.get("pool") or [])
@@ -122,7 +160,8 @@ def new_run(game, spot=None, seed=None):
                         "shiny": rng.randrange(SHINY) == 0})
             k += 1
         rows.append(row)
-    legend = rng.choice(list(d.get("legends") or [{"id": 150, "level": 70, "moves": []}]))
+    pick = legends(game)
+    legend = next((s for s in pick if target is not None and int(s["id"]) == int(target)), None) or rng.choice(pick)
     rows.append([{"spec": legend, "next": [], "done": False, "extra": None, "shiny": rng.randrange(SHINY) == 0, "legend": True}])
     run = {"spot": dict(spot) if spot else None, "offer": offer, "rental": None, "partners": partners, "rows": rows,
            "at": None, "kos": {"left": KOS}, "caught": [], "real": None, "rng": rng, "over": False, "won_legend": False}
@@ -310,6 +349,9 @@ def after_battle(game, info, won):
     from src.states.max_lair import LairState
     if not won:
         run["over"] = True
+        if is_legend(run, rc):   # (the scientist remembers where it was: you can be sent back to it)
+            _save(game, node(run, rc)["spec"]["id"])
+            run["remembered"] = name_of(game, node(run, rc)["spec"])
         return lambda: game.change_state(LairState(game, run, "lost"))
     if is_legend(run, rc):
         run["won_legend"] = True
@@ -334,16 +376,53 @@ def keep(game, run, mon):
     game.data.mark_seen(mon.id)
     game.data.add_pokemon(mon)
     flags = story.story_flags
-    flags["max_lair_runs"] = int(flags.get("max_lair_runs") or 0) + 1
-    if run.get("won_legend"):
+    run["kept"] = mon
+    if is_legend_mon(mon):
         flags["max_lair_legends"] = int(flags.get("max_lair_legends") or 0) + 1
+        _save(game, (getattr(mon, "max_lair_spec", None) or {}).get("id", mon.id), on=False)
+    if int((getattr(mon, "max_lair_spec", None) or {}).get("id") or 0) in ULTRA - {NECROZMA}:
+        flags[UBS] = int(flags.get(UBS) or 0) + 1
     return f"{mon.display_name.upper()} {where}!"
+
+
+def rewards(game, run):
+    """The run's end, won or lost: Dynite Ore (ours: one a Pokemon beaten, one more for the legend), the story's first-run
+    flag, Necrozma's clue and Poipole. Returns the lines."""
+    story = game.story_manager
+    flags = story.story_flags
+    who = getattr(game, "player_name", "You")
+    beaten = sum(1 for row in run["rows"] for n in row if n["done"] and not (n.get("legend") and not run.get("won_legend")))
+    ore = beaten + (1 if run.get("won_legend") else 0)
+    lines = []
+    if ore:
+        story.add_item(ORE, ore)
+        lines.append(f"{who} received {ore} Dynite Ore!")
+    flags[ADVENTURE1] = True
+    flags["max_lair_runs"] = int(flags.get("max_lair_runs") or 0) + 1
+    kept = run.get("kept")
+    if kept is not None and int((getattr(kept, "max_lair_spec", None) or {}).get("id") or 0) == NECROZMA \
+            and flags.get(CLUE3) and not flags.get(CLUE4):
+        flags[CLUE4] = True
+        story.add_item("ABILITY_PATCH", 1)
+        story.add_item("BEAST_BALL", 1)
+        lines += ["Scientist: You caught Necrozma! It must have been what opened that hole in the sky.",
+                  "Scientist: That clue was my note... thank you for making sense of it. Please, take these.",
+                  f"{who} received an ABILITY PATCH and a BEAST BALL!"]
+    if int(flags.get(UBS) or 0) >= 5 and not flags.get("max_lair_poipole"):
+        flags["max_lair_poipole"] = True
+        from src.world import story_events
+        lines += ["Scientist: I found this little one deep in the den, but I can't study it and the dens at once.",
+                  "Scientist: You've met so many Ultra Beasts. Would you look after it for me?",
+                  story_events.gift_pokemon(game, POIPOLE, level=20, no_shiny=True)]
+    return lines
 
 
 def leave(game, run, lines):
     """The run's over: back by the desk, where you stood."""
     restore(game)
     game.story_manager.__dict__["max_lair_run"] = None
+    if run:
+        lines = list(lines or []) + rewards(game, run)
     spot = (run or {}).get("spot") or {}
     area = spot.get("area") or game.story_manager.current_area_key
     if spot:
@@ -352,9 +431,17 @@ def leave(game, run, lines):
     game.change_state(AreaTransitionState(game, area, initial_message=list(lines or []) or None))
 
 
-# ---------------------------------------------------------------- the desk
+# ---------------------------------------------------------------- the desk and the foyer
 def event(state, ev, lines, show):
+    """{"desk": True} the scientist's desk (a run); {"ore": True} the Dynite Ore trade; {"peonia": True} her tip;
+    {"peony": True} Peony (his daily battle once "They Came From The Ultra Beyond!" is done)."""
     game = state.game
+    if ev.get("ore"):
+        return trade(state, show)
+    if ev.get("peonia"):
+        return peonia(state, show)
+    if ev.get("peony"):
+        return peony(state, show)
     if not ev.get("desk"):
         return show(list(lines) or ["..."])
     if not data(game).get("pool"):
@@ -364,6 +451,91 @@ def event(state, ev, lines, show):
     spot = dict(getattr(game, "last_spot", None) or {"area": game.story_manager.current_area_key})
     from src.states.max_lair import LairState
     game.change_state(LairState(game, None, "desk", back=state, spot=spot, intro=list(lines or [])))
+
+
+def _ore(game):
+    return int(game.story_manager.inventory.get(ORE, 0) or 0)
+
+
+def buy(game, item, cost):
+    """One of the trader's goods for Dynite Ore. Returns the line."""
+    from src.pokemon import forms
+    story = game.story_manager
+    if _ore(game) < cost:
+        return f"You need {cost} Dynite Ore for that. (You have {_ore(game)}.)"
+    story.inventory[ORE] = _ore(game) - cost
+    story.add_item(item, 1)
+    return f"You traded {cost} Dynite Ore for the {forms.item_label(item).upper()}!"
+
+
+def trade(state, show):
+    from src.states.systems.pick_list import PickListState
+    from src.pokemon import forms
+    game = state.game
+    choices = [(f"{forms.item_label(i).upper()} - {c} ore", (i, c)) for i, c in TRADES]
+
+    def done(pick):
+        game.change_state(state)
+        if pick:
+            show([buy(game, *pick)])
+    game.change_state(PickListState(game, state, f"DYNITE ORE: {_ore(game)}", choices, done))
+
+
+def tip(game, today=None):
+    """Peonia's Pokemon of the day: a legend from the den's pool (Necrozma while its clue is open)."""
+    import datetime
+    flags = game.story_manager.story_flags
+    if flags.get(CLUE3) and not flags.get(CLUE4):
+        return NECROZMA
+    day = (today or datetime.date.today()).toordinal()
+    pool = sorted({int(s["id"]) for s in legends(game)})
+    return random.Random(f"peonia@{day}").choice(pool)
+
+
+def peonia(state, show):
+    game = state.game
+    pid = tip(game)
+    name = name_of(game, {"id": pid})
+    if pid in saved(game):
+        return show([f"Peonia: The scientist already knows where {name} is. Go get it!"])
+    from src.states.overworld.common import _say_then
+
+    def ask():
+        from src.states.systems.pick_list import PickListState
+
+        def done(yes):
+            game.change_state(state)
+            if not yes:
+                return show(["Peonia: Suit yourself! It might not be there tomorrow, though."])
+            if _ore(game) < TIP_COST:
+                return show([f"Peonia: Hey, you don't have {TIP_COST} Dynite Ore!"])
+            game.story_manager.inventory[ORE] = _ore(game) - TIP_COST
+            _save(game, pid)
+            show([f"You gave Peonia {TIP_COST} Dynite Ore.", f"Peonia: Tell the scientist you're after {name}. She'll send you its way!"])
+        game.change_state(PickListState(game, state, f"Pay {TIP_COST} Dynite Ore?", [("YES", True), ("NO", False)], done))
+    _say_then(state, [f"Peonia: I spotted {name} deep in the den today!",
+                      f"Peonia: For {TIP_COST} Dynite Ore I'll tell you the way. Deal?"], ask)
+
+
+def peony(state, show):
+    import datetime
+    game = state.game
+    flags = game.story_manager.story_flags
+    if not flags.get(CLUE4):
+        return show(["Peony: The den's full of surprises! Bring me back something legendary!"])
+    today = datetime.date.today().toordinal()
+    if flags.get(PEONY_DAY) == today:
+        return show(["Peony: Whew, that was a good one today! Let's go again tomorrow!"])
+    flags[PEONY_DAY] = today
+    from src.states.overworld.common import _start_event_battle
+    story = game.story_manager
+    info = {"name": "Peony", "class": "POKEMON_TRAINER", "sprite": "peony.png",
+            "team": [t[0] for t in PEONY_TEAM], "levels": [t[1] for t in PEONY_TEAM],
+            "team_moves": [list(t[2]) for t in PEONY_TEAM],
+            "_intro_lines": ["Peony: A battle a day keeps the boredom away! Let's go!"],
+            "dialogue": {"player_won": ["Peony: Unbelievable! You're the real deal!"],
+                         "player_lost": ["Peony: Ha! The old man's still got it!"]}}
+    game.change_state(_start_event_battle(game, story.current_area_key, info, None))
 
 
 def is_legend_mon(mon):

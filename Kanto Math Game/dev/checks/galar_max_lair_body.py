@@ -111,6 +111,7 @@ ml.leave(g, run, [said])
 check(legend in story.player_team or legend in story.pc_pokemon, f"the one you keep is yours ({said})")
 check(len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p]) == before + 1, "just the one")
 check(ml.current(g) is None and type(g.current_state).__name__ == "AreaTransitionState", "back by the desk")
+check(story.story_flags.get("gl_ct_adventure1") and story.inventory.get("DYNITE_ORE", 0) == 5, f"the story's first-run flag; Dynite Ore: 4 beaten + the legend ({story.inventory.get('DYNITE_ORE')})")
 
 print("5) a lost run")
 run = ml.new_run(g, None, seed=3)
@@ -127,5 +128,47 @@ st = g.current_state
 check(isinstance(st, sml.LairState) and st.mode == "lost" and story.player_team[0] is not m, "lost: your own team back, the run's end")
 st._to_end()
 check(ml.current(g) is None, "nothing caught: straight out")
+
+print("6) the Ultra Beasts, Necrozma's clue, Poipole")
+flags = story.story_flags
+check(not any(int(s["id"]) in ml.ULTRA for s in ml.legends(g)) and len(ml.legends(g)) == 37, "before Clue 3: legends only (37)")
+flags["gl_ct_clue3"] = True
+check(len(ml.legends(g)) == 47, "after it the Ultra Beasts and Necrozma join (47)")
+check(ml.tip(g) == ml.NECROZMA, "Peonia's tip while the clue is open: Necrozma")
+run = ml.new_run(g, None, seed=5, target=ml.NECROZMA)
+check(run["rows"][-1][0]["spec"]["id"] == ml.NECROZMA, "the scientist sends you to the one you're after")
+ml.choose_rental(g, run, run["offer"][0])
+rc = (3, 0)
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = False; b.continue_after_starter_loss()
+check(ml.NECROZMA in ml.saved(g) and run.get("remembered"), "lost at the legend: the scientist remembers it")
+run = ml.new_run(g, None, seed=6, target=ml.NECROZMA)
+ml.choose_rental(g, run, run["offer"][0])
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = True; b.exit_battle()
+nec = run["caught"][-1]
+said = [ml.keep(g, run, nec)] + ml.rewards(g, run)
+check(flags.get("gl_ct_clue4") and story.inventory.get("ABILITY_PATCH") == 1 and story.inventory.get("BEAST_BALL", 0) >= 1, "Necrozma kept: Clue? done, an Ability Patch and a Beast Ball")
+check(ml.NECROZMA not in ml.saved(g), "and it's off the scientist's list")
+flags[ml.UBS] = 4
+run = ml.new_run(g, None, seed=7, target=794)
+ml.choose_rental(g, run, run["offer"][0])
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = True; b.exit_battle()
+n_before = len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p])
+said = [ml.keep(g, run, run["caught"][-1])] + ml.rewards(g, run)
+check(flags.get("max_lair_poipole") and n_before + 2 == len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p]),
+      f"the fifth Ultra Beast: Poipole Lv 20 too ({said[-1]})")
+story.inventory["DYNITE_ORE"] = 3
+check("PREMIER BALL" in ml.buy(g, "PREMIER_BALL", 1).upper() and story.inventory["DYNITE_ORE"] == 2, "the ore trade")
+check("need" in ml.buy(g, "ABILITY_PATCH", 200), "...not without the ore")
+
+print("7) Peony's daily battle")
+said = []
+S = type("S", (), {"game": g, "show_message": lambda self, l, callback=None: said.extend(l)})()
+ml.peony(S, said.extend)
+st = g.current_state
+b = getattr(st, "next_state", None) or st
+check(type(b).__name__ in ("TrainerBattleState", "TrainerIntroState") or hasattr(b, "opponent_team"), f"Peony battles you ({type(st).__name__})")
+check([p.id for p in (getattr(b, "opponent_team", None) or [])] == [863, 437, 212, 306, 879], "his five Steel types")
+said.clear(); ml.peony(S, said.extend)
+check(any("tomorrow" in l for l in said), "once a day")
 story.player_team = real
 print(f"##### {len(fails)} failures")

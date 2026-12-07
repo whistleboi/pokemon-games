@@ -46,6 +46,9 @@ class LairState(_MenuState):
         getattr(self, "_start_" + self.mode)()
 
     def _start_desk(self):
+        if self.__dict__.get("_welcomed"):
+            return self._desk_menu()
+        self._welcomed = True
         self.say(self.intro + ["Welcome to the Max Lair!",
                                "Team up with three trainers, each with a rental Pokemon, and head down into the den.",
                                "Dynamax Pokemon wait along the paths, and something legendary at the bottom.",
@@ -54,15 +57,42 @@ class LairState(_MenuState):
 
     def _desk_menu(self):
         self.dialogue_box.set_visibility(False)
-        self.set_buttons(_button_row(self.game, [("START A RUN", self._begin, (120, 60, 190), None),
+        self.set_buttons(_button_row(self.game, [("START A RUN", self._seek, (120, 60, 190), None),
+                                                 (f"DYNITE ORE ({ml._ore(self.game)})", self._trade, (90, 120, 160), None),
                                                  ("NOT NOW", self._decline, RED, None)], self.box_rect.top + 45, width=280))
+
+    def _trade(self):
+        from src.states.systems.pick_list import PickListState
+        from src.pokemon import forms
+        self.set_buttons([])
+        choices = [(f"{forms.item_label(i).upper()} - {c} ore", (i, c)) for i, c in ml.TRADES]
+
+        def done(pick):
+            self.game.change_state(self)
+            if pick:
+                self.say([ml.buy(self.game, *pick)], self._desk_menu)
+        self.game.change_state(PickListState(self.game, self, f"DYNITE ORE: {ml._ore(self.game)}", choices, done))
+
+    def _seek(self):
+        """A legend the scientist remembers (reached and lost, or Peonia's tip): go straight for it, or anything."""
+        known = ml.saved(self.game)[-3:]
+        if not known:
+            return self._begin()
+        self.say(["Scientist: I know where some special Pokemon are. Which are you after?"], self._seek_menu)
+
+    def _seek_menu(self):
+        self.dialogue_box.set_visibility(False)
+        specs = [(ml.name_of(self.game, {"id": pid}), (lambda pid=pid: self._begin(pid)), (150, 110, 30), None)
+                 for pid in ml.saved(self.game)[-3:]]
+        specs.append(("ANYTHING IS FINE", lambda: self._begin(), (90, 50, 150), None))
+        self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 45, width=280, per_row=4))
 
     def _decline(self):
         self.set_buttons([])
         self.game.change_state(self.previous_state)
 
-    def _begin(self):
-        self.run = ml.new_run(self.game, self.spot)
+    def _begin(self, target=None):
+        self.run = ml.new_run(self.game, self.spot, target=target)
         self.mode = "rental"
         self._start_rental()
 
@@ -164,7 +194,10 @@ class LairState(_MenuState):
         self.say([line] if line else [f"You kept your {self.run['rental'].display_name.upper()}."], self._start_map)
 
     def _start_lost(self):
-        self.say(["Everyone was blown out of the den by the storm!"], self._to_end)
+        lines = ["Everyone was blown out of the den by the storm!"]
+        if self.run.get("remembered"):
+            lines.append(f"Scientist: I've noted where {self.run['remembered']} was. I can send you back to it!")
+        self.say(lines, self._to_end)
 
     def _to_end(self):
         self.mode = "end"
