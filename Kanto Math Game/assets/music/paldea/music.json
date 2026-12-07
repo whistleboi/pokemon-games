@@ -10,7 +10,10 @@
   "PALDEA_MESAGOZA": "c01",
   "PALDEA_MESAGOZA_WEST": "c01",
   "PALDEA_MESAGOZA_EAST": "c01",
-  "PALDEA_ACADEMY": "c01"
+  "PALDEA_ACADEMY": "c01",
+  "PALDEA_AREA_TWO": "south_normal",
+  "PALDEA_AREA_THREE": "south_normal",
+  "PALDEA_AREA_ONE_EAST": "south_normal"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -21,7 +24,12 @@
   "PALDEA_ACADEMY:cafeteria": "c01_sch_lively",
   "PALDEA_ACADEMY:store": "c01_sch_lively",
   "PALDEA_ACADEMY:director": "c01_sch_quiet",
-  "PALDEA_ACADEMY:dorm": "c01_sch_quiet"
+  "PALDEA_ACADEMY:dorm": "c01_sch_quiet",
+  "PALDEA_AREA_TWO:gym": "gym_front_in_south",
+  "PALDEA_AREA_TWO:house_1": "south_town",
+  "PALDEA_AREA_TWO:house_2": "south_town",
+  "PALDEA_AREA_TWO:house_3": "south_town",
+  "PALDEA_AREA_TWO:house_4": "south_town"
  },
  "kinds": {}
 }

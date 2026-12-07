@@ -58,3 +58,34 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Area 1 flower_field (1002) has a table but it is empty.
 - Wild: the old "version 12/20" read was a layout offset, not a version. The real flags say Pikachu and Growlithe are in both games. Gulpin in area 8 is Violet-only, so it is left out of a Scarlet-based pool.
 - Mario (area15 Businessman, Lv 23-24): placed where the file stands him, Stony Cliff tile 133,32, facing south.
+
+## Batch 2 build (paldea-2, 12-07)
+- Coverage not grown into (each would move a built map's origin, and with it story spots, checks and Journal markers):
+  - The a_w01 west strip (2148-2332 / 1068-1484) has no map. It is proposed for Batch 3's Area Four.
+  - Mesagoza's north edge (2332-2452 / 1996-2024) is kept off on purpose, as in Batch 1 (the cliff behind the Academy).
+  - The a_w01 sliver west of Cabo Poco's box is still unowned.
+- Mesagoza's west and east gates: the city collision shut the last 3-6 tiles of each archway. The builder opens them where the scene has ground (paldea.py _gate_gap: 57 tiles west, 156 east). Walk both gates in the game to check them.
+- Area One East touches Cabo Poco (24 seam tiles), as the file's ground does. There's no story gate there, the same as Cabo Poco to Poco Path. Check this doesn't open a way round the opening story.
+- Pockets: some seam tiles open onto ground reached only from the other map, as in Scarlet (for example, an Area One Road ball reached from Area Three). These maps are marked "split" for the reach check: Cabo Poco, Poco Path, Area One Road, Area One North, Mesagoza East, Area Three and Area One East.
+- Cortondo has no town music of its own inside AREA_TWO: the whole map plays the South Province field theme. Scarlet switches to the town theme (south_town) in town. The houses play south_town and the Gym lobby gym_front_in_south.
+- Cortondo's four house doors are made up. The file has no doors, because the houses are shut in Scarlet; the door spots come from each house model's door part. The houses' people are ours too (one each, our own words).
+- Katy stands on her court and only talks. Her battle and the Gym test wait for the olive-course engine card.
+- Olive course, pushed one tile at a time (region-paldea's crates). Scarlet rolls the olive with physics, so these are guesses to check:
+  - The boards and the goal ramp (up to 4.5 m) are pushed up like flat tiles.
+  - The hurdles (1 m) are read as walls, but the olive may roll over them in Scarlet.
+  - Diagonal and long rolls become straight one-tile steps.
+  - 131 course tiles are shut in AREA_TWO's walk grid now (hurdles, board edges). They need opening when the puzzle is wired (paldea2/batch2/olive_course_spots_area_two.json).
+- League Reps for Areas Two and Three: none placed. Which trainers count, and the TM, are unknown.
+- Trainer sprites for the Batch 2 classes (worker, chef, businessman, musician, artist, model, karate and the student types) are the nearest existing ones, as in Batch 1.
+- Mario (area15_trainer_businessman_1) stands on AREA_THREE at the nearest open tile to his file spot (3267.6, 1995.5). That spot is in a_w15 (Stony Cliff), just outside AREA_THREE's own ground.
+- Ball items "not in our game" are skipped: Tera Shards, mints, Bottle Cap, Cracked Pot, Gimmighoul Coins and Moon Stone. Check Moon Stone: it should exist.
+- Wild levels: AREA_TWO 10, AREA_THREE 12 (the file's median minimum is 10 for both, and trainers go up to Lv 17), AREA_ONE_EAST 7. Check these against canon levels.
+- The whole-area maps have no flat preview in dev/builders/out/maps. They are over 300 tiles a side, and live 3D draws them.
+- Load and frame times, measured in the game (headless, real GPU, 12-07), first entry / later entry / frames:
+  - AREA_TWO: 3.2 s / 0.6 s, 65-73 fps.
+  - AREA_THREE: 4.8 s / 0.9 s, 58-69 fps.
+  - AREA_ONE_EAST: 0.85 s, about 170 fps.
+  - Mesagoza: 1.6 s, about 150 fps.
+  - Still to measure: the real window, and a slow PC (Mesa).
+- The Journal guide in AREA_THREE: while the tracked mission points off the map, finding its way searches about 75,000 tiles and takes about 350 ms. On maps over 300 tiles a side it now runs every 6 tiles or 5 s instead of every step and second. That still leaves a short hitch every 6 tiles. A proper fix belongs to the Journal lane: a distance field worked out once from the goals.
+- Olive course for the crate engine: the olive picture is assets/tiles/paldea/olive.png (Scarlet's model at the live camera's 24 degree pitch). Its spots in AREA_TWO tiles are in paldea2/batch2/olive_course_spots_area_two.json: start 110,270, the goal basket's 24 tiles, staff 113,276, the trainers and the walkable outline.

@@ -23,11 +23,12 @@ OPEN = '.",s'
 KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
         "AREA_ONE_NORTH": "PALDEA_AREA_ONE_NORTH", "MESAGOZA_PLAZA": "PALDEA_MESAGOZA",
         "MESAGOZA_WEST": "PALDEA_MESAGOZA_WEST", "MESAGOZA_EAST": "PALDEA_MESAGOZA_EAST",
-        "ACADEMY": "PALDEA_ACADEMY"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
+        "ACADEMY": "PALDEA_ACADEMY", "AREA_TWO": "PALDEA_AREA_TWO", "AREA_THREE": "PALDEA_AREA_THREE",
+        "AREA_ONE_EAST": "PALDEA_AREA_ONE_EAST"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
 #  MESAGOZA / NARANJA_ACADEMY hold the menu story and the League - region-paldea's to fold in)
 OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH",
-           "ACADEMY", "MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST")
-EXIT_CHARS = "^v<>"   # (one per neighbouring map, in the order _seams meets them)
+           "ACADEMY", "MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "AREA_TWO", "AREA_THREE", "AREA_ONE_EAST")
+EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
 def _picture(g):
@@ -97,7 +98,19 @@ def _seams(maps):
             for x, c in enumerate(r):
                 if c in OPEN:
                     where[_cell(key, x, y)] = (key, x, y)
-    chars = {key: iter(EXIT_CHARS) for key in maps}
+    meets = {key: {} for key in maps}   # (Batch 2: each map's four biggest seams take ^ v < > - walked over like ground -
+    for key in maps:                    #  and smaller ones the lowercase letters, in the order the scan meets them)
+        for y, r in enumerate(GEO[key]["rows"]):
+            for x, c in enumerate(r):
+                if c in OPEN:
+                    cx, cz = _cell(key, x, y)
+                    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        hit = where.get((cx + dx, cz + dz))
+                        if hit and hit[0] != key:
+                            meets[key][hit[0]] = meets[key].get(hit[0], 0) + 1
+                            break
+    big = {key: set(sorted(v, key=lambda o: -v[o])[:4]) for key, v in meets.items()}
+    chars = {key: (iter(EXIT_CHARS[:4]), iter(EXIT_CHARS[4:])) for key in maps}
     char_to = {key: {} for key in maps}
     count = {}
     for key, m in maps.items():
@@ -112,7 +125,7 @@ def _seams(maps):
                         continue
                     other, x2, y2 = hit
                     if other not in char_to[key]:
-                        ch = next(chars[key])
+                        ch = next(chars[key][0 if other in big[key] else 1])
                         char_to[key][other] = ch
                         m["exits"][ch] = KEYS.get(other, other)
                     m["art"][y][x] = char_to[key][other]
@@ -219,8 +232,127 @@ for _rk, _gk, _label in ACADEMY_ROOMS:
         _rm["landings"] = [list(_entry(_gk))]
     AC["rooms"][_rk] = _rm
 
-SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
+# ====================================================================== Batch 2: Areas Two and Three, Area One's east
+# Jordan 12-07: whole file areas, one map each - South Province Area Two (a_w04, Cortondo inside it with no town edge of
+# its own, the League's ground left out), Area Three (a_w08) and Area One's east field. Cortondo's insides: Katy's Gym
+# lobby (a_t03_g01) and its four houses, one shared inside (a_com_house_a04) with each house's own people.
+AT = _base("AREA_TWO")
+A3 = _base("AREA_THREE")
+AE = _base("AREA_ONE_EAST")
+_letters = iter(LETTERS)
+GYM_DOOR = _door_of("AREA_TWO", "CORTONDO_GYM")
+_door(AT, *GYM_DOOR, "gym", "gym", _letters)
+AT["rooms"] = {"gym": _room("CORTONDO_GYM")}
+for _i in (1, 2, 3, 4):
+    _door(AT, *_door_of("AREA_TWO", "CORTONDO_HOUSE_%d" % _i), "house", "house_%d" % _i, _letters)
+    AT["rooms"]["house_%d" % _i] = _room("CORTONDO_HOUSE_%d" % _i)
+AT["labels"] = {"gym": "CORTONDO GYM"}
+
+
+
+def _gate_gap(ka, A, kb, B, box, most=6):
+    """Mesagoza's west and east gates (Batch 2): the city's own collision shuts the last few tiles of each archway, short
+    of the area beyond. Where an open tile of A and one of B sit at most `most` tiles apart along a row with only shut
+    tiles between, those tiles are opened (in A's grid; the scene's own ground under each, its stored pre_hit) - the
+    archway walked through as in Scarlet. box (x0, y0, x1, y1): the gate's tiles in A's grid."""
+    import numpy as _np
+    hit = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+                                GEO[ka]["scene"] + ".npz"))["pre_hit"]
+    rows = [list(r) for r in GEO[ka]["rows"]]
+    ox, oz = GEO[kb]["origin"]
+    bx, bz = round(ox / 2), round(oz / 2)
+    other = GEO[kb]["rows"]
+    n = 0
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c not in OPEN or not (box[0] <= x <= box[2] and box[1] <= y <= box[3]):
+                continue
+            cx, cz = _cell(ka, x, y)
+            for d in (1, -1):
+                for k in range(2, most + 2):
+                    tx, ty = cx + d * k - bx, bz - cz
+                    if 0 <= ty < len(other) and 0 <= tx < len(other[0]) and other[ty][tx] in OPEN:
+                        mid = [x + d * j for j in range(1, k)]
+                        if all(0 <= a < len(r) and rows[y][a] == "c" and hit[y, a] for a in mid):
+                            for a in mid:
+                                rows[y][a] = "."
+                                A["art"][y][a] = "."
+                                n += 1
+                        break
+                    if 0 <= x + d * k < len(r) and rows[y][x + d * k] in OPEN:
+                        break
+    GEO[ka]["rows"] = ["".join(r) for r in rows]
+    return n
+
+
+GATES_OPENED = {"MESAGOZA_WEST": _gate_gap("MESAGOZA_WEST", MW, "AREA_TWO", AT, (0, 150, 12, 200)),
+                "MESAGOZA_EAST": _gate_gap("MESAGOZA_EAST", ME, "AREA_THREE", A3, (85, 160, 97, 192))}
+
+SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
                 "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME})
+
+
+NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST")
+
+
+def _pocket_seams(maps):
+    """Batch 2: whole-area maps meet the older ones along long outlines, and some seam tiles fall in a pocket of open
+    ground cut off from the map's main body (its walkable part holding the most ways out) by a cliff or a wall - reached
+    from the other map, as in Scarlet (an Area One Road ball sits in one, reached from Area Three): such a map is
+    marked "split" (build_town_maps reaches it from each edge). A lowercase way out beside no ground at all is
+    dropped, with its partner over the seam."""
+    walk = OPEN + "/_()$027?'"
+    while True:
+        drop = set()
+        for key, m in maps.items():
+            art, ways = m["art"], set(m["exits"])
+            H, W = len(art), len(art[0])
+            comp, size = {}, []   # (the walkable parts, ways out not walked through: as build_town_maps.reachable)
+            for y0 in range(H):
+                for x0 in range(W):
+                    if (x0, y0) in comp or art[y0][x0] not in walk:
+                        continue
+                    n = len(size)
+                    todo, comp[(x0, y0)] = [(x0, y0)], n
+                    size.append(0)
+                    while todo:
+                        x, y = todo.pop()
+                        size[n] += 1
+                        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                            if 0 <= q[0] < W and 0 <= q[1] < H and q not in comp and art[q[1]][q[0]] in walk:
+                                comp[q] = n
+                                todo.append(q)
+            touch = {}
+            for y in range(H):
+                for x in range(W):
+                    if art[y][x] in ways:
+                        touch[(x, y)] = {comp[q] for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if q in comp}
+            outs = [0] * len(size)
+            for cs in touch.values():
+                for c in cs:
+                    outs[c] += 1
+            main = max(range(len(size)), key=lambda c: (outs[c], size[c])) if size else None
+            for k in list(m["edge_to"]):
+                x, y = (int(v) for v in k.split(","))
+                new = (key in NEW_MAPS or m["exits"][art[y][x]] in [KEYS.get(k, k) for k in NEW_MAPS])
+                if art[y][x] in EXIT_CHARS[4:] and not touch.get((x, y)):   # (a lowercase way out is not walked over:
+                    drop.add((key, x, y))                                    #  one beside no ground is never reached)
+                elif new and main not in touch.get((x, y), ()):   # (a pocket reached over the seam from the other map,
+                    m["split"] = True                             #  as in Scarlet: the map is walked from each edge)
+        if not drop:
+            return
+        for key, x, y in drop:   # (the tile, and every tile over the seam that leads onto it)
+            for k2, m2 in maps.items():
+                for e, t in list(m2["edge_to"].items()):
+                    x2, y2 = (int(v) for v in e.split(","))
+                    if (k2, x2, y2) == (key, x, y) or (t == [x, y] and m2["exits"].get(m2["art"][y2][x2]) == KEYS.get(key, key)):
+                        m2["edge_to"].pop(e)
+                        m2["art"][y2][x2] = "."
+
+
+_pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP,
+               "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "ACADEMY": AC,
+               "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME})
 
 
 # ================================================================================================================ story
@@ -242,9 +374,15 @@ def _open(m):
 
 def _spot(m, x, y):
     """(x, y), or the nearest open tile."""
-    if 0 <= y < len(m["art"]) and 0 <= x < len(m["art"][0]) and m["art"][y][x] in OPEN:
+    H, W = len(m["art"]), len(m["art"][0])
+    if 0 <= y < H and 0 <= x < W and m["art"][y][x] in OPEN:
         return x, y
-    return min(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    for d in range(1, H + W):   # (ring by ring - the same tile the whole-map search found, row-major first at a tie; the
+        hit = [(a, b) for b in range(max(0, y - d), min(H, y + d + 1))   # Batch 2 maps are 512 tiles a side)
+               for a in sorted({x - (d - abs(b - y)), x + (d - abs(b - y))}) if 0 <= a < W and m["art"][b][a] in OPEN]
+        if hit:
+            return hit[0]
+    raise ValueError("no open tile")
 
 
 def _add(m, x, y, opt):
@@ -660,6 +798,29 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
     _add(_m, *_heal, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
     _add(_m, *_shop, {"text": "Shop", "action": "SHOP", "_look": CLERK})
 
+# ---- Batch 2 (paldea-2): the Centers of Area Two (its own and Cortondo's) and Area Three - each nurse's counter spot with
+# the nearest clerk's; Katy waits on her court; Cortondo's four houses' people (the file has none: the houses are shut in
+# Scarlet - ours, Jordan 12-07)
+for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE")):
+    _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
+    for _h in [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]:
+        _s = min((p for p in _pts if p["name"].startswith("pos_talk_shop") and (p["x"], p["y"]) != (_h["x"], _h["y"])),
+                 key=lambda p: abs(p["x"] - _h["x"]) + abs(p["y"] - _h["y"]))
+        _add(_m, _h["x"], _h["y"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
+        _add(_m, _s["x"], _s["y"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
+KATY_COURT = next((p["x"], p["y"]) for p in GEO["AREA_TWO"]["points"] if p["name"].startswith("event_npc_gym_mushi"))
+_add(AT, *KATY_COURT, _say("Katy", "Katy: Welcome to Cortondo! Before we battle, you'll want to try my Gym Test - the olive roll!",
+                           "Katy: Ask at the Gym lobby to sign up.", _look="sheet:pd_katy.png"))
+_HOUSE_FOLK = [
+    ("kx_woman.png", "Woman", ["Woman: Cortondo's olives are the best in Paldea. Even the Smoliv think so."]),
+    ("kx_man_1.png", "Old Man", ["Old Man: I've grown olives on these slopes all my life. The trees are older than I am!"]),
+    ("kx_preschooler_f.png", "Girl", ["Girl: Katy bakes the yummiest treats. Her Gym smells like a bakery!"]),
+    ("kx_gardener.png", "Gardener", ["Gardener: Rolling a giant olive into a goal - only in Cortondo, eh?"])]
+for _i, (_sh, _nm, _ln) in enumerate(_HOUSE_FOLK, 1):
+    _rm = AT["rooms"]["house_%d" % _i]
+    _w = len(_rm["art"][0])
+    _add(_rm, _w // 2, 2, _say(_nm, *_ln, _look="sheet:" + _sh))
+
 # ---- Batch 1 content (paldea-2)
 # Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
 # paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).
@@ -667,7 +828,7 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 # stand facing as in the file. Prize money is the engine's class rate (the file's own rates are in the json).
 _CONTENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_content.json"),
                           encoding="utf-8"))
-_BY_GEO = {"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
+_BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
            "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
@@ -705,16 +866,17 @@ for _h in _CONTENT["hidden"]:
     _m = _BY_GEO[_h["map"]]
     _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
 
-for _m in (CP, PP, IG, AR, LP, AN):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
-        "PALDEA_ACADEMY": AC}
+        "PALDEA_ACADEMY": AC, "PALDEA_AREA_TWO": AT, "PALDEA_AREA_THREE": A3, "PALDEA_AREA_ONE_EAST": AE}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
         _rm["art"] = ["".join(r) for r in _rm["art"]]
 
 if __name__ == "__main__":
+    print("gates opened", GATES_OPENED)
     for (a, b), n in sorted(SEAMS.items()):
         print("%s -> %s: %d tiles" % (a, b, n))

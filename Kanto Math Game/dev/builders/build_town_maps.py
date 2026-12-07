@@ -174,6 +174,8 @@ def preview(key, m):
     if not pygame.display.get_init():
         pygame.display.init()
         pygame.display.set_mode((1, 1))
+    if max(len(m["art"]), len(m["art"][0])) > 300:   # (12-07: Paldea's whole-area maps, 512 tiles a side - at 56 px a
+        return                                          #  picture of gigabytes; drawn live in 3D, no flat look to check)
     surf = art.surface(m["art"], m.get("buildings", {}), 56, m.get("roofs"), m.get("theme"))
     art.draw_overheads(surf, m, 56)
     surf = pygame.transform.smoothscale(surf, (surf.get_width() // 2, surf.get_height() // 2))
