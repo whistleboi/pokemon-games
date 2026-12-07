@@ -35,6 +35,58 @@ ZENDER = {
 }
 
 
+# Jordan's later sheets (12-06 evening; DeviantArt uploads named by their ids, CREDITS.md): already 4 x 4 walking sheets
+# of 64 px cells, see-through, adults 48-60 px with hair - copied as they are. Opal's is one column of four facings beside
+# her portrait on black: the column is cut, its background flood-filled away from the edges (her black outline stays),
+# and each facing repeated across its row (she stands still).
+PLAIN = {
+    "milo": "dfz1jsv-eea509d2-6885-4b6a-acc5-b47646bf81a6.png",
+    "yell_f": "dg3t5z5-80fa9216-5a45-416d-8318-ca51e2021d57.png",
+    "yell_m": "dg3t620-b3faa2df-0535-40ea-b4e3-1fe5727bd3fe.png",
+    "kabu": "dgvhizp-ccf1b263-61bb-409a-b6ce-d4145b5a0e71.png",
+    "raihan": "dlzjdyn-7399c8bb-c222-45be-92b7-9d93ebbee60e.png",
+    "piers": "dlzjens-6f852a8c-2b9d-48d7-9ae3-0d2565c1609a.png",
+    "allister": "dmu6gya-1dc5cd93-57f6-4fc1-8057-fd12069aad3a.png",
+    "bede": "dmu6hb1-fc186ea9-d2b8-4b9e-8483-e3debb6fe42f.png",
+    "melony": "dmyvbyz-0d0cd3f2-059a-40c5-ae36-e6885f4281e3.png",
+}
+COLUMN = {"opal": "dlrv6v5-fb5ffd57-d7e1-4daa-bcee-f6671bbf2ef4.gif"}
+
+
+def _keyed_column(path):
+    import pygame
+    im = pygame.image.load(path).convert_alpha()
+    col = im.subsurface((0, 0, 64, im.get_height())).copy()
+    bg = col.get_at((0, 0))
+    w, h = col.get_size()
+    seen, todo = set(), [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h) or col.get_at((x, y))[:3] != bg[:3]:
+            continue
+        seen.add((x, y)); col.set_at((x, y), (0, 0, 0, 0))
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+    for r in range(4):
+        for c in range(4):
+            sheet.blit(col, (c * 64, r * 64), (0, r * 64, 64, 64))
+    return sheet
+
+
+def plain(src, out):
+    import pygame
+    pygame.init()
+    if not pygame.display.get_surface():
+        pygame.display.set_mode((1, 1), pygame.HIDDEN)
+    for name, f in PLAIN.items():
+        im = pygame.image.load(os.path.join(src, f)).convert_alpha()
+        assert im.get_size() == (256, 256), (name, im.get_size())
+        pygame.image.save(im, os.path.join(out, "gl_%s.png" % name))
+    for name, f in COLUMN.items():
+        pygame.image.save(_keyed_column(os.path.join(src, f)), os.path.join(out, "gl_%s.png" % name))
+    return len(PLAIN) + len(COLUMN)
+
+
 def main():
     src = os.path.join(os.path.dirname(ap._sources()), "galar")
     out = os.path.join(GAME, "assets", "dungeon", "characters")
@@ -45,6 +97,7 @@ def main():
         except (ValueError, FileNotFoundError) as e:
             bad.append("%s: %s" % (name, e))
     print("wrote %d gl_ sheets%s" % (len(ZENDER) - len(bad), ("; failed: " + "; ".join(bad)) if bad else ""))
+    print("and %d sheets as given" % plain(src, out))
 
 
 if __name__ == "__main__":

@@ -349,11 +349,7 @@
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" }
       ],
-      "next_area": "GALAR_ROUTE_2",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "Sordward", "class": "PKMN_TRAINER", "sprite": "sordward.png", "is_boss_battle": true, "team": [768, 680, 625], "levels": [62, 62, 62], "rewards": {"balls": 6}, "victory_flag": "defeated_sordward_wedgehurst", "dialogue": {"intro": ["Sordward: We are the true heirs to Galar's kings! Out of our way!"], "player_won": ["Sordward: This is not the end!"]}}, "flag_check": "defeated_sordward_wedgehurst", "condition": "beat_galar_champion"},
-          {"type": "trainer_battle", "trainer": {"name": "Shielbert", "class": "PKMN_TRAINER", "sprite": "shielbert.png", "is_boss_battle": true, "team": [437, 870, 601], "levels": [62, 62, 62], "rewards": {"balls": 6}, "victory_flag": "defeated_shielbert_wedgehurst", "dialogue": {"intro": ["Shielbert: Brother, step aside. I'll handle this one."], "player_won": ["Shielbert: To the Weald, brother!"]}}, "flag_check": "defeated_shielbert_wedgehurst", "condition": "beat_galar_champion"}
-        ]
+      "next_area": "GALAR_ROUTE_2"
     },
     "TURFFIELD": {
       "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
@@ -957,11 +953,7 @@
         { "text": "THE ENERGY PLANT ROOF", "action": "BOSS", "condition": "boss_available", "color": "GOLD" },
         { "text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": "can_exit", "color": "RED" }
       ],
-      "area_boss": { "id": 890, "name": "Eternatus", "victory_flag": "ROSE_TOWER_boss_defeated" },
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "Sordward", "class": "PKMN_TRAINER", "sprite": "sordward.png", "is_boss_battle": true, "team": [865, 768, 680, 625], "levels": [64, 64, 64, 64], "rewards": {"balls": 6}, "victory_flag": "defeated_sordward_energy_plant", "dialogue": {"intro": ["Sordward: The Darkest Day will prove we are the rightful kings!"], "player_won": ["Sordward: Impossible..."]}}, "flag_check": "defeated_sordward_energy_plant", "condition": "beat_galar_champion"},
-          {"type": "trainer_battle", "trainer": {"name": "Shielbert", "class": "PKMN_TRAINER", "sprite": "shielbert.png", "is_boss_battle": true, "team": [865, 437, 870, 601], "levels": [64, 64, 64, 64], "rewards": {"balls": 6}, "victory_flag": "defeated_shielbert_energy_plant", "dialogue": {"intro": ["Shielbert: The Darkest Day will prove we are the rightful kings!"], "player_won": ["Shielbert: Impossible..."]}}, "flag_check": "defeated_shielbert_energy_plant", "condition": "beat_galar_champion"}
-        ]
+      "area_boss": { "id": 890, "name": "Eternatus", "victory_flag": "ROSE_TOWER_boss_defeated" }
     },
     "GALAR_ROUTE_1": {
       "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
@@ -1484,7 +1476,7 @@
     {"id": "galar_m40", "type": "MAIN", "title": "The Hero's Sword and Shield", "description": "The Darkest Day has begun. Sonia is in Postwick, and the answer lies in the Slumbering Weald.", "condition": {"required_region": "GALAR", "flag": "gl_wy_darkest", "flag_not": "gl_wd_rusted"}, "completed_flag": "gl_wd_rusted", "target": "SLUMBERING_WEALD", "steps": [{"area": "POSTWICK", "at": [4, 20], "label": "Sonia", "done": "gl_pw_sonia"}, {"area": "SLUMBERING_WEALD", "room": "shrine", "at": [4, 18], "label": "The shrine", "done": "gl_wd_dogs"}, {"area": "SLUMBERING_WEALD", "room": "shrine", "at": [4, 9], "label": "The altar", "done": "gl_wd_rusted"}]},
     {"id": "galar_m41", "type": "MAIN", "title": "The Darkest Day", "description": "Back to Hammerlocke and up through the Energy Plant, where Chairman Rose has woken Eternatus.", "condition": {"required_region": "GALAR", "flag": "gl_wd_rusted", "flag_not": "gl_eternatus"}, "completed_flag": "gl_eternatus", "target": "HAMMERLOCKE", "steps": [{"area": "HAMMERLOCKE", "at": [85, 40], "label": "Hammerlocke", "done": "gl_hl_plant"}, {"area": "HAMMERLOCKE", "room": "energy_plant", "at": [9, 7], "label": "Chairman Rose", "done": "gl_ep_rose"}, {"area": "HAMMERLOCKE", "room": "summit", "at": [15, 14], "label": "Eternatus", "done": "gl_eternatus_1"}, {"area": "HAMMERLOCKE", "room": "summit", "at": [15, 14], "label": "Eternatus", "done": "gl_eternatus_2"}, {"area": "HAMMERLOCKE", "room": "summit", "at": [15, 14], "label": "Eternatus", "done": "gl_eternatus"}]},
     {"id": "galar_m42", "type": "MAIN", "title": "The Champion", "description": "Galar is saved, and the final is back on: you against Leon in Wyndon Stadium.", "condition": {"required_region": "GALAR", "flag": "gl_eternatus", "flag_not": "beat_galar_champion"}, "completed_flag": "beat_galar_champion", "target": "WYNDON", "steps": [{"area": "WYNDON", "room": "hotel", "at": [20, 19], "label": "Hop", "done": "gl_wy_champ_day"}, {"area": "WYNDON", "room": "pitch", "at": [103, 104], "label": "Leon", "done": "beat_galar_champion"}], "reward": "Champion of Galar"},
-    {"id": "galar_s1", "type": "SIDE", "title": "The Hero Pokémon", "description": "After becoming Champion, return to the Slumbering Weald. Zacian and Zamazenta await those proven worthy.", "condition": {"start_region": "GALAR", "flag": "beat_galar_champion", "flag_not": "SLUMBERING_WEALD_boss_defeated"}, "reward": "Zacian + Zamazenta encounters"},
+    {"id": "galar_s1", "type": "SIDE", "title": "The Hero Pokémon", "description": "After becoming Champion, return to the Slumbering Weald. Zacian and Zamazenta await those proven worthy.", "condition": {"start_region": "GALAR", "flag": "beat_galar_champion", "flag_not": "gl_pg_crowned"}, "reward": "Zacian + Zamazenta encounters"},
     {"id": "galar_s2", "type": "SIDE", "title": "The Wild Area", "description": "The Wild Area is home to strong Pokemon and Max Raid Battles, Gigantamax forms among them.", "condition": {"required_region": "GALAR", "flag": "gl_wa_met", "flag_not": "visited_WILD_AREA_NORTH"}, "reward": "Rare wild Pokémon", "completed_flag": "visited_WILD_AREA_NORTH", "target": "WILD_AREA_NORTH"}
   ],
   "GALAR_ROUTE_1_PERCENTAGES": {"819": 47, "821": 21, "831": 11, "827": 4, "824": 9, "10": 4, "736": 3, "163": 1},

@@ -38,7 +38,7 @@ else:
 
     print("1) the RomFS and the place names")
     _n = sum(1 for _l in open(os.path.join(_T, "cache", "files.txt"), encoding="utf-8"))
-    check(_n == 41702, f"the NSP's RomFS lists every file ({_n} of 41,702)")
+    check(_n == 50494, f"the NSP's RomFS, with the v1.3.2 update over it, lists every file ({_n} of 50,494)")
     _z = dict((z, n) for z, n, _s in _sn.places().get("a_0101", {}).get("zones", []))
     check(_z.get("z_t0101") == "Postwick" and _z.get("z_t0201") == "Wedgehurst" and _z.get("z_r0101") == "Route 1",
           f"a_0101's zones by the game's own names ({_z.get('z_t0101')}, {_z.get('z_r0101')}, {_z.get('z_t0201')})")

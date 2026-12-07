@@ -45,7 +45,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
                   ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
                   ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit"),
-                  ("WEALD_SHRINE", "weald_shrine")):
+                  ("WEALD_SHRINE", "weald_shrine"), ("ISLE_OF_ARMOR_NORTH", "isle_north"), ("ISLE_OF_ARMOR_SOUTH", "isle_south"),
+                  ("CROWN_TUNDRA_NORTH", "ct_north"), ("CROWN_TUNDRA_SOUTH", "ct_south"), ("CROWN_TUNDRA_EAST", "ct_east")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -130,7 +131,7 @@ _field_batch("a_0802", 1, 0, least=300)    # (Route 8: 347)
 _field_batch("a_d0501", 1, 0, least=60)    # (the tunnel at 2 m: 87)
 _field_batch("a_0901", 4, 2, least=300)    # (Circhester 942, Steamdrift Way + Route 9, the Bay (+ 2,148 water), Outer Spikemuth;
                                            #  Route 9 meets the Bay over water - the bike - so 2 land edges)
-_field_batch("a_1001", 1, 0, least=2000)   # (Spikemuth's alley: 2,484)
+_field_batch("a_1001", 1, 0, least=300)   # (Spikemuth's street, walled by galar_import.WALL_FILL: 359)
 _rooms([("CIRCHESTER_GYM_GORDIE", "CIRCHESTER"), ("CIRCHESTER_GYM_MELONY", "CIRCHESTER"), ("CIRCHESTER_CENTER", "CIRCHESTER"),
         ("CIRCHESTER_HOUSE_2", "CIRCHESTER"), ("CIRCHESTER_HOTEL", "CIRCHESTER"), ("CIRCHESTER_HOTEL_ROOM_1", "CIRCHESTER_HOTEL_HALL"),
         ("SPIKEMUTH_CENTER", "SPIKEMUTH")])
@@ -160,5 +161,50 @@ check(sum(r.count(".") for r in _geo["BATTLE_TOWER_ROOM"]["rows"]) > 10000 and s
       "the Battle Tower's battle room and the train car are open floor (no doors in the file: the game moves you there)")
 check("WEALD_SHRINE" in {d.get("to") for d in _geo["SLUMBERING_WEALD"]["doors"]} and "BATTLE_TOWER" in {d.get("to") for d in _geo["ROSE_TOWER_PLAZA"]["doors"]},
       "the Weald leads on to its shrine; Rose Tower's plaza door also leads to the Battle Tower")
+
+print("12) batch 10: the Isle of Armor (the v1.3.2 update) - two maps along z 370, the station, the Master Dojo, both towers")
+_field_batch("a_wr0201", 7, 1, ground='."o', least=3000)   # (the two Isle maps + 5 sea maps round them, Jordan 12-06: every placed thing out at sea reachable; ground or water)
+_rooms([("ARMOR_STATION", "ISLE_OF_ARMOR_SOUTH"), ("MASTER_DOJO", "ISLE_OF_ARMOR_SOUTH"), ("TOWER_OF_WATERS_1", "ISLE_OF_ARMOR_NORTH"),
+        ("TOWER_OF_DARKNESS_1", "ISLE_OF_ARMOR_NORTH")])
+_tw = [_geo["TOWER_OF_WATERS_%d" % i] for i in range(1, 6)] + [_geo["TOWER_OF_DARKNESS_%d" % i] for i in range(1, 6)]
+check(all(any(d.get("to") == ("TOWER_OF_%s_%d" % (t, i + 1)) for d in _geo["TOWER_OF_%s_%d" % (t, i)]["doors"])
+          for t in ("WATERS", "DARKNESS") for i in range(1, 5)) and "MASTER_DOJO_2" in {d.get("to") for d in _geo["MASTER_DOJO"]["doors"]},
+      "both towers climb floor by floor (1 -> 5); the Master Dojo opens on its yard")
+_isle = {k: e for k, e in _geo.items() if e["area"] == "a_wr0201" and e.get("outdoor")}
+
+
+def _wet_join(a, b):   # (water or ground on both sides of the shared line)
+    ea, eb = _isle[a], _isle[b]
+    (ax, az), (bx, bz) = ea["origin"], eb["origin"]
+    if az + ea["h"] == bz:
+        return any(ea["rows"][-1][x - ax] in '.o"' and eb["rows"][0][x - bx] in '.o"' for x in range(max(ax, bx), min(ax + ea["w"], bx + eb["w"])))
+    if ax + ea["w"] == bx:
+        return any(ea["rows"][z - az][-1] in '.o"' and eb["rows"][z - bz][0] in '.o"' for z in range(max(az, bz), min(az + ea["h"], bz + eb["h"])))
+    return False
+
+
+_seen, _todo = {"ISLE_OF_ARMOR_SOUTH"}, ["ISLE_OF_ARMOR_SOUTH"]
+while _todo:
+    _k = _todo.pop()
+    for _o in _isle:
+        if _o not in _seen and (_wet_join(_k, _o) or _wet_join(_o, _k)):
+            _seen.add(_o)
+            _todo.append(_o)
+check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the sea all reachable from Armor Station's map ({sorted(set(_isle) - _seen) or 'all'})")
+
+print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
+_field_batch("a_wr0301", 3, 1, least=3000)
+_rooms([("CROWN_TUNDRA_STATION", "CROWN_TUNDRA_NORTH"), ("FREEZINGTON_HOUSE_1", "CROWN_TUNDRA_NORTH"), ("MAX_LAIR", "CROWN_TUNDRA_NORTH"),
+        ("CROWN_SHRINE", "CROWN_TUNDRA_NORTH"), ("ICEBERG_RUINS", "CROWN_TUNDRA_NORTH"), ("ROCK_PEAK_RUINS", "CROWN_TUNDRA_SOUTH"),
+        ("IRON_RUINS", "CROWN_TUNDRA_SOUTH"), ("SPLIT_DECISION_RUINS", "CROWN_TUNDRA_EAST")])
+
+print("14) Shield's own battle stages (swbattlebg): assets/battle_bg/GALAR")
+_bix = json.load(open(os.path.join("assets", "battle_bg", "GALAR", "index.json"), encoding="utf-8"))
+_bfs = [v for e in list(_bix["areas"].values()) + [_bix["terrain"]] for v in ([e] if isinstance(e, str) else e.values()) for v in (v if isinstance(v, list) else [v])]
+check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "battle_bg", "GALAR", f)) for f in _bfs) and _bix.get("platforms") is False,
+      f"{len(_bix['areas'])} areas pick a stage, every picture there, no platforms drawn (the stages carry their own ground)")
+check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
+          ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
+      "each Gym town: its trainers' arena and its Leader's stage")
 
 print(f"\n##### {len(fails)} failures")
