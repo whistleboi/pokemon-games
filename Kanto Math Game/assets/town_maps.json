@@ -2669084,25 +2669084,25 @@
  },
  "PALDEA_AREA_ONE_NORTH": {
   "art": [
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "......................................................................................................................................................",
-   "/c..../cc......./c...................................................ccccc............................................................................",
-   "/ccccc/ccccccc../cc..................................................ccccc............................................................................",
-   "...ccc.....cccc./ccc.................................................ccccc....................................................................../ccccc",
-   ".................cccc................................................ccccc....................................................................cc/ccc..",
-   "..................cccc/c.............................................ccccc.................................................................ccccc/.....",
-   "....................../ccccc....................................................................................................../ccc.c/cccc.........",
-   ".........................ccc/c...............................................................................................ccccc/ccccc/.............",
-   ".............................ccccc/ccccc/............................................................................/ccccc/ccc.......................",
-   ".......................................c/ccccc/c...................../cccc......................................ccccc/cc..............................",
-   "...........................................ccc/ccccc/cc....../ccccccc/ccccccc/ccccc/cccc............/ccccc/ccccccc....................................",
-   "...................................................c/cccccccc/cc.cccc/...cccc/ccccc/ccccc/cccccccccc/ccc.....ccc......................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "...............................................................ccccccccccccccccc......................................................................",
+   "/c..../cc......./c.............................................ccccccccccccccccc......................................................................",
+   "/ccccc/ccccccc../cc............................................ccccccccccccccccc......................................................................",
+   "...ccc.....cccc./ccc...........................................ccccccccccccccccc................................................................/ccccc",
+   ".................cccc..........................................ccccccccccccccccc..............................................................cc/ccc..",
+   "..................cccc/c.......................................ccccccccccccccccc...........................................................ccccc/.....",
+   "....................../ccccc...................................ccccccccccccccccc................................................../ccc.c/cccc.........",
+   ".........................ccc/c.................................ccccccccccccccccc.............................................ccccc/ccccc/.............",
+   ".............................ccccc/ccccc/......................ccccccccccccccccc...................................../ccccc/ccc.......................",
+   ".......................................c/ccccc/c...............ccccccccccccccccc................................ccccc/cc..............................",
+   "...........................................ccc/ccccc/cc....../ccccccccccccccccccccc/cccc............/ccccc.ccccccc....................................",
+   "...................................................c/cccccccc/cc.cccc/^^^cccccccccc/ccccc/cccccccccc/ccc.....ccc......................................",
    ".........................................................cccc.....cc.......cc..........cc/ccccccc.....................................................",
    "..............................................................ccc............ccc......................................................................",
    "..............................................................c.................c.....................................................................",
@@ -2669185,21 +2669185,22 @@
    ".........cc.............................c...............................................................................................cccc..........",
    "........cccc............................................................................................................................ccc...........",
    ".......ccccc............................................................................................................................//............",
-   ".......cccc.........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^c^^^^^^^^^^^^",
-   "......cccc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".....cccc..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".....///...........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "....cccc...........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...cccc............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...ccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...cc..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "..cc...............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "c..................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   ".......cccc.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcvvvvvvvvvvvv",
+   "......cccc.........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".....cccc..........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".....///...........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "....cccc...........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...cccc............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...ccc.............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...cc..............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..cc...............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c..................vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...................vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...................vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "^": "PALDEA_AREA_ONE_ROAD"
+   "^": "PALDEA_MESAGOZA",
+   "v": "PALDEA_AREA_ONE_ROAD"
   },
   "buildings": {},
   "roofs": {
@@ -2669218,6 +2669219,18 @@
   "signs": [],
   "people": [],
   "edge_to": {
+   "70,18": [
+    28,
+    177
+   ],
+   "71,18": [
+    29,
+    177
+   ],
+   "72,18": [
+    30,
+    177
+   ],
    "20,101": [
     0,
     0
@@ -2669780,5 +2669793,2829 @@
    ]
   },
   "rock_climb": true
+ },
+ "PALDEA_MESAGOZA": {
+  "art": [
+   "ccccccccccc....cc..........^^^^^.........cccccccccccccccccc",
+   "ccccccccccc....cc........................cccccccccccccccccc",
+   "ccccccccccc....cc........................cccccccccccccccccc",
+   "ccccccccccc.ccccc........................cccccccccccccccccc",
+   "cccccccccc......c........................c......ccccccccccc",
+   "cccccccccc....................................c.ccccccccccc",
+   "cccccccccc....................................ccccccccccccc",
+   "cccccccccc..........ccccc.........ccccccccccccccccccccccccc",
+   "ccccccccccc.....ccccccccc.........ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...c.........ccccccc...ccccccccccccccc",
+   "ccccccccccccccccccccccc.c.........c.........ccccccccccccccc",
+   "ccccccccccccccccccc.....c.........c........cccccccccccccccc",
+   "cccccccccccccc..........c.........c........cccccccccccccccc",
+   "cccccccccccc............c.........c........cccccccccccccccc",
+   "ccccccccccc.............c.........c........cccccccccccccccc",
+   "ccccccccccc.............c.........c..........cccccccccccccc",
+   "ccccccccccc.............c.........c............cccccccccccc",
+   "ccccccccccc.............c........................cccccccccc",
+   "ccccccccccc.....................................ccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccc",
+   "v....cccccccccccccccc................cccccccccccccccccccccc",
+   "v....cccccccccccccccc................cccccccccccccccccccccc",
+   "v....cccccccccccccccc..............c.cccccccccccccccccccccc",
+   "v....cccccccccccccccc................cccccccccccccccccccccc",
+   "v....cccccc....................................cccccccccccc",
+   "v....cccccc....................................cccccccccccc",
+   "v....cccccc.cc.ccc......................cccccc.cccccccccccc",
+   "v....cccccc.cc.ccc......................ccccccccccccccccccc",
+   "v....cccccc...................................ccccccccccccc",
+   "v....cccccc.ccc.cc......................cc..ccccccccccccccc",
+   "v....cccccc..ccccc......................ccccccccccccccccccc",
+   "v....cccccc.ccccccc.....................c.ccccccccccccccccc",
+   "v....cccccc..c.c.c......................c.....ccccccccccccc",
+   "v....cccccc...................................ccccccccccccc",
+   "v....cccccc.............................c......cccccc.....<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "v....ccccc......................................ccccc.....<",
+   "v....cccccc.............................c......cccccc.ccccc",
+   "ccccccccccc....................................cccccccccccc",
+   "ccccccccccc.cc.ccc......................ccc.cc.cccccccccccc",
+   "ccccccccccc.cc.ccc......................cccccc.cccccccccccc",
+   "ccccccccccc..c..cc......................cc..cc.cccccccccccc",
+   "ccccccccccc.....................................ccccccccccc",
+   "ccccccccccc.cc.ccc......................cccccc.cccccccccccc",
+   "ccccccccccc.cc.ccc.......................ccccc.cccccccccccc",
+   "v..cccccccc....................................cccccccccccc",
+   "v....cccccc....................................cccccccccccc",
+   "v....ccccccc..c.ccc..ccc...........c..c..c.c.c.cccccccccccc",
+   "v....cccccccccccccccccc.c.........c..cccccccccccccccccccccc",
+   "v....cccccccccccccccccc.c.........c..cccccccccccccccccccccc",
+   "v....cccccccccccccccccc...........c..cccccccccccccccccccccc",
+   "v....cccccccccccccccccc...........c..cccccccccccccccccccccc",
+   "v....cccccccccccccccccc............c.cccccccccccccccccccccc",
+   "v....cccccc..........c.........................cccccccccccc",
+   "v....cccccc.....................................cccccccccc.",
+   "v....cccccc.....................................cccccccccc<",
+   "v....cccccc...cccc......................ccccc..ccccccccccc<",
+   "v....cccccc...c............................c....cccccccccc<",
+   "v....cccccc...c............................c....cccccccccc<",
+   "v....cccccc.....cc......................cc......cccccccccc<",
+   "v....cccccc...cc...........................c...ccccccccccc<",
+   "v....cccccc..................c..........c.......cccccccccc<",
+   "v....cccccc......c......................c..c....cccccccccc<",
+   "v....cccccc...c............................c....cccccccccc<",
+   "v....cccccc...cccc.................c.....ccc........cccccc<",
+   "v....cccccc...cccc.................c.....ccc........cccccc<",
+   "v....cccccc........................cc...............cccccc<",
+   "v....cccccc............cc....c.....c................cccccc<",
+   "v....cccccc............cc........ccc................cccccc<",
+   "v....ccccc............ccc.........c.................cccccc<",
+   "v......ccc............cc..........c.................cccccc<",
+   "v......ccc............cc..........c.................ccccc.<",
+   "v......ccc............ccc.........c.................ccccc.<",
+   "v......ccc............cccc........c................cccccc.<",
+   "v......ccc............ccc.........c................cccccc.<",
+   "v......ccc............ccc.........cc..............ccccccc.<",
+   "v......ccc............cc...........c.............cccccccc.<",
+   "v......cccc...........cc...........cc...........cccccccc..<",
+   "v......cccc..........ccc............cc.........cccccccc...<",
+   "v.......cccc........ccc..............cc........ccccccc....<",
+   "v........ccccc....cccc...............ccc.c...ccc...cc.....<",
+   "v........cccccccccccc..................c.cccccc...........<",
+   "v.........cccccccccc....................c....c............<",
+   "v..........cc..cc...........................cc............<",
+   "v.............ccc.........................cc..............<",
+   "v................cc.......................................<",
+   "v..................c......................................<",
+   "v.........................................................<",
+   "v..........................................................",
+   "v....................................................cc....",
+   "v...................................................c......",
+   "v.............................................c......cc....",
+   "v............................................c.c......cc...",
+   "v............ccc...........................ccc.........c...",
+   "cc..........ccccc.........................c...........c..c.",
+   "cccc........ccccc.........................c...c........cccc",
+   "ccc..........ccc..........................cc.c............c",
+   "ccc...........c.............................c.............<",
+   "cc........................................................<",
+   "cc........................................................<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "v.........................................................<",
+   "c.........................................................<",
+   "ccc.......................................................c",
+   "ccccc.................................................ccccc",
+   "cccccccccc........................................ccccccccc",
+   "cccccccccccccccccc.ccc...............cc...ccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...........c.ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.............ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.............ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.............ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..>>>..cccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_ACADEMY",
+   "v": "PALDEA_MESAGOZA_WEST",
+   "<": "PALDEA_MESAGOZA_EAST",
+   ">": "PALDEA_AREA_ONE_NORTH"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_MESAGOZA_PLAZA.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "27,0": [
+    45,
+    118
+   ],
+   "28,0": [
+    46,
+    118
+   ],
+   "29,0": [
+    47,
+    118
+   ],
+   "30,0": [
+    48,
+    118
+   ],
+   "31,0": [
+    49,
+    118
+   ],
+   "0,20": [
+    88,
+    152
+   ],
+   "0,21": [
+    88,
+    153
+   ],
+   "0,22": [
+    88,
+    154
+   ],
+   "0,23": [
+    88,
+    155
+   ],
+   "0,24": [
+    88,
+    156
+   ],
+   "0,25": [
+    88,
+    157
+   ],
+   "0,26": [
+    88,
+    158
+   ],
+   "0,27": [
+    88,
+    159
+   ],
+   "0,28": [
+    88,
+    160
+   ],
+   "0,29": [
+    88,
+    161
+   ],
+   "0,30": [
+    88,
+    162
+   ],
+   "0,31": [
+    88,
+    163
+   ],
+   "0,32": [
+    88,
+    164
+   ],
+   "0,33": [
+    88,
+    165
+   ],
+   "0,34": [
+    88,
+    166
+   ],
+   "58,34": [
+    0,
+    166
+   ],
+   "0,35": [
+    88,
+    167
+   ],
+   "58,35": [
+    0,
+    167
+   ],
+   "0,36": [
+    88,
+    168
+   ],
+   "58,36": [
+    0,
+    168
+   ],
+   "0,37": [
+    88,
+    169
+   ],
+   "58,37": [
+    0,
+    169
+   ],
+   "0,38": [
+    88,
+    170
+   ],
+   "0,46": [
+    88,
+    178
+   ],
+   "0,47": [
+    88,
+    179
+   ],
+   "0,48": [
+    88,
+    180
+   ],
+   "0,49": [
+    88,
+    181
+   ],
+   "0,50": [
+    88,
+    182
+   ],
+   "0,51": [
+    88,
+    183
+   ],
+   "0,52": [
+    88,
+    184
+   ],
+   "0,53": [
+    88,
+    185
+   ],
+   "0,54": [
+    88,
+    186
+   ],
+   "0,55": [
+    88,
+    187
+   ],
+   "0,56": [
+    88,
+    188
+   ],
+   "58,56": [
+    0,
+    188
+   ],
+   "0,57": [
+    88,
+    189
+   ],
+   "58,57": [
+    0,
+    189
+   ],
+   "0,58": [
+    88,
+    190
+   ],
+   "58,58": [
+    0,
+    190
+   ],
+   "0,59": [
+    88,
+    191
+   ],
+   "58,59": [
+    0,
+    191
+   ],
+   "0,60": [
+    88,
+    192
+   ],
+   "58,60": [
+    0,
+    192
+   ],
+   "0,61": [
+    88,
+    193
+   ],
+   "58,61": [
+    0,
+    193
+   ],
+   "0,62": [
+    88,
+    194
+   ],
+   "58,62": [
+    0,
+    194
+   ],
+   "0,63": [
+    88,
+    195
+   ],
+   "58,63": [
+    0,
+    195
+   ],
+   "0,64": [
+    88,
+    196
+   ],
+   "58,64": [
+    0,
+    196
+   ],
+   "0,65": [
+    88,
+    197
+   ],
+   "58,65": [
+    0,
+    197
+   ],
+   "0,66": [
+    88,
+    198
+   ],
+   "58,66": [
+    0,
+    198
+   ],
+   "0,67": [
+    88,
+    199
+   ],
+   "58,67": [
+    0,
+    199
+   ],
+   "0,68": [
+    88,
+    200
+   ],
+   "58,68": [
+    0,
+    200
+   ],
+   "0,69": [
+    88,
+    201
+   ],
+   "58,69": [
+    0,
+    201
+   ],
+   "0,70": [
+    88,
+    202
+   ],
+   "58,70": [
+    0,
+    202
+   ],
+   "0,71": [
+    88,
+    203
+   ],
+   "58,71": [
+    0,
+    203
+   ],
+   "0,72": [
+    88,
+    204
+   ],
+   "58,72": [
+    0,
+    204
+   ],
+   "0,73": [
+    88,
+    205
+   ],
+   "58,73": [
+    0,
+    205
+   ],
+   "0,74": [
+    88,
+    206
+   ],
+   "58,74": [
+    0,
+    206
+   ],
+   "0,75": [
+    88,
+    207
+   ],
+   "58,75": [
+    0,
+    207
+   ],
+   "0,76": [
+    88,
+    208
+   ],
+   "58,76": [
+    0,
+    208
+   ],
+   "0,77": [
+    88,
+    209
+   ],
+   "58,77": [
+    0,
+    209
+   ],
+   "0,78": [
+    88,
+    210
+   ],
+   "58,78": [
+    0,
+    210
+   ],
+   "0,79": [
+    88,
+    211
+   ],
+   "58,79": [
+    0,
+    211
+   ],
+   "0,80": [
+    88,
+    212
+   ],
+   "58,80": [
+    0,
+    212
+   ],
+   "0,81": [
+    88,
+    213
+   ],
+   "58,81": [
+    0,
+    213
+   ],
+   "0,82": [
+    88,
+    214
+   ],
+   "58,82": [
+    0,
+    214
+   ],
+   "0,83": [
+    88,
+    215
+   ],
+   "58,83": [
+    0,
+    215
+   ],
+   "0,84": [
+    88,
+    216
+   ],
+   "58,84": [
+    0,
+    216
+   ],
+   "0,85": [
+    88,
+    217
+   ],
+   "58,85": [
+    0,
+    217
+   ],
+   "0,86": [
+    88,
+    218
+   ],
+   "58,86": [
+    0,
+    218
+   ],
+   "0,87": [
+    88,
+    219
+   ],
+   "58,87": [
+    0,
+    219
+   ],
+   "0,88": [
+    88,
+    220
+   ],
+   "58,88": [
+    0,
+    220
+   ],
+   "0,89": [
+    88,
+    221
+   ],
+   "0,90": [
+    88,
+    222
+   ],
+   "0,91": [
+    88,
+    223
+   ],
+   "0,92": [
+    88,
+    224
+   ],
+   "0,93": [
+    88,
+    225
+   ],
+   "0,94": [
+    88,
+    226
+   ],
+   "58,98": [
+    0,
+    230
+   ],
+   "58,99": [
+    0,
+    231
+   ],
+   "58,100": [
+    0,
+    232
+   ],
+   "0,101": [
+    88,
+    233
+   ],
+   "58,101": [
+    0,
+    233
+   ],
+   "0,102": [
+    88,
+    234
+   ],
+   "58,102": [
+    0,
+    234
+   ],
+   "0,103": [
+    88,
+    235
+   ],
+   "58,103": [
+    0,
+    235
+   ],
+   "0,104": [
+    88,
+    236
+   ],
+   "58,104": [
+    0,
+    236
+   ],
+   "0,105": [
+    88,
+    237
+   ],
+   "58,105": [
+    0,
+    237
+   ],
+   "0,106": [
+    88,
+    238
+   ],
+   "58,106": [
+    0,
+    238
+   ],
+   "58,107": [
+    0,
+    239
+   ],
+   "28,177": [
+    70,
+    18
+   ],
+   "29,177": [
+    71,
+    18
+   ],
+   "30,177": [
+    72,
+    18
+   ]
+  }
+ },
+ "PALDEA_MESAGOZA_WEST": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..........ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc...........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc...........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc...........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc............ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc............ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.............cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.............cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..............ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..............ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc...............cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc................ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc...................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc....................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.....................cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc......................ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c.......c..........................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......c...........ccc............cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc.......cccc..............cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccc..................cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccc..cccc..ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc.........cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc.........cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc.........cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc.........cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccc........ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc.........ccccc",
+   "cccccccccccccccccccccccccccccccccccccccc.............................................cccc",
+   "cccccccccccccccccccccccccccccccccccccc................................................ccc",
+   "cccccccccccccccccccccccccccccccccccccccc...............................................cc",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccc...................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc......ccccccccccc................ccccccccccc.....",
+   "cccccccccccccccccccccccccccccccccccccc..................ccccccc....................c.....",
+   "cccccccccccccccccccccccccccccccccccccc........c.........ccccccc..........c.........c.....",
+   "cccccccccccccccccccccccccccccccccccccccc......c.........ccccccc..........c.........c.....",
+   "cccccccccccccccccccccccccccccccccccccccc......c.........ccccccc..........c.........c.....",
+   "cccccccccccccccccccccccccccccccccccccccc......ccccc.ccccccccccc..........ccccc.ccccc.....",
+   "cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccc..........ccccccccccc.....",
+   "cccccccccccccccccccccccccccccccccccccc..................cccccc...........................",
+   "cccccccccccccccccccccccccccccccccccccc...................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccc...................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.................................................",
+   "cccccccccccccccccccccccccccccccccccccccc.........................................c....c..",
+   "cccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc............cc................ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc..........ccccc...............ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc.........ccccccc..............ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc........cccccccc........c...c.ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc.........cccccccc.c.....c...c.ccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccc............cccccccccccccc.....cccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccc..........cccccc......c.......c..............cc..",
+   "cccccccccccccccccccccccccccccccccccccccc...........cccc.......c.......c..............cc..",
+   "cccccccccccccccccccccccccccccccccccccccc............cc........c.......c..............cc..",
+   "cccccccccccccccccccccccccccccccccccccccc.........cc.c.........c.......c..............cccc",
+   "cccccccccccccccccccccccccccccccccccccccccc..cc..cc.c..........c.......c...............ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..............c.......c.................^",
+   "cccccccccccccccccccccccccc............................................c............c....^",
+   "cccccccccccccccccccccc............................................................ccc...^",
+   "ccccccccccccccccccc................................................................cc...^",
+   "cccccccccccccccccc...................................................................c..^",
+   "ccccccccccccccccc......cc.............................................................cc^",
+   "ccccccccccccccccc.....cccc............................................................cc^",
+   "cccccccccccccccc.....ccccccc.....................ccc....................................^",
+   "ccccccccccccccc.....cccccccc..............cccccccc...cc.................................^",
+   "ccccccccccccccc.....ccccccc..............ccccccccc...cc.................................^",
+   "cccccccccccccc.....ccccccc.............ccccccccccc...c..................................^",
+   "cccccccccccccc....ccccccc............ccccccccccccc..cc..................................^",
+   "ccccccccccccc....ccccccc............cccccccccccccc...c..................................^",
+   "ccccccccccccc.....cccccc...........ccccccccccccccc...c..................................^",
+   "cccccccccccc.......cccc...........ccccccccccccccc....cc.................................^",
+   "cccccccccccc.........c...........ccccccccccccccccc...cc.................................^",
+   "ccccccccccc.....................ccccccccccccccccccc..cc.................................^",
+   "cccccccccc......................ccccccccccccccccccc...cc................................^",
+   "ccccccccc.......................ccccccccccccccccccc..cc.........................ccccccc.^",
+   "ccccccccc.......................ccccccccccccccccccccccccc.......................ccccccccc",
+   "ccccccc........................cccccccccccccccccccccccccc.......................ccccccccc",
+   "ccccc..........................ccccccccccccccccccccccccccc......................ccccccccc",
+   "ccccc..........................cccccccccccccccccccccccccccc.....................ccccccccc",
+   "ccccc..........................ccccccccccccccccccccccccccccc....................ccccccccc",
+   "cccc...........................ccccccccccccccccccccccccccccc...................cccccccccc",
+   "cccc...........................cccccccccccccccccccccccccccccc..............cccc...ccccccc",
+   "ccc............................ccccccccccccccccccccccccccccccc..............c...........^",
+   "ccccccc........................ccccccccccccccccccccccccccccccc..........cccc............^",
+   "ccccccc...................................ccccccccccccccccccccc.........c...............^",
+   "ccccccc................................................ccccccccc.......cc...............^",
+   "ccccccc.......................ccccccc...cccccc.....ccccccccccccc.......cc...............^",
+   "ccccc..........................c..ccc...cccccc.....ccccccccccccc.......cc...............^",
+   "ccc............................c..c.....cccccc.....ccccccccccccc.......cc...............^",
+   "ccc............................c..c.c...cccccc.....ccccccccccccc.......cc...............^",
+   "ccc................................cc...cccccc.....ccccccccccccc.......cc...............^",
+   "ccc............................cccccc...cccccc.....cccccccccccc........cc...............^",
+   "cccc...........................cccccc...cccccc.........................cc...............^",
+   "cccc...........................cccccc...cccccc............cccc.........cc...............^",
+   "ccccc.c........................cccccc...cccccc..ccccccccccccccc........cc...............^",
+   "cccccccccccccccc...............cccccc...cccccc..ccccccccccccccc........cc...............^",
+   "ccccccccccccccccc..............cccccc...cccccc..ccccccccccccccc........cc...............^",
+   "cccccccccccccccccc.............cccccc...........cccccccccccccc.........cc...............^",
+   "ccccccccccccccccccc............cccccc...cccccc..cccccccccccccccc.......cc...............^",
+   "ccccccccccccccccccc............cccccc...cccccc..cccccccccccccccc.......cc...............^",
+   "ccccccccccccccccccc............cccccc...cccccc..cccccccccccccccc.......cc...............^",
+   "cccccccccccccccccccc...........cc.c.c...cccccc..cccccccccccccccc.......cc...............^",
+   "cccccccccccccccccccc...........c....cc..cccccc..cccccccccccccccc.........c..............^",
+   "ccccccccccccccccccccc..........c...ccc...ccccc..cccccccccccccccc........cc..............^",
+   "cccccccccccccccccccccc..........cc...cc..........cccc....ccccccc.........c..............^",
+   "cccccccccccccccccccccc...........cc...cc.................cccccccc.........c.............^",
+   "ccccccccccccccccccccccc..........cc...c...................cccccccc.........c............^",
+   "ccccccccccccccccccccccc...........c.c......................cccccccc.........c...........^",
+   "ccccccccccccccccccccccc............c.......................cccccccc..........c..........^",
+   "cccccccccccccccccccccccc....................................cccccccc.........cc.........^",
+   "cccccccccccccccccccccccc....................................ccccccccc.........cc........^",
+   "ccccccccccccccccccccccccc....................................ccccccccc.........cc.......^",
+   "cccccccccccccccccccccccccc....................................ccccccccc..........c......^",
+   "ccccccccccccccccccccccccccc....................................cccccccc..........ccc....^",
+   "ccccccccccccccccccccccccccc.....................................cccccccc............c...^",
+   "cccccccccccccccccccccccccccc.....................................cccccccc..........c....^",
+   "ccccccccccccccccccccccccccccc.....................................cccccccc.........c....^",
+   "ccccccccccccccccccccccccccccc......................................cccccccc.............^",
+   "cccccccccccccccccccccccccccccc......................................cccccccc............^",
+   "ccccccccccccccccccccccccccccccc......................................cccccc.............^",
+   "cccccccccccccccccccccccccccccccc......................................cccc...cc.........^",
+   "cccccccccccccccccccccccccccccccccc....................................ccc...c...........^",
+   "ccccccccccccccccccccccccccccccccccc....................................cccc..cc.........^",
+   "cccccccccccccccccccccccccccccccccccc.......................................cc...........^",
+   "cccccccccccccccccccccccccccccccccccccc..................................................^",
+   "ccccccccccccccccccccccccccccccccccccccc..................................cccccc.........^",
+   "ccccccccccccccccccccccccccccccccccccccccc...............................c...............^",
+   "ccccccccccccccccccccccccccccccccccccccccccc........................ccccccc.....ccc......^",
+   "ccccccccccccccccccccccccccccccccccccccccccccc......................ccccccc.ccccccccc....^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccc..^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccc^",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc..ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc...ccc....ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc..........ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........^",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...^",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_MESAGOZA"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_MESAGOZA_WEST.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "88,152": [
+    0,
+    20
+   ],
+   "88,153": [
+    0,
+    21
+   ],
+   "88,154": [
+    0,
+    22
+   ],
+   "88,155": [
+    0,
+    23
+   ],
+   "88,156": [
+    0,
+    24
+   ],
+   "88,157": [
+    0,
+    25
+   ],
+   "88,158": [
+    0,
+    26
+   ],
+   "88,159": [
+    0,
+    27
+   ],
+   "88,160": [
+    0,
+    28
+   ],
+   "88,161": [
+    0,
+    29
+   ],
+   "88,162": [
+    0,
+    30
+   ],
+   "88,163": [
+    0,
+    31
+   ],
+   "88,164": [
+    0,
+    32
+   ],
+   "88,165": [
+    0,
+    33
+   ],
+   "88,166": [
+    0,
+    34
+   ],
+   "88,167": [
+    0,
+    35
+   ],
+   "88,168": [
+    0,
+    36
+   ],
+   "88,169": [
+    0,
+    37
+   ],
+   "88,170": [
+    0,
+    38
+   ],
+   "88,178": [
+    0,
+    46
+   ],
+   "88,179": [
+    0,
+    47
+   ],
+   "88,180": [
+    0,
+    48
+   ],
+   "88,181": [
+    0,
+    49
+   ],
+   "88,182": [
+    0,
+    50
+   ],
+   "88,183": [
+    0,
+    51
+   ],
+   "88,184": [
+    0,
+    52
+   ],
+   "88,185": [
+    0,
+    53
+   ],
+   "88,186": [
+    0,
+    54
+   ],
+   "88,187": [
+    0,
+    55
+   ],
+   "88,188": [
+    0,
+    56
+   ],
+   "88,189": [
+    0,
+    57
+   ],
+   "88,190": [
+    0,
+    58
+   ],
+   "88,191": [
+    0,
+    59
+   ],
+   "88,192": [
+    0,
+    60
+   ],
+   "88,193": [
+    0,
+    61
+   ],
+   "88,194": [
+    0,
+    62
+   ],
+   "88,195": [
+    0,
+    63
+   ],
+   "88,196": [
+    0,
+    64
+   ],
+   "88,197": [
+    0,
+    65
+   ],
+   "88,198": [
+    0,
+    66
+   ],
+   "88,199": [
+    0,
+    67
+   ],
+   "88,200": [
+    0,
+    68
+   ],
+   "88,201": [
+    0,
+    69
+   ],
+   "88,202": [
+    0,
+    70
+   ],
+   "88,203": [
+    0,
+    71
+   ],
+   "88,204": [
+    0,
+    72
+   ],
+   "88,205": [
+    0,
+    73
+   ],
+   "88,206": [
+    0,
+    74
+   ],
+   "88,207": [
+    0,
+    75
+   ],
+   "88,208": [
+    0,
+    76
+   ],
+   "88,209": [
+    0,
+    77
+   ],
+   "88,210": [
+    0,
+    78
+   ],
+   "88,211": [
+    0,
+    79
+   ],
+   "88,212": [
+    0,
+    80
+   ],
+   "88,213": [
+    0,
+    81
+   ],
+   "88,214": [
+    0,
+    82
+   ],
+   "88,215": [
+    0,
+    83
+   ],
+   "88,216": [
+    0,
+    84
+   ],
+   "88,217": [
+    0,
+    85
+   ],
+   "88,218": [
+    0,
+    86
+   ],
+   "88,219": [
+    0,
+    87
+   ],
+   "88,220": [
+    0,
+    88
+   ],
+   "88,221": [
+    0,
+    89
+   ],
+   "88,222": [
+    0,
+    90
+   ],
+   "88,223": [
+    0,
+    91
+   ],
+   "88,224": [
+    0,
+    92
+   ],
+   "88,225": [
+    0,
+    93
+   ],
+   "88,226": [
+    0,
+    94
+   ],
+   "88,233": [
+    0,
+    101
+   ],
+   "88,234": [
+    0,
+    102
+   ],
+   "88,235": [
+    0,
+    103
+   ],
+   "88,236": [
+    0,
+    104
+   ],
+   "88,237": [
+    0,
+    105
+   ],
+   "88,238": [
+    0,
+    106
+   ]
+  }
+ },
+ "PALDEA_MESAGOZA_EAST": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc.ccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc...ccccccccccccccccccccccccc.c....................cccccccccccccccccccccccc...cccccccccccccc",
+   "cccccccc..ccccccccccccccccccccccccc........................cccccccccccccccccccccc.....cccccccccccc",
+   "cccccccc..cccccccccccccccccccccccc...........................cccccccccccccccccccc......ccccccccccc",
+   ".cccccc........................................................cccccccccccccccccc.......cccccccccc",
+   "^cccccc.....................................cccccccc.............ccccccccccccccc.........ccccccccc",
+   "^........................................ccc........ccc.............cccccccccccc..........cccccccc",
+   "^........................................c.............cc.............cccccccccc..........cccccccc",
+   "^........................................c...............cc.............cccc.......cc......ccccccc",
+   "..ccccc..cccccccccccccccccccccccccc......c.................c.......................cc......ccccccc",
+   "cc.....cccccccccccccccccccccccccccc......c..................cc..............................cccccc",
+   ".......cccccccccccccccccccccccccccc......c................c..cc.............................cccccc",
+   ".......cccccccccccccccccccccccccccc.....c..................c..cc..........................c.cccccc",
+   ".......cccccccccccccccccccccccccccc.....c...................c..cc..................cc....ccccccccc",
+   ".......cccccc...........cccccccccc......c.c.................c....c........................cccccccc",
+   ".......ccccccc...............ccccc......c.c..................c....c........................ccccccc",
+   ".......ccccccc...............ccccc......c.c...................c...cc....................cccccccccc",
+   ".......cccccc................ccccc......c.c....................c....c....................c.ccccccc",
+   ".c....cccccccc...............ccccc......c.c.....................c...cc......................cccccc",
+   "......ccccccc...............ccccc.......c.c......................c.cccc.....................cccccc",
+   ".c....cccc..........cc......ccccc.......ccc.......................c.ccc.....................cccccc",
+   ".c....cccc...........c......c..cc.......ccc..........................cc.....................cccccc",
+   ".......ccc.................c..ccc.......cc...........................c.....................ccccccc",
+   ".c....cccc......c..........c..cc.......ccc..............c............c..................cc.ccccccc",
+   ".......ccc.................c..cc.......ccc...........................cc.................cc.ccccccc",
+   ".c...c.ccc...............c.....c.......ccc...........................c.....................ccccccc",
+   "c.....cccccccc..........cc.............cc............................c...................ccccccccc",
+   "^......ccccccc.........cccc.ccc.......c.c............................c...................ccccccccc",
+   "^......ccccccc.......cccccccc.........c..............................c........cccccccccccccccccccc",
+   "^......ccccccc......cccccccc.........c...............................c............cccccccccccccccc",
+   "^......ccccccc....cccccccccc.........c...............................c...........ccccccccccccccccc",
+   "^......ccccccccccccccccccc..........ccc............c................c............ccccccccccccccccc",
+   "^......ccccccccccccccccc............ccc...........c.................c............ccccccccccccccccc",
+   "^......cccccccccccccccc............c.c..........c...................c............ccccccccccccccccc",
+   "^......ccccccccccccccc.............c............c...c..............c............cccccccccccccccccc",
+   "^.....cccccccccccccc..............c.............c..................c............cccccccccccccccccc",
+   "^......c..........................c.............c.....c...........cc............cccccccccccccccccc",
+   "^......c.........................c...............cc...c...........c............ccccccccccccccccccc",
+   "^.....c..........................c.................ccc...........cc............ccccccccccccccccccc",
+   "^......c.....c..................c................................cc............ccccccccccccccccccc",
+   "^......c.....c.................c.................................c............cccccccccccccccccccc",
+   "^.....c......c................c.................................c.............cccccccccccccccccccc",
+   "^.....c.cccc.................c.................................cc............ccccccccccccccccccccc",
+   "^......c....................c..................................c.............ccccccccccccccccccccc",
+   "^......c...................c..................................c..............ccccccccccccccccccccc",
+   "^.........................c..................................cc.............cccccccccccccccccccccc",
+   "^........................c...................................c..............cccccccccccccccccccccc",
+   "^......................cc....................................c.............ccccccccccccccccccccccc",
+   "^.....................c......................................c............cccccccccccccccccccccccc",
+   "^....................c......................................c.............cccccccccccccccccccccccc",
+   "^.....c............cc......................................cc............ccccccccccccccccccccccccc",
+   "^.................cc..........ccc.........................cc............cccccccccccccccccccccccccc",
+   "^...............ccc..........c............................c.............cccccccccccccccccccccccccc",
+   "^..............cc...........c...........................cc.............ccccccccccccccccccccccccccc",
+   "^............ccc...........c...........................cc.............cccccccccccccccccccccccccccc",
+   "^..........ccc............c...........................cc.............ccccccccccccccccccccccccccccc",
+   "^........ccc............cc............................c..............ccccccccccccccccccccccccccccc",
+   "^......cc..............c............................cc..............cccccccccccccccccccccccccccccc",
+   "^.....c...............c............................cc..............ccccccccccccccccccccccccccccccc",
+   "^...cc..............cc............................cc..............cccccccccccccccccccccccccccccccc",
+   "ccc..c............cc............................cc...............ccccccccccccccccccccccccccccccccc",
+   "ccccc............c.............................cc...............cccccccccccccccccccccccccccccccccc",
+   "ccccc.......................................ccc................ccccccccccccccccccccccccccccccccccc",
+   "cccccc....................................ccc.................cccccccccccccccccccccccccccccccccccc",
+   "cccccc.......................................................ccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............................cc......................cccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.........................ccccc......................ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc...................ccccc........................ccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..c.............cccccc...........................cccccccccccccccccccccccccccccccccccccccccc",
+   "^ccc.cc...........ccccccc.............................cccccccccccccccccccccccccccccccccccccccccccc",
+   "^ccc...cc...ccc...cc.................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "^.c.....ccccccc....................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^...............................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^..........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^......................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^.................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "^....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_MESAGOZA"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_MESAGOZA_EAST.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "0,166": [
+    58,
+    34
+   ],
+   "0,167": [
+    58,
+    35
+   ],
+   "0,168": [
+    58,
+    36
+   ],
+   "0,169": [
+    58,
+    37
+   ],
+   "0,188": [
+    58,
+    56
+   ],
+   "0,189": [
+    58,
+    57
+   ],
+   "0,190": [
+    58,
+    58
+   ],
+   "0,191": [
+    58,
+    59
+   ],
+   "0,192": [
+    58,
+    60
+   ],
+   "0,193": [
+    58,
+    61
+   ],
+   "0,194": [
+    58,
+    62
+   ],
+   "0,195": [
+    58,
+    63
+   ],
+   "0,196": [
+    58,
+    64
+   ],
+   "0,197": [
+    58,
+    65
+   ],
+   "0,198": [
+    58,
+    66
+   ],
+   "0,199": [
+    58,
+    67
+   ],
+   "0,200": [
+    58,
+    68
+   ],
+   "0,201": [
+    58,
+    69
+   ],
+   "0,202": [
+    58,
+    70
+   ],
+   "0,203": [
+    58,
+    71
+   ],
+   "0,204": [
+    58,
+    72
+   ],
+   "0,205": [
+    58,
+    73
+   ],
+   "0,206": [
+    58,
+    74
+   ],
+   "0,207": [
+    58,
+    75
+   ],
+   "0,208": [
+    58,
+    76
+   ],
+   "0,209": [
+    58,
+    77
+   ],
+   "0,210": [
+    58,
+    78
+   ],
+   "0,211": [
+    58,
+    79
+   ],
+   "0,212": [
+    58,
+    80
+   ],
+   "0,213": [
+    58,
+    81
+   ],
+   "0,214": [
+    58,
+    82
+   ],
+   "0,215": [
+    58,
+    83
+   ],
+   "0,216": [
+    58,
+    84
+   ],
+   "0,217": [
+    58,
+    85
+   ],
+   "0,218": [
+    58,
+    86
+   ],
+   "0,219": [
+    58,
+    87
+   ],
+   "0,220": [
+    58,
+    88
+   ],
+   "0,230": [
+    58,
+    98
+   ],
+   "0,231": [
+    58,
+    99
+   ],
+   "0,232": [
+    58,
+    100
+   ],
+   "0,233": [
+    58,
+    101
+   ],
+   "0,234": [
+    58,
+    102
+   ],
+   "0,235": [
+    58,
+    103
+   ],
+   "0,236": [
+    58,
+    104
+   ],
+   "0,237": [
+    58,
+    105
+   ],
+   "0,238": [
+    58,
+    106
+   ],
+   "0,239": [
+    58,
+    107
+   ]
+  }
+ },
+ "PALDEA_ACADEMY": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...............cccccc............cccccccccccccccccccccccc.............cccccc..............ccc",
+   "cc......c........ccccc............ccccccccccccccccccccccccccc............cccc.........c.....ccc",
+   "cc...............................cccccccccccccADAcccccccccccc...............................ccc",
+   "cc..............................cccccccccccc......cccccccccccc..............................ccc",
+   "ccc.............................ccccccccccc........cccccccccccc.............................ccc",
+   "ccc...........................ccccccccc.................ccccccccc...........................ccc",
+   "ccc...........................cccccccc..................ccccccccc..........................cccc",
+   "ccc..........................cccccccc....................ccccccccc.........................cccc",
+   "cccc........................cccccccc......................cccccccccccc.....................cccc",
+   "cccc......................cccccccccc......................cccccccccccccc...................cccc",
+   "ccccc....................cccccccccccc.....................cccccccccccccc.................cccccc",
+   "cccccc....c..............ccccccccc...........................cccccccccccc..........c.....cccccc",
+   "cccccc..................ccccccccc............................cccccccccccc................cccccc",
+   "ccccc...................ccccccccc............................ccccccccccccc...............cccccc",
+   "cccccc.................ccccccccc.............................ccccccccccccc...............cccccc",
+   "cccccc................cccccccccc.............................cccccccccccc.................ccccc",
+   "cccccc................cccccccccc.............................cccccccccccc...............ccccccc",
+   "ccccccc..............cccccccc................................cccccccccccc...............ccccccc",
+   "cccccccc............cccccccc..................................ccccccccccccc............cccccccc",
+   "cccccccc.............cccccc....................................ccccccccccc............ccccccccc",
+   "ccccccccc......c......cccc.......................................cccccccc.....c.......ccccccccc",
+   "ccccccccc..............cc............................................cc..............cccccccccc",
+   "cccccccccc..............c............................................c...............cccccccccc",
+   "ccccccccccc.........................................................................ccccccccccc",
+   "ccccccccccc........................................................................cccccccccccc",
+   "cccccccccccc......................................................................ccccccccccccc",
+   "ccccccccccccc....................................................................cccccccccccccc",
+   "cccccccccccccc.......c..................................................c........cccccccccccccc",
+   "ccccccccccccccc.................................................................ccccccccccccccc",
+   "cccccccccccccccc...........................c...................................cccccccccccccccc",
+   "ccccccccccccccccc.............................................................ccccccccccccccccc",
+   "cccccccccccccccccc..........................................................ccccccccccccccccccc",
+   "ccccccccccccccccccc..........c...................................c.........cccccccccccccccccccc",
+   "ccccccccccccccccccccc.....................................................ccccccccccccccccccccc",
+   "cccccccccccccccccccccc..................................................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.c...........c...................c..........c..cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.c.......................................cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.......................................cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...c.....c...ccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc^^^^^ccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_MESAGOZA"
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_ACADEMY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "45,118": [
+    27,
+    0
+   ],
+   "46,118": [
+    28,
+    0
+   ],
+   "47,118": [
+    29,
+    0
+   ],
+   "48,118": [
+    30,
+    0
+   ],
+   "49,118": [
+    31,
+    0
+   ]
+  },
+  "inside": {
+   "47,52": "entrance"
+  },
+  "labels": {
+   "house": "ACADEMY"
+  },
+  "rooms": {
+   "entrance": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccc",
+     "ccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccc.ccc.....ccccccccccccccccccccccc........ccccccccccccccccccccccc.....ccc.cccccccccc",
+     "ccccccccc...c..................................................................c...ccccccccc",
+     "cccccccc..........ccccc........cccc......................cccc........ccccc..........cccccccc",
+     "ccccccc...........c....c.......c...c....................c...c.......c....c...........ccccccc",
+     "ccccccc..........c.....cc.....cc...c....................c...cc.....cc.....c..........ccccccc",
+     "cccccc..........cc.....cc.....cc....c..................c....cc.....cc.....cc..........cccccc",
+     "ccccccc........cc.......cccccc.......c................c.......cccccc.......cc........ccccccc",
+     "cccccccc......cc.........c.c.........c................c.........c.c.........cc......cccccccc",
+     "cccccccc......c.......................cc............cc.......................c......cccccccc",
+     "ccccccc......c........................cc............cc........................c......ccccccc",
+     "cccccc......c.........................c..............c.........................c......cccccc",
+     "ccccc......cc........................cc..............cc........................cc......ccccc",
+     "ccccc......c........................cc................cc........................c......ccccc",
+     "cccc......c.........................c..................c.........................c......cccc",
+     "cccc.....c..........................c..................c..........................c.....cccc",
+     "cccc.....c.........................c....................c.........................c.....cccc",
+     "cccc.....c........................cc....................cc........................c.....cccc",
+     "cccc.....c........................cc....................cc........................c.....cccc",
+     "cccc.....c..................ccccccc......................ccccccc..................c.....cccc",
+     "c........c...........cccccc......................................cccccc...........c........c",
+     "c........c..........c..................................................c..........c........c",
+     "c........c..........cccccccc.c................................c.cccccccc..........c........c",
+     "c........c...................c................................c...................c........c",
+     "c........c..................c..................................c..................c........c",
+     "c........c..................c.......c..................c.......c..................c........c",
+     "c........c...................c.......c................c.......c...................c........c",
+     "cccc.....c............c......cccc....c................c....cccc......c............c.....cccc",
+     "cccc.....c............cc........cc....cc............cc....cc........cc............c.....cccc",
+     "cccc.....c............ccc........c.....c............c.....c........ccc............c.....cccc",
+     "cccc.....c.............cc........cc.....c..........c.....cc........cc.............c.....cccc",
+     "cccc.....cc.....c......cc...............c..........c...............cc......c.....cc.....cccc",
+     "ccccc.....c....ccc.......................c........c.......................ccc....c.....ccccc",
+     "ccccc......c....cc........................c......c........................cc....c......ccccc",
+     "cccccc......c...ccc........................ccccccc.......................ccc...c......cccccc",
+     "ccccccc.....c....cc........c....................c...............c........cc....c.....ccccccc",
+     "ccccccc......c............ccc..................................ccc............c......ccccccc",
+     "cccccccc......c....cc.....ccc..................................ccc.....cc....c......cccccccc",
+     "ccccccc.......cc....c......c....................................c......c....cc.......ccccccc",
+     "ccccc..........cc..........................................................cc..........ccccc",
+     "cccccc..........cc........................................................cc..........cccccc",
+     "cccccc...........c........................................................c...........cccccc",
+     "ccccccc..........cc......................................................cc..........ccccccc",
+     "cccccccc..........cc....................................................cc..........cccccccc",
+     "ccccccccc..cc.....cc....................................................cc.....cc..ccccccccc",
+     "cccccccccccccc...cc......................................................cc...cccccccccccccc",
+     "ccccccccccccccc..c........................................................c..ccccccccccccccc",
+     "ccccccccccccccc...c......................................................c...ccccccccccccccc",
+     "cccccccccccccccc..c......................................................c..cccccccccccccccc",
+     "cccccccccccccccc...c....................................................c...cccccccccccccccc",
+     "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
+     "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
+     "cccccccccccccccccc..cc.......cccc.........c......c.........cccc.......cc..cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccc..cccccccccc.ccc!cc.cccccccccc..ccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc......................................................ccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccvccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:47,52"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_ENTRANCE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "47,52": [
+      47,
+      52
+     ]
+    },
+    "sign_events": {
+     "46,55": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    }
+   },
+   "homeroom": {
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "ccc..cccc...cccccc",
+     "cc...cccc.c.cccccc",
+     "cc...c.cc.c.c...cc",
+     "cc........c.....cc",
+     "cc...cccc.c.cccccc",
+     "ccc..cccc.c.cccccc",
+     "ccc..c....c.....cc",
+     "ccc..c..c.c.c...cc",
+     "ccc..cccc.c.cc..cc",
+     "ccc..cccc.c.cc..cc",
+     "ccc..cccc.cccc.ccc",
+     "ccccc........ccccc",
+     "ccccccccc!cccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_CLASS_1A.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "9,15": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      9,
+      14
+     ]
+    ]
+   },
+   "director": {
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccc.cccc...cc",
+     "ccc.....c...cc",
+     "ccc...ccc...cc",
+     "ccc..cccc...cc",
+     "ccc..cccc...cc",
+     "ccc.........cc",
+     "ccc........ccc",
+     "ccc.........cc",
+     "cccccc..cc..cc",
+     "cccccc.cccc.cc",
+     "cccccc..ccc.cc",
+     "ccccccc.cccccc",
+     "ccccccc.cccccc",
+     "cccccc..cccccc",
+     "ccccccc..c.ccc",
+     "cccccc.....ccc",
+     "cccccc..cccccc",
+     "ccccccc.cccccc",
+     "ccccccc!cccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_DIRECTOR.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "7,20": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      7,
+      19
+     ]
+    ]
+   },
+   "dorm": {
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "cccc....ccccc",
+     "ccc..c..ccccc",
+     "cccc..c.ccccc",
+     "cccc..c.ccccc",
+     "cccc..c.ccccc",
+     "cccc..c.ccccc",
+     "cccc..ccccc.c",
+     "cccc.....cc.c",
+     "ccc.........!",
+     "ccccccccccc.c",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_DORM.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "12,10": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      11,
+      10
+     ]
+    ]
+   },
+   "cafeteria": {
+    "art": [
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "cccccccccc.........ccc",
+     "cccccccc..ccccccc..ccc",
+     "cccccccc...cccccc..ccc",
+     "ccccccc.............cc",
+     "c.......c..cc..c.c..cc",
+     "c.cccc.ccc..c..c..c.cc",
+     "c.cccc.ccc..c..c..c.cc",
+     "c.cccc.ccc..c..c..c.cc",
+     "c.cccc.ccc..c..c..c.cc",
+     "c.cccc.cccc.c..c.cc.cc",
+     "c.c....ccccc....c...cc",
+     "ccccccccccccc..ccccccc",
+     "cccccccccccccc.ccccccc",
+     "cccccccccccccc!ccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_CAFE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "14,15": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      14,
+      14
+     ]
+    ]
+   },
+   "store": {
+    "art": [
+     "cccccccccccccccc",
+     "cc............cc",
+     "ccc.cccccc.....c",
+     "ccc......c.....c",
+     "ccc..cc..ccccc.c",
+     "ccc..cc........c",
+     "ccc..cc......c.c",
+     "cc...cc......c.c",
+     "cc...cc......c.c",
+     "cc.......cccc..c",
+     "cccccccc......cc",
+     "cccccccc!ccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_SHOP.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "8,11": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      8,
+      10
+     ]
+    ]
+   },
+   "schoolyard": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "c..........cccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccc..........c",
+     "c........c.....................................................c............................................c........c",
+     "c........c............................................cccccccccc............................................c........c",
+     "c........c..................................................................................................c........c",
+     "c.......c....................................c...............................................................c.......c",
+     "c.......c..................................ccc.......................c...................c...................c.......c",
+     "c......c.......ccc..........cc.............ccccc...................ccc........cc........cccc..................c......c",
+     "c....cc........ccc..........ccc............ccc.....................cccc.......ccc.......ccc...........c........cc....c",
+     "c.ccc..........cccc........ccc.....................................cccc.......cc.......cccc..........cccc........ccc.c",
+     "cc..............c............c.......................................c..............................ccccc...........cc",
+     "cc...................................................................................................cccc...........cc",
+     "cc...................................................................................................cc.............cc",
+     "cc..................................................................................................................cc",
+     "cc......c...........................................................................................................cc",
+     "cc.....ccc..........................................................................................................cc",
+     "cc.....ccc..........................................................................................................cc",
+     "cc......c.....................ccccccccc.............................................................................cc",
+     "cc............................ccccccccc.............................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc.....c............................................................................................................cc",
+     "cc.....ccc..........................................................................................................cc",
+     "cc....ccccc.........................................................................................................cc",
+     "cc....ccccc.........................................................................................................cc",
+     "cc.....cc...........................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..........................................................................................................cccc....cc",
+     "cc..........................................................................................................cccc....cc",
+     "cc..ccc.....................................................................................................cccc....cc",
+     "cc..ccc.......................................................................................................c.....cc",
+     "cc...cc.............................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cccc..............................................................................................................cccc",
+     "c....................................................................................................................c",
+     "c..c..............................................................................................................c..c",
+     "c..c..............................................................................................................c..c",
+     "c..c..............................................................................................................c..c",
+     "c..c..............................................................................................................c..c",
+     "c..c.......................................................!......................................................c..c",
+     "c..c..............................................................................................................c..c",
+     "c..c..............................................................................................................c..c",
+     "cccc..............................................................................................................cccc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc....c.............................................................................................................cc",
+     "cc...ccc............................................................................................................cc",
+     "cc....cc............................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc..................................................................................................................cc",
+     "cc.......c..........................................................................................................cc",
+     "cc......ccc.........................................................................................................cc",
+     "cc......ccc...............................................................................................c.........cc",
+     "cc......cc....................ccc........................................................................ccc........cc",
+     "c.................ccc.........ccc..........c............................cc........cc.........cccc........ccc.........c",
+     "c.ccc............cccc.........cccc.........ccc..........................ccc.......ccc........cccc................ccc.c",
+     "c....cc...........cc...........c..........cccc.........................cccc.......ccc.......ccccc..............cc....c",
+     "c......c...................................ccc..........................cc.........c.........cc...............c......c",
+     "c.......c....................................................................................................c.......c",
+     "c.......c....................................................................................................c.......c",
+     "c........c..................................................................................................c........c",
+     "c........c............................................c.cccccccc............................................c........c",
+     "c........c............................................c........c............................................c........c",
+     "c.........ccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccc.........c",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_GROUNDS.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "59,55": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      59,
+      54
+     ]
+    ]
+   }
+  }
  }
 }
