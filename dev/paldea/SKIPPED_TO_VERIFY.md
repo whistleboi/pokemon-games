@@ -35,9 +35,19 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 ## Batch 2 block-out (B, proposal only)
 - Area Three's south-east part (about 3000-3300 / 1560-1700): not cut. It's off the path to Klawf.
 - Area One's east field: still not cut. It isn't on the way to either gate.
-- The olive-roll course (Katy's Gym test) is a minigame. It needs an engine card; until then it has no stand-in.
-- Cortondo houses a_t03_i01-04 and the sandwich shop: no rooms planned yet. The houses share one model.
+- The olive-roll course: Jordan 12-07 chose a walkable push puzzle (engine card by region-paldea). The course is in tiles in the notes (paldea2/batch2/OLIVE_COURSE.md). Guesses to check:
+  - The block walls open when their trainer is beaten.
+  - The north basket is decoration.
+  - The two extra olive spots (28,44 / 57,48) have no known use.
+  - Whether the lone Smoliv and Tarountula stand or wander.
+  - The outer low net (net01) is left out; the invisible walls stand in for it.
+- Cortondo insides (Jordan 12-07): Katy's Gym lobby, plus the four houses on one shared inside, each with its own people. The sandwich shop is an outdoor counter, because there are no picnics.
 - a_w23_i01 (inside of the Mesagoza gates): not planned. Still to check whether the story needs it.
-- Hidden-item tables for areas 4 and 8: not read yet. They must be read from hiddenItemBiomeTable before export.
-- Wild version marks: Pikachu in area 4 is marked version 20, and everything else is marked 12, including Scarlet-only Growlithe. Check this before the wild tables go in.
-- Mario (area15 trainer, Lv 23-24) stands inside the Stony Cliff box. Decide whether he belongs to that map or a later batch.
+- Hidden items, areas 4 and 8 (read 12-07): tables exist only for area 4 prairie (1006) and riverside (1007), and area 8 rocky_area (1017). Only 77 of the 167 spots in the cuts get a draw. These have no table and are skipped:
+  - area 4 olive groves (45) and town (23);
+  - area 4 rocky_area;
+  - area 8 prairie;
+  - edge spots from areas 1, 7 and 15.
+  - Area 1 flower_field (1002) has a table but it is empty.
+- Wild: the old "version 12/20" read was a layout offset, not a version. The real flags say Pikachu and Growlithe are in both games. Gulpin in area 8 is Violet-only, so it is left out of a Scarlet-based pool.
+- Mario (area15 Businessman, Lv 23-24): placed where the file stands him, Stony Cliff tile 133,32, facing south.
