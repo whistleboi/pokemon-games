@@ -1272,7 +1272,8 @@ class WalkTownState(TownWalkUps, CityState):
                                "7": "A steep, muddy slope. A BICYCLE could ride up it!"}[grid[to[1]][to[0]]], 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not self._has("HM_ROCK_CLIMB"):
             self.walk_goal = None  # (a rock wall in town, on a map with "rock_climb": Acuity Lakefront's lumpy rocks)
-            return self.flash("A steep, lumpy rock wall. ROCK CLIMB could scale it!", 110)
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_CLIMB")   # (Hisui: Sneasler; Paldea: Koraidon)
+            return self.flash(" ".join(_rw) if _rw else "A steep, lumpy rock wall. ROCK CLIMB could scale it!", 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "$" and not self._has_waterfall():
             self.walk_goal = None  # (a waterfall in town: Ever Grande's, below the League)
             return self.flash("The water pours down too hard. WATERFALL could climb it!", 110)

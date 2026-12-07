@@ -136,6 +136,7 @@ SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_
 
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP}
 for _m in MAPS.values():
+    _m["rock_climb"] = True   # (the "/" steep slopes: Koraidon / Miraidon climbs them after the False Dragon Titan, hms.RIDE_FLAGS)
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
         _rm["art"] = ["".join(r) for r in _rm["art"]]
