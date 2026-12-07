@@ -34,13 +34,15 @@ os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
 _SKY_MAX = {"ROUTE_5": 0.25, "ROUTE_6": 0.3}   # (batch 6: Route 6 starts on the bridge off Hammerlocke's west gate - 0.28 east)   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
                                #  south of it - only the game's sky; 0.21 looking east along it)
-_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA")   # (area_type town: third_cam.fixed - the camera never turns there)
+_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
                   ("MOTOSTOKE", "motostoke"), ("ROUTE_3", "route3"), ("GALAR_MINE", "mine"), ("TURFFIELD", "turffield"),
                   ("ROUTE_4", "route4"), ("ROUTE_5", "route5"), ("HULBURY", "hulbury"), ("GALAR_MINE_2", "mine2"),
                   ("MOTOSTOKE_OUTSKIRTS", "outskirts"), ("WILD_AREA_NORTH", "wild_north"), ("HAMMERLOCKE", "hammerlocke"),
-                  ("ROUTE_6", "route6"), ("STOW_ON_SIDE", "stow"), ("GLIMWOOD_TANGLE", "tangle"), ("BALLONLEA", "ballonlea")):
+                  ("ROUTE_6", "route6"), ("STOW_ON_SIDE", "stow"), ("GLIMWOOD_TANGLE", "tangle"), ("BALLONLEA", "ballonlea"),
+                  ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
+                  ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -118,5 +120,23 @@ _rooms([("STOW_GYM_BEA", "STOW_ON_SIDE"), ("STOW_GYM_ALLISTER", "STOW_ON_SIDE"),
 _tg = {d.get("to") for d in _geo["GLIMWOOD_TANGLE"]["doors"]}
 check({"STOW_ON_SIDE", "BALLONLEA"} <= _tg and "ROUTE_6" in {d.get("to") for d in _geo["HAMMERLOCKE"]["doors"]},
       f"Hammerlocke's west gate opens on Route 6; the Tangle joins Stow-on-Side and Ballonlea ({sorted(map(str, _tg))})")
+
+print("9) batch 7: Routes 7-8, Route 9 Tunnel, Circhester, Steamdrift Way + Route 9, Circhester Bay, Outer Spikemuth, Spikemuth")
+_field_batch("a_0801", 1, 0, least=500)    # (Route 7: 595)
+_field_batch("a_0802", 1, 0, least=300)    # (Route 8: 347)
+_field_batch("a_d0501", 1, 0, least=60)    # (the tunnel at 2 m: 87)
+_field_batch("a_0901", 4, 2, least=300)    # (Circhester 942, Steamdrift Way + Route 9, the Bay (+ 2,148 water), Outer Spikemuth;
+                                           #  Route 9 meets the Bay over water - the bike - so 2 land edges)
+_field_batch("a_1001", 1, 0, least=2000)   # (Spikemuth's alley: 2,484)
+_rooms([("CIRCHESTER_GYM_GORDIE", "CIRCHESTER"), ("CIRCHESTER_GYM_MELONY", "CIRCHESTER"), ("CIRCHESTER_CENTER", "CIRCHESTER"),
+        ("CIRCHESTER_HOUSE_2", "CIRCHESTER"), ("CIRCHESTER_HOTEL", "CIRCHESTER"), ("CIRCHESTER_HOTEL_ROOM_1", "CIRCHESTER_HOTEL_HALL"),
+        ("SPIKEMUTH_CENTER", "SPIKEMUTH")])
+_mel = _scene(_geo["CIRCHESTER_PITCH_MELONY"])
+check(_mel is not None and sum(r.count(".") for r in _geo["CIRCHESTER_PITCH_MELONY"]["rows"]) > 10000,
+      "Melony's pitch: its model shifted onto its own floor (built 100 m off it in the file), the whole pitch open")
+_sp = [d.get("to") for d in _geo["OUTER_SPIKEMUTH"]["doors"]]
+check("ROUTE_9_TUNNEL" in {d.get("to") for d in _geo["ROUTE_7"]["doors"]} and _sp.count("SPIKEMUTH") == 2
+      and "STEAMDRIFT_WAY" in {d.get("to") for d in _geo["ROUTE_8"]["doors"]},
+      f"Route 7 -> the tunnel -> Outer Spikemuth (two doors into Spikemuth: {_sp}); Route 8 -> Steamdrift Way")
 
 print(f"\n##### {len(fails)} failures")
