@@ -10,6 +10,10 @@ is Zamazenta. Nothing is won or lost; the event's flag says it happened.
 
 {"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
 item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
+
+{"world": "galar_story", "boss": {"id", "level", "flag"}}: a wild Pokemon you must beat and can't catch or run from -
+Eternatus on the Energy Plant's roof, then its Eternamax form (batch 8; Bulbapedia's walkthrough, part 19: "you can't
+throw any balls"). The win sets the flag; the catch afterwards is its own event (a gift: the game's forced catch).
 """
 MIST_TURNS = 3
 
@@ -21,6 +25,8 @@ def event(state, ev, lines, show):
         return _mist(state, ev, lines)
     if ev.get("starter_item"):
         return _starter_item(state, ev, lines, show)
+    if ev.get("boss"):
+        return _boss(state, ev, lines)
     show(lines or ["..."])
     return True
 
@@ -112,4 +118,28 @@ def _starter_item(state, ev, lines, show):
     name = item.replace("_", " ").title()
     show(list(lines or []) + ["Leon: Here - a little something for your partner. It'll power up its moves!",
                               "{} received a {}!".format(getattr(game, "player_name", None) or "You", name)])
+    return True
+
+
+def _boss(state, ev, lines):
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game, b = state.game, ev["boss"]
+    mon = Pokemon(game.loader.fetch_specific(int(b["id"])), game.assets, size_mult=2.0)
+    mon.level = int(b.get("level", 60))
+    mon.current_hp = mon.get_max_hp()
+
+    class BossBattle(WildBattleState):
+        def handle_run(self):
+            self.show_message("There's no running from this one!", callback=self.return_to_menu)
+
+    def go():
+        battle = BossBattle(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
+                            is_boss_battle=True)
+        battle.no_catch = True   # (no balls: the win goes through trigger_outro and sets the flag)
+        battle.victory_flag = b.get("flag")
+        _back(state, battle)
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
     return True

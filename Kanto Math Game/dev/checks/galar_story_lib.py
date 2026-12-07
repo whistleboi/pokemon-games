@@ -79,7 +79,7 @@ import hashlib as _gs_h
 import os as _gs_os
 import time as _gs_t
 GS_MAKING = globals().get("GS_MAKING", False)
-GS_PARTS = ["galar_story", "galar_story_2", "galar_story_3"]   # (part n's suite: GS_PARTS[n - 1])
+GS_PARTS = ["galar_story", "galar_story_2", "galar_story_3", "galar_story_4"]   # (part n's suite: GS_PARTS[n - 1])
 
 
 def _gs_save(n):
