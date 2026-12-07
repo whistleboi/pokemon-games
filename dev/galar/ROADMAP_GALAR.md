@@ -337,7 +337,10 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   backgrounds, and **Shield's own camera angles** (Jordan: "use their angles", 13 m back outdoors, the Wild Area ours, rooms
   as now): kanto_handoff/galar_rom_tools/swcams.py -> dev/builders/town_maps/galar_cams.json -> each map's "cam";
   live3d.zone_cam + play_cam(zone=). galar_live3d 212 checks (72 s alone).
-- Next, in order: (1) merge galar-2's tip feedf79ef (region/galar-ahead: battle platforms on, Crown Tundra's snow stage);
+- Next, in order: (1) merge galar-2's tip f5df22fff (region/galar-ahead: battle platforms on, Crown Tundra's snow stage, doors + 263
+  placed things drawn in 91 scenes) - galar-2 saw galar_story at 75 checks (baseline 76): look why; it also says a fresh
+  galar_import run now differs from the committed galar_geo.json (people / triggers / file_gates / wild, WILD_AREA_SOUTH
+  rows) - the committed geo is kept, decide before any re-import;
   (2) the encyclopedia's ~25 Galar oddities (side-session notes: encyclopedia-galar-oddities.md) - first the item-ball /
   gift TM labels (say our TM key, "You found TM247 Payback!", as the other regions), unplaced trainer_pool trainers,
   Wyndon's old Champion Cup gym list, mojibake, Milo's "Razor Leaf" line, galar_m26's east gate, the brothers filed under
