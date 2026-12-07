@@ -2670673,8 +2670673,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc..............c.......c.................^",
    "cccccccccccccccccccccccccc............................................c............c....^",
    "cccccccccccccccccccccc............................................................ccc...^",
-   "ccccccccccccccccccc................................................................cc...^",
-   "cccccccccccccccccc...................................................................c..^",
+   "ccccccccccccccccccc................................................................ccN..^",
+   "cccccccccccccccccc..................................................................Nc..^",
    "ccccccccccccccccc......cc.............................................................cc^",
    "ccccccccccccccccc.....cccc............................................................cc^",
    "cccccccccccccccc.....ccccccc.....................ccc....................................^",
@@ -2670806,7 +2670806,18 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Shop",
+    "action": "SHOP",
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Pokemon Center",
+    "action": "HEAL",
+    "_look": "sheet:kx_nurse.png"
+   }
+  ],
   "edge_to": {
    "88,152": [
     0,
@@ -2671279,8 +2671290,8 @@
    "^........................................c.............cc.............cccccccccc..........cccccccc",
    "^........................................c...............cc.............cccc.......cc......ccccccc",
    "..ccccc..cccccccccccccccccccccccccc......c.................c.......................cc......ccccccc",
-   "cc.....cccccccccccccccccccccccccccc......c..................cc..............................cccccc",
-   ".......cccccccccccccccccccccccccccc......c................c..cc.............................cccccc",
+   "cc.....cccccccccccccccccccccccccccc......c..................cc.....................N........cccccc",
+   ".......cccccccccccccccccccccccccccc......c................c..cc....................N........cccccc",
    ".......cccccccccccccccccccccccccccc.....c..................c..cc..........................c.cccccc",
    ".......cccccccccccccccccccccccccccc.....c...................c..cc..................cc....ccccccccc",
    ".......cccccc...........cccccccccc......c.c.................c....c........................cccccccc",
@@ -2671396,7 +2671407,18 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Shop",
+    "action": "SHOP",
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Pokemon Center",
+    "action": "HEAL",
+    "_look": "sheet:kx_nurse.png"
+   }
+  ],
   "edge_to": {
    "0,166": [
     58,
