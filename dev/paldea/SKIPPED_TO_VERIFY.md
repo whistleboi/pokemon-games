@@ -31,3 +31,13 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Poco Path wild: the whole Area One table. Scarlet spawns by the biome under you, and Poco Path's own biome mix isn't read.
 - The menu-era pools PALDEA_ROUTE_1_PERCENTAGES and INLET_GROTTO_PERCENTAGES are left in the file, unused by the walked maps.
 - Cabo Poco's pilot balls stand on Scarlet's event_hidden_item spots. In Scarlet those 32 spots (Cabo Poco 19, Poco Path 11, Inlet Grotto 2) are respawning draws. Only the pilot's 4 story balls are placed on them.
+
+## Batch 2 block-out (B, proposal only)
+- Area Three's south-east part (about 3000-3300 / 1560-1700): not cut. It's off the path to Klawf.
+- Area One's east field: still not cut. It isn't on the way to either gate.
+- The olive-roll course (Katy's Gym test) is a minigame. It needs an engine card; until then it has no stand-in.
+- Cortondo houses a_t03_i01-04 and the sandwich shop: no rooms planned yet. The houses share one model.
+- a_w23_i01 (inside of the Mesagoza gates): not planned. Still to check whether the story needs it.
+- Hidden-item tables for areas 4 and 8: not read yet. They must be read from hiddenItemBiomeTable before export.
+- Wild version marks: Pikachu in area 4 is marked version 20, and everything else is marked 12, including Scarlet-only Growlithe. Check this before the wild tables go in.
+- Mario (area15 trainer, Lv 23-24) stands inside the Stony Cliff box. Decide whether he belongs to that map or a later batch.
