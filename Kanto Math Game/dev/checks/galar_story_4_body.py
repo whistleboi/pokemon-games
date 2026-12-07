@@ -2,7 +2,7 @@
 # of Double Battles, Raihan's doubles, Sonia's coat), Route 10, Wyndon (the semi-finals: Marnie, Hop; the monorail key: Eric
 # three times; Rose Tower: Elijah, three Multi Battles with Hop, Oleana), the finals (Bede, Nessa, Allister, Raihan), the
 # Darkest Day (Postwick, the Weald's shrine, the Energy Plant: Rose; Eternatus twice, the catch), Leon. Starts from part 3's
-# save (galar_story_3) - galar_story_lib.py says how. New batches go here; keep it under ~90 s (then a part 5).
+# save (galar_story_3) - galar_story_lib.py says how. Writes the save part 5 (galar_story_5) starts from.
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story_4
 exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check, settle, shot, the saves: shared by the parts)
 _gs_from = gs_load_save(3)
@@ -12,32 +12,6 @@ _pools = g.loader.area_data["STORY_PROGRESSION"]
 r7 = _tm["GALAR_ROUTE_7"]
 
 print("30) Route 7's east (Hop at the tunnel); Hammerlocke: Magnolia, Raihan's Vault (three Double Battles), Raihan's doubles")
-
-
-def talk_ev(st, key):   # (the person whose option is story_events[key], shown now; on a route, its figure)
-    if not hasattr(st, "people"):
-        m = next((m for m in st.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict)
-                  and key in (m.payload.get("_from_event"), (m.payload.get("event") or {}).get("flag"))), None)
-        if m is None:
-            return False
-        said.clear(); st._use_figure(m); settle(80)
-        return True
-    spot = next((k for k, o in st.people.items() for c in _opts(o)
-                 if isinstance(c, dict) and key in (c.get("_from_event"), (c.get("event") or {}).get("flag")) and st._shown(c)), None)
-    if spot is None:
-        return False
-    said.clear(); st._talk(spot); settle(80)
-    return True
-
-
-def fight(want=None, n=900):   # (the battle that's starting: its team's ids, then won)
-    cur = until(BATTLES, n)
-    got = [p for p, _l in team_of(cur)]
-    kind = type(getattr(cur, "next_state", None) or cur).__name__
-    if type(cur).__name__ in BATTLES:
-        win(cur)
-    settle(200)
-    return got, kind
 
 
 _t7 = next((x, y) for y, row in enumerate(r7["art"]) for x, c in enumerate(row) if c == "t")

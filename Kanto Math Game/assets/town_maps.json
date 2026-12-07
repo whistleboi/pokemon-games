@@ -2632841,7 +2632841,7 @@
    "ccccccccccccccccccccc...cccccccccccccc",
    "cccccccccccccccccccc...ccccccccccccccc",
    "cccAD.cccccccccccccN..cccccccccccccccc",
-   "cccc..cccccccccccc...ccccccccccccccccc",
+   "cccc.Ncccccccccccc...ccccccccccccccccc",
    "ccccc..ccccccccc....cccccccccccccccccc",
    "cccccc............cccccccccccccccccccc",
    "ccccccc.........cccccccccccccccccccccc",
@@ -2633048,6 +2633048,28 @@
     },
     "_look": "sheet:kx_man.png",
     "no_tag": true
+   },
+   {
+    "text": "Professor Magnolia",
+    "action": "EVENT",
+    "_look": "sheet:kx_lady.png",
+    "event": {
+     "lines": [
+      "Professor Magnolia: Our new Champion! Galar owes you a great deal, dear.",
+      "Professor Magnolia: Please - take this. A Master Ball. It catches any Pokemon at all.",
+      "{player_name} received a Master Ball!",
+      "Professor Magnolia: Hop's at the Slumbering Weald, I believe. Thinking, he said."
+     ],
+     "gift_item": {
+      "MASTER_BALL": 1
+     },
+     "flag": "gl_pg_master"
+    },
+    "condition": [
+     "beat_galar_champion",
+     "not:gl_pg_master"
+    ],
+    "_from_event": "galar_pg_master"
    }
   ],
   "edge_to": {
@@ -2633250,7 +2633272,7 @@
      "ccccccccccccccccccccc",
      "c..c...c..^.cccc..ccc",
      "cc........ccccc...ccc",
-     "cc.........ccc.....cc",
+     "cc........Nccc.....cc",
      "cc.....c....Nc.....cc",
      "ccc...............ccc",
      "ccc.................c",
@@ -2633275,6 +2633297,26 @@
     },
     "signs": [],
     "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "_look": "sheet:b2_item_ball.png",
+      "event": {
+       "lines": [
+        "(A Poke Ball on Leon's desk, and a note: \"For the new Champion. Look after it - Leon.\")",
+        "{player_name} received a Charmander!"
+       ],
+       "gift_pokemon": 4,
+       "gift_level": 10,
+       "flag": "gl_pg_charmander"
+      },
+      "condition": [
+       "beat_galar_champion",
+       "not:gl_pg_charmander"
+      ],
+      "_from_event": "galar_pg_charmander",
+      "no_tag": true
+     },
      {
       "text": "Hop's gran",
       "action": "EVENT",
@@ -2634075,11 +2634117,11 @@
      "ccccccc....cccccc.....ccccccc",
      "cccccccc..c.........ccccccccc",
      "cccccccc.c.............cccccc",
-     "cccccccc.c...........cccccccc",
+     "cccccccc.c......N....cccccccc",
      "cccccccc.c...cccccccc.ccccccc",
      "cccccccc.c...cccccccccccccccc",
      "cccccccc.c...cccccccccccccccc",
-     "cccccccc.c...cccccccccccccccc",
+     "cccccccc.c..Ncccccccccccccccc",
      "ccccccccc....cccccccccccccccc",
      "ccc.cccc.....cccccccccccccccc",
      "ccc.c.c......cccccccccccccccc",
@@ -2634136,6 +2634178,175 @@
        "_look": "sheet:gl_sonia.png",
        "condition": [
         "gl_pokedex"
+       ]
+      }
+     ],
+     {
+      "text": "Assistant",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Assistant: Professor Sonia's so busy! I'm glad to help... any way I can."
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png",
+      "condition": [
+       "gl_pg_lab1",
+       "not:gl_pg_lab2"
+      ]
+     },
+     [
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "_look": "sheet:gl_sonia.png",
+       "event": {
+        "lines": [
+         "Sonia: Meet my new assistant! I can't run the lab on my own now.",
+         "Sonia: And this is my Power Spot Detector. If those two are up to something, it'll show up here...",
+         "Sonia: There! A huge reading at Turffield Stadium. Go - I'll call you!"
+        ],
+        "flag": "gl_pg_lab1"
+       },
+       "condition": [
+        "gl_pg_brother1",
+        "not:gl_pg_lab1"
+       ],
+       "_from_event": "galar_pg_lab1"
+      },
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "_look": "sheet:gl_sonia.png",
+       "event": {
+        "lines": [
+         "Sordward: The Wishing Stars, Professor. Hand them over!",
+         "Sonia: Not a chance! Gran, tell them!",
+         "Professor Magnolia: Certainly not.",
+         "{rival_name}: Oi, you weirdos! Leave them alone!",
+         "Shielbert: Weirdos?! Then we'll battle you both!"
+        ],
+        "flag": "gl_pg_lab2",
+        "heal": true,
+        "battle": {
+         "name": "Sordward",
+         "class": "PKMN_TRAINER",
+         "sprite": "sordward.png",
+         "team": [
+          768,
+          680,
+          625
+         ],
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "rewards": {
+          "balls": 10
+         },
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "{rival_name}",
+           "class": "PKMN_TRAINER",
+           "sprite": "{rival_character}",
+           "team": [
+            832,
+            823,
+            818
+           ],
+           "levels": [
+            61,
+            61,
+            62
+           ],
+           "team_choice": {
+            "810": [
+             832,
+             823,
+             818
+            ],
+            "813": [
+             832,
+             823,
+             812
+            ],
+            "816": [
+             832,
+             823,
+             815
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Shielbert",
+           "class": "PKMN_TRAINER",
+           "sprite": "shielbert.png",
+           "team": [
+            437,
+            870,
+            601
+           ],
+           "levels": [
+            62,
+            60,
+            60
+           ]
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "Assistant: Thanks for the distraction! The Wishing Stars - got them!",
+           "Sonia: My assistant?! You were working for them all along?!",
+           "Sordward: Now every stadium with a Power Spot shall have its Dynamax disaster!",
+           "(The three run off. Stow-on-Side, Ballonlea, Circhester and Hammerlocke are in danger!)"
+          ],
+          "player_lost": [
+           "Sordward: Ha! Royalty wins again!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_hulbury",
+        "gl_pg_motostoke",
+        "not:gl_pg_lab2"
+       ],
+       "_from_event": "galar_pg_lab2"
+      },
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sonia: The detector's going wild - Turffield first, then Hulbury and Motostoke!"
+        ]
+       },
+       "_look": "sheet:gl_sonia.png",
+       "condition": [
+        "gl_pg_lab1",
+        "not:gl_pg_lab2",
+        {
+         "any": [
+          "not:gl_pg_hulbury",
+          "not:gl_pg_motostoke"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sonia: Stow-on-Side, Ballonlea, Circhester, Hammerlocke - every stadium with a Power Spot!"
+        ]
+       },
+       "_look": "sheet:gl_sonia.png",
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_plant"
        ]
       }
      ]
@@ -2635637,7 +2635848,7 @@
      "cc....cc",
      "cc..N.cc",
      "cc....cc",
-     "cc....cc",
+     "cc..NNcc",
      "cc....cc",
      "cc....cc",
      "cc....cc",
@@ -2635743,6 +2635954,370 @@
         "world:galar_story:version_shield"
        ],
        "_from_event": "galar_wd_rusted"
+      }
+     ],
+     [
+      {
+       "text": "Hop",
+       "action": "EVENT",
+       "_look": "sheet:gl_hop.png",
+       "event": {
+        "flag": "gl_pg_hop1",
+        "heal": true,
+        "battle": {
+         "name": "{rival_name}",
+         "class": "PKMN_TRAINER",
+         "sprite": "{rival_character}",
+         "is_boss_battle": true,
+         "team": [
+          832,
+          823,
+          871,
+          143,
+          845,
+          818
+         ],
+         "levels": [
+          59,
+          59,
+          58,
+          58,
+          58,
+          60
+         ],
+         "team_choice": {
+          "810": [
+           832,
+           823,
+           871,
+           143,
+           845,
+           818
+          ],
+          "813": [
+           832,
+           823,
+           871,
+           143,
+           845,
+           812
+          ],
+          "816": [
+           832,
+           823,
+           871,
+           143,
+           845,
+           815
+          ]
+         },
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "intro": [
+           "{rival_name}: Champion! I knew you'd do it. ...I've been thinking a lot, out here.",
+           "{rival_name}: But first - one more battle. As rivals!"
+          ],
+          "player_won": [
+           "{rival_name}: Yeah... you really are the Champion."
+          ],
+          "player_lost": [
+           "{rival_name}: Ha! Don't let the title go to your head!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "beat_galar_champion",
+        "not:gl_pg_hop1"
+       ],
+       "_from_event": "galar_pg_hop1"
+      },
+      {
+       "text": "Hop",
+       "action": "EVENT",
+       "_look": "sheet:gl_hop.png",
+       "event": {
+        "flag": "gl_pg_hop_final",
+        "heal": true,
+        "battle": {
+         "name": "{rival_name}",
+         "class": "PKMN_TRAINER",
+         "sprite": "{rival_character}",
+         "is_boss_battle": true,
+         "team": [
+          832,
+          143,
+          871,
+          823,
+          818,
+          889
+         ],
+         "levels": [
+          69,
+          68,
+          68,
+          69,
+          70,
+          70
+         ],
+         "team_choice": {
+          "810": [
+           832,
+           143,
+           871,
+           823,
+           818,
+           889
+          ],
+          "813": [
+           832,
+           143,
+           871,
+           823,
+           812,
+           889
+          ],
+          "816": [
+           832,
+           143,
+           871,
+           823,
+           815,
+           889
+          ]
+         },
+         "rewards": {
+          "balls": 15
+         },
+         "dialogue": {
+          "intro": [
+           "{rival_name}: Zamazenta let me catch it - can you believe it?! One last battle. Everything we've got!"
+          ],
+          "player_won": [
+           "{rival_name}: ...I get it now. I don't want to be Champion. I want to help people and Pokemon - like a Professor!",
+           "Sonia: Then be my assistant!",
+           "{rival_name}: Really?! Yes! ...We'll always be rivals, though. Shake on it!",
+           "Leon: Hop... I'm proud of you."
+          ],
+          "player_lost": [
+           "{rival_name}: Zamazenta and me - unstoppable!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_piers",
+        "not:gl_pg_hop_final",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_pg_hop_final_sw"
+      },
+      {
+       "text": "Hop",
+       "action": "EVENT",
+       "_look": "sheet:gl_hop.png",
+       "event": {
+        "flag": "gl_pg_hop_final",
+        "heal": true,
+        "battle": {
+         "name": "{rival_name}",
+         "class": "PKMN_TRAINER",
+         "sprite": "{rival_character}",
+         "is_boss_battle": true,
+         "team": [
+          832,
+          143,
+          871,
+          823,
+          818,
+          888
+         ],
+         "levels": [
+          69,
+          68,
+          68,
+          69,
+          70,
+          70
+         ],
+         "team_choice": {
+          "810": [
+           832,
+           143,
+           871,
+           823,
+           818,
+           888
+          ],
+          "813": [
+           832,
+           143,
+           871,
+           823,
+           812,
+           888
+          ],
+          "816": [
+           832,
+           143,
+           871,
+           823,
+           815,
+           888
+          ]
+         },
+         "rewards": {
+          "balls": 15
+         },
+         "dialogue": {
+          "intro": [
+           "{rival_name}: Zacian let me catch it - can you believe it?! One last battle. Everything we've got!"
+          ],
+          "player_won": [
+           "{rival_name}: ...I get it now. I don't want to be Champion. I want to help people and Pokemon - like a Professor!",
+           "Sonia: Then be my assistant!",
+           "{rival_name}: Really?! Yes! ...We'll always be rivals, though. Shake on it!",
+           "Leon: Hop... I'm proud of you."
+          ],
+          "player_lost": [
+           "{rival_name}: Zacian and me - unstoppable!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_piers",
+        "not:gl_pg_hop_final",
+        "world:galar_story:version_shield"
+       ],
+       "_from_event": "galar_pg_hop_final"
+      },
+      {
+       "text": "Hop",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hop: Professor Hop... it's got a ring to it, hasn't it?"
+        ]
+       },
+       "_look": "sheet:gl_hop.png",
+       "condition": [
+        "gl_pg_hop_final"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Sonia",
+       "action": "EVENT",
+       "_look": "sheet:gl_sonia.png",
+       "event": {
+        "lines": [
+         "Sonia: There you two are! Congratulations, Champion - and guess what? I'm a Professor now! Gran passed the job on.",
+         "Sonia: Here, a signed copy of my book! Hop's already got one, of course.",
+         "Sonia: Let's put the Rusted Sword and Shield back where they belong.",
+         "(You lay them on the altar again.)",
+         "???: Hold it right there! Those relics belong to us!",
+         "Sordward: We are Sordward and Shielbert - descendants of the first kings of Galar!",
+         "Sordward: Your book is full of lies, Professor. We'll be taking these. Unless..."
+        ],
+        "flag": "gl_pg_brother1",
+        "heal": true,
+        "battle": {
+         "name": "Sordward",
+         "class": "PKMN_TRAINER",
+         "sprite": "sordward.png",
+         "is_boss_battle": true,
+         "team": [
+          865,
+          768,
+          680,
+          625
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "Sordward: Hmph. Keep the sword, then. Brother - we have the shield!",
+           "(Hop lost his battle with Shielbert. The brothers make off with the Rusted Shield; Hop runs after them.)",
+           "Sonia: Meet me at the lab in Wedgehurst!"
+          ],
+          "player_lost": [
+           "Sordward: The sword is ours by right!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_hop1",
+        "not:gl_pg_brother1",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_pg_brother1_sw"
+      },
+      {
+       "text": "Sonia",
+       "action": "EVENT",
+       "_look": "sheet:gl_sonia.png",
+       "event": {
+        "lines": [
+         "Sonia: There you two are! Congratulations, Champion - and guess what? I'm a Professor now! Gran passed the job on.",
+         "Sonia: Here, a signed copy of my book! Hop's already got one, of course.",
+         "Sonia: Let's put the Rusted Sword and Shield back where they belong.",
+         "(You lay them on the altar again.)",
+         "???: Hold it right there! Those relics belong to us!",
+         "Sordward: We are Sordward and Shielbert - descendants of the first kings of Galar!",
+         "Shielbert: Your book is full of lies, Professor. We'll be taking these. Unless..."
+        ],
+        "flag": "gl_pg_brother1",
+        "heal": true,
+        "battle": {
+         "name": "Shielbert",
+         "class": "PKMN_TRAINER",
+         "sprite": "shielbert.png",
+         "is_boss_battle": true,
+         "team": [
+          865,
+          437,
+          870,
+          601
+         ],
+         "levels": [
+          60,
+          60,
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "Shielbert: Hmph. Keep the shield, then. Brother - we have the sword!",
+           "(Hop lost his battle with Sordward. The brothers make off with the Rusted Sword; Hop runs after them.)",
+           "Sonia: Meet me at the lab in Wedgehurst!"
+          ],
+          "player_lost": [
+           "Shielbert: The shield is ours by right!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_hop1",
+        "not:gl_pg_brother1",
+        "world:galar_story:version_shield"
+       ],
+       "_from_event": "galar_pg_shielbert_1"
       }
      ]
     ],
@@ -2638300,7 +2638875,7 @@
      "cccccccccc..........................ccccccccccc",
      "ccccccccccc.........................ccccccccccc",
      "ccccccccccc....cc............ccc....ccccccccccc",
-     "ccccccccccc..c..................c...ccccccccccc",
+     "ccccccccccc..c.........N........c...ccccccccccc",
      "ccccccccccc..ccc.c.........c..c.....ccccccccccc",
      "ccccccccccc..cc..cc........cc.c.c...ccccccccccc",
      "ccccccccccc.......c..........c......ccccccccccc",
@@ -2638391,6 +2638966,45 @@
         "gl_ceremony"
        ]
       }
+     ],
+     [
+      {
+       "text": "Kabu",
+       "action": "EVENT",
+       "_look": "sheet:gl_kabu.png",
+       "event": {
+        "lines": [
+         "Kabu: The pitch is ablaze - a Torkoal that Dynamaxed by itself.",
+         "Kabu: Centiskorch will stand with you. Together!",
+         "(A Dynamax Torkoal glows on the pitch!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 324,
+         "level": 62,
+         "flag": "gl_pg_motostoke"
+        }
+       },
+       "condition": [
+        "gl_pg_turffield",
+        "not:gl_pg_motostoke"
+       ],
+       "_from_event": "galar_pg_motostoke"
+      },
+      {
+       "text": "Kabu",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kabu: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_kabu.png",
+       "condition": [
+        "gl_pg_motostoke",
+        "not:gl_pg_hop_final"
+       ]
+      }
      ]
     ],
     "edge_to": {},
@@ -2638412,7 +2639026,7 @@
       "flag": "gl_bede_met",
       "cast": [
        {
-        "sheet": "kx_schoolboy.png",
+        "sheet": "gl_bede.png",
         "from": [
          23,
          8
@@ -2638575,7 +2639189,7 @@
         "Grunt: Oi! No Challengers past this point!"
        ]
       },
-      "_look": "sheet:kx_punk_m.png",
+      "_look": "sheet:gl_yell_m.png",
       "condition": [
        "gl_registered",
        "not:gl_yell_1"
@@ -2638589,7 +2639203,7 @@
         "Grunt: Oi! No Challengers past this point!"
        ]
       },
-      "_look": "sheet:kx_punk_m.png",
+      "_look": "sheet:gl_yell_m.png",
       "condition": [
        "gl_registered",
        "not:gl_yell_2"
@@ -2638603,7 +2639217,7 @@
         "Grunt: Oi! No Challengers past this point!"
        ]
       },
-      "_look": "sheet:kx_punk_m.png",
+      "_look": "sheet:gl_yell_m.png",
       "condition": [
        "gl_registered",
        "not:gl_yell_3"
@@ -2638643,7 +2639257,7 @@
       "flag": "gl_yell_s1",
       "cast": [
        {
-        "sheet": "kx_punk_m.png",
+        "sheet": "gl_yell_m.png",
         "from": [
          5,
          18
@@ -2638673,7 +2639287,7 @@
       "flag": "gl_yell_s2",
       "cast": [
        {
-        "sheet": "kx_punk_m.png",
+        "sheet": "gl_yell_m.png",
         "from": [
          6,
          18
@@ -2638714,7 +2639328,7 @@
         "stay": true
        },
        {
-        "sheet": "kx_punk_m.png",
+        "sheet": "gl_yell_m.png",
         "from": [
          7,
          18
@@ -2640034,7 +2640648,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_kabu.png",
        "condition": [
         "not:has_fire_badge"
        ]
@@ -2640047,7 +2640661,7 @@
          "Kabu: Your fire burns brighter than mine today. Hammerlocke lies north, past the Wild Area's bridge."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_kabu.png",
        "condition": [
         "has_fire_badge"
        ]
@@ -2640646,7 +2641260,7 @@
       "Bede: The Chairman needs Wishing Pieces, and I'll be the one to find them."
      ]
     },
-    "_look": "sheet:kx_schoolboy.png",
+    "_look": "sheet:gl_bede.png",
     "condition": [
      "gl_bede_mine"
     ]
@@ -2640778,7 +2641392,7 @@
     "flag": "gl_bede_mine_s",
     "cast": [
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        5,
        9
@@ -2641038,7 +2641652,7 @@
     "flag": "gl_r4_milo",
     "cast": [
      {
-      "sheet": "kx_gardener.png",
+      "sheet": "gl_milo.png",
       "from": [
        12,
        8
@@ -2641472,7 +2642086,7 @@
      "ccc.c.................cccc",
      "ccc.............N.....cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc...................cccc",
      "cccc..................cccc",
      "cccc..c.c........ccc..cccc",
@@ -2641557,7 +2642171,47 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png"
-     }
+     },
+     [
+      {
+       "text": "Milo",
+       "action": "EVENT",
+       "_look": "sheet:gl_milo.png",
+       "event": {
+        "lines": [
+         "Milo: Oh, thank goodness! A Dynamax Pokemon came charging into our exhibition match!",
+         "Piers: Nobody Dynamaxed it. It just... grew. Mind yourself.",
+         "{rival_name}: I chased those weirdos here - they got away in the panic. Let's calm it down!",
+         "(A Dynamax Tsareena rages on the pitch!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 763,
+         "level": 62,
+         "flag": "gl_pg_turffield"
+        }
+       },
+       "condition": [
+        "gl_pg_lab1",
+        "not:gl_pg_turffield"
+       ],
+       "_from_event": "galar_pg_turffield"
+      },
+      {
+       "text": "Milo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Milo: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_milo.png",
+       "condition": [
+        "gl_pg_turffield",
+        "not:gl_pg_hop_final"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -2642344,7 +2642998,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_gardener.png",
+       "_look": "sheet:gl_milo.png",
        "condition": [
         "not:has_grass_badge"
        ]
@@ -2642357,7 +2643011,7 @@
          "Milo: That was a lovely battle. You and your Pokemon grow together, just like my crops!"
         ]
        },
-       "_look": "sheet:kx_gardener.png",
+       "_look": "sheet:gl_milo.png",
        "condition": [
         "has_grass_badge"
        ]
@@ -2642580,7 +2643234,7 @@
       "Grunt: Oi! This road's closed. Team Yell's orders!"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:gl_r5_yell_1"
     ]
@@ -2642593,7 +2643247,7 @@
       "Grunt: Turn round, Challenger!"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:gl_r5_yell_2"
     ]
@@ -2642813,7 +2643467,7 @@
     "flag": "gl_r5_yell_s1",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        43,
        34
@@ -2642843,7 +2643497,7 @@
     "flag": "gl_r5_yell_s2",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        43,
        35
@@ -2642969,7 +2643623,7 @@
    "cc.........................cccccc......ccccccccccccccccccccccccccccccc",
    "cc.....k......................ccN......ccccccccccccccccccccccccccccccc",
    "cc.............................c.......ccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc.ccc..............ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.ccc...N..........ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc.cccccc...........ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc.ccccccc.....c..N.ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...ccccccc.........ccccccccccccccccccccccccccccccc",
@@ -2643041,7 +2643695,7 @@
       "Grunt: Marnie'll win the Champion Cup! You'll see!"
      ]
     },
-    "_look": "sheet:kx_punk_m.png"
+    "_look": "sheet:gl_yell_m.png"
    },
    {
     "text": "Sailor",
@@ -2643168,6 +2643822,21 @@
     }
    },
    {
+    "text": "Stall keeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_man.png",
+    "condition": [
+     "gl_hb_d3",
+     "not:gl_hb_d3_done"
+    ],
+    "event": {
+     "lines": [
+      "Stall keeper: My lunch! Green roof - that's my stall's awning, see? Ha!"
+     ],
+     "flag": "gl_hb_d3_done"
+    }
+   },
+   {
     "text": "Fisher",
     "action": "EVENT",
     "event": {
@@ -2643218,7 +2643887,7 @@
       "Grunt: No one's going in the mine. Not till you've got the Water Badge - Marnie's orders! ...Well, our orders."
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:has_water_badge"
     ]
@@ -2643231,7 +2643900,7 @@
       "Grunt: No one's going in the mine. Not till you've got the Water Badge - Marnie's orders! ...Well, our orders."
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:has_water_badge"
     ]
@@ -2643368,7 +2644037,7 @@
      "ccc.c.................cccc",
      "ccc.................N.cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc...................cccc",
      "cccc..................cccc",
      "cccc..c.c........ccc..cccc",
@@ -2643475,6 +2644144,45 @@
         "gl_hu_ball_guy"
        ]
       }
+     ],
+     [
+      {
+       "text": "Nessa",
+       "action": "EVENT",
+       "_look": "sheet:gl_nessa.png",
+       "event": {
+        "lines": [
+         "Nessa: You came! Something's gone wild on my pitch - a Gyarados, huge!",
+         "Nessa: Drednaw and I are with you. Let's go!",
+         "(A Dynamax Gyarados thrashes on the pitch!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 130,
+         "level": 62,
+         "flag": "gl_pg_hulbury"
+        }
+       },
+       "condition": [
+        "gl_pg_turffield",
+        "not:gl_pg_hulbury"
+       ],
+       "_from_event": "galar_pg_hulbury"
+      },
+      {
+       "text": "Nessa",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nessa: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_nessa.png",
+       "condition": [
+        "gl_pg_hulbury",
+        "not:gl_pg_hop_final"
+       ]
+      }
      ]
     ],
     "edge_to": {},
@@ -2643579,16 +2644287,116 @@
       ],
       "_from_event": "galar_hu_dinner"
      },
-     {
-      "text": "Chef",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Chef: Fresh off the boats this morning! Nothing beats Hulbury seafood."
-       ]
+     [
+      {
+       "text": "Chef",
+       "action": "EVENT",
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "gl_pg_hop_final",
+        "not:gl_hb_d1"
+       ],
+       "event": {
+        "lines": [
+         "Chef: Champion! My delivery driver's off sick - could you take an order out for me?",
+         "Chef: I didn't get the address... just a clickety-clack down the phone. Like the trains!"
+        ],
+        "flag": "gl_hb_d1"
+       }
       },
-      "_look": "sheet:kx_butler.png"
-     }
+      {
+       "text": "Chef",
+       "action": "EVENT",
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "gl_hb_d1_done",
+        "not:gl_hb_d2"
+       ],
+       "event": {
+        "lines": [
+         "Chef: Delivered! Here - five Nuggets for your trouble.",
+         "Chef: Next one... I heard a cry. Sounded like a swirl! Someone with a Swirlix?"
+        ],
+        "gift_item": {
+         "NUGGET": 5
+        },
+        "flag": "gl_hb_d2"
+       }
+      },
+      {
+       "text": "Chef",
+       "action": "EVENT",
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "gl_hb_d2_done",
+        "not:gl_hb_d3"
+       ],
+       "event": {
+        "lines": [
+         "Chef: Two Big Nuggets, as promised!",
+         "Chef: Last one goes to... a green roof? There's no green roof in Hulbury! Maybe the market?"
+        ],
+        "gift_item": {
+         "BIG_NUGGET": 2
+        },
+        "flag": "gl_hb_d3"
+       }
+      },
+      {
+       "text": "Chef",
+       "action": "EVENT",
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        "gl_hb_d3_done",
+        "not:gl_hb_lucky"
+       ],
+       "event": {
+        "lines": [
+         "Chef: You're a natural! Have this - a Lucky Egg. Your Pokemon will learn twice as fast!"
+        ],
+        "gift_item": {
+         "LUCKY_EGG": 1
+        },
+        "flag": "gl_hb_lucky"
+       }
+      },
+      {
+       "text": "Chef",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Chef: Fresh off the boats this morning! Nothing beats Hulbury seafood."
+        ]
+       },
+       "_look": "sheet:kx_butler.png",
+       "condition": [
+        {
+         "any": [
+          "not:gl_pg_hop_final",
+          "gl_hb_d1"
+         ]
+        },
+        {
+         "any": [
+          "not:gl_hb_d1_done",
+          "gl_hb_d2"
+         ]
+        },
+        {
+         "any": [
+          "not:gl_hb_d2_done",
+          "gl_hb_d3"
+         ]
+        },
+        {
+         "any": [
+          "not:gl_hb_d3_done",
+          "gl_hb_lucky"
+         ]
+        }
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -2643796,7 +2644604,7 @@
      "cc.....cc",
      "cc....ccc",
      "ccc.cN.cc",
-     "ccc.c..cc",
+     "cccNc..cc",
      "cc.....cc",
      "cc....ccc",
      "cccvccccc",
@@ -2643831,6 +2644639,21 @@
        ]
       },
       "_look": "sheet:kx_preschooler_f.png"
+     },
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "_look": "sheet:kx_gentleman.png",
+      "condition": [
+       "gl_hb_d2",
+       "not:gl_hb_d2_done"
+      ],
+      "event": {
+       "lines": [
+        "Gentleman: Ah, dinner! Swirlix and I have been waiting. Splendid service."
+       ],
+       "flag": "gl_hb_d2_done"
+      }
      }
     ],
     "edge_to": {},
@@ -2643937,7 +2644760,7 @@
      "cc.....cc",
      "cc....ccc",
      "ccc.c..cc",
-     "ccc.cN.cc",
+     "cccNcN.cc",
      "cc.....cc",
      "cc....ccc",
      "cccvccccc",
@@ -2643963,6 +2644786,24 @@
     },
     "signs": [],
     "people": [
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "gl_hb_d1",
+       "not:gl_hb_d1_done"
+      ],
+      "event": {
+       "lines": [
+        "Woman: Oh, my seafood order! The trains are so loud here I never hear the door. Take this - an Exp. Candy L!"
+       ],
+       "flag": "gl_hb_d1_done",
+       "gift_item": {
+        "EXP_CANDY_L": 1
+       }
+      }
+     },
      {
       "text": "Woman",
       "action": "EVENT",
@@ -2644548,7 +2645389,7 @@
       ]
      },
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        20,
        34
@@ -2644773,7 +2645614,7 @@
       "Kabu: The Outskirts are just ahead. I will see you at my Gym, Challenger."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:gl_kabu.png",
     "condition": [
      "gl_m2_kabu"
     ]
@@ -2644831,7 +2645672,7 @@
     "flag": "gl_bede_mine2_s",
     "cast": [
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        36,
        11
@@ -2644872,7 +2645713,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        32,
        30
@@ -2644901,7 +2645742,7 @@
     "flag": "gl_m2_kabu",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        14,
        48
@@ -2644917,7 +2645758,7 @@
       ]
      },
      {
-      "sheet": "kx_gentleman.png",
+      "sheet": "gl_kabu.png",
       "from": [
        16,
        49
@@ -2645852,7 +2646693,7 @@
     "flag": "gl_wn_bede",
     "cast": [
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        177,
        39
@@ -2646283,7 +2647124,7 @@
       "Grunt: Route 6's closed! Team Yell's orders! ...Come back later, yeah?"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:gl_hl_sonia"
     ]
@@ -2647119,7 +2647960,7 @@
      "ccc........ccc",
      "cc.........ccc",
      "cc..........cc",
-     "cc..........cc",
+     "cc.....N....cc",
      "cc..........cc",
      "cc..........cc",
      "cc..........cc",
@@ -2647130,7 +2647971,7 @@
      "ccNc.......ccc",
      "ccNc.......ccc",
      "cc.c.......ccc",
-     "ccNc........cc",
+     "ccNc...N....cc",
      "ccc.........cc",
      "cc..........cc",
      "cc..........cc",
@@ -2647165,6 +2648006,56 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sonia: The lift to the Energy Plant's sealed tight. Calm the other stadiums first!"
+        ]
+       },
+       "_look": "sheet:gl_sonia.png",
+       "condition": [
+        "gl_pg_lab2",
+        {
+         "any": [
+          "not:gl_pg_stow",
+          "not:gl_pg_ballonlea",
+          "not:gl_pg_circhester",
+          "not:gl_pg_hammerlocke"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Professor Sonia",
+       "action": "EVENT",
+       "_look": "sheet:gl_sonia.png",
+       "event": {
+        "lines": [
+         "Sonia: The lift to the Energy Plant won't open... Yamper - a jolt, please!",
+         "(Yamper's spark opens the doors.)",
+         "Sonia: Go! Stop them!"
+        ],
+        "travel": "HAMMERLOCKE",
+        "land": [
+         "energy_plant",
+         9,
+         24
+        ],
+        "flag": "gl_pg_plant"
+       },
+       "condition": [
+        "gl_pg_stow",
+        "gl_pg_ballonlea",
+        "gl_pg_circhester",
+        "gl_pg_hammerlocke",
+        "not:gl_pg_plant"
+       ],
+       "_from_event": "galar_pg_plant"
+      }
+     ],
      [
       {
        "text": "Ball Guy",
@@ -2647262,7 +2648153,44 @@
       "text": "Shop",
       "action": "SHOP",
       "_look": "sheet:kx_clerk.png"
-     }
+     },
+     [
+      {
+       "text": "Raihan",
+       "action": "EVENT",
+       "_look": "sheet:gl_raihan.png",
+       "event": {
+        "lines": [
+         "Raihan: Haxorus went huge on the pitch. You take it - I'll keep the crowd back!"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 612,
+         "level": 62,
+         "flag": "gl_pg_hammerlocke"
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_hammerlocke"
+       ],
+       "_from_event": "galar_pg_hammerlocke"
+      },
+      {
+       "text": "Raihan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Raihan: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_raihan.png",
+       "condition": [
+        "gl_pg_hammerlocke",
+        "not:gl_pg_hop_final"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room",
@@ -2648159,7 +2649087,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:gl_raihan.png",
        "condition": [
         "not:has_dragon_badge"
        ]
@@ -2648172,7 +2649100,7 @@
          "Raihan: Eight badges! Go and give Leon a battle he'll never forget. And take a selfie for me!"
         ]
        },
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:gl_raihan.png",
        "condition": [
         "has_dragon_badge"
        ]
@@ -2648196,7 +2649124,7 @@
      "cc...............ccccccccc",
      "cc...............ccccccccc",
      "cc..............cccccccccc",
-     "cc..............cccccccccc",
+     "cc.......N......cccccccccc",
      "ccc............ccccccccccc",
      "cccc...........ccccccccccc",
      "ccccc........ccccccccccccc",
@@ -2648207,7 +2649135,7 @@
      "ccccccc....ccccccccccccccc",
      "ccccccc....ccccccccccccccc",
      "ccccccc....ccccccccccccccc",
-     "ccccccc....ccccccccc....cc",
+     "ccccccc...Nccccccccc....cc",
      "ccccccc....ccccccc......cc",
      "ccc..................ccccc",
      "ccc......v........cccccccc",
@@ -2648344,8 +2649272,105 @@
        },
        "_look": "sheet:gl_rose.png",
        "condition": [
-        "gl_eternatus"
+        "gl_eternatus",
+        "not:beat_galar_champion"
        ]
+      }
+     ],
+     [
+      {
+       "text": "Sordward",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "event": {
+        "flag": "gl_pg_brother2",
+        "heal": true,
+        "battle": {
+         "name": "Sordward",
+         "class": "PKMN_TRAINER",
+         "sprite": "sordward.png",
+         "is_boss_battle": true,
+         "team": [
+          865,
+          768,
+          680,
+          625
+         ],
+         "levels": [
+          64,
+          64,
+          64,
+          64
+         ],
+         "rewards": {
+          "balls": 12
+         },
+         "dialogue": {
+          "intro": [
+           "Sordward: We Dynamaxed the stadiums' Pokemon to test it. Now my brother's on the roof with the legend of the shield. When it rampages, Galar will see its heroes are frauds!"
+          ],
+          "player_won": [
+           "Sordward: Too late! Listen - the howl from the roof!"
+          ],
+          "player_lost": [
+           "Sordward: Royalty prevails!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_plant",
+        "not:gl_pg_brother2",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_pg_brother2_sw"
+      },
+      {
+       "text": "Shielbert",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "event": {
+        "flag": "gl_pg_brother2",
+        "heal": true,
+        "battle": {
+         "name": "Shielbert",
+         "class": "PKMN_TRAINER",
+         "sprite": "shielbert.png",
+         "is_boss_battle": true,
+         "team": [
+          865,
+          437,
+          870,
+          601
+         ],
+         "levels": [
+          64,
+          64,
+          64,
+          64
+         ],
+         "rewards": {
+          "balls": 12
+         },
+         "dialogue": {
+          "intro": [
+           "Shielbert: We Dynamaxed the stadiums' Pokemon to test it. Now my brother's on the roof with the legend of the sword. When it rampages, Galar will see its heroes are frauds!"
+          ],
+          "player_won": [
+           "Shielbert: Too late! Listen - the howl from the roof!"
+          ],
+          "player_lost": [
+           "Shielbert: Royalty prevails!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_plant",
+        "not:gl_pg_brother2",
+        "world:galar_story:version_shield"
+       ],
+       "_from_event": "galar_pg_shielbert_2"
       }
      ],
      {
@@ -2648360,6 +2649385,27 @@
       "condition": [
        "not:gl_ep_rose"
       ]
+     },
+     {
+      "text": "Lift",
+      "action": "EVENT",
+      "_look": "sheet:kx_worker_1.png",
+      "event": {
+       "lines": [
+        "(The lift rises to the Energy Plant's roof.)"
+       ],
+       "travel": "HAMMERLOCKE",
+       "land": [
+        "summit",
+        15,
+        25
+       ]
+      },
+      "condition": [
+       "gl_pg_brother2",
+       "not:gl_pg_piers"
+      ],
+      "_from_event": "galar_pg_roof"
      }
     ],
     "edge_to": {},
@@ -2648379,13 +2649425,13 @@
      "cccc.......................cccc",
      "cccc.......................cccc",
      "cccc........................ccc",
-     "ccc.........................ccc",
+     "ccc............N............ccc",
      "ccc.........................ccc",
      "ccc............N............ccc",
      "cc...........................cc",
+     "cc................N..........cc",
      "cc...........................cc",
-     "cc...........................cc",
-     "cc.............N.............cc",
+     "cc..........N..N.............cc",
      "ccc.........................ccc",
      "cccc.......................cccc",
      "ccccc......................cccc",
@@ -2648421,6 +2649467,114 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Zamazenta",
+       "action": "EVENT",
+       "_look": "mon:889",
+       "event": {
+        "lines": [
+         "Shielbert: Behold! Zamazenta, maddened by Galar particles! Only you can stop it!",
+         "(Zamazenta charges!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 889,
+         "level": 70,
+         "flag": "gl_pg_mad"
+        }
+       },
+       "condition": [
+        "gl_pg_brother2",
+        "not:gl_pg_mad",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_pg_mad_sw"
+      },
+      {
+       "text": "Zacian",
+       "action": "EVENT",
+       "_look": "mon:888",
+       "event": {
+        "lines": [
+         "Sordward: Behold! Zacian, maddened by Galar particles! Only you can stop it!",
+         "(Zacian charges!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 888,
+         "level": 70,
+         "flag": "gl_pg_mad"
+        }
+       },
+       "condition": [
+        "gl_pg_brother2",
+        "not:gl_pg_mad",
+        "world:galar_story:version_shield"
+       ],
+       "_from_event": "galar_pg_zacian"
+      },
+      {
+       "text": "Zacian",
+       "action": "EVENT",
+       "_look": "mon:888",
+       "event": {
+        "lines": [
+         "(Zamazenta lunges at Hop - and Zacian streaks down between them! Zamazenta flees.)",
+         "{rival_name}: I'll take the shield back to the altar. Maybe it'll calm down...",
+         "(Zacian, crowned, turns to face you. It wants to battle!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 8001,
+         "level": 70,
+         "flag": "gl_pg_crowned",
+         "catch": true
+        }
+       },
+       "condition": [
+        "gl_pg_mad",
+        {
+         "any": [
+          "not:gl_pg_crowned",
+          "legend_back:gl_pg_crowned"
+         ]
+        },
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_pg_crowned_sw"
+      },
+      {
+       "text": "Zamazenta",
+       "action": "EVENT",
+       "_look": "mon:889",
+       "event": {
+        "lines": [
+         "(Zacian lunges at Hop - and Zamazenta crashes down between them! Zacian flees.)",
+         "{rival_name}: I'll take the sword back to the altar. Maybe it'll calm down...",
+         "(Zamazenta, crowned, turns to face you. It wants to battle!)"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 8002,
+         "level": 70,
+         "flag": "gl_pg_crowned",
+         "catch": true
+        }
+       },
+       "condition": [
+        "gl_pg_mad",
+        {
+         "any": [
+          "not:gl_pg_crowned",
+          "legend_back:gl_pg_crowned"
+         ]
+        },
+        "world:galar_story:version_shield"
+       ],
+       "_from_event": "galar_pg_zamazenta"
+      }
+     ],
      [
       {
        "text": "Eternatus",
@@ -2648494,6 +2649648,56 @@
        "_from_event": "galar_eternatus_catch"
       }
      ],
+     [
+      {
+       "text": "Shielbert",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Shielbert: The Galar particles will drive it wild! Watch the 'hero' fall!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "gl_pg_brother2",
+        "not:gl_pg_mad",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Sordward",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sordward: The Galar particles will drive it wild! Watch the 'hero' fall!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "gl_pg_brother2",
+        "not:gl_pg_mad",
+        "world:galar_story:version_shield"
+       ]
+      }
+     ],
+     {
+      "text": "Piers",
+      "action": "EVENT",
+      "_look": "sheet:gl_piers.png",
+      "event": {
+       "lines": [
+        "Sordward: We... were wrong. Those were true heroes.",
+        "Piers: Right. You two are coming with me to the police.",
+        "(Your phone rings: Hop. \"Come to the Weald - quick!\")"
+       ],
+       "flag": "gl_pg_piers"
+      },
+      "condition": [
+       "gl_pg_crowned",
+       "not:gl_pg_piers"
+      ],
+      "_from_event": "galar_pg_piers"
+     },
      {
       "text": "Leon",
       "action": "EVENT",
@@ -2648559,7 +2649763,7 @@
     "flag": "gl_hl_rose",
     "cast": [
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        84,
        36
@@ -2648656,7 +2649860,7 @@
     "flag": "gl_hl_opal",
     "cast": [
      {
-      "sheet": "kx_veteran_f.png",
+      "sheet": "gl_opal.png",
       "from": [
        82,
        40
@@ -2648672,7 +2649876,7 @@
       ]
      },
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        83,
        41
@@ -2648840,7 +2650044,7 @@
     "flag": "gl_hl_plant_s",
     "cast": [
      {
-      "sheet": "kx_ace_m.png",
+      "sheet": "gl_raihan.png",
       "from": [
        83,
        38
@@ -2649096,7 +2650300,7 @@
     "flag": "gl_r6_yell_s1",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        13,
        54
@@ -2649171,7 +2650375,7 @@
       ]
      },
      {
-      "sheet": "kx_veteran_f.png",
+      "sheet": "gl_opal.png",
       "from": [
        18,
        53
@@ -2649907,7 +2651111,7 @@
      "ccc.c..N..............cccc",
      "ccc...................cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc...................cccc",
      "cccc..................cccc",
      "cccc..c.c......N.ccc..cccc",
@@ -2649994,6 +2651198,43 @@
       "_look": "sheet:kx_schoolboy.png",
       "no_tag": true
      },
+     [
+      {
+       "text": "Allister",
+       "action": "EVENT",
+       "_look": "sheet:gl_allister.png",
+       "event": {
+        "lines": [
+         "Allister: ...It's a Dusknoir. It got big all by itself. Please... help it."
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 477,
+         "level": 62,
+         "flag": "gl_pg_stow"
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_stow"
+       ],
+       "_from_event": "galar_pg_stow"
+      },
+      {
+       "text": "Allister",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Allister: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_allister.png",
+       "condition": [
+        "gl_pg_stow",
+        "not:gl_pg_hop_final"
+       ]
+      }
+     ],
      [
       {
        "text": "Ball Guy",
@@ -2650678,7 +2651919,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_teenager.png",
+       "_look": "sheet:gl_allister.png",
        "condition": [
         "not:world:galar_story:badge_stow"
        ]
@@ -2650691,7 +2651932,7 @@
          "Allister: ...You won. The ghosts like you. Ballonlea's through the Tangle."
         ]
        },
-       "_look": "sheet:kx_teenager.png",
+       "_look": "sheet:gl_allister.png",
        "condition": [
         "world:galar_story:badge_stow"
        ]
@@ -2650727,7 +2651968,7 @@
      "ccc.c..N..............cccc",
      "ccc...................cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc...................cccc",
      "cccc..................cccc",
      "cccc..c.c......N.ccc..cccc",
@@ -2650814,6 +2652055,43 @@
       "_look": "sheet:kx_schoolboy.png",
       "no_tag": true
      },
+     [
+      {
+       "text": "Bea",
+       "action": "EVENT",
+       "_look": "sheet:gl_bea.png",
+       "event": {
+        "lines": [
+         "Bea: A Conkeldurr - it Dynamaxed by itself and won't stop. Together, then!"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 534,
+         "level": 62,
+         "flag": "gl_pg_stow"
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_stow"
+       ],
+       "_from_event": "galar_pg_stow_sw"
+      },
+      {
+       "text": "Bea",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bea: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_bea.png",
+       "condition": [
+        "gl_pg_stow",
+        "not:gl_pg_hop_final"
+       ]
+      }
+     ],
      [
       {
        "text": "Ball Guy",
@@ -2651598,7 +2652876,7 @@
     "flag": "gl_st_opal_s",
     "cast": [
      {
-      "sheet": "kx_veteran_f.png",
+      "sheet": "gl_opal.png",
       "from": [
        25,
        51
@@ -2651628,7 +2652906,7 @@
     "flag": "gl_st_opal_s",
     "cast": [
      {
-      "sheet": "kx_veteran_f.png",
+      "sheet": "gl_opal.png",
       "from": [
        25,
        51
@@ -2651657,7 +2652935,7 @@
     "flag": "gl_st_bede_s",
     "cast": [
      {
-      "sheet": "kx_schoolboy.png",
+      "sheet": "gl_bede.png",
       "from": [
        12,
        12
@@ -2652198,7 +2653476,7 @@
      "ccc.c.................cccc",
      "ccc...................cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc...................cccc",
      "cccc..................cccc",
      "cccc..c.c......N.ccc..cccc",
@@ -2652310,6 +2653588,68 @@
        "_look": "sheet:kx_schoolgirl.png",
        "condition": [
         "gl_bl_trade"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Bede",
+       "action": "EVENT",
+       "_look": "sheet:gl_bede.png",
+       "event": {
+        "flag": "gl_pg_ballonlea",
+        "heal": true,
+        "battle": {
+         "name": "Gym Leader Bede",
+         "class": "GYM_LEADER",
+         "sprite": "bede.png",
+         "is_boss_battle": true,
+         "team": [
+          303,
+          282,
+          2021,
+          858
+         ],
+         "levels": [
+          61,
+          61,
+          62,
+          63
+         ],
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "intro": [
+           "Bede: The Dynamax Pokemon? I dealt with them myself. What I want is a battle with you!"
+          ],
+          "player_won": [
+           "Bede: ...Fine. Opal would say I've a lot left to learn."
+          ],
+          "player_lost": [
+           "Bede: Ha! A Champion, beaten by a Gym Leader!"
+          ]
+         }
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_ballonlea"
+       ],
+       "_from_event": "galar_pg_bede"
+      },
+      {
+       "text": "Bede",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bede: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_bede.png",
+       "condition": [
+        "gl_pg_ballonlea",
+        "not:gl_pg_hop_final"
        ]
       }
      ],
@@ -2652630,7 +2653970,7 @@
         "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions."
        ]
       },
-      "_look": "sheet:kx_veteran_f.png"
+      "_look": "sheet:gl_opal.png"
      },
      {
       "text": "Gym Trainer Annette",
@@ -2652833,7 +2654173,7 @@
       "flag": "gl_bl_room3",
       "cast": [
        {
-        "sheet": "kx_veteran_f.png",
+        "sheet": "gl_opal.png",
         "from": [
          18,
          22
@@ -2653170,7 +2654510,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:gl_opal.png",
        "condition": [
         "not:has_fairy_badge"
        ]
@@ -2653183,7 +2654523,7 @@
          "Opal: Pink! You've a little pink in you after all, dearie."
         ]
        },
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:gl_opal.png",
        "condition": [
         "has_fairy_badge"
        ]
@@ -2653221,7 +2654561,7 @@
     "flag": "gl_bl_ride_s",
     "cast": [
      {
-      "sheet": "kx_veteran_f.png",
+      "sheet": "gl_opal.png",
       "from": [
        16,
        7
@@ -2653330,7 +2654670,7 @@
       "Grunt: The tunnel's shut! Team Yell's orders. Up Route 8 with you, yeah?"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2653879,7 +2655219,7 @@
       "Grunt: Oi! Nobody's going to Spikemuth!"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "not:gl_r9_yell"
     ]
@@ -2654026,7 +2655366,7 @@
     "flag": "gl_r9_yell_s",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "gl_yell_m.png",
       "from": [
        46,
        48
@@ -2654777,7 +2656117,7 @@
      "ccc.c.................cccc",
      "ccc...................cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc.N.................cccc",
      "cccc..................cccc",
      "cccc..c.c......N.ccc..cccc",
@@ -2654850,6 +2656190,43 @@
        "_look": "sheet:kx_ranger_f.png",
        "condition": [
         "world:galar_story:badge_circhester"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Melony",
+       "action": "EVENT",
+       "_look": "sheet:gl_melony.png",
+       "event": {
+        "lines": [
+         "Melony: A Froslass on my pitch, Dynamaxed and frightened. Gently, now!"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 478,
+         "level": 62,
+         "flag": "gl_pg_circhester"
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_circhester"
+       ],
+       "_from_event": "galar_pg_circhester"
+      },
+      {
+       "text": "Melony",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Melony: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_melony.png",
+       "condition": [
+        "gl_pg_circhester",
+        "not:gl_pg_hop_final"
        ]
       }
      ],
@@ -2656776,7 +2658153,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_pokefan_f.png",
+       "_look": "sheet:gl_melony.png",
        "condition": [
         "not:world:galar_story:badge_circhester"
        ]
@@ -2656789,7 +2658166,7 @@
          "Melony: Well done, love. The restaurant on the west side does a lovely hot meal - go and warm up!"
         ]
        },
-       "_look": "sheet:kx_pokefan_f.png",
+       "_look": "sheet:gl_melony.png",
        "condition": [
         "world:galar_story:badge_circhester"
        ]
@@ -2656825,7 +2658202,7 @@
      "ccc.c.................cccc",
      "ccc...................cccc",
      "ccc...................cccc",
-     "ccc...................cccc",
+     "ccc..........N........cccc",
      "ccc.N.................cccc",
      "cccc..................cccc",
      "cccc..c.c......N.ccc..cccc",
@@ -2656898,6 +2658275,43 @@
        "_look": "sheet:kx_backpacker.png",
        "condition": [
         "world:galar_story:badge_circhester"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Gordie",
+       "action": "EVENT",
+       "_look": "sheet:gl_gordie.png",
+       "event": {
+        "lines": [
+         "Gordie: A Gigalith's gone huge on my pitch. Let's rock it back to size!"
+        ],
+        "world": "galar_story",
+        "boss": {
+         "id": 526,
+         "level": 62,
+         "flag": "gl_pg_circhester"
+        }
+       },
+       "condition": [
+        "gl_pg_lab2",
+        "not:gl_pg_circhester"
+       ],
+       "_from_event": "galar_pg_circhester_sw"
+      },
+      {
+       "text": "Gordie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gordie: Thank you, Champion. The pitch is ours again."
+        ]
+       },
+       "_look": "sheet:gl_gordie.png",
+       "condition": [
+        "gl_pg_circhester",
+        "not:gl_pg_hop_final"
        ]
       }
      ],
@@ -2658318,7 +2659732,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N...cccc",
    "cccccccccccADAcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....N........cccc",
-   "cccccccc..N......N............................................................................................cccc",
+   "cccccccc..N...N..N............................................................................................cccc",
    "cccccccs.........N.........N............N............N..........N..........................N...............N..cccc",
    "cccccccc..............................................N.......................................................cccc",
    "ccccccccccccbccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2658357,7 +2659771,7 @@
     {
      "text": "Gym",
      "action": "GYM",
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:gl_piers.png",
      "condition": [
       "not:has_dark_badge"
      ]
@@ -2658370,7 +2659784,7 @@
        "Piers: That's the gig over. Look after Marnie's dream for her, yeah? She'll be Champion one day."
       ]
      },
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:gl_piers.png",
      "condition": [
       "has_dark_badge"
      ]
@@ -2658399,6 +2659813,69 @@
     },
     "_look": "sheet:kx_worker_1.png"
    },
+   [
+    {
+     "text": "Marnie",
+     "action": "EVENT",
+     "_look": "sheet:gl_marnie.png",
+     "event": {
+      "flag": "gl_pg_marnie",
+      "heal": true,
+      "battle": {
+       "name": "Gym Leader Marnie",
+       "class": "GYM_LEADER",
+       "sprite": "marnie.png",
+       "is_boss_battle": true,
+       "team": [
+        510,
+        454,
+        560,
+        877,
+        861
+       ],
+       "levels": [
+        59,
+        59,
+        59,
+        60,
+        60
+       ],
+       "rewards": {
+        "balls": 10
+       },
+       "dialogue": {
+        "intro": [
+         "Marnie: I'm Spikemuth's Gym Leader now. Fancy an exhibition match, Champion?"
+        ],
+        "player_won": [
+         "Marnie: Still the Champion. Come back an' spar any time."
+        ],
+        "player_lost": [
+         "Marnie: Spikemuth's tougher than it looks."
+        ]
+       }
+      }
+     },
+     "condition": [
+      "gl_pg_hop_final",
+      "not:gl_pg_marnie"
+     ],
+     "_from_event": "galar_pg_marnie"
+    },
+    {
+     "text": "Marnie",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Marnie: Spikemuth's Gym is mine now. Come back an' spar any time."
+      ]
+     },
+     "_look": "sheet:gl_marnie.png",
+     "condition": [
+      "gl_pg_marnie"
+     ]
+    }
+   ],
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
@@ -2658407,7 +2659884,7 @@
       "Grunt: Spikemuth's Gym is the whole street! Get past all of us, then Piers."
      ]
     },
-    "_look": "sheet:kx_punk_m.png"
+    "_look": "sheet:gl_yell_m.png"
    },
    [
     {
@@ -2658446,7 +2659923,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "event": {
      "lines": [
       "Grunt: Welcome to Spikemuth's Gym Challenge! Team Yell style!"
@@ -2658512,7 +2659989,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "event": {
      "lines": [
       "Grunt: My Scrafty's well tough!"
@@ -2658578,7 +2660055,7 @@
    {
     "text": "Grunt and Gym Trainer Joshua",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "event": {
      "lines": [
       "Joshua: Last line before Piers! Two of us, two Pokemon!"
@@ -2659560,7 +2661037,7 @@
     {
      "text": "Piers",
      "action": "EVENT",
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:gl_piers.png",
      "event": {
       "lines": [
        "Piers: Right then. Rose Tower's past the station - the monorail.",
@@ -2659584,7 +2661061,7 @@
        "Piers: Find the staffer in the odd sunglasses. He's got the key."
       ]
      },
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:gl_piers.png",
      "condition": [
       "gl_wy_oleana",
       "not:gl_wy_key"
@@ -2659833,7 +2661310,7 @@
       "Grunt: That staffer's been acting funny all day. Odd sunglasses an' all!"
      ]
     },
-    "_look": "sheet:kx_punk_m.png",
+    "_look": "sheet:gl_yell_m.png",
     "condition": [
      "gl_wy_oleana",
      "not:gl_wy_key"
@@ -2660193,7 +2661670,7 @@
       "flag": "gl_wy_key_s",
       "cast": [
        {
-        "sheet": "kx_rising_star_m.png",
+        "sheet": "gl_piers.png",
         "from": [
          11,
          24
@@ -2661464,7 +2662941,7 @@
          "Allister: ...Good luck. The mask says hello."
         ]
        },
-       "_look": "sheet:kx_teenager.png",
+       "_look": "sheet:gl_allister.png",
        "condition": [
         "gl_wy_finals",
         "world:galar_story:version_shield"
@@ -2661492,7 +2662969,7 @@
         "Raihan: Leon's mine this year. ...After I beat you, obviously."
        ]
       },
-      "_look": "sheet:kx_ace_m.png",
+      "_look": "sheet:gl_raihan.png",
       "condition": [
        "gl_wy_finals"
       ]
@@ -2661911,7 +2663388,7 @@
       {
        "text": "Bede",
        "action": "EVENT",
-       "_look": "sheet:kx_schoolboy.png",
+       "_look": "sheet:gl_bede.png",
        "event": {
         "flag": "defeated_bede_finals",
         "heal": true,
@@ -2662136,7 +2663613,7 @@
       {
        "text": "Allister",
        "action": "EVENT",
-       "_look": "sheet:kx_teenager.png",
+       "_look": "sheet:gl_allister.png",
        "event": {
         "flag": "defeated_allister_finals",
         "heal": true,
@@ -2662213,7 +2663690,7 @@
       {
        "text": "Raihan",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:gl_raihan.png",
        "event": {
         "flag": "defeated_raihan_finals",
         "heal": true,
@@ -2662577,7 +2664054,7 @@
         "Piers: Nobody gets past us. Go on up."
        ]
       },
-      "_look": "sheet:kx_rising_star_m.png",
+      "_look": "sheet:gl_piers.png",
       "condition": [
        "not:gl_rt_done"
       ]
@@ -2662623,6 +2664100,9 @@
      "55,3": "PP_UP",
      "16,10": "NUGGET",
      "14,39": "RARE_CANDY"
+    },
+    "arrive_as": {
+     "ROOM:battle_tower": "ROOM:rose_lobby"
     }
    },
    "rose_lobby": {
@@ -2662742,7 +2664222,13 @@
      }
     ],
     "edge_to": {},
-    "theme": "room"
+    "theme": "room",
+    "becomes": {
+     "room": "battle_tower",
+     "condition": [
+      "gl_pg_hop_final"
+     ]
+    }
    },
    "rose_office": {
     "art": [
@@ -2663522,6 +2665008,159 @@
       },
       "condition": [],
       "_from_event": "galar_rt_down"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "battle_tower": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc...............ccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccccccc",
+     "ccccccccccccc......c...c.....ccccccccccccccc",
+     "ccccccccccccc...N......c......cccccccccccccc",
+     "cccccccccccc...ccc.....c.ccc...ccccccccccccc",
+     "cccccccccccc.Nc........c.....N.ccccccccccccc",
+     "ccccccccccc.N..........c....c.N.cccccccccccc",
+     "cccccccccc..c..........c.....c..cccccccccccc",
+     "ccccccccccc.....................cccccccccccc",
+     "cccccccccc........................cccccccccc",
+     "cccccccc.c.............c...........ccccccccc",
+     "ccccccccc.........................cccccccccc",
+     "ccccccc.............................cccccccc",
+     "cccccccc...............c...........ccccccccc",
+     "ccccccc................c............cccccccc",
+     "cccccc..............................cccccccc",
+     "cccccc...............................ccccccc",
+     "ccccc..c.ccccN..c........cN.Nccc..cc.ccccccc",
+     "ccccc..cccccc.c.c........c.ccccc.ccc..cccccc",
+     "cccc.c...c....cc...........cc...cc...c.ccccc",
+     "cccc.c.........c................cc...c.ccccc",
+     "cc.cccccccccccccccc.....cccccccccccccccccccc",
+     "ccccccccccccccccccc..^.ccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:plaza"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_BATTLE_TOWER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Receptionist: singles",
+      "action": "EVENT",
+      "_look": "sheet:kx_worker_1.png",
+      "event": {
+       "world": "galar_story",
+       "tower": "gtower"
+      }
+     },
+     [
+      {
+       "text": "Staff",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "event": {
+        "lines": [
+         "Staff: This Type: Null was left here when the tower changed hands. Leon says it's yours, Champion - with its Memories.",
+         "{player_name} received Type: Null!"
+        ],
+        "gift_pokemon": 772,
+        "gift_level": 50,
+        "flag": "gl_bt_type_null"
+       },
+       "condition": [
+        "not:gl_bt_type_null"
+       ],
+       "_from_event": "galar_pg_type_null"
+      },
+      {
+       "text": "Staff",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Staff: Look after that Type: Null. It's been waiting a long time for a trainer."
+        ]
+       },
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "gl_bt_type_null"
+       ]
+      }
+     ],
+     {
+      "text": "Rental desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Staff: Rental teams aren't being lent out yet - bring your own Pokemon!"
+       ]
+      },
+      "_look": "sheet:kx_worker_1.png"
+     },
+     {
+      "text": "Receptionist: doubles",
+      "action": "EVENT",
+      "_look": "sheet:kx_worker_1.png",
+      "event": {
+       "world": "galar_story",
+       "tower": "gtower2"
+      }
+     },
+     {
+      "text": "Battle Tower: items",
+      "action": "BP_SHOP",
+      "shop": "swsh_tower",
+      "_look": "sheet:kx_worker_1.png"
+     },
+     {
+      "text": "Visitor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This used to be Rose Tower! Now it's all battles, all day."
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png",
+      "no_tag": true
+     },
+     {
+      "text": "Visitor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Leon runs the tower now. Win enough in a row and he battles you himself!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png",
+      "no_tag": true
+     },
+     {
+      "text": "Visitor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every win earns Battle Points. The counter on the left takes them."
+       ]
+      },
+      "_look": "sheet:kx_woman.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
