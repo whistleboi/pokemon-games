@@ -894,6 +894,14 @@
       {"mission": "galar_m17", "title": "Kabu's Gym Mission", "say": "Three patches of grass and three Gym Trainers, then Kabu on the pitch."},
       {"mission": "galar_m18", "title": "The Wild Area North", "say": "The Wild Area's northern half, and Bede on the stairs to the Hammerlocke Hills."},
       {"mission": "galar_m19", "title": "Hammerlocke", "say": "Hammerlocke: the Chairman's stadium tour, Leon in the street, and Sonia in the Vault with Raihan's blessing."}
+    ]},
+    {"title": "Ghosts and Fairies", "chapters": [
+      {"mission": "galar_m20", "title": "Route 6", "say": "Route 6's dusty hills, Team Yell twice, and an old woman with a League Card."},
+      {"mission": "galar_m21", "title": "Stow-on-Side", "say": "Stow-on-Side's bazaar, Hop at the stadium stairs, and Opal again."},
+      {"mission": "galar_m22", "title": "Allister's Gym Mission", "say": "A long dark hall full of watching ghosts, then Allister on the pitch."},
+      {"mission": "galar_m23", "title": "The Mural", "say": "Bede and the old mural. Chairman Rose disqualifies him, and Sonia finds something behind it."},
+      {"mission": "galar_m24", "title": "Opal's Gym Mission", "say": "The Glimwood Tangle's glowing mushrooms, Ballonlea, and Opal's quiz in three rooms."},
+      {"mission": "galar_m25", "title": "Back to Hammerlocke", "say": "Opal's ride to Hammerlocke, where she takes Bede on as her apprentice."}
     ]}
   ]
 }
