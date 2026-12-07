@@ -110,6 +110,8 @@ class RouteLive:
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
+            yaw += third_cam.swung(self, self.game)
         self._dl_yaw = yaw
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
