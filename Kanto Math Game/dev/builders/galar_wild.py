@@ -76,7 +76,9 @@ def main():
     """Written into the file's own layout (hand-kept): WILD_AREA's "wild_parts" block after its "weather" line (a row a
     line, a part's tables a line), and the GALAR_WILD_AREA_PERCENTAGES line; run again, it replaces its own block."""
     parts, pct = build()
-    lines = open(AREA, encoding="utf-8", newline="").read().split("\n")
+    raw = open(AREA, encoding="utf-8", newline="").read()
+    nl = "\r\n" if "\r\n" in raw else "\n"   # (the file's own line endings, kept: git may check it out either way)
+    lines = raw.replace("\r\n", "\n").split("\n")
     a = next(i for i, s in enumerate(lines) if s.strip() == '"WILD_AREA": {')
     if any('"wild_parts": {' in s for s in lines[a:a + 60]):
         b = next(i for i in range(a, len(lines)) if '"wild_parts": {' in lines[i])
@@ -95,7 +97,7 @@ def main():
     lines[p] = '  "GALAR_WILD_AREA_PERCENTAGES": %s%s' % (d(pct), "," if lines[p].rstrip().endswith(",") else "")
     out = "\n".join(lines)
     json.loads(out)
-    open(AREA, "w", encoding="utf-8", newline="").write(out)
+    open(AREA, "w", encoding="utf-8", newline="").write(out.replace("\n", nl))
     print("WILD_AREA: %d parts with tables, %d species in the grass" % (len(parts["tables"]), len(pct)))
 
 
