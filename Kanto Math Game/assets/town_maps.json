@@ -2655978,5 +2655978,5012 @@
     17
    ]
   }
+ },
+ "CABO_POCO": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.///.ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc..cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc..cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccc.......cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..../cccc.......c....ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^^ccccc/cc.........c....ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^../ccccc..................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccc/................./.....cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........./ccccccccccccccccccccccccccccccccccccccc..................c......../.....cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/cccccccc/ccccccccccccccccccccccccccccccccccccc............c................/......ccccccccc",
+   "ccccccccccccccccccc^^^^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/..ccc.../cccccccccccccccccccccccccccccccc................c........................ccccccccc",
+   "cccccccccccccc..//^..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccc./.................c........................ccccccccc",
+   "ccccccccc..cc..ccc...c..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccc.///.............../ccccc..........................cccccccc",
+   "cccccccc....c..cc...c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccc...c....ccccc/cccccc/...............................cccccccc",
+   "ccccccc.....c.cc...c.c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccc..cc..ccc............................................ccccccc",
+   "ccccccc.....c.c...c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccc.............................................ccccccc",
+   "ccccccc.....ccc..c..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccc/ccc..............cc...................................................ccccccc",
+   "cccccc....cccc..c....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc..................................................................cccccc",
+   "cccccc.../c..c..cc.............cc......^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....cccccccc.ccccc/cc...............................................................cccccc",
+   "cccccc..c/.....c...............cc......^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...cccccccccccccccc..cc..............................................................cccccc",
+   "cccccc.cc.....c...............c.c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....cccccccccccccccc..ccc..............................................................ccccc",
+   "cccccc.cccc...c...................c......ccccccccccccccccccccccccccccccccccccccccccccccccccccc^c..ccccccc.........cc..cccc.............................................................ccccc",
+   "ccccccccccc..c....................c..........cccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc..............cccccccc.........................................................ccccc",
+   "cccccccc.cc..c....................c............^cccccccccccccccccc.^^^^^^^/^cccccccccccccccc..cc.cccc...................cccccccc/.......................................................cccc",
+   "cccccccc.....c....................c.......c.....^^ccccccccccccccc.........cc^...cccc..^^.//..ccccccc.....................ccccccc/cc.....................................................cccc",
+   "cccc.cccc./.c....c.....cccc.......c...............................cc......c.............cc...cccccc.....................c...cccc..c..c...................................................ccc",
+   "cccc.cccccc.c..........ccccc....N..c..................................................cccc..cccccc..................c.......cccc..c......................................................ccc",
+   "ccc..cccc.c.c...c....ccccccc.......c................................N.......ccc/cccccccccc....ccc...................c.........c..c..c....................................................ccc",
+   "ccc.ccccc...c.......ccccccc........c..........................................................ccc..........cc................//.cc........................................................cc",
+   "ccc.ccccc...c........ccccc.c......................................................c......N...ccccc.........cc...............ccccc.........................................................cc",
+   "ccc.cccc....c........ccccc...................................................................ccc.............cccccc........cc.............................................................cc",
+   "ccc.///.....c........cccAD.........c.....................................................................cc..cc...c........cc..............................................................c",
+   "cc..ccc.....c........ccc..c........c.........................................................cc.........cc...cc...c.......cc...............................................................c",
+   "cc..ccc..............cccccc........c........................................................ccc........cc....cc...c.......cc...............................................................c",
+   "cc..ccc......c........ccccc........c.......................................................cccc........ccc.c.cc...cc....../.................................................................",
+   "cc..cccc.....c........ccccc.........cc...............cc...................................ccccc........c...c.......c......c.................................................................",
+   "ccc.cccc......c........ccc..........cc.......c.cccccccccccc..c..........................NNcccc......N..cc.cBDB.....c......c.................................................................",
+   "ccc.ccccc.....c.....................ccccccccccccccccccccccccccc..ccc.....................cccccc........c...ccc.....c......c.............N..................................................c",
+   "c.c/ccccc......c...................cccccccccccccccccccccccccccc/ccccccc...................ccccc........cc...ccc...c....c..c................................................................c",
+   "c../ccccc/cccc..c.................c.ccccccccccccccccccccccccccc/cccccc.cccc.................ccc........cc.....c...c.......c................................................................c",
+   "c../ccccc/ccccc.c...............c...cccccccc....cccc........ccc/cccccc/ccccccc...............cc.........cc....c...c...c..//................................................................c",
+   "cc..ccccc/ccccccc.c..c..........c...ccccccc............................ccccccc/c.............ccc.cc......cc...ccccc......cc................................................................c",
+   "ccccccc....cccccc/.c...............cccccc.................................cccc/cc............ccc.cc.........c.cc...ccccccc................................................................cc",
+   "ccccc.......ccccc..cc..........c.cccccccc...................................../cccc..........ccc.c.........ccc............................................................................cc",
+   "ccccccc......cccc...ccc...N...cccccccccc.......................................ccccccc.......cccc...........c.............................................................................cc",
+   "cccccccc.....cccc....ccc.....cccccccccc.......cccccccccccccccccc...................ccccc...ccccccc............cc.ccc......................................................................cc",
+   "cccccccccc....ccc......ccccccccccccccc......cccccccccccccccccccccccccccc.............ccccc..cccccc............ccccccccc..................................................................ccc",
+   "ccccccccccc...cccc.......ccccccccccc.......cccccccccccccccccccccccccccccccccc..........ccc/cccccccc................cc....................................................................ccc",
+   "cccccccccccc...ccc/cc.....ccccccccc.......cccccccccccccccccccccccccccccccccccccccc......../cccccccccc....................................................................................ccc",
+   "cccccccccccccc...c/ccc....ccccccc........ccccccccccccccccccccccccccccccccccccccccc...........ccccccccc............./c..c.................................................................ccc",
+   "ccccccccccccccc.../ccccc/ccccccc.......cccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccc............cc..................................................................ccc",
+   "ccccccccccccccccc...cccc/cccccc.......cccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc.............c.................................................................cccc",
+   "cccccccccccccccccc....cc/ccccc.......ccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc/...........cc.................................................................cccc",
+   "ccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccc..cc.........cc.................................................................cccc",
+   "ccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccc..ccc......cc..................................................................cccc",
+   "cccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccc...cc/cccccc..................................................................cccc",
+   "ccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccc.........cc.................................................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccc........cc.................................................................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc.....ccc.................................................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccc.cc................................................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccc../................................................................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccc......c...............................................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................///....ccc...............................................................cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................c....................................................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................................................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................................................................cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................................................cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................................................cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................................ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................................................ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_ROUTE_1"
+  },
+  "buildings": {
+   "A": "home",
+   "B": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_CABO_POCO.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cp_ball_1",
+    "event": {
+     "lines": [
+      "You found a Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cp_ball_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cp_antidote",
+    "event": {
+     "lines": [
+      "You found an Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_cp_antidote"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cp_ball_2",
+    "event": {
+     "lines": [
+      "You found a Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_cp_ball_2"
+    }
+   },
+   [
+    {
+     "text": "Mum",
+     "action": "EVENT",
+     "_look": "sheet:pm_mom.png",
+     "event": {
+      "lines": [
+       "Nemona: Let me add the Pokedex app to your phone... done!",
+       "{player_name}'s Rotom Phone got the Pokedex app!",
+       "Mum: Here, love - a little pocket money, some Potions and a sandwich for the road."
+      ],
+      "gift_item": {
+       "money": 1000,
+       "POTION": 5
+      },
+      "flag": "pd_sendoff"
+     },
+     "_from_event": "paldea_sendoff",
+     "condition": [
+      "pd_nemona_battled",
+      "not:pd_sendoff"
+     ]
+    },
+    {
+     "text": "Mum",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mum: Off you go to Mesagoza! Poco Path is just up past the white stairs."
+      ]
+     },
+     "_look": "sheet:pm_mom.png",
+     "condition": [
+      "pd_sendoff"
+     ]
+    }
+   ],
+   {
+    "text": "Nemona",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Nemona: Come on, I'll show you the way to Poco Path!"
+     ]
+    },
+    "_look": "sheet:pd_nemona.png",
+    "condition": [
+     "pd_sendoff",
+     "not:pd_balls"
+    ]
+   },
+   [
+    {
+     "text": "Director Clavell",
+     "action": "EVENT",
+     "_look": "sheet:pd_clavell_scarlet.png",
+     "event": {
+      "starter": "PALDEA"
+     },
+     "_from_event": "paldea_starter",
+     "condition": [
+      "pd_clavell",
+      "not:received_starter_paldea",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Director Clavell",
+     "action": "EVENT",
+     "_look": "sheet:pd_clavell_violet.png",
+     "event": {
+      "starter": "PALDEA"
+     },
+     "_from_event": "paldea_starter",
+     "condition": [
+      "pd_clavell",
+      "not:received_starter_paldea",
+      "world:paldea_story:violet"
+     ]
+    },
+    {
+     "text": "Director Clavell",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Clavell: A fine choice. Look after one another!"
+      ]
+     },
+     "_look": "sheet:pd_clavell_scarlet.png",
+     "condition": [
+      "received_starter_paldea",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Director Clavell",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Clavell: A fine choice. Look after one another!"
+      ]
+     },
+     "_look": "sheet:pd_clavell_violet.png",
+     "condition": [
+      "received_starter_paldea",
+      "world:paldea_story:violet"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "flag": "pd_nemona_battled",
+      "heal": true,
+      "battle": {
+       "name": "Nemona",
+       "class": "PKMN_TRAINER",
+       "sprite": "nemona.png",
+       "team": [
+        906
+       ],
+       "levels": [
+        5
+       ],
+       "team_choice": {
+        "906": [
+         909
+        ],
+        "909": [
+         912
+        ],
+        "912": [
+         906
+        ]
+       },
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Nemona: Oh, wow! That was amazing! You're a natural - I knew it!"
+        ],
+        "player_lost": [
+         "Nemona: Good battle! Don't worry, you'll get the hang of it super fast."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_nemona_battle",
+     "condition": [
+      "received_starter_paldea",
+      "not:pd_nemona_battled"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: Your mum's looking for you - she's by my front gate!"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_nemona_battled",
+      "not:pd_sendoff"
+     ]
+    }
+   ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_cp_potion",
+    "event": {
+     "lines": [
+      "You found a Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_cp_potion"
+    }
+   }
+  ],
+  "edge_to": {
+   "174,1": [
+    179,
+    73
+   ],
+   "155,6": [
+    159,
+    79
+   ],
+   "152,7": [
+    156,
+    80
+   ],
+   "153,7": [
+    158,
+    79
+   ],
+   "154,7": [
+    159,
+    79
+   ],
+   "150,8": [
+    155,
+    80
+   ],
+   "151,8": [
+    156,
+    80
+   ],
+   "19,12": [
+    23,
+    85
+   ],
+   "20,12": [
+    25,
+    84
+   ],
+   "21,12": [
+    26,
+    84
+   ],
+   "22,12": [
+    27,
+    84
+   ],
+   "23,12": [
+    28,
+    84
+   ],
+   "24,12": [
+    29,
+    84
+   ],
+   "18,13": [
+    23,
+    85
+   ],
+   "39,20": [
+    45,
+    93
+   ],
+   "97,20": [
+    101,
+    93
+   ],
+   "39,21": [
+    45,
+    94
+   ],
+   "96,21": [
+    100,
+    94
+   ],
+   "95,22": [
+    99,
+    95
+   ],
+   "94,23": [
+    99,
+    95
+   ],
+   "47,25": [
+    53,
+    98
+   ],
+   "67,25": [
+    72,
+    97
+   ],
+   "68,25": [
+    73,
+    97
+   ],
+   "69,25": [
+    74,
+    97
+   ],
+   "70,25": [
+    75,
+    97
+   ],
+   "71,25": [
+    76,
+    97
+   ],
+   "72,25": [
+    77,
+    97
+   ],
+   "73,25": [
+    78,
+    97
+   ],
+   "75,25": [
+    81,
+    98
+   ],
+   "48,26": [
+    53,
+    98
+   ],
+   "49,26": [
+    54,
+    98
+   ],
+   "76,26": [
+    81,
+    98
+   ],
+   "86,26": [
+    91,
+    98
+   ],
+   "87,26": [
+    92,
+    98
+   ]
+  },
+  "inside": {
+   "25,33": "home",
+   "108,38": "nemona_house"
+  },
+  "rooms": {
+   "home": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccc",
+     "c....................ccccccccccccccc",
+     "c........cc.c...c....ccccccccccccccc",
+     "c........cc..ccccc...ccccccccccccccc",
+     "c........c.......c................cc",
+     "c..cccccc..cc....c...cccccccccccc..c",
+     "c..cccccc..cc....c..c...........cc.c",
+     "c..cccccc.cccccc.c..c.ccccc.....c..c",
+     "c..cccccc.cccccc.c..c.ccccc.....c..c",
+     "c.cc.c.cc.cc.c.c.c..c.c...c.....c..c",
+     "c.c..............cccc.c...c....cc..c",
+     "c.c.......N...............cc...c...c",
+     "c.cccccccccccccccc..ccccccc.cccc...c",
+     "c................c..c..............c",
+     "c................c.................c",
+     "cccccccccccccccccccvcccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,33"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_CABO_POCO_HOUSE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mum: Morning, sleepyhead! The Director said he'd come by himself with your papers.",
+         "Mum: He's waiting just outside. Don't keep him waiting on your first day!"
+        ]
+       },
+       "_look": "sheet:pm_mom.png",
+       "condition": [
+        "not:pd_clavell"
+       ]
+      },
+      {
+       "text": "Mum",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mum: Go on down the hill - your new friend Nemona lives in the big house by the sea."
+        ]
+       },
+       "_look": "sheet:pm_mom.png",
+       "condition": [
+        "pd_clavell",
+        "not:received_starter_paldea"
+       ]
+      },
+      {
+       "text": "Mum",
+       "action": "HEAL",
+       "_look": "sheet:pm_mom.png",
+       "condition": [
+        "received_starter_paldea"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:pd_woke"
+      ],
+      "flag": "pd_woke",
+      "cast": [],
+      "call": [
+       "(Your first morning in Paldea. Sunlight pours in from the sea - and today's the first day at the Academy!)"
+      ]
+     }
+    ]
+   },
+   "nemona_house": {
+    "art": [
+     "cccccccccccccccccccccccccccccc",
+     "c............................c",
+     "c......cc.ccccccccccccc......c",
+     "c......cc.............c......c",
+     "c......ccc..c...cc....c......c",
+     "c.....cccc..ccccccc...c......c",
+     "c......ccc..ccccccc...c......c",
+     "c......ccc..ccccc.....c......c",
+     "c.....cccc..ccccc.....c......c",
+     "c.....c................c.....c",
+     "c.....c................c.....c",
+     "c.ccccc................ccccc.c",
+     "c.c........................c.c",
+     "c.c........................c.c",
+     "c.cccccccc..........cccccccc.c",
+     "c.........c........c.........c",
+     "c.........c........c.........c",
+     "c..........cc....cc..........c",
+     "c...........c....c...........c",
+     "c...........cccvcc...........c",
+     "c............................c",
+     "cccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:108,38"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_NEMONA_HOUSE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      22,
+      31,
+      28,
+      37
+     ]
+    },
+    "condition": [
+     "not:pd_clavell",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_clavell",
+    "cast": [
+     {
+      "sheet": "pd_clavell_scarlet.png",
+      "from": [
+       28,
+       32
+      ],
+      "to": "player",
+      "lines": [
+       "Clavell: Ah, good morning! I am Clavell, Director of {academy}.",
+       "Clavell: Your enrolment papers are all in order. Welcome to the Academy!",
+       "Clavell: Every new student gets a partner Pokemon. I've brought three - they're waiting at the big house down the hill.",
+       "Clavell: Shall we? Your neighbour Nemona is expecting us."
+      ],
+      "stay": true,
+      "leave": [
+       99,
+       38
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      95,
+      34,
+      103,
+      42
+     ]
+    },
+    "condition": [
+     "pd_clavell",
+     "not:received_starter_paldea",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_partners_shown",
+    "cast": [
+     {
+      "sheet": "pd_clavell_scarlet.png",
+      "from": [
+       100,
+       38
+      ],
+      "to": "player",
+      "lines": [
+       "Clavell: Here they are! Sprigatito, the Grass Cat Pokemon. Fuecoco, the Fire Croc Pokemon.",
+       "Clavell: And Quaxly, the Duckling Pokemon. Choose the one you'd like as your partner."
+      ],
+      "stay": true,
+      "then": "event:paldea_starter"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      22,
+      31,
+      28,
+      37
+     ]
+    },
+    "condition": [
+     "not:pd_clavell",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_clavell",
+    "cast": [
+     {
+      "sheet": "pd_clavell_violet.png",
+      "from": [
+       28,
+       32
+      ],
+      "to": "player",
+      "lines": [
+       "Clavell: Ah, good morning! I am Clavell, Director of {academy}.",
+       "Clavell: Your enrolment papers are all in order. Welcome to the Academy!",
+       "Clavell: Every new student gets a partner Pokemon. I've brought three - they're waiting at the big house down the hill.",
+       "Clavell: Shall we? Your neighbour Nemona is expecting us."
+      ],
+      "stay": true,
+      "leave": [
+       99,
+       38
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      95,
+      34,
+      103,
+      42
+     ]
+    },
+    "condition": [
+     "pd_clavell",
+     "not:received_starter_paldea",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_partners_shown",
+    "cast": [
+     {
+      "sheet": "pd_clavell_violet.png",
+      "from": [
+       100,
+       38
+      ],
+      "to": "player",
+      "lines": [
+       "Clavell: Here they are! Sprigatito, the Grass Cat Pokemon. Fuecoco, the Fire Croc Pokemon.",
+       "Clavell: And Quaxly, the Duckling Pokemon. Choose the one you'd like as your partner."
+      ],
+      "stay": true,
+      "then": "event:paldea_starter"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "received_starter_paldea",
+     "not:pd_nemona_met"
+    ],
+    "flag": "pd_nemona_met",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       100,
+       39
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Hiya! I'm Nemona - your neighbour, and a student at the Academy too!",
+       "Nemona: Then I'll take this one. Ooh, I can't wait - let's battle! Meet me on my back court!"
+      ],
+      "leave": [
+       135,
+       39
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      132,
+      36,
+      138,
+      42
+     ]
+    },
+    "condition": [
+     "received_starter_paldea",
+     "not:pd_nemona_battled"
+    ],
+    "flag": "pd_nemona_battle_on",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       136,
+       39
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Ready? Our very first battle - let's go!"
+      ],
+      "stay": true,
+      "then": "event:paldea_nemona_battle"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      85,
+      35,
+      91,
+      41
+     ]
+    },
+    "condition": [
+     "pd_nemona_battled",
+     "not:pd_sendoff"
+    ],
+    "flag": "pd_sendoff_on",
+    "cast": [
+     {
+      "sheet": "pm_mom.png",
+      "from": [
+       88,
+       38
+      ],
+      "to": "player",
+      "lines": [
+       "Mum: There you are! Nemona told me all about your battle!"
+      ],
+      "stay": true,
+      "then": "event:paldea_sendoff"
+     }
+    ]
+   }
+  ]
+ },
+ "PALDEA_ROUTE_1": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...........ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..c.......cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.....ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....D.....c......cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...N......c.cc...cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc.../ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............cccc./ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............c.cccc./ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^......c.....cccccc....c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.......c.....cccccc....c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^........ccccccccccc....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...............cccc.....cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccc....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccc/.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............../ccccc.....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............c/...c.......^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.//........cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc......c.....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................//..cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cc.ccc/cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc.cc..cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccc...cc....^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccc.....cc./.^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccc......../cc^cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccc....c.......^ccccccccccccccccccccccccccccccccccccccccccccccccccccc......c........................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc.......cccc............^cccccccccccccccccccccccccccccccccccccccccccccccccccc........c.......................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cc......ccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cc......ccccc.............^ccccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccc..............^ccccccccccccccccccccccccccccccccccccccccccccccc...................................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccc..............^cccccccccccccccccccccccccccccccccccccccccccccc.....c..............................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................///.cc................^cccccccccccccccccccccccccccccccccccccccccccc.....................................ccccccccccc",
+   "ccccccc.....cccccccccccccccccccccccccccccccccc................................ccccc.................^ccccccccccccccccccccccccccccccccccccccccccc......................................ccccccccccc",
+   "ccccccc......cccccccccccccccccccccccccccc....................................cccccc..................^ccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccc",
+   "cccccccc.......cccccccccccccccccccccccc......................................ccccc....................cccccccccccccccccccccccccccccccccccccccc.......................................cccccccccccc",
+   "ccccccccc.......ccccccccccccccccccccccc...................................ccccccc.....................ccccccccccccccccccccccccccccccccccccccc......................N.................cccccccccccc",
+   "ccccccccc........ccccccccccccccc.........................................ccccccc.................c....cc^cccccccccccccccccccccccccccccccccccc........................................cccccccccccc",
+   "cccccccccc........ccccccccccccc.........................................ccccccc......................../^ccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
+   "ccc.cccccc........cccccccccc..........................................cccccc.//........................ccccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
+   "ccc.ccccccc......//..cccccc...........................................///....cc........................ccccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
+   "ccc.cccccccc....cc...cccccc..........................................cccc....cc.........................cccccccccccccccccccccccccccccccccccc.........................................cccccccccccc",
+   "ccc.ccccccccc...cc....ccccc..........................................cccc....cc...........................ccccccccccccccccccccccccccccccccc........................c.................cccccccccccc",
+   "ccc.ccccccccc...cc........//.......................................cccccccccccc..............................ccccccccccccccccc^^^^^^^cccccc..........................................cccccccccccc",
+   "cc..cccccccccc...cc.......ccc.......cc............................cccc....ccc.................................^cccccccccc^^^^^.......cccccc..........................................cccccccccccc",
+   "cc...cccccccccc..cc........ccc.......c...........................ccc.....cc....................................^cccc^^^^^.............ccccc..........................................cccccccccccc",
+   "cc...ccccccccccc../........ccc...c............................cccc.......................................c......^^^^..................ccccc...................................//.....cccccccccccc",
+   "cc...ccccccccccc............ccc..............................cccc....../c.......c..c...................................................cccc/ccccccccccccccc/cccc.cccccccccccccccc....cccccccccccc",
+   "cc...ccccccccccccccc........cccc.............................///......c/........c..c....................................................ccc/ccccccccccccccc/cccc.cccccccccccccccc...ccccccccccccc",
+   "c.....cccccccccccccc.........cccc............................ccc.....cc..................................................................cc/ccccccccccccccc/cccc.cccccccccccccccc.c.ccccccccccccc",
+   "c.....ccccccccccccccc........cccc/c.........................cccc.....c......................................................................cccccccccccccc.......ccccccccccccccccc..ccccccccccccc",
+   "c......cccccccccccccc.........ccc/cc........................ccc.....cc................................................................................................cccccccccccc..ccccccccccccc",
+   "c........///....///.cc..........c/ccc......................cccc....//.............................................N.....................................................ccccccccccc.ccccccccccccc",
+   "c................cc..c/c..........ccc.....................ccccc....c.....................................................................................................ccccccccc..ccccccccccccc",
+   ".........ccc.....cc..c.cc.........ccc....................cccc....ccc.....................................................................................................ccccccccc..ccccccccccccc",
+   "..........cc......cc.c..c..........///...................///...ccc.....................................................................................................c.ccccccccc..ccccccccccccc",
+   "...........c......ccc...c..........ccc..................ccc....cc......................................................................................................c.cccccccccc.ccccccccccccc",
+   "c..........c......cc................cccc.................cc....c.........................................................................................................ccccccccccvccccccccccccc",
+   "cc........./..............//.........ccc/................cc..../....................................................c...................................................ccccccccccccccccccccccccc",
+   "cc.........c.......cc......ccc.........c/cc..............cc....c................................................c...c..................................................cccccccccccccccccccccccccc",
+   "ccc........c.......ccc.......ccc......../ccc.............ccc...c................................................c...............................................ccccccccccccccccccccccccccccccccc",
+   "cccc.......c.......ccccc.......cc.........cc.............///..cc............................................................................................ccc.ccccccccccccccccccccccccccccccccc",
+   "ccccc......c........cc.cc........./c.......c.............ccc..cccc..........................c............................................................cc..cc/ccccccccccccccccccccccccccccccccc",
+   "ccccc......cc.......cc...c.........cc......cc.......c....ccc...ccc.....................................ccccccc........................................cc..ccccvvccccccccccccccccccccccccccccccccc",
+   "cccccc....../.......//....cccc.......ccc/..ccc.....cc....ccc...../....................................ccccccccccccc................................ccc..//.vvcccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....c.......cc.......c........../c..cc/...........ccc....c...........N.......................cccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....c.......ccccc/ccccc..........cc..c/c...........cc....cc.........................../ccc..ccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....c........cccc/..cccccc........c....ccc..........c...cccc.........................c/ccc..cccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc...c.......ccc.vvvvvvc../........c.....cccc.......//...cc.c............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc.cc.....cccc.vccccccccccccccccc.c.....cccc...cccccc..ccc.cc.........................c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...c..ccccccccc....ccc../......N..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc/c.........cc......ccc................../...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc./..........cc......c................c..c.........../ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc/.c.../...........ccc..................c............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..cccc.c.c......cccc..................cc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc........c..c...cccccc..................c.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc......cccc/ccccc................./...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccv..................../............c.....c.........ccc...vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccv.....ccc.........ccc....c........c...............cccc.vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.............ccc..c.....cc/.c....c...............ccccvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc....................../......c..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc.........ccvvvvvvvcv.........c/ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccvv/...cc.......c.cccccccccccvccc...cccvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "INLET_GROTTO",
+   "v": "CABO_POCO"
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_POCO_PATH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Nemona",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Nemona: Look - from the top you can see Mesagoza! Los Platos is the first town on the way. Let's go!"
+     ]
+    },
+    "_look": "sheet:pd_nemona.png",
+    "condition": [
+     "pd_legend",
+     "not:pd_lp"
+    ]
+   },
+   [
+    {
+     "text": "Koraidon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It nudges you towards the cave. It wants you to follow.)"
+      ]
+     },
+     "_look": "mon:1007",
+     "condition": [
+      "pd_beach",
+      "not:pd_houndoom",
+      "world:paldea_story:scarlet"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Miraidon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It nudges you towards the cave. It wants you to follow.)"
+      ]
+     },
+     "_look": "mon:1008",
+     "condition": [
+      "pd_beach",
+      "not:pd_houndoom",
+      "world:paldea_story:violet"
+     ],
+     "no_tag": true
+    }
+   ],
+   {
+    "text": "Nemona",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Nemona: The lighthouse is just past here. Did you hear that? Something cried out by the cliffs..."
+     ]
+    },
+    "_look": "sheet:pd_nemona.png",
+    "condition": [
+     "pd_more_balls",
+     "not:pd_fell"
+    ]
+   },
+   {
+    "text": "Lechonk",
+    "action": "EVENT",
+    "_look": "mon:915",
+    "no_tag": true,
+    "condition": [
+     "pd_balls",
+     "not:pd_lechonk"
+    ],
+    "event": {
+     "world": "galar_story",
+     "wild_fixed": [
+      915,
+      3
+     ],
+     "flag": "pd_lechonk"
+    }
+   },
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "lines": [
+       "Nemona: Here, have some Poke Balls! Let's see you catch something."
+      ],
+      "gift_item": {
+       "balls": 5
+      },
+      "flag": "pd_balls"
+     },
+     "_from_event": "paldea_balls",
+     "condition": [
+      "pd_sendoff",
+      "not:pd_balls"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: See that Lechonk snuffling about over there? Go for it!"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_balls",
+      "not:pd_lechonk"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "lines": [
+       "Nemona: Nice catch! Take these too - you'll want plenty out here."
+      ],
+      "gift_item": {
+       "balls": 10
+      },
+      "flag": "pd_more_balls"
+     },
+     "_from_event": "paldea_more_balls",
+     "condition": [
+      "pd_lechonk",
+      "not:pd_more_balls"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: Catch whatever you like! Meet me by the lighthouse up the path when you're ready."
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_more_balls",
+      "not:pd_fell"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {
+   "170,7": [
+    85,
+    36
+   ],
+   "170,8": [
+    85,
+    37
+   ],
+   "170,9": [
+    85,
+    38
+   ],
+   "170,10": [
+    85,
+    39
+   ],
+   "170,11": [
+    85,
+    40
+   ],
+   "171,12": [
+    86,
+    41
+   ],
+   "171,13": [
+    86,
+    42
+   ],
+   "171,14": [
+    86,
+    43
+   ],
+   "171,15": [
+    86,
+    44
+   ],
+   "171,16": [
+    86,
+    45
+   ],
+   "171,17": [
+    86,
+    46
+   ],
+   "170,18": [
+    85,
+    47
+   ],
+   "169,19": [
+    84,
+    48
+   ],
+   "169,20": [
+    84,
+    49
+   ],
+   "83,21": [
+    0,
+    50
+   ],
+   "168,21": [
+    83,
+    50
+   ],
+   "83,22": [
+    0,
+    51
+   ],
+   "167,22": [
+    82,
+    51
+   ],
+   "83,23": [
+    0,
+    52
+   ],
+   "166,23": [
+    81,
+    52
+   ],
+   "84,24": [
+    0,
+    52
+   ],
+   "85,24": [
+    2,
+    53
+   ],
+   "86,25": [
+    2,
+    53
+   ],
+   "87,25": [
+    4,
+    54
+   ],
+   "88,26": [
+    4,
+    54
+   ],
+   "89,26": [
+    6,
+    55
+   ],
+   "90,27": [
+    7,
+    56
+   ],
+   "96,31": [
+    13,
+    60
+   ],
+   "97,32": [
+    13,
+    60
+   ],
+   "98,32": [
+    15,
+    61
+   ],
+   "97,33": [
+    14,
+    62
+   ],
+   "97,34": [
+    14,
+    63
+   ],
+   "96,35": [
+    13,
+    64
+   ],
+   "96,39": [
+    13,
+    68
+   ],
+   "96,40": [
+    13,
+    69
+   ],
+   "97,41": [
+    14,
+    70
+   ],
+   "97,42": [
+    14,
+    71
+   ],
+   "97,43": [
+    14,
+    72
+   ],
+   "98,44": [
+    15,
+    73
+   ],
+   "98,45": [
+    15,
+    74
+   ],
+   "99,46": [
+    16,
+    75
+   ],
+   "99,47": [
+    16,
+    76
+   ],
+   "100,48": [
+    17,
+    77
+   ],
+   "100,49": [
+    17,
+    78
+   ],
+   "101,50": [
+    17,
+    78
+   ],
+   "104,53": [
+    21,
+    82
+   ],
+   "104,54": [
+    21,
+    83
+   ],
+   "126,59": [
+    41,
+    88
+   ],
+   "127,59": [
+    43,
+    87
+   ],
+   "128,59": [
+    44,
+    87
+   ],
+   "129,59": [
+    45,
+    87
+   ],
+   "130,59": [
+    46,
+    87
+   ],
+   "131,59": [
+    47,
+    87
+   ],
+   "132,59": [
+    48,
+    87
+   ],
+   "110,60": [
+    27,
+    89
+   ],
+   "121,60": [
+    36,
+    89
+   ],
+   "122,60": [
+    38,
+    88
+   ],
+   "123,60": [
+    39,
+    88
+   ],
+   "124,60": [
+    40,
+    88
+   ],
+   "125,60": [
+    41,
+    88
+   ],
+   "111,61": [
+    28,
+    90
+   ],
+   "116,61": [
+    31,
+    90
+   ],
+   "117,61": [
+    33,
+    89
+   ],
+   "118,61": [
+    34,
+    89
+   ],
+   "119,61": [
+    35,
+    89
+   ],
+   "120,61": [
+    36,
+    89
+   ],
+   "112,62": [
+    28,
+    90
+   ],
+   "113,62": [
+    29,
+    90
+   ],
+   "114,62": [
+    30,
+    90
+   ],
+   "115,62": [
+    31,
+    90
+   ],
+   "179,73": [
+    174,
+    1
+   ],
+   "158,79": [
+    153,
+    7
+   ],
+   "159,79": [
+    155,
+    6
+   ],
+   "155,80": [
+    150,
+    8
+   ],
+   "156,80": [
+    152,
+    7
+   ],
+   "24,84": [
+    19,
+    12
+   ],
+   "25,84": [
+    20,
+    12
+   ],
+   "26,84": [
+    21,
+    12
+   ],
+   "27,84": [
+    22,
+    12
+   ],
+   "28,84": [
+    23,
+    12
+   ],
+   "29,84": [
+    24,
+    12
+   ],
+   "23,85": [
+    19,
+    12
+   ],
+   "45,93": [
+    39,
+    20
+   ],
+   "101,93": [
+    97,
+    20
+   ],
+   "45,94": [
+    39,
+    21
+   ],
+   "100,94": [
+    96,
+    21
+   ],
+   "99,95": [
+    95,
+    22
+   ],
+   "72,97": [
+    67,
+    25
+   ],
+   "73,97": [
+    68,
+    25
+   ],
+   "74,97": [
+    69,
+    25
+   ],
+   "75,97": [
+    70,
+    25
+   ],
+   "76,97": [
+    71,
+    25
+   ],
+   "77,97": [
+    72,
+    25
+   ],
+   "78,97": [
+    73,
+    25
+   ],
+   "80,97": [
+    75,
+    25
+   ],
+   "53,98": [
+    47,
+    25
+   ],
+   "54,98": [
+    49,
+    26
+   ],
+   "81,98": [
+    75,
+    25
+   ],
+   "91,98": [
+    86,
+    26
+   ],
+   "92,98": [
+    87,
+    26
+   ]
+  },
+  "inside": {
+   "176,12": "lighthouse"
+  },
+  "rooms": {
+   "lighthouse": {
+    "art": [
+     "cccccccccccccccccc",
+     "ccccccccccN......c",
+     "ccc.ccc....ccccc.c",
+     "ccc......cc..c.c.c",
+     "cccccc...ccc...c.c",
+     "cccccc.....c..cc.c",
+     "ccc.c..........c.c",
+     "ccc...cccccccc.c.c",
+     "ccc..ccccccccccc.c",
+     "ccccvccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:176,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_POCO_PATH_LIGHTHOUSE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Lighthouse",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(From up here the whole of the south of Paldea spreads out. Far to the north, Mesagoza glitters at the edge of the Great Crater.)"
+       ]
+      },
+      "no_tag": true,
+      "_look": "unseen"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room"
+   }
+  },
+  "labels": {
+   "house": "LIGHTHOUSE"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      70,
+      81,
+      78,
+      89
+     ]
+    },
+    "condition": [
+     "pd_sendoff",
+     "not:pd_balls"
+    ],
+    "flag": "pd_balls_on",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       74,
+       85
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: This is Poco Path! Lots of wild Pokemon live round here.",
+       "Nemona: Let me show you how to catch one!"
+      ],
+      "stay": true,
+      "then": "event:paldea_balls"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      156,
+      48,
+      166,
+      58
+     ]
+    },
+    "condition": [
+     "pd_fell",
+     "not:pd_beach"
+    ],
+    "flag": "pd_beach",
+    "cast": [],
+    "call": [
+     "(Two Houndour are circling a strange, weak Pokemon lying on the sand.)",
+     "(Your partner leaps out - and the Houndour scatter into the cave.)",
+     "(The weak Pokemon looks up at you... {legend}. Its stomach rumbles.)",
+     "(You share Mum's sandwich with it. It perks right up, and follows you into the cave.)"
+    ]
+   }
+  ]
+ },
+ "INLET_GROTTO": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.......^^/.^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^c^.c^^^^^^^^^^^^^^^^ccccccc",
+   "ccc........ccccc........cccc...../cccc..........................................^ccccccc",
+   "ccc/......cc..ccc..../ccccccccccc/cccc..........................................^ccccccc",
+   "ccc/cccccccc...cccccc/ccccccccccc/cccc..........................................^ccccccc",
+   "ccc/ccccccccc.........cccccccccc....cc..........................................^ccccccc",
+   "ccc..cccccccc..........ccccccccc....ccc.....................................cc..^ccccccc",
+   "ccc.....cccccc........ccccccccccccccccccc...................................cc..^ccccccc",
+   "ccc......ccccc.......cccccccccccc...cccccc.......................................^cccccc",
+   "ccc.......cccc..../cccc.ccc..ccccc..cccccc.......cccccc..........................^cccccc",
+   "ccc.......cccccccc/.....cc......cc/cccccccc......cccccc..........................^cccccc",
+   "ccccc/cccccccccc......ccc.......cc/cccccccc/cccccccccccc.........................^cccccc",
+   "ccccc/ccccccc.....cccccc........cc/cccccccc/cccccccccccc.cc......................^cccccc",
+   "ccccc......ccccccccc............c....cccccc/ccccccccccccc........................^cccccc",
+   "ccccccccccccccc......................cc.............ccccc.........................^ccccc",
+   "cccccccccccc........................./...............ccccc......................c/cccccc",
+   "ccc.....cccc........................cc................cccc.....................cc/cccccc",
+   "ccc......///........................cc................ccccc....................cc.^ccccc",
+   "ccc......ccc.......................cc..................cccc.....................c.^ccccc",
+   "ccc.....cccc.......................cc..................cccc.....................cc^ccccc",
+   "ccc.....ccc.............................................///.....................//^ccccc",
+   "ccc.....cc........................./....................ccc....................cc..^cccc",
+   "ccc....ccc........................cc....................ccccc/cc................cc.^cccc",
+   "ccc...ccccc.......................cc....................cc.....cc...............cc.^cccc",
+   "ccc.cccccc........................c.....................cc......cc...............cc^cccc",
+   "cccccccccc........................c......................c.......cc...............c^cccc",
+   "cccccccccc........................cc.....................cc.......c...............cccccc",
+   "ccccccccc..........................//....................//......./................/^ccc",
+   "cccccc.............................cc.....................cc......c................ccccc",
+   "ccc......./ccccc/cc................cc......................c.....c..................cccc",
+   "ccc.....cc/......ccc..............cc........................c...c....................ccc",
+   "ccc....ccc.........ccc............cc........................cccc.....................ccc",
+   "cc....cccc...........c/c.ccc/cc...c..........................c.......................ccc",
+   "cc../ccccc.............ccc....ccccc..........................//......................ccc",
+   "cc.c/ccccc......................cc............................cc......................cc",
+   "cc.....cc.............................................cc.......cc.....................cc",
+   "cc.....ccc............................................cc.............................vcc",
+   "cc......cc/.....................................................cc....c..............vcc",
+   "cc.......c/c.....................................................c/..................vcc",
+   "cc.........cc...................................................../c.................vcc",
+   "cc.........cc..............................................c....../c.................vcc",
+   "c...........c......................................................c..................vc",
+   "c.........../.....................................................cc..................vc",
+   "c...........c.....................................................//..................vc",
+   "c...........c....................................................cc...................vc",
+   "c...........c..........cc......................................cccc.............N.....vc",
+   "c...........c.........ccc.............................../ccccccccc....................vc",
+   "c...........c..........c......................../ccccccc/cccccc..........N...........vcc",
+   "c.........../.................................cc/ccccccc/c..........................vccc",
+   "c/.........cc................................ccc/...................................vccc",
+   "v/cc......cccc...............................cc....................................vcccc",
+   "v..cccc...cc.ccc.............................cc...................................vccccc",
+   "vv....c.ccc...cc./cccc.......................//......./..........................vcccccc",
+   "ccvv..........ccc/ccccc.......................c......c.....................cccc..ccccccc",
+   "ccccvv.........../cccccc....................ccc......c..................cccccccccccccccc",
+   "ccccccv.............ccccc/.................cccc......c................cccccccccccccccccc",
+   "cccccccvccc..........cccc/cc........c....cccc....N..c...............cccccccccccccccccccc",
+   "cccccccccccc.........cccc.cccc..........cccc.....Nccc..............ccccccccccccccccccccc",
+   "ccccccccccccc/ccccc/cccccc..ccc/cc.....cccccNcNcc.c..............ccccccccccccccccccccccc",
+   "ccccccccccccc/ccc....c.ccc....c/ccccc/ccccc.cc..................cccccccccccccccccccccccc",
+   "cccccccccccccvv..........cc.......ccc/c.ccc....................ccccccccccccccccccccccccc",
+   "cccccccccccccccv..........///...........cc...................c.ccccccccccccccccccccccccc",
+   "ccccccccccccccv............ccc.........cc....N..............cccccccccccccccccccccccccccc",
+   "ccccccccccccccv..............cc.......ccc....c.NN..........ccccccccccccccccccccccccccccc",
+   "cccccccccccccv...............cc/ccccccc...................cccccccccccccccccccccccccccccc",
+   "ccccccccccccccc...............c.........................cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc........................................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.........................................cccccccccccccccccccccccccccccccc",
+   "cccccccccccccv..........................................cccccccccccccccccccccccccccccccc",
+   "cccccccccccccv..........................................cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccv....................................cc..ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccv/...................................ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccv/cc..................................cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccv.c................................cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccv.c.............cc.................cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccvc..............c.................cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccv//...............................cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccvc...............................cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccvc...............................cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccv..c.........................ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccv.............../...........ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccv.............../...........ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..............c............ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...........ccc............ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.........ccc.............ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc/cccccc........vvvvvvvccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc/cccc.....vvvvvcccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccv....cvvvvccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccvvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_AREA_ONE_ROAD",
+   "v": "PALDEA_ROUTE_1"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_INLET_GROTTO.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Arven",
+    "action": "EVENT",
+    "_look": "sheet:pd_arven.png",
+    "event": {
+     "world": "paldea_story",
+     "legend": true,
+     "flag": "pd_legend"
+    },
+    "_from_event": "paldea_legend",
+    "condition": [
+     "pd_swift",
+     "not:pd_legend"
+    ]
+   },
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "lines": [
+       "Nemona: You're okay! Let's swap numbers - and take this, a little thank-you present."
+      ],
+      "gift_item": {
+       "TM032": 1
+      },
+      "flag": "pd_swift"
+     },
+     "_from_event": "paldea_swift",
+     "condition": [
+      "pd_climbed",
+      "not:pd_swift"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: Is that Pokemon okay? Someone's over by the lighthouse..."
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_swift",
+      "not:pd_legend"
+     ]
+    }
+   ],
+   {
+    "text": "Miraidon",
+    "action": "EVENT",
+    "_look": "mon:1008",
+    "event": {
+     "lines": [
+      "(The dragon lowers itself so you can climb on...)",
+      "(It bounds up the cliff face and sets you down at the top, by the lighthouse.)"
+     ],
+     "travel": "INLET_GROTTO",
+     "land_floor": [
+      0,
+      73,
+      48
+     ],
+     "flag": "pd_climbed"
+    },
+    "_from_event": "paldea_climb",
+    "condition": [
+     "pd_houndoom",
+     "not:pd_climbed",
+     "world:paldea_story:violet"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Koraidon",
+    "action": "EVENT",
+    "_look": "mon:1007",
+    "event": {
+     "lines": [
+      "(The dragon lowers itself so you can climb on...)",
+      "(It bounds up the cliff face and sets you down at the top, by the lighthouse.)"
+     ],
+     "travel": "INLET_GROTTO",
+     "land_floor": [
+      0,
+      73,
+      48
+     ],
+     "flag": "pd_climbed"
+    },
+    "_from_event": "paldea_climb",
+    "condition": [
+     "pd_houndoom",
+     "not:pd_climbed",
+     "world:paldea_story:scarlet"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Houndoom",
+    "action": "EVENT",
+    "_look": "mon:229",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "world": "paldea_story",
+     "houndoom": {
+      "id": 229,
+      "level": 40
+     },
+     "flag": "pd_houndoom"
+    }
+   },
+   {
+    "text": "Houndour",
+    "action": "EVENT",
+    "_look": "mon:228",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "lines": [
+      "Houndour: Grrrr...!"
+     ]
+    }
+   },
+   {
+    "text": "Houndour",
+    "action": "EVENT",
+    "_look": "mon:228",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "lines": [
+      "Houndour: Grrrr...!"
+     ]
+    }
+   },
+   {
+    "text": "Houndour",
+    "action": "EVENT",
+    "_look": "mon:228",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "lines": [
+      "Houndour: Grrrr...!"
+     ]
+    }
+   },
+   {
+    "text": "Houndour",
+    "action": "EVENT",
+    "_look": "mon:228",
+    "no_tag": true,
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "event": {
+     "lines": [
+      "Houndour: Grrrr...!"
+     ]
+    }
+   }
+  ],
+  "edge_to": {
+   "10,1": [
+    68,
+    112
+   ],
+   "11,1": [
+    69,
+    112
+   ],
+   "14,1": [
+    72,
+    112
+   ],
+   "15,1": [
+    73,
+    112
+   ],
+   "16,1": [
+    74,
+    112
+   ],
+   "17,1": [
+    75,
+    112
+   ],
+   "18,1": [
+    76,
+    112
+   ],
+   "19,1": [
+    77,
+    112
+   ],
+   "20,1": [
+    78,
+    112
+   ],
+   "21,1": [
+    79,
+    112
+   ],
+   "22,1": [
+    80,
+    112
+   ],
+   "23,1": [
+    81,
+    112
+   ],
+   "24,1": [
+    82,
+    112
+   ],
+   "25,1": [
+    83,
+    112
+   ],
+   "26,1": [
+    84,
+    112
+   ],
+   "27,1": [
+    85,
+    112
+   ],
+   "28,1": [
+    86,
+    112
+   ],
+   "29,1": [
+    87,
+    112
+   ],
+   "30,1": [
+    88,
+    112
+   ],
+   "31,1": [
+    89,
+    112
+   ],
+   "32,1": [
+    90,
+    112
+   ],
+   "33,1": [
+    91,
+    112
+   ],
+   "34,1": [
+    92,
+    112
+   ],
+   "35,1": [
+    93,
+    112
+   ],
+   "36,1": [
+    94,
+    112
+   ],
+   "37,1": [
+    95,
+    112
+   ],
+   "38,1": [
+    96,
+    112
+   ],
+   "39,1": [
+    97,
+    112
+   ],
+   "40,1": [
+    98,
+    112
+   ],
+   "41,1": [
+    99,
+    112
+   ],
+   "42,1": [
+    100,
+    112
+   ],
+   "43,1": [
+    101,
+    112
+   ],
+   "44,1": [
+    102,
+    112
+   ],
+   "45,1": [
+    103,
+    112
+   ],
+   "46,1": [
+    104,
+    112
+   ],
+   "47,1": [
+    105,
+    112
+   ],
+   "48,1": [
+    106,
+    112
+   ],
+   "49,1": [
+    107,
+    112
+   ],
+   "50,1": [
+    108,
+    112
+   ],
+   "51,1": [
+    109,
+    112
+   ],
+   "52,1": [
+    110,
+    112
+   ],
+   "53,1": [
+    111,
+    112
+   ],
+   "54,1": [
+    112,
+    112
+   ],
+   "55,1": [
+    113,
+    112
+   ],
+   "56,1": [
+    114,
+    112
+   ],
+   "57,1": [
+    115,
+    112
+   ],
+   "58,1": [
+    116,
+    112
+   ],
+   "59,1": [
+    117,
+    112
+   ],
+   "60,1": [
+    118,
+    112
+   ],
+   "62,1": [
+    120,
+    112
+   ],
+   "65,1": [
+    123,
+    112
+   ],
+   "66,1": [
+    124,
+    112
+   ],
+   "67,1": [
+    125,
+    112
+   ],
+   "68,1": [
+    126,
+    112
+   ],
+   "69,1": [
+    127,
+    112
+   ],
+   "70,1": [
+    128,
+    112
+   ],
+   "71,1": [
+    129,
+    112
+   ],
+   "72,1": [
+    130,
+    112
+   ],
+   "73,1": [
+    131,
+    112
+   ],
+   "74,1": [
+    132,
+    112
+   ],
+   "75,1": [
+    133,
+    112
+   ],
+   "76,1": [
+    134,
+    112
+   ],
+   "77,1": [
+    135,
+    112
+   ],
+   "78,1": [
+    136,
+    112
+   ],
+   "79,1": [
+    137,
+    112
+   ],
+   "80,1": [
+    139,
+    113
+   ],
+   "80,2": [
+    139,
+    114
+   ],
+   "80,3": [
+    139,
+    115
+   ],
+   "80,4": [
+    139,
+    116
+   ],
+   "80,5": [
+    139,
+    117
+   ],
+   "80,6": [
+    139,
+    118
+   ],
+   "80,7": [
+    139,
+    119
+   ],
+   "81,8": [
+    140,
+    120
+   ],
+   "81,9": [
+    140,
+    121
+   ],
+   "81,10": [
+    140,
+    122
+   ],
+   "81,11": [
+    140,
+    123
+   ],
+   "81,12": [
+    140,
+    124
+   ],
+   "81,13": [
+    140,
+    125
+   ],
+   "82,14": [
+    141,
+    126
+   ],
+   "82,17": [
+    141,
+    129
+   ],
+   "82,18": [
+    141,
+    130
+   ],
+   "82,19": [
+    141,
+    131
+   ],
+   "82,20": [
+    141,
+    132
+   ],
+   "83,21": [
+    142,
+    133
+   ],
+   "83,22": [
+    142,
+    134
+   ],
+   "83,23": [
+    142,
+    135
+   ],
+   "83,24": [
+    142,
+    136
+   ],
+   "83,25": [
+    142,
+    137
+   ],
+   "84,27": [
+    143,
+    139
+   ],
+   "85,36": [
+    170,
+    7
+   ],
+   "85,37": [
+    170,
+    8
+   ],
+   "85,38": [
+    170,
+    9
+   ],
+   "85,39": [
+    170,
+    10
+   ],
+   "85,40": [
+    170,
+    11
+   ],
+   "86,41": [
+    171,
+    12
+   ],
+   "86,42": [
+    171,
+    13
+   ],
+   "86,43": [
+    171,
+    14
+   ],
+   "86,44": [
+    171,
+    15
+   ],
+   "86,45": [
+    171,
+    16
+   ],
+   "86,46": [
+    171,
+    17
+   ],
+   "85,47": [
+    170,
+    18
+   ],
+   "84,48": [
+    169,
+    19
+   ],
+   "84,49": [
+    169,
+    20
+   ],
+   "0,50": [
+    83,
+    21
+   ],
+   "83,50": [
+    168,
+    21
+   ],
+   "0,51": [
+    83,
+    22
+   ],
+   "82,51": [
+    167,
+    22
+   ],
+   "0,52": [
+    83,
+    23
+   ],
+   "1,52": [
+    85,
+    24
+   ],
+   "81,52": [
+    166,
+    23
+   ],
+   "2,53": [
+    85,
+    24
+   ],
+   "3,53": [
+    87,
+    25
+   ],
+   "4,54": [
+    87,
+    25
+   ],
+   "5,54": [
+    89,
+    26
+   ],
+   "6,55": [
+    89,
+    26
+   ],
+   "7,56": [
+    90,
+    27
+   ],
+   "13,60": [
+    96,
+    31
+   ],
+   "14,60": [
+    98,
+    32
+   ],
+   "15,61": [
+    98,
+    32
+   ],
+   "14,62": [
+    97,
+    33
+   ],
+   "14,63": [
+    97,
+    34
+   ],
+   "13,64": [
+    96,
+    35
+   ],
+   "13,68": [
+    96,
+    39
+   ],
+   "13,69": [
+    96,
+    40
+   ],
+   "14,70": [
+    97,
+    41
+   ],
+   "14,71": [
+    97,
+    42
+   ],
+   "14,72": [
+    97,
+    43
+   ],
+   "15,73": [
+    98,
+    44
+   ],
+   "15,74": [
+    98,
+    45
+   ],
+   "16,75": [
+    99,
+    46
+   ],
+   "16,76": [
+    99,
+    47
+   ],
+   "17,77": [
+    100,
+    48
+   ],
+   "17,78": [
+    100,
+    49
+   ],
+   "20,81": [
+    104,
+    53
+   ],
+   "21,82": [
+    104,
+    53
+   ],
+   "21,83": [
+    104,
+    54
+   ],
+   "42,87": [
+    126,
+    59
+   ],
+   "43,87": [
+    127,
+    59
+   ],
+   "44,87": [
+    128,
+    59
+   ],
+   "45,87": [
+    129,
+    59
+   ],
+   "46,87": [
+    130,
+    59
+   ],
+   "47,87": [
+    131,
+    59
+   ],
+   "48,87": [
+    132,
+    59
+   ],
+   "37,88": [
+    121,
+    60
+   ],
+   "38,88": [
+    122,
+    60
+   ],
+   "39,88": [
+    123,
+    60
+   ],
+   "40,88": [
+    124,
+    60
+   ],
+   "41,88": [
+    126,
+    59
+   ],
+   "27,89": [
+    110,
+    60
+   ],
+   "33,89": [
+    117,
+    61
+   ],
+   "34,89": [
+    118,
+    61
+   ],
+   "35,89": [
+    119,
+    61
+   ],
+   "36,89": [
+    121,
+    60
+   ],
+   "28,90": [
+    111,
+    61
+   ],
+   "29,90": [
+    113,
+    62
+   ],
+   "30,90": [
+    114,
+    62
+   ],
+   "31,90": [
+    116,
+    61
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      42,
+      79,
+      50,
+      87
+     ]
+    },
+    "condition": [
+     "pd_more_balls",
+     "not:pd_fell"
+    ],
+    "flag": "pd_cry",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       42,
+       82
+      ],
+      "to": "player",
+      "lines": [
+       "(A strange, weak cry drifts up from the beach below...)",
+       "Nemona: Did you hear that? It came from down there - careful, that fence is all broken!"
+      ],
+      "stay": true,
+      "then": "event:paldea_fall"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      43,
+      56,
+      51,
+      64
+     ]
+    },
+    "condition": [
+     "pd_beach",
+     "not:pd_houndoom"
+    ],
+    "flag": "pd_houndoom_on",
+    "cast": [],
+    "call": [
+     "(The Houndour pack closes in - and a huge Houndoom steps out of the dark!)"
+    ],
+    "then": "event:paldea_houndoom"
+   },
+   {
+    "trigger": {
+     "zone": [
+      40,
+      53,
+      54,
+      67
+     ]
+    },
+    "condition": [
+     "pd_houndoom",
+     "not:pd_climbed"
+    ],
+    "flag": "pd_climb_on",
+    "cast": [],
+    "call": [
+     "(The cave falls quiet. The dragon looks up at the cliff, then back at you.)"
+    ],
+    "then": "event:paldea_climb"
+   },
+   {
+    "trigger": {
+     "zone": [
+      77,
+      42,
+      83,
+      48
+     ]
+    },
+    "condition": [
+     "pd_swift",
+     "not:pd_legend"
+    ],
+    "flag": "pd_arven_met",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       80,
+       45
+      ],
+      "to": "player",
+      "lines": [
+       "???: Hey - is that... {legend}? Where did you find it?",
+       "Arven: I'm Arven. I've been looking after it. It's lost its strength - it can't even fight now.",
+       "Arven: But it likes you. Take its Poke Ball. Feed it well, okay? I'll be in Mesagoza."
+      ],
+      "stay": true,
+      "then": "event:paldea_legend",
+      "leave": [
+       85,
+       43
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "PALDEA_AREA_ONE_ROAD": {
+  "art": [
+   "...................................................................................................................../............//............./........cccccccccccccccc",
+   "..................................................................................c..................................c...........ccc.............c.......ccccccccccccccccc",
+   "...............................................................................cc.c..................................c..........cc...............c.......ccccccccccccccccc",
+   "..............................................................................ccc....................................c........cccc...............c......cccccccccccccccccc",
+   "..............................................................................cccc...................................c......cccc.................cccc...cccccccccccccccccc",
+   "..............................................................................ccc....................................c..../ccc...............ccccccccccccccccccccccccccccc",
+   ".......................................................................................................c............///..c/c..............cccccccccccccccccccccccccccccccc",
+   "......................................................................................................ccc............cc.cc/............ccccccccccccccccccccccccccccccccccc",
+   "......................................................................................................ccc.............cccc.........ccccccccccccccccccccccccccccccccccccccc",
+   ".......................................................................................................................cc........ccccccccccccccccccccccccccccccccccccccccc",
+   ".......................^^^^^^...................................................................................................cccccccccccccccccccccccccccccccccccccccccc",
+   "......................^cccccc^^^^^^^^^cccc....................................................................................cccccccccccccccccccccccccccccccccccccccccccc",
+   ".....................^cccccccccccccccccccc...................................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   ".....................^ccccccccccccccccccc^^.........................................................................c.......cccccccccccccccccccccccccccccccccccccccccccccc",
+   "....................^cccccccccccccccccccccc^^.......................................................................c.......cccccccccccccccccccccccccccccccccccccccccccccc",
+   "....................^cccccccccccccccccccccccc^^............................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "....................^cccccccccccccccccccccccccc^^..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............cc...^ccccccccccccccccccccccccccccc^^^.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............cccc..^cccccccccccccccccccccccccccccccc^^.....................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "............cccc..^ccccccccccccccccccccccccccccccccccc^^...................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............c...^ccccccccccccccccccccccccccccccccccccc^^.................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".................^cccccccccccccccccccccccccccccccccccccccc^^...............................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".................^cccccccccccccccccccccccccccccccccccccccccc^^.............................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "................^ccccccccccccccccccccccccccccccccccccccccccccc^^^...........................................................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "................^cccccccccccccccccccccccccccccccccccccccccccccccc^...........................................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "................^cccccccccccccccccccccccccccccccccccccccccccccccccc^^.........................................................cccccccccccccccccccccccccccccccccccccccccccc",
+   "...............^ccccccccccccccccccccccccccccccccccccccccccccccccccccc^.........................................................ccccccccccccccccccccccccccccccccccccccccccc",
+   "...............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^.......................................................cccccccccccccccccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^...................................................cccccccccccccccccccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^^...............................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^^...........................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.........................................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^......................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^........cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^........cc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.......cc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....................cccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc",
+   "..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^......cc...........cccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc",
+   ".............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.....cc...........ccccccccccccccccccccccccccccccc.........ccccccccccccccccccccc",
+   ".............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.................cccccccccccccccccccccccccccc............ccccccccccccccccccccc",
+   ".............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^................ccccccccccccccccccccccccc................cccccccccccccccccccc",
+   "/c..........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...............ccccccccccccccccccccccccc...................cccccccccccccccccc",
+   ".cc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..............cccccccccccccccccccccccc......................ccccc....ccccccc",
+   "..c.........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............cccccccccccccccccccccccc.................cc............ccccccc",
+   "...c.......^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............cccccccccccccccccccccccc................ccc.............cccccc",
+   "....c......^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...........cccccccccccccccccccccccc.................cc..............ccccc",
+   "...........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............ccccccccccccccccccccccc..................................cccc",
+   "...........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............ccccccccccccccccccccc...................................cccc",
+   "..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............ccccccccccccccccccc.....................................ccc",
+   "..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............cccccccccccccccccc.......................................cc",
+   "...........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..............ccccccccccccccccc.......................................cc",
+   "............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...............ccccccccccccccc.........................................c",
+   ".............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..................cccccccccccc...........................................",
+   "..............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...................cccccccccc............................................",
+   "...............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.....................cccccccc............................................",
+   "................^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.........................................................................",
+   "..................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........................................................................",
+   "...................^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........................................................................",
+   ".....................^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........................................................................",
+   "........................^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....................cc....................................................",
+   "..........................^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............../............................................................",
+   ".............................^^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.........................................................................cc",
+   "................................^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..................c......................................................cc",
+   "...................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...........................................................................",
+   ".............................../c...^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................................................",
+   "..............................c/.cc..^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................../......................................................",
+   ".............................cc...ccc/^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................c.....................................................",
+   "............................cc......./c.^ccccccccccccccccccccccccccccccccccccccccccccccccccc^.......................cc....................................................",
+   "............................cc........cc.^cccccccccccccccccccccccccccccccccccccccccccccccccc^........................c....................................................",
+   "c.........................../..........c..^^^^ccccccccccccccccccccccccccccccccccccccccc^^^^^.........................ccc............c.....................................",
+   "c....c/cc............c......c.........cc......^^^^cccccccccccccccccccccccccccccccc^^^^^...............................cc./..........c.....................................",
+   ".....c..c............cc....c.........//...........^^^^^cccccccccccccccccccccc^.c^^.............................................cccc.......................................",
+   ".....cccc...................c.......cc.............../cccc^^cccccccccccc^^^^^../................................................ccc.......................................",
+   "............................c......cc............cccc/ccccc/^^^^^ccc^^^^.......c................................................cccc......................................",
+   "..ccc.......................c.....cc............ccccc/ccccc/c....^cc...........c..................................................cc......................................",
+   "..cccccc..................../.....c............cccccc....../ccc....cc.........cc...............................................c..........................................",
+   ".ccccccccc.................cc...cc.............//............ccc....///........................................................c..........................................",
+   ".ccccccccccc................ccc.......c.......cc...............cc.....cc......c...........................................................................................",
+   "cccccccccccccc.....................ccccc......cc................cc.....cc.....c...........................................................................................",
+   "ccccccccccccccccc.................cccccccc......................cc......c/...cc...........................................................................................",
+   "ccccccccccccccccccc..............cccccccccc..cc.................cc......./cccc............................................................................................",
+   "ccccccccccccccccccccc...........ccccccccccccccc.................c.........cc.................../c...c............../......................................................",
+   "cccccccccccccccccccccc.........cccccccccccccccc.................//.................................../............./......................................................",
+   "ccccccccccccccccccccccc.......ccccccccccccccccc..................cc................................../....................................................................",
+   "cccccccccccccccccccccccc.....cccccccccccccccccccc.........c......cc.......................................................................................................",
+   "ccccccccccccccccccccccccc...ccccccccccccccccccccc........cc.......cc...........................c......c...................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc................cc...........................///....c...................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc................c..............................c.../................................................cc.................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............//.............................cc..c...................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc............................cccc...................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc.............................ccc...................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc..................................................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc..................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............c..................................................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............./...................................................c..............................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c..................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc......................cc..........................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc......................cc..........................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cc................................................................................/.................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........//.............................................................................../.................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c........................................................cc....................../c................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc................................................................c................cc..............",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc................................................................c...................c../.........",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...........................................................................................c.....",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..............................................c..c................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvv//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcvc.vvvvvvvvvvvvvvvv...............................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..............................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....../.......................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.....c/c............./..c.....",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....cc/cc.....................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....c....ccc/.ccccccc.........",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....cc...........cccc....cc...",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.....................ccccc../c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv........................c.c/c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.............................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv......./cc..................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c./cccc................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....ccc...............",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvcc...c......c/..............",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.ccc.c......c/c.............",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..cccc......./c.............",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...//.........c.............",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...cc........cc............",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...cc........//..../ccccc/c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....cc........ccccc/ccccc/c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.....cc....................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv......cc...................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.......cccc................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv........c.................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................."
+  ],
+  "exits": {
+   "^": "LOS_PLATOS",
+   "v": "INLET_GROTTO"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_AREA_ONE_ROAD.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "23,10": [
+    13,
+    1
+   ],
+   "24,10": [
+    14,
+    1
+   ],
+   "25,10": [
+    15,
+    1
+   ],
+   "26,10": [
+    16,
+    1
+   ],
+   "27,10": [
+    17,
+    1
+   ],
+   "28,10": [
+    18,
+    1
+   ],
+   "22,11": [
+    13,
+    1
+   ],
+   "29,11": [
+    18,
+    1
+   ],
+   "30,11": [
+    20,
+    2
+   ],
+   "31,11": [
+    21,
+    2
+   ],
+   "32,11": [
+    22,
+    2
+   ],
+   "33,11": [
+    23,
+    2
+   ],
+   "34,11": [
+    24,
+    2
+   ],
+   "35,11": [
+    25,
+    2
+   ],
+   "36,11": [
+    26,
+    2
+   ],
+   "37,11": [
+    27,
+    2
+   ],
+   "21,12": [
+    12,
+    2
+   ],
+   "21,13": [
+    12,
+    3
+   ],
+   "41,13": [
+    30,
+    3
+   ],
+   "42,13": [
+    32,
+    4
+   ],
+   "20,14": [
+    11,
+    4
+   ],
+   "43,14": [
+    32,
+    4
+   ],
+   "44,14": [
+    34,
+    5
+   ],
+   "20,15": [
+    11,
+    5
+   ],
+   "45,15": [
+    34,
+    5
+   ],
+   "46,15": [
+    36,
+    6
+   ],
+   "20,16": [
+    11,
+    6
+   ],
+   "47,16": [
+    36,
+    6
+   ],
+   "48,16": [
+    38,
+    7
+   ],
+   "19,17": [
+    10,
+    7
+   ],
+   "49,17": [
+    38,
+    7
+   ],
+   "50,17": [
+    40,
+    8
+   ],
+   "51,17": [
+    41,
+    8
+   ],
+   "19,18": [
+    10,
+    8
+   ],
+   "52,18": [
+    41,
+    8
+   ],
+   "53,18": [
+    43,
+    9
+   ],
+   "18,19": [
+    9,
+    9
+   ],
+   "54,19": [
+    43,
+    9
+   ],
+   "55,19": [
+    45,
+    10
+   ],
+   "18,20": [
+    9,
+    10
+   ],
+   "56,20": [
+    45,
+    10
+   ],
+   "57,20": [
+    47,
+    11
+   ],
+   "17,21": [
+    8,
+    11
+   ],
+   "58,21": [
+    47,
+    11
+   ],
+   "59,21": [
+    49,
+    12
+   ],
+   "17,22": [
+    8,
+    12
+   ],
+   "60,22": [
+    49,
+    12
+   ],
+   "61,22": [
+    51,
+    13
+   ],
+   "16,23": [
+    7,
+    13
+   ],
+   "62,23": [
+    51,
+    13
+   ],
+   "63,23": [
+    53,
+    14
+   ],
+   "64,23": [
+    54,
+    14
+   ],
+   "16,24": [
+    7,
+    14
+   ],
+   "65,24": [
+    54,
+    14
+   ],
+   "16,25": [
+    7,
+    15
+   ],
+   "67,25": [
+    57,
+    16
+   ],
+   "68,25": [
+    58,
+    16
+   ],
+   "15,26": [
+    6,
+    16
+   ],
+   "69,26": [
+    58,
+    16
+   ],
+   "15,27": [
+    6,
+    17
+   ],
+   "71,27": [
+    61,
+    18
+   ],
+   "72,27": [
+    62,
+    18
+   ],
+   "14,28": [
+    5,
+    18
+   ],
+   "73,28": [
+    62,
+    18
+   ],
+   "74,28": [
+    64,
+    19
+   ],
+   "14,29": [
+    5,
+    19
+   ],
+   "75,29": [
+    64,
+    19
+   ],
+   "76,29": [
+    66,
+    20
+   ],
+   "77,29": [
+    67,
+    20
+   ],
+   "13,30": [
+    4,
+    20
+   ],
+   "78,30": [
+    67,
+    20
+   ],
+   "79,30": [
+    69,
+    21
+   ],
+   "80,31": [
+    69,
+    21
+   ],
+   "13,32": [
+    4,
+    22
+   ],
+   "81,32": [
+    70,
+    22
+   ],
+   "12,33": [
+    3,
+    23
+   ],
+   "81,33": [
+    70,
+    23
+   ],
+   "12,34": [
+    3,
+    24
+   ],
+   "82,34": [
+    71,
+    24
+   ],
+   "13,35": [
+    3,
+    24
+   ],
+   "83,35": [
+    72,
+    25
+   ],
+   "13,36": [
+    4,
+    26
+   ],
+   "84,36": [
+    73,
+    26
+   ],
+   "14,37": [
+    5,
+    27
+   ],
+   "85,37": [
+    74,
+    27
+   ],
+   "14,38": [
+    5,
+    28
+   ],
+   "85,38": [
+    74,
+    28
+   ],
+   "15,39": [
+    6,
+    29
+   ],
+   "86,39": [
+    75,
+    29
+   ],
+   "14,40": [
+    5,
+    30
+   ],
+   "87,40": [
+    76,
+    30
+   ],
+   "14,41": [
+    5,
+    31
+   ],
+   "88,41": [
+    77,
+    31
+   ],
+   "88,42": [
+    77,
+    32
+   ],
+   "14,43": [
+    5,
+    33
+   ],
+   "89,43": [
+    78,
+    33
+   ],
+   "13,44": [
+    4,
+    34
+   ],
+   "90,44": [
+    79,
+    34
+   ],
+   "13,45": [
+    4,
+    35
+   ],
+   "91,45": [
+    80,
+    35
+   ],
+   "13,46": [
+    4,
+    36
+   ],
+   "92,46": [
+    81,
+    36
+   ],
+   "12,47": [
+    3,
+    37
+   ],
+   "92,47": [
+    81,
+    37
+   ],
+   "12,48": [
+    3,
+    38
+   ],
+   "93,48": [
+    82,
+    38
+   ],
+   "12,49": [
+    3,
+    39
+   ],
+   "94,49": [
+    83,
+    39
+   ],
+   "11,50": [
+    2,
+    40
+   ],
+   "95,50": [
+    84,
+    40
+   ],
+   "11,51": [
+    2,
+    41
+   ],
+   "96,51": [
+    85,
+    41
+   ],
+   "11,52": [
+    2,
+    42
+   ],
+   "96,52": [
+    85,
+    42
+   ],
+   "11,53": [
+    2,
+    43
+   ],
+   "97,53": [
+    86,
+    43
+   ],
+   "10,54": [
+    1,
+    44
+   ],
+   "97,54": [
+    86,
+    44
+   ],
+   "10,55": [
+    1,
+    45
+   ],
+   "97,55": [
+    86,
+    45
+   ],
+   "11,56": [
+    2,
+    46
+   ],
+   "97,56": [
+    86,
+    46
+   ],
+   "12,57": [
+    3,
+    47
+   ],
+   "97,57": [
+    86,
+    47
+   ],
+   "13,58": [
+    4,
+    48
+   ],
+   "96,58": [
+    85,
+    48
+   ],
+   "14,59": [
+    5,
+    49
+   ],
+   "96,59": [
+    85,
+    49
+   ],
+   "15,60": [
+    6,
+    50
+   ],
+   "96,60": [
+    85,
+    50
+   ],
+   "16,61": [
+    6,
+    50
+   ],
+   "17,61": [
+    8,
+    51
+   ],
+   "96,61": [
+    85,
+    51
+   ],
+   "18,62": [
+    9,
+    52
+   ],
+   "95,62": [
+    84,
+    52
+   ],
+   "19,63": [
+    9,
+    52
+   ],
+   "20,63": [
+    11,
+    53
+   ],
+   "95,63": [
+    84,
+    53
+   ],
+   "21,64": [
+    11,
+    53
+   ],
+   "22,64": [
+    12,
+    53
+   ],
+   "23,64": [
+    14,
+    54
+   ],
+   "95,64": [
+    84,
+    54
+   ],
+   "24,65": [
+    14,
+    54
+   ],
+   "25,65": [
+    16,
+    55
+   ],
+   "95,65": [
+    84,
+    55
+   ],
+   "26,66": [
+    16,
+    55
+   ],
+   "27,66": [
+    17,
+    55
+   ],
+   "28,66": [
+    19,
+    56
+   ],
+   "94,66": [
+    84,
+    55
+   ],
+   "29,67": [
+    19,
+    56
+   ],
+   "30,67": [
+    20,
+    56
+   ],
+   "31,67": [
+    22,
+    57
+   ],
+   "94,67": [
+    83,
+    57
+   ],
+   "32,68": [
+    22,
+    57
+   ],
+   "33,68": [
+    23,
+    57
+   ],
+   "34,68": [
+    25,
+    58
+   ],
+   "94,68": [
+    83,
+    58
+   ],
+   "35,69": [
+    26,
+    59
+   ],
+   "94,69": [
+    83,
+    59
+   ],
+   "36,70": [
+    27,
+    60
+   ],
+   "37,71": [
+    28,
+    61
+   ],
+   "38,72": [
+    28,
+    61
+   ],
+   "39,72": [
+    30,
+    62
+   ],
+   "40,73": [
+    31,
+    63
+   ],
+   "92,73": [
+    81,
+    63
+   ],
+   "41,74": [
+    32,
+    64
+   ],
+   "92,74": [
+    81,
+    64
+   ],
+   "42,75": [
+    32,
+    64
+   ],
+   "43,75": [
+    33,
+    64
+   ],
+   "44,75": [
+    34,
+    64
+   ],
+   "45,75": [
+    36,
+    65
+   ],
+   "87,75": [
+    76,
+    65
+   ],
+   "88,75": [
+    78,
+    64
+   ],
+   "89,75": [
+    79,
+    64
+   ],
+   "90,75": [
+    80,
+    64
+   ],
+   "91,75": [
+    81,
+    64
+   ],
+   "46,76": [
+    36,
+    65
+   ],
+   "47,76": [
+    37,
+    65
+   ],
+   "48,76": [
+    38,
+    65
+   ],
+   "49,76": [
+    40,
+    66
+   ],
+   "82,76": [
+    71,
+    66
+   ],
+   "83,76": [
+    73,
+    65
+   ],
+   "84,76": [
+    74,
+    65
+   ],
+   "85,76": [
+    75,
+    65
+   ],
+   "86,76": [
+    76,
+    65
+   ],
+   "50,77": [
+    40,
+    66
+   ],
+   "51,77": [
+    41,
+    66
+   ],
+   "52,77": [
+    42,
+    66
+   ],
+   "53,77": [
+    43,
+    66
+   ],
+   "54,77": [
+    45,
+    67
+   ],
+   "77,77": [
+    66,
+    67
+   ],
+   "80,77": [
+    70,
+    66
+   ],
+   "81,77": [
+    71,
+    66
+   ],
+   "58,78": [
+    48,
+    67
+   ],
+   "59,78": [
+    50,
+    68
+   ],
+   "72,78": [
+    61,
+    68
+   ],
+   "73,78": [
+    63,
+    67
+   ],
+   "74,78": [
+    64,
+    67
+   ],
+   "75,78": [
+    65,
+    67
+   ],
+   "76,78": [
+    66,
+    67
+   ],
+   "60,79": [
+    50,
+    68
+   ],
+   "61,79": [
+    51,
+    68
+   ],
+   "62,79": [
+    52,
+    68
+   ],
+   "63,79": [
+    53,
+    68
+   ],
+   "64,79": [
+    55,
+    69
+   ],
+   "68,79": [
+    58,
+    68
+   ],
+   "69,79": [
+    59,
+    68
+   ],
+   "70,79": [
+    60,
+    68
+   ],
+   "71,79": [
+    61,
+    68
+   ],
+   "65,80": [
+    55,
+    69
+   ],
+   "68,112": [
+    10,
+    1
+   ],
+   "69,112": [
+    11,
+    1
+   ],
+   "72,112": [
+    14,
+    1
+   ],
+   "73,112": [
+    15,
+    1
+   ],
+   "74,112": [
+    16,
+    1
+   ],
+   "75,112": [
+    17,
+    1
+   ],
+   "76,112": [
+    18,
+    1
+   ],
+   "77,112": [
+    19,
+    1
+   ],
+   "78,112": [
+    20,
+    1
+   ],
+   "79,112": [
+    21,
+    1
+   ],
+   "80,112": [
+    22,
+    1
+   ],
+   "81,112": [
+    23,
+    1
+   ],
+   "82,112": [
+    24,
+    1
+   ],
+   "83,112": [
+    25,
+    1
+   ],
+   "84,112": [
+    26,
+    1
+   ],
+   "85,112": [
+    27,
+    1
+   ],
+   "86,112": [
+    28,
+    1
+   ],
+   "87,112": [
+    29,
+    1
+   ],
+   "88,112": [
+    30,
+    1
+   ],
+   "89,112": [
+    31,
+    1
+   ],
+   "90,112": [
+    32,
+    1
+   ],
+   "91,112": [
+    33,
+    1
+   ],
+   "92,112": [
+    34,
+    1
+   ],
+   "93,112": [
+    35,
+    1
+   ],
+   "94,112": [
+    36,
+    1
+   ],
+   "95,112": [
+    37,
+    1
+   ],
+   "96,112": [
+    38,
+    1
+   ],
+   "97,112": [
+    39,
+    1
+   ],
+   "98,112": [
+    40,
+    1
+   ],
+   "99,112": [
+    41,
+    1
+   ],
+   "100,112": [
+    42,
+    1
+   ],
+   "101,112": [
+    43,
+    1
+   ],
+   "102,112": [
+    44,
+    1
+   ],
+   "103,112": [
+    45,
+    1
+   ],
+   "104,112": [
+    46,
+    1
+   ],
+   "105,112": [
+    47,
+    1
+   ],
+   "106,112": [
+    48,
+    1
+   ],
+   "107,112": [
+    49,
+    1
+   ],
+   "108,112": [
+    50,
+    1
+   ],
+   "109,112": [
+    51,
+    1
+   ],
+   "110,112": [
+    52,
+    1
+   ],
+   "111,112": [
+    53,
+    1
+   ],
+   "112,112": [
+    54,
+    1
+   ],
+   "113,112": [
+    55,
+    1
+   ],
+   "114,112": [
+    56,
+    1
+   ],
+   "115,112": [
+    57,
+    1
+   ],
+   "116,112": [
+    58,
+    1
+   ],
+   "117,112": [
+    59,
+    1
+   ],
+   "118,112": [
+    60,
+    1
+   ],
+   "120,112": [
+    62,
+    1
+   ],
+   "123,112": [
+    65,
+    1
+   ],
+   "124,112": [
+    66,
+    1
+   ],
+   "125,112": [
+    67,
+    1
+   ],
+   "126,112": [
+    68,
+    1
+   ],
+   "127,112": [
+    69,
+    1
+   ],
+   "128,112": [
+    70,
+    1
+   ],
+   "129,112": [
+    71,
+    1
+   ],
+   "130,112": [
+    72,
+    1
+   ],
+   "131,112": [
+    73,
+    1
+   ],
+   "132,112": [
+    74,
+    1
+   ],
+   "133,112": [
+    75,
+    1
+   ],
+   "134,112": [
+    76,
+    1
+   ],
+   "135,112": [
+    77,
+    1
+   ],
+   "136,112": [
+    78,
+    1
+   ],
+   "137,112": [
+    79,
+    1
+   ],
+   "138,112": [
+    80,
+    1
+   ],
+   "139,113": [
+    80,
+    1
+   ],
+   "139,114": [
+    80,
+    2
+   ],
+   "139,115": [
+    80,
+    3
+   ],
+   "139,116": [
+    80,
+    4
+   ],
+   "139,117": [
+    80,
+    5
+   ],
+   "139,118": [
+    80,
+    6
+   ],
+   "139,119": [
+    80,
+    7
+   ],
+   "140,120": [
+    81,
+    8
+   ],
+   "140,121": [
+    81,
+    9
+   ],
+   "140,122": [
+    81,
+    10
+   ],
+   "140,123": [
+    81,
+    11
+   ],
+   "140,124": [
+    81,
+    12
+   ],
+   "140,125": [
+    81,
+    13
+   ],
+   "141,126": [
+    82,
+    14
+   ],
+   "141,129": [
+    82,
+    17
+   ],
+   "141,130": [
+    82,
+    18
+   ],
+   "141,131": [
+    82,
+    19
+   ],
+   "141,132": [
+    82,
+    20
+   ],
+   "142,133": [
+    83,
+    21
+   ],
+   "142,134": [
+    83,
+    22
+   ],
+   "142,135": [
+    83,
+    23
+   ],
+   "142,136": [
+    83,
+    24
+   ],
+   "142,137": [
+    83,
+    25
+   ],
+   "142,138": [
+    84,
+    27
+   ],
+   "143,139": [
+    84,
+    27
+   ]
+  }
+ },
+ "LOS_PLATOS": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc^^^^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc^......^^^^^^^^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc^/c...............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc^./...............c.^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc^.................cc..^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc^.......................^^ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc^..........................^^ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc^............................^^^cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc^................................^^cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc^..................................^^cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc^............./.......................^^cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc^......./........................cc.....^^cccccccccccccccccccccccccccccccccccccc",
+   "ccccccc^...............c..........................^^cccccccccccccccccccccccccccccccccccc",
+   "ccccccc^.......c....................................^^^ccccccccccccccccccccccccccccccccc",
+   "ccccccc^..............c..........c..ccccc..cc.........cccccccccccccccccccccccccccccccccc",
+   "cccccc^.......c......ccc.........c.ccccccc.cccc........c.^^ccccccccccccccccccccccccccccc",
+   "cccccc^............./.cc.........c.ccccccc.ccccccc.........^cccccccccccccccccccccccccccc",
+   "ccccc^......./......c............c.ccccccc.cccccccccc........^^ccccccccccccccccccccccccc",
+   "ccccc^....cc.....................cccccc.c.ccccccccccc..........^^ccccccccccccccccccccccc",
+   "cccc^......c...................c..cc......c..cccccccc............^^^cccccccccccccccccccc",
+   "cccccc...........................ccc........c...cccc........c..../c.^^cccccccccccccccccc",
+   "cccc^..............c........................c...cccc........c......cc.^ccccccccccccccccc",
+   "ccc^..............c...............................ccc......c..........^ccccccccccccccccc",
+   "ccc^..c..........c................................ccc......c...........^cccccccccccccccc",
+   "ccccc....cc..............c...........ccc.................cc..........c..^ccccccccccccccc",
+   "cccc^....................cc.......c.....................ccc..cc......./..^cccccccccccccc",
+   "ccccc^.........................ccc...........cc..............ccc........c.^ccccccccccccc",
+   "ccccc^........................cc................c.......................c.^ccccccccccccc",
+   "cccccc^...............cc.....c.....................cc...................cc.^cccccccccccc",
+   "ccccc^............c...cc....cc.......................ccc..........cc.....c..^ccccccccccc",
+   "ccccc^c.....................c..........................c.c........cc.........^cccccccccc",
+   "cccccccc..................................................cc.......c.........^cccccccccc",
+   "ccccc^cc..................................c................cc.............c...^ccccccccc",
+   "cccc^....c..................................................cc.................^cccccccc",
+   "cccc^.........cc....c........................................c.....c............^ccccccc",
+   "cccc^...........ccc......c.........c..........................c....c....c........^cccccc",
+   "ccc^...............................c.c..............................c...c........^cccccc",
+   "ccc^cccc...........................c.ccccc.cc.......................c.............^ccccc",
+   "ccc^cc...ccc..............ccc.....ccccccccccc.......................c..............^cccc",
+   "cc^.........cc...............ccc.cccccccccccc.ccc..............c....c............./.^ccc",
+   "cc^............c.cc...............cccccccccccc...ccc.c.........cc...c................^cc",
+   "cc^................ccc..................cccccc.....c.c.........cc....c...............^cc",
+   "cc^...................ccc................ccccc.cc..cc..........cc...cc................^c",
+   "c^..c.....................cc................c..cccccc.......................ccc.......^c",
+   "c^................................................ccc..........c............Nc........^c",
+   "cc^...............................................ccc.........cc............N.N.......^c",
+   "ccc^................................................cccc......cc............c.........^c",
+   "cccc^.............................c.....................cc..cccc...........cc........^cc",
+   "ccccc^...................................cc.................ccc....c.......cc........^cc",
+   "cccccc^^.................................cc....cc....................................^cc",
+   "cccccccc^........................................cccc...............c................^cc",
+   "ccccccccc^^.........c..............................ccc..............................^ccc",
+   "ccccccccccc^^^....................................c........cc.......................^ccc",
+   "cccccccccccccc^^.......c....................................ccc....................c^ccc",
+   "cccccccccccccccc^^^....c.......................................ccc...............ccc^ccc",
+   "ccccccccccccccccccc^^^............................................ccc..............ccccc",
+   "cccccccccccccccccccccc^^^............................................cc............^cccc",
+   "ccccccccccccccccccccccccc^...........................................cc............^cccc",
+   "cccccccccccccccccccccccccc^..................................................c.....^cccc",
+   "ccccccccccccccccccccccccccc^.....................................................ccccccc",
+   "cccccccccccccccccccccccccccc^^............................./ccccc................ccccccc",
+   "cccccccccccccccccccccccccccccc^..........................cc/c..cc................ccccccc",
+   "ccccccccccccccccccccccccccccccc^........................ccc/....c/...............^cccccc",
+   "cccccccccccccccccccccccccccccccc^^^^....................cc......./cc.........^^^^^cccccc",
+   "cccccccccccccccccccccccccccccccccccc^^^^................c..........cc...^^^^^ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc^^^^^.........../..........^cc^^cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc^..^^......c.....^^^^^ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc^^^^^.c.^^^^cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PALDEA_AREA_ONE_ROAD"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_LOS_PLATOS.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Shop",
+    "action": "SHOP",
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Pokemon Center",
+    "action": "HEAL",
+    "_look": "sheet:kx_nurse.png"
+   },
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "lines": [
+       "Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"
+      ],
+      "gift_item": {
+       "money": 5000
+      },
+      "flag": "pd_lp"
+     },
+     "_from_event": "paldea_lp",
+     "condition": [
+      "pd_legend",
+      "not:pd_lp"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: Mesagoza's up the road - the Academy's right at the top of the town! (Batch 1.)"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_lp"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {
+   "13,1": [
+    22,
+    11
+   ],
+   "14,1": [
+    24,
+    10
+   ],
+   "15,1": [
+    25,
+    10
+   ],
+   "16,1": [
+    26,
+    10
+   ],
+   "17,1": [
+    27,
+    10
+   ],
+   "18,1": [
+    29,
+    11
+   ],
+   "12,2": [
+    21,
+    12
+   ],
+   "19,2": [
+    29,
+    11
+   ],
+   "20,2": [
+    30,
+    11
+   ],
+   "21,2": [
+    31,
+    11
+   ],
+   "22,2": [
+    32,
+    11
+   ],
+   "23,2": [
+    33,
+    11
+   ],
+   "24,2": [
+    34,
+    11
+   ],
+   "25,2": [
+    35,
+    11
+   ],
+   "26,2": [
+    36,
+    11
+   ],
+   "27,2": [
+    37,
+    11
+   ],
+   "12,3": [
+    21,
+    13
+   ],
+   "30,3": [
+    41,
+    13
+   ],
+   "11,4": [
+    20,
+    14
+   ],
+   "31,4": [
+    41,
+    13
+   ],
+   "32,4": [
+    43,
+    14
+   ],
+   "11,5": [
+    20,
+    15
+   ],
+   "33,5": [
+    43,
+    14
+   ],
+   "34,5": [
+    45,
+    15
+   ],
+   "11,6": [
+    20,
+    16
+   ],
+   "35,6": [
+    45,
+    15
+   ],
+   "36,6": [
+    47,
+    16
+   ],
+   "10,7": [
+    19,
+    17
+   ],
+   "37,7": [
+    47,
+    16
+   ],
+   "38,7": [
+    49,
+    17
+   ],
+   "10,8": [
+    19,
+    18
+   ],
+   "39,8": [
+    49,
+    17
+   ],
+   "40,8": [
+    50,
+    17
+   ],
+   "41,8": [
+    52,
+    18
+   ],
+   "9,9": [
+    18,
+    19
+   ],
+   "42,9": [
+    52,
+    18
+   ],
+   "43,9": [
+    54,
+    19
+   ],
+   "9,10": [
+    18,
+    20
+   ],
+   "44,10": [
+    54,
+    19
+   ],
+   "45,10": [
+    56,
+    20
+   ],
+   "8,11": [
+    17,
+    21
+   ],
+   "46,11": [
+    56,
+    20
+   ],
+   "47,11": [
+    58,
+    21
+   ],
+   "8,12": [
+    17,
+    22
+   ],
+   "48,12": [
+    58,
+    21
+   ],
+   "49,12": [
+    60,
+    22
+   ],
+   "7,13": [
+    16,
+    23
+   ],
+   "50,13": [
+    60,
+    22
+   ],
+   "51,13": [
+    62,
+    23
+   ],
+   "7,14": [
+    16,
+    24
+   ],
+   "52,14": [
+    62,
+    23
+   ],
+   "53,14": [
+    63,
+    23
+   ],
+   "54,14": [
+    65,
+    24
+   ],
+   "7,15": [
+    16,
+    25
+   ],
+   "6,16": [
+    15,
+    26
+   ],
+   "57,16": [
+    67,
+    25
+   ],
+   "58,16": [
+    69,
+    26
+   ],
+   "6,17": [
+    15,
+    27
+   ],
+   "59,17": [
+    69,
+    26
+   ],
+   "5,18": [
+    14,
+    28
+   ],
+   "61,18": [
+    71,
+    27
+   ],
+   "62,18": [
+    73,
+    28
+   ],
+   "5,19": [
+    14,
+    29
+   ],
+   "63,19": [
+    73,
+    28
+   ],
+   "64,19": [
+    75,
+    29
+   ],
+   "4,20": [
+    13,
+    30
+   ],
+   "65,20": [
+    75,
+    29
+   ],
+   "66,20": [
+    76,
+    29
+   ],
+   "67,20": [
+    78,
+    30
+   ],
+   "68,21": [
+    78,
+    30
+   ],
+   "69,21": [
+    80,
+    31
+   ],
+   "4,22": [
+    13,
+    32
+   ],
+   "70,22": [
+    81,
+    32
+   ],
+   "3,23": [
+    12,
+    33
+   ],
+   "70,23": [
+    81,
+    33
+   ],
+   "3,24": [
+    12,
+    34
+   ],
+   "71,24": [
+    82,
+    34
+   ],
+   "72,25": [
+    83,
+    35
+   ],
+   "4,26": [
+    13,
+    36
+   ],
+   "73,26": [
+    84,
+    36
+   ],
+   "5,27": [
+    14,
+    37
+   ],
+   "74,27": [
+    85,
+    37
+   ],
+   "5,28": [
+    14,
+    38
+   ],
+   "74,28": [
+    85,
+    38
+   ],
+   "6,29": [
+    15,
+    39
+   ],
+   "75,29": [
+    86,
+    39
+   ],
+   "5,30": [
+    14,
+    40
+   ],
+   "76,30": [
+    87,
+    40
+   ],
+   "5,31": [
+    14,
+    41
+   ],
+   "77,31": [
+    88,
+    41
+   ],
+   "77,32": [
+    88,
+    42
+   ],
+   "5,33": [
+    14,
+    43
+   ],
+   "78,33": [
+    89,
+    43
+   ],
+   "4,34": [
+    13,
+    44
+   ],
+   "79,34": [
+    90,
+    44
+   ],
+   "4,35": [
+    13,
+    45
+   ],
+   "80,35": [
+    91,
+    45
+   ],
+   "4,36": [
+    13,
+    46
+   ],
+   "81,36": [
+    92,
+    46
+   ],
+   "3,37": [
+    12,
+    47
+   ],
+   "81,37": [
+    92,
+    47
+   ],
+   "3,38": [
+    12,
+    48
+   ],
+   "82,38": [
+    93,
+    48
+   ],
+   "3,39": [
+    12,
+    49
+   ],
+   "83,39": [
+    94,
+    49
+   ],
+   "2,40": [
+    11,
+    50
+   ],
+   "84,40": [
+    95,
+    50
+   ],
+   "2,41": [
+    11,
+    51
+   ],
+   "85,41": [
+    96,
+    51
+   ],
+   "2,42": [
+    11,
+    52
+   ],
+   "85,42": [
+    96,
+    52
+   ],
+   "2,43": [
+    11,
+    53
+   ],
+   "86,43": [
+    97,
+    53
+   ],
+   "1,44": [
+    10,
+    54
+   ],
+   "86,44": [
+    97,
+    54
+   ],
+   "1,45": [
+    10,
+    55
+   ],
+   "86,45": [
+    97,
+    55
+   ],
+   "2,46": [
+    11,
+    56
+   ],
+   "86,46": [
+    97,
+    56
+   ],
+   "3,47": [
+    12,
+    57
+   ],
+   "86,47": [
+    97,
+    57
+   ],
+   "4,48": [
+    13,
+    58
+   ],
+   "85,48": [
+    96,
+    58
+   ],
+   "5,49": [
+    14,
+    59
+   ],
+   "85,49": [
+    96,
+    59
+   ],
+   "6,50": [
+    15,
+    60
+   ],
+   "7,50": [
+    17,
+    61
+   ],
+   "85,50": [
+    96,
+    60
+   ],
+   "8,51": [
+    17,
+    61
+   ],
+   "85,51": [
+    96,
+    61
+   ],
+   "9,52": [
+    18,
+    62
+   ],
+   "10,52": [
+    20,
+    63
+   ],
+   "84,52": [
+    95,
+    62
+   ],
+   "11,53": [
+    20,
+    63
+   ],
+   "12,53": [
+    22,
+    64
+   ],
+   "13,53": [
+    23,
+    64
+   ],
+   "84,53": [
+    95,
+    63
+   ],
+   "14,54": [
+    23,
+    64
+   ],
+   "15,54": [
+    25,
+    65
+   ],
+   "84,54": [
+    95,
+    64
+   ],
+   "16,55": [
+    25,
+    65
+   ],
+   "17,55": [
+    27,
+    66
+   ],
+   "18,55": [
+    28,
+    66
+   ],
+   "84,55": [
+    95,
+    65
+   ],
+   "19,56": [
+    28,
+    66
+   ],
+   "20,56": [
+    30,
+    67
+   ],
+   "21,56": [
+    31,
+    67
+   ],
+   "22,57": [
+    31,
+    67
+   ],
+   "23,57": [
+    33,
+    68
+   ],
+   "24,57": [
+    34,
+    68
+   ],
+   "83,57": [
+    94,
+    67
+   ],
+   "25,58": [
+    34,
+    68
+   ],
+   "83,58": [
+    94,
+    68
+   ],
+   "26,59": [
+    35,
+    69
+   ],
+   "83,59": [
+    94,
+    69
+   ],
+   "27,60": [
+    36,
+    70
+   ],
+   "28,61": [
+    37,
+    71
+   ],
+   "29,61": [
+    39,
+    72
+   ],
+   "30,62": [
+    39,
+    72
+   ],
+   "31,63": [
+    40,
+    73
+   ],
+   "81,63": [
+    92,
+    73
+   ],
+   "32,64": [
+    41,
+    74
+   ],
+   "33,64": [
+    43,
+    75
+   ],
+   "34,64": [
+    44,
+    75
+   ],
+   "35,64": [
+    45,
+    75
+   ],
+   "77,64": [
+    87,
+    75
+   ],
+   "78,64": [
+    88,
+    75
+   ],
+   "79,64": [
+    89,
+    75
+   ],
+   "80,64": [
+    90,
+    75
+   ],
+   "81,64": [
+    92,
+    74
+   ],
+   "36,65": [
+    45,
+    75
+   ],
+   "37,65": [
+    47,
+    76
+   ],
+   "38,65": [
+    48,
+    76
+   ],
+   "39,65": [
+    49,
+    76
+   ],
+   "72,65": [
+    82,
+    76
+   ],
+   "73,65": [
+    83,
+    76
+   ],
+   "74,65": [
+    84,
+    76
+   ],
+   "75,65": [
+    85,
+    76
+   ],
+   "76,65": [
+    87,
+    75
+   ],
+   "40,66": [
+    49,
+    76
+   ],
+   "41,66": [
+    51,
+    77
+   ],
+   "42,66": [
+    52,
+    77
+   ],
+   "43,66": [
+    53,
+    77
+   ],
+   "44,66": [
+    54,
+    77
+   ],
+   "67,66": [
+    77,
+    77
+   ],
+   "70,66": [
+    80,
+    77
+   ],
+   "71,66": [
+    82,
+    76
+   ],
+   "45,67": [
+    54,
+    77
+   ],
+   "48,67": [
+    58,
+    78
+   ],
+   "49,67": [
+    59,
+    78
+   ],
+   "62,67": [
+    72,
+    78
+   ],
+   "63,67": [
+    73,
+    78
+   ],
+   "64,67": [
+    74,
+    78
+   ],
+   "65,67": [
+    75,
+    78
+   ],
+   "66,67": [
+    77,
+    77
+   ],
+   "50,68": [
+    59,
+    78
+   ],
+   "51,68": [
+    61,
+    79
+   ],
+   "52,68": [
+    62,
+    79
+   ],
+   "53,68": [
+    63,
+    79
+   ],
+   "54,68": [
+    64,
+    79
+   ],
+   "58,68": [
+    68,
+    79
+   ],
+   "59,68": [
+    69,
+    79
+   ],
+   "60,68": [
+    70,
+    79
+   ],
+   "61,68": [
+    72,
+    78
+   ],
+   "55,69": [
+    64,
+    79
+   ]
+  }
  }
 }

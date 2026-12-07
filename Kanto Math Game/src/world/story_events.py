@@ -1179,3 +1179,37 @@ def gift_pokemon(game, pid, level=None, held=None, ability=None, no_shiny=False)
     game.data.mark_seen(mon.id)
     game.data.add_pokemon(mon)
     return f"{mon.name.upper()} {where}!"
+
+# ---------------- Paldea (Scarlet / Violet's opening, the walked pilot 12-06: Cabo Poco, Poco Path, Inlet Grotto, Los
+# Platos; the scenes: dev/builders/town_maps/paldea.py; src/world/paldea_story.py; Bulbapedia's walkthrough parts 1-2)
+EVENTS.update({
+    "paldea_starter": {"starter": "PALDEA"},
+    "paldea_nemona_battle": {"flag": "pd_nemona_battled", "heal": True, "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [906], "levels": [5],
+        "team_choice": {"906": [909], "909": [912], "912": [906]},   # (the one weak to yours, as the game)
+        "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Nemona: Oh, wow! That was amazing! You're a natural - I knew it!"],
+                     "player_lost": ["Nemona: Good battle! Don't worry, you'll get the hang of it super fast."]}}},
+    "paldea_sendoff": {"lines": ["Nemona: Let me add the Pokedex app to your phone... done!",
+                                 "{player_name}'s Rotom Phone got the Pokedex app!",
+                                 "Mum: Here, love - a little pocket money, some Potions and a sandwich for the road."],
+                       "gift_item": {"money": 1000, "POTION": 5}, "flag": "pd_sendoff"},
+    "paldea_balls": {"lines": ["Nemona: Here, have some Poke Balls! Let's see you catch something."],
+                     "gift_item": {"balls": 5}, "flag": "pd_balls"},
+    "paldea_lechonk": {"world": "galar_story", "wild_fixed": [915, 3], "flag": "pd_lechonk"},
+    "paldea_more_balls": {"lines": ["Nemona: Nice catch! Take these too - you'll want plenty out here."],
+                          "gift_item": {"balls": 10}, "flag": "pd_more_balls"},
+    "paldea_houndoom": {"world": "paldea_story", "houndoom": {"id": 229, "level": 40}, "flag": "pd_houndoom"},
+    "paldea_swift": {"lines": ["Nemona: You're okay! Let's swap numbers - and take this, a little thank-you present."],
+                     "gift_item": {"TM032": 1}, "flag": "pd_swift"},
+    "paldea_legend": {"world": "paldea_story", "legend": True, "flag": "pd_legend"},
+    "paldea_lp": {"lines": ["Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"],
+                  "gift_item": {"money": 5000}, "flag": "pd_lp"},   # (League Points, as money until LP exist)
+})
+EVENTS.update({   # (Paldea pilot: the fall to the beach and the climb back up on the dragon's back)
+    "paldea_fall": {"lines": ["(The rope fence gives way!)", "(You tumble down the cliff and land on the sand far below...)"],
+                    "travel": "PALDEA_ROUTE_1", "land_floor": [0, 160, 54], "flag": "pd_fell"},
+    "paldea_climb": {"lines": ["(The dragon lowers itself so you can climb on...)",
+                               "(It bounds up the cliff face and sets you down at the top, by the lighthouse.)"],
+                     "travel": "INLET_GROTTO", "land_floor": [0, 73, 48], "flag": "pd_climbed"},
+})

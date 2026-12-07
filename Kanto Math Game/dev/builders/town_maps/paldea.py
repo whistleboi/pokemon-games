@@ -134,6 +134,238 @@ LP = _base("LOS_PLATOS")
 
 SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP})
 
+
+# ================================================================================================================ story
+# Scarlet / Violet's opening in our words (Bulbapedia's walkthrough parts 1-2; ROADMAP_PALDEA, Pilot plan). People stand
+# where the file stands them for that story event (paldea_geo.json "people", event numbers in brackets). Flags pd_*;
+# events src/world/story_events.py (paldea_*); Paldea's own pieces src/world/paldea_story.py. Sheets: pd_*.png
+# (dev/builders/paldea_people.py, Jordan's sheets named by him 12-06). Mum is every region's Mom (pm_mom.png).
+STARTED = "received_starter_paldea"
+MUM = "sheet:pm_mom.png"
+NEMONA, ARVEN = "sheet:pd_nemona.png", "sheet:pd_arven.png"
+NURSE, CLERK = "sheet:kx_nurse.png", "sheet:kx_clerk.png"
+BALL = "sheet:b2_item_ball.png"
+SIDES = (("scarlet", "world:paldea_story:scarlet"), ("violet", "world:paldea_story:violet"))
+
+
+def _open(m):
+    return [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN]
+
+
+def _spot(m, x, y):
+    """(x, y), or the nearest open tile."""
+    if 0 <= y < len(m["art"]) and 0 <= x < len(m["art"][0]) and m["art"][y][x] in OPEN:
+        return x, y
+    return min(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+
+
+def _add(m, x, y, opt):
+    """Someone on the map at (x, y) (or the nearest open tile), slotted in the reading order the walker pairs them by."""
+    x, y = _spot(m, x, y)
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    m["art"][y][x] = "N"
+    m["people"].insert(sum(1 for t in ns if t < (y, x)), opt)
+
+
+def _say(text, *lines, **kw):
+    out = {"text": text, "action": "EVENT", "event": {"lines": list(lines)}}
+    out.update(kw)
+    return out
+
+
+def _ev(text, look, event, cond=(), **kw):
+    """Someone whose talk runs a story event (a story_events key)."""
+    from src.world import story_events as _se
+    out = {"text": text, "action": "EVENT", "_look": look, "event": json.loads(json.dumps(_se.EVENTS[event])),
+           "_from_event": event, "condition": list(cond)}
+    out.update(kw)
+    return out
+
+
+def _cast(m, sheet, at, lines, **kw):
+    out = {"sheet": sheet, "from": list(_spot(m, *at)), "to": "player", "lines": list(lines)}
+    out.update(kw)
+    return out
+
+
+def _ball(m, x, y, flag, gift, name):
+    _add(m, x, y, {"text": "Item ball", "action": "EVENT", "no_tag": True, "_look": BALL, "flag_condition": "not " + flag,
+                   "event": {"lines": ["You found %s!" % name], "gift_item": gift, "flag": flag}})
+
+
+def _zone(m, x, y, r=3):
+    return [max(0, x - r), max(0, y - r), min(len(m["art"][0]) - 1, x + r), min(len(m["art"]) - 1, y + r)]
+
+
+import sys   # noqa: E402
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
+
+# --------------------------------------------------------------------------------------------------------- your house
+HOME = CP["rooms"]["home"]
+HOME["scenes"] = [
+    {"trigger": "enter", "condition": ["not:pd_woke"], "flag": "pd_woke", "cast": [],
+     "call": ["(Your first morning in Paldea. Sunlight pours in from the sea - and today's the first day at the Academy!)"]},
+]
+_add(HOME, 10, 11, [
+    _say("Mum", "Mum: Morning, sleepyhead! The Director said he'd come by himself with your papers.",
+         "Mum: He's waiting just outside. Don't keep him waiting on your first day!", _look=MUM,
+         condition=["not:pd_clavell"]),
+    _say("Mum", "Mum: Go on down the hill - your new friend Nemona lives in the big house by the sea.", _look=MUM,
+         condition=["pd_clavell", "not:" + STARTED]),
+    {"text": "Mum", "action": "HEAL", "_look": MUM, "condition": [STARTED]},
+])
+
+# ---------------------------------------------------------------------------------------------- Cabo Poco: Clavell (0060)
+CP["scenes"] = []
+for _side, _c in SIDES:
+    CP["scenes"].append(
+        {"trigger": {"zone": _zone(CP, HOME_DOOR[0], HOME_DOOR[1] + 1, 3)}, "condition": ["not:pd_clavell", _c],
+         "flag": "pd_clavell",
+         "cast": [_cast(CP, "pd_clavell_%s.png" % _side, (28, 32),
+                        ["Clavell: Ah, good morning! I am Clavell, Director of {academy}.",
+                         "Clavell: Your enrolment papers are all in order. Welcome to the Academy!",
+                         "Clavell: Every new student gets a partner Pokemon. I've brought three - they're waiting at "
+                         "the big house down the hill.",
+                         "Clavell: Shall we? Your neighbour Nemona is expecting us."], stay=True, leave=[99, 38])]})
+    # Nemona's gate (0070 / 0088): the three partners, the pick
+    CP["scenes"].append(
+        {"trigger": {"zone": _zone(CP, 99, 38, 4)}, "condition": ["pd_clavell", "not:" + STARTED, _c],
+         "flag": "pd_partners_shown",
+         "cast": [_cast(CP, "pd_clavell_%s.png" % _side, (100, 38),
+                        ["Clavell: Here they are! Sprigatito, the Grass Cat Pokemon. Fuecoco, the Fire Croc Pokemon.",
+                         "Clavell: And Quaxly, the Duckling Pokemon. Choose the one you'd like as your partner."],
+                        stay=True, then="event:paldea_starter")]})
+_add(CP, 100, 38, [
+    _ev("Director Clavell", "sheet:pd_clavell_%s.png" % s, "paldea_starter", ["pd_clavell", "not:" + STARTED, c])
+    for s, c in SIDES] + [
+    _say("Director Clavell", "Clavell: A fine choice. Look after one another!", _look="sheet:pd_clavell_%s.png" % s,
+         condition=[STARTED, c]) for s, c in SIDES])
+# Nemona: takes the one weak to yours, battles you on her back court (0090; the file's rival_backcourt_first_btpos)
+CP["scenes"].append(
+    {"trigger": "enter", "condition": [STARTED, "not:pd_nemona_met"], "flag": "pd_nemona_met",
+     "cast": [_cast(CP, "pd_nemona.png", (100, 39),
+                    ["Nemona: Hiya! I'm Nemona - your neighbour, and a student at the Academy too!",
+                     "Nemona: Then I'll take this one. Ooh, I can't wait - let's battle! Meet me on my back court!"],
+                    leave=[135, 39])]})
+CP["scenes"].append(
+    {"trigger": {"zone": _zone(CP, 135, 39, 3)}, "condition": [STARTED, "not:pd_nemona_battled"],
+     "flag": "pd_nemona_battle_on",
+     "cast": [_cast(CP, "pd_nemona.png", (136, 39), ["Nemona: Ready? Our very first battle - let's go!"], stay=True,
+                    then="event:paldea_nemona_battle")]})
+_add(CP, 136, 39, [
+    _ev("Nemona", NEMONA, "paldea_nemona_battle", [STARTED, "not:pd_nemona_battled"]),
+    _say("Nemona", "Nemona: Your mum's looking for you - she's by my front gate!", _look=NEMONA,
+         condition=["pd_nemona_battled", "not:pd_sendoff"]),
+])
+# Mum's send-off with Nemona at the gate (0095): the Pokedex, money, Potions
+CP["scenes"].append(
+    {"trigger": {"zone": _zone(CP, 88, 38, 3)}, "condition": ["pd_nemona_battled", "not:pd_sendoff"],
+     "flag": "pd_sendoff_on",
+     "cast": [_cast(CP, MUM[6:], (88, 38), ["Mum: There you are! Nemona told me all about your battle!"], stay=True,
+                    then="event:paldea_sendoff")]})
+_add(CP, 88, 38, [
+    _ev("Mum", MUM, "paldea_sendoff", ["pd_nemona_battled", "not:pd_sendoff"]),
+    _say("Mum", "Mum: Off you go to Mesagoza! Poco Path is just up past the white stairs.", _look=MUM,
+         condition=["pd_sendoff"]),
+])
+_add(CP, 89, 38, _say("Nemona", "Nemona: Come on, I'll show you the way to Poco Path!", _look=NEMONA,
+                      condition=["pd_sendoff", "not:pd_balls"]))
+# Cabo Poco's items (Bulbapedia part 1: Poke Ball behind the big tree, Potion behind your house, Antidote past the
+# garden, Poke Ball north of the white stairway) on four of the file's ball spots near where it says
+_ball(CP, 32, 28, "pd_cp_ball_1", {"balls": 1}, "a Poke Ball")
+_ball(CP, 26, 46, "pd_cp_potion", {"POTION": 1}, "a Potion")
+_ball(CP, 68, 29, "pd_cp_antidote", {"ANTIDOTE": 1}, "an Antidote")
+_ball(CP, 89, 31, "pd_cp_ball_2", {"balls": 1}, "a Poke Ball")
+
+# ------------------------------------------------------------------------------------- Poco Path: catching (0100-0125)
+PP["scenes"] = [
+    {"trigger": {"zone": _zone(PP, 74, 85, 4)}, "condition": ["pd_sendoff", "not:pd_balls"], "flag": "pd_balls_on",
+     "cast": [_cast(PP, "pd_nemona.png", (74, 85),
+                    ["Nemona: This is Poco Path! Lots of wild Pokemon live round here.",
+                     "Nemona: Let me show you how to catch one!"], stay=True, then="event:paldea_balls")]},
+]
+_add(PP, 75, 86, [
+    _ev("Nemona", NEMONA, "paldea_balls", ["pd_sendoff", "not:pd_balls"]),
+    _say("Nemona", "Nemona: See that Lechonk snuffling about over there? Go for it!", _look=NEMONA,
+         condition=["pd_balls", "not:pd_lechonk"]),
+    _ev("Nemona", NEMONA, "paldea_more_balls", ["pd_lechonk", "not:pd_more_balls"]),
+    _say("Nemona", "Nemona: Catch whatever you like! Meet me by the lighthouse up the path when you're ready.",
+         _look=NEMONA, condition=["pd_more_balls", "not:pd_fell"]),
+])
+_add(PP, 77, 81, {"text": "Lechonk", "action": "EVENT", "_look": "mon:915", "no_tag": True,
+                  "condition": ["pd_balls", "not:pd_lechonk"],
+                  "event": json.loads(json.dumps(__import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS["paldea_lechonk"]))})
+_add(PP, 114, 68, _say("Nemona", "Nemona: The lighthouse is just past here. Did you hear that? Something cried out "
+                       "by the cliffs...", _look=NEMONA, condition=["pd_more_balls", "not:pd_fell"]))
+
+# ---------------------------------------------------------------------- the cry, the fall (0130) and the beach (0135)
+IG["scenes"] = [
+    {"trigger": {"zone": _zone(IG, 46, 83, 4)}, "condition": ["pd_more_balls", "not:pd_fell"], "flag": "pd_cry",
+     "cast": [_cast(IG, "pd_nemona.png", (42, 82),
+                    ["(A strange, weak cry drifts up from the beach below...)",
+                     "Nemona: Did you hear that? It came from down there - careful, that fence is all broken!"],
+                    stay=True, then="event:paldea_fall")]},
+]
+PP["scenes"].append(
+    {"trigger": {"zone": _zone(PP, 161, 53, 5)}, "condition": ["pd_fell", "not:pd_beach"], "flag": "pd_beach",
+     "cast": [], "call": ["(Two Houndour are circling a strange, weak Pokemon lying on the sand.)",
+                          "(Your partner leaps out - and the Houndour scatter into the cave.)",
+                          "(The weak Pokemon looks up at you... {legend}. Its stomach rumbles.)",
+                          "(You share Mum's sandwich with it. It perks right up, and follows you into the cave.)"]})
+_add(PP, 163, 52, [
+    _say(t, "(It nudges you towards the cave. It wants you to follow.)", _look="mon:%d" % pid,
+         condition=["pd_beach", "not:pd_houndoom", c], no_tag=True)
+    for t, pid, c in (("Koraidon", 1007, "world:paldea_story:scarlet"), ("Miraidon", 1008, "world:paldea_story:violet"))])
+
+# ------------------------------------------------------------------- Inlet Grotto: the packs, Houndoom (0142), the climb
+IG["scenes"] += [
+    {"trigger": {"zone": _zone(IG, 47, 60, 4)}, "condition": ["pd_beach", "not:pd_houndoom"], "flag": "pd_houndoom_on",
+     "cast": [], "call": ["(The Houndour pack closes in - and a huge Houndoom steps out of the dark!)"],
+     "then": "event:paldea_houndoom"},
+    {"trigger": {"zone": _zone(IG, 47, 60, 7)}, "condition": ["pd_houndoom", "not:pd_climbed"], "flag": "pd_climb_on",
+     "cast": [],
+     "call": ["(The cave falls quiet. The dragon looks up at the cliff, then back at you.)"],
+     "then": "event:paldea_climb"},
+]
+_add(IG, 44, 58, {"text": "Houndoom", "action": "EVENT", "_look": "mon:229", "no_tag": True,
+                  "condition": ["pd_beach", "not:pd_houndoom"],
+                  "event": json.loads(json.dumps(__import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS["paldea_houndoom"]))})
+for _x, _y in ((47, 63), (48, 63), (46, 58), (45, 62)):   # (the pack, 0142 pm228_1-4)
+    _add(IG, _x, _y, {"text": "Houndour", "action": "EVENT", "_look": "mon:228", "no_tag": True,
+                      "condition": ["pd_beach", "not:pd_houndoom"], "event": {"lines": ["Houndour: Grrrr...!"]}})
+for _t, _pid, _c in (("Koraidon", 1007, "world:paldea_story:scarlet"), ("Miraidon", 1008, "world:paldea_story:violet")):
+    _add(IG, 49, 57, _ev(_t, "mon:%d" % _pid, "paldea_climb", ["pd_houndoom", "not:pd_climbed", _c], no_tag=True))
+# Nemona at the top (0180): her number, TM032 Swift; Arven and the dragon at the lighthouse (legend 0090 / 0120)
+_add(IG, 73, 47, [
+    _ev("Nemona", NEMONA, "paldea_swift", ["pd_climbed", "not:pd_swift"]),
+    _say("Nemona", "Nemona: Is that Pokemon okay? Someone's over by the lighthouse...", _look=NEMONA,
+         condition=["pd_swift", "not:pd_legend"]),
+])
+IG["scenes"].append(
+    {"trigger": {"zone": _zone(IG, 80, 45, 3)}, "condition": ["pd_swift", "not:pd_legend"], "flag": "pd_arven_met",
+     "cast": [_cast(IG, "pd_arven.png", (80, 45),
+                    ["???: Hey - is that... {legend}? Where did you find it?",
+                     "Arven: I'm Arven. I've been looking after it. It's lost its strength - it can't even fight now.",
+                     "Arven: But it likes you. Take its Poke Ball. Feed it well, okay? I'll be in Mesagoza."],
+                    stay=True, then="event:paldea_legend", leave=[85, 43])]})
+_add(IG, 80, 45, _ev("Arven", ARVEN, "paldea_legend", ["pd_swift", "not:pd_legend"]))
+
+# ------------------------------------------------------------------------------ the lighthouse (0185 / 0190) and on
+_add(PP, 175, 13, _say("Nemona", "Nemona: Look - from the top you can see Mesagoza! Los Platos is the first town on "
+                       "the way. Let's go!", _look=NEMONA, condition=["pd_legend", "not:pd_lp"]))
+_add(PP["rooms"]["lighthouse"], 10, 1, _say("Lighthouse", "(From up here the whole of the south of Paldea spreads out. "
+                                            "Far to the north, Mesagoza glitters at the edge of the Great Crater.)",
+                                            no_tag=True, _look="unseen"))
+
+# --------------------------------------------------------------------------------- Los Platos (0210): the counters
+_add(LP, 76, 46, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
+_add(LP, 76, 45, {"text": "Shop", "action": "SHOP", "_look": CLERK})
+_add(LP, 78, 46, [
+    _ev("Nemona", NEMONA, "paldea_lp", ["pd_legend", "not:pd_lp"]),
+    _say("Nemona", "Nemona: Mesagoza's up the road - the Academy's right at the top of the town! (Batch 1.)",
+         _look=NEMONA, condition=["pd_lp"]),
+])
+
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]

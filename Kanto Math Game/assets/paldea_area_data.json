@@ -1694,26 +1694,7 @@
         }
       ],
       "next_area": "PALDEA_ROUTE_1",
-      "on_enter_event": {
-        "type": "trainer_battle",
-        "condition": "has_paldea_starter",
-        "flag_check": "met_nemona",
-        "trainer": {
-          "name": "{rival_name}",
-          "class": "PKMN_TRAINER",
-          "sprite": "{rival_character}",
-          "team": [906],
-          "team_choice": { "906": [909], "909": [912], "912": [906] },
-          "rewards": { "balls": 5 },
-          "dialogue": {
-            "intro": [
-              "A girl with a confident grin blocks your path out of town. 'Hey! You look like you have got what it takes. I am {rival_name} — top student at Naranja Academy and champion-ranked Trainer. Let us battle! Go easy on me? Actually no — please do not. I want you at your best!'"
-            ],
-            "player_won": ["{rival_name}: Wow! You're the real deal! Let's be rivals!"],
-            "player_lost": ["{rival_name}: Good battle! Train up and we'll go again!"]
-          }
-        }
-      }
+      "on_enter_event": null
     },
     "MESAGOZA": {
       "area_type": "town",
@@ -2861,6 +2842,9 @@
       "order": 9,
       "subtitle": "GEN 9 / SCARLET / VIOLET",
       "start_area": "CABO_POCO",
+      "starter_in_town": true,
+      "start_room": ["home", 12, 13],
+      "starter_level": 5,
       "starters": [906, 909, 912],
       "professor": "Director Clavell",
       "intro_text": "paldea_clavell_intro",
