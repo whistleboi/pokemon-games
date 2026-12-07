@@ -239,6 +239,10 @@ class RouteLive:
                 _got = _art_s._model(self._stone_model(int(str(what).split(":")[1])) or "")
                 if _got:
                     put(_got[0], x, y)
+        if getattr(sc, "bdhc", None) is None and self._here_art().get("boxes"):   # (a crate you push, stood on the 3D ground:
+            for (x, y), what in f.decor.items():                                 #  Katy's giant olive, Paldea 12-07 - box_look)
+                if str(what).startswith("box:") and (x, y) in f.seen:
+                    put(self._box_img(48), x, y)
         _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
         _boss_prop = None                                                    #  Snorlax - Kalos 11-29: the game's own field model when
         if _boss:                                                            #  there is one, b2_3d/prop_xy_<id>.npz, else as the flat map)
