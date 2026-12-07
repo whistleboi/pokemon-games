@@ -1,13 +1,17 @@
-# Galar's walked story, shared by its two parts (Checks 12-06, Jordan: "a 2nd check for the 2nd part of the story ... with a
+# Galar's walked story, shared by its parts (Checks 12-06, Jordan: "a 2nd check for the 2nd part of the story ... with a
 # generated save at the end point of the first check, after maps are built so they aren't stale"):
-#   galar_story    the start to batch 3 (Postwick to Milo); at its end, with 0 fails, it writes the save
-#   galar_story_2  batch 4 on (Route 5 to Hammerlocke, and what comes next): starts from that save
-# The save (dev/checks/out/galar_story_save.json) carries a fingerprint of what part 1's game state depends on: both
-# parts' shared code and part 1's body, the walked maps and area data of every place part 1 went, and the story code
-# (story.py, galar_story.py, story_events.py). If any of that changed, the save is stale and galar_story_2 plays part 1
-# again first (quietly, ~60 s; any part 1 fail stops it and says so) - it never plays on from a stale save.
-# run_par.sh runs galar_story then galar_story_2 one after the other (its tag after=galar_story); run.sh in suites.txt order.
-# Each part: keep it under ~90 s; when part 2 nears that, part 3 starts from part 2's save the same way.
+#   galar_story    part 1: the start to batch 3 (Postwick to Milo)
+#   galar_story_2  part 2: batches 4-6 (Route 5 to Ballonlea and Opal's ride), from part 1's save
+#   galar_story_3  part 3: batch 7 on (Route 7 to Spikemuth, and what comes next), from part 2's save
+# Each part, with 0 fails, ends by writing its save (dev/checks/out/galar_story_<n>_save.json); the next part starts from
+# it. A save carries a fingerprint of what that part's end state depends on: this file, the bodies of parts 1..n, the
+# story code (story.py, galar_story.py, story_events.py) and the walked maps and area data of every place the run went.
+# Anything changed: the save is stale, and the next part plays the part before it again first, quietly (which itself
+# starts from its own save, or plays the one before it - all the way back to part 1 if need be); any fail on the way
+# stops the run and says so. It never plays on from a stale save.
+# run_par.sh runs a part right after the one it starts from, in one job (suites.txt tag after=<suite>); run.sh runs them
+# in suites.txt order. Each part: keep it under ~90 s; when the last one nears that, add the next one the same way
+# (a body like galar_story_3's, its name in GS_PARTS below, its suites.txt line with after=).
 import json
 from src.states.overworld.walk_town import WalkTownState as _WTS
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
@@ -75,7 +79,11 @@ import hashlib as _gs_h
 import os as _gs_os
 import time as _gs_t
 GS_MAKING = globals().get("GS_MAKING", False)
-GS_SAVE = _gs_os.path.join("dev", "checks", "out", "galar_story_save.json")
+GS_PARTS = ["galar_story", "galar_story_2", "galar_story_3"]   # (part n's suite: GS_PARTS[n - 1])
+
+
+def _gs_save(n):
+    return _gs_os.path.join("dev", "checks", "out", f"galar_story_{n}_save.json")
 
 
 def _gs_areas():
@@ -83,11 +91,11 @@ def _gs_areas():
                   | {str(story.current_area_key or "")} - {""})
 
 
-def _gs_fp(areas):
-    """What part 1's end state depends on (see the top): a short hash."""
+def _gs_fp(areas, n):
+    """What part n's end state depends on (see the top): a short hash."""
     h = _gs_h.sha1()
-    for p in ("dev/checks/galar_story_lib.py", "dev/checks/galar_story_body.py", "src/world/story.py",
-              "src/world/galar_story.py", "src/world/story_events.py"):
+    for p in (["dev/checks/galar_story_lib.py"] + [f"dev/checks/{x}_body.py" for x in GS_PARTS[:n]]
+              + ["src/world/story.py", "src/world/galar_story.py", "src/world/story_events.py"]):
         try:
             h.update(open(p, "rb").read().replace(b"\r\n", b"\n"))
         except OSError:
@@ -99,54 +107,56 @@ def _gs_fp(areas):
     return h.hexdigest()[:12]
 
 
-def gs_write_save():
-    """Part 1's end: the game's own save data, written whole then put in place (another run may be reading it)."""
+def gs_write_save(n):
+    """Part n's end: the game's own save data, written whole then put in place (another run may be reading it)."""
+    p = _gs_save(n)
     if fails:
-        if _gs_os.path.exists(GS_SAVE):
-            _gs_os.remove(GS_SAVE)
-        print(f"   (no save written: part 1 had {len(fails)} fails)")
+        if _gs_os.path.exists(p):
+            _gs_os.remove(p)
+        print(f"   (no save written: part {n} had {len(fails)} fails)")
         return
     g.update_save_data()
     ar = _gs_areas()
-    tmp = GS_SAVE + ".tmp%d" % _gs_os.getpid()
-    _gs_os.makedirs(_gs_os.path.dirname(GS_SAVE), exist_ok=True)
+    tmp = p + ".tmp%d" % _gs_os.getpid()
+    _gs_os.makedirs(_gs_os.path.dirname(p), exist_ok=True)
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "areas": ar, "fp": _gs_fp(ar),
+        json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "areas": ar, "fp": _gs_fp(ar, n),
                    "when": _gs_t.strftime("%Y-%m-%d %H:%M")}, fh, default=str)
-    _gs_os.replace(tmp, GS_SAVE)
+    _gs_os.replace(tmp, p)
     if not GS_MAKING:
-        print(f"   (save for galar_story_2 written: {GS_SAVE})")
+        print(f"   (save for part {n + 1} written: {p})")
 
 
-def gs_load_save():
-    """Part 2's start: the save if it matches today's game, else play part 1 again (quietly) to make it. Returns where
-    it came from; stops the run (1 fail) if part 1 fails on the way."""
+def gs_load_save(n):
+    """Part n + 1's start: part n's save if it matches today's game, else play part n again (quietly) to make it.
+    Returns where it came from; stops the run (1 fail) if part n fails on the way."""
     global GS_MAKING, fails, story, flags
-    why = "none there"
-    if _gs_os.path.exists(GS_SAVE):
+    p, why = _gs_save(n), "none there"
+    if _gs_os.path.exists(p):
         try:
-            sv = json.load(open(GS_SAVE, encoding="utf-8"))
-            why = "stale (part 1, its maps or the story code changed since " + str(sv.get("when")) + ")"
-            if sv.get("fp") == _gs_fp(sv.get("areas") or []):
+            sv = json.load(open(p, encoding="utf-8"))
+            why = f"stale (part {n}, its maps or the story code changed since {sv.get('when')})"
+            if sv.get("fp") == _gs_fp(sv.get("areas") or [], n):
                 g.data.data = sv["data"]
                 g.load_game_data()
                 g.player_name, g.player_character = sv["player"]
                 story = g.story_manager
                 flags = story.story_flags
                 g.rival_name = "Hop"; g.rival_character = "hop"
-                return f"from part 1's save ({sv.get('when')}, fp {sv.get('fp')})"
+                return f"from part {n}'s save ({sv.get('when')}, fp {sv.get('fp')})"
         except (OSError, ValueError, KeyError, TypeError) as e:
             why = f"can't be used ({type(e).__name__}: {e})"
-    print(f"== part 1's save: {why} - playing part 1 first to make it", flush=True)
-    t0 = _gs_t.time()
+    if not GS_MAKING:
+        print(f"== part {n}'s save: {why} - playing part {n} first to make it", flush=True)
+    t0, was = _gs_t.time(), GS_MAKING
     GS_MAKING = True
-    exec(open("dev/checks/galar_story_body.py", encoding="utf-8").read(), globals())
-    GS_MAKING = False
+    exec(open(f"dev/checks/{GS_PARTS[n - 1]}_body.py", encoding="utf-8").read(), globals())
+    GS_MAKING = was
     if fails:
         for m in fails[:6]:
-            print("   FAIL part 1, making the save: " + m)
-        print("   (run galar_story to see part 1's own failures)")
+            print(f"   FAIL part {n}, making its save: " + m)
+        print(f"   (run {GS_PARTS[n - 1]} to see its own failures)")
         print(f"##### {len(fails)} failures", flush=True)
         _gs_os._exit(1)
     fails = []
-    return f"part 1 played again to make its save ({_gs_t.time() - t0:.0f} s)"
+    return f"part {n} played again to make its save ({_gs_t.time() - t0:.0f} s)"
