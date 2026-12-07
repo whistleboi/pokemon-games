@@ -2819,7 +2819,7 @@ class WalkTownState(TownWalkUps, CityState):
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc)   # (a map's fog; a room indoors; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=live3d.zone_cam(m.get("cam"), px, pz))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)

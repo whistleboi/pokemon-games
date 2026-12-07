@@ -1139,7 +1139,35 @@ CAM_EASE = 0.18
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, room=None):
+def zone_cam(cam, x, z):
+    """A map's own camera where you stand (12-06, Jordan: Galar takes Shield's angles - kanto_handoff/galar_rom_tools/
+    swcams.py): cam = the map's "cam" {"zones": [{"pri", "pitch": [one, or two to blend], "tris": [[[x, z, w] x3]]}],
+    "pitch": the map's own fallback, "dist": tiles back (none: as now)}. (x, z) in map tiles. Of the zones you stand in,
+    the highest priority; a blend zone's pitch goes from its first to its second by w across the triangle. Returns
+    (pitch, dist) - either may be None - or None without a cam."""
+    if not cam:
+        return None
+    best = None
+    for zn in cam.get("zones") or ():
+        if best is not None and zn.get("pri", 0) < best[0]:
+            continue
+        for (ax, az, aw), (bx, bz, bw), (cx, cz, cw) in zn.get("tris") or ():
+            d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz)
+            if abs(d) < 1e-9:
+                continue
+            u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d
+            v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d
+            if u < -1e-6 or v < -1e-6 or u + v > 1 + 1e-6:
+                continue
+            ps = zn.get("pitch") or []
+            w = u * aw + v * bw + (1 - u - v) * cw
+            p = ps[0] + (ps[-1] - ps[0]) * max(0.0, min(1.0, w)) if ps else None
+            best = (zn.get("pri", 0), p)
+            break
+    return ((best[1] if best else None) or cam.get("pitch"), cam.get("dist"))
+
+
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
@@ -1148,13 +1176,16 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, r
     closer (12-06, Jordan: not snapping to top-down, "to allow the player visibility and control for fluid movement").
     state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently.
     room: a room's own camera (its map's "cam3d" {"pitch", "dist", "lift"}, tiles; its "yaw" the callers add - 12-06,
-    Paldea's rooms from Scarlet's field_interior_camera tables): looking at you, not ahead of you."""
+    Paldea's rooms from Scarlet's field_interior_camera tables): looking at you, not ahead of you.
+    zone: (pitch, dist) from the map's own camera where you stand (zone_cam), either None to keep THIRD's / INDOOR's."""
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
     rc = room if indoor and room else None
     base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
                   (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
     lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
+    if zone and not rc:
+        base, dist = zone[0] or base, zone[1] or dist
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
     me = (px, py + lift, pz)
