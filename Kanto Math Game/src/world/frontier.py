@@ -422,3 +422,14 @@ def next_trainer(game, fac):
             info["team"] = _team(game, _groups(game, fac), 2, fac=fac)
     return info
 
+
+# ---------------------------------------------------------------- Galar's Battle Tower (Wyndon, once Rose Tower; Galar batch 9)
+# Sword / Shield's tower (Bulbapedia's Battle Tower (Galar) page, 12-06): Leon took it over after the Darkest Day; single and
+# double battles, then Leon himself (he always brings Charizard). Our streaks are the Frontier's (5, then 10); its trainers are
+# Gen IV's Frontier sets (Sword / Shield's own tower trainers aren't read from the game yet), as Kalos's Maison does.
+BRAINS.update({"gtower": ("Leon", "leon.png", [681, 887, 6], [612, 887, 6], "Tower"),
+               "gtower2": ("Leon", "leon.png", [681, 887, 612, 6], [681, 887, 612, 6], "Tower")})
+NAMES.update({"gtower": "Battle Tower", "gtower2": "Battle Tower's Double Battles"})
+MAISONS.update({"gtower", "gtower2"})   # (no Symbol: the rank Leon caps, as the Maison's Chatelaines)
+GEN4.update({"gtower", "gtower2"})
+DOUBLES.update({"gtower2"})
