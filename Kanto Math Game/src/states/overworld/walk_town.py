@@ -251,6 +251,21 @@ class WalkTownState(TownWalkUps, CityState):
         if self.sign is not False:
             self.banner = 0
 
+    BIG_MAP = 300   # (tiles a side past which the flat picture waits until it is drawn: map_img)
+
+    @property
+    def map_img(self):
+        img = self.__dict__.get("_map_img")
+        if img is None and "_map_img_make" in self.__dict__:
+            img = self.__dict__["_map_img"] = self.__dict__.pop("_map_img_make")()
+        return img
+
+    @map_img.setter
+    def map_img(self, img):
+        self.__dict__["_map_img"] = img
+        if img is not None:
+            self.__dict__.pop("_map_img_make", None)
+
     TOWN_PICTURES = 2   # (how many drawn town / room pictures are kept: two, a town and one of its rooms - phones' memory)
 
     def _from_art(self, m):
@@ -345,13 +360,19 @@ class WalkTownState(TownWalkUps, CityState):
         _pic = (m.get("roofs") or {}).get("_picture")
         if _pic and (_pic.get("until") or _pic.get("when") or _pic.get("by_version")):
             _ck += "|pic:" + art._version_file(_pic)  # (a picture that changes with a flag: Mauville Gym's barriers, flipped by its switches)
-        if _ck not in cache:
-            while len(cache) >= self.TOWN_PICTURES:   # (the oldest goes: a town and the building you're in stay drawn, so in and back
-                cache.pop(next(iter(cache)))           #  out doesn't redraw the whole town; the Checks branch's C4, 11-24)
-            cache[_ck] = art.surface(grid, kinds, TILE, m.get("roofs"), m.get("theme"))
+        def _make(_ck=_ck, grid=grid, kinds=kinds, m=m):
+            if _ck not in cache:
+                while len(cache) >= self.TOWN_PICTURES:   # (the oldest goes: a town and the building you're in stay drawn, so in and back
+                    cache.pop(next(iter(cache)))           #  out doesn't redraw the whole town; the Checks branch's C4, 11-24)
+                cache[_ck] = art.surface(grid, kinds, TILE, m.get("roofs"), m.get("theme"))
+            else:
+                cache[_ck] = cache.pop(_ck)   # (now the newest)
+            return cache[_ck]
+        if max(self.w, self.h) > self.BIG_MAP and _ck not in cache:   # (12-07, Paldea's whole-area maps: 512 tiles a side is a
+            self.map_img = None                                        #  flat picture of gigabytes; drawn only if the flat
+            self.__dict__["_map_img_make"] = _make                     #  view ever needs it - in live 3D it never does)
         else:
-            cache[_ck] = cache.pop(_ck)   # (now the newest)
-        self.map_img = cache[_ck]
+            self.map_img = _make()
         self.overheads = [(o, *art.overhead(o, TILE)) for o in m.get("overheads", [])]
         self._pic_now = art._version_file(_pic) if _pic else None
         # seen as the DS camera sees it (B2W2's towns: src/dungeon/camera3d.py): the ground lifted by height, leaning buildings
@@ -889,10 +910,11 @@ class WalkTownState(TownWalkUps, CityState):
             out[mos[spot].pos if spot in mos else spot] = next(o for o in opt["any"] if self._shown(o)) if "any" in opt else opt
         return out
 
-    def _open(self, t):
+    def _open(self, t, people=None):
+        """people: the _people() of now, when many tiles are asked at once (12-07: the whole map's tiles on arrival)."""
         x, y = t
         return 0 <= x < self.w and 0 <= y < self.h and (self.rows[y][x] == "." or tuple(t) in self.exits or (self.rows[y][x] == "$" and self._has_waterfall()) or (self.rows[y][x] == "/" and self._has("HM_ROCK_CLIMB"))
-                                                       or (self.rows[y][x] == "o" and self._has("HM_SURF")) or (self.rows[y][x] == "2" and self._has("HM_CUT")))             and tuple(t) not in self._people() and tuple(t) not in getattr(self, "barred", {})
+                                                       or (self.rows[y][x] == "o" and self._has("HM_SURF")) or (self.rows[y][x] == "2" and self._has("HM_CUT")))             and tuple(t) not in (self._people() if people is None else people) and tuple(t) not in getattr(self, "barred", {})
 
     def _has(self, item):
         from src.world.hms import usable
@@ -2643,7 +2665,8 @@ class WalkTownState(TownWalkUps, CityState):
             return None
         if sc is None or sc.cam is None:
             return None
-        if not sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(self.h) for x in range(self.w) if self._open((x, y))
+        _pp = self._people()   # (once, not once a tile: Paldea's whole-area maps, 12-07)
+        if not sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(self.h) for x in range(self.w) if self._open((x, y), _pp)
                           and (x, y) not in self.exits]):   # (a way out you step into and leave: a lift's dark doorway, 11-24)
             return None   # (a scene exported with holes where you can walk: the avenue's middle, 11-21: the baked picture till it's whole)
         self._live_got = (sc, roofs.get("_cam") or {})
@@ -2906,18 +2929,20 @@ class WalkTownState(TownWalkUps, CityState):
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
         if getattr(sc, "bdhc", None) is not None and getattr(self, "grid", None):   # (SoulSilver's own small trees and cracked
             from src.states.overworld.dungeon_live import SS_THINGS, SS_THING_K, RouteLive   # rocks: people to the game, so not in
-            for _y, _row in enumerate(self.grid):                                            # the scene's model; 11-22, as routes)
-                for _x, _c in enumerate(_row):
-                    _thing = {"2": SS_THINGS["cut"], "0": SS_THINGS["crack"]}.get(_c)
-                    if not _thing or _c in getattr(self, "_cleared", ""):
-                        continue
-                    _img = RouteLive._ss_thing(self, _thing)
-                    if _img is None:
-                        continue
-                    _near = [h(*q) for q in ((_x + 1, _y), (_x - 1, _y), (_x, _y + 1), (_x, _y - 1)) if self._open(q)]
-                    _want = sum(_near) / len(_near) if _near else h(_x, _y)
-                    _hy = min(sc.surfaces(_x, _y) or [h(_x, _y)], key=lambda v: abs(v - _want))
-                    sprites.append((_img, (_x + 0.5, _hy, sc.wz(_x, _y) + 0.55), _img.get_height() / 4 / 16 * SS_THING_K))
+            _key = tuple(map(id, self.grid))   # (the tiles that hold one, found again only when a row changes (a tree cut) - not every tile every frame: 12-07, Paldea's
+            if getattr(self, "_ss_thing_at", (None,))[0] != _key:   # scenes carry floor heights too, and 512 tiles a side)
+                self._ss_thing_at = (_key, [(_x, _y, _c) for _y, _row in enumerate(self.grid) for _x, _c in enumerate(_row) if _c in "20"])
+            for _x, _y, _c in self._ss_thing_at[1]:                                          # the scene's model; 11-22, as routes)
+                _thing = {"2": SS_THINGS["cut"], "0": SS_THINGS["crack"]}.get(_c)
+                if not _thing or _c in getattr(self, "_cleared", ""):
+                    continue
+                _img = RouteLive._ss_thing(self, _thing)
+                if _img is None:
+                    continue
+                _near = [h(*q) for q in ((_x + 1, _y), (_x - 1, _y), (_x, _y + 1), (_x, _y - 1)) if self._open(q)]
+                _want = sum(_near) / len(_near) if _near else h(_x, _y)
+                _hy = min(sc.surfaces(_x, _y) or [h(_x, _y)], key=lambda v: abs(v - _want))
+                sprites.append((_img, (_x + 0.5, _hy, sc.wz(_x, _y) + 0.55), _img.get_height() / 4 / 16 * SS_THING_K))
         flat_bars = []   # (someone or something in the way: a sprite stood in the scene, else drawn over it)
         for _t, _bar in getattr(self, "barred", {}).items():
             _look = str(_bar.get("look") or "person")
@@ -3045,6 +3070,10 @@ class WalkTownState(TownWalkUps, CityState):
         else the nearest way out toward its next stop. None when there's nowhere to point."""
         from src.world import guide
         key = (self.player, getattr(self, "room", None), pygame.time.get_ticks() // 1000)
+        if max(getattr(self, "w", 0), getattr(self, "h", 0)) > self.BIG_MAP and not getattr(self, "room", None):
+            # (12-07, Paldea's whole-area maps: the way is searched over 100,000 tiles - a third of a second - so not every
+            #  step and second there: every 6 tiles or 5 s; the marker's target barely moves in between)
+            key = ((self.player[0] // 6, self.player[1] // 6), None, pygame.time.get_ticks() // 5000)
         if getattr(self, "_guide_key", None) == key:
             return self._guide_hit
         self._guide_key, self._guide_hit = key, None
