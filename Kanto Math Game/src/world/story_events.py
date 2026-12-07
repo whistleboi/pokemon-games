@@ -70,7 +70,7 @@ EVENTS = {
     "galar_weald_wild_1": {"world": "galar_story", "wild_fixed": [819, 3], "flag": "gl_weald_w1"},
     "galar_weald_wild_2": {"world": "galar_story", "wild_fixed": [821, 4], "flag": "gl_weald_w2"},
     "galar_weald_wild_3": {"world": "galar_story", "wild_fixed": [819, 4], "flag": "gl_weald_w3"},
-    "galar_weald_mist": {"world": "galar_story", "mist": {"id": 889, "level": 70}, "flag": "gl_weald_mist"},   # (Shield's: Zamazenta)
+    "galar_weald_mist": {"world": "galar_story", "mist": {"id": 889, "level": 70}, "flag": "gl_weald_mist"},   # (Shield's: Zamazenta; Sword's Zacian)
     "galar_weald_home": {"lines": ["(You wake up in your own bed. Leon carried you both home.)",
                                    "(Mum says Leon will be waiting at the research lab in Wedgehurst.)"],
                          "flag": "gl_weald_done", "heal": True, "travel": "POSTWICK", "land": ["home", 24, 9]},
@@ -230,9 +230,14 @@ EVENTS = {
                      "player_lost": ["Hop: Yes! The new team works! I'm getting there!"]}}},
     "galar_st_opal": {"lines": ["Opal: Allister's Gym is up those stairs, dearie. He's a shy one - hides behind a mask.",
                                 "Opal: Do take his League Card. And mind the ghosts."], "flag": "gl_st_opal"},
+    "galar_st_opal_sw": {"lines": ["Opal: Bea's Gym is up those stairs, dearie. She trains day and night - hardly says a word.",
+                                   "Opal: Do take her League Card. And mind her fists."], "flag": "gl_st_opal"},   # (Sword: Bea)
     "galar_st_mission": {"lines": ["Gym Trainer: Allister's Gym mission! Up the long hall in the dark - and the ghosts"
                                    " are watching.", "Gym Trainer: Into your uniform, Challenger!"],
                          "travel": "STOW_ON_SIDE", "land": ["gym", 17, 235]},
+    "galar_st_mission_sw": {"lines": ["Gym Trainer: Bea's Gym mission! Ride the cup up the long hall - and watch out for the"
+                                      " boxing gloves.", "Gym Trainer: Into your uniform, Challenger!"],
+                            "travel": "STOW_ON_SIDE", "land": ["gym", 17, 235]},   # (Sword: "gym" becomes Bea's hall, gym_sw)
     "galar_st_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
                        "travel": "STOW_ON_SIDE", "land": ["gym_pitch", 103, 76]},
     "galar_bede_stow": {"flag": "defeated_bede_stow", "heal": True, "battle": {   # (Bulbapedia, part 11: at the mural)
@@ -271,11 +276,17 @@ EVENTS = {
     "galar_ci_mission": {"lines": ["Gym Trainer: Melony's Gym mission! Three icy fields full of pitfalls - find the safe"
                                    " way across. The last one's in a snowstorm!", "Gym Trainer: Into your uniform - wrap"
                                    " up warm!"], "travel": "CIRCHESTER", "land": ["gym", 12, 160]},
+    "galar_ci_mission_sw": {"lines": ["Gym Trainer: Gordie's Gym mission! Three rocky fields full of pitfalls - find the safe"
+                                      " way across. The last one's in a sandstorm!", "Gym Trainer: Into your uniform, Challenger!"],
+                            "travel": "CIRCHESTER", "land": ["gym", 12, 160]},   # (Sword: "gym" becomes Gordie's hall, gym_sw)
     "galar_ci_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
                        "travel": "CIRCHESTER", "land": ["gym_pitch", 103, 76]},
     "galar_ci_hop": {"lines": ["Hop: Oh - hey. I just lost to Melony. Her Ice types froze me solid.",
                                "Hop: She gave me her League Card anyway - here, you have it. Good luck in there!",
                                "{player_name} received Melony's League Card!"], "flag": "gl_ci_hop"},
+    "galar_ci_hop_sw": {"lines": ["Hop: Oh - hey. I just lost to Gordie. His Rock types flattened me.",
+                                  "Hop: He gave me his League Card anyway - here, you have it. Good luck in there!",
+                                  "{player_name} received Gordie's League Card!"], "flag": "gl_ci_hop"},
     "galar_ci_restaurant": {"lines": ["Sonia: There you are! Six badges - brilliant! Sit down, have a bite.",
                                       "Sonia: I've been reading about the Hero's Bath out in the square. They say the"
                                       " hero rested there after the Darkest Day.",
@@ -448,6 +459,15 @@ EVENTS = {
                      "94": ["SHADOW-BALL", "SLUDGE-BOMB", "DARK-PULSE", "HYPNOSIS"]},
         "dialogue": {"player_won": ["Allister: ...You're really strong. The mask says so too."],
                      "player_lost": ["Allister: I... I won?"]}}},
+    "galar_wy_bea": {"flag": "defeated_allister_finals", "heal": True, "battle": {   # (Sword's fourth finals battle; Bulbapedia,
+        "name": "Gym Leader Bea", "class": "GYM_LEADER", "sprite": "bea_fighting_allister_ghost.png", "is_boss_battle": True,   # part 18)
+        "team": [701, 853, 865, 870, 68], "levels": [52, 52, 53, 53, 54], "rewards": {"balls": 8},
+        "movesets": {"701": ["FLYING-PRESS", "HIGH-JUMP-KICK", "BOUNCE"], "853": ["OCTOLOCK", "SUBMISSION", "BIND", "MEGA-PUNCH"],
+                     "865": ["LEAF-BLADE", "SLAM", "BRICK-BREAK", "BRUTAL-SWING"],
+                     "870": ["NO-RETREAT", "BULK-UP", "CLOSE-COMBAT", "ROCK-TOMB"],
+                     "68": ["CROSS-CHOP", "REVENGE", "FIRE-PUNCH", "STRENGTH"]},
+        "dialogue": {"player_won": ["Bea: ...My training wasn't enough. Not yet. Go - win it all."],
+                     "player_lost": ["Bea: Training never lies."]}}},
     "galar_wy_raihan": {"flag": "defeated_raihan_finals", "heal": True, "battle": {
         "name": "Gym Leader Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "is_boss_battle": True,
         "team": [324, 706, 776, 330, 884], "levels": [53, 54, 54, 54, 55], "rewards": {"balls": 8},
@@ -482,6 +502,12 @@ EVENTS = {
                                   "(The Corviknight taxi carries you over Galar to Hammerlocke...)"],
                         "gift_item": {"RUSTED_SHIELD": 1}, "travel": "HAMMERLOCKE", "land": [None, 84, 40],
                         "flag": "gl_wd_rusted"},
+    "galar_wd_rusted_sw": {"lines": ["(On the old stone altar lie a rusted sword and a rusted shield.)",
+                                     "{player_name} took the Rusted Sword!", "Hop: Then the shield's mine. Hammerlocke -"
+                                     " that's where Rose is. Let's take a Flying Taxi!",
+                                     "(The Corviknight taxi carries you over Galar to Hammerlocke...)"],
+                           "gift_item": {"RUSTED_SWORD": 1}, "travel": "HAMMERLOCKE", "land": [None, 84, 40],
+                           "flag": "gl_wd_rusted"},   # (Sword: the Rusted Sword; Hop takes the shield)
     "galar_hl_plant": {"lines": ["Raihan: Hammerlocke's been cleared out. Leon's already gone in.",
                                  "Oleana: The Chairman's woken it - Eternatus. The power plant under the stadium could"
                                  " collapse with him inside!", "Oleana: Please. Take the lift down."],

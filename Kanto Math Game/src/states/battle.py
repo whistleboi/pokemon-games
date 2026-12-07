@@ -139,7 +139,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             #  "leader"; a trainer inside a Gym's room, its "gym"; neither named there: the area's trainer picture)
             _lead = trainer_class in ("GYM_LEADER", "CHAMPION", "ELITE_FOUR") or bool(self.battle_options.get("leader"))
             _here = getattr(self.game, "current_state", None)
-            _in_gym = str(getattr(_here, "room", None) or (getattr(self.game, "walk_town_room", None) or (None, None))[-1] or "") == "gym"
+            _in_gym = str(getattr(_here, "room", None) or (getattr(self.game, "walk_town_room", None) or (None, None))[-1] or "") in ("gym", "gym_sw")   # (gym_sw: a Sword save's Gym hall, Galar)
             _own = None
             if _lead or _in_gym:
                 _own = _bbg.pick(self.game, _area, trainer=_trainer, gym=True, leader=_lead)

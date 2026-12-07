@@ -925,7 +925,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44))   # (gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -977,7 +977,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
@@ -2187,7 +2187,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         x, y = tuple(run.player)[:2]
         rows = parts.get("rows") or []
-        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        from src.world import version_pools as _vp   # (the save's version's own tables: "wild_parts_sword", Galar 12-06)
+        _side = _vp.side(self.game.story_manager)
+        _alt = (self.area_data.get("wild_parts_" + _side.lower()) or {}) if _side else {}
+        tables = _alt.get("tables") or parts.get("tables") or {}
+        own = tables.get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
         if not own:
             return None
         from src.world import weather_fx
