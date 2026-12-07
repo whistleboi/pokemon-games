@@ -2232,6 +2232,65 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     RAID_ALLY_POWER = 0.6   # (teammates help; your Pokemon still does most of it)
     RAID_ALLY_SHARE = 0.15  # ...together at most this much of the boss's HP a turn
+    RAID_ALLY_HIT = 0.5     # (a Dynamax Adventure: the chance the boss also goes for one of your partners in a turn)
+
+    def _raid_kos(self):
+        """A Dynamax Adventure's knockouts left, shared by you and your three partners across the whole run (Galar's
+        Max Lair, 12-07: battle option "raid_kos" = {"left": 4}, the run's own dict), or None in any other battle."""
+        kos = self.battle_options.get("raid_kos") if isinstance(getattr(self, "battle_options", None), dict) else None
+        return kos if isinstance(kos, dict) else None
+
+    def _raid_ko_back(self, mon, messages):
+        """Your Pokemon was knocked out in a Dynamax Adventure: one of the run's knockouts is used. While any are left it
+        is back at once with its HP restored (as in Sword / Shield) and True is returned; the last one ends the run - False,
+        and it faints as usual (your rental is your only Pokemon, so the battle is lost)."""
+        kos = self._raid_kos()
+        if kos is None:
+            return False
+        kos["left"] = max(0, int(kos.get("left", 0)) - 1)
+        if kos["left"] <= 0:
+            messages.append("The storm in the den grew too strong!")
+            return False
+        self.player_hp = mon.current_hp = mon.get_max_hp()
+        messages += [f"{mon.display_name.upper()} fainted!", f"The storm in the den is growing! ({kos['left']} left)",
+                     f"{mon.display_name.upper()} is back in the fight!"]
+        return True
+
+    def _raid_partner_hit(self, foe, chart):
+        """A Dynamax Adventure: now and then the boss goes for one of your partners too. A partner knocked out uses one
+        of the run's knockouts and is back with its HP restored; the last one ends the run (you are blown out of the
+        den). Returns the lines."""
+        kos = self._raid_kos()
+        alive = [a for a in getattr(self, "raid_allies", []) if a[2].current_hp > 0]
+        if kos is None or not alive or self.opponent_hp <= 0 or random.random() >= self.RAID_ALLY_HIT:
+            return []
+        name, _sprite, target = random.choice(alive)
+        infos = [movelib.info(self.game, m) for m in (foe.moves or [])]
+        infos = [i for i in infos if (i.get("power") or 0) > 0] or [movelib.info(self.game, "TACKLE")]
+        move = max(infos, key=lambda i: (i.get("power") or 0) * chart.get_multiplier(i.get("type"), target.types or []))
+        special = str(move.get("category") or "").upper() == "SPECIAL"
+        eff = chart.get_multiplier(move.get("type"), target.types or [])
+        dmg, _c = balance.damage(foe.level, move.get("power") or 40, foe.stat_value("SPATK" if special else "ATTACK"),
+                                 target.stat_value("SPDEF" if special else "DEFENSE"),
+                                 stab=move.get("type") in (foe.types or []), effectiveness=eff)
+        target.current_hp = max(0, target.current_hp - (max(1, dmg) if eff else 0))
+        lines = [f"Foe {foe.display_name.upper()} used {str(move.get('name', 'TACKLE')).replace('-', ' ')} on {name}'s "
+                 f"{target.display_name.upper()}!"]
+        if eff > 1:
+            lines.append("It's super effective!")
+        if target.current_hp > 0:
+            return lines
+        kos["left"] = max(0, int(kos.get("left", 0)) - 1)
+        lines.append(f"{name}'s {target.display_name.upper()} fainted!")
+        if kos["left"] > 0:
+            target.current_hp = target.get_max_hp()
+            return lines + [f"The storm in the den is growing! ({kos['left']} left)", f"{name}'s {target.display_name.upper()} is back in the fight!"]
+        lines.append("The storm in the den grew too strong!")   # (the run is over: everyone is blown out)
+        self.player_hp = self.player_pokemon.current_hp = 0
+        self.turn_actions.clear()
+        self.fainting_side = "player"
+        self._raid_blown_out = True
+        return lines
 
     def raid_allies_attack(self):
         """Each Max Raid teammate's Pokemon uses its strongest damaging move on the boss (Jordan, 11-06)."""
@@ -2266,11 +2325,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if eff > 1:
                 lines.append("It's super effective!")
         lines += coop_raid.boss_strikes(self)
+        lines += self._raid_partner_hit(foe, chart)
         coop_raid.next_turn(self)
         if lines:
             self.dialogue_box.reset(lines)
             self.dialogue_box.set_visibility(True)
             self.feedback_timer = 30
+            if self.__dict__.pop("_raid_blown_out", False):   # (the run's last knockout: your Pokemon goes down with it)
+                self.dialogue_box.callback = self._start_faint_animation
+                self.phase = "MESSAGE"
 
     def opponent_attack(self):
         if self.player_hp <= 0 or self.opponent_hp <= 0:
@@ -2320,7 +2383,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             mon.counters["damage_total"] = mon.counters.get("damage_total", 0) + damage
         lunge = "opponent" if not self._start_move_anim(foe, name, "opponent", messages) and damage else None
 
-        if self.player_hp <= 0:
+        if self.player_hp <= 0 and self._raid_ko_back(mon, messages):
+            pass   # (a Dynamax Adventure: knocked out, and straight back while the den's storm allows)
+        elif self.player_hp <= 0:
             self.turn_actions.clear()  # a fainted Pokemon's queued move never happens
             self.fainting_side = "player"
             messages.append(f"{mon.display_name.upper()} fainted!")
@@ -2374,6 +2439,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if self.player_hp > 0:
                 msgs += self._award_battle_xp()
             side = "opponent"
+        elif self.player_hp <= 0 and self.player_pokemon and self._raid_kos() is not None and self._raid_kos().get("left", 0) > 1:
+            msgs = []   # (a Dynamax Adventure: poison, recoil... a knockout like any other, and back at once; the lines are
+            self._raid_ko_back(self.player_pokemon, msgs)   #  shown and the turn goes on as it was)
+            self.dialogue_box.reset(msgs)
+            self.dialogue_box.set_visibility(True)
+            self.feedback_timer = 30
+            return True
         elif self.player_hp <= 0 and self.player_pokemon:
             msgs, side = [f"{self.player_pokemon.display_name.upper()} fainted!"], "player"
         else:
@@ -2878,6 +2950,19 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             theme.shadow_text(screen, name, fonts["caption"], r.x + 60, r.y + 6, color=(255, 255, 255), shadow=(10, 10, 20))
             theme.shadow_text(screen, f"{mon.display_name.upper().split('-')[0]} Lv{mon.level}", fonts["caption"], r.x + 60, r.y + 28,
                               color=(255, 200, 230), shadow=(10, 10, 20))
+            if self._raid_kos() is not None:   # (a Dynamax Adventure: each partner's HP, carried through the run)
+                share = max(0.0, min(1.0, mon.current_hp / max(1, mon.get_max_hp())))
+                bar = pygame.Rect(r.x + 60, r.bottom - 7, 220, 4)
+                pygame.draw.rect(screen, (60, 60, 70), bar)
+                pygame.draw.rect(screen, (90, 210, 110) if share > 0.5 else (230, 200, 60) if share > 0.2 else (220, 70, 60),
+                                 (bar.x, bar.y, int(bar.w * share), bar.h))
+        kos = self._raid_kos()
+        if kos is not None and self.raid_allies:   # (and the knockouts left before the den's storm ends the run)
+            r = pygame.Rect(16, 150 + len(self.raid_allies) * 62, 300, 34)
+            pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
+            pygame.draw.rect(screen, (120, 80, 200), r, 2, border_radius=10)
+            theme.shadow_text(screen, f"STORM: {int(kos.get('left', 0))} KO{'s' if int(kos.get('left', 0)) != 1 else ''} LEFT",
+                              fonts["caption"], r.x + 12, r.y + 7, color=(230, 210, 255), shadow=(10, 10, 20))
 
     # A move that didn't go off shows no animation.
     MOVE_FAILED = ("attack missed!", "avoided the attack", "protected itself!", "But it failed!", "It doesn't affect")
