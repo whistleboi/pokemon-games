@@ -26,13 +26,24 @@ one() {   # one <name>: run it into its log, its time and exit code on the last 
   timeout $lim python "$RUN/check_$n.py" "$O/par_$n" > "$RUN/$n.log" 2>&1
   echo "exit $?" >> "$RUN/$n.log"; echo "secs $((SECONDS - s))" >> "$RUN/$n.log"
 }
+after_of() { _rows | awk -v n="$1" '$1 == n { k = split($3, a, ","); for (i = 1; i <= k; i++) if (a[i] ~ /^after=/) print substr(a[i], 7) }'; }
+# (tag after=<suite>: a suite that starts from a save the other one writes (galar_story_2 from galar_story, Checks 12-06).
+#  When both are named they run as one job, the other first; named alone it runs alone and makes the save itself.)
 ran=()
 for t in "${names[@]}"; do
   why=$(_gone "$t") && { echo "== $t: taken out ($why)"; continue; }
   exists "$t" || { echo "== $t: no such suite"; continue; }
+  skip=0; for u in "${names[@]}"; do [ "$(after_of "$u")" = "$t" ] && skip=1; done
+  [ $skip = 1 ] && continue   # (runs just before the suite that waits for it, below)
+  a=$(after_of "$t")
   while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
-  one "$t" &
-  ran+=("$t")
+  if [ -n "$a" ] && [[ " ${names[*]} " == *" $a "* ]] && exists "$a"; then
+    { one "$a"; one "$t"; } &
+    ran+=("$a" "$t")
+  else
+    one "$t" &
+    ran+=("$t")
+  fi
 done
 wait
 total=0
