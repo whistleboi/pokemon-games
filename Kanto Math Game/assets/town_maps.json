@@ -2665219,7 +2665219,7 @@
    "ccc......///........................cc................ccccc....................cc.^ccccc",
    "ccc......ccc.......................cc..................cccc.....................c.^ccccc",
    "ccc.....cccc.......................cc..................cccc.....................cc^ccccc",
-   "ccc.....ccc.............................................///.....................//^ccccc",
+   "ccc.....ccc.............................................///.........N...........//^ccccc",
    "ccc.....cc........................./....................ccc....................cc..^cccc",
    "ccc....ccc........................cc....................ccccc/cc................cc.^cccc",
    "ccc...ccccc.......................cc....................cc.....cc...............cc.^cccc",
@@ -2665312,6 +2665312,39 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Elian",
+    "action": "EVENT",
+    "_look": "sheet:kx_youngster.png",
+    "event": {
+     "lines": [
+      "Elian: If you talk to a Pokemon Trainer like me, it means we're gonna battle!"
+     ],
+     "flag": "pd_tr_area01_trainer_tanpan",
+     "battle": {
+      "name": "Elian",
+      "class": "YOUNGSTER",
+      "sprite": "exdy_youngster.png",
+      "team": [
+       918
+      ],
+      "levels": [
+       5
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Elian: Your Pokemon are strong, huh!"
+       ]
+      }
+     },
+     "done": [
+      "Elian: Here in Paldea, you gotta talk to a Pokemon Trainer to challenge 'em. We can't tell if you wanna battle just by making eye contact!"
+     ]
+    }
+   },
    {
     "text": "Arven",
     "action": "EVENT",
@@ -2666190,29 +2666223,35 @@
     ]
    }
   ],
+  "moves": {
+   "68,20": {
+    "m": "face",
+    "d": "d"
+   }
+  },
   "rock_climb": true
  },
  "PALDEA_AREA_ONE_ROAD": {
   "art": [
    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^/^^^^^^^^^^^^//............./........cccccccccccccccc",
    "^.................................................................................c..................................c...........ccc.............c.......ccccccccccccccccc",
-   "^..............................................................................cc.c..................................c..........cc...............c.......ccccccccccccccccc",
+   "^.......N......................................................................cc.c..................................c..........cc............N..c..N....ccccccccccccccccc",
    "^.............................................................................ccc....................................c........cccc...............c......cccccccccccccccccc",
    "^.............................................................................cccc...................................c......cccc.................cccc...cccccccccccccccccc",
-   "^.............................................................................ccc....................................c..../ccc...............ccccccccccccccccccccccccccccc",
+   "^.............................................................................ccc....................................c.N../ccc...............ccccccccccccccccccccccccccccc",
    "^......................................................................................................c............///..c/c..............cccccccccccccccccccccccccccccccc",
-   "^.....................................................................................................ccc............cc.cc/............ccccccccccccccccccccccccccccccccccc",
-   "^.....................................................................................................ccc.............cccc.........ccccccccccccccccccccccccccccccccccccccc",
+   "^..........................N..........................................................................ccc............cc.cc/............ccccccccccccccccccccccccccccccccccc",
+   "^...............................................................................N.....................ccc.............cccc.........ccccccccccccccccccccccccccccccccccccccc",
    "^......................................................................................................................cc........ccccccccccccccccccccccccccccccccccccccccc",
    "^......................vvvvvv...................................................................................................cccccccccccccccccccccccccccccccccccccccccc",
-   "......................vccccccvvvvvvvvvcccc....................................................................................cccccccccccccccccccccccccccccccccccccccccccc",
+   "......................vccccccvvvvvvvvvcccc................................................................N...................cccccccccccccccccccccccccccccccccccccccccccc",
    ".....................vcccccccccccccccccccc...................................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
    ".....................vcccccccccccccccccccvv.........................................................................c.......cccccccccccccccccccccccccccccccccccccccccccccc",
    "....................vccccccccccccccccccccccvv.......................................................................c.......cccccccccccccccccccccccccccccccccccccccccccccc",
    "....................vccccccccccccccccccccccccvv............................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "....................vccccccccccccccccccccccccccvv..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "..............cc...vcccccccccccccccccccccccccccccvvv.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".............cccc..vccccccccccccccccccccccccccccccccvv.....................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............cccc..vccccccccccccccccccccccccccccccccvv............N........................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "............cccc..vcccccccccccccccccccccccccccccccccccvv...................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "..............c...vcccccccccccccccccccccccccccccccccccccvv.................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    ".................vccccccccccccccccccccccccccccccccccccccccvv...............................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2666224,7 +2666263,7 @@
    "...............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccvv.......................................................cccccccccccccccccccccccccccccccccccccccccc",
    "..............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvv...................................................cccccccccccccccccccccccccccccccccccccccccccc",
    "..............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvvv...............................................ccccccccccccccccccccccccccccccccccccccccccccc",
-   ".............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvv...........................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".......N.....vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvv...........................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.........................................cccccccccccccccccccccccccccccccccccccccccccccccc",
    ".............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv......................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2666239,7 +2666278,7 @@
    "...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....................cccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc",
    "..............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv......cc...........cccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc",
    ".............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.....cc...........ccccccccccccccccccccccccccccccc.........ccccccccccccccccccccc",
-   ".............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.................cccccccccccccccccccccccccccc............ccccccccccccccccccccc",
+   ".............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.................cccccccccccccccccccccccccccc..........N.ccccccccccccccccccccc",
    ".............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv................ccccccccccccccccccccccccc................cccccccccccccccccccc",
    "/c..........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...............ccccccccccccccccccccccccc...................cccccccccccccccccc",
    ".cc.........vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..............cccccccccccccccccccccccc......................ccccc....ccccccc",
@@ -2666254,11 +2666293,11 @@
    "............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...............ccccccccccccccc.........................................c",
    ".............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..................cccccccccccc...........................................",
    "..............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv...................cccccccccc............................................",
-   "...............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.....................cccccccc............................................",
+   "...............vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....................Ncccccccc............................................",
    "................vvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.........................................................................",
    "..................vccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..........................................................................",
    "...................vvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..........................................................................",
-   ".....................vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..........................................................................",
+   "...........N.........vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv..........................................................................",
    "........................vvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv....................cc....................................................",
    "..........................vvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv............../............................................................",
    ".............................vvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccv.........................................................................cc",
@@ -2666268,33 +2666307,33 @@
    "..............................c/.cc..vcccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................../......................................................",
    ".............................cc...ccc/vvccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................c.....................................................",
    "............................cc......./c.vcccccccccccccccccccccccccccccccccccccccccccccccccccv.......................cc....................................................",
-   "............................cc........cc.vccccccccccccccccccccccccccccccccccccccccccccccccccv........................c....................................................",
+   "............................cc........cc.vccccccccccccccccccccccccccccccccccccccccccccccccccv........................c................................................N...",
    "c.........................../..........c..vvvvcccccccccccccccccccccccccccccccccccccccccvvvvv.........................ccc............c.....................................",
    "c....c/cc............c......c.........cc......vvvvccccccccccccccccccccccccccccccccvvvvv...............................cc./..........c.....................................",
    ".....c..c............cc....c.........//...........vvvvvccccccccccccccccccccccv.cvv.............................................cccc.......................................",
-   ".....cccc...................c.......cc.............../ccccvvccccccccccccvvvvv../................................................ccc.......................................",
+   ".....cccc...................c....N..cc.............../ccccvvccccccccccccvvvvv../................................................ccc.......................................",
    "............................c......cc............cccc/ccccc/vvvvvcccvvvv.......c................................................cccc......................................",
    "..ccc.......................c.....cc............ccccc/ccccc/c....vcc...........c..................................................cc......................................",
-   "..cccccc..................../.....c............cccccc....../ccc....cc.........cc...............................................c..........................................",
-   ".ccccccccc.................cc...cc.............//............ccc....///........................................................c..........................................",
+   "..cccccc..................../.....c............cccccc....../ccc....cc..N......cc...............................................c..........................................",
+   ".ccccccccc.................cc...cc.............//............ccc....///.......................................................Nc..........................................",
    ".ccccccccccc................ccc.......c.......cc...............cc.....cc......c...........................................................................................",
-   "cccccccccccccc.....................ccccc......cc................cc.....cc.....c...........................................................................................",
-   "ccccccccccccccccc.................cccccccc......................cc......c/...cc...........................................................................................",
+   "cccccccccccccc.....................ccccc......cc................cc.....cc.....c...........................N...............................................................",
+   "ccccccccccccccccc.................cccccccc..........N...........cc......c/...cc...........................................................................................",
    "ccccccccccccccccccc..............cccccccccc..cc.................cc......./cccc............................................................................................",
    "ccccccccccccccccccccc...........ccccccccccccccc.................c.........cc.................../c...c............../......................................................",
    "cccccccccccccccccccccc.........cccccccccccccccc.................//.................................../............./......................................................",
    "ccccccccccccccccccccccc.......ccccccccccccccccc..................cc................................../....................................................................",
-   "cccccccccccccccccccccccc.....cccccccccccccccccccc.........c......cc.......................................................................................................",
+   "cccccccccccccccccccccccc.....cccccccccccccccccccc.........c......cc.............................................................................................N.........",
    "ccccccccccccccccccccccccc...ccccccccccccccccccccc........cc.......cc...........................c......c...................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc................cc...........................///....c...................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc................c..............................c.../................................................cc.................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............//.............................cc..c...................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............//...........................N.cc..c...................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc............................cccc...................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc.............................ccc...................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc..................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc..................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............c..................................................................................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............./...................................................c..............................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N../......N........................................N...c..............................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c..................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc..................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cc......................cc..........................................................................",
@@ -2666304,7 +2666343,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c........................................................cc....................../c................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc................................................................c................cc..............",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc................................................................c...................c../.........",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...........................................................................................c.....",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.......N...................................................................................c.....",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..............................................c..c................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<<//<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<c<c.<<<<<<<<<<<<<<<<...............................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<..............................",
@@ -2666324,7 +2666363,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c./cccc................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....ccc...............",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<cc...c......c/..............",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.ccc.c......c/c.............",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.ccc.c......c/c....N........",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<..cccc......./c.............",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...//.........c.............",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...cc........cc............",
@@ -2666356,7 +2666395,425 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_3",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_road_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_6",
+    "event": {
+     "lines": [
+      "You found Full Heal!"
+     ],
+     "gift_item": {
+      "FULL_HEAL": 1
+     },
+     "flag": "pd_area_one_road_6"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_7",
+    "event": {
+     "lines": [
+      "You found Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "pd_area_one_road_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_23",
+    "event": {
+     "lines": [
+      "You found TM015!"
+     ],
+     "gift_item": {
+      "TM015": 1
+     },
+     "flag": "pd_area_one_road_23"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_2",
+    "event": {
+     "lines": [
+      "You found X Sp. Def!"
+     ],
+     "gift_item": {
+      "X_SP_DEF": 1
+     },
+     "flag": "pd_area_one_road_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_4",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_road_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_5",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_road_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_1",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_area_one_road_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_19",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_road_19"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_22",
+    "event": {
+     "lines": [
+      "You found TM047!"
+     ],
+     "gift_item": {
+      "TM047": 1
+     },
+     "flag": "pd_area_one_road_22"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_15",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_road_15"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_18",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_road_18"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_16",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_area_one_road_16"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_17",
+    "event": {
+     "lines": [
+      "You found Ultra Ball!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "pd_area_one_road_17"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_24",
+    "event": {
+     "lines": [
+      "You found TM127!"
+     ],
+     "gift_item": {
+      "TM127": 1
+     },
+     "flag": "pd_area_one_road_24"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_10",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_road_10"
+    }
+   },
+   {
+    "text": "Zahira",
+    "action": "EVENT",
+    "_look": "sheet:kx_school_girl_t.png",
+    "event": {
+     "lines": [
+      "Zahira: If you can beat me, I'll tell you a cool secret!"
+     ],
+     "flag": "pd_tr_area01_trainer_sch_infant_f",
+     "battle": {
+      "name": "Zahira",
+      "class": "STUDENT",
+      "sprite": "preschooler_f.png",
+      "team": [
+       915
+      ],
+      "levels": [
+       5
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Zahira: Awww, I lost... Even though my Pokemon had full HP..."
+       ]
+      }
+     },
+     "done": [
+      "Zahira: Here's the secret: Pokemon Centers will heal all your Pokemon...for FREE! What do you mean, you already knew that?!"
+     ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_20",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_area_one_road_20"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_13",
+    "event": {
+     "lines": [
+      "You found Poke Ball x2!"
+     ],
+     "gift_item": {
+      "balls": 2
+     },
+     "flag": "pd_area_one_road_13"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_9",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_road_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_21",
+    "event": {
+     "lines": [
+      "You found Calcium!"
+     ],
+     "gift_item": {
+      "CALCIUM": 1
+     },
+     "flag": "pd_area_one_road_21"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_12",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_road_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_14",
+    "event": {
+     "lines": [
+      "You found Awakening!"
+     ],
+     "gift_item": {
+      "AWAKENING": 1
+     },
+     "flag": "pd_area_one_road_14"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_8",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_road_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_road_11",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "pd_area_one_road_11"
+    }
+   }
+  ],
   "edge_to": {
    "0,0": [
     19,
@@ -2668119,6 +2668576,18 @@
     27
    ]
   },
+  "moves": {
+   "106,84": {
+    "m": "face",
+    "d": "d"
+   }
+  },
+  "hidden": {
+   "149,59": "CHERI_BERRY",
+   "58,82": "RAWST_BERRY",
+   "152,110": "CHERI_BERRY",
+   "119,98": "LEPPA_BERRY"
+  },
   "rock_climb": true
  },
  "LOS_PLATOS": {
@@ -2668128,7 +2668597,7 @@
    "cccccccccccc^......^^^^^^^^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc^/c...............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc^./...............c.^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccc^.................cc..^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc^.....N...........cc..^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc^.......................^^ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc^..........................^^ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc^............................^^^cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2668160,7 +2668629,7 @@
    "cccc^....c..................................................cc.................^cccccccc",
    "cccc^.........cc....c........................................c.....c............^ccccccc",
    "cccc^...........ccc......c.........c..........................c....c....c........^cccccc",
-   "ccc^...............................c.c..............................c...c........^cccccc",
+   "ccc^...............................c.c......N.......................c...c........^cccccc",
    "ccc^cccc...........................c.ccccc.cc.......................c.............^ccccc",
    "ccc^cc...ccc..............ccc.....ccccccccccc.......................c..............^cccc",
    "cc^.........cc...............ccc.cccccccccccc.ccc..............c....c............./.^ccc",
@@ -2668185,7 +2668654,7 @@
    "cccccccccccccccccccccccccc^..................................................c.....^cccc",
    "ccccccccccccccccccccccccccc^.....................................................ccccccc",
    "cccccccccccccccccccccccccccc^^............................./ccccc................ccccccc",
-   "cccccccccccccccccccccccccccccc^..........................cc/c..cc................ccccccc",
+   "cccccccccccccccccccccccccccccc^.N........................cc/c..cc................ccccccc",
    "ccccccccccccccccccccccccccccccc^........................ccc/....c/...............^cccccc",
    "cccccccccccccccccccccccccccccccc^^^^....................cc......./cc.........^^^^^cccccc",
    "cccccccccccccccccccccccccccccccccccc^^^^................c..........cc...^^^^^ccccccccccc",
@@ -2668213,6 +2668682,38 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_los_platos_3",
+    "event": {
+     "lines": [
+      "You found TM085!"
+     ],
+     "gift_item": {
+      "TM085": 1
+     },
+     "flag": "pd_los_platos_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_los_platos_1",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "pd_los_platos_1"
+    }
+   },
    {
     "text": "Shop",
     "action": "SHOP",
@@ -2668256,7 +2668757,23 @@
       "pd_lp"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_los_platos_2",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_los_platos_2"
+    }
+   }
   ],
   "edge_to": {
    "13,1": [
@@ -2669098,7 +2669615,7 @@
    ".................cccc..........................................ccccccccccccccccc..............................................................cc/ccc..",
    "..................cccc/c.......................................ccccccccccccccccc...........................................................ccccc/.....",
    "....................../ccccc...................................ccccccccccccccccc................................................../ccc.c/cccc.........",
-   ".........................ccc/c.................................ccccccccccccccccc.............................................ccccc/ccccc/.............",
+   "......N..................ccc/c.................................ccccccccccccccccc.............................................ccccc/ccccc/.............",
    ".............................ccccc/ccccc/......................ccccccccccccccccc...................................../ccccc/ccc.......................",
    ".......................................c/ccccc/c...............ccccccccccccccccc................................ccccc/cc..............................",
    "...........................................ccc/ccccc/cc....../ccccccccccccccccccccc/cccc............/ccccc.ccccccc....................................",
@@ -2669111,7 +2669628,7 @@
    "...................................................................ccccccccc..........................................................................",
    "......................................................................................................................................................",
    "......................................................................................................................................................",
-   ".................................................................................c...cc..................................cc...........................",
+   ".................................................................................cN..cc..................................cc...........................",
    ".................................................................................c...cc..................................cc...........................",
    "......................................................................................................................................................",
    "........................................................................N.............................................................................",
@@ -2669121,10 +2669638,10 @@
    "......................................................................................................................................................",
    ".................................................................................................cc...................................................",
    "................................................................................................cccc..................................................",
-   "................................................................................................cccc..................................................",
+   ".................................................................N..............................cccc..................................................",
    ".................................................................................................cc...................................................",
    "....../...............................................................................................................................................",
-   ".......c...../................................................................................................................................/.......",
+   ".......c...../.......N......................................................................................................................../.......",
    ".......c......................................................................................................................................c.......",
    "........c....................../..............................................................................................................c.......",
    "...............c..............c/.............................................................................................................cc.......",
@@ -2669132,13 +2669649,13 @@
    ".................//....../cccc...............................................................................................................c........",
    "...................c........................................................................................................................//........",
    "............................................................................................................................................c.........",
-   "............................................................................................................................................c.........",
+   "N...........................................................................................................................................c.........",
    "............................................................................................................................................cc........",
    ".............................................................................................................................................cc.......",
    ".............................................................................................................................................cc.......",
    ".........................................................ccc.....................................cc.........................................../.......",
-   ".........................................................ccc.................................................................................cc.......",
-   "........................................................cccc.................................................................................cc.......",
+   "........................................................Nccc.................................................................................cc.......",
+   "........................................................cccc...........................................................N.....................cc.......",
    "....................................cc..................ccc.................................................................................cc........",
    "....................................ccc......c......................................................................c.......................cc........",
    ".....................................c....cccc...................cc.................................................c........................cc.......",
@@ -2669146,10 +2669663,10 @@
    "............................................cc................................................................................................cc......",
    "...............................................................................................................................................cc.....",
    ".........................................................................../...c.............................c.................................cc.....",
-   "..................................................................../cccccc/...cc/c.........................ccc..............................ccc......",
-   "...................................................................c/cc.cc......./c........................ccc..............................ccc.......",
+   "...............................................N..................../cccccc/...cc/c.........................ccc..............................ccc......",
+   "...................................................................c/cc.cc......./c.........N..............ccc..............................ccc.......",
    ".../..............................................................cc/....cc.......c.........................cc..............................//........",
-   ".................................................................ccc......c.......cc........................c...............................cc........",
+   ".................................................................ccc......c.......cc........................c.........N.....................cc........",
    "................................................................ccccc.....c.......cc........................................................cc........",
    "...............................................................cccc...............//.........................................................c........",
    "............................................................./ccccc................cc........................................................c........",
@@ -2669162,35 +2669679,35 @@
    "........................................................................../....c.............................................................cc.......",
    ".........................................................................c.....c............................................................./........",
    ".............................................................................................................................................c........",
-   "............................................................................................................................................cc........",
+   "....................................................................................................N.......................................cc........",
    "............................................................................................................................................c.........",
-   ".................................................................................................../cc.c..................................ccc.........",
+   "....N............................................................................................../cc.c..................................ccc.........",
    "..................................................................................................c/c..cc................................cc...........",
    "............/c....................................................................................c....cc................................./...........",
    "...........c/.............................................................................................................................c...........",
    "...........c................................................................................cc............................................cc..........",
-   "...........c........................................................................................../....................................c..........",
+   "...........c..........................N...........................................N.................../....................................c..........",
    "...........c...............................................................................................................................cc.........",
    ".........../....................................cc..........................................................................................c.........",
    "...........c....................................cc..........................................................................................//........",
    "...........c.................................................................................................................................c........",
-   "...........c....................c............................................................................................................c........",
+   "...........c....................c........................................................................N..............................N....c........",
    "...........c..................c.c............................................................................................................c........",
    "..........cc.......cc..........................................................................cc............................................c........",
-   "..........//.......ccc........................................................................cccc...........................................c........",
+   "..........//.......ccc.......N................................................................cccc...........................................c........",
    "..........cc.......cc........cc...............................................................ccccc........................................../........",
    ".........cc........cc...........................................................................c...........................................cc........",
-   ".........cc.................................................................................................................................c.........",
+   ".........cc......................................................................................N..........................................c.........",
    ".........cc.............................c..................................................................................................cc.........",
    ".........cc.............................c...............................................................................................cccc..........",
-   "........cccc............................................................................................................................ccc...........",
+   "........cccc......................................................N.....................................................................ccc...........",
    ".......ccccc............................................................................................................................//............",
    ".......cccc.........vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvcvvvvvvvvvvvv",
    "......cccc.........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....cccc..........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....///...........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "....cccc...........vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "...cccc............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...cccc..........N.vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "...ccc.............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "...cc..............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..cc...............vcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2669218,6 +2669735,66 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Paula",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "event": {
+     "lines": [
+      "Paula: Pop quiz! What happens when a Pokemon's HP runs out?"
+     ],
+     "flag": "pd_tr_area01_trainer_mountain_1",
+     "battle": {
+      "name": "Paula",
+      "class": "HIKER",
+      "sprite": "hiker.png",
+      "team": [
+       287
+      ],
+      "levels": [
+       7
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Paula: The answer is, as you can see...they get too exhausted to fight!"
+       ]
+      }
+     },
+     "done": [
+      "Paula: When a Pokemon loses all its HP and faints, you can't make it better with a Potion. You've got to take it to a Pokemon Center!"
+     ]
+    }
+   },
+   {
+    "text": "League Rep",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "event": {
+     "lines": [
+      "League Rep: You beat the Trainers around here - Iker, Luka, Carlota, Paula! For the Pokemon League, take this TM!"
+     ],
+     "requires": [
+      "pd_tr_area01_trainer_deliverer",
+      "pd_tr_area01_trainer_tanpan_1",
+      "pd_tr_area01_trainer_sch_girl",
+      "pd_tr_area01_trainer_mountain_1"
+     ],
+     "fail": [
+      "League Rep: I'm with the Pokemon League. Battle the Trainers around this area - Iker, Luka, Carlota, Paula.",
+      "League Rep: Beat all four and come see me for a reward!"
+     ],
+     "gift_item": {
+      "TM082": 1
+     },
+     "flag": "pd_rep_south1",
+     "done": [
+      "League Rep: Keep battling Trainers all over Paldea - every area has a rep like me!"
+     ]
+    }
+   },
    [
     {
      "text": "Nemona",
@@ -2669290,7 +2669867,363 @@
       "not:pd_mz_welcome"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Iker",
+    "action": "EVENT",
+    "_look": "sheet:hg_delivery.png",
+    "event": {
+     "lines": [
+      "Iker: I came to Mesagoza to make some deliveries... but let's have a quick battle!"
+     ],
+     "flag": "pd_tr_area01_trainer_deliverer",
+     "battle": {
+      "name": "Iker",
+      "class": "COURIER",
+      "sprite": "exdy_worker.png",
+      "team": [
+       821
+      ],
+      "levels": [
+       6
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Iker: Guess I delivered you a win!"
+       ]
+      }
+     },
+     "done": [
+      "Iker: Mesagoza's so massive, it's easy to get lost if you don't check your map app."
+     ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_2",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_area_one_north_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_13",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_north_13"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_11",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_north_11"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_9",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_area_one_north_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_4",
+    "event": {
+     "lines": [
+      "You found Exp. Candy XS!"
+     ],
+     "gift_item": {
+      "EXP_CANDY_XS": 1
+     },
+     "flag": "pd_area_one_north_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_10",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_area_one_north_10"
+    }
+   },
+   {
+    "text": "Luka",
+    "action": "EVENT",
+    "_look": "sheet:kx_youngster.png",
+    "event": {
+     "lines": [
+      "Luka: Lemme show you this awesome-lookin' Pokemon I just caught!"
+     ],
+     "flag": "pd_tr_area01_trainer_tanpan_1",
+     "battle": {
+      "name": "Luka",
+      "class": "YOUNGSTER",
+      "sprite": "exdy_youngster.png",
+      "team": [
+       833
+      ],
+      "levels": [
+       5
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Luka: I guess just looking cool doesn't cut it."
+       ]
+      }
+     },
+     "done": [
+      "Luka: I caught my Chewtle pretty close to a pond. Maybe Water types like hanging out near water..."
+     ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_1",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_north_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_12",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_area_one_north_12"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_3",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_north_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_5",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "pd_area_one_north_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_8",
+    "event": {
+     "lines": [
+      "You found Burn Heal!"
+     ],
+     "gift_item": {
+      "BURN_HEAL": 1
+     },
+     "flag": "pd_area_one_north_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_14",
+    "event": {
+     "lines": [
+      "You found TM032!"
+     ],
+     "gift_item": {
+      "TM032": 1
+     },
+     "flag": "pd_area_one_north_14"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_7",
+    "event": {
+     "lines": [
+      "You found Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "pd_area_one_north_7"
+    }
+   },
+   {
+    "text": "Carlota",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "event": {
+     "lines": [
+      "Carlota: Perfect timing! You wanted to challenge me to a Pokemon battle, right?"
+     ],
+     "flag": "pd_tr_area01_trainer_sch_girl",
+     "battle": {
+      "name": "Carlota",
+      "class": "STUDENT",
+      "sprite": "exdy_schoolgirl.png",
+      "team": [
+       761
+      ],
+      "levels": [
+       5
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Carlota: Ooof. I stepped up and got smacked down."
+       ]
+      }
+     },
+     "done": [
+      "Carlota: Guess I better heal up my Pokemon. Good thing I bought these Potions at the Poke Mart..."
+     ]
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_area_one_north_6",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_area_one_north_6"
+    }
+   },
+   {
+    "text": "Ruben",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "event": {
+     "lines": [
+      "Ruben: Got time to battle a fella like me on your way to school?"
+     ],
+     "flag": "pd_tr_area01_trainer_cleaning",
+     "battle": {
+      "name": "Ruben",
+      "class": "JANITOR",
+      "sprite": "janitor.png",
+      "team": [
+       316
+      ],
+      "levels": [
+       5
+      ],
+      "rewards": {
+       "balls": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Ruben: Safe trip, then!"
+       ]
+      }
+     },
+     "done": [
+      "Ruben: This road'll take you right to Mesagoza, where the school is! Don't get lost, now."
+     ]
+    }
+   }
   ],
   "edge_to": {
    "70,18": [
@@ -2669902,6 +2670835,43 @@
     ]
    }
   ],
+  "moves": {
+   "97,96": {
+    "m": "face",
+    "d": "d"
+   },
+   "118,65": {
+    "m": "face",
+    "d": "d"
+   },
+   "17,106": {
+    "m": "face",
+    "d": "d"
+   },
+   "6,14": {
+    "m": "face",
+    "d": "u"
+   },
+   "65,37": {
+    "m": "face",
+    "d": "u"
+   }
+  },
+  "hidden": {
+   "60,76": "TINY_MUSHROOM",
+   "66,44": "RAWST_BERRY",
+   "41,29": "CHERI_BERRY",
+   "114,44": "RAWST_BERRY",
+   "138,24": "RAWST_BERRY",
+   "146,76": "CHESTO_BERRY",
+   "17,108": "ASPEAR_BERRY",
+   "85,31": "PERSIM_BERRY",
+   "132,65": "ASPEAR_BERRY",
+   "123,26": "CHERI_BERRY",
+   "139,50": "CHESTO_BERRY",
+   "122,98": "PERSIM_BERRY",
+   "29,60": "POTION"
+  },
   "rock_climb": true
  },
  "PALDEA_MESAGOZA": {
@@ -2669919,11 +2670889,11 @@
    "ccccccccccccccccccccccc.c.........c.........ccccccccccccccc",
    "ccccccccccccccccccc.....c.........c........cccccccccccccccc",
    "cccccccccccccc..........c.........c........cccccccccccccccc",
-   "cccccccccccc............c.........c........cccccccccccccccc",
+   "ccccccccccccN...........c.........c........cccccccccccccccc",
    "ccccccccccc.............c.........c........cccccccccccccccc",
    "ccccccccccc.............c.........c..........cccccccccccccc",
-   "ccccccccccc.............c.........c............cccccccccccc",
-   "ccccccccccc.............c........................cccccccccc",
+   "ccccccccccc.............c.........c...........Ncccccccccccc",
+   "ccccccccccc.............c.......................Ncccccccccc",
    "ccccccccccc.....................................ccccccccccc",
    "ccccccccccccccccccccc................cccccccccccccccccccccc",
    "v....cccccccccccccccc................cccccccccccccccccccccc",
@@ -2669941,7 +2670911,7 @@
    "v....cccccc..c.c.c......................c.....ccccccccccccc",
    "v....cccccc...................................ccccccccccccc",
    "v....cccccc.............................c......cccccc.....<",
-   "v.........................................................<",
+   "v.......N.................................................<",
    "v.........................................................<",
    "v....ccccc......................................ccccc.....<",
    "v....cccccc.............................c......cccccc.ccccc",
@@ -2669954,7 +2670924,7 @@
    "ccccccccccc.cc.ccc.......................ccccc.cccccccccccc",
    "v..cccccccc....................................cccccccccccc",
    "v....cccccc....................................cccccccccccc",
-   "v....ccccccc..c.ccc..ccc...........c..c..c.c.c.cccccccccccc",
+   "v....ccccccc..c.ccc..ccc...........c..c..c.c.cNcccccccccccc",
    "v....cccccccccccccccccc.c.........c..cccccccccccccccccccccc",
    "v....cccccccccccccccccc.c.........c..cccccccccccccccccccccc",
    "v....cccccccccccccccccc...........c..cccccccccccccccccccccc",
@@ -2669975,7 +2670945,7 @@
    "v....cccccc...cccc.................c.....ccc........cccccc<",
    "v....cccccc........................cc...............cccccc<",
    "v....cccccc............cc....c.....c................cccccc<",
-   "v....cccccc............cc........ccc................cccccc<",
+   "v....ccccccN...........cc........ccc................cccccc<",
    "v....ccccc............ccc.........c.................cccccc<",
    "v......ccc............cc..........c.................cccccc<",
    "v......ccc............cc..........c.................ccccc.<",
@@ -2670016,7 +2670986,7 @@
    "c.........................................................<",
    "ccc.......................................................c",
    "ccccc.................................................ccccc",
-   "cccccccccc........................................ccccccccc",
+   "cccccccccc.....................................N..ccccccccc",
    "cccccccccccccccccc.ccc...............cc...ccccccccccccccccc",
    "cccccccccccccccccccccc...............cccccccccccccccccccccc",
    "cccccccccccccccccccccc...............cccccccccccccccccccccc",
@@ -2670106,7 +2671076,120 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_4",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "pd_mesagoza_plaza_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_5",
+    "event": {
+     "lines": [
+      "You found TM010!"
+     ],
+     "gift_item": {
+      "TM010": 1
+     },
+     "flag": "pd_mesagoza_plaza_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_1",
+    "event": {
+     "lines": [
+      "You found Zinc!"
+     ],
+     "gift_item": {
+      "ZINC": 1
+     },
+     "flag": "pd_mesagoza_plaza_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_7",
+    "event": {
+     "lines": [
+      "You found TM072!"
+     ],
+     "gift_item": {
+      "TM072": 1
+     },
+     "flag": "pd_mesagoza_plaza_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_6",
+    "event": {
+     "lines": [
+      "You found TM065!"
+     ],
+     "gift_item": {
+      "TM065": 1
+     },
+     "flag": "pd_mesagoza_plaza_6"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_3",
+    "event": {
+     "lines": [
+      "You found Carbos!"
+     ],
+     "gift_item": {
+      "CARBOS": 1
+     },
+     "flag": "pd_mesagoza_plaza_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_plaza_2",
+    "event": {
+     "lines": [
+      "You found Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "pd_mesagoza_plaza_2"
+    }
+   }
+  ],
   "edge_to": {
    "27,0": [
     45,
@@ -2670842,17 +2671925,17 @@
    "ccccc..........................ccccccccccccccccccccccccccccc....................ccccccccc",
    "cccc...........................ccccccccccccccccccccccccccccc...................cccccccccc",
    "cccc...........................cccccccccccccccccccccccccccccc..............cccc...ccccccc",
-   "ccc............................ccccccccccccccccccccccccccccccc..............c...........^",
+   "cccN...........................ccccccccccccccccccccccccccccccc..............c...........^",
    "ccccccc........................ccccccccccccccccccccccccccccccc..........cccc............^",
-   "ccccccc...................................ccccccccccccccccccccc.........c...............^",
+   "ccccccc.............................N.....ccccccccccccccccccccc.........c...............^",
    "ccccccc................................................ccccccccc.......cc...............^",
    "ccccccc.......................ccccccc...cccccc.....ccccccccccccc.......cc...............^",
-   "ccccc..........................c..ccc...cccccc.....ccccccccccccc.......cc...............^",
-   "ccc............................c..c.....cccccc.....ccccccccccccc.......cc...............^",
+   "ccccc..........................c..ccc...cccccc..N..ccccccccccccc.......cc...............^",
+   "cccN...........................c..c.....cccccc.....ccccccccccccc.......cc...............^",
    "ccc............................c..c.c...cccccc.....ccccccccccccc.......cc...............^",
    "ccc................................cc...cccccc.....ccccccccccccc.......cc...............^",
    "ccc............................cccccc...cccccc.....cccccccccccc........cc...............^",
-   "cccc...........................cccccc...cccccc.........................cc...............^",
+   "cccc...........................cccccc...cccccc...........N.............cc...............^",
    "cccc...........................cccccc...cccccc............cccc.........cc...............^",
    "ccccc.c........................cccccc...cccccc..ccccccccccccccc........cc...............^",
    "cccccccccccccccc...............cccccc...cccccc..ccccccccccccccc........cc...............^",
@@ -2670893,7 +2671976,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccc^",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc..ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc...ccc....ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc............N.cc...ccc..N.ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc..........ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................",
@@ -2670962,6 +2672045,118 @@
     "text": "Pokemon Center",
     "action": "HEAL",
     "_look": "sheet:kx_nurse.png"
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_5",
+    "event": {
+     "lines": [
+      "You found Exp. Candy XS!"
+     ],
+     "gift_item": {
+      "EXP_CANDY_XS": 1
+     },
+     "flag": "pd_mesagoza_west_5"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_4",
+    "event": {
+     "lines": [
+      "You found Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "pd_mesagoza_west_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_2",
+    "event": {
+     "lines": [
+      "You found HP Up!"
+     ],
+     "gift_item": {
+      "HP_UP": 1
+     },
+     "flag": "pd_mesagoza_west_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_7",
+    "event": {
+     "lines": [
+      "You found TM103!"
+     ],
+     "gift_item": {
+      "TM103": 1
+     },
+     "flag": "pd_mesagoza_west_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_6",
+    "event": {
+     "lines": [
+      "You found TM018!"
+     ],
+     "gift_item": {
+      "TM018": 1
+     },
+     "flag": "pd_mesagoza_west_6"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_1",
+    "event": {
+     "lines": [
+      "You found Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "pd_mesagoza_west_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_west_3",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_mesagoza_west_3"
+    }
    }
   ],
   "edge_to": {
@@ -2671426,27 +2672621,27 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc.ccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc...ccccccccccccccccccccccccc.c....................cccccccccccccccccccccccc...cccccccccccccc",
+   "ccccccccc.cccccccccccccccccccccccccccccN..........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc...ccccccccccccccccccccccccc.c....................ccccccccccccccccccccccccN..cccccccccccccc",
    "cccccccc..ccccccccccccccccccccccccc........................cccccccccccccccccccccc.....cccccccccccc",
    "cccccccc..cccccccccccccccccccccccc...........................cccccccccccccccccccc......ccccccccccc",
-   ".cccccc........................................................cccccccccccccccccc.......cccccccccc",
+   ".cccccc...............N.N.....N................................cccccccccccccccccc.......cccccccccc",
    "^cccccc.....................................cccccccc.............ccccccccccccccc.........ccccccccc",
    "^........................................ccc........ccc.............cccccccccccc..........cccccccc",
    "^........................................c.............cc.............cccccccccc..........cccccccc",
    "^........................................c...............cc.............cccc.......cc......ccccccc",
    "..ccccc..cccccccccccccccccccccccccc......c.................c.......................cc......ccccccc",
-   "cc.....cccccccccccccccccccccccccccc......c..................cc.....................N........cccccc",
+   "cc.....cccccccccccccccccccccccccccc......c...............N..cc.....................N........cccccc",
    ".......cccccccccccccccccccccccccccc......c................c..cc....................N........cccccc",
    ".......cccccccccccccccccccccccccccc.....c..................c..cc..........................c.cccccc",
    ".......cccccccccccccccccccccccccccc.....c...................c..cc..................cc....ccccccccc",
    ".......cccccc...........cccccccccc......c.c.................c....c........................cccccccc",
    ".......ccccccc...............ccccc......c.c..................c....c........................ccccccc",
    ".......ccccccc...............ccccc......c.c...................c...cc....................cccccccccc",
-   ".......cccccc................ccccc......c.c....................c....c....................c.ccccccc",
+   ".......cccccc................ccccc......c.c....................c....c....................cNccccccc",
    ".c....cccccccc...............ccccc......c.c.....................c...cc......................cccccc",
    "......ccccccc...............ccccc.......c.c......................c.cccc.....................cccccc",
-   ".c....cccc..........cc......ccccc.......ccc.......................c.ccc.....................cccccc",
+   ".c....cccc..........ccN.....ccccc.......ccc.......................c.ccc.....................cccccc",
    ".c....cccc...........c......c..cc.......ccc..........................cc.....................cccccc",
    ".......ccc.................c..ccc.......cc...........................c.....................ccccccc",
    ".c....cccc......c..........c..cc.......ccc..............c............c..................cc.ccccccc",
@@ -2671487,7 +2672682,7 @@
    "^.....c...............c............................cc..............ccccccccccccccccccccccccccccccc",
    "^...cc..............cc............................cc..............cccccccccccccccccccccccccccccccc",
    "ccc..c............cc............................cc...............ccccccccccccccccccccccccccccccccc",
-   "ccccc............c.............................cc...............cccccccccccccccccccccccccccccccccc",
+   "cccccN...........c.............................cc...............cccccccccccccccccccccccccccccccccc",
    "ccccc.......................................ccc................ccccccccccccccccccccccccccccccccccc",
    "cccccc....................................ccc.................cccccccccccccccccccccccccccccccccccc",
    "cccccc.......................................................ccccccccccccccccccccccccccccccccccccc",
@@ -2671555,6 +2672750,102 @@
   "signs": [],
   "people": [
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_4",
+    "event": {
+     "lines": [
+      "You found Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "pd_mesagoza_east_4"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_8",
+    "event": {
+     "lines": [
+      "You found TM105!"
+     ],
+     "gift_item": {
+      "TM105": 1
+     },
+     "flag": "pd_mesagoza_east_8"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_3",
+    "event": {
+     "lines": [
+      "You found Poke Doll!"
+     ],
+     "gift_item": {
+      "POKE_DOLL": 1
+     },
+     "flag": "pd_mesagoza_east_3"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_9",
+    "event": {
+     "lines": [
+      "You found TM019!"
+     ],
+     "gift_item": {
+      "TM019": 1
+     },
+     "flag": "pd_mesagoza_east_9"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_1",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "pd_mesagoza_east_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_5",
+    "event": {
+     "lines": [
+      "You found Soothe Bell!"
+     ],
+     "gift_item": {
+      "SOOTHE_BELL": 1
+     },
+     "flag": "pd_mesagoza_east_5"
+    }
+   },
+   {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:kx_clerk.png"
@@ -2671563,6 +2672854,54 @@
     "text": "Pokemon Center",
     "action": "HEAL",
     "_look": "sheet:kx_nurse.png"
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_2",
+    "event": {
+     "lines": [
+      "You found Exp. Candy XS!"
+     ],
+     "gift_item": {
+      "EXP_CANDY_XS": 1
+     },
+     "flag": "pd_mesagoza_east_2"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_7",
+    "event": {
+     "lines": [
+      "You found TM081!"
+     ],
+     "gift_item": {
+      "TM081": 1
+     },
+     "flag": "pd_mesagoza_east_7"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_mesagoza_east_6",
+    "event": {
+     "lines": [
+      "You found Max Revive!"
+     ],
+     "gift_item": {
+      "MAX_REVIVE": 1
+     },
+     "flag": "pd_mesagoza_east_6"
+    }
    }
   ],
   "edge_to": {
@@ -2671808,7 +2673147,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc...............cccccc............cccccccccccccccccccccccc.............cccccc..............ccc",
+   "cc...............cccccc...........NccccccccccccccccccccccccN............cccccc..............ccc",
    "cc......c........ccccc............ccccccccccccccccccccccccccc............cccc.........c.....ccc",
    "cc...............................cccccccccccccADAcccccccccccc...............................ccc",
    "cc..............................cccccccccccc......cccccccccccc..............................ccc",
@@ -2671899,6 +2673238,38 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_academy_1",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "pd_academy_1"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not pd_academy_2",
+    "event": {
+     "lines": [
+      "You found Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "pd_academy_2"
+    }
+   },
    [
     {
      "text": "Penny",
