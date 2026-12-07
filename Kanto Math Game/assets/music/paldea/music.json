@@ -1,0 +1,27 @@
+{
+ "_about": "Paldea's soundtrack: Scarlet's own tracks (Wwise streams in the sound packs), converted by kanto_handoff/paldea_rom_tools/svmusic.py; each place's track is the bgm its field area names in the file (paldea_geo). Converted per batch. Poco Path's lighthouse has no bgm in Scarlet (it falls back to the path's). (src/core/music.py region_track reads this.)",
+ "areas": {
+  "CABO_POCO": "south_t01_outdoor",
+  "PALDEA_ROUTE_1": "south_r01",
+  "INLET_GROTTO": "south_d01",
+  "LOS_PLATOS": "south_town",
+  "PALDEA_AREA_ONE_ROAD": "south_normal",
+  "PALDEA_AREA_ONE_NORTH": "south_normal",
+  "PALDEA_MESAGOZA": "c01",
+  "PALDEA_MESAGOZA_WEST": "c01",
+  "PALDEA_MESAGOZA_EAST": "c01",
+  "PALDEA_ACADEMY": "c01"
+ },
+ "rooms": {
+  "CABO_POCO:home": "south_t01_indoor",
+  "CABO_POCO:nemona_house": "south_t01_indoor",
+  "PALDEA_ACADEMY:entrance": "c01_sch_lively",
+  "PALDEA_ACADEMY:schoolyard": "c01_sch_lively",
+  "PALDEA_ACADEMY:homeroom": "c01_sch_lively",
+  "PALDEA_ACADEMY:cafeteria": "c01_sch_lively",
+  "PALDEA_ACADEMY:store": "c01_sch_lively",
+  "PALDEA_ACADEMY:director": "c01_sch_quiet",
+  "PALDEA_ACADEMY:dorm": "c01_sch_quiet"
+ },
+ "kinds": {}
+}

@@ -459,6 +459,45 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
     _add(_m, *_heal, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
     _add(_m, *_shop, {"text": "Shop", "action": "SHOP", "_look": CLERK})
 
+# ---- Batch 1 content (paldea-2)
+# Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
+# paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).
+# Scarlet's trainers battle only when talked to (no eye contact - Elian says so), so these are talk-to battles that
+# stand facing as in the file. Prize money is the engine's class rate (the file's own rates are in the json).
+_CONTENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_content.json"),
+                          encoding="utf-8"))
+_BY_GEO = {"INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
+           "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC}
+for _t in _CONTENT["trainers"]:
+    _m = _BY_GEO[_t["map"]]
+    _x, _y = _spot(_m, _t["x"], _t["y"])
+    _fl = "pd_tr_" + _t["id"]
+    _l = _t["lines"]
+    _add(_m, _x, _y, {"text": _t["name"], "action": "EVENT", "_look": "sheet:%s.png" % _t["sheet"],
+                      "event": {"lines": ["%s: %s" % (_t["name"], _l["start"])], "flag": _fl, "battle": {
+                          "name": _t["name"], "class": _t["class"], "sprite": _t["sprite"] + ".png", "team": _t["team"],
+                          "levels": _t["levels"], "rewards": {"balls": 1},
+                          "dialogue": {"player_won": ["%s: %s" % (_t["name"], _l["lose"])]}},
+                          "done": ["%s: %s" % (_t["name"], _l["after"])]}})
+    _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
+# The League rep at the South Province Center (Area One North's counter): four of the area's trainers -> TM082
+_REP_FOR = ("area01_trainer_deliverer", "area01_trainer_tanpan_1", "area01_trainer_sch_girl", "area01_trainer_mountain_1")
+_REP_NAMES = ", ".join(t["name"] for i in _REP_FOR for t in _CONTENT["trainers"] if t["id"] == i)
+_add(AN, 82, 27, {"text": "League Rep", "action": "EVENT", "_look": "sheet:kx_clerk.png", "event": {
+    "lines": ["League Rep: You beat the Trainers around here - %s! For the Pokemon League, take this TM!" % _REP_NAMES],
+    "requires": ["pd_tr_" + i for i in _REP_FOR],
+    "fail": ["League Rep: I'm with the Pokemon League. Battle the Trainers around this area - %s." % _REP_NAMES,
+             "League Rep: Beat all four and come see me for a reward!"],
+    "gift_item": {"TM082": 1}, "flag": "pd_rep_south1",
+    "done": ["League Rep: Keep battling Trainers all over Paldea - every area has a rep like me!"]}})
+for _b in _CONTENT["balls"]:
+    _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
+    _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
+    _ball(_BY_GEO[_b["map"]], _b["x"], _b["y"], _b["flag"], _gift, _nm.replace("é", "e"))
+for _h in _CONTENT["hidden"]:
+    _m = _BY_GEO[_h["map"]]
+    _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
+
 for _m in (CP, PP, IG, AR, LP, AN):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,

@@ -1,0 +1,1040 @@
+{
+ "trainers": [
+  {
+   "map": "INLET_GROTTO",
+   "x": 68,
+   "y": 20,
+   "id": "area01_trainer_tanpan",
+   "name": "Elian",
+   "class": "YOUNGSTER",
+   "sprite": "exdy_youngster",
+   "sheet": "kx_youngster",
+   "team": [
+    918
+   ],
+   "levels": [
+    5
+   ],
+   "money": 11,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0360_tanpan/tr0360_tanpan.ccdatam",
+   "lines": {
+    "start": "If you talk to a Pokemon Trainer like me, it means we're gonna battle!",
+    "lose": "Your Pokemon are strong, huh!",
+    "after": "Here in Paldea, you gotta talk to a Pokemon Trainer to challenge 'em. We can't tell if you wanna battle just by making eye contact!"
+   }
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 106,
+   "y": 84,
+   "id": "area01_trainer_sch_infant_f",
+   "name": "Zahira",
+   "class": "STUDENT",
+   "sprite": "preschooler_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    915
+   ],
+   "levels": [
+    5
+   ],
+   "money": 8,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0700_sinfantmf/tr0700_sinfantmf.ccdatam",
+   "lines": {
+    "start": "If you can beat me, I'll tell you a cool secret!",
+    "lose": "Awww, I lost... Even though my Pokemon had full HP...",
+    "after": "Here's the secret: Pokemon Centers will heal all your Pokemon...for FREE! What do you mean, you already knew that?!"
+   }
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 97,
+   "y": 96,
+   "id": "area01_trainer_sch_girl",
+   "name": "Carlota",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    761
+   ],
+   "levels": [
+    5
+   ],
+   "money": 11,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0680_syouthf/tr0680_syouthf.ccdatam",
+   "lines": {
+    "start": "Perfect timing! You wanted to challenge me to a Pokemon battle, right?",
+    "lose": "Ooof. I stepped up and got smacked down.",
+    "after": "Guess I better heal up my Pokemon. Good thing I bought these Potions at the Poke Mart..."
+   }
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 118,
+   "y": 65,
+   "id": "area01_trainer_tanpan_1",
+   "name": "Luka",
+   "class": "YOUNGSTER",
+   "sprite": "exdy_youngster",
+   "sheet": "kx_youngster",
+   "team": [
+    833
+   ],
+   "levels": [
+    5
+   ],
+   "money": 11,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0360_tanpan/tr0360_tanpan.ccdatam",
+   "lines": {
+    "start": "Lemme show you this awesome-lookin' Pokemon I just caught!",
+    "lose": "I guess just looking cool doesn't cut it.",
+    "after": "I caught my Chewtle pretty close to a pond. Maybe Water types like hanging out near water..."
+   }
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 17,
+   "y": 106,
+   "id": "area01_trainer_cleaning",
+   "name": "Ruben",
+   "class": "JANITOR",
+   "sprite": "janitor",
+   "sheet": "kx_worker_1",
+   "team": [
+    316
+   ],
+   "levels": [
+    5
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0470_cleaning/tr0470_cleaning.ccdatam",
+   "lines": {
+    "start": "Got time to battle a fella like me on your way to school?",
+    "lose": "Safe trip, then!",
+    "after": "This road'll take you right to Mesagoza, where the school is! Don't get lost, now."
+   }
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 6,
+   "y": 14,
+   "id": "area01_trainer_mountain_1",
+   "name": "Paula",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    287
+   ],
+   "levels": [
+    7
+   ],
+   "money": 15,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "Pop quiz! What happens when a Pokemon's HP runs out?",
+    "lose": "The answer is, as you can see...they get too exhausted to fight!",
+    "after": "When a Pokemon loses all its HP and faints, you can't make it better with a Potion. You've got to take it to a Pokemon Center!"
+   }
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 65,
+   "y": 37,
+   "id": "area01_trainer_deliverer",
+   "name": "Iker",
+   "class": "COURIER",
+   "sprite": "exdy_worker",
+   "sheet": "hg_delivery",
+   "team": [
+    821
+   ],
+   "levels": [
+    6
+   ],
+   "money": 23,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0890_deliverer/tr0890_deliverer.ccdatam",
+   "lines": {
+    "start": "I came to Mesagoza to make some deliveries... but let's have a quick battle!",
+    "lose": "Guess I delivered you a win!",
+    "after": "Mesagoza's so massive, it's easy to get lost if you don't check your map app."
+   }
+  }
+ ],
+ "balls": [
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 100,
+   "y": 78,
+   "flag": "pd_area_one_north_1",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_10"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 66,
+   "y": 18,
+   "flag": "pd_area_one_road_1",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_101"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 21,
+   "y": 40,
+   "flag": "pd_area_one_north_2",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_102"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 38,
+   "y": 85,
+   "flag": "pd_area_one_north_3",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_103"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 47,
+   "y": 62,
+   "flag": "pd_area_one_north_4",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area01_104"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 82,
+   "y": 85,
+   "flag": "pd_area_one_north_5",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area01_105"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 66,
+   "y": 99,
+   "flag": "pd_area_one_north_6",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_106"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 27,
+   "y": 7,
+   "flag": "pd_area_one_road_2",
+   "item": "X_SP_DEF",
+   "num": 1,
+   "name": "X Sp. Def",
+   "rare": false,
+   "src": "itemball_area01_107"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 8,
+   "y": 2,
+   "flag": "pd_area_one_road_3",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_108"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 80,
+   "y": 8,
+   "flag": "pd_area_one_road_4",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_109"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 29,
+   "y": 94,
+   "flag": "pd_area_one_north_7",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_11"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 105,
+   "y": 90,
+   "flag": "pd_area_one_north_8",
+   "item": "BURN_HEAL",
+   "num": 1,
+   "name": "Burn Heal",
+   "rare": false,
+   "src": "itemball_area01_110"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 106,
+   "y": 11,
+   "flag": "pd_area_one_road_5",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_111"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 142,
+   "y": 2,
+   "flag": "pd_area_one_road_6",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area01_112"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 148,
+   "y": 2,
+   "flag": "pd_area_one_road_7",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area01_113"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 119,
+   "y": 54,
+   "flag": "pd_area_one_north_9",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_117"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 92,
+   "y": 63,
+   "flag": "pd_area_one_north_10",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_118"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 80,
+   "y": 110,
+   "flag": "pd_area_one_road_8",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_39"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 96,
+   "y": 94,
+   "flag": "pd_area_one_road_9",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_40"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 126,
+   "y": 82,
+   "flag": "pd_area_one_road_10",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_41"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 161,
+   "y": 130,
+   "flag": "pd_area_one_road_11",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area01_6"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 78,
+   "y": 100,
+   "flag": "pd_area_one_road_12",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_7"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 160,
+   "y": 90,
+   "flag": "pd_area_one_road_13",
+   "item": "POKE_BALLS",
+   "num": 2,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_72"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 119,
+   "y": 100,
+   "flag": "pd_area_one_road_14",
+   "item": "AWAKENING",
+   "num": 1,
+   "name": "Awakening",
+   "rare": false,
+   "src": "itemball_area01_80"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 117,
+   "y": 60,
+   "flag": "pd_area_one_road_15",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_81"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 166,
+   "y": 74,
+   "flag": "pd_area_one_road_16",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_82"
+  },
+  {
+   "map": "LOS_PLATOS",
+   "x": 44,
+   "y": 38,
+   "flag": "pd_los_platos_1",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area01_83"
+  },
+  {
+   "map": "LOS_PLATOS",
+   "x": 32,
+   "y": 62,
+   "flag": "pd_los_platos_2",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_84"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 33,
+   "y": 78,
+   "flag": "pd_area_one_road_17",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area01_85"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 11,
+   "y": 64,
+   "flag": "pd_area_one_road_18",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_87"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 57,
+   "y": 53,
+   "flag": "pd_area_one_north_11",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_90"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 7,
+   "y": 30,
+   "flag": "pd_area_one_road_19",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_92"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 4,
+   "y": 80,
+   "flag": "pd_area_one_north_12",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_95"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 0,
+   "y": 48,
+   "flag": "pd_area_one_north_13",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_99"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 68,
+   "y": 229,
+   "flag": "pd_mesagoza_west_1",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area02_1"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 48,
+   "y": 183,
+   "flag": "pd_mesagoza_west_2",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area02_11"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 80,
+   "y": 229,
+   "flag": "pd_mesagoza_west_3",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area02_12"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 30,
+   "y": 154,
+   "flag": "pd_mesagoza_east_1",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area02_13"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 36,
+   "y": 179,
+   "flag": "pd_mesagoza_west_4",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area02_14"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 3,
+   "y": 178,
+   "flag": "pd_mesagoza_west_5",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area02_15"
+  },
+  {
+   "map": "ACADEMY",
+   "x": 34,
+   "y": 33,
+   "flag": "pd_academy_1",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area02_16"
+  },
+  {
+   "map": "ACADEMY",
+   "x": 58,
+   "y": 49,
+   "flag": "pd_academy_2",
+   "item": "HEAL_BALL",
+   "num": 1,
+   "name": "Heal Ball",
+   "rare": false,
+   "src": "itemball_area02_17"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 94,
+   "y": 178,
+   "flag": "pd_mesagoza_east_2",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area02_18"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 49,
+   "y": 13,
+   "flag": "pd_mesagoza_plaza_1",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area02_19"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 47,
+   "y": 111,
+   "flag": "pd_mesagoza_plaza_2",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area02_2"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 8,
+   "y": 69,
+   "flag": "pd_mesagoza_plaza_3",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area02_3"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 10,
+   "y": 12,
+   "flag": "pd_mesagoza_plaza_4",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area02_4"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 22,
+   "y": 150,
+   "flag": "pd_mesagoza_east_3",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area02_6"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 39,
+   "y": 154,
+   "flag": "pd_mesagoza_east_4",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area02_7"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 57,
+   "y": 171,
+   "flag": "pd_mesagoza_east_5",
+   "item": "SOOTHE_BELL",
+   "num": 1,
+   "name": "Soothe Bell",
+   "rare": false,
+   "src": "itemball_area02_8"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 5,
+   "y": 222,
+   "flag": "pd_mesagoza_east_6",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area02_9"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 52,
+   "y": 85,
+   "flag": "pd_area_one_road_20",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area05_101"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 68,
+   "y": 100,
+   "flag": "pd_area_one_road_21",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area05_102"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 147,
+   "y": 45,
+   "flag": "pd_area_one_road_22",
+   "item": "TM047",
+   "num": 1,
+   "name": "TM047",
+   "rare": true,
+   "src": "itemball_rare_area01_15"
+  },
+  {
+   "map": "LOS_PLATOS",
+   "x": 17,
+   "y": 5,
+   "flag": "pd_los_platos_3",
+   "item": "TM085",
+   "num": 1,
+   "name": "TM085",
+   "rare": true,
+   "src": "itemball_rare_area01_23"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 119,
+   "y": 5,
+   "flag": "pd_area_one_road_23",
+   "item": "TM015",
+   "num": 1,
+   "name": "TM015",
+   "rare": true,
+   "src": "itemball_rare_area01_28"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 136,
+   "y": 90,
+   "flag": "pd_area_one_north_14",
+   "item": "TM032",
+   "num": 1,
+   "name": "TM032",
+   "rare": true,
+   "src": "itemball_rare_area01_29"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 57,
+   "y": 186,
+   "flag": "pd_mesagoza_west_6",
+   "item": "TM018",
+   "num": 1,
+   "name": "TM018",
+   "rare": true,
+   "src": "itemball_rare_area02_1"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 22,
+   "y": 181,
+   "flag": "pd_mesagoza_east_7",
+   "item": "TM081",
+   "num": 1,
+   "name": "TM081",
+   "rare": true,
+   "src": "itemball_rare_area02_2"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 49,
+   "y": 13,
+   "flag": "pd_mesagoza_plaza_5",
+   "item": "TM010",
+   "num": 1,
+   "name": "TM010",
+   "rare": true,
+   "src": "itemball_rare_area02_3"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 75,
+   "y": 162,
+   "flag": "pd_mesagoza_east_8",
+   "item": "TM105",
+   "num": 1,
+   "name": "TM105",
+   "rare": true,
+   "src": "itemball_rare_area02_4"
+  },
+  {
+   "map": "MESAGOZA_EAST",
+   "x": 24,
+   "y": 83,
+   "flag": "pd_mesagoza_east_9",
+   "item": "TM019",
+   "num": 1,
+   "name": "TM019",
+   "rare": true,
+   "src": "itemball_rare_area02_5"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 47,
+   "y": 51,
+   "flag": "pd_mesagoza_plaza_6",
+   "item": "TM065",
+   "num": 1,
+   "name": "TM065",
+   "rare": true,
+   "src": "itemball_rare_area02_7"
+  },
+  {
+   "map": "MESAGOZA_WEST",
+   "x": 3,
+   "y": 184,
+   "flag": "pd_mesagoza_west_7",
+   "item": "TM103",
+   "num": 1,
+   "name": "TM103",
+   "rare": true,
+   "src": "itemball_rare_area02_8"
+  },
+  {
+   "map": "MESAGOZA_PLAZA",
+   "x": 8,
+   "y": 33,
+   "flag": "pd_mesagoza_plaza_7",
+   "item": "TM072",
+   "num": 1,
+   "name": "TM072",
+   "rare": true,
+   "src": "itemball_rare_area02_9"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 71,
+   "y": 81,
+   "flag": "pd_area_one_road_24",
+   "item": "TM127",
+   "num": 1,
+   "name": "TM127",
+   "rare": true,
+   "src": "itemball_rare_area05_17"
+  }
+ ],
+ "hidden": [
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 149,
+   "y": 59,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 60,
+   "y": 76,
+   "item": "TINY_MUSHROOM",
+   "biome": "forest"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 58,
+   "y": 82,
+   "item": "RAWST_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 66,
+   "y": 44,
+   "item": "RAWST_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 41,
+   "y": 29,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 114,
+   "y": 44,
+   "item": "RAWST_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 152,
+   "y": 110,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_ROAD",
+   "x": 119,
+   "y": 98,
+   "item": "LEPPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 138,
+   "y": 24,
+   "item": "RAWST_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 146,
+   "y": 76,
+   "item": "CHESTO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 17,
+   "y": 108,
+   "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 85,
+   "y": 31,
+   "item": "PERSIM_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 132,
+   "y": 65,
+   "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 123,
+   "y": 26,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 139,
+   "y": 50,
+   "item": "CHESTO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 122,
+   "y": 98,
+   "item": "PERSIM_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "AREA_ONE_NORTH",
+   "x": 29,
+   "y": 60,
+   "item": "POTION",
+   "biome": "forest"
+  }
+ ],
+ "skipped": [
+  "ball MESAGOZA_EAST 94,184: Gimmighoul Coin x15 (not in our game)",
+  "ball MESAGOZA_PLAZA 50,33: Bottle Cap x1 (not in our game)",
+  "hidden AREA_ONE_NORTH 31,0: area 1 riverside has no draw table",
+  "hidden AREA_ONE_ROAD 2,61: area 1 town has no draw table",
+  "hidden AREA_ONE_NORTH 58,3: area 1 riverside has no draw table",
+  "hidden AREA_ONE_NORTH 87,0: area 1 riverside has no draw table",
+  "hidden AREA_ONE_ROAD 108,87: area 1 lake has no draw table",
+  "hidden AREA_ONE_ROAD 83,87: area 1 town has no draw table",
+  "hidden AREA_ONE_NORTH 145,6: area 1 riverside has no draw table",
+  "hidden AREA_ONE_NORTH 86,8: area 1 riverside has no draw table"
+ ]
+}
