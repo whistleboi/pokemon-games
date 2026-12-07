@@ -28,19 +28,24 @@ one() {   # one <name>: run it into its log, its time and exit code on the last 
 }
 after_of() { _rows | awk -v n="$1" '$1 == n { k = split($3, a, ","); for (i = 1; i <= k; i++) if (a[i] ~ /^after=/) print substr(a[i], 7) }'; }
 # (tag after=<suite>: a suite that starts from a save the other one writes (galar_story_2 from galar_story, Checks 12-06).
-#  Named together they run as one job in order, a chain as long as it goes (galar_story -> _2 -> _3); named alone a
-#  suite runs alone and makes the save it needs itself.)
+#  Named together, a suite runs right after the one it starts from; two that start from the same one (galar_story_3 and
+#  galar_version, both after galar_story_2) then run side by side - a tree, each suite once. Named alone, a suite runs
+#  alone and makes the save it needs itself.)
+tree() {   # tree <name>: run it, then (side by side) every named suite that starts from it, and theirs
+  local t=$1 u
+  one "$t"
+  for u in "${names[@]}"; do [ "$(after_of "$u")" = "$t" ] && exists "$u" && { tree "$u" & }; done
+  wait
+}
 ran=()
 for t in "${names[@]}"; do
   why=$(_gone "$t") && { echo "== $t: taken out ($why)"; continue; }
   exists "$t" || { echo "== $t: no such suite"; continue; }
-  skip=0; for u in "${names[@]}"; do [ "$(after_of "$u")" = "$t" ] && skip=1; done
-  [ $skip = 1 ] && continue   # (runs in the chain of the suite that starts from it, below)
-  chain=("$t"); a=$(after_of "$t")
-  while [ -n "$a" ] && [[ " ${names[*]} " == *" $a "* ]] && exists "$a"; do chain=("$a" "${chain[@]}"); a=$(after_of "$a"); done
+  ran+=("$t")
+  a=$(after_of "$t")
+  [ -n "$a" ] && [[ " ${names[*]} " == *" $a "* ]] && exists "$a" && continue   # (runs in its parent's tree)
   while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
-  { for c in "${chain[@]}"; do one "$c"; done; } &
-  ran+=("${chain[@]}")
+  tree "$t" &
 done
 wait
 total=0
