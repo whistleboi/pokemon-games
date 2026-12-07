@@ -1457,6 +1457,12 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "rewards": {"REVIVE": 3},
         "dialogue": {"player_won": ["Nemona: You beat a Terastallized Pokemon?! You're even better than I thought!"],
                      "player_lost": ["Nemona: Ha! That's the power of Terastal! Don't worry - you'll get your own soon."]}}},
+    "paldea_katy": {"flag": "pd_katy", "heal": True,
+                    "lines": ["Katy: You got the olive in! Now let's see how my Bug Pokemon handle you, sweetie!"], "battle": {   # (Cortondo's Gym Leader on her court, once the olive's in: 12-07)
+        "name": "Katy", "class": "GYM_LEADER", "sprite": "katy.png", "team": [919, 917, 216], "levels": [14, 14, 15],
+        "tera": [None, None, "BUG"], "badge_reward": "BUG", "is_boss_battle": True, "rewards": {"balls": 5, "TM021": 1},
+        "dialogue": {"player_won": ["Katy: Oh my, you're a natural! Here's the Bug Badge - and my TM, Pounce. Enjoy!"],
+                     "player_lost": ["Katy: Not quite baked yet! Rest up and try again, sweetie."]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},
