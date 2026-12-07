@@ -943,10 +943,15 @@
       {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
     ]},
     {"title": "Victory Road", "chapters": [
-      {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."}
+      {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
+      {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."}
     ]},
     {"title": "Path of Legends", "chapters": [
-      {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."}
+      {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
+      {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."}
+    ]},
+    {"title": "Starfall Street", "chapters": [
+      {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."}
     ]}
   ]
 }
