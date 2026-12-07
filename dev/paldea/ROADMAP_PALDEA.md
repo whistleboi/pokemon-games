@@ -160,7 +160,9 @@ give it; a later batch never needs a place built after it. Area names are the fi
   Hunt opening and Nemona's battle at the entrance plaza; Mesagoza's shops and Center.
 - **Batch 2 - Cortondo (Katy, Bug), Stony Cliff Titan (Klawf):** South Province Areas Two and Three, the olive-roll
   Gym test, Arven and the Herba Mystica (Koraidon's first move back).
-- **Batch 3 - Artazon (Brassius, Grass), Team Star Dark Crew (Giacomo), Open Sky Titan (Bombirdier):** South Province
+  **BUILT 12-07** (paldea-2 256d27567 + region-paldea cacda4c2a, be09ef168): Areas Two (Cortondo inside), Three and One East,
+  the load fix 9aaaad293 (on main 05341b54d), the olive course as a push puzzle, Katy, Nemona on the court, Klawf with
+  Arven; paldea_story_3. The ride's Dash isn't in yet (skip list).- **Batch 3 - Artazon (Brassius, Grass), Team Star Dark Crew (Giacomo), Open Sky Titan (Bombirdier):** South Province
   Areas Four and Five, Artazon's Sunflora hunt, West Province Area One, the Segin base, the Open Sky den.
 - **Batch 4 - Levincia (Iono, Electric), Team Star Fire Crew (Mela), Lurking Steel Titan (Orthworm):** East Province
   Areas One-Three, Iono's hide-and-seek stream, the Schedar base, Zapapico, the Lurking Steel den.
