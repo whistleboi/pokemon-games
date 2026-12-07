@@ -198,4 +198,13 @@ _rooms([("CROWN_TUNDRA_STATION", "CROWN_TUNDRA_NORTH"), ("FREEZINGTON_HOUSE_1", 
         ("CROWN_SHRINE", "CROWN_TUNDRA_NORTH"), ("ICEBERG_RUINS", "CROWN_TUNDRA_NORTH"), ("ROCK_PEAK_RUINS", "CROWN_TUNDRA_SOUTH"),
         ("IRON_RUINS", "CROWN_TUNDRA_SOUTH"), ("SPLIT_DECISION_RUINS", "CROWN_TUNDRA_EAST")])
 
+print("14) Shield's own battle stages (swbattlebg): assets/battle_bg/GALAR")
+_bix = json.load(open(os.path.join("assets", "battle_bg", "GALAR", "index.json"), encoding="utf-8"))
+_bfs = [v for e in list(_bix["areas"].values()) + [_bix["terrain"]] for v in ([e] if isinstance(e, str) else e.values()) for v in (v if isinstance(v, list) else [v])]
+check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "battle_bg", "GALAR", f)) for f in _bfs) and _bix.get("platforms") is False,
+      f"{len(_bix['areas'])} areas pick a stage, every picture there, no platforms drawn (the stages carry their own ground)")
+check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
+          ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
+      "each Gym town: its trainers' arena and its Leader's stage")
+
 print(f"\n##### {len(fails)} failures")
