@@ -888,6 +888,12 @@
       {"mission": "galar_m13", "title": "Nessa's Gym Mission", "say": "Hulbury's harbour, Chairman Rose, and Nessa at the lighthouse. Her Gym's mission is a maze of water switches."},
       {"mission": "galar_m14", "title": "The Captain's Table", "say": "Seafood at the Captain's Table with Sonia, Hop and the Chairman."},
       {"mission": "galar_m15", "title": "Galar Mine No. 2", "say": "Galar Mine No. 2's tunnels: Bede, Team Yell blocking the way, and Kabu at the far end."}
+    ]},
+    {"title": "Fire and Stone", "chapters": [
+      {"mission": "galar_m16", "title": "Marnie", "say": "Back into Motostoke, and Marnie at the Budew Drop Inn: Team Yell's cheers are for her."},
+      {"mission": "galar_m17", "title": "Kabu's Gym Mission", "say": "Three patches of grass and three Gym Trainers, then Kabu on the pitch."},
+      {"mission": "galar_m18", "title": "The Wild Area North", "say": "The Wild Area's northern half, and Bede on the stairs to the Hammerlocke Hills."},
+      {"mission": "galar_m19", "title": "Hammerlocke", "say": "Hammerlocke: the Chairman's stadium tour, Leon in the street, and Sonia in the Vault with Raihan's blessing."}
     ]}
   ]
 }
