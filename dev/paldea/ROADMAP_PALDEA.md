@@ -1,0 +1,140 @@
+# Paldea roadmap
+
+Status (12-06): **PLAN ONLY, nothing built.** Jordan (12-06, via the hub): "get going on a branch for Paldea" with his
+own Pokemon Scarlet files. Paldea goes from menu style to **walkable from Jordan's own Scarlet file**, the way Galar
+went (ROADMAP_GALAR.md): step 0 tools, a pilot, batches in story order, close-out. **No maps until Jordan answers
+`questions/PALDEA.md`.**
+Branch: `region/paldea` (fast-forwarded to main 84e057f7e on 12-06; the research branch's work was already in main).
+Copy of this file + the questions on region/paldea in `dev/paldea/` (this folder is the live copy).
+Source (12-06, `C:\Users\Dad\Desktop\pokemon switch rom\`): Scarlet base **v1.0.0 .xci** + update **v4.0.0 .nsp**
+(holds both DLCs: Kitakami and Blueberry / the Terarium); the DLC 1 .nsp is **a licence only** (keyfile.dat). Keys:
+Ryujinx's, Jordan's own Switch. Tools: `kanto_handoff/paldea_rom_tools` (README, LISTING.md).
+
+## Menu-era Paldea (kept until the walked region replaces it)
+- REGION_START.PALDEA, own starters + opening (10-18); dex audit 120/120; unpicked starters at 6% pre-League (10-23);
+  title -> Cabo Poco check (11-17). Data: `assets/paldea_area_data.json`.
+- Agreed differences (keep): Carmine and Kieran are one-off Kitakami trainers, never the region's rival (10-21).
+- Old open items, now answered by the file as the batches come: equal-weight wild pools and level-cap wild levels
+  (-> the file's tables, 0f), the Indigo Disk's teams from memory (-> trdata), Kitakami / Terarium links and Inlet
+  Grotto (-> the walked maps), stand-in sprites (-> People).
+
+## What Scarlet's file holds (step 0 found, 12-06; details in paldea_rom_tools/README.md)
+- **One open world on 500 m terrain tiles**: Paldea 10 x 10 (5 x 5 km), Kitakami 4 x 4, the Terarium 4 x 4. Each tile:
+  a 513 x 513 height grid (`.trhf`, read: heights 0-687 m), splat textures, tree instance lists, Havok collision.
+  The same shape as Legends: Arceus's lands, so Hisui's ground export + walk grid (`plaexport3d`, `plagrid`) are the
+  pattern, not Galar's floor collision. Height picture: `paldea_rom_tools/previews/paldea_height.png`.
+- **Named areas with outlines** (Shield had none): 27 main areas (South Province Areas 1-6, West 1-3, East 1-3, North
+  1-3, Asado Desert, Tagtree Thicket, Glaseado Mountain, Casseroya Lake, the Great Crater, Mesagoza, the League, four
+  seas), towns and cities as sub-areas (Cabo Poco, Poco Path, Los Platos, Mesagoza + the Academy, Cortondo, Artazon,
+  Levincia, Cascarrafa, Porto Marinada, Medali, Zapapico, Montenevera, Alfornada, Socarrat Trail, five Team Star bases),
+  100 rooms, 53 caves / dungeons; Kitakami 11 areas + 19 sub-areas + 30 caves; the Indigo Disk 4 biomes + 21 plazas /
+  sub-areas + 9 Blueberry Academy rooms + 32 caves. Area outlines: `resident_area_collision_0.trscn`.
+- Content: wild species tables (449 / 252 / 254 rows, by biome and area), 756 trainers, 1,117 fixed encounters,
+  hidden-item tables, scenes for people / trainers / items / doors and the story chapters.
+- Size: Paldea is ~25 km2. At 2 m a tile one province area is roughly 250-500 tiles a side - bigger than Galar's Wild
+  Area halves (306 x 259), so big areas are cut further (questions 3).
+
+## Step 0. Tools (`kanto_handoff/paldea_rom_tools/`; carried from hisui_rom_tools + galar_rom_tools, imported)
+- [x] 0a `svfs.py` (XCI + update), `svpak.py` (TRPFD / TRPFS / TRPAK + Oodle), `svnames.py` (names back on the hashes),
+  `svtext.py`, `svlist.py` -> LISTING.md (every area with its English name, the tile grids, the tables).
+- [x] 0c (first half) `svterrain.py`: tile heights decoded, orientation checked on the land, overview pictures.
+- [ ] 0b models: Trinity trmdl / trmsh / trmbf / trmtr (Hisui's `trinity.py` + SV's schema version), BNTX at 256 px;
+  check a sign's texture for the flip first.
+- [ ] 0c (second half) the area outline scene -> cut boxes + a block-out picture per batch; the walk grid from heights
+  + placed models + the cell class byte (plagrid's method); measurement picture at the picked tile size.
+- [ ] 0d `svscene.py`: `.trscn` people (with story stages), trainers, items, hidden items, doors / map changes,
+  Tera Raid crystals, the Titans' spots, Gym courses.
+- [ ] 0e `svexport3d.py` -> `assets/sv_3d/<name>.npz` (compact live3d, 256 px pictures, a 60-tile ring for the low
+  camera) + `paldea_import.py` -> `dev/builders/town_maps/paldea_geo.json`.
+- [ ] 0f `svcontent.py`: DevID -> species, wild tables per area (biome weights, levels), trainers + teams, items.
+- [ ] 0g `svmusic.py` (Wwise, plamusic's way). 0h `svpeople.py` -> `paldea_check/PEOPLE_LOOKS.md`.
+- [ ] Suites `paldea_tools`, `paldea_live3d` - agreed with region-checks first (lean, skip without the cache).
+
+## Engine / main cards (shared; on main first)
+- `scene_of` "sv_3d/" + loader (as "sw_3d/"); REGION_START.PALDEA rewired to the walked Cabo Poco; the menu-era Paldea
+  retired once replaced.
+- Only if picked (questions 5): **Terastallization** in battle, **Tera Raid crystals on the map** (the menu-era raid
+  table moves onto the field), **the Koraidon ride** with its Titan-unlocked moves (questions 4), Let's Go auto-battles,
+  picnics / sandwiches.
+
+## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
+Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
+with its test, Team Star base with its 30-Pokemon rush, Titan with its den, music, Journal chapter (lane "journal"
+card), checks, encyclopedia notes. The three paths run in the game's suggested level order, as Scarlet's walkthroughs
+give it; a later batch never needs a place built after it. Area names are the file's own.
+- **Pilot - Cabo Poco, Poco Path, Inlet Grotto, Los Platos:** your house (Mum, Director Clavell), Nemona's house and the
+  starter pick (Sprigatito / Fuecoco / Quaxly), the first Nemona battle, the lighthouse, Arven, the fall to the beach,
+  Koraidon in Inlet Grotto, Poco Path's catching lesson, Los Platos's Center. Block-out first, then build.
+- **Batch 1 - South Province (Area One), Mesagoza, Naranja Academy:** the road to Mesagoza, Nemona at the gate, Team
+  Star at the Academy steps (Penny), the Academy (entrance, classroom, Clavell, Jacq, dorm, the cafeteria), the Treasure
+  Hunt opening and Nemona's battle at the entrance plaza; Mesagoza's shops and Center.
+- **Batch 2 - Cortondo (Katy, Bug), Stony Cliff Titan (Klawf):** South Province Areas Two and Three, the olive-roll
+  Gym test, Arven and the Herba Mystica (Koraidon's first move back).
+- **Batch 3 - Artazon (Brassius, Grass), Team Star Dark Crew (Giacomo), Open Sky Titan (Bombirdier):** South Province
+  Areas Four and Five, Artazon's Sunflora hunt, West Province Area One, the Segin base, the Open Sky den.
+- **Batch 4 - Levincia (Iono, Electric), Team Star Fire Crew (Mela), Lurking Steel Titan (Orthworm):** East Province
+  Areas One-Three, Iono's hide-and-seek stream, the Schedar base, Zapapico, the Lurking Steel den.
+- **Batch 5 - Cascarrafa (Kofu, Water), Porto Marinada, Team Star Poison Crew (Atticus), Quaking Earth Titan:**
+  Asado Desert, West Province Area Two, the market errand and the auction, Tagtree Thicket's Navi base, Scarlet's
+  Great Tusk.
+- **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
+  Three, the secret menu test, Dalizapa Passage, the double-battle rap.
+- **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
+  Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.
+- **Batch 8 - Glaseado Gym (Grusha, Ice), False Dragon Titan (Dondozo + Tatsugiri):** the ski-slope test, Casseroya
+  Lake and Socarrat Trail, North Province Area One.
+- **Batch 9 - The three finales:** Victory Road (the Pokemon League's interview, Rika, Poppy, Larry, Hassel, Geeta; then
+  Nemona's Champion battle), Path of Legends (Arven and Mabosstiff at the lighthouse), Starfall Street (Cassiopeia is
+  Penny; Clavell's confession, Penny's battle).
+- **Batch 10 - The Way Home:** Zero Gate, Area Zero's descent (Research Stations No. 1-4 with Nemona, Arven, Penny), the
+  Zero Lab, the AI Professor (Sada), the second Koraidon battle, the ending.
+- **Batch 11 - Post-game:** the Academy Ace Tournament, Gym Leader rematches, the Treasures of Ruin's stakes and shrines,
+  the four seas and their islands, Area Zero's Paradox Pokemon open, remaining Tera Raids.
+- **DLC batches** (the update holds them; questions 6): **D1-D2 The Teal Mask** (Kitakami: Mossui Town, Kitakami Road,
+  Apple Hills, Reveler's Road, Loyalty Plaza, Kitakami Hall, Oni Mountain, Crystal Pool, Wistful Fields, Mossfell
+  Confluence, Fellhorn Gorge, Paradise Barrens, Kitakami Wilds, Timeless Woods; Carmine, Kieran, Ogerpon, the Loyal
+  Three, the festival); **D3-D4 The Indigo Disk** (Blueberry Academy's 9 rooms, the Terarium's Central Plaza and four
+  biomes, Chargestone Cavern, Torchlit Labyrinth, the BB Elite Four Crispin / Amarys / Lacey / Drayton, Kieran as
+  Champion, Briar, Area Zero Underdepths and Terapagos); **D5 the epilogue** (Mochi Mayhem in Kitakami, Pecharunt).
+
+## People (fan 2D walking sheets; Jordan supplies or picks)
+In `sources\paldea`: zender1752's SV overworld sprites (credit zender1752). Revival's Paldea Pokemon sprites (ask
+before use). Exact names and who stands where come from the file (0h) before Jordan is asked for sheets.
+Need, at least: the player (Florian / Juliana), Nemona, Arven, Penny, Clavell, Mum, Jacq, the 8 Gym Leaders, Team
+Star bosses + grunts, the Elite Four, Geeta, the AI Professor, Center nurse / Mart clerk; DLC: Carmine, Kieran, Briar,
+the BB Elite Four.
+
+## Region Checklist (artifact 61uNN8boZjeTBwRSFLyDyB): how Paldea will meet each row
+Battle backgrounds from the field behind you (SV has few stages); portraits from Showdown's Gen 9 set; own music
+(Wwise); live 3D from Scarlet's models; Centers / Marts are SV's outdoor counters (one builder); walkable Gyms with their
+tests; the Journal; story gates; canon checker vs the file; playthrough stretches from saves; post-title events; League
+rematches = the Ace Tournament (no level scaling); Hall of Fame; outbreaks are SV's own mass outbreaks; Game Corner n/a;
+battle facility with BP = Blueberry's BP (DLC) or n/a.
+
+## Lessons carried over (ROADMAP_GALAR, ROADMAP_HISUI, memory)
+- Block-out pictures (top view + the file's named areas + our cuts) shown to Jordan before each area is built.
+- Live 3D: check every place from many angles under the low camera; a 60-tile ring of scenery; no edge holes.
+- Textures can decode flipped (Trinity's V runs up): check a known texture first.
+- Only compact scenes are committed. Pictures 256 px; ground from the game's own splat layers (Hisui's terrain parts).
+- Check a place in the walker the game hands out (`PlayState(g)`); door arrivals land at the room's way out.
+- Lean checks: the batch's suite + paldea_tools / paldea_live3d + `run_par.sh quick` when shared code changed;
+  playthrough stretches from saves; no long runs unless asked. New suites agreed with region-checks first (about 8 in
+  all, never one per batch).
+- Merge into main only through `kanto_handoff/merge_main.sh`; each green tip to the hub. Journal steps to region-journal
+  as lane "journal" cards. Questions to Jordan as cards, recommendation first.
+- Close only when every place is walkable, the checklist column is all yes / n/a, the Journal and the encyclopedia
+  walkthrough are complete.
+
+## Open questions for Jordan
+`questions/PALDEA.md` 1-10.
+
+## Risks (honest)
+- **Size.** 25 km2 of open world is the biggest region yet; every batch is a large map set. The cut (questions 3) and
+  the scene size budget decide how it feels and how big the download gets.
+- **Ground.** No designer walk grid and the Havok collision is unread: walls come from heights + placed models, as
+  Hisui's did; ledges don't exist in SV and are designed where needed.
+- **Textures** are 1024-4096 px and meshes dense: shrunk to 256 px and thinned, phone-safe.
+- **Sprites**: most of SV's cast has no fan walking sheet yet.
+
+## Parked / out of scope (unless questions 5 picks them)
+- Picnics / sandwiches, the Academy's classes as lessons, Let's Go auto-battles, the Synchro Machine, online Union Circle.
