@@ -164,6 +164,9 @@ give it; a later batch never needs a place built after it. Area names are the fi
   the load fix 9aaaad293 (on main 05341b54d), the olive course as a push puzzle, Katy, Nemona on the court, Klawf with
   Arven; paldea_story_3. The ride's Dash isn't in yet (skip list).- **Batch 3 - Artazon (Brassius, Grass), Team Star Dark Crew (Giacomo), Open Sky Titan (Bombirdier):** South Province
   Areas Four and Five, Artazon's Sunflora hunt, West Province Area One, the Segin base, the Open Sky den.
+  **Jordan 12-07 (block-out, paldea2/batch3):** WEST_ONE split in two on a cliff band (whole: ~12 s entry); AREA_THREE
+  re-cut so Artazon is whole; SEGIN_BASE its own map (gates as seams); Star Barrage (timed auto-battle) and the
+  Sunflora that follow you built as engine pieces now (main cards), not stand-ins.
 - **Batch 4 - Levincia (Iono, Electric), Team Star Fire Crew (Mela), Lurking Steel Titan (Orthworm):** East Province
   Areas One-Three, Iono's hide-and-seek stream, the Schedar base, Zapapico, the Lurking Steel den.
 - **Batch 5 - Cascarrafa (Kofu, Water), Porto Marinada, Team Star Poison Crew (Atticus), Quaking Earth Titan:**
