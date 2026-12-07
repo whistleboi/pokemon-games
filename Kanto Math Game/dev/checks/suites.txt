@@ -4,6 +4,7 @@
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
+#        after=<suite> = starts from a save that suite writes: run_par.sh runs them as one job, in order (chains too)
 #   region:<lane> runs every suite with that owner (not the long ones) + walk:<lane>.
 #   alias <old name> <new name(s)>   keeps an old suite name working after a move (the C7 renames, at the end)
 # New suite: add its line here (run.sh lint lists any body without one).
@@ -390,4 +391,9 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
 galar_live3d           galar    live3d
-galar_story            galar    story,start   # (12-06: Galar walked from a new game - the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (the Weald, Route 2, Magnolia); only what galar_playthrough can't show, once it exists)
+galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
+galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
+galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
+galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; writes part 5's save)
+galar_story_5          galar    story,after=galar_story_4   # (12-06: part 5, batch 9 on (the post-game: the brothers, the stadiums, the heroes, the Battle Tower; Shield then Sword), from part 4's save; new batches here, under ~90 s, then a part 6)
+galar_version          galar    story,after=galar_story_2   # (12-06: the Sword/Shield pick - both picks reach their own Gym Leaders (Bea/Gordie vs Allister/Melony), old saves stay Shield, version wild pools; from part 2's save)

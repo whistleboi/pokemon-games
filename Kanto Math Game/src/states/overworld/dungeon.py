@@ -105,6 +105,11 @@ def side_buttons(game):
             pygame.Rect(x, H - 404, SIDE_W, 86), pygame.Rect(x, H - 474, SIDE_W, 60)]
 
 
+def camera_rect(game):
+    """The CAMERA button (12-06, Hisui and Paldea: third_cam.swing): bottom left, under MEGA."""
+    return pygame.Rect(20, game.height - 74, 170, 60)
+
+
 def mini_scale(w, h, room_w, room_h):
     """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band."""
     return max(1, min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h)))
@@ -925,7 +930,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44))   # (gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -977,7 +982,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
@@ -2187,7 +2192,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         x, y = tuple(run.player)[:2]
         rows = parts.get("rows") or []
-        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        from src.world import version_pools as _vp   # (the save's version's own tables: "wild_parts_sword", Galar 12-06)
+        _side = _vp.side(self.game.story_manager)
+        _alt = (self.area_data.get("wild_parts_" + _side.lower()) or {}) if _side else {}
+        tables = _alt.get("tables") or parts.get("tables") or {}
+        own = tables.get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
         if not own:
             return None
         from src.world import weather_fx
@@ -2657,6 +2666,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if _to:                                                                      # Platinum's Turnback Cave, Sinnoh 11-24)
                         _i, _x, _y = _to[:3]
                         self._warp_say = list(_to[3]) if len(_to) > 3 and _to[3] else None
+                if not ev[1].endswith(":fall") and self._climb_door(_i, _x, _y):   # (a ladder inside: climbed in sight - ladder_climb)
+                    return
                 if self._canon_changes():   # (as the games: the door's, panel's, hole's or stairs' fade, no words)
                     _ac = __import__("src.vfx.area_changes", fromlist=["change"])
                     _fall = ev[1].endswith(":fall")
@@ -2753,6 +2764,32 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self._reset_trail()
         self.banner = 120
         self._floor_sign(True)
+
+    def _climb_door(self, i, x, y):
+        """Into a building whose ladder is climbed in sight (the map's "climbs": Poco Path's lighthouse, 12-06): up it first,
+        seen through the cut-away front, then the room; out again: the room's door, then down the ladder and out. True if so."""
+        if not self._dl_live():
+            return False
+        from src.world import ladder_climb as _lc
+        _ac = __import__("src.vfx.area_changes", fromlist=["change"])
+        m = self.recipe.get("art") if isinstance(self.recipe.get("art"), dict) else {}
+        here = tuple(self.run.player)
+        if not self._indoors(self.run.index) and self._indoors(i):
+            s = _lc.spec_in(m, here)
+            if s:
+                _lc.start(self, s, here, then=lambda: _ac.change(self, "door_in", lambda: self._warp(i, x, y)))
+                return True
+        elif self._indoors(self.run.index) and not self._indoors(i):
+            d, s = _lc.near_out(m, (x, y))
+            if s:
+                def land(lx, ly):
+                    self.run.player = (lx, ly)
+                    self.anim = 0
+                    self.anim_from = self.partner = self.partner_from = self.run.player
+                    self._reset_trail()
+                _ac.change(self, "door_out", lambda: (self._warp(i, x, y), _lc.start(self, s, d, down=True, land=land)))
+                return True
+        return False
 
     def _warp(self, index, x, y, land=False):
         if self.zones and self._indoors(self.run.index) and not self._indoors(index):  # (out of a house: the area its door is in, said nothing)
@@ -3610,6 +3647,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             (side[0], "BRAKE" if self._downhill() and not self.braking else "WAIT", theme.RUN, self.wait_turn, True,
              "hold still" if self._downhill() and not self.braking else "a turn"),
         ]
+        from src.world import third_cam as _tc
+        if _tc.can_swing(self.game) and self._dl_live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
+            buttons.append((camera_rect(self.game), "CAMERA", (90, 110, 150), lambda: _tc.swing(self), True,
+                            "looking " + _tc.swing_name(self)))
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
@@ -3801,8 +3842,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         q = self._grav_q()
         live = self._dl_live() if not q and way else None
         if live:   # (12-06: the camera behind you - up walks on, left / right turn, down turns round; indoors by the screen)
-            if getattr(live[0], "indoor", False):
-                return way
+            if getattr(live[0], "indoor", False):   # (by the screen: up away from the camera, as it is turned)
+                from src.world import third_cam
+                return third_cam.fixed_way(self, self.game, way)
             from src.world import third_cam
             return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
@@ -3848,6 +3890,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def handle_events(self, events):
         if self.mode == "CATCH":
             return super().handle_events(events)
+        if getattr(self, "_climb", None):   # (up or down a ladder in sight: wait for it - src/world/ladder_climb.py)
+            return
         if getattr(self, "_walker", None) and (not self._walker.get("spoke") or self._walker.get("leaving")):  # (someone is walking up to you, or off again: wait for them)
             return
         if getattr(self, "_vs_anim", None):   # (the VS Seeker is playing: wait for it)
@@ -3898,6 +3942,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._open_party()
             elif e.key == pygame.K_x:
                 self._open_pokedex()
+            elif e.key == pygame.K_c and self._dl_live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
+                from src.world import third_cam as _tc
+                if _tc.can_swing(self.game):
+                    _tc.swing(self)
             elif e.key in (pygame.K_ESCAPE, pygame.K_m) and self.hud_buttons:
                 self.hud_buttons[0].callback()  # MENU
         elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -4852,6 +4900,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            return _lc.tick(self)
         if getattr(self, "_ride", None) and getattr(self, "anim", 0) == 0 and getattr(self, "run", None) is not None:
             self._ride_step()
         if getattr(self, "run", None) is not None and self._here_art().get("stones") and not self._here_art().get("boxes"):

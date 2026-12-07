@@ -65,6 +65,12 @@ class RouteLive:
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
+        _c = getattr(self, "_climb", None)
+        if _c:   # (you, on the ladder or walking to it: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _f = _lc.feet(_c)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _lc.height(_c)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -91,6 +97,9 @@ class RouteLive:
 
     def _dl_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
+            from src.world import ladder_climb as _lc
+            return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
@@ -101,6 +110,9 @@ class RouteLive:
         from src.dungeon import live3d
         sc, _cam = self._dl_live()
         c = [float(v) for v in sc.cam]
+        if getattr(self, "_climb", None):   # (the climb: looking at you through the building's cut-away front, 12-06)
+            from src.world import ladder_climb as _lc
+            return _lc.cam(self, sc, live3d)
         focus = getattr(self, "_cam_focus", None)
         fx, fy = focus if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
@@ -110,10 +122,15 @@ class RouteLive:
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
-        self._dl_yaw = yaw
+        if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
+            yaw += third_cam.swung(self, self.game)
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self)   # (a map's fog; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)
+        if rc:
+            yaw += float(rc.get("yaw", 0.0))
+        self._dl_yaw = yaw
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)

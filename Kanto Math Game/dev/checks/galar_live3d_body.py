@@ -6,6 +6,7 @@
 # towns (third_cam.fixed, main 88de14f92). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png (towns: _n only). Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_live3d
 import json
+import math
 import numpy as _np
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 from src.dungeon import live3d as _l3
@@ -23,6 +24,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _geo = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8"))
+_cams = json.load(open("dev/builders/town_maps/galar_cams.json", encoding="utf-8"))   # (Shield's own camera angles, 12-06: swcams.py)
 M3D_SCENES = "sw_ground"
 exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
@@ -53,7 +55,7 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
     _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
     _bad = []
     for _wn, _f in (_WAYS.items() if _key not in _TOWNS else [("n", (0, -1))]):
-        _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f))
+        _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f), zone=_l3.zone_cam(_cams.get(_key), _x + 0.5, _y + 0.5))
         _pic = _sc.render((640, 360), _cam)
         pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
         _a = pygame.surfarray.array3d(_pic)[:, 360 * 45 // 100:].reshape(-1, 3)   # (the ground round you; sky past the horizon is meant)
@@ -206,5 +208,40 @@ check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "ba
 check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
           ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
       "each Gym town: its trainers' arena and its Leader's stage")
+
+print("15) Shield's own camera angles (12-06, Jordan: their angles; 13 m back outdoors, the Wild Area ours, rooms as now)")
+_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = _tmj.get("maps", _tmj)
+_withcam = [k for k, v in _geo.items() if (_cams.get(k) or {}).get("zones")]
+check(len(_withcam) >= 190, f"{len(_withcam)} of {len(_geo)} Galar maps carry Shield's camera zones")
+_room1 = next(k for k in _cams if not _geo[k]["outdoor"])
+check(_cams["POSTWICK"]["dist"] == 6.5 and _cams["ROUTE_1"]["dist"] == 6.5 and _cams["WILD_AREA_SOUTH"]["dist"] == 8.5
+      and "dist" not in _cams[_room1], f"distance: 6.5 tiles (13 m) in towns and on routes, 8.5 (ours) in the Wild Area, rooms as now ({_room1})")
+check(_l3.zone_cam(_cams["CROWN_TUNDRA_NORTH"], 10, 10) == (15.0, 8.5), "the Isle / Tundra (the update's resident not read): the Wild Area's camera")
+_hz = _cams["HULBURY"]
+_one = next(z for z in _hz["zones"] if len(z["pitch"]) == 1 and z["pri"] == 0)
+_t = _one["tris"][0]
+_got = _l3.zone_cam(_hz, sum(p[0] for p in _t) / 3, sum(p[1] for p in _t) / 3)
+check(_got[1] == 6.5 and _got[0] is not None, f"Hulbury: inside a zone, a zone's own angle ({_got}, {_one['pitch']})")
+_bl = next(z for zs in _cams.values() for z in zs["zones"] if len(z["pitch"]) == 2 and abs(z["pitch"][0] - z["pitch"][1]) > 2
+           and {p[2] for t in z["tris"] for p in t} == {0.0, 1.0})
+_pts = [p for t in _bl["tris"] for p in t]
+_a = next(p for p in _pts if p[2] == 0); _b = next(p for p in _pts if p[2] == 1)
+_pa, _pb = _l3.zone_cam({"zones": [_bl]}, _a[0], _a[1])[0], _l3.zone_cam({"zones": [_bl]}, _b[0], _b[1])[0]
+check(abs(_pa - _bl["pitch"][0]) < 0.01 and abs(_pb - _bl["pitch"][1]) < 0.01, f"a blend zone: its first angle at one side, its second at the other ({_pa}, {_pb}, {_bl['pitch']})")
+check(bool(_tmj["POSTWICK"].get("cam", {}).get("zones")) and any((r or {}).get("cam") for r in (_tmj["HULBURY"].get("rooms") or {}).values()),
+      "the walked maps carry them (town_maps.json: Postwick, Hulbury's rooms)")
+_c1 = _l3.play_cam(10.5, 0.0, 10.5, None, 0.0, zone=(12.0, 6.5)); _c0 = _l3.play_cam(10.5, 0.0, 10.5, None, 0.0)
+check(math.dist(_c1["eye"], (10.5, 1.3, 8.5)) < math.dist(_c0["eye"], (10.5, 1.3, 8.5)) and _c1["eye"][1] < _c0["eye"][1],
+      f"play_cam with a zone: closer and lower than THIRD ({[round(v, 2) for v in _c1['eye']]} vs {[round(v, 2) for v in _c0['eye']]})")
+for _key, _nm in (("POSTWICK", "postwick"), ("HULBURY", "hulbury"), ("ROUTE_1", "route1"), ("WILD_AREA_SOUTH", "wild_south")):
+    _gm = _geo[_key]; _sc = _scene(_gm)
+    _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
+    _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
+    _z = _l3.zone_cam(_cams[_key], _x + 0.5, _y + 0.5)
+    _py = float(_sc.bdhc[_y, _x, 0])
+    pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0, zone=_z)), f"dev/checks/out/galar_cam_{_nm}.png")
+    pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0)), f"dev/checks/out/galar_cam_{_nm}_old.png")
+    print(f"   ({_key} at {(_x, _y)}: {_z})")
 
 print(f"\n##### {len(fails)} failures")

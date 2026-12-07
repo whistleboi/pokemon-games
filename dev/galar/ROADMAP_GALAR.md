@@ -19,7 +19,15 @@ the menu era (questions 4).
 
 ## Agreed (Jordan 12-03 by cards, questions/GALAR.md 1-11)
 - 1 Ryujinx's keys (his own Switch) unpack Shield. 2 Main game first; Jordan dumps the Shield update later -> DLC =
-  batches 10-11. 3 Shield is the base, with Sword's exclusives added (Bea, Gordie, Sword-only species).
+  batches 10-11. 3 ~~Shield is the base, with Sword's exclusives added~~ -> **12-06 Jordan: a Sword / Shield pick at the start** (like
+  Kalos / Alola). **Built 12-06:** src/world/galar_version.py (flag galar_version; old saves = Shield) + the pick screen
+  src/states/galar.py; Sword: Bea (Stow) and Gordie (Circhester) in their own halls from Shield's file (rooms
+  "become" theirs; gym_swaps "flag_is"), their Gym Trainers, teams, badges (FIGHTING / ROCK), TMs; Bea in the finals;
+  the Rusted Sword, Zacian in the mist; Stow's Fossilized Birds and Hatenna trade, Circhester's Throh trade and TM Icy
+  Wind, Ballonlea's TM Hex; wild pools by side (dev/builders/galar_version_pools.py: exclusive pairs swapped, 18
+  pools, the Wild Area's parts). Check: galar_version. Batch 9: Zacian + Sordward (Sword) / Zamazenta + Shielbert.
+  Left: Gym uniforms, Bea / Gordie sheets (stand-ins), Sword's own Wild Area tables from encount_k (swap for now),
+  the Route 6 hidden Fossilized Dino (hidden items can't vary yet).
 - 4 Galar has its own start at Postwick, its own team and storage; the menu-era Galar is retired once the walked one
   replaces it. 5 Everything: story, post-game, Champion Tournament, Battle Tower.
 - 6 Built: **Dynamax / Gigantamax**, **Max Raid dens on the Wild Area** + **Wild Area weather changes the wild
@@ -199,23 +207,146 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Motostoke's way to Route 3 opens after Hop's battle. Jaime's team as Shield's (Galarian Meowth, Seedot, Butterfree).
   Left out for now (with why): the Wooloo herding itself (the trainers stand on the field; herding needs pushable
   Wooloo - a mechanic to build), Heavy-Duty Boots in the mine and the Grass Uniform (not in the game's items yet),
-  TM11 Solar Beam (on Route 5's side of Turffield: with batch 4), the menu-only Hiker Alastair / Worker Russell / Dancer
+  TM11 Solar Beam (left out with batch 4: see there), the menu-only Hiker Alastair / Worker Russell / Dancer
   Mathis (not in Shield's file), Milo's League Card (no League Cards yet).
 - **Batch 4 - Route 5, Hulbury (Nessa, Water), Galar Mine No. 2:** the water-switch puzzle, Hop at Mine No. 2.
+  **Built 12-06:** Route 5 (143 x 60, opens from Turffield with the Grass Badge; the Nursery: Toxel Lv 1 + 5 Exp. Candy
+  XS; 6 trainers where Shield stands them; Team Yell's two grunts and the doctor's bike - the Rotom Bike as the Bicycle;
+  Hop on the viaduct; 4 balls + 11 hidden), Hulbury (70 x 56) + Center (Minccino-Cottonee trade), station, the Captain's
+  Table, 7 houses, stadium, the Gym mission and the pitch: Rose in disguise with Bede and Hop on arrival, Nessa at the
+  lighthouse opens the stadium, Gym Trainers Julia / Heather / Lynn, Nessa (Water Badge, TM Whirlpool), Ball Guy's Lure
+  Ball, dinner after the badge (Sonia: TM79 Retaliate), the market; 4 balls + 4 hidden; Team Yell guard the mine till
+  the badge. Galar Mine No. 2 (3 trainers, Bede, Team Yell side by side with Hop, Kabu at the far end; 3 balls + 2
+  hidden). Leon's oversized sprite on Motostoke's pitch fixed (gl_ in SQUARE_CELL_SETS).
+  Left out for now (with why): the coloured pipe switches (the middle channel is shut by water, so the way runs round
+  past the trainers - a switch mechanic to build, like Turffield's herding), the Absorb Bulb (not in the game's items),
+  TM53 Mud Shot (over the water: the bike's upgrade), Turffield's TM11 (a nook the walk grid can't reach), League Cards
+  (none yet), the Water Uniform. Mine No. 2's west exit: joined in batch 5.
 - **Batch 5 - Motostoke Gym (Kabu, Fire), Motostoke Outskirts, Wild Area north:** Bridge Field, Stony Wilderness, Dusty
   Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap, North Lake Miloch, Lake of Outrage; Hammerlocke first visit.
+  **Built 12-06:** the Motostoke Outskirts (58 x 26, Shield's a_0201 east end: Madame Caroline, Police Officer Raymond;
+  Hop by the mine; Amulet Coin + 3 Great Balls, PP Up + 3 feathers hidden; Mine No. 2's far door joined; Motostoke's
+  east road shut till Kabu's seen Team Yell off). Motostoke again: Marnie at the Budew Drop Inn (Croagunk, Scraggy,
+  Morpeko; 2 Burn Heals - the menu's arrival battle dropped), Kabu's Gym (front room at 31,78, sign-up after Marnie; the
+  mission field with Gym Trainers Darren / Chaka / Elle; Kabu on the pitch - Fire Badge, TM Will-O-Wisp). The Wild Area
+  north (292 x 276, one map joined to the south half; the bridge opens with the Fire Badge): the Bridge Field Nursery,
+  the Digging Duo (talk only), Breeder Chloe again (Raboot, Drizzile, Thwackey 30), Bede at the Hammerlocke Hills
+  stairs; 4 balls (Water, Moon, Sun, Dawn Stones) + 93 hidden (the file's own; Large Leek given as a Leek). Hammerlocke
+  (148 x 54) + 3 Centers, stadium, station, boutique, salon, store, 5 houses, the Vault's hall (two doors: street and
+  courtyard) and the Vault: Bede, Oleana and Rose on arrival; Rose's stadium tour; Leon lost on his way west; Raihan
+  in the hall; Sonia in the Vault (2 Revives); Ball Guy's Level Ball; Black Belt Brian (Focus Sash), the Soothe Bell
+  girl, the Heat Rock gentleman, the Togepi-for-Toxel trade; 5 balls (TM Charm atop the Vault) + 5 hidden. Shared
+  engine: a map's own "labels" for a door kind (every Galar stadium was tagged "Pummelo Stadium").
+  Left out for now (with why): cut off by water till the bike's water mode - the Lake of Outrage's shore (8 evolution
+  stones, Assault Vest, Focus Sash, 21 hidden), the TMs on Bridge Field's island and across Dusty Bowl's pond; the
+  Gym mission's catch-or-KO scoring (its Gym Trainers battled instead, like Hulbury's); Bede vs Hop in the Wild Area
+  (Bede tells it); Milo / Nessa / Kabu's send-off; the Strawberry Sweet (no Alcremie sweets yet), Paula's Old Letter
+  (its delivery comes later), the Applin lend (Shield's Sweet Apple), Watts / the Digging Duo, League Cards, the Fire
+  Uniform; Raihan's Gym rooms (built by galar-2, wired in batch 8); Route 6 / Route 7 gates (Team Yell / League staff
+  stand there till batches 6-7).
 - **Batch 6 - Route 6, Stow-on-Side (Allister, Ghost - Shield), Glimwood Tangle, Ballonlea (Opal, Fairy):** the masks
   maze / Opal's quiz, the mural (Bede), the Tangle's light mushrooms.
+  **Built 12-06:** Route 6 (48 x 62, out of Hammerlocke's west gate once Sonia's shown you the Vault; two parts met from
+  Stow-on-Side's corner): two Team Yell grunts one at a time (Stunky + G. Linoone, Liepard), Hop going past, Opal's
+  introduction; Backpacker Ruth, Beauty Anita; 3 Ultra Balls. Stow-on-Side (62 x 88, with Route 6's west end: Cara Liss
+  revives fossils, Artist Duncan, Model Nicola, Backpacker Diane, Medical Team Iwan and Evelyn; TM Dig, Light Clay,
+  TM Steel Wing) + Center, 2 houses (the Cabbie's TM Fly), the market, the Fossilized Drake man, the Impidimp-for-Maractus
+  trade; Hop at the foot of the stadium stairs (Cramorant, Toxel, Silicobra, his starter's middle form; the menu's
+  arrival battles dropped), Opal with Allister's card; Allister's Gym (Shield: front room, the long dark hall with Gym
+  Trainers Clive / Lynne / Roy, the pitch - G. Yamask, Mimikyu, Cursola, Gengar; the Ghost Badge, TM Hex); after the badge
+  Bede at the mural (Duosion, Gothorita, G. Ponyta, Hattrem), Rose disqualifies him, the statues, Sonia's 2 Revives (the
+  Tangle's gate opens). 6 balls + 7 hidden. Glimwood Tangle (28 x 52): Cook Derek, Madame Judy, the Daring Couple; 5
+  balls + 2 hidden. Ballonlea (26 x 54) + Center, stadium, 2 houses (Breeder Elena's Eviolite, the old lady's TM
+  Revenge): Marnie in the stadium, Ball Guy's Love Ball, the G. Yamask-for-Yamask trade; Opal's Gym in three rooms (Gym
+  Trainers Annette / Teresa / Theodora) and the pitch (G. Weezing - the menu had Kanto's -, Mawile, Togekiss, Alcremie;
+  the Fairy Badge, TM Draining Kiss); Opal flies you to Hammerlocke to take Bede on, with Sonia, the stadium blast, Leon,
+  Hop. Stow's Gym is Allister's (the menu's Bea mix gone; GHOST badge, Galar's Amulet Coin moved to it).
+  Left out for now (with why): the Gym puzzles (Allister's cup ride, Opal's quiz - as the other Gyms'), Sonia's crash
+  outside the stadium, the Cracked Pot (no Sinistea pots yet), Bea's rooms (Sword), the Tangle's Team Yell pair and
+  Impidimp / Morgrem wanderers, Frank's Choice Scarf (after Paula's Old Letter), the Fire tracksuit man's TM Acrobatics,
+  League Cards and uniforms, Route 7's gate (League staff till batch 7).
 - **Batch 7 - Routes 7-8 (+ Steamdrift Way), Circhester (Melony, Ice - Shield), Route 9, Spikemuth (Piers, Dark):** the
   pit-fall Gym, the alley run with Team Yell, Route 9 Tunnel, Circhester's Hero's Bath.
+  **Built 12-06:** Route 7 (82 x 32, out of Hammerlocke's east gate once Opal's brought you back): Hop on the bridge
+  (Trevenant, Heatmor, Snorlax, Boltund, his starter's final form; he promises Circhester), two Team Yell grunts holding
+  the east half (the tunnel) till the Dark Badge; Cabbie Bruce, Model Mila, Gentleman Caden (east half); 3 balls + 3
+  hidden. Route 8 (36 x 58, the ruins): Doctor Joanna, Backpacker Barbara, Musician Charles, Colleagues Jordan and
+  Alison (together, as the double); 8 balls + 5 hidden. Steamdrift Way (84 x 51, two parts: Route 8's road up to
+  Circhester's west gate; Route 9 from Circhester's south bridge): Officer Bobby, Fisher Harriet, Dancer Zoe; the Team
+  Yell pair holding up the bike doctor (G. Linoone, Pangoro) - then the Rotom Bike's water mode (flag gl_bike_water:
+  hms.RIDE_FLAGS GALAR HM_SURF, own commit). Circhester (48 x 51) + Center, Bob's Your Uncle, boutique, salon, six houses
+  (TM Rock Tomb), both Hotel Ionia buildings (lobby lift - hall - four rooms each: the Catching Charm, TM Fake Tears, TM
+  Screech, Howses's Wide Lens), the Sawk-for-Vanillish trade, TM Icicle Spear + 5 hidden; Melony's Gym (Shield: front
+  hall with Hop - who lost - and Ball Guy's Moon Ball; the mission hall with Gym Trainers Lewis / Liana / Alexander /
+  Micah; the pitch - Frosmoth, G. Darmanitan, Eiscue, Lapras; the Ice Badge, TM Icy Wind; Galar's Super Rod moved to the
+  Ice Badge, own commit); after it Sonia and Hop at the restaurant, the Hero's Bath, Hop's battle (Dubwool, Corviknight,
+  Pincurchin, Snorlax, his starter) - Route 9 opens. Circhester Bay (84 x 58, Route 9's walked map: in by the bike over
+  Steamdrift Way's south water): Black Belts Carter and Reece, Fisher Marina, Swimmers Jacob / Logan / Scarlett /
+  Layla, the swimmer's TM Dive; 5 balls + 13 hidden. Outer Spikemuth (54 x 28): the shutters down, Marnie's battle
+  (Liepard, Toxicroak, Scrafty, Morpeko) then the back alley; the Music Crew; Leon after the Dark Badge (off into the
+  tunnel). Spikemuth (114 x 22) + Center: Marnie with Piers's card; the street is the Gym (map key "gym_here": walk_town
+  lets the Leader battle there as in a Gym room, own commit) - four Team Yell grunts and the grunt + Gym Trainer Joshua
+  pair, a Mr. Mime bar after each; Piers on the stage (Scrafty, Malamar, Skuntank, Obstagoon; the Dark Badge, TM
+  Snarl); Max Revive, Choice Specs. Route 9 Tunnel (28 x 7): both ends shut till the Dark Badge (Leon there: batch 8).
+  The menu's arrival battles (Hop on Route 7 and at Circhester, Marnie on Route 9) dropped; Circhester's Gym is Melony's.
+  Left out for now (with why): Melony's pitfalls (as the other Gyms' puzzles), the Falinks patrols, Spikemuth's
+  Mr. Mime-for-Obstagoon trade and Team Yell's TM Snarl grunt (the Leader gives it), League Cards and uniforms;
+  Spikemuth's walk grid is drawn by hand (street + stage) till galar-2's redone collision comes - the file's came out
+  all open; swimmers stand on the nearest shore (no people on water yet).
 - **Batch 8 - Hammerlocke Gym (Raihan, Dragon) to the Champion:** the double-battle pitch, Route 10, Wyndon (Rose Tower,
   stadium, hotel), semi-finals (Marnie, Hop, Bede), Rose Tower + Oleana, the Energy Plant + Eternatus, the final vs Leon,
   Hall of Fame + credits.
-- **Batch 9 - post-game:** Sordward + Shielbert across the stadiums, the Weald's legend (Shield: Zamazenta), Hop,
-  Champion Tournament rematches, the Battle Tower (BP, Leon), Sonia's lab, Ball Guy.
+  **Built 12-06** (Bulbapedia parts 14-20): Route 7's east - Hop at the Route 9 Tunnel's mouth. Hammerlocke: Leon, Sonia
+  and Magnolia at the stadium (the red lights); the desk sends you to Raihan's Gym - no mission, the Vault's three Double
+  Battles (Gym Trainers Sebastian, Camilla, Aria: a weather-setter and a Dragon each), then Raihan on the pitch two at a
+  time (Gigalith, Flygon, Sandaconda, Duraludon; the Dragon Badge, TM Breaking Swipe; the menu's fossil reward dropped);
+  Magnolia's lab coat for Sonia; the station's train north. Route 10 (snow; White Hill Station + Mart; Shield's nine
+  trainers incl. Gentleman Glenn and the Interviewers' double; Max Revive, Power Herb, TM Stomping Tantrum + 3 hidden;
+  Hop runs ahead; the menu's Ace Trainer Ivy and Hop battle dropped). Wyndon (station, two Centers, the hotel, boutique,
+  salon, cafe, nine row houses, the stadium: lobby, locker room, pitch): the semi-finals (Marnie; Hop - wins his semi
+  off-screen), Leon; dinner; Piers and Oleana outside the hotel; Macro Cosmos's Eric three times (G.Meowth + Durant,
+  Mawile + Excadrill, Ferroseed + Steelix); Piers sings in the station, the key; the monorail to Rose Tower's plaza
+  (Marnie and Piers on guard; TM Eerie Impulse, Electric Seed, Cell Battery + hidden); the lobby (Elijah), the lift's
+  three Multi Battles with Hop (partner battle_options), Oleana on the top floor, Rose and Leon. The finals (from the
+  hotel next morning): Bede, Nessa, Allister (Shield), Raihan; Leon on the pitch, Rose's Darkest Day; Postwick (Mum,
+  Sonia, 3 Max Revives); the Weald's shrine (door barred till Sonia; the two Pokemon in the fog; the altar: the Rusted
+  Shield); Flying Taxi to Hammerlocke (Raihan, Oleana); the Energy Plant (Rose: Escavalier, Ferrothorn, Perrserker,
+  Klinklang, Copperajah); the roof: Eternatus Lv 60, then Eternamax (galar_story's new "boss": a battle you can't run
+  from or catch in, own commit), then the catch; three days on, Hop at the hotel; Leon on the pitch (by your starter;
+  Charizard last) - beat_galar_champion: Hall of Fame. The Energy Plant and roof are Hammerlocke rooms and Rose Tower's
+  floors Wyndon rooms (the file has no doors to them: the story's lifts take you; stairs back down beside each).
+  Checks: galar_story_4 (part 4, from part 3's save).
+  Left out for now (with why): Team Yell's cheers in Eric's battles (stat boosts mid-battle: no hook yet), the opening
+  ceremony's walk-out, the Weald's second wild table (one table per map), Wyndon's Rotom Catalog (no Rotom forms change
+  yet), the Frosmoth trade's nickname; Zacian and Zamazenta in the Eternamax battle are told, not fought beside you.
+- **Batch 9 - post-game: DONE 12-06 (by version).** Magnolia's Master Ball, Leon's Charmander; the Weald's altar (Hop,
+  Sonia, the brothers: Shielbert on Shield, Sordward on Sword); Sonia's lab and the Power Spot Detector; the stadiums'
+  Dynamax Pokemon (Turffield, Hulbury, Motostoke, Stow-on-Side - Allister's Dusknoir / Bea's Conkeldurr, Ballonlea,
+  Circhester - Melony's Froslass / Gordie's Gigalith, Hammerlocke); the lab's Multi Battle; the Energy Plant; the roof
+  (Shield: Zacian maddened, Zamazenta crowned and caught; Sword the other way); Piers; Hop's last battle; the Battle
+  Tower in Rose Tower's lobby (gtower / gtower2, Leon at the streak's end, Type: Null, BP shop swsh_tower); Hulbury's
+  three deliveries; Marnie in Spikemuth. Flags by role: gl_pg_brother1/2, gl_pg_mad, gl_pg_crowned (galar_s1 ends on
+  gl_pg_crowned). Check: galar_story_5 (79 checks, from part 4's save; Shield, then Sword).
+  Left out for now: Champion Tournament rematches (Wyndon Stadium's repeatable cup), Ball Guy's gifts, Cara Liss.
 - **Batches 10-11 (only if the update is dumped, questions 2): Isle of Armor** (Master Dojo, Mustard, Klara / Avery, Kubfu
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
+
+## Where Galar stopped (12-06 night, main e70335a02)
+- Done tonight: batch 9 (post-game, by version), Jordan's people sheets, galar-ahead's Isle / Tundra / Isle sea / battle
+  backgrounds, and **Shield's own camera angles** (Jordan: "use their angles", 13 m back outdoors, the Wild Area ours, rooms
+  as now): kanto_handoff/galar_rom_tools/swcams.py -> dev/builders/town_maps/galar_cams.json -> each map's "cam";
+  live3d.zone_cam + play_cam(zone=). galar_live3d 212 checks (72 s alone).
+- Next, in order: (1) merge galar-2's tip f5df22fff (region/galar-ahead: battle platforms on, Crown Tundra's snow stage, doors + 263
+  placed things drawn in 91 scenes) - galar-2 saw galar_story at 75 checks (baseline 76): look why; it also says a fresh
+  galar_import run now differs from the committed galar_geo.json (people / triggers / file_gates / wild, WILD_AREA_SOUTH
+  rows) - the committed geo is kept, decide before any re-import;
+  (2) the encyclopedia's ~25 Galar oddities (side-session notes: encyclopedia-galar-oddities.md) - first the item-ball /
+  gift TM labels (say our TM key, "You found TM247 Payback!", as the other regions), unplaced trainer_pool trainers,
+  Wyndon's old Champion Cup gym list, mojibake, Milo's "Razor Leaf" line, galar_m26's east gate, the brothers filed under
+  "Professor Sonia"; ask Jordan about Opal's quiz / Circhester's pitfalls (build or reword) and the Weald's level 47;
+  (3) the Isle / Tundra cameras: read the v1.3.2 update's area_resident (they use the Wild Area's for now);
+  (4) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17, 19/20, 24, 34-36: ask Jordan).
 
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
@@ -233,10 +364,10 @@ trPokemonbreederF / M, trPostman, trReporter (source to note). Battle portraits:
 | Professor Magnolia | Route 2 | **need** |
 | Sonia | assistant -> professor | yes (2 looks) |
 | Marnie | rival | yes |
-| Bede | rival -> Fairy Leader | **need** |
+| Bede | rival -> Fairy Leader | yes (12-06) |
 | Chairman Rose, Oleana | Macro Cosmos | yes |
-| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | Nessa, Bea yes; **need** the rest |
-| Team Yell grunts M / F | Marnie's fans | **need** (stand-in today) |
+| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | all yes (12-06: Jordan's sheets) |
+| Team Yell grunts M / F | Marnie's fans | yes (12-06) |
 | Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | **need** (Rail Staff stand-in today) |
 | Sordward, Shielbert | post-game | **need** |
 | Ball Guy, Cara Liss, Digging Duo, Boutique / Hairdresser clerks, Battle Tower staff | services | **need** |

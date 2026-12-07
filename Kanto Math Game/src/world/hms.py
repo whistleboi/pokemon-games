@@ -55,11 +55,15 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               # (Hisui, 12-01: Legends: Arceus's rides, each called by the Celestica Flute once its warden gives it - Basculegion
               #  swims (Iscan), Sneasler climbs rock faces (Ingo), Braviary glides - our Fly between the camps (Sabi);
               #  Wyrdeer is the speed on land (dungeon.skating) and Ursaluna's digging comes with batch 2, where Calaba gives it)
-              "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"}}
+              "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"},
+              # (Galar, 12-06: Sword / Shield have no Surf - the Rotom Bike's water mode, fitted on Route 9 once you see off
+              #  the Team Yell grunts holding up the bike doctor; it crosses Circhester Bay to Outer Spikemuth)
+              "GALAR": {"HM_SURF": "gl_bike_water"}}
 RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
                         "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")},
               "HISUI": {"HM_SURF": ("The water is deep here.", "Basculegion could carry you across!"),
-                        "HM_ROCK_CLIMB": ("A sheer rock face.", "Sneasler could climb it!")}}
+                        "HM_ROCK_CLIMB": ("A sheer rock face.", "Sneasler could climb it!")},
+              "GALAR": {"HM_SURF": ("The water is deep here.", "The Rotom Bike's water mode could cross it!")}}
 
 
 def ride_words(story, item):

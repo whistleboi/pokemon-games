@@ -149,6 +149,10 @@ def _fill_names(game, text):
     if "{" in text and getattr(game, "story_manager", None) is not None and str(game.story_manager.get_current_region() or "") == "UNOVA":
         from src.world import unova_version as _uv   # (Black 2 or White 2's names: {legend}, {kyurem}, {city}...)
         text = _uv.fill(game.story_manager, text)
+    if "{" in text and getattr(game, "story_manager", None) is not None and str(game.story_manager.get_current_region() or "") == "PALDEA":
+        from src.world import paldea_version as _pv   # (Scarlet or Violet's names: {legend}, {academy}, {professor}...; 12-06)
+        for k, v in sorted(_pv.words(game.story_manager).items(), key=lambda kv: -len(kv[0])):
+            text = text.replace("{" + k + "}", v)
     if "{kanto_" in text:  # Mew's hint: Kanto species #1-150 only (other regions don't count)
         caught = game.story_manager.kanto_caught_count()
         text = text.replace("{kanto_caught}", str(caught)).replace("{kanto_missing}", str(150 - caught))
