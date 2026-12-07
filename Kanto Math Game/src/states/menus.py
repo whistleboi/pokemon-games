@@ -731,6 +731,10 @@ def region_opening_state(game, region):
     if _av.needs_choice(story):  # the Sun side or the Moon side comes first (Jordan 11-30, questions/ALOLA.md 1)
         from src.states.alola import AlolaVersionState
         return AlolaVersionState(game, arrive)
+    from src.world import galar_version as _gv
+    if _gv.needs_choice(story):  # Pokemon Sword or Pokemon Shield comes first (Jordan 12-06: "like the other regions")
+        from src.states.galar import GalarVersionState
+        return GalarVersionState(game, arrive)
     return arrive()
 
 

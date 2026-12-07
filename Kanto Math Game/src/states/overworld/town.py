@@ -373,6 +373,11 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
             from src.states.alola import AlolaVersionState   # (the first time you're in Alola; the encyclopedia's card 12-01)
             self.game.change_state(AlolaVersionState(self.game, lambda: CityState(self.game)))
             return
+        from src.world import galar_version as _gv
+        if _gv.needs_choice(self.game.story_manager):   # (Sword or Shield, the first time you're in Galar: Jordan 12-06;
+            from src.states.galar import GalarVersionState   #  an old Shield save is marked Shield and skips it)
+            self.game.change_state(GalarVersionState(self.game, lambda: CityState(self.game)))
+            return
         if self.game.story_manager.needs_rival_choice():  # this region's rival, picked and named
             from src.states.menus import RivalSelectionState
             self.game.change_state(RivalSelectionState(

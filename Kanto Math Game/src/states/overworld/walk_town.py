@@ -239,7 +239,7 @@ class WalkTownState(TownWalkUps, CityState):
             # (back from a screen or a battle begun inside one of its buildings: inside it again)
             was, room = getattr(game, "walk_town_pos", None), getattr(game, "walk_town_room", None)
             if was and room and was[0] == room[0] == self.area_key and room[1] in (mine.get("rooms") or {}):
-                self.room = room[1]
+                self.room = self._room_for(room[1])
             elif not (was and was[0] == self.area_key):  # (a place made of rooms, come into from outside: the room whose way out leads back there)
                 came = getattr(game.story_manager, "last_area_key", None)
                 if came and came not in (mine.get("exits") or {}).values():
@@ -922,6 +922,14 @@ class WalkTownState(TownWalkUps, CityState):
             return None
         return (self.town_map.get("inside") or {}).get("%d,%d" % tuple(door))
 
+    def _room_for(self, room):
+        """room, or the room it "becomes" while that one's condition holds: a Gym that differs by version (Galar's Stow-on-Side
+        and Circhester - Bea's and Gordie's halls on a Sword save, Jordan 12-06), whose events still name the plain room."""
+        _alt = ((self.town_map.get("rooms") or {}).get(room) or {}).get("becomes") if room else None
+        if _alt and _alt.get("room") in (self.town_map.get("rooms") or {}) and self._shown({"condition": list(_alt.get("condition") or [])}):
+            return _alt["room"]
+        return room
+
     def _go(self, room, came):
         """Into a room (or back out to the town: room None), arriving by the way out there that leads back to came."""
         if room is None and getattr(self, "room", None):   # (out of a building the story map is entered by: the festival house)
@@ -930,6 +938,7 @@ class WalkTownState(TownWalkUps, CityState):
             if isinstance(new, dict) and new is not self.town_map:
                 self.town_map = new
                 self.game.__dict__.setdefault("_walk_town_imgs", {}).clear()
+        room = self._room_for(room)
         _was = getattr(self, "room", None)   # (where you came from: a door brings you to the room's own way back there)
         self.room = room
         _dyn = ((self.town_map.get("rooms") or {}).get(room) or {}).get("dynamic_exit") if room else None
@@ -1753,7 +1762,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "room", None) or self.anim_from == to or getattr(self.game.story_manager, "repel_routes", 0) > 0:
             return False
         data = self.game.loader.area_data
-        name = (data.get("STORY_PROGRESSION", {}).get(self.area_key) or {}).get("grass_pool_percentages")
+        _ad = data.get("STORY_PROGRESSION", {}).get(self.area_key) or {}
+        from src.world import version_pools as _vp   # (the save's version's own: Galar's Sword / Shield, 12-06)
+        name = _vp.pool_name(self.game.story_manager, _ad, _ad.get("grass_pool_percentages"))
         pool = data.get(name) if name else None
         patch = next((p for p in ((getattr(self, "town_map", None) or {}).get("wild_patches") or [])   # (a patch of its own: the map's
                       if list(to) in p.get("tiles", [])), None)   #  "wild_patches" [{"tiles", "pool", "levels"}] - the Hau'oli Outskirts'

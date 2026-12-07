@@ -1584,8 +1584,10 @@ class StoryManager:
                 ("GRASS_BADGE", "FLYING_TAXI"),  # Corviknight taxis run from the start (Sword/Shield)
                 ("FIRE_BADGE", "OLD_ROD"),
                 ("GHOST_BADGE", "AMULET_COIN"),   # (Shield: Allister, the Ghost Badge)
+                ("FIGHTING_BADGE", "AMULET_COIN"),   # (Sword: Bea, the Fighting Badge - the version pick, Jordan 12-06)
                 ("FAIRY_BADGE", "ROTOM_BIKE"),
-                ("ICE_BADGE", "SUPER_ROD"),   # (Shield: Melony, the Ice Badge - Sword's would be Gordie's Rock Badge)
+                ("ICE_BADGE", "SUPER_ROD"),   # (Shield: Melony, the Ice Badge)
+                ("ROCK_BADGE", "SUPER_ROD"),   # (Sword: Gordie, the Rock Badge)
                 ("DARK_BADGE", "CONTRABAND_PASS"),
                 ("DRAGON_BADGE", "WYNDON_PASS"),
             ],
