@@ -130,9 +130,13 @@ Not done yet (close before batch 1 is built):
   (entrance, homeroom=class1a, director=office01, dorm=dorm01, cafeteria, store, schoolyard; joined by a map board).
   Centers = Scarlet's outdoor counters (nurse + clerk). Walked bridge -> Academy; shots in notes paldea2_mesagoza/.
   The plaza's rainbow band is Scarlet's own mosaic (c01square01_12), not a bug. Block-out notes: paldea2/batch1/.
-- Batch 1 still to do: story (Academy arrival, Clavell, Nemona/Arven/Penny scenes; flags to region-journal for m5+),
-  trainers / items / hidden items / wild on Area One North + Mesagoza, music; Area One's east field (later batch);
-  SOUTH_PROVINCE_AREA_1 (menu-era key) left alone.
+- Batch 1 BUILT (12-07, region/paldea 11989cd9c, checks 0 fails): story 15a89ae91 (Nemona's 2nd battle with Terastal at
+  the South Center, her welcome, Team Star + Penny + the Tera Orb on the great stairs, the Academy day: hall, Homeroom,
+  Staff Room/Geeta, Cafeteria/Arven, Cassiopeia, the Director's call, dorm rest; the Treasure Hunt; flag
+  pd_treasure_hunt; suite paldea_story_2), Journal m5-m8 (journal/paldea-2 32deabff4), content 31e19f30f (7
+  trainers, the League rep TM082, 64 items, 17 hidden items, Area One North's wild, Paldea's music).
+  Stand-in sheets (Jordan 12-07: keep, noted in questions/PALDEA.md): Team Star grunts kx_punk_f/m, Jacq
+  kx_scientist_m. Area One's east field -> a later batch; SOUTH_PROVINCE_AREA_1 (menu-era key) left alone.
 
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
