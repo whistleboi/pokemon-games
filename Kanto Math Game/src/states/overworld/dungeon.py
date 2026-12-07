@@ -4167,7 +4167,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 elif t not in f.decor or (f.decor[t] == "building" and bar.get("look")):  # (or on the picture's own solid ground: the legend asleep in its pool)
                     f.decor[t] = f"{kind}:{t[0]},{t[1]}"
                     f.tiles[t[1]][t[0]] = core.WALL
-        for t, what in list(f.decor.items()):
+        for t, what in core.marked_decor(f.decor):   # (only "kind:x,y" entries are looked at: not a whole-area map's every wall, 12-07)
             if str(what).startswith(("boulder:", "crate:")) and flags.get(self._boulder_flag(t)):
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR
@@ -5080,7 +5080,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 grid = [row.replace("2", ".") for row in grid]
             own = m["floors"][self.run.index].get("theme") if m.get("floors") else None  # (a floor's own look: the seabed under a sea route)
             own_roofs = m["floors"][self.run.index].get("roofs") if m.get("floors") else None  # (a floor's own room look: its floor and wall colours, its furniture)
-            self._floor_surf = _art.surface(grid, m.get("buildings", {}), TILE, own_roofs or m.get("roofs"), own or m.get("theme"))
+            _make = lambda: _art.surface(grid, m.get("buildings", {}), TILE, own_roofs or m.get("roofs"), own or m.get("theme"))
+            if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
+                self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
+                self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
+            else:
+                self._floor_surf = _make()
             self._floor_index = self.run.index
             _roofs = own_roofs or m.get("roofs") or {}
             self._live_roofs, self._live_grid, self._live_map = _roofs, grid, m   # (the live 3D camera's: dungeon_live.py)
@@ -5175,7 +5180,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _map_backdrop(self):
         """The map around you, sized for the part of the screen above the text box."""
-        if self._floor_index != self.run.index or self._floor_surf is None:
+        if self._floor_stale():
             self._render_floor()
         W, top = self.game.width, Utils.get_full_dialogue_rect(self.game).top
         mw, mh = self._floor_surf.get_size()
@@ -5694,6 +5699,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     _backdrop = False
     _ow_foe = None  # (the wild Pokemon an OVERWORLD-style battle is drawing itself)
 
+    BIG_MAP = 300   # (tiles a side past which a map's flat picture waits until it is drawn: _floor_surf)
+
+    @property
+    def _floor_surf(self):
+        img = self.__dict__.get("_floor_surf")
+        if img is None and "_floor_make" in self.__dict__:
+            img = self.__dict__["_floor_surf"] = self.__dict__.pop("_floor_make")()
+        return img
+
+    @_floor_surf.setter
+    def _floor_surf(self, img):
+        self.__dict__["_floor_surf"] = img
+        self.__dict__.pop("_floor_make", None)
+
+    def _floor_stale(self):
+        """The floor's picture is for another floor, or none is made or waiting to be made."""
+        return self._floor_index != self.run.index or (self.__dict__.get("_floor_surf") is None and "_floor_make" not in self.__dict__)
+
     def draw_backdrop(self, screen):
         """Just the map (its tiles, the people on it, you): behind an OVERWORLD-style battle."""
         self._backdrop = True
@@ -5709,7 +5732,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         view = self._view()
         fonts = self.game.assets.fonts
         screen.fill(FRAME_BLACK)
-        if self._floor_index != self.run.index or self._floor_surf is None:
+        if self._floor_stale():
             self._render_floor()
         z = getattr(self, "zoom", 1.0)
         deg = self._grav_turn()
@@ -6387,8 +6410,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     self._guide_hit = (t, wanted.get((self.run.index, *t), label) if label == "Here" else label)
                     return self._guide_hit
         for m in f.movers:  # someone here the mission needs
-            if m.kind == "figure" and isinstance(m.payload, dict) and guide.advances_goal(self.game, self.area_key, m.payload):
-                self._guide_hit = ((m.x, m.y), m.payload.get("text") or "Here")
+            if m.kind == "figure" and isinstance(m.payload, dict) and mission and guide.advances_goal(self.game, self.area_key, m.payload, mission):   # (the mission
+                self._guide_hit = ((m.x, m.y), m.payload.get("text") or "Here")                                                                       #  in hand: not the Journal read again per person, 12-07)
                 return self._guide_hit
             if m.kind == "trainer" and need and isinstance(m.payload, tuple) and \
                     (m.payload[1] or {}).get("victory_flag") in need:
@@ -7144,6 +7167,19 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         return pygame.Rect(16, 126, FRAME_LEFT - 32, 106)  # (in the left band, beside the map)
 
+    def _mini_ground(self, f, s):
+        """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        c = self.__dict__.get("_mini_cache")
+        if not c or c[0] is not f or c[1] != s:
+            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+        if len(c[3]) != len(f.seen):
+            new = f.seen - c[3]
+            for (x, y) in new:
+                if f.walkable(x, y):
+                    c[2].fill((150, 190, 230), (x * s, y * s, s, s))
+            c[3] |= new
+        return c[2]
+
     def _mini_room(self):
         """The left band's space for the mini-map: (top, width, height), under the Journal, above MEGA."""
         jr = self._journal_rect()
@@ -7260,9 +7296,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         panel.fill((10, 14, 24, 170))
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
-        for (x, y) in f.seen:
-            if f.walkable(x, y):
-                screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+        if max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
+            screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
+        else:
+            for (x, y) in f.seen:
+                if f.walkable(x, y):
+                    screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
                 screen.fill((250, 200, 60), (mm.x + 3 + x * s, mm.y + 3 + y * s, s + 2, s + 2))
