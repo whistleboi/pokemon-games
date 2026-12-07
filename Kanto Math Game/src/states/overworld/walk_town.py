@@ -1075,7 +1075,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._key_face = None
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
             if not hold or hold[0] != (dx, dy):   # (a town or a room: the camera looks north, the arrows go by the screen)
-                hold = self._tp_hold = ((dx, dy), (dx, dy) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
+                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
             wx, wy = hold[1]
             if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
                 if self._diag_ok(wx, wy):
@@ -1834,6 +1834,9 @@ class WalkTownState(TownWalkUps, CityState):
                (side[2], theme.pokemon_word("POKEDEX"), theme.BAG, self._open_pokedex)]
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
+        from src.world import third_cam as _tc
+        if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
+            out.append((dn.camera_rect(self.game), "CAMERA " + _tc.swing_name(self), (90, 110, 150), lambda: _tc.swing(self)))
         mega = self._map_mega_button()   # (Jordan 11-15: the MEGA button in towns too; the Mega's own clock carries between areas)
         if mega:
             r, label, col, fn, enabled, sub = mega
@@ -1979,6 +1982,11 @@ class WalkTownState(TownWalkUps, CityState):
                         self.fish_here()
                 elif e.key == pygame.K_p:
                     self._open_party()
+                elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
+                    from src.world import third_cam as _tc
+                    if _tc.can_swing(self.game):
+                        _tc.swing(self)
+                        self._tp_hold = None
                 elif e.key in (pygame.K_ESCAPE, pygame.K_m) and self.hud_buttons:
                     self.hud_buttons[0].callback()  # MENU
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -2768,6 +2776,8 @@ class WalkTownState(TownWalkUps, CityState):
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
+            yaw += third_cam.swung(self, self.game)
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}

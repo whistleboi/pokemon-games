@@ -105,6 +105,11 @@ def side_buttons(game):
             pygame.Rect(x, H - 404, SIDE_W, 86), pygame.Rect(x, H - 474, SIDE_W, 60)]
 
 
+def camera_rect(game):
+    """The CAMERA button (12-06, Hisui and Paldea: third_cam.swing): bottom left, under MEGA."""
+    return pygame.Rect(20, game.height - 74, 170, 60)
+
+
 def mini_scale(w, h, room_w, room_h):
     """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band."""
     return max(1, min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h)))
@@ -3610,6 +3615,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             (side[0], "BRAKE" if self._downhill() and not self.braking else "WAIT", theme.RUN, self.wait_turn, True,
              "hold still" if self._downhill() and not self.braking else "a turn"),
         ]
+        from src.world import third_cam as _tc
+        if _tc.can_swing(self.game) and self._dl_live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
+            buttons.append((camera_rect(self.game), "CAMERA", (90, 110, 150), lambda: _tc.swing(self), True,
+                            "looking " + _tc.swing_name(self)))
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
@@ -3801,8 +3810,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         q = self._grav_q()
         live = self._dl_live() if not q and way else None
         if live:   # (12-06: the camera behind you - up walks on, left / right turn, down turns round; indoors by the screen)
-            if getattr(live[0], "indoor", False):
-                return way
+            if getattr(live[0], "indoor", False):   # (by the screen: up away from the camera, as it is turned)
+                from src.world import third_cam
+                return third_cam.fixed_way(self, self.game, way)
             from src.world import third_cam
             return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
@@ -3898,6 +3908,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._open_party()
             elif e.key == pygame.K_x:
                 self._open_pokedex()
+            elif e.key == pygame.K_c and self._dl_live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
+                from src.world import third_cam as _tc
+                if _tc.can_swing(self.game):
+                    _tc.swing(self)
             elif e.key in (pygame.K_ESCAPE, pygame.K_m) and self.hud_buttons:
                 self.hud_buttons[0].callback()  # MENU
         elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
