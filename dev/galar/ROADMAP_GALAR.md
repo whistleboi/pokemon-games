@@ -259,6 +259,32 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   League Cards and uniforms, Route 7's gate (League staff till batch 7).
 - **Batch 7 - Routes 7-8 (+ Steamdrift Way), Circhester (Melony, Ice - Shield), Route 9, Spikemuth (Piers, Dark):** the
   pit-fall Gym, the alley run with Team Yell, Route 9 Tunnel, Circhester's Hero's Bath.
+  **Built 12-06:** Route 7 (82 x 32, out of Hammerlocke's east gate once Opal's brought you back): Hop on the bridge
+  (Trevenant, Heatmor, Snorlax, Boltund, his starter's final form; he promises Circhester), two Team Yell grunts holding
+  the east half (the tunnel) till the Dark Badge; Cabbie Bruce, Model Mila, Gentleman Caden (east half); 3 balls + 3
+  hidden. Route 8 (36 x 58, the ruins): Doctor Joanna, Backpacker Barbara, Musician Charles, Colleagues Jordan and
+  Alison (together, as the double); 8 balls + 5 hidden. Steamdrift Way (84 x 51, two parts: Route 8's road up to
+  Circhester's west gate; Route 9 from Circhester's south bridge): Officer Bobby, Fisher Harriet, Dancer Zoe; the Team
+  Yell pair holding up the bike doctor (G. Linoone, Pangoro) - then the Rotom Bike's water mode (flag gl_bike_water:
+  hms.RIDE_FLAGS GALAR HM_SURF, own commit). Circhester (48 x 51) + Center, Bob's Your Uncle, boutique, salon, six houses
+  (TM Rock Tomb), both Hotel Ionia buildings (lobby lift - hall - four rooms each: the Catching Charm, TM Fake Tears, TM
+  Screech, Howses's Wide Lens), the Sawk-for-Vanillish trade, TM Icicle Spear + 5 hidden; Melony's Gym (Shield: front
+  hall with Hop - who lost - and Ball Guy's Moon Ball; the mission hall with Gym Trainers Lewis / Liana / Alexander /
+  Micah; the pitch - Frosmoth, G. Darmanitan, Eiscue, Lapras; the Ice Badge, TM Icy Wind; Galar's Super Rod moved to the
+  Ice Badge, own commit); after it Sonia and Hop at the restaurant, the Hero's Bath, Hop's battle (Dubwool, Corviknight,
+  Pincurchin, Snorlax, his starter) - Route 9 opens. Circhester Bay (84 x 58, Route 9's walked map: in by the bike over
+  Steamdrift Way's south water): Black Belts Carter and Reece, Fisher Marina, Swimmers Jacob / Logan / Scarlett /
+  Layla, the swimmer's TM Dive; 5 balls + 13 hidden. Outer Spikemuth (54 x 28): the shutters down, Marnie's battle
+  (Liepard, Toxicroak, Scrafty, Morpeko) then the back alley; the Music Crew; Leon after the Dark Badge (off into the
+  tunnel). Spikemuth (114 x 22) + Center: Marnie with Piers's card; the street is the Gym (map key "gym_here": walk_town
+  lets the Leader battle there as in a Gym room, own commit) - four Team Yell grunts and the grunt + Gym Trainer Joshua
+  pair, a Mr. Mime bar after each; Piers on the stage (Scrafty, Malamar, Skuntank, Obstagoon; the Dark Badge, TM
+  Snarl); Max Revive, Choice Specs. Route 9 Tunnel (28 x 7): both ends shut till the Dark Badge (Leon there: batch 8).
+  The menu's arrival battles (Hop on Route 7 and at Circhester, Marnie on Route 9) dropped; Circhester's Gym is Melony's.
+  Left out for now (with why): Melony's pitfalls (as the other Gyms' puzzles), the Falinks patrols, Spikemuth's
+  Mr. Mime-for-Obstagoon trade and Team Yell's TM Snarl grunt (the Leader gives it), League Cards and uniforms;
+  Spikemuth's walk grid is drawn by hand (street + stage) till galar-2's redone collision comes - the file's came out
+  all open; swimmers stand on the nearest shore (no people on water yet).
 - **Batch 8 - Hammerlocke Gym (Raihan, Dragon) to the Champion:** the double-battle pitch, Route 10, Wyndon (Rose Tower,
   stadium, hotel), semi-finals (Marnie, Hop, Bede), Rose Tower + Oleana, the Energy Plant + Eternatus, the final vs Leon,
   Hall of Fame + credits.

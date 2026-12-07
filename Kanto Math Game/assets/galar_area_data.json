@@ -441,10 +441,10 @@
       "region": "GALAR",
       "backgrounds": { "main": "circhester.png", "gym": "circhester_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Gordie (Rock) / Melony (Ice)", "class": "GYM_LEADER", "sprite": "gordie_rock_melony_ice.png", "team": [689, 213, 874, 839], "levels": [40, 40, 41, 42], "dialogue": {"intro": ["Gordie: Don't think Fairy-type charm will work in here. Rock is absolute!"], "player_won": ["Gordie: You... actually beat me. The Rock Badge is yours. Don't make a big deal of it.", "Here, take these fossils we dug up. Cara Liss in Stow-on-Side can piece them together!"], "player_lost": ["Gordie: Solid. Come back when you're truly solid."]}, "rewards": {"balls": 5, "FOSSILIZED_BIRD": 1, "FOSSILIZED_FISH": 1, "FOSSILIZED_DRAKE": 1, "FOSSILIZED_DINO": 1, "TM036": 1, "TM034": 1}, "is_boss_battle": true, "badge_reward": "ROCK", "movesets": {"689": ["SHELL-SMASH", "ROCK-TOMB", "RAZOR-SHELL"], "213": ["POWER-SPLIT", "STONE-EDGE", "STRUGGLE-BUG", "ROCK-TOMB"], "874": ["STEALTH-ROCK", "ROCK-TOMB", "BODY-SLAM", "WONDER-ROOM"], "839": ["TAR-SHOT", "STEALTH-ROCK", "HEAT-CRASH", "ROCK-TOMB"]}}, "requirements": {"badges": 5, "fail_text": "Earn the Fairy Badge first!"}},
+      "gym": {"trainers": [], "leader": {"name": "Melony", "class": "GYM_LEADER", "sprite": "gordie_rock_melony_ice.png", "team": [873, 2036, 875, 131], "levels": [40, 40, 41, 42], "dialogue": {"intro": ["Melony: I'm Melony, Circhester's Gym Leader. My Ice types will freeze you solid - I'm a mum, so I don't go easy!"], "player_won": ["Melony: Well, I never! You've earned the Ice Badge, love. Wrap up warm out there."], "player_lost": ["Melony: Oh dear, you're frozen through! Warm up and try again."]}, "rewards": {"balls": 5, "TM034": 1}, "is_boss_battle": true, "badge_reward": "ICE", "movesets": {"873": ["ICY-WIND", "FEATHER-DANCE", "BUG-BUZZ", "HAIL"], "2036": ["ICICLE-CRASH", "HEADBUTT", "TAUNT", "FIRE-FANG"], "875": ["AMNESIA", "FREEZE-DRY", "HAIL", "ICY-WIND"], "131": ["ICY-WIND", "ICE-BEAM", "SURF", "SING"]}}, "requirements": {"badges": 5, "fail_text": "Earn the Fairy Badge first!"}},
       "travel_options": [
         { "text": "Route 8 (to Hammerlocke)", "target_area": "GALAR_ROUTE_8" },
-        { "text": "Route 9 (to Spikemuth)", "target_area": "GALAR_ROUTE_9", "condition": "has_rock_badge" }
+        { "text": "Route 9 (to Spikemuth)", "target_area": "GALAR_ROUTE_9", "condition": "has_ice_badge" }
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
@@ -452,8 +452,7 @@
         { "text": "Challenge Gym", "action": "GYM" },
         { "text": "Hero's Bath (Sonia research)", "action": "NPC", "target": "galar_sonia_bath", "flag_condition": "not saw_circhester_monument" }
       ],
-      "next_area": "GALAR_ROUTE_9",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [832, 823, 871, 143, 818], "levels": [40, 40, 39, 39, 41], "team_choice": {"813": [832, 823, 871, 143, 818], "816": [832, 823, 871, 143, 812], "810": [832, 823, 871, 143, 815]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_circhester", "dialogue": {"intro": ["{rival_name}: I've worked out how to battle my own way. Let's go!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_circhester", "condition": "has_rock_badge"}]
+      "next_area": "GALAR_ROUTE_9"
     },
     "SPIKEMUTH": {
       "area_type": "town",
@@ -1115,8 +1114,7 @@
         { "text": "Route 8", "action": "EXIT", "target_area": "GALAR_ROUTE_8", "condition": "can_exit", "color": "RED" },
         { "text": "Route 9 Tunnel", "action": "EXIT", "target_area": "GALAR_ROUTE_9", "condition": ["can_exit", "has_dark_badge"], "color": "RED" }
       ],
-      "next_area": "GALAR_ROUTE_8",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [709, 631, 143, 836, 818], "levels": [34, 34, 35, 35, 37], "team_choice": {"813": [709, 631, 143, 836, 818], "816": [709, 631, 143, 836, 812], "810": [709, 631, 143, 836, 815]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_route7", "dialogue": {"intro": ["{rival_name}: I'm not giving up on beating you!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_route7"}]
+      "next_area": "GALAR_ROUTE_8"
     },
     "GALAR_ROUTE_8": {
       "area_type": "wild_route",
@@ -1130,8 +1128,7 @@
         {"name": "Doctor Joanna", "class": "DOCTOR", "sprite": "scientist.png", "team": [315, 857], "rewards": {"balls": 2}, "levels": [36, 36]},
         {"name": "Backpacker Barbara", "class": "BACKPACKER", "sprite": "camper.png", "team": [885, 629], "rewards": {"balls": 2}, "levels": [36, 37]},
         {"name": "Musician Charles", "class": "MUSICIAN", "sprite": "guitarist.png", "team": [777], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "Office Worker Jordan", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [530, 448], "rewards": {"balls": 2}, "levels": [36, 37]},
-        {"name": "Office Worker Alison", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [450, 863], "rewards": {"balls": 2}, "levels": [36, 37]},
+        {"name": "Colleagues Jordan and Alison", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [530, 448, 450, 863], "rewards": {"balls": 3}, "levels": [36, 37, 36, 37]},
         {"name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}
       ],
       "route_menu": [
@@ -1160,7 +1157,11 @@
         {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [675], "rewards": {"balls": 2}, "levels": [39]},
         {"name": "Fisher Marina", "class": "FISHER", "sprite": "fisherman.png", "team": [211, 771], "rewards": {"balls": 2}, "levels": [39, 40]},
         {"name": "Swimmer Jacob", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [91], "rewards": {"balls": 2}, "levels": [39]},
-        {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [746, 321], "rewards": {"balls": 2}, "levels": [40, 40]}
+        {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [746, 321], "rewards": {"balls": 2}, "levels": [40, 40]},
+        {"name": "Black Belt Carter", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [853], "rewards": {"balls": 2}, "levels": [41]},
+        {"name": "Black Belt Reece", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [539, 538], "rewards": {"balls": 2}, "levels": [41, 41]},
+        {"name": "Swimmer Scarlett", "class": "SWIMMER", "sprite": "exdy_swimmer_f.png", "team": [223, 224, 226], "rewards": {"balls": 2}, "levels": [39, 40, 40]},
+        {"name": "Swimmer Layla", "class": "SWIMMER", "sprite": "exdy_swimmer_f.png", "team": [748], "rewards": {"balls": 2}, "levels": [39]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1173,9 +1174,11 @@
         { "text": "Route 9 Tunnel (to Route 7)", "action": "EXIT", "target_area": "GALAR_ROUTE_7", "condition": ["can_exit", "has_dark_badge"], "color": "RED" }
       ],
       "next_area": "SPIKEMUTH",
-      "weather": "SNOW",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": true, "team": [510, 454, 560, 877], "levels": [42, 43, 43, 44], "rewards": {"balls": 6}, "victory_flag": "defeated_marnie_route9", "dialogue": {"intro": ["Marnie: Spikemuth's my home. Let's battle before you go in."], "player_won": ["Marnie: You're the real deal."]}}, "flag_check": "defeated_marnie_route9"}]
+      "weather": "SNOW"
     },
+    "STEAMDRIFT_WAY": {"area_type": "wild_route", "route_name": "Steamdrift Way", "region": "GALAR", "battle_type": "mountain", "can_fish": true, "wild_pool_percentages": "GALAR_ROUTE_8_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}, {"name": "Fisher Harriet", "class": "FISHER", "sprite": "fisherman.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]}, {"name": "Dancer Zoe", "class": "DANCER", "sprite": "b2_dancer.png", "team": [2034, 182], "rewards": {"balls": 2}, "levels": [39, 39]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 8", "action": "EXIT", "target_area": "GALAR_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "Circhester", "action": "EXIT", "target_area": "CIRCHESTER", "condition": "can_exit", "color": "RED"}], "next_area": "CIRCHESTER", "weather": "SNOW"},
+    "OUTER_SPIKEMUTH": {"area_type": "wild_route", "route_name": "Outer Spikemuth", "region": "GALAR", "battle_type": "field", "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Music Crew Owen and Andrea", "class": "MUSICIAN", "sprite": "b2_musician.png", "team": [849, 556], "rewards": {"balls": 3}, "levels": [41, 41]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 9", "action": "EXIT", "target_area": "GALAR_ROUTE_9", "condition": "can_exit", "color": "RED"}, {"text": "Spikemuth", "action": "EXIT", "target_area": "SPIKEMUTH", "condition": ["can_exit", "defeated_marnie_route9"], "color": "RED"}], "next_area": "SPIKEMUTH", "weather": "SNOW"},
+    "GALAR_ROUTE_9_TUNNEL": {"area_type": "wild_route", "route_name": "Route 9 Tunnel", "region": "GALAR", "battle_type": "cave", "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 7", "action": "EXIT", "target_area": "GALAR_ROUTE_7", "condition": "can_exit", "color": "RED"}, {"text": "Outer Spikemuth", "action": "EXIT", "target_area": "OUTER_SPIKEMUTH", "condition": "can_exit", "color": "RED"}], "next_area": "GALAR_ROUTE_7"},
     "GALAR_ROUTE_10": {
       "area_type": "wild_route",
       "route_name": "Route 10",

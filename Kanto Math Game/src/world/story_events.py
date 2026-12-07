@@ -260,6 +260,64 @@ EVENTS = {
                                 " to collect him. You'll come too, dearie.",
                                 "(Opal's Flying Taxi lifts off over Glimwood Tangle...)"],
                       "travel": "HAMMERLOCKE", "land": [None, 84, 40], "flag": "gl_bl_ride"},
+    "galar_hop_r7": {"flag": "defeated_hop_route7", "heal": True, "battle": {   # (Bulbapedia, part 12: on Route 7's bridge)
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [709, 631, 143, 836, 818], "levels": [34, 34, 35, 35, 37],
+        "team_choice": {"810": [709, 631, 143, 836, 818], "813": [709, 631, 143, 836, 812], "816": [709, 631, 143, 836, 815]},
+        "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Hop: Argh! Still not enough... I need to work out how I battle - not how Lee does.",
+                                    "Hop: Circhester's up Route 8. I'll battle you again there, promise!"],
+                     "player_lost": ["Hop: Yes! That's what I've been training for!"]}}},
+    "galar_ci_mission": {"lines": ["Gym Trainer: Melony's Gym mission! Three icy fields full of pitfalls - find the safe"
+                                   " way across. The last one's in a snowstorm!", "Gym Trainer: Into your uniform - wrap"
+                                   " up warm!"], "travel": "CIRCHESTER", "land": ["gym", 12, 160]},
+    "galar_ci_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
+                       "travel": "CIRCHESTER", "land": ["gym_pitch", 103, 76]},
+    "galar_ci_hop": {"lines": ["Hop: Oh - hey. I just lost to Melony. Her Ice types froze me solid.",
+                               "Hop: She gave me her League Card anyway - here, you have it. Good luck in there!",
+                               "{player_name} received Melony's League Card!"], "flag": "gl_ci_hop"},
+    "galar_ci_restaurant": {"lines": ["Sonia: There you are! Six badges - brilliant! Sit down, have a bite.",
+                                      "Sonia: I've been reading about the Hero's Bath out in the square. They say the"
+                                      " hero rested there after the Darkest Day.",
+                                      "Hop: Let's all go and have a look! Come on!"], "flag": "gl_ci_restaurant"},
+    "galar_ci_bath": {"lines": ["Sonia: The statue in the bath shows the hero... but only one. The books said there"
+                                " were two!", "Sonia: Something's been hidden. I'll keep digging.",
+                                "Hop: I've worked it out, you know. I don't have to battle like Lee. I'll battle like"
+                                " me!"], "flag": "saw_circhester_monument"},
+    "galar_hop_circhester": {"flag": "defeated_hop_circhester", "heal": True, "battle": {   # (Bulbapedia, part 13)
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": True,
+        "team": [832, 823, 871, 143, 818], "levels": [40, 40, 39, 39, 41],
+        "team_choice": {"810": [832, 823, 871, 143, 818], "813": [832, 823, 871, 143, 812], "816": [832, 823, 871, 143, 815]},
+        "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Hop: You're the real deal, mate. But that felt like ME battling. I'm happy with that.",
+                                    "Hop: Route 9's south, over the bridge. Spikemuth's at the end of it - Piers's Gym!"],
+                     "player_lost": ["Hop: Yes! My own way works!"]}}},
+    "galar_r9_yell": {"flag": "gl_r9_yell", "battle": {   # (Bulbapedia, part 13: the grunts holding up the bike doctor)
+        "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [2033, 675], "levels": [39, 40],
+        "rewards": {"balls": 2}, "dialogue": {"player_won": ["Grunt: Aw, come on! Marnie's gonna be so cross..."],
+                                              "player_lost": ["Grunt: Nobody gets to Spikemuth! Team Yell's orders!"]}}},
+    "galar_r9_bike": {"lines": ["Doctor: Thank you! Those two wouldn't let me past - and my Drednaw was getting grumpy.",
+                                "Doctor: I tune Rotom Bikes. Let me give yours a little something... There!",
+                                "(The Rotom Bike can ride on water now!)",
+                                "Doctor: Circhester Bay's south of here. Spikemuth's across the water."],
+                      "flag": "gl_bike_water"},
+    "galar_marnie_os": {"flag": "defeated_marnie_route9", "heal": True, "battle": {   # (Bulbapedia, part 13: round the back)
+        "name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": True,
+        "team": [510, 454, 560, 877], "levels": [42, 43, 43, 44], "rewards": {"balls": 6},
+        "movesets": {"510": ["FAKE-OUT", "TORMENT", "NASTY-PLOT", "SUCKER-PUNCH"], "454": ["VENOSHOCK", "SUCKER-PUNCH", "SWAGGER", "POISON-JAB"],
+                     "560": ["BRICK-BREAK", "SCARY-FACE", "CRUNCH", "SWAGGER"], "877": ["QUICK-ATTACK", "TORMENT", "SPARK", "BITE"]},
+        "dialogue": {"player_won": ["Marnie: ...Yeah. You're the real deal. Come on - I'll take you round the back way.",
+                                    "Marnie: My brother Piers is Spikemuth's Gym Leader. Go and show him what you've got."],
+                     "player_lost": ["Marnie: Sorry. Spikemuth can wait."]}}},
+    "galar_sp_marnie": {"lines": ["Marnie: Welcome to Spikemuth. Not much, but it's home.",
+                                  "Marnie: Team Yell made a mess of the Challenge. They think they're helping me...",
+                                  "Marnie: The Gym's the street itself - get past everyone, and Piers is on the stage at"
+                                  " the end. Here's his League Card.", "{player_name} received Piers's League Card!"],
+                        "flag": "gl_sp_marnie"},
+    "galar_os_leon": {"lines": ["Leon: There you are! I heard Team Yell kicked up a fuss out here. All sorted?",
+                                "Leon: Seven badges! Raihan's Gym in Hammerlocke is the last one - the Route 9 Tunnel"
+                                " goes back to Route 7.", "Leon: I'll check the tunnel first. Something felt off. See"
+                                " you!"], "flag": "gl_os_leon"},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
     "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {
