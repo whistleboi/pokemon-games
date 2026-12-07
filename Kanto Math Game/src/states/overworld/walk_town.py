@@ -239,7 +239,7 @@ class WalkTownState(TownWalkUps, CityState):
             # (back from a screen or a battle begun inside one of its buildings: inside it again)
             was, room = getattr(game, "walk_town_pos", None), getattr(game, "walk_town_room", None)
             if was and room and was[0] == room[0] == self.area_key and room[1] in (mine.get("rooms") or {}):
-                self.room = self._room_for(room[1])
+                self.room = self._room_becomes(room[1])
             elif not (was and was[0] == self.area_key):  # (a place made of rooms, come into from outside: the room whose way out leads back there)
                 came = getattr(game.story_manager, "last_area_key", None)
                 if came and came not in (mine.get("exits") or {}).values():
@@ -922,7 +922,7 @@ class WalkTownState(TownWalkUps, CityState):
             return None
         return (self.town_map.get("inside") or {}).get("%d,%d" % tuple(door))
 
-    def _room_for(self, room):
+    def _room_becomes(self, room):
         """room, or the room it "becomes" while that one's condition holds: a Gym that differs by version (Galar's Stow-on-Side
         and Circhester - Bea's and Gordie's halls on a Sword save, Jordan 12-06), whose events still name the plain room."""
         _alt = ((self.town_map.get("rooms") or {}).get(room) or {}).get("becomes") if room else None
@@ -938,7 +938,7 @@ class WalkTownState(TownWalkUps, CityState):
             if isinstance(new, dict) and new is not self.town_map:
                 self.town_map = new
                 self.game.__dict__.setdefault("_walk_town_imgs", {}).clear()
-        room = self._room_for(room)
+        room = self._room_becomes(room)
         _was = getattr(self, "room", None)   # (where you came from: a door brings you to the room's own way back there)
         self.room = room
         _dyn = ((self.town_map.get("rooms") or {}).get(room) or {}).get("dynamic_exit") if room else None
