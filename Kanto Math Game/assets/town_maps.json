@@ -2681593,6 +2681593,42 @@
     ]
    }
   ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      147,
+      312,
+      157,
+      322
+     ]
+    },
+    "condition": [
+     "pd_katy",
+     "not:pd_nemona_katy"
+    ],
+    "flag": "pd_nemona_katy",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       155,
+       321
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: I saw the whole thing from the stands! Your first badge - that was amazing!",
+       "Nemona: Katy's tough, too. Her Teddiursa Terastallizing? I got goosebumps!",
+       "Nemona: Seven more Gyms to go. I can't wait to battle you again once you've got a few more!"
+      ],
+      "leave": [
+       155,
+       331
+      ]
+     }
+    ]
+   }
+  ],
   "moves": {
    "433,345": {
     "m": "face",
@@ -2681855,7 +2681891,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cc...........................................................................................................ccc...............................cccc................c................ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................................cc......................N..................................................................................cccccN..............................ccccc.............cccc.................ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................................c.....................................N....................................................................cccc....cccccc.......................cccc............ccc...c...............ccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................................cc..................................................cccc...................................................cccccccccccccccc.......................c............ccc......c...............ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................................cc..................................................cccc...................................................cccccccccccccccc......................Nc............ccc......c...............ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cc.cc...............................c............N......................................cccc..............................................ccccccccccccccccc...cc...............................ccccc........c................ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccc.cc...............................c....................................................ccc.............................................ccccc..ccccccccc......ccc..........................cccc............c..N..............ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccc.................c..............c...................Ncc..............................cc........................................cccccccc.....ccc.......cc....cc..........................c...............c.................cccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2682861,6 +2682897,106 @@
      "flag": "pd_area_three_140"
     }
    },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_klawf_1",
+      "battle": {
+       "name": "Klawf",
+       "class": "POKEMON",
+       "sprite": "mon:950",
+       "team": [
+        950
+       ],
+       "levels": [
+        16
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Klawf scuttled away up the cliff!",
+         "Arven: It's heading for its hideout - up the slope, quick!"
+        ],
+        "player_lost": [
+         "Arven: Whoa, are you okay? Let's patch up your team and try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_klawf_1",
+     "condition": [
+      "pd_treasure_hunt",
+      "not:pd_klawf_1"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_klawf",
+      "heal": true,
+      "battle": {
+       "name": "Klawf",
+       "class": "POKEMON",
+       "sprite": "mon:950",
+       "team": [
+        950
+       ],
+       "levels": [
+        16
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "DEF": 1,
+         "ATK": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Klawf shrank back to its normal size and scurried off.",
+         "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
+         "Arven: Here, your partner gets one too. It looks so happy!",
+         "Arven: That's one Titan down. I'll mark the next one on your map."
+        ],
+        "player_lost": [
+         "Arven: That herb made it way tougher. Rest up and we'll try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_klawf_2",
+     "condition": [
+      "pd_klawf_1",
+      "not:pd_klawf"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: One Herba Mystica down, four to go. Thanks, seriously."
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_klawf"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2686596,6 +2686732,71 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      463,
+      54,
+      471,
+      62
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_klawf_1"
+    ],
+    "flag": "pd_klawf_1_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       463,
+       60
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: There it is - the Stony Cliff Titan. Klawf.",
+       "Arven: The Herba Mystica I need is somewhere up here, and that thing's guarding it.",
+       "Arven: I'm no good at battling. Can you take it on? Watch out - it's huge!"
+      ],
+      "stay": true,
+      "then": "event:paldea_klawf_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      452,
+      48,
+      458,
+      54
+     ]
+    },
+    "condition": [
+     "pd_klawf_1",
+     "not:pd_klawf"
+    ],
+    "flag": "pd_klawf_2_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       457,
+       54
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: This is its hideout! And look - that's the Herba Mystica!",
+       "Arven: Wait... it's eating it! Klawf's glowing - it's getting even stronger!"
+      ],
+      "stay": true,
+      "then": "event:paldea_klawf_2"
+     }
+    ]
+   }
+  ],
   "moves": {
    "62,325": {
     "m": "face",

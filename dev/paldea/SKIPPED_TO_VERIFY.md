@@ -98,3 +98,8 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The Gym lobby has a receptionist at (8,8) (stand-in sheet kx_clerk) for the sign-up. The staff's sheet is kx_gym_guide.
 - Katy fights on her court with Nymble 14, Tarountula 14 and Teddiursa 15 (Tera Bug), taken from the menu-era Gym data. Prize: 5 Poke Balls and TM021. Her lines are our own.
 - The second basket full of olives is shut scenery.
+
+## Batch 2 story (region-paldea)
+- Klawf: two battles at Scarlet's nushi_iwa spots (Lv16, then Lv16 with a +1 Attack/Defense aura after the Herba Mystica). Its moves are its level-up moves, not checked against the file's Titan set.
+- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines.
+- Nemona on Katy's court talks only; there's no battle. Her lines are ours, not the file's champ events.

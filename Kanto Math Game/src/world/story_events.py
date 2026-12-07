@@ -1463,6 +1463,19 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "tera": [None, None, "BUG"], "badge_reward": "BUG", "is_boss_battle": True, "rewards": {"balls": 5, "TM021": 1},
         "dialogue": {"player_won": ["Katy: Oh my, you're a natural! Here's the Bug Badge - and my TM, Pounce. Enjoy!"],
                      "player_lost": ["Katy: Not quite baked yet! Rest up and try again, sweetie."]}}},
+    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {   # (the Stony Cliff Titan, first round: 12-07)
+        "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Klawf scuttled away up the cliff!", "Arven: It's heading for its hideout - up the slope, quick!"],
+                     "player_lost": ["Arven: Whoa, are you okay? Let's patch up your team and try again."]}}},
+    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {   # (round two: Klawf ate the Herba Mystica - a Titan's aura)
+        "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "ATK": 1}},
+        "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
+                                    "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
+                                    "Arven: Here, your partner gets one too. It looks so happy!",
+                                    "Arven: That's one Titan down. I'll mark the next one on your map."],
+                     "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},

@@ -175,6 +175,27 @@ check(flags.get("pd_katy") and "BUG" in [str(b).upper() for b in (story.badges.g
       f"the Bug Badge ({story.badges.get('PALDEA')})")
 check(story.inventory.get("TM021"), "TM021 Pounce")
 shot("p15_katy")
+settle(400)
+check(flags.get("pd_nemona_katy") and "badge" in heard().lower(), f"Nemona on the court: your first badge {said[:2]}")
+
+print("22) the Stony Cliff Titan: Klawf, with Arven")
+t = walked("PALDEA_AREA_THREE", (467, 59)); settle(400)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(950, 16)] and "Klawf" in heard(), f"Arven at the cliff; Klawf Lv16 ({team_of(cur)}) {said[:2]}")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+check(flags.get("pd_klawf_1") and not flags.get("pd_klawf"), f"Klawf runs for its hideout {said[-2:]}")
+t = walked("PALDEA_AREA_THREE", (455, 52)); settle(400)
+cur = until(BATTLES, 900)
+_b = getattr(cur, "next_state", None) or cur
+check(team_of(cur) == [(950, 16)] and getattr(_b, "totem", None), f"the Herba Mystica: Klawf again, with a Titan's aura ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(400)
+check(flags.get("pd_klawf") and "sandwich" in " ".join(__import__("src.world.story_events", fromlist=["x"]).EVENTS["paldea_klawf_2"]["battle"]["dialogue"]["player_won"]),
+      f"Klawf beaten; Arven's sandwich for Mabosstiff after ({type(g.current_state).__name__})")
+shot("p16_klawf")
 gs_write_save(3)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

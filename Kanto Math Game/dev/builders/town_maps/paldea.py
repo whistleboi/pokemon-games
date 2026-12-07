@@ -881,6 +881,36 @@ _add(AT, *KATY_COURT, [
     _ev("Katy", "sheet:pd_katy.png", "paldea_katy", ["pd_olive_goal", "not:pd_katy"]),
     _say("Katy", "Katy: You were sweet as pie out there! Good luck at the next Gym!", _look="sheet:pd_katy.png",
          condition=["pd_katy"])])
+# ---- Nemona on Katy's court, once you've the Bug Badge (Scarlet's champ events after the first Gym; our words)
+AT.setdefault("scenes", []).append(
+    {"trigger": {"zone": _zone(AT, *KATY_COURT, 5)}, "condition": ["pd_katy", "not:pd_nemona_katy"], "flag": "pd_nemona_katy",
+     "cast": [_cast(AT, "pd_nemona.png", (KATY_COURT[0] + 3, KATY_COURT[1] + 4),
+                    ["Nemona: I saw the whole thing from the stands! Your first badge - that was amazing!",
+                     "Nemona: Katy's tough, too. Her Teddiursa Terastallizing? I got goosebumps!",
+                     "Nemona: Seven more Gyms to go. I can't wait to battle you again once you've got a few more!"],
+                    leave=[KATY_COURT[0] + 3, KATY_COURT[1] + 14])]})
+# ---- The Stony Cliff Titan: Klawf, with Arven (Area Three; Scarlet's nushi_iwa spots). Klawf fights, scuttles up to its
+# hideout, eats the Herba Mystica there and fights again stronger (a Titan's aura); Arven feeds the herb to Mabosstiff after.
+_KT = {p["name"]: (p["x"], p["y"]) for p in GEO["AREA_THREE"]["points"] if "nushi_iwa" in p["name"]}
+KLAWF_ONE, KLAWF_TWO = _KT["nushi_iwa_trigger_in"], _KT["nushi_iwa_fp_1066"]
+ARVEN_ONE = _KT["npc_event_nushi_iwa_030_friend"]
+A3.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(A3, *KLAWF_ONE, 4)}, "condition": ["pd_treasure_hunt", "not:pd_klawf_1"], "flag": "pd_klawf_1_on",
+     "cast": [_cast(A3, "pd_arven.png", ARVEN_ONE,
+                    ["Arven: There it is - the Stony Cliff Titan. Klawf.",
+                     "Arven: The Herba Mystica I need is somewhere up here, and that thing's guarding it.",
+                     "Arven: I'm no good at battling. Can you take it on? Watch out - it's huge!"],
+                    stay=True, then="event:paldea_klawf_1")]},
+    {"trigger": {"zone": _zone(A3, *KLAWF_TWO, 3)}, "condition": ["pd_klawf_1", "not:pd_klawf"], "flag": "pd_klawf_2_on",
+     "cast": [_cast(A3, "pd_arven.png", (KLAWF_TWO[0] + 2, KLAWF_TWO[1] + 3),
+                    ["Arven: This is its hideout! And look - that's the Herba Mystica!",
+                     "Arven: Wait... it's eating it! Klawf's glowing - it's getting even stronger!"],
+                    stay=True, then="event:paldea_klawf_2")]},
+])
+_add(A3, *ARVEN_ONE, [
+    _ev("Arven", ARVEN, "paldea_klawf_1", ["pd_treasure_hunt", "not:pd_klawf_1"]),
+    _ev("Arven", ARVEN, "paldea_klawf_2", ["pd_klawf_1", "not:pd_klawf"]),
+    _say("Arven", "Arven: One Herba Mystica down, four to go. Thanks, seriously.", _look=ARVEN, condition=["pd_klawf"])])
 _HOUSE_FOLK = [
     ("kx_woman.png", "Woman", ["Woman: Cortondo's olives are the best in Paldea. Even the Smoliv think so."]),
     ("kx_man_1.png", "Old Man", ["Old Man: I've grown olives on these slopes all my life. The trees are older than I am!"]),
