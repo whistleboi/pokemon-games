@@ -882,6 +882,12 @@
       {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym. Bede is in the mine."},
       {"mission": "galar_m10", "title": "Milo's Gym Mission", "say": "A field of Wooloo to herd through Turffield Stadium, then Milo on the pitch."},
       {"mission": "galar_m11", "title": "The Turffield Geoglyph", "say": "Sonia on the hill behind Turffield, and the geoglyph no one can name."}
+    ]},
+    {"title": "The Sea and the Mine", "chapters": [
+      {"mission": "galar_m12", "title": "Route 5", "say": "Route 5 down to the sea: Team Yell on the road, a bike from the Pokemon Nursery's doctor, and Hop on the viaduct."},
+      {"mission": "galar_m13", "title": "Nessa's Gym Mission", "say": "Hulbury's harbour, Chairman Rose, and Nessa at the lighthouse. Her Gym's mission is a maze of water switches."},
+      {"mission": "galar_m14", "title": "The Captain's Table", "say": "Seafood at the Captain's Table with Sonia, Hop and the Chairman."},
+      {"mission": "galar_m15", "title": "Galar Mine No. 2", "say": "Galar Mine No. 2's tunnels: Bede, Team Yell blocking the way, and Kabu at the far end."}
     ]}
   ]
 }
