@@ -1,7 +1,9 @@
 # Galar's walked story, part 2 of 2 (Checks 12-06): batch 4 on - Route 5 (Team Yell, the bike, Hop), Hulbury (Rose,
 # Nessa, her Gym, dinner), Galar Mine No. 2 (Bede, Team Yell with Hop, Kabu); batch 5 - the joins (the Outskirts, the
 # Wild Area north, Hammerlocke), Marnie at the inn, Kabu's Gym, Bede at the Hills stairs, Hammerlocke (Rose, Oleana,
-# Bede; Sonia in the Vault). Starts from the save galar_story (part 1) writes at its end - galar_story_lib.py says how.
+# Bede; Sonia in the Vault); batch 6 - Route 6 (Team Yell, Hop, Opal), Stow-on-Side (Hop, Allister's Gym, Bede at
+# the mural), Ballonlea (Opal's three-room Gym, her ride to Hammerlocke). Starts from the save galar_story (part 1)
+# writes at its end - galar_story_lib.py says how.
 # New batches go here; keep it under ~90 s (then a part 3 from this part's save).
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story_2
 exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check, settle, shot, the save: shared with part 1)
@@ -125,4 +127,100 @@ check(flags.get("gl_hl_rose"), f"Bede reports to Rose; Rose asks you to the stad
 shot("p22_hammerlocke")
 t = town("HAMMERLOCKE", (9, 10), room="vault")
 check(talk(t, "Sonia") and flags.get("gl_hl_sonia"), f"Sonia in the Vault: 2 Revives ({said[-1:]})")
+settle(200)
+
+print("23) batch 6's joins; Route 6: two grunts, Hop, Opal")
+r6, st, tg, bl = (_tm[k] for k in ("GALAR_ROUTE_6", "STOW_ON_SIDE", "GLIMWOOD_TANGLE", "BALLONLEA"))
+check(hl["exits"].get("w") == "GALAR_ROUTE_6" and r6["exits"].get("h") == "HAMMERLOCKE"
+      and st["exits"].get(">") == "GALAR_ROUTE_6" and r6["exits"].get("<") == "STOW_ON_SIDE"
+      and st["exits"].get("t") == "GLIMWOOD_TANGLE" and tg["exits"].get("s") == "STOW_ON_SIDE"
+      and tg["exits"].get("b") == "BALLONLEA" and bl["exits"].get("t") == "GLIMWOOD_TANGLE"
+      and all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("GALAR_ROUTE_6", "STOW_ON_SIDE", "GLIMWOOD_TANGLE")
+              for n in _tm[k]["trainer_spots"]),
+      "batch 6's joins: Hammerlocke - Route 6 - Stow-on-Side - Glimwood Tangle - Ballonlea; trainers in their pools")
+t = walked("GALAR_ROUTE_6", (20, 53)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(434, 29), (2033, 30)], f"the first grunt: Stunky, Galarian Linoone ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(510, 30)], f"the second grunt: Liepard ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(900)
+check(flags.get("gl_r6_opal"), f"Hop goes past; Opal's League Card ({said[-2:]})")
+shot("p23_route6")
+
+print("24) Stow-on-Side: Hop, Opal; Allister's Gym; Bede at the mural")
+t = town("STOW_ON_SIDE", (25, 48)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) and [p for p, _l in team_of(cur)][:3] == [845, 848, 843], f"Hop's new team ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(600)
+check(flags.get("defeated_hop_stow") and flags.get("gl_st_opal"), f"Hop beaten; Opal with Allister's card ({said[-1:]})")
+shot("p24_stow")
+t = town("STOW_ON_SIDE", (13, 12), room="gym_front")
+ok = talk(t, "Gym Trainer"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Allister's mission ({said[-1:]})")
+for _nm in ("Gym Trainer Clive", "Gym Trainer Lynne", "Gym Trainer Roy"):
+    t = g.current_state
+    ok = talk(t, _nm)
+    cur = until(BATTLES, 900)
+    check(ok and type(cur).__name__ in BATTLES, f"{_nm} ({team_of(cur)})")
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(200)
+t = town("STOW_ON_SIDE", (15, 13), room="gym"); settle(500)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"the hall's end: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Allister waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(2037, 34), (778, 34), (864, 35), (94, 36)], f"Allister: G.Yamask, Mimikyu, Cursola, Gengar ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("GHOST" in story.badges.get("GALAR", []), f"the Ghost Badge ({story.badges.get('GALAR')})")
+settle(200)
+t = town("STOW_ON_SIDE", (12, 16)); settle(400)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(578, 32), (575, 32), (2020, 33), (857, 35)], f"Bede at the mural ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(900)
+check(flags.get("saw_stow_murals"), f"Rose disqualifies Bede; the statues; Sonia ({said[-2:]})")
+shot("p24_mural")
+
+print("25) Ballonlea: Opal's Gym (three rooms, the pitch); Opal's ride to Hammerlocke")
+t = town("BALLONLEA", (13, 12), room="stadium")
+ok = talk(t, "Gym Trainer"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Opal's Gym ({said[-1:]})")
+for _rm, _nm in (("gym", "Gym Trainer Annette"), ("gym_2", "Gym Trainer Teresa"), ("gym_3", "Gym Trainer Theodora")):
+    if getattr(g.current_state, "room", None) != _rm:
+        town("BALLONLEA", (20, 22), room=_rm); settle(100)
+    t = g.current_state
+    ok = talk(t, _nm)
+    cur = until(BATTLES, 900)
+    check(ok and type(cur).__name__ in BATTLES, f"{_rm}: {_nm} ({team_of(cur)})")
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(400)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Opal waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(2025, 36), (303, 36), (468, 37), (869, 38)], f"Opal: G.Weezing, Mawile, Togekiss, Alcremie ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("FAIRY" in story.badges.get("GALAR", []), f"the Fairy Badge ({story.badges.get('GALAR')})")
+settle(200)
+t = town("BALLONLEA", (16, 9)); settle(1500)
+check(flags.get("gl_bl_ride") and flags.get("gl_hl_opal"), f"Opal flies you to Hammerlocke; Bede, Sonia, Leon, Hop ({said[-2:]})")
+shot("p25_hammerlocke")
 print(f"##### {len(fails)} failures")

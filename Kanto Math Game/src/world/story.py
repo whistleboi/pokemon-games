@@ -1583,7 +1583,7 @@ class StoryManager:
                 ("GRASS_BADGE", "GALAR_MAP"),
                 ("GRASS_BADGE", "FLYING_TAXI"),  # Corviknight taxis run from the start (Sword/Shield)
                 ("FIRE_BADGE", "OLD_ROD"),
-                ("FIGHTING_BADGE", "AMULET_COIN"),
+                ("GHOST_BADGE", "AMULET_COIN"),   # (Shield: Allister, the Ghost Badge)
                 ("FAIRY_BADGE", "ROTOM_BIKE"),
                 ("ROCK_BADGE", "SUPER_ROD"),
                 ("DARK_BADGE", "CONTRABAND_PASS"),

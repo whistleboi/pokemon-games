@@ -402,10 +402,10 @@
       "region": "GALAR",
       "backgrounds": { "main": "stow_on_side.png", "gym": "stow_on_side_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Bea (Fighting) / Allister (Ghost)", "class": "GYM_LEADER", "sprite": "bea_fighting_allister_ghost.png", "team": [237, 675, 865, 68], "levels": [34, 34, 35, 36], "dialogue": {"intro": ["Bea: I've been waiting for this. Battle me with everything you've got!"], "player_won": ["Bea: A worthy challenge! You've earned the Fighting Badge!"], "player_lost": ["Bea: Keep training. You'll get there."]}, "rewards": {"balls": 5, "TM243": 1, "TM029": 1}, "is_boss_battle": true, "badge_reward": "FIGHTING", "movesets": {"237": ["TRIPLE-KICK", "QUICK-ATTACK", "COUNTER", "REVENGE"], "675": ["BULLET-PUNCH", "CIRCLE-THROW", "NIGHT-SLASH", "WORK-UP"], "865": ["DETECT", "SWORDS-DANCE", "BRUTAL-SWING", "REVENGE"], "68": ["SCARY-FACE", "REVENGE", "KNOCK-OFF", "STRENGTH"]}}, "requirements": {"badges": 3, "fail_text": "Earn the Fire Badge first!"}},
+      "gym": {"trainers": [], "leader": {"name": "Allister", "class": "GYM_LEADER", "sprite": "bea_fighting_allister_ghost.png", "team": [2037, 778, 864, 94], "levels": [34, 34, 35, 36], "dialogue": {"intro": ["Allister: ...Um. Hi. The ghosts and I... we'll do our best."], "player_won": ["Allister: ...You're really strong. Here - the Ghost Badge."], "player_lost": ["Allister: ...The ghosts won. Sorry. Try again?"]}, "rewards": {"balls": 5, "TM029": 1}, "is_boss_battle": true, "badge_reward": "GHOST", "movesets": {"2037": ["BRUTAL-SWING", "HEX", "DISABLE"], "778": ["SHADOW-SNEAK", "BABY-DOLL-EYES", "HONE-CLAWS", "SLASH"], "864": ["ANCIENT-POWER", "CURSE", "HEX"], "94": ["VENOSHOCK", "HEX", "HYPNOSIS", "PAYBACK"]}}, "requirements": {"badges": 3, "fail_text": "Earn the Fire Badge first!"}},
       "travel_options": [
         { "text": "Route 6 (to Motostoke)", "target_area": "GALAR_ROUTE_6" },
-        { "text": "Glimwood Tangle (to Ballonlea)", "target_area": "GLIMWOOD_TANGLE", "condition": "has_fighting_badge" }
+        { "text": "Glimwood Tangle (to Ballonlea)", "target_area": "GLIMWOOD_TANGLE", "condition": "has_ghost_badge" }
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
@@ -415,10 +415,7 @@
         { "text": "Cara Liss (Fossil Restorer)", "action": "NPC", "target": "fossil_lab" }
       ],
       "next_area": "GLIMWOOD_TANGLE",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [845, 848, 843, 817], "levels": [28, 29, 30, 33], "team_choice": {"813": [845, 848, 843, 817], "816": [845, 848, 843, 811], "810": [845, 848, 843, 814]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hop_stow", "dialogue": {"intro": ["{rival_name}: I've switched up my team! Let me show you!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}, "flag_check": "defeated_hop_stow", "condition": "has_fire_badge"},
-          {"type": "trainer_battle", "trainer": {"name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": true, "team": [578, 575, 857], "levels": [32, 32, 33], "rewards": {"balls": 6}, "victory_flag": "defeated_bede_stow", "dialogue": {"intro": ["Bede: You again? I'll show you what a real challenger looks like."], "player_won": ["Bede: ...That was a fluke."]}}, "flag_check": "defeated_bede_stow", "condition": "has_fire_badge"}
-        ]
+      "trainer_pool": [{"name": "Artist Duncan", "class": "ARTIST", "sprite": "exdy_artistm.png", "team": [109, 185], "levels": [29, 31], "rewards": {"balls": 2}}, {"name": "Model Nicola", "class": "MODEL", "sprite": "beauty.png", "team": [451, 624], "levels": [30, 30], "rewards": {"balls": 2}}, {"name": "Backpacker Diane", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [539], "levels": [31], "rewards": {"balls": 2}}, {"name": "Medical Team Iwan and Evelyn", "class": "DOCTOR", "sprite": "b2_doctor.png", "team": [624, 176], "levels": [31, 31], "rewards": {"balls": 3}}]
     },
     "BALLONLEA": {
       "area_type": "town",
@@ -426,7 +423,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "ballonlea.png", "gym": "ballonlea_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Opal", "class": "GYM_LEADER", "sprite": "opal.png", "team": [110, 303, 468, 869], "levels": [36, 36, 37, 38], "dialogue": {"intro": ["Opal: Old age hasn't slowed me down one bit. Now, what color do I have in mind? Answer correctly and I'll go easy on you!"], "player_won": ["Opal: Pink! And you answered well. The Fairy Badge is yours!"], "player_lost": ["Opal: Hmm. Wrong answer AND wrong battle result. Study harder!"]}, "rewards": {"balls": 5, "TM037": 1}, "is_boss_battle": true, "badge_reward": "FAIRY", "movesets": {"110": ["SLUDGE", "FAIRY-WIND", "TACKLE"], "303": ["DRAINING-KISS", "CRUNCH", "IRON-DEFENSE", "ASTONISH"], "468": ["AIR-SLASH", "DRAINING-KISS", "ANCIENT-POWER"], "869": ["DRAINING-KISS", "ACID-ARMOR", "SWEET-KISS"]}}, "requirements": {"badges": 4, "fail_text": "Earn the Fighting Badge first — and study up on Fairy-types!"}},
+      "gym": {"trainers": [], "leader": {"name": "Opal", "class": "GYM_LEADER", "sprite": "opal.png", "team": [2025, 303, 468, 869], "levels": [36, 36, 37, 38], "dialogue": {"intro": ["Opal: Old age hasn't slowed me down one bit. Now, what color do I have in mind? Answer correctly and I'll go easy on you!"], "player_won": ["Opal: Pink! And you answered well. The Fairy Badge is yours!"], "player_lost": ["Opal: Hmm. Wrong answer AND wrong battle result. Study harder!"]}, "rewards": {"balls": 5, "TM037": 1}, "is_boss_battle": true, "badge_reward": "FAIRY", "movesets": {"2025": ["SLUDGE", "FAIRY-WIND", "TACKLE"], "303": ["DRAINING-KISS", "CRUNCH", "IRON-DEFENSE", "ASTONISH"], "468": ["AIR-SLASH", "DRAINING-KISS", "ANCIENT-POWER"], "869": ["DRAINING-KISS", "ACID-ARMOR", "SWEET-KISS"]}}, "requirements": {"badges": 4, "fail_text": "Earn Allister's Ghost Badge first!"}},
       "travel_options": [
         { "text": "Glimwood Tangle (to Stow-on-Side)", "target_area": "GLIMWOOD_TANGLE" }
       ],
@@ -894,6 +891,7 @@
       "battle_type": "grass",
       "wild_pool_percentages": "GALAR_GLIMWOOD_PERCENTAGES",
       "min_rounds": 2,
+      "trainer_pool": [{"name": "Cook Derek", "class": "COOK", "sprite": "exdy_chef.png", "team": [868, 854, 756], "levels": [33, 33, 34], "rewards": {"balls": 2}}, {"name": "Madame Judy", "class": "MADAME", "sprite": "sd_madame-gen6.png", "team": [876, 876], "levels": [33, 33], "rewards": {"balls": 3}}, {"name": "Daring Couple Robert and Jacqueline", "class": "DARING_COUPLE", "sprite": "exdy_youngcouple.png", "team": [38, 281], "levels": [34, 34], "rewards": {"balls": 3}}],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"}, {"text": "Follow the Jungle Call", "action": "BOSS", "color": "GOLD", "condition": ["beat_galar_champion", "boss_not_defeated"]}, {"text": "Stow-on-Side", "action": "EXIT", "target_area": "STOW_ON_SIDE", "condition": "can_exit", "color": "RED"}, {"text": "Ballonlea", "action": "EXIT", "target_area": "BALLONLEA", "condition": "can_exit", "color": "RED"}],
         "area_boss": {"id": 893, "name": "Zarude", "victory_flag": "GLIMWOOD_TANGLE_boss_defeated"}
     },
@@ -1080,10 +1078,7 @@
         {"name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
         {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
         {"name": "Beauty Anita", "class": "BEAUTY", "sprite": "beauty.png", "team": [35, 36], "rewards": {"balls": 2}, "levels": [29, 30]},
-        {"name": "Doctor Iwan", "class": "DOCTOR", "sprite": "scientist.png", "team": [624], "rewards": {"balls": 2}, "levels": [31]},
-        {"name": "Doctor Evelyn", "class": "DOCTOR", "sprite": "scientist.png", "team": [176], "rewards": {"balls": 2}, "levels": [31]},
-        {"name": "Backpacker Diane", "class": "BACKPACKER", "sprite": "camper.png", "team": [539], "rewards": {"balls": 2}, "levels": [31]},
-        {"name": "Model Nicola", "class": "MODEL", "sprite": "beauty.png", "team": [451, 624], "rewards": {"balls": 2}, "levels": [30, 30]}
+        {"name": "Backpacker Ruth", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [538], "rewards": {"balls": 2}, "levels": [31]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},

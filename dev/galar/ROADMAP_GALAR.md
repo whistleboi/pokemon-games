@@ -238,6 +238,25 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   stand there till batches 6-7).
 - **Batch 6 - Route 6, Stow-on-Side (Allister, Ghost - Shield), Glimwood Tangle, Ballonlea (Opal, Fairy):** the masks
   maze / Opal's quiz, the mural (Bede), the Tangle's light mushrooms.
+  **Built 12-06:** Route 6 (48 x 62, out of Hammerlocke's west gate once Sonia's shown you the Vault; two parts met from
+  Stow-on-Side's corner): two Team Yell grunts one at a time (Stunky + G. Linoone, Liepard), Hop going past, Opal's
+  introduction; Backpacker Ruth, Beauty Anita; 3 Ultra Balls. Stow-on-Side (62 x 88, with Route 6's west end: Cara Liss
+  revives fossils, Artist Duncan, Model Nicola, Backpacker Diane, Medical Team Iwan and Evelyn; TM Dig, Light Clay,
+  TM Steel Wing) + Center, 2 houses (the Cabbie's TM Fly), the market, the Fossilized Drake man, the Impidimp-for-Maractus
+  trade; Hop at the foot of the stadium stairs (Cramorant, Toxel, Silicobra, his starter's middle form; the menu's
+  arrival battles dropped), Opal with Allister's card; Allister's Gym (Shield: front room, the long dark hall with Gym
+  Trainers Clive / Lynne / Roy, the pitch - G. Yamask, Mimikyu, Cursola, Gengar; the Ghost Badge, TM Hex); after the badge
+  Bede at the mural (Duosion, Gothorita, G. Ponyta, Hattrem), Rose disqualifies him, the statues, Sonia's 2 Revives (the
+  Tangle's gate opens). 6 balls + 7 hidden. Glimwood Tangle (28 x 52): Cook Derek, Madame Judy, the Daring Couple; 5
+  balls + 2 hidden. Ballonlea (26 x 54) + Center, stadium, 2 houses (Breeder Elena's Eviolite, the old lady's TM
+  Revenge): Marnie in the stadium, Ball Guy's Love Ball, the G. Yamask-for-Yamask trade; Opal's Gym in three rooms (Gym
+  Trainers Annette / Teresa / Theodora) and the pitch (G. Weezing - the menu had Kanto's -, Mawile, Togekiss, Alcremie;
+  the Fairy Badge, TM Draining Kiss); Opal flies you to Hammerlocke to take Bede on, with Sonia, the stadium blast, Leon,
+  Hop. Stow's Gym is Allister's (the menu's Bea mix gone; GHOST badge, Galar's Amulet Coin moved to it).
+  Left out for now (with why): the Gym puzzles (Allister's cup ride, Opal's quiz - as the other Gyms'), Sonia's crash
+  outside the stadium, the Cracked Pot (no Sinistea pots yet), Bea's rooms (Sword), the Tangle's Team Yell pair and
+  Impidimp / Morgrem wanderers, Frank's Choice Scarf (after Paula's Old Letter), the Fire tracksuit man's TM Acrobatics,
+  League Cards and uniforms, Route 7's gate (League staff till batch 7).
 - **Batch 7 - Routes 7-8 (+ Steamdrift Way), Circhester (Melony, Ice - Shield), Route 9, Spikemuth (Piers, Dark):** the
   pit-fall Gym, the alley run with Team Yell, Route 9 Tunnel, Circhester's Hero's Bath.
 - **Batch 8 - Hammerlocke Gym (Raihan, Dragon) to the Champion:** the double-battle pitch, Route 10, Wyndon (Rose Tower,

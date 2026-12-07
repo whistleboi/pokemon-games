@@ -37,7 +37,7 @@ OPEN = '.",s'
 STARTED = "received_starter_galar"
 KEYS = {"ROUTE_1": "GALAR_ROUTE_1", "ROUTE_2": "GALAR_ROUTE_2", "ROUTE_2_LAKESIDE": "GALAR_ROUTE_2_LAKESIDE",
         "WILD_AREA_SOUTH": "WILD_AREA", "ROUTE_3": "GALAR_ROUTE_3", "ROUTE_4": "GALAR_ROUTE_4",
-        "ROUTE_5": "GALAR_ROUTE_5", "GALAR_MINE_2": "GALAR_MINE_NO_2"}   # (geo key -> map key where the plain name is taken)
+        "ROUTE_5": "GALAR_ROUTE_5", "GALAR_MINE_2": "GALAR_MINE_NO_2", "ROUTE_6": "GALAR_ROUTE_6"}   # (geo key -> map key where the plain name is taken)
 
 # The cast's sheets (gl_*.png: dev/builders/galar_people.py).
 HOP, LEON, SONIA = "sheet:gl_hop.png", "sheet:gl_leon.png", "sheet:gl_sonia.png"
@@ -176,7 +176,7 @@ def _link(a_key, a, b_key, b, chars=None):
 
 
 OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE", "TURFFIELD", "ROUTE_5", "HULBURY",
-           "HAMMERLOCKE")
+           "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA")
 
 
 def _room(key, out_xy, links=()):
@@ -1602,9 +1602,7 @@ HL["scenes"] = [
                                              "Leon: I'm meant to meet the Chairman, but... which way's the stadium?",
                                              "Leon: Right! This way. Probably. See you!"], leave=[100, 21])]},
 ]
-for _x, _y, _who, _line in ((9, 21, "Team Yell Grunt", "Grunt: Route 6's closed! Team Yell's orders! ...Come back"
-                             " later, yeah?"),
-                            (126, 21, "League staff", "League staff: Route 7 is for Challengers with six badges.")):
+for _x, _y, _who, _line in ((126, 21, "League staff", "League staff: Route 7 is for Challengers with six badges."),):
     _add(HL, _x, _y, _say(_who, _line, _look=YELL if _who.startswith("Team") else STAFF))
 _add(HL, 21, 20, [
     {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"], "condition": ["not:gl_hl_trade"],
@@ -1655,6 +1653,352 @@ HL["art"][_hy][_hx] = "h"
 HL["exits"]["h"] = "WILD_AREA_NORTH"
 HL["edge_to"]["%d,%d" % (_hx, _hy)] = [_wx, _wy]
 
+# ============================================================================================================== Route 6
+# Batch 6 (Bulbapedia's walkthrough, parts 10-11): west out of Hammerlocke once Sonia's shown you the Vault. Two Team Yell
+# grunts on the bridge, one after the other; Hop goes past, low after losing to Bede; Opal introduces herself. The route's
+# west end (its camp, Cara Liss the fossil scientist, most of its trainers) is drawn on Stow-on-Side's map, as in the file.
+ALLISTER, OPAL = "sheet:kx_teenager.png", "sheet:kx_veteran_f.png"   # (stand-ins till their sheets: PEOPLE_LOOKS.md)
+R6 = _base("ROUTE_6")
+R6["split"] = True   # (two parts, each met from Stow-on-Side's corner: the ledge by Ruth, and the bridge)
+_trainers(R6, [(0, 47, "Backpacker Ruth", "r"), (5, 53, "Beauty Anita", "d")])
+_ball(R6, 0, 57, "gl_r6_ultra", {"ULTRA_BALL": 3}, "3 Ultra Balls")
+_add(R6, 33, 52, _say("League staff", "League staff: Stow-on-Side's west along the route. Allister's Gym is there!",
+                      _look=STAFF))
+R6["scenes"] = [
+    {"trigger": {"zone": [14, 51, 24, 55]}, "condition": ["not:gl_r6_yell_1"], "flag": "gl_r6_yell_s1",
+     "cast": [_cast(YELL[6:], (13, 54), ["Grunt: Oi! How'd you get out of Hammerlocke? This bridge is Team Yell's!",
+                                        "Grunt: Fewer Challengers, better chances for Marnie!"],
+                    then="event:galar_r6_yell_1")]},
+    {"trigger": {"zone": [14, 51, 24, 55]}, "condition": ["gl_r6_yell_1", "not:gl_r6_yell_2"], "flag": "gl_r6_yell_s2",
+     "cast": [_cast("kx_punk_f.png", (12, 53), ["Grunt: My turn! You won't get past me!"], then="event:galar_r6_yell_2")]},
+    {"trigger": {"zone": [10, 51, 24, 55]}, "condition": ["gl_r6_yell_2", "not:gl_r6_opal"], "flag": "gl_r6_opal_s",
+     "cast": [_cast("gl_hop.png", (18, 52), ["Hop: Oh... hey. I lost to Bede. Properly lost.",
+                                            "Hop: I'm still going, though. Stow-on-Side's next. See you there."],
+                    leave=[1, 54]),
+              _cast(OPAL[6:], (18, 53), ["(An old lady with a parasol steps out onto the bridge...)"],
+                    then="event:galar_r6_opal")]},
+]
+# Route 6 and Hammerlocke's west gate (a warp both ways in the file).
+_rx, _ry = _door_of("ROUTE_6", "HAMMERLOCKE")
+_hx, _hy = _door_of("HAMMERLOCKE", "ROUTE_6")
+R6["art"][_ry][_rx] = "h"
+R6["exits"]["h"] = "HAMMERLOCKE"
+R6["edge_to"]["%d,%d" % (_rx, _ry)] = [_hx, _hy]
+HL["art"][_hy][_hx] = "w"
+HL["exits"]["w"] = "GALAR_ROUTE_6"
+HL["edge_to"]["%d,%d" % (_hx, _hy)] = [_rx, _ry]
+HL["barred"] = [{"tiles": [[_hx, _hy]], "look": "unseen", "until": {"condition": ["gl_hl_sonia"]},
+                 "lines": ["(Team Yell Grunt: Route 6's closed! ...Go and see the Vault or something, yeah?)"]}]
+_add(HL, 9, 21, _say("Team Yell Grunt", "Grunt: Route 6's closed! Team Yell's orders! ...Come back later, yeah?",
+                     _look=YELL, condition=["not:gl_hl_sonia"]))
+
+# ========================================================================================================= Stow-on-Side
+# The market town on the cliffs (Shield's a_0601 with Route 6's west end in its south-east corner: the camp, Cara Liss,
+# five trainers). Hop at the foot of the stadium stairs (his new team); Opal with Allister's League Card; Allister's Gym
+# (Shield: the Ghost Gym) - its front room, the mission (the long dark hall: the file's cup ride left out, as the other
+# Gyms' puzzles) and the pitch. After the badge: Bede at the mural, Rose disqualifies him, Sonia and the two statues.
+ST = _base("STOW_ON_SIDE")
+_letters = iter(LETTERS)
+_sdoors = {}
+for d in GEO["STOW_ON_SIDE"]["doors"]:
+    if d.get("to"):
+        _sdoors.setdefault(d["to"], (d["x"], d["y"]))
+ST["rooms"] = {}
+for _to, (_kind, _rn) in {"STOW_CENTER": ("center", "center"), "STOW_HOUSE_1": ("house", "house_1"),
+                          "STOW_HOUSE_2": ("house", "house_2"), "STOW_GYM_ALLISTER": ("gym", "gym_front")}.items():
+    _door(ST, *_sdoors[_to], _kind, _rn, _letters)
+    ST["rooms"][_rn] = _room(_to, _sdoors[_to])
+_SGYM = _sdoors["STOW_GYM_ALLISTER"]
+_sr = ST["rooms"]
+_add(_sr["center"], 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+_add(_sr["center"], 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_sr["center"], 4, 7, _say("Cafe waiter", "Waiter: A cuppa after the climb? Stow-on-Side's all stairs!",
+                               _look=STAND_INS["tr0035_00_waiter"]))
+_add(_sr["center"], 12, 11, _say("Hiker", "Route 6's ledges are murder on the knees. Worth it for the view!",
+                                 _look=STAND_INS["tr0049_00_wondervogel"], no_tag=True))
+_add(_sr["center"], 5, 11, _say("Man", "The market here sells things you won't find anywhere else in Galar.",
+                                _look=STAND_INS["tr0155_00_muscle"], no_tag=True))
+_add(_sr["house_1"], 7, 7, _say("Old lady", "The mural up the hill is older than anyone can remember. Lovely, isn't it?",
+                                _look=STAND_INS["tr0154_00_oldF"]))
+_add(_sr["house_1"], 7, 5, _say("Girl", "Grandma says the mural tells a story. I just think it's pretty!",
+                                _look=STAND_INS["tr0148_00_childrenF"]))
+_add(_sr["house_2"], 7, 7, [
+    {"text": "Cabbie", "action": "EVENT", "_look": STAND_INS["tr0149_00_youngM"], "condition": ["not:gl_st_fly"],
+     "event": {"lines": ["Cabbie: I drive a Flying Taxi! My Corviknight knows the skies of Galar like the back of its"
+                         " wing.", "Cabbie: Here - teach your own Pokemon to fly.", "{player_name} received TM06 (Fly)!"],
+               "gift_item": {"TM097": 1}, "flag": "gl_st_fly"}},
+    _say("Cabbie", "Cabbie: Off duty today. Even Corviknight needs a rest!", _look=STAND_INS["tr0149_00_youngM"],
+         condition=["gl_st_fly"]),
+])
+# The stadium's front hall (Shield's g0201): the sign-up, Ball Guy, the clerks.
+_sg = _sr["gym_front"]
+_add(_sg, 13, 10, [
+    _ev("Gym Trainer", "sheet:kx_hex_maniac.png", "galar_st_mission", ["not:has_ghost_badge"]),
+    _say("Gym Trainer", "Gym Trainer: The Ghost Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea.",
+         _look="sheet:kx_hex_maniac.png", condition=["has_ghost_badge"]),
+])
+_add(_sg, 18, 9, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_sg, 15, 21, [
+    {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_st_ball_guy"],
+     "event": {"lines": ["Ball Guy: Ball Guy on the cliffs! A Heavy Ball - for the big, heavy ones!"],
+               "gift_item": {"HEAVY_BALL": 1}, "flag": "gl_st_ball_guy"}},
+    _say("Ball Guy", "Ball Guy: Allister's Gym is spooky! Ball Guy is not scared. ...Much.", _look=BALL_GUY,
+         condition=["gl_st_ball_guy"]),
+])
+_add(_sg, 7, 15, _say("Boy", "Allister never takes his mask off. Not even to eat!", _look=STAND_INS["tr0147_00_childrenM"],
+                      no_tag=True))
+# The mission (Shield's g0202): the long hall north from the referee's end; three Gym Trainers in the dark.
+_sr["gym"] = _room("STOW_GYM_ALLISTER_MISSION", _SGYM)
+_sm = _sr["gym"]
+_sm["art"][238][17] = "v"
+_sm["exits"]["v"] = "OUT:%d,%d" % _SGYM
+_add(_sm, 14, 225, _say("Referee", "Referee: All the way up the hall, Challenger! The ghosts will try to stop you.",
+                        _look=STAFF))
+_sm["moves"], _sm["scenes"] = {}, []
+for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate((
+        (12, 165, "Gym Trainer Clive", "r", [710, 708, 710], [31, 31, 31], "Gym Trainer Clive: Boo! ...Did I scare you?",
+         "Gym Trainer Clive: I'm the one who's scared now...", "Gym Trainer Clive: Keep going. It only gets darker."),
+        (19, 109, "Gym Trainer Lynne", "l", [2031], [32], "Gym Trainer Lynne: My Corsola's been waiting a very long time...",
+         "Gym Trainer Lynne: Faded away...", "Gym Trainer Lynne: Allister's quiet, but don't underestimate him."),
+        (18, 26, "Gym Trainer Roy", "d", [93, 426], [33, 33], "Gym Trainer Roy: Last ghost before the pitch! Hehehe!",
+         "Gym Trainer Roy: Spirited away!", "Gym Trainer Roy: The pitch is just ahead. Allister's waiting."))):
+    _fl = "gym_trainer_STOW_ON_SIDE_%d" % _i
+    _add(_sm, _x, _y, {"text": _nm, "action": "EVENT", "_look": "sheet:kx_hex_maniac.png",
+                       "event": {"lines": [_intro], "flag": _fl, "battle": {
+                           "name": _nm, "class": "GYM_TRAINER", "sprite": "hex_maniac.png", "team": _team, "levels": _lv,
+                           "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
+    _sm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
+    _sm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
+                          "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+_sm["scenes"].append({"trigger": {"zone": [14, 9, 17, 14]}, "condition": ["not:has_ghost_badge"], "flag": "gl_st_field",
+                      "cast": [_cast(STAFF[6:], (16, 16), ["Referee: Mission cleared! You made it through the dark.",
+                                                         "Referee: Allister's waiting for you on the pitch."],
+                                     then="event:galar_st_pitch")]})
+# The pitch (Shield's g0210): Allister at the centre circle.
+_sr["gym_pitch"] = _room("STOW_PITCH_ALLISTER", _SGYM)   # ("gym...": the Leader's walked-Gym flow)
+_spp = _sr["gym_pitch"]
+_py = next(y for y in range(len(_spp["art"]) - 1, 0, -1) if _spp["art"][y][103] in OPEN)
+_spp["art"][_py][103] = "v"
+_spp["exits"]["v"] = "OUT:%d,%d" % _SGYM
+_add(_spp, 105, 73, [
+    {"text": "Gym", "action": "GYM", "_look": ALLISTER, "condition": ["not:has_ghost_badge"]},
+    _say("Allister", "Allister: ...You won. The ghosts like you. Ballonlea's through the Tangle.", _look=ALLISTER,
+         condition=["has_ghost_badge"]),
+])
+# Stow-on-Side itself: Route 6's corner (Cara Liss, the trainers), the town (Hop, Opal, the mural).
+_trainers(ST, [(57, 64, "Artist Duncan", "l"), (52, 74, "Model Nicola", "d"), (48, 78, "Backpacker Diane", "r"),
+               (50, 82, "Medical Team Iwan and Evelyn", "d")])
+_add(ST, 49, 82, _say("Doctor Evelyn", "Evelyn: We're on call for Challengers who push too hard. Rest when you need to!",
+                      _look="sheet:kx_nurse.png"))
+_add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:kx_scientist_f.png"})
+_add(ST, 46, 71, _say("Backpacker", "Camping's the best! Cook a curry, and your Pokemon will love you for it.",
+                      _look=STAND_INS["tr0050_00_backpacker"], no_tag=True))
+_add(ST, 34, 56, [
+    {"text": "Fossil man", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"], "condition": ["not:gl_st_drake"],
+     "event": {"lines": ["Man: I dug these up in the Wild Area. No use to me - take them to Cara Liss on Route 6!",
+                         "{player_name} received 2 Fossilized Drakes!"],
+               "gift_item": {"FOSSILIZED_DRAKE": 2}, "flag": "gl_st_drake"}},
+    _say("Fossil man", "Man: Cara Liss sticks two fossils together. Whatever comes out, comes out!",
+         _look=STAND_INS["tr0151_00_middleM"], condition=["gl_st_drake"]),
+])
+_add(ST, 28, 57, {"text": "Market", "action": "SHOP", "_look": STAND_INS["tr0152_00_middleF"]})
+_add(ST, 9, 30, [
+    {"text": "Man", "action": "EVENT", "_look": STAND_INS["tr0149_00_youngM"], "condition": ["not:gl_st_trade"],
+     "event": {"lines": ["Man: My Impidimp, Peepers, keeps playing tricks. I'd love a calm Maractus. Trade?"],
+               "trade": {"want": 556, "give": 859}, "flag": "gl_st_trade",
+               "fail": ["Man: No Maractus? They dance about in the Wild Area, I hear."],
+               "done": ["Man: Ahh, peace and quiet. Mind Peepers - he bites!"]}},
+    _say("Man", "Man: Maractus just sways all day. Lovely.", _look=STAND_INS["tr0149_00_youngM"],
+         condition=["gl_st_trade"]),
+])
+_folk(ST, "STOW_ON_SIDE", skip=("z_t0501_HORIDASHI_01", "z_t0501_HORIDASHI_02", "z_t0501_INFANT_M_1"))
+for _x, _y, _f, _g, _nm in ((49, 70, "gl_st_tm15", {"TM055": 1}, "TM15 (Dig)"),
+                            (45, 78, "gl_st_clay", {"LIGHT_CLAY": 1}, "a Light Clay"),
+                            (58, 77, "gl_st_tm30", {"TM239": 1}, "TM30 (Steel Wing)"),
+                            (22, 61, "gl_st_helmet", {"ROCKY_HELMET": 1}, "a Rocky Helmet"),
+                            (38, 52, "gl_st_dusk", {"DUSK_STONE": 1}, "a Dusk Stone"),
+                            (15, 52, "gl_st_tm74", {"TM045": 1}, "TM74 (Venoshock)")):
+    _ball(ST, _x, _y, _f, _g, _nm)
+# (The Rocky Helmet and TM30 sit by their spots - the lower tier and the clifftop are cut off in the walk grid.)
+# (Left out: the Cracked Pot at 32,52 - no Sinistea pots in the game yet.)
+ST["hidden"] = {"44,74": "FOSSILIZED_FISH", "57,79": "RARE_CANDY", "51,75": "RARE_BONE", "25,64": "RARE_BONE",
+                "20,56": "X_SP_ATK", "3,32": "MAX_REVIVE", "22,52": "METAL_COAT"}
+ST["scenes"] = [
+    {"trigger": {"zone": [23, 45, 27, 50]}, "condition": ["not:defeated_hop_stow"], "flag": "gl_st_hop_s",
+     "cast": [_cast("gl_hop.png", (25, 44), ["Hop: There you are! I've been training non-stop since Route 6.",
+                                            "Hop: I've switched up my whole team. Let me show you!"],
+                    then="event:galar_hop_stow")]},
+    {"trigger": {"zone": [23, 45, 27, 50]}, "condition": ["defeated_hop_stow", "not:gl_st_opal"], "flag": "gl_st_opal_s",
+     "cast": [_cast(OPAL[6:], (25, 51), ["Opal: Oh, it's you again, dearie."], then="event:galar_st_opal")]},
+    {"trigger": {"zone": [8, 8, 17, 17]}, "condition": ["has_ghost_badge", "not:defeated_bede_stow"], "flag": "gl_st_bede_s",
+     "cast": [_cast(BEDE[6:], (12, 12), ["Bede: You again. The Chairman wants Wishing Pieces, and there are some under"
+                                        " this mural.", "Bede: So I'm going to dig them out. Get in my way and I'll"
+                                        " crush you too."], then="event:galar_bede_stow")]},
+    {"trigger": {"zone": [8, 8, 17, 17]}, "condition": ["defeated_bede_stow", "not:saw_stow_murals"],
+     "flag": "gl_st_mural_s",
+     "cast": [_cast(ROSE[6:], (11, 13), ["Chairman Rose: What on earth is going on here?"], leave=[9, 30]),
+              _cast("gl_oleana.png", (11, 14), ["Oleana: Bede. Come with us. Now."], leave=[9, 30]),
+              _cast(SONIA[6:], (14, 14), ["Sonia: Wait - look at the wall!"], then="event:galar_st_mural")]},
+]
+
+# ====================================================================================================== Glimwood Tangle
+# The glowing forest east of the stadium, to Ballonlea (Shield's a_d0401). Three trainers; Team Yell's pair at the
+# crossroads left out (they're only scenery in the file). Impidimp and Morgrem wander here.
+TG = _base("GLIMWOOD_TANGLE")
+_trainers(TG, [(6, 33, "Cook Derek", "d"), (11, 22, "Madame Judy", "d"),
+               (22, 25, "Daring Couple Robert and Jacqueline", "l")])
+_add(TG, 22, 24, _say("Jacqueline", "Jacqueline: Robert said this forest was romantic. It's just spooky!",
+                      _look="sheet:kx_beauty.png"))
+for _x, _y, _f, _g, _nm in ((9, 28, "gl_tg_powder", {"BRIGHT_POWDER": 1}, "Bright Powder"),
+                            (22, 29, "gl_tg_root", {"BIG_ROOT": 1}, "a Big Root"),
+                            (12, 26, "gl_tg_tm24", {"TM238": 1}, "TM24 (Snore)"),
+                            (10, 19, "gl_tg_hyper", {"HYPER_POTION": 2}, "2 Hyper Potions"),
+                            (11, 14, "gl_tg_tm56", {"TM060": 1}, "TM56 (U-turn)")):
+    _ball(TG, _x, _y, _f, _g, _nm)
+TG["hidden"] = {"21,33": "FULL_HEAL", "6,19": "LUMINOUS_MOSS"}
+
+# ============================================================================================================ Ballonlea
+# The village of glowing mushrooms (Shield's a_0701). Breeder Elena (her Dottler's Eviolite), the old lady's TM42; Marnie
+# and Ball Guy in the stadium; Opal's Gym: three rooms, a Gym Trainer each (Opal's quiz left out), then the pitch. After the
+# badge Opal flies you to Hammerlocke to fetch Bede, her new successor.
+BL = _base("BALLONLEA")
+_letters = iter(LETTERS)
+_bdoors = {}
+for d in GEO["BALLONLEA"]["doors"]:
+    if d.get("to"):
+        _bdoors.setdefault(d["to"], (d["x"], d["y"]))
+BL["rooms"] = {}
+for _to, (_kind, _rn) in {"BALLONLEA_CENTER": ("center", "center"), "BALLONLEA_STADIUM": ("stadium", "stadium"),
+                          "BALLONLEA_HOUSE_1": ("house", "house_1"), "BALLONLEA_HOUSE_2": ("house", "house_2")}.items():
+    _door(BL, *_bdoors[_to], _kind, _rn, _letters)
+    BL["rooms"][_rn] = _room(_to, _bdoors[_to])
+_BSTAD = _bdoors["BALLONLEA_STADIUM"]
+_br = BL["rooms"]
+_add(_br["center"], 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+_add(_br["center"], 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_br["center"], 4, 7, _say("Cafe waiter", "Waiter: Glowing mushroom tea? It's a Ballonlea speciality!",
+                               _look=STAND_INS["tr0035_00_waiter"]))
+_add(_br["center"], 5, 11, _say("Old lady", "Opal's been the Gym Leader here longer than I've been alive. Or so it feels!",
+                                _look=STAND_INS["tr0154_00_oldF"], no_tag=True))
+_add(_br["center"], 7, 11, _say("Girl", "The mushrooms glow at night. And in the day. They always glow!",
+                                _look=STAND_INS["tr0146_00_infantF"], no_tag=True))
+_add(_br["house_1"], 7, 5, _say("Old man", "Opal's looking for someone to take over. She says it needs a certain pink"
+                                " something.", _look=STAND_INS["tr0153_00_oldM"]))
+_add(_br["house_1"], 3, 2, _say("Girl", "Fairy types are cute AND strong. Like me!", _look=STAND_INS["tr0146_00_infantF"]))
+_add(_br["house_2"], 11, 5, [
+    {"text": "Breeder Elena", "action": "EVENT", "_look": STAND_INS["tr0043_00_breederF"], "condition": ["not:gl_bl_elena"],
+     "event": {"lines": ["Elena: My Dottler's still little, but it's tough. Battle us?"], "flag": "gl_bl_elena",
+               "battle": {"name": "Pokemon Breeder Elena", "class": "BREEDER", "sprite": "exdy_pokemonbreeder_f.png",
+                          "team": [825], "levels": [30], "rewards": {"balls": 1, "EVIOLITE": 1},
+                          "dialogue": {"player_won": ["Elena: An Eviolite makes a Pokemon that can still evolve much"
+                                                      " tougher. Take it!"]}}}},
+    _say("Breeder Elena", "Elena: Dottler will evolve one day. Till then, the Eviolite keeps it safe.",
+         _look=STAND_INS["tr0043_00_breederF"], condition=["gl_bl_elena"]),
+])
+_add(_br["house_2"], 4, 3, [
+    {"text": "Old lady", "action": "EVENT", "_look": STAND_INS["tr0154_00_oldF"], "condition": ["not:gl_bl_tm42"],
+     "event": {"lines": ["Old lady: Hit back twice as hard when they hit you first. That's my motto!",
+                         "{player_name} received TM42 (Revenge)!"], "gift_item": {"TM243": 1}, "flag": "gl_bl_tm42"}},
+    _say("Old lady", "Old lady: Never let them get the last word, dearie.", _look=STAND_INS["tr0154_00_oldF"],
+         condition=["gl_bl_tm42"]),
+])
+# The stadium's front hall (Shield's g0101 at Ballonlea): the sign-up, Marnie, Ball Guy, the Eevee girl's trade.
+_bs = _br["stadium"]
+_add(_bs, 13, 10, [
+    _ev("Gym Trainer", "sheet:kx_fairy_tale_girl.png", "galar_bl_mission", ["not:has_fairy_badge"]),
+    _say("Gym Trainer", "Gym Trainer: The Fairy Badge! Opal was ever so pleased.", _look="sheet:kx_fairy_tale_girl.png",
+         condition=["has_fairy_badge"]),
+])
+_add(_bs, 18, 9, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_bs, 11, 22, _say("Marnie", "Marnie: Opal's Gym asks you questions mid-battle. Weird, yeah? Here - my League Card.",
+                       _look="sheet:gl_marnie.png", condition=["not:has_fairy_badge"]))
+_add(_bs, 15, 21, [
+    {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_bl_ball_guy"],
+     "event": {"lines": ["Ball Guy: Ball Guy in the glowing woods! A Love Ball - for Pokemon in love!"],
+               "gift_item": {"LOVE_BALL": 1}, "flag": "gl_bl_ball_guy"}},
+    _say("Ball Guy", "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!", _look=BALL_GUY,
+         condition=["gl_bl_ball_guy"]),
+])
+_add(_bs, 4, 12, [
+    {"text": "Girl", "action": "EVENT", "_look": STAND_INS["tr0148_00_childrenF"], "condition": ["not:gl_bl_trade"],
+     "event": {"lines": ["Girl: I've got a Yamask from far away. I'd love a Galar one! Swap with me?"],
+               "trade": {"want": 2037, "give": 562}, "flag": "gl_bl_trade",
+               "fail": ["Girl: No Galarian Yamask? They hide on Route 6, by the ruins."],
+               "done": ["Girl: Look at its tail! Thank you!"]}},
+    _say("Girl", "Girl: My new Yamask carries its mask everywhere!", _look=STAND_INS["tr0148_00_childrenF"],
+         condition=["gl_bl_trade"]),
+])
+# Opal's Gym: three rooms the same shape (Shield's g0102-g0104), a Gym Trainer in each; the first room's door leads on.
+_br["gym"] = _room("BALLONLEA_GYM_1", _BSTAD, links=[("BALLONLEA_GYM_2", "gym_2")])
+_br["gym_2"] = _room("BALLONLEA_GYM_2", _BSTAD, links=[("BALLONLEA_GYM_1", "gym")])
+_br["gym_3"] = _room("BALLONLEA_GYM_3", _BSTAD)
+for _i, (_rn, _nm, _team, _lv, _intro, _won, _done) in enumerate((
+        ("gym", "Gym Trainer Annette", [682, 685], [34, 34], "Gym Trainer Annette: Opal's watching! Let's be fabulous!",
+         "Gym Trainer Annette: Not pink enough, I suppose...", "Gym Trainer Annette: Through the door - the next room!"),
+        ("gym_2", "Gym Trainer Teresa", [684, 683], [34, 34], "Gym Trainer Teresa: Sweet and fragrant - and fierce!",
+         "Gym Trainer Teresa: Melted like sugar...", "Gym Trainer Teresa: One more room, then Opal herself."),
+        ("gym_3", "Gym Trainer Theodora", [860, 282], [35, 35], "Gym Trainer Theodora: Last test before Madam Opal!",
+         "Gym Trainer Theodora: Well answered, Challenger.", "Gym Trainer Theodora: Opal's waiting on the pitch."))):
+    _g = _br[_rn]
+    _g["art"][25][4] = "v"
+    _g["exits"]["v"] = "OUT:%d,%d" % _BSTAD
+    _fl = "gym_trainer_BALLONLEA_%d" % _i
+    _add(_g, 26, 22, {"text": _nm, "action": "EVENT", "_look": "sheet:kx_fairy_tale_girl.png",
+                      "event": {"lines": [_intro], "flag": _fl, "battle": {
+                          "name": _nm, "class": "GYM_TRAINER", "sprite": "exdy_fairytalegirl.png", "team": _team,
+                          "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
+    _g["moves"] = {"26,22": {"m": "face", "d": "l", "s": 4}}
+    _g["scenes"] = [{"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
+                     "flag": _fl + "_spotted", "flag_condition": "not " + _fl}]
+_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions.",
+                             _look=OPAL))
+_add(_br["gym"], 6, 21, _say("Referee", "Referee: Beat the Gym Trainer in each room to move on!", _look=STAFF))
+_br["gym"]["barred"] = [{"tiles": [[11, 21]], "look": "unseen", "until": {"condition": ["gym_trainer_BALLONLEA_0"]},
+                         "lines": ["(The door's shut. Beat this room's Gym Trainer first!)"]}]
+_br["gym_2"]["scenes"].append({"trigger": {"zone": [1, 18, 33, 25]}, "condition": ["gym_trainer_BALLONLEA_1",
+                               "not:gym_trainer_BALLONLEA_2"], "flag": "gl_bl_room3",
+                               "cast": [_cast(OPAL[6:], (18, 22), ["Opal: Hm. Not bad at all."],
+                                              then="event:galar_bl_room3")]})
+_add(_br["gym_3"], 31, 18, _say("Referee", "Referee: The last room! Then the pitch.", _look=STAFF))
+_br["gym_3"]["scenes"].append({"trigger": {"zone": [1, 18, 33, 25]}, "condition": ["gym_trainer_BALLONLEA_2",
+                               "not:has_fairy_badge"], "flag": "gl_bl_field",
+                               "cast": [_cast(STAFF[6:], (31, 19), ["Referee: Mission cleared!",
+                                                                    "Referee: Opal's waiting for you on the pitch."],
+                                              then="event:galar_bl_pitch")]})
+_br["gym_pitch"] = _room("BALLONLEA_PITCH", _BSTAD)   # ("gym...": the Leader's walked-Gym flow)
+_bpp = _br["gym_pitch"]
+_py = next(y for y in range(len(_bpp["art"]) - 1, 0, -1) if _bpp["art"][y][103] in OPEN)
+_bpp["art"][_py][103] = "v"
+_bpp["exits"]["v"] = "OUT:%d,%d" % _BSTAD
+_add(_bpp, 104, 74, [
+    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge"]},
+    _say("Opal", "Opal: Pink! You've a little pink in you after all, dearie.", _look=OPAL, condition=["has_fairy_badge"]),
+])
+# Ballonlea itself.
+_folk(BL, "BALLONLEA")
+_add(BL, 5, 27, _say("Artist", "Artist: The mushrooms' glow changes every hour. I'll never finish this painting!",
+                     _look="sheet:kx_artist_m.png", no_tag=True))
+_ball(BL, 21, 26, "gl_bl_tm21", {"TM085": 1}, "TM21 (Rest)")
+BL["hidden"] = {"19,28": "BALM_MUSHROOM", "8,25": "BIG_MUSHROOM"}
+BL["scenes"] = [
+    {"trigger": {"zone": [14, 5, 18, 12]}, "condition": ["has_fairy_badge", "not:gl_bl_ride"], "flag": "gl_bl_ride_s",
+     "cast": [_cast(OPAL[6:], (16, 7), ["Opal: There you are, dearie. A word."], then="event:galar_bl_ride")]},
+]
+# Back in Hammerlocke with Opal: she takes Bede on as her successor; Sonia, a blast from the stadium, Leon, Hop.
+HL["scenes"].append(
+    {"trigger": {"zone": [78, 36, 92, 44]}, "condition": ["gl_bl_ride", "not:gl_hl_opal"], "flag": "gl_hl_opal",
+     "cast": [_cast(OPAL[6:], (82, 40), ["Opal: Bede. You've been disqualified, I hear. Good. You're coming with me.",
+                                         "Opal: I'll make a Fairy-type Gym Leader of you yet."], leave=[85, 24]),
+              _cast(BEDE[6:], (83, 41), ["Bede: ...Fine. But only until I'm back in the Chairman's good books."],
+                    leave=[85, 24]),
+              _cast(SONIA[6:], (86, 41), ["Sonia: Did you hear that? Something went BOOM in the stadium!"]),
+              _cast("gl_leon.png", (88, 40), ["Leon: That was the power plant under the stadium. Nobody's hurt - I"
+                                             " checked.", "Leon: Keep your Challenge going. Route 7's east of the"
+                                             " city."], leave=[100, 21]),
+              _cast("gl_hop.png", (87, 42), ["Hop: Five badges! I'm right behind you, mate. Route 7 - race you!"],
+                    leave=[100, 21])]})
+
+
 # ================================================================================================================ joins
 _link("POSTWICK", PW, "ROUTE_1", R1)
 _link("ROUTE_1", R1, "WEDGEHURST", WH)
@@ -1676,6 +2020,20 @@ MO["barred"] = [{"tiles": [[x, y] for y, r in enumerate(MO["art"]) for x, c in e
 MO["barred"].append({"tiles": [[x, y] for y, r in enumerate(MO["art"]) for x, c in enumerate(r) if c == ">"],
                      "look": "unseen", "until": {"condition": ["gl_m2_kabu"]},
                      "lines": ["(The road east is closed for works. Galar Mine No. 2 comes out this way, they say.)"]})
+_link("STOW_ON_SIDE", ST, "ROUTE_6", R6)
+# Stow-on-Side's east gate to Glimwood Tangle, and the Tangle's north end to Ballonlea (warps both ways in the file); the
+# Tangle opens once the mural scene's over (Bulbapedia, part 11).
+for _a, _ak, _ach, _b, _bk, _bch in ((ST, "STOW_ON_SIDE", "t", TG, "GLIMWOOD_TANGLE", "s"),
+                                     (TG, "GLIMWOOD_TANGLE", "b", BL, "BALLONLEA", "t")):
+    _ax, _ay = _door_of(_ak, _bk)
+    _bx, _by = _door_of(_bk, _ak)
+    _a["art"][_ay][_ax], _b["art"][_by][_bx] = _ach, _bch
+    _a["exits"][_ach], _b["exits"][_bch] = _bk, _ak
+    _a["edge_to"]["%d,%d" % (_ax, _ay)] = [_bx, _by]
+    _b["edge_to"]["%d,%d" % (_bx, _by)] = [_ax, _ay]
+ST["barred"] = [{"tiles": [list(_door_of("STOW_ON_SIDE", "GLIMWOOD_TANGLE"))], "look": "unseen",
+                 "until": {"condition": ["saw_stow_murals"]},
+                 "lines": ["(League staff: Glimwood Tangle is for Challengers with Allister's badge. Mind the mushrooms!)"]}]
 # Route 5 opens with the Grass Badge (Bulbapedia, part 6).
 TF["barred"] = [{"tiles": [[x, y] for y, r in enumerate(TF["art"]) for x, c in enumerate(r) if c == ">"],
                  "look": "unseen", "until": {"condition": ["has_grass_badge"]},
@@ -1686,13 +2044,16 @@ WA["barred"] = [{"tiles": [[x, y] for y, r in enumerate(WA["art"]) for x, c in e
                  "lines": ["(League staff: The north of the Wild Area is open to Challengers with three badges.)"]}]
 
 # The stadiums' own names over their doors (walk_town's LABELS calls every "stadium" Pummelo Stadium, the Orange Islands').
-for _m, _nm in ((MO, "MOTOSTOKE STADIUM"), (TF, "TURFFIELD STADIUM"), (HU, "HULBURY STADIUM"), (HL, "HAMMERLOCKE STADIUM")):
+for _m, _nm in ((MO, "MOTOSTOKE STADIUM"), (TF, "TURFFIELD STADIUM"), (HU, "HULBURY STADIUM"), (HL, "HAMMERLOCKE STADIUM"),
+                 (BL, "BALLONLEA STADIUM")):
     _m["labels"] = {"stadium": _nm}
 MO["labels"]["gym"] = "MOTOSTOKE GYM"
+ST["labels"] = {"gym": "STOW-ON-SIDE STADIUM"}
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
-        "GALAR_MINE_NO_2": M2, "MOTOSTOKE_OUTSKIRTS": MOO, "WILD_AREA_NORTH": WN, "HAMMERLOCKE": HL}
+        "GALAR_MINE_NO_2": M2, "MOTOSTOKE_OUTSKIRTS": MOO, "WILD_AREA_NORTH": WN, "HAMMERLOCKE": HL,
+        "GALAR_ROUTE_6": R6, "STOW_ON_SIDE": ST, "GLIMWOOD_TANGLE": TG, "BALLONLEA": BL}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
