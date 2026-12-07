@@ -267,6 +267,8 @@ class Scene:
         self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
         self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
         self._covers = {}
+        self._pre = {k: data[k] for k in ("pre_hit", "pre_wh", "pre_low") if k in data.files}   # (12-07, Paldea: the arrival
+        #  work stored at export - svexport3d.prebake; holes() and walk_heights() use it when asked exactly what was stored)
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
@@ -545,6 +547,9 @@ class Scene:
         (the place's own height map) picks between a road and its kerb. Tiles cut off from the rest take their lowest."""
         import heapq
         tiles = set(tiles)
+        pre = self._pre_heights(tiles, hint, high, low)
+        if pre is not None:
+            return pre
         S = {t: self.surfaces(*t) for t in tiles}
         levels = {hint(*t) for t in tiles} if hint else set()
         if len(levels) == 1 and None not in levels:   # (one height for the whole floor: a level of a stacked room, the Gym's)
@@ -613,6 +618,27 @@ class Scene:
                 H[t] = max(v for v in ys if v - ys[0] < 1.0)
         return H
 
+    def _pre_heights(self, tiles, hint, high, low):
+        """walk_heights() as stored at export (svexport3d.prebake), when asked the same: every tile of the grid, no bridge
+        tiles, the same water tiles, no height hints. None: work it out."""
+        wh = self._pre.get("pre_wh")
+        if wh is None or high or self.zshift is not None or self.origin != (0.0, 0.0):
+            return None
+        H, W = wh.shape
+        if len(tiles) != H * W or not all(0 <= x < W and 0 <= y < H for x, y in tiles):
+            return None
+        lm = np.zeros((H, W), bool)
+        for x, y in low:
+            if not (0 <= x < W and 0 <= y < H):
+                return None
+            lm[y, x] = True
+        if not np.array_equal(lm, self._pre["pre_low"]):
+            return None
+        if hint and any(hint(x, y) is not None for x, y in tiles):
+            return None
+        ys, xs = np.nonzero(np.isfinite(wh))
+        return {(int(x), int(y)): float(wh[y, x]) for x, y in zip(xs, ys)}
+
     def covers(self, tiles):
         """True when every tile (x, y) given has the scene's ground (or a building's floor) under its middle: a scene
         exported with holes where you walk would show the sky there and drop you through it (11-21)."""
@@ -628,6 +654,9 @@ class Scene:
         the tile-by-tile test over every triangle took seconds on Alola's big towns, enough for a frame to freeze past
         the hang watch on a slower machine. The old test agreed on every map's tiles.)"""
         tiles = list(tiles)
+        hit = self._pre.get("pre_hit") if self.zshift is None and self.origin == (0.0, 0.0) else None
+        if hit is not None and all(0 <= x < hit.shape[1] and 0 <= y < hit.shape[0] for x, y in tiles):
+            return [(x, y) for x, y in tiles if not hit[y, x]]
         tris = self._flat
         if not tiles:
             return []
