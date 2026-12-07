@@ -451,6 +451,14 @@ _add(LP, 78, 46, [
          _look=NEMONA, condition=["pd_lp"]),
 ])
 
+# Mesagoza's two Centers (W, E): outdoor counters as in Scarlet (no inside), the file's own counter spots
+for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
+    _pts = {p["name"]: (p["x"], p["y"]) for p in GEO[_g]["points"] if p["kind"] == "counter"}
+    _heal = _pts["pos_talk_kaifuku_1"]
+    _shop = next(_pts[k] for k in ("pos_talk_shop_1", "pos_talk_shop") if _pts[k] != _heal)
+    _add(_m, *_heal, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
+    _add(_m, *_shop, {"text": "Shop", "action": "SHOP", "_look": CLERK})
+
 for _m in (CP, PP, IG, AR, LP, AN):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
