@@ -123,7 +123,9 @@ Not done yet (close before batch 1 is built):
 - Ground: flat green; the file's ground painting not read yet.
 - The ladder's middle is a stand-in (a template object paldea-2 can't read).
 - Music, wild tables, trainers and hidden items on the walked maps: check against the file.
-- Batch 1 block-outs asked of paldea-2 12-06, for Jordan's OK by cards.
+- Batch 1 block-outs: asked of paldea-2 12-06, then paused for the night (Jordan). Next session: paldea-2 makes
+  them (the rest of Area One, Mesagoza, Naranja Academy + rooms; outlines, cuts, sizes, scene budget), Jordan OKs by
+  cards, then export and build. Stopped at region/paldea e58310025 (all checks 0 fails; not on main, as planned).
 
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
