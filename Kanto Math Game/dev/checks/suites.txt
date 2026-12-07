@@ -393,7 +393,10 @@ galar_tools            galar    canon,report
 galar_live3d           galar    live3d
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
-galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; new batches here, under ~90 s, then a part 4)
+galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
+galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; new batches here, under ~90 s, then a part 5)
+galar_version          galar    story,after=galar_story_2   # (12-06: the Sword/Shield pick - both picks reach their own Gym Leaders (Bea/Gordie vs Allister/Melony), old saves stay Shield, version wild pools; from part 2's save)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report
+paldea_story           paldea   story,start   # (12-06: Paldea walked from a new game, part 1: the pilot (Cabo Poco to Los Platos), as Violet; writes the save part 2 starts from; keep it under ~90 s)

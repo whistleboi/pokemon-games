@@ -2192,7 +2192,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         x, y = tuple(run.player)[:2]
         rows = parts.get("rows") or []
-        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        from src.world import version_pools as _vp   # (the save's version's own tables: "wild_parts_sword", Galar 12-06)
+        _side = _vp.side(self.game.story_manager)
+        _alt = (self.area_data.get("wild_parts_" + _side.lower()) or {}) if _side else {}
+        tables = _alt.get("tables") or parts.get("tables") or {}
+        own = tables.get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
         if not own:
             return None
         from src.world import weather_fx
