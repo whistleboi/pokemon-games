@@ -3229,6 +3229,9 @@ for _m, _nm in ((MO, "MOTOSTOKE STADIUM"), (TF, "TURFFIELD STADIUM"), (HU, "HULB
     _m["labels"] = {"stadium": _nm}
 MO["labels"]["gym"] = "MOTOSTOKE GYM"
 ST["labels"] = {"gym": "STOW-ON-SIDE STADIUM"}
+# Batch 10 (12-07): the Isle of Armor - its own file, run here so it shares these helpers.
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_isle.py"), encoding="utf-8").read(),
+             "galar_isle.py", "exec"))
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
@@ -3236,7 +3239,7 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "GALAR_ROUTE_6": R6, "STOW_ON_SIDE": ST, "GLIMWOOD_TANGLE": TG, "BALLONLEA": BL,
         "GALAR_ROUTE_7": R7, "GALAR_ROUTE_8": R8, "STEAMDRIFT_WAY": SW, "CIRCHESTER": CI, "GALAR_ROUTE_9": BY,
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
-        "GALAR_ROUTE_10": R10, "WYNDON": WY}
+        "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
