@@ -178,6 +178,17 @@
  ],
  "balls": [
   {
+   "map": "CABO_POCO",
+   "x": 20,
+   "y": 31,
+   "flag": "pd_cabo_poco_1",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_1"
+  },
+  {
    "map": "AREA_ONE_NORTH",
    "x": 100,
    "y": 78,
@@ -365,6 +376,391 @@
    "src": "itemball_area01_118"
   },
   {
+   "map": "INLET_GROTTO",
+   "x": 41,
+   "y": 75,
+   "flag": "pd_inlet_grotto_1",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_119"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 20,
+   "y": 78,
+   "flag": "pd_inlet_grotto_2",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_120"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 18,
+   "y": 47,
+   "flag": "pd_inlet_grotto_3",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_121"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 31,
+   "y": 43,
+   "flag": "pd_inlet_grotto_4",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_122"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 67,
+   "y": 35,
+   "flag": "pd_inlet_grotto_5",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_123"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 10,
+   "y": 43,
+   "flag": "pd_inlet_grotto_6",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_124"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 58,
+   "y": 37,
+   "flag": "pd_inlet_grotto_7",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area01_125"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 13,
+   "y": 22,
+   "flag": "pd_inlet_grotto_8",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area01_126"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 22,
+   "y": 47,
+   "flag": "pd_inlet_grotto_9",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_127"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 52,
+   "y": 81,
+   "flag": "pd_poco_path_1",
+   "item": "HONEY",
+   "num": 1,
+   "name": "Honey",
+   "rare": false,
+   "src": "itemball_area01_128"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 36,
+   "y": 85,
+   "flag": "pd_poco_path_2",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_129"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 6,
+   "y": 51,
+   "flag": "pd_poco_path_3",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area01_130"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 8,
+   "y": 24,
+   "flag": "pd_cabo_poco_2",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area01_131"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 17,
+   "y": 83,
+   "flag": "pd_poco_path_4",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area01_15"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 64,
+   "y": 42,
+   "flag": "pd_inlet_grotto_10",
+   "item": "POKE_BALLS",
+   "num": 2,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_19"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 27,
+   "y": 39,
+   "flag": "pd_inlet_grotto_11",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area01_20"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 138,
+   "y": 66,
+   "flag": "pd_poco_path_5",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_21"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 158,
+   "y": 13,
+   "flag": "pd_cabo_poco_3",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_22"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 114,
+   "y": 69,
+   "flag": "pd_cabo_poco_4",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_23"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 110,
+   "y": 59,
+   "flag": "pd_cabo_poco_5",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area01_24"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 114,
+   "y": 35,
+   "flag": "pd_cabo_poco_6",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_25"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 67,
+   "y": 75,
+   "flag": "pd_poco_path_6",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_26"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 88,
+   "y": 39,
+   "flag": "pd_poco_path_7",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_27"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 89,
+   "y": 33,
+   "flag": "pd_poco_path_8",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_28"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 14,
+   "y": 68,
+   "flag": "pd_inlet_grotto_12",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_29"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 95,
+   "y": 89,
+   "flag": "pd_poco_path_9",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_3"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 183,
+   "y": 11,
+   "flag": "pd_poco_path_10",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_30"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 32,
+   "y": 76,
+   "flag": "pd_inlet_grotto_13",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_31"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 95,
+   "y": 25,
+   "flag": "pd_cabo_poco_7",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_32"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 98,
+   "y": 22,
+   "flag": "pd_cabo_poco_8",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_33"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 120,
+   "y": 27,
+   "flag": "pd_cabo_poco_9",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_34"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 112,
+   "y": 38,
+   "flag": "pd_cabo_poco_10",
+   "item": "IRON",
+   "num": 1,
+   "name": "Iron",
+   "rare": false,
+   "src": "itemball_area01_35"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 27,
+   "y": 47,
+   "flag": "pd_cabo_poco_11",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_36"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 31,
+   "y": 14,
+   "flag": "pd_cabo_poco_12",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_37"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 116,
+   "y": 54,
+   "flag": "pd_cabo_poco_13",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_38"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 80,
    "y": 110,
@@ -374,6 +770,17 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "itemball_area01_39"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 79,
+   "y": 69,
+   "flag": "pd_poco_path_11",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_4"
   },
   {
    "map": "AREA_ONE_ROAD",
@@ -396,6 +803,160 @@
    "name": "Potion",
    "rare": false,
    "src": "itemball_area01_41"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 105,
+   "y": 79,
+   "flag": "pd_poco_path_12",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area01_42"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 95,
+   "y": 64,
+   "flag": "pd_poco_path_13",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_43"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 84,
+   "y": 85,
+   "flag": "pd_poco_path_14",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_44"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 42,
+   "y": 67,
+   "flag": "pd_inlet_grotto_14",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area01_45"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 29,
+   "y": 60,
+   "flag": "pd_inlet_grotto_15",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area01_46"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 95,
+   "y": 83,
+   "flag": "pd_poco_path_15",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area01_47"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 146,
+   "y": 80,
+   "flag": "pd_poco_path_16",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area01_48"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 97,
+   "y": 16,
+   "flag": "pd_cabo_poco_14",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_49"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 92,
+   "y": 91,
+   "flag": "pd_poco_path_17",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area01_5"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 94,
+   "y": 57,
+   "flag": "pd_poco_path_18",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area01_50"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 168,
+   "y": 71,
+   "flag": "pd_poco_path_19",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_51"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 118,
+   "y": 77,
+   "flag": "pd_poco_path_20",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_52"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 77,
+   "y": 7,
+   "flag": "pd_inlet_grotto_16",
+   "item": "X_DEFENSE",
+   "num": 1,
+   "name": "X Defense",
+   "rare": false,
+   "src": "itemball_area01_53"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 188,
+   "y": 16,
+   "flag": "pd_poco_path_21",
+   "item": "POTION",
+   "num": 1,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area01_56"
   },
   {
    "map": "AREA_ONE_ROAD",
@@ -429,6 +990,17 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "itemball_area01_72"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 105,
+   "y": 60,
+   "flag": "pd_poco_path_22",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area01_8"
   },
   {
    "map": "AREA_ONE_ROAD",
@@ -761,6 +1333,39 @@
    "src": "itemball_area05_102"
   },
   {
+   "map": "INLET_GROTTO",
+   "x": 7,
+   "y": 19,
+   "flag": "pd_inlet_grotto_17",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area05_29"
+  },
+  {
+   "map": "CABO_POCO",
+   "x": 21,
+   "y": 31,
+   "flag": "pd_cabo_poco_15",
+   "item": "TM049",
+   "num": 1,
+   "name": "TM049",
+   "rare": true,
+   "src": "itemball_rare_area01_10"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 29,
+   "y": 2,
+   "flag": "pd_inlet_grotto_18",
+   "item": "TM047",
+   "num": 1,
+   "name": "TM047",
+   "rare": true,
+   "src": "itemball_rare_area01_14"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 147,
    "y": 45,
@@ -770,6 +1375,17 @@
    "name": "TM047",
    "rare": true,
    "src": "itemball_rare_area01_15"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 46,
+   "y": 26,
+   "flag": "pd_inlet_grotto_19",
+   "item": "TM131",
+   "num": 1,
+   "name": "TM131",
+   "rare": true,
+   "src": "itemball_rare_area01_2"
   },
   {
    "map": "LOS_PLATOS",
@@ -803,6 +1419,72 @@
    "name": "TM032",
    "rare": true,
    "src": "itemball_rare_area01_29"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 21,
+   "y": 58,
+   "flag": "pd_inlet_grotto_20",
+   "item": "TM081",
+   "num": 1,
+   "name": "TM081",
+   "rare": true,
+   "src": "itemball_rare_area01_30"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 71,
+   "y": 44,
+   "flag": "pd_poco_path_23",
+   "item": "TM113",
+   "num": 1,
+   "name": "TM113",
+   "rare": true,
+   "src": "itemball_rare_area01_31"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 10,
+   "y": 73,
+   "flag": "pd_poco_path_24",
+   "item": "TM103",
+   "num": 1,
+   "name": "TM103",
+   "rare": true,
+   "src": "itemball_rare_area01_32"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 179,
+   "y": 17,
+   "flag": "pd_poco_path_25",
+   "item": "TM096",
+   "num": 1,
+   "name": "TM096",
+   "rare": true,
+   "src": "itemball_rare_area01_5"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 14,
+   "y": 45,
+   "flag": "pd_inlet_grotto_21",
+   "item": "TM100",
+   "num": 1,
+   "name": "TM100",
+   "rare": true,
+   "src": "itemball_rare_area01_6"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 65,
+   "y": 38,
+   "flag": "pd_inlet_grotto_22",
+   "item": "TM151",
+   "num": 1,
+   "name": "TM151",
+   "rare": true,
+   "src": "itemball_rare_area01_7"
   },
   {
    "map": "MESAGOZA_WEST",
@@ -913,11 +1595,25 @@
    "biome": "prairie"
   },
   {
+   "map": "POCO_PATH",
+   "x": 81,
+   "y": 22,
+   "item": "ORAN_BERRY",
+   "biome": "prairie"
+  },
+  {
    "map": "AREA_ONE_NORTH",
    "x": 60,
    "y": 76,
    "item": "TINY_MUSHROOM",
    "biome": "forest"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 74,
+   "y": 38,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "AREA_ONE_ROAD",
@@ -948,10 +1644,38 @@
    "biome": "prairie"
   },
   {
+   "map": "POCO_PATH",
+   "x": 145,
+   "y": 78,
+   "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 14,
+   "y": 26,
+   "item": "ORAN_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 39,
+   "y": 85,
+   "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
    "map": "AREA_ONE_ROAD",
    "x": 152,
    "y": 110,
    "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 100,
+   "y": 59,
+   "item": "ORAN_BERRY",
    "biome": "prairie"
   },
   {
@@ -976,10 +1700,38 @@
    "biome": "forest"
   },
   {
+   "map": "INLET_GROTTO",
+   "x": 66,
+   "y": 14,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 68,
+   "y": 41,
+   "item": "RAWST_BERRY",
+   "biome": "prairie"
+  },
+  {
    "map": "AREA_ONE_NORTH",
    "x": 17,
    "y": 108,
    "item": "ASPEAR_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 48,
+   "y": 54,
+   "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "POCO_PATH",
+   "x": 61,
+   "y": 73,
+   "item": "PECHA_BERRY",
    "biome": "prairie"
   },
   {
@@ -1001,6 +1753,13 @@
    "x": 123,
    "y": 26,
    "item": "CHERI_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "INLET_GROTTO",
+   "x": 74,
+   "y": 16,
+   "item": "LEPPA_BERRY",
    "biome": "prairie"
   },
   {
@@ -1035,6 +1794,7 @@
   "hidden AREA_ONE_ROAD 108,87: area 1 lake has no draw table",
   "hidden AREA_ONE_ROAD 83,87: area 1 town has no draw table",
   "hidden AREA_ONE_NORTH 145,6: area 1 riverside has no draw table",
-  "hidden AREA_ONE_NORTH 86,8: area 1 riverside has no draw table"
+  "hidden AREA_ONE_NORTH 86,8: area 1 riverside has no draw table",
+  "hidden CABO_POCO 184,27: area 24 ocean has no draw table"
  ]
 }

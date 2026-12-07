@@ -667,7 +667,7 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 # stand facing as in the file. Prize money is the engine's class rate (the file's own rates are in the json).
 _CONTENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_content.json"),
                           encoding="utf-8"))
-_BY_GEO = {"INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
+_BY_GEO = {"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
            "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
@@ -695,6 +695,12 @@ for _b in _CONTENT["balls"]:
     _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
     _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
     _ball(_BY_GEO[_b["map"]], _b["x"], _b["y"], _b["flag"], _gift, _nm.replace("é", "e"))
+# Nemona's house drew flat: four floor tiles by the side walls (row 2) have no floor triangles under their middles,
+# so the live scene's "covers" test failed. Shut them and the whole house is drawn in Scarlet's 3D.
+_NH = CP["rooms"]["nemona_house"]
+for _x, _y in ((1, 2), (2, 2), (3, 2), (28, 2)):
+    if _NH["art"][_y][_x] == ".":
+        _NH["art"][_y][_x] = "c"
 for _h in _CONTENT["hidden"]:
     _m = _BY_GEO[_h["map"]]
     _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
