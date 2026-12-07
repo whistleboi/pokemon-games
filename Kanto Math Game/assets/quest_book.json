@@ -941,6 +941,12 @@
       {"mission": "paldea_m6", "title": "Trouble on the Stairs", "say": "Team Star at the top of the stairs, a Tera Orb from Nemona, and Penny, who'd rather not be noticed."},
       {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
       {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
+    ]},
+    {"title": "Victory Road", "chapters": [
+      {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."}
+    ]},
+    {"title": "Path of Legends", "chapters": [
+      {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."}
     ]}
   ]
 }
