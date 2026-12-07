@@ -11,6 +11,9 @@
 import json, os, copy
 _src = open("dev/checks/johto_playthrough_body.py", encoding="utf-8").read()
 _src = _src.replace('OUT = os.path.join(S, "johto_playthrough")', 'OUT = os.path.join(S, "johto_played")')   # (its own folder)
+_pf = 'PT_FROM = "" if PT_FULL else os.environ.get("PT_FROM", FROM)'
+assert _src.count(_pf) == 1
+_src = _src.replace(_pf, 'PT_FROM = ""   # (johto_played: a new game - never the FROM save of the playthrough, which lives in its own folder; Checks 12-07)')
 exec(_src[_src.index("import glob, json, time"):_src.index("def play_through():")])   # (a new Johto game, and the playthrough's driver)
 _km = open("dev/checks/kanto_maps_body.py", encoding="utf-8").read()
 exec(_km[_km.index("def _fight(b, n=8000):"):_km.index("# ---- the Hall of Fame")])   # (a battle fought as a player would)
@@ -158,9 +161,16 @@ for _p in [os.path.join(_main, "game_data_1.json.bak")]:
     try:
         ok = g.load_game_data()
         story = g.story_manager
+        # (Checks 12-07: Jordan plays on in this save - on 12-07 it stood in Kalos's Geosenge Town, its version screen up.
+        #  As sinnoh_played sets it down in Twinleaf, it travels home to Ecruteak the game's own way: prepare_travel
+        #  switches to Johto's party, PC and Bag.)
+        _was = story.current_area_key
+        _to, _ = story.prepare_travel("ECRUTEAK_CITY")
+        story.current_area_key, g.walk_town_pos, g.walk_town_room = _to, None, None
+        g.change_state(CityState(g))
         st = settle()
-        check(ok and is_map(st) and story.current_area_key == _d["story"].get("current_area_key") and story.player_team,
-              f"{os.path.basename(_p)}: Continue lands on the walked map where it was saved ({story.current_area_key}, {type(st).__name__}, {len(story.player_team)} in the party)")
+        check(ok and is_map(st) and story.current_area_key == "ECRUTEAK_CITY" and story.player_team,
+              f"{os.path.basename(_p)}: loads (saved in {_was}) and, home in Ecruteak, stands on the walked map ({story.current_area_key}, {type(st).__name__}, {len(story.player_team)} in Johto's party)")
         exec(open("dev/checks/reach_lib.py", encoding="utf-8").read())
         _jo = {}
         exec(open("dev/builders/town_maps/johto.py", encoding="utf-8").read(), _jo)
