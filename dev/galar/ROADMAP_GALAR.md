@@ -360,7 +360,8 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Left out: trainer Dynamax + the Toxic Spikes / Psychic Terrain cheats (narrated), the trial Slowpoke's +6 Speed,
   G-Max Factor, daily rematches, Hyde's Porygon, Isle item balls, per-zone wild tables, outer sea maps, Galarica /
   Lady Clear / Regina. Journal's dlc_ioa still waits for beat_galar_champion (-> region-journal).
-- Next, in order: (1) batch 11, the Crown Tundra story; (2) Isle / Tundra cameras from the v1.3.2 update's
+- Next, in order: (1) batch 11, the Crown Tundra story (its checks in a new galar_story_7 - part 6 is at 83 s, Checks 12-07;
+  if it should start from the Isle's end, add part 6 to SP_PARTS + gs_write_save(6)); (2) Isle / Tundra cameras from the v1.3.2 update's
   area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17,
   19/20, 24, 34-36: ask Jordan).
 
