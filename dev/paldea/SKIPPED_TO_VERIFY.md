@@ -103,3 +103,21 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Klawf: two battles at Scarlet's nushi_iwa spots (Lv16, then Lv16 with a +1 Attack/Defense aura after the Herba Mystica). Its moves are its level-up moves, not checked against the file's Titan set.
 - After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines.
 - Nemona on Katy's court talks only; there's no battle. Her lines are ours, not the file's champ events.
+
+## Batch 3 build (paldea-2, 12-07)
+- Brassius's Gym lobby (a_t04_g01): in this copy of Scarlet the room is a single vertex-coloured placeholder model (plan_vc) with no textures and no collision file. Its walk grid comes from that model's own faces, so it's drawn plain beige. To check: find the lobby the game really draws (perhaps another room's scene), or use a stand-in.
+- Artazon's music: SET_STATE_EAST_T04 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays the Los Platos town track (south_town) for now; the houses and the sandwich shop do too.
+- The Segin base plays West Province Area One's field track (west_mountain). The file's area table gives the base no music of its own; the base's event music (Star Barrage, VS_AJITO) is region-paldea's.
+- The Segin base: its outline runs through open ground (barricades only by the gates). Every seam tile more than 12 tiles from the file's two gate exits is shut on both sides, so the base is walled by an unseen line on its outline (410 tiles). Check this against Scarlet's own fence.
+- The sandwich shop is a talk-only counter. Sandwich making is not built.
+- The Artazon houses (a_t04_i01-03) are shut in Scarlet. Ours use the file's a_t04_i01 inside (a_com_house_a02) for all three, with our own people.
+- The cafe, bakery, canned-food shop and restaurants' doors in Artazon: not opened (no rooms, no door menus yet).
+- 12 of the 30 Sunflora and 6 of the 7 Sunflora pots sit on shut tiles (roofs, hedges, the pots' own models). batch3_spots_tiles.json gives each one's nearest open tile.
+- West Province Area One's split line follows cliff bands (west_one_split.json: 5 walkable 4 m cells cross it, against 204 on a straight line at north 2200). The two halves meet on 26-29 seam tiles, all around x 614-698.
+- Area Four's Center and West One's south-west Center sit on an outline: their shop counters fell in the next map. Each has one nurse, with the clerk standing on the other nurse spot.
+- One Area Three ball (itemball_area15_19, old flag pd_area_three_129) is now in Artazon under a new flag. The other Area Three balls keep their flags: paldea_content now reuses a ball's flag.
+- Items we don't have (Tera Shards, Mints, evolution stones, Cracked Pot): skipped balls in paldea_content.json "skipped".
+- Hidden spots with no draw table in the file: Area Five mountain / ocean; Area Three prairie / riverside (area 8 has a rocky_area table only); West One rocky_area / beach / ruins / ocean (area 9 has mountain and riverside only). Listed in paldea_content.json "skipped".
+- New trainer classes' stand-in art: researcher (exdy_scientist_m, kx_scientist_m), dragon tamer (dragon_tamer, kx_ace_m), taxi driver (sd_cabbie, kx_man_2), school children (school_kid_m/f, kx_school_boy_t / kx_school_girl_t), senior student f (exdy_schoolgirl, kx_schoolgirl).
+- Wild pools: Scarlet's area tables 5, 7 and 9 (version S), at the levels' median (16, 18, 16). As in Batch 2, the file's biomes and time of day are not used.
+- The Open Sky den: fought outdoors at the file's spot, as Klawf was. The file's a_w09_nushi room is not built.

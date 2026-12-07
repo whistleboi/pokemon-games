@@ -13,7 +13,13 @@
   "PALDEA_ACADEMY": "c01",
   "PALDEA_AREA_TWO": "south_normal",
   "PALDEA_AREA_THREE": "south_normal",
-  "PALDEA_AREA_ONE_EAST": "south_normal"
+  "PALDEA_AREA_ONE_EAST": "south_normal",
+  "PALDEA_ARTAZON": "south_town",
+  "PALDEA_SEGIN_BASE": "west_mountain",
+  "PALDEA_AREA_FOUR": "south_normal",
+  "PALDEA_AREA_FIVE": "south_normal",
+  "PALDEA_WEST_ONE_NORTH": "west_mountain",
+  "PALDEA_WEST_ONE_SOUTH": "west_mountain"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -29,7 +35,12 @@
   "PALDEA_AREA_TWO:house_1": "south_town",
   "PALDEA_AREA_TWO:house_2": "south_town",
   "PALDEA_AREA_TWO:house_3": "south_town",
-  "PALDEA_AREA_TWO:house_4": "south_town"
+  "PALDEA_AREA_TWO:house_4": "south_town",
+  "PALDEA_ARTAZON:gym": "gym_front_in_east",
+  "PALDEA_ARTAZON:house_1": "south_town",
+  "PALDEA_ARTAZON:house_2": "south_town",
+  "PALDEA_ARTAZON:house_3": "south_town",
+  "PALDEA_ARTAZON:sandwich": "south_town"
  },
  "kinds": {}
 }
