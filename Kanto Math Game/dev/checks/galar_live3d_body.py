@@ -45,7 +45,7 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
                   ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
                   ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit"),
-                  ("WEALD_SHRINE", "weald_shrine")):
+                  ("WEALD_SHRINE", "weald_shrine"), ("ISLE_OF_ARMOR_NORTH", "isle_north"), ("ISLE_OF_ARMOR_SOUTH", "isle_south")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -160,5 +160,14 @@ check(sum(r.count(".") for r in _geo["BATTLE_TOWER_ROOM"]["rows"]) > 10000 and s
       "the Battle Tower's battle room and the train car are open floor (no doors in the file: the game moves you there)")
 check("WEALD_SHRINE" in {d.get("to") for d in _geo["SLUMBERING_WEALD"]["doors"]} and "BATTLE_TOWER" in {d.get("to") for d in _geo["ROSE_TOWER_PLAZA"]["doors"]},
       "the Weald leads on to its shrine; Rose Tower's plaza door also leads to the Battle Tower")
+
+print("12) batch 10: the Isle of Armor (the v1.3.2 update) - two maps along z 370, the station, the Master Dojo, both towers")
+_field_batch("a_wr0201", 2, 1, least=3000)   # (north 19,438 + south 3,798 in their main pieces; one piece across both)
+_rooms([("ARMOR_STATION", "ISLE_OF_ARMOR_SOUTH"), ("MASTER_DOJO", "ISLE_OF_ARMOR_SOUTH"), ("TOWER_OF_WATERS_1", "ISLE_OF_ARMOR_NORTH"),
+        ("TOWER_OF_DARKNESS_1", "ISLE_OF_ARMOR_NORTH")])
+_tw = [_geo["TOWER_OF_WATERS_%d" % i] for i in range(1, 6)] + [_geo["TOWER_OF_DARKNESS_%d" % i] for i in range(1, 6)]
+check(all(any(d.get("to") == ("TOWER_OF_%s_%d" % (t, i + 1)) for d in _geo["TOWER_OF_%s_%d" % (t, i)]["doors"])
+          for t in ("WATERS", "DARKNESS") for i in range(1, 5)) and "MASTER_DOJO_2" in {d.get("to") for d in _geo["MASTER_DOJO"]["doors"]},
+      "both towers climb floor by floor (1 -> 5); the Master Dojo opens on its yard")
 
 print(f"\n##### {len(fails)} failures")
