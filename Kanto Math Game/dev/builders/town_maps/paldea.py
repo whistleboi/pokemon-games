@@ -20,8 +20,9 @@ import os
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_geo.json"), encoding="utf-8"))
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 OPEN = '.",s'
-KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD"}   # (geo key -> map key)
-OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD")
+KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
+        "AREA_ONE_NORTH": "PALDEA_AREA_ONE_NORTH"}   # (geo key -> map key)
+OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH")
 EXIT_CHARS = "^v<>"   # (one per neighbouring map, in the order _seams meets them)
 
 
@@ -153,8 +154,13 @@ PP["labels"] = {"house": "LIGHTHOUSE"}
 IG = _base("INLET_GROTTO")
 AR = _base("AREA_ONE_ROAD")
 LP = _base("LOS_PLATOS")
+# Batch 1 (Jordan 12-07): Area One on from the road to Mesagoza's south bridge. Mesagoza itself waits (its ground is
+# being talked through), so the bridge ends at the map's north edge for now. The Academy's seven story rooms are in
+# paldea_geo.json + assets/sv_3d already; they join in with the ACADEMY cut.
+AN = _base("AREA_ONE_NORTH")
 
-SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP})
+SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
+                "AREA_ONE_NORTH": AN})
 
 
 # ================================================================================================================ story
@@ -388,9 +394,10 @@ _add(LP, 78, 46, [
          _look=NEMONA, condition=["pd_lp"]),
 ])
 
-for _m in (CP, PP, IG, AR, LP):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+for _m in (CP, PP, IG, AR, LP, AN):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
-MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP}
+MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
+        "PALDEA_AREA_ONE_NORTH": AN}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
