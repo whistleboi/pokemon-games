@@ -349,7 +349,18 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   names; DYNAMAX_BAND unused; Stow's Leaders share one battle picture (no separate one on disk - Jordan's files?); the
   tower's trainers have no fixed levels (the facility's own). Journal step spots a few tiles off (m43 altar 5,11 vs 6,11;
   m44/m45 lab 12,12 vs 14,12; m45 Hammerlocke 7,19 vs Raihan mid-room) -> region-journal.
-- Next, in order: (1) batch 10, the Isle of Armor story (maps are in); (2) Isle / Tundra cameras from the v1.3.2 update's
+- **Batch 10 done 12-07 (the Isle of Armor, version-aware)**: 10a the Isle walkable (south + north joined, Armor Station,
+  Master Dojo + Battle Court, both Towers of Two Fists, 5 floors); Wedgehurst station's Galarian Slowpoke (catch it, then
+  the Armor Pass train; opens after the Motostoke sign-up - Jordan "Like Shield"; Isle Lv 16 till the title, 60 after).
+  10b-c the story to Urshifu: Klara (Sword) / Avery (Shield), Mustard, trials 1-3 (Slowpoke, Max Mushrooms + Max Soup),
+  Kubfu Lv 10, the four views, one tower only, Mustard's Kubfu on 5F, the scroll. 10d the post-game: Hop at the Dojo,
+  Forest of Focus, Honeycalm's Dynamax Vespiquen, Max Honey, Mustard's last battle, the rival's League Card, the Diglett
+  hunt condensed to 30 (Jordan) with gifts at scaled counts. Stand-in looks for Mustard / Honey / Avery / Hyde (Jordan).
+  Engine: battle catch_flag (63e58b435). Check: galar_story_6 (55 checks, from part 1's save).
+  Left out: trainer Dynamax + the Toxic Spikes / Psychic Terrain cheats (narrated), the trial Slowpoke's +6 Speed,
+  G-Max Factor, daily rematches, Hyde's Porygon, Isle item balls, per-zone wild tables, outer sea maps, Galarica /
+  Lady Clear / Regina. Journal's dlc_ioa still waits for beat_galar_champion (-> region-journal).
+- Next, in order: (1) batch 11, the Crown Tundra story; (2) Isle / Tundra cameras from the v1.3.2 update's
   area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17,
   19/20, 24, 34-36: ask Jordan).
 
