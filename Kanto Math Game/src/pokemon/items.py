@@ -458,6 +458,31 @@ def use_vitamin(pokemon, item):
     return True, f"{pokemon.display_name}'s {label} rose!"
 
 
+# Ability items (Galar, 12-07: the Max Lair's Ability Patch, Jordan "make the Ability Patch work"): the Capsule swaps a
+# Pokemon between its species' two usual abilities; the Patch gives it its hidden one (Sword / Shield: one way only).
+ABILITY_ITEMS = {"ABILITY_CAPSULE": {"price": 10000, "text": "Swaps a Pokemon between its species' two usual Abilities."},
+                 "ABILITY_PATCH": {"price": 10000, "text": "Gives a Pokemon its species' rare hidden Ability."}}
+
+
+def use_ability_item(game, pokemon, item):
+    """(worked, line): the Capsule or the Patch on a Pokemon (its ability slot: 0 / 1 usual, 2 hidden)."""
+    from src.pokemon import abilities as ablib
+    entry = ablib.species(game, pokemon.id)
+    usual, hidden = list(entry.get("abilities") or []), entry.get("hidden")
+    slot = getattr(pokemon, "ability_slot", None)
+    slot = ablib.roll_slot() if slot is None else slot
+    who = pokemon.display_name.upper()
+    if item == "ABILITY_PATCH":
+        if not hidden or slot == ablib.HIDDEN_SLOT or hidden in usual:
+            return False, "It won't have any effect."
+        pokemon.ability_slot = ablib.HIDDEN_SLOT
+        return True, f"{who}'s Ability became {ablib.name(game, hidden)}!"
+    if slot == ablib.HIDDEN_SLOT or len(usual) < 2 or usual[0] == usual[1]:
+        return False, "It won't have any effect."
+    pokemon.ability_slot = 1 - int(slot)
+    return True, f"{who}'s Ability became {ablib.name(game, usual[pokemon.ability_slot])}!"
+
+
 from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Max Ether, Elixir, Max Elixir - live with the PP rules in
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
@@ -469,6 +494,7 @@ def known(item):
 
 def info(item):
     return (MEDICINE.get(item) or BATTLE.get(item) or FIELD.get(item) or HELD.get(item) or VITAMINS.get(item) or VALUABLES.get(item)
+            or ABILITY_ITEMS.get(item)
             or APRICORNS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
             or ({"text": STORY_TEXT[item]} if item in STORY_TEXT else None) or {})
 
@@ -510,6 +536,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
     "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
     "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",

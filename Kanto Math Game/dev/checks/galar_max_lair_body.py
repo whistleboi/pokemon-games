@@ -171,4 +171,24 @@ check([p.id for p in (getattr(b, "opponent_team", None) or [])] == [863, 437, 21
 said.clear(); ml.peony(S, said.extend)
 check(any("tomorrow" in l for l in said), "once a day")
 story.player_team = real
+
+print("8) the Ability Patch and Capsule")
+from src.pokemon import items as itemlib, abilities as ablib
+from src.states.systems import BagState
+pika = mk(25); pika.ability_slot = 0
+bag = BagState(g, g.current_state)
+check(bag.usable("ABILITY_PATCH") and bag.usable("ABILITY_CAPSULE"), "both can be used from the Bag")
+check(bool(itemlib.describe("ABILITY_PATCH")) and bool(itemlib.describe("DYNITE_ORE")), "the Patch and Dynite Ore have their text")
+story.player_team = [pika]
+story.inventory["ABILITY_PATCH"] = 1
+bag.on_pokemon_select_ability(0, "ABILITY_PATCH")
+check(pika.ability_slot == ablib.HIDDEN_SLOT and ablib.ability(g, pika) == ablib.species(g, 25)["hidden"]
+      and not story.inventory.get("ABILITY_PATCH"), f"the Patch: Pikachu's hidden Ability ({ablib.ability(g, pika)}), the Patch used up")
+check(not itemlib.use_ability_item(g, pika, "ABILITY_PATCH")[0], "...not again on a hidden one")
+check(not itemlib.use_ability_item(g, pika, "ABILITY_CAPSULE")[0], "the Capsule doesn't touch a hidden Ability")
+check(not itemlib.use_ability_item(g, mk(25), "ABILITY_CAPSULE")[0] if len(ablib.species(g, 25).get("abilities") or []) < 2 else True, "...nor one with a single usual Ability")
+lax = mk(143); lax.ability_slot = 0
+ok, line = itemlib.use_ability_item(g, lax, "ABILITY_CAPSULE")
+check(ok and lax.ability_slot == 1, f"the Capsule: Snorlax's other usual Ability ({line})")
+story.player_team = real
 print(f"##### {len(fails)} failures")
