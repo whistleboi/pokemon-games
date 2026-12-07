@@ -163,13 +163,34 @@ check("WEALD_SHRINE" in {d.get("to") for d in _geo["SLUMBERING_WEALD"]["doors"]}
       "the Weald leads on to its shrine; Rose Tower's plaza door also leads to the Battle Tower")
 
 print("12) batch 10: the Isle of Armor (the v1.3.2 update) - two maps along z 370, the station, the Master Dojo, both towers")
-_field_batch("a_wr0201", 2, 1, least=3000)   # (north 19,438 + south 3,798 in their main pieces; one piece across both)
+_field_batch("a_wr0201", 7, 1, ground='."o', least=3000)   # (the two Isle maps + 5 sea maps round them, Jordan 12-06: every placed thing out at sea reachable; ground or water)
 _rooms([("ARMOR_STATION", "ISLE_OF_ARMOR_SOUTH"), ("MASTER_DOJO", "ISLE_OF_ARMOR_SOUTH"), ("TOWER_OF_WATERS_1", "ISLE_OF_ARMOR_NORTH"),
         ("TOWER_OF_DARKNESS_1", "ISLE_OF_ARMOR_NORTH")])
 _tw = [_geo["TOWER_OF_WATERS_%d" % i] for i in range(1, 6)] + [_geo["TOWER_OF_DARKNESS_%d" % i] for i in range(1, 6)]
 check(all(any(d.get("to") == ("TOWER_OF_%s_%d" % (t, i + 1)) for d in _geo["TOWER_OF_%s_%d" % (t, i)]["doors"])
           for t in ("WATERS", "DARKNESS") for i in range(1, 5)) and "MASTER_DOJO_2" in {d.get("to") for d in _geo["MASTER_DOJO"]["doors"]},
       "both towers climb floor by floor (1 -> 5); the Master Dojo opens on its yard")
+_isle = {k: e for k, e in _geo.items() if e["area"] == "a_wr0201" and e.get("outdoor")}
+
+
+def _wet_join(a, b):   # (water or ground on both sides of the shared line)
+    ea, eb = _isle[a], _isle[b]
+    (ax, az), (bx, bz) = ea["origin"], eb["origin"]
+    if az + ea["h"] == bz:
+        return any(ea["rows"][-1][x - ax] in '.o"' and eb["rows"][0][x - bx] in '.o"' for x in range(max(ax, bx), min(ax + ea["w"], bx + eb["w"])))
+    if ax + ea["w"] == bx:
+        return any(ea["rows"][z - az][-1] in '.o"' and eb["rows"][z - bz][0] in '.o"' for z in range(max(az, bz), min(az + ea["h"], bz + eb["h"])))
+    return False
+
+
+_seen, _todo = {"ISLE_OF_ARMOR_SOUTH"}, ["ISLE_OF_ARMOR_SOUTH"]
+while _todo:
+    _k = _todo.pop()
+    for _o in _isle:
+        if _o not in _seen and (_wet_join(_k, _o) or _wet_join(_o, _k)):
+            _seen.add(_o)
+            _todo.append(_o)
+check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the sea all reachable from Armor Station's map ({sorted(set(_isle) - _seen) or 'all'})")
 
 print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
 _field_batch("a_wr0301", 3, 1, least=3000)
