@@ -44,7 +44,7 @@ def build():
     geo = json.load(open(os.path.join(HERE, "town_maps", "galar_geo.json"), encoding="utf-8"))["WILD_AREA_SOUTH"]
     ids = _ids()
     chars = "0123456789abcdefghijklmnopqrstuvwxyz"
-    names = {p["label"]: p["name"].replace("�", "'") for p in geo["places"]}
+    names = {p["label"]: p["name"].replace("�", "'").replace("’", "'") for p in geo["places"]}
     tables, part_names, pct = {}, {}, {}
     for i, z in enumerate(geo["zones"]):
         c = chars[i]

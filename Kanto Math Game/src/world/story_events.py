@@ -177,7 +177,7 @@ EVENTS = {
     "galar_hu_dinner": {"lines": ["Chairman Rose: The Water Badge! Well done. Galar needs strong Trainers, you know.",
                                   "Oleana: Chairman, your next meeting. We must go.",
                                   "Sonia: Ah well - more food for us! Oh, and take this. A gift from the sea air.",
-                                  "{player_name} received TM79 (Retaliate)!"],
+                                  "{player_name} received TM257 (Retaliate)!"],
                         "gift_item": {"TM257": 1}, "flag": "gl_hu_dinner"},
     "galar_bede_mine2": {"flag": "gl_bede_mine2", "heal": True, "battle": {
         "name": "Bede", "class": "PKMN_TRAINER", "sprite": "bede.png", "is_boss_battle": True,
@@ -580,8 +580,7 @@ EVENTS = {
                      "player_won": ["{rival_name}: Yeah... you really are the Champion."],
                      "player_lost": ["{rival_name}: Ha! Don't let the title go to your head!"]}}},
     "galar_pg_shielbert_1": {"lines": ["Sonia: There you two are! Congratulations, Champion - and guess what? I'm a Professor"
-                                       " now! Gran passed the job on.", "Sonia: Here, a signed copy of my book! Hop's already"
-                                       " got one, of course.", "Sonia: Let's put the Rusted Sword and Shield back where they"
+                                       " now! Gran passed the job on.", "Sonia: Let's put the Rusted Sword and Shield back where they"
                                        " belong.", "(You lay them on the altar again.)",
                                        "???: Hold it right there! Those relics belong to us!",
                                        "Sordward: We are Sordward and Shielbert - descendants of the first kings of Galar!",
@@ -682,8 +681,7 @@ EVENTS = {
     # Sword's side of the post-game (galar_sword_research.md; Bulbapedia parts 21-24): Sordward at the altar and the plant
     # (Shielbert takes Hop), Bea's / Gordie's stadiums, Zamazenta maddened and Zacian crowned, Hop's Zamazenta.
     "galar_pg_brother1_sw": {"lines": ["Sonia: There you two are! Congratulations, Champion - and guess what? I'm a Professor"
-                                       " now! Gran passed the job on.", "Sonia: Here, a signed copy of my book! Hop's already"
-                                       " got one, of course.", "Sonia: Let's put the Rusted Sword and Shield back where they"
+                                       " now! Gran passed the job on.", "Sonia: Let's put the Rusted Sword and Shield back where they"
                                        " belong.", "(You lay them on the altar again.)",
                                        "???: Hold it right there! Those relics belong to us!",
                                        "Sordward: We are Sordward and Shielbert - descendants of the first kings of Galar!",
@@ -726,7 +724,7 @@ EVENTS = {
                                     "Leon: Hop... I'm proud of you."],
                      "player_lost": ["{rival_name}: Zamazenta and me - unstoppable!"]}}},
     "galar_pg_type_null": {"lines": ["Staff: This Type: Null was left here when the tower changed hands. Leon says it's"
-                                     " yours, Champion - with its Memories.", "{player_name} received Type: Null!"],
+                                     " yours now, Champion.", "{player_name} received Type: Null!"],
                            "gift_pokemon": 772, "gift_level": 50, "flag": "gl_bt_type_null"},
     "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
     "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
