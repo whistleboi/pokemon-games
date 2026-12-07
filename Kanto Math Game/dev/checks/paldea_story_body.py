@@ -84,7 +84,7 @@ t = town("CABO_POCO", (134, 39)); settle(300)
 cur = until(BATTLES, 600)
 if type(cur).__name__ not in BATTLES:
     t = town("CABO_POCO", (134, 39)); talk(t, "Nemona"); cur = until(BATTLES, 600)
-check(type(cur).__name__ in BATTLES and team_of(cur) == [(906, 5)], f"Nemona's Sprigatito Lv5 {team_of(cur)} {said[:3]}")
+check(type(cur).__name__ in BATTLES and team_of(cur) == [(909, 5)], f"Nemona's Fuecoco Lv5 (weak to your Quaxly) {team_of(cur)} {said[:3]}")
 if type(cur).__name__ in BATTLES: win(cur)
 check(flags.get("pd_nemona_battled"), "beat Nemona")
 t = town("CABO_POCO", (88, 39)); settle(400)

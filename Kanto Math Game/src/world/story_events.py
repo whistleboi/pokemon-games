@@ -1428,7 +1428,7 @@ EVENTS.update({
     "paldea_starter": {"starter": "PALDEA"},
     "paldea_nemona_battle": {"flag": "pd_nemona_battled", "heal": True, "battle": {
         "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [906], "levels": [5],
-        "team_choice": {"906": [909], "909": [912], "912": [906]},   # (the one weak to yours, as the game)
+        "team_choice": {"906": [912], "909": [906], "912": [909]},   # (the one weak to yours, as the game)
         "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Nemona: Oh, wow! That was amazing! You're a natural - I knew it!"],
                      "player_lost": ["Nemona: Good battle! Don't worry, you'll get the hang of it super fast."]}}},
@@ -1447,6 +1447,46 @@ EVENTS.update({
     "paldea_legend": {"world": "paldea_story", "legend": True, "flag": "pd_legend"},
     "paldea_lp": {"lines": ["Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"],
                   "gift_item": {"money": 5000}, "flag": "pd_lp"},   # (League Points, as money until LP exist)
+})
+EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt - Bulbapedia's walkthrough parts 2-3, our
+    # words; the scenes dev/builders/town_maps/paldea.py. Teams and levels as the walkthrough's: Nemona's second, the two
+    # Team Star Grunts at the Academy's stairs)
+    "paldea_nemona_2": {"flag": "pd_nemona_2", "heal": True, "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [912, 921], "levels": [8, 9],
+        "team_choice": {"906": [912, 921], "909": [906, 921], "912": [909, 921]}, "tera": [None, "ELECTRIC"],
+        "rewards": {"REVIVE": 3},
+        "dialogue": {"player_won": ["Nemona: You beat a Terastallized Pokemon?! You're even better than I thought!"],
+                     "player_lost": ["Nemona: Ha! That's the power of Terastal! Don't worry - you'll get your own soon."]}}},
+    "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Grunt: Whaaat?! Some new kid just beat me?!"],
+                     "player_lost": ["Grunt: Heh. Stay outta Team Star's business, new kid."]}}},
+    "paldea_tera_orb": {"lines": ["Nemona: Here - your very own Tera Orb! I promised, didn't I?",
+                                  "Nemona: Let me see your partner... yep, its Tera Type is the same as its usual type."],
+                        "gift_item": {"TERA_ORB": 1}, "flag": "pd_tera_orb"},
+    "paldea_star_grunt_2": {"flag": "pd_star_2", "battle": {
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_m.png", "team": [734], "levels": [9],
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Grunt: Terastal?! No fair! We're outta here!"],
+                     "player_lost": ["Grunt: Ha! Team Star doesn't lose to new kids!"]}}},
+    "paldea_victory_road": {"lines": ["Nemona: That was Geeta - the Top Champion! \"La Primera\". Cool, strong... everything I "
+                                      "want to be.",
+                                      "Nemona: Hey - you should aim for Champion Rank too! Beat Paldea's eight Gyms, then "
+                                      "pass the Champion Assessment.",
+                                      "Nemona: I made Champion in the last Treasure Hunt. Now it's your turn!"],
+                            "flag": "pd_geeta"},
+    "paldea_path_of_legends": {"lines": ["Arven: Got a minute? I'm after Herba Mystica - five rare herbs that can heal "
+                                         "almost anything.",
+                                         "Arven: Each one's guarded by a Titan Pokemon. Huge ones. I'm not great at "
+                                         "battling... but together we could do it.",
+                                         "Arven: I'll mark the Titans' lairs on your map."],
+                               "gift_item": {"STARDUST": 1}, "flag": "pd_arven_cafe"},
+    "paldea_dorm_rest": {"lines": ["(You lie down on your bed. Your Pokemon curl up beside you...)",
+                                   "(Three days pass...)",
+                                   "(Ding-dong! \"Good morning, students! Today our independent study begins. All students "
+                                   "please gather in front of the Academy!\")"],
+                         "heal": True, "flag": "pd_rested"},
 })
 EVENTS.update({   # (Paldea pilot: the fall to the beach and the climb back up on the dragon's back)
     "paldea_fall": {"lines": ["(The rope fence gives way!)", "(You tumble down the cliff and land on the sand far below...)"],

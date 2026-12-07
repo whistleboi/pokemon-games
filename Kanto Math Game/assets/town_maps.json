@@ -2663844,13 +2663844,13 @@
        ],
        "team_choice": {
         "906": [
-         909
-        ],
-        "909": [
          912
         ],
-        "912": [
+        "909": [
          906
+        ],
+        "912": [
+         909
         ]
        },
        "rewards": {
@@ -2669114,7 +2669114,7 @@
    ".................................................................................c...cc..................................cc...........................",
    ".................................................................................c...cc..................................cc...........................",
    "......................................................................................................................................................",
-   "......................................................................................................................................................",
+   "........................................................................N.............................................................................",
    "......................................................................................................................................................",
    "......................................................................................................................................................",
    "......................................................................................................................................................",
@@ -2669217,7 +2669217,81 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "_look": "sheet:pd_nemona.png",
+     "event": {
+      "flag": "pd_nemona_2",
+      "heal": true,
+      "battle": {
+       "name": "Nemona",
+       "class": "PKMN_TRAINER",
+       "sprite": "nemona.png",
+       "team": [
+        912,
+        921
+       ],
+       "levels": [
+        8,
+        9
+       ],
+       "team_choice": {
+        "906": [
+         912,
+         921
+        ],
+        "909": [
+         906,
+         921
+        ],
+        "912": [
+         909,
+         921
+        ]
+       },
+       "tera": [
+        null,
+        "ELECTRIC"
+       ],
+       "rewards": {
+        "REVIVE": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Nemona: You beat a Terastallized Pokemon?! You're even better than I thought!"
+        ],
+        "player_lost": [
+         "Nemona: Ha! That's the power of Terastal! Don't worry - you'll get your own soon."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_nemona_2",
+     "condition": [
+      "pd_lp",
+      "not:pd_nemona_2"
+     ]
+    },
+    {
+     "text": "Nemona",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nemona: Did you see Pawmi shine? That's Terastal! I'll sort out a Tera Orb for you, promise.",
+       "Nemona: Go on in - Mesagoza's full of hills and stairs. I'll catch my breath and meet you inside!"
+      ]
+     },
+     "_look": "sheet:pd_nemona.png",
+     "condition": [
+      "pd_nemona_2",
+      "not:pd_mz_welcome"
+     ]
+    }
+   ]
+  ],
   "edge_to": {
    "70,18": [
     28,
@@ -2669792,6 +2669866,42 @@
     10
    ]
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      65,
+      17,
+      77,
+      29
+     ]
+    },
+    "condition": [
+     "pd_lp",
+     "not:pd_nemona_2"
+    ],
+    "flag": "pd_nemona_2_on",
+    "call": [
+     "Nemona: Hey! Wait up!"
+    ],
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       72,
+       30
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Phew - caught you! Mesagoza's just over that bridge.",
+       "Nemona: But first... I want to see how strong your team's got. Let's battle!"
+      ],
+      "stay": true,
+      "then": "event:paldea_nemona_2"
+     }
+    ]
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_MESAGOZA": {
@@ -2670514,7 +2670624,43 @@
     72,
     18
    ]
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      25,
+      124,
+      33,
+      132
+     ]
+    },
+    "condition": [
+     "pd_nemona_2",
+     "not:pd_mz_welcome"
+    ],
+    "flag": "pd_mz_welcome",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       29,
+       136
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Welcome to Mesagoza - the biggest city in Paldea!",
+       "Nemona: People have traded here for ages. Shops, cafes, even a hair salon - it's got everything.",
+       "Nemona: Have a look round! When you're done, meet me in front of the Academy - right at the top!"
+      ],
+      "leave": [
+       29,
+       100
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PALDEA_MESAGOZA_WEST": {
   "art": [
@@ -2671712,8 +2671858,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc..N..ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.N.N.ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2671752,7 +2671898,125 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Penny",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Penny: ...",
+       "Penny: I just want them to leave me alone."
+      ]
+     },
+     "_look": "sheet:pd_penny.png",
+     "condition": [
+      "not:pd_star_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "event": {
+      "flag": "pd_star_1",
+      "battle": {
+       "name": "Team Star Grunt",
+       "class": "GRUNT",
+       "sprite": "star_grunt_f.png",
+       "team": [
+        944
+       ],
+       "levels": [
+        8
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Whaaat?! Some new kid just beat me?!"
+        ],
+        "player_lost": [
+         "Grunt: Heh. Stay outta Team Star's business, new kid."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_star_grunt_1",
+     "condition": [
+      "pd_nemona_2",
+      "not:pd_star_1"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Ugh. Whatever."
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_star_1",
+      "not:pd_star_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Oi! Back off, new kid - this is Team Star business!"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "not:pd_tera_orb"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "event": {
+      "flag": "pd_star_2",
+      "battle": {
+       "name": "Team Star Grunt",
+       "class": "GRUNT",
+       "sprite": "star_grunt_m.png",
+       "team": [
+        734
+       ],
+       "levels": [
+        9
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Terastal?! No fair! We're outta here!"
+        ],
+        "player_lost": [
+         "Grunt: Ha! Team Star doesn't lose to new kids!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_star_grunt_2",
+     "condition": [
+      "pd_tera_orb",
+      "not:pd_star_2"
+     ]
+    }
+   ]
+  ],
   "edge_to": {
    "45,118": [
     27,
@@ -2671839,7 +2672103,7 @@
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
      "cccccccccccccccccc..cc.......cccc.........c......c.........cccc.......cc..cccccccccccccccccc",
-     "cccccccccccccccccc...ccccccccc..cccccccccc.ccc!cc.cccccccccc..ccccccccc...cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccc..cccccccccc.cc.!.c.cccccccccc..ccccccccc...cccccccccccccccccc",
      "ccccccccccccccccccc......................................................ccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccvccccccccccccccccccccccccccccccccccccccccccccc"
     ],
@@ -2671927,7 +2672191,126 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_star_done",
+       "not:pd_hall",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_hall",
+      "cast": [
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         45,
+         54
+        ],
+        "to": [
+         45,
+         54
+        ],
+        "lines": [
+         "Nemona: Welcome to {academy}! You can sign up for classes at the front desk."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "pd_clavell_scarlet.png",
+        "from": [
+         47,
+         53
+        ],
+        "to": [
+         47,
+         53
+        ],
+        "lines": [
+         "Clavell: Ah, there you are! How was the journey?",
+         "Nemona: Team Star Grunts were picking on a girl at the bottom of the stairs, Director!",
+         "Clavell: Team Star? In town? A girl with an Eevee backpack... that sounds like Penny.",
+         "Clavell: Nemona, please tell Mr. Jacq. And hurry, you two - Homeroom is about to start!"
+        ],
+        "leave": [
+         47,
+         45
+        ]
+       }
+      ],
+      "room": [
+       "homeroom",
+       9,
+       14
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_star_done",
+       "not:pd_hall",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_hall",
+      "cast": [
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         45,
+         54
+        ],
+        "to": [
+         45,
+         54
+        ],
+        "lines": [
+         "Nemona: Welcome to {academy}! You can sign up for classes at the front desk."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "pd_clavell_violet.png",
+        "from": [
+         47,
+         53
+        ],
+        "to": [
+         47,
+         53
+        ],
+        "lines": [
+         "Clavell: Ah, there you are! How was the journey?",
+         "Nemona: Team Star Grunts were picking on a girl at the bottom of the stairs, Director!",
+         "Clavell: Team Star? In town? A girl with an Eevee backpack... that sounds like Penny.",
+         "Clavell: Nemona, please tell Mr. Jacq. And hurry, you two - Homeroom is about to start!"
+        ],
+        "leave": [
+         47,
+         45
+        ]
+       }
+      ],
+      "room": [
+       "homeroom",
+       9,
+       14
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_pa"
+      ],
+      "flag": "pd_pa",
+      "call": [
+       "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
+      ],
+      "cast": []
+     }
+    ]
    },
    "homeroom": {
     "art": [
@@ -2671937,7 +2672320,7 @@
      "ccc..cccc...cccccc",
      "cc...cccc.c.cccccc",
      "cc...c.cc.c.c...cc",
-     "cc........c.....cc",
+     "cc........c...N.cc",
      "cc...cccc.c.cccccc",
      "ccc..cccc.c.cccccc",
      "ccc..c....c.....cc",
@@ -2671969,7 +2672352,21 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     {
+      "text": "Mr. Jacq",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like."
+       ]
+      },
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "pd_homeroom"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "sign_events": {
@@ -2672030,6 +2672427,68 @@
       9,
       14
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_hall",
+       "not:pd_homeroom"
+      ],
+      "flag": "pd_homeroom",
+      "cast": [
+       {
+        "sheet": "kx_scientist_m.png",
+        "from": [
+         14,
+         6
+        ],
+        "to": [
+         14,
+         6
+        ],
+        "lines": [
+         "Jacq: Everyone, we have a new classmate! Any questions for our newest student?",
+         "Student: What's your favourite thing about Pokemon?",
+         "Nemona: Ooh, me! What do you want to do here at the Academy?",
+         "Jacq: Wonderful answers. I'm Jacq - your Homeroom teacher, and I teach Biology too.",
+         "Jacq: Take a seat in the second row. ...And that's the bell! Class dismissed."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         9,
+         12
+        ],
+        "to": [
+         9,
+         12
+        ],
+        "lines": [
+         "Nemona: I've got a meeting in the Staff Room. Use the Academy's map by the door to get around!"
+        ],
+        "leave": [
+         9,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_pa"
+      ],
+      "flag": "pd_pa",
+      "call": [
+       "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
+      ],
+      "cast": []
+     }
     ]
    },
    "director": {
@@ -2672037,7 +2672496,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "cccc.cccc...cc",
-     "ccc.....c...cc",
+     "ccc....Nc...cc",
      "ccc...ccc...cc",
      "ccc..cccc...cc",
      "ccc..cccc...cc",
@@ -2672049,7 +2672508,7 @@
      "cccccc..ccc.cc",
      "ccccccc.cccccc",
      "ccccccc.cccccc",
-     "cccccc..cccccc",
+     "ccccccN.cccccc",
      "ccccccc..c.ccc",
      "cccccc.....ccc",
      "cccccc..cccccc",
@@ -2672077,7 +2672536,74 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Director Clavell",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clavell: The Treasure Hunt begins soon. Rest well!"
+        ]
+       },
+       "_look": "sheet:pd_clavell_scarlet.png",
+       "condition": [
+        "pd_professor",
+        "not:pd_treasure_hunt",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Director Clavell",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clavell: The Treasure Hunt begins soon. Rest well!"
+        ]
+       },
+       "_look": "sheet:pd_clavell_violet.png",
+       "condition": [
+        "pd_professor",
+        "not:pd_treasure_hunt",
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "lines": [
+         "Nemona: That was Geeta - the Top Champion! \"La Primera\". Cool, strong... everything I want to be.",
+         "Nemona: Hey - you should aim for Champion Rank too! Beat Paldea's eight Gyms, then pass the Champion Assessment.",
+         "Nemona: I made Champion in the last Treasure Hunt. Now it's your turn!"
+        ],
+        "flag": "pd_geeta"
+       },
+       "_from_event": "paldea_victory_road",
+       "condition": [
+        "pd_homeroom",
+        "not:pd_geeta"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nemona: Eight Gyms, then the Champion Assessment. You can do it!"
+        ]
+       },
+       "_look": "sheet:pd_nemona.png",
+       "condition": [
+        "pd_geeta",
+        "not:pd_professor"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "sign_events": {
@@ -2672138,6 +2672664,148 @@
       7,
       19
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        3,
+        11,
+        11,
+        19
+       ]
+      },
+      "condition": [
+       "pd_homeroom",
+       "not:pd_geeta"
+      ],
+      "flag": "pd_geeta_on",
+      "cast": [
+       {
+        "sheet": "pd_geeta.png",
+        "from": [
+         7,
+         17
+        ],
+        "to": [
+         7,
+         17
+        ],
+        "lines": [
+         "???: ...I'll leave it in your hands, then, Nemona."
+        ],
+        "leave": [
+         7,
+         19
+        ]
+       }
+      ],
+      "then": "event:paldea_victory_road"
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_professor",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_professor",
+      "mark": "pd_pa",
+      "cast": [
+       {
+        "sheet": "pd_clavell_scarlet.png",
+        "from": [
+         7,
+         9
+        ],
+        "to": [
+         7,
+         9
+        ],
+        "lines": [
+         "Clavell: Thank you for coming. A friend of mine wishes to speak with you - one moment.",
+         "(Clavell starts a video call. {professor} appears on the screen.)",
+         "{professor}: So you're the one {legend} chose. Look after it - it's very dear to me.",
+         "{professor}: Come and find me in Area Zero one day. Goodbye for now.",
+         "Clavell: Area Zero, at the heart of the Great Crater... Perhaps that's where the dragon came from.",
+         "Clavell: The Academy is always here for you. Enjoy your time with {legend}."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         7,
+         18
+        ],
+        "to": [
+         7,
+         18
+        ],
+        "lines": [
+         "Nemona: There you are! Mr. Jacq asked me to show you to your dorm room. Follow me!"
+        ]
+       }
+      ],
+      "room": [
+       "dorm",
+       11,
+       10
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_professor",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_professor",
+      "mark": "pd_pa",
+      "cast": [
+       {
+        "sheet": "pd_clavell_violet.png",
+        "from": [
+         7,
+         9
+        ],
+        "to": [
+         7,
+         9
+        ],
+        "lines": [
+         "Clavell: Thank you for coming. A friend of mine wishes to speak with you - one moment.",
+         "(Clavell starts a video call. {professor} appears on the screen.)",
+         "{professor}: So you're the one {legend} chose. Look after it - it's very dear to me.",
+         "{professor}: Come and find me in Area Zero one day. Goodbye for now.",
+         "Clavell: Area Zero, at the heart of the Great Crater... Perhaps that's where the dragon came from.",
+         "Clavell: The Academy is always here for you. Enjoy your time with {legend}."
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         7,
+         18
+        ],
+        "to": [
+         7,
+         18
+        ],
+        "lines": [
+         "Nemona: There you are! Mr. Jacq asked me to show you to your dorm room. Follow me!"
+        ]
+       }
+      ],
+      "room": [
+       "dorm",
+       11,
+       10
+      ]
+     }
     ]
    },
    "dorm": {
@@ -2672147,7 +2672815,7 @@
      "cccc....ccccc",
      "ccc..c..ccccc",
      "cccc..c.ccccc",
-     "cccc..c.ccccc",
+     "ccccN.c.ccccc",
      "cccc..c.ccccc",
      "cccc..c.ccccc",
      "cccc..ccccc.c",
@@ -2672178,7 +2672846,28 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     {
+      "text": "Your bed",
+      "action": "EVENT",
+      "_look": "unseen",
+      "event": {
+       "lines": [
+        "(You lie down on your bed. Your Pokemon curl up beside you...)",
+        "(Three days pass...)",
+        "(Ding-dong! \"Good morning, students! Today our independent study begins. All students please gather in front of the Academy!\")"
+       ],
+       "heal": true,
+       "flag": "pd_rested"
+      },
+      "_from_event": "paldea_dorm_rest",
+      "condition": [
+       "pd_professor",
+       "not:pd_rested"
+      ],
+      "no_tag": true
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "sign_events": {
@@ -2672239,6 +2672928,64 @@
       11,
       10
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_professor",
+       "not:pd_rested"
+      ],
+      "flag": "pd_dorm_shown",
+      "cast": [
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": [
+         10,
+         10
+        ],
+        "lines": [
+         "Nemona: Here's your room! Rest on your bed so your Pokemon can recover. See you soon!"
+        ],
+        "leave": [
+         11,
+         10
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_rested",
+       "not:pd_ceremony_called"
+      ],
+      "flag": "pd_ceremony_called",
+      "cast": [
+       {
+        "sheet": "pd_nemona.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": [
+         10,
+         10
+        ],
+        "lines": [
+         "Nemona: Morning! Come on - everyone's gathering in front of the Academy. Take the map to the Entrance Hall and head out the front doors!"
+        ],
+        "leave": [
+         11,
+         10
+        ]
+       }
+      ]
+     }
     ]
    },
    "cafeteria": {
@@ -2672248,7 +2672995,7 @@
      "cccccccccc.........ccc",
      "cccccccc..ccccccc..ccc",
      "cccccccc...cccccc..ccc",
-     "ccccccc.............cc",
+     "ccccccc.N...........cc",
      "c.......c..cc..c.c..cc",
      "c.cccc.ccc..c..c..c.cc",
      "c.cccc.ccc..c..c..c.cc",
@@ -2672281,7 +2673028,44 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Arven",
+       "action": "EVENT",
+       "_look": "sheet:pd_arven.png",
+       "event": {
+        "lines": [
+         "Arven: Got a minute? I'm after Herba Mystica - five rare herbs that can heal almost anything.",
+         "Arven: Each one's guarded by a Titan Pokemon. Huge ones. I'm not great at battling... but together we could do it.",
+         "Arven: I'll mark the Titans' lairs on your map."
+        ],
+        "gift_item": {
+         "STARDUST": 1
+        },
+        "flag": "pd_arven_cafe"
+       },
+       "_from_event": "paldea_path_of_legends",
+       "condition": [
+        "pd_homeroom",
+        "not:pd_arven_cafe"
+       ]
+      },
+      {
+       "text": "Arven",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Arven: The Titans' lairs are on your map now. Let's find that Herba Mystica."
+        ]
+       },
+       "_look": "sheet:pd_arven.png",
+       "condition": [
+        "pd_arven_cafe"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "sign_events": {
@@ -2672342,6 +2673126,37 @@
       14,
       14
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_arven_cafe",
+       "not:pd_cassiopeia_1"
+      ],
+      "flag": "pd_cassiopeia_1",
+      "call": [
+       "(Your phone rings. Unknown caller...)",
+       "???: Hello. You can call me Cassiopeia. I hacked your phone - sorry about that.",
+       "Cassiopeia: I hear you've got real potential. Team Star must be stopped... I call it Operation Starfall.",
+       "Cassiopeia: I'll be in touch.",
+       "(The call ends.)"
+      ],
+      "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_pa"
+      ],
+      "flag": "pd_pa",
+      "call": [
+       "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
+      ],
+      "cast": []
+     }
     ]
    },
    "store": {
@@ -2672441,6 +2673256,21 @@
       8,
       10
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_pa"
+      ],
+      "flag": "pd_pa",
+      "call": [
+       "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
+      ],
+      "cast": []
+     }
     ]
    },
    "schoolyard": {
@@ -2672636,8 +2673466,309 @@
       59,
       54
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_geeta",
+       "pd_arven_cafe",
+       "not:pd_pa"
+      ],
+      "flag": "pd_pa",
+      "call": [
+       "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"
+      ],
+      "cast": []
+     }
     ]
    }
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      45,
+      104,
+      49,
+      108
+     ]
+    },
+    "condition": [
+     "pd_nemona_2",
+     "not:pd_star_1"
+    ],
+    "flag": "pd_star_seen",
+    "call": [
+     "Grunt: C'mon, just join Team Star already! It's way more fun than class!",
+     "Penny: N-no... I'm not interested.",
+     "Grunt: Huh? Who're you? Wanna get in our way? Fine - let's battle!"
+    ],
+    "then": "event:paldea_star_grunt_1",
+    "cast": []
+   },
+   {
+    "trigger": {
+     "zone": [
+      43,
+      102,
+      51,
+      110
+     ]
+    },
+    "condition": [
+     "pd_star_1",
+     "not:pd_tera_orb"
+    ],
+    "flag": "pd_star_nemona",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       47,
+       110
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: Team Star again?! As student council president I should sort this out myself...",
+       "Nemona: ...but this is the perfect chance for my present!"
+      ],
+      "stay": true,
+      "then": "event:paldea_tera_orb"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      43,
+      102,
+      51,
+      110
+     ]
+    },
+    "condition": [
+     "pd_tera_orb",
+     "not:pd_star_2"
+    ],
+    "flag": "pd_star_2_on",
+    "call": [
+     "Nemona: Send out your partner and Terastallize it - press TERA in the battle!",
+     "Grunt: Two of you now? Fine! Bring it!"
+    ],
+    "then": "event:paldea_star_grunt_2",
+    "cast": []
+   },
+   {
+    "trigger": {
+     "zone": [
+      41,
+      100,
+      53,
+      112
+     ]
+    },
+    "condition": [
+     "pd_star_2",
+     "not:pd_star_done"
+    ],
+    "flag": "pd_star_done",
+    "call": [
+     "(The Grunts scramble off down the stairs.)"
+    ],
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       47,
+       108
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: A Pokemon's Tera Type isn't always its usual type, you know. And charge your Tera Orb at a Pokemon Center after you use it!",
+       "Nemona: Team Star are students who skip class and cause trouble. Even the teachers don't know what to do about them..."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "pd_penny.png",
+      "from": [
+       47,
+       99
+      ],
+      "to": "player",
+      "lines": [
+       "Penny: ...Th-thanks."
+      ],
+      "leave": [
+       47,
+       86
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Nemona: She ran off! Come on - the Academy's right at the top!"
+      ],
+      "leave": [
+       47,
+       86
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      42,
+      51,
+      52,
+      61
+     ]
+    },
+    "condition": [
+     "pd_rested",
+     "not:pd_ceremony",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_ceremony",
+    "cast": [
+     {
+      "sheet": "pd_clavell_scarlet.png",
+      "from": [
+       47,
+       54
+      ],
+      "to": [
+       47,
+       54
+      ],
+      "lines": [
+       "Clavell: Good morning, students! Today our independent study project begins.",
+       "Clavell: Its theme is... a Treasure Hunt!",
+       "Clavell: Travel Paldea far and wide, and find your own treasure. Deepen what you have learned here.",
+       "Clavell: And do take care near the Great Crater! Off you go!"
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      42,
+      51,
+      52,
+      61
+     ]
+    },
+    "condition": [
+     "pd_rested",
+     "not:pd_ceremony",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_ceremony",
+    "cast": [
+     {
+      "sheet": "pd_clavell_violet.png",
+      "from": [
+       47,
+       54
+      ],
+      "to": [
+       47,
+       54
+      ],
+      "lines": [
+       "Clavell: Good morning, students! Today our independent study project begins.",
+       "Clavell: Its theme is... a Treasure Hunt!",
+       "Clavell: Travel Paldea far and wide, and find your own treasure. Deepen what you have learned here.",
+       "Clavell: And do take care near the Great Crater! Off you go!"
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      43,
+      84,
+      51,
+      92
+     ]
+    },
+    "condition": [
+     "pd_ceremony",
+     "not:pd_treasure_hunt"
+    ],
+    "flag": "pd_treasure_hunt",
+    "cast": [
+     {
+      "sheet": "pd_nemona.png",
+      "from": [
+       48,
+       88
+      ],
+      "to": "player",
+      "lines": [
+       "Nemona: There's no real treasure, you know - it's about seeing everything Paldea has!",
+       "Nemona: Gyms, helping people - things you can't do in a classroom. Start with a Gym! Mark one on your map."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       44,
+       86
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Hold on. Gyms? I need help with the Titans - the Herba Mystica won't wait."
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Nemona: Gyms are more important!",
+       "Arven: No way. Titans!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "(Your phone rings again - Cassiopeia.)",
+       "Cassiopeia: Team Star has five squads, each with its own base. Beat every boss. I've marked the bases on your map.",
+       "Cassiopeia: Whether you do it is up to you. Same as the Gyms and the Titans."
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Arven: Find me some Herba Mystica and I'll make you the best sandwich ever.",
+       "(At the word 'sandwich', {legend} bursts out of its Poke Ball!)",
+       "Nemona: Huh? I think it wants you to ride on its back!",
+       "Arven: The nearest Titan's out the east gate."
+      ],
+      "leave": [
+       90,
+       90
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Nemona: The nearest Gym's out the west gate! See you out there!"
+      ],
+      "leave": [
+       4,
+       90
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

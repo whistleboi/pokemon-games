@@ -935,6 +935,12 @@
       {"mission": "paldea_m2", "title": "Poco Path", "say": "Poke Balls from Nemona on Poco Path, a Lechonk to catch, and a strange cry by the broken fence."},
       {"mission": "paldea_m3", "title": "The Dragon on the Beach", "say": "A weak dragon on the beach, a Houndoom in Inlet Grotto, a ride up the cliff, and Arven at the lighthouse."},
       {"mission": "paldea_m4", "title": "Los Platos", "say": "Los Platos, the first town, with its Pokemon Center and shop."}
+    ]},
+    {"title": "The Academy", "chapters": [
+      {"mission": "paldea_m5", "title": "The Road to Mesagoza", "say": "Nemona's second battle, and her Pawmi shining like a jewel, then the gates of Mesagoza."},
+      {"mission": "paldea_m6", "title": "Trouble on the Stairs", "say": "Team Star at the top of the stairs, a Tera Orb from Nemona, and Penny, who'd rather not be noticed."},
+      {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
+      {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
     ]}
   ]
 }

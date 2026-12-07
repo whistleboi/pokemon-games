@@ -163,7 +163,8 @@ def give_key_items(story):
     if not inv.get(Z_RING) and (story.badges.get("ALOLA") or crystals(story)):
         inv[Z_RING] = 1
         lines += ["You received a Z-RING!", "With a Z-Crystal, your Pokemon can unleash a Z-Move once per battle!"]
-    if not inv.get(TERA_ORB) and story.get_current_region() == "PALDEA":
+    if not inv.get(TERA_ORB) and story.get_current_region() == "PALDEA" and story.story_flags.get("pd_tera_orb"):   # (Nemona's
+        #  gift at the foot of the Academy's stairs, 12-07: the event gives it; this only puts it back if it went missing)
         inv[TERA_ORB] = 1
         lines += ["You received the TERA ORB!", "Your Pokemon can Terastallize into their Tera Type once per battle!"]
     return lines

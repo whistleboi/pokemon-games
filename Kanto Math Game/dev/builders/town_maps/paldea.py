@@ -209,6 +209,9 @@ _lift = [[label, rk, *_entry(gk)] for rk, gk, label in ACADEMY_ROOMS]
 AC["rooms"] = {}
 for _rk, _gk, _label in ACADEMY_ROOMS:
     _rm = _room(_gk) if _gk == "ACADEMY_ENTRANCE" else _base(_gk, room=True)
+    if _gk == "ACADEMY_ENTRANCE":   # (12-07: the doors' threshold - a collision line at rows 54-55 - shut the strip inside the
+        for _xx, _yy in ((45, 54), (45, 55), (47, 54), (47, 55)):   # front doors off from the hall; two steps either side of
+            _rm["art"][_yy][_xx] = "."                               # the academy map's board open it, as Scarlet's doorway)
     _k = _map_board(_rm, _entry(_gk))
     _rm["signs"] = [["THE ACADEMY'S MAP", "Pick a room to go to."]]
     _rm["sign_events"] = {_k: {"text": "Academy map", "action": "EVENT", "event": {"lift": _lift, "ask": "WHERE TO?"}}}
@@ -271,6 +274,11 @@ def _cast(m, sheet, at, lines, **kw):
     out = {"sheet": sheet, "from": list(_spot(m, *at)), "to": "player", "lines": list(lines)}
     out.update(kw)
     return out
+
+
+def _here(m, sheet, at, lines, **kw):
+    """Someone who appears where they stand and speaks there (indoors: no walking round desks and walls)."""
+    return _cast(m, sheet, at, lines, to=list(_spot(m, *at)), **kw)
 
 
 def _ball(m, x, y, flag, gift, name):
@@ -450,6 +458,199 @@ _add(LP, 78, 46, [
     _say("Nemona", "Nemona: Mesagoza's up the road - the Academy's right at the top of the town! (Batch 1.)",
          _look=NEMONA, condition=["pd_lp"]),
 ])
+
+# ============================================================================== Batch 1 (12-07): to the Treasure Hunt
+# Bulbapedia's walkthrough parts 2-3 in our words; people where the file stands them for that event (paldea_geo.json:
+# Area One North's battle court by the South Center = Nemona's second battle; the Academy's 0225 Penny and Team Star on
+# the landing of the great stairs, 0300 the opening of the Treasure Hunt before the doors, 0305 Nemona at the stairs' top).
+# Stand-in sheets till Jordan's: Team Star Grunts kx_punk_f / kx_punk_m, Jacq kx_scientist_m.
+GRUNT_F, GRUNT_M, JACQ = "sheet:kx_punk_f.png", "sheet:kx_punk_m.png", "sheet:kx_scientist_m.png"
+PENNY, GEETA = "sheet:pd_penny.png", "sheet:pd_geeta.png"
+CLAVELL = [("pd_clavell_%s.png" % s, c) for s, c in SIDES]
+
+# -------------------------------------------------------------- Area One North: Nemona's second battle (Terastal)
+AN["scenes"] = [
+    {"trigger": {"zone": _zone(AN, 71, 23, 6)}, "condition": ["pd_lp", "not:pd_nemona_2"], "flag": "pd_nemona_2_on",
+     "call": ["Nemona: Hey! Wait up!"],
+     "cast": [_cast(AN, "pd_nemona.png", (72, 30),
+                    ["Nemona: Phew - caught you! Mesagoza's just over that bridge.",
+                     "Nemona: But first... I want to see how strong your team's got. Let's battle!"],
+                    stay=True, then="event:paldea_nemona_2")]},
+]
+_add(AN, 72, 30, [
+    _ev("Nemona", NEMONA, "paldea_nemona_2", ["pd_lp", "not:pd_nemona_2"]),
+    _say("Nemona", "Nemona: Did you see Pawmi shine? That's Terastal! I'll sort out a Tera Orb for you, promise.",
+         "Nemona: Go on in - Mesagoza's full of hills and stairs. I'll catch my breath and meet you inside!",
+         _look=NEMONA, condition=["pd_nemona_2", "not:pd_mz_welcome"]),
+])
+
+# ---------------------------------------------------------------------------- Mesagoza: welcome (inside the gate)
+MZ["scenes"] = [
+    {"trigger": {"zone": _zone(MZ, 29, 128, 4)}, "condition": ["pd_nemona_2", "not:pd_mz_welcome"], "flag": "pd_mz_welcome",
+     "cast": [_cast(MZ, "pd_nemona.png", (29, 136),
+                    ["Nemona: Welcome to Mesagoza - the biggest city in Paldea!",
+                     "Nemona: People have traded here for ages. Shops, cafes, even a hair salon - it's got everything.",
+                     "Nemona: Have a look round! When you're done, meet me in front of the Academy - right at the top!"],
+                    leave=[29, 100])]},
+]
+
+# ------------------------------------------------- the Academy's stairs: Penny, two Team Star Grunts, the Tera Orb
+_add(AC, 47, 100, [
+    _say("Penny", "Penny: ...", "Penny: I just want them to leave me alone.", _look=PENNY, condition=["not:pd_star_2"]),
+])
+_add(AC, 46, 101, [
+    _ev("Team Star Grunt", GRUNT_F, "paldea_star_grunt_1", ["pd_nemona_2", "not:pd_star_1"]),
+    _say("Team Star Grunt", "Grunt: Ugh. Whatever.", _look=GRUNT_F, condition=["pd_star_1", "not:pd_star_2"]),
+])
+_add(AC, 48, 101, [
+    _say("Team Star Grunt", "Grunt: Oi! Back off, new kid - this is Team Star business!", _look=GRUNT_M,
+         condition=["not:pd_tera_orb"]),
+    _ev("Team Star Grunt", GRUNT_M, "paldea_star_grunt_2", ["pd_tera_orb", "not:pd_star_2"]),
+])
+AC["scenes"] = [
+    {"trigger": {"zone": _zone(AC, 47, 106, 2)}, "condition": ["pd_nemona_2", "not:pd_star_1"], "flag": "pd_star_seen",
+     "call": ["Grunt: C'mon, just join Team Star already! It's way more fun than class!",
+              "Penny: N-no... I'm not interested.",
+              "Grunt: Huh? Who're you? Wanna get in our way? Fine - let's battle!"],
+     "then": "event:paldea_star_grunt_1"},
+    {"trigger": {"zone": _zone(AC, 47, 106, 4)}, "condition": ["pd_star_1", "not:pd_tera_orb"], "flag": "pd_star_nemona",
+     "cast": [_cast(AC, "pd_nemona.png", (47, 110),
+                    ["Nemona: Team Star again?! As student council president I should sort this out myself...",
+                     "Nemona: ...but this is the perfect chance for my present!"],
+                    stay=True, then="event:paldea_tera_orb")]},
+    {"trigger": {"zone": _zone(AC, 47, 106, 4)}, "condition": ["pd_tera_orb", "not:pd_star_2"], "flag": "pd_star_2_on",
+     "call": ["Nemona: Send out your partner and Terastallize it - press TERA in the battle!",
+              "Grunt: Two of you now? Fine! Bring it!"],
+     "then": "event:paldea_star_grunt_2"},
+    {"trigger": {"zone": _zone(AC, 47, 106, 6)}, "condition": ["pd_star_2", "not:pd_star_done"], "flag": "pd_star_done",
+     "call": ["(The Grunts scramble off down the stairs.)"],
+     "cast": [_cast(AC, "pd_nemona.png", (47, 108),
+                    ["Nemona: A Pokemon's Tera Type isn't always its usual type, you know. And charge your Tera Orb at a "
+                     "Pokemon Center after you use it!",
+                     "Nemona: Team Star are students who skip class and cause trouble. Even the teachers don't know what "
+                     "to do about them..."], stay=True),
+              _cast(AC, "pd_penny.png", (47, 100), ["Penny: ...Th-thanks."], leave=[47, 86]),
+              {"as": 0, "lines": ["Nemona: She ran off! Come on - the Academy's right at the top!"], "leave": [47, 86]}]},
+]
+
+# ---------------------------------------------------- inside: the Entrance Hall (Clavell), Homeroom (Jacq), free time
+HALL, HOMEROOM, OFFICE = AC["rooms"]["entrance"], AC["rooms"]["homeroom"], AC["rooms"]["director"]
+DORM, CAFE = AC["rooms"]["dorm"], AC["rooms"]["cafeteria"]
+HALL["scenes"] = [
+    {"trigger": "enter", "condition": ["pd_star_done", "not:pd_hall", c], "flag": "pd_hall",
+     "cast": [_here(HALL, "pd_nemona.png", (45, 54),
+                    ["Nemona: Welcome to {academy}! You can sign up for classes at the front desk."], stay=True),
+              _here(HALL, sh, (47, 53),
+                    ["Clavell: Ah, there you are! How was the journey?",
+                     "Nemona: Team Star Grunts were picking on a girl at the bottom of the stairs, Director!",
+                     "Clavell: Team Star? In town? A girl with an Eevee backpack... that sounds like Penny.",
+                     "Clavell: Nemona, please tell Mr. Jacq. And hurry, you two - Homeroom is about to start!"],
+                    leave=[47, 45])],
+     "room": ["homeroom", 9, 14]}
+    for sh, c in CLAVELL]
+HOMEROOM["scenes"] = [
+    {"trigger": "enter", "condition": ["pd_hall", "not:pd_homeroom"], "flag": "pd_homeroom",
+     "cast": [_here(HOMEROOM, JACQ[6:], (14, 6),
+                    ["Jacq: Everyone, we have a new classmate! Any questions for our newest student?",
+                     "Student: What's your favourite thing about Pokemon?",
+                     "Nemona: Ooh, me! What do you want to do here at the Academy?",
+                     "Jacq: Wonderful answers. I'm Jacq - your Homeroom teacher, and I teach Biology too.",
+                     "Jacq: Take a seat in the second row. ...And that's the bell! Class dismissed."], stay=True),
+              _here(HOMEROOM, "pd_nemona.png", (9, 12),
+                    ["Nemona: I've got a meeting in the Staff Room. Use the Academy's map by the door to get around!"],
+                    leave=[9, 14])]},
+]
+_add(HOMEROOM, 14, 6, _say("Mr. Jacq", "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever "
+                           "you like.", _look=JACQ, condition=["pd_homeroom"]))
+# the Staff Room (the office's lower half, as the file's office01): Geeta and Nemona - Victory Road
+_add(OFFICE, 6, 15, [_ev("Nemona", NEMONA, "paldea_victory_road", ["pd_homeroom", "not:pd_geeta"]), _say("Nemona", "Nemona: Eight Gyms, then the Champion Assessment. You can do it!", _look=NEMONA,
+                         condition=["pd_geeta", "not:pd_professor"])])
+OFFICE["scenes"] = [
+    {"trigger": {"zone": _zone(OFFICE, 7, 15, 4)}, "condition": ["pd_homeroom", "not:pd_geeta"], "flag": "pd_geeta_on",
+     "cast": [_here(OFFICE, "pd_geeta.png", (7, 17),
+                    ["???: ...I'll leave it in your hands, then, Nemona."], leave=[7, 19])],
+     "then": "event:paldea_victory_road"},
+]
+# the Cafeteria: Arven, the Herba Mystica - Path of Legends; Cassiopeia's call as you go
+_add(CAFE, 8, 6, [
+    _ev("Arven", ARVEN, "paldea_path_of_legends", ["pd_homeroom", "not:pd_arven_cafe"]),
+    _say("Arven", "Arven: The Titans' lairs are on your map now. Let's find that Herba Mystica.", _look=ARVEN,
+         condition=["pd_arven_cafe"]),
+])
+CAFE["scenes"] = [
+    {"trigger": "enter", "condition": ["pd_arven_cafe", "not:pd_cassiopeia_1"], "flag": "pd_cassiopeia_1",
+     "call": ["(Your phone rings. Unknown caller...)",
+              "???: Hello. You can call me Cassiopeia. I hacked your phone - sorry about that.",
+              "Cassiopeia: I hear you've got real potential. Team Star must be stopped... I call it Operation Starfall.",
+              "Cassiopeia: I'll be in touch.", "(The call ends.)"]},
+]
+# the Director's call: everyone's room hears it once Nemona and Arven are done
+_PA = {"trigger": "enter", "condition": ["pd_geeta", "pd_arven_cafe", "not:pd_pa"], "flag": "pd_pa",
+       "call": ["(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"]}
+for _rk in ("entrance", "homeroom", "cafeteria", "store", "schoolyard", "dorm"):
+    AC["rooms"][_rk].setdefault("scenes", []).append(dict(_PA))
+# the Director's Office: a call to the Professor, then Nemona to your dorm
+OFFICE["scenes"] += [
+    {"trigger": "enter", "condition": ["pd_geeta", "pd_arven_cafe", "not:pd_professor", c], "flag": "pd_professor", "mark": "pd_pa",
+     "cast": [_here(OFFICE, sh, (7, 9),
+                    ["Clavell: Thank you for coming. A friend of mine wishes to speak with you - one moment.",
+                     "(Clavell starts a video call. {professor} appears on the screen.)",
+                     "{professor}: So you're the one {legend} chose. Look after it - it's very dear to me.",
+                     "{professor}: Come and find me in Area Zero one day. Goodbye for now.",
+                     "Clavell: Area Zero, at the heart of the Great Crater... Perhaps that's where the dragon came from.",
+                     "Clavell: The Academy is always here for you. Enjoy your time with {legend}."], stay=True),
+              _here(OFFICE, "pd_nemona.png", (7, 18),
+                    ["Nemona: There you are! Mr. Jacq asked me to show you to your dorm room. Follow me!"])],
+     "room": ["dorm", 11, 10]}
+    for sh, c in CLAVELL]
+_add(OFFICE, 7, 5, [_say("Director Clavell", "Clavell: The Treasure Hunt begins soon. Rest well!",
+                         _look="sheet:" + sh, condition=["pd_professor", "not:pd_treasure_hunt", c]) for sh, c in CLAVELL])
+# your dorm room: rest three days
+DORM["scenes"] = [
+    {"trigger": "enter", "condition": ["pd_professor", "not:pd_rested"], "flag": "pd_dorm_shown",
+     "cast": [_here(DORM, "pd_nemona.png", (10, 10),
+                    ["Nemona: Here's your room! Rest on your bed so your Pokemon can recover. See you soon!"],
+                    leave=[11, 10])]},
+    {"trigger": "enter", "condition": ["pd_rested", "not:pd_ceremony_called"], "flag": "pd_ceremony_called",
+     "cast": [_here(DORM, "pd_nemona.png", (10, 10),
+                    ["Nemona: Morning! Come on - everyone's gathering in front of the Academy. Take the map to the "
+                     "Entrance Hall and head out the front doors!"], leave=[11, 10])]},
+]
+_add(DORM, 4, 5, _ev("Your bed", "unseen", "paldea_dorm_rest", ["pd_professor", "not:pd_rested"], no_tag=True))
+
+# ----------------------------------------- outside the doors: the Treasure Hunt (0300), Nemona and Arven at the top (0305)
+for sh, c in CLAVELL:
+    AC["scenes"].append(
+        {"trigger": {"zone": _zone(AC, 47, 56, 5)}, "condition": ["pd_rested", "not:pd_ceremony", c], "flag": "pd_ceremony",
+         "cast": [_here(AC, sh, (47, 54),
+                        ["Clavell: Good morning, students! Today our independent study project begins.",
+                         "Clavell: Its theme is... a Treasure Hunt!",
+                         "Clavell: Travel Paldea far and wide, and find your own treasure. Deepen what you have learned here.",
+                         "Clavell: And do take care near the Great Crater! Off you go!"], stay=True)]})
+AC["scenes"].append(
+    {"trigger": {"zone": _zone(AC, 47, 88, 4)}, "condition": ["pd_ceremony", "not:pd_treasure_hunt"],
+     "flag": "pd_treasure_hunt",
+     "cast": [_cast(AC, "pd_nemona.png", (48, 88),
+                    ["Nemona: There's no real treasure, you know - it's about seeing everything Paldea has!",
+                     "Nemona: Gyms, helping people - things you can't do in a classroom. Start with a Gym! Mark one "
+                     "on your map."], stay=True),
+              _cast(AC, "pd_arven.png", (44, 86),
+                    ["Arven: Hold on. Gyms? I need help with the Titans - the Herba Mystica won't wait."], stay=True),
+              {"as": 0, "lines": ["Nemona: Gyms are more important!", "Arven: No way. Titans!"]},
+              {"as": 0, "lines": ["(Your phone rings again - Cassiopeia.)",
+                                    "Cassiopeia: Team Star has five squads, each with its own base. Beat every boss. "
+                                    "I've marked the bases on your map.",
+                                    "Cassiopeia: Whether you do it is up to you. Same as the Gyms and the Titans."]},
+              {"as": 1, "lines": ["Arven: Find me some Herba Mystica and I'll make you the best sandwich ever.",
+                                  "(At the word 'sandwich', {legend} bursts out of its Poke Ball!)",
+                                  "Nemona: Huh? I think it wants you to ride on its back!",
+                                  "Arven: The nearest Titan's out the east gate."], "leave": [90, 90]},
+              {"as": 0, "lines": ["Nemona: The nearest Gym's out the west gate! See you out there!"],
+               "leave": [4, 90]}]})
+
+for _m in (AN, MZ, AC, *AC["rooms"].values()):   # (a scene of words alone - "call" and "then" - plays with no one walking in)
+    for _sc in _m.get("scenes") or []:
+        _sc.setdefault("cast", [])
 
 # Mesagoza's two Centers (W, E): outdoor counters as in Scarlet (no inside), the file's own counter spots
 for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):

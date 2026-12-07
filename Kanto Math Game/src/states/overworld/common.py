@@ -320,6 +320,10 @@ def _story_team(game, area_key, t_info):
     for p, al in zip(team, t_info.get("alpha") or []):   # (opt-in: a team's alphas - Ingo's, Hisui 12-02)
         if al:
             p.make_alpha()
+    for p, tt in zip(team, t_info.get("tera") or []):   # (a story trainer's own Terastal: Nemona's Pawmi at Mesagoza's
+        if tt:                                           #  south gate, Electric; Paldea 12-07 - battle_gimmicks.foe_tera_on_entry)
+            p.tera_type = str(tt).upper()
+            p._story_tera = True
     return team
 
 

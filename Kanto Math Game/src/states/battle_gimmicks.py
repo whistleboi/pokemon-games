@@ -162,8 +162,15 @@ class GimmickEffects:
         self.show_message(lines, callback=self.return_to_menu)
 
     def foe_tera_on_entry(self, foe):
-        """Paldea's Leaders, Elite Four and Champion: their last Pokemon in their Gym's type."""
-        if self.game.story_manager.get_current_region() != "PALDEA" or self.trainer_class not in LEADERS:
+        """Paldea's Leaders, Elite Four and Champion: their last Pokemon in their Gym's type. A story trainer's own
+        (its team's "tera", common._story_team): that Pokemon in its own Tera Type as it comes out (Nemona's Pawmi)."""
+        if self.game.story_manager.get_current_region() != "PALDEA":
+            return []
+        if getattr(foe, "_story_tera", False):
+            if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
+                return []
+            return self.terastallize(foe)
+        if self.trainer_class not in LEADERS:
             return []
         if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
             return []
