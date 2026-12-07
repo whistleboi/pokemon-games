@@ -2287,8 +2287,10 @@ class WalkTownState(TownWalkUps, CityState):
         return (not on) if pe.get("invert_flag") else on
 
     def start_gym_battle(self):
-        """The Leader, in their Gym's room: they want a game first (src/states/overworld/gym_lobby.py leader_in_room)."""
-        if getattr(self, "room", None) and str(self.room).startswith(("gym", "league")):
+        """The Leader, in their Gym's room: they want a game first (src/states/overworld/gym_lobby.py leader_in_room). A town
+        whose map says "gym_here" is its own Gym, out in the open: Spikemuth's street, Galar 12-06 (no stadium - Piers's stage)."""
+        room = getattr(self, "room", None)
+        if (room and str(room).startswith(("gym", "league"))) or (not room and (getattr(self, "town_map", None) or {}).get("gym_here")):
             from src.states.overworld.gym_lobby import leader_in_room
             if self.gym_closed() or (self.area_data.get("gym") or {}).get("pre_battle_event"):
                 return super().start_gym_battle()  # (not yet: the Gym's own "come back later"; a story battle first)

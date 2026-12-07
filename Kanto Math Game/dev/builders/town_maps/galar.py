@@ -37,7 +37,9 @@ OPEN = '.",s'
 STARTED = "received_starter_galar"
 KEYS = {"ROUTE_1": "GALAR_ROUTE_1", "ROUTE_2": "GALAR_ROUTE_2", "ROUTE_2_LAKESIDE": "GALAR_ROUTE_2_LAKESIDE",
         "WILD_AREA_SOUTH": "WILD_AREA", "ROUTE_3": "GALAR_ROUTE_3", "ROUTE_4": "GALAR_ROUTE_4",
-        "ROUTE_5": "GALAR_ROUTE_5", "GALAR_MINE_2": "GALAR_MINE_NO_2", "ROUTE_6": "GALAR_ROUTE_6"}   # (geo key -> map key where the plain name is taken)
+        "ROUTE_5": "GALAR_ROUTE_5", "GALAR_MINE_2": "GALAR_MINE_NO_2", "ROUTE_6": "GALAR_ROUTE_6",
+        "ROUTE_7": "GALAR_ROUTE_7", "ROUTE_8": "GALAR_ROUTE_8", "ROUTE_9_TUNNEL": "GALAR_ROUTE_9_TUNNEL",
+        "CIRCHESTER_BAY": "GALAR_ROUTE_9"}   # (geo key -> map key where the plain name is taken)
 
 # The cast's sheets (gl_*.png: dev/builders/galar_people.py).
 HOP, LEON, SONIA = "sheet:gl_hop.png", "sheet:gl_leon.png", "sheet:gl_sonia.png"
@@ -176,7 +178,7 @@ def _link(a_key, a, b_key, b, chars=None):
 
 
 OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE", "TURFFIELD", "ROUTE_5", "HULBURY",
-           "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA")
+           "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH")
 
 
 def _room(key, out_xy, links=()):
@@ -1602,8 +1604,8 @@ HL["scenes"] = [
                                              "Leon: I'm meant to meet the Chairman, but... which way's the stadium?",
                                              "Leon: Right! This way. Probably. See you!"], leave=[100, 21])]},
 ]
-for _x, _y, _who, _line in ((126, 21, "League staff", "League staff: Route 7 is for Challengers with six badges."),):
-    _add(HL, _x, _y, _say(_who, _line, _look=YELL if _who.startswith("Team") else STAFF))
+_add(HL, 126, 21, _say("League staff", "League staff: Route 7 is for Challengers with five badges. Ballonlea first!",
+                      _look=STAFF, condition=["not:gl_hl_opal"]))   # (the Route 7 gate: open once Opal's brought you back)
 _add(HL, 21, 20, [
     {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"], "condition": ["not:gl_hl_trade"],
      "event": {"lines": ["Woman: My Togepi, Snips, is lovely, but I've always wanted a Toxel. Would you trade?"],
@@ -1999,6 +2001,455 @@ HL["scenes"].append(
                     leave=[100, 21])]})
 
 
+# ============================================================================================================== Route 7
+# Batch 7 (Bulbapedia's walkthrough, parts 12-13): east out of Hammerlocke once Opal's dropped you back. Hop on the bridge
+# (his new team; he promises a battle after Circhester); two Team Yell grunts block the east half (the Route 9 Tunnel,
+# batch 8) till the Dark Badge - north up Route 8 instead.
+MELONY, PIERS = "sheet:kx_pokefan_f.png", "sheet:kx_rising_star_m.png"   # (stand-ins till their sheets: PEOPLE_LOOKS.md)
+MARNIE = "sheet:gl_marnie.png"
+
+
+def _warp(a, a_key, a_ch, b, b_key, b_ch, at_a=None, at_b=None):
+    """Two maps joined by a warp both ways (a door in the file): a's tile a_ch -> b's tile, and back."""
+    ax, ay = at_a or _door_of(a_key, b_key)
+    bx, by = at_b or _door_of(b_key, a_key)
+    a["art"][ay][ax], b["art"][by][bx] = a_ch, b_ch
+    a["exits"][a_ch], b["exits"][b_ch] = KEYS.get(b_key, b_key), KEYS.get(a_key, a_key)
+    a["edge_to"]["%d,%d" % (ax, ay)] = [bx, by]
+    b["edge_to"]["%d,%d" % (bx, by)] = [ax, ay]
+
+
+R7 = _base("ROUTE_7")
+_trainers(R7, [(36, 11, "Cabbie Bruce", "r"), (35, 21, "Model Mila", "u"), (47, 21, "Gentleman Caden", "l")])
+for _x, _y, _f, _g, _nm in ((43, 11, "gl_r7_quick", {"QUICK_BALL": 3}, "3 Quick Balls"),
+                            (54, 27, "gl_r7_tm58", {"TM248": 1}, "TM58 (Assurance)"),
+                            (49, 20, "gl_r7_goggles", {"SAFETY_GOGGLES": 1}, "Safety Goggles")):
+    _ball(R7, _x, _y, _f, _g, _nm)
+R7["hidden"] = {"33,23": "ETHER", "32,16": "BALM_MUSHROOM", "71,20": "PP_UP"}
+for _y, _sheet in ((20, YELL), (21, "sheet:kx_punk_f.png")):   # (the east half - the Route 9 Tunnel - till the Dark Badge)
+    _add(R7, 40, _y, _say("Team Yell Grunt", "Grunt: The tunnel's shut! Team Yell's orders. Up Route 8 with you, yeah?",
+                          _look=_sheet, condition=["not:has_dark_badge"]))
+_add(R7, 45, 18, _say("Madame", "Madame: Circhester's hot springs are just the thing after a long walk. Up Route 8, dear!",
+                      _look="sheet:kx_lady.png", no_tag=True))
+R7["scenes"] = [
+    {"trigger": {"zone": [16, 18, 30, 23]}, "condition": ["not:defeated_hop_route7"], "flag": "gl_r7_hop_s",
+     "cast": [_cast("gl_hop.png", (26, 19), ["Hop: Oi! Wait up! I've been thinking about Bede, and Lee, and... all of"
+                                            " it.", "Hop: Battle me! I want to see how far I've come."],
+                    then="event:galar_hop_r7")]},
+]
+_warp(R7, "ROUTE_7", "h", HL, "HAMMERLOCKE", "r")
+HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look": "unseen",
+                     "until": {"condition": ["gl_hl_opal"]},
+                     "lines": ["(League staff: Route 7 is for Challengers with five badges. Come back after Ballonlea!)"]})
+
+# ============================================================================================================== Route 8
+# The ruins: ladders and stairs up to the snow. Five trainers (the two colleagues battle together); Falinks patrols left out.
+R8 = _base("ROUTE_8")
+_trainers(R8, [(16, 37, "Doctor Joanna", "l"), (4, 17, "Backpacker Barbara", "d"), (12, 16, "Musician Charles", "r"),
+               (24, 10, "Colleagues Jordan and Alison", "l")])
+_add(R8, 24, 11, _say("Alison", "Alison: Our team-building trip! Jordan insisted on the ruins.",
+                      _look=STAND_INS["tr0150_00_youngF"]))
+_add(R8, 26, 9, _say("Girl", "The camp up top's a lovely spot for a curry before Circhester. Brr!",
+                     _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
+for _x, _y, _f, _g, _nm in ((13, 39, "gl_r8_shiny", {"SHINY_STONE": 1}, "a Shiny Stone"),
+                            (16, 32, "gl_r8_tm96", {"TM053": 1}, "TM96 (Smart Strike)"),
+                            (18, 25, "gl_r8_hyper", {"HYPER_POTION": 3}, "3 Hyper Potions"),
+                            (9, 32, "gl_r8_luxury", {"LUXURY_BALL": 3}, "3 Luxury Balls"),
+                            (4, 25, "gl_r8_revive", {"MAX_REVIVE": 1}, "a Max Revive"),
+                            (16, 19, "gl_r8_kings", {"KINGS_ROCK": 1}, "a King's Rock"),
+                            (10, 14, "gl_r8_tm43", {"TM058": 1}, "TM43 (Brick Break)"),
+                            (31, 11, "gl_r8_terrain", {"TERRAIN_EXTENDER": 1}, "a Terrain Extender")):
+    _ball(R8, _x, _y, _f, _g, _nm)
+# (The Shiny Stone and the Luxury Balls sit by their ledges - those are cut off in the walk grid.)
+R8["hidden"] = {"20,34": "X_DEFENSE", "10,27": "ELIXIR", "18,23": "PIXIE_PLATE", "7,15": "BIG_NUGGET", "19,17": "NUGGET"}
+_warp(R7, "ROUTE_7", "k", R8, "ROUTE_8", "j")
+
+# ======================================================================================================= Steamdrift Way
+# The snowy road from Route 8's top to Circhester (west part), and Route 9's first stretch south of Circhester (east part:
+# Harriet, Zoe, the two Team Yell grunts holding up the bike doctor - one battle, then the Rotom Bike's water mode).
+SW = _base("STEAMDRIFT_WAY")
+SW["split"] = True   # (two parts: Route 8's road up to Circhester's west gate, and Route 9 from its south bridge)
+_trainers(SW, [(15, 3, "Police Officer Bobby", "d"), (43, 36, "Dancer Zoe", "l"), (32, 20, "Fisher Harriet", "l")])
+_ball(SW, 44, 27, "gl_sw_maxpot", {"MAX_POTION": 1}, "a Max Potion")
+_ball(SW, 23, 26, "gl_sw_tm64", {"TM046": 1}, "TM64 (Avalanche)")
+SW["hidden"] = {"5,7": "STAR_PIECE"}
+for _x, _y, _sheet in ((47, 49, YELL), (47, 50, "sheet:kx_punk_f.png")):
+    _add(SW, _x, _y, _say("Team Yell Grunt", "Grunt: Oi! Nobody's going to Spikemuth!", _look=_sheet,
+                          condition=["not:gl_r9_yell"]))
+_add(SW, 49, 50, [
+    _say("Doctor", "Doctor: Those two won't let me through. My poor Drednaw...", _look="sheet:kx_nurse.png",
+         condition=["not:gl_r9_yell"]),
+    _say("Doctor", "Doctor: Ride straight onto the water - the Rotom Bike does the rest!", _look="sheet:kx_nurse.png",
+         condition=["gl_r9_yell"]),
+])
+SW["scenes"] = [
+    {"trigger": {"zone": [40, 41, 49, 48]}, "condition": ["not:gl_r9_yell"], "flag": "gl_r9_yell_s",
+     "cast": [_cast(YELL[6:], (46, 48), ["Grunt: Oi! You're that Challenger Marnie's always on about!",
+                                        "Grunt: We're keeping everyone away from Spikemuth. Including this doctor!"],
+                    then="event:galar_r9_yell")]},
+    {"trigger": {"zone": [40, 41, 49, 48]}, "condition": ["gl_r9_yell", "not:gl_bike_water"], "flag": "gl_r9_bike_s",
+     "cast": [_cast("kx_nurse.png", (47, 49), ["Doctor: Oh, thank goodness!"], then="event:galar_r9_bike")]},
+]
+_warp(R8, "ROUTE_8", "k", SW, "STEAMDRIFT_WAY", "j")
+
+# ============================================================================================================ Circhester
+# The hot-spring city (Shield's a_0901). The Center, the restaurant Bob's Your Uncle (Sonia and Hop after the badge), the
+# boutique and salon, six houses (TM48 from the man in the southernmost west house), two hotels (Hotel Ionia: four rooms
+# each - the game director's Catching Charm, the Musician's TM47, the Hiker's TM16, Howses's Wide Lens). Melony's Gym
+# (Shield: the Ice Gym): its front hall (Hop, who lost; Ball Guy), the mission (the pitfall fields: the pitfalls left out,
+# as the other Gyms' puzzles; four Gym Trainers) and the pitch. After: the restaurant, the Hero's Bath, Hop's battle.
+CI = _base("CIRCHESTER")
+CI["art"][50][10] = CI["art"][50][11] = "."   # (the west gate down to Steamdrift Way: the file's step meets the road here)
+_letters = iter(LETTERS)
+_cdoors = {}
+for d in GEO["CIRCHESTER"]["doors"]:
+    if d.get("to"):
+        _cdoors.setdefault(d["to"], (d["x"], d["y"]))
+CI["rooms"] = {}
+_CKIND = {"CIRCHESTER_CENTER": ("center", "center"), "CIRCHESTER_HOUSE_1": ("house", "restaurant"),
+          "CIRCHESTER_GYM_MELONY": ("gym", "gym_front"), "CIRCHESTER_BOUTIQUE": ("mart", "boutique"),
+          "CIRCHESTER_SALON": ("house", "salon"), "CIRCHESTER_HOTEL": ("house", "hotel"),
+          "CIRCHESTER_HOTEL_2": ("house", "hotel_2")}
+_CKIND.update({"CIRCHESTER_HOUSE_%d" % i: ("house", "house_%d" % i) for i in range(2, 8)})
+for _to, (_kind, _rn) in _CKIND.items():
+    _door(CI, *_cdoors[_to], _kind, _rn, _letters)
+    CI["rooms"][_rn] = _room(_to, _cdoors[_to])
+_CGYM = _cdoors["CIRCHESTER_GYM_MELONY"]
+_cr = CI["rooms"]
+_add(_cr["center"], 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+_add(_cr["center"], 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_cr["center"], 4, 7, _say("Cafe waiter", "Waiter: Hot chocolate? You look frozen through!",
+                               _look=STAND_INS["tr0035_00_waiter"]))
+_add(_cr["center"], 12, 11, _say("Cabbie", "Cabbie: My Corviknight hates the snow. Circhester's a long flight in winter!",
+                                 _look=STAND_INS["tr0149_00_youngM"], no_tag=True))
+_add(_cr["center"], 5, 9, _say("Woman", "Melony's Gym is all about where you step. Watch the floor!",
+                               _look=STAND_INS["tr0150_00_youngF"], no_tag=True))
+# Bob's Your Uncle: the chefs; Sonia and Hop after the Ice Badge.
+_rs = _cr["restaurant"]
+_add(_rs, 5, 9, _say("Chef", "Chef: Bob's Your Uncle - Circhester's finest! Our Moomoo steaks are famous.",
+                     _look=STAND_INS["tr0035_00_waiter"]))
+_add(_rs, 9, 5, _say("Diner", "Mmm. A plate of this after a battle and you're right as rain!",
+                     _look=STAND_INS["tr0152_00_middleF"], no_tag=True))
+_add(_rs, 6, 12, _say("Sonia", "Sonia: The Hero's Bath is in the middle of the square. Let's go and see!", _look=SONIA,
+                      condition=["gl_ci_restaurant", "not:saw_circhester_monument"]))
+_rs["scenes"] = [
+    {"trigger": "enter", "condition": ["has_ice_badge", "not:gl_ci_restaurant"], "flag": "gl_ci_restaurant_s",
+     "cast": [_cast("gl_hop.png", (8, 12), ["Hop: Over here! Sonia's paying!"]),
+              _cast(SONIA[6:], (6, 11), ["Sonia: I am not! ...Oh, go on then."], then="event:galar_ci_restaurant")]},
+]
+_add(_cr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Knitwear for the snow! Very warm, very stylish.",
+                                 _look=STAND_INS["tr0051_00_women"]))
+_add(_cr["salon"], 6, 6, _say("Stylist", "Stylist: The cold's murder on hair. Let me sort that out for you!",
+                              _look=STAND_INS["tr0051_00_women"]))
+_add(_cr["house_2"], 6, 9, [
+    {"text": "Man", "action": "EVENT", "_look": STAND_INS["tr0149_00_youngM"], "condition": ["not:gl_ci_tm48"],
+     "event": {"lines": ["Man: Stones fall from the hills round here all winter. Might as well put them to use!",
+                         "{player_name} received TM48 (Rock Tomb)!"], "gift_item": {"TM036": 1}, "flag": "gl_ci_tm48"}},
+    _say("Man", "Man: Rock Tomb slows them down. Handy against fast ones!", _look=STAND_INS["tr0149_00_youngM"],
+         condition=["gl_ci_tm48"]),
+])
+_add(_cr["house_3"], 3, 6, _say("Woman", "The hot springs have been here since the hero's day, they say.",
+                                _look=STAND_INS["tr0152_00_middleF"]))
+_add(_cr["house_4"], 5, 6, _say("Man", "Circhester's built on the old hero's town. Dig anywhere and you'll find history!",
+                                _look=STAND_INS["tr0151_00_middleM"]))
+_add(_cr["house_5"], 5, 6, _say("Boy", "I made a snowman! It looks like a Snom!", _look=STAND_INS["tr0145_00_infantM"]))
+_add(_cr["house_6"], 3, 6, _say("Boy", "Melony's got a son who's a Gym Leader too - Gordie! He does Rock types.",
+                                _look=STAND_INS["tr0147_00_childrenM"]))
+_add(_cr["house_7"], 3, 3, _say("Old man", "In my day we walked to Spikemuth through the snow. Uphill both ways!",
+                                _look=STAND_INS["tr0153_00_oldM"]))
+# Hotel Ionia, both buildings: the lobby's lift up to a hall of four rooms.
+for _hk, _hn in (("CIRCHESTER_HOTEL", "hotel"), ("CIRCHESTER_HOTEL_2", "hotel_2")):
+    _lob, _hall = _cr[_hn], _hn + "_hall"
+    _lob["art"][1][1] = "q"
+    _lob["exits"]["q"] = "ROOM:" + _hall
+    _cr[_hall] = _room(_hk + "_HALL", _cdoors[_hk], links=[(_hk + "_ROOM_%d" % i, _hn + "_r%d" % i) for i in range(1, 5)])
+    _hx, _hy = (20, 25) if _hn == "hotel" else (4, 25)
+    _cr[_hall]["art"][_hy][_hx] = "q"
+    _cr[_hall]["exits"]["q"] = "ROOM:" + _hn
+    for i in range(1, 5):
+        _cr[_hn + "_r%d" % i] = _room(_hk + "_ROOM_%d" % i, _cdoors[_hk], links=[(_hk + "_HALL", _hall)])
+    _add(_lob, 8, 2, _say("Receptionist", "Receptionist: Welcome to Hotel Ionia! The lift's in the corner - do visit"
+                          " our guests upstairs.", _look=STAND_INS["tr0035_00_waiter"]))
+_add(_cr["hotel"], 3, 14, _say("Man", "Hotel Ionia's the best in Galar. The hot springs on the roof!",
+                               _look=STAND_INS["tr0155_00_muscle"], no_tag=True))
+_add(_cr["hotel_2"], 13, 14, _say("Madame", "We come every winter. Circhester's so romantic in the snow.",
+                                  _look="sheet:kx_lady.png", no_tag=True))
+_add(_cr["hotel_r4"], 6, 8, [
+    {"text": "Game director", "action": "EVENT", "_look": "sheet:kx_scientist_m.png", "condition": ["not:gl_ci_charm"],
+     "event": {"lines": ["Game director: I make games! And you look like someone who catches a lot of Pokemon.",
+                         "Game director: This charm makes the Poke Balls you throw a little luckier. Take it!",
+                         "{player_name} received the Catching Charm!"], "gift_item": {"CATCHING_CHARM": 1},
+               "flag": "gl_ci_charm"}},
+    _say("Game director", "Game director: Fill that Pokedex! That's what I'd do.", _look="sheet:kx_scientist_m.png",
+         condition=["gl_ci_charm"]),
+])
+_add(_cr["hotel_r3"], 3, 8, _say("Police officer", "Officer: Off duty. Even police need a hot bath now and then.",
+                                 _look=STAFF))
+_add(_cr["hotel_r1"], 8, 11, _say("Young man", "The view of the Hero's Bath from up here is something else.",
+                                  _look=STAND_INS["tr0149_00_youngM"]))
+_add(_cr["hotel_r2"], 3, 4, _say("Black Belt", "We're training in the snow! Barefoot! ...It's very cold.",
+                                 _look=STAND_INS["tr0155_00_muscle"]))
+_add(_cr["hotel_2_r1"], 6, 10, [
+    {"text": "Musician", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png", "condition": ["not:gl_ci_tm47"],
+     "event": {"lines": ["Musician: My songs make audiences cry. Fake tears, mind - but they work!",
+                         "{player_name} received TM47 (Fake Tears)!"], "gift_item": {"TM003": 1}, "flag": "gl_ci_tm47"}},
+    _say("Musician", "Musician: Sniff... Gets them every time.", _look="sheet:kx_rising_star_m.png",
+         condition=["gl_ci_tm47"]),
+])
+_add(_cr["hotel_2_r2"], 9, 4, [
+    {"text": "Hiker", "action": "EVENT", "_look": STAND_INS["tr0049_00_wondervogel"], "condition": ["not:gl_ci_tm16"],
+     "event": {"lines": ["Hiker: My Pokemon screech at the snow when it gets in their eyes. Loud, but useful!",
+                         "{player_name} received TM16 (Screech)!"], "gift_item": {"TM235": 1}, "flag": "gl_ci_tm16"}},
+    _say("Hiker", "Hiker: Screech drops their Defense a lot. Then - wallop!", _look=STAND_INS["tr0049_00_wondervogel"],
+         condition=["gl_ci_tm16"]),
+])
+_add(_cr["hotel_2_r3"], 10, 10, [
+    {"text": "Howses", "action": "EVENT", "_look": STAND_INS["tr0153_00_oldM"], "condition": ["not:gl_ci_lens"],
+     "event": {"lines": ["Howses: A riddle! What hides berries in its cheeks and never stops eating? ...A Skwovet, of"
+                         " course!", "Howses: You'd have got it. Here - a Wide Lens, for your trouble.",
+                         "{player_name} received a Wide Lens!"], "gift_item": {"WIDE_LENS": 1}, "flag": "gl_ci_lens"}},
+    _say("Howses", "Howses: A Wide Lens helps moves hit. Like a good riddle - it always lands!",
+         _look=STAND_INS["tr0153_00_oldM"], condition=["gl_ci_lens"]),
+])
+_add(_cr["hotel_2_r4"], 7, 8, _say("Doctor", "Doctor: The springs are good for sore muscles. Doctor's orders!",
+                                   _look="sheet:kx_nurse.png"))
+# The stadium's front hall (Shield's g0201): the sign-up, Hop (just lost), Ball Guy, the clerks.
+_cg = _cr["gym_front"]
+_add(_cg, 13, 10, [
+    _ev("Gym Trainer", "sheet:kx_ranger_f.png", "galar_ci_mission", ["not:has_ice_badge"]),
+    _say("Gym Trainer", "Gym Trainer: The Ice Badge! Route 9's south, over the bridge.", _look="sheet:kx_ranger_f.png",
+         condition=["has_ice_badge"]),
+])
+_add(_cg, 18, 9, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_cg, 15, 21, [
+    {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_ci_ball_guy"],
+     "event": {"lines": ["Ball Guy: Ball Guy in the snow! A Moon Ball - for Pokemon that evolve by moonlight!"],
+               "gift_item": {"MOON_BALL": 1}, "flag": "gl_ci_ball_guy"}},
+    _say("Ball Guy", "Ball Guy: Six badges! Ball Guy's toes are frozen, but his heart is warm!", _look=BALL_GUY,
+         condition=["gl_ci_ball_guy"]),
+])
+_add(_cg, 4, 19, _say("Girl", "Melony's son is Gordie, the Rock Gym Leader. They don't get on!",
+                      _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
+_cg["scenes"] = [
+    {"trigger": "enter", "condition": ["not:gl_ci_hop"], "flag": "gl_ci_hop_s",
+     "cast": [_cast("gl_hop.png", (14, 14), ["Hop: Oh... it's you."], then="event:galar_ci_hop")]},
+]
+# The mission (Shield's g0202): up the long hall through three icy fields; four Gym Trainers.
+_cr["gym"] = _room("CIRCHESTER_GYM_MELONY_MISSION", _CGYM)
+_cm = _cr["gym"]
+_cm["art"][164][12] = "v"
+_cm["exits"]["v"] = "OUT:%d,%d" % _CGYM
+_add(_cm, 10, 153, _say("Referee", "Referee: Three fields of ice and pitfalls, Challenger! The Gym Trainers will try to"
+                        " stop you.", _look=STAFF))
+_cm["moves"], _cm["scenes"] = {}, []
+for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate((
+        (13, 132, "Gym Trainer Lewis", "l", [872], [38], "Gym Trainer Lewis: Mind your step! And mind my Snom!",
+         "Gym Trainer Lewis: Slipped up...", "Gym Trainer Lewis: The next field's trickier. Feel your way across."),
+        (3, 94, "Gym Trainer Liana", "r", [91], [38], "Gym Trainer Liana: Cold as ice - that's my Cloyster!",
+         "Gym Trainer Liana: Shattered!", "Gym Trainer Liana: Keep going. Melony's watching."),
+        (15, 91, "Gym Trainer Alexander", "l", [614], [39], "Gym Trainer Alexander: My Beartic's been waiting all winter!",
+         "Gym Trainer Alexander: Brr. Fair enough.", "Gym Trainer Alexander: The last field's in a snowstorm. Good luck!"),
+        (8, 49, "Gym Trainer Micah", "r", [713], [39], "Gym Trainer Micah: Last stop before the pitch! Avalugg, go!",
+         "Gym Trainer Micah: Melted...", "Gym Trainer Micah: The pitch is straight ahead. Melony's waiting."))):
+    _fl = "gym_trainer_CIRCHESTER_%d" % _i
+    _add(_cm, _x, _y, {"text": _nm, "action": "EVENT",
+                       "_look": "sheet:kx_ranger_f.png" if _i % 2 else "sheet:kx_ranger_m.png",
+                       "event": {"lines": [_intro], "flag": _fl, "battle": {
+                           "name": _nm, "class": "GYM_TRAINER", "sprite": "pt_skier_f.png" if _i % 2 else "pt_skier_m.png",
+                           "team": _team, "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}},
+                           "done": [_done]}})
+    _cm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
+    _cm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
+                          "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+_cm["scenes"].append({"trigger": {"zone": [11, 1, 12, 8]}, "condition": ["not:has_ice_badge"], "flag": "gl_ci_field",
+                      "cast": [_cast(STAFF[6:], (12, 10), ["Referee: Mission cleared! Not one pitfall too many.",
+                                                         "Referee: Melony's waiting for you on the pitch."],
+                                     then="event:galar_ci_pitch")]})
+# The pitch (Shield's g0210): Melony at the centre circle.
+_cr["gym_pitch"] = _room("CIRCHESTER_PITCH_MELONY", _CGYM)   # ("gym...": the Leader's walked-Gym flow)
+_cpp = _cr["gym_pitch"]
+_py = next(y for y in range(len(_cpp["art"]) - 1, 0, -1) if _cpp["art"][y][103] in OPEN)
+_cpp["art"][_py][103] = "v"
+_cpp["exits"]["v"] = "OUT:%d,%d" % _CGYM
+_add(_cpp, 103, 73, [
+    {"text": "Gym", "action": "GYM", "_look": MELONY, "condition": ["not:has_ice_badge"]},
+    _say("Melony", "Melony: Well done, love. The restaurant on the west side does a lovely hot meal - go and warm up!",
+         _look=MELONY, condition=["has_ice_badge"]),
+])
+# Circhester itself.
+_folk(CI, "CIRCHESTER")
+_add(CI, 22, 40, [
+    {"text": "Ice cream seller", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"], "condition": ["not:gl_ci_trade"],
+     "event": {"lines": ["Ice cream seller: My Sawk, Blubop, keeps scaring the customers. A Vanillish would suit the"
+                         " shop! Trade?"], "trade": {"want": 583, "give": 539}, "flag": "gl_ci_trade",
+               "fail": ["Ice cream seller: No Vanillish? Vanillite turn up on Route 8 in the snow."],
+               "done": ["Ice cream seller: Perfect! Look after Blubop - he's soft really."]}},
+    _say("Ice cream seller", "Ice cream seller: Ice cream in the snow? Best time for it!",
+         _look=STAND_INS["tr0151_00_middleM"], condition=["gl_ci_trade"]),
+])
+_ball(CI, 28, 17, "gl_ci_tm51", {"TM187": 1}, "TM51 (Icicle Spear)")
+CI["hidden"] = {"16,27": "SNOWBALL", "27,27": "POKE_DOLL", "17,19": "LEMONADE", "12,7": "X_SP_ATK", "31,49": "FULL_HEAL"}
+CI["scenes"] = [
+    {"trigger": {"zone": [16, 13, 27, 21]}, "condition": ["gl_ci_restaurant", "not:saw_circhester_monument"],
+     "flag": "gl_ci_bath_s",
+     "cast": [_cast("gl_hop.png", (22, 19), ["Hop: Hmm..."]),
+              _cast(SONIA[6:], (21, 19), ["Sonia: Here's the Hero's Bath. Look at the statue..."],
+                    then="event:galar_ci_bath")]},
+    {"trigger": {"zone": [16, 13, 27, 21]}, "condition": ["saw_circhester_monument", "not:defeated_hop_circhester"],
+     "flag": "gl_ci_hop_s2",
+     "cast": [_cast("gl_hop.png", (22, 18), ["Hop: Right then. A promise is a promise - battle me, right here!"],
+                    then="event:galar_hop_circhester")]},
+]
+CI["labels"] = {"gym": "CIRCHESTER STADIUM"}
+
+# ======================================================================================================== Circhester Bay
+# Route 9's bay (all of it past the bike doctor needs the Rotom Bike's water mode): seven trainers on the beaches and
+# islands, the swimmer's TM45, items on every shore; south to Outer Spikemuth.
+BY = _base("CIRCHESTER_BAY")
+_trainers(BY, [(39, 26, "Black Belt Carter", "l"), (40, 36, "Black Belt Reece", "r"), (9, 18, "Fisher Marina", "d"),
+               (56, 20, "Swimmer Jacob", "l"), (61, 36, "Swimmer Logan", "l"), (64, 46, "Swimmer Scarlett", "l"),
+               (38, 53, "Swimmer Layla", "r")])
+_add(BY, 7, 29, [
+    {"text": "Swimmer", "action": "EVENT", "_look": "sheet:kx_swimmer_f.png", "condition": ["not:gl_by_tm45"],
+     "event": {"lines": ["Swimmer: You came all this way on a bike? Over the sea? Respect!",
+                         "Swimmer: Here - teach your Pokemon to dive.", "{player_name} received TM45 (Dive)!"],
+               "gift_item": {"TM244": 1}, "flag": "gl_by_tm45"}},
+    _say("Swimmer", "Swimmer: Brr! Even the swimmers wear wetsuits up here.", _look="sheet:kx_swimmer_f.png",
+         condition=["gl_by_tm45"]),
+])
+_add(BY, 42, 21, _say("Police officer", "Officer: Spikemuth's south across the bay. Watch out for Team Yell!", _look=STAFF))
+for _x, _y, _f, _g, _nm in ((4, 30, "gl_by_revive", {"MAX_REVIVE": 1}, "a Max Revive"),
+                            (18, 37, "gl_by_zoom", {"ZOOM_LENS": 1}, "a Zoom Lens"),
+                            (32, 16, "gl_by_tm22", {"TM086": 1}, "TM22 (Rock Slide)"),
+                            (74, 33, "gl_by_dive", {"DIVE_BALL": 3}, "3 Dive Balls"),
+                            (66, 44, "gl_by_protector", {"PROTECTOR": 1}, "a Protector")):
+    _ball(BY, _x, _y, _f, _g, _nm)
+BY["hidden"] = {"36,17": "PEARL", "8,18": "PEARL", "39,52": "BIG_PEARL", "44,52": "BIG_PEARL", "46,55": "BIG_PEARL",
+                "45,36": "BLACK_BELT", "51,21": "RARE_CANDY", "66,10": "NEVER_MELT_ICE", "61,10": "ICE_STONE",
+                "63,3": "PEARL_STRING", "71,48": "PP_UP", "28,7": "NORMAL_GEM", "32,4": "MAX_ELIXIR"}
+# Steamdrift Way's south end meets the bay on the water only: surf (the bike) across.
+for _x in range(GEO["STEAMDRIFT_WAY"]["w"]):
+    if SW["art"][-1][_x] == "o" and BY["art"][0][_x] == "o":
+        SW["art"][-1][_x], BY["art"][0][_x] = "w", "u"
+        SW["edge_to"]["%d,%d" % (_x, len(SW["art"]) - 1)] = [_x, 0]
+        BY["edge_to"]["%d,0" % _x] = [_x, len(SW["art"]) - 1]
+SW["exits"]["w"], BY["exits"]["u"] = "GALAR_ROUTE_9", "STEAMDRIFT_WAY"
+
+# ======================================================================================================= Outer Spikemuth
+# The shutters are down: Team Yell's locked Spikemuth. Marnie takes you round the back - after a battle. Leon's here
+# after the Dark Badge, off into the Route 9 Tunnel (batch 8).
+OS = _base("OUTER_SPIKEMUTH")
+_trainers(OS, [(11, 13, "Music Crew Owen and Andrea", "r")])
+_add(OS, 9, 14, _say("Andrea", "Andrea: We're the Music Crew! Spikemuth's the home of Galar's punk scene!",
+                     _look="sheet:kx_roller_f.png"))
+_ball(OS, 13, 9, "gl_os_scope", {"SCOPE_LENS": 1}, "a Scope Lens")
+OS["hidden"] = {"19,9": "DIRE_HIT", "22,17": "GUARD_SPEC"}
+_add(OS, 22, 13, _say("Police officer", "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot.",
+                      _look=STAFF, condition=["not:has_dark_badge"]))
+_add(OS, 28, 19, _say("Marnie", "Marnie: Round the back - this way. Piers is inside.", _look=MARNIE,
+                      condition=["defeated_marnie_route9", "not:has_dark_badge"]))
+OS["scenes"] = [
+    {"trigger": {"zone": [14, 11, 25, 18]}, "condition": ["not:defeated_marnie_route9"], "flag": "gl_os_marnie_s",
+     "cast": [_cast("gl_marnie.png", (22, 17), ["Marnie: Oh. It's you. Sorry about the shutters - Team Yell locked them.",
+                                               "Marnie: I know another way in. But first... let's see if you're ready for"
+                                               " my brother."], then="event:galar_marnie_os")]},
+    {"trigger": {"zone": [14, 11, 25, 18]}, "condition": ["has_dark_badge", "not:gl_os_leon"], "flag": "gl_os_leon_s",
+     "cast": [_cast("gl_leon.png", (18, 13), ["Leon: Hey!"], then="event:galar_os_leon")]},
+]
+
+# ============================================================================================================= Spikemuth
+# The dark street (Shield's a_1001). No stadium: the street is the Gym - Team Yell's grunts one after another (Mr. Mime
+# blocks the way till each is beaten; the last a double with Gym Trainer Joshua), Piers on the stage at the far end.
+SP = _base("SPIKEMUTH")
+if not any("c" in r[:-1] for r in GEO["SPIKEMUTH"]["rows"][:9]):
+    # (The file's walk grid came out all open (galar-2 is redoing it): the street drawn by hand meanwhile - three tiles wide
+    #  from the shutters to the stage, the stage's square at the east end, where the file stands its people.)
+    SP["art"] = [["c"] * len(SP["art"][0]) for _r in SP["art"]]
+    for _y in range(10, 13):
+        for _x in range(8, 96):
+            SP["art"][_y][_x] = "."
+    for _y in range(6, 13):
+        for _x in range(96, 110):
+            SP["art"][_y][_x] = "."
+    SP["art"][13][12] = "."
+_letters = iter(LETTERS)
+_SPC = _door_of("SPIKEMUTH", "SPIKEMUTH_CENTER")
+_door(SP, *_SPC, "center", "center", _letters)
+SP["rooms"] = {"center": _room("SPIKEMUTH_CENTER", _SPC)}
+_spc = SP["rooms"]["center"]
+_add(_spc, 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+_add(_spc, 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_spc, 4, 7, _say("Cafe waiter", "Waiter: Spikemuth's quiet these days. Not much call for coffee.",
+                      _look=STAND_INS["tr0035_00_waiter"]))
+_add(_spc, 12, 11, _say("Team Yell Grunt", "Grunt: We're only on a break! Don't tell Marnie!", _look="sheet:kx_punk_f.png",
+                        no_tag=True))
+_add(SP, 17, 10, _say("Team Yell Grunt", "Grunt: Spikemuth's Gym is the whole street! Get past all of us, then Piers.",
+                      _look=YELL))
+_add(SP, 17, 11, [
+    _ev("Marnie", MARNIE, "galar_sp_marnie", ["not:gl_sp_marnie"]),
+    _say("Marnie", "Marnie: Down the street. Piers is on the stage.", _look=MARNIE,
+         condition=["gl_sp_marnie", "not:has_dark_badge"]),
+])
+_add(SP, 10, 10, _say("Police officer", "Officer: Team Yell are mostly harmless. Loud, mind.", _look=STAFF))
+SP["gym_here"] = True   # (the street is the Gym: Piers battles on his stage as a Leader in a Gym room, walk_town)
+SP["moves"], SP["scenes"], SP["barred"] = {}, [], []
+for _i, (_x, _y, _nm, _team, _lv, _intro, _won, _done, _bar) in enumerate((
+        (27, 11, "Team Yell Grunt", [2033], [42], "Grunt: Welcome to Spikemuth's Gym Challenge! Team Yell style!",
+         "Grunt: Aw...", "Grunt: Go on. Mr. Mime'll let you past now.", 33),
+        (40, 11, "Team Yell Grunt", [828], [42], "Grunt: You won't get any further!", "Grunt: Gah!",
+         "Grunt: Fine, fine. Keep going.", 46),
+        (53, 11, "Team Yell Grunt", [560], [42], "Grunt: My Scrafty's well tough!", "Grunt: Not tough enough...",
+         "Grunt: Piers is gonna flatten you anyway.", 59),
+        (64, 11, "Team Yell Grunt", [461], [43], "Grunt: Weavile! Show 'em how it's done!", "Grunt: Shown up...",
+         "Grunt: One more lot, then the stage.", 72),
+        (91, 11, "Grunt and Gym Trainer Joshua", [510, 452], [43, 43],
+         "Joshua: Last line before Piers! Two of us, two Pokemon!", "Joshua: You've earned your shot at Piers.",
+         "Joshua: Up on the stage. Piers is waiting.", 96))):
+    _fl = "gym_trainer_SPIKEMUTH_%d" % _i
+    _add(SP, _x, _y, {"text": _nm, "action": "EVENT", "_look": YELL if _i % 2 == 0 else "sheet:kx_punk_f.png",
+                      "event": {"lines": [_intro], "flag": _fl, "battle": {
+                          "name": _nm, "class": "TEAM_YELL" if _i < 4 else "GYM_TRAINER", "sprite": "roughneck.png",
+                          "team": _team, "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}},
+                          "done": [_done]}})
+    SP["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": "l", "s": 4}
+    SP["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
+                         "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+    SP["barred"].append({"tiles": [[_bar, _yy] for _yy in range(len(SP["art"])) if SP["art"][_yy][_bar] in OPEN],
+                         "look": "unseen", "until": {"condition": [_fl]},
+                         "lines": ["(A Mr. Mime mimes a wall. It won't budge till you beat the Trainer back there!)"]})
+_add(SP, 106, 8, [
+    {"text": "Gym", "action": "GYM", "_look": PIERS, "condition": ["not:has_dark_badge"]},
+    _say("Piers", "Piers: That's the gig over. Look after Marnie's dream for her, yeah? She'll be Champion one day.",
+         _look=PIERS, condition=["has_dark_badge"]),
+])
+_add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's"
+                      " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
+_ball(SP, 54, 12, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")
+_ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
+_warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "s", at_a=(24, 14), at_b=(7, 11))
+_warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "b", at_a=(29, 18), at_b=(12, 13))
+
+# ======================================================================================================= Route 9 Tunnel
+# Under the hills from Route 7's east half to Outer Spikemuth: shut till the Dark Badge (Leon's scene in it is batch 8).
+TU = _base("ROUTE_9_TUNNEL")
+_add(TU, 20, 2, _say("Police officer", "Officer: Mind how you go - there's been a power cut in here.", _look=STAFF))
+_add(TU, 14, 5, _say("Worker", "Worker: The lights keep going out. Something's draining the power...",
+                     _look="sheet:kx_worker_2.png"))
+_add(TU, 9, 3, _say("Backpacker", "Short cut to Hammerlocke, this. When it's lit!", _look=STAND_INS["tr0050_00_backpacker"],
+                    no_tag=True))
+_warp(R7, "ROUTE_7", "t", TU, "ROUTE_9_TUNNEL", "h")
+_warp(TU, "ROUTE_9_TUNNEL", "t", OS, "OUTER_SPIKEMUTH", "h")
+OS["barred"] = [
+    {"tiles": [[24, 14]], "look": "unseen", "until": {"condition": ["has_dark_badge"]},
+     "lines": ["(The shutters are down. Team Yell's spray-painted 'NO ENTRY' across them.)"]},
+    {"tiles": [[29, 18]], "look": "unseen", "until": {"condition": ["defeated_marnie_route9"]},
+     "lines": ["(A narrow back alley behind the bins. Someone's watching from the shadows...)"]},
+    {"tiles": [list(_door_of("OUTER_SPIKEMUTH", "ROUTE_9_TUNNEL"))], "look": "unseen",
+     "until": {"condition": ["has_dark_badge"]},
+     "lines": ["(Police officer: The Route 9 Tunnel's shut for works. Come back later!)"]},
+]
+
+
 # ================================================================================================================ joins
 _link("POSTWICK", PW, "ROUTE_1", R1)
 _link("ROUTE_1", R1, "WEDGEHURST", WH)
@@ -2034,6 +2485,12 @@ for _a, _ak, _ach, _b, _bk, _bch in ((ST, "STOW_ON_SIDE", "t", TG, "GLIMWOOD_TAN
 ST["barred"] = [{"tiles": [list(_door_of("STOW_ON_SIDE", "GLIMWOOD_TANGLE"))], "look": "unseen",
                  "until": {"condition": ["saw_stow_murals"]},
                  "lines": ["(League staff: Glimwood Tangle is for Challengers with Allister's badge. Mind the mushrooms!)"]}]
+_link("CIRCHESTER", CI, "STEAMDRIFT_WAY", SW)
+# Route 9 (south over the bridge) opens once Hop's had his battle at the Hero's Bath (Bulbapedia, part 13).
+CI["barred"] = [{"tiles": [[x, len(CI["art"]) - 1] for x in range(30, 40) if CI["art"][-1][x] == "v"], "look": "unseen",
+                 "until": {"condition": ["defeated_hop_circhester"]},
+                 "lines": ["(League staff: Route 9's for Challengers with the Ice Badge. Melony's Gym is up the hill!)"]}]
+_link("CIRCHESTER_BAY", BY, "OUTER_SPIKEMUTH", OS)
 # Route 5 opens with the Grass Badge (Bulbapedia, part 6).
 TF["barred"] = [{"tiles": [[x, y] for y, r in enumerate(TF["art"]) for x, c in enumerate(r) if c == ">"],
                  "look": "unseen", "until": {"condition": ["has_grass_badge"]},
@@ -2053,7 +2510,9 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
         "GALAR_MINE_NO_2": M2, "MOTOSTOKE_OUTSKIRTS": MOO, "WILD_AREA_NORTH": WN, "HAMMERLOCKE": HL,
-        "GALAR_ROUTE_6": R6, "STOW_ON_SIDE": ST, "GLIMWOOD_TANGLE": TG, "BALLONLEA": BL}
+        "GALAR_ROUTE_6": R6, "STOW_ON_SIDE": ST, "GLIMWOOD_TANGLE": TG, "BALLONLEA": BL,
+        "GALAR_ROUTE_7": R7, "GALAR_ROUTE_8": R8, "STEAMDRIFT_WAY": SW, "CIRCHESTER": CI, "GALAR_ROUTE_9": BY,
+        "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
