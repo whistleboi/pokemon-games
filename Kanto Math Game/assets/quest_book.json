@@ -895,18 +895,18 @@
       {"mission": "galar_m18", "title": "The Wild Area North", "say": "The Wild Area's northern half, and Bede on the stairs to the Hammerlocke Hills."},
       {"mission": "galar_m19", "title": "Hammerlocke", "say": "Hammerlocke: the Chairman's stadium tour, Leon in the street, and Sonia in the Vault with Raihan's blessing."}
     ]},
-    {"title": "Ghosts and Fairies", "chapters": [
+    {"title": "Stow-on-Side and Ballonlea", "chapters": [
       {"mission": "galar_m20", "title": "Route 6", "say": "Route 6's dusty hills, Team Yell twice, and an old woman with a League Card."},
       {"mission": "galar_m21", "title": "Stow-on-Side", "say": "Stow-on-Side's bazaar, Hop at the stadium stairs, and Opal again."},
-      {"mission": "galar_m22", "title": "Allister's Gym Mission", "say": "A long dark hall full of watching ghosts, then Allister on the pitch."},
+      {"mission": "galar_m22", "title": "Allister's Gym Mission", "say": "A long hall full of tricks and its Gym Trainers, then Allister on the pitch."},
       {"mission": "galar_m23", "title": "The Mural", "say": "Bede and the old mural. Chairman Rose disqualifies him, and Sonia finds something behind it."},
       {"mission": "galar_m24", "title": "Opal's Gym Mission", "say": "The Glimwood Tangle's glowing mushrooms, Ballonlea, and Opal's quiz in three rooms."},
       {"mission": "galar_m25", "title": "Back to Hammerlocke", "say": "Opal's ride to Hammerlocke, where she takes Bede on as her apprentice."}
     ]},
-    {"title": "Ice and the Dark", "chapters": [
+    {"title": "Circhester and Spikemuth", "chapters": [
       {"mission": "galar_m26", "title": "Route 7", "say": "Route 7's old bridge, and Hop on it."},
       {"mission": "galar_m27", "title": "To Circhester", "say": "Route 8's ruins and the snow of Steamdrift Way, to Circhester and Hop at the stadium."},
-      {"mission": "galar_m28", "title": "Melony's Gym Mission", "say": "Four Gym Trainers on the ice, then Melony on the pitch."},
+      {"mission": "galar_m28", "title": "Melony's Gym Mission", "say": "Four Gym Trainers and a tricky floor, then Melony on the pitch."},
       {"mission": "galar_m29", "title": "The Hero's Bath", "say": "Dinner with Hop and Sonia, the Hero's Bath and its old statue, and Hop's battle."},
       {"mission": "galar_m30", "title": "Route 9", "say": "Team Yell holding up the bike doctor, and a bike that rides on water."},
       {"mission": "galar_m31", "title": "Outer Spikemuth", "say": "Across Circhester Bay to Spikemuth's shuttered gate, and Marnie."},

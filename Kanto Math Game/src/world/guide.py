@@ -78,8 +78,20 @@ _PAST_SWAP = {"Reshiram": "Zekrom", "Zekrom": "Reshiram", "Dark Stone": "Light S
 _PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len, reverse=True)))
 
 
+# Galar (12-06): the Journal's Galar chapters are written for Shield; a Sword save (galar_version, src/world/galar_version.py)
+# reads Sword's Leaders, their types and badges, and its legend and brother.
+_SWORD_SWAP = {"Allister": "Bea", "Melony": "Gordie", "Ghost-type": "Fighting-type", "Ice-type": "Rock-type",
+               "Ghost Badge": "Fighting Badge", "Ice Badge": "Rock Badge", "Zamazenta": "Zacian", "Shielbert": "Sordward"}
+_SWORD_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in sorted(_SWORD_SWAP, key=len, reverse=True)) + r")\b")
+
+
 def mission_words(story, mission_id, text):
-    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone."""
+    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone; a Sword
+    save's Galar chapters (galar_*) its own Leaders and legend."""
+    if isinstance(text, str) and str(mission_id or "").startswith("galar_"):
+        if str((getattr(story, "story_flags", None) or {}).get("galar_version") or "").upper() == "SWORD":
+            return _SWORD_RE.sub(lambda m: _SWORD_SWAP[m.group(0)], text)
+        return text
     if not isinstance(text, str) or not str(mission_id or "").startswith("w1_"):
         return text
     if str((getattr(story, "story_flags", None) or {}).get("unova_version") or "").upper() != "WHITE_2":
