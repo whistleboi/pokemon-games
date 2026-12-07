@@ -34,7 +34,7 @@ check(_tm["WILD_AREA"]["exits"].get("m") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["ex
 
 print("2) a new game in Galar: your room, Mum")
 from src.states.menus import StarterSelectionState as _SSS, region_opening_state
-for _f in [k for k in flags if k.startswith("gl_") or k.endswith("_galar")]:
+for _f in [k for k in flags if k.startswith("gl_") or k.endswith("_galar")] + ["galar_version"]:
     flags.pop(_f, None)
 story.player_team = []
 story.current_area_key = None
@@ -43,6 +43,10 @@ story.starting_region = "GALAR"
 g.rival_name = "Hop"; g.rival_character = "hop"
 st = region_opening_state(g, "GALAR")
 g.change_state(st)
+check(type(st).__name__ == "GalarVersionState", f"a new Galar game asks Sword or Shield first ({type(st).__name__})")
+settle(60)
+if hasattr(st, "choose"):   # (Shield: the story these parts walk; Sword's Gyms are galar_version's)
+    st.choose("SHIELD")
 until(("WalkTownState",), 1500); settle(200)
 t = g.current_state
 check(getattr(t, "area_key", None) == "POSTWICK" and getattr(t, "room", None) == "home",

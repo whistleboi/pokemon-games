@@ -19,7 +19,15 @@ the menu era (questions 4).
 
 ## Agreed (Jordan 12-03 by cards, questions/GALAR.md 1-11)
 - 1 Ryujinx's keys (his own Switch) unpack Shield. 2 Main game first; Jordan dumps the Shield update later -> DLC =
-  batches 10-11. 3 Shield is the base, with Sword's exclusives added (Bea, Gordie, Sword-only species).
+  batches 10-11. 3 ~~Shield is the base, with Sword's exclusives added~~ -> **12-06 Jordan: a Sword / Shield pick at the start** (like
+  Kalos / Alola). **Built 12-06:** src/world/galar_version.py (flag galar_version; old saves = Shield) + the pick screen
+  src/states/galar.py; Sword: Bea (Stow) and Gordie (Circhester) in their own halls from Shield's file (rooms
+  "become" theirs; gym_swaps "flag_is"), their Gym Trainers, teams, badges (FIGHTING / ROCK), TMs; Bea in the finals;
+  the Rusted Sword, Zacian in the mist; Stow's Fossilized Birds and Hatenna trade, Circhester's Throh trade and TM Icy
+  Wind, Ballonlea's TM Hex; wild pools by side (dev/builders/galar_version_pools.py: exclusive pairs swapped, 18
+  pools, the Wild Area's parts). Check: galar_version. Batch 9: Zacian + Sordward (Sword) / Zamazenta + Shielbert.
+  Left: Gym uniforms, Bea / Gordie sheets (stand-ins), Sword's own Wild Area tables from encount_k (swap for now),
+  the Route 6 hidden Fossilized Dino (hidden items can't vary yet).
 - 4 Galar has its own start at Postwick, its own team and storage; the menu-era Galar is retired once the walked one
   replaces it. 5 Everything: story, post-game, Champion Tournament, Battle Tower.
 - 6 Built: **Dynamax / Gigantamax**, **Max Raid dens on the Wild Area** + **Wild Area weather changes the wild

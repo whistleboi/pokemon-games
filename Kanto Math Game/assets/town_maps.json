@@ -2635693,6 +2635693,35 @@
        "event": {
         "lines": [
          "(On the old stone altar lie a rusted sword and a rusted shield.)",
+         "{player_name} took the Rusted Sword!",
+         "Hop: Then the shield's mine. Hammerlocke - that's where Rose is. Let's take a Flying Taxi!",
+         "(The Corviknight taxi carries you over Galar to Hammerlocke...)"
+        ],
+        "gift_item": {
+         "RUSTED_SWORD": 1
+        },
+        "travel": "HAMMERLOCKE",
+        "land": [
+         null,
+         84,
+         40
+        ],
+        "flag": "gl_wd_rusted"
+       },
+       "condition": [
+        "gl_wd_dogs",
+        "not:gl_wd_rusted",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_wd_rusted_sw"
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "_look": "sheet:b2_item_ball.png",
+       "event": {
+        "lines": [
+         "(On the old stone altar lie a rusted sword and a rusted shield.)",
          "{player_name} took the Rusted Shield!",
          "Hop: Then the sword's mine. Hammerlocke - that's where Rose is. Let's take a Flying Taxi!",
          "(The Corviknight taxi carries you over Galar to Hammerlocke...)"
@@ -2635710,7 +2635739,8 @@
        },
        "condition": [
         "gl_wd_dogs",
-        "not:gl_wd_rusted"
+        "not:gl_wd_rusted",
+        "world:galar_story:version_shield"
        ],
        "_from_event": "galar_wd_rusted"
       }
@@ -2648973,7 +2649003,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "League staff: Stow-on-Side's west along the route. Allister's Gym is there!"
+      "League staff: Stow-on-Side's west along the route. Its Gym is the next one!"
      ]
     },
     "_look": "sheet:kx_worker_1.png"
@@ -2649278,7 +2649308,33 @@
      "action": "EVENT",
      "_look": "sheet:kx_man_1.png",
      "condition": [
-      "not:gl_st_trade"
+      "not:gl_st_trade",
+      "world:galar_story:version_sword"
+     ],
+     "event": {
+      "lines": [
+       "Man: My Hatenna, Fringe, gets in a state when it's noisy. I'd love a calm Maractus. Trade?"
+      ],
+      "trade": {
+       "want": 556,
+       "give": 856
+      },
+      "flag": "gl_st_trade",
+      "fail": [
+       "Man: No Maractus? They dance about in the Wild Area, I hear."
+      ],
+      "done": [
+       "Man: Ahh, peace and quiet. Be gentle with Fringe!"
+      ]
+     }
+    },
+    {
+     "text": "Man",
+     "action": "EVENT",
+     "_look": "sheet:kx_man_1.png",
+     "condition": [
+      "not:gl_st_trade",
+      "world:galar_story:version_shield"
      ],
      "event": {
       "lines": [
@@ -2649382,7 +2649438,27 @@
      "action": "EVENT",
      "_look": "sheet:kx_man.png",
      "condition": [
-      "not:gl_st_drake"
+      "not:gl_st_drake",
+      "world:galar_story:version_sword"
+     ],
+     "event": {
+      "lines": [
+       "Man: I dug these up in the Wild Area. No use to me - take them to Cara Liss on Route 6!",
+       "{player_name} received 2 Fossilized Birds!"
+      ],
+      "gift_item": {
+       "FOSSILIZED_BIRD": 2
+      },
+      "flag": "gl_st_drake"
+     }
+    },
+    {
+     "text": "Fossil man",
+     "action": "EVENT",
+     "_look": "sheet:kx_man.png",
+     "condition": [
+      "not:gl_st_drake",
+      "world:galar_story:version_shield"
      ],
      "event": {
       "lines": [
@@ -2649889,7 +2649965,7 @@
         ]
        },
        "condition": [
-        "not:has_ghost_badge"
+        "not:world:galar_story:badge_stow"
        ],
        "_from_event": "galar_st_mission"
       },
@@ -2649903,7 +2649979,7 @@
        },
        "_look": "sheet:kx_hex_maniac.png",
        "condition": [
-        "has_ghost_badge"
+        "world:galar_story:badge_stow"
        ]
       }
      ],
@@ -2649952,7 +2650028,13 @@
      ]
     ],
     "edge_to": {},
-    "theme": "room"
+    "theme": "room",
+    "becomes": {
+     "room": "gym_front_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
    },
    "gym": {
     "art": [
@@ -2650397,7 +2650479,7 @@
        ]
       },
       "condition": [
-       "not:has_ghost_badge"
+       "not:world:galar_story:badge_stow"
       ],
       "flag": "gl_st_field",
       "cast": [
@@ -2650416,7 +2650498,13 @@
        }
       ]
      }
-    ]
+    ],
+    "becomes": {
+     "room": "gym_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
    },
    "gym_pitch": {
     "art": [
@@ -2650592,7 +2650680,7 @@
        "action": "GYM",
        "_look": "sheet:kx_teenager.png",
        "condition": [
-        "not:has_ghost_badge"
+        "not:world:galar_story:badge_stow"
        ]
       },
       {
@@ -2650605,7 +2650693,813 @@
        },
        "_look": "sheet:kx_teenager.png",
        "condition": [
-        "has_ghost_badge"
+        "world:galar_story:badge_stow"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "becomes": {
+     "room": "gym_pitch_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
+   },
+   "gym_front_sw": {
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "cccccccccccc....cccccccccc",
+     "cccccccc.cc....ccccccccccc",
+     "ccccc....cc.....c....ccccc",
+     "ccccc....cc.....c....ccccc",
+     "cccccc....c.....c.N..ccccc",
+     "cccccc...ccc.Nccc...cccccc",
+     "ccccccc............c.ccccc",
+     "ccccc...............c.cccc",
+     "cccc.................ccccc",
+     "ccc...................cccc",
+     "ccc.c..N..............cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "cccc..................cccc",
+     "cccc..c.c......N.ccc..cccc",
+     "cccc.....c............cccc",
+     "cccccccccc......cccccccccc",
+     "cccccccccc...v..cccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,38"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_STOW_GYM_BEA.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     [
+      {
+       "text": "Gym Trainer",
+       "action": "EVENT",
+       "_look": "sheet:kx_battle_girl.png",
+       "event": {
+        "lines": [
+         "Gym Trainer: Bea's Gym mission! Ride the cup up the long hall - and watch out for the boxing gloves.",
+         "Gym Trainer: Into your uniform, Challenger!"
+        ],
+        "travel": "STOW_ON_SIDE",
+        "land": [
+         "gym",
+         17,
+         235
+        ]
+       },
+       "condition": [
+        "not:world:galar_story:badge_stow"
+       ],
+       "_from_event": "galar_st_mission_sw"
+      },
+      {
+       "text": "Gym Trainer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gym Trainer: The Fighting Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea."
+        ]
+       },
+       "_look": "sheet:kx_battle_girl.png",
+       "condition": [
+        "world:galar_story:badge_stow"
+       ]
+      }
+     ],
+     {
+      "text": "Boy",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Bea's the youngest Gym Leader ever. She hardly says a word - she just trains!"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png",
+      "no_tag": true
+     },
+     [
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "not:gl_st_ball_guy"
+       ],
+       "event": {
+        "lines": [
+         "Ball Guy: Ball Guy on the cliffs! A Heavy Ball - for the big, heavy ones!"
+        ],
+        "gift_item": {
+         "HEAVY_BALL": 1
+        },
+        "flag": "gl_st_ball_guy"
+       }
+      },
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ball Guy: Bea trains from dawn till dusk! Ball Guy gets tired just watching."
+        ]
+       },
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "gl_st_ball_guy"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room"
+   },
+   "gym_sw": {
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "cccccccccccccc.....ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccc...c..c...ccccccccccc",
+     "ccccccccccc.......N..ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "c..................ccc.........c",
+     "c..............................c",
+     "c..............................c",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "cc...........c................cc",
+     "cc................ccccccc.....cc",
+     "ccccc....c...........cccc.....cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c...................c.........cc",
+     "c.............................cc",
+     "c.........c...................cc",
+     "c..........c..................cc",
+     "c...........c............c....cc",
+     "c............c................cc",
+     "c.............c...............cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c........c...............c....cc",
+     "cc........c..........c........cc",
+     "cc.........c..........c.......cc",
+     "cc..........c.........cc......cc",
+     "cc...........c.........cc.....cc",
+     "cc............................cc",
+     "cc.............c..............cc",
+     "cc............................cc",
+     "cc........cccccc..............cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc..................c.........cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............c...............cc",
+     "cc.............c..............cc",
+     "cc..............c..............c",
+     "c................c.............c",
+     "c..............................c",
+     "c..............................c",
+     "c..............................c",
+     "c..............................c",
+     "c.......c......................c",
+     "c........c.....................c",
+     "c.........cccc.................c",
+     "cc............................cc",
+     "ccccccccccc...c..c...ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc.............cccccccc",
+     "ccccccccccc.............cccccccc",
+     "ccccccccccc.............cccccccc",
+     "ccccccccccc........N.ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "ccccccc.....c......cccccc.....cc",
+     "cc.............................c",
+     "cc.............................c",
+     "cc.............................c",
+     "cc.............................c",
+     "cc.......................c.....c",
+     "cc.........c.......cc.....c....c",
+     "cc........c.......cc.......c...c",
+     "cc.......c.......cc.........c..c",
+     "cc............................cc",
+     "cc.....c......................cc",
+     "cc............................cc",
+     "cc............cccc............cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc.............................c",
+     "cc.............................c",
+     "cc........................c....c",
+     "cc.......................c.....c",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc.................c.....c....cc",
+     "cc...........c................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc.....c..........cc..........cc",
+     "cc...............cc...........cc",
+     "cc..............cc............cc",
+     "cc.............cc.............cc",
+     "cc.............c..............cc",
+     "cc............c...............cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c...................c.....c...cc",
+     "c...........cc....cc.......ccccc",
+     "cc............................cc",
+     "ccccccccccc...c..c...ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "cccccccc.............ccccccccccc",
+     "ccccccccccc.N........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccccccc..ccccccccccccccc",
+     "cc..........c......c..........cc",
+     "c..............................c",
+     "c..............................c",
+     "c..............................c",
+     "c..............................c",
+     "c.cc........................cc.c",
+     "cc............cccc............cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc........cc........cc........cc",
+     "cc............................cc",
+     "cc............cccc............cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "c.............................cc",
+     "cc............................cc",
+     "cc............ccccc...........cc",
+     "cc.................c..........cc",
+     "cc.........................ccccc",
+     "cccc......................c....c",
+     "c...c..........................c",
+     "c...c.............cc......c....c",
+     "cccc.......................ccccc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc.......ccc..................cc",
+     "cc.................ccc........cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cccccccccccccc....cccccccccccccc",
+     "cc............................cc",
+     "ccccccccccc...c..c...ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc...N......ccccccccccc",
+     "ccccccccccc..........ccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "ccccccccccccc......ccccccccccccc",
+     "cccccccccccccccc.v.ccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,38"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_STOW_GYM_BEA_MISSION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Gym Trainer Simon",
+      "action": "EVENT",
+      "_look": "sheet:kx_blackbelt.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Simon: Last fighter before the pitch! Kick and punch!"
+       ],
+       "flag": "gym_trainer_STOW_ON_SIDE_2",
+       "battle": {
+        "name": "Gym Trainer Simon",
+        "class": "GYM_TRAINER",
+        "sprite": "blackbelt.png",
+        "team": [
+         106,
+         107
+        ],
+        "levels": [
+         33,
+         33
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Simon: Down for the count!"
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Simon: The pitch is just ahead. Bea's waiting."
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Claire",
+      "action": "EVENT",
+      "_look": "sheet:kx_battle_girl.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Claire: My Farfetch'd's leek is sharper than you'd think!"
+       ],
+       "flag": "gym_trainer_STOW_ON_SIDE_1",
+       "battle": {
+        "name": "Gym Trainer Claire",
+        "class": "GYM_TRAINER",
+        "sprite": "battle_girl.png",
+        "team": [
+         2024
+        ],
+        "levels": [
+         32
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Claire: Well fought!"
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Claire: Bea doesn't talk much. She lets her fists do it."
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Ian",
+      "action": "EVENT",
+      "_look": "sheet:kx_blackbelt.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Ian: Bea's training made us tough! Hi-yah!"
+       ],
+       "flag": "gym_trainer_STOW_ON_SIDE_0",
+       "battle": {
+        "name": "Gym Trainer Ian",
+        "class": "GYM_TRAINER",
+        "sprite": "blackbelt.png",
+        "team": [
+         759,
+         760
+        ],
+        "levels": [
+         31,
+         32
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Ian: Ugh... knocked out."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Ian: Keep riding. The gloves get trickier."
+       ]
+      }
+     },
+     {
+      "text": "Referee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across."
+       ]
+      },
+      "_look": "sheet:kx_worker_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "moves": {
+     "12,165": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     },
+     "19,109": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     },
+     "18,26": {
+      "m": "face",
+      "d": "d",
+      "s": 4
+     }
+    },
+    "scenes": [
+     {
+      "who": "Gym Trainer Ian",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_STOW_ON_SIDE_0_spotted",
+      "flag_condition": "not gym_trainer_STOW_ON_SIDE_0"
+     },
+     {
+      "who": "Gym Trainer Claire",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_STOW_ON_SIDE_1_spotted",
+      "flag_condition": "not gym_trainer_STOW_ON_SIDE_1"
+     },
+     {
+      "who": "Gym Trainer Simon",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_STOW_ON_SIDE_2_spotted",
+      "flag_condition": "not gym_trainer_STOW_ON_SIDE_2"
+     },
+     {
+      "trigger": {
+       "zone": [
+        14,
+        9,
+        17,
+        14
+       ]
+      },
+      "condition": [
+       "not:world:galar_story:badge_stow"
+      ],
+      "flag": "gl_st_field",
+      "cast": [
+       {
+        "sheet": "kx_worker_1.png",
+        "from": [
+         16,
+         16
+        ],
+        "to": "player",
+        "lines": [
+         "Referee: Mission cleared! What a ride.",
+         "Referee: Bea's waiting for you on the pitch."
+        ],
+        "then": "event:galar_st_pitch"
+       }
+      ]
+     }
+    ]
+   },
+   "gym_pitch_sw": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc................................................................................N...........................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..v.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,38"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_STOW_PITCH_BEA.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Gym",
+       "action": "GYM",
+       "_look": "sheet:gl_bea.png",
+       "condition": [
+        "not:world:galar_story:badge_stow"
+       ]
+      },
+      {
+       "text": "Bea",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bea: ...A fine battle. Train hard, and you'll go further still. Ballonlea's through the Tangle."
+        ]
+       },
+       "_look": "sheet:gl_bea.png",
+       "condition": [
+        "world:galar_story:badge_stow"
        ]
       }
      ]
@@ -2650698,7 +2651592,38 @@
     },
     "condition": [
      "defeated_hop_stow",
-     "not:gl_st_opal"
+     "not:gl_st_opal",
+     "world:galar_story:version_sword"
+    ],
+    "flag": "gl_st_opal_s",
+    "cast": [
+     {
+      "sheet": "kx_veteran_f.png",
+      "from": [
+       25,
+       51
+      ],
+      "to": "player",
+      "lines": [
+       "Opal: Oh, it's you again, dearie."
+      ],
+      "then": "event:galar_st_opal_sw"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      23,
+      45,
+      27,
+      50
+     ]
+    },
+    "condition": [
+     "defeated_hop_stow",
+     "not:gl_st_opal",
+     "world:galar_story:version_shield"
     ],
     "flag": "gl_st_opal_s",
     "cast": [
@@ -2650726,7 +2651651,7 @@
      ]
     },
     "condition": [
-     "has_ghost_badge",
+     "world:galar_story:badge_stow",
      "not:defeated_bede_stow"
     ],
     "flag": "gl_st_bede_s",
@@ -2650821,7 +2651746,7 @@
      ]
     },
     "lines": [
-     "(League staff: Glimwood Tangle is for Challengers with Allister's badge. Mind the mushrooms!)"
+     "(League staff: Glimwood Tangle is for Challengers with Stow-on-Side's badge. Mind the mushrooms!)"
     ]
    }
   ],
@@ -2651533,7 +2652458,27 @@
        "action": "EVENT",
        "_look": "sheet:kx_lady.png",
        "condition": [
-        "not:gl_bl_tm42"
+        "not:gl_bl_tm42",
+        "world:galar_story:version_sword"
+       ],
+       "event": {
+        "lines": [
+         "Old lady: The spirits of the Tangle hit hardest when you're already hurting. Here, dearie.",
+         "{player_name} received TM77 (Hex)!"
+        ],
+        "gift_item": {
+         "TM029": 1
+        },
+        "flag": "gl_bl_tm42"
+       }
+      },
+      {
+       "text": "Old lady",
+       "action": "EVENT",
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "not:gl_bl_tm42",
+        "world:galar_story:version_shield"
        ],
        "event": {
         "lines": [
@@ -2653455,7 +2654400,33 @@
      "action": "EVENT",
      "_look": "sheet:kx_man.png",
      "condition": [
-      "not:gl_ci_trade"
+      "not:gl_ci_trade",
+      "world:galar_story:version_sword"
+     ],
+     "event": {
+      "lines": [
+       "Ice cream seller: My Throh, Reddos, keeps scaring the customers. A Vanillish would suit the shop! Trade?"
+      ],
+      "trade": {
+       "want": 583,
+       "give": 538
+      },
+      "flag": "gl_ci_trade",
+      "fail": [
+       "Ice cream seller: No Vanillish? Vanillite turn up on Route 8 in the snow."
+      ],
+      "done": [
+       "Ice cream seller: Perfect! Look after Reddos - he's soft really."
+      ]
+     }
+    },
+    {
+     "text": "Ice cream seller",
+     "action": "EVENT",
+     "_look": "sheet:kx_man.png",
+     "condition": [
+      "not:gl_ci_trade",
+      "world:galar_story:version_shield"
      ],
      "event": {
       "lines": [
@@ -2653651,7 +2654622,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Melony's Gym is all about where you step. Watch the floor!"
+        "The Gym here is all about where you step. Watch the floor!"
        ]
       },
       "_look": "sheet:kx_woman_1.png",
@@ -2653754,7 +2654725,7 @@
      {
       "trigger": "enter",
       "condition": [
-       "has_ice_badge",
+       "world:galar_story:badge_circhester",
        "not:gl_ci_restaurant"
       ],
       "flag": "gl_ci_restaurant_s",
@@ -2653864,7 +2654835,7 @@
         ]
        },
        "condition": [
-        "not:has_ice_badge"
+        "not:world:galar_story:badge_circhester"
        ],
        "_from_event": "galar_ci_mission"
       },
@@ -2653878,7 +2654849,7 @@
        },
        "_look": "sheet:kx_ranger_f.png",
        "condition": [
-        "has_ice_badge"
+        "world:galar_story:badge_circhester"
        ]
       }
      ],
@@ -2653950,7 +2654921,13 @@
        }
       ]
      }
-    ]
+    ],
+    "becomes": {
+     "room": "gym_front_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
    },
    "boutique": {
     "art": [
@@ -2654228,7 +2655205,41 @@
        "action": "EVENT",
        "_look": "sheet:kx_man_1.png",
        "condition": [
-        "not:gl_ci_tm48"
+        "not:gl_ci_tm48",
+        "world:galar_story:version_sword"
+       ],
+       "event": {
+        "lines": [
+         "Man: The wind off the hills round here cuts right through you. Might as well put it to use!",
+         "{player_name} received TM27 (Icy Wind)!"
+        ],
+        "gift_item": {
+         "TM034": 1
+        },
+        "flag": "gl_ci_tm48"
+       }
+      },
+      {
+       "text": "Man",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Man: Icy Wind slows them down. Handy against fast ones!"
+        ]
+       },
+       "_look": "sheet:kx_man_1.png",
+       "condition": [
+        "gl_ci_tm48",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Man",
+       "action": "EVENT",
+       "_look": "sheet:kx_man_1.png",
+       "condition": [
+        "not:gl_ci_tm48",
+        "world:galar_story:version_shield"
        ],
        "event": {
         "lines": [
@@ -2654251,7 +2655262,8 @@
        },
        "_look": "sheet:kx_man_1.png",
        "condition": [
-        "gl_ci_tm48"
+        "gl_ci_tm48",
+        "world:galar_story:version_shield"
        ]
       }
      ]
@@ -2654441,16 +2655453,34 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Boy",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Melony's got a son who's a Gym Leader too - Gordie! He does Rock types."
+     [
+      {
+       "text": "Boy",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gordie's mum is a Gym Leader too - Melony! She does Ice types."
+        ]
+       },
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:galar_story:version_sword"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png"
-     }
+      {
+       "text": "Boy",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Melony's got a son who's a Gym Leader too - Gordie! He does Rock types."
+        ]
+       },
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:galar_story:version_shield"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -2655547,7 +2656577,7 @@
        ]
       },
       "condition": [
-       "not:has_ice_badge"
+       "not:world:galar_story:badge_circhester"
       ],
       "flag": "gl_ci_field",
       "cast": [
@@ -2655566,7 +2656596,13 @@
        }
       ]
      }
-    ]
+    ],
+    "becomes": {
+     "room": "gym_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
    },
    "gym_pitch": {
     "art": [
@@ -2655742,7 +2656778,7 @@
        "action": "GYM",
        "_look": "sheet:kx_pokefan_f.png",
        "condition": [
-        "not:has_ice_badge"
+        "not:world:galar_story:badge_circhester"
        ]
       },
       {
@@ -2655755,7 +2656791,798 @@
        },
        "_look": "sheet:kx_pokefan_f.png",
        "condition": [
-        "has_ice_badge"
+        "world:galar_story:badge_circhester"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "becomes": {
+     "room": "gym_pitch_sw",
+     "condition": [
+      "world:galar_story:version_sword"
+     ]
+    }
+   },
+   "gym_front_sw": {
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "ccccccccccc.....cccccccccc",
+     "cccccccccccc....cccccccccc",
+     "cccccccc.cc....ccccccccccc",
+     "ccccc....cc.....c....ccccc",
+     "ccccc....cc.....c....ccccc",
+     "cccccc....c.....c.N..ccccc",
+     "cccccc...ccc.Nccc...cccccc",
+     "ccccccc............c.ccccc",
+     "ccccc...............c.cccc",
+     "cccc.................ccccc",
+     "ccc...................cccc",
+     "ccc.c.................cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "ccc...................cccc",
+     "ccc.N.................cccc",
+     "cccc..................cccc",
+     "cccc..c.c......N.ccc..cccc",
+     "cccc.....c............cccc",
+     "cccccccccc......cccccccccc",
+     "cccccccccc...v..cccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_CIRCHESTER_GYM_GORDIE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     [
+      {
+       "text": "Gym Trainer",
+       "action": "EVENT",
+       "_look": "sheet:kx_backpacker.png",
+       "event": {
+        "lines": [
+         "Gym Trainer: Gordie's Gym mission! Three rocky fields full of pitfalls - find the safe way across. The last one's in a sandstorm!",
+         "Gym Trainer: Into your uniform, Challenger!"
+        ],
+        "travel": "CIRCHESTER",
+        "land": [
+         "gym",
+         12,
+         160
+        ]
+       },
+       "condition": [
+        "not:world:galar_story:badge_circhester"
+       ],
+       "_from_event": "galar_ci_mission_sw"
+      },
+      {
+       "text": "Gym Trainer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gym Trainer: The Rock Badge! Route 9's south, over the bridge."
+        ]
+       },
+       "_look": "sheet:kx_backpacker.png",
+       "condition": [
+        "world:galar_story:badge_circhester"
+       ]
+      }
+     ],
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gordie's mum is Melony, the Ice Gym Leader. They don't get on!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png",
+      "no_tag": true
+     },
+     [
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "not:gl_ci_ball_guy"
+       ],
+       "event": {
+        "lines": [
+         "Ball Guy: Ball Guy in the snow! A Moon Ball - for Pokemon that evolve by moonlight!"
+        ],
+        "gift_item": {
+         "MOON_BALL": 1
+        },
+        "flag": "gl_ci_ball_guy"
+       }
+      },
+      {
+       "text": "Ball Guy",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ball Guy: Six badges! Ball Guy's toes are frozen, but his heart is warm!"
+        ]
+       },
+       "_look": "sheet:kx_preschooler_m.png",
+       "condition": [
+        "gl_ci_ball_guy"
+       ]
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_ci_hop"
+      ],
+      "flag": "gl_ci_hop_s",
+      "cast": [
+       {
+        "sheet": "gl_hop.png",
+        "from": [
+         14,
+         14
+        ],
+        "to": "player",
+        "lines": [
+         "Hop: Oh... it's you."
+        ],
+        "then": "event:galar_ci_hop_sw"
+       }
+      ]
+     }
+    ]
+   },
+   "gym_sw": {
+    "art": [
+     "cccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "cccccccc..c..c..cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccc..........ccccccc",
+     "cccccc...c........cccccc",
+     "cccccc...cc..c....cccccc",
+     "cccccc...........ccccccc",
+     "ccccccc.........c.cccccc",
+     "cccccc..........c.cccccc",
+     "cccccc.c.cc..c..c.cccccc",
+     "cccccc...c....c..ccccccc",
+     "cccccc............cccccc",
+     "cccccc.c..........cccccc",
+     "cccccccc..........cccccc",
+     "cccccc............cccccc",
+     "cccccc..........c.cccccc",
+     "cccccc..........cccccccc",
+     "cccccc............cccccc",
+     "cccccc.c.....c....cccccc",
+     "cccccc.c......ccc.cccccc",
+     "ccccccc..c.....c.ccccccc",
+     "cccccc....c.cc....cccccc",
+     "cccccc..c.c.c..c..cccccc",
+     "cccccc..N.c.....c.cccccc",
+     "cccccc............cccccc",
+     "cccccc...cc.......cccccc",
+     "cccccc............cccccc",
+     "cccccc....c.......cccccc",
+     "cccccc............cccccc",
+     "cccccc............cccccc",
+     "cccccc..........c.cccccc",
+     "cccccc...c.c.....ccccccc",
+     "cccccc....c.......cccccc",
+     "cccccc....c.....c.cccccc",
+     "cccccc.........c..cccccc",
+     "cccccc............cccccc",
+     "cccccc.......c....cccccc",
+     "ccccccc.....c.....cccccc",
+     "cccccc.c....c.c...cccccc",
+     "ccccccc...........cccccc",
+     "cccccc..c...c..cc.cccccc",
+     "cccccc.c.....c..c.cccccc",
+     "cccccc............cccccc",
+     "cccccc............cccccc",
+     "cccccc.........cc.cccccc",
+     "cccccc............cccccc",
+     "cccccc.......cc...cccccc",
+     "ccccccc...c..c.c.ccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccc.ccccccc..cccccccc..c",
+     "cc.......c.............c",
+     "cc.....c..c.....c.....cc",
+     "ccc....c..c...c...c...cc",
+     "c..c...c..c....c...c..cc",
+     "c...c..........N......cc",
+     "c.....................cc",
+     "c.....................cc",
+     "cc.N.................c.c",
+     "cc......cc......c.c..ccc",
+     "cc..............ccc...cc",
+     "c.c....c.........c.c..cc",
+     "ccc..cccc.............cc",
+     "cc.....c.c............cc",
+     "cc.....c..c..c.....c..cc",
+     "cc...c........ccc.....cc",
+     "cc..cc................cc",
+     "c.....................cc",
+     "c.......c.c........c..cc",
+     "c...c..c..c.....c..c..cc",
+     "ccc.c...c.............cc",
+     "cc....................cc",
+     "cc....................cc",
+     "c..c.....c...c....c...cc",
+     "c..cccccccc..c.ccc..cccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccc...............cccc",
+     "ccccc...............cccc",
+     "ccccc........c..c...cccc",
+     "ccccc..c........c...cccc",
+     "ccccc............ccccccc",
+     "ccccc..............ccccc",
+     "ccccc..............ccccc",
+     "ccccc...c..........ccccc",
+     "ccccc..............ccccc",
+     "ccccc........Nc....ccccc",
+     "ccccc.c............ccccc",
+     "ccccc..c............cccc",
+     "ccccc..............ccccc",
+     "ccccc..............ccccc",
+     "ccccc..............ccccc",
+     "ccccc........c.....ccccc",
+     "cccccc........c....ccccc",
+     "cccc................cccc",
+     "cccc....c....c.....ccccc",
+     "cccc...cc.c..c..cccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc........cccccccc",
+     "cccccccc..N.....cccccccc",
+     "cccccccc........cccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "ccccccccccc..ccccccccccc",
+     "cccccccccc..v.cccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_CIRCHESTER_GYM_GORDIE_MISSION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Gym Trainer Wendy",
+      "action": "EVENT",
+      "_look": "sheet:kx_backpacker.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Wendy: Last stop before the pitch! That's no tree!"
+       ],
+       "flag": "gym_trainer_CIRCHESTER_3",
+       "battle": {
+        "name": "Gym Trainer Wendy",
+        "class": "GYM_TRAINER",
+        "sprite": "exdy_backpacker.png",
+        "team": [
+         185
+        ],
+        "levels": [
+         39
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Wendy: Timber..."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Wendy: The pitch is straight ahead. Gordie's waiting."
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Oliver",
+      "action": "EVENT",
+      "_look": "sheet:kx_hiker.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Oliver: Carkol's burning to battle!"
+       ],
+       "flag": "gym_trainer_CIRCHESTER_2",
+       "battle": {
+        "name": "Gym Trainer Oliver",
+        "class": "GYM_TRAINER",
+        "sprite": "hiker.png",
+        "team": [
+         838
+        ],
+        "levels": [
+         39
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Oliver: Burnt out."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Oliver: The last field's in a sandstorm. Good luck!"
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Kiera",
+      "action": "EVENT",
+      "_look": "sheet:kx_backpacker.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Kiera: My Crustle carries its house - and it's heavy!"
+       ],
+       "flag": "gym_trainer_CIRCHESTER_1",
+       "battle": {
+        "name": "Gym Trainer Kiera",
+        "class": "GYM_TRAINER",
+        "sprite": "exdy_backpacker.png",
+        "team": [
+         558
+        ],
+        "levels": [
+         38
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Kiera: Cracked!"
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Kiera: Keep going. Gordie's watching."
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Abigail",
+      "action": "EVENT",
+      "_look": "sheet:kx_hiker.png",
+      "event": {
+       "lines": [
+        "Gym Trainer Abigail: Mind your step! My Boldore won't budge!"
+       ],
+       "flag": "gym_trainer_CIRCHESTER_0",
+       "battle": {
+        "name": "Gym Trainer Abigail",
+        "class": "GYM_TRAINER",
+        "sprite": "hiker.png",
+        "team": [
+         525
+        ],
+        "levels": [
+         38
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Gym Trainer Abigail: Crumbled..."
+         ]
+        }
+       },
+       "done": [
+        "Gym Trainer Abigail: The next field's trickier. Feel your way across."
+       ]
+      }
+     },
+     {
+      "text": "Referee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Referee: Three rocky fields full of pitfalls, Challenger! The Gym Trainers will try to stop you."
+       ]
+      },
+      "_look": "sheet:kx_worker_1.png"
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "moves": {
+     "13,132": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     },
+     "3,94": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     },
+     "15,91": {
+      "m": "face",
+      "d": "l",
+      "s": 4
+     },
+     "8,49": {
+      "m": "face",
+      "d": "r",
+      "s": 4
+     }
+    },
+    "scenes": [
+     {
+      "who": "Gym Trainer Abigail",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_CIRCHESTER_0_spotted",
+      "flag_condition": "not gym_trainer_CIRCHESTER_0"
+     },
+     {
+      "who": "Gym Trainer Kiera",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_CIRCHESTER_1_spotted",
+      "flag_condition": "not gym_trainer_CIRCHESTER_1"
+     },
+     {
+      "who": "Gym Trainer Oliver",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_CIRCHESTER_2_spotted",
+      "flag_condition": "not gym_trainer_CIRCHESTER_2"
+     },
+     {
+      "who": "Gym Trainer Wendy",
+      "trigger": "sight",
+      "approach": true,
+      "then": "talk",
+      "after": "home",
+      "flag": "gym_trainer_CIRCHESTER_3_spotted",
+      "flag_condition": "not gym_trainer_CIRCHESTER_3"
+     },
+     {
+      "trigger": {
+       "zone": [
+        11,
+        1,
+        12,
+        8
+       ]
+      },
+      "condition": [
+       "not:world:galar_story:badge_circhester"
+      ],
+      "flag": "gl_ci_field",
+      "cast": [
+       {
+        "sheet": "kx_worker_1.png",
+        "from": [
+         12,
+         10
+        ],
+        "to": "player",
+        "lines": [
+         "Referee: Mission cleared! Not one pitfall too many.",
+         "Referee: Gordie's waiting for you on the pitch."
+        ],
+        "then": "event:galar_ci_pitch"
+       }
+      ]
+     }
+    ]
+   },
+   "gym_pitch_sw": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc..............................................................................N.............................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc............................................................................................................................................................ccccccccccccccccccccccccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cc..........................................................................................................................................................................................................cc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "ccc........................................................................................................................................................................................................ccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "cccc......................................................................................................................................................................................................cccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc....................................................................................................................................................................................................ccccc",
+     "ccccc........................cc................................................................................................................................................cc........................ccccc",
+     "cccccc......................cccc..............................................................................................................................................cccc......................cccccc",
+     "cccccc.....................cccccc............................................................................................................................................cccccc.....................cccccc",
+     "cccccc....................cccccccc..........................................................................................................................................cccccccc....................cccccc",
+     "ccccccc..................cccccccccc........................................................................................................................................cccccccccc..................ccccccc",
+     "ccccccc.................cccccccccccc......................................................................................................................................cccccccccccc.................ccccccc",
+     "ccccccc................cccccccccccccc....................................................................................................................................cccccccccccccc................ccccccc",
+     "cccccccc..............cccccccccccccccc..................................................................................................................................cccccccccccccccc..............cccccccc",
+     "cccccccc.............cccccccccccccccccc................................................................................................................................cccccccccccccccccc.............cccccccc",
+     "cccccccc............cccccccccccccccccccc..............................................................................................................................cccccccccccccccccccc............cccccccc",
+     "ccccccccc..........ccccccccccccccccccccccc..........................................................................................................................ccccccccccccccccccccccc..........ccccccccc",
+     "ccccccccc.........ccccccccccccccccccccccccccccc................................................................................................................ccccccccccccccccccccccccccccc.........ccccccccc",
+     "cccccccccc.......cccccccccccccccccccccccccccccccccccccccc............................................................................................cccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
+     "cccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..v.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_CIRCHESTER_PITCH_GORDIE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "Gym",
+       "action": "GYM",
+       "_look": "sheet:gl_gordie.png",
+       "condition": [
+        "not:world:galar_story:badge_circhester"
+       ]
+      },
+      {
+       "text": "Gordie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gordie: Rocked, fair and square. The restaurant on the west side does a good meal - my treat."
+        ]
+       },
+       "_look": "sheet:gl_gordie.png",
+       "condition": [
+        "world:galar_story:badge_circhester"
        ]
       }
      ]
@@ -2655883,7 +2657710,7 @@
      ]
     },
     "lines": [
-     "(League staff: Route 9's for Challengers with the Ice Badge. Melony's Gym is up the hill!)"
+     "(League staff: Route 9's for Challengers with Circhester's badge. The Gym is up the hill!)"
     ]
    }
   ]
@@ -2659614,19 +2661441,36 @@
        "not:defeated_hop_semis"
       ]
      },
-     {
-      "text": "Allister",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Allister: ...Good luck. The mask says hello."
+     [
+      {
+       "text": "Bea",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bea: ...Fight with everything you have. I will."
+        ]
+       },
+       "_look": "sheet:gl_bea.png",
+       "condition": [
+        "gl_wy_finals",
+        "world:galar_story:version_sword"
        ]
       },
-      "_look": "sheet:kx_teenager.png",
-      "condition": [
-       "gl_wy_finals"
-      ]
-     },
+      {
+       "text": "Allister",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Allister: ...Good luck. The mask says hello."
+        ]
+       },
+       "_look": "sheet:kx_teenager.png",
+       "condition": [
+        "gl_wy_finals",
+        "world:galar_story:version_shield"
+       ]
+      }
+     ],
      {
       "text": "Nessa",
       "action": "EVENT",
@@ -2660053,8 +2661897,8 @@
         "travel": "WYNDON",
         "land": [
          null,
-         12,
-         13
+         9,
+         11
         ],
         "flag": "gl_wy_dinner"
        },
@@ -2660213,6 +2662057,83 @@
        "_from_event": "galar_wy_nessa"
       },
       {
+       "text": "Bea",
+       "action": "EVENT",
+       "_look": "sheet:gl_bea.png",
+       "event": {
+        "flag": "defeated_allister_finals",
+        "heal": true,
+        "battle": {
+         "name": "Gym Leader Bea",
+         "class": "GYM_LEADER",
+         "sprite": "bea_fighting_allister_ghost.png",
+         "is_boss_battle": true,
+         "team": [
+          701,
+          853,
+          865,
+          870,
+          68
+         ],
+         "levels": [
+          52,
+          52,
+          53,
+          53,
+          54
+         ],
+         "rewards": {
+          "balls": 8
+         },
+         "movesets": {
+          "701": [
+           "FLYING-PRESS",
+           "HIGH-JUMP-KICK",
+           "BOUNCE"
+          ],
+          "853": [
+           "OCTOLOCK",
+           "SUBMISSION",
+           "BIND",
+           "MEGA-PUNCH"
+          ],
+          "865": [
+           "LEAF-BLADE",
+           "SLAM",
+           "BRICK-BREAK",
+           "BRUTAL-SWING"
+          ],
+          "870": [
+           "NO-RETREAT",
+           "BULK-UP",
+           "CLOSE-COMBAT",
+           "ROCK-TOMB"
+          ],
+          "68": [
+           "CROSS-CHOP",
+           "REVENGE",
+           "FIRE-PUNCH",
+           "STRENGTH"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Bea: ...My training wasn't enough. Not yet. Go - win it all."
+          ],
+          "player_lost": [
+           "Bea: Training never lies."
+          ]
+         }
+        }
+       },
+       "condition": [
+        "defeated_nessa_finals",
+        "not:defeated_allister_finals",
+        "world:galar_story:version_sword"
+       ],
+       "_from_event": "galar_wy_bea"
+      },
+      {
        "text": "Allister",
        "action": "EVENT",
        "_look": "sheet:kx_teenager.png",
@@ -2660284,7 +2662205,8 @@
        },
        "condition": [
         "defeated_nessa_finals",
-        "not:defeated_allister_finals"
+        "not:defeated_allister_finals",
+        "world:galar_story:version_shield"
        ],
        "_from_event": "galar_wy_allister"
       },
@@ -2660382,8 +2662304,8 @@
         "travel": "POSTWICK",
         "land": [
          null,
-         21,
-         19
+         4,
+         18
         ],
         "flag": "gl_wy_darkest"
        },
@@ -2660687,8 +2662609,8 @@
        "travel": "WYNDON",
        "land": [
         "station",
-        11,
-        6
+        12,
+        10
        ]
       },
       "condition": [],
@@ -2660799,7 +2662721,7 @@
         "land": [
          "rose_office",
          16,
-         25
+         24
         ]
        },
        "condition": [
@@ -2660886,7 +2662808,7 @@
         "land": [
          "rose_top",
          104,
-         110
+         109
         ]
        },
        "condition": [
