@@ -123,9 +123,16 @@ Not done yet (close before batch 1 is built):
 - Nemona's house has no live 3D scene (draws flat).
 - The ladder's middle is a stand-in (a template object paldea-2 can't read).
 - Music, wild tables, trainers and hidden items on the walked maps: check against the file.
-- Batch 1 block-outs: asked of paldea-2 12-06, then paused for the night (Jordan). Next session: paldea-2 makes
-  them (the rest of Area One, Mesagoza, Naranja Academy + rooms; outlines, cuts, sizes, scene budget), Jordan OKs by
-  cards, then export and build. paldea-2's half-made cuts and findings: notes folder paldea2/STOPPED_12-06.md. Stopped at region/paldea (merged paldea-ahead 937149ec2: Scarlet's own ground painting on the five pilot scenes) (all checks 0 fails; not on main, as planned).
+- Batch 1 places WALKED (12-07, region/paldea 9681471ef, checks 0 fails): Jordan OK'd by cards - same cuts, LOD1 like
+  the pilot, story rooms only, east field later; Mesagoza's walk grid from the city's 148 col files (buried terrain
+  dropped) + 3 fixes (gate arch opened, only the great stairs as stairs, roofs/cliff cut off). New maps:
+  PALDEA_AREA_ONE_NORTH, PALDEA_MESAGOZA (bridge/gate/plaza/stairs), _WEST, _EAST, PALDEA_ACADEMY + 7 rooms
+  (entrance, homeroom=class1a, director=office01, dorm=dorm01, cafeteria, store, schoolyard; joined by a map board).
+  Centers = Scarlet's outdoor counters (nurse + clerk). Walked bridge -> Academy; shots in notes paldea2_mesagoza/.
+  The plaza's rainbow band is Scarlet's own mosaic (c01square01_12), not a bug. Block-out notes: paldea2/batch1/.
+- Batch 1 still to do: story (Academy arrival, Clavell, Nemona/Arven/Penny scenes; flags to region-journal for m5+),
+  trainers / items / hidden items / wild on Area One North + Mesagoza, music; Area One's east field (later batch);
+  SOUTH_PROVINCE_AREA_1 (menu-era key) left alone.
 
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
