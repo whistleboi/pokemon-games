@@ -366,6 +366,8 @@ _add(LP, 78, 46, [
          _look=NEMONA, condition=["pd_lp"]),
 ])
 
+for _m in (CP, PP, IG, AR, LP):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+    _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]

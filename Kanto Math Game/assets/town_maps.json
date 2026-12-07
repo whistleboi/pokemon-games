@@ -2656830,7 +2656830,8 @@
      }
     ]
    }
-  ]
+  ],
+  "rock_climb": true
  },
  "PALDEA_ROUTE_1": {
   "art": [
@@ -2657619,7 +2657620,8 @@
      "(You share Mum's sandwich with it. It perks right up, and follows you into the cave.)"
     ]
    }
-  ]
+  ],
+  "rock_climb": true
  },
  "INLET_GROTTO": {
   "art": [
@@ -2658653,7 +2658655,8 @@
      }
     ]
    }
-  ]
+  ],
+  "rock_climb": true
  },
  "PALDEA_AREA_ONE_ROAD": {
   "art": [
@@ -2660024,7 +2660027,8 @@
     84,
     27
    ]
-  }
+  },
+  "rock_climb": true
  },
  "LOS_PLATOS": {
   "art": [
@@ -2660984,6 +2660988,7 @@
     64,
     79
    ]
-  }
+  },
+  "rock_climb": true
  }
 }
