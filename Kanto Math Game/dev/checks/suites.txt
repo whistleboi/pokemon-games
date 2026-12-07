@@ -397,3 +397,4 @@ galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, ba
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report
+paldea_story           paldea   story,start   # (12-06: Paldea walked from a new game, part 1: the pilot (Cabo Poco to Los Platos), as Violet; writes the save part 2 starts from; keep it under ~90 s)
