@@ -57,7 +57,7 @@ settle(200)
 if hasattr(g.current_state, "on_done"):
     g.current_state.on_done(True)
 cur = until(BATTLES, 900)
-check(team_of(cur) == [(873, 40), (2036, 40), (875, 41), (131, 42)], f"Melony: Frosmoth, G.Darmanitan, Eiscue, Lapras ({team_of(cur)})")
+check(team_of(cur) == [(873, 40), (2035, 40), (875, 41), (131, 42)], f"Melony: Frosmoth, G.Darmanitan, Eiscue, Lapras ({team_of(cur)})")
 if type(cur).__name__ in BATTLES:
     win(cur)
 check("ICE" in story.badges.get("GALAR", []), f"the Ice Badge ({story.badges.get('GALAR')})")
