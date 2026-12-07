@@ -1118,24 +1118,29 @@ CAM_EASE = 0.18
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, room=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
     exported as one) none, and the camera higher, looking down more (INDOOR). Something behind you in the way: the
     lowest angle that keeps most of its distance (CAM_KEEP), rising only to CAM_RISE; past that it stays low and comes in
     closer (12-06, Jordan: not snapping to top-down, "to allow the player visibility and control for fluid movement").
-    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently."""
+    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently.
+    room: a room's own camera (its map's "cam3d" {"pitch", "dist", "lift"}, tiles; its "yaw" the callers add - 12-06,
+    Paldea's rooms from Scarlet's field_interior_camera tables): looking at you, not ahead of you."""
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
-    base, dist = (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"])
+    rc = room if indoor and room else None
+    base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
+                  (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
+    lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
-    me = (px, py + t["lift"], pz)
+    me = (px, py + lift, pz)
 
     def _try(pitch, d):
         k = min(1.0, d / dist)   # (closer in: looking at you more than ahead of you, so you stay in the picture)
-        tx, ty, tz = px - math.sin(a) * t["ahead"] * k, py + t["lift"], pz - math.cos(a) * t["ahead"] * k
+        tx, ty, tz = px - math.sin(a) * ahead * k, py + lift, pz - math.cos(a) * ahead * k
         c = follow(tx, ty, tz, pitch, d, yaw, t["fov"])
         if sc is None:
             return c, d
@@ -1185,7 +1190,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:
-            g = sc.ground_under(ex, ez, below=py + t["lift"])   # (the ground under the eye, not a canopy over it: 12-06, the Weald)
+            g = sc.ground_under(ex, ez, below=py + lift)   # (the ground under the eye, not a canopy over it: 12-06, the Weald)
         except Exception:
             g = None
         if g is not None and ey < g + CAM_CLEAR:
