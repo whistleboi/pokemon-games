@@ -478,7 +478,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "hammerlocke.png", "gym": "hammerlocke_gym.png", "vault": "hammerlocke_vault.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "team": [526, 330, 844, 884], "levels": [46, 47, 46, 48], "dialogue": {"intro": ["Raihan: Alright! Let's settle this quick — my fans are watching! I'll be using Dynamax, so buckle up!"], "player_won": ["Raihan: Incredible! That was AMAZING! Here's the Dragon Badge — now go beat Leon for both of us!", "Here, take these fossils we dug up. Cara Liss in Stow-on-Side can piece them together!"], "player_lost": ["Raihan: Ha! That's more like it! But you'll need to do better against Leon."]}, "rewards": {"balls": 5, "FOSSILIZED_BIRD": 1, "FOSSILIZED_FISH": 1, "FOSSILIZED_DRAKE": 1, "FOSSILIZED_DINO": 1, "TM222": 1}, "is_boss_battle": true, "badge_reward": "DRAGON", "movesets": {"526": ["STEALTH-ROCK", "SAND-TOMB", "ROCK-BLAST", "BODY-PRESS"], "330": ["THUNDER-PUNCH", "BREAKING-SWIPE", "CRUNCH", "STEEL-WING"], "844": ["PROTECT", "GLARE", "FIRE-FANG", "EARTH-POWER"], "884": ["BREAKING-SWIPE", "BODY-PRESS", "STONE-EDGE", "IRON-HEAD"]}}, "requirements": {"badges": 7, "fail_text": "Earn the Dark Badge first!"}},
+      "gym": {"trainers": [], "leader": {"name": "Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "team": [526, 330, 844, 884], "levels": [46, 47, 46, 48], "dialogue": {"intro": ["Raihan: Alright! Let's settle this quick — my fans are watching! I'll be using Dynamax, so buckle up!"], "player_won": ["Raihan: Incredible! That was AMAZING! Here's the Dragon Badge — now go beat Leon for both of us!", "Raihan: And take this TM - Breaking Swipe. Hits them both, and drops their Attack!"], "player_lost": ["Raihan: Ha! That's more like it! But you'll need to do better against Leon."]}, "rewards": {"balls": 5, "TM222": 1}, "is_boss_battle": true, "badge_reward": "DRAGON", "battle_options": {"double": true}, "movesets": {"526": ["STEALTH-ROCK", "SAND-TOMB", "ROCK-BLAST", "BODY-PRESS"], "330": ["THUNDER-PUNCH", "BREAKING-SWIPE", "CRUNCH", "STEEL-WING"], "844": ["PROTECT", "GLARE", "FIRE-FANG", "EARTH-POWER"], "884": ["BREAKING-SWIPE", "BODY-PRESS", "STONE-EDGE", "IRON-HEAD"]}}, "requirements": {"badges": 7, "fail_text": "Earn the Dark Badge first!"}},
       "travel_options": [
         {"text": "Route 7 (to Circhester)", "target_area": "GALAR_ROUTE_7"},
         {"text": "Route 6 (to Stow-on-Side)", "target_area": "GALAR_ROUTE_6"},
@@ -1187,14 +1187,14 @@
       "wild_pool_percentages": "GALAR_ROUTE_10_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Ivy", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "is_boss_battle": true, "team": [882, 883, 884], "rewards": {"balls": 5}},
-        {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [884, 880, 851, 865, 812], "team_choice": {"810": [884, 880, 851, 865, 815], "813": [884, 880, 724, 865, 812], "816": [884, 880, 851, 865, 818]}, "rewards": {"balls": 8}, "victory_flag": "defeated_hop_route10", "dialogue": {"intro": ["{rival_name}: {player_name}! I've been training so hard since Spikemuth. Let's do this!"], "player_won": ["{rival_name}: You just keep getting better... that's what I need to aim for!"], "player_lost": ["{rival_name}: YES! Everything I've worked for is paying off!"]}},
         {"name": "Doctor Graham", "class": "DOCTOR", "sprite": "scientist.png", "team": [282], "rewards": {"balls": 2}, "levels": [45]},
         {"name": "Hiker Douglas", "class": "HIKER", "sprite": "hiker.png", "team": [208, 750], "rewards": {"balls": 2}, "levels": [45, 45]},
         {"name": "Office Worker Ronald", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [461, 344], "rewards": {"balls": 2}, "levels": [45, 45]},
         {"name": "Cabbie Geoffrey", "class": "CABBIE", "sprite": "gentleman.png", "team": [823, 330], "rewards": {"balls": 2}, "levels": [45, 46]},
         {"name": "Postman Harper", "class": "POSTMAN", "sprite": "youngster.png", "team": [279, 164], "rewards": {"balls": 2}, "levels": [46, 46]},
-        {"name": "Hiker Donald", "class": "HIKER", "sprite": "hiker.png", "team": [526, 112], "rewards": {"balls": 2}, "levels": [46, 46]}
+        {"name": "Hiker Donald", "class": "HIKER", "sprite": "hiker.png", "team": [526, 112], "rewards": {"balls": 2}, "levels": [46, 46]},
+        {"name": "Gentleman Glenn", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [2036, 870, 853], "rewards": {"balls": 3}, "levels": [46, 46, 46]},
+        {"name": "Interviewers Gillian and Cam", "class": "INTERVIEWERS", "sprite": "gentleman.png", "team": [695, 715, 601, 777], "rewards": {"balls": 3}, "levels": [46, 47, 46, 47], "double": true}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },

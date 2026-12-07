@@ -1,7 +1,7 @@
-# Galar's walked story, part 3 of 3 (Checks 12-06): batch 7 - Route 7 (Hop on the bridge), Route 8, Steamdrift Way,
+# Galar's walked story, part 3 (Checks 12-06): batch 7 - Route 7 (Hop on the bridge), Route 8, Steamdrift Way,
 # Circhester (Hop, Melony's Gym, the restaurant, the Hero's Bath, Hop), Route 9 (Team Yell, the bike's water mode),
 # Outer Spikemuth (Marnie), Spikemuth (the street Gym, Piers), Leon. Starts from part 2's save (galar_story_2) -
-# galar_story_lib.py says how. New batches go here; keep it under ~90 s (then a part 4 from this part's save).
+# galar_story_lib.py says how. Writes the save part 4 (galar_story_4) starts from.
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story_3
 exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check, settle, shot, the saves: shared by the parts)
 _gs_from = gs_load_save(2)
@@ -123,4 +123,6 @@ settle(200)
 shot("p29_spikemuth")
 t = walked("OUTER_SPIKEMUTH", (20, 14)); settle(600)
 check(flags.get("gl_os_leon"), f"Leon outside: off to the Route 9 Tunnel ({said[-1:]})")
-print(f"##### {len(fails)} failures")
+gs_write_save(3)
+if not GS_MAKING:
+    print(f"##### {len(fails)} failures")
