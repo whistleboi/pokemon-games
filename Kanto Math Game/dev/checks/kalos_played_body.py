@@ -143,6 +143,9 @@ cur = until(("TrainerIntroState", "TrainerBattleState"), 1500)
 who, foes, asked, won = play(cur)
 check(won and flags.get("xy_kiloude_rival_battled") and len(foes) == 6, f"Kiloude's rival on the walked map: six Pokemon over {asked} turns ({foes})")
 story.player_team = [ace() for _ in range(4)]   # (Checks 12-02: the Maison's four foes are Lv 100 too - three of mine lost now and then side by side; four (the most it takes in: six never got to the battle room), two on the bench)
+import random   # noqa: E402
+random.seed(int(os.environ.get("KP_SEED", "5")))   # (Checks 12-07: the Maison's foes and every roll the same each run - four Lv 100s a side lost now and
+                                                  #  then to the dice (hub's JOBS=6 run); KP_SEED= another seed to try)
 st = town("KILOUDE_CITY", near("KILOUDE_CITY", "maison_hall", "Receptionist: doubles"), room="maison_hall")
 talk(st, "Receptionist: doubles")
 settle(200)
