@@ -293,6 +293,6 @@ if type(cur).__name__ in BATTLES:
 check("GRASS" in story.badges.get("GALAR", []) and getattr(g.current_state, "room", None) == "gym_pitch",
       f"the Grass Badge, back on the pitch ({story.badges.get('GALAR')}, {getattr(g.current_state, 'room', None)})")
 shot("p16_pitch")
-gs_write_save()
+gs_write_save(1)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
