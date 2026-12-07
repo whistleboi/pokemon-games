@@ -927,6 +927,13 @@
       {"mission": "galar_m40", "title": "The Hero's Sword and Shield", "say": "Sonia in Postwick, and the shrine deep in the Slumbering Weald: a rusted sword and shield."},
       {"mission": "galar_m41", "title": "The Darkest Day", "say": "The Energy Plant, Chairman Rose, and Eternatus on the summit."},
       {"mission": "galar_m42", "title": "The Champion", "say": "The final at last: you and Leon, for the title of Champion."}
+    ]},
+    {"title": "The Sword and Shield Brothers", "chapters": [
+      {"mission": "galar_m43", "title": "Sword and Shield", "say": "A Master Ball, a gift from Leon, and Hop in the Weald - then two brothers at the altar who say they're Galar's true kings."},
+      {"mission": "galar_m44", "title": "Power Spots", "say": "Sonia's Power Spot Detector, wild Dynamax Pokemon in three stadiums, and the Wishing Stars stolen from her lab."},
+      {"mission": "galar_m45", "title": "The Stadiums in Danger", "say": "Four more stadiums, Bede wanting a battle, and Yamper opening the Energy Plant's lift."},
+      {"mission": "galar_m46", "title": "The Legends Return", "say": "Shielbert in the plant, Zacian maddened on the roof, and Zamazenta crowned."},
+      {"mission": "galar_m47", "title": "Rivals Forever", "say": "Hop's last battle as your rival, and the dream he finds instead."}
     ]}
   ]
 }

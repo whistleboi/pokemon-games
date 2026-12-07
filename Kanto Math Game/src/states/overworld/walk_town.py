@@ -983,6 +983,9 @@ class WalkTownState(TownWalkUps, CityState):
         self.anim = 0
         self.anim_from = self.partner = self.partner_from = self.player
         self._remember()
+        if self._live():   # (out of the lighthouse's top: down its ladder first - src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _lc.after_go(self, room, came)
 
     def start(self):
         super().start()
@@ -992,7 +995,8 @@ class WalkTownState(TownWalkUps, CityState):
     # ---------------------------------------------------------------- walking
     def _busy(self):
         return (self.mode != "MAP" or self.npc_active or bool(self.hover_menu_active) or getattr(self, "_scene_lock", False) or bool(getattr(self, "_ride", None))
-                or bool(getattr(self, "_dride", None)))   # (riding a dragon head: Drayden's Gym, src/world/drayden_gym.py)
+                or bool(getattr(self, "_dride", None))   # (riding a dragon head: Drayden's Gym, src/world/drayden_gym.py)
+                or bool(getattr(self, "_climb", None)))   # (up or down a ladder inside a building: src/world/ladder_climb.py)
 
     def _cocoon_ride(self, c):
         """Into a cocoon: its silk thread pulls you up or down to another floor (Castelia Gym, Black 2's gym_insect overlay)."""
@@ -1084,7 +1088,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._key_face = None
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
             if not hold or hold[0] != (dx, dy):   # (a town or a room: the camera looks north, the arrows go by the screen)
-                hold = self._tp_hold = ((dx, dy), (dx, dy) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
+                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
             wx, wy = hold[1]
             if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
                 if self._diag_ok(wx, wy):
@@ -1416,6 +1420,12 @@ class WalkTownState(TownWalkUps, CityState):
     def _enter(self, door):
         kind = self.doors[door]
         inside = self._room_for(door)
+        if inside and self._live():   # (a ladder inside: climb it first, seen through the cut-away front - ladder_climb)
+            from src.world import ladder_climb as _lc
+            _s = _lc.spec(self, door)
+            if _s:
+                from src.vfx import area_changes
+                return _lc.start(self, _s, door, then=lambda: (area_changes.change(self, "door_in", lambda: self._go(inside, "OUT:%d,%d" % tuple(door))), self._room_sign(False)))
         if inside:  # (a building with its inside built: walk in)
             from src.vfx import area_changes   # (the door's fade, as this region's game: Jordan 11-24)
             out = area_changes.change(self, "door_in", lambda: self._go(inside, "OUT:%d,%d" % tuple(door)))
@@ -1844,6 +1854,9 @@ class WalkTownState(TownWalkUps, CityState):
                (side[2], theme.pokemon_word("POKEDEX"), theme.BAG, self._open_pokedex)]
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
+        from src.world import third_cam as _tc
+        if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
+            out.append((dn.camera_rect(self.game), "CAMERA " + _tc.swing_name(self), (90, 110, 150), lambda: _tc.swing(self)))
         mega = self._map_mega_button()   # (Jordan 11-15: the MEGA button in towns too; the Mega's own clock carries between areas)
         if mega:
             r, label, col, fn, enabled, sub = mega
@@ -1989,6 +2002,11 @@ class WalkTownState(TownWalkUps, CityState):
                         self.fish_here()
                 elif e.key == pygame.K_p:
                     self._open_party()
+                elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
+                    from src.world import third_cam as _tc
+                    if _tc.can_swing(self.game):
+                        _tc.swing(self)
+                        self._tp_hold = None
                 elif e.key in (pygame.K_ESCAPE, pygame.K_m) and self.hud_buttons:
                     self.hud_buttons[0].callback()  # MENU
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -2037,6 +2055,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (riding a dragon head: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.tick(self)
+        if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            return _lc.tick(self)
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
@@ -2610,7 +2631,7 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_live_key", None) == key:
             return self._live_got
         self._live_key, self._live_got = key, None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")):   # (em: an Emerald place with an Omega Ruby scene, 12-06 Hoenn pilot; pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
             return None
         try:   # (any trouble with the card or its libraries: the baked picture, never a crash)
             from src.dungeon import live3d
@@ -2631,6 +2652,12 @@ class WalkTownState(TownWalkUps, CityState):
     def _live_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy): the live scene's own road there (11-21: the flat picture's heights
         have none at the avenue's street mouths and stood you under the road), else the place's camera lift, per tile."""
+        _c = getattr(self, "_climb", None)
+        if _c:   # (you, on the ladder or walking to it: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _f = _lc.feet(_c)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _lc.height(_c)
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -2751,6 +2778,9 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _live_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
+            from src.world import ladder_climb as _lc
+            return _lc.feet(self._climb)
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
@@ -2764,6 +2794,9 @@ class WalkTownState(TownWalkUps, CityState):
         from src.dungeon import live3d
         sc, _cam = self._live()
         c = [float(v) for v in sc.cam]
+        if getattr(self, "_climb", None):   # (the climb: looking at you through the building's cut-away front, 12-06)
+            from src.world import ladder_climb as _lc
+            return _lc.cam(self, sc, live3d)
         if getattr(self, "_cam_focus", None):   # (a scene looking somewhere else)
             fx, fy = self._cam_focus[:2]
         else:
@@ -2778,10 +2811,15 @@ class WalkTownState(TownWalkUps, CityState):
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
-        self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
+        if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
+            yaw += third_cam.swung(self, self.game)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, zone=live3d.zone_cam(m.get("cam"), px, pz))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        rc = m.get("cam3d") if getattr(self, "room", None) else None   # (a room's own camera: Paldea's, from Scarlet - 12-06)
+        if rc:
+            yaw += float(rc.get("yaw", 0.0))
+        self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=live3d.zone_cam(m.get("cam"), px, pz))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
