@@ -1,77 +1,17 @@
-# Galar's walked story (12-06): Sword / Shield's opening on Shield's own maps (2 m a tile, rooms 1 m, live 3D), from a
-# new game. The pilot: you wake in Postwick (Mum), Hop outside, Route 1 to Wedgehurst for Leon's arrival, back to Hop's
-# garden for the starter, Hop's first battle; Wedgehurst's Center, shop and rooms. Batch 1: the crash, the Slumbering
-# Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's Poke Balls,
-# its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild Area Station,
-# Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up, Bede), Team Yell at
-# the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3. Batch 3: the joins (Route 3, the mine's
-# doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's Gym (sign-up, the field, the Leader's game,
-# Milo, the Grass Badge back on the pitch). Batch 4: Route 5 (Team Yell, the bike, Hop), Hulbury (Rose, Nessa, her Gym,
-# dinner), Galar Mine No. 2 (Bede, Team Yell with Hop, Kabu). Batch 5: the joins (the Outskirts, the Wild Area north,
-# Hammerlocke), Marnie at the inn, Kabu's Gym (sign-up, the mission's three Gym Trainers, Kabu), Bede at the Hills stairs,
-# Hammerlocke (Rose, Oleana, Bede; Sonia in the Vault).
+# Galar's walked story, part 1 of 2 (12-06): Sword / Shield's opening on Shield's own maps (2 m a tile, rooms 1 m, live
+# 3D), from a new game. The pilot: you wake in Postwick (Mum), Hop outside, Route 1 to Wedgehurst for Leon's arrival, back
+# to Hop's garden for the starter, Hop's first battle; Wedgehurst's Center, shop and rooms. Batch 1: the crash, the
+# Slumbering Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's
+# Poke Balls, its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild
+# Area Station, Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up,
+# Bede), Team Yell at the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3.
+# Batch 3: the joins (Route 3, the mine's doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's
+# Gym (sign-up, the field, the Leader's game, Milo, the Grass Badge back on the pitch).
+# Batch 4 on: galar_story_2_body.py (Checks 12-06), from the save this part writes at its end (galar_story_lib.py).
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
-# Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
+# Screenshots dev/checks/out/galar_p*. Keep it under ~90 s.
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
-import json
-from src.states.overworld.walk_town import WalkTownState as _WTS
-from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
-
-fails = []
-said = []
-
-
-def check(c, m):
-    print(("   ok  " if c else "   FAIL ") + m)
-    if not c:
-        fails.append(m)
-
-
-exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-
-
-def _busy(st):   # (anything still going on: words up, a scene playing or someone walking off, a step, a screen change)
-    sc = getattr(st, "scenes", None) or getattr(st, "_scene_run", None)
-    box = getattr(st, "dialogue_box", None)
-    return (getattr(st, "npc_active", False) or (box is not None and getattr(box, "visible", False))
-            or (sc is not None and (sc.playing or sc.departing)) or getattr(st, "anim", 0) or getattr(g, "transitioning", False))
-
-
-def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last - the game moves on in update, not draw - and
-    quiet, last = 0, None   #  done early once nothing has moved for 45 frames: most waits were idle frames, 12-06)
-    for i in range(n):
-        st = g.current_state
-        box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
-        if box is not None and getattr(box, "visible", True):
-            for line in getattr(box, "text_lines", []) or []:
-                if not said or said[-1] != line:
-                    said.append(line)
-        db = getattr(st, "dialogue_box", None)
-        if db is not None and getattr(db, "visible", False):
-            db.advance()
-        elif getattr(st, "npc_active", False):
-            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
-        st.update()
-        now = (id(g.current_state), tuple(getattr(getattr(g.current_state, "run", None), "player", None)
-                                          or getattr(g.current_state, "player", None) or ()), getattr(g.current_state, "room", None))
-        quiet = quiet + 1 if now == last and not _busy(g.current_state) else 0
-        last = now
-        if i % 8 == 7 or i == n - 1 or quiet >= 45:
-            g.current_state.draw()
-        if quiet >= 45:
-            break
-
-
-g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-flags = story.story_flags
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
-
-
-def shot(name):
-    if isinstance(g.current_state, _WTS) or hasattr(g.current_state, "draw"):
-        g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/galar_{name}.png")
-
+exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check, settle, shot, the save: shared with part 2)
 
 print("1) the maps: Shield's own ground, live; the rooms")
 for key in ("POSTWICK", "GALAR_ROUTE_1", "WEDGEHURST", "GALAR_ROUTE_2", "GALAR_ROUTE_2_LAKESIDE", "SLUMBERING_WEALD"):
@@ -353,121 +293,6 @@ if type(cur).__name__ in BATTLES:
 check("GRASS" in story.badges.get("GALAR", []) and getattr(g.current_state, "room", None) == "gym_pitch",
       f"the Grass Badge, back on the pitch ({story.badges.get('GALAR')}, {getattr(g.current_state, 'room', None)})")
 shot("p16_pitch")
-print("17) Route 5: Team Yell and the doctor's bike, Hop on the viaduct")
-r5, hu, m2 = (_tm[k] for k in ("GALAR_ROUTE_5", "HULBURY", "GALAR_MINE_NO_2"))
-check(tf["exits"].get(">") == "GALAR_ROUTE_5" and r5["exits"].get("<") == "TURFFIELD" and r5["exits"].get("k") == "HULBURY"
-      and hu["exits"].get("k") == "GALAR_ROUTE_5" and hu["exits"].get("g") == "GALAR_MINE_NO_2" and m2["exits"].get("h") == "HULBURY"
-      and tf["barred"][0]["until"]["condition"] == ["has_grass_badge"]
-      and all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("GALAR_ROUTE_5", "GALAR_MINE_NO_2")
-              for n in _tm[k]["trainer_spots"]),
-      "batch 4's joins: Turffield - Route 5 (after the badge) - Hulbury - Galar Mine No. 2; Shield's trainers")
-t = walked("GALAR_ROUTE_5", (37, 34)); settle(300)
-for _team, _fl in (([(2032, 17), (828, 18)], "gl_r5_yell_1"), ([(302, 18)], "gl_r5_yell_2")):
-    cur = until(BATTLES, 900)
-    check(team_of(cur) == _team, f"a Team Yell grunt: {_team} ({team_of(cur)})")
-    if type(cur).__name__ in BATTLES:
-        win(cur)
-    settle(300)
-check(flags.get("gl_r5_bike"), f"the doctor's bike ({said[-2:]})")
-shot("p17_route5")
-t = walked("GALAR_ROUTE_5", (77, 34)); settle(300)
-cur = until(BATTLES, 900)
-check(team_of(cur) == [(831, 18), (822, 19), (811, 21)], f"Hop on the viaduct: Wooloo, Corvisquire, Thwackey ({team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-check(flags.get("gl_hop_battle_4"), "Hop beaten")
-
-print("18) Hulbury: Rose in disguise, Nessa at the lighthouse, the Gym mission, Nessa on the pitch, dinner")
-t = town("HULBURY", (8, 35)); settle(1200)
-check(flags.get("gl_hu_rose"), f"the Chairman in disguise, Bede, Hop ({said[-1:]})")
-shot("p18_hulbury")
-t = town("HULBURY", (62, 22))
-check(talk(t, "Nessa") and flags.get("gl_hu_nessa"), f"Nessa at the lighthouse ({said[-1:]})")
-t = town("HULBURY", (18, 10), room="stadium")
-ok = talk(t, "Receptionist"); settle(300)
-check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into the water Gym ({said[-1:]})")
-shot("p18_gym")
-t = town("HULBURY", (24, 20), room="gym"); settle(400)
-t = g.current_state
-check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
-check(talk(t, "Gym"), "Nessa waits at the centre circle")
-settle(200)
-if hasattr(g.current_state, "on_done"):
-    g.current_state.on_done(True)
-cur = until(BATTLES, 900)
-check(team_of(cur) == [(118, 22), (846, 23), (834, 24)], f"Nessa: Goldeen, Arrokuda, Drednaw ({team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-check("WATER" in story.badges.get("GALAR", []), f"the Water Badge ({story.badges.get('GALAR')})")
-t = town("HULBURY", (10, 5), room="restaurant")
-check(talk(t, "Sonia") and flags.get("gl_hu_dinner"), f"dinner at the Captain's Table: Sonia's TM ({said[-1:]})")
-
-print("19) Galar Mine No. 2: Bede, Team Yell with Hop, Kabu")
-t = walked("GALAR_MINE_NO_2", (33, 7)); settle(300)
-cur = until(BATTLES, 900)
-check(team_of(cur) == [(577, 21), (574, 22), (2020, 22), (856, 23)], f"Bede: Solosis, Gothita, Ponyta, Hatenna ({team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-t = walked("GALAR_MINE_NO_2", (29, 31)); settle(300)
-cur = until(BATTLES, 900)
-check(type(cur).__name__ in BATTLES, f"Team Yell side by side with Hop ({type(cur).__name__}, {team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-check(flags.get("gl_m2_yell"), "the grunts beaten")
-shot("p19_mine2")
-t = walked("GALAR_MINE_NO_2", (18, 48)); settle(400)
-check(flags.get("gl_m2_kabu"), f"Kabu sends the grunts off ({said[-1:]})")
-print("20) the Outskirts; Marnie at the inn; Kabu's Gym: sign-up, the mission, Kabu on the pitch")
-moo, wn, hl = (_tm[k] for k in ("MOTOSTOKE_OUTSKIRTS", "WILD_AREA_NORTH", "HAMMERLOCKE"))
-mo = _tm["MOTOSTOKE"]
-check(mo["exits"].get(">") == "MOTOSTOKE_OUTSKIRTS" and moo["exits"].get("<") == "MOTOSTOKE"
-      and moo["exits"].get("g") == "GALAR_MINE_NO_2" and m2["exits"].get("i") == "MOTOSTOKE_OUTSKIRTS"
-      and _tm["WILD_AREA"]["exits"].get("^") == "WILD_AREA_NORTH" and wn["exits"].get("v") == "WILD_AREA"
-      and wn["exits"].get("h") == "HAMMERLOCKE" and hl["exits"].get("h") == "WILD_AREA_NORTH"
-      and all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("MOTOSTOKE_OUTSKIRTS", "WILD_AREA_NORTH")
-              for n in _tm[k]["trainer_spots"]),
-      "batch 5's joins: Mine No. 2 - the Outskirts - Motostoke; the Wild Area's halves; the Hills stairs - Hammerlocke")
-t = town("MOTOSTOKE", (9, 21), room="inn"); settle(300)
-cur = until(BATTLES, 900)
-check(team_of(cur) == [(453, 24), (559, 24), (877, 26)], f"Marnie at the inn: Croagunk, Scraggy, Morpeko ({team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-settle(200)
-check(flags.get("defeated_marnie_motostoke"), f"Marnie beaten ({said[-2:]})")
-t = town("MOTOSTOKE", (7, 4), room="gym_front")
-ok = talk(t, "Gym Trainer"); settle(300)
-check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Kabu's mission ({said[-1:]})")
-shot("p20_gym")
-for _nm in ("Gym Trainer Darren", "Gym Trainer Chaka", "Gym Trainer Elle"):
-    t = g.current_state
-    ok = talk(t, _nm)
-    cur = until(BATTLES, 900)
-    check(ok and type(cur).__name__ in BATTLES, f"{_nm} ({team_of(cur)})")
-    if type(cur).__name__ in BATTLES:
-        win(cur)
-    settle(200)
-settle(400)
-t = g.current_state
-check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
-check(talk(t, "Gym"), "Kabu waits at the centre circle")
-settle(200)
-if hasattr(g.current_state, "on_done"):
-    g.current_state.on_done(True)
-cur = until(BATTLES, 900)
-check(team_of(cur) == [(38, 25), (59, 25), (851, 27)], f"Kabu: Ninetales, Arcanine, Centiskorch ({team_of(cur)})")
-if type(cur).__name__ in BATTLES:
-    win(cur)
-check("FIRE" in story.badges.get("GALAR", []), f"the Fire Badge ({story.badges.get('GALAR')})")
-
-print("21) the Wild Area's north half: Bede at the Hammerlocke Hills stairs")
-t = walked("WILD_AREA_NORTH", (178, 44)); settle(400)
-check(flags.get("gl_wn_bede"), f"Bede gloats about beating Hop ({said[-1:]})")
-shot("p21_wild_north")
-
-print("22) Hammerlocke: Rose, Oleana and Bede; Sonia in the Vault (the stadium tour and Leon: galar_playthrough)")
-t = town("HAMMERLOCKE", (85, 42)); settle(1200)
-check(flags.get("gl_hl_rose"), f"Bede reports to Rose; Rose asks you to the stadium ({said[-1:]})")
-shot("p22_hammerlocke")
-t = town("HAMMERLOCKE", (9, 10), room="vault")
-check(talk(t, "Sonia") and flags.get("gl_hl_sonia"), f"Sonia in the Vault: 2 Revives ({said[-1:]})")
-print(f"##### {len(fails)} failures")
+gs_write_save()
+if not GS_MAKING:
+    print(f"##### {len(fails)} failures")
