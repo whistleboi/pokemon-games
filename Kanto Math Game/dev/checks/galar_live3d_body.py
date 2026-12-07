@@ -44,7 +44,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("ROUTE_6", "route6"), ("STOW_ON_SIDE", "stow"), ("GLIMWOOD_TANGLE", "tangle"), ("BALLONLEA", "ballonlea"),
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
                   ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
-                  ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit")):
+                  ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit"),
+                  ("WEALD_SHRINE", "weald_shrine")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -151,5 +152,13 @@ _rooms([("WHITE_HILL_STATION", "ROUTE_10"), ("WYNDON_STATION", "WYNDON"), ("WYND
         ("WYNDON_HOUSE_2", "WYNDON"), ("WYNDON_STADIUM", "WYNDON")])
 check("WYNDON" in {d.get("to") for d in _geo["ROUTE_10"]["doors"]} and "ROUTE_10" in {d.get("to") for d in _geo["WYNDON"]["doors"]},
       "Route 10's north gate opens on Wyndon and back")
+
+print("11) batch 9: the Weald's shrine, the Battle Tower, its battle room, a train car")
+_field_batch("a_d0102", 1, 0, least=60)
+_rooms([("BATTLE_TOWER", "ROSE_TOWER_PLAZA")])
+check(sum(r.count(".") for r in _geo["BATTLE_TOWER_ROOM"]["rows"]) > 10000 and sum(r.count(".") for r in _geo["TRAIN_CAR"]["rows"]) >= 30,
+      "the Battle Tower's battle room and the train car are open floor (no doors in the file: the game moves you there)")
+check("WEALD_SHRINE" in {d.get("to") for d in _geo["SLUMBERING_WEALD"]["doors"]} and "BATTLE_TOWER" in {d.get("to") for d in _geo["ROSE_TOWER_PLAZA"]["doors"]},
+      "the Weald leads on to its shrine; Rose Tower's plaza door also leads to the Battle Tower")
 
 print(f"\n##### {len(fails)} failures")
