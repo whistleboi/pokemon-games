@@ -112,10 +112,13 @@ class RouteLive:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
-        self._dl_yaw = yaw
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self)   # (a map's fog; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)
+        if rc:
+            yaw += float(rc.get("yaw", 0.0))
+        self._dl_yaw = yaw
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc)   # (a map's fog; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)

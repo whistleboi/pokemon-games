@@ -2664127,6 +2664127,12 @@
     ],
     "edge_to": {},
     "theme": "room",
+    "cam3d": {
+     "yaw": 25.0,
+     "pitch": 20.0,
+     "dist": 3.9,
+     "lift": 1.1
+    },
     "scenes": [
      {
       "trigger": "enter",

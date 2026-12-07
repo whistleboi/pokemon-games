@@ -128,6 +128,22 @@ PP = _base("POCO_PATH")
 LIGHTHOUSE_DOOR = _door_of("POCO_PATH", "POCO_PATH_LIGHTHOUSE")
 _door(PP, *LIGHTHOUSE_DOOR, "house", "lighthouse", iter(LETTERS))
 PP["rooms"] = {"lighthouse": _room("POCO_PATH_LIGHTHOUSE")}
+
+# The rooms' cameras, from Scarlet's own tables (world/data/field/playables/field_interior_camera, read by
+# kanto_handoff/paldea_rom_tools/svbfbs.py cameras; Jordan 12-06 "match the indoor cameras to Scarlet's"): a fixed turn,
+# Pitch.Origin (down), Distance (m = tiles in a 1 m room), Offset.Y (the gaze above your feet). live3d.play_cam(room=).
+SV_ROOM_CAMS = {
+    "cam_t01_i01_01": {"yaw": 25.0, "pitch": 20.0, "dist": 3.9, "lift": 1.1},   # (your house: its own)
+    "sample": {"yaw": 7.0, "pitch": 17.0, "dist": 4.8, "lift": 1.3},            # (a shared one: which rooms use it?)
+}
+# Which camera a room uses isn't in its own scenes (12-06). Your house's is its own; Nemona's house (no 3D yet) and the
+# lighthouse keep the shared indoor camera until it's known - "sample" tried there: the low camera met the narrow walls
+# and tipped straight down, worse than the shared one.
+ROOM_CAM = {"home": "cam_t01_i01_01"}
+for _m in (CP, PP):
+    for _k, _r in _m["rooms"].items():
+        if _k in ROOM_CAM:
+            _r["cam3d"] = dict(SV_ROOM_CAMS[ROOM_CAM[_k]])
 PP["labels"] = {"house": "LIGHTHOUSE"}
 
 # ==================================================================================== Inlet Grotto, Area One, Los Platos
