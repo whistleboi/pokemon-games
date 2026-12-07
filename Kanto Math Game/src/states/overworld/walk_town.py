@@ -3246,6 +3246,8 @@ class WalkTownState(TownWalkUps, CityState):
         game, here = self.game, getattr(self, "room", None)
         rooms = self.town_map.get("rooms") or {}
         step = guide.current_step(game, mission)
+        if step and step.get("room"):   # (a room that "becomes" another on this save: Bea's / Gordie's halls on Sword, same spots - 12-06)
+            step = dict(step, room=self._room_becomes(step["room"]))
         if step and step.get("at") and "floor" not in step and (step.get("room") is None or step["room"] in rooms) \
                 and step.get("area", guide.mission_target(game, mission)) == self.area_key:
             return ({(step.get("room"), tuple(step["at"]))}, step.get("label") or "Here")
