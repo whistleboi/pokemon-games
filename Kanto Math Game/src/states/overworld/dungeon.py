@@ -4600,6 +4600,30 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             o = at(0, 0)
             plate((fx + (px - fx) * k) * TILE + TILE / 2 + o.x, (fy + (py - fy) * k) * TILE + TILE / 2 + o.y)
 
+    def _box_img(self, size=None):
+        """A pushed crate's picture by the floor's "box_look": "boulder" (Platinum's Distortion World), "img:<path under
+        assets>" a picture of its own (Katy's giant olive, Cortondo's Gym test, Paldea 12-07; a drawn olive-green ball
+        if the file is missing), else the region's crate."""
+        look = str(self._here_art().get("box_look") or "")
+        if look == "boulder":
+            return self._sheet_frame("Object boulder.png", col=0, height=TILE - 4)
+        if not look.startswith("img:"):
+            return self._crate_img()
+        size = size or TILE
+        cache = self.game.__dict__.setdefault("_box_looks", {})
+        if (look, size) not in cache:
+            import os
+            try:
+                img = pygame.image.load(os.path.join(self.game.assets.assets_dir, look[4:])).convert_alpha()
+                img = pygame.transform.smoothscale(img, (size, max(1, img.get_height() * size // max(1, img.get_width()))))
+            except Exception:
+                img = pygame.Surface((size, size), pygame.SRCALPHA)
+                pygame.draw.circle(img, (96, 120, 40), (size // 2, size // 2), size // 2 - 2)
+                pygame.draw.circle(img, (150, 176, 70), (size // 3, size // 3), max(2, size // 7))
+                pygame.draw.circle(img, (50, 66, 20), (size // 2, size // 2), size // 2 - 2, 2)
+            cache[(look, size)] = img
+        return cache[(look, size)]
+
     def _crate_img(self):
         """A crate as the region's own art draws it (assets/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
         else a plain wooden box."""
@@ -5939,8 +5963,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 continue
             if str(what).startswith(("crate:", "box:")) and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:  # (a crate: the map's own crate picture)
                 r = at(x, y)
-                img = self._sheet_frame("Object boulder.png", col=0, height=TILE - 4) if self._here_art().get("box_look") == "boulder" \
-                    else self._crate_img()   # (a boulder you push: Platinum's Distortion World)
+                img = self._box_img()   # (box_look: a boulder - Platinum's Distortion World - Katy's olive, or a crate)
                 screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom)))
                 continue
             if str(what).startswith(("boulder:", "fallen:", "rubble:", "pressed:")) and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:
