@@ -1,6 +1,6 @@
 {
- "_about": "Pokemon Shield's own battle stages (bin/field/model/a_btlNN_<home>), rendered by kanto_handoff/galar_rom_tools/swbattlebg.py (12-06, Jordan: 'go ahead'), placed by each stage's home zone: routes and towns their own, Gym trainers their town's arena (Stow = Allister's, Circhester = Melony's: Shield), every Leader on the stadium pitch (vs02), Spikemuth's Piers on his stage, the Champion Cup in Wyndon's stadium (vs01). The stages carry their own ground: no platforms.",
- "platforms": false,
+ "_about": "Pokemon Shield's own battle stages (bin/field/model/a_btlNN_<home>), rendered by kanto_handoff/galar_rom_tools/swbattlebg.py (12-06, Jordan: 'go ahead'), placed by each stage's home zone: routes and towns their own, Gym trainers their town's arena (Stow = Allister's, Circhester = Melony's: Shield), every Leader on the stadium pitch (vs02), Spikemuth's Piers on his stage, the Champion Cup in Wyndon's stadium (vs01). Platforms on (Jordan 12-06: the DS-style ones, as Kalos/Alola/Hisui).",
+ "platforms": true,
  "terrain": {
   "grass": "a_btl02_r0101.png",
   "cave": "a_btl05_d0201.png",
@@ -44,7 +44,7 @@
    "wild": "a_btl26_wr02.png",
    "water": "a_btl77_wr02.png"
   },
-  "CROWN_TUNDRA": "a_btl37_wr03.png",
+  "CROWN_TUNDRA": {"wild": "a_btl73_wr03.png", "water": "a_btl76_wr03.png"},
   "CROWN_SNOWSLIDE_SLOPE": "a_btl73_wr03.png",
   "MAX_LAIR": "a_btl72_d0901.png",
   "TURFFIELD": {
