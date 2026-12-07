@@ -112,6 +112,20 @@ the walked region it moves to Nemona's gift at Mesagoza's gate, a main card), th
 Not there: Tera Raid crystals (Galar's dens use the MAX_RAID table; Paldea has no raid table yet -> paldea-2 reads the
 file's raid tables in 0f), the version pick for Paldea, the Koraidon / Miraidon ride (Systems' shared rides).
 
+## Pilot state (12-06)
+Built and walked: the version pick, the whole opening Cabo Poco -> Los Platos (dev/checks/paldea_story, 30 checks, 0
+fails); the lighthouse climbed in sight (cut-away front, src/world/ladder_climb.py); the camera turns N/E/S/W; your
+house uses Scarlet's own room camera (cam_t01_i01_01; the other rooms keep the shared one: Scarlet's room-to-camera
+table is in its code, unread). Main cards sent: 2609471ff, 390710f6b, 31d101603, a638d891a, 118b5ff7d.
+Not done yet (close before batch 1 is built):
+- Journal chapter: 15 steps sent to region-journal 12-06.
+- Nemona's house has no live 3D scene (draws flat).
+- Ground: flat green; the file's ground painting not read yet.
+- The ladder's middle is a stand-in (a template object paldea-2 can't read).
+- Music, wild tables, trainers and hidden items on the walked maps: check against the file.
+- CREDITS.md: name the 26 sheets' artists (the files carry only DeviantArt ids).
+- Batch 1 block-outs asked of paldea-2 12-06, for Jordan's OK by cards.
+
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
 with its test, Team Star base with its 30-Pokemon rush, Titan with its den, music, Journal chapter (lane "journal"
