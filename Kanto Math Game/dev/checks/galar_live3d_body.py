@@ -32,9 +32,10 @@ _d = _np.load("assets/sw_3d/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
-_SKY_MAX = {"ROUTE_5": 0.25, "ROUTE_6": 0.3}   # (batch 6: Route 6 starts on the bridge off Hammerlocke's west gate - 0.28 east)   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
+_SKY_MAX = {"ROUTE_5": 0.25, "ROUTE_6": 0.3, "ROUTE_10": 0.6}   # (batch 8: Route 10's middle stands on a snow ledge; west and south look down past its edge, where Shield holds nothing)
+# (batch 6: Route 6 starts on the bridge off Hammerlocke's west gate - 0.28 east)   # (batch 4: Route 5 is a viaduct high over the land, and Shield's file holds no ground or sea
                                #  south of it - only the game's sky; 0.21 looking east along it)
-_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH")   # (area_type town: third_cam.fixed - the camera never turns there)
+_TOWNS = ("POSTWICK", "WEDGEHURST", "MOTOSTOKE", "TURFFIELD", "HULBURY", "HAMMERLOCKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "WYNDON")   # (area_type town: third_cam.fixed - the camera never turns there)
 for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST", "wedgehurst"), ("ROUTE_2", "route2"),
                   ("ROUTE_2_LAKESIDE", "route2_lakeside"), ("SLUMBERING_WEALD", "weald"), ("WILD_AREA_SOUTH", "wild_south"),
                   ("MOTOSTOKE", "motostoke"), ("ROUTE_3", "route3"), ("GALAR_MINE", "mine"), ("TURFFIELD", "turffield"),
@@ -42,7 +43,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("MOTOSTOKE_OUTSKIRTS", "outskirts"), ("WILD_AREA_NORTH", "wild_north"), ("HAMMERLOCKE", "hammerlocke"),
                   ("ROUTE_6", "route6"), ("STOW_ON_SIDE", "stow"), ("GLIMWOOD_TANGLE", "tangle"), ("BALLONLEA", "ballonlea"),
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
-                  ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth")):
+                  ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
+                  ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
@@ -138,5 +140,16 @@ _sp = [d.get("to") for d in _geo["OUTER_SPIKEMUTH"]["doors"]]
 check("ROUTE_9_TUNNEL" in {d.get("to") for d in _geo["ROUTE_7"]["doors"]} and _sp.count("SPIKEMUTH") == 2
       and "STEAMDRIFT_WAY" in {d.get("to") for d in _geo["ROUTE_8"]["doors"]},
       f"Route 7 -> the tunnel -> Outer Spikemuth (two doors into Spikemuth: {_sp}); Route 8 -> Steamdrift Way")
+
+print("10) batch 8: Route 10, Wyndon, Rose Tower's plaza, the Energy Plant, Tower Summit")
+_field_batch("a_1201", 1, 0, least=300)
+_field_batch("a_1101", 1, 0, least=2000)
+_field_batch("a_1106", 1, 0, least=300)
+_field_batch("a_d0601", 1, 0, least=60)
+_field_batch("a_d0602", 1, 0, least=60)
+_rooms([("WHITE_HILL_STATION", "ROUTE_10"), ("WYNDON_STATION", "WYNDON"), ("WYNDON_CENTER", "WYNDON"), ("WYNDON_HOTEL", "WYNDON"),
+        ("WYNDON_HOUSE_2", "WYNDON"), ("WYNDON_STADIUM", "WYNDON")])
+check("WYNDON" in {d.get("to") for d in _geo["ROUTE_10"]["doors"]} and "ROUTE_10" in {d.get("to") for d in _geo["WYNDON"]["doors"]},
+      "Route 10's north gate opens on Wyndon and back")
 
 print(f"\n##### {len(fails)} failures")
