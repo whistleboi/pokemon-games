@@ -32,6 +32,10 @@ sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 from src.world import story_events as _se   # noqa: E402 (a person's event written out from its key: story_events.EVENTS)
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_geo.json"), encoding="utf-8"))
+# Shield's own camera angles per map (12-06, Jordan: "I want to use their angles ... 13m for towns, routes, rooms, caves,
+# woods", rooms as now): kanto_handoff/galar_rom_tools/swcams.py export -> galar_cams.json; live3d.zone_cam reads "cam".
+_CAMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_cams.json")
+CAMS = json.load(open(_CAMS_PATH, encoding="utf-8")) if os.path.exists(_CAMS_PATH) else {}
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 OPEN = '.",s'
 STARTED = "received_starter_galar"
@@ -119,6 +123,10 @@ def _base(key, room=False):
     g = GEO[key]
     m = {"art": [list(r) for r in g["rows"]], "exits": {}, "buildings": {}, "roofs": _picture(g), "signs": [],
          "people": [], "edge_to": {}}
+    if CAMS.get(key):
+        m["cam"] = {k: v for k, v in CAMS[key].items()}
+        for z in m["cam"].get("zones", []):
+            z.pop("name", None)
     if room:
         m["theme"] = "room"
     return m
