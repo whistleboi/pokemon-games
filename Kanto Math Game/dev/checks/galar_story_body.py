@@ -7,7 +7,9 @@
 # the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3. Batch 3: the joins (Route 3, the mine's
 # doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's Gym (sign-up, the field, the Leader's game,
 # Milo, the Grass Badge back on the pitch). Batch 4: Route 5 (Team Yell, the bike, Hop), Hulbury (Rose, Nessa, her Gym,
-# dinner), Galar Mine No. 2 (Bede, Team Yell with Hop, Kabu).
+# dinner), Galar Mine No. 2 (Bede, Team Yell with Hop, Kabu). Batch 5: the joins (the Outskirts, the Wild Area north,
+# Hammerlocke), Marnie at the inn, Kabu's Gym (sign-up, the mission's three Gym Trainers, Kabu), Bede at the Hills stairs,
+# Hammerlocke (Rose, Oleana, Bede; Sonia in the Vault).
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
 # Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
@@ -415,4 +417,57 @@ check(flags.get("gl_m2_yell"), "the grunts beaten")
 shot("p19_mine2")
 t = walked("GALAR_MINE_NO_2", (18, 48)); settle(400)
 check(flags.get("gl_m2_kabu"), f"Kabu sends the grunts off ({said[-1:]})")
+print("20) the Outskirts; Marnie at the inn; Kabu's Gym: sign-up, the mission, Kabu on the pitch")
+moo, wn, hl = (_tm[k] for k in ("MOTOSTOKE_OUTSKIRTS", "WILD_AREA_NORTH", "HAMMERLOCKE"))
+mo = _tm["MOTOSTOKE"]
+check(mo["exits"].get(">") == "MOTOSTOKE_OUTSKIRTS" and moo["exits"].get("<") == "MOTOSTOKE"
+      and moo["exits"].get("g") == "GALAR_MINE_NO_2" and m2["exits"].get("i") == "MOTOSTOKE_OUTSKIRTS"
+      and _tm["WILD_AREA"]["exits"].get("^") == "WILD_AREA_NORTH" and wn["exits"].get("v") == "WILD_AREA"
+      and wn["exits"].get("h") == "HAMMERLOCKE" and hl["exits"].get("h") == "WILD_AREA_NORTH"
+      and all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("MOTOSTOKE_OUTSKIRTS", "WILD_AREA_NORTH")
+              for n in _tm[k]["trainer_spots"]),
+      "batch 5's joins: Mine No. 2 - the Outskirts - Motostoke; the Wild Area's halves; the Hills stairs - Hammerlocke")
+t = town("MOTOSTOKE", (9, 21), room="inn"); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(453, 24), (559, 24), (877, 26)], f"Marnie at the inn: Croagunk, Scraggy, Morpeko ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(200)
+check(flags.get("defeated_marnie_motostoke"), f"Marnie beaten ({said[-2:]})")
+t = town("MOTOSTOKE", (7, 4), room="gym_front")
+ok = talk(t, "Gym Trainer"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Kabu's mission ({said[-1:]})")
+shot("p20_gym")
+for _nm in ("Gym Trainer Darren", "Gym Trainer Chaka", "Gym Trainer Elle"):
+    t = g.current_state
+    ok = talk(t, _nm)
+    cur = until(BATTLES, 900)
+    check(ok and type(cur).__name__ in BATTLES, f"{_nm} ({team_of(cur)})")
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(200)
+settle(400)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Kabu waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(38, 25), (59, 25), (851, 27)], f"Kabu: Ninetales, Arcanine, Centiskorch ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("FIRE" in story.badges.get("GALAR", []), f"the Fire Badge ({story.badges.get('GALAR')})")
+
+print("21) the Wild Area's north half: Bede at the Hammerlocke Hills stairs")
+t = walked("WILD_AREA_NORTH", (178, 44)); settle(400)
+check(flags.get("gl_wn_bede"), f"Bede gloats about beating Hop ({said[-1:]})")
+shot("p21_wild_north")
+
+print("22) Hammerlocke: Rose, Oleana and Bede; Sonia in the Vault (the stadium tour and Leon: galar_playthrough)")
+t = town("HAMMERLOCKE", (85, 42)); settle(1200)
+check(flags.get("gl_hl_rose"), f"Bede reports to Rose; Rose asks you to the stadium ({said[-1:]})")
+shot("p22_hammerlocke")
+t = town("HAMMERLOCKE", (9, 10), room="vault")
+check(talk(t, "Sonia") and flags.get("gl_hl_sonia"), f"Sonia in the Vault: 2 Revives ({said[-1:]})")
 print(f"##### {len(fails)} failures")

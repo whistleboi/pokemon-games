@@ -175,7 +175,8 @@ def _link(a_key, a, b_key, b, chars=None):
     a["exits"][ca], b["exits"][cb] = KEYS.get(b_key, b_key), KEYS.get(a_key, a_key)
 
 
-OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE", "TURFFIELD", "ROUTE_5", "HULBURY")
+OUTSIDE = ("POSTWICK", "WEDGEHURST", "ROUTE_2", "WILD_AREA_SOUTH", "MOTOSTOKE", "TURFFIELD", "ROUTE_5", "HULBURY",
+           "HAMMERLOCKE")
 
 
 def _room(key, out_xy, links=()):
@@ -1109,7 +1110,6 @@ R5["hidden"]["22,42"] = "BIG_MUSHROOM"   # (the Absorb Bulb at 120,27 is not in 
 # arrive; Nessa at the lighthouse - meet her before the stadium lets you in; her Gym mission (the water pipes) and the
 # pitch; after the badge, dinner at the Captain's Table (Rose, Sonia: TM79). Team Yell guard Galar Mine No. 2 till then.
 HU = _base("HULBURY")
-HU["art"][34][25] = "."   # (the Captain's Table's step: the walk grid has it as wall, leaving its door cut off)
 HU["art"][20][44] = "."   # (the east pier joins the harbour front here: the walk grid shuts it in)
 _letters = iter(LETTERS)
 _hdoors = {}
@@ -1255,7 +1255,7 @@ HU["hidden"] = {"27,46": "X_SP_DEF", "13,10": "X_SPEED", "21,19": "FULL_HEAL", "
 # ===================================================================================================== Galar Mine No. 2
 # Shield's a_d0302, drawn as a cave: in from Hulbury's harbour, with Hop. Bede on the way; three trainers; Team Yell
 # block the way - a battle side by side with Hop; at the far end more grunts, and Kabu sends them off. The way out to the
-# Motostoke Outskirts (4,50) waits for batch 5. The TM53 ball (46,12) is over the water (the bike's upgrade): left out.
+# Motostoke Outskirts (4,50): batch 5. The TM53 ball (46,12) is over the water (the bike's upgrade): left out.
 M2 = _base("GALAR_MINE_2")
 _trainers(M2, [(39, 11, "Worker Francis", "d"), (36, 22, "Worker Yvonne", "d"), (31, 39, "Rail Staff Vincent", "d")])
 for _x, _y, _f, _g, _nm in ((42, 11, "gl_m2_dusk", {"DUSK_BALL": 3}, "3 Dusk Balls"),
@@ -1306,6 +1306,355 @@ HU["art"][_wy][_wx] = "k"
 HU["exits"]["k"] = "GALAR_ROUTE_5"
 HU["edge_to"]["%d,%d" % (_wx, _wy)] = [_rx, _ry]
 
+# ===================================================================================================== Motostoke Outskirts
+# Batch 5 (Bulbapedia's walkthrough, parts 8-10): out of Galar Mine No. 2 at night onto Motostoke's east road (Shield's
+# a_0201 east end: galar-2's map). Two trainers, Hop waiting by the mine; west into Motostoke.
+MOO = _base("MOTOSTOKE_OUTSKIRTS")
+_trainers(MOO, [(41, 10, "Madame Caroline", "r"), (35, 16, "Police Officer Raymond", "d")])
+_add(MOO, 50, 11, _say("Hop", "Hop: Motostoke's just west of here. Let's get rooms at the Budew Drop Inn - Kabu's Gym"
+                       " tomorrow!", _look=HOP, condition=["not:has_fire_badge"]))
+for _x, _y, _f, _g, _nm in ((49, 7, "gl_moo_amulet", {"AMULET_COIN": 1}, "an Amulet Coin"),
+                            (49, 18, "gl_moo_great", {"GREAT_BALL": 3}, "3 Great Balls")):
+    _ball(MOO, _x, _y, _f, _g, _nm)
+MOO["hidden"] = {"43,5": "PP_UP", "24,20": "PRETTY_FEATHER", "10,17": "PRETTY_FEATHER", "6,18": "PRETTY_FEATHER"}
+# The mine's far door and the Outskirts (a warp both ways in the file).
+_ox, _oy = _door_of("MOTOSTOKE_OUTSKIRTS", "GALAR_MINE_2")
+_mx, _my = _door_of("GALAR_MINE_2", "MOTOSTOKE_OUTSKIRTS")
+MOO["art"][_oy][_ox] = "g"
+MOO["exits"]["g"] = "GALAR_MINE_NO_2"
+MOO["edge_to"]["%d,%d" % (_ox, _oy)] = [_mx, _my]
+M2["art"][_my][_mx] = "i"
+M2["exits"]["i"] = "MOTOSTOKE_OUTSKIRTS"
+M2["edge_to"]["%d,%d" % (_mx, _my)] = [_ox, _oy]
+
+# ========================================================================================== Motostoke again: Marnie, Kabu
+# Back in Motostoke after the mine: Marnie battles you at the Budew Drop Inn (2 Burn Heals), a night's rest; next morning
+# Kabu's Gym - its front room (Shield's g0101, the door at 31,78), the mission (g0102: three patches of grass, each with a
+# Gym Trainer - battled here, as the file's catch-or-beat scoring is left out like Turffield's herding) and the pitch
+# (g0110 again, as for the ceremony): Kabu at the centre circle.
+_mr["inn"]["scenes"].append(
+    {"trigger": {"zone": [2, 15, 17, 24]}, "condition": ["has_water_badge", "not:defeated_marnie_motostoke"],
+     "flag": "gl_marnie_inn_s",
+     "cast": [_cast("gl_marnie.png", (9, 19), ["Marnie: You came through the mine? Heard Team Yell gave you grief again.",
+                                              "Marnie: Sorry 'bout them. ...You're the one Leon's always on about, yeah?",
+                                              "Marnie: Let's see what you've got."], then="event:galar_marnie_inn")]})
+_add(_mr["inn"], 10, 19, _say("Marnie", "Marnie: Kabu's tough. Don't get burned. ...See you on the road.",
+                              _look="sheet:gl_marnie.png", condition=["defeated_marnie_motostoke", "not:has_fire_badge"]))
+_MGYM = _mdoors["MOTOSTOKE_GYM"]
+_door(MO, *_MGYM, "gym", "gym_front", _letters)
+_mr["gym_front"] = _room("MOTOSTOKE_GYM", _MGYM)
+_mg = _mr["gym_front"]
+_add(_mg, 7, 2, [
+    _say("Gym Trainer", "Gym Trainer: Kabu's Gym Challenge opens to Challengers with two badges. Come back with Nessa's"
+         " Water Badge!", _look="sheet:kx_ace_f.png", condition=["not:has_water_badge"]),
+    _say("Gym Trainer", "Gym Trainer: Rest up at the Budew Drop Inn first, Challenger - Kabu's mission starts in the"
+         " morning.", _look="sheet:kx_ace_f.png", condition=["has_water_badge", "not:defeated_marnie_motostoke"]),
+    _ev("Gym Trainer", "sheet:kx_ace_f.png", "galar_mo_mission", ["defeated_marnie_motostoke", "not:has_fire_badge"]),
+    _say("Gym Trainer", "Gym Trainer: The Fire Badge! The Wild Area's north half is yours to explore now.",
+         _look="sheet:kx_ace_f.png", condition=["has_fire_badge"]),
+])
+_add(_mg, 11, 8, _say("Girl", "Kabu trains every morning before dawn. Fire burns brightest in the dark, he says!",
+                      _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
+_add(_mg, 5, 5, _say("Boy", "Fire types melt Grass and Steel and Bug and Ice! Bring Water or Rock!",
+                     _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
+# The mission field: in at its south-west corner (the grid's west strip and north end are shut off from it); the three Gym Trainers in the grass, the referee by the far gate.
+_mr["gym"] = _room("MOTOSTOKE_GYM_MISSION", _MGYM)
+_mm = _mr["gym"]
+_mm["art"][25][11] = "v"   # (the field's own part of the walk grid: its south-west corner)
+_mm["exits"]["v"] = "OUT:%d,%d" % _MGYM
+_mm["moves"], _mm["scenes"] = {}, []
+_MO_TR = []
+for _i, (_x, _y, _nm, _f, _team, _lv, _look, _intro, _won, _done) in enumerate((
+        (18, 26, "Gym Trainer Darren", "u", [837, 58], [24, 24], "sheet:kx_ace_m.png",
+         "Gym Trainer Darren: The left patch is mine! Feel the heat!", "Gym Trainer Darren: Burned out...",
+         "Gym Trainer Darren: Two more patches - up top and on the right."),
+        (21, 17, "Gym Trainer Chaka", "d", [850, 757], [24, 24], "sheet:kx_ace_f.png",
+         "Gym Trainer Chaka: Up here it's my grass - and my fire!", "Gym Trainer Chaka: Snuffed out!",
+         "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."),
+        (29, 28, "Gym Trainer Elle", "l", [757], [24], "sheet:kx_ace_f.png",
+         "Gym Trainer Elle: Salandit and I will smoke you out!", "Gym Trainer Elle: Cough... cough...",
+         "Gym Trainer Elle: Tell the referee you're done!"))):
+    _fl = "gym_trainer_MOTOSTOKE_%d" % _i
+    _MO_TR.append(_fl)
+    _add(_mm, _x, _y, {"text": _nm, "action": "EVENT", "_look": _look,
+                       "event": {"lines": [_intro], "flag": _fl, "battle": {
+                           "name": _nm, "class": "GYM_TRAINER", "sprite": "firebreather.png", "team": _team,
+                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
+_add(_mm, 22, 22, _say("Referee", "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see"
+                      " you on the pitch!", _look=STAFF))
+_mm["scenes"].append({"trigger": {"zone": [11, 11, 25, 25]}, "condition": list(_MO_TR) + ["not:has_fire_badge"],
+                      "flag": "gl_mo_field", "cast": [_cast(STAFF[6:], (22, 22), [
+                          "Referee: That's all three! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
+                          then="event:galar_mo_pitch")]})
+# The pitch (Shield's g0110, as for the ceremony): Kabu at the centre circle.
+_mr["gym_pitch"] = _room("MOTOSTOKE_PITCH", _MGYM)   # ("gym...": the Leader's walked-Gym flow, gym_lobby.leader_in_room)
+_gp = _mr["gym_pitch"]
+_py = next(y for y in range(len(_gp["art"]) - 1, 0, -1) if _gp["art"][y][103] in OPEN)
+_gp["art"][_py][103] = "v"
+_gp["exits"]["v"] = "OUT:%d,%d" % _MGYM
+_add(_gp, 105, 73, [
+    {"text": "Gym", "action": "GYM", "_look": KABU, "condition": ["not:has_fire_badge"]},
+    _say("Kabu", "Kabu: Your fire burns brighter than mine today. Hammerlocke lies north, past the Wild Area's bridge.",
+         _look=KABU, condition=["has_fire_badge"]),
+])
+# Into the town from the Outskirts' road: closed till you've come through the mine with Hop (Kabu sent Team Yell off).
+_link("MOTOSTOKE", MO, "MOTOSTOKE_OUTSKIRTS", MOO)
+
+# ======================================================================================================= Wild Area north
+# Over the bridge across North Lake Miloch with three badges (Bulbapedia, part 9): Bridge Field (the Nursery, the Digging
+# Duo), Stony Wilderness, Dusty Bowl, Giant's Mirror, Giant's Cap, Hammerlocke Hills, the Lake of Outrage (galar-2's map:
+# Shield's a_wr0101 north half; each zone its own wild Pokemon). Breeder Chloe again; Bede at the dragon-head stairs up to
+# Hammerlocke. Cut off by water (the bike's water mode, later): the Lake of Outrage's shore - its evolution stones, the
+# Assault Vest and Focus Sash - and the TMs on Bridge Field's island and across Dusty Bowl's pond.
+WN = _base("WILD_AREA_NORTH")
+_WN_CUT = ("z_wr0136_WR_LEAGUESTAFFF_NPC", "z_wr0136_WR_ANGLER_NPC")
+_used = {}
+for _p in GEO["WILD_AREA_NORTH"]["people"]:
+    if _p["name"] in _WN_CUT or _p["look"] not in _WA_CHAT or _p["name"].endswith(("BADRIVAL", "HORIDASHI_LOW",
+                                                                                     "HORIDASHI_HIGH", "LEAGUESTAFF_M")):
+        continue
+    if _p["name"] == "z_wr0122_BREEDER_F":   # (the Bridge Field Nursery)
+        _add(WN, _p["x"], _p["y"], {"text": "Pokemon Nursery", "action": "DAYCARE", "_look": STAND_INS[_p["look"]]})
+        continue
+    _n = _used.get(_p["look"], 0)
+    _used[_p["look"]] = _n + 1
+    _add(WN, _p["x"], _p["y"], _say(_WA_LOOK_NAME[_p["look"]], _WA_CHAT[_p["look"]][_n % 2],
+                                    _look=STAND_INS[_p["look"]], no_tag=True))
+_add(WN, 215, 235, _say("Digger", "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!",
+                        _look=STAND_INS["tr0049_00_wondervogel"]))
+_add(WN, 213, 235, _say("Digger", "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!",
+                        _look=STAND_INS["tr0049_00_wondervogel"]))
+_add(WN, 178, 37, _say("League staff", "League staff: Hammerlocke's up the stairs. Mind the dragon - it's only stone!",
+                       _look=STAFF))
+for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Water Stone"),
+                            (206, 69, "gl_wn_moon", {"MOON_STONE": 1}, "a Moon Stone"),
+                            (171, 100, "gl_wn_sun", {"SUN_STONE": 1}, "a Sun Stone"),
+                            (76, 130, "gl_wn_dawn", {"DAWN_STONE": 1}, "a Dawn Stone")):
+    _ball(WN, _x, _y, _f, _g, _nm)
+_trainers(WN, [(230, 215, "Pokemon Breeder Chloe", "l")])
+WN["scenes"] = [
+    {"trigger": {"zone": [170, 38, 186, 46]}, "condition": ["not:gl_wn_bede"], "flag": "gl_wn_bede",
+     "cast": [_cast(BEDE[6:], (177, 39), ["Bede: Oh, it's you. I just beat that friend of yours - Hop. It wasn't even"
+                                         " close.", "Bede: He should give up on the Gym Challenge. Some people just"
+                                         " aren't cut out for it.", "Bede: The Chairman's waiting for me in Hammerlocke."
+                                         " Don't follow me."], leave=[176, 36])]},
+]
+# The hidden items (the file's own, each the likeliest of its table; a Large Leek given as a Leek). Left out: the 21 on
+# the Lake of Outrage's shore and Bridge Field's island (cut off by water).
+WN["hidden"] = {
+    "221,224": "POKE_BALLS", "188,246": "PUNGENT_ROOT", "162,273": "PUNGENT_ROOT", "161,272": "PUNGENT_ROOT",
+    "221,209": "POKE_BALLS", "247,233": "POKE_BALLS", "205,207": "POKE_BALLS", "175,206": "REVIVE", "176,208":
+    "POKE_BALLS", "177,207": "POKE_BALLS", "118,207": "POKE_BALLS", "116,206": "REVIVE", "106,219": "TINY_MUSHROOM",
+    "79,243": "REVIVE", "124,265": "POKE_BALLS", "152,224": "HONEY", "205,232": "HONEY", "245,220": "TINY_MUSHROOM",
+    "246,221": "TINY_MUSHROOM", "234,212": "PRETTY_FEATHER", "148,236": "TINY_MUSHROOM", "221,189": "STARDUST",
+    "222,143": "STARDUST", "222,141": "STARDUST", "209,188": "STARDUST", "215,199": "POKE_BALLS", "194,180": "REVIVE",
+    "152,189": "POKE_BALLS", "146,189": "REVIVE", "106,204": "STARDUST", "126,178": "STARDUST", "125,179": "POKE_BALLS",
+    "124,178": "STARDUST", "229,186": "TINY_MUSHROOM", "205,193": "STARDUST", "179,165": "STARDUST", "176,168":
+    "POKE_BALLS", "152,90": "POKE_BALLS", "148,74": "PUNGENT_ROOT", "147,75": "PUNGENT_ROOT", "152,83": "PUNGENT_ROOT",
+    "144,94": "RARE_BONE", "162,75": "STARDUST", "184,80": "RARE_BONE", "200,91": "STARDUST", "211,111": "HONEY",
+    "256,134": "HONEY", "133,99": "RARE_BONE", "171,140": "POKE_BALLS", "187,99": "STARDUST", "144,110": "RARE_BONE",
+    "176,94": "RARE_BONE", "227,93": "STARDUST", "158,127": "REVIVE", "171,98": "STARDUST", "197,73": "RARE_BONE",
+    "150,98": "FOSSILIZED_BIRD", "151,98": "FOSSILIZED_FISH", "191,111": "FOSSILIZED_DINO", "192,111": "FOSSILIZED_DRAKE",
+    "206,129": "POKE_BALLS", "207,114": "POKE_BALLS", "210,88": "POKE_BALLS", "243,106": "PUNGENT_ROOT", "240,116":
+    "PUNGENT_ROOT", "255,120": "PUNGENT_ROOT", "257,117": "PUNGENT_ROOT", "269,113": "POKE_BALLS", "258,61": "RARE_BONE",
+    "258,104": "STARDUST", "276,60": "TINY_MUSHROOM", "264,95": "STARDUST", "217,37": "TINY_MUSHROOM", "200,31": "REVIVE",
+    "170,68": "STARDUST", "148,53": "PRETTY_FEATHER", "106,22": "TINY_MUSHROOM", "233,38": "TINY_MUSHROOM", "231,14":
+    "PRETTY_FEATHER", "181,34": "POKE_BALLS", "124,36": "POKE_BALLS", "115,84": "STICK", "115,76": "STICK", "112,75":
+    "STICK", "104,75": "STICK", "103,83": "STICK", "115,107": "STARDUST", "94,106": "STICK", "73,102": "PUNGENT_ROOT",
+    "72,103": "PUNGENT_ROOT", "70,118": "POKE_BALLS", "66,110": "PUNGENT_ROOT", "90,69": "PRETTY_FEATHER"}
+
+# =========================================================================================================== Hammerlocke
+# The castle city (Shield's a_0501: galar-2's map), first visit (Bulbapedia, part 10): Bede reports to Chairman Rose and
+# Oleana; Rose shows you the stadium (a power plant) and sends you to the Vault; Leon hurries past, worried about Hop;
+# Raihan at the Vault's hall, Sonia upstairs in the Vault (Galar's history, 2 Revives). Raihan's Gym is for later (seven
+# badges); west to Route 6 and east to Route 7 are the next batches.
+HL = _base("HAMMERLOCKE")
+HL["art"][28][15] = HL["art"][30][16] = "."   # (the diagonal steps south of the Vault: the walk grid meets only at corners)
+_letters = iter(LETTERS)
+_ldoors = {}
+for d in GEO["HAMMERLOCKE"]["doors"]:
+    if d.get("to"):
+        _ldoors.setdefault((d["x"], d["y"]), d["to"])
+_LKIND = {"HAMMERLOCKE_CENTER": ("center", "center"), "HAMMERLOCKE_CENTER_2": ("center", "center_2"),
+          "HAMMERLOCKE_CENTER_3": ("center", "center_3"), "HAMMERLOCKE_STADIUM": ("stadium", "stadium"),
+          "HAMMERLOCKE_STATION": ("gate", "station"), "HAMMERLOCKE_BOUTIQUE": ("mart", "boutique"),
+          "HAMMERLOCKE_SALON": ("house", "salon"), "HAMMERLOCKE_STORE": ("mart", "store"),
+          "HAMMERLOCKE_VAULT": ("house", "vault")}
+_LKIND.update({"HAMMERLOCKE_HOUSE_%d" % i: ("house", "house_%d" % i) for i in range(1, 6)})
+HL["rooms"] = {}
+_LDOOR = {}
+for (_x, _y), _to in _ldoors.items():
+    _LDOOR.setdefault(_to, (_x, _y))
+    if _to in _LKIND:
+        _door(HL, _x, _y, _LKIND[_to][0], _LKIND[_to][1], _letters)
+        HL["rooms"][_LKIND[_to][1]] = _room(_to, (_x, _y))
+    elif _to == "HAMMERLOCKE_VAULT_HALL":   # (two doors: the street's, and the courtyard's behind - up to the Vault)
+        _door(HL, _x, _y, "house", "vault_hall", _letters)
+_HALL_ST, _HALL_CY = (23, 20), (18, 15)
+_vh = HL["rooms"]["vault_hall"] = _room("HAMMERLOCKE_VAULT_HALL", _HALL_ST)
+_vh["art"][7][2] = "g"
+_vh["exits"]["g"] = "OUT:%d,%d" % _HALL_CY
+_lr = HL["rooms"]
+for _rn in ("center", "center_2", "center_3"):
+    _add(_lr[_rn], 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
+    _add(_lr[_rn], 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+    _add(_lr[_rn], 4, 7, _say("Cafe waiter", "Waiter: A cuppa with a view of the castle - Hammerlocke's finest!",
+                              _look=STAND_INS["tr0035_00_waiter"]))
+_add(_lr["center"], 14, 9, _say("Hiker", "The Wild Area's stairs come up right by the stadium. Best view in Galar!",
+                                _look=STAND_INS["tr0049_00_wondervogel"], no_tag=True))
+_add(_lr["center_2"], 11, 11, _say("Young man", "Raihan's the strongest Gym Leader there is. Only Leon beats him!",
+                                   _look=STAND_INS["tr0149_00_youngM"], no_tag=True))
+_add(_lr["center_3"], 11, 11, _say("Businessman", "The trains from here run all over Galar. Wyndon's at the end of the"
+                                   " line.", _look=STAND_INS["tr0151_00_middleM"], no_tag=True))
+_add(_lr["station"], 11, 5, _say("Station staff", "Staff: The line north to Wyndon's for Challengers with all eight"
+                                 " badges. Trains to Motostoke and Wedgehurst any time!", _look=RAILMAN))
+_add(_lr["station"], 16, 11, _say("Girl", "We're off to see the Champion Cup in Wyndon one day!",
+                                  _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
+_add(_lr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Hammerlocke's own styles. Very regal, very dragon!",
+                                 _look=STAND_INS["tr0051_00_women"]))
+_add(_lr["salon"], 8, 10, _say("Stylist", "Stylist: A new look for a new city? Sit down, sit down!",
+                               _look=STAND_INS["tr0051_00_women"]))
+_add(_lr["store"], 8, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_lr["store"], 15, 5, _say("Student", "This shop's got everything. I spent all my pocket money!",
+                               _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
+# The houses: Black Belt Brian (his Cottonee's Focus Sash), the Soothe Bell girl, the Heat Rock gentleman.
+_add(_lr["house_1"], 2, 8, [
+    {"text": "Black Belt Brian", "action": "EVENT", "_look": STAND_INS["tr0155_00_muscle"],
+     "condition": ["not:gl_hl_brian"],
+     "event": {"lines": ["Brian: My Cottonee holds a Focus Sash. One hit can't knock it out! Try me!"],
+               "flag": "gl_hl_brian", "battle": {
+                   "name": "Black Belt Brian", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [546],
+                   "levels": [2], "rewards": {"balls": 1, "FOCUS_SASH": 1},
+                   "dialogue": {"player_won": ["Brian: Hah! You found a way. Keep the sash - you earned it!"]}}}},
+    _say("Black Belt Brian", "Brian: A Focus Sash holds on at the last moment. Like a true Black Belt!",
+         _look=STAND_INS["tr0155_00_muscle"], condition=["gl_hl_brian"]),
+])
+_add(_lr["house_2"], 5, 4, [
+    {"text": "Girl", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"], "condition": ["not:gl_hl_soothe"],
+     "event": {"lines": ["Girl: Your Pokemon look so happy with you! Here - a Soothe Bell makes them happier still."],
+               "gift_item": {"SOOTHE_BELL": 1}, "flag": "gl_hl_soothe"}},
+    _say("Girl", "Girl: Some Pokemon evolve when they're really, really happy!", _look=STAND_INS["tr0150_00_youngF"],
+         condition=["gl_hl_soothe"]),
+])
+_add(_lr["house_2"], 3, 6, _say("Woman", "My daughter gives everyone presents. She's far too kind!",
+                                _look=STAND_INS["tr0152_00_middleF"]))
+_add(_lr["house_3"], 3, 6, _say("Madam", "The Vault holds Galar's oldest treasures. The Chairman funds the research.",
+                                _look=STAND_INS["tr0154_00_oldF"]))
+_add(_lr["house_4"], 7, 9, [
+    {"text": "Gentleman", "action": "EVENT", "_look": STAND_INS["tr0153_00_oldM"], "condition": ["not:gl_hl_heatrock"],
+     "event": {"lines": ["Gentleman: The weather in Galar's never the same twice. Here - a Heat Rock makes sunshine"
+                         " last longer."], "gift_item": {"HEAT_ROCK": 1}, "flag": "gl_hl_heatrock"}},
+    _say("Gentleman", "Gentleman: A sunny day in Galar! Make the most of it.", _look=STAND_INS["tr0153_00_oldM"],
+         condition=["gl_hl_heatrock"]),
+])
+_add(_lr["house_5"], 5, 6, _say("Man", "Hammerlocke's castle walls are hundreds of years old. The stadium's built right"
+                                " inside them!", _look=STAND_INS["tr0155_00_muscle"]))
+# The stadium's front hall: Rose's tour (the stadium's a power plant; the Vault), Ball Guy.
+_ls = _lr["stadium"]
+_add(_ls, 4, 12, [
+    {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_hl_ball_guy"],
+     "event": {"lines": ["Ball Guy: Ball Guy in the castle city! A Level Ball - the stronger you are, the better it works!"],
+               "gift_item": {"LEVEL_BALL": 1}, "flag": "gl_hl_ball_guy"}},
+    _say("Ball Guy", "Ball Guy: Raihan's Gym is the last before the finals! Ball Guy will be cheering!", _look=BALL_GUY,
+         condition=["gl_hl_ball_guy"]),
+])
+_add(_ls, 2, 16, _say("Receptionist", "Receptionist: Raihan's Gym Challenge is for Challengers with seven badges. See you"
+                      " then!", _look=STAFF))
+_add(_ls, 2, 19, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
+_add(_ls, 10, 14, _say("Fan", "Raihan takes a selfie after every battle. Win or lose!", _look=STAND_INS["tr0155_00_muscle"],
+                       no_tag=True))
+_ls["scenes"] = [
+    {"trigger": "enter", "condition": ["gl_hl_rose", "not:gl_hl_stadium"], "flag": "gl_hl_stadium",
+     "cast": [_cast(ROSE[6:], (7, 23), ["Chairman Rose: Welcome to Hammerlocke Stadium! Did you know it's a power plant"
+                                        " too? The energy from beneath it lights all of Galar.",
+                                        "Chairman Rose: Galar's history is fascinating. Visit the Vault at the west end"
+                                        " of town - Sonia's researching there.", "Chairman Rose: Now - work calls!"],
+                    leave=[6, 29]),
+              _cast("gl_oleana.png", (5, 23), ["Oleana: This way, Chairman."], leave=[6, 29])]},
+]
+# The Vault's hall (Raihan) and the Vault upstairs (Sonia: 2 Revives).
+_add(_vh, 17, 8, _say("Raihan", "Raihan: You're the Challenger Leon's always on about! Sonia's up in the Vault - out the"
+                      " back door, across the courtyard.", _look="sheet:kx_ace_m.png",
+                      condition=["not:gl_hl_sonia"]))
+_add(_vh, 13, 11, _say("Gym Trainer", "Gym Trainer: Raihan guards the Vault for the city. Dragons and treasure - very"
+                       " Hammerlocke!", _look="sheet:kx_ace_f.png"))
+_lv = _lr["vault"]
+_add(_lv, 9, 8, [
+    _ev("Sonia", SONIA, "galar_hl_sonia", ["not:gl_hl_sonia"]),
+    _say("Sonia", "Sonia: Two heroes and two Pokemon... I'll work it out. Off you go, Challenger!", _look=SONIA,
+         condition=["gl_hl_sonia"]),
+])
+_add(_lv, 9, 6, _say("Raihan", "Raihan: The tapestry shows Galar's two heroes. Leon reckons he'll be a hero too, one"
+                     " day. Here - my League Card. Beat me when you've seven badges!", _look="sheet:kx_ace_m.png",
+                     condition=["gl_hl_sonia"]))
+# Hammerlocke itself.
+HL["scenes"] = [
+    {"trigger": {"zone": [80, 37, 90, 44]}, "condition": ["not:gl_hl_rose"], "flag": "gl_hl_rose",
+     "cast": [_cast(BEDE[6:], (84, 36), ["Bede: Chairman! I beat Hop in the Wild Area. Only a few badges more."],
+                    leave=[85, 24]),
+              _cast("gl_oleana.png", (84, 35), ["Oleana: Bede. Come with me - the Chairman has other business."],
+                    leave=[85, 24]),
+              _cast(ROSE[6:], (85, 35), ["Chairman Rose: Ah, our other Challenger! Splendid timing.",
+                                         "Chairman Rose: Come and see the stadium - it's quite something."],
+                    leave=[85, 24])]},
+    {"trigger": {"zone": [40, 17, 70, 26]}, "condition": ["gl_hl_stadium", "not:gl_hl_leon"], "flag": "gl_hl_leon",
+     "cast": [_cast("gl_leon.png", (66, 21), ["Leon: Oh - it's you! Have you seen Hop? I heard he lost to Bede.",
+                                             "Leon: I'm meant to meet the Chairman, but... which way's the stadium?",
+                                             "Leon: Right! This way. Probably. See you!"], leave=[100, 21])]},
+]
+for _x, _y, _who, _line in ((9, 21, "Team Yell Grunt", "Grunt: Route 6's closed! Team Yell's orders! ...Come back"
+                             " later, yeah?"),
+                            (126, 21, "League staff", "League staff: Route 7 is for Challengers with six badges.")):
+    _add(HL, _x, _y, _say(_who, _line, _look=YELL if _who.startswith("Team") else STAFF))
+_add(HL, 21, 20, [
+    {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"], "condition": ["not:gl_hl_trade"],
+     "event": {"lines": ["Woman: My Togepi, Snips, is lovely, but I've always wanted a Toxel. Would you trade?"],
+               "trade": {"want": 848, "give": 175}, "flag": "gl_hl_trade",
+               "fail": ["Woman: No Toxel? The Nursery on Route 5 hands them out, I hear."],
+               "done": ["Woman: Ooh, it's buzzing! Look after Snips for me."]}},
+    _say("Woman", "Woman: Toxel's sparking all over my flat. I love it!", _look=STAND_INS["tr0150_00_youngF"],
+         condition=["gl_hl_trade"]),
+])
+_HL_CHAT = {"tr0150_00_youngF": ["Raihan's Gym is the last stop before the Champion Cup. The toughest of the lot!",
+                                 "The castle walls are hundreds of years old. Hammerlocke's history is everywhere."],
+            "tr0148_00_childrenF": ["The dragon on the stairs is my favourite! It looks so fierce!",
+                                    "Have you seen the Vault? There's a tapestry with two heroes!"],
+            "tr0147_00_childrenM": ["Raihan's got a Duraludon! It's like a building made of metal!",
+                                    "The trains go everywhere from here. Even Wyndon!"],
+            "tr0153_00_oldM": ["In my day, Hammerlocke's lords lived in that castle. Now it's a stadium!",
+                               "The Chairman's power plant keeps the lights on all over Galar."],
+            "tr0155_00_muscle": ["Lift with your legs! Hammerlocke's hills make strong Trainers.",
+                                 "The Wild Area's stairs come out right here. I run them every morning!"],
+            "tr0146_00_infantF": ["Dragons! Dragons everywhere!", "I want to be a Gym Leader like Raihan!"]}
+_used = {}
+for _p in GEO["HAMMERLOCKE"]["people"]:
+    if _p.get("who") or _p["look"] not in _HL_CHAT or "SUB_" in _p["name"] or _p["name"].endswith("YOUNG_F_3"):
+        continue
+    if 82 <= _p["x"] <= 87 and 30 <= _p["y"] <= 42:   # (Rose's crowd outside the stadium: out of the way of the scene)
+        continue
+    _n = _used.get(_p["look"], 0)
+    _used[_p["look"]] = _n + 1
+    _add(HL, _p["x"], _p["y"], _say("Townsperson", _HL_CHAT[_p["look"]][_n % 2], _look=STAND_INS[_p["look"]],
+                                    no_tag=True))
+# The item balls (Bulbapedia, part 10, matched to the spots it describes). Left out: the Strawberry Sweet (no Alcremie
+# sweets in the game yet), the Old Letter (Paula: its delivery comes later) and the boy's Applin lend (Shield's Sweet Apple).
+for _x, _y, _f, _g, _nm in ((58, 19, "gl_hl_hyper", {"HYPER_POTION": 2}, "2 Hyper Potions"),
+                            (27, 18, "gl_hl_muscle", {"MUSCLE_BAND": 1}, "a Muscle Band"),
+                            (29, 27, "gl_hl_tm29", {"TM002": 1}, "TM29 (Charm)"),
+                            (121, 12, "gl_hl_wise", {"WISE_GLASSES": 1}, "Wise Glasses"),
+                            (108, 13, "gl_hl_great", {"GREAT_BALL": 2}, "2 Great Balls")):
+    _ball(HL, _x, _y, _f, _g, _nm)
+HL["hidden"] = {"114,6": "RARE_CANDY", "89,35": "NUGGET", "31,20": "X_ATTACK", "60,23": "SUPER_REPEL", "101,37": "DIRE_HIT"}
+# The Hammerlocke Hills stairs and the city's south gate (a warp both ways in the file).
+_wx, _wy = _door_of("WILD_AREA_NORTH", "HAMMERLOCKE")
+_hx, _hy = _LDOOR["WILD_AREA_NORTH"]
+WN["art"][_wy][_wx] = "h"
+WN["exits"]["h"] = "HAMMERLOCKE"
+WN["edge_to"]["%d,%d" % (_wx, _wy)] = [_hx, _hy]
+HL["art"][_hy][_hx] = "h"
+HL["exits"]["h"] = "WILD_AREA_NORTH"
+HL["edge_to"]["%d,%d" % (_hx, _hy)] = [_wx, _wy]
+
 # ================================================================================================================ joins
 _link("POSTWICK", PW, "ROUTE_1", R1)
 _link("ROUTE_1", R1, "WEDGEHURST", WH)
@@ -1318,19 +1667,32 @@ WH["barred"] = [{"tiles": [[x, y] for y, r in enumerate(WH["art"]) for x, c in e
 _link("ROUTE_3", R3, "MOTOSTOKE", MO)
 _link("ROUTE_4", R4, "TURFFIELD", TF)
 _link("TURFFIELD", TF, "ROUTE_5", R5)
+_link("WILD_AREA_SOUTH", WA, "WILD_AREA_NORTH", WN)
 # Route 3 opens once the ceremony's over and Hop's had his battle (Bulbapedia, part 4).
 MO["barred"] = [{"tiles": [[x, y] for y, r in enumerate(MO["art"]) for x, c in enumerate(r) if c == "<"],
                  "look": "unseen", "until": {"condition": ["gl_hop_battle_3"]},
                  "lines": ["(Route 3 lies ahead. The Gym Challenge hasn't started yet.)"]}]
+# Motostoke's east road (the Outskirts) opens once you've come through Galar Mine No. 2 (Bulbapedia, part 8).
+MO["barred"].append({"tiles": [[x, y] for y, r in enumerate(MO["art"]) for x, c in enumerate(r) if c == ">"],
+                     "look": "unseen", "until": {"condition": ["gl_m2_kabu"]},
+                     "lines": ["(The road east is closed for works. Galar Mine No. 2 comes out this way, they say.)"]})
 # Route 5 opens with the Grass Badge (Bulbapedia, part 6).
 TF["barred"] = [{"tiles": [[x, y] for y, r in enumerate(TF["art"]) for x, c in enumerate(r) if c == ">"],
                  "look": "unseen", "until": {"condition": ["has_grass_badge"]},
                  "lines": ["(Route 5 lies ahead. Milo's Grass Badge first!)"]}]
+# The bridge over North Lake Miloch opens to Challengers with three badges (Bulbapedia, part 9).
+WA["barred"] = [{"tiles": [[x, y] for y, r in enumerate(WA["art"]) for x, c in enumerate(r) if c == "^"],
+                 "look": "unseen", "until": {"condition": ["has_fire_badge"]},
+                 "lines": ["(League staff: The north of the Wild Area is open to Challengers with three badges.)"]}]
 
+# The stadiums' own names over their doors (walk_town's LABELS calls every "stadium" Pummelo Stadium, the Orange Islands').
+for _m, _nm in ((MO, "MOTOSTOKE STADIUM"), (TF, "TURFFIELD STADIUM"), (HU, "HULBURY STADIUM"), (HL, "HAMMERLOCKE STADIUM")):
+    _m["labels"] = {"stadium": _nm}
+MO["labels"]["gym"] = "MOTOSTOKE GYM"
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
-        "GALAR_MINE_NO_2": M2}
+        "GALAR_MINE_NO_2": M2, "MOTOSTOKE_OUTSKIRTS": MOO, "WILD_AREA_NORTH": WN, "HAMMERLOCKE": HL}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
