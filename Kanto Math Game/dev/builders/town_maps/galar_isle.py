@@ -68,9 +68,10 @@ def _isle_trim():
             if (x + ox, y + oz) not in seen:
                 m["art"][y][x] = "."
                 del m["edge_to"][xy]
+    return seen
 
 
-_isle_trim()
+ISLE_REACH = _isle_trim()   # (world tiles you can walk to from the station: where the Diglett may hide)
 
 # Armor Station: the shop, the nurse, and the train home.
 _as = IS["rooms"]["station"]
@@ -404,3 +405,127 @@ for _tn, (_label, _ursh, _style, _students) in TOWERS.items():
              condition=["gl_ioa_mustard_" + _tn, "gl_ioa_urshifu"])])
     _add(_f5, 10, 7 if _tn == "waters" else 6, _say("Honey", "Honey: Up all those stairs at my age! Worth it, though.",
                                                      _look=HONEY, condition=["gl_ioa_friends"]))
+
+
+# ============================================================================== 10d: the post-game, the Diglett (12-07)
+# Bulbapedia parts 7-8: once Urshifu's evolved and the brothers are dealt with (Hop's last battle), Hop turns up at the
+# Dojo; the secret ingredient (the Forest of Focus: Lilligant's nectar, the Applin's tree; Honeycalm Island's Vespiquen,
+# Lv 80, can't be caught) - Max Honey; Max Soup; Mustard's last battle on the Battle Court, the Urshifu style you didn't
+# pick; the rival's League Card in Potbottom Desert.
+_hop_in = ["gl_pg_hop_final", "gl_ioa_urshifu"]
+_add(_dj, 16, 12, [
+    _ev("Hop", HOP, {"lines": ["Hop: Oh - hiya, mate! Sonia sent me to study Dynamax out here. The Master says I can stay!",
+                               "Mustard: Hop tells me Urshifu can Gigantamax... but it can't stand Max Mushrooms. There's"
+                               " a secret ingredient. Now what was it...?",
+                               "Hop: Something sweet... honey! I bet it's honey! I'll check the Forest of Focus - meet you"
+                               " there, by the Wetlands!"], "flag": "gl_ioa_hop"}, _hop_in + ["not:gl_ioa_hop"]),
+])
+_add(IN, 105, 175, _say("Hop", "Hop: A Petilil's lost its mum! A Lilligant, at the far end of the forest, I reckon. And"
+                        " Lilligant make nectar... let's go!", _look=HOP, condition=["gl_ioa_hop", "not:gl_ioa_forest1"]))
+_add(IN, 190, 150, _ev("Lilligant", "mon:549", {
+    "lines": ["(A Lilligant! The little Petilil runs to it - mum's found!)",
+              "(The Lilligant gives you some nectar to say thanks.)",
+              "Hop: Nectar... but it's not sticky at all. That's not the secret ingredient. What about that Applin, up the"
+              " path?"], "flag": "gl_ioa_forest1"}, ["gl_ioa_hop", "not:gl_ioa_forest1"], no_tag=True))
+_add(IN, 172, 121, _ev("Applin", "mon:840", {
+    "lines": ["(The Applin rolls away and hides! You give its berry tree a shake...)",
+              "(...and it drops right on your head! It leaves a little nectar behind - not the right stuff either.)",
+              "Hop: Honey... honey... Honeycalm Island! That's got to be it! Race you there, mate!"],
+    "flag": "gl_ioa_forest2"}, ["gl_ioa_forest1", "not:gl_ioa_forest2"], no_tag=True))
+_add(IN, 79, 25, [
+    _say("Hop", "Hop: Loads of Combee, but no Vespiquen... and my Power Spot Detector's going mad at that big tree!",
+         _look=HOP, condition=["gl_ioa_forest2", "not:gl_ioa_vespiquen"]),
+    _ev("Hop", HOP, {"lines": ["Hop: You did it! And look what it left behind - Max Honey!"],
+                     "gift_item": {"MAX_HONEY": 1}, "flag": "gl_ioa_maxhoney"}, ["gl_ioa_vespiquen", "not:gl_ioa_maxhoney"]),
+    _say("Hop", "Hop: Back to the Dojo with that honey!", _look=HOP, condition=["gl_ioa_maxhoney", "not:gl_ioa_soup"]),
+])
+_add(IN, 80, 23, _ev("Big tree", "mon:416", {
+    "lines": ["(You shake the great tree... a Vespiquen bursts out, huge and glowing red - a Dynamax Pokemon!)"],
+    "world": "galar_story", "boss": {"id": 416, "level": 80, "flag": "gl_ioa_vespiquen"}},
+    ["gl_ioa_forest2", "not:gl_ioa_vespiquen"], no_tag=True))
+_mo[_mi][-1:-1] = [_ev("Mustard", MUSTARD, {
+    "lines": ["Mustard: Max Honey! Of course, of course - I knew it all along. Hoo hoo!",
+              "Honey: Three Max Mushrooms and the honey... one Max Soup, coming up!",
+              "(Urshifu slurps the soup down. It can Gigantamax now!)",
+              "Mustard: And now... one more battle, on the Battle Court. Just you and me!",
+              "Hop: I'll leave you two to it. Thanks for the help, mate - see you back home!"],
+    "flag": "gl_ioa_soup", "take_item": {"MAX_MUSHROOMS": 3, "MAX_HONEY": 1}}, ["gl_ioa_maxhoney", "not:gl_ioa_soup"])]
+_MF = [(620, ["FAKE-OUT", "CLOSE-COMBAT", "BLAZE-KICK", "U-TURN"]), (405, ["WILD-CHARGE", "CRUNCH", "PSYCHIC-FANGS", "PLAY-ROUGH"]),
+       (823, ["IRON-HEAD", "BRAVE-BIRD", "LIGHT-SCREEN", "BODY-PRESS"]), (745, ["STONE-EDGE", "ACCELEROCK", "PLAY-ROUGH", "STEALTH-ROCK"]),
+       (784, ["CLANGING-SCALES", "FLASH-CANNON", "AURA-SPHERE", "CLANGOROUS-SOUL"])]
+_final = []
+for _took, _ursh, _mv in (("darkness", 8005, ["SURGING-STRIKES", "CLOSE-COMBAT", "POISON-JAB", "IRON-HEAD"]),
+                          ("waters", 8004, ["WICKED-BLOW", "CLOSE-COMBAT", "POISON-JAB", "IRON-HEAD"])):
+    _ev_f = {"lines": ["Mustard: No holding back now! This is the real me!"], "flag": "gl_ioa_final", "heal": True, "battle": {
+        "name": "Mustard", "class": "DOJO_MASTER", "sprite": "mustard.png", "is_boss_battle": True,
+        "team": [t for t, _m in _MF] + [_ursh], "levels": [73, 73, 74, 75, 75, 75], "team_moves": [m for _t, m in _MF] + [_mv],
+        "rewards": {"balls": 15},
+        "dialogue": {"player_won": ["Mustard: Hoo hoo hoo! Magnificent! You're the finest student this Dojo's ever had!"],
+                     "player_lost": ["Mustard: A good battle! Come back when you're ready for another."]}}}
+    _final.append(_ev("Mustard", MUSTARD, _ev_f, ["gl_ioa_soup", "gl_ioa_tower_" + _took, "not:gl_ioa_final"]))
+_mc = next(i for i, o in enumerate(_ct["people"]) if isinstance(o, list) and any(c.get("text") == "Mustard" for c in o))
+_ct["people"][_mc][0:0] = _final + [
+    _say("Mustard", "Mustard: My rare League Card - it's yours. And now... Max Soup for every student! Hoo hoo!",
+         _look=MUSTARD, condition=["gl_ioa_final"])]
+_add(IN, 256, 67, _rv(
+    _say("Klara", "Klara: Oh! It's you. I'm training a Slowpoke for our rematch - and I'm gonna win! Here, have my rare"
+         " League Card. Don't get used to it!", _look=KLARA, condition=["gl_ioa_final"]),
+    _say("Avery", "Avery: You. I am training a Slowpoke for our next battle. Take my rare League Card... and remember"
+         " the name Avery!", _look=AVERY, condition=["gl_ioa_final"])))
+
+# The Diglett hunt, condensed (Jordan 12-07): 30 Alolan Diglett across the island instead of 150, the Worker by the
+# Dojo's bridge; his gifts (Bulbapedia's Fields of Honor page, each with its Hidden Ability but Raichu, never Shiny) at
+# counts scaled to 30: 5 Meowth, 10 Slowpoke (King's Rock), 14 Vulpix, 17 Sandshrew, 20 Raichu, 23 Marowak, 26 Exeggutor,
+# 28 Rowlet / Litten / Popplio (your first partner's type), 30 Diglett.
+_DIG_ZONES = (("z_wr0201", 5), ("z_wr0202", 6), ("z_wr0203", 2), ("z_wr0204", 2), ("z_wr0205", 2), ("z_wr0206", 2),
+              ("z_wr0207", 2), ("z_wr0208", 2), ("z_wr0209", 4), ("z_wr0210", 1), ("z_wr0211", 2))   # (Honeycalm Island's:
+#  the Wetlands - the island's only reached over the sea)
+DIG_TOTAL = sum(n for _z, n in _DIG_ZONES)
+
+
+def _dig_spots():
+    """Each zone's Diglett, spread through its own walkable tiles (both halves; the order of the file's tiles)."""
+    out = []
+    for zk, n in _DIG_ZONES:
+        tiles = []
+        for key, m in (("ISLE_OF_ARMOR_SOUTH", IS), ("ISLE_OF_ARMOR_NORTH", IN)):
+            g, (ox, oz) = GEO[key], GEO[key]["origin"]
+            if zk not in g["zones"]:
+                continue
+            ch = "0123456789abcdefghijklmnopqrstuvwxyz"[g["zones"].index(zk)]
+            tiles += [(m, x, y) for y, r in enumerate(g["zone_rows"]) for x, c in enumerate(r)
+                      if c == ch and m["art"][y][x] in '."' and (x + ox, y + oz) in ISLE_REACH]
+        tiles.sort(key=lambda t: (t[0] is IN, t[2], t[1]))
+        out += [tiles[(i * 2 + 1) * len(tiles) // (2 * n)] for i in range(n)] if tiles else []
+    return out
+
+
+for _i, (_m, _x, _y) in enumerate(_dig_spots(), 1):
+    _add(_m, _x, _y, _ev("Diglett", "mon:2008", {
+        "lines": ["(Three little hairs poke up out of the ground... an Alolan Diglett!)",
+                  "(It pops up, waves, and tunnels off back to its Trainer.)"], "flag": "gl_ioa_dig_%d" % _i},
+        ["gl_ioa_digtalk", "not:gl_ioa_dig_%d" % _i], no_tag=True))
+_DIG_GIFTS = ((5, 2010, 5, "hidden", None), (10, 79, 10, "hidden", "KINGS_ROCK"), (14, 2006, 5, "hidden", None),
+              (17, 2004, 5, "hidden", None), (20, 2003, 30, None, None), (23, 2018, 30, "hidden", None),
+              (26, 2017, 30, "hidden", None), (28, {"810": 722, "813": 725, "816": 728, "default": 722}, 5, "hidden", None),
+              (30, 2008, 20, "hidden", None))
+_dw = [_ev("Diglett Trainer", STAND_INS["tr0155_00_muscle"], {
+    "lines": ["Worker: Oi, that's my Diglett! ...Well, one of 'em. I've lost the whole lot round the island - %d of them!"
+              % DIG_TOTAL, "Worker: Look for three little hairs poking out of the ground. Find 'em and I'll make it worth"
+              " your while!"], "flag": "gl_ioa_digtalk"}, ["not:gl_ioa_digtalk"])]
+for _n, _pid, _lvl, _ab, _held in _DIG_GIFTS:
+    _g = {"lines": ["Worker: That's %d Diglett home! Here - a thank-you from me." % _n], "gift_pokemon": _pid,
+          "gift_level": _lvl, "gift_no_shiny": True, "flag": "gl_ioa_digr_%d" % _n}
+    if _ab:
+        _g["gift_ability"] = _ab
+    if _held:
+        _g["gift_held"] = _held
+    _dw.append(_ev("Diglett Trainer", STAND_INS["tr0155_00_muscle"], _g,
+                   ["world:galar_story:diglett_%d" % _n, "not:gl_ioa_digr_%d" % _n]))
+_dw.append(_say("Diglett Trainer", "Worker: Every last one of my Diglett, home safe! You're a star.",
+                _look=STAND_INS["tr0155_00_muscle"], condition=["gl_ioa_digr_%d" % DIG_TOTAL]))
+_dw.append(_say("Diglett Trainer", "Worker: Keep looking! Three little hairs, poking out of the ground.",
+                _look=STAND_INS["tr0155_00_muscle"], condition=["gl_ioa_digtalk"]))
+_add(IS, 174, 51, _dw)
+_add(IS, 176, 51, _say("Notice board", "(DIGLETT WANTED! %d lost round the Isle of Armor. Found one? Tell the Worker by"
+                     " the bridge.)" % DIG_TOTAL, _look="unseen"))

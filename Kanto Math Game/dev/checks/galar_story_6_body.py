@@ -175,14 +175,54 @@ check(not t._until_met(_dk["until"]) if hasattr(t, "_until_met") else False, "th
 story.player_team[:] = story.player_team + _rest[:5]
 shot("p47_urshifu")
 
-print("48) Sword's rival and the post-game's level set (the events themselves)")
+print("48) the post-game: Hop at the Dojo; the Forest of Focus; Honeycalm's Vespiquen; Max Soup; Mustard's last battle")
+flags["beat_galar_champion"] = flags["gl_pg_hop_final"] = True
+t = walked("ISLE_OF_ARMOR", (16, 14), floor=_fl["dojo"]); settle(200)
+check(talk_ev(g.current_state, "gl_ioa_hop") and flags.get("gl_ioa_hop"), f"Hop's come to study Dynamax ({said[-1:]})")
+for _fk, _at in (("gl_ioa_forest1", (190, 152)), ("gl_ioa_forest2", (172, 123))):
+    t = walked("ISLE_OF_ARMOR_NORTH", _at); settle(100)
+    check(talk_ev(g.current_state, _fk) and flags.get(_fk), f"{_fk} ({said[-1:]})")
+t = walked("ISLE_OF_ARMOR_NORTH", (79, 27)); settle(100)
+t = g.current_state
+f = figure(t, lambda o: ((o.get("event") or {}).get("boss") or {}).get("flag") == "gl_ioa_vespiquen")
+if f:
+    said.clear(); t._use_figure(f); settle(80)
+b = until(("BossBattle",), 600)
+m = getattr(b, "opponent_pokemon", None)
+check(type(b).__name__ == "BossBattle" and int(getattr(m, "id", 0)) == 416 and int(getattr(m, "level", 0)) == 80
+      and getattr(b, "no_catch", False), f"Honeycalm's tree: a Dynamax Vespiquen Lv 80, no catching ({m})")
+if type(b).__name__ == "BossBattle":
+    b.trigger_outro(True); b._on_catch_exit(); settle(300)
+t = walked("ISLE_OF_ARMOR_NORTH", (79, 27)); settle(100)
+check(talk_ev(g.current_state, "gl_ioa_maxhoney") and story.inventory.get("MAX_HONEY") == 1, "Hop: Max Honey")
+t = walked("ISLE_OF_ARMOR", (20, 10), floor=_fl["dojo"]); settle(200)
+check(talk_ev(g.current_state, "gl_ioa_soup") and not story.inventory.get("MAX_HONEY") and not story.inventory.get("MAX_MUSHROOMS"),
+      f"Max Soup: the mushrooms and the honey ({said[-2:]})")
+t = walked("ISLE_OF_ARMOR", (81, 89), floor=_fl["court"]); settle(200)
+talk_ev(g.current_state, "gl_ioa_final")
+got = lv_team(until(BATTLES, 600))
+check([p for p, _l in got][:5] == [620, 405, 823, 745, 784] and len(got) == 6 and got[5][1] == 75 and flags.get("gl_ioa_final"),
+      f"Mustard: Mienshao, Luxray, Corviknight, Lycanroc, Kommo-o, the other Urshifu ({got})")
+
+print("49) the Diglett hunt, condensed: 30 round the island; the Worker's gifts")
+_dig = [c for k in ("ISLE_OF_ARMOR", "ISLE_OF_ARMOR_NORTH") for o in _tm[k]["people"] for c in _opts(o)
+        if isinstance(c, dict) and str((c.get("event") or {}).get("flag", "")).startswith("gl_ioa_dig_")]
+check(len(_dig) == 30, f"30 Alolan Diglett hidden ({len(_dig)})")
+t = walked("ISLE_OF_ARMOR", (174, 53)); settle(100)
+check(talk_ev(g.current_state, "gl_ioa_digtalk"), f"the Worker by the bridge ({said[-1:]})")
+for _i in range(1, 6):
+    flags["gl_ioa_dig_%d" % _i] = True
+t = walked("ISLE_OF_ARMOR", (174, 53)); settle(100)
+check(talk_ev(g.current_state, "gl_ioa_digr_5") and any(int(getattr(p, "id", 0)) == 2010 for p in story.player_team
+      + [p for p in story.pc_pokemon if p]), f"5 found: an Alolan Meowth ({said[-1:]})")
+check(not talk_ev(g.current_state, "gl_ioa_digr_10"), "not 10 yet: no Slowpoke")
+
+print("50) Sword's rival and the post-game's level set (the events themselves)")
 _isle = [o for r in (_tm["ISLE_OF_ARMOR"]["rooms"]["court"]["people"],) for o in r]
 evs = [c for o in _isle for c in _opts(o) if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "gl_ioa_rival3"]
 sw = [c for c in evs if "world:galar_story:version_sword" in c.get("condition", [])]
 check(len(evs) == 4 and sw and {tuple(c["event"]["battle"]["levels"]) for c in sw} == {(23, 24, 24, 25), (65, 66, 66, 67)}
       and sw[0]["event"]["battle"]["team"] == [451, 2025, 544, 2023] and sw[0]["event"]["battle"]["name"] == "Klara",
       f"Klara: Skorupi, G.Weezing, Whirlipede, G.Slowbro - Lv 23-25 on the Challenge, 65-67 as Champion ({len(evs)})")
-flags["beat_galar_champion"] = True
 check(_lv.canon_area_level(g, "ISLE_OF_ARMOR") == 60, f"after the title: the Isle's Lv 60 ({_lv.canon_area_level(g, 'ISLE_OF_ARMOR')})")
-flags.pop("beat_galar_champion")
 print(f"##### {len(fails)} failures")

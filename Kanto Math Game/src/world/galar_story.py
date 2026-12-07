@@ -21,7 +21,8 @@ STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shi
 
 def condition(story, arg):
     """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
-    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock)."""
+    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock); diglett_<n> -
+    the Isle of Armor's Diglett found, n or more."""
     from src.world import galar_version
     if arg in ("version_sword", "version_shield"):
         return galar_version.version(story) == arg[8:].upper()
@@ -29,6 +30,9 @@ def condition(story, arg):
         from src.world.hms import _norm
         got = {_norm(b) for b in (story.badges or {}).get("GALAR", [])}
         return bool(got & set(STOW_BADGES if arg == "badge_stow" else CIRCHESTER_BADGES))
+    if arg.startswith("diglett_"):   # (the Isle of Armor's Diglett hunt: at least this many found - gl_ioa_dig_<n>, batch 10)
+        return sum(1 for k, v in (story.story_flags or {}).items() if v and k.startswith("gl_ioa_dig_")
+                   and k[11:].isdigit()) >= int(arg[8:])
     return False
 
 
