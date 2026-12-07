@@ -203,6 +203,9 @@ battle facility with BP = Blueberry's BP (DLC) or n/a.
 
 ## Lessons carried over (ROADMAP_GALAR, ROADMAP_HISUI, memory)
 - Block-out pictures (top view + the file's named areas + our cuts) shown to Jordan before each area is built.
+- Every walkable patch belongs to some map (Jordan 12-07: "all walkable area ... assigned to an area. They dont need
+  to be rectangles"): maps may follow the file's outlines; each block-out adds a coverage picture (uncovered walkable
+  in red, each red patch named with its batch).
 - Live 3D: check every place from many angles under the low camera; a 60-tile ring of scenery; no edge holes.
 - Textures can decode flipped (Trinity's V runs up): check a known texture first.
 - Only compact scenes are committed. Pictures 256 px; ground from the game's own splat layers (Hisui's terrain parts).
