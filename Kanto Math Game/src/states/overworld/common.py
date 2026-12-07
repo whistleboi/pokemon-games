@@ -496,6 +496,11 @@ def _run_story_event(state, key, check, show):
     if ev.get("battle"):
         from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
         t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
+        if ev.get("quiz") and not story.story_flags.get(ev.get("quiz_flag") or "quiz_done"):   # (questions first, then the battle:
+            area = story.current_area_key                                                      #  Opal's Gym Trainers, Shield 12-07)
+            _run_quiz(state, ev, lines, show, done=lambda out: game.change_state(
+                _start_event_battle(game, area, dict(t_info, _intro_lines=out or None), flag)))
+            return
         game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
         return
     if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
@@ -1455,10 +1460,12 @@ def _give_badge(game, badge):
     return [f"{getattr(game, 'player_name', 'You')} received the {badge.replace('_', ' ').title()} Badge!"]
 
 
-def _run_quiz(state, ev, lines, show):
+def _run_quiz(state, ev, lines, show, done=None):
     """Ask ev["quiz"]'s questions one menu at a time, then show ev["after"] lines (and give ev["give_badge"]).
     Only the first time through counts for "<quiz_flag>_perfect" (HGSS: the Dratini knows Extreme Speed).
-    "must_be_right": any wrong answer shows ev["wrong"] and sets nothing, so it can be asked again (Platinum's clowns)."""
+    "must_be_right": any wrong answer shows ev["wrong"] and sets nothing, so it can be asked again (Platinum's clowns).
+    done(lines): called with the closing lines instead of showing them (a battle follows: Opal's Gym). "after_right" /
+    "after_wrong": the closing lines when every answer was right / not."""
     from src.states.systems.pick_list import PickListState
     game = state.game
     story = game.story_manager
@@ -1473,10 +1480,13 @@ def _run_quiz(state, ev, lines, show):
             if not story.story_flags.get(flag):
                 story.story_flags[flag + "_perfect"] = all(right)
             story.story_flags[flag] = True
-            out = _resolve_lines(game, ev.get("after") or [])
+            out = _resolve_lines(game, ev.get("after_right" if all(right) else "after_wrong") or ev.get("after") or [])
             if ev.get("give_badge"):
                 out += _give_badge(game, ev["give_badge"])
             out += _resolve_lines(game, ev.get("after_badge") or [])
+            if done:
+                done(out)
+                return
             show(out or ["..."])
             return
         q = qs[i]
