@@ -735,6 +735,10 @@ def region_opening_state(game, region):
     if _gv.needs_choice(story):  # Pokemon Sword or Pokemon Shield comes first (Jordan 12-06: "like the other regions")
         from src.states.galar import GalarVersionState
         return GalarVersionState(game, arrive)
+    from src.world import paldea_version as _pv
+    if _pv.needs_choice(story):  # Scarlet or Violet comes first (Jordan 12-06, questions/PALDEA.md 7)
+        from src.states.paldea import PaldeaVersionState
+        return PaldeaVersionState(game, arrive)
     return arrive()
 
 

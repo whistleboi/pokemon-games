@@ -22,6 +22,9 @@ def side(story):
     if region == "GALAR":
         from src.world import galar_version
         return galar_version.version(story)
+    if region == "PALDEA":
+        from src.world import paldea_version
+        return paldea_version.version(story)
     return None
 
 
