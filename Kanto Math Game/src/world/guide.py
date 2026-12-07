@@ -83,7 +83,8 @@ _PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len,
 # Shield fights Shielbert and Zacian and catches Zamazenta, Sword the other way round - batch 9's post-game).
 _SWORD_SWAP = {"Allister": "Bea", "Melony": "Gordie", "Ghost-type": "Fighting-type", "Ice-type": "Rock-type",
                "Ghost Badge": "Fighting Badge", "Ice Badge": "Rock Badge", "Zamazenta": "Zacian", "Zacian": "Zamazenta",
-               "Shielbert": "Sordward", "Sordward": "Shielbert"}
+               "Shielbert": "Sordward", "Sordward": "Shielbert",
+               "Avery": "Klara"}   # (the Isle of Armor's rival student, batch 10)
 _SWORD_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in sorted(_SWORD_SWAP, key=len, reverse=True)) + r")\b")
 
 

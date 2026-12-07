@@ -463,19 +463,6 @@
   },
   "JOURNAL_MISSIONS": [
     {
-      "id": "dlc_ioa",
-      "type": "SIDE",
-      "title": "The Isle of Armor",
-      "description": "Train at Mustard's Master Dojo, beat Klara and Avery, and climb a Tower of Two Fists with Kubfu.",
-      "condition": {
-        "flag": "beat_galar_champion",
-        "flag_not": "mustard_gave_kubfu",
-        "required_region": "GALAR"
-      },
-      "reward": "Kubfu",
-      "region": "GALAR"
-    },
-    {
       "id": "dlc_ct",
       "type": "SIDE",
       "title": "The Crown Tundra",
