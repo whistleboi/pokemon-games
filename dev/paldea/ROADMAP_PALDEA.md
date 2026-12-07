@@ -123,7 +123,6 @@ Not done yet (close before batch 1 is built):
 - Ground: flat green; the file's ground painting not read yet.
 - The ladder's middle is a stand-in (a template object paldea-2 can't read).
 - Music, wild tables, trainers and hidden items on the walked maps: check against the file.
-- CREDITS.md: name the 26 sheets' artists (the files carry only DeviantArt ids).
 - Batch 1 block-outs asked of paldea-2 12-06, for Jordan's OK by cards.
 
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
