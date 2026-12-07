@@ -138,7 +138,8 @@ SV_ROOM_CAMS = {
 }
 # Which camera a room uses isn't in its own scenes (12-06). Your house's is its own; Nemona's house (no 3D yet) and the
 # lighthouse keep the shared indoor camera until it's known - "sample" tried there: the low camera met the narrow walls
-# and tipped straight down, worse than the shared one.
+# and tipped straight down, worse than the shared one; interior_02 (paldea-2's pick of a default, 12 m back) stood outside
+# the lighthouse looking at its outer walls. The table is likely in the game's code (paldea-2: no data file names them).
 ROOM_CAM = {"home": "cam_t01_i01_01"}
 for _m in (CP, PP):
     for _k, _r in _m["rooms"].items():
