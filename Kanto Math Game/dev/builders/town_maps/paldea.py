@@ -58,6 +58,9 @@ def _room(key):
             m["art"][d["y"]][d["x"]] = "v"
             out = next(o for o in GEO[d["to"]]["doors"] if o.get("to") == key)
             m["exits"]["v"] = "OUT:%d,%d" % (o_x(out), o_y(out))
+            if d.get("arrive") and d["to"] in KEYS:   # (a route's room: you come out where the geo says, e.g. the
+                ax, ay = d["arrive"]                  #  lighthouse at (176,9), clear of the beech; "land" adds a row)
+                m["land"] = {"%d,%d" % (o_x(out), o_y(out)): [ax, ay - 1]}
     return m
 
 
