@@ -303,7 +303,8 @@ class WalkTownState(TownWalkUps, CityState):
         self.gardens = m.get("gardens")  # (a number garden: step on beds whose numbers make the target - Orre's Agate Gym, src/world/number_garden.py)
         self.gusts = m.get("gusts")  # (timed wind that blows you back: Mistralton Gym's wind tunnel, src/world/gusts.py)
         self._gust_t, self._gust_slide, self._gust_said = 0, False, None
-        self.pits = m.get("pits")  # (a pit round the path: step off it and you fall back to "to", HGSS's Ecruteak Gym: {"chars", "to", "lines"})
+        self.pits = m.get("pits")  # (a pit round the path: step off it and you fall back to "to", HGSS's Ecruteak Gym: {"chars", "to", "lines"};
+                                   #  "by_row": [[y0, y1, x, y], ...] - fall between rows y0-y1, land at x, y: Circhester's fields, Shield)
         self.turnstiles = m.get("turnstiles")  # (Emerald's rotating gates: Fortree Gym's, turned by walking into an arm)
         self.rotators = m.get("rotators")  # (Emerald's rotating tile puzzle: Mossdeep Gym's blocks, turned by its coloured switches)
         self.barred = {tuple(t): bar for bar in m.get("barred", []) if not self._bar_met(bar) and self._bar_here(bar) for t in bar.get("tiles", [])}
@@ -1292,7 +1293,8 @@ class WalkTownState(TownWalkUps, CityState):
         pits = getattr(self, "pits", None)
         if pits and grid and 0 <= to[0] < self.w and 0 <= to[1] < self.h and grid[to[1]][to[0]] in pits.get("chars", "m"):
             self.walk_goal = None   # (off the unseen path: you fall, and land back at the start)
-            self.player = self.partner = self.partner_from = self.anim_from = tuple(pits["to"])
+            land = next((r[2:4] for r in pits.get("by_row") or () if r[0] <= to[1] <= r[1]), pits["to"])   # (the start of
+            self.player = self.partner = self.partner_from = self.anim_from = tuple(land)   # the field you fell in: Circhester's Gym)
             self.anim = 0
             self.facing = (0, -1)
             self._remember()

@@ -16,7 +16,7 @@
   "GAME_TEXT": {
     "galar_departure_from_alola": [
       "Your Island Challenge victory and League win made global headlines.",
-      "A letter arrives on official Macro Cosmos stationery — from Leon himself.",
+      "A letter arrives on official Macro Cosmos stationery - from Leon himself.",
       "'Heard about your trials, champion. The Galar Championship Cup needs someone like you.'",
       "'Consider this your personal invitation. Come show the world what you've got.'",
       "Mom: 'Galar! Rolling green hills, ancient stadiums, Pokémon roaming wild everywhere!'",
@@ -25,50 +25,50 @@
     "galar_mom_home_1": [
       "Mom: {player_name}! Welcome home to Postwick! Can you believe this view?",
       "I used your Alola Championship winnings to buy this farmhouse.",
-      "The neighbors — Hop's family — are wonderful. Such lively boys.",
+      "The neighbors - Hop's family - are wonderful. Such lively boys.",
       "Go have your big adventure, dear. I'll be here enjoying the countryside!"
     ],
     "galar_mom_home_2": [
       "Mom: Oh, {player_name}! I've been watching the Championship Cup on TV!",
       "You know, I've now lived in Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, and now Galar!",
       "Each home is special. But honestly? With your prize money, I could buy a different home each year.",
-      "Maybe I will. Don't tell me I can't — I'm living the dream!"
+      "Maybe I will. Don't tell me I can't - I'm living the dream!"
     ],
     "galar_mom_home_3": [
       "Mom: The Wooloo from next door wandered into the garden again.",
       "I didn't mind. They're so fluffy! Is that a Galar thing?",
-      "Oh — Sonia stopped by. She says Leon is doing well as Champion.",
+      "Oh - Sonia stopped by. She says Leon is doing well as Champion.",
       "Or WAS doing well! Now you're going to challenge him, aren't you?"
     ],
     "galar_leon_intro": [
       "Leon: Oi! You must be the trainer everyone's talking about!",
-      "I'm Leon — undefeated Champion of the Galar region!",
+      "I'm Leon - undefeated Champion of the Galar region!",
       "Champion time! Here's an invitation to the Championship Cup.",
       "Come find me at Wyndon Stadium when you've got all eight badges.",
       "Let's make it the best battle Galar's ever seen!"
     ],
     "galar_hop_intro": [
-      "{rival_name}: Oi, {player_name}! My brother's the Champion — so I'm gonna be Champion too!",
+      "{rival_name}: Oi, {player_name}! My brother's the Champion - so I'm gonna be Champion too!",
       "Battle me! I've been training all morning, and I want to see how good you are.",
       "Let's go! This is gonna be brilliant!"
     ],
-    "galar_hop_won": ["{rival_name}: Mint! You're brilliant! Absolutely brilliant!", "I lost — but now I know what I'm working towards. Watch out, {player_name}!"],
-    "galar_hop_lost": ["{rival_name}: LEE would be proud of me right now!", "I've gotten strong! Come find me in the Wild Area — I'll keep training!"],
+    "galar_hop_won": ["{rival_name}: Mint! You're brilliant! Absolutely brilliant!", "I lost - but now I know what I'm working towards. Watch out, {player_name}!"],
+    "galar_hop_lost": ["{rival_name}: LEE would be proud of me right now!", "I've gotten strong! Come find me in the Wild Area - I'll keep training!"],
     "galar_sonia_intro": [
-      "Sonia: Oh! Are you a new trainer? I'm Sonia — Professor Magnolia's granddaughter.",
-      "I'm researching the legend of Zacian and Zamazenta — the legendary Pokémon of Galar.",
+      "Sonia: Oh! Are you a new trainer? I'm Sonia - Professor Magnolia's granddaughter.",
+      "I'm researching the legend of Zacian and Zamazenta - the legendary Pokémon of Galar.",
       "And... okay, I'm also trying to figure out what Dynamax actually is. No big deal.",
       "Come find me in Motostoke if you learn anything interesting!"
     ],
     "galar_oleana_intro": [
       "Oleana: Mr. Rose sends his compliments.",
-      "I am Oleana — Vice President of Macro Cosmos.",
-      "We power Galar. Literally — our energy grid keeps the lights on.",
+      "I am Oleana - Vice President of Macro Cosmos.",
+      "We power Galar. Literally - our energy grid keeps the lights on.",
       "Please do not interfere with our operations. That is... a polite request."
     ],
     "galar_rose_intro": [
       "Rose: Ah! Our newest Championship challenger!",
-      "I'm Rose — Chairman of the Galar Pokémon League and CEO of Macro Cosmos.",
+      "I'm Rose - Chairman of the Galar Pokémon League and CEO of Macro Cosmos.",
       "I've watched your matches. You have tremendous potential.",
       "Come speak with me at Wyndon if you make it to the finals."
     ],
@@ -76,42 +76,42 @@
       "Rose: The energy crisis won't wait a thousand years.",
       "Eternatus can generate limitless energy. I'm simply... accelerating the timeline.",
       "The Darkest Day will be brief. The energy will last forever.",
-      "A small cost for Galar's eternal prosperity — wouldn't you agree?"
+      "A small cost for Galar's eternal prosperity - wouldn't you agree?"
     ],
     "galar_zacian_encounter": [
       "A legendary sword materializes from the Slumbering Weald's mist...",
-      "Zacian — the Warrior Pokémon — holds a rusted blade in its mouth.",
+      "Zacian - the Warrior Pokémon - holds a rusted blade in its mouth.",
       "Its eyes carry the weight of an ancient battle. It has been waiting for a worthy trainer."
     ],
     "galar_zamazenta_encounter": [
       "A legendary shield rises from the Slumbering Weald's fog...",
-      "Zamazenta — the Warrior Pokémon — its rusted shield form gleams dully.",
+      "Zamazenta - the Warrior Pokémon - its rusted shield form gleams dully.",
       "A guardian born in the same ancient battle as Zacian. It chooses to stand beside you."
     ],
     "galar_eternatus_encounter": [
       "The tower shakes as something tears through the roof of the Energy Plant!",
-      "An alien Pokémon — ancient beyond measure — unfurls its colossal body.",
+      "An alien Pokémon - ancient beyond measure - unfurls its colossal body.",
       "Eternatus! The Gigantic Pokémon that fell from space 20,000 years ago has awakened!"
     ],
     "galar_leon_champion": [
       "Leon: You made it. You actually made it to the top!",
       "I've beaten everyone who's stepped into this stadium.",
       "But I've never faced someone like you.",
-      "Champion time — let's have ourselves an absolute banger of a battle!"
+      "Champion time - let's have ourselves an absolute banger of a battle!"
     ],
     "galar_leon_won": [
       "Leon: ...Haha. You know what? That was incredible.",
       "I lost. Properly lost! I can't remember the last time that happened.",
-      "You are the new Galar Champion, {player_name}. Champion time — it's YOUR time now!",
+      "You are the new Galar Champion, {player_name}. Champion time - it's YOUR time now!",
       "Take care of this place. Galar deserves a champion as brilliant as you."
     ],
     "galar_departure_to_paldea": [
       "Your Galar Championship broadcasts reached every corner of the world.",
-      "A letter arrives with the seal of Naranja/Uva Academy — Paldea's most prestigious school.",
+      "A letter arrives with the seal of Naranja/Uva Academy - Paldea's most prestigious school.",
       "'We extend a full scholarship to the exceptional trainer known as {player_name}.'",
-      "'Explore Paldea at your own pace — three great paths await you.'",
+      "'Explore Paldea at your own pace - three great paths await you.'",
       "Mom: 'Paldea! Enormous open grasslands, real Pokémon living wild everywhere!'",
-      "Mom: 'The Galar Championship prize was extraordinary — I bought us a home right by the academy in Cabo Poco.'"
+      "Mom: 'The Galar Championship prize was extraordinary - I bought us a home right by the academy in Cabo Poco.'"
     ],
     "galar_newgame_intro": [
       "Fluffy Wooloo graze on the hills outside your home in Postwick.",
@@ -342,7 +342,7 @@
         { "text": "Route 1 (to Postwick)", "target_area": "GALAR_ROUTE_1" },
         { "text": "Route 2", "target_area": "GALAR_ROUTE_2", "condition": ["gl_pokedex"] },
         { "text": "Wild Area (Train)", "target_area": "WILD_AREA", "condition": ["gl_dynamax_band"] },
-        { "text": "Isle of Armor (Train)", "target_area": "ISLE_OF_ARMOR", "condition": "beat_galar_champion" },
+        { "text": "Isle of Armor (Train)", "target_area": "ISLE_OF_ARMOR", "condition": ["gl_ioa_slowpoke"] },
         { "text": "Crown Tundra (Train)", "target_area": "CROWN_TUNDRA", "condition": "beat_galar_champion" }
       ],
       "explore_options": [
@@ -358,11 +358,10 @@
       "region": "GALAR",
       "backgrounds": { "main": "turffield.png", "gym": "turffield_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Milo", "class": "GYM_LEADER", "sprite": "milo.png", "team": [829, 830], "levels": [19, 20], "dialogue": {"intro": ["Milo: If you lose, I think that would be quite all right, actually. Don't worry about it!"], "player_won": ["Milo: Oh, that was a nice battle! Here's the Grass Badge and TM Razor Leaf!"], "player_lost": ["Milo: It's all right! Come back and try again — no rush!"]}, "rewards": {"balls": 5, "TM033": 1}, "is_boss_battle": true, "badge_reward": "GRASS", "movesets": {"829": ["MAGICAL-LEAF", "ROUND", "RAPID-SPIN"], "830": ["MAGICAL-LEAF", "LEAFAGE", "ROUND"]}}, "requirements": {"badges": 0, "fail_text": "Milo is in the gym — challenge him when ready!"}},
+      "gym": {"trainers": [], "leader": {"name": "Milo", "class": "GYM_LEADER", "sprite": "milo.png", "team": [829, 830], "levels": [19, 20], "dialogue": {"intro": ["Milo: If you lose, I think that would be quite all right, actually. Don't worry about it!"], "player_won": ["Milo: Oh, that was a nice battle! Here's the Grass Badge and TM033 (Magical Leaf)!"], "player_lost": ["Milo: It's all right! Come back and try again - no rush!"]}, "rewards": {"balls": 5, "TM033": 1}, "is_boss_battle": true, "badge_reward": "GRASS", "movesets": {"829": ["MAGICAL-LEAF", "ROUND", "RAPID-SPIN"], "830": ["MAGICAL-LEAF", "LEAFAGE", "ROUND"]}}, "requirements": {"badges": 0, "fail_text": "Milo is in the gym - challenge him when ready!"}},
       "travel_options": [
-        {"text": "Wild Area (west)", "target_area": "WILD_AREA"},
-        {"text": "Route 4 (to Hulbury)", "target_area": "GALAR_ROUTE_4"},
-        {"text": "Route 5", "target_area": "GALAR_ROUTE_5"}
+        {"text": "Route 4 (to the Galar Mine)", "target_area": "GALAR_ROUTE_4"},
+        {"text": "Route 5 (to Hulbury)", "target_area": "GALAR_ROUTE_5"}
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
@@ -380,8 +379,7 @@
       "has_gym": true,
       "gym": {"trainers": [], "leader": {"name": "Nessa", "class": "GYM_LEADER", "sprite": "nessa.png", "team": [118, 846, 834], "levels": [22, 23, 24], "dialogue": {"intro": ["Nessa: Once I set my sights on defeating you, nothing can stop me! Prepare yourself!"], "player_won": ["Nessa: A powerful wave swept over me. Here is the Water Badge!"], "player_lost": ["Nessa: The current of my will was stronger. Come back when you can match it!"]}, "rewards": {"balls": 5, "TM208": 1}, "is_boss_battle": true, "badge_reward": "WATER", "movesets": {"118": ["WATER-PULSE", "WHIRLPOOL", "HORN-ATTACK", "AGILITY"], "846": ["AQUA-JET", "BITE", "WHIRLPOOL", "FURY-ATTACK"], "834": ["RAZOR-SHELL", "WATER-GUN", "BITE", "HEADBUTT"]}}, "requirements": {"badges": 1, "fail_text": "Earn the Grass Badge first!"}},
       "travel_options": [
-        { "text": "Route 4 (to Turffield)", "target_area": "GALAR_ROUTE_4" },
-        { "text": "Route 5 (to Motostoke)", "target_area": "GALAR_ROUTE_5", "condition": "has_water_badge" },
+        { "text": "Route 5 (to Turffield)", "target_area": "GALAR_ROUTE_5" },
         {"text": "Galar Mine No. 2", "target_area": "GALAR_MINE_NO_2"}
       ],
       "explore_options": [
@@ -399,7 +397,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "motostoke.png", "gym": "motostoke_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Kabu", "class": "GYM_LEADER", "sprite": "kabu.png", "team": [38, 59, 851], "levels": [25, 25, 27], "dialogue": {"intro": ["Kabu: If you cannot pass through my flames, you will not be going any further!"], "player_won": ["Kabu: Well done. The passion in your eyes — it sets you apart. Here is the Fire Badge."], "player_lost": ["Kabu: Your flames need more fuel. Train and return!"]}, "rewards": {"balls": 5, "TM107": 1}, "is_boss_battle": true, "badge_reward": "FIRE", "movesets": {"38": ["WILL-O-WISP", "FIRE-SPIN", "QUICK-ATTACK", "EMBER"], "59": ["WILL-O-WISP", "FLAME-WHEEL", "BITE", "AGILITY"], "851": ["FLAME-WHEEL", "COIL", "BUG-BITE", "SMOKESCREEN"]}}, "requirements": {"badges": 2, "fail_text": "Earn the Water Badge first!"}},
+      "gym": {"trainers": [], "leader": {"name": "Kabu", "class": "GYM_LEADER", "sprite": "kabu.png", "team": [38, 59, 851], "levels": [25, 25, 27], "dialogue": {"intro": ["Kabu: If you cannot pass through my flames, you will not be going any further!"], "player_won": ["Kabu: Well done. The passion in your eyes - it sets you apart. Here is the Fire Badge."], "player_lost": ["Kabu: Your flames need more fuel. Train and return!"]}, "rewards": {"balls": 5, "TM107": 1}, "is_boss_battle": true, "badge_reward": "FIRE", "movesets": {"38": ["WILL-O-WISP", "FIRE-SPIN", "QUICK-ATTACK", "EMBER"], "59": ["WILL-O-WISP", "FLAME-WHEEL", "BITE", "AGILITY"], "851": ["FLAME-WHEEL", "COIL", "BUG-BITE", "SMOKESCREEN"]}}, "requirements": {"badges": 2, "fail_text": "Earn the Water Badge first!"}},
       "travel_options": [
         {"text": "Route 5 (to Hulbury)", "target_area": "GALAR_ROUTE_5"},
         {"text": "Wild Area (east)", "target_area": "WILD_AREA"},
@@ -447,7 +445,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "ballonlea.png", "gym": "ballonlea_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Opal", "class": "GYM_LEADER", "sprite": "opal.png", "team": [2025, 303, 468, 869], "levels": [36, 36, 37, 38], "dialogue": {"intro": ["Opal: Old age hasn't slowed me down one bit. Now, what color do I have in mind? Answer correctly and I'll go easy on you!"], "player_won": ["Opal: Pink! And you answered well. The Fairy Badge is yours!"], "player_lost": ["Opal: Hmm. Wrong answer AND wrong battle result. Study harder!"]}, "rewards": {"balls": 5, "TM037": 1}, "is_boss_battle": true, "badge_reward": "FAIRY", "movesets": {"2025": ["SLUDGE", "FAIRY-WIND", "TACKLE"], "303": ["DRAINING-KISS", "CRUNCH", "IRON-DEFENSE", "ASTONISH"], "468": ["AIR-SLASH", "DRAINING-KISS", "ANCIENT-POWER"], "869": ["DRAINING-KISS", "ACID-ARMOR", "SWEET-KISS"]}}, "requirements": {"badges": 4, "fail_text": "Earn Stow-on-Side's badge first!"}},
+      "gym": {"trainers": [], "leader": {"battle_options": {"quiz_stages": {"flag": "gl_bl_quiz_opal", "right": [["SPATK", 1], ["SPDEF", 1]], "wrong": [["SPEED", -1]]}}, "name": "Opal", "class": "GYM_LEADER", "sprite": "opal.png", "team": [2025, 303, 468, 869], "levels": [36, 36, 37, 38], "dialogue": {"intro": ["Opal: Old age hasn't slowed me down one bit. Now, what color do I have in mind? Answer correctly and I'll go easy on you!"], "player_won": ["Opal: Pink! And you answered well. The Fairy Badge is yours!"], "player_lost": ["Opal: Hmm. Wrong answer AND wrong battle result. Study harder!"]}, "rewards": {"balls": 5, "TM037": 1}, "is_boss_battle": true, "badge_reward": "FAIRY", "movesets": {"2025": ["SLUDGE", "FAIRY-WIND", "TACKLE"], "303": ["DRAINING-KISS", "CRUNCH", "IRON-DEFENSE", "ASTONISH"], "468": ["AIR-SLASH", "DRAINING-KISS", "ANCIENT-POWER"], "869": ["DRAINING-KISS", "ACID-ARMOR", "SWEET-KISS"]}}, "requirements": {"badges": 4, "fail_text": "Earn Stow-on-Side's badge first!"}},
       "travel_options": [
         { "text": "Glimwood Tangle (to Stow-on-Side)", "target_area": "GLIMWOOD_TANGLE" }
       ],
@@ -488,7 +486,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "spikemuth.png", "gym": "spikemuth_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Piers", "class": "GYM_LEADER", "sprite": "piers.png", "team": [560, 687, 435, 862], "levels": [44, 45, 45, 46], "dialogue": {"intro": ["Piers: Right. Let's not drag this out. I'll battle you, and I'll do it without any Dynamax. I never needed it."], "player_won": ["Piers: ...Good battle. Here's the Dark Badge. Don't go easy on Leon."], "player_lost": ["Piers: I've been practicing this set. Come back when you can break through it."]}, "rewards": {"balls": 5, "TM030": 1}, "is_boss_battle": true, "badge_reward": "DARK", "movesets": {"560": ["FAKE-OUT", "SAND-ATTACK", "BRICK-BREAK", "PAYBACK"], "687": ["NIGHT-SLASH", "FOUL-PLAY", "PSYCHO-CUT", "PAYBACK"], "435": ["SUCKER-PUNCH", "SCREECH", "TOXIC", "SNARL"], "862": ["OBSTRUCT", "THROAT-CHOP", "COUNTER", "SHADOW-CLAW"]}}, "requirements": {"badges": 6, "fail_text": "Earn Circhester's badge first — and get past Team Yell guarding the gate!"}},
+      "gym": {"trainers": [], "leader": {"name": "Piers", "class": "GYM_LEADER", "sprite": "piers.png", "team": [560, 687, 435, 862], "levels": [44, 45, 45, 46], "dialogue": {"intro": ["Piers: Right. Let's not drag this out. I'll battle you, and I'll do it without any Dynamax. I never needed it."], "player_won": ["Piers: ...Good battle. Here's the Dark Badge. Don't go easy on Leon."], "player_lost": ["Piers: I've been practicing this set. Come back when you can break through it."]}, "rewards": {"balls": 5, "TM030": 1}, "is_boss_battle": true, "badge_reward": "DARK", "movesets": {"560": ["FAKE-OUT", "SAND-ATTACK", "BRICK-BREAK", "PAYBACK"], "687": ["NIGHT-SLASH", "FOUL-PLAY", "PSYCHO-CUT", "PAYBACK"], "435": ["SUCKER-PUNCH", "SCREECH", "TOXIC", "SNARL"], "862": ["OBSTRUCT", "THROAT-CHOP", "COUNTER", "SHADOW-CLAW"]}}, "requirements": {"badges": 6, "fail_text": "Earn Circhester's badge first - and get past Team Yell guarding the gate!"}},
       "travel_options": [
         { "text": "Route 9 (to Circhester / Route 9 Tunnel)", "target_area": "GALAR_ROUTE_9" }
       ],
@@ -507,7 +505,7 @@
       "region": "GALAR",
       "backgrounds": { "main": "hammerlocke.png", "gym": "hammerlocke_gym.png", "vault": "hammerlocke_vault.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "team": [526, 330, 844, 884], "levels": [46, 47, 46, 48], "dialogue": {"intro": ["Raihan: Alright! Let's settle this quick — my fans are watching! I'll be using Dynamax, so buckle up!"], "player_won": ["Raihan: Incredible! That was AMAZING! Here's the Dragon Badge — now go beat Leon for both of us!", "Raihan: And take this TM - Breaking Swipe. Hits them both, and drops their Attack!"], "player_lost": ["Raihan: Ha! That's more like it! But you'll need to do better against Leon."]}, "rewards": {"balls": 5, "TM222": 1}, "is_boss_battle": true, "badge_reward": "DRAGON", "battle_options": {"double": true}, "movesets": {"526": ["STEALTH-ROCK", "SAND-TOMB", "ROCK-BLAST", "BODY-PRESS"], "330": ["THUNDER-PUNCH", "BREAKING-SWIPE", "CRUNCH", "STEEL-WING"], "844": ["PROTECT", "GLARE", "FIRE-FANG", "EARTH-POWER"], "884": ["BREAKING-SWIPE", "BODY-PRESS", "STONE-EDGE", "IRON-HEAD"]}}, "requirements": {"badges": 7, "fail_text": "Earn the Dark Badge first!"}},
+      "gym": {"trainers": [], "leader": {"name": "Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "team": [526, 330, 844, 884], "levels": [46, 47, 46, 48], "dialogue": {"intro": ["Raihan: Alright! Let's settle this quick - my fans are watching! I'll be using Dynamax, so buckle up!"], "player_won": ["Raihan: Incredible! That was AMAZING! Here's the Dragon Badge - now go beat Leon for both of us!", "Raihan: And take this TM - Breaking Swipe. Hits them both, and drops their Attack!"], "player_lost": ["Raihan: Ha! That's more like it! But you'll need to do better against Leon."]}, "rewards": {"balls": 5, "TM222": 1}, "is_boss_battle": true, "badge_reward": "DRAGON", "battle_options": {"double": true}, "movesets": {"526": ["STEALTH-ROCK", "SAND-TOMB", "ROCK-BLAST", "BODY-PRESS"], "330": ["THUNDER-PUNCH", "BREAKING-SWIPE", "CRUNCH", "STEEL-WING"], "844": ["PROTECT", "GLARE", "FIRE-FANG", "EARTH-POWER"], "884": ["BREAKING-SWIPE", "BODY-PRESS", "STONE-EDGE", "IRON-HEAD"]}}, "requirements": {"badges": 7, "fail_text": "Earn the Dark Badge first!"}},
       "travel_options": [
         {"text": "Route 7 (to Circhester)", "target_area": "GALAR_ROUTE_7"},
         {"text": "Route 6 (to Stow-on-Side)", "target_area": "GALAR_ROUTE_6"},
@@ -549,7 +547,7 @@
       "post_champion_events": [
         { "type": "npc_dialogue", "target": "galar_departure_to_paldea", "flag_condition": "not left_for_paldea", "victory_flag": "left_for_paldea" }
       ],
-      "gym": {"trainers": [{"name": "Marnie", "class": "RIVAL", "sprite": "marnie.png", "is_boss_battle": true, "team": [510, 454, 560, 877, 861], "levels": [47, 47, 47, 48, 49], "rewards": {"balls": 10}, "dialogue": {"intro": ["Marnie: I'm giving this everything I've got. Don't hold back."], "player_won": ["Marnie: ...You were better. Piers will hear about this."], "player_lost": ["Marnie: ...Sorry. Got a bit carried away."]}, "movesets": {"510": ["FAKE-OUT", "TORMENT", "NASTY-PLOT", "SNARL"], "454": ["VENOSHOCK", "SUCKER-PUNCH", "SWAGGER", "TOXIC"], "560": ["SWAGGER", "SCARY-FACE", "BRICK-BREAK", "CRUNCH"], "877": ["BULLET-SEED", "TORMENT", "SPARK", "BITE"], "861": ["SPIRIT-BREAK", "DARKEST-LARIAT", "BULK-UP", "TORMENT"]}}, {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [832, 823, 871, 143, 818], "levels": [48, 48, 47, 47, 49], "team_choice": {"810": [832, 823, 871, 143, 818], "813": [832, 823, 871, 143, 812], "816": [832, 823, 871, 143, 815]}, "rewards": {"balls": 15}, "victory_flag": "defeated_hop_wyndon", "dialogue": {"intro": ["{rival_name}: {player_name}! I've been waiting for this! I'm different from when we started!"], "player_won": ["{rival_name}: I lost again... but this time? I'm proud of how I battled."], "player_lost": ["{rival_name}: I've grown SO much! This means everything to me!"]}}, {"name": "Gym Leader Nessa", "class": "GYM_LEADER", "sprite": "nessa.png", "is_boss_battle": true, "team": [768, 279, 847, 119], "levels": [58, 58, 59, 59], "dialogue": {"intro": ["Nessa: The Finals! Let's give the crowd a battle to remember!"]}}, {"name": "Gym Leader Bea", "class": "GYM_LEADER", "sprite": "bea_fighting_allister_ghost.png", "is_boss_battle": true, "team": [701, 853, 865, 870], "levels": [59, 59, 60, 60], "dialogue": {"intro": ["Bea: The Finals! Let's give the crowd a battle to remember!"]}}, {"name": "Gym Leader Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "is_boss_battle": true, "team": [324, 706, 776, 330], "levels": [60, 61, 61, 61], "dialogue": {"intro": ["Raihan: The Finals! Let's give the crowd a battle to remember!"]}}], "leader": {"name": "Champion Leon", "class": "CHAMPION", "sprite": "leon.png", "is_boss_battle": true, "team": [681, 887, 612, 537, 815, 6], "levels": [62, 62, 63, 64, 64, 65], "team_choice": {"810": [681, 887, 612, 537, 815, 6], "813": [681, 887, 612, 866, 818, 6], "816": [681, 887, 612, 464, 812, 6]}, "rewards": {"balls": 20, "GALAR_HALL_OF_FAME": 1}, "victory_flag": "beat_galar_champion", "dialogue": {"intro": ["Leon: You made it. You actually made it to the top!", "I've beaten everyone who's stepped into this stadium.", "But I've never faced someone like you.", "Champion time — let's have ourselves an absolute banger of a battle!"], "player_won": ["Leon: ...Haha. You know what? That was incredible.", "I lost. Properly lost! I can't remember the last time that happened.", "You are the new Galar Champion, {player_name}. Champion time — it's YOUR time now!", "Take care of this place. Galar deserves a champion as brilliant as you."], "player_lost": ["Leon: Champion time — and I still won! Come back when you're ready to take the crown!"]}, "movesets": {"681": ["KINGS-SHIELD", "SHADOW-BALL", "SACRED-SWORD", "FLASH-CANNON"], "887": ["SHADOW-BALL", "FLAMETHROWER", "THUNDERBOLT", "DRAGON-BREATH"], "612": ["POISON-JAB", "IRON-TAIL", "OUTRAGE", "EARTHQUAKE"], "537": ["TOXIC", "DRAIN-PUNCH", "LIQUIDATION", "EARTHQUAKE"], "815": ["PYRO-BALL", "FEINT", "ACROBATICS", "QUICK-ATTACK"], "6": ["FIRE-BLAST", "AIR-SLASH", "SOLAR-BEAM", "ANCIENT-POWER"], "866": ["TEETER-DANCE", "PSYCHIC", "FREEZE-DRY", "THUNDERBOLT"], "818": ["SNIPE-SHOT", "DARK-PULSE", "MUD-SHOT", "TEARFUL-LOOK"], "464": ["EARTHQUAKE", "STONE-EDGE", "MEGAHORN", "HEAT-CRASH"], "812": ["DRUM-BEATING", "KNOCK-OFF", "HIGH&NBSP;HORSEPOWER", "ENDEAVOR"]}}}
+      "gym": {"trainers": [{"name": "Marnie", "class": "RIVAL", "sprite": "marnie.png", "is_boss_battle": true, "team": [510, 454, 560, 877, 861], "levels": [47, 47, 47, 48, 49], "rewards": {"balls": 10}, "dialogue": {"intro": ["Marnie: I'm giving this everything I've got. Don't hold back."], "player_won": ["Marnie: ...You were better. Piers will hear about this."], "player_lost": ["Marnie: ...Sorry. Got a bit carried away."]}, "movesets": {"510": ["FAKE-OUT", "TORMENT", "NASTY-PLOT", "SNARL"], "454": ["VENOSHOCK", "SUCKER-PUNCH", "SWAGGER", "TOXIC"], "560": ["SWAGGER", "SCARY-FACE", "BRICK-BREAK", "CRUNCH"], "877": ["BULLET-SEED", "TORMENT", "SPARK", "BITE"], "861": ["SPIRIT-BREAK", "DARKEST-LARIAT", "BULK-UP", "TORMENT"]}}, {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [832, 823, 871, 143, 818], "levels": [48, 48, 47, 47, 49], "team_choice": {"810": [832, 823, 871, 143, 818], "813": [832, 823, 871, 143, 812], "816": [832, 823, 871, 143, 815]}, "rewards": {"balls": 15}, "victory_flag": "defeated_hop_wyndon", "dialogue": {"intro": ["{rival_name}: {player_name}! I've been waiting for this! I'm different from when we started!"], "player_won": ["{rival_name}: I lost again... but this time? I'm proud of how I battled."], "player_lost": ["{rival_name}: I've grown SO much! This means everything to me!"]}}, {"name": "Gym Leader Nessa", "class": "GYM_LEADER", "sprite": "nessa.png", "is_boss_battle": true, "team": [768, 279, 847, 119], "levels": [58, 58, 59, 59], "dialogue": {"intro": ["Nessa: The Finals! Let's give the crowd a battle to remember!"]}}, {"name": "Gym Leader Bea", "class": "GYM_LEADER", "sprite": "bea_fighting_allister_ghost.png", "is_boss_battle": true, "team": [701, 853, 865, 870], "levels": [59, 59, 60, 60], "dialogue": {"intro": ["Bea: The Finals! Let's give the crowd a battle to remember!"]}}, {"name": "Gym Leader Raihan", "class": "GYM_LEADER", "sprite": "raihan.png", "is_boss_battle": true, "team": [324, 706, 776, 330], "levels": [60, 61, 61, 61], "dialogue": {"intro": ["Raihan: The Finals! Let's give the crowd a battle to remember!"]}}], "leader": {"name": "Champion Leon", "class": "CHAMPION", "sprite": "leon.png", "is_boss_battle": true, "team": [681, 887, 612, 537, 815, 6], "levels": [62, 62, 63, 64, 64, 65], "team_choice": {"810": [681, 887, 612, 537, 815, 6], "813": [681, 887, 612, 866, 818, 6], "816": [681, 887, 612, 464, 812, 6]}, "rewards": {"balls": 20, "GALAR_HALL_OF_FAME": 1}, "victory_flag": "beat_galar_champion", "dialogue": {"intro": ["Leon: You made it. You actually made it to the top!", "I've beaten everyone who's stepped into this stadium.", "But I've never faced someone like you.", "Champion time - let's have ourselves an absolute banger of a battle!"], "player_won": ["Leon: ...Haha. You know what? That was incredible.", "I lost. Properly lost! I can't remember the last time that happened.", "You are the new Galar Champion, {player_name}. Champion time - it's YOUR time now!", "Take care of this place. Galar deserves a champion as brilliant as you."], "player_lost": ["Leon: Champion time - and I still won! Come back when you're ready to take the crown!"]}, "movesets": {"681": ["KINGS-SHIELD", "SHADOW-BALL", "SACRED-SWORD", "FLASH-CANNON"], "887": ["SHADOW-BALL", "FLAMETHROWER", "THUNDERBOLT", "DRAGON-BREATH"], "612": ["POISON-JAB", "IRON-TAIL", "OUTRAGE", "EARTHQUAKE"], "537": ["TOXIC", "DRAIN-PUNCH", "LIQUIDATION", "EARTHQUAKE"], "815": ["PYRO-BALL", "FEINT", "ACROBATICS", "QUICK-ATTACK"], "6": ["FIRE-BLAST", "AIR-SLASH", "SOLAR-BEAM", "ANCIENT-POWER"], "866": ["TEETER-DANCE", "PSYCHIC", "FREEZE-DRY", "THUNDERBOLT"], "818": ["SNIPE-SHOT", "DARK-PULSE", "MUD-SHOT", "TEARFUL-LOOK"], "464": ["EARTHQUAKE", "STONE-EDGE", "MEGAHORN", "HEAT-CRASH"], "812": ["DRUM-BEATING", "KNOCK-OFF", "HIGH&NBSP;HORSEPOWER", "ENDEAVOR"]}}}
     },
     "SLUMBERING_WEALD": {
       "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
@@ -557,7 +555,7 @@
       "route_name": "Slumbering Weald",
       "region": "GALAR",
       "battle_type": "grass",
-      "wild_pool_percentages": "GALAR_SLUMBERING_WEALD_PERCENTAGES",
+      "wild_pool_percentages": "GALAR_SLUMBERING_WEALD_PERCENTAGES", "early": {"until": "beat_galar_champion", "level": 3, "pools": {"GALAR_SLUMBERING_WEALD_PERCENTAGES": "GALAR_SLUMBERING_WEALD_EARLY_PERCENTAGES"}},
       "min_rounds": 2,
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -581,7 +579,7 @@
       {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
       {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
       {"text": "Wild Area (South)", "action": "EXIT", "target_area": "WILD_AREA", "condition": "can_exit", "color": "RED"},
-      {"text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": ["can_exit", "has_fairy_badge"], "color": "RED"}
+      {"text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": "can_exit", "color": "RED"}
     ], "max_raid_den": {"1": {"827": 35, "833": 35, "835": 15, "824": 10, "133-gmax": 5}, "2": {"822": 35, "836": 35, "830": 15, "854": 10, "834-gmax": 5}, "3": {"823": 35, "851": 35, "844": 15, "839": 10, "823-gmax": 5}, "4": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}, "5": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}}, "weather": "RANDOM",
         "can_fish": true
     },
@@ -617,7 +615,7 @@
         "5": { "887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5 }
       },
       "weather": "RANDOM",
-      "wild_parts": {"names": {"0": "Meetup Spot", "1": "Rolling Fields", "2": "Dappled Grove", "3": "Watchtower Ruins", "4": "East Lake Axewell", "5": "West Lake Axewell", "6": "Axew’s Eye", "7": "South Lake Miloch", "8": "Giant’s Seat", "9": "North Lake Miloch", "a": "Motostoke Riverbank"},
+      "wild_parts": {"names": {"0": "Meetup Spot", "1": "Rolling Fields", "2": "Dappled Grove", "3": "Watchtower Ruins", "4": "East Lake Axewell", "5": "West Lake Axewell", "6": "Axew's Eye", "7": "South Lake Miloch", "8": "Giant's Seat", "9": "North Lake Miloch", "a": "Motostoke Riverbank"},
        "tables": {
         "1": {"NONE": {"grass": [[659, 0, 40, 7, 10], [572, 0, 35, 7, 10], [761, 0, 20, 7, 10], [572, 0, 5, 7, 10]]}, "RAIN": {"grass": [[270, 0, 40, 7, 10], [278, 0, 35, 7, 10], [659, 0, 20, 7, 10], [11, 0, 5, 7, 10]]}, "SUN": {"grass": [[343, 0, 40, 7, 10], [749, 0, 35, 7, 10], [58, 0, 20, 7, 10], [659, 0, 5, 7, 10]]}, "SAND": {"grass": [[557, 0, 40, 7, 10], [343, 0, 35, 7, 10], [622, 0, 20, 7, 10], [659, 0, 5, 7, 10]]}, "SNOW": {"grass": [[582, 0, 40, 7, 10], [220, 0, 35, 7, 10], [659, 0, 20, 7, 10], [572, 0, 5, 7, 10]]}},
         "2": {"NONE": {"grass": [[270, 0, 40, 11, 15], [406, 0, 35, 11, 15], [659, 0, 20, 11, 15], [761, 0, 5, 11, 15]]}, "RAIN": {"grass": [[535, 0, 40, 11, 15], [736, 0, 35, 11, 15], [270, 0, 20, 11, 15], [406, 0, 5, 11, 15]]}, "SUN": {"grass": [[58, 0, 40, 11, 15], [749, 0, 35, 11, 15], [659, 0, 20, 11, 15], [406, 0, 5, 11, 15]]}, "SAND": {"grass": [[343, 0, 40, 11, 15], [622, 0, 35, 11, 15], [659, 0, 20, 11, 15], [761, 0, 5, 11, 15]]}, "SNOW": {"grass": [[459, 0, 40, 11, 15], [582, 0, 35, 11, 15], [361, 0, 20, 11, 15], [659, 0, 5, 11, 15]]}},
@@ -902,7 +900,7 @@
       "wild_pool_percentages": "GALAR_MINE_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Worker Russell", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Worker Russell", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
         {"name": "Worker Keith", "class": "WORKER", "sprite": "engineer.png", "team": [524], "rewards": {"balls": 2}, "levels": [14]},
         {"name": "Worker Georgia", "class": "WORKER", "sprite": "engineer.png", "team": [532, 532, 532], "rewards": {"balls": 2}, "levels": [14, 14, 14]},
         {"name": "Worker Sandra", "class": "WORKER", "sprite": "engineer.png", "team": [50, 529], "rewards": {"balls": 2}, "levels": [14, 15]},
@@ -946,7 +944,7 @@
         {"name": "Macro Cosmos's Adalyn", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [208], "rewards": {"balls": 2}, "levels": [49]},
         {"name": "Oleana", "class": "RIVAL", "sprite": "oleana.png", "is_boss_battle": true, "team": [869, 858, 879, 868], "rewards": {"balls": 10}, "victory_flag": "oleana_defeated", "dialogue": {"intro": ["Oleana: I will not let you disrupt Mr. Rose's vision."], "player_won": ["Oleana: ...I see. You truly cannot be stopped."], "player_lost": ["Oleana: Efficient. Mr. Rose will be pleased."]}},
         {"name": "Chairman Rose", "class": "RIVAL", "sprite": "rose.png", "is_boss_battle": true, "team": [589, 598, 863, 601, 879], "rewards": {"balls": 15}, "victory_flag": "rose_tower_cleared", "dialogue": {"intro": ["galar_rose_villain"], "player_won": ["Rose: ...You've stopped me. Good. Maybe the future can be different."], "player_lost": ["Rose: The energy of the future flows through me. This is inevitable."]}, "movesets": {"589": ["DRILL-RUN", "IRON-HEAD", "MEGAHORN", "SWORDS-DANCE"], "598": ["GYRO-BALL", "POWER-WHIP", "BODY-PRESS", "CURSE"], "863": ["IRON-HEAD", "SCREECH", "SHADOW-CLAW", "THROAT-CHOP"], "601": ["GEAR-GRIND", "SHIFT-GEAR", "WILD-CHARGE", "ASSURANCE"], "879": ["HEAVY-SLAM", "IRON-HEAD", "HIGH&NBSP;HORSEPOWER", "ZEN-HEADBUTT"]}},
-        {"name": "Eternatus", "class": "WILD", "sprite": "eternatus.png", "is_boss_battle": true, "team": [890], "rewards": {"balls": 20}, "victory_flag": "eternatus_defeated", "dialogue": {"intro": ["galar_eternatus_encounter"], "player_won": ["The ancient threat is subdued. Galar is safe — for now."], "player_lost": ["The energy is overwhelming! Zacian and Zamazenta appear to help!"]}}
+        {"name": "Eternatus", "class": "WILD", "sprite": "eternatus.png", "is_boss_battle": true, "team": [890], "rewards": {"balls": 20}, "victory_flag": "eternatus_defeated", "dialogue": {"intro": ["galar_eternatus_encounter"], "player_won": ["The ancient threat is subdued. Galar is safe - for now."], "player_lost": ["The energy is overwhelming! Zacian and Zamazenta appear to help!"]}}
       ],
       "route_menu": [
         { "text": "BATTLE ROSE TOWER", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not eternatus_defeated" },
@@ -1025,7 +1023,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_3_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Hiker Alastair", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Hiker Alastair", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
         {"name": "Lass Rei", "class": "LASS", "sprite": "lass.png", "team": [37], "rewards": {"balls": 2}, "levels": [12]},
         {"name": "Schoolgirl Hannah", "class": "SCHOOLGIRL", "sprite": "school_kid_f.png", "team": [674], "rewards": {"balls": 2}, "levels": [13]},
         {"name": "Schoolboy Marvin", "class": "SCHOOLBOY", "sprite": "school_kid_m.png", "team": [406, 829], "rewards": {"balls": 2}, "levels": [12, 12]},
@@ -1038,7 +1036,6 @@
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
-        {"text": "Wild Area", "action": "EXIT", "target_area": "WILD_AREA", "condition": "can_exit", "color": "RED"},
         {"text": "Galar Mine", "action": "EXIT", "target_area": "GALAR_MINE", "condition": "can_exit", "color": "RED"},
         {"text": "Motostoke", "action": "EXIT", "target_area": "MOTOSTOKE", "condition": ["can_exit"], "color": "RED"}
       ],
@@ -1053,7 +1050,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_4_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [840, 841], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [840, 841], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
         {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
         {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
@@ -1068,7 +1065,6 @@
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "Turffield", "action": "EXIT", "target_area": "TURFFIELD", "condition": "can_exit", "color": "RED"},
-        {"text": "Hulbury", "action": "EXIT", "target_area": "HULBURY", "condition": ["can_exit", "has_grass_badge"], "color": "RED"},
         {"text": "GALAR MINE", "action": "EXIT", "target_area": "GALAR_MINE", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "HULBURY",
@@ -1098,7 +1094,6 @@
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "Hulbury", "action": "EXIT", "target_area": "HULBURY", "condition": ["can_exit", "has_grass_badge"], "color": "RED"},
-        {"text": "Motostoke", "action": "EXIT", "target_area": "MOTOSTOKE", "condition": "can_exit", "color": "RED"},
         {"text": "Turffield", "action": "EXIT", "target_area": "TURFFIELD", "condition": ["can_exit"], "color": "RED"}
       ],
       "next_area": "MOTOSTOKE",
@@ -1113,8 +1108,8 @@
       "wild_pool_percentages": "GALAR_ROUTE_6_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
-        {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
         {"name": "Beauty Anita", "class": "BEAUTY", "sprite": "beauty.png", "team": [35, 36], "rewards": {"balls": 2}, "levels": [29, 30]},
         {"name": "Backpacker Ruth", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [538], "rewards": {"balls": 2}, "levels": [31]}
       ],
@@ -1126,7 +1121,7 @@
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "Motostoke", "action": "EXIT", "target_area": "MOTOSTOKE", "condition": "can_exit", "color": "RED"},
         {"text": "Stow-on-Side", "action": "EXIT", "target_area": "STOW_ON_SIDE", "condition": "can_exit", "color": "RED"},
-        {"text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": ["can_exit", "has_fairy_badge"], "color": "RED"}
+        {"text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "STOW_ON_SIDE",
         "can_fish": true
@@ -1152,7 +1147,7 @@
         { "text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE" },
         { "text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": "can_exit", "color": "RED" },
         { "text": "Route 8", "action": "EXIT", "target_area": "GALAR_ROUTE_8", "condition": "can_exit", "color": "RED" },
-        { "text": "Route 9 Tunnel", "action": "EXIT", "target_area": "GALAR_ROUTE_9", "condition": ["can_exit", "has_dark_badge"], "color": "RED" }
+        { "text": "Route 9 Tunnel", "action": "EXIT", "target_area": "GALAR_ROUTE_9_TUNNEL", "condition": ["can_exit", "has_dark_badge"], "color": "RED" }
       ],
       "next_area": "GALAR_ROUTE_8"
     },
@@ -1170,7 +1165,7 @@
         {"name": "Backpacker Barbara", "class": "BACKPACKER", "sprite": "camper.png", "team": [885, 629], "rewards": {"balls": 2}, "levels": [36, 37]},
         {"name": "Musician Charles", "class": "MUSICIAN", "sprite": "guitarist.png", "team": [777], "rewards": {"balls": 2}, "levels": [37]},
         {"name": "Colleagues Jordan and Alison", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [530, 448, 450, 863], "rewards": {"balls": 3}, "levels": [36, 37, 36, 37]},
-        {"name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1193,10 +1188,10 @@
       "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Fisherman Stewart", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [846, 848], "rewards": {"balls": 2}},
-        {"name": "Fisher Harriet", "class": "FISHER", "sprite": "fisherman.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]},
-        {"name": "Dancer Zoe", "class": "DANCER", "sprite": "beauty.png", "team": [182], "rewards": {"balls": 2}, "levels": [39]},
-        {"name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [675], "rewards": {"balls": 2}, "levels": [39]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Fisherman Stewart", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [846, 848], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Fisher Harriet", "class": "FISHER", "sprite": "fisherman.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Zoe", "class": "DANCER", "sprite": "beauty.png", "team": [182], "rewards": {"balls": 2}, "levels": [39]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [675], "rewards": {"balls": 2}, "levels": [39]},
         {"name": "Fisher Marina", "class": "FISHER", "sprite": "fisherman.png", "team": [211, 771], "rewards": {"balls": 2}, "levels": [39, 40]},
         {"name": "Swimmer Jacob", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [91], "rewards": {"balls": 2}, "levels": [39]},
         {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [746, 321], "rewards": {"balls": 2}, "levels": [40, 40]},
@@ -1253,6 +1248,7 @@
     "ISLE_OF_ARMOR": {
       "version_pools": {"SWORD": {"GALAR_ISLE_OF_ARMOR_PERCENTAGES": "GALAR_ISLE_OF_ARMOR_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ISLE_OF_ARMOR_PERCENTAGES": "GALAR_ISLE_OF_ARMOR_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
       "area_type": "dungeon",
+      "early": {"until": "beat_galar_champion", "level": 16},
       "route_name": "Isle of Armor",
       "zones": [{"key": "fields_of_honor", "name": "Fields of Honor"}, {"key": "soothing_wetlands", "name": "Soothing Wetlands"}, {"key": "forest_of_focus", "name": "Forest of Focus"}, {"key": "challenge_road", "name": "Challenge Road"}, {"key": "potbottom_desert", "name": "Potbottom Desert"}],
       "region": "GALAR",
@@ -1273,19 +1269,43 @@
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
-        {"text": "MASTER DOJO", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Mustard: Welcome to the Master Dojo! I used to be the Galar Champion, you know.", "My students Klara and Avery will test you first. Beat them both!"], "flag": "met_mustard", "done": ["Mustard: Keep training, my student!"]}, "flag_condition": "not mustard_gave_kubfu"},
-        {"text": "DOJO TRIAL: KLARA", "action": "EVENT", "color": "GOLD", "event": {"requires": ["met_mustard"], "lines": ["Klara: Ugh, a new student? I'll show you who's top of the dojo!"], "battle": {"name": "Klara", "class": "DOJO_STUDENT", "sprite": "lass.png", "team": [2023, 110, 869], "levels": [66, 66, 68], "rewards": {"balls": 10}, "dialogue": {"player_won": ["Klara: No way! I'll get you next time!"]}}, "flag": "beat_klara_dojo"}, "condition": "met_mustard", "flag_condition": "not beat_klara_dojo"},
-        {"text": "DOJO TRIAL: AVERY", "action": "EVENT", "color": "GOLD", "event": {"requires": ["met_mustard"], "lines": ["Avery: Psychic power is the only true strength. Prepare yourself!"], "battle": {"name": "Avery", "class": "DOJO_STUDENT", "sprite": "psychic_m.png", "team": [2030, 64, 856], "levels": [66, 66, 68], "rewards": {"balls": 10}, "dialogue": {"player_won": ["Avery: Impossible... My mind was clouded."]}}, "flag": "beat_avery_dojo"}, "condition": "met_mustard", "flag_condition": "not beat_avery_dojo"},
-        {"text": "MUSTARD'S GIFT", "action": "EVENT", "color": "GOLD", "event": {"requires": ["beat_klara_dojo", "beat_avery_dojo"], "lines": ["Mustard: You beat them both! You've earned my most precious partner.", "This is Kubfu. Raise it well, then take it to one of the Towers of Two Fists."], "gift_pokemon": 891, "flag": "mustard_gave_kubfu"}, "condition": "beat_avery_dojo", "flag_condition": "not mustard_gave_kubfu"},
-        {"text": "TOWER OF DARKNESS", "action": "EVENT", "color": "GOLD", "event": {"requires": ["party_has:891"], "fail": ["The tower's door won't open. Mustard said only Kubfu can climb it.", "Kubfu has to be in your party. If it went to the PC, take it out first."], "lines": ["Kubfu climbs the Tower of Darkness, floor by floor, and reads the scroll at the top..."], "evolve": {"891": 8004}}, "condition": "mustard_gave_kubfu"},
-        {"text": "TOWER OF WATERS", "action": "EVENT", "color": "GOLD", "event": {"requires": ["party_has:891"], "fail": ["The tower's door won't open. Mustard said only Kubfu can climb it.", "Kubfu has to be in your party. If it went to the PC, take it out first."], "lines": ["Kubfu climbs the Tower of Waters, floor by floor, and reads the scroll at the top..."], "evolve": {"891": 8005}}, "condition": "mustard_gave_kubfu"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "MUSTARD'S FINAL TRIAL", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_mustard_final", "event": {"lines": ["Mustard: Time for your final trial. Show this old man everything!"], "flag": "defeated_mustard_final", "battle": {"name": "Dojo Master Mustard", "class": "DOJO_MASTER", "sprite": "mustard.png", "is_boss_battle": true, "team": [620, 405, 745, 823, 784], "levels": [73, 73, 75, 74, 75], "rewards": {"balls": 15}, "dialogue": {"intro": ["Mustard: Time for your final trial. Show this old man everything!"], "player_won": ["Mustard: Wonderful! You're a true master now!"]}}}, "condition": "mustard_gave_kubfu"},
-        {"text": "Battle Honey", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_honey", "event": {"lines": ["Honey: Mustard says you're special. Let's see, shall we?"], "flag": "defeated_honey", "battle": {"name": "Dojo Matron Honey", "class": "DOJO_MASTER", "sprite": "beauty.png", "is_boss_battle": true, "team": [242, 475, 758, 468], "levels": [60, 59, 58, 58], "rewards": {"balls": 10}, "dialogue": {"intro": ["Honey: Mustard says you're special. Let's see, shall we?"], "player_won": ["Honey: Oh my! You really are!"]}}}, "condition": "mustard_gave_kubfu"},
         {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
         {"text": "Wedgehurst Station", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "WEDGEHURST",
+        "can_fish": true
+    },
+    "ISLE_OF_ARMOR_NORTH": {
+      "version_pools": {"SWORD": {"GALAR_ISLE_OF_ARMOR_PERCENTAGES": "GALAR_ISLE_OF_ARMOR_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ISLE_OF_ARMOR_PERCENTAGES": "GALAR_ISLE_OF_ARMOR_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
+      "area_type": "dungeon",
+      "early": {"until": "beat_galar_champion", "level": 16},
+      "level": 60,
+      "route_name": "Isle of Armor (North)",
+      "zones": [{"key": "soothing_wetlands", "name": "Soothing Wetlands"}, {"key": "forest_of_focus", "name": "Forest of Focus"}, {"key": "challenge_road", "name": "Challenge Road"}, {"key": "potbottom_desert", "name": "Potbottom Desert"}, {"key": "honeycalm_island", "name": "Honeycalm Island"}],
+      "region": "GALAR",
+      "battle_type": "grass",
+      "backgrounds": { "main": "isle_of_armor.png" },
+      "min_rounds": 1,
+      "trainer_pool": [],
+      "wild_pool_percentages": "GALAR_ISLE_OF_ARMOR_PERCENTAGES",
+      "max_raid_den": {
+        "1": { "833": 35, "827": 35, "845": 15, "852": 10, "25-gmax": 5 },
+        "2": { "852": 35, "845": 35, "871": 15, "856": 10, "68-gmax": 5 },
+        "3": { "853": 35, "834": 35, "99": 15, "865": 10, "99-gmax": 5 },
+        "4": { "879": 35, "844": 35, "864": 15, "851": 10, "879-gmax": 5 },
+        "5": { "94": 35, "143": 35, "131": 15, "812": 5, "815": 3, "812-gmax": 4, "815-gmax": 3 }
+      },
+      "route_menu": [
+        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
+        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
+        {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
+        {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
+        {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
+        {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
+        {"text": "Fields of Honor", "action": "EXIT", "target_area": "ISLE_OF_ARMOR", "condition": "can_exit", "color": "RED"}
+      ],
+      "next_area": "ISLE_OF_ARMOR",
         "can_fish": true
     },
     "CROWN_TUNDRA": {
@@ -1450,7 +1470,7 @@
     {"id": "galar_m14", "type": "MAIN", "title": "The Captain's Table", "description": "Two badges. Sonia has a table booked at Hulbury's seafood restaurant, the Captain's Table.", "condition": {"required_region": "GALAR", "flag_not": "gl_hu_dinner", "region_badges_min": 2}, "completed_flag": "gl_hu_dinner", "target": "HULBURY", "steps": [{"area": "HULBURY", "room": "restaurant", "at": [10, 6], "label": "Sonia", "done": "gl_hu_dinner"}]},
     {"id": "galar_m15", "type": "MAIN", "title": "Galar Mine No. 2", "description": "The way on to Motostoke runs through Galar Mine No. 2, past Hulbury's harbour. Bede and Team Yell are in there.", "condition": {"required_region": "GALAR", "flag": "gl_hu_dinner", "flag_not": "gl_m2_kabu"}, "completed_flag": "gl_m2_kabu", "target": "GALAR_MINE_NO_2", "steps": [{"area": "GALAR_MINE_NO_2", "at": [33, 7], "label": "Bede", "done": "gl_bede_mine2"}, {"area": "GALAR_MINE_NO_2", "at": [29, 31], "label": "Team Yell", "done": "gl_m2_yell"}, {"area": "GALAR_MINE_NO_2", "at": [15, 48], "label": "Kabu", "done": "gl_m2_kabu"}]},
     {"id": "galar_m16", "type": "MAIN", "title": "Marnie", "description": "Out of the mine and back into Motostoke. A Trainer named Marnie is waiting at the Budew Drop Inn.", "condition": {"required_region": "GALAR", "flag": "gl_m2_kabu", "flag_not": "defeated_marnie_motostoke"}, "completed_flag": "defeated_marnie_motostoke", "target": "MOTOSTOKE", "steps": [{"area": "MOTOSTOKE", "room": "inn", "at": [9, 19], "label": "Marnie", "done": "defeated_marnie_motostoke"}]},
-    {"id": "galar_m17", "type": "MAIN", "title": "Kabu's Gym Mission", "description": "Motostoke Stadium's mission: three patches of grass, three Gym Trainers. Kabu, the Fire-type Leader, waits on the pitch.", "condition": {"required_region": "GALAR", "flag": "defeated_marnie_motostoke", "region_badges_less": 3}, "completed_badge": "FIRE", "target": "MOTOSTOKE", "steps": [{"area": "MOTOSTOKE", "room": "gym_front", "at": [7, 2], "label": "Sign up", "done": {"any": ["gym_trainer_MOTOSTOKE_0", "gym_trainer_MOTOSTOKE_1", "gym_trainer_MOTOSTOKE_2"]}}, {"area": "MOTOSTOKE", "room": "gym", "at": [18, 21], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_0"}, {"area": "MOTOSTOKE", "room": "gym", "at": [21, 17], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_1"}, {"area": "MOTOSTOKE", "room": "gym", "at": [22, 18], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_2"}, {"area": "MOTOSTOKE", "room": "gym_pitch", "at": [105, 73], "label": "Kabu", "done": "has_fire_badge"}], "reward": "Fire Badge"},
+    {"id": "galar_m17", "type": "MAIN", "title": "Kabu's Gym Mission", "description": "Motostoke Gym's mission: three patches of grass, three Gym Trainers. Kabu, the Fire-type Leader, waits on the pitch.", "condition": {"required_region": "GALAR", "flag": "defeated_marnie_motostoke", "region_badges_less": 3}, "completed_badge": "FIRE", "target": "MOTOSTOKE", "steps": [{"area": "MOTOSTOKE", "room": "gym_front", "at": [7, 2], "label": "Sign up", "done": {"any": ["gym_trainer_MOTOSTOKE_0", "gym_trainer_MOTOSTOKE_1", "gym_trainer_MOTOSTOKE_2"]}}, {"area": "MOTOSTOKE", "room": "gym", "at": [18, 21], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_0"}, {"area": "MOTOSTOKE", "room": "gym", "at": [21, 17], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_1"}, {"area": "MOTOSTOKE", "room": "gym", "at": [22, 18], "label": "Gym Trainer", "done": "gym_trainer_MOTOSTOKE_2"}, {"area": "MOTOSTOKE", "room": "gym_pitch", "at": [105, 73], "label": "Kabu", "done": "has_fire_badge"}], "reward": "Fire Badge"},
     {"id": "galar_m18", "type": "MAIN", "title": "The Wild Area North", "description": "Three badges. North of Motostoke, the Wild Area's northern half runs up to the Hammerlocke Hills.", "condition": {"required_region": "GALAR", "flag_not": "gl_wn_bede", "region_badges_min": 3}, "completed_flag": "gl_wn_bede", "target": "WILD_AREA_NORTH", "steps": [{"area": "WILD_AREA_NORTH", "at": [178, 42], "label": "Bede", "done": "gl_wn_bede"}]},
     {"id": "galar_m19", "type": "MAIN", "title": "Hammerlocke", "description": "The old castle city, and Raihan's. Chairman Rose is here, and Sonia is researching in the Vault.", "condition": {"required_region": "GALAR", "flag": "gl_wn_bede", "flag_not": "gl_hl_sonia"}, "completed_flag": "gl_hl_sonia", "target": "HAMMERLOCKE", "steps": [{"area": "HAMMERLOCKE", "at": [85, 40], "label": "Chairman Rose", "done": "gl_hl_rose"}, {"area": "HAMMERLOCKE", "room": "stadium", "at": [7, 23], "label": "The stadium", "done": "gl_hl_stadium"}, {"area": "HAMMERLOCKE", "at": [55, 21], "label": "Leon", "done": "gl_hl_leon"}, {"area": "HAMMERLOCKE", "room": "vault", "at": [9, 8], "label": "Sonia in the Vault", "done": "gl_hl_sonia"}]},
     {"id": "galar_m20", "type": "MAIN", "title": "Route 6", "description": "Hammerlocke's west gate opens onto Route 6, a dusty road through the hills. Team Yell are out again.", "condition": {"required_region": "GALAR", "flag": "gl_hl_sonia", "flag_not": "gl_r6_opal"}, "completed_flag": "gl_r6_opal", "target": "GALAR_ROUTE_6", "steps": [{"area": "GALAR_ROUTE_6", "at": [19, 53], "label": "Team Yell", "done": "gl_r6_yell_1"}, {"area": "GALAR_ROUTE_6", "at": [19, 53], "label": "Team Yell", "done": "gl_r6_yell_2"}, {"area": "GALAR_ROUTE_6", "at": [17, 53], "label": "An old woman", "done": "gl_r6_opal"}]},
@@ -1459,7 +1479,7 @@
     {"id": "galar_m23", "type": "MAIN", "title": "The Mural", "description": "Four badges. Up the west stairs in Stow-on-Side, Bede is doing something to the old mural.", "condition": {"required_region": "GALAR", "flag_not": "saw_stow_murals", "region_badges_min": 4}, "completed_flag": "saw_stow_murals", "target": "STOW_ON_SIDE", "steps": [{"area": "STOW_ON_SIDE", "at": [12, 12], "label": "Bede", "done": "defeated_bede_stow"}, {"area": "STOW_ON_SIDE", "at": [12, 12], "label": "The mural", "done": "saw_stow_murals"}]},
     {"id": "galar_m24", "type": "MAIN", "title": "Opal's Gym Mission", "description": "Through the glowing Glimwood Tangle to Ballonlea. Opal, the Fairy-type Leader, quizzes her Challengers while they battle.", "condition": {"required_region": "GALAR", "flag": "saw_stow_murals", "region_badges_less": 5}, "completed_badge": "FAIRY", "target": "BALLONLEA", "steps": [{"area": "BALLONLEA", "room": "stadium", "at": [13, 10], "label": "Sign up", "done": {"any": ["gym_trainer_BALLONLEA_0", "gym_trainer_BALLONLEA_1", "gym_trainer_BALLONLEA_2"]}}, {"area": "BALLONLEA", "room": "gym", "at": [26, 22], "label": "Gym Trainer", "done": "gym_trainer_BALLONLEA_0"}, {"area": "BALLONLEA", "room": "gym_2", "at": [26, 22], "label": "Gym Trainer", "done": "gym_trainer_BALLONLEA_1"}, {"area": "BALLONLEA", "room": "gym_3", "at": [26, 22], "label": "Gym Trainer", "done": "gym_trainer_BALLONLEA_2"}, {"area": "BALLONLEA", "room": "gym_pitch", "at": [104, 74], "label": "Opal", "done": "has_fairy_badge"}], "reward": "Fairy Badge"},
     {"id": "galar_m25", "type": "MAIN", "title": "Back to Hammerlocke", "description": "Five badges. Opal has a ride waiting outside the stadium, and business in Hammerlocke.", "condition": {"required_region": "GALAR", "flag_not": "gl_hl_opal", "region_badges_min": 5}, "completed_flag": "gl_hl_opal", "target": "HAMMERLOCKE", "steps": [{"area": "BALLONLEA", "at": [16, 8], "label": "Opal", "done": "gl_bl_ride"}, {"area": "HAMMERLOCKE", "at": [85, 40], "label": "Hammerlocke", "done": "gl_hl_opal"}]},
-    {"id": "galar_m26", "type": "MAIN", "title": "Route 7", "description": "West of Hammerlocke, Route 7 crosses the old bridge. Hop is waiting on it.", "condition": {"required_region": "GALAR", "flag": "gl_hl_opal", "flag_not": "defeated_hop_route7"}, "completed_flag": "defeated_hop_route7", "target": "GALAR_ROUTE_7", "steps": [{"area": "GALAR_ROUTE_7", "at": [23, 20], "label": "Hop", "done": "defeated_hop_route7"}]},
+    {"id": "galar_m26", "type": "MAIN", "title": "Route 7", "description": "East of Hammerlocke, Route 7 crosses the old bridge. Hop is waiting on it.", "condition": {"required_region": "GALAR", "flag": "gl_hl_opal", "flag_not": "defeated_hop_route7"}, "completed_flag": "defeated_hop_route7", "target": "GALAR_ROUTE_7", "steps": [{"area": "GALAR_ROUTE_7", "at": [23, 20], "label": "Hop", "done": "defeated_hop_route7"}]},
     {"id": "galar_m27", "type": "MAIN", "title": "To Circhester", "description": "Route 8's ruins and the snow of Steamdrift Way lead to Circhester, the hot-spring town.", "condition": {"required_region": "GALAR", "flag": "defeated_hop_route7", "flag_not": "gl_ci_hop"}, "completed_flag": "gl_ci_hop", "target": "CIRCHESTER", "steps": [{"area": "CIRCHESTER", "room": "gym_front", "at": [14, 14], "label": "Hop", "done": "gl_ci_hop"}]},
     {"id": "galar_m28", "type": "MAIN", "title": "Melony's Gym Mission", "description": "Circhester Stadium's mission: four Gym Trainers and a tricky floor. Melony, the Ice-type Leader, waits on the pitch.", "condition": {"required_region": "GALAR", "flag": "gl_ci_hop", "region_badges_less": 6}, "completed_badge": ["ICE", "ROCK"], "target": "CIRCHESTER", "steps": [{"area": "CIRCHESTER", "room": "gym_front", "at": [13, 10], "label": "Sign up", "done": {"any": ["gym_trainer_CIRCHESTER_0", "gym_trainer_CIRCHESTER_1", "gym_trainer_CIRCHESTER_2", "gym_trainer_CIRCHESTER_3"]}}, {"area": "CIRCHESTER", "room": "gym", "at": [13, 132], "label": "Gym Trainer", "done": "gym_trainer_CIRCHESTER_0"}, {"area": "CIRCHESTER", "room": "gym", "at": [3, 94], "label": "Gym Trainer", "done": "gym_trainer_CIRCHESTER_1"}, {"area": "CIRCHESTER", "room": "gym", "at": [15, 91], "label": "Gym Trainer", "done": "gym_trainer_CIRCHESTER_2"}, {"area": "CIRCHESTER", "room": "gym", "at": [8, 49], "label": "Gym Trainer", "done": "gym_trainer_CIRCHESTER_3"}, {"area": "CIRCHESTER", "room": "gym_pitch", "at": [103, 73], "label": "Melony", "done": "world:galar_story:badge_circhester"}], "reward": "Circhester's Gym Badge"},
     {"id": "galar_m29", "type": "MAIN", "title": "The Hero's Bath", "description": "Six badges. Hop and Sonia are at Circhester's restaurant, and then there's the Hero's Bath to see.", "condition": {"required_region": "GALAR", "flag_not": "defeated_hop_circhester", "region_badges_min": 6}, "completed_flag": "defeated_hop_circhester", "target": "CIRCHESTER", "steps": [{"area": "CIRCHESTER", "room": "restaurant", "at": [8, 12], "label": "Hop and Sonia", "done": "gl_ci_restaurant"}, {"area": "CIRCHESTER", "at": [21, 17], "label": "The Hero's Bath", "done": "saw_circhester_monument"}, {"area": "CIRCHESTER", "at": [21, 17], "label": "Hop", "done": "defeated_hop_circhester"}]},
@@ -1505,7 +1525,8 @@
   "GALAR_ROUTE_10_PERCENTAGES": {"583": 14, "2026": 10, "613": 10, "459": 10, "872": 10, "362": 5, "584": 5, "600": 5, "112": 5, "2034": 5, "215": 5, "884": 5, "460": 5, "614": 5, "874": 2, "875": 2},
   "GALAR_ROUTE_10_SWORD_PERCENTAGES": {"583": 14, "2026": 10, "613": 10, "459": 10, "872": 10, "362": 5, "584": 5, "600": 5, "112": 5, "2034": 5, "215": 5, "884": 5, "460": 5, "614": 5, "874": 4},
   "GALAR_ROUTE_10_SHIELD_PERCENTAGES": {"583": 14, "2026": 10, "613": 10, "459": 10, "872": 10, "362": 5, "584": 5, "600": 5, "112": 5, "2031": 5, "215": 5, "884": 5, "460": 5, "614": 5, "875": 4},
-  "GALAR_SLUMBERING_WEALD_PERCENTAGES": {"819": 11, "821": 11, "824": 11, "736": 11, "2025": 11, "517": 11, "826": 11, "823": 11, "163": 5, "12": 5, "2038": 5},
+  "GALAR_SLUMBERING_WEALD_PERCENTAGES": {"2025": 30, "517": 25, "823": 20, "826": 15, "12": 5, "2038": 5},
+  "GALAR_SLUMBERING_WEALD_EARLY_PERCENTAGES": {"819": 50, "821": 20, "163": 15, "824": 10, "736": 5},
   "GALAR_WILD_AREA_PERCENTAGES": {"659": 9, "660": 6, "760": 6, "761": 6, "519": 5, "278": 5, "43": 4, "572": 4, "270": 4, "622": 4, "194": 4, "521": 4, "66": 4, "434": 4, "406": 4, "759": 4, "822": 4, "425": 3, "98": 3, "164": 3, "535": 2, "95": 2, "830": 2, "520": 2, "762": 1, "341": 1, "832": 1, "436": 1, "561": 1},
   "GALAR_WILD_AREA_SWORD_PERCENTAGES": {"659": 9, "660": 6, "760": 6, "761": 6, "519": 5, "278": 5, "43": 4, "572": 4, "273": 4, "622": 4, "194": 4, "521": 4, "66": 4, "434": 4, "406": 4, "759": 4, "822": 4, "425": 3, "98": 3, "164": 3, "535": 2, "95": 2, "830": 2, "520": 2, "762": 1, "341": 1, "832": 1, "436": 1, "561": 1},
   "GALAR_WILD_AREA_SHIELD_PERCENTAGES": {"659": 9, "660": 6, "760": 6, "761": 6, "519": 5, "278": 5, "43": 4, "572": 4, "270": 4, "622": 4, "194": 4, "521": 4, "66": 4, "434": 4, "406": 4, "759": 4, "822": 4, "425": 3, "98": 3, "164": 3, "535": 2, "95": 2, "830": 2, "520": 2, "762": 1, "341": 1, "832": 1, "436": 1, "561": 1},

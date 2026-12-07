@@ -49,6 +49,15 @@ for _nm, _want in (("Gym Trainer Lewis", [(872, 38)]), ("Gym Trainer Liana", [(9
     if type(cur).__name__ in BATTLES:
         win(cur)
     settle(200)
+_ca = ci["rooms"]["gym"]["art"]   # (12-07, Jordan: build the pitfalls - Shield's own holes, hidden; fall, and back to that field's start)
+_pits = [(x, y) for y, row in enumerate(_ca) for x, c in enumerate(row) if c == "m"]
+_pit = next(((x, y) for x, y in _pits if 74 <= y <= 109 and _ca[y + 1][x] == "."), None)
+check(len(_pits) >= 40 and _pit, f"Shield's pitfalls in the hall ({len(_pits)}; one in the second field: {_pit})")
+if _pit:
+    t = town("CIRCHESTER", (_pit[0], _pit[1] + 1), room="gym"); settle(100)
+    g.current_state.step(0, -1); settle(200)
+    check(tuple(g.current_state.player) == (12, 109) and any("pitfall" in str(l) for l in said[-3:]),
+          f"step on one: you fall, and climb back to the second field's start ({tuple(g.current_state.player)}, {said[-2:]})")
 t = town("CIRCHESTER", (12, 6), room="gym"); settle(500)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"the fields' end: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")

@@ -139,6 +139,10 @@ def gym_aces(region):
 def canon_area_level(game, area_key):
     """The area's own level (its "level" key, else area_levels.json), canon to its region's game."""
     area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
+    from src.world import version_pools as _vp   # (an "early" visit: its own level till the flag - the Slumbering Weald, Galar 12-07)
+    _e = _vp.early(getattr(game, "story_manager", None), area)
+    if _e and _e.get("level"):
+        return int(_e["level"])
     return int(area["level"]) if area.get("level") else int(_area_levels(game).get(area_key, START_LEVEL + 2))
 
 
