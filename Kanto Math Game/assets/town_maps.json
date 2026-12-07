@@ -2636645,8 +2636645,8 @@
     "art": [
      "cccccccccccccc",
      "cc.ccc..c....c",
-     "c.........N..c",
-     "c............c",
+     "c......N..N..c",
+     "c.N..........c",
      "c.....N......c",
      "c...N.......cc",
      "ccccccccccv.cc",
@@ -2636672,6 +2636672,42 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Ticket man",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ticket man: That Slowpoke's been dozing on the platform all week - the trains can't get past! Could you catch it for us? It'll keep wandering back till somebody does."
+        ]
+       },
+       "_look": "sheet:kx_worker_2.png",
+       "condition": [
+        "gl_registered",
+        "not:gl_ioa_slowpoke"
+       ]
+      },
+      {
+       "text": "Ticket man",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_2.png",
+       "event": {
+        "lines": [
+         "Ticket man: You caught the Slowpoke! The line's clear, thank you.",
+         "Ticket man: Oh, you've an Armor Pass! The train to the Isle of Armor leaves right away. All aboard!"
+        ],
+        "travel": "ISLE_OF_ARMOR",
+        "land": [
+         "station",
+         10,
+         5
+        ]
+       },
+       "condition": [
+        "gl_ioa_slowpoke"
+       ]
+      }
+     ],
      [
       {
        "text": "Station staff",
@@ -2636729,6 +2636765,28 @@
        ]
       }
      ],
+     {
+      "text": "Slowpoke",
+      "action": "EVENT",
+      "_look": "mon:2022",
+      "event": {
+       "lines": [
+        "(A Slowpoke with a yellow-tipped head is lazing on the platform, blocking the trains...)",
+        "(It yawns and turns to face you!)"
+       ],
+       "world": "galar_story",
+       "wild_fixed": [
+        2022,
+        12
+       ],
+       "catch_flag": "gl_ioa_slowpoke"
+      },
+      "condition": [
+       "gl_registered",
+       "not:gl_ioa_slowpoke"
+      ],
+      "no_tag": true
+     },
      {
       "text": "Mum",
       "action": "EVENT",
@@ -2706144,6 +2706202,1907 @@
   },
   "labels": {
    "stadium": "WYNDON STADIUM"
+  }
+ },
+ "ISLE_OF_ARMOR": {
+  "art": [
+   "ooooooooooooooooooooooooooooooooooo...............ccccccccccccccccccccccccccccccccccccooooo^^^^^ccc^^^^^^^oooooocccccccccccccccccccccccccccccccccccccccccccccc^^^^^^^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooo.................ccccccccccccccccccccccccccccccccccooooo.....ccc......ooooooccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooo..................cccccccccccccccccccccccccccccccccooooo.....ccc......ooooocccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooo....................cccccccccccccccccccccccccccccccooooo.....ccc......ooooocccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooo...................cccccccccccccccccccccccccccccccooooo.....ccc......oooooccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooo...................ccccccccccccccccccccccccccccccooooo.....ccc......oooooccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooo...................cccccccccccccccccccccccccccccoooooo.....cccc.....ooooocccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooo....................cccccccccccccccccccccccccccooooo.....cccccc....oooooccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooo...................ccccccccccccccccccccccccccooooo.....cccccccc...oooocccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooo...................ccccccccccccccccccccccccooooo......ccccccccc..ooooocccccccccccccccccccccccccccccccccccccccccc..............ccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooo................ccccccccccccccccccccccccooooo.....ccccccccccc.ooooooccccccccccccccccccccccccccccccccccccccccc..............ccccccc....cccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooo..............ccccccccccccccccccccccoooooo.....ccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccc.............ccccc...c....cccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo..............ccccccccccccccccccccoooooo.....cccccccccccccoooooooccccccccccccccccccccccccccccccccccccccccc.............c...............cccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooo.............ccccccccccccccccccccooooo......ccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccc............c................ccccccccccccccccc..cccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooo.............cccccccccccccccccccoooooo.......cccccccccccccoooooooccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccc.....ccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccoooooo...........c.c.cccccccooooooccccccccccccccccccccccccccccccccccccccccccc...........c..............D...cccccccc.........cccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo..........occccccccccccccccccoooooo................ccccccoooooocccccccccccccccccccccccccccccccccccccccccccc..........c....................cccc............cccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo........coccccccccccccccccoooooo..................ccccccooooooccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......ooccccccccccccccoooooo...................ccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........c.....................................cccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooccccccccccccooooooo.................ccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc..........ccc....................................ccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooo..............cccccccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.............c.............c....................ccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooooooo.............cccccccccccccccoooooocc....ccccccccccccccccccccccccccccccccccccccc...............cc................................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooooooo.............cccccccccccccccccooooo.......ccccccccccccccccccccccccccccccccccccccc...................c...........................cccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocooooooooooc............ccccccccccccccccccooooo...c...ccccccccccccccccccccccccccccccccccccccc...................c...........................ccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooo.............cccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccc.................c............................ccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooc.....cooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccc................cc............................ccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooo.......coooooooooooooooooooooooooooooooooooooooooc........ccccccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccc.................................cc...........cccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooc........ooooooooooooooooooooooooooooooooooooooooc......ccccccccccccccccccccccccccccccoooooooccccccccccccccccccccccccccccccccccccccccccc...............c...............cc..c..........ccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooocc.........cooooooooooooooooooooooooooooooooooooooo......ccccccccccccccccccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccc...............c............cc....c...........ccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooccc.............coooooooooooooooooooooooooooooooooooooo......ccccccccccccccccccccccccccccccccccooooooooooccccccccccccccccccccccccccccccccccccccc................c.........cc.......c............cooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooo...................oooooooooooooooooooooooooooooooooooooo.....ccccccccccccccccccccccccccccccccccccooooooooooooccccccccccccccccccccccccccccccccccc..................c.......c.........cc............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooc....................ooooooooooooooooooooooooooooooooooooo.....ccccccccccccccccccccccccccccccccccccccoooooooooooooccccccccccccccccccccccccccccccccc....................ccccc.............cccc........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooocc........cc..........cooooooooooooooooooooooooooooooooooooo.....cccccccccccccccccccccccccccccccccccccccccooooooooooooooccccccccccccccccccccccccccccc.........................................c........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooc.......cccccc.........coooooooooooooooooooooooooooooooooooo......ccccccccccccccccccccccccccccccccccccccccccccoooooooooooocccccccccccccccccccccccccccc..........................................c.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooc.......cccccccc........oooooooooooooooooooooooooooooooooooc......cccccccccccccccccccccccccccccccccccccccccccccccooooooooooooccccccccccccccccccccccccc...........................................c.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooo........cccccccc.......coooooooooooooooooooooooooooooooooo........cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooocccccccccccccccccccccccc...........................................cc.....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooo........ccccccccc......coooooooooooooooooooooooooooooooooo........cccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooccccccccccccccccccccccc............................................c.....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooo.......ccccccccccc....coooooooooooooooooooooooooooooooooo.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooccccccccccccccccccccc....................................ccc.....cc..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooc.......ccccccccccc....coooooooooooooooooooooooooooooooo...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccccc.................................ccccccc.....coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooocc.......ccccccccccc.....ooooooooooooooooooooooooooooooo...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccc................................cccccccccc....coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooo..cc.......ccccccccccc.....oooooooooooooooooooooooooooooc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooccccccccccccccccc...............................ccccccccccc....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooo..cc........ccccccccc.....coooooooooooooooooooooooooooo.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccc..............................cccccccccccc....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo....c.........ccccccc......coooooooooooooooooooooooooo..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccc...............................cccccccccccc...cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.....cc...................cooooooooooooooooooooooooo...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooccccccccccc................................ccccccccccc...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.......ccc................coooooooooooooooooooooooo...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooocccccccc............cco..c..............cccccccccc....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.........................coooooooooooooooooooooooo...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooo...........ooooo..oooc............cccccccc....coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.........................cooooooooooooooooooooooo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooc.oooooooooooo..ooooooc............ccc......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.........................oooooooooooooooooooooooo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooo..oooooooc....................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo........................cooooooooooooooooooooooo.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooo..oooooooo....................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo..................cc....oooooooooooooooooooooooo................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooo..cooooooooo...................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo................cc.cc..cooooooooooooooooooooooo.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooo..ooooooooocccc..cccoooooooo.................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo..........c....c.....ccoooooooooooooooooooooooo.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c...cooooc\"\"\"\".......cooooooooo...............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooo.........c....cc.......oooooooooooooooooooooooo.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c...c.\"\"\"\"\"\"\"\".........oooooooooc............coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooo........c...cc........ooooooooooooooooooooooo.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...cc.\"\"\"\"\"\"\"..........oooooooooc..........ccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooo........c..cc........oooooooooooooooooooooooo.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c...cc...\"\"\"\"\"..........oooooooooooc........ccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooo.......ccc.........ooooooooooooooooooooooooo.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"...c....c...\"\"\"\"\"..........coooooooooooooc....cccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooo................ooooooooooooooooooooooooooo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"..c....c...\"\"\"\"\"............oooooooooooooc..cccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooo............oooooooooooooooooooooooooooo.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\".c....c...\"\"\"\"\".............ooooooooooooooccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooo........ooooooooooooooooooooooooooooooo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\".c....c...\"\"\"\"\"..............oooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......\"\"\"\"\"\"........\"\"\"\"...coooooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"......\"\"\"\"\"\"\"\"...oooooooooooooooooooooooooooooooooooooooooooooo......ooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"...coooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"......\"\"\"\"\"....\"\"\"\"\"\".\"\"\"\".....coooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\"........\"\"\".....\"\"\"\"\"\"..\"\"\".......ooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................\"\"\"\"\"..\"\"\".......coooooooooooooooooooooooooooooooooooooooo......ooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccc...............\"\"\"\"\"\"\"\"\"\"........cooooooooooooooooooooooooooooooooooooooooo..ooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"ccccccc...............c\"ccc\"\"\"\"\"........coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo........oocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"ccccccccc.............ccccccc\"\"\"........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"cccccccccc...........ccccccccc\"........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"cccccccccc..........cccccccccc........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooo.....ooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccccccc...........ccccccccc.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo..oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"ccccccccc............ccccoooo........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....\"\"\"\"\"\".c..................coooc........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....\"\"\"\"\"\"..................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"...................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\".................................coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"..............................coooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".............................cooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"..\".............................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"..................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"...\"\"\"\"\"\"\"...................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...\"\"\"\"\"\"....................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccAD......\"\"\"\"\"\"\"..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooocc...........\"\"\"\"\"\".......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooo..............\"\"\"\"\"\"......................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooo................\"\"\"\"\"...............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooo................\"\"\"\"\"............................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooo..................\"\"\"\"........................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooo.............................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooc.............................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooo\"\"ooooooc................................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooo\"\"\"\"\"\"......................................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooo...\"\"\"\"\".............oooo......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooo........................oooo.....................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooc.......................ooooooo....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooc.............ooooooooooooooooooo.................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooo\"\"\"\"..............oooooooooooooooooooooo...........................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooo\"\"\"\"\".........oooooooooooooooooooooooooooooo.....................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooo.\"\"\"\"\".......ooooooooooooooooooooooooooooooooooo................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooo.\"\"\"\"\".......oooooooooooooooooooooooooooooooooooooooo....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooo..\"\"\"\"\".......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   ".....ooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooo..............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "......coooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooo..............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "........ooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooo...............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   ".........ooooooooooooooooooooccccccccccccccccccccccccccccccccccccccoooooooooo..............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   ".........ooooooooooooooooooooooooooooooooooooooooccccccccccccccccccooooooooooo..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..oooooooooooooooooooooooooooooooooooooooooooooooo......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooooo..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooo.............ooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooo...............ooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......ooooooooooooooooooooooooooooooooooooooooo.................oooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....oooooooooooooooooooooooooooooooooooooooooo..................ooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooooooooo...................ooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...................ooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...................ooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...................oooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..................oooooooooooooooooooooooooooooooooooooooooooooooooo"
+  ],
+  "exits": {
+   "^": "ISLE_OF_ARMOR_NORTH"
+  },
+  "buildings": {
+   "A": "station",
+   "B": "dojo"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_ISLE_OF_ARMOR_SOUTH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "91,0": [
+    71,
+    253
+   ],
+   "92,0": [
+    72,
+    253
+   ],
+   "93,0": [
+    73,
+    253
+   ],
+   "94,0": [
+    74,
+    253
+   ],
+   "95,0": [
+    75,
+    253
+   ],
+   "99,0": [
+    79,
+    253
+   ],
+   "100,0": [
+    80,
+    253
+   ],
+   "101,0": [
+    81,
+    253
+   ],
+   "102,0": [
+    82,
+    253
+   ],
+   "103,0": [
+    83,
+    253
+   ],
+   "104,0": [
+    84,
+    253
+   ],
+   "105,0": [
+    85,
+    253
+   ],
+   "158,0": [
+    138,
+    253
+   ],
+   "159,0": [
+    139,
+    253
+   ],
+   "160,0": [
+    140,
+    253
+   ],
+   "161,0": [
+    141,
+    253
+   ],
+   "162,0": [
+    142,
+    253
+   ],
+   "163,0": [
+    143,
+    253
+   ],
+   "164,0": [
+    144,
+    253
+   ],
+   "165,0": [
+    145,
+    253
+   ],
+   "166,0": [
+    146,
+    253
+   ]
+  },
+  "cam": {
+   "dist": 8.5,
+   "pitch": 15.0,
+   "zones": []
+  },
+  "inside": {
+   "129,82": "station",
+   "183,15": "dojo"
+  },
+  "rooms": {
+   "station": {
+    "art": [
+     "cccccccccccccc",
+     "cc......c....c",
+     "c.N....N..N..c",
+     "c............c",
+     "c...N........c",
+     "c...........cc",
+     "ccccccccccv.cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:129,82"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_ARMOR_STATION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gentleman: The whole island's a training ground. Even the Pokemon here look like they've been doing push-ups!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Ticket man",
+      "action": "EVENT",
+      "_look": "sheet:kx_worker_2.png",
+      "event": {
+       "lines": [
+        "Ticket man: Back to the mainland? All aboard for Wedgehurst!"
+       ],
+       "travel": "WEDGEHURST",
+       "land": [
+        "station",
+        10,
+        5
+       ]
+      },
+      "condition": []
+     }
+    ],
+    "edge_to": {},
+    "cam": {
+     "pitch": 10.0,
+     "zones": [
+      {
+       "pitch": [
+        10.0,
+        10.0
+       ],
+       "pri": 1,
+       "tris": [
+        [
+         [
+          0.077,
+          7.276,
+          0.0
+         ],
+         [
+          14.111,
+          7.276,
+          0.0
+         ],
+         [
+          0.077,
+          5.493,
+          0.0
+         ]
+        ],
+        [
+         [
+          0.077,
+          5.493,
+          0.0
+         ],
+         [
+          14.111,
+          7.276,
+          0.0
+         ],
+         [
+          14.111,
+          5.493,
+          0.0
+         ]
+        ],
+        [
+         [
+          0.077,
+          5.493,
+          0.0
+         ],
+         [
+          14.111,
+          5.493,
+          0.0
+         ],
+         [
+          0.077,
+          2.28,
+          0.5
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "dojo": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc....................................cccccccccc",
+     "cc..................^.................cccccccccc",
+     "ccccccccccc..c..............cccccccccccccccccccc",
+     "ccccccccccc..................ccccccccccccccccccc",
+     "ccccccccccc..................ccccccccccccccccccc",
+     "ccccccccccc..................ccccccccccccccccccc",
+     "ccccc......c...c.........c..cccccccccccccccccccc",
+     "ccccc......c...c.............ccccccccccccccccccc",
+     "ccccc........................cccccc.ccccccc.cccc",
+     "ccccc..cc....................cccccc.........cccc",
+     "ccccc..c.....................c.....c..ccc...cccc",
+     "ccccc..c....................cc........ccc...cccc",
+     "ccccc..c...c................cc.........cc..ccccc",
+     "ccccc..c...c...c.........c..cccccc.....cc...cccc",
+     "ccccc..c...cc.....................c.........cccc",
+     "cccccc.cc.................................c.cccc",
+     "cccccc....................................c.cccc",
+     "ccccc.....................................c.cccc",
+     "ccccccccccccccccccc.v.cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:183,15",
+     "^": "ROOM:court"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_MASTER_DOJO.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 16.5,
+     "zones": [
+      {
+       "pitch": [
+        16.5
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          2.912,
+          22.536,
+          0.0
+         ],
+         [
+          44.643,
+          22.536,
+          0.0
+         ],
+         [
+          2.912,
+          -1.84,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "court": {
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................ccc",
+     "cccccccc.........................................cccc........................................................cccc................................................cc",
+     "cccccc..................................c.cc..........................................................................cc.c.......................................cc",
+     "cccc...........................cccc............................................................................................cccc..............................cc",
+     "cc.....................cc................................................................................................................cc......................cc",
+     "c..................c..........................................................................................................................c..................cc",
+     "c................................................................................................................................................................cc",
+     "c...............c................................................................................................................................c...............cc",
+     "c..............c..................................................................................................................................c..............cc",
+     "c.............c....................................................................................................................................c.............cc",
+     "c............c......................................................................................................................................c............cc",
+     "c...........c........................................................................................................................................c...........cc",
+     "c..........c..........................................................................................................................................c..........cc",
+     "c.........c............................................................................................................................................c.........cc",
+     "c........c..............................................................................................................................................c........cc",
+     "c.......c................................................................................................................................................c.......cc",
+     "c................................................................................................................................................................cc",
+     "c......c..................................................................................................................................................c......cc",
+     "c................................................................................................................................................................cc",
+     "c.....c....................................................................................................................................................c.....cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c....c......................................................................................................................................................c....cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c...c........................................................................................................................................................c...cc",
+     "c................................................................................................................................................................cc",
+     "c..c..........................................................................................................................................................c..cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c.c............................................................................................................................................................c.cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c..c..........................................................................................................................................................c..cc",
+     "c................................................................................................................................................................cc",
+     "c...c........................................................................................................................................................c...cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c....c......................................................................................................................................................c....cc",
+     "c................................................................................................................................................................cc",
+     "c................................................................................................................................................................cc",
+     "c.....c....................................................................................................................................................c.....cc",
+     "c................................................................................................................................................................cc",
+     "c......c..................................................................................................................................................c......cc",
+     "c................................................................................................................................................................cc",
+     "c.......c................................................................................................................................................c.......cc",
+     "c........c..............................................................................................................................................c........cc",
+     "c.........c............................................................................................................................................c.........cc",
+     "c..........c..........................................................................................................................................c..........cc",
+     "c...........c........................................................................................................................................c...........cc",
+     "c............c......................................................................................................................................c............cc",
+     "c.............c....................................................................................................................................c.............cc",
+     "c..............c..................................................................................................................................c..............cc",
+     "c...............c................................................................................................................................c...............cc",
+     "c................................................................................................................................................................cc",
+     "c..................c..........................................................................................................................c..................cc",
+     "cc.....................cc................................................................................................................cc......................cc",
+     "cccc...........................cccc............................................................................................cccc..............................cc",
+     "cccccc..................................c.cc..........................................................................cc.c.....................................cccc",
+     "cccccccc.........................................cccc........................................................cccc.............................................ccccc",
+     "ccccccccccccccccc.....................................cccccccccccccccccccccccc......cccccccccccccccccccccccc....................................ccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...^..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:dojo"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_MASTER_DOJO_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 10.65,
+     "zones": [
+      {
+       "pitch": [
+        4.0,
+        17.3
+       ],
+       "pri": 1,
+       "tris": [
+        [
+         [
+          76.86,
+          91.647,
+          1.0
+         ],
+         [
+          84.86,
+          91.647,
+          1.0
+         ],
+         [
+          76.86,
+          79.917,
+          1.0
+         ]
+        ],
+        [
+         [
+          76.86,
+          79.917,
+          1.0
+         ],
+         [
+          84.86,
+          91.647,
+          1.0
+         ],
+         [
+          84.86,
+          79.917,
+          1.0
+         ]
+        ],
+        [
+         [
+          76.86,
+          143.962,
+          0.0
+         ],
+         [
+          84.86,
+          143.962,
+          0.0
+         ],
+         [
+          76.86,
+          108.062,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   }
+  },
+  "labels": {
+   "station": "ARMOR STATION",
+   "dojo": "MASTER DOJO"
+  }
+ },
+ "ISLE_OF_ARMOR_NORTH": {
+  "art": [
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....oooooooooo....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooo.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...........oooo...........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............ooo............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.........................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.ooooo...................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....ooooo...............ooooo....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........oo................ooo........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........o.................o..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooo...............ooo.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccc............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooo..................oooo...oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo....................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccc.................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccc.........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccc.............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccc.................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccc...................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccc.....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccc.......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............oo.............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............ooo...........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc.........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............ooo...........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........ooooo.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......ooooooooo.....ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..ooooooooooooo..ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccc...............................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc..................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccc..................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccc....................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc....................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........ooocccccccccccccccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...........cccccccccccccccccccccccccc........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.............ccccccccccccccccccccccccccc........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..............cccccccccccccccccccccccccccc.........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo................cccccccccccccccccccccccccccc.........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccooooooooooooooooooooooooooo..................ccccccccccccccccccccccccccc..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccoooooooocccoooooooo....................ccccccccccccccccccccccccccc..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccooooooccccooooooo....................cccccccccccccccccccccccccccc..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccoooooccccoooooo.....................ccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccoooooccccoooooc.....................ccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccoooooccccoooccc.....................ccccccccccccccccccccccccccc..........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccoooocccccccccc.....................cccccccccccccccccccccccccccc.........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooocccccccccc.....................cccccccccccccccccccccccccccc.........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccoooocccccccccc.....................ccccccccccccccccccccccccccccc.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccooooccccccccccc.....................ccccccccccccccccccccccccccccccc.....................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccooooccccccccccc.....................ccccccccccccccccccccccccccccccc.....................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccooooccccccccccc.....................cccccccccccccccccccccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccocccc..cooooooooocccccccccc.......................ccccccccccccccccccccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccoo.......ooooooooccccccccccc.......................cccccccccccccccccccccccccccc.......cc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooo.....ooooooooocccccccccc.........................cccccccccccccccccccccccccc.......ccc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooooooooooooooooooccccccccc.................cccc.....cccccccccccccccccccccccccc.....cccccccc..........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccooooooooooooooooooooo.ccccccccc................cccccc.....ccccccccccccccccccccccccc....cccccccccccc.......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooooooooooooooooooo..cccccc..................cccccc....cccccccccccccccccccccccccc.....ccccccccccccc.....................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccooooooooooooooooooooooo.....cc....................cccccc....cccccccccccccccccccccccccc......cccccccccccccc..................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccoooooooooooooooooooooooo..........................cccccccc...cccccccccccccccccccccccccccc......ccccccccccccc.................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccoooooooooooooooooooooooo..........................cccccccc..cccccccccccccccccccccccccccccc.......ccccccccccccc..............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccoooooooooooooooooooooooo............................ccccccc..cccccccccccccccccccccccccccccccc......ccccccccccccccc..........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccooooooooooooooooooooooo............................ccccccc....ccccccccccccccccccccccccccccccccc.......cccccccccccccc........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccoooooooo....ooooooooooo.............................cccccc.....ccccccccccccccccccccc...cccccccccc......cccccccccccccc.......................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccooooooo.....ooooooooooo..............................ccc........cccccccccccccccccccc......cccccccc.....ccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccooooooo.....ooooooooooo.........................................ccccccccccccccccccccccc.....ccccccc....ccccccccccccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccooooooo....oooooooooooo..........................................ccccccccccccccccccccccccc....cccc......cccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccoooooooo.oooooooooooooo...........................................cccccccccccccccccccccccccc.............cccccccccccccccccccccccccccc.cc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooo.oooooooooooooo............................................ccccccccccccccccccccccccccc......c....cccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccoooooooooooooooooooooo............................................ccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooooooooooooooooooccc..........................................cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooooooooooooooooocccccc..............................................................ccccccccccccc....ccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooooooooooooooooocccccccc..............................................................ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccooooooooooooooooooocccccccccc........................................ccccc...................ccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccooooooooooooooooocccccccccccc......................................cccccccc...................ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccooooooooooooooooccccccccccccc....................................ccccccccccc..................ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccooooooooooooooccccccccccccccc.................cccc..............cccccccccccc..................cccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....ooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccooooooooooooocccccccccccccccc...............ccccccc...........cccccccccccccc..................cccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....ooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccooooooooooooccccccccccccccccc..............ccccccccc.........ccccccccccccccc..................cccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo....coooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccooooooooooocccccccccccccccc.............cccccccccc.........cccccccccccccccc..................cccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo....oooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccc..............ccccccccc.........cccccccccccccccc..................cccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooo.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo....ooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccc..............cccccccc.........cccccccccccccccc...................cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooo............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....oooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooo...ccccccccccccc..............cccccccc..........ccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooo................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooo....cccccccccccc................ccccc............cccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooo..................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooo...ccccccccccccc..................c.............cccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooo...................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooo.ccccccccccccccc................................ccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo.....................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooccccccccccccccccc...............................ccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo.....................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccc..............................ccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccc................................cccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................oooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccc.................................cc............cccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................oooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooccccccccccccccccccc.........c....................................cccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................ooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooccccccccccccccccccccc........c.................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................oooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoocccccccccccccccccccccc.......cc................................ccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.......................ooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc................................cccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo.............D.........oooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc..............................cccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooo......................ooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccc.....................cccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo.....................ooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccc................ccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooo....................oooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooo..................oooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccc.........ccc........cccccccccccc.cccccccccccccccccccccccccccccccccccccc......D......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooo.................ooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooo................ooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooo...............oooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccc........................................cc....c..ccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooo......oo......ooooooooooooooooooooooooooooooooooooooooooooo..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccc........cccccccccccccccccccccccccc.................................................ccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooo.......ooooooooooooooooooooooooooooooooooooooooooc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccc......ccccccccccccccccccccccccc...................................................cccccccccccccccccccccccccccc.....c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooo..........oooooooooooooooooooooooooooooooooooooc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccc......ccccccccccccccccccccccc..........c...........................................cccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooo...........oooooooooooooooooooooooooooooooooooc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc.....ccccccccccccccccccc.c....c.....ccccc...........................................ccccccccccc..ccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooo...........ooooooooooooooooooooooooooooooooocc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccc........cccc....cccccccccccccccccc......cccc..cccccccccc..........................ccc...........ccccccccc....cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooo.........oooooooooooooooooooooooooooooooocc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccc..........ccc....ccccccccccccccccc.....cccccc.ccccccccccc......................ccccccccccc........ccccccc.......ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo......ooooooooooooooooooooooooooooooocc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc..................cccccccccccccccc.......ccccccccccccccccc.....................cccccccccccccc........ccccc..........cccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooo......ooooooooooooooooooooooooooooooc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......oooooo...................ccccccccccccccc......ccccccccccccccccccc......................cccccccccccccc........cccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooo........oooooooooooooooooooooooooooc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ooooooooo...oo............ccccccccccccc.....cccccccccccccccccccccc......................cccccccccccccc........cccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooo..........ooooooooooooooooooooooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......coooooooooooooooo..............cccccccc.....cccccccccccccccccccccccc.................c.....ccccccccccccc.........cc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooo.............oooooooooooooooooooooo......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ooooooooooooooooooo.c......................ccccccccccccccccccccccccc................ccc.....c....cccccccccc........cc...............cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooo...............ooooooooooooooooooo.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ooooooooooooooooooooo..c...................cccccccccccccccccccccccccc................ccccc..........cccccccccc........cc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooo.................oooooooooooooooooc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........oooooooooooooooooooooo..oocc...............ccccccccccccccccccccccccccc...............ccccccc..........ccccccccccc.......cc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooo.................oooooooooooooooc........cccccccccccccccccccccccccccc...ccccccccccccccccccccc...........coooooooooooooooooooooo..cooccccccc.........cccccccccccccccccccccccccccc...............cccccccc..........cccccccccccc.....cccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooo.................oooooooo....ccc.......cccccccccccccccccccccccc..........ccccccccccccccc..............ooooooooocccccccooooooo..oocccccccccc.......cccccccccccccccccccccccccccc................ccccccc...........cccccccccccc...ccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooo.................o...........c......ccccccccccccccccccccccc.............cccccccccccc..............oooooooooccccccccccooooo..occccccccccccc.....ccccccccccccccccccccccccccc..................ccccccc............cccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooo...........................c....ccccccccccccccccccccccc...............ccccccccccc.............oooooooooccccccccccccc....occcccccccccccc......ccccccccccccccccccccccccc....................cccccc............cccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooo.........................c....cccccccccccccccccccccc.................ccccccccc.............cooooooooccccccccccc.......cccccccccccccccc.....ccccccccccccccccccccccccc.....................cccccc............cccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooo.............................ccccccccccccccccccccc....................ccccccc.............ooooooooccccccccc............cccccccccccccc.....cccccccccccccccccccccccc.......................cccccc..............ccc...ccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo............................cccccccccccccccccccc.....cccc............ccccccc............oooooooooccccccc..............cccccccccccccc.....cccccccccccccccccccccccc........................ccccc......................ccccc........cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo............................cccccccccccccccc........ccc..............ccccc.............ooooooooccccccc................cccccccccccccc....cccccccccccccccccccccccc.c................ccccc.cccccc.......ccc...............c........cccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo............................ccccccccccccccc........cccc...............cccc............ooooooooccccccc.................cccccccccccccc....cccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccc......................cccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo............................cccccccccccc........ccccc................................ooooooocccccccc..................ccccccccccccc...ccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc...................cccccccc.......c........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo............................cccccccccc........ccccccc...............................ooooooocccccccc....................cccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccc....................cccccccccc....c..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo............................................cccccccc...............................oooooooocccccccc.....................ccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo...................cccccc.................cccccccc................................ooooooooccccccccc......................cccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccc....................cccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo...................ccccccc............c.cccccccc..................................ooooooocccccccccc......................cccccccccccccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccccccccccccc................ccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo...................cccccccc.........ccccccccccc.....ccc..........................oooooooocccccccccc......................ccccccccccccccccccccccccccccccccccc....c.........cccccccccccccccccccccccccccccccccccccccc..................cccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo...................cccccccc........cccccccccccc.....ccc.........................ooooooooccccccccccc.......................ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccc.....................ccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooo...................ccccccc.........ccccccccccc.....ccccc......................coooooooocccccccccccc........................ccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccc........................cccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo.....................ccccc.........ccccccccccc......ccccc....................ooooooooooo..ccccccccccc.......................cccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccc..........................cccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooo....................................cccccccccc.....cccccc..................cooooooooooo....cccccccccc........................cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccc............ccc.............cccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccccccc.....cccccc................cooooooooooooc.....cccccccccc.......................cccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccc............cccccc............cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooo......................................cccccccccc......ccccoo............oooooooooooooooc......cccccccccc..........................cccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc...........ccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooo......................................cccccccccccc.....cccooo...........ooooooooooooooocc......cccccccccc.......................................cccccccccccccccccc.....cccccccccccccccccccc...........c...............cccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo......................................ccccccccccccc......coooooooooooooooooooooooooooocccc......cccccccccc........................................ccccccccccccccc.......ccccccccccccccccc.............................ccccccccccccccc...c..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo......................................cccccccccccccc......oooooooooooooooooooooooooooccccc......ccccccccc.......cccc...........cc.................cccccccccccccc.......ccccccccccccccccc............................cccccccccccccccccc..ccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccccccccccccc....coooooooooooooooooooooooooccccccc.......cccccc......cooo...c........cccccc..............ccccccccccccccc......ccccccccccccccc..............................cccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo.....................................ccccccccccccccccc....oooooooooooooooooooooooocccccccc........ccc.....coooooo....c......ccccccccccccccccccccccccccccccccccc......ccccccccccccccc..........cccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooo....................................cccccccccccccccccccc..oooooooooooooooooooooccccccccccc..............cooooooooooooo.....cccccccccccccccccccccccccccccccccccc.....ccccccccccccccc.......cccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccccccccccccccccoo..oooo...cooooooocccccccccccccccc.............coooooooooooooo.....cccccccccccccccccccccccccccccccccccc....cccccccccccccc.......ccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccccccccccccccccoo...oo.....occccccccccccccccccccccc.............oooooooooooooc.....cccccccccccccccccccccccccccccccccccc....cccccccccccc.......cccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooo......................................ccccccccccccccccccccoo...........cccccccccccccccccccccc.............ooooooooooooc.....ccccccccccccccccccccccccccccccccccccc...cccccccccccc......cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooo.......................................cccccccccccccccccccccooo...................cccccccccccccc............cooooooooocc.....cccccccccccccccccccccccccccccccccccccc...ccccccccccc......cccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooo...................................cc....cccccccccccccccccccccco.c....................cccccccccccc.............................cccccccccccccccccccccccccccccccccccccc...cccccccc........ccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooo..................................cccccc..cccccccccccccccccccccc........................ccccccccccc............................cccccccccccccccccccccccccccccccccccccc.....cccccc..........cccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooo..................................cccccccc.cccccccccccccccccccccc............................cccccc.............................cccccccccccccccccccccccccccccccccccccc.....ccccc............ccccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooo..................................ccccccccc.ccccccccccccccccccccc.........ccc..................................................cccccccccccccccccccccccccccccccccccccccc.....ccccc.............cccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooo..................................cccccccccc..cccccccccccccccccccc.......cccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccc.....ccccc............ccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooo...................................ccccccccccc..ccccccccccccccccccc.......cccccccccccccccc......................cccccccc..cccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc.............ccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo...................................cccccccccccc..ccooooocccccccccccc.......ccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccc..............ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo....................................ccccccccccc.coooooooocccccccccccc......cccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc..............ccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo...................................ccccccccccccoooooooooocccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccc...............cccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo...................................ccccccccccccooooooooooooccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccc..................ccccc...ccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo...................................ccccccccccooooooooooooooccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooc...........cccccccc..................ccc..........ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo...................................cccccccccoooooooooocccooccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ooooooooo..........cccccccc................................ccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo...................................ccccccccooooooooc....cccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....oooooooooo...........cccccc.................................cccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo...................................cccccccoooooooc.......ccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....oooooooooooo..........ccccc..................................cc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo......................................ccoooooooc.........cccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ooooooooooooo..........ccccc.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo.......................................coooooooc............cccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooo..........cccccc.....cc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo......................................coooooooc..............cccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooo...........cccccc....ccccc...............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooo......................................oooooooc.............................ccccc.c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooo...........ccccccccc.......ccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo....................................cooooooc.........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooo............ccccccc..........ccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo....................................ooooooc...........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooo.............ccccc...........ccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo...................................coooooc.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ooooooooo..............ccc.............cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo...................................cooooo...............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........oooooooo..............................ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo..................................cooooo...............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............oooooooo..............................ccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo..................................cooooo................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ooooooooc............................cccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo..................................cooooc.................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ooooooooc............................ccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo..................................oooooc..................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................oooooooocc.........................ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo.................................cooooo.....................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ooooooooocc......................cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo.................................cooooo........................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................oooooooocc....................cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo...............ccc...............cooooo...........................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ooooooocc.................ccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo.............cccccc..............cooooo.................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccc......................ooooooocc...............ccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo.............ccccccc.............oooooo..................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccc......................ooooooocc.......cccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooo............cccccccc............coooooc....................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc.......................oooooooc..........ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooo............ccccccccc.............oooooc....................................................................cccccccccccccccccccccccccccccccccccccccccccccccccc........................oooooocc......................ccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooo..............ccccccccc............coooooc.....................................................................cccccccccccccccccccccccccccccccccccccccccccccccc........................ccooooooc.....................ccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooo...............ccccccc..............cooooo.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccc....cc.................ccccooooocc..................ccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooo................cccccc...............cooooo...................cc...................................................ccccccccccccccccccccccccccccccccccccccccccccc....ccccc.............ccccccoooooocc..............ccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooo................cccccc...............oooooo............ccccccccccc.................................................ccccccccccccccccccccccccccccccccccccccccccccc....ccccccc..........ccccccccooooocccccccc.......cccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooo................cccc................oooooo..........ccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccc.....cccccccccccoooooccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooo.......o.........cccc..........oooooo.........ccccccccccccccccc...............................................cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccoooooccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooooooo.......cccccccc........ooooo........cccccccccccccccccccc..............................................ccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccoooooocccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooooo.......cccccccccc.......ooooo........ccccccccccccccccccccc..............................................cccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccoooooccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooooo.......cccccccccc.......ooooo.......ccccccccccccccccccccccc..............................................ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccoooooocccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooooc.......cccccccccc.......ooooo......ccccccccccccccccccccccccc...............................................cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccoooooooccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooooo........ccccccccc........ooooo......ccccccccccc..cccccccccccc.................................................cccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccooooooocccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooooc.........ccccccc........ooooo.......cccccccccc...cccccccccccc...................................................ccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccooooooooccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooooc...........c............ooooo.......cccccccccc...cccccccccccc....................................................ccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccoooooooooccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooo.........................ooooo.......ccccccccc....cccccccccccc.....................................................cccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccooooooooooocccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooc.........................ooooo.......ccccccc.........cccccccc.......................................................cccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooc........................oooooo.......ccccccc..........ccccccc.......................................................ccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooc........................ooooo........cccccccc.........ccccccc........................................................ccccccccccccccccccc..c..........ccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooooooooc.......................cooooo.......ccccccccccc.....ccccccccc..........................................................ccccccccccccc.................cccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooc........................cooooo.......cccccccccccc..ccccccccccc..............................................................c..c......................cccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooc........................ooooo........cccccccccccc..ccccccccccc........................................................................................ccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooc.....ccccccc...........cooooo........cccccccccccc..ccccccccccc.......................................................................................cccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooooc....ccccccccc..........cooooo........cccccccccccc..ccccccccccc.......................................................................................ccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooocc...ccccccccccc.........cooooo........cccccccccccc..cccccccccccc.....................................................................................cccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooooooccccccccccccccccc.........coooo.........cccccccccccc..cccccccccccc.....................................................................................ccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooooocccccccccccccccccccc........ooooo........ccccccccccccc..cccccccccccc...................................................................................cccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooooocccccccccccccccccccccc......cooooo........ccccccccccccc..cccccccccccc..................................................................................ccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooooooooooooooocccccccccccccccccccccccc.....cooooo.......ccccccccccc......cccccccccccc...............................................................................ccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooooccccccccccccccccccccccccccc....oooooc.....cccccccccccc........ccccccccccc.............................................................................ccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooooocccccccccccccccccccccccccccc...cooooo....ccccccccccccc..........ccccccccccc..........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooooocccccccccccccccccccccccccccccc...coooooc.ccccccccccccccc..........ccccccccccc.........................................................................cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooooocccccccccccccccccccccccccccccccc...cooooocccccccccccccccc...........ccccccccccc........................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooooccccccccccccccccccccccccccccccccccc...cooooocccccccccccccccc...........ccccccccccc.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooocccccccccccccccccccccccccccccccccccccc...cooooocccccccccccccccc...........ccccccccccc......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooccccccccccccccccccccccccccccccccccccccccc...coooooccccccccccccccccc.........ccccccccccccc....................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooocccccccccccccccccccccccccccccccccccccccccccc...coooooccccccccccccccccc........ccccccccccccccc...................................................................cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooccccccccccccccccccccccccccccccccccccccccccccccc....ooooocccccccccccccccccc.......ccccccccccccccc...................................................................ccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc...ooooocccccccccccccccccc......cccccccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc...oooooccccccccccccccccc....ccccccccccccccccccccccccccccccccc....................................................cccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc....ooooocccccccccccccc...ccccccccccccccccccccccccccccccccccccccc.................................................ccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc.........cc..c...........ccccccccccccccccccccccccccccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccc.............................................ccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc...cc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc..ccc...................cccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc.ccccoooooc................cccccccccccccccccccccccccccccccccccccccccccc.......................................cccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo.................ccccccccccccccccccccccccccccccccccccccccccccc...................................cccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo....cccccccc......ccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo...cccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo...ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooc...ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo...ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccooooo...ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccooooo...cccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccooooo....cccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccooooo....ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccoooooc...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccoooooo...cccc........ccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccoooooo....ccc........ccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "ooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccoooooo....ccc........ooooooooccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "oooooooooooooooooooooccc..ccccccccccccccccccccccccccccccccccccccccooooovvvvvcccvvvvvvvooooooocccccccccccccccccccccccccccccccccccccccccccccvvvvvvvvv.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc"
+  ],
+  "exits": {
+   "v": "ISLE_OF_ARMOR"
+  },
+  "buildings": {
+   "A": "tower",
+   "B": "sprout"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sw_ground/G_ISLE_OF_ARMOR_NORTH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "71,253": [
+    91,
+    0
+   ],
+   "72,253": [
+    92,
+    0
+   ],
+   "73,253": [
+    93,
+    0
+   ],
+   "74,253": [
+    94,
+    0
+   ],
+   "75,253": [
+    95,
+    0
+   ],
+   "79,253": [
+    99,
+    0
+   ],
+   "80,253": [
+    100,
+    0
+   ],
+   "81,253": [
+    101,
+    0
+   ],
+   "82,253": [
+    102,
+    0
+   ],
+   "83,253": [
+    103,
+    0
+   ],
+   "84,253": [
+    104,
+    0
+   ],
+   "85,253": [
+    105,
+    0
+   ],
+   "138,253": [
+    158,
+    0
+   ],
+   "139,253": [
+    159,
+    0
+   ],
+   "140,253": [
+    160,
+    0
+   ],
+   "141,253": [
+    161,
+    0
+   ],
+   "142,253": [
+    162,
+    0
+   ],
+   "143,253": [
+    163,
+    0
+   ],
+   "144,253": [
+    164,
+    0
+   ],
+   "145,253": [
+    165,
+    0
+   ],
+   "146,253": [
+    166,
+    0
+   ]
+  },
+  "cam": {
+   "dist": 8.5,
+   "pitch": 15.0,
+   "zones": []
+  },
+  "rooms": {
+   "waters_1": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........^...cc",
+     "c........cccc..c",
+     "c...c......cc..c",
+     "c...........c..c",
+     "c...........c..c",
+     "c...........c..c",
+     "c.c.........c..c",
+     "c.c.........c..c",
+     "c...........c..c",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "ccccccc.vccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:waters_2",
+     "v": "OUT:23,109"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_WATERS_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "waters_2": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:waters_1",
+     "<": "ROOM:waters_3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_WATERS_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "waters_3": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:waters_2",
+     "<": "ROOM:waters_4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_WATERS_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "waters_4": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:waters_3",
+     "<": "ROOM:waters_5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_WATERS_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "waters_5": {
+    "art": [
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "c.......cc.....c",
+     "c........c.....c",
+     "c..............c",
+     "c............ccc",
+     "c............ccc",
+     "c.............cc",
+     "c.............cc",
+     "c.c...........cc",
+     "c.c...........cc",
+     "c............^cc",
+     "c.............cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:waters_4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_WATERS_5.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.2,
+     "zones": [
+      {
+       "pitch": [
+        9.2
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          19.202,
+          0.0
+         ],
+         [
+          22.369,
+          19.202,
+          0.0
+         ],
+         [
+          -5.492,
+          9.701,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pitch": [
+        9.2,
+        4.0
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          8.711,
+          0.0
+         ],
+         [
+          22.369,
+          8.711,
+          0.0
+         ],
+         [
+          -5.492,
+          4.877,
+          1.0
+         ]
+        ],
+        [
+         [
+          -5.492,
+          4.877,
+          1.0
+         ],
+         [
+          22.369,
+          8.711,
+          0.0
+         ],
+         [
+          22.369,
+          4.877,
+          1.0
+         ]
+        ],
+        [
+         [
+          -5.492,
+          4.877,
+          1.0
+         ],
+         [
+          22.369,
+          4.877,
+          1.0
+         ],
+         [
+          -5.492,
+          -2.593,
+          1.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "darkness_1": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........^...cc",
+     "c........cccc..c",
+     "c...c......cc..c",
+     "c...........c..c",
+     "c...........c..c",
+     "c...........c..c",
+     "c.c.........c..c",
+     "c.c.........c..c",
+     "c...........c..c",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "ccccccc.vccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:darkness_2",
+     "v": "OUT:283,113"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_DARKNESS_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "darkness_2": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:darkness_1",
+     "<": "ROOM:darkness_3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_DARKNESS_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "darkness_3": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:darkness_2",
+     "<": "ROOM:darkness_4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_DARKNESS_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "darkness_4": {
+    "art": [
+     "cccccccccccccccc",
+     "c........ccccccc",
+     "c.........<...cc",
+     "c........ccccccc",
+     "c...c......ccccc",
+     "c...........cccc",
+     "c...........c.cc",
+     "c...........c.cc",
+     "c.c.........c.cc",
+     "c.c.........c.cc",
+     "c...........c^cc",
+     "c...........c.cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:darkness_3",
+     "<": "ROOM:darkness_5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_DARKNESS_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.6,
+     "zones": [
+      {
+       "pitch": [
+        9.6
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          -3.989,
+          0.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   },
+   "darkness_5": {
+    "art": [
+     "cccccccccccccccc",
+     "c.......ccc.c..c",
+     "c........c.....c",
+     "c..............c",
+     "c............ccc",
+     "c............ccc",
+     "c.............cc",
+     "c.............cc",
+     "c.c...........cc",
+     "c.c...........cc",
+     "c............^cc",
+     "c.............cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:darkness_4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sw_ground/G_TOWER_OF_DARKNESS_5.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [],
+    "edge_to": {},
+    "cam": {
+     "pitch": 9.2,
+     "zones": [
+      {
+       "pitch": [
+        9.2
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          18.202,
+          0.0
+         ],
+         [
+          22.369,
+          18.202,
+          0.0
+         ],
+         [
+          -5.492,
+          8.701,
+          0.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pitch": [
+        9.2,
+        4.0
+       ],
+       "pri": 0,
+       "tris": [
+        [
+         [
+          -5.492,
+          7.711,
+          0.0
+         ],
+         [
+          22.369,
+          7.711,
+          0.0
+         ],
+         [
+          -5.492,
+          3.877,
+          1.0
+         ]
+        ],
+        [
+         [
+          -5.492,
+          3.877,
+          1.0
+         ],
+         [
+          22.369,
+          7.711,
+          0.0
+         ],
+         [
+          22.369,
+          3.877,
+          1.0
+         ]
+        ],
+        [
+         [
+          -5.492,
+          3.877,
+          1.0
+         ],
+         [
+          22.369,
+          3.877,
+          1.0
+         ],
+         [
+          -5.492,
+          -3.593,
+          1.0
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    "theme": "room"
+   }
+  },
+  "inside": {
+   "23,109": "waters_1",
+   "283,113": "darkness_1"
+  },
+  "labels": {
+   "tower": "TOWER OF WATERS",
+   "sprout": "TOWER OF DARKNESS"
   }
  },
  "ALOLA_IKI_TOWN_DECOR": {

@@ -66,6 +66,7 @@ def _wild_fixed(state, ev, lines):
 
     def go():
         battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key)
+        battle.catch_flag = ev.get("catch_flag")   # (set only if you catch it: Wedgehurst station's Galarian Slowpoke)
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
