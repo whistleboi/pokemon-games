@@ -81,6 +81,9 @@ Ryujinx's, Jordan's own Switch. Tools: `kanto_handoff/paldea_rom_tools` (README,
 
 ## Pilot plan (game side, from Bulbapedia's SV walkthrough Parts 1-2 in sources\paldea; 12-06)
 paldea-2 sends the Cabo Poco measurement picture + the pilot block-outs first (Jordan's OK by card), then exports;
+**OK'd 12-06** (cards): CABO_POCO 187x80, POCO_PATH 192x99, INLET_GROTTO 87x91, LOS_PLATOS 87x69 at 2 m, cut by the file's
+outlines (overlaps: Cabo Poco > Inlet Grotto > Los Platos > Poco Path), rooms a_t01_i01 / a_t01_i02 / a_w01_i01 at 1 m, +
+AREA_ONE_ROAD 170x140 (grotto to Los Platos only; the rest of Area One in batch 1). Pictures: notes paldea_pilot/.
 this session builds the story on them. Story steps, in order (S = Scarlet, V = Violet):
 1. **Version pick** at a new Paldea game, before the opening (`src/world/paldea_version.py` + a pick screen in
    `src/states/paldea.py`, the same shape as kalos_version / alola_version, hooked where menus.py and town.py ask the
