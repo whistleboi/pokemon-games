@@ -319,8 +319,15 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Left out for now (with why): Team Yell's cheers in Eric's battles (stat boosts mid-battle: no hook yet), the opening
   ceremony's walk-out, the Weald's second wild table (one table per map), Wyndon's Rotom Catalog (no Rotom forms change
   yet), the Frosmoth trade's nickname; Zacian and Zamazenta in the Eternamax battle are told, not fought beside you.
-- **Batch 9 - post-game:** Sordward + Shielbert across the stadiums, the Weald's legend (Shield: Zamazenta), Hop,
-  Champion Tournament rematches, the Battle Tower (BP, Leon), Sonia's lab, Ball Guy.
+- **Batch 9 - post-game: DONE 12-06 (by version).** Magnolia's Master Ball, Leon's Charmander; the Weald's altar (Hop,
+  Sonia, the brothers: Shielbert on Shield, Sordward on Sword); Sonia's lab and the Power Spot Detector; the stadiums'
+  Dynamax Pokemon (Turffield, Hulbury, Motostoke, Stow-on-Side - Allister's Dusknoir / Bea's Conkeldurr, Ballonlea,
+  Circhester - Melony's Froslass / Gordie's Gigalith, Hammerlocke); the lab's Multi Battle; the Energy Plant; the roof
+  (Shield: Zacian maddened, Zamazenta crowned and caught; Sword the other way); Piers; Hop's last battle; the Battle
+  Tower in Rose Tower's lobby (gtower / gtower2, Leon at the streak's end, Type: Null, BP shop swsh_tower); Hulbury's
+  three deliveries; Marnie in Spikemuth. Flags by role: gl_pg_brother1/2, gl_pg_mad, gl_pg_crowned (galar_s1 ends on
+  gl_pg_crowned). Check: galar_story_5 (79 checks, from part 4's save; Shield, then Sword).
+  Left out for now: Champion Tournament rematches (Wyndon Stadium's repeatable cup), Ball Guy's gifts, Cara Liss.
 - **Batches 10-11 (only if the update is dumped, questions 2): Isle of Armor** (Master Dojo, Mustard, Klara / Avery, Kubfu
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
@@ -341,10 +348,10 @@ trPokemonbreederF / M, trPostman, trReporter (source to note). Battle portraits:
 | Professor Magnolia | Route 2 | **need** |
 | Sonia | assistant -> professor | yes (2 looks) |
 | Marnie | rival | yes |
-| Bede | rival -> Fairy Leader | **need** |
+| Bede | rival -> Fairy Leader | yes (12-06) |
 | Chairman Rose, Oleana | Macro Cosmos | yes |
-| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | Nessa, Bea yes; **need** the rest |
-| Team Yell grunts M / F | Marnie's fans | **need** (stand-in today) |
+| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | all yes (12-06: Jordan's sheets) |
+| Team Yell grunts M / F | Marnie's fans | yes (12-06) |
 | Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | **need** (Rail Staff stand-in today) |
 | Sordward, Shielbert | post-game | **need** |
 | Ball Guy, Cara Liss, Digging Duo, Boutique / Hairdresser clerks, Battle Tower staff | services | **need** |
