@@ -21,8 +21,12 @@ GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "p
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 OPEN = '.",s'
 KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
-        "AREA_ONE_NORTH": "PALDEA_AREA_ONE_NORTH"}   # (geo key -> map key)
-OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH")
+        "AREA_ONE_NORTH": "PALDEA_AREA_ONE_NORTH", "MESAGOZA_PLAZA": "PALDEA_MESAGOZA",
+        "MESAGOZA_WEST": "PALDEA_MESAGOZA_WEST", "MESAGOZA_EAST": "PALDEA_MESAGOZA_EAST",
+        "ACADEMY": "PALDEA_ACADEMY"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
+#  MESAGOZA / NARANJA_ACADEMY hold the menu story and the League - region-paldea's to fold in)
+OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH",
+           "ACADEMY", "MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST")
 EXIT_CHARS = "^v<>"   # (one per neighbouring map, in the order _seams meets them)
 
 
@@ -154,13 +158,66 @@ PP["labels"] = {"house": "LIGHTHOUSE"}
 IG = _base("INLET_GROTTO")
 AR = _base("AREA_ONE_ROAD")
 LP = _base("LOS_PLATOS")
-# Batch 1 (Jordan 12-07): Area One on from the road to Mesagoza's south bridge. Mesagoza itself waits (its ground is
-# being talked through), so the bridge ends at the map's north edge for now. The Academy's seven story rooms are in
-# paldea_geo.json + assets/sv_3d already; they join in with the ACADEMY cut.
+# Batch 1 (Jordan 12-07): Area One on from the road to the cliff top at Mesagoza's south bridge; Mesagoza in three (the
+# Plaza holds the bridge, walked at its own 99 m over the valley, and the south gate - its archway opened), and the
+# Academy's grounds. Mesagoza's walk grid is its own models' collision (paldea_rom_tools/svcity.py): the Academy's great
+# stairs climbed, the roofs and the cliff behind the Academy kept off.
 AN = _base("AREA_ONE_NORTH")
+MZ = _base("MESAGOZA_PLAZA")
+MW = _base("MESAGOZA_WEST")
+ME = _base("MESAGOZA_EAST")
+AC = _base("ACADEMY")
+
+# The Academy: its door leads into the Entrance Hall; the other rooms are reached as in Scarlet, by the academy's map
+# (Bulbapedia's walkthrough part 3: "approach the doorway ... to access a fast-travel map of the school"): a map board
+# by each room's way in, a lift panel (common.py's "lift") listing the others; Entrance Hall's front doors lead out.
+ACADEMY_DOOR = _door_of("ACADEMY", "ACADEMY_ENTRANCE")
+_door(AC, *ACADEMY_DOOR, "house", "entrance", iter(LETTERS))
+AC["labels"] = {"house": "ACADEMY"}
+ACADEMY_ROOMS = [("entrance", "ACADEMY_ENTRANCE", "Entrance Hall"), ("homeroom", "ACADEMY_CLASS_1A", "Homeroom (Class 1-A)"),
+                 ("director", "ACADEMY_DIRECTOR", "Director's Office"), ("dorm", "ACADEMY_DORM", "Your Dorm Room"),
+                 ("cafeteria", "ACADEMY_CAFE", "Cafeteria"), ("store", "ACADEMY_SHOP", "School Store"),
+                 ("schoolyard", "ACADEMY_GROUNDS", "Schoolyard")]
+
+
+def _entry(key):
+    """A room's way in: the Entrance Hall's from its door, the others' from the geo."""
+    g = GEO[key]
+    if g.get("entry") and key != "ACADEMY_ENTRANCE":
+        return tuple(g["entry"])
+    d = next(d for d in GEO["ACADEMY"]["doors"] if d.get("to") == "ACADEMY_ENTRANCE")   # (where the Academy's door
+    return tuple(d["arrive"])                                                               #  sets you down in the hall)
+
+
+def _map_board(m, at):
+    """The academy map's board on a shut tile beside the way in (south first: you face it coming in)."""
+    x, y = at
+    for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1)):
+        xx, yy = x + dx, y + dy
+        if 0 <= yy < len(m["art"]) and 0 <= xx < len(m["art"][0]) and m["art"][yy][xx] == "c":
+            m["art"][yy][xx] = "!"
+            return "%d,%d" % (xx, yy)
+    for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):   # (out in the open - the Schoolyard: a board standing beside you)
+        xx, yy = x + dx, y + dy
+        if 0 <= yy < len(m["art"]) and 0 <= xx < len(m["art"][0]) and m["art"][yy][xx] == ".":
+            m["art"][yy][xx] = "!"
+            return "%d,%d" % (xx, yy)
+    raise ValueError("no room for the academy map by %s" % (at,))
+
+
+_lift = [[label, rk, *_entry(gk)] for rk, gk, label in ACADEMY_ROOMS]
+AC["rooms"] = {}
+for _rk, _gk, _label in ACADEMY_ROOMS:
+    _rm = _room(_gk) if _gk == "ACADEMY_ENTRANCE" else _base(_gk, room=True)
+    _k = _map_board(_rm, _entry(_gk))
+    _rm["signs"] = [["THE ACADEMY'S MAP", "Pick a room to go to."]]
+    _rm["sign_events"] = {_k: {"text": "Academy map", "action": "EVENT", "event": {"lift": _lift, "ask": "WHERE TO?"}}}
+    if _gk != "ACADEMY_ENTRANCE":   # (reached by the map alone: its way in is where you stand, and leave by the map)
+        _rm["landings"] = [list(_entry(_gk))]
+    AC["rooms"][_rk] = _rm
 
 SEAMS = _seams({"CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
-                "AREA_ONE_NORTH": AN})
+                "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME})
 
 
 # ================================================================================================================ story
@@ -397,7 +454,8 @@ _add(LP, 78, 46, [
 for _m in (CP, PP, IG, AR, LP, AN):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
-        "PALDEA_AREA_ONE_NORTH": AN}
+        "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
+        "PALDEA_ACADEMY": AC}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
