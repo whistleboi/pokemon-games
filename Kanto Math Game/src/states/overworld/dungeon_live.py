@@ -233,14 +233,14 @@ class RouteLive:
                 from src.states.overworld.dungeon import live_height
                 sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
-        for (x, y), what in f.decor.items():   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
+        for (x, y), what in core.marked_decor(f.decor):   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
                 from src.dungeon import art as _art_s
                 _got = _art_s._model(self._stone_model(int(str(what).split(":")[1])) or "")
                 if _got:
                     put(_got[0], x, y)
         if getattr(sc, "bdhc", None) is None and self._here_art().get("boxes"):   # (a crate you push, stood on the 3D ground:
-            for (x, y), what in f.decor.items():                                 #  Katy's giant olive, Paldea 12-07 - box_look)
+            for (x, y), what in core.marked_decor(f.decor):                      #  Katy's giant olive, Paldea 12-07 - box_look)
                 if str(what).startswith("box:") and (x, y) in f.seen:
                     put(self._box_img(48), x, y)
         _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
@@ -255,7 +255,7 @@ class RouteLive:
             if (x, y) in f.seen:
                 put(self._item_img(key) or self._ball_img(), x, y)
         if getattr(sc, "bdhc", None) is not None:   # (SoulSilver's own obstacles: to the game they are people, not part of the map's
-            for (x, y), what in f.decor.items():      #  model, so the scene has none; 11-22: Tohjo Falls' hidden room had lost its rocks)
+            for (x, y), what in core.marked_decor(f.decor):   #  model, so the scene has none; 11-22: Tohjo Falls' hidden room had lost its rocks)
                 if str(what).startswith("barrier:") and (x, y) in f.seen:   # (something barring the way, drawn as on the flat map:
                     _look = str(getattr(self, "_bars", {}).get((x, y), {}).get("look") or "")   # the Warehouse's shutters, 11-22)
                     if _look.startswith(("sheet:", "ow:", "mon:")):
