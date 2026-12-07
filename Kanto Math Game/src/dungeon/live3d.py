@@ -42,6 +42,14 @@ FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they
 GLASS = (118, 146, 176, 190)   # (a tower's window pane: Black 2 leaves it open, an inner model behind; 11-21)
 ALLOW_HOLES = False    # (the checks: draw a scene with holes anyway, to try its camera)
 
+def _uset(prog, name, value):
+    """A shader uniform, if the compiled program kept it."""
+    try:
+        prog[name].value = value
+    except KeyError:
+        pass
+
+
 VERT = """
 #version 330
 uniform mat4 mvp;
@@ -78,6 +86,9 @@ in float v_dist;
 uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"})
 uniform vec3 fog_col;
 uniform vec2 fog_range;
+uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
+uniform vec4 cut_cn;     // (the middle x, z; the way to the camera x, z)
+uniform vec2 cut_rl;     // (how far round the middle, tiles; the lowest height cut)
 out vec4 frag_out;
 vec4 color;
 void base() {
@@ -112,6 +123,10 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (cut_on == 1) {
+        vec2 d = v_wp - cut_cn.xy;
+        if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
+    }
     base();
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
@@ -749,6 +764,11 @@ class Scene:
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])
             prog["fog_range"].value = (float(fog[1]), float(fog[2]))
+        cut = cam.get("cut")
+        _uset(prog, "cut_on", 1 if cut else 0)
+        if cut:
+            _uset(prog, "cut_cn", (float(cut["c"][0]), float(cut["c"][1]), float(cut["n"][0]), float(cut["n"][1])))
+            _uset(prog, "cut_rl", (float(cut["r"]), float(cut["lo"])))
         light = []
         for kind, tex, vao in self.parts:
             if kind == 3:
@@ -773,6 +793,7 @@ class Scene:
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
+        _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
         for item in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's storefronts on their lots,
             prop, (px_, py_, pz_), flip = item[:3]      #  11-21; a 4th (yaw, tilt, scale) in degrees turns, tips and sizes
             T = np.eye(4, dtype="f4")                   #  one - Hyperspace's out-of-place pieces, 12-01)
