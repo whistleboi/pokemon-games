@@ -65,6 +65,12 @@ class RouteLive:
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
+        _c = getattr(self, "_climb", None)
+        if _c:   # (you, on the ladder or walking to it: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _f = _lc.feet(_c)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _lc.height(_c)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -91,6 +97,9 @@ class RouteLive:
 
     def _dl_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
+            from src.world import ladder_climb as _lc
+            return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
@@ -101,6 +110,9 @@ class RouteLive:
         from src.dungeon import live3d
         sc, _cam = self._dl_live()
         c = [float(v) for v in sc.cam]
+        if getattr(self, "_climb", None):   # (the climb: looking at you through the building's cut-away front, 12-06)
+            from src.world import ladder_climb as _lc
+            return _lc.cam(self, sc, live3d)
         focus = getattr(self, "_cam_focus", None)
         fx, fy = focus if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5

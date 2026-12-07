@@ -2666,6 +2666,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if _to:                                                                      # Platinum's Turnback Cave, Sinnoh 11-24)
                         _i, _x, _y = _to[:3]
                         self._warp_say = list(_to[3]) if len(_to) > 3 and _to[3] else None
+                if not ev[1].endswith(":fall") and self._climb_door(_i, _x, _y):   # (a ladder inside: climbed in sight - ladder_climb)
+                    return
                 if self._canon_changes():   # (as the games: the door's, panel's, hole's or stairs' fade, no words)
                     _ac = __import__("src.vfx.area_changes", fromlist=["change"])
                     _fall = ev[1].endswith(":fall")
@@ -2762,6 +2764,32 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self._reset_trail()
         self.banner = 120
         self._floor_sign(True)
+
+    def _climb_door(self, i, x, y):
+        """Into a building whose ladder is climbed in sight (the map's "climbs": Poco Path's lighthouse, 12-06): up it first,
+        seen through the cut-away front, then the room; out again: the room's door, then down the ladder and out. True if so."""
+        if not self._dl_live():
+            return False
+        from src.world import ladder_climb as _lc
+        _ac = __import__("src.vfx.area_changes", fromlist=["change"])
+        m = self.recipe.get("art") if isinstance(self.recipe.get("art"), dict) else {}
+        here = tuple(self.run.player)
+        if not self._indoors(self.run.index) and self._indoors(i):
+            s = _lc.spec_in(m, here)
+            if s:
+                _lc.start(self, s, here, then=lambda: _ac.change(self, "door_in", lambda: self._warp(i, x, y)))
+                return True
+        elif self._indoors(self.run.index) and not self._indoors(i):
+            d, s = _lc.near_out(m, (x, y))
+            if s:
+                def land(lx, ly):
+                    self.run.player = (lx, ly)
+                    self.anim = 0
+                    self.anim_from = self.partner = self.partner_from = self.run.player
+                    self._reset_trail()
+                _ac.change(self, "door_out", lambda: (self._warp(i, x, y), _lc.start(self, s, d, down=True, land=land)))
+                return True
+        return False
 
     def _warp(self, index, x, y, land=False):
         if self.zones and self._indoors(self.run.index) and not self._indoors(index):  # (out of a house: the area its door is in, said nothing)
@@ -3862,6 +3890,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def handle_events(self, events):
         if self.mode == "CATCH":
             return super().handle_events(events)
+        if getattr(self, "_climb", None):   # (up or down a ladder in sight: wait for it - src/world/ladder_climb.py)
+            return
         if getattr(self, "_walker", None) and (not self._walker.get("spoke") or self._walker.get("leaving")):  # (someone is walking up to you, or off again: wait for them)
             return
         if getattr(self, "_vs_anim", None):   # (the VS Seeker is playing: wait for it)
@@ -4870,6 +4900,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            return _lc.tick(self)
         if getattr(self, "_ride", None) and getattr(self, "anim", 0) == 0 and getattr(self, "run", None) is not None:
             self._ride_step()
         if getattr(self, "run", None) is not None and self._here_art().get("stones") and not self._here_art().get("boxes"):

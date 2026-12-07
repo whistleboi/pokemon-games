@@ -983,6 +983,9 @@ class WalkTownState(TownWalkUps, CityState):
         self.anim = 0
         self.anim_from = self.partner = self.partner_from = self.player
         self._remember()
+        if self._live():   # (out of the lighthouse's top: down its ladder first - src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _lc.after_go(self, room, came)
 
     def start(self):
         super().start()
@@ -992,7 +995,8 @@ class WalkTownState(TownWalkUps, CityState):
     # ---------------------------------------------------------------- walking
     def _busy(self):
         return (self.mode != "MAP" or self.npc_active or bool(self.hover_menu_active) or getattr(self, "_scene_lock", False) or bool(getattr(self, "_ride", None))
-                or bool(getattr(self, "_dride", None)))   # (riding a dragon head: Drayden's Gym, src/world/drayden_gym.py)
+                or bool(getattr(self, "_dride", None))   # (riding a dragon head: Drayden's Gym, src/world/drayden_gym.py)
+                or bool(getattr(self, "_climb", None)))   # (up or down a ladder inside a building: src/world/ladder_climb.py)
 
     def _cocoon_ride(self, c):
         """Into a cocoon: its silk thread pulls you up or down to another floor (Castelia Gym, Black 2's gym_insect overlay)."""
@@ -1416,6 +1420,12 @@ class WalkTownState(TownWalkUps, CityState):
     def _enter(self, door):
         kind = self.doors[door]
         inside = self._room_for(door)
+        if inside and self._live():   # (a ladder inside: climb it first, seen through the cut-away front - ladder_climb)
+            from src.world import ladder_climb as _lc
+            _s = _lc.spec(self, door)
+            if _s:
+                from src.vfx import area_changes
+                return _lc.start(self, _s, door, then=lambda: (area_changes.change(self, "door_in", lambda: self._go(inside, "OUT:%d,%d" % tuple(door))), self._room_sign(False)))
         if inside:  # (a building with its inside built: walk in)
             from src.vfx import area_changes   # (the door's fade, as this region's game: Jordan 11-24)
             out = area_changes.change(self, "door_in", lambda: self._go(inside, "OUT:%d,%d" % tuple(door)))
@@ -2045,6 +2055,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (riding a dragon head: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.tick(self)
+        if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            return _lc.tick(self)
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
@@ -2639,6 +2652,12 @@ class WalkTownState(TownWalkUps, CityState):
     def _live_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy): the live scene's own road there (11-21: the flat picture's heights
         have none at the avenue's street mouths and stood you under the road), else the place's camera lift, per tile."""
+        _c = getattr(self, "_climb", None)
+        if _c:   # (you, on the ladder or walking to it: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _f = _lc.feet(_c)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _lc.height(_c)
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -2759,6 +2778,9 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _live_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
+            from src.world import ladder_climb as _lc
+            return _lc.feet(self._climb)
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
@@ -2772,6 +2794,9 @@ class WalkTownState(TownWalkUps, CityState):
         from src.dungeon import live3d
         sc, _cam = self._live()
         c = [float(v) for v in sc.cam]
+        if getattr(self, "_climb", None):   # (the climb: looking at you through the building's cut-away front, 12-06)
+            from src.world import ladder_climb as _lc
+            return _lc.cam(self, sc, live3d)
         if getattr(self, "_cam_focus", None):   # (a scene looking somewhere else)
             fx, fy = self._cam_focus[:2]
         else:
