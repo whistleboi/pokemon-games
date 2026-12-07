@@ -343,7 +343,7 @@
         { "text": "Route 2", "target_area": "GALAR_ROUTE_2", "condition": ["gl_pokedex"] },
         { "text": "Wild Area (Train)", "target_area": "WILD_AREA", "condition": ["gl_dynamax_band"] },
         { "text": "Isle of Armor (Train)", "target_area": "ISLE_OF_ARMOR", "condition": ["gl_ioa_slowpoke"] },
-        { "text": "Crown Tundra (Train)", "target_area": "CROWN_TUNDRA", "condition": "beat_galar_champion" }
+        { "text": "Crown Tundra (Train)", "target_area": "CROWN_TUNDRA", "condition": ["gl_registered"] }
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
@@ -1311,8 +1311,9 @@
     "CROWN_TUNDRA": {
       "version_pools": {"SWORD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SWORD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SHIELD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
       "area_type": "dungeon",
+      "early": {"until": "beat_galar_champion", "level": 16},
       "route_name": "Crown Tundra",
-      "zones": [{"key": "freezington", "name": "Freezington"}, {"key": "frostpoint_field", "name": "Frostpoint Field"}, {"key": "giants_bed", "name": "Giant's Bed"}, {"key": "ballimere_lake", "name": "Ballimere Lake"}],
+      "zones": [{"key": "slippery_slope", "name": "Slippery Slope"}, {"key": "freezington", "name": "Freezington"}, {"key": "frostpoint_field", "name": "Frostpoint Field"}, {"key": "snowslide_slope", "name": "Snowslide Slope"}, {"key": "tunnel_to_the_top", "name": "Tunnel to the Top"}, {"key": "path_to_the_peak", "name": "Path to the Peak"}],
       "region": "GALAR",
       "battle_type": "snow",
       "backgrounds": { "main": "crown_tundra.png" },
@@ -1331,102 +1332,76 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
-        {"text": "Meet the King of Bountiful Harvests", "action": "BOSS", "condition": ["boss_not_defeated"], "color": "GOLD"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
-        {"text": "PEONY'S EXPEDITION", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Peony: Hey hey! I'm Peony, leader of the Peony Expedition Team!", "Legends all over the Crown Tundra: a king who rules the harvest, giants in the ruins,", "and three strange birds seen near the giant tree on Dyna Tree Hill!", "Let's go find 'em all, eh?"], "flag": "met_peony"}},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "Battle Peony", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_peony", "event": {"lines": ["Peony: Before the expedition, let me see if you're tough enough!"], "flag": "defeated_peony", "battle": {"name": "Peony", "class": "PKMN_TRAINER", "sprite": "peony.png", "is_boss_battle": true, "team": [879, 306], "levels": [70, 70], "rewards": {"balls": 10}, "dialogue": {"intro": ["Peony: Before the expedition, let me see if you're tough enough!"], "player_won": ["Peony: You're tougher than steel!"]}}}},
-        {"text": "SPLIT-DECISION RUINS", "action": "EXIT", "target_area": "SPLIT_DECISION_RUINS", "condition": "can_exit", "color": "RED"},
-        {"text": "OLD CEMETERY", "action": "EXIT", "target_area": "CROWN_OLD_CEMETERY", "condition": "can_exit", "color": "RED"},
-        {"text": "SNOWSLIDE SLOPE", "action": "EXIT", "target_area": "CROWN_SNOWSLIDE_SLOPE", "condition": "can_exit", "color": "RED"},
         {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
-        {"text": "Wedgehurst Station", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED"},
-        {"text": "DYNA TREE HILL", "action": "EXIT", "target_area": "DYNA_TREE_HILL", "condition": "met_peony", "color": "RED"},
-        {"text": "Max Lair", "action": "EXIT", "target_area": "MAX_LAIR", "condition": ["can_exit", "defeated_peony"], "color": "RED"}
+        {"text": "Wedgehurst Station", "action": "EXIT", "target_area": "WEDGEHURST", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "WEDGEHURST",
         "can_fish": true
     },
-    "MAX_LAIR": {"version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "dungeon", "route_name": "Max Lair", "region": "GALAR", "battle_type": "cave", "min_rounds": 0, "level": 65, "description": "Dynamax Adventures: Peony and Peonia's expedition into the den where legendary Pokemon sleep.", "route_menu": [{"text": "DYNAMAX ADVENTURE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"}, {"text": "The Crown Tundra", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}], "max_raid_den": {"1": {"144": 4, "145": 4, "146": 4, "150": 2, "243": 4, "244": 4, "245": 4, "249": 2, "250": 2, "380": 3, "381": 3, "382": 2, "383": 2, "384": 2, "480": 3, "481": 3, "482": 3, "483": 2, "484": 2, "485": 3, "487": 2, "488": 3, "641": 3, "642": 3, "643": 2, "644": 2, "645": 3, "716": 2, "717": 2, "718": 2, "785": 3, "786": 3, "787": 3, "788": 3, "791": 2, "792": 2, "800": 2}, "2": {"144": 4, "145": 4, "146": 4, "150": 2, "243": 4, "244": 4, "245": 4, "249": 2, "250": 2, "380": 3, "381": 3, "382": 2, "383": 2, "384": 2, "480": 3, "481": 3, "482": 3, "483": 2, "484": 2, "485": 3, "487": 2, "488": 3, "641": 3, "642": 3, "643": 2, "644": 2, "645": 3, "716": 2, "717": 2, "718": 2, "785": 3, "786": 3, "787": 3, "788": 3, "791": 2, "792": 2, "800": 2}, "3": {"144": 4, "145": 4, "146": 4, "150": 2, "243": 4, "244": 4, "245": 4, "249": 2, "250": 2, "380": 3, "381": 3, "382": 2, "383": 2, "384": 2, "480": 3, "481": 3, "482": 3, "483": 2, "484": 2, "485": 3, "487": 2, "488": 3, "641": 3, "642": 3, "643": 2, "644": 2, "645": 3, "716": 2, "717": 2, "718": 2, "785": 3, "786": 3, "787": 3, "788": 3, "791": 2, "792": 2, "800": 2}, "4": {"144": 4, "145": 4, "146": 4, "150": 2, "243": 4, "244": 4, "245": 4, "249": 2, "250": 2, "380": 3, "381": 3, "382": 2, "383": 2, "384": 2, "480": 3, "481": 3, "482": 3, "483": 2, "484": 2, "485": 3, "487": 2, "488": 3, "641": 3, "642": 3, "643": 2, "644": 2, "645": 3, "716": 2, "717": 2, "718": 2, "785": 3, "786": 3, "787": 3, "788": 3, "791": 2, "792": 2, "800": 2}, "5": {"144": 4, "145": 4, "146": 4, "150": 2, "243": 4, "244": 4, "245": 4, "249": 2, "250": 2, "380": 3, "381": 3, "382": 2, "383": 2, "384": 2, "480": 3, "481": 3, "482": 3, "483": 2, "484": 2, "485": 3, "487": 2, "488": 3, "641": 3, "642": 3, "643": 2, "644": 2, "645": 3, "716": 2, "717": 2, "718": 2, "785": 3, "786": 3, "787": 3, "788": 3, "791": 2, "792": 2, "800": 2}}, "next_area": "CROWN_TUNDRA"},
-    "SPLIT_DECISION_RUINS": {
-      "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
+    "CROWN_TUNDRA_SOUTH": {
+      "version_pools": {"SWORD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SWORD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SHIELD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
       "area_type": "dungeon",
-      "route_name": "Split-Decision Ruins",
-      "region": "GALAR",
-      "battle_type": "cave",
-      "backgrounds": { "main": "split_decision_ruins.png" },
-      "min_rounds": 1,
-      "trainer_pool": [],
-      "wild_pool_percentages": "GALAR_SPLIT_DECISION_RUINS_PERCENTAGES",
-      "area_boss": { "id": 894, "level": 70, "name": "Regieleki", "victory_flag": "SPLIT_DECISION_RUINS_boss_defeated" },
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        {
-          "text": "Awaken Regieleki",
-          "action": "BOSS",
-          "condition": ["boss_not_defeated"],
-          "color": "GOLD"
-        },
-        { "text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE" },
-        { "text": "DRAGON CHAMBER", "action": "EXIT", "target_area": "SPLIT_DECISION_DRAGON_CHAMBER", "condition": "boss_defeated", "color": "GOLD" },
-        { "text": "Crown Tundra", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "CROWN_TUNDRA"
-    },
-    "SPLIT_DECISION_DRAGON_CHAMBER": {
-      "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
-      "area_type": "dungeon",
-      "route_name": "Split-Decision Ruins (Dragon Chamber)",
-      "region": "GALAR",
-      "battle_type": "cave",
-      "backgrounds": { "main": "split_decision_dragon_chamber.png" },
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": { "id": 895, "name": "Regidrago", "victory_flag": "SPLIT_DECISION_DRAGON_CHAMBER_boss_defeated" },
-      "route_menu": [
-        {
-          "text": "Awaken Regidrago",
-          "action": "BOSS",
-          "condition": ["boss_not_defeated"],
-          "color": "GOLD"
-        },
-        { "text": "Split-Decision Ruins", "action": "EXIT", "target_area": "SPLIT_DECISION_RUINS", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "SPLIT_DECISION_RUINS"
-    },
-    "CROWN_OLD_CEMETERY": {
-      "version_pools": {"SWORD": {"GALAR_CROWN_OLD_CEMETERY_PERCENTAGES": "GALAR_CROWN_OLD_CEMETERY_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_OLD_CEMETERY_PERCENTAGES": "GALAR_CROWN_OLD_CEMETERY_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
-      "area_type": "dungeon",
-      "route_name": "Old Cemetery",
-      "region": "GALAR",
-      "battle_type": "cave",
-      "backgrounds": { "main": "crown_old_cemetery.png" },
-      "min_rounds": 1,
-      "trainer_pool": [],
-      "wild_pool_percentages": "GALAR_CROWN_OLD_CEMETERY_PERCENTAGES",
-      "area_boss": { "id": 897, "name": "Spectrier", "victory_flag": "CROWN_OLD_CEMETERY_boss_defeated" },
-      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Lure Spectrier", "action": "BOSS", "condition": ["boss_not_defeated"], "color": "GOLD"}, {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"}, {"text": "THE BLACK FOG", "action": "BOSS", "color": "PURPLE", "flag_condition": "not black_fog_banished_crown_old_cemetery", "boss": {"id": 10501, "name": "Black Fog", "level": 73, "no_catch": true, "victory_flag": "black_fog_banished_crown_old_cemetery", "lines": ["The air turns ice-cold. A black fog pours across the floor...", "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!", "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"], "won": ["The Black Fog is too proud to ever be caught.", "It Self-Destructs in a burst of black mist... and is gone.", "But a cold whisper lingers: it will rise again in another haunted place."], "rewards": {"balls": 10, "RARE_CANDY": 3}}}, {"text": "Crown Tundra", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}],
-      "next_area": "CROWN_TUNDRA"
-    },
-    "CROWN_SNOWSLIDE_SLOPE": {
-      "version_pools": {"SWORD": {"GALAR_CROWN_SNOWSLIDE_SLOPE_PERCENTAGES": "GALAR_CROWN_SNOWSLIDE_SLOPE_SWORD_PERCENTAGES", "CROWN_SNOWSLIDE_SLOPE_OLD_ROD_PERCENTAGES": "CROWN_SNOWSLIDE_SLOPE_OLD_ROD_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_SNOWSLIDE_SLOPE_PERCENTAGES": "GALAR_CROWN_SNOWSLIDE_SLOPE_SHIELD_PERCENTAGES", "CROWN_SNOWSLIDE_SLOPE_OLD_ROD_PERCENTAGES": "CROWN_SNOWSLIDE_SLOPE_OLD_ROD_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
-      "area_type": "dungeon",
-      "route_name": "Snowslide Slope",
+      "early": {"until": "beat_galar_champion", "level": 16},
+      "level": 62,
+      "route_name": "Crown Tundra (South)",
+      "zones": [{"key": "giants_bed", "name": "Giant's Bed"}, {"key": "old_cemetery", "name": "Old Cemetery"}, {"key": "giants_foot", "name": "Giant's Foot"}, {"key": "ballimere_lake", "name": "Ballimere Lake"}, {"key": "lakeside_cave", "name": "Lakeside Cave"}, {"key": "dyna_tree_hill", "name": "Dyna Tree Hill"}],
       "region": "GALAR",
       "battle_type": "snow",
-      "backgrounds": { "main": "crown_snowslide_slope.png" },
+      "backgrounds": { "main": "crown_tundra.png" },
       "min_rounds": 1,
       "trainer_pool": [],
-      "wild_pool_percentages": "GALAR_CROWN_SNOWSLIDE_SLOPE_PERCENTAGES",
-      "area_boss": { "id": 896, "name": "Glastrier", "victory_flag": "CROWN_SNOWSLIDE_SLOPE_boss_defeated" },
+      "wild_pool_percentages": "GALAR_CROWN_TUNDRA_PERCENTAGES",
+      "max_raid_den": {
+        "1": { "872": 35, "613": 35, "875": 15, "363": 10, "131-gmax": 5 },
+        "2": { "873": 35, "614": 35, "875": 15, "615": 10, "131-gmax": 5 },
+        "3": { "873": 35, "614": 35, "881": 15, "883": 10, "3-gmax": 5 },
+        "4": { "131": 35, "873": 35, "883": 15, "713": 10, "6-gmax": 5 },
+        "5": { "884": 35, "887": 35, "131": 15, "3-gmax": 5, "6-gmax": 5, "9-gmax": 5 }
+      },
+      "area_boss": { "id": 898, "name": "Calyrex", "victory_flag": "CROWN_TUNDRA_boss_defeated" },
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Lure Glastrier", "action": "BOSS", "condition": ["boss_not_defeated"], "color": "GOLD"},
+        {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "Crown Tundra", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}
+        {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
+        {"text": "Freezington", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}
+      ],
+      "next_area": "CROWN_TUNDRA",
+        "can_fish": true
+    },
+    "CROWN_TUNDRA_EAST": {
+      "version_pools": {"SWORD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SWORD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SHIELD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
+      "area_type": "dungeon",
+      "early": {"until": "beat_galar_champion", "level": 16},
+      "level": 62,
+      "route_name": "Crown Tundra (East)",
+      "zones": [{"key": "roaring_sea_caves", "name": "Roaring-Sea Caves"}, {"key": "frigid_sea", "name": "Frigid Sea"}, {"key": "three_point_pass", "name": "Three-Point Pass"}],
+      "region": "GALAR",
+      "battle_type": "snow",
+      "backgrounds": { "main": "crown_tundra.png" },
+      "min_rounds": 1,
+      "trainer_pool": [],
+      "wild_pool_percentages": "GALAR_CROWN_TUNDRA_PERCENTAGES",
+      "max_raid_den": {
+        "1": { "872": 35, "613": 35, "875": 15, "363": 10, "131-gmax": 5 },
+        "2": { "873": 35, "614": 35, "875": 15, "615": 10, "131-gmax": 5 },
+        "3": { "873": 35, "614": 35, "881": 15, "883": 10, "3-gmax": 5 },
+        "4": { "131": 35, "873": 35, "883": 15, "713": 10, "6-gmax": 5 },
+        "5": { "884": 35, "887": 35, "131": 15, "3-gmax": 5, "6-gmax": 5, "9-gmax": 5 }
+      },
+      "area_boss": { "id": 898, "name": "Calyrex", "victory_flag": "CROWN_TUNDRA_boss_defeated" },
+      "route_menu": [
+        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
+        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
+        {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
+        {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
+        {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
+        {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
+        {"text": "Freezington", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "CROWN_TUNDRA",
         "can_fish": true

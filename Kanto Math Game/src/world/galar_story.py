@@ -22,7 +22,8 @@ STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shi
 def condition(story, arg):
     """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
     Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock); diglett_<n> -
-    the Isle of Armor's Diglett found, n or more."""
+    the Isle of Armor's Diglett found, n or more; items:<ITEM>:<n> - n or more of that item in the Bag (the Crown Tundra's
+    Dynite Ore, batch 11); steed:ice / steed:shadow - the steed you lured with your carrot (gl_ct_steed)."""
     from src.world import galar_version
     if arg in ("version_sword", "version_shield"):
         return galar_version.version(story) == arg[8:].upper()
@@ -33,6 +34,11 @@ def condition(story, arg):
     if arg.startswith("diglett_"):   # (the Isle of Armor's Diglett hunt: at least this many found - gl_ioa_dig_<n>, batch 10)
         return sum(1 for k, v in (story.story_flags or {}).items() if v and k.startswith("gl_ioa_dig_")
                    and k[11:].isdigit()) >= int(arg[8:])
+    if arg.startswith("items:"):
+        item, n = arg[6:].rsplit(":", 1)
+        return int((story.inventory or {}).get(item, 0)) >= int(n)
+    if arg.startswith("steed:"):
+        return (story.story_flags or {}).get("gl_ct_steed") == arg[6:]
     return False
 
 
