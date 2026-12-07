@@ -947,6 +947,9 @@ def _run_story_event(state, key, check, show):
     if ev.get("quiz"):  # HGSS's Dragon Shrine: the Elder's questions, one menu each ({"q", "options", "right"}); answered,
         _run_quiz(state, ev, lines, show)   #  "quiz_flag" is set (and "<quiz_flag>_perfect" when all were right the first time)
         return
+    if ev.get("barrage") and hasattr(state, "barrage_start"):   # (Team Star's Star Barrage, Paldea 12-07: their base's Pokemon
+        state.barrage_start(ev["barrage"], intro=_resolve_lines(game, lines))   #  at you three at a time, on the clock -
+        return                                                                    #  wild_walkup.barrage_start)
     if ev.get("give_badge"):  # a badge given outside its Gym's battle (HGSS: Clair's Rising Badge, at the Dragon Shrine)
         lines += _give_badge(game, ev["give_badge"])
     if ev.get("tutor"):  # a move tutor (Pacifidlog's Explosion man): {"move", "like": a TM move whose learners can learn it too,
