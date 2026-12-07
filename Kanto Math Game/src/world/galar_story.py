@@ -6,12 +6,30 @@ Weald's Skwovet and Rookidee, as Shield's script has them on the way in) - a wil
 {"world": "galar_story", "mist": {"id", "level"}}: the Slumbering Weald's mist battle (Shield's MAIN_EV0160). A
 Pokemon shown only as "?????" stands in the fog: no move of yours touches it, you can't run, the Bag stays shut, it only
 howls, and after three turns the mist swallows everything and the battle ends (Bulbapedia's walkthrough, part 1). Shield's
-is Zamazenta. Nothing is won or lost; the event's flag says it happened.
+is Zamazenta, Sword's Zacian (the save's version). Nothing is won or lost; the event's flag says it happened.
 
 {"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
 item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
+
+{"world": "galar_story", "boss": {"id", "level", "flag"}}: a wild Pokemon you must beat and can't catch or run from -
+Eternatus on the Energy Plant's roof, then its Eternamax form (batch 8; Bulbapedia's walkthrough, part 19: "you can't
+throw any balls"). The win sets the flag; the catch afterwards is its own event (a gift: the game's forced catch).
 """
 MIST_TURNS = 3
+STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shield's Leader, Sword's: Allister / Bea, Melony / Gordie)
+
+
+def condition(story, arg):
+    """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
+    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock)."""
+    from src.world import galar_version
+    if arg in ("version_sword", "version_shield"):
+        return galar_version.version(story) == arg[8:].upper()
+    if arg in ("badge_stow", "badge_circhester"):
+        from src.world.hms import _norm
+        got = {_norm(b) for b in (story.badges or {}).get("GALAR", [])}
+        return bool(got & set(STOW_BADGES if arg == "badge_stow" else CIRCHESTER_BADGES))
+    return False
 
 
 def event(state, ev, lines, show):
@@ -21,6 +39,8 @@ def event(state, ev, lines, show):
         return _mist(state, ev, lines)
     if ev.get("starter_item"):
         return _starter_item(state, ev, lines, show)
+    if ev.get("boss"):
+        return _boss(state, ev, lines)
     show(lines or ["..."])
     return True
 
@@ -86,7 +106,11 @@ def _mist(state, ev, lines):
     from src.pokemon.data import Pokemon
     from src.states.overworld.common import _say_then
     game, b = state.game, ev["mist"]
-    raw = dict(game.loader.fetch_specific(int(b["id"])))
+    pid = int(b["id"])
+    if pid in (888, 889):   # (the fog hides this save's own hero: Zacian on Sword, Zamazenta on Shield - Jordan 12-06)
+        from src.world import galar_version
+        pid = galar_version.info(game.story_manager)["legend_id"]
+    raw = dict(game.loader.fetch_specific(pid))
     raw["name"] = raw["display_name"] = b.get("name") or "?????"
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b.get("level", 70))
@@ -112,4 +136,28 @@ def _starter_item(state, ev, lines, show):
     name = item.replace("_", " ").title()
     show(list(lines or []) + ["Leon: Here - a little something for your partner. It'll power up its moves!",
                               "{} received a {}!".format(getattr(game, "player_name", None) or "You", name)])
+    return True
+
+
+def _boss(state, ev, lines):
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game, b = state.game, ev["boss"]
+    mon = Pokemon(game.loader.fetch_specific(int(b["id"])), game.assets, size_mult=2.0)
+    mon.level = int(b.get("level", 60))
+    mon.current_hp = mon.get_max_hp()
+
+    class BossBattle(WildBattleState):
+        def handle_run(self):
+            self.show_message("There's no running from this one!", callback=self.return_to_menu)
+
+    def go():
+        battle = BossBattle(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
+                            is_boss_battle=True)
+        battle.no_catch = True   # (no balls: the win goes through trigger_outro and sets the flag)
+        battle.victory_flag = b.get("flag")
+        _back(state, battle)
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
     return True

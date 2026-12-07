@@ -19,7 +19,15 @@ the menu era (questions 4).
 
 ## Agreed (Jordan 12-03 by cards, questions/GALAR.md 1-11)
 - 1 Ryujinx's keys (his own Switch) unpack Shield. 2 Main game first; Jordan dumps the Shield update later -> DLC =
-  batches 10-11. 3 Shield is the base, with Sword's exclusives added (Bea, Gordie, Sword-only species).
+  batches 10-11. 3 ~~Shield is the base, with Sword's exclusives added~~ -> **12-06 Jordan: a Sword / Shield pick at the start** (like
+  Kalos / Alola). **Built 12-06:** src/world/galar_version.py (flag galar_version; old saves = Shield) + the pick screen
+  src/states/galar.py; Sword: Bea (Stow) and Gordie (Circhester) in their own halls from Shield's file (rooms
+  "become" theirs; gym_swaps "flag_is"), their Gym Trainers, teams, badges (FIGHTING / ROCK), TMs; Bea in the finals;
+  the Rusted Sword, Zacian in the mist; Stow's Fossilized Birds and Hatenna trade, Circhester's Throh trade and TM Icy
+  Wind, Ballonlea's TM Hex; wild pools by side (dev/builders/galar_version_pools.py: exclusive pairs swapped, 18
+  pools, the Wild Area's parts). Check: galar_version. Batch 9: Zacian + Sordward (Sword) / Zamazenta + Shielbert.
+  Left: Gym uniforms, Bea / Gordie sheets (stand-ins), Sword's own Wild Area tables from encount_k (swap for now),
+  the Route 6 hidden Fossilized Dino (hidden items can't vary yet).
 - 4 Galar has its own start at Postwick, its own team and storage; the menu-era Galar is retired once the walked one
   replaces it. 5 Everything: story, post-game, Champion Tournament, Battle Tower.
 - 6 Built: **Dynamax / Gigantamax**, **Max Raid dens on the Wild Area** + **Wild Area weather changes the wild
@@ -288,6 +296,29 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
 - **Batch 8 - Hammerlocke Gym (Raihan, Dragon) to the Champion:** the double-battle pitch, Route 10, Wyndon (Rose Tower,
   stadium, hotel), semi-finals (Marnie, Hop, Bede), Rose Tower + Oleana, the Energy Plant + Eternatus, the final vs Leon,
   Hall of Fame + credits.
+  **Built 12-06** (Bulbapedia parts 14-20): Route 7's east - Hop at the Route 9 Tunnel's mouth. Hammerlocke: Leon, Sonia
+  and Magnolia at the stadium (the red lights); the desk sends you to Raihan's Gym - no mission, the Vault's three Double
+  Battles (Gym Trainers Sebastian, Camilla, Aria: a weather-setter and a Dragon each), then Raihan on the pitch two at a
+  time (Gigalith, Flygon, Sandaconda, Duraludon; the Dragon Badge, TM Breaking Swipe; the menu's fossil reward dropped);
+  Magnolia's lab coat for Sonia; the station's train north. Route 10 (snow; White Hill Station + Mart; Shield's nine
+  trainers incl. Gentleman Glenn and the Interviewers' double; Max Revive, Power Herb, TM Stomping Tantrum + 3 hidden;
+  Hop runs ahead; the menu's Ace Trainer Ivy and Hop battle dropped). Wyndon (station, two Centers, the hotel, boutique,
+  salon, cafe, nine row houses, the stadium: lobby, locker room, pitch): the semi-finals (Marnie; Hop - wins his semi
+  off-screen), Leon; dinner; Piers and Oleana outside the hotel; Macro Cosmos's Eric three times (G.Meowth + Durant,
+  Mawile + Excadrill, Ferroseed + Steelix); Piers sings in the station, the key; the monorail to Rose Tower's plaza
+  (Marnie and Piers on guard; TM Eerie Impulse, Electric Seed, Cell Battery + hidden); the lobby (Elijah), the lift's
+  three Multi Battles with Hop (partner battle_options), Oleana on the top floor, Rose and Leon. The finals (from the
+  hotel next morning): Bede, Nessa, Allister (Shield), Raihan; Leon on the pitch, Rose's Darkest Day; Postwick (Mum,
+  Sonia, 3 Max Revives); the Weald's shrine (door barred till Sonia; the two Pokemon in the fog; the altar: the Rusted
+  Shield); Flying Taxi to Hammerlocke (Raihan, Oleana); the Energy Plant (Rose: Escavalier, Ferrothorn, Perrserker,
+  Klinklang, Copperajah); the roof: Eternatus Lv 60, then Eternamax (galar_story's new "boss": a battle you can't run
+  from or catch in, own commit), then the catch; three days on, Hop at the hotel; Leon on the pitch (by your starter;
+  Charizard last) - beat_galar_champion: Hall of Fame. The Energy Plant and roof are Hammerlocke rooms and Rose Tower's
+  floors Wyndon rooms (the file has no doors to them: the story's lifts take you; stairs back down beside each).
+  Checks: galar_story_4 (part 4, from part 3's save).
+  Left out for now (with why): Team Yell's cheers in Eric's battles (stat boosts mid-battle: no hook yet), the opening
+  ceremony's walk-out, the Weald's second wild table (one table per map), Wyndon's Rotom Catalog (no Rotom forms change
+  yet), the Frosmoth trade's nickname; Zacian and Zamazenta in the Eternamax battle are told, not fought beside you.
 - **Batch 9 - post-game:** Sordward + Shielbert across the stadiums, the Weald's legend (Shield: Zamazenta), Hop,
   Champion Tournament rematches, the Battle Tower (BP, Leon), Sonia's lab, Ball Guy.
 - **Batches 10-11 (only if the update is dumped, questions 2): Isle of Armor** (Master Dojo, Mustard, Klara / Avery, Kubfu
