@@ -321,7 +321,7 @@
   ],
   "PALDEA": [
     {"id": "dex", "name": "Paldea Pokedex", "count": "dex", "desc": "Own the Pokemon of the Paldea Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
-    {"id": "variants", "name": "Paldean Variants", "count": "forms", "forms": ["paldean"], "desc": "Catch the Paldean forms: familiar Pokemon grown different in Paldea.", "tiers": [[2, {"items": {"QUICK_BALL": 5}, "money": 3000}], [3, {"tm": "TM151", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM217", "money": 5000}]]},
+    {"id": "variants", "name": "Paldean Variants", "count": "forms", "forms": ["paldean"], "desc": "Catch the Paldean forms: familiar Pokemon grown different in Paldea.", "tiers": [[2, {"items": {"QUICK_BALL": 5}, "money": 3000}], [3, {"tm": "TM335", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM217", "money": 5000}]]},
     {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Paldea Pokemon of many different types.", "tiers": [[6, {"tm": "TM292"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
     {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Paldea.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
     {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before in Paldea.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM248", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
