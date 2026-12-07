@@ -1115,6 +1115,8 @@ class StoryManager:
 
     def has_badge(self, name):
         """True if a badge with this name was earned in any region ("COAL", "Coal_Badge"...)."""
+        if isinstance(name, (list, tuple)):   # (any of them: a Gym that differs by version - Galar's Stow-on-Side, Circhester; 12-06)
+            return any(self.has_badge(n) for n in name)
         from src.world.hms import _norm
         want = _norm(name)
         return any(_norm(b) == want for earned in self.badges.values() for b in earned)
