@@ -1,0 +1,370 @@
+"""The Crown Tundra's Dynamax Adventure: the Max Lair (Galar, 12-07; Jordan: "I want the run with the path map and ai
+partners and swapping as in the game, with the helpers on different paths").
+
+A run, as in Sword / Shield:
+  - at the desk you pick one of three rental Pokemon; three computer partners join, each with a rental of their own;
+  - the den is a path map: rows of Dynamax Pokemon (you see their types, not who they are) branching up to a legend at
+    the top. At each fork the partners say which way they'd go (each by its own Pokemon's moves and types, and they
+    don't all agree), and you choose;
+  - some spots hold something on the way: berries (everyone heals), a scientist (a new rental, if you like), a
+    backpacker (an item for your Pokemon to hold);
+  - each Dynamax battle is a Max Raid with the three partners (battle.py's raid_allies), your rental alone on your side;
+    the run's four knockouts are shared by all four of you (battle option "raid_kos": a Pokemon knocked out is back at
+    once while any are left; the fourth ends the run);
+  - after each win the Pokemon is caught, and you may swap your rental for it (else a partner may take it);
+  - the last battle is a legend (Gen 1-7 legends and the Ultra Beasts, the game's own list); at the end, won or lost,
+    you keep one Pokemon caught on the run.
+
+The Pokemon, their levels (65, the legends 70) and moves are Shield's own table (assets/galar_max_lair.json, read by
+kanto_handoff/galar_rom_tools/swmaxlair.py). Nothing on the run gains Exp. (rentals stay as lent).
+
+Map side: the desk is the event {"world": "max_lair", "desk": True} (Galar puts it in MAX_LAIR).
+A run is kept in story.__dict__["max_lair_run"] (never saved: your own team is only away while a battle is on).
+
+    event(state, ev, lines, show)      the desk (opens src/states/max_lair.py)
+    new_run(game, spot, seed=None)     a run's rentals, partners and map
+    options(run) / votes(game, run)    the next spots and the partners' picks
+    after_battle(game, info, won)      battle.py's facility hook
+"""
+import json
+import os
+import random
+
+AREA = "MAX_LAIR"
+KOS = 4
+ROWS = (2, 3, 2)                       # (the battles before the legend: one per row on any path, 3 + the legend = 4)
+EDGES = ({0: [0, 1], 1: [1, 2]},       # (row 0 -> row 1)
+         {0: [0], 1: [0, 1], 2: [1]},  # (row 1 -> row 2)
+         {0: [0], 1: [0]})             # (row 2 -> the legend)
+EXTRA_CHANCE = 0.4
+EXTRAS = ("berry", "scientist", "backpacker")
+HELD = ("LEFTOVERS", "SITRUS_BERRY", "EXPERT_BELT", "FOCUS_SASH", "LIFE_ORB", "SHELL_BELL", "WIDE_LENS", "QUICK_CLAW",
+        "CHOICE_SPECS")
+SHINY = 300                            # (1 in 300 on a run, as in the game)
+RENTAL_SIZE, PARTNER_SIZE, BOSS_SIZE = 2.5, 3.125, 2.0
+_CACHE = {}
+
+
+# ---------------------------------------------------------------- the game's table
+def data(game):
+    if "data" not in _CACHE:
+        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "galar_max_lair.json")
+        try:
+            _CACHE["data"] = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            _CACHE["data"] = {"pool": [], "legends": []}
+    return _CACHE["data"]
+
+
+def _raw(game, spec, shiny=False):
+    try:
+        return game.loader.fetch_specific(int(spec["id"]), form=spec.get("form") or "normal", is_shiny=shiny)
+    except Exception:
+        return game.loader.fetch_specific(int(spec["id"]), is_shiny=shiny)
+
+
+def types(game, spec):
+    key = (spec["id"], spec.get("form"))
+    if key not in _CACHE:
+        try:
+            _CACHE[key] = list(_raw(game, spec).get("types") or [])
+        except Exception:
+            _CACHE[key] = []
+    return _CACHE[key]
+
+
+def make(game, spec, size=RENTAL_SIZE, shiny=False, boss=False):
+    """A Pokemon from the table: its level and its four moves, full HP. A boss is Dynamaxed (2x HP, the raid's look)."""
+    from src.pokemon.data import Pokemon
+    raw = _raw(game, spec, shiny)
+    name = raw.get("display_name") or raw.get("name")
+    if boss:
+        raw["display_name"] = f"DYNAMAX {name}"
+    mon = Pokemon(raw, game.assets, size_mult=BOSS_SIZE if boss else size)
+    mon.level = int(spec.get("level") or 65)
+    if spec.get("moves"):
+        mon.moves = list(spec["moves"])
+    if boss:
+        mon.raid_stage, mon.raid_star, mon.raid_base_name = 3, 5, name
+    mon.current_hp = mon.get_max_hp()
+    mon.max_lair_spec = dict(spec)
+    return mon
+
+
+def name_of(game, spec):
+    try:
+        return str(_raw(game, spec).get("display_name") or _raw(game, spec).get("name")).upper()
+    except Exception:
+        return "???"
+
+
+# ---------------------------------------------------------------- a run
+def current(game):
+    return game.story_manager.__dict__.get("max_lair_run")
+
+
+def new_run(game, spot=None, seed=None):
+    """Three rentals to choose from, three partners (each with a rental), the path map and its legend."""
+    rng = random.Random(seed)
+    d = data(game)
+    pool = list(d.get("pool") or [])
+    rng.shuffle(pool)
+    offer, mates, nodes = pool[:3], pool[3:6], pool[6:6 + sum(ROWS)]
+    from src.states.overworld.route_encounters import RouteEncounters as R
+    who = [(f"{cls} {name}", sprite) for (cls, sprite), name in zip(rng.sample(R.RAID_TRAINERS, 3), rng.sample(R.RAID_NAMES, 3))]
+    partners = [(n, s, make(game, spec, PARTNER_SIZE)) for (n, s), spec in zip(who, mates)]
+    rows, k = [], 0
+    for r, width in enumerate(ROWS):
+        row = []
+        for c in range(width):
+            row.append({"spec": nodes[k], "next": list(EDGES[r][c]), "done": False,
+                        "extra": rng.choice(EXTRAS) if rng.random() < EXTRA_CHANCE else None,
+                        "shiny": rng.randrange(SHINY) == 0})
+            k += 1
+        rows.append(row)
+    legend = rng.choice(list(d.get("legends") or [{"id": 150, "level": 70, "moves": []}]))
+    rows.append([{"spec": legend, "next": [], "done": False, "extra": None, "shiny": rng.randrange(SHINY) == 0, "legend": True}])
+    run = {"spot": dict(spot) if spot else None, "offer": offer, "rental": None, "partners": partners, "rows": rows,
+           "at": None, "kos": {"left": KOS}, "caught": [], "real": None, "rng": rng, "over": False, "won_legend": False}
+    game.story_manager.__dict__["max_lair_run"] = run
+    return run
+
+
+def choose_rental(game, run, spec):
+    run["rental"] = make(game, spec)
+    return run["rental"]
+
+
+def options(run):
+    """The spots you can go to next: [(row, col)] (the first row from the start, then along the path's links)."""
+    at = run.get("at")
+    if at is None:
+        return [(0, c) for c in range(len(run["rows"][0]))]
+    r, c = at
+    return [(r + 1, n) for n in run["rows"][r][c]["next"]] if r + 1 < len(run["rows"]) else []
+
+
+def node(run, rc):
+    return run["rows"][rc[0]][rc[1]]
+
+
+def is_legend(run, rc):
+    return bool(node(run, rc).get("legend"))
+
+
+def _score(game, mon, spec):
+    """How well a partner's Pokemon fits a spot: its best damaging move against the spot's types, less the worst the
+    spot's own types do to it. (score, the move, its multiplier)."""
+    from src.pokemon import moves as movelib
+    from src.pokemon.mechanics import TypeAdvantage
+    chart = TypeAdvantage(game.loader.area_data.get("TYPE_CHART", {}))
+    foe = types(game, spec)
+    best, best_move = 1.0, None
+    for m in mon.moves or []:
+        i = movelib.info(game, m)
+        if (i.get("power") or 0) <= 0:
+            continue
+        x = chart.get_multiplier(i.get("type"), foe) * (1.5 if i.get("type") in (mon.types or []) else 1.0)
+        if x > best:
+            best, best_move = x, m
+    hurt = max([chart.get_multiplier(t, mon.types or []) for t in foe] or [1.0])
+    return best - 0.6 * hurt, best_move, best, hurt
+
+
+def votes(game, run):
+    """Each partner's pick of the next spots and what they say: [(partner index, option index, line)]. They don't all
+    pick the same way where there's a choice (Jordan: the helpers on different paths): if all three agree, the one who
+    minds least goes for its second best."""
+    opts = options(run)
+    if not opts:
+        return []
+    out = []
+    for k, (name, _s, mon) in enumerate(run["partners"]):
+        scored = sorted(((_score(game, mon, node(run, o)["spec"]), j) for j, o in enumerate(opts)), key=lambda t: -t[0][0])
+        out.append([k, scored])
+    picks = [s[0][1] for _k, s in out]
+    if len(opts) > 1 and len(set(picks)) == 1:
+        gap = [s[0][0][0] - s[1][0][0] for _k, s in out]
+        k = min(range(len(out)), key=lambda i: gap[i])
+        out[k][1] = out[k][1][1:] + out[k][1][:1]
+    said = []
+    for k, scored in out:
+        (score, move, best, hurt), j = scored[0]
+        name, _s, mon = run["partners"][k]
+        spec = node(run, opts[j])["spec"]
+        kind = "/".join(t.title() for t in types(game, spec)) or "that one"
+        mine = mon.display_name.upper().split("-")[0]
+        if move and best >= 2:
+            line = f"{name}: My {mine}'s {move.replace('-', ' ').title()} will hit that {kind} type hard!"
+        elif hurt < 1:
+            line = f"{name}: That {kind} type can't do much to my {mine}."
+        elif node(run, opts[j]).get("extra"):
+            line = f"{name}: There's something on the way there. Let's look!"
+        else:
+            line = f"{name}: My {mine} can handle that {kind} type."
+        said.append((k, j, line))
+    return said
+
+
+def extra_lines(game, run, rc, rental_choice=None):
+    """What a spot holds, met on the way: the lines, and does it (berries heal; a backpacker's item). A scientist's
+    rental is offered by the screen (offer_rental / take_rental)."""
+    kind = node(run, rc).get("extra")
+    rng = run["rng"]
+    if kind == "berry":
+        for mon in [run["rental"]] + [p[2] for p in run["partners"]]:
+            if mon is not None:
+                mon.current_hp = min(mon.get_max_hp(), mon.current_hp + mon.get_max_hp() // 2)
+        return ["There were berries growing here!", "Everyone's Pokemon ate some and got back some HP."]
+    if kind == "backpacker":
+        item = rng.choice(HELD)
+        run["rental"].held_item = item
+        from src.pokemon import forms
+        return ["A backpacker was resting here.", f"Backpacker: Take this for your {run['rental'].display_name.upper()}!",
+                f"{run['rental'].display_name.upper()} is holding the {forms.item_label(item).upper()}."]
+    return []
+
+
+def offer_rental(game, run):
+    """A scientist's spare rental: a Pokemon from the pool no one on the run has met yet."""
+    used = {(n["spec"]["id"], n["spec"].get("form")) for row in run["rows"] for n in row}
+    used |= {(s["id"], s.get("form")) for s in run["offer"]}
+    pool = [s for s in data(game).get("pool") or [] if (s["id"], s.get("form")) not in used]
+    return run["rng"].choice(pool) if pool else None
+
+
+def boss(game, run, rc):
+    n = node(run, rc)
+    return make(game, n["spec"], shiny=n.get("shiny"), boss=True)
+
+
+def catch(game, run, rc):
+    """The boss you beat, caught (as in the game: every one is caught): a full-HP Pokemon for your side."""
+    n = node(run, rc)
+    mon = make(game, n["spec"], shiny=n.get("shiny"))
+    mon.caught_ball = "POKE_BALL"
+    mon.caught_region = game.story_manager.get_current_region()
+    run["caught"].append(mon)
+    game.data.mark_seen(mon.id)
+    return mon
+
+
+def swap(run, mon):
+    run["rental"] = mon
+
+
+def partner_takes(game, run, mon):
+    """You kept yours: now and then the partner worst off (lowest HP) catches one of its own and swaps to it, as the
+    game's partners do. Returns the line, or None."""
+    rng = run["rng"]
+    if rng.random() < 0.5:
+        return None
+    k = min(range(len(run["partners"])), key=lambda i: run["partners"][i][2].current_hp / max(1, run["partners"][i][2].get_max_hp()))
+    name, sprite, old = run["partners"][k]
+    run["partners"][k] = (name, sprite, make(game, mon.max_lair_spec, PARTNER_SIZE, shiny=bool(getattr(mon, "is_shiny", False))))
+    return f"{name} swapped their {old.display_name.upper()} for {mon.display_name.upper()}!"
+
+
+# ---------------------------------------------------------------- battles
+def start_battle(game, run, rc):
+    """The Dynamax battle at a spot: your rental alone on your side (your own team waits), the partners beside you."""
+    from src.states.max_lair import LairBattleState
+    story = game.story_manager
+    run["at"] = list(rc)
+    run["real"] = story.player_team
+    story.player_team = [run["rental"]]
+    foe = boss(game, run, rc)
+    b = LairBattleState(game, foe, AREA, is_boss_battle=True)
+    b.raid_allies = list(run["partners"])
+    b.no_catch = True
+    b.facility = {"world": "max_lair", "at": list(rc)}
+    b.battle_options["raid_kos"] = run["kos"]
+    b.battle_options["level_cap"] = 100   # (no Exp. on a run: the rentals stay as lent)
+    b.rewards = {"balls": 0}
+    b._calc_money_reward = lambda: 0
+    b._calc_candy_reward = lambda: 0
+    b.win_lines = [f"{foe.display_name.upper()} was defeated!"]
+    return b
+
+
+def restore(game):
+    """Your own team back (safe when no battle is on)."""
+    run = current(game)
+    story = game.story_manager
+    if run and run.get("real") is not None:
+        side = [p for p in story.player_team if p is not None]
+        if side:
+            run["rental"] = side[0]
+        story.player_team = run["real"]
+        run["real"] = None
+
+
+def after_battle(game, info, won):
+    """battle.py's facility hook: your team back, then the Lair's screen (the catch, or the run's end)."""
+    run = current(game)
+    restore(game)
+    if not run:
+        return []
+    rc = tuple(info.get("at") or run.get("at") or (0, 0))
+    node(run, rc)["done"] = True
+    from src.states.max_lair import LairState
+    if not won:
+        run["over"] = True
+        return lambda: game.change_state(LairState(game, run, "lost"))
+    if is_legend(run, rc):
+        run["won_legend"] = True
+    return lambda: game.change_state(LairState(game, run, "won"))
+
+
+def keep(game, run, mon):
+    """The one you keep at the end: to your team, or the PC when it's full. Returns the line."""
+    story = game.story_manager
+    mon.current_hp = mon.get_max_hp()
+    mon.held_item = None
+    if len([p for p in story.player_team if p is not None]) < 6:
+        story.player_team.append(mon)
+        where = "joined your team"
+    else:
+        slot = next((i for i, p in enumerate(story.pc_pokemon) if p is None), None)
+        if slot is None:
+            story.pc_pokemon.append(mon)
+        else:
+            story.pc_pokemon[slot] = mon
+        where = "was sent to the PC"
+    game.data.mark_seen(mon.id)
+    game.data.add_pokemon(mon)
+    flags = story.story_flags
+    flags["max_lair_runs"] = int(flags.get("max_lair_runs") or 0) + 1
+    if run.get("won_legend"):
+        flags["max_lair_legends"] = int(flags.get("max_lair_legends") or 0) + 1
+    return f"{mon.display_name.upper()} {where}!"
+
+
+def leave(game, run, lines):
+    """The run's over: back by the desk, where you stood."""
+    restore(game)
+    game.story_manager.__dict__["max_lair_run"] = None
+    spot = (run or {}).get("spot") or {}
+    area = spot.get("area") or game.story_manager.current_area_key
+    if spot:
+        game._restore_spot(spot, area)
+    from src.states.overworld import AreaTransitionState
+    game.change_state(AreaTransitionState(game, area, initial_message=list(lines or []) or None))
+
+
+# ---------------------------------------------------------------- the desk
+def event(state, ev, lines, show):
+    game = state.game
+    if not ev.get("desk"):
+        return show(list(lines) or ["..."])
+    if not data(game).get("pool"):
+        return show(["The Max Lair is closed for now."])
+    if hasattr(state, "_remember"):
+        state._remember()
+    spot = dict(getattr(game, "last_spot", None) or {"area": game.story_manager.current_area_key})
+    from src.states.max_lair import LairState
+    game.change_state(LairState(game, None, "desk", back=state, spot=spot, intro=list(lines or [])))
+
+
+def is_legend_mon(mon):
+    return int((getattr(mon, "max_lair_spec", None) or {}).get("level") or 0) >= 70
