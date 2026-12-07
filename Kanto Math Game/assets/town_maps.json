@@ -2656009,23 +2656009,23 @@
    "cccccccc.cc..c....................c............^cccccccccccccccccc.^^^^^^^/^cccccccccccccccc..cc.cccc...................cccccccc/.......................................................cccc",
    "cccccccc.....c....................c.......c.....^^ccccccccccccccc.........cc^...cccc..^^.//..ccccccc.....................ccccccc/cc.....................................................cccc",
    "cccc.cccc./.c....c.....cccc.......c...............................cc......c.............cc...cccccc.....................c...cccc..c..c...................................................ccc",
-   "cccc.cccccc.c..........ccccc....N..c..................................................cccc..cccccc..................c.......cccc..c......................................................ccc",
-   "ccc..cccc.c.c...c....ccccccc.......c................................N.......ccc/cccccccccc....ccc...................c.........c..c..c....................................................ccc",
+   "cccc.cccccc.c.........cccccc....N..c..................................................cccc..cccccc..................c.......cccc..c......................................................ccc",
+   "ccc..cccc.c.c...c...cccccccc.......c................................N.......ccc/cccccccccc....ccc...................c.........c..c..c....................................................ccc",
    "ccc.ccccc...c.......ccccccc........c..........................................................ccc..........cc................//.cc........................................................cc",
-   "ccc.ccccc...c........ccccc.c......................................................c......N...ccccc.........cc...............ccccc.........................................................cc",
-   "ccc.cccc....c........ccccc...................................................................ccc.............cccccc........cc.............................................................cc",
-   "ccc.///.....c........cccAD.........c.....................................................................cc..cc...c........cc..............................................................c",
-   "cc..ccc.....c........ccc..c........c.........................................................cc.........cc...cc...c.......cc...............................................................c",
-   "cc..ccc..............cccccc........c........................................................ccc........cc....cc...c.......cc...............................................................c",
-   "cc..ccc......c........ccccc........c.......................................................cccc........ccc.c.cc...cc....../.................................................................",
-   "cc..cccc.....c........ccccc.........cc...............cc...................................ccccc........c...c.......c......c.................................................................",
-   "ccc.cccc......c........ccc..........cc.......c.cccccccccccc..c..........................NNcccc......N..cc.cBDB.....c......c.................................................................",
-   "ccc.ccccc.....c.....................ccccccccccccccccccccccccccc..ccc.....................cccccc........c...ccc.....c......c.............N..................................................c",
-   "c.c/ccccc......c...................cccccccccccccccccccccccccccc/ccccccc...................ccccc........cc...ccc...c....c..c................................................................c",
-   "c../ccccc/cccc..c.................c.ccccccccccccccccccccccccccc/cccccc.cccc.................ccc........cc.....c...c.......c................................................................c",
-   "c../ccccc/ccccc.c...............c...cccccccc....cccc........ccc/cccccc/ccccccc...............cc.........cc....c...c...c..//................................................................c",
+   "ccc.ccccc...c........ccccc.c......................................................c......N...ccccc.........cc.....c.........ccccc.........................................................cc",
+   "ccc.cccc....c........ccccAD..................................................................ccc.............cccccc........cc.............................................................cc",
+   "ccc.///.....c........cccccc........c.....................................................................cc..cccccc........cc..............................................................c",
+   "cc..ccc.....c........cccccc........c.........................................................cc.........cc...cccccc.......cc...............................................................c",
+   "cc..ccc..............cccccc........c........................................................ccc........cc....cccccc.......cc...............................................................c",
+   "cc..ccc......c.......cccccc........c.......................................................cccc........ccc.cccccccccc...../.................................................................",
+   "cc..cccc.....c.......ccccccc........cc...............cc...................................ccccc........c...cccccccccc.....c.................................................................",
+   "ccc.cccc......c.......ccccc.........cc.......c.cccccccccccc..c..........................NNcccc......N..cc.DBccccccccc.....c.................................................................",
+   "ccc.ccccc.....c.....................ccccccccccccccccccccccccccc..ccc.....................cccccc........c...cccccccccc.....c.............N..................................................c",
+   "c.c/ccccc......c...................cccccccccccccccccccccccccccc/ccccccc...................ccccc........cc...ccccccccc..c..c................................................................c",
+   "c../ccccc/cccc..c.................c.ccccccccccccccccccccccccccc/cccccc.cccc.................ccc........cc.....ccccc.......c................................................................c",
+   "c../ccccc/ccccc.c...............c...cccccccc....cccc........ccc/cccccc/ccccccc...............cc.........cc....ccccc...c..//................................................................c",
    "cc..ccccc/ccccccc.c..c..........c...ccccccc............................ccccccc/c.............ccc.cc......cc...ccccc......cc................................................................c",
-   "ccccccc....cccccc/.c...............cccccc.................................cccc/cc............ccc.cc.........c.cc...ccccccc................................................................cc",
+   "ccccccc....cccccc/.c...............cccccc.................................cccc/cc............ccc.cc.........c.cccccccccccc................................................................cc",
    "ccccc.......ccccc..cc..........c.cccccccc...................................../cccc..........ccc.c.........ccc............................................................................cc",
    "ccccccc......cccc...ccc...N...cccccccccc.......................................ccccccc.......cccc...........c.............................................................................cc",
    "cccccccc.....cccc....ccc.....cccccccccc.......cccccccccccccccccc...................ccccc...ccccccc............cc.ccc......................................................................cc",
@@ -2656461,8 +2656461,8 @@
    ]
   },
   "inside": {
-   "25,33": "home",
-   "108,38": "nemona_house"
+   "26,32": "home",
+   "106,38": "nemona_house"
   },
   "rooms": {
    "home": {
@@ -2656486,7 +2656486,7 @@
      "cccccccccccccccccccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:25,33"
+     "v": "OUT:26,32"
     },
     "buildings": {},
     "roofs": {
@@ -2656585,7 +2656585,7 @@
      "cccccccccccccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:108,38"
+     "v": "OUT:106,38"
     },
     "buildings": {},
     "roofs": {
@@ -2656611,10 +2656611,10 @@
    {
     "trigger": {
      "zone": [
-      22,
-      31,
-      28,
-      37
+      23,
+      30,
+      29,
+      36
      ]
     },
     "condition": [
@@ -2656679,10 +2656679,10 @@
    {
     "trigger": {
      "zone": [
-      22,
-      31,
-      28,
-      37
+      23,
+      30,
+      29,
+      36
      ]
     },
     "condition": [
@@ -2656844,22 +2656844,22 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.ccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...........ccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..c.......cccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.....ccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....D.....c......cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...N......c.cc...cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc....ccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..........c.cc.../ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.............cccc./ccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^............c.cccc./ccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^......c.....cccccc....c",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.......c.....cccccc....c",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^........ccccccccccc....cc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...............cccc.....cc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccc....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^....N........ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^..c.cccccccc...ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^...DAccccccccc..cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^.cccccccccc.//...cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc^ccccccccccc.cc...cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.../ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc..ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc.ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............^^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............^^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccc",
@@ -2657137,56 +2657137,16 @@
     86,
     42
    ],
-   "171,14": [
-    86,
-    43
-   ],
-   "171,15": [
-    86,
-    44
-   ],
-   "171,16": [
-    86,
-    45
-   ],
-   "171,17": [
-    86,
-    46
-   ],
-   "170,18": [
-    85,
-    47
-   ],
-   "169,19": [
-    84,
-    48
-   ],
-   "169,20": [
-    84,
-    49
-   ],
    "83,21": [
     0,
-    50
-   ],
-   "168,21": [
-    83,
     50
    ],
    "83,22": [
     0,
     51
    ],
-   "167,22": [
-    82,
-    51
-   ],
    "83,23": [
     0,
-    52
-   ],
-   "166,23": [
-    81,
     52
    ],
    "84,24": [
@@ -2657511,7 +2657471,7 @@
    ]
   },
   "inside": {
-   "176,12": "lighthouse"
+   "174,11": "lighthouse"
   },
   "rooms": {
    "lighthouse": {
@@ -2657529,7 +2657489,7 @@
      "cccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:176,12"
+     "v": "OUT:174,11"
     },
     "buildings": {},
     "roofs": {
@@ -2657668,16 +2657628,16 @@
    "cc.........cc..............................................c....../c.................vcc",
    "c...........c......................................................c..................vc",
    "c.........../.....................................................cc..................vc",
-   "c...........c.....................................................//..................vc",
-   "c...........c....................................................cc...................vc",
-   "c...........c..........cc......................................cccc.............N.....vc",
-   "c...........c.........ccc.............................../ccccccccc....................vc",
-   "c...........c..........c......................../ccccccc/cccccc..........N...........vcc",
-   "c.........../.................................cc/ccccccc/c..........................vccc",
-   "c/.........cc................................ccc/...................................vccc",
-   "v/cc......cccc...............................cc....................................vcccc",
-   "v..cccc...cc.ccc.............................cc...................................vccccc",
-   "vv....c.ccc...cc./cccc.......................//......./..........................vcccccc",
+   "c...........c.....................................................//...................c",
+   "c...........c....................................................cc....................c",
+   "c...........c..........cc......................................cccc.............N......c",
+   "c...........c.........ccc.............................../ccccccccc.....................c",
+   "c...........c..........c......................../ccccccc/cccccc..........N............cc",
+   "c.........../.................................cc/ccccccc/c...........................ccc",
+   "c/.........cc................................ccc/....................................ccc",
+   "v/cc......cccc...............................cc.....................................cccc",
+   "v..cccc...cc.ccc.............................cc....................................ccccc",
+   "vv....c.ccc...cc./cccc.......................//......./...........................cccccc",
    "ccvv..........ccc/ccccc.......................c......c.....................cccc..ccccccc",
    "ccccvv.........../cccccc....................ccc......c..................cccccccccccccccc",
    "ccccccv.............ccccc/.................cccc......c................cccccccccccccccccc",
@@ -2658302,48 +2658262,12 @@
     171,
     13
    ],
-   "86,43": [
-    171,
-    14
-   ],
-   "86,44": [
-    171,
-    15
-   ],
-   "86,45": [
-    171,
-    16
-   ],
-   "86,46": [
-    171,
-    17
-   ],
-   "85,47": [
-    170,
-    18
-   ],
-   "84,48": [
-    169,
-    19
-   ],
-   "84,49": [
-    169,
-    20
-   ],
    "0,50": [
     83,
     21
    ],
-   "83,50": [
-    168,
-    21
-   ],
    "0,51": [
     83,
-    22
-   ],
-   "82,51": [
-    167,
     22
    ],
    "0,52": [
@@ -2658353,10 +2658277,6 @@
    "1,52": [
     85,
     24
-   ],
-   "81,52": [
-    166,
-    23
    ],
    "2,53": [
     85,
