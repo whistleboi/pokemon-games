@@ -89,3 +89,12 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Still to measure: the real window, and a slow PC (Mesa).
 - The Journal guide in AREA_THREE: while the tracked mission points off the map, finding its way searches about 75,000 tiles and takes about 350 ms. On maps over 300 tiles a side it now runs every 6 tiles or 5 s instead of every step and second. That still leaves a short hitch every 6 tiles. A proper fix belongs to the Journal lane: a distance field worked out once from the goals.
 - Olive course for the crate engine: the olive picture is assets/tiles/paldea/olive.png (Scarlet's model at the live camera's 24 degree pitch). Its spots in AREA_TWO tiles are in paldea2/batch2/olive_course_spots_area_two.json: start 110,270, the goal basket's 24 tiles, staff 113,276, the trainers and the walkable outline.
+
+## Katy's Gym Test (region-paldea, cacda4c2a)
+- The olive moves one tile per push, like the other regions' crates. In Scarlet it rolls freely and gathers speed. Solved in 27 pushes from the start.
+- Scarlet's invisible walls around the course are a shut ring of tiles. You get on and off by two Gym Staff pads (lift warps), not by walking in.
+- The trainers' block walls stay shut, and the Smoliv pens behind them can't be reached. The Smoliv and Tarountula on the course don't move or block the olive.
+- Gym Trainers Esmeralda (Kricketune Lv13) and Antonio (Venonat Lv13): names and teams from earlier reading, not yet checked against the file. Sprites are stand-ins: acetrainer_f/m, sheets kx_ace_f/m. They are optional; Katy only needs the olive in.
+- The Gym lobby has a receptionist at (8,8) (stand-in sheet kx_clerk) for the sign-up. The staff's sheet is kx_gym_guide.
+- Katy fights on her court with Nymble 14, Tarountula 14 and Teddiursa 15 (Tera Bug), taken from the menu-era Gym data. Prize: 5 Poke Balls and TM021. Her lines are our own.
+- The second basket full of olives is shut scenery.
