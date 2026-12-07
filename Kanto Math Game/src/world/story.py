@@ -1585,7 +1585,7 @@ class StoryManager:
                 ("FIRE_BADGE", "OLD_ROD"),
                 ("GHOST_BADGE", "AMULET_COIN"),   # (Shield: Allister, the Ghost Badge)
                 ("FAIRY_BADGE", "ROTOM_BIKE"),
-                ("ROCK_BADGE", "SUPER_ROD"),
+                ("ICE_BADGE", "SUPER_ROD"),   # (Shield: Melony, the Ice Badge - Sword's would be Gordie's Rock Badge)
                 ("DARK_BADGE", "CONTRABAND_PASS"),
                 ("DRAGON_BADGE", "WYNDON_PASS"),
             ],
