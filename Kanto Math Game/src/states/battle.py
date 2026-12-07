@@ -3703,6 +3703,8 @@ class WildBattleState(TrainerBattleState):
                         return
 
                     if success:
+                        if getattr(self, "catch_flag", None):   # (set on the catch only: a beaten one comes back - Galar's station Slowpoke)
+                            self.game.story_manager.story_flags[self.catch_flag] = True
                         if self.victory_flag:
                             self.game.story_manager.story_flags[self.victory_flag] = True
                             self.game.story_manager.story_flags.pop(f"legend_rematch_{self.victory_flag}", None)
