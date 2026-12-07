@@ -118,7 +118,8 @@ fails); the lighthouse climbed in sight (cut-away front, src/world/ladder_climb.
 house uses Scarlet's own room camera (cam_t01_i01_01; the other rooms keep the shared one: Scarlet's room-to-camera
 table is in its code, unread). Main cards sent: 2609471ff, 390710f6b, 31d101603, a638d891a, 118b5ff7d.
 Not done yet (close before batch 1 is built):
-- Journal chapter: 15 steps sent to region-journal 12-06.
+- Journal chapter: DONE (journal/paldea-1 98eb496cf merged 12-06: paldea_m1-m4, arc "A New Home", Feats). Send
+  batch 1's flags to region-journal for m5 on. Set pd_ruin_legends_caught when the four Ruinous legends are built.
 - Nemona's house has no live 3D scene (draws flat).
 - The ladder's middle is a stand-in (a template object paldea-2 can't read).
 - Music, wild tables, trainers and hidden items on the walked maps: check against the file.
