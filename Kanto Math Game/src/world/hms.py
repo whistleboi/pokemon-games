@@ -59,20 +59,26 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               # (Galar, 12-06: Sword / Shield have no Surf - the Rotom Bike's water mode, fitted on Route 9 once you see off
               #  the Team Yell grunts holding up the bike doctor; it crosses Circhester Bay to Outer Spikemuth)
               "GALAR": {"HM_SURF": "gl_bike_water"},
-              # (Paldea, 12-06: Scarlet / Violet's ride climbs steep rock faces once the False Dragon Titan's herb gives
-              #  it back the power - ROADMAP_PALDEA Agreed 4; the maps' "/" walls, kanto_handoff/paldea_rom_tools svgrid)
+              # (Paldea, 12-06: Scarlet / Violet have no HMs - Koraidon / Miraidon learns to climb the steep slopes once
+              #  Arven's False Dragon Titan at Casseroya Lake is beaten (Jordan: "the ridable pokemon is able to climb
+              #  those later on"); the walk grids mark those slopes "/" on maps with "rock_climb")
               "PALDEA": {"HM_ROCK_CLIMB": "pd_ride_climb"}}
 RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
                         "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")},
               "HISUI": {"HM_SURF": ("The water is deep here.", "Basculegion could carry you across!"),
                         "HM_ROCK_CLIMB": ("A sheer rock face.", "Sneasler could climb it!")},
               "GALAR": {"HM_SURF": ("The water is deep here.", "The Rotom Bike's water mode could cross it!")},
-              "PALDEA": {"HM_ROCK_CLIMB": ("A steep rock face.", "Your ride Pokemon could climb it, once it gets its strength back!")}}
+              "PALDEA": {"HM_ROCK_CLIMB": ("A steep slope.", "{legend} could climb it!")}}
 
 
 def ride_words(story, item):
     """This region's own words for what blocks the way (its ride, not the HM), else None."""
-    return RIDE_WORDS.get(str(story.get_current_region()).upper(), {}).get(item)
+    region = str(story.get_current_region()).upper()
+    w = RIDE_WORDS.get(region, {}).get(item)
+    if w and region == "PALDEA":   # (the version's own dragon: Koraidon in Scarlet, Miraidon in Violet)
+        from src.world import paldea_version
+        w = tuple(t.format(**paldea_version.words(story)) for t in w)
+    return w
 
 
 def _carried(story, item):
