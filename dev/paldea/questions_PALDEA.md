@@ -1,7 +1,9 @@
 # Paldea: questions for Jordan (branch region/paldea, from 12-06)
 
 Plan: `ROADMAP_PALDEA.md`. Each: what it's about, the choices with the recommended one first, what waits on it.
-Asked as cards; answers go in the roadmap's "Agreed" list. Carried over from Galar without asking (say if not): live 3D
+Asked as cards; answers go in the roadmap's "Agreed" list.
+**Answered 12-06 (Jordan, by cards): 1a, 2a, 3a, 4a, 5 a+b, 6a, 7 = both stories picked at the start (characters and
+story) with a full dex in one playthrough of either version, 8a, 9a, 10a.** See ROADMAP_PALDEA "Agreed". Carried over from Galar without asking (say if not): live 3D
 + 2D fan sprites, Ryujinx's keys from your own Switch, follower 2 back, scale-never-stretch, block-out pictures before
 each area, playthrough stretches from saves, PT_MARKERS per mission, lean checks, merge_main.sh only.
 

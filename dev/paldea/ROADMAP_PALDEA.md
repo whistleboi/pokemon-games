@@ -1,14 +1,36 @@
 # Paldea roadmap
 
-Status (12-06): **PLAN ONLY, nothing built.** Jordan (12-06, via the hub): "get going on a branch for Paldea" with his
+Status (12-06): **PLAN AGREED, nothing built yet.** Jordan (12-06, via the hub): "get going on a branch for Paldea" with his
 own Pokemon Scarlet files. Paldea goes from menu style to **walkable from Jordan's own Scarlet file**, the way Galar
-went (ROADMAP_GALAR.md): step 0 tools, a pilot, batches in story order, close-out. **No maps until Jordan answers
-`questions/PALDEA.md`.**
+went (ROADMAP_GALAR.md): step 0 tools, a pilot, batches in story order, close-out. Jordan answered
+`questions/PALDEA.md` 1-10 on 12-06 (below).
 Branch: `region/paldea` (fast-forwarded to main 84e057f7e on 12-06; the research branch's work was already in main).
 Copy of this file + the questions on region/paldea in `dev/paldea/` (this folder is the live copy).
 Source (12-06, `C:\Users\Dad\Desktop\pokemon switch rom\`): Scarlet base **v1.0.0 .xci** + update **v4.0.0 .nsp**
 (holds both DLCs: Kitakami and Blueberry / the Terarium); the DLC 1 .nsp is **a licence only** (keyfile.dat). Keys:
 Ryujinx's, Jordan's own Switch. Tools: `kanto_handoff/paldea_rom_tools` (README, LISTING.md).
+
+## Agreed (Jordan 12-06 by cards, questions/PALDEA.md 1-10)
+- 1 **Galar's camera**: the behind-you camera (THIRD) on routes, caves and the open field; towns, cities and rooms keep
+  the camera south of you looking north. 2 **2 m a tile outdoors, 1 m in rooms and Gyms** (measurement picture of Cabo
+  Poco before the pilot). 3 **Cut by the file's own areas**: each town / city its own map, each province area its own
+  map, big areas split along their outlines into pieces about 300 tiles a side, maps meeting edge to edge with scenery
+  past the edge. 4 **The Koraidon ride**: mount anywhere outdoors; dash from the start, swim / high jump / glide / climb
+  come back after the Titans and gate places as in Scarlet.
+- 5 Built: **Terastallization** (Gym, League, Titan, raid battles) and **Tera Raid crystals on the map** (today's raid
+  table). Not for now: Let's Go auto-battles, picnics / sandwiches. 6 **Main game first; the DLC (Kitakami, Blueberry,
+  the epilogue) after it as D1-D5.**
+- 7 **Both versions' stories, picked at the start like other regions** - for the characters and the story (Scarlet:
+  Professor Sada, Koraidon, Naranja Academy; Violet: Professor Turo, Miraidon, Uva Academy, from walkthroughs - there is
+  no Violet file). **Each version can complete the full dex in one playthrough** (the other version's exclusives
+  reachable in-game). Walkthroughs Jordan saved (12-06) in `sources\paldea`: Bulbapedia's SV walkthrough Parts 1-15 and
+  ~90 IGN pages (every area, Gym, Titan, Team Star crew, the Elite Four, the Way Home, Version Differences and
+  Exclusives, TM locations, trainer battle locations, Koraidon / Miraidon's abilities, the DLC chapters); more on
+  request. 8 **The Paldea Pokedex, 400**; Kitakami's 200 and Blueberry's 243 with the DLC batches.
+- 9 **Everything** (three paths, the Way Home, the post-game); Paldea has its own start at Cabo Poco, own team and
+  storage; the menu-era Paldea is retired once the walked one replaces it. 10 **A helper (paldea-2)** on the step 0
+  tools and exports one batch ahead (region/paldea-ahead), this session builds the game side; Jordan gathers walking
+  sheets, exact names come from the file first, stand-ins only until close.
 
 ## Menu-era Paldea (kept until the walked region replaces it)
 - REGION_START.PALDEA, own starters + opening (10-18); dex audit 120/120; unpicked starters at 6% pre-League (10-23);
@@ -53,9 +75,9 @@ Ryujinx's, Jordan's own Switch. Tools: `kanto_handoff/paldea_rom_tools` (README,
 ## Engine / main cards (shared; on main first)
 - `scene_of` "sv_3d/" + loader (as "sw_3d/"); REGION_START.PALDEA rewired to the walked Cabo Poco; the menu-era Paldea
   retired once replaced.
-- Only if picked (questions 5): **Terastallization** in battle, **Tera Raid crystals on the map** (the menu-era raid
-  table moves onto the field), **the Koraidon ride** with its Titan-unlocked moves (questions 4), Let's Go auto-battles,
-  picnics / sandwiches.
+- Picked (questions 4, 5): **Terastallization** in battle, **Tera Raid crystals on the map** (the menu-era raid table
+  moves onto the field), **the Koraidon / Miraidon ride** with its Titan-unlocked moves; **the version pick at the start**
+  (Scarlet / Violet characters and story, questions 7).
 
 ## The batches (Scarlet's story order; each closes its "not done yet" list before the next)
 Each batch: places walked (block-out OK'd first), story, trainers / items / hidden items / wild there, its Gym walkable
@@ -126,7 +148,7 @@ battle facility with BP = Blueberry's BP (DLC) or n/a.
   walkthrough are complete.
 
 ## Open questions for Jordan
-`questions/PALDEA.md` 1-10.
+None open: `questions/PALDEA.md` 1-10 answered 12-06 (Agreed, above).
 
 ## Risks (honest)
 - **Size.** 25 km2 of open world is the biggest region yet; every batch is a large map set. The cut (questions 3) and
@@ -136,5 +158,5 @@ battle facility with BP = Blueberry's BP (DLC) or n/a.
 - **Textures** are 1024-4096 px and meshes dense: shrunk to 256 px and thinned, phone-safe.
 - **Sprites**: most of SV's cast has no fan walking sheet yet.
 
-## Parked / out of scope (unless questions 5 picks them)
-- Picnics / sandwiches, the Academy's classes as lessons, Let's Go auto-battles, the Synchro Machine, online Union Circle.
+## Parked / out of scope (questions 5, 12-06)
+- Picnics / sandwiches, Let's Go auto-battles, the Academy's classes as lessons, the Synchro Machine, online Union Circle.
