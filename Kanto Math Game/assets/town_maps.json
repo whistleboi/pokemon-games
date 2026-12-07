@@ -2659728,14 +2659728,14 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N...cccc",
-   "cccccccccccADAcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....N........cccc",
-   "cccccccc..N...N..N............................................................................................cccc",
-   "cccccccs.........N.........N............N............N..........N..........................N...............N..cccc",
-   "cccccccc..............................................N.......................................................cccc",
-   "ccccccccccccbccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N.cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc.....N......cccccc",
+   "cccccc..ccN.D..cccc............c...cccc....cc...ccccccc...c.............c...ccc...cccc.........c............cccccc",
+   "cccccc.s......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
+   "cccccc................................................N............................cc......................ccccccc",
+   "ccccccccccccb.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2659876,16 +2659876,6 @@
      ]
     }
    ],
-   {
-    "text": "Team Yell Grunt",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Grunt: Spikemuth's Gym is the whole street! Get past all of us, then Piers."
-     ]
-    },
-    "_look": "sheet:gl_yell_m.png"
-   },
    [
     {
      "text": "Marnie",
@@ -2659920,6 +2659910,16 @@
      ]
     }
    ],
+   {
+    "text": "Team Yell Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Spikemuth's Gym is the whole street! Get past all of us, then Piers."
+     ]
+    },
+    "_look": "sheet:gl_yell_m.png"
+   },
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
@@ -2660131,7 +2660131,7 @@
    ]
   },
   "inside": {
-   "12,9": "center"
+   "12,10": "center"
   },
   "rooms": {
    "center": {
@@ -2660153,7 +2660153,7 @@
      "ccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:12,9"
+     "v": "OUT:12,10"
     },
     "buildings": {},
     "roofs": {
@@ -2660362,10 +2660362,6 @@
     "tiles": [
      [
       72,
-      10
-     ],
-     [
-      72,
       11
      ],
      [
@@ -2660387,14 +2660383,6 @@
     "tiles": [
      [
       96,
-      6
-     ],
-     [
-      96,
-      7
-     ],
-     [
-      96,
       8
      ],
      [
@@ -2660412,6 +2660400,10 @@
      [
       96,
       12
+     ],
+     [
+      96,
+      13
      ]
     ],
     "look": "unseen",
