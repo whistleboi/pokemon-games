@@ -8593,6 +8593,12 @@ def _w1(tid, **over):
 # BW does - Cheren the one strong against it, Bianca the one weak to it - and White's ids come in that order: a list
 # (Snivy's, Tepig's, Oshawott's player). N's teams are White's too. Sheets: Cheren w1_c7, Bianca w1_c134, N w1_c103.
 RIVAL_SHEET = {"Cheren": "sheet:w1_c7.png", "Bianca": "sheet:w1_c134.png", "N": "sheet:w1_c103.png"}
+# (12-08: the Riches walk and battle as White draws them - Bulbapedia's Undella Town page: Draco a School Kid, Susan a
+#  Lady, Clairdonna a Socialite, Zillion a Gentleman, Trish a Veteran, Miles a Rich Boy; White's own walking sheets)
+RIVAL_SHEET.update({"Draco": "sheet:w1_c12.png", "Susan": "sheet:w1_c17.png", "Clairdonna": "sheet:w1_c45.png",
+                    "Zillion": "sheet:w1_c44.png", "Trish": "sheet:w1_c33.png", "Miles": "sheet:w1_c13.png"})
+STORY_PIC = {"Draco": "b2_school_kid_m.png", "Susan": "b2_lady.png", "Clairdonna": "b2_socialite.png", "Zillion": "b2_gentleman.png",
+             "Trish": "b2_veteran_f.png", "Miles": "b2_rich_boy.png", "Ghetsis": "w1_ghetsis.png"}
 
 
 def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, daily=None):
@@ -8605,7 +8611,7 @@ def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, d
 
     def one(tid, condition):
         ev = {"lines": list(intro), "flag": flag,
-              "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}
+              "battle": _w1(tid, name=who, sprite=STORY_PIC.get(who) or who.lower() + ".png", dialogue={"player_won": list(won)})}
         if daily:
             ev.update(daily=True, done=list(daily))
         return {"text": label, "action": "EVENT", "_look": look,
@@ -11554,14 +11560,14 @@ def _past_south():
                  "condition": ["past_hall_of_fame", "not:w1_cynthia_beaten"], "event": {
                      "lines": ["Cynthia: So you're the Trainer who stopped Team Plasma. I'm Cynthia, Champion of Sinnoh.",
                                "Cynthia: I'd like to see your strength for myself. Shall we?"],
-                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                     "battle": _w1(567, name="Cynthia", sprite="b2_cynthia.png",
                                    dialogue={"player_won": ["Cynthia: Wonderful! You and your Pokemon are truly in tune.",
                                                             "Cynthia: In spring I'm here every day. Come and battle again!"]}),
                      "flag": "w1_cynthia_beaten"}},
                 {"text": "Cynthia ", "action": "EVENT", "_look": "sheet:w1_c215.png",
                  "condition": ["w1_cynthia_beaten", "season:spring"], "event": {
                      "lines": ["Cynthia: Spring by the sea... Shall we battle today too?"], "daily": True, "flag": "w1_cynthia_today",
-                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                     "battle": _w1(567, name="Cynthia", sprite="b2_cynthia.png",
                                    dialogue={"player_won": ["Cynthia: Thank you. Let's battle again tomorrow."]}),
                      "done": ["Cynthia: That was a wonderful battle. Let's do it again tomorrow."]}},
                 _say("Cynthia  ", "Cynthia: Once every few years, the Champions of each region gather to see who's strongest. "
