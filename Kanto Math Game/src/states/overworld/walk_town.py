@@ -2757,6 +2757,12 @@ class WalkTownState(TownWalkUps, CityState):
                 _ts = [(a, b) for b in range(self.h) for a in range(self.w) if self.rows[b][a] != "#" or (a, b) in self.people]
                 memo[(id(sc), getattr(self, "room", None))] = sc.walk_heights(_ts, near, high=[t for t in _ts if self._art_char(t) in "|;"],
                                                                                   low=[t for t in _ts if self._art_char(t) in "o~x"])   # (a bridge's deck, the water: 11-22)
+                _tm0 = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+                _wh = (((_tm0.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm0) or {}).get("walk_h")
+                if _wh:   # (a map's "walk_h" {"x,y": height}: tiles walked at their own height - a stage on stilts and its
+                    G = dict(memo[(id(sc), getattr(self, "room", None))])   #  stairs, over the ground the walk grid reads
+                    G.update({tuple(int(v) for v in k.split(",")): float(h) for k, h in _wh.items()})   #  under them (Artazon's court, 12-07)
+                    memo[(id(sc), getattr(self, "room", None))] = G
             G = memo[(id(sc), getattr(self, "room", None))]
             own = G.get((x, y))
             if own is not None:   # (blended between the tiles around you, so a kerb is a slope mid-step, not a snap)
