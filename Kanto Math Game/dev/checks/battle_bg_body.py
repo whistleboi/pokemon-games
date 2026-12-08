@@ -128,20 +128,16 @@ _plain = pygame.transform.scale(pygame.image.load(_p).convert(), b.background.ge
 _fx, _fy = _an.feet_spot(g, "opponent")
 _a, _b2 = b.background.get_at((int(_fx), int(_fy)))[:3], _plain.get_at((int(_fx), int(_fy)))[:3]
 check(sum(_a) > sum(_b2) + 30, f"a battle in Alola: a lighter platform under the foe's feet ({_b2} -> {_a})")
-print("Dynamax / Gigantamax foes drawn bigger, set back, head on screen (12-07)")
+print("Dynamax / Gigantamax Pokemon giant on the map, not in the classic battle (Jordan 12-07)")
+from src.states.overworld import dungeon as _dn0
 from src.vfx import animations as _an
 from src.pokemon.data import Pokemon as _P
-for _pid, _form in ((6, "gmax"), (143, "normal")):
-    _raw = g.loader.fetch_specific(_pid, form=_form)
-    _dm = _P(_raw, g.assets, size_mult=2.0); _dm.raid_stage = 2
-    _norm = _P(g.loader.fetch_specific(_pid, form="normal"), g.assets)
-    _img = _an.battle_sprite(_dm, "opponent")
-    _big, (_dx, _dy) = _an.giant_sprite(g, _dm, _img)
-    _r = _an.sprite_rect(g, _big, "opponent").move(int(_dx), int(_dy))
-    _nh = _an.battle_sprite(_norm, "opponent").get_bounding_rect().height
-    _bb = _big.get_bounding_rect()
-    check(_an.is_giant(_dm) and _bb.height > _nh * 1.2, f"{_raw.get('name')}: {_bb.height} px tall, a normal one {_nh}")
-    check(_r.y + _bb.y >= 0 and _dx > 0, f"...its head on screen (top {_r.y + _bb.y}), set back to the right ({int(_dx)})")
+_dm = _P(g.loader.fetch_specific(143, form="normal"), g.assets); _dm.raid_stage = 2
+_gm = _P(g.loader.fetch_specific(25, form="gmax"), g.assets)
+_nm = _P(g.loader.fetch_specific(25, form="normal"), g.assets)
+check(_dn0.is_giant(_dm) and _dn0.is_giant(_gm) and not _dn0.is_giant(_nm), "a raid boss and a G-Max one count as giant, a plain one doesn't")
+check(not hasattr(_an, "giant_sprite"), "the classic battle draws them as before")
+check(_dn0.GIANT_H > _dn0.DungeonState.JUMBO, f"giant on the map: {_dn0.GIANT_H} px tall (jumbo {_dn0.DungeonState.JUMBO})")
 print("your Pokemon in live 3D: at least a tile tall (Jordan 12-07)")
 from src.states.overworld import dungeon as _dn
 for _pid in (813, 25, 143):
