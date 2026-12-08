@@ -200,7 +200,7 @@ S.mission("sevii_m5", "SIDE", "The Ruby and the Sapphire",
           completed_flag="got_sevii_gems", target="ROCKET_WAREHOUSE")
 # Jordan (11-04): the journal moves on once the gems are found: take them back to Celio.
 S.mission("sevii_m5b", "SIDE", "Back to Celio",
-          "You have the Ruby and the Sapphire! Take them to Celio on One Island so he can finish the Network Machine.",
+          "The Ruby and the Sapphire are both found. Celio on One Island is waiting for them to finish the Network Machine.",
           {"flag": "got_sevii_gems", "flag_not": "network_machine_fixed"}, "Old Sea Map",
           completed_flag="network_machine_fixed", target="ONE_ISLAND")
 S.mission("sevii_m6", "SIDE", "The Faraway Island",
