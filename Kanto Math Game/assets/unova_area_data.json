@@ -1717,7 +1717,7 @@
         {
           "name": "Ace Trainer Terry",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             147,
             123,
@@ -1738,7 +1738,7 @@
         {
           "name": "Ace Trainer Beverly",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             162,
             326,
@@ -1950,7 +1950,7 @@
         {
           "name": "Veteran Julia",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             413,
             91,
@@ -1997,7 +1997,7 @@
         {
           "name": "Veteran Shaun",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             130,
             530,
@@ -3817,7 +3817,7 @@
         {
           "name": "Pokemon Ranger Johan",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             95,
             305
@@ -3849,7 +3849,7 @@
         {
           "name": "Pokemon Ranger Mikiko",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             329,
             207
@@ -4225,7 +4225,7 @@
         {
           "name": "Ace Trainer Summer",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             279,
             121
@@ -5692,7 +5692,7 @@
         {
           "name": "Pokemon Ranger Eliza",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             354,
             55
@@ -5757,7 +5757,7 @@
         {
           "name": "Ace Trainer Cora",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             326,
             426
@@ -5822,7 +5822,7 @@
         {
           "name": "Ace Trainer Ray",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             329,
             323
@@ -5990,7 +5990,7 @@
         {
           "name": "Pokemon Ranger Lewis",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             505,
             323
@@ -6010,7 +6010,7 @@
         {
           "name": "Ace Trainer Cora",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             326,
             426
@@ -6030,7 +6030,7 @@
         {
           "name": "Ace Trainer Ray",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             329,
             323
@@ -8058,7 +8058,7 @@
           {
             "name": "Youngster Pedro",
             "class": "YOUNGSTER",
-            "sprite": "youngster.png",
+            "sprite": "b2_youngster.png",
             "team": [
               504,
               506
@@ -8082,7 +8082,7 @@
           {
             "name": "Lass Serena",
             "class": "LASS",
-            "sprite": "lass.png",
+            "sprite": "b2_lass.png",
             "team": [
               506,
               504
@@ -8870,7 +8870,7 @@
         {
           "name": "Youngster Kenny",
           "class": "YOUNGSTER",
-          "sprite": "youngster.png",
+          "sprite": "b2_youngster.png",
           "team": [
             504,
             54
@@ -8886,7 +8886,7 @@
         {
           "name": "Lass Molly",
           "class": "LASS",
-          "sprite": "lass.png",
+          "sprite": "b2_lass.png",
           "team": [
             509,
             540
@@ -8902,7 +8902,7 @@
         {
           "name": "Janitor Orville",
           "class": "JANITOR",
-          "sprite": "janitor.png",
+          "sprite": "b2_janitor.png",
           "team": [
             506,
             179
@@ -9564,7 +9564,7 @@
         {
           "name": "Youngster Terrell",
           "class": "YOUNGSTER",
-          "sprite": "youngster.png",
+          "sprite": "b2_youngster.png",
           "team": [
             504
           ],
@@ -9578,7 +9578,7 @@
         {
           "name": "Youngster Petey",
           "class": "YOUNGSTER",
-          "sprite": "youngster.png",
+          "sprite": "b2_youngster.png",
           "team": [
             504
           ],
@@ -9592,7 +9592,7 @@
         {
           "name": "Lass Isabel",
           "class": "LASS",
-          "sprite": "lass.png",
+          "sprite": "b2_lass.png",
           "team": [
             509
           ],
@@ -9606,7 +9606,7 @@
         {
           "name": "Preschooler Albert",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler_m.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             54
           ],
@@ -9620,7 +9620,7 @@
         {
           "name": "Preschooler Lin",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler_f.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             506
           ],
@@ -9634,7 +9634,7 @@
         {
           "name": "Nursery Aide Kimya",
           "class": "NURSERY_AIDE",
-          "sprite": "nursery_aide.png",
+          "sprite": "b2_nursery_aide.png",
           "team": [
             206
           ],
@@ -11573,7 +11573,7 @@
         {
           "name": "Youngster Masahiro",
           "class": "YOUNGSTER",
-          "sprite": "youngster.png",
+          "sprite": "b2_youngster.png",
           "team": [
             506
           ],
@@ -11587,7 +11587,7 @@
         {
           "name": "Youngster Waylon",
           "class": "YOUNGSTER",
-          "sprite": "youngster.png",
+          "sprite": "b2_youngster.png",
           "team": [
             504
           ],
@@ -11601,7 +11601,7 @@
         {
           "name": "Lass Daya",
           "class": "LASS",
-          "sprite": "lass.png",
+          "sprite": "b2_lass.png",
           "team": [
             527
           ],
@@ -13874,7 +13874,7 @@
         {
           "name": "Pokemon Ranger Jaden",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             554,
             522
@@ -13891,7 +13891,7 @@
         {
           "name": "Pokemon Ranger Mylene",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             580
           ],
@@ -15229,7 +15229,7 @@
         {
           "name": "Pokemon Ranger Shanti",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             587,
             585
@@ -15261,7 +15261,7 @@
         {
           "name": "Pokemon Ranger Richard",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             572,
             587
@@ -17021,7 +17021,7 @@
         {
           "name": "Ace Trainer Jared",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             566
           ],
@@ -17051,7 +17051,7 @@
         {
           "name": "Ace Trainer Corky",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             547,
             564
@@ -17296,7 +17296,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             568,
             510
@@ -17313,7 +17313,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             551,
             505,
@@ -17332,7 +17332,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             559
           ],
@@ -17347,7 +17347,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             505,
             551
@@ -17364,7 +17364,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             551,
             505
@@ -17396,7 +17396,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             568,
             568,
@@ -17415,7 +17415,7 @@
         {
           "name": "Team Plasma Grunt",
           "class": "TEAM_PLASMA",
-          "sprite": "team_plasma.png",
+          "sprite": "plasma_grunt.png",
           "team": [
             510
           ],
@@ -17626,7 +17626,7 @@
         {
           "name": "Ace Trainer Stella",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             574,
             580,
@@ -17645,7 +17645,7 @@
         {
           "name": "Ace Trainer Allison",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             529,
             523
@@ -17937,7 +17937,7 @@
         {
           "name": "Pokemon Ranger Pedro",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             577,
             610
@@ -17954,7 +17954,7 @@
         {
           "name": "Pokemon Ranger Mary",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             541,
             516,
@@ -18028,7 +18028,7 @@
         {
           "name": "Ace Trainer Elmer",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             510,
             528,
@@ -18050,7 +18050,7 @@
         {
           "name": "Ace Trainer Elmer",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             510,
             528,
@@ -19145,7 +19145,7 @@
         {
           "name": "Pokéfan Georgia",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_f.png",
           "team": [
             541
           ],
@@ -19160,7 +19160,7 @@
         {
           "name": "Pokéfan Jude",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_m.png",
           "team": [
             587,
             507
@@ -19512,7 +19512,7 @@
         {
           "name": "Ace Trainer Beckett",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             508
           ],
@@ -19535,7 +19535,7 @@
         {
           "name": "Ace Trainer Kassandra",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             528,
             575
@@ -21275,7 +21275,7 @@
         {
           "name": "Ace Trainer Caroll",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             583,
             575,
@@ -22084,7 +22084,7 @@
         {
           "name": "Ace Trainer Jordan",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             552,
             536,
@@ -25320,7 +25320,7 @@
         {
           "name": "Pokemon Ranger Lewis",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             613,
             536,
@@ -25371,7 +25371,7 @@
         {
           "name": "Pokemon Ranger Annie",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             573
           ],
@@ -26283,7 +26283,7 @@
         {
           "name": "Pokemon Ranger Harry",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             583,
             611
@@ -26317,7 +26317,7 @@
         {
           "name": "Pokemon Ranger Chloris",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             587,
             556,
@@ -27667,7 +27667,7 @@
         {
           "name": "Ace Trainer Johan",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             611,
             603,
@@ -27686,7 +27686,7 @@
         {
           "name": "Ace Trainer Cheyenne",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             586,
             593
@@ -27703,7 +27703,7 @@
         {
           "name": "Veteran Chester",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             614,
             537,
@@ -27742,7 +27742,7 @@
         {
           "name": "Veteran Karla",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             556,
             594,
@@ -28249,7 +28249,7 @@
         {
           "name": "Pokemon Ranger Crofton",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             87,
             127,
@@ -28268,7 +28268,7 @@
         {
           "name": "Pokemon Ranger Thalia",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             78,
             332,
@@ -28717,7 +28717,7 @@
         {
           "name": "School Kid Serena",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             41,
             261,
@@ -29193,7 +29193,7 @@
         {
           "name": "Backers Fey & Sue",
           "class": "BACKERS",
-          "sprite": "backers.png",
+          "sprite": "b2_backers_f.png",
           "team": [
             528,
             528
@@ -29213,7 +29213,7 @@
         {
           "name": "School Kid Jem",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             13,
             14,
@@ -29232,7 +29232,7 @@
         {
           "name": "School Kid Ann",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             46,
             413
@@ -31188,7 +31188,7 @@
         {
           "name": "Ace Trainer Kipp",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             359,
             85,
@@ -31207,7 +31207,7 @@
         {
           "name": "Ace Trainer Junko",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             432,
             196,
@@ -32184,7 +32184,7 @@
         {
           "name": "Pokemon Ranger Shelly",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             334,
             460
@@ -32220,7 +32220,7 @@
         {
           "name": "Pokemon Ranger Keith",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             105,
             103
@@ -32256,7 +32256,7 @@
         {
           "name": "Pokéfan Elliot",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_m.png",
           "team": [
             316,
             333,
@@ -33667,7 +33667,7 @@
         {
           "name": "Veteran Ray",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             550,
             512,
@@ -34543,7 +34543,7 @@
         {
           "name": "Veteran Carter",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             565,
             169,
@@ -35337,7 +35337,7 @@
         {
           "name": "Veteran Chloris",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             130,
             567,
@@ -36169,7 +36169,7 @@
         {
           "name": "Veteran Zach",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             461,
             454,
@@ -38139,7 +38139,7 @@
         {
           "name": "Pokemon Ranger Maxwell",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             205,
             558,
@@ -38196,7 +38196,7 @@
         {
           "name": "Pokemon Ranger Katie",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             598,
             455,
@@ -43050,7 +43050,7 @@
         {
           "name": "School Kid William",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             285,
             465
@@ -43067,7 +43067,7 @@
         {
           "name": "School Kid Rita",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             174,
             463
@@ -43572,7 +43572,7 @@
         {
           "name": "Veteran Shaun",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             130,
             530,
@@ -44922,7 +44922,7 @@
         {
           "name": "Preschooler Homer",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             524
           ],
@@ -44937,7 +44937,7 @@
         {
           "name": "Preschooler Juliet",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             546,
             548
@@ -45322,7 +45322,7 @@
         {
           "name": "Ace Trainer Kelsey",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             162,
             628,
@@ -45341,7 +45341,7 @@
         {
           "name": "Ace Trainer Kathrine",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             264,
             630,
@@ -45360,7 +45360,7 @@
         {
           "name": "School Kid Keston",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             48,
             193,
@@ -45379,7 +45379,7 @@
         {
           "name": "School Kid Millie",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             43,
             114,
@@ -45788,7 +45788,7 @@
         {
           "name": "Pokemon Ranger Miguel",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             513
           ],
@@ -45803,7 +45803,7 @@
         {
           "name": "Pokemon Ranger Forrest",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             507
           ],
@@ -45818,7 +45818,7 @@
         {
           "name": "Pokemon Ranger Irene",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             515
           ],
@@ -45833,7 +45833,7 @@
         {
           "name": "Pokemon Ranger Audra",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             511
           ],
@@ -45848,7 +45848,7 @@
         {
           "name": "School Kid Sammy",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             517
           ],
@@ -45863,7 +45863,7 @@
         {
           "name": "School Kid Millie",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             519,
             509
@@ -46359,7 +46359,7 @@
         {
           "name": "Preschooler Jojo",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             194,
             535
@@ -46393,7 +46393,7 @@
         {
           "name": "Preschooler Samantha",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             147,
             371,
@@ -46412,7 +46412,7 @@
         {
           "name": "Preschooler José",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             412,
             46,
@@ -46450,7 +46450,7 @@
         {
           "name": "Pokemon Ranger Hillary",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             185,
             44,
@@ -46469,7 +46469,7 @@
         {
           "name": "Pokemon Ranger Dwayne",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             70,
             405,
@@ -46488,7 +46488,7 @@
         {
           "name": "Veteran Sinan",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             272,
             466,
@@ -46527,7 +46527,7 @@
         {
           "name": "Pokemon Ranger Ralph",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             309,
             83,
@@ -46546,7 +46546,7 @@
         {
           "name": "Veteran Rosaline",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             169,
             467,
@@ -46604,7 +46604,7 @@
         {
           "name": "Pokemon Ranger Melita",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             446,
             402,
@@ -46641,7 +46641,7 @@
             "second_trainer": {
               "name": "Preschooler Ike",
               "class": "PRESCHOOLER",
-              "sprite": "preschooler.png",
+              "sprite": "b2_preschooler_m.png",
               "team": [
                 204,
                 598
@@ -47285,7 +47285,7 @@
         {
           "name": "Pokemon Ranger Serenity",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             568
           ],
@@ -47300,7 +47300,7 @@
         {
           "name": "Pokemon Ranger Forrest",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             587
           ],
@@ -47315,7 +47315,7 @@
         {
           "name": "Veteran Murphy",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             636,
             127,
@@ -47916,7 +47916,7 @@
         {
           "name": "Janitor Felix",
           "class": "JANITOR",
-          "sprite": "janitor.png",
+          "sprite": "b2_janitor.png",
           "team": [
             506,
             568
@@ -47940,7 +47940,7 @@
         {
           "name": "Janitor Brady",
           "class": "JANITOR",
-          "sprite": "janitor.png",
+          "sprite": "b2_janitor.png",
           "team": [
             183,
             573
@@ -48769,7 +48769,7 @@
         {
           "name": "Psychic Tommy",
           "class": "PSYCHIC",
-          "sprite": "psychic_m.png",
+          "sprite": "b2_psychic_m.png",
           "team": [
             527,
             562
@@ -48827,7 +48827,7 @@
         {
           "name": "Psychic Future",
           "class": "PSYCHIC",
-          "sprite": "psychic_f.png",
+          "sprite": "b2_psychic_f.png",
           "team": [
             517
           ],
@@ -49111,7 +49111,7 @@
         {
           "name": "Psychic Perry",
           "class": "PSYCHIC",
-          "sprite": "psychic_m.png",
+          "sprite": "b2_psychic_m.png",
           "team": [
             561
           ],
@@ -49370,7 +49370,7 @@
         {
           "name": "Ace Trainer Corky",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             28,
             521,
@@ -49392,7 +49392,7 @@
         {
           "name": "Ace Trainer Mary",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             564,
             126
@@ -49409,7 +49409,7 @@
         {
           "name": "Pokemon Ranger Louis",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             181
           ],
@@ -49644,7 +49644,7 @@
         {
           "name": "Pokemon Ranger Briana",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             572,
             530
@@ -49907,7 +49907,7 @@
         {
           "name": "Ace Trainer Vicki",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             508,
             552,
@@ -49944,7 +49944,7 @@
         {
           "name": "Ace Trainer Shaye",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             566,
             125
@@ -50380,7 +50380,7 @@
         {
           "name": "Ace Trainer Geoff",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             564,
             610
@@ -50397,7 +50397,7 @@
         {
           "name": "Ace Trainer Belle",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             566,
             610
@@ -50825,7 +50825,7 @@
         {
           "name": "Veteran Julia",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             471,
             452,
@@ -53290,7 +53290,7 @@
         {
           "name": "Pokemon Ranger Parker",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             589,
             455,
@@ -53309,7 +53309,7 @@
         {
           "name": "Pokemon Ranger Elaine",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             617,
             352,
@@ -55880,7 +55880,7 @@
         {
           "name": "Veteran Claude",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             628,
             565
@@ -55911,7 +55911,7 @@
         {
           "name": "Veteran Cecile",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             630,
             567
@@ -55942,7 +55942,7 @@
         {
           "name": "Ace Trainer Billy",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             623,
             561
@@ -55973,7 +55973,7 @@
         {
           "name": "Ace Trainer Jamie",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             426,
             344
@@ -56382,7 +56382,7 @@
         {
           "name": "Ace Trainer Beckett",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             547,
             521
@@ -56413,7 +56413,7 @@
         {
           "name": "Ace Trainer Shelly",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             528,
             549
@@ -56444,7 +56444,7 @@
         {
           "name": "Ace Trainer Chandra",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             555,
             465
@@ -56900,7 +56900,7 @@
         {
           "name": "Ace Trainer Shelly",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             528,
             549
@@ -56931,7 +56931,7 @@
         {
           "name": "Ace Trainer Beckett",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             547,
             521
@@ -56962,7 +56962,7 @@
         {
           "name": "Veteran Cathy",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             561,
             169
@@ -56993,7 +56993,7 @@
         {
           "name": "Ace Trainer Pierce",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             581,
             181
@@ -57024,7 +57024,7 @@
         {
           "name": "Ace Trainer Chandra",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             555,
             465
@@ -57536,7 +57536,7 @@
         {
           "name": "Ace Trainer Webster",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             632,
             598
@@ -57567,7 +57567,7 @@
         {
           "name": "Ace Trainer Shanta",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             631,
             596
@@ -57598,7 +57598,7 @@
         {
           "name": "Veteran Abraham",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             526,
             227
@@ -57629,7 +57629,7 @@
         {
           "name": "Pokemon Ranger Elle",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             126,
             323
@@ -57660,7 +57660,7 @@
         {
           "name": "Pokemon Ranger Eddie",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             125,
             476
@@ -58291,7 +58291,7 @@
         {
           "name": "Veteran Sterling",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             614,
             538,
@@ -58330,7 +58330,7 @@
         {
           "name": "Ace Trainer Caroll",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             611,
             584
@@ -58392,7 +58392,7 @@
         {
           "name": "Ace Trainer Elmer",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             634,
             604
@@ -58454,7 +58454,7 @@
         {
           "name": "Veteran Portia",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             523,
             539,
@@ -58776,7 +58776,7 @@
         {
           "name": "Veteran Hugo",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             611,
             634,
@@ -59416,7 +59416,7 @@
         {
           "name": "Pokemon Ranger Brenda",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             528,
             514
@@ -59450,7 +59450,7 @@
         {
           "name": "Pokemon Ranger Claude",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             573,
             523
@@ -59937,7 +59937,7 @@
         {
           "name": "Pokemon Ranger Audra",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             40,
             203,
@@ -59956,7 +59956,7 @@
         {
           "name": "Pokemon Ranger Rick",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             288,
             234,
@@ -59975,7 +59975,7 @@
         {
           "name": "Ace Trainer Sean",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             632,
             196,
@@ -59994,7 +59994,7 @@
         {
           "name": "Ace Trainer Cheyenne",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             631,
             197,
@@ -60807,7 +60807,7 @@
         {
           "name": "Veteran Rayne",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             284,
             148,
@@ -60946,7 +60946,7 @@
         {
           "name": "Veteran Oriana",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             413,
             219,
@@ -61225,7 +61225,7 @@
         {
           "name": "Preschooler Wendy",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             513
           ],
@@ -61240,7 +61240,7 @@
         {
           "name": "Preschooler Tully",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             511
           ],
@@ -61255,7 +61255,7 @@
         {
           "name": "Preschooler Doyle",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             515
           ],
@@ -61289,7 +61289,7 @@
         {
           "name": "School Kid Al",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             522
           ],
@@ -61304,7 +61304,7 @@
         {
           "name": "School Kid Marsha",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             527
           ],
@@ -61319,7 +61319,7 @@
         {
           "name": "School Kid Edgar",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             519,
             524
@@ -61355,7 +61355,7 @@
         {
           "name": "School Kid Gina",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             504,
             509
@@ -61800,7 +61800,7 @@
         {
           "name": "School Kid Marsha",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             188,
             189,
@@ -61866,7 +61866,7 @@
         {
           "name": "Preschooler Buster",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             447,
             166
@@ -61883,7 +61883,7 @@
         {
           "name": "Preschooler Tyrone",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             374,
             633
@@ -61900,7 +61900,7 @@
         {
           "name": "Preschooler Eva",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             281,
             25
@@ -61936,7 +61936,7 @@
         {
           "name": "School Kid Edgar",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             177,
             178,
@@ -61958,7 +61958,7 @@
         {
           "name": "Backers May & Mal",
           "class": "BACKERS",
-          "sprite": "backers.png",
+          "sprite": "b2_backers_f.png",
           "team": [
             417,
             587
@@ -62518,7 +62518,7 @@
         {
           "name": "Fisherman Hubert",
           "class": "FISHERMAN",
-          "sprite": "fisherman.png",
+          "sprite": "b2_fisherman.png",
           "team": [
             550
           ],
@@ -62532,7 +62532,7 @@
         {
           "name": "Fisherman Andrew",
           "class": "FISHERMAN",
-          "sprite": "fisherman.png",
+          "sprite": "b2_fisherman.png",
           "team": [
             54,
             550
@@ -62678,7 +62678,7 @@
         {
           "name": "Biker Stanley",
           "class": "BIKER",
-          "sprite": "biker.png",
+          "sprite": "b2_biker.png",
           "team": [
             41,
             532
@@ -62827,7 +62827,7 @@
         {
           "name": "Pokefan Sachiko",
           "class": "POKEFAN",
-          "sprite": "pokefan_f.png",
+          "sprite": "b2_pokefan_f.png",
           "team": [
             554
           ],
@@ -62844,7 +62844,7 @@
         {
           "name": "Pokefan Norbert",
           "class": "POKEFAN",
-          "sprite": "pokefan_m.png",
+          "sprite": "b2_pokefan_m.png",
           "team": [
             58,
             27
@@ -63348,7 +63348,7 @@
         {
           "name": "Backers Ava & Aya",
           "class": "BACKERS",
-          "sprite": "backers.png",
+          "sprite": "b2_backers_f.png",
           "team": [
             572,
             572
@@ -63383,7 +63383,7 @@
         {
           "name": "Pokemon Ranger Lois",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             406,
             315
@@ -64007,7 +64007,7 @@
         {
           "name": "School Kid Mara",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_f.png",
           "team": [
             585,
             616
@@ -64079,7 +64079,7 @@
         {
           "name": "School Kid Alvin",
           "class": "SCHOOL_KID",
-          "sprite": "school_kid.png",
+          "sprite": "b2_school_kid_m.png",
           "team": [
             590,
             588
@@ -64096,7 +64096,7 @@
         {
           "name": "Pokemon Ranger Richard",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             544,
             590
@@ -66252,7 +66252,7 @@
         {
           "name": "Preschooler Greg",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_m.png",
           "team": [
             192
           ],
@@ -66267,7 +66267,7 @@
         {
           "name": "Preschooler Chrissy",
           "class": "PRESCHOOLER",
-          "sprite": "preschooler.png",
+          "sprite": "b2_preschooler_f.png",
           "team": [
             554
           ],
@@ -68962,7 +68962,7 @@
         {
           "name": "Pokemon Ranger Crofton",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             535,
             536
@@ -68979,7 +68979,7 @@
         {
           "name": "Pokemon Ranger Thalia",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             512,
             514,
@@ -69531,7 +69531,7 @@
         {
           "name": "Backers Cleo & Rio",
           "class": "BACKERS",
-          "sprite": "backers.png",
+          "sprite": "b2_backers_f.png",
           "team": [
             315,
             315
@@ -69890,7 +69890,7 @@
         {
           "name": "Ace Trainer Angi",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             428,
             608
@@ -69939,7 +69939,7 @@
         {
           "name": "Pokemon Ranger Daryl",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             135,
             596,
@@ -69976,7 +69976,7 @@
         {
           "name": "Ace Trainer Miguel",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             301,
             603
@@ -70031,7 +70031,7 @@
         {
           "name": "Pokemon Ranger Dianne",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             636,
             136,
@@ -70608,7 +70608,7 @@
         {
           "name": "Ace Trainer Kipp",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             523,
             227,
@@ -70630,7 +70630,7 @@
         {
           "name": "Ace Trainer Junko",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             550,
             549,
@@ -71146,7 +71146,7 @@
         {
           "name": "Pokéfan Elliot",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_m.png",
           "team": [
             58,
             228,
@@ -71184,7 +71184,7 @@
         {
           "name": "Pokéfan Lydia",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_f.png",
           "team": [
             52,
             431,
@@ -71569,7 +71569,7 @@
         {
           "name": "Backers Stu & Art",
           "class": "BACKERS",
-          "sprite": "backers.png",
+          "sprite": "b2_backers_m.png",
           "team": [
             559,
             559
@@ -72357,7 +72357,7 @@
         {
           "name": "Veteran Gina",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             230,
             227,
@@ -72399,7 +72399,7 @@
         {
           "name": "Veteran Vincent",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             248
           ],
@@ -72460,7 +72460,7 @@
         {
           "name": "Veteran Chester",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_m.png",
           "team": [
             398,
             369,
@@ -72521,7 +72521,7 @@
         {
           "name": "Veteran Maya",
           "class": "VETERAN",
-          "sprite": "b2_veteran.png",
+          "sprite": "b2_veteran_f.png",
           "team": [
             373
           ],
@@ -73338,7 +73338,7 @@
         {
           "name": "Ace Trainer Shel",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             121,
             452
@@ -73389,7 +73389,7 @@
         {
           "name": "Ace Trainer Lucca",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             59,
             530
@@ -73924,7 +73924,7 @@
         {
           "name": "Pokemon Ranger Lena",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_f.png",
           "team": [
             419,
             448
@@ -73958,7 +73958,7 @@
         {
           "name": "Ace Trainer Tom",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             126,
             473
@@ -73975,7 +73975,7 @@
         {
           "name": "Ace Trainer Miki",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             545,
             59
@@ -74026,7 +74026,7 @@
         {
           "name": "Ace Trainer Juliet",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_f.png",
           "team": [
             581,
             596
@@ -74075,7 +74075,7 @@
         {
           "name": "Ace Trainer Grant",
           "class": "ACE_TRAINER",
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
             587,
             593
@@ -74107,7 +74107,7 @@
         {
           "name": "Pokemon Ranger Steve",
           "class": "RANGER",
-          "sprite": "ranger.png",
+          "sprite": "b2_ranger_m.png",
           "team": [
             618,
             591
@@ -74724,7 +74724,7 @@
         {
           "name": "Pokéfan Jude",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_m.png",
           "team": [
             35
           ],
@@ -74879,7 +74879,7 @@
         {
           "name": "Pokéfan Georgia",
           "class": "POK_FAN",
-          "sprite": "pok_fan.png",
+          "sprite": "b2_pokefan_f.png",
           "team": [
             613
           ],

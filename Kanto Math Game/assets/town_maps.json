@@ -431599,7 +431599,7 @@
        "battle": {
         "name": "Lass Serena",
         "class": "LASS",
-        "sprite": "lass.png",
+        "sprite": "b2_lass.png",
         "team": [
          506,
          504
@@ -431634,7 +431634,7 @@
        "battle": {
         "name": "Youngster Pedro",
         "class": "YOUNGSTER",
-        "sprite": "youngster.png",
+        "sprite": "b2_youngster.png",
         "team": [
          504,
          506
@@ -443786,7 +443786,7 @@
       "battle": {
        "name": "Hiker Jerome",
        "class": "HIKER",
-       "sprite": "hiker.png",
+       "sprite": "b2_hiker.png",
        "team": [
         447
        ],
@@ -448916,7 +448916,7 @@
          "battle": {
           "name": "Hiker Jerome",
           "class": "HIKER",
-          "sprite": "hiker.png",
+          "sprite": "b2_hiker.png",
           "team": [
            447
           ],
@@ -512993,7 +512993,7 @@
        "battle": {
         "name": "Battle Company President",
         "class": "GENTLEMAN",
-        "sprite": "gentleman.png",
+        "sprite": "b2_gentleman.png",
         "team": [
          133,
          507
@@ -515273,7 +515273,7 @@
        "battle": {
         "name": "GAME FREAK Morimoto",
         "class": "PKMN_TRAINER",
-        "sprite": "gentleman.png",
+        "sprite": "b2_gentleman.png",
         "team": [
          511,
          513,
@@ -515336,7 +515336,7 @@
        "battle": {
         "name": "GAME FREAK Nishino",
         "class": "PKMN_TRAINER",
-        "sprite": "lass.png",
+        "sprite": "b2_lass.png",
         "team": [
          35
         ],
@@ -613302,7 +613302,7 @@
       "battle": {
        "name": "Nurse Mariah",
        "class": "NURSE",
-       "sprite": "nurse.png",
+       "sprite": "b2_nurse.png",
        "team": [
         173
        ],
@@ -615044,7 +615044,7 @@
        "battle": {
         "name": "Psychic Low",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "b2_psychic_m.png",
         "team": [
          577
         ],
@@ -615092,7 +615092,7 @@
        "battle": {
         "name": "Psychic Dua",
         "class": "PSYCHIC",
-        "sprite": "psychic_f.png",
+        "sprite": "b2_psychic_f.png",
         "team": [
          574
         ],
@@ -894156,7 +894156,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ranger.png",
+        "sprite": "b2_ranger_m.png",
         "team": [
          505,
          326
@@ -903619,7 +903619,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "ranger.png",
+           "sprite": "b2_ranger_f.png",
            "team": [
             552,
             59
@@ -921551,7 +921551,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "cynthia.png",
          "team": [
           442,
           350,
@@ -921636,7 +921636,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "cynthia.png",
          "team": [
           442,
           350,
@@ -978811,7 +978811,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_f.png",
         "team": [
          621,
          611,
@@ -978851,7 +978851,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_m.png",
         "team": [
          611,
          621,
@@ -978905,7 +978905,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_f.png",
         "team": [
          611,
          621
@@ -978958,7 +978958,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_m.png",
         "team": [
          611,
          621
@@ -978992,7 +978992,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_m.png",
         "team": [
          611
         ],
@@ -991221,7 +991221,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             621,
             611,
@@ -991261,7 +991261,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621,
@@ -991315,7 +991315,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             611,
             621
@@ -991368,7 +991368,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621
@@ -991402,7 +991402,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611
            ],
@@ -1003764,7 +1003764,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             621,
             611,
@@ -1003804,7 +1003804,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621,
@@ -1003858,7 +1003858,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             611,
             621
@@ -1003911,7 +1003911,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621
@@ -1003945,7 +1003945,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611
            ],
@@ -1016080,7 +1016080,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             621,
             611,
@@ -1016120,7 +1016120,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621,
@@ -1016174,7 +1016174,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_f.png",
            "team": [
             611,
             621
@@ -1016227,7 +1016227,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611,
             621
@@ -1016261,7 +1016261,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "b2_veteran.png",
+           "sprite": "b2_veteran_m.png",
            "team": [
             611
            ],
@@ -1043227,7 +1043227,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          55,
          121
@@ -1043262,7 +1043262,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          279,
          321
@@ -1043298,7 +1043298,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          550,
          550,
@@ -1043333,7 +1043333,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          365
         ],
@@ -1043366,7 +1043366,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          594
         ],
@@ -1043400,7 +1043400,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          419,
          226
@@ -1158442,7 +1158442,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "champion.png",
+         "sprite": "iris.png",
          "team": [
           635,
           621,
@@ -1158529,7 +1158529,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "champion.png",
+         "sprite": "iris.png",
          "team": [
           635,
           621,
@@ -1165228,7 +1165228,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "shauntal.png",
          "team": [
           563,
           426,
@@ -1165325,7 +1165325,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "shauntal.png",
          "team": [
           563,
           429,
@@ -1166215,7 +1166215,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "grimsley.png",
          "team": [
           510,
           560,
@@ -1166312,7 +1166312,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "grimsley.png",
          "team": [
           510,
           430,
@@ -1167554,7 +1167554,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "caitlin.png",
          "team": [
           518,
           579,
@@ -1167651,7 +1167651,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "caitlin.png",
          "team": [
           518,
           561,
@@ -1168477,7 +1168477,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "marshal.png",
          "team": [
           538,
           539,
@@ -1168574,7 +1168574,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "elite_four.png",
+         "sprite": "marshal.png",
          "team": [
           538,
           539,
@@ -1189637,7 +1189637,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "n.png",
          "team": [
           186,
           171,
@@ -1189725,7 +1189725,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "n.png",
          "team": [
           38,
           59,
@@ -1189813,7 +1189813,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "n.png",
          "team": [
           450,
           423,
@@ -1189901,7 +1189901,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trainer.png",
+         "sprite": "n.png",
          "team": [
           460,
           584,
@@ -1189971,7 +1189971,7 @@
          "balls": 2,
          "DARK_STONE": 1
         },
-        "sprite": "trainer.png",
+        "sprite": "n.png",
         "team": [
          644
         ],
@@ -1190036,7 +1190036,7 @@
          "balls": 2,
          "LIGHT_STONE": 1
         },
-        "sprite": "trainer.png",
+        "sprite": "n.png",
         "team": [
          643
         ],
@@ -1370540,7 +1370540,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "school_kid.png",
+        "sprite": "b2_school_kid_m.png",
         "team": [
          504
         ],
@@ -1496665,7 +1496665,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          505,
          552,
@@ -1664625,7 +1664625,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          613,
          542,
@@ -1664671,7 +1664671,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          583,
          596
@@ -1668953,7 +1668953,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          505,
          552,
@@ -1668992,7 +1668992,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          510,
          510
@@ -1669029,7 +1669029,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          505
         ],
@@ -1669065,7 +1669065,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          559
         ],
@@ -1669101,7 +1669101,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "team_plasma.png",
+        "sprite": "plasma_grunt.png",
         "team": [
          510
         ],
@@ -1678132,7 +1678132,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "ace_trainer.png",
+           "sprite": "b2_ace_trainer_f.png",
            "team": [
             613,
             542,
@@ -1678178,7 +1678178,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "ace_trainer.png",
+           "sprite": "b2_ace_trainer_m.png",
            "team": [
             583,
             596
@@ -1682460,7 +1682460,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "plasma_grunt.png",
            "team": [
             505,
             552,
@@ -1682499,7 +1682499,7 @@
            "rewards": {
             "balls": 3
            },
-           "sprite": "team_plasma.png",
+           "sprite": "plasma_grunt.png",
            "team": [
             510,
             510
@@ -1682536,7 +1682536,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "team_plasma.png",
+           "sprite": "plasma_grunt.png",
            "team": [
             505
            ],
@@ -1682572,7 +1682572,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "team_plasma.png",
+           "sprite": "plasma_grunt.png",
            "team": [
             559
            ],
@@ -1682608,7 +1682608,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "team_plasma.png",
+           "sprite": "plasma_grunt.png",
            "team": [
             510
            ],
@@ -1721432,7 +1721432,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          633,
          611,
@@ -1721462,7 +1721462,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          611
         ]
@@ -1721491,7 +1721491,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          611,
          611
@@ -1721520,7 +1721520,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          633
         ]
@@ -1721549,7 +1721549,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          633,
          621
@@ -1721588,7 +1721588,7 @@
         "rewards": {
          "balls": 2
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          611
         ]
@@ -1721617,7 +1721617,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_f.png",
         "team": [
          611,
          611
@@ -1723272,7 +1723272,7 @@
           "rewards": {
            "balls": 4
           },
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
            514,
            516,
@@ -1723290,7 +1723290,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          512,
          514,
@@ -1723659,7 +1723659,7 @@
           "rewards": {
            "balls": 4
           },
-          "sprite": "ace_trainer.png",
+          "sprite": "b2_ace_trainer_m.png",
           "team": [
            619,
            605,
@@ -1723677,7 +1723677,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          619,
          605,
@@ -1748845,7 +1748845,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          547,
          523
@@ -1749315,7 +1749315,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_f.png",
         "team": [
          606,
          631,
@@ -1749624,7 +1749624,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_f.png",
         "team": [
          512,
          514,
@@ -1750887,7 +1750887,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          508,
          545
@@ -1754621,7 +1754621,7 @@
         "rewards": {
          "balls": 4
         },
-        "sprite": "ace_trainer.png",
+        "sprite": "b2_ace_trainer_m.png",
         "team": [
          600,
          537,
@@ -1756291,7 +1756291,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "b2_veteran.png",
+        "sprite": "b2_veteran_m.png",
         "team": [
          526,
          604
@@ -2386517,7 +2386517,7 @@
       "battle": {
        "name": "Ace Trainer Vincent",
        "class": "ACE_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "b2_ace_trainer_m.png",
        "team": [
         467
        ],
@@ -2386775,7 +2386775,7 @@
       "battle": {
        "name": "Ace Trainer Lena",
        "class": "ACE_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "b2_ace_trainer_f.png",
        "team": [
         282,
         475
