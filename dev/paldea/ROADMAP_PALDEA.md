@@ -177,6 +177,9 @@ give it; a later batch never needs a place built after it. Area names are the fi
 - **Batch 5 - Cascarrafa (Kofu, Water), Porto Marinada, Team Star Poison Crew (Atticus), Quaking Earth Titan:**
   Asado Desert, West Province Area Two, the market errand and the auction, Tagtree Thicket's Navi base, Scarlet's
   Great Tusk.
+  **Jordan 12-07 (block-out, paldea2/batch5):** WEST_ONE_NORTH re-cut without Cascarrafa (the whole city, both
+  Centers, one map); PORTO_MARINADA grown to take its Center and the lighthouse knoll; EAST_THREE re-cut without the
+  Navi base, the base gated like Schedar's (Tagtree's 257 route cells stay in EAST_THREE); all six maps whole.
 - **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
   Three, the secret menu test, Dalizapa Passage, the double-battle rap.
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
