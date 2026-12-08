@@ -127,7 +127,8 @@ KALOS = load("kalos_area_data.json")
 ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "alola_area_data.json")) else {"STORY_PROGRESSION": {}}
 ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS", []))   # (the walkthrough shows Alola once its last batch is on the branch)
 HISUI = load("hisui_area_data.json") if os.path.exists(os.path.join(A, "hisui_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-02)
-for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
+GALAR = load("galar_area_data.json") if os.path.exists(os.path.join(A, "galar_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-06: the walked Galar)
+for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()) + list(GALAR.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
     elif k == "JOURNAL_MISSIONS":
@@ -157,7 +158,7 @@ PLACES = DATA["STORY_PROGRESSION"]
 MISSIONS = (AREA["GAME_CONFIG"]["JOURNAL_MISSIONS"] + SEVII.get("JOURNAL_MISSIONS", []) + JOHTO.get("JOURNAL_MISSIONS", [])
             + ORANGE.get("JOURNAL_MISSIONS", []) + HOENN.get("JOURNAL_MISSIONS", []) + SINNOH.get("JOURNAL_MISSIONS", [])
             + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []) + KALOS.get("JOURNAL_MISSIONS", []) + ALOLA.get("JOURNAL_MISSIONS", [])
-            + HISUI.get("JOURNAL_MISSIONS", []))
+            + HISUI.get("JOURNAL_MISSIONS", []) + GALAR.get("JOURNAL_MISSIONS", []))
 
 
 def region_of(key):
@@ -181,6 +182,8 @@ def region_of(key):
         return "ALOLA"
     if key in HISUI["STORY_PROGRESSION"]:
         return "HISUI"
+    if key in GALAR["STORY_PROGRESSION"]:
+        return "GALAR"
     return "KANTO"
 MAPS = load("town_maps.json")
 LEVELS = load("area_levels.json")
@@ -454,14 +457,17 @@ def wild(key):
     vp = (PLACES.get(key) or {}).get("version_pools")
     if not vp:
         return _wild(key)
+    global _SIDE
     outs = {}
     for side, names in vp.items():
+        _SIDE = side
         saved = {a: DATA.get(a) for a, b in names.items() if b in DATA}
         for a in saved:
             DATA[a] = DATA[names[a]]
         try:
             outs[side] = _wild(key)
         finally:
+            _SIDE = None
             for a, v in saved.items():
                 if v is None:
                     DATA.pop(a, None)
@@ -493,6 +499,36 @@ def wild(key):
     return out
 
 
+_SIDE = None
+WEATHER_WORDS = {"NONE": "clear", "RAIN": "rain", "SUN": "sun", "SAND": "sandstorm", "SNOW": "snow"}
+
+
+def part_zones(p):
+    """Galar's Wild Area (dungeon.py _part_tables): one map of named parts, each with its own grass and fishing slots
+    [species, form, rate, min, max] per weather ("NONE" = clear); the version's "wild_parts_<side>" tables come first."""
+    parts = p.get("wild_parts") or {}
+    alt = (p.get("wild_parts_" + _SIDE.lower()) or {}) if _SIDE else {}
+    tables = alt.get("tables") or parts.get("tables") or {}
+    names = parts.get("names") or {}
+    zones = []
+    for c, by_w in tables.items():
+        rows = {}
+        for w, kinds in by_w.items():
+            for kind, slots in kinds.items():
+                for sl in slots:
+                    pid, form, rate, lo, hi = (list(sl) + [0, 0, 0, 0])[:5]
+                    e = rows.setdefault((pid, kind, lo, hi), {"id": int(pid), "kind": kind, "lv": [lo, hi], "w": {}})
+                    e["w"][w] = e["w"].get(w, 0) + rate
+        out = []
+        for e in rows.values():
+            ws = [WEATHER_WORDS.get(w, w.lower()) for w in by_w if w in e["w"]]
+            how = ("Fishing" if e["kind"] == "fish" else "Grass") + ", " + ("any weather" if len(ws) == len(by_w) else " / ".join(ws))
+            out.append({"id": e["id"], "how": how, "lv": e["lv"], "rate": max(e["w"].values())})
+        out.sort(key=lambda r: (r["how"].startswith("Fishing"), -r["rate"]))
+        zones.append({"zone": fix(names.get(c, c).replace("�", "'")), "pool": "wild_parts " + c, "rows": out})
+    return zones
+
+
 def _wild(key):
     p = PLACES.get(key) or {}
     town = p.get("area_type") in ("town", "city") or key.endswith(("_TOWN", "_CITY", "_ISLAND"))
@@ -502,6 +538,9 @@ def _wild(key):
     band = land_band(key)
     if p.get("wild_levels"):
         out["notes"].append(f"land levels fixed by the area's wild_levels {band}")
+    if p.get("wild_parts"):
+        out["zones"] += part_zones(p)
+        out["notes"].append("the map's parts each have their own wild Pokemon by weather (wild_parts); the area's usual pool is for the rest")
     zp = p.get("zone_pools") or {}
     zones = p.get("zones") or []
     if zp:
@@ -973,11 +1012,13 @@ def region_keys(region):
         return [k for k in MAPS if k in ALOLA["STORY_PROGRESSION"]]
     if region == "HISUI":
         return [k for k in MAPS if k in HISUI["STORY_PROGRESSION"]]
+    if region == "GALAR":
+        return [k for k in MAPS if k in GALAR["STORY_PROGRESSION"]]
     if region == "LUMIOSE":   # (Legends Z-A, its own region on Kalos's Lumiose maps: REGION_START "shares_areas", 12-01)
         sh = ((KALOS.get("REGION_START") or {}).get("LUMIOSE") or {}).get("shares_areas") or {}
         return [k for k in MAPS if k in (sh.get("areas") or [])]
     kanto = (set(AREA["STORY_PROGRESSION"]) - sevii - set(JOHTO["STORY_PROGRESSION"]) - set(ORANGE["STORY_PROGRESSION"])
-             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]) - set(HISUI["STORY_PROGRESSION"]))
+             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]) - set(HISUI["STORY_PROGRESSION"]) - set(GALAR["STORY_PROGRESSION"]))
     return [k for k in MAPS if k in kanto and (AREA["STORY_PROGRESSION"][k].get("region") in (None, "KANTO"))]
 
 

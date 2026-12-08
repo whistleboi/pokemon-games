@@ -6,6 +6,7 @@
 # towns (third_cam.fixed, main 88de14f92). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png (towns: _n only). Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_live3d
 import json
+import math
 import numpy as _np
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 from src.dungeon import live3d as _l3
@@ -23,6 +24,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _geo = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8"))
+_cams = json.load(open("dev/builders/town_maps/galar_cams.json", encoding="utf-8"))   # (Shield's own camera angles, 12-06: swcams.py)
 M3D_SCENES = "sw_ground"
 exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
@@ -45,14 +47,15 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
                   ("ROUTE_7", "route7"), ("ROUTE_8", "route8"), ("ROUTE_9_TUNNEL", "route9_tunnel"), ("CIRCHESTER", "circhester"),
                   ("STEAMDRIFT_WAY", "steamdrift"), ("CIRCHESTER_BAY", "circhester_bay"), ("OUTER_SPIKEMUTH", "outer_spikemuth"), ("SPIKEMUTH", "spikemuth"),
                   ("ROUTE_10", "route10"), ("WYNDON", "wyndon"), ("ROSE_TOWER_PLAZA", "rose_plaza"), ("ENERGY_PLANT", "energy_plant"), ("TOWER_SUMMIT", "tower_summit"),
-                  ("WEALD_SHRINE", "weald_shrine")):
+                  ("WEALD_SHRINE", "weald_shrine"), ("ISLE_OF_ARMOR_NORTH", "isle_north"), ("ISLE_OF_ARMOR_SOUTH", "isle_south"),
+                  ("CROWN_TUNDRA_NORTH", "ct_north"), ("CROWN_TUNDRA_SOUTH", "ct_south"), ("CROWN_TUNDRA_EAST", "ct_east")):
     _gm = _geo[_key]
     _sc = _scene(_gm)
     _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
     _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
     _bad = []
     for _wn, _f in (_WAYS.items() if _key not in _TOWNS else [("n", (0, -1))]):
-        _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f))
+        _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f), zone=_l3.zone_cam(_cams.get(_key), _x + 0.5, _y + 0.5))
         _pic = _sc.render((640, 360), _cam)
         pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
         _a = pygame.surfarray.array3d(_pic)[:, 360 * 45 // 100:].reshape(-1, 3)   # (the ground round you; sky past the horizon is meant)
@@ -130,7 +133,7 @@ _field_batch("a_0802", 1, 0, least=300)    # (Route 8: 347)
 _field_batch("a_d0501", 1, 0, least=60)    # (the tunnel at 2 m: 87)
 _field_batch("a_0901", 4, 2, least=300)    # (Circhester 942, Steamdrift Way + Route 9, the Bay (+ 2,148 water), Outer Spikemuth;
                                            #  Route 9 meets the Bay over water - the bike - so 2 land edges)
-_field_batch("a_1001", 1, 0, least=2000)   # (Spikemuth's alley: 2,484)
+_field_batch("a_1001", 1, 0, least=300)   # (Spikemuth's street, walled by galar_import.WALL_FILL: 359)
 _rooms([("CIRCHESTER_GYM_GORDIE", "CIRCHESTER"), ("CIRCHESTER_GYM_MELONY", "CIRCHESTER"), ("CIRCHESTER_CENTER", "CIRCHESTER"),
         ("CIRCHESTER_HOUSE_2", "CIRCHESTER"), ("CIRCHESTER_HOTEL", "CIRCHESTER"), ("CIRCHESTER_HOTEL_ROOM_1", "CIRCHESTER_HOTEL_HALL"),
         ("SPIKEMUTH_CENTER", "SPIKEMUTH")])
@@ -160,5 +163,85 @@ check(sum(r.count(".") for r in _geo["BATTLE_TOWER_ROOM"]["rows"]) > 10000 and s
       "the Battle Tower's battle room and the train car are open floor (no doors in the file: the game moves you there)")
 check("WEALD_SHRINE" in {d.get("to") for d in _geo["SLUMBERING_WEALD"]["doors"]} and "BATTLE_TOWER" in {d.get("to") for d in _geo["ROSE_TOWER_PLAZA"]["doors"]},
       "the Weald leads on to its shrine; Rose Tower's plaza door also leads to the Battle Tower")
+
+print("12) batch 10: the Isle of Armor (the v1.3.2 update) - two maps along z 370, the station, the Master Dojo, both towers")
+_field_batch("a_wr0201", 7, 1, ground='."o', least=3000)   # (the two Isle maps + 5 sea maps round them, Jordan 12-06: every placed thing out at sea reachable; ground or water)
+_rooms([("ARMOR_STATION", "ISLE_OF_ARMOR_SOUTH"), ("MASTER_DOJO", "ISLE_OF_ARMOR_SOUTH"), ("TOWER_OF_WATERS_1", "ISLE_OF_ARMOR_NORTH"),
+        ("TOWER_OF_DARKNESS_1", "ISLE_OF_ARMOR_NORTH")])
+_tw = [_geo["TOWER_OF_WATERS_%d" % i] for i in range(1, 6)] + [_geo["TOWER_OF_DARKNESS_%d" % i] for i in range(1, 6)]
+check(all(any(d.get("to") == ("TOWER_OF_%s_%d" % (t, i + 1)) for d in _geo["TOWER_OF_%s_%d" % (t, i)]["doors"])
+          for t in ("WATERS", "DARKNESS") for i in range(1, 5)) and "MASTER_DOJO_2" in {d.get("to") for d in _geo["MASTER_DOJO"]["doors"]},
+      "both towers climb floor by floor (1 -> 5); the Master Dojo opens on its yard")
+_isle = {k: e for k, e in _geo.items() if e["area"] == "a_wr0201" and e.get("outdoor")}
+
+
+def _wet_join(a, b):   # (water or ground on both sides of the shared line)
+    ea, eb = _isle[a], _isle[b]
+    (ax, az), (bx, bz) = ea["origin"], eb["origin"]
+    if az + ea["h"] == bz:
+        return any(ea["rows"][-1][x - ax] in '.o"' and eb["rows"][0][x - bx] in '.o"' for x in range(max(ax, bx), min(ax + ea["w"], bx + eb["w"])))
+    if ax + ea["w"] == bx:
+        return any(ea["rows"][z - az][-1] in '.o"' and eb["rows"][z - bz][0] in '.o"' for z in range(max(az, bz), min(az + ea["h"], bz + eb["h"])))
+    return False
+
+
+_seen, _todo = {"ISLE_OF_ARMOR_SOUTH"}, ["ISLE_OF_ARMOR_SOUTH"]
+while _todo:
+    _k = _todo.pop()
+    for _o in _isle:
+        if _o not in _seen and (_wet_join(_k, _o) or _wet_join(_o, _k)):
+            _seen.add(_o)
+            _todo.append(_o)
+check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the sea all reachable from Armor Station's map ({sorted(set(_isle) - _seen) or 'all'})")
+
+print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
+_field_batch("a_wr0301", 3, 1, least=3000)
+_rooms([("CROWN_TUNDRA_STATION", "CROWN_TUNDRA_NORTH"), ("FREEZINGTON_HOUSE_1", "CROWN_TUNDRA_NORTH"), ("MAX_LAIR", "CROWN_TUNDRA_NORTH"),
+        ("CROWN_SHRINE", "CROWN_TUNDRA_NORTH"), ("ICEBERG_RUINS", "CROWN_TUNDRA_NORTH"), ("ROCK_PEAK_RUINS", "CROWN_TUNDRA_SOUTH"),
+        ("IRON_RUINS", "CROWN_TUNDRA_SOUTH"), ("SPLIT_DECISION_RUINS", "CROWN_TUNDRA_EAST")])
+
+print("14) Shield's own battle stages (swbattlebg): assets/battle_bg/GALAR")
+_bix = json.load(open(os.path.join("assets", "battle_bg", "GALAR", "index.json"), encoding="utf-8"))
+_bfs = [v for e in list(_bix["areas"].values()) + [_bix["terrain"]] for v in ([e] if isinstance(e, str) else e.values()) for v in (v if isinstance(v, list) else [v])]
+check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "battle_bg", "GALAR", f)) for f in _bfs) and _bix.get("platforms") is True,
+      f"{len(_bix['areas'])} areas pick a stage, every picture there, platforms drawn under both sides (Jordan 12-06)")
+check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
+          ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
+      "each Gym town: its trainers' arena and its Leader's stage")
+
+print("15) Shield's own camera angles (12-06, Jordan: their angles; 13 m back outdoors, the Wild Area ours, rooms as now)")
+_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = _tmj.get("maps", _tmj)
+_withcam = [k for k, v in _geo.items() if (_cams.get(k) or {}).get("zones")]
+check(len(_withcam) >= 190, f"{len(_withcam)} of {len(_geo)} Galar maps carry Shield's camera zones")
+_room1 = next(k for k in _cams if not _geo[k]["outdoor"])
+check(_cams["POSTWICK"]["dist"] == 6.5 and _cams["ROUTE_1"]["dist"] == 6.5 and _cams["WILD_AREA_SOUTH"]["dist"] == 8.5
+      and "dist" not in _cams[_room1], f"distance: 6.5 tiles (13 m) in towns and on routes, 8.5 (ours) in the Wild Area, rooms as now ({_room1})")
+check(_l3.zone_cam(_cams["CROWN_TUNDRA_NORTH"], 10, 10) == (15.0, 8.5), "the Isle / Tundra (the update's resident not read): the Wild Area's camera")
+_hz = _cams["HULBURY"]
+_one = next(z for z in _hz["zones"] if len(z["pitch"]) == 1 and z["pri"] == 0)
+_t = _one["tris"][0]
+_got = _l3.zone_cam(_hz, sum(p[0] for p in _t) / 3, sum(p[1] for p in _t) / 3)
+check(_got[1] == 6.5 and _got[0] is not None, f"Hulbury: inside a zone, a zone's own angle ({_got}, {_one['pitch']})")
+_bl = next(z for zs in _cams.values() for z in zs["zones"] if len(z["pitch"]) == 2 and abs(z["pitch"][0] - z["pitch"][1]) > 2
+           and {p[2] for t in z["tris"] for p in t} == {0.0, 1.0})
+_pts = [p for t in _bl["tris"] for p in t]
+_a = next(p for p in _pts if p[2] == 0); _b = next(p for p in _pts if p[2] == 1)
+_pa, _pb = _l3.zone_cam({"zones": [_bl]}, _a[0], _a[1])[0], _l3.zone_cam({"zones": [_bl]}, _b[0], _b[1])[0]
+check(abs(_pa - _bl["pitch"][0]) < 0.01 and abs(_pb - _bl["pitch"][1]) < 0.01, f"a blend zone: its first angle at one side, its second at the other ({_pa}, {_pb}, {_bl['pitch']})")
+check(bool(_tmj["POSTWICK"].get("cam", {}).get("zones")) and any((r or {}).get("cam") for r in (_tmj["HULBURY"].get("rooms") or {}).values()),
+      "the walked maps carry them (town_maps.json: Postwick, Hulbury's rooms)")
+_c1 = _l3.play_cam(10.5, 0.0, 10.5, None, 0.0, zone=(12.0, 6.5)); _c0 = _l3.play_cam(10.5, 0.0, 10.5, None, 0.0)
+check(math.dist(_c1["eye"], (10.5, 1.3, 8.5)) < math.dist(_c0["eye"], (10.5, 1.3, 8.5)) and _c1["eye"][1] < _c0["eye"][1],
+      f"play_cam with a zone: closer and lower than THIRD ({[round(v, 2) for v in _c1['eye']]} vs {[round(v, 2) for v in _c0['eye']]})")
+for _key, _nm in (("POSTWICK", "postwick"), ("HULBURY", "hulbury"), ("ROUTE_1", "route1"), ("WILD_AREA_SOUTH", "wild_south")):
+    _gm = _geo[_key]; _sc = _scene(_gm)
+    _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
+    _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
+    _z = _l3.zone_cam(_cams[_key], _x + 0.5, _y + 0.5)
+    _py = float(_sc.bdhc[_y, _x, 0])
+    pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0, zone=_z)), f"dev/checks/out/galar_cam_{_nm}.png")
+    pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0)), f"dev/checks/out/galar_cam_{_nm}_old.png")
+    print(f"   ({_key} at {(_x, _y)}: {_z})")
 
 print(f"\n##### {len(fails)} failures")

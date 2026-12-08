@@ -304,6 +304,8 @@ def intro_lines(game, fac):
                     f"Your best so far: {best(game, fac)}. Your team will be healed before every battle. Here comes your first opponent!"]
         return [f"Your streak: {w} win{'s' if w != 1 else ''} (best {best(game, fac)}). Your team has been healed. Here comes the next!"]
     if brain_next(game, fac):
+        if fac in TOWERS:
+            return [f"{w} wins in a row! The tower's owner, {BRAINS[fac][0]}, will battle you himself!"]
         if fac in MAISONS:
             return [f"{w} wins in a row! The Chatelaine herself, {BRAINS[fac][0]}, will battle you!"]
         if fac in TREE:
@@ -312,6 +314,9 @@ def intro_lines(game, fac):
     if w == 0 and fac in TREE:
         return [f"Welcome to the Battle Tree! Win {g} {'Super ' if fac in SUPER_OF else ''}{'Double' if fac in DOUBLES else 'Single'} "
                 f"Battles in a row and the {BRAINS[fac][0]} will battle you.", "Your team will be healed before every battle. Good luck!"]
+    if w == 0 and fac in TOWERS:
+        return [f"Welcome to the {name}! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and {BRAINS[fac][0]} will battle you.",
+                "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0 and fac in MAISONS:
         return [f"Welcome to the Battle Maison! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
@@ -358,10 +363,10 @@ def after_battle(game, fac, won):
     _bp.add_bp(game.story_manager, _bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP)
     flags[f"frontier_{fac}_silver" if first else f"frontier_{fac}_gold"] = True
     _mark = "Print" if fac in GEN4 else "Symbol"   # (Platinum / HGSS: Prints)
-    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac not in MAISONS | TREE else         [f"You beat {title}! Your name goes up on the {'Maison' if fac in MAISONS else 'Tree'}'s wall of {'champions' if first else 'grand champions'}!"]
+    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac not in MAISONS | TREE else         [f"You beat {title}! Your name goes up on the {'Tower' if fac in TOWERS else 'Maison' if fac in MAISONS else 'Tree'}'s wall of {'champions' if first else 'grand champions'}!"]
     lines.append(f"You earned {_bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP} BP! You have {_bp.bp(game.story_manager)} BP.")
     if first and fac not in SUPER_OF:
-        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac in MAISONS else 'Battle Legend' if fac in TREE else 'Brain'}'s real team.")
+        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with {BRAINS[fac][0] if fac in TOWERS else 'the Chatelaine' if fac in MAISONS else 'the Battle Legend' if fac in TREE else 'the Brain'}'s real team.")
     if fac in TREE:   # (Alola batch 19, Ultra Sun / Ultra Moon: a Battle Legend beaten - the Tree's ribbon for the team;
         from src.world import alola_ribbons   #  the first time in a normal course, that format's Super course opens)
         rib = "BATTLE_TREE_MASTER" if fac in SUPER_OF else "BATTLE_TREE_GREAT"
@@ -422,3 +427,15 @@ def next_trainer(game, fac):
             info["team"] = _team(game, _groups(game, fac), 2, fac=fac)
     return info
 
+
+# ---------------------------------------------------------------- Galar's Battle Tower (Wyndon, once Rose Tower; Galar batch 9)
+# Sword / Shield's tower (Bulbapedia's Battle Tower (Galar) page, 12-06): Leon took it over after the Darkest Day; single and
+# double battles, then Leon himself (he always brings Charizard). Our streaks are the Frontier's (5, then 10); its trainers are
+# Gen IV's Frontier sets (Sword / Shield's own tower trainers aren't read from the game yet), as Kalos's Maison does.
+BRAINS.update({"gtower": ("Leon", "leon.png", [681, 887, 6], [612, 887, 6], "Tower"),
+               "gtower2": ("Leon", "leon.png", [681, 887, 612, 6], [681, 887, 612, 6], "Tower")})
+NAMES.update({"gtower": "Battle Tower", "gtower2": "Battle Tower's Double Battles"})
+MAISONS.update({"gtower", "gtower2"})
+TOWERS = {"gtower", "gtower2"}   # (no Symbol: the rank Leon caps, as the Maison's Chatelaines; but the desk names him, not a Chatelaine)
+GEN4.update({"gtower", "gtower2"})
+DOUBLES.update({"gtower2"})

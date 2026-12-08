@@ -1067,6 +1067,64 @@ _add(AZ, *BRASSIUS_COURT, [
     _ev("Brassius", "sheet:pd_brassius.png", "paldea_brassius", ["pd_sunflora_done", "not:pd_brassius"]),
     _say("Brassius", "Brassius: Our battle still inspires me. Go and paint all of Paldea with your Pokemon!",
          _look="sheet:pd_brassius.png", condition=["pd_brassius"])])
+# Brassius's court is a wooden stage on stilts with stairs up its south-west corner; the walk grid read the ground under it,
+# so you walked (and the camera sat) beneath the stage. Its tiles walk at the stage's own height ("walk_h", from Artazon's
+# scene: the deck's top, the stairs' treads); the stage's edge is then a drop the walker won't step off (12-07).
+def _raised_deck(m, key, start, box, opened=()):
+    import numpy as _npd
+    data = _npd.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d", "P_%s.npz" % key))
+    tris = []
+    for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
+        if int(data["k" + i]) != 1:
+            continue
+        if "v" + i in data.files:
+            v = data["v" + i][:, :3].astype("f8")
+        else:
+            idx = data["x" + i].astype(_npd.int64) if "x" + i in data.files else _npd.cumsum(data["y" + i].astype(_npd.int64))
+            st = data["s" + i].astype("f8")
+            v = (data["q" + i].astype("f8") * st[3:6] + st[0:3])[idx]
+        tris.append(v.reshape(-1, 3, 3))
+    T = _npd.concatenate(tris)
+    n = _npd.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    T = T[_npd.abs(n[:, 1]) > 0.35 * _npd.maximum(1e-9, _npd.linalg.norm(n, axis=1))]
+    x0, y0, x1, y1 = box
+    T = T[(T[:, :, 0].max(1) >= x0) & (T[:, :, 0].min(1) <= x1 + 1) & (T[:, :, 2].max(1) >= y0) & (T[:, :, 2].min(1) <= y1 + 1)]
+
+    def tops(x, y):
+        a, b, c = T[:, 0, [0, 2]], T[:, 1, [0, 2]], T[:, 2, [0, 2]]
+        v0, v1, v2 = c - a, b - a, _npd.array([x + 0.5, y + 0.5]) - a
+        d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+        d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+        den = d00 * d11 - d01 * d01
+        ok = _npd.abs(den) > 1e-9
+        den = _npd.where(ok, den, 1.0)
+        u, w = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+        hit = ok & (u >= -1e-3) & (w >= -1e-3) & (u + w <= 1 + 1e-3)
+        return sorted(float(t) for t in (T[:, 0, 1] * (1 - u - w) + T[:, 2, 1] * u + T[:, 1, 1] * w)[hit])
+    for x, y in opened:
+        m["art"][y][x] = "."
+    walk = set(OPEN) | {"N", "/"}
+    out, seen, todo = {}, {tuple(start)}, [tuple(start)]
+    while todo:
+        x, y = todo.pop()
+        ys = tops(x, y)
+        if not ys:
+            continue
+        top = max(v for v in ys if v <= ys[0] + 2.6)
+        if top < ys[0] + 0.25:   # (the ground: the stage stops here)
+            continue
+        out[(x, y)] = round(top, 3)
+        if m["art"][y][x] == "/":   # (the stairs read as a steep face: walked)
+            m["art"][y][x] = "."
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if q not in seen and x0 <= q[0] <= x1 and y0 <= q[1] <= y1 and m["art"][q[1]][q[0]] in walk:
+                seen.add(q)
+                todo.append(q)
+    m.setdefault("walk_h", {}).update({"%d,%d" % t: h for t, h in sorted(out.items())})
+    return out
+
+
+ARTAZON_STAGE = _raised_deck(AZ, "ARTAZON", BRASSIUS_COURT, (48, 70, 76, 96), opened=[(58, 91)])
 # The Segin base: Team Star's Dark crew. Once Cassiopeia's called, a grunt at either gate starts the Star Barrage (the file's
 # first visit: 30 of the base's Pokemon, Lv10-15, ten minutes - wild_walkup.barrage_start, Jordan 12-07 "build them now"),
 # then Giacomo comes down and battles you, and his Starmobile (Revavroom, Tera Dark) after.

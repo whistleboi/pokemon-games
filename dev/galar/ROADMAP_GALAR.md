@@ -319,11 +319,50 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Left out for now (with why): Team Yell's cheers in Eric's battles (stat boosts mid-battle: no hook yet), the opening
   ceremony's walk-out, the Weald's second wild table (one table per map), Wyndon's Rotom Catalog (no Rotom forms change
   yet), the Frosmoth trade's nickname; Zacian and Zamazenta in the Eternamax battle are told, not fought beside you.
-- **Batch 9 - post-game:** Sordward + Shielbert across the stadiums, the Weald's legend (Shield: Zamazenta), Hop,
-  Champion Tournament rematches, the Battle Tower (BP, Leon), Sonia's lab, Ball Guy.
+- **Batch 9 - post-game: DONE 12-06 (by version).** Magnolia's Master Ball, Leon's Charmander; the Weald's altar (Hop,
+  Sonia, the brothers: Shielbert on Shield, Sordward on Sword); Sonia's lab and the Power Spot Detector; the stadiums'
+  Dynamax Pokemon (Turffield, Hulbury, Motostoke, Stow-on-Side - Allister's Dusknoir / Bea's Conkeldurr, Ballonlea,
+  Circhester - Melony's Froslass / Gordie's Gigalith, Hammerlocke); the lab's Multi Battle; the Energy Plant; the roof
+  (Shield: Zacian maddened, Zamazenta crowned and caught; Sword the other way); Piers; Hop's last battle; the Battle
+  Tower in Rose Tower's lobby (gtower / gtower2, Leon at the streak's end, Type: Null, BP shop swsh_tower); Hulbury's
+  three deliveries; Marnie in Spikemuth. Flags by role: gl_pg_brother1/2, gl_pg_mad, gl_pg_crowned (galar_s1 ends on
+  gl_pg_crowned). Check: galar_story_5 (79 checks, from part 4's save; Shield, then Sword).
+  Left out for now: Champion Tournament rematches (Wyndon Stadium's repeatable cup), Ball Guy's gifts, Cara Liss.
 - **Batches 10-11 (only if the update is dumped, questions 2): Isle of Armor** (Master Dojo, Mustard, Klara / Avery, Kubfu
   -> Urshifu, Diglett hunt, Max Soup), **Crown Tundra** (Freezington, Peony, Calyrex + steed, legend clues, Dynamax
   Adventures, the Galar Star Tournament). After the main story, as Hisui's Daybreak.
+
+## Where Galar stands (12-07)
+- Done 12-07: galar-2's f5df22fff + c25f9e789 merged (galar_story's 75 was galar-2's older base; the fresh import is
+  committed - Jordan "Update for all": swfs reads the v1.3.2 update since 12-06 17:43, so 14 early maps changed; the DLC
+  people sit in the geo only - the builder takes townsfolk). The walkthrough's oddities fixed: TM labels say our TM key,
+  Milo's TM033, ten Shield-less pool trainers kept off the maps (when_flags gl_not_in_shield, indices kept), menu-era exits,
+  plain quotes, Hulbury's incense stall, small text; batch 9's: the Battle Tower desk names Leon (frontier TOWERS), Type:
+  Null without Memories, no signed book, the Lucky Egg "faster". Jordan's cards: **Opal's quiz built** (a question
+  before each Gym Trainer: Speed +1 / -1; three before Opal: Sp. Atk + Sp. Def, or Speed -1 - battle option quiz_stages),
+  **Circhester's pitfalls built** (Shield's own Hole_NN spots, 46 hidden pits a hall; fall and climb back to that field's
+  start - pits by_row), **the Weald's first visit low** (Lv 3, Skwovet / Rookidee / Hoothoot / Blipbug / Grubbin till
+  beat_galar_champion, then Lv 47 with Shield's post-game pool - an area's "early").
+- Left as they are (on purpose or harmless): Wyndon's old Champion Cup gym list (Leon's beat_galar_champion lives there);
+  the altar / lab battles filed under Sonia (her talk starts them); Nessa's and Kabu's stadium partners (one-on-one by
+  design); town trainer_pools (Ballonlea's old Bede, Wyndon's old Leon) - towns don't place pool trainers; Basculin's two
+  names; DYNAMAX_BAND unused; Stow's Leaders share one battle picture (no separate one on disk - Jordan's files?); the
+  tower's trainers have no fixed levels (the facility's own). Journal step spots a few tiles off (m43 altar 5,11 vs 6,11;
+  m44/m45 lab 12,12 vs 14,12; m45 Hammerlocke 7,19 vs Raihan mid-room) -> region-journal.
+- **Batch 10 done 12-07 (the Isle of Armor, version-aware)**: 10a the Isle walkable (south + north joined, Armor Station,
+  Master Dojo + Battle Court, both Towers of Two Fists, 5 floors); Wedgehurst station's Galarian Slowpoke (catch it, then
+  the Armor Pass train; opens after the Motostoke sign-up - Jordan "Like Shield"; Isle Lv 16 till the title, 60 after).
+  10b-c the story to Urshifu: Klara (Sword) / Avery (Shield), Mustard, trials 1-3 (Slowpoke, Max Mushrooms + Max Soup),
+  Kubfu Lv 10, the four views, one tower only, Mustard's Kubfu on 5F, the scroll. 10d the post-game: Hop at the Dojo,
+  Forest of Focus, Honeycalm's Dynamax Vespiquen, Max Honey, Mustard's last battle, the rival's League Card, the Diglett
+  hunt condensed to 30 (Jordan) with gifts at scaled counts. Stand-in looks for Mustard / Honey / Avery / Hyde (Jordan).
+  Engine: battle catch_flag (63e58b435). Check: galar_story_6 (55 checks, from part 1's save).
+  Left out: trainer Dynamax + the Toxic Spikes / Psychic Terrain cheats (narrated), the trial Slowpoke's +6 Speed,
+  G-Max Factor, daily rematches, Hyde's Porygon, Isle item balls, per-zone wild tables, outer sea maps, Galarica /
+  Lady Clear / Regina. Journal's dlc_ioa still waits for beat_galar_champion (-> region-journal).
+- Next, in order: (1) batch 11, the Crown Tundra story; (2) Isle / Tundra cameras from the v1.3.2 update's
+  area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17,
+  19/20, 24, 34-36: ask Jordan).
 
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
@@ -341,10 +380,10 @@ trPokemonbreederF / M, trPostman, trReporter (source to note). Battle portraits:
 | Professor Magnolia | Route 2 | **need** |
 | Sonia | assistant -> professor | yes (2 looks) |
 | Marnie | rival | yes |
-| Bede | rival -> Fairy Leader | **need** |
+| Bede | rival -> Fairy Leader | yes (12-06) |
 | Chairman Rose, Oleana | Macro Cosmos | yes |
-| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | Nessa, Bea yes; **need** the rest |
-| Team Yell grunts M / F | Marnie's fans | **need** (stand-in today) |
+| Milo, Nessa, Kabu, Allister (Sh) / Bea (Sw), Opal, Melony (Sh) / Gordie (Sw), Piers, Raihan | Gym Leaders | all yes (12-06: Jordan's sheets) |
+| Team Yell grunts M / F | Marnie's fans | yes (12-06) |
 | Macro Cosmos staff, League Staff, Gym Trainers, Rail Staff | story / Gyms | **need** (Rail Staff stand-in today) |
 | Sordward, Shielbert | post-game | **need** |
 | Ball Guy, Cara Liss, Digging Duo, Boutique / Hairdresser clerks, Battle Tower staff | services | **need** |

@@ -192,10 +192,7 @@ S.wild("TERARIUM", "The Terarium", 70, "grass",
        extra=[event("THE FOUR BIOMES", {
            "lines": ["The Terarium is a giant dome under the sea with four biomes:",
                      "savanna, coastal, canyon and polar. Pokemon from all over the world live here!"]})])
-S.mission("dlc_ioa", "SIDE", "The Isle of Armor",
-          "Train at Mustard's Master Dojo, beat Klara and Avery, and climb a Tower of Two Fists with Kubfu.",
-          {"flag": "beat_galar_champion", "flag_not": "mustard_gave_kubfu"}, "Kubfu")
-S.missions[-1]["region"] = S.missions[-1]["condition"]["required_region"] = "GALAR"
+# (dlc_ioa retired 12-07: the Isle of Armor is walked in Galar, its Journal pages galar_ioa1-4)
 S.mission("dlc_ct", "SIDE", "The Crown Tundra",
           "Join Peony's expedition: the King of Bountiful Harvests, the giants, and the Galarian birds on Dyna Tree Hill.",
           {"flag": "beat_galar_champion", "flag_not": "met_peony"}, "Galarian birds")
