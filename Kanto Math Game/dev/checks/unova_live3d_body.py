@@ -298,6 +298,10 @@ def place(area, room=None, at=None):
 
 
 _all = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+# (12-07: Black 2's sky picture now fills past the scene (b2sky.py); the corner tests look for the flat sky colour there,
+#  so they draw without it - Scene.render(backdrop=False), as Scene._uncovered does)
+_render0 = live3d.Scene.render
+live3d.Scene.render = lambda self, *a, **k: _render0(self, *a, **dict(k, backdrop=False))
 _flatp, _holed, _skyp = [], [], []
 for _area, _m in _all.items():
     if not isinstance(_m, dict):
@@ -327,6 +331,7 @@ for _area, _m in _all.items():
                     _skyp.append((_name, _c, round(_sky, 2)))
 check(not _flatp, f"every Unova place built before Castelia opens in the live 3D view ({_flatp})")
 check(not _holed, f"...with ground under every tile you walk on ({_holed})")
+live3d.Scene.render = _render0
 check(not _skyp, f"...and from an outdoor place's corners, the land round it, not the sky (its world-map neighbours) ({_skyp[:4]})")
 for _area in ("ASPERTIA_CITY", "FLOCCESY_TOWN", "VIRBANK_CITY", "CASTELIA_CITY"):
     t = place(_area, "center")
@@ -451,6 +456,7 @@ check(any(t._open(q) for q in ((4, 6),)) and not t._level_edge((10, 21), (11, 21
 # (dungeon.DungeonState + dungeon_live.RouteLive) as the game itself hands them out, not opened as towns
 from src.states.overworld import PlayState as _PS
 _rflat, _rcut, _rsky, _rslow = [], [], [], []
+live3d.Scene.render = lambda self, *a, **k: _render0(self, *a, **dict(k, backdrop=False))   # (the flat sky colour, as above)
 _N4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANCH", "FLOCCESY_RANCH_OUTSIDE", "CASTELIA_SEWERS",
               "VIRBANK_COMPLEX", "VIRBANK_COMPLEX_OUTSIDE", "CASTELIA_EMPTY_LOT", "LIBERTY_GARDEN", "ROYAL_UNOVA",
@@ -498,6 +504,7 @@ for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANC
             _rskyp = (_area, _c, round(_sky, 2)); _rsky.append(_rskyp)
     if _frame_s(t) > 0.04:
         _rslow.append(_area)
+live3d.Scene.render = _render0
 check(not _rflat, f"every Unova route-type place is walked in the live 3D view by the route walker, as in play ({_rflat})")
 check(not _rcut, f"...no drop blocked there cuts off a person or a way out ({_rcut[:4]})")
 check(not _rsky, f"...no sky from their corners (Floccesy Ranch, its own small map, gets its ground laid past its edges) ({_rsky[:4]})")
@@ -532,5 +539,30 @@ t.facing = (0, -1); t.step(0, -1)
 for _ in range(10):
     t.update(); t.draw()
 check(t._live() and _silk and all(_silk), f"the cocoon ride's silk is drawn in the live view, round the cocoon ({len(_silk)})")
+
+# (12-07, Jordan via the hub: "add their sky and clouds" - Black 2's own sky behind the live view: its open-field battle
+#  dome's batt_sky01 by the dome's own rings, and its towns' cloud pieces (Castelia's, Black City's...) in a ring, baked to
+#  assets/b2_3d/_sky.png by kanto_handoff/unova_map_tools/b2sky.py; the past (assets/w1_3d) gets Pokemon White's own)
+import os as _oss
+_skys = {}
+for _kind, _z in (("b2", 427), ("w1", 389)):   # (Aspertia City; the past's Nuvema Town)
+    _s = live3d.scene(g, _z, kind=_kind)
+    _cam = live3d.play_cam(20.0, float(_s.ground_under(20.0, 20.0) or 0.0) if hasattr(_s, "ground_under") else 0.0, 20.0, _s)
+    _img = _s.render((96, 64), _cam)
+    _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
+    _blue = [q for q in _px if q[2] > 180 and q[2] > q[0] + 50]
+    _flat = _s.render((96, 64), _cam, backdrop=False)
+    _fl = [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
+    _skys[_kind] = _s.sky_pic
+    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == _kind + "_3d" and len(_blue) > 20
+          and (150, 190, 235) not in _px and (150, 190, 235) in _fl,
+          f"{_kind}: the game's own sky picture behind the live view ({len(_blue)} / {len(_px)} sky blue), the flat colour with backdrop=False")
+from PIL import Image as _PI
+_a = _PI.open(_skys["b2"]).convert("RGB")
+_b = _PI.open(_skys["w1"]).convert("RGB")
+_q = np.asarray(_a.resize((256, 64)), int).reshape(-1, 3)
+_wh = int(((_q.min(1) > 225) & (_q[:, 2] - _q[:, 0] < 30)).sum())
+check(_a.size == (2048, 512) and _a.tobytes() != _b.tobytes() and _wh > 40,
+      f"Black 2's sky and the past's (Pokemon White's) are each their own picture, with clouds ({_a.size}, {_wh} white)")
 
 print(f"##### {len(fails)} failures")
