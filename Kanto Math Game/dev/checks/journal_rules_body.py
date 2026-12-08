@@ -79,6 +79,12 @@ for r in regions:
     order = [c["title"] for c in chs if re.match(r"(Defeat|Beat|Go to|Head to|Talk to|Visit|Travel to|Catch|Win|Return to|Bring|Challenge)\b",
                                                    str(c.get("say", "")))]
     check(not order, f"{r}: no page opens with an order ({order})")
+    # (J2 12-08: the Journal shows a MAIN mission's own words too - the same voice: no '!', no order to open with)
+    loud_main = sorted(i for i in main if
+        "!" in str(missions[i].get("description") or missions[i].get("desc") or "")
+        or re.match(r"(Defeat|Beat|Go to|Head to|Talk to|Visit|Travel to|Catch|Win|Return to|Bring|Challenge)\b",
+                    str(missions[i].get("description") or missions[i].get("desc") or "")))
+    check(not loud_main, f"{r}: MAIN missions in the Journal's voice ({loud_main})")
     # (J2 11-24: the SIDE tab shows a SIDE mission's own words - no '!' and no order to open with)
     sides = [i for i, m in missions.items() if region_of(m) == r and str(m.get("type", "")).upper() != "MAIN"
              and not (m.get("region_species") or m.get("kanto_species"))]

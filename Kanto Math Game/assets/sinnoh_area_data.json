@@ -3041,7 +3041,7 @@
       "id": "sinnoh_m1b",
       "type": "MAIN",
       "title": "Home to Twinleaf",
-      "description": "You drove off the Starly! Head home to Twinleaf Town. {rival_name} is itching for a first battle.",
+      "description": "The Starly are gone. Home is Twinleaf Town, and {rival_name} is itching for a first battle.",
       "condition": {
         "required_region": "SINNOH",
         "flag": "received_starter_sinnoh",
@@ -3182,7 +3182,7 @@
       "id": "sinnoh_m3",
       "type": "MAIN",
       "title": "Trouble in Jubilife",
-      "description": "Team Galactic is bothering Professor Rowan back in Jubilife City. Go and help!",
+      "description": "Team Galactic is bothering Professor Rowan back in Jubilife City.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 1,
@@ -3267,7 +3267,7 @@
       "id": "sinnoh_m4b",
       "type": "MAIN",
       "title": "Forest Badge",
-      "description": "Challenge Gardenia at the Eterna City Gym. Grass types: Fire and Flying moves hit hard.",
+      "description": "Gardenia leads the Eterna City Gym. Grass types: Fire and Flying moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 1,
@@ -3353,7 +3353,7 @@
       "id": "sinnoh_m5c",
       "type": "MAIN",
       "title": "Cobble Badge",
-      "description": "Challenge Maylene at the Veilstone City Gym. Fighting types: Flying and Psychic moves hit hard.",
+      "description": "Maylene leads the Veilstone City Gym. Fighting types: Flying and Psychic moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 2,
@@ -3367,7 +3367,7 @@
       "id": "sinnoh_m6",
       "type": "MAIN",
       "title": "The Galactic Warehouse",
-      "description": "Team Galactic grunts took Dawn's Pokedex! Team up with her in front of the warehouses, then look inside with Looker.",
+      "description": "Team Galactic grunts took Dawn's Pokedex. She's waiting in front of the warehouses, and Looker is ready to look inside.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 3,
@@ -3399,7 +3399,7 @@
       "id": "sinnoh_m6c",
       "type": "MAIN",
       "title": "Fen Badge",
-      "description": "Challenge Crasher Wake at the Pastoria City Gym. Water types: Grass and Electric moves hit hard.",
+      "description": "Crasher Wake leads the Pastoria City Gym. Water types: Grass and Electric moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 3,
@@ -3473,7 +3473,7 @@
       "id": "sinnoh_m9b",
       "type": "MAIN",
       "title": "Mine Badge",
-      "description": "Challenge Byron at the Canalave City Gym. Steel types: Fire, Fighting and Ground moves hit hard. Riley on Iron Island can help you train.",
+      "description": "Byron leads the Canalave City Gym. Steel types: Fire, Fighting and Ground moves hit hard. Riley on Iron Island trains there too.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 5,
@@ -3502,7 +3502,7 @@
       "id": "sinnoh_m10b",
       "type": "MAIN",
       "title": "Explosion at Lake Valor",
-      "description": "A blast shook Lake Valor! The lake has been drained, and Team Galactic are everywhere. Fly to Pastoria or Veilstone, hurry to the lake and find Saturn in the cavern on its island.",
+      "description": "A blast shook Lake Valor. The lake has been drained, and Team Galactic are everywhere. Pastoria and Veilstone are the nearest towns, and Saturn is in the cavern on the lake's island.",
       "condition": {
         "required_region": "SINNOH",
         "flag": "canalave_library_meeting",
@@ -3544,7 +3544,7 @@
       "id": "sinnoh_m12b",
       "type": "MAIN",
       "title": "Icicle Badge",
-      "description": "Challenge Candice at the Snowpoint City Gym. Ice types: Fire, Fighting and Rock moves hit hard.",
+      "description": "Candice leads the Snowpoint City Gym. Ice types: Fire, Fighting and Rock moves hit hard.",
       "condition": {
         "required_region": "SINNOH",
         "badges_min": 6,
