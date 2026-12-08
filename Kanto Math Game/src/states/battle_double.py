@@ -42,7 +42,7 @@ from src.ui.panels import CommandButton
 from src.ui.widgets import Backdrop
 from src.ui import theme
 from src.utils import Utils
-from src.vfx.animations import FaintAnimation, battle_sprite, MAX_HEIGHT
+from src.vfx.animations import FaintAnimation, battle_sprite, MAX_HEIGHT, look
 from src.vfx import move_anim as move_anims
 from src.vfx.move_anim import tinted
 
@@ -94,6 +94,11 @@ class DoubleBattleState(TrainerBattleState):
             self._focus(self.p_slots[self._slot_turn], self._first_foe())
 
     # ================================================================== tag battles: whose Pokemon is whose
+    def start(self):
+        super().start()
+        if getattr(self, "totem", None) and not getattr(self, "_totem_opened", False):   # (a Totem's or a Titan's aura as the
+            self.return_to_menu()                                                        #  battle opens, as in a single one)
+
     def _tag_teams(self):
         """The partner's team and the second trainer's, from the battle options (their data, as a trainer's)."""
         opts = self.battle_options
@@ -932,6 +937,8 @@ class DoubleBattleState(TrainerBattleState):
         img = battle_sprite(mon, side)
         if img is None:
             return None
+        if look() is not None:   # (a view of its own sizes them: a Titan's, src/states/overworld/titan_view.py)
+            return img
         key = (id(mon), id(img))
         if key not in self._sprite_cache:
             self._sprite_cache[key] = pygame.transform.smoothscale(
@@ -940,6 +947,9 @@ class DoubleBattleState(TrainerBattleState):
 
     def _feet(self, side, k):
         w, h = self.game.width, self.game.height
+        lk = look()
+        if lk is not None and hasattr(lk, "slot_feet"):   # (a view of its own places them: a Titan's)
+            return lk.slot_feet(side, k)
         if side == "opponent":
             return w * FOE_FEET[k][0], h * FOE_FEET[k][1]
         return w * MY_FEET_X[k], Utils.get_full_dialogue_rect(self.game).top + 10
@@ -1074,6 +1084,9 @@ class DoubleBattleState(TrainerBattleState):
             screen.blit(self.background, (0, 0))
         else:
             screen.fill((95, 145, 185))
+        lk = look()
+        if lk is not None:   # (a view of its own: a Titan's aura, you and Arven - src/states/overworld/titan_view.py)
+            lk.draw_field(screen)
         if self.move_anim:
             self.move_anim.draw_back(screen)
         for side in ("opponent", "player"):
