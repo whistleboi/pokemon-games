@@ -424,5 +424,8 @@ paldea_story_6         paldea   story,after=paldea_story_5   # (12-07: part 6, b
 paldea_story_7         paldea   story,after=paldea_story_6   # (12-07: part 7, batch 5 continued (the Navi base: Youssef, the Star Barrage, Atticus, the Starmobile; the Quaking Earth Titan), from part 6's save)
 paldea_story_8         paldea   story,after=paldea_story_7   # (12-08: part 8, batch 6's maps (Medali, Montenevera, West Three, Glaseado, Dalizapa, Tagtree re-cut), from part 7's save)
 paldea_story_9         paldea   story,after=paldea_story_8   # (12-08: part 9, batch 6's story (Larry's secret menu and Larry, Nemona with Geeta, Jacq's Lucky Egg, Ryme's Double Battles and Ryme), from part 8's save)
+paldea_story_10        paldea   story,after=paldea_story_9   # (12-08: part 10, batch 7's maps (Alfornada, Area Six, Alfornada Cavern, the Ruchbah and Caph bases, North Three, North Two, Glaseado's north side), from part 9's save)
+paldea_story_11        paldea   story,after=paldea_story_10   # (12-08: part 11, batch 7's Alfornada (Nemona before the seventh Gym, Tulip's Emotional Spectrum Practice, Emily, Rafael, Tulip), from part 10's save)
+paldea_story_12        paldea   story,after=paldea_story_11   # (12-08: part 12, batch 7's bases (the Ruchbah and Caph Star Barrages, Ortega, Eri and their Starmobiles), from part 11's save)
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
 paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)

@@ -1798,20 +1798,20 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "rewards": {"FULL_HEAL": 3},
         "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
                      "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
-    "paldea_medali_santiago": {"flag": "pd_medali_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
+    "paldea_medali_santiago": {"flag": "pd_larry_hint_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
         "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
                                     "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
                      "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
-    "paldea_medali_gisela": {"flag": "pd_medali_2", "heal": True,
+    "paldea_medali_gisela": {"flag": "pd_larry_hint_2", "heal": True,
                              "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
         "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
                      "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
-    "paldea_medali_adara": {"flag": "pd_medali_3", "heal": True,
+    "paldea_medali_adara": {"flag": "pd_larry_hint_3", "heal": True,
                             "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
         "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
         "rewards": {"balls": 1},
@@ -1905,4 +1905,60 @@ EVENTS.update({   # (Paldea pilot: the fall to the beach and the climb back up o
     "paldea_climb": {"lines": ["(The dragon lowers itself so you can climb on...)",
                                "(It bounds up the cliff face and sets you down at the top, by the lighthouse.)"],
                      "travel": "INLET_GROTTO", "land_floor": [0, 73, 48], "flag": "pd_climbed"},
+})
+EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emotional Spectrum Practice's two Gym Trainers, Tulip;
+    #  Ortega's and Eri's bases. Teams: Bulbapedia's Alfornada Gym, Ortega and Eri pages; IGN's Gym guide for Nemona's)
+    "paldea_nemona_7": {"flag": "pd_nemona_7", "heal": True,   # (at Alfornada's Gym before the test: the seventh Gym)
+                        "lines": ["Nemona: There you are! Six Badges - that means it's time for our next battle!",
+                                  "Nemona: I've been training nonstop. Don't go easy on me!"], "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [745, 705, 923, 914], "levels": [42, 42, 42, 43],
+        "team_choice": {"906": [745, 705, 923, 914], "909": [745, 705, 923, 908], "912": [745, 705, 923, 911]},
+        "tera_choice": {"906": [None, None, None, "WATER"], "909": [None, None, None, "GRASS"], "912": [None, None, None, "FIRE"]},
+        "rewards": {"MAX_POTION": 3},
+        "dialogue": {"player_won": ["Nemona: Wow... you just keep getting stronger! I love it!",
+                                    "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"],
+                     "player_lost": ["Nemona: Got you this time! Here, take these Max Potions anyway.",
+                                     "Nemona: Rest up and go show Tulip what you've got!"]}}},
+    "paldea_tulip_emily": {"flag": "pd_tulip_2", "heal": True,   # (after the practice's first half)
+                           "lines": ["Dendra: First half done! Now show those feelings in battle - Gym Trainer Emily!"], "battle": {
+        "name": "Gym Trainer Emily", "class": "PKMN_TRAINER", "sprite": "psychic_f.png", "team": [575, 281], "levels": [43, 43],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Emily: Such a lovely range of feelings! On to the second half."],
+                     "player_lost": ["Emily: Your heart wasn't in it. Take a breath and try again."]}}},
+    "paldea_tulip_rafael": {"flag": "pd_tulip_4", "heal": True,   # (after the second half)
+                            "lines": ["Dendra: All the way through! Last one - Gym Trainer Rafael!"], "battle": {
+        "name": "Gym Trainer Rafael", "class": "PKMN_TRAINER", "sprite": "psychic_m.png", "team": [326, 876, 308], "levels": [43, 43, 43],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Rafael: Wonderful! You've passed the Gym Test. Tulip's waiting at the observatory."],
+                     "player_lost": ["Rafael: Not quite. Stretch it out and come back."]}}},
+    "paldea_tulip": {"flag": "pd_tulip", "heal": True,   # (Alfornada's Gym Leader at the observatory, after the test)
+                     "lines": ["Tulip: So you're the one who made it through my Emotional Spectrum Practice.",
+                               "Tulip: I'm Tulip. Let me see the colors of your feelings - and your Pokemon's!"], "battle": {
+        "name": "Tulip", "class": "GYM_LEADER", "sprite": "tulip.png", "team": [981, 282, 956, 671], "levels": [44, 44, 44, 45],
+        "tera": [None, None, None, "PSYCHIC"], "badge_reward": "PSYCHIC", "is_boss_battle": True, "rewards": {"balls": 5, "TM120": 1},
+        "dialogue": {"player_won": ["Tulip: How beautiful. Your feelings shine through every move.",
+                                    "Tulip: Here is the Psychic Badge - and my TM, Psychic. Wear them well."],
+                     "player_lost": ["Tulip: Your colors are still blending. Come back when they're vivid."]}}},
+    "paldea_ortega": {"flag": "pd_ortega_1", "heal": True, "battle": {   # (the Ruchbah Squad's boss, after the Star Barrage)
+        "name": "Ortega", "class": "BOSS", "sprite": "ortega.png", "team": [184, 40, 927], "levels": [50, 50, 51], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Ortega: No fair! That wasn't supposed to happen!", "Ortega: Fine! Then meet my Starmobile!"],
+                     "player_lost": ["Ortega: Ha! Told you. Now get out of my base!"]}}},
+    "paldea_ruchbah_starmobile": {"flag": "pd_ortega", "battle": {   # (his Starmobile, the Ruchbah Squad's Revavroom, Tera Fairy)
+        "name": "Ruchbah Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [50], "tera": ["FAIRY"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM079": 1},
+        "dialogue": {"player_won": ["The Starmobile sputtered and rolled to a stop!", "Ortega: ...You beat me. The Ruchbah Squad is done.",
+                                    "Ortega: Take Dazzling Gleam. Don't make it a big deal."],
+                     "player_lost": ["Ortega: Hmph! Come back when you're less of a pushover."]}}},
+    "paldea_eri": {"flag": "pd_eri_1", "heal": True, "battle": {   # (the Caph Squad's boss, after the Star Barrage)
+        "name": "Eri", "class": "BOSS", "sprite": "eri.png", "team": [454, 766, 448, 979], "levels": [55, 55, 55, 56], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Eri: You're strong... But I won't back down. Not yet!", "Eri: Starmobile - let's go!"],
+                     "player_lost": ["Eri: I protect my crew. Come back when you're ready to face that."]}}},
+    "paldea_caph_starmobile": {"flag": "pd_eri", "battle": {   # (her Starmobile, the Caph Squad's Revavroom, Tera Fighting)
+        "name": "Caph Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [56], "tera": ["FIGHTING"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM167": 1},
+        "dialogue": {"player_won": ["The Starmobile let out a roar of smoke and stopped!", "Eri: ...It's over. The Caph Squad lost.",
+                                    "Eri: Take Close Combat. You've earned it."],
+                     "player_lost": ["Eri: Stand up again when you're stronger. I'll be here."]}}},
 })

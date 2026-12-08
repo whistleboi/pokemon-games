@@ -898,6 +898,9 @@ class StarterSelectionState(GameState):
         key = self.region_cfg.get(cfg_key)
         if not key:
             return []
+        if str(key).startswith("paldea_"):   # (Scarlet or Violet's names: {academy}, {professor}... - the side is picked first)
+            from src.world import paldea_version as _pv
+            names = dict(_pv.words(self.game.story_manager), **names)
         text = self.game.assets.get_text(
             key, player_name=self.game.player_name,
             rival_name=getattr(self.game, "rival_name", "???"),
