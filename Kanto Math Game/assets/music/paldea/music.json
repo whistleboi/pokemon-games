@@ -25,7 +25,13 @@
   "PALDEA_SCHEDAR_BASE": "east_normal",
   "PALDEA_EAST_ONE": "east_normal",
   "PALDEA_EAST_TWO": "east_normal",
-  "PALDEA_EAST_THREE": "east_mountain"
+  "PALDEA_EAST_THREE": "east_mountain",
+  "PALDEA_CASCARRAFA": "west_t05",
+  "PALDEA_PORTO_MARINADA": "west_t05",
+  "PALDEA_NAVI_BASE": "east_forest",
+  "PALDEA_ASADO_DESERT": "west_desert",
+  "PALDEA_WEST_TWO": "west_mountain",
+  "PALDEA_TAGTREE": "east_forest"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -47,7 +53,8 @@
   "PALDEA_ARTAZON:house_2": "south_town",
   "PALDEA_ARTAZON:house_3": "south_town",
   "PALDEA_ARTAZON:sandwich": "south_town",
-  "PALDEA_LEVINCIA:gym": "gym_front_in_east"
+  "PALDEA_LEVINCIA:gym": "gym_front_in_east",
+  "PALDEA_CASCARRAFA:gym": "gym_front_in_west"
  },
  "kinds": {}
 }
