@@ -1080,11 +1080,11 @@ _add(AZ["rooms"]["gym"], 15, 8, [
     _say("Receptionist", "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside.", _look=CLERK,
          condition=["pd_brassius_signup"])])
 _add(AZ, *SUNFLORA_STAFF, [
-    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
-     "event": {"stages": [{"flag": "pd_sunflora_done", "requires": SUNFLORA_FLAGS, "lines": [
-         "Gym Staff: All ten Sunflora! They look so happy following you.",
-         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"]}],
-         "done": ["Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"]}},
+    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
+     "event": {"stages": [{"flag": "pd_sunflora_done", "requires": SUNFLORA_FLAGS, "lines": [
+         "Gym Staff: All ten Sunflora! They look so happy following you.",
+         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"]}],
+         "done": ["Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"]}},
     _say("Gym Staff", "Gym Staff: Sign up at the Gym lobby to take Brassius's test.", _look="sheet:kx_gym_guide.png",
          condition=["not:pd_brassius_signup"]),
     _say("Gym Staff", "Gym Staff: Brassius is on the court by the windmill. Go show him your art!", _look="sheet:kx_gym_guide.png",
@@ -1405,7 +1405,8 @@ for _h in _CONTENT["hidden"]:
 # "shop": name, kind; the clerk runs region-paldea's meals event, {"world": "meals", "meal": kind}). Churros stands, crepe and ice-cream carts:
 # counters outdoors. Doors the file doesn't place stay shut (dev/paldea/SKIPPED_TO_VERIFY.md). Data: paldea_shops.json.
 _SHOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_shops.json"), encoding="utf-8"))
-_TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "ACADEMY"),   # (ACADEMY: its part of the city holds three fronts) "CORTONDO": ("AREA_TWO",),
+_TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "ACADEMY"),   # (ACADEMY: its part of the city holds three fronts)
+              "CORTONDO": ("AREA_TWO",),
               "ARTAZON": ("ARTAZON",), "LEVINCIA": ("LEVINCIA",), "ZAPAPICO": ("ZAPAPICO",),
               "CASCARRAFA": ("CASCARRAFA",)}
 _CLERK_AT = {"sandwich": (11, 3), "eatery": (12, 30), "store": (8, 2)}   # (behind each room's counter)
