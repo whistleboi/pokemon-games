@@ -850,7 +850,9 @@ class Scene:
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
         prog["glowcol"].value = 0
-        if backdrop and self.sky_pic and sky == (150, 190, 235):   # (outdoors, no fog, not a DS gap scene)
+        if backdrop and self.sky_pic and (sky == (150, 190, 235) or (self.gap and sky == GAP)):   # (outdoors, no fog. A DS
+            # gap scene too when its folder has a sky picture (12-07, Johto: jsky.py bakes SoulSilver's sky above the horizon
+            # and the gap colour below it, so past the blocks' edge and their seams still read as the dark gap)
             prog["fog_on"].value = 0
             _uset(prog, "cut_on", 0)
             self._draw_sky(ctx, prog, cam, mvp)
