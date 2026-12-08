@@ -2329,5 +2329,21 @@ if _deep3:
 check(sorted(set(_sd.values())) == [2, 3] and len(_sd) > 500 and _h == [40, 36, 32] and _live == 32,
       f"Deep snow: Route 217's deeper and deepest tiles from Platinum ({len(_sd)}); you sink 12/14/16 of 32, 16 on its deepest ({_h}, {_deep3}, {_live})")
 
+# Platinum's own looks (12-08, stand-in list kanto_handoff/standin_sprites/sinnoh.md): no Sinnoh person on the townsperson
+# default, the grunts walk on their own sheets, Jupiter and Saturn on theirs, the Frontier Brains in their own pictures
+import json as _js
+from src.world import frontier as _fr
+_ds = _js.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_fig, _ts = _ds["figures"], _ds["trainers_SINNOH"]
+_want = ["HEARTHOME_CITY:Lass Molly", "SUNYSHORE_CITY:Poké Kid Meghan", "SUNYSHORE_CITY:Volkner", "JUBILIFE_CITY:Talk to Looker",
+         "OREBURGH_MINE:Find Roark", "SINNOH_BATTLE_FRONTIER:Scratch-Off clerk", "SANDGEM_TOWN:Talk to Dawn", "ETERNA_CITY:Name Rater"]
+_bad = [k for k in _want if not str((_fig.get(k) or {}).get("sheet", "")).startswith("pt_")]
+_bad += [k for k in ("pt_galactic_grunt_m.png", "pt_galactic_grunt_f.png") if not str(_ts.get(k, "")).startswith("pt_ginga")]
+_bad += [] if (_ts.get("jupiter.png"), _ts.get("saturn.png")) == ("pt_gkanbu3.png", "pt_gkanbu2.png") else ["jupiter/saturn sheets"]
+_egb = [t for t in g.loader.area_data["STORY_PROGRESSION"]["ETERNA_GALACTIC_BUILDING"].get("trainer_pool", []) if t.get("name") == "Commander Jupiter"]
+_bad += [] if _egb and _egb[0].get("sprite") == "jupiter.png" else ["Jupiter's picture"]
+_bad += [s for s in _fr.SINNOH_FIVE if _fr.BRAINS[s][1] == "master.png"]
+check(not _bad, f"Platinum's own looks: Gym trainers, Looker, Roark, Dawn, the Frontier's people and the grunts walk on Platinum's sheets, Jupiter is herself, the Brains their own pictures {_bad}")
+
 g.walk_towns = False
 print(f"##### {fails} failures")

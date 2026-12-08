@@ -473,7 +473,7 @@
             {"name": "Galactic Grunt", "class": "PKMN_TRAINER", "sprite": "pt_galactic_grunt_m.png", "team": [453], "rewards": {"balls": 3}, "levels": [19], "spot_name": "Galactic Grunt 4"},
             {"name": "Galactic Grunt", "class": "PKMN_TRAINER", "sprite": "pt_galactic_grunt_f.png", "team": [434, 453, 431], "rewards": {"balls": 5}, "levels": [16, 16, 16], "spot_name": "Galactic Grunt 5"},
             {"name": "Scientist Travon", "class": "SCIENTIST", "sprite": "pt_scientist.png", "team": [64], "levels": [20], "rewards": {"balls": 2}},
-            {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "galactic_grunt.png", "team": [41, 435], "rewards": {"balls": 10}, "is_boss_battle": true, "victory_flag": "galactic_eterna_cleared"}
+            {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "jupiter.png", "team": [41, 435], "rewards": {"balls": 10}, "is_boss_battle": true, "victory_flag": "galactic_eterna_cleared"}
         ],
         "route_menu": [
             {"text": "STORM THE BUILDING", "action": "GALACTIC_GAUNTLET", "flag_condition": "not galactic_eterna_cleared", "color": "GOLD"},
