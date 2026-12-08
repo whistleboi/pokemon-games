@@ -73,8 +73,21 @@ class PokeMartState(GameState):
                 if not e.get("condition") or flags.get(e["condition"])]
 
     def _stock_items(self):
-        if self.stock is not None:
-            return list(self.stock)
+        if self.stock is not None:   # ("ITEM@3": on the shelf from 3 of the region's badges; "ITEM@post": once its League is
+            story = self.game.story_manager   #  beaten - Paldea's Delibird Presents and Chansey Supply, 12-07)
+            region = story.get_current_region()
+            have = len(story.badges.get(region, []))
+            champ = story.is_region_champion(region)
+            out = []
+            self._stock_price = {}   # ("ITEM$3000": its own price on this shelf, the game's - Paldea's shops)
+            for e in self.stock:
+                e, _, cost = str(e).partition("$")
+                item, _, need = e.partition("@")
+                if not need or (champ if need == "post" else (champ or have >= int(need))):
+                    out.append(item)
+                    if cost:
+                        self._stock_price[item] = int(cost)
+            return out
         area = self.game.story_manager.current_area_key
         items = self._town_stock()
         if self._is_department_store():  # X items, drinks, evolution items, Rare Candy
@@ -143,6 +156,8 @@ class PokeMartState(GameState):
 
     def _price(self, item):
         from src.pokemon import tms, zpower
+        if item in (getattr(self, "_stock_price", None) or {}):
+            return self._stock_price[item]
         if tms.is_tm(item):
             return tms.price(self.game, item)
         if zpower.shard_type(item):

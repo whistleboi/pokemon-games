@@ -1435,6 +1435,74 @@ def _meal_clerk(name, kind, line):
             "event": {"world": "meals", "meal": meal, "shop": name, "lines": [line]}}
 
 
+# The item stores' shelves (Bulbapedia's Delibird Presents / Chansey Supply pages, 12-07): "ITEM@n" from n badges,
+# "@post" after the League (mart.py). Delibird Presents: the same balls and goods at every branch, battle items by city;
+# Chansey Supply the same everywhere. Items our game doesn't have, and the phone cases, are left off (STOCK_LEFT_OFF; skip
+# list). Sure Cans and Aquiesta sell only sandwich ingredients - no sandwich making yet, so their clerks only talk.
+def _k(n):
+    import re as _re
+    return _re.sub(r"[^A-Z0-9]+", "_", n.upper().replace("'", "").replace(".", "").replace("É", "E")).strip("_")
+
+
+def _shelf(spec):
+    out = []
+    for part in spec.split(";"):
+        name, _, need = part.strip().partition("@")
+        out.append((name.strip(), need.strip()))
+    return out
+
+
+_DELIBIRD_ALL = _shelf("Poke Ball; Great Ball@1; Ultra Ball@5; Heal Ball; Net Ball@3; Repeat Ball@3; Nest Ball@3; Luxury Ball@4; "
+                       "Dive Ball@5; Quick Ball@6; Dusk Ball@7; Timer Ball@8; Bottle Cap@6; Fire Stone@3; Thunder Stone@3; "
+                       "Leaf Stone@3; Water Stone@3; Sweet Apple@3; Tart Apple@3; Red Nectar@3; Yellow Nectar@3; Pink Nectar@3; "
+                       "Purple Nectar@3; Smoke Ball; Soothe Bell; Everstone; Power Weight; Power Bracer; Power Belt; Power Lens; "
+                       "Power Band; Power Anklet")
+_DELIBIRD_CITY = {
+    "MESAGOZA": _shelf("Miracle Seed; Charcoal; Mystic Water; Silk Scarf; Sharp Beak; Silver Powder; Muscle Band; Wise Glasses; "
+                       "Punching Glove@4; Expert Belt@4; Focus Band; Focus Sash@4; Choice Band@post; Choice Specs@post; "
+                       "Choice Scarf@4; Life Orb@post; Ability Shield; Clear Amulet@4; Rocky Helmet@4; Eviolite@post; "
+                       "Assault Vest@post; Quick Claw; Razor Claw@4; Grip Claw@4; King's Rock@4; Weakness Policy@post; "
+                       "Blunder Policy@post; Throat Spray@4; Destiny Knot@4"),
+    "LEVINCIA": _shelf("Soft Sand; Black Glasses; Black Belt; Never-Melt Ice; Twisted Spoon; Metal Coat; Loaded Dice; Shell Bell; "
+                       "Metronome; Scope Lens; Wide Lens; Zoom Lens@4; Safety Goggles@4; Protective Pads@4; Heavy-Duty Boots@4; "
+                       "Covert Cloak; Red Card@post; Eject Button; Eject Pack@4; Adrenaline Orb@4; Room Service@post; "
+                       "Iron Ball@post; Toxic Orb@post; Flame Orb@post; Lagging Tail@post; Black Sludge@4; Sticky Barb@post; "
+                       "Ring Target@post; Binding Band@4")}
+_CHANSEY = _shelf("X Attack; X Defense; X Sp. Atk; X Sp. Def; X Speed; X Accuracy; Dire Hit; Guard Spec.; Energy Powder; "
+                  "Energy Root; Heal Powder; Revival Herb; HP Up@3; Protein@3; Iron@3; Calcium@3; Zinc@3; Carbos@3; PP Up@post; "
+                  "Ability Capsule@post; " + "; ".join("%s Mint@6" % m for m in (
+                      "Serious", "Lonely", "Adamant", "Naughty", "Brave", "Bold", "Impish", "Lax", "Relaxed", "Modest", "Mild",
+                      "Rash", "Quiet", "Calm", "Gentle", "Careful", "Sassy", "Timid", "Hasty", "Jolly", "Naive")))
+_RENAME = {"POKE_BALL": "POKE_BALLS"}
+_PRICE = {'Poke Ball': None, 'Great Ball': 600, 'Ultra Ball': 800, 'Heal Ball': 300, 'Net Ball': 1000, 'Repeat Ball': 1000, 'Nest Ball': 1000, 'Luxury Ball': 3000, 'Dive Ball': 1000, 'Quick Ball': 1000, 'Dusk Ball': 1000, 'Timer Ball': 1000, 'Bottle Cap': 20000, 'Fire Stone': 3000, 'Thunder Stone': 3000, 'Leaf Stone': 3000, 'Water Stone': 3000, 'Sweet Apple': 2200, 'Tart Apple': 2200, 'Red Nectar': 300, 'Yellow Nectar': 300, 'Pink Nectar': 300, 'Purple Nectar': 300, 'Smoke Ball': 5000, 'Soothe Bell': 5000, 'Everstone': 3000, 'Power Weight': 10000, 'Power Bracer': 10000, 'Power Belt': 10000, 'Power Lens': 10000, 'Power Band': 10000, 'Power Anklet': 10000, 'Miracle Seed': 3000, 'Charcoal': 3000, 'Mystic Water': 3000, 'Silk Scarf': 3000, 'Sharp Beak': 3000, 'Silver Powder': 3000, 'Muscle Band': 8000, 'Wise Glasses': 8000, 'Punching Glove': 15000, 'Expert Belt': 30000, 'Focus Band': 10000, 'Focus Sash': 50000, 'Choice Band': 100000, 'Choice Specs': 100000, 'Choice Scarf': 100000, 'Life Orb': 50000, 'Ability Shield': 20000, 'Clear Amulet': 30000, 'Rocky Helmet': 50000, 'Eviolite': 50000, 'Assault Vest': 50000, 'Quick Claw': 8000, 'Razor Claw': 15000, 'Grip Claw': 10000, "King's Rock": 10000, 'Weakness Policy': 50000, 'Blunder Policy': 30000, 'Throat Spray': 20000, 'Destiny Knot': 20000, 'Soft Sand': 3000, 'Black Glasses': 3000, 'Black Belt': 3000, 'Never-Melt Ice': 3000, 'Twisted Spoon': 3000, 'Metal Coat': 3000, 'Loaded Dice': 20000, 'Shell Bell': 20000, 'Metronome': 15000, 'Scope Lens': 15000, 'Wide Lens': 20000, 'Zoom Lens': 10000, 'Safety Goggles': 20000, 'Protective Pads': 15000, 'Heavy-Duty Boots': 20000, 'Covert Cloak': 20000, 'Red Card': 30000, 'Eject Button': 30000, 'Eject Pack': 30000, 'Adrenaline Orb': 5000, 'Room Service': 20000, 'Iron Ball': 20000, 'Toxic Orb': 15000, 'Flame Orb': 15000, 'Lagging Tail': 20000, 'Black Sludge': 10000, 'Sticky Barb': 10000, 'Ring Target': 10000, 'Binding Band': 20000, 'X Attack': 1000, 'X Defense': 2000, 'X Sp. Atk': 1000, 'X Sp. Def': 2000, 'X Speed': 1000, 'X Accuracy': 1000, 'Dire Hit': 1000, 'Guard Spec.': 1500, 'Energy Powder': 500, 'Energy Root': 1200, 'Heal Powder': 300, 'Revival Herb': 2800, 'HP Up': 10000, 'Protein': 10000, 'Iron': 10000, 'Calcium': 10000, 'Zinc': 10000, 'Carbos': 10000, 'PP Up': 10000, 'Ability Capsule': 100000}   # (Bulbapedia's prices, sources/paldea; Mints $20,000)
+STOCK_LEFT_OFF = set()
+
+
+def _stock(shelf):
+    from src.pokemon import items as _it
+    out = []
+    for name, need in shelf:
+        key = _RENAME.get(_k(name), _k(name))
+        if not _it.known(key) and _it.price(key) is None:   # (the evolution stones: priced, in the stone case)
+            STOCK_LEFT_OFF.add(name)
+            continue
+        cost = 20000 if name.endswith(" Mint") else _PRICE.get(name)
+        out.append(key + ("@" + need if need else "") + ("$%d" % cost if cost else ""))
+    return out
+
+
+def _store_clerk(s, line):
+    """An item store's counter: its own shelves (Delibird Presents, Chansey Supply), or the ingredient shops' talk."""
+    if s["name"] == "Delibird Presents":
+        shelf = _DELIBIRD_ALL + _DELIBIRD_CITY.get(s["town"], _DELIBIRD_CITY["MESAGOZA"])
+    elif s["name"] == "Chansey Supply":
+        shelf = _CHANSEY
+    else:
+        return _say(s["name"], line, "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+                    "Clerk: (Making sandwiches isn't open yet - come back another time!)", _look=CLERK)
+    return {"text": s["name"], "action": "EVENT", "_look": CLERK, "event": {"lines": [line], "stock": _stock(shelf)}}
+
+
 SHOPS_OPENED, SHOPS_SKIPPED = [], []
 _used = {}
 for _s in _SHOPS["doors"]:
@@ -1461,7 +1529,7 @@ for _s in _SHOPS["doors"]:
     _rm["shop"] = {"name": _s["name"], "kind": _s["kind"], "room": _s["room"]}
     _line = _SHOP_LINES[_s["room"]].format(name=_s["name"])
     if _s["kind"].startswith("shop:"):
-        _opt = {"text": _s["name"], "action": "SHOP", "shop": _s["kind"][5:], "_look": CLERK}
+        _opt = _store_clerk(_s, _line)
     else:
         _opt = _meal_clerk(_s["name"], _s["kind"], _line)
     _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
