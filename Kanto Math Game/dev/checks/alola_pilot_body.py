@@ -54,7 +54,18 @@ check(_n3d > 300 and not _gaps, f"every Alola place and room ({_n3d}) has its sc
 # (12-06: an Alola scene shows the sky past its edge, not the dark gap SoulSilver's block seams need)
 _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)
-check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)), "the sky behind Alola's 3D view, not the gap colour")
+check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2))
+      or _sc.sky_pic, "the sky behind Alola's 3D view, not the gap colour")
+# (12-07, Jordan: "sky and cloud textures" - Ultra Moon's own sky dome baked to assets/sm_3d/_sky.png, drawn round the
+#  camera: the top of the view is the game's sky blue with its clouds, not the flat colour; the edge tests still see it)
+_px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)]
+_blue = [p for p in _px if p[2] > 180 and p[2] > p[0] + 60 and p != (150, 190, 235)]
+_white = [p for p in _px if min(p) > 170]
+check(_sc.sky_pic and len(_blue) > 40 and (150, 190, 235) not in _px,
+      f"Alola's sky: the game's own sky picture behind the scene, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
+_flat = _sc.render((96, 64), _cam, backdrop=False)
+check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)),
+      "the edge tests still see the flat sky colour (backdrop=False)")
 
 # (12-06, Jordan via the hub: swimmers in the water and everyone else on land - the shared scan, dev/checks/land_sea_lib.py.
 #  Alola's own: a Surfer is USUM's beach class (either ground); Poni Breaker Coast's Swimmer Derek stays ashore (that
