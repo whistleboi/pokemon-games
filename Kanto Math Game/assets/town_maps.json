@@ -650587,7 +650587,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "beauty.png",
+           "sprite": "b2_beauty.png",
            "team": [
             180
            ],
@@ -650616,7 +650616,7 @@
            "rewards": {
             "balls": 2
            },
-           "sprite": "beauty.png",
+           "sprite": "b2_beauty.png",
            "team": [
             180
            ],
@@ -654415,7 +654415,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "beauty.png",
+        "sprite": "b2_beauty.png",
         "team": [
          522,
          239
@@ -654450,7 +654450,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "beauty.png",
+        "sprite": "b2_beauty.png",
         "team": [
          180,
          522
@@ -654485,7 +654485,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "beauty.png",
+        "sprite": "b2_beauty.png",
         "team": [
          239,
          180
@@ -701453,7 +701453,7 @@
       "rewards": {
        "balls": 3
       },
-      "sprite": "trainer.png",
+      "sprite": "b2_rood.png",
       "team": [
        507,
        528
@@ -761715,7 +761715,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_zinzolin.png",
            "team": [
             615,
             615,
@@ -772131,7 +772131,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_zinzolin.png",
            "team": [
             615,
             615,
@@ -786137,7 +786137,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_zinzolin.png",
            "team": [
             615,
             615,
@@ -786713,7 +786713,7 @@
            "rewards": {
             "balls": 5
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_colress.png",
            "team": [
             82,
             375,
@@ -787304,7 +787304,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -787359,7 +787359,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -787414,7 +787414,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -795505,7 +795505,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_zinzolin.png",
            "team": [
             615,
             615,
@@ -796081,7 +796081,7 @@
            "rewards": {
             "balls": 5
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_colress.png",
            "team": [
             82,
             375,
@@ -796672,7 +796672,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -796727,7 +796727,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -796782,7 +796782,7 @@
            "rewards": {
             "balls": 4
            },
-           "sprite": "team_plasma.png",
+           "sprite": "b2_shadow.png",
            "team": [
             624,
             624,
@@ -802652,7 +802652,7 @@
              "balls": 5,
              "MASTER_BALL": 1
             },
-            "sprite": "trainer.png",
+            "sprite": "b2_colress.png",
             "team": [
              82,
              479,
@@ -802744,7 +802744,7 @@
             "rewards": {
              "balls": 5
             },
-            "sprite": "trainer.png",
+            "sprite": "b2_colress.png",
             "team": [
              82,
              479,
@@ -921551,7 +921551,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "cynthia.png",
+         "sprite": "b2_cynthia.png",
          "team": [
           442,
           350,
@@ -921636,7 +921636,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "cynthia.png",
+         "sprite": "b2_cynthia.png",
          "team": [
           442,
           350,
@@ -952582,7 +952582,7 @@
       "rewards": {
        "balls": 3
       },
-      "sprite": "team_plasma.png",
+      "sprite": "b2_zinzolin.png",
       "team": [
        615,
        215
@@ -988818,7 +988818,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_zinzolin.png",
          "team": [
           615,
           615,
@@ -989004,7 +989004,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_shadow.png",
          "team": [
           624,
           624,
@@ -1001361,7 +1001361,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_zinzolin.png",
          "team": [
           615,
           615,
@@ -1001547,7 +1001547,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_shadow.png",
          "team": [
           624,
           624,
@@ -1087840,7 +1087840,7 @@
         "rewards": {
          "balls": 5
         },
-        "sprite": "team_plasma.png",
+        "sprite": "b2_ghetsis.png",
         "team": [
          563,
          537,
@@ -1795617,7 +1795617,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "team_plasma.png",
+         "sprite": "w1_ghetsis.png",
          "team": [
           563,
           626,
@@ -1837833,7 +1837833,7 @@
       {
        "text": "Draco",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c12.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1837853,7 +1837853,7 @@
          "rewards": {
           "balls": 2
          },
-         "sprite": "draco.png",
+         "sprite": "b2_school_kid_m.png",
          "team": [
           418
          ],
@@ -1837868,7 +1837868,7 @@
       {
        "text": "Draco",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c12.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1837888,7 +1837888,7 @@
          "rewards": {
           "balls": 2
          },
-         "sprite": "draco.png",
+         "sprite": "b2_school_kid_m.png",
          "team": [
           418
          ],
@@ -1837903,7 +1837903,7 @@
       {
        "text": "Draco",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c12.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1837923,7 +1837923,7 @@
          "rewards": {
           "balls": 2
          },
-         "sprite": "draco.png",
+         "sprite": "b2_school_kid_m.png",
          "team": [
           418
          ],
@@ -1837938,7 +1837938,7 @@
       {
        "text": "Draco",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c12.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1837960,7 +1837960,7 @@
          "rewards": {
           "balls": 2
          },
-         "sprite": "draco.png",
+         "sprite": "b2_school_kid_m.png",
          "team": [
           418
          ],
@@ -1837983,14 +1837983,14 @@
        "condition": [
         "w1_riches_0"
        ],
-       "_look": null
+       "_look": "sheet:w1_c12.png"
       }
      ],
      [
       {
        "text": "Susan",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c17.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1838012,7 +1838012,7 @@
          "rewards": {
           "balls": 3
          },
-         "sprite": "susan.png",
+         "sprite": "b2_lady.png",
          "team": [
           216,
           428
@@ -1838028,7 +1838028,7 @@
       {
        "text": "Susan",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c17.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1838050,7 +1838050,7 @@
          "rewards": {
           "balls": 3
          },
-         "sprite": "susan.png",
+         "sprite": "b2_lady.png",
          "team": [
           216,
           428
@@ -1838066,7 +1838066,7 @@
       {
        "text": "Susan",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c17.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1838088,7 +1838088,7 @@
          "rewards": {
           "balls": 3
          },
-         "sprite": "susan.png",
+         "sprite": "b2_lady.png",
          "team": [
           216,
           428
@@ -1838104,7 +1838104,7 @@
       {
        "text": "Susan",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c17.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1838128,7 +1838128,7 @@
          "rewards": {
           "balls": 3
          },
-         "sprite": "susan.png",
+         "sprite": "b2_lady.png",
          "team": [
           216,
           428
@@ -1838152,14 +1838152,14 @@
        "condition": [
         "w1_riches_1"
        ],
-       "_look": null
+       "_look": "sheet:w1_c17.png"
       }
      ],
      [
       {
        "text": "Clairdonna",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c45.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1838182,7 +1838182,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "clairdonna.png",
+         "sprite": "b2_socialite.png",
          "team": [
           436,
           115,
@@ -1838199,7 +1838199,7 @@
       {
        "text": "Clairdonna",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c45.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1838222,7 +1838222,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "clairdonna.png",
+         "sprite": "b2_socialite.png",
          "team": [
           436,
           115,
@@ -1838239,7 +1838239,7 @@
       {
        "text": "Clairdonna",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c45.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1838262,7 +1838262,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "clairdonna.png",
+         "sprite": "b2_socialite.png",
          "team": [
           436,
           115,
@@ -1838279,7 +1838279,7 @@
       {
        "text": "Clairdonna",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c45.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1838304,7 +1838304,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "clairdonna.png",
+         "sprite": "b2_socialite.png",
          "team": [
           436,
           115,
@@ -1838329,14 +1838329,14 @@
        "condition": [
         "w1_riches_2"
        ],
-       "_look": null
+       "_look": "sheet:w1_c45.png"
       }
      ],
      [
       {
        "text": "Zillion",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c44.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1838360,7 +1838360,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "zillion.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           213,
           463,
@@ -1838378,7 +1838378,7 @@
       {
        "text": "Zillion",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c44.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1838402,7 +1838402,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "zillion.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           213,
           463,
@@ -1838420,7 +1838420,7 @@
       {
        "text": "Zillion",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c44.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1838444,7 +1838444,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "zillion.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           213,
           463,
@@ -1838462,7 +1838462,7 @@
       {
        "text": "Zillion",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c44.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1838488,7 +1838488,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "zillion.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           213,
           463,
@@ -1838514,14 +1838514,14 @@
        "condition": [
         "w1_riches_3"
        ],
-       "_look": null
+       "_look": "sheet:w1_c44.png"
       }
      ],
      [
       {
        "text": "Trish",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c33.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1838546,7 +1838546,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trish.png",
+         "sprite": "b2_veteran_f.png",
          "team": [
           461,
           530,
@@ -1838565,7 +1838565,7 @@
       {
        "text": "Trish",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c33.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1838590,7 +1838590,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trish.png",
+         "sprite": "b2_veteran_f.png",
          "team": [
           461,
           530,
@@ -1838609,7 +1838609,7 @@
       {
        "text": "Trish",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c33.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1838634,7 +1838634,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trish.png",
+         "sprite": "b2_veteran_f.png",
          "team": [
           461,
           530,
@@ -1838653,7 +1838653,7 @@
       {
        "text": "Trish",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c33.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1838680,7 +1838680,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "trish.png",
+         "sprite": "b2_veteran_f.png",
          "team": [
           461,
           530,
@@ -1838707,14 +1838707,14 @@
        "condition": [
         "w1_riches_4"
        ],
-       "_look": null
+       "_look": "sheet:w1_c33.png"
       }
      ],
      [
       {
        "text": "Miles",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c13.png",
        "condition": [
         "world:unova_story:starter:495",
         "past_hall_of_fame",
@@ -1838740,7 +1838740,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "miles.png",
+         "sprite": "b2_rich_boy.png",
          "team": [
           232,
           625,
@@ -1838760,7 +1838760,7 @@
       {
        "text": "Miles",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c13.png",
        "condition": [
         "world:unova_story:starter:498",
         "past_hall_of_fame",
@@ -1838786,7 +1838786,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "miles.png",
+         "sprite": "b2_rich_boy.png",
          "team": [
           232,
           625,
@@ -1838806,7 +1838806,7 @@
       {
        "text": "Miles",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c13.png",
        "condition": [
         "world:unova_story:starter:501",
         "past_hall_of_fame",
@@ -1838832,7 +1838832,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "miles.png",
+         "sprite": "b2_rich_boy.png",
          "team": [
           232,
           625,
@@ -1838852,7 +1838852,7 @@
       {
        "text": "Miles",
        "action": "EVENT",
-       "_look": null,
+       "_look": "sheet:w1_c13.png",
        "condition": [
         "not:world:unova_story:starter:495",
         "not:world:unova_story:starter:498",
@@ -1838880,7 +1838880,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "miles.png",
+         "sprite": "b2_rich_boy.png",
          "team": [
           232,
           625,
@@ -1838908,7 +1838908,7 @@
        "condition": [
         "w1_riches_5"
        ],
-       "_look": null
+       "_look": "sheet:w1_c13.png"
       }
      ]
     ],
@@ -1839325,7 +1839325,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "cynthia.png",
+         "sprite": "b2_cynthia.png",
          "team": [
           442,
           604,
@@ -1839410,7 +1839410,7 @@
          "rewards": {
           "balls": 5
          },
-         "sprite": "cynthia.png",
+         "sprite": "b2_cynthia.png",
          "team": [
           442,
           604,
@@ -1992868,7 +1992868,7 @@
       "rewards": {
        "balls": 4
       },
-      "sprite": "team_plasma.png",
+      "sprite": "b2_shadow.png",
       "team": [
        625,
        625,
@@ -1992924,7 +1992924,7 @@
       "rewards": {
        "balls": 4
       },
-      "sprite": "team_plasma.png",
+      "sprite": "b2_shadow.png",
       "team": [
        354,
        625,
@@ -1992980,7 +1992980,7 @@
       "rewards": {
        "balls": 4
       },
-      "sprite": "team_plasma.png",
+      "sprite": "b2_shadow.png",
       "team": [
        625,
        617,
@@ -2004051,7 +2004051,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_shadow.png",
          "team": [
           625,
           625,
@@ -2004107,7 +2004107,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_shadow.png",
          "team": [
           354,
           625,
@@ -2004163,7 +2004163,7 @@
          "rewards": {
           "balls": 4
          },
-         "sprite": "team_plasma.png",
+         "sprite": "b2_shadow.png",
          "team": [
           625,
           617,

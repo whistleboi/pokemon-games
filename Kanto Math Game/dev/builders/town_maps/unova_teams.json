@@ -613,7 +613,7 @@
   "rewards": {
    "balls": 3
   },
-  "sprite": "beauty.png",
+  "sprite": "b2_beauty.png",
   "team": [
    239,
    180
@@ -630,7 +630,7 @@
   "rewards": {
    "balls": 3
   },
-  "sprite": "beauty.png",
+  "sprite": "b2_beauty.png",
   "team": [
    180,
    522
@@ -647,7 +647,7 @@
   "rewards": {
    "balls": 3
   },
-  "sprite": "beauty.png",
+  "sprite": "b2_beauty.png",
   "team": [
    522,
    239
@@ -996,7 +996,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_colress.png",
   "team": [
    82,
    375,
@@ -1062,7 +1062,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_ghetsis.png",
   "team": [
    563,
    537,
@@ -1083,7 +1083,7 @@
   "rewards": {
    "balls": 3
   },
-  "sprite": "trainer.png",
+  "sprite": "b2_rood.png",
   "team": [
    507,
    528
@@ -1115,7 +1115,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_zinzolin.png",
   "team": [
    615,
    615,
@@ -1148,7 +1148,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    624,
    624,
@@ -2419,7 +2419,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "cynthia.png",
+  "sprite": "b2_cynthia.png",
   "team": [
    442,
    350,
@@ -2602,7 +2602,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_zinzolin.png",
   "team": [
    615,
    615,
@@ -2635,7 +2635,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    624,
    624,
@@ -2668,7 +2668,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    624,
    624,
@@ -2858,7 +2858,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    624,
    624,
@@ -2891,7 +2891,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_zinzolin.png",
   "team": [
    615,
    615,
@@ -3221,7 +3221,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    625,
    625,
@@ -3257,7 +3257,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    625,
    617,
@@ -3293,7 +3293,7 @@
   "rewards": {
    "balls": 4
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_shadow.png",
   "team": [
    354,
    625,
@@ -3809,7 +3809,7 @@
   "rewards": {
    "balls": 3
   },
-  "sprite": "team_plasma.png",
+  "sprite": "b2_zinzolin.png",
   "team": [
    615,
    215
@@ -4375,7 +4375,7 @@
   "rewards": {
    "balls": 2
   },
-  "sprite": "beauty.png",
+  "sprite": "b2_beauty.png",
   "team": [
    180
   ]
@@ -4577,7 +4577,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "trainer.png",
+  "sprite": "b2_colress.png",
   "team": [
    82,
    479,
