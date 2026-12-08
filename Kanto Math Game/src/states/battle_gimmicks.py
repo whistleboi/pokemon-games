@@ -389,6 +389,14 @@ class GimmickEffects:
                     category_meta="damage", min_turns=None, max_turns=None, _max_name=dynamax.nice(mname),
                     _max_fx=fx), mname
 
+    def max_move_card(self, name, d, mtype, power, effect, chart):
+        """The move list while Dynamaxed: (label, type, detail, effect, power) of the Max Move each move becomes."""
+        md, mname = self.max_convert(self.player_pokemon, name, dict(d, type=mtype or d.get("type"), power=power))
+        label = "G-MAX " + mname[6:].replace("-", " ") if mname.startswith("G-MAX-") else mname.replace("-", " ")
+        if mname == dynamax.GUARD:
+            return label, "NORMAL", "Protects  First", None, 0
+        return label, md.get("type"), f"Pow {md['power']}  Sure hit", effect, md["power"]
+
     def max_order(self, mon, d):
         """A Dynamax Pokemon's move for the turn order: Max Guard goes first (+4), Max Moves at 0."""
         if not getattr(mon, "_dynamax", None) or d.get("name") == movelib.STRUGGLE:
