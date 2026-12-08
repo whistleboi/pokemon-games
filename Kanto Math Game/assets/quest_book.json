@@ -951,14 +951,17 @@
     ]},
     {"title": "Victory Road", "chapters": [
       {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
-      {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."}
+      {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."},
+      {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."}
     ]},
     {"title": "Path of Legends", "chapters": [
       {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
-      {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."}
+      {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
+      {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."}
     ]},
     {"title": "Starfall Street", "chapters": [
-      {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."}
+      {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
+      {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."}
     ]}
   ]
 }
