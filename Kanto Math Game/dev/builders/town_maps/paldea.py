@@ -1053,11 +1053,11 @@ _add(AZ["rooms"]["gym"], 15, 8, [
     _say("Receptionist", "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside.", _look=CLERK,
          condition=["pd_brassius_signup"])])
 _add(AZ, *SUNFLORA_STAFF, [
-    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
-     "event": {"stages": [{"flag": "pd_sunflora_done", "requires": SUNFLORA_FLAGS, "lines": [
-         "Gym Staff: All ten Sunflora! They look so happy following you.",
-         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"]}],
-         "done": ["Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"]}},
+    {"text": "Gym Staff", "action": "EVENT", "_look": "sheet:kx_gym_guide.png", "condition": ["pd_brassius_signup", "not:pd_sunflora_done"],
+     "event": {"stages": [{"flag": "pd_sunflora_done", "requires": SUNFLORA_FLAGS, "lines": [
+         "Gym Staff: All ten Sunflora! They look so happy following you.",
+         "Gym Staff: I'll take them home. Brassius is waiting on the court by the windmill!"]}],
+         "done": ["Gym Staff: Brassius's Gym Test: find ten Sunflora hiding round town and bring them back here!"]}},
     _say("Gym Staff", "Gym Staff: Sign up at the Gym lobby to take Brassius's test.", _look="sheet:kx_gym_guide.png",
          condition=["not:pd_brassius_signup"]),
     _say("Gym Staff", "Gym Staff: Brassius is on the court by the windmill. Go show him your art!", _look="sheet:kx_gym_guide.png",
@@ -1435,26 +1435,6 @@ def _meal_clerk(name, kind, line):
             "event": {"world": "meals", "meal": meal, "shop": name, "lines": [line]}}
 
 
-def _item_key(name):
-    """Serebii's item name -> the game's key ("Never-Melt Ice" -> NEVER_MELT_ICE; the Poke Ball is POKE_BALLS)."""
-    import re
-    k = re.sub(r"[^A-Z0-9]+", "_", name.upper().replace("'", "")).strip("_")
-    return "POKE_BALLS" if k == "POKE_BALL" else k
-
-
-def _store_stock(name, town):
-    """The store's Serebii stock (paldea_shops.json "stock"; Delibird Presents adds its town's battle items), only what
-    the game sells (an item with a price): the rest waits on the skip list till the game has it."""
-    from src.pokemon import items as _items
-    names = _SHOPS["stock"].get(name, []) + _SHOPS["stock"].get("%s|%s" % (name, town), [])
-    out = []
-    for n in names:
-        k = _item_key(n)
-        if k not in out and _items.price(k) is not None:
-            out.append(k)
-    return out
-
-
 SHOPS_OPENED, SHOPS_SKIPPED = [], []
 _used = {}
 for _s in _SHOPS["doors"]:
@@ -1481,8 +1461,7 @@ for _s in _SHOPS["doors"]:
     _rm["shop"] = {"name": _s["name"], "kind": _s["kind"], "room": _s["room"]}
     _line = _SHOP_LINES[_s["room"]].format(name=_s["name"])
     if _s["kind"].startswith("shop:"):
-        _stk = _store_stock(_s["name"], _s["town"])
-        _opt = {"text": _s["name"], "action": "SHOP", "shop": _s["kind"][5:], "_look": CLERK, "stock": _stk} if _stk else             _say(_s["name"], _line, "(The shelves are still being stocked - come back soon!)", _look=CLERK)
+        _opt = {"text": _s["name"], "action": "SHOP", "shop": _s["kind"][5:], "_look": CLERK}
     else:
         _opt = _meal_clerk(_s["name"], _s["kind"], _line)
     _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
