@@ -411,3 +411,4 @@ galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_ha
 
 # paldea (12-07: only Meal Powers is in main; the region's own suites stay on region/paldea till it merges)
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
+paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)
