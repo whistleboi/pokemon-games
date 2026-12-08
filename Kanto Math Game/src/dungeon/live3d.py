@@ -50,6 +50,7 @@ def _uset(prog, name, value):
         pass
 
 
+CLOUD_SHADOW = (24.0, (0.45, 0.25), 0.85)   # (tiles one picture covers, its drift in tiles a second (x, z), how dark - 12-07)
 SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/smsky.py LOW)
 _SKY_IDX = {}
 
@@ -101,6 +102,10 @@ uniform vec2 fog_range;
 uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
 uniform vec4 cut_cn;     // (the middle x, z; the way to the camera x, z)
 uniform vec2 cut_rl;     // (how far round the middle, tiles; the lowest height cut)
+uniform int cshade_on;   // (12-07, Kalos: the cloud shadows drifting over the ground outdoors - the game's own picture, _cloud_shadow.png)
+uniform sampler2D cshade;
+uniform vec3 cshade_m;   // (its drift x, z (pictures) and how many tiles one picture covers)
+uniform float cshade_k;  // (how dark: 1 = the picture's own grey)
 out vec4 frag_out;
 vec4 color;
 void base() {
@@ -140,6 +145,10 @@ void main() {
         if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
     }
     base();
+    if (cshade_on == 1 && kind != 2 && kind != 3) {   // (white = sunlit; X's picture is 240 grey at its brightest)
+        float s = clamp(texture(cshade, v_wp / cshade_m.z + cshade_m.xy).r / 0.94, 0.0, 1.0);
+        color = vec4(color.rgb * mix(1.0, s, cshade_k), color.a);
+    }
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
@@ -193,6 +202,7 @@ def _context():
             prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
             prog["splat_a"].value, prog["splat_b"].value, prog["layers"].value = 1, 2, 3   # (a terrain part's own units)
             prog["terrain"].value = 0
+            _uset(prog, "cshade", 4)   # (the cloud shadows' own unit)
             _CTX["ctx"], _CTX["prog"], _CTX["mgl"] = ctx, prog, moderngl
         except Exception:
             _CTX["ctx"] = None
@@ -248,7 +258,10 @@ class Scene:
         self.gap_pic = _gp if os.path.exists(_gp) else None   # (12-07, sky batch: <ZONE>_gap.png beside a scene - the game's
         #  own flat backdrop for that one place, fixed to the screen as on the DS, drawn behind it in place of the plain
         #  clear (the dark gap, or a room's black): Platinum's Spear Pillar, its event's red-ring sky (sinnoh_map_tools/psky.py).
-        #  None: as before. render(backdrop=False) and fog keep the plain clear)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        #  None: as before. render(backdrop=False) and fog keep the plain clear)
+        _cs = os.path.join(os.path.dirname(os.path.abspath(path)), "_cloud_shadow.png")
+        self.shade_pic = _cs if os.path.exists(_cs) else None   # (12-07, Jordan: the cloud shadows the game drifts over the ground
+        #  outdoors - Kalos's xy_3d: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
         self.parts = []
         solid, cam_solid = [], []
@@ -298,6 +311,9 @@ class Scene:
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
+        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "ss_3d" else None
+        #  (outdoors in Johto: the camera's (pitch, distance) instead of THIRD's, and it drops lower when something's behind
+        #  you, as in Kalos and Alola - 12-07)
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
@@ -837,6 +853,26 @@ class Scene:
         ctx.depth_mask = True
         ctx.enable(_CTX["mgl"].DEPTH_TEST)
 
+    def _cloud_shade(self, ctx, prog, cam, sky):
+        """The cloud shadows drifting over everything outdoors (a scene folder's _cloud_shadow.png, CLOUD_SHADOW), else off."""
+        on = bool(self.shade_pic) and not (self.indoor or cam.get("indoor")) and not self.gap and sky == (150, 190, 235)
+        _uset(prog, "cshade_on", 1 if on else 0)
+        if not on:
+            return
+        key = ("cshade", self.shade_pic)
+        if key not in _CTX:
+            mgl = _CTX["mgl"]
+            img = pygame.image.load(self.shade_pic)
+            tex = ctx.texture(img.get_size(), 4, pygame.image.tobytes(img, "RGBA", False))
+            tex.filter = (mgl.LINEAR, mgl.LINEAR)
+            tex.repeat_x = tex.repeat_y = True
+            _CTX[key] = tex
+        tiles, (wx, wz), k = CLOUD_SHADOW
+        t = float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0
+        _CTX[key].use(4)
+        _uset(prog, "cshade_m", ((-wx * t / tiles) % 1.0, (-wz * t / tiles) % 1.0, float(tiles)))
+        _uset(prog, "cshade_k", float(k))
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -895,6 +931,7 @@ class Scene:
             _uset(prog, "cut_on", 0)
             self._draw_gap_pic(ctx, prog, size)
         prog["mvp"].write(mvp.T.astype("f4").tobytes())
+        self._cloud_shade(ctx, prog, cam, sky)
         prog["fog_on"].value = 1 if fog else 0
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])
@@ -1201,11 +1238,13 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/", "fr_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/or_3d - kanto_handoff/oras_map_tools; the rest keep the picture)
             kind = "or"
+        elif kind == "fr":   # (12-07 Hoenn pilot step 6: Faraway / Birth Island and Navel Rock, FireRed's pictures, in Omega Ruby's look:
+            kind, name = "or", "fr_" + name   #  assets/or_3d/fr_<picture>.npz; every other FireRed place has none and stays flat)
         key = (kind, name, at)
         if key not in _SCENES:
             path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")
@@ -1272,6 +1311,9 @@ CAM_NEAR = 4.0    #  that it comes in closer, low behind you, CAM_NEAR tiles at 
                   #  you stay in sight; eased - see play_cam)
 CAM_EASE = 0.18
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
+THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and Alola" - SoulSilver's buildings are DS-sized, so
+#  at THIRD's 24 degrees and 8.5 tiles Johto looked far off and top-down; picked "B": 18 degrees down, 6.5 tiles back,
+#  Galar's town angle. Outdoors in SoulSilver scenes only (Scene.third); rooms keep INDOOR)
 
 
 def zone_cam(cam, x, z):
@@ -1319,6 +1361,8 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
                   (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
     lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
+    if not indoor and getattr(sc, "third", None):   # (Johto's own: Scene.third, THIRD_SS)
+        base, dist = sc.third
     if zone and not rc:
         base, dist = zone[0] or base, zone[1] or dist
     top = 70.0 if indoor else CAM_RISE
@@ -1342,9 +1386,10 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         tries = []
         c, got = _try(base, dist)
         tries.append((base, dist, got))
-        if got < dist * CAM_KEEP and not indoor and not getattr(sc, "gap", False):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
+        if got < dist * CAM_KEEP and not indoor and (not getattr(sc, "gap", False) or getattr(sc, "third", None)):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
             for p, d in CAM_LOW:                   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
-                                                   #  Platinum's block worlds, where a low look sees past the edge)
+                                                   #  Platinum's block worlds, where a low look sees past the edge - but in Johto's,
+                                                   #  12-07: its sky shows there now, Scene.third)
                 c, g2 = _try(p, d)
                 tries.append((p, d, g2))
                 if g2 >= dist * CAM_KEEP:

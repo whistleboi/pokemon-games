@@ -4,3 +4,7 @@ maps that were here and frlg.py's first FireRed pass were all replaced by those,
 from .firered import KANTO as _FIRERED
 
 MAPS = dict(_FIRERED)
+
+# Faraway Island opened up for its Omega Ruby remake (12-07, the Hoenn pilot: oras_remake.py), last.
+from . import oras_remake as _REMAKE  # noqa: E402
+_REMAKE.apply(MAPS)
