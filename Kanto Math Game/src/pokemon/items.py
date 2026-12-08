@@ -44,6 +44,7 @@ MEDICINE = {
     "RAGECANDYBAR": {"cure": "all", "price": 300, "text": "Mahogany Town's famous candy. Cures any status condition."},   # (its Saturday prize)
     "REVIVE": {"revive": 0.5, "price": 2000, "text": "Revives a fainted Pokemon with half its HP."},
     "MAX_REVIVE": {"revive": 1.0, "price": 4000, "text": "Revives a fainted Pokemon with all its HP."},
+    "MAX_HONEY": {"revive": 1.0, "price": 8000, "text": "Sweet honey that revives a fainted Pokemon and fully restores its HP."},   # (Galar's Max Raid dens; 12-07)
     "RARE_CANDY": {"price": 10000, "text": "Raises a Pokemon's level by one."},
     # Berries that heal (Hoenn's berry patches, Jordan 11-12): used from the Berries pocket, in or out of battle
     # (no price here: the shops' berry price stands)
@@ -127,7 +128,9 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
+HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+        "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
+        "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
         "BLACK_GLASSES": {"price": 1000, "text": "Give it to a Pokemon to hold: its Dark-type moves hit harder."},   # (FireRed: the Rocket Hideout, 11-14)
         "LEFTOVERS": {"price": 4000, "text": "Held: its holder gets back a little HP at the end of every turn."},   # (FireRed: hidden under Route 12's Snorlax, 11-14)
@@ -302,10 +305,14 @@ BERRY_TEXT = {**{k: f"A Berry. Held, it's eaten when its holder is in a pinch: i
                  for k, s in EV_BERRIES.items()}}
 
 
+TERRAIN_HELD = ("TERRAIN_EXTENDER", "GRASSY_SEED", "MISTY_SEED", "ELECTRIC_SEED", "PSYCHIC_SEED")   # (held for a terrain:
+# its user's lasts 8 turns / +1 with it up - battle_effects.set_terrain, battle_items.SEEDS; Galar 12-07)
+
+
 def holdable(item):
     """Can a Pokemon be given this to hold? (held items, and the Berries that do something held)"""
     return item in HELD or item in BERRY_TEXT and item not in EV_BERRIES or item in MEDICINE and MEDICINE[item].get("berry") \
-        or item in ("LEPPA_BERRY", "BERRY_JUICE")
+        or item in ("LEPPA_BERRY", "BERRY_JUICE") or item in TERRAIN_HELD
 
 
 def consumed(item):
@@ -389,6 +396,7 @@ VALUABLES = {"NUGGET": {"price": 10000, "text": "A nugget of pure gold. Sell it 
              "TINY_MUSHROOM": {"price": 500, "text": "A small, rare mushroom collectors love. Sell it for a little money."},
              "BIG_MUSHROOM": {"price": 5000, "text": "A big, rare mushroom collectors love. Sell it for a good price."},
              "HEART_SCALE": {"price": 100, "text": "A pretty, heart-shaped scale that shines like a rainbow."},
+             "WISHING_PIECE": {"price": 3000, "text": "A little pink stone. Throw it into a Pokemon Den, they say, and a Dynamax Pokemon is drawn out."},
              "BIG_NUGGET": {"price": 40000, "text": "A big nugget of pure gold. Sell it for a lot of money."},
              "COMET_SHARD": {"price": 60000, "text": "A shard that fell with a comet. Sell it for a lot of money."},
              "BALM_MUSHROOM": {"price": 50000, "text": "A rare mushroom with a lovely smell. Sell it for a lot of money."},
@@ -477,6 +485,68 @@ def use_vitamin(pokemon, item):
     return True, f"{pokemon.display_name}'s {label} rose!"
 
 
+# The Crowned forms (Galar, 12-07, Jordan "make ... the Rusted Sword and Shield work"): Zacian holding the Rusted Sword /
+# Zamazenta holding the Rusted Shield takes its Crowned form as it enters a battle (Sword / Shield's stats and types; its
+# Iron Head becomes Behemoth Blade / Bash), and is itself again after. Pictures: sprites/pokemon/mega/<id>_crowned.png
+# (dev/builders/import_crowned_sprites.py). (species, item): a battle form, as mega_forms.json's.
+CROWNED = {(888, "RUSTED_SWORD"): {"form": "crowned", "name": "CROWNED ZACIAN", "types": ["FAIRY", "STEEL"], "move": "BEHEMOTH-BLADE",
+                                   "stats": {"HP": 92, "ATTACK": 170, "DEFENSE": 115, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 115, "SPEED": 148},
+                                   "sprite": "888_crowned.png"},
+           (889, "RUSTED_SHIELD"): {"form": "crowned", "name": "CROWNED ZAMAZENTA", "types": ["FIGHTING", "STEEL"], "move": "BEHEMOTH-BASH",
+                                    "stats": {"HP": 92, "ATTACK": 130, "DEFENSE": 145, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 145, "SPEED": 128},
+                                    "sprite": "889_crowned.png"}}
+
+
+# Max Soup (Galar, 12-07, Jordan "make ... Max Mushrooms ... work"): three Max Mushrooms cooked into Max Soup give a
+# Pokemon the Gigantamax Factor (its G-MAX tag; as Sword / Shield's soup, only for the species that can Gigantamax -
+# not Pikachu, Meowth, Eevee or Melmetal, whose G-Max came another way).
+MAX_SOUP_MUSHROOMS = 3
+MAX_SOUP_SPECIES = {3, 6, 9, 12, 68, 94, 99, 131, 143, 569, 812, 815, 818, 823, 826, 834, 839, 841, 842, 844, 849, 851,
+                    858, 861, 869, 879, 884, 892}
+
+
+def use_max_soup(game, pokemon):
+    """(worked, line): three Max Mushrooms cooked into Max Soup for a Pokemon."""
+    have = int(game.story_manager.inventory.get("MAX_MUSHROOMS", 0) or 0)
+    who = pokemon.display_name.upper()
+    species = int(pokemon.id)
+    if species > 1025:   # (a form's own number: its species')
+        species = int((game.loader.area_data.get("FORM_MAP", {}).get(str(species)) or {}).get("id") or species)
+    if species not in MAX_SOUP_SPECIES:
+        return False, f"{who} can't Gigantamax. The Max Soup won't have any effect."
+    if getattr(pokemon, "gmax_factor", False):
+        return False, f"{who} already has the Gigantamax Factor."
+    if have < MAX_SOUP_MUSHROOMS:
+        return False, f"Max Soup takes {MAX_SOUP_MUSHROOMS} Max Mushrooms. (You have {have}.)"
+    pokemon.gmax_factor = True
+    return True, f"You cooked Max Soup! {who} drank it up and gained the Gigantamax Factor!"
+
+
+# Ability items (Galar, 12-07: the Max Lair's Ability Patch, Jordan "make the Ability Patch work"): the Capsule swaps a
+# Pokemon between its species' two usual abilities; the Patch gives it its hidden one (Sword / Shield: one way only).
+ABILITY_ITEMS = {"ABILITY_CAPSULE": {"price": 10000, "text": "Swaps a Pokemon between its species' two usual Abilities."},
+                 "ABILITY_PATCH": {"price": 10000, "text": "Gives a Pokemon its species' rare hidden Ability."}}
+
+
+def use_ability_item(game, pokemon, item):
+    """(worked, line): the Capsule or the Patch on a Pokemon (its ability slot: 0 / 1 usual, 2 hidden)."""
+    from src.pokemon import abilities as ablib
+    entry = ablib.species(game, pokemon.id)
+    usual, hidden = list(entry.get("abilities") or []), entry.get("hidden")
+    slot = getattr(pokemon, "ability_slot", None)
+    slot = ablib.roll_slot() if slot is None else slot
+    who = pokemon.display_name.upper()
+    if item == "ABILITY_PATCH":
+        if not hidden or slot == ablib.HIDDEN_SLOT or hidden in usual:
+            return False, "It won't have any effect."
+        pokemon.ability_slot = ablib.HIDDEN_SLOT
+        return True, f"{who}'s Ability became {ablib.name(game, hidden)}!"
+    if slot == ablib.HIDDEN_SLOT or len(usual) < 2 or usual[0] == usual[1]:
+        return False, "It won't have any effect."
+    pokemon.ability_slot = 1 - int(slot)
+    return True, f"{who}'s Ability became {ablib.name(game, usual[pokemon.ability_slot])}!"
+
+
 from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Max Ether, Elixir, Max Elixir - live with the PP rules in
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
@@ -497,7 +567,6 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
                                                "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
               "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
-              "ABILITY_CAPSULE": {"price": 100000, "text": "Swaps a Pokemon's Ability for the other one its kind can have (not a Hidden Ability)."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
               "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."}}
 APPLES = {"SWEET_APPLE", "TART_APPLE"}   # (evolution items: pokemon_levels.json "840>841"/"840>842", used from the Bag)
@@ -512,8 +581,7 @@ def nature_mult(pokemon, stat):
 
 
 def use_more(game, pokemon, item):
-    """(worked, line): a Mint, a Bottle Cap or an Ability Capsule on a Pokemon."""
-    from src.pokemon import abilities
+    """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
     if item in MINTS:
         nature = None if MINTS[item] == "SERIOUS" else MINTS[item]
@@ -533,13 +601,6 @@ def use_more(game, pokemon, item):
         if low == "HP":
             pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
         return True, f"{who}'s {_STAT_LABEL[low]} grew as strong as it can be!"
-    if item == "ABILITY_CAPSULE":
-        normal = abilities.species(game, pokemon.id).get("abilities") or []
-        slot = getattr(pokemon, "ability_slot", 0) or 0
-        if len(normal) < 2 or normal[0] == normal[1] or slot == abilities.HIDDEN_SLOT:
-            return False, "It won't have any effect."
-        pokemon.ability_slot = 1 - int(slot) % 2
-        return True, f"{who}'s Ability became {abilities.name(game, abilities.key_for(game, pokemon.id, pokemon.ability_slot))}!"
     return False, "It won't have any effect."
 
 
@@ -550,6 +611,7 @@ def known(item):
 
 def info(item):
     return (MEDICINE.get(item) or BATTLE.get(item) or FIELD.get(item) or HELD.get(item) or VITAMINS.get(item) or VALUABLES.get(item)
+            or ABILITY_ITEMS.get(item)
             or APRICORNS.get(item) or MORE_ITEMS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
             or ({"text": STORY_TEXT[item]} if item in STORY_TEXT else None) or {})
 
@@ -591,6 +653,20 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
+    "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
+    "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
+    "LEGENDARY_CLUE_1": "Peony's first clue: the King of Bountiful Harvests, said to have lived in Freezington.",
+    "LEGENDARY_CLUE_2": "Peony's second clue: giant Pokemon said to sleep in ancient ruins around the tundra.",
+    "LEGENDARY_CLUE_3": "Peony's third clue: a red tree on a hill, where legendary birds are said to gather.",
+    "CARROT_SEEDS": "Seeds that grow a special carrot when planted in the right field and sung to.",
+    "WHITE_MANE_HAIR": "A tuft of Glastrier's white mane. Woven with a Radiant Petal, it can make the Reins of Unity.",
+    "BLACK_MANE_HAIR": "A tuft of Spectrier's black mane. Woven with a Radiant Petal, it can make the Reins of Unity.",
+    "RADIANT_PETAL": "A shining petal Calyrex made. Woven with a steed's mane hair, it can make the Reins of Unity.",
+    "REINS_OF_UNITY": "Reins that join Calyrex with its steed, so the King can ride once more.",
+    "CATCHING_CHARM": "A charm that makes a critical capture, a ball that shakes just once, happen more often.",
+    "ELECTRIC_SEED": "Held, it raises its holder's Defense once on Electric Terrain. Used up.",
+    "TERRAIN_EXTENDER": "Held, it makes the terrain its holder sets up last 8 turns instead of 5.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
     "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",
     "GRASSY_SEED": "Held, it raises Defense once when Grassy Terrain is in play.",

@@ -167,7 +167,8 @@ DYNAMAX_HP_MULT = 2
 
 
 def is_dynamax(pokemon):
-    return bool(getattr(pokemon, "raid_stage", None))
+    """A Dynamax raid boss, or a Pokemon Dynamaxed in battle (src/pokemon/dynamax.py)."""
+    return bool(getattr(pokemon, "raid_stage", None) or getattr(pokemon, "_dynamax", None))
 
 
 

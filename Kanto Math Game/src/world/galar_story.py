@@ -22,7 +22,10 @@ STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shi
 def condition(story, arg):
     """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
     Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock); diglett_<n> -
-    the Isle of Armor's Diglett found, n or more."""
+    the Isle of Armor's Diglett found, n or more; items:<ITEM>:<n> - n or more of that item in the Bag (the Crown Tundra's
+    Dynite Ore, batch 11); steed:ice / steed:shadow - the steed you lured with your carrot (gl_ct_steed); flag:<name>:<value>; count:<prefix>:<n>
+    (the Swords of Justice's footprints); lead_holds:<ITEM> (Rock Peak Ruins' Everstone); wins_since:<flag>:<n> (Spiritomb's
+    32 trainers, counted from the tombstone's first look - {"count_wins": flag})."""
     from src.world import galar_version
     if arg in ("version_sword", "version_shield"):
         return galar_version.version(story) == arg[8:].upper()
@@ -33,6 +36,24 @@ def condition(story, arg):
     if arg.startswith("diglett_"):   # (the Isle of Armor's Diglett hunt: at least this many found - gl_ioa_dig_<n>, batch 10)
         return sum(1 for k, v in (story.story_flags or {}).items() if v and k.startswith("gl_ioa_dig_")
                    and k[11:].isdigit()) >= int(arg[8:])
+    if arg.startswith("items:"):
+        item, n = arg[6:].rsplit(":", 1)
+        return int((story.inventory or {}).get(item, 0)) >= int(n)
+    if arg.startswith("steed:"):
+        return (story.story_flags or {}).get("gl_ct_steed") == arg[6:]
+    if arg.startswith("flag:"):   # (flag:<name>:<value> - a flag a pick set to that value: Split-Decision's Regi)
+        name, val = arg[5:].rsplit(":", 1)
+        return str((story.story_flags or {}).get(name)) == val
+    if arg.startswith("count:"):   # (count:<prefix>:<n> - n or more flags set that start with prefix: the footprints)
+        pre, n = arg[6:].rsplit(":", 1)
+        return sum(1 for k, v in (story.story_flags or {}).items() if v is True and k.startswith(pre)) >= int(n)
+    if arg.startswith("lead_holds:"):   # (the first Pokemon in the party holds that item: Rock Peak's Everstone)
+        team = [p for p in (story.player_team or []) if p is not None and not getattr(p, "is_egg", False)]
+        return bool(team) and str(getattr(team[0], "held_item", None) or "").upper() == arg[11:].upper()
+    if arg.startswith("wins_since:"):   # (wins_since:<flag>:<n> - n trainer wins since the flag's count was taken)
+        name, n = arg[11:].rsplit(":", 1)
+        base = (story.story_flags or {}).get(name)
+        return isinstance(base, int) and not isinstance(base, bool) and             int((story.story_flags or {}).get("trainer_wins", 0)) - base >= int(n)
     return False
 
 
@@ -47,7 +68,38 @@ def event(state, ev, lines, show):
         return _boss(state, ev, lines)
     if ev.get("tower"):
         return _tower(state, ev)
+    if ev.get("bp"):   # (Battle Points for a win: the Galarian Star Tournament's, batch 11)
+        from src.world import battle_points
+        got = battle_points.add_bp(state.game.story_manager, int(ev["bp"]))
+        if ev.get("also_flag"):   # (a flag that stays: the Star Tournament won once - gl_gst_won, for the Champion tournaments)
+            state.game.story_manager.story_flags[ev["also_flag"]] = True
+        show(list(lines or []) + ["You got %d BP!" % got])
+        return True
+    if ev.get("max_soup"):   # (the Isle's secret armour: Max Soup from the Max Honey - your Urshifu, or Kubfu, can Gigantamax)
+        return _max_soup(state, ev, lines, show)
+    if ev.get("count_wins"):   # (the Old Cemetery's tombstone: the trainer wins so far, kept in the named flag)
+        flags = state.game.story_manager.story_flags
+        flags[ev["count_wins"]] = int(flags.get("trainer_wins", 0))
+        show(lines or ["..."])
+        return True
     show(lines or ["..."])
+    return True
+
+
+URSHIFU_LINE = (891, 892, 8004, 8005)   # (Kubfu, Urshifu and its two styles)
+
+
+def _max_soup(state, ev, lines, show):
+    """{"max_soup": true, "take_item": {...}}: the ingredients go into the pot, and the first Kubfu / Urshifu in your party
+    (else your boxes) gets the Gigantamax Factor (Bulbapedia, The Isle of Armor part 6)."""
+    story = state.game.story_manager
+    for item, n in (ev.get("take_item") or {}).items():
+        story.inventory[item] = max(0, int(story.inventory.get(item, 0)) - int(n))
+    mons = [p for p in list(story.player_team or []) + list(story.pc_pokemon or [])
+            if p is not None and int(getattr(p, "id", 0)) in URSHIFU_LINE]
+    if mons:
+        mons[0].gmax_factor = True
+    show(list(lines or []) if mons else list(lines or [])[:2] + ["(...but there's no Urshifu here to drink it.)"])
     return True
 
 

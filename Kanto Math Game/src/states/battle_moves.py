@@ -1864,6 +1864,9 @@ class MoveMechanics:
     def mv_mask_form(self, mon):
         """Ogerpon holding a mask (Wellspring, Hearthflame, Cornerstone) is in that mask's form in battle: Grass and
         the mask's type, the mask's Ability, its picture. No mask: the Teal Mask form (Grass, Defiant)."""
+        crown = itemlib.CROWNED.get((int(getattr(mon, "id", 0) or 0), getattr(mon, "held_item", None)))
+        if crown:   # (Zacian / Zamazenta with its Rusted Sword / Shield: its Crowned form - Galar 12-07)
+            return self.mv_crown_form(mon, crown)
         mask = itemlib.OGERPON_MASKS.get(getattr(mon, "held_item", None))
         if int(getattr(mon, "id", 0) or 0) != OGERPON or not mask:
             return []
@@ -1886,6 +1889,23 @@ class MoveMechanics:
                     if img is not None and cur is not None:
                         setattr(mon, attr, pygame.transform.scale(img, cur.get_size()))
         return []
+
+    def mv_crown_form(self, mon, crown):
+        """Its Crowned form for this battle (forms.apply_form: stats, types, picture; put back by forms.revert_form as the
+        battle ends), Iron Head turned into Behemoth Blade / Bash while it lasts."""
+        from src.pokemon import forms
+        if forms.is_changed(mon):
+            return []
+        old = mon.display_name.upper()
+        forms.apply_form(self.game.assets, mon, crown)
+        mon._form_state["moves"] = list(mon.moves or [])
+        if mon.moves and "IRON-HEAD" in mon.moves:
+            mon.moves = [crown["move"] if m == "IRON-HEAD" else m for m in mon.moves]
+            pp = getattr(mon, "pp", None)
+            if isinstance(pp, dict) and "IRON-HEAD" in pp:
+                pp[crown["move"]] = pp["IRON-HEAD"]
+        item = forms.item_label(mon.held_item).upper()
+        return [f"{old}'s {item} began to glow!", f"{old} took its Crowned form!"]
 
     def mv_redirect(self, attacker, defender, name, d):
         """Snatch and Magic Coat: (user, target, lines) the status move really runs with."""

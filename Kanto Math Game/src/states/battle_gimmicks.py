@@ -6,8 +6,16 @@ src/pokemon/zpower.py. Each works once per battle, like Mega Evolution.
   crystal (Alola batch 19: the Pikanium Z...) turns that species' own move into its own Z-Move (zpower.SPECIES_Z).
 - TERA (in Paldea only, for now): the Pokemon becomes its Tera Type until the battle ends.
 - Foes: Alola's Kahunas and Captains use a Z-Move; Paldea's Leaders, Elite Four and Champion
-  Terastallize their last Pokemon into their Gym's type."""
-from src.pokemon import zpower, moves as movelib
+  Terastallize their last Pokemon into their Gym's type.
+- DYNAMAX (Galar's Power Spots, with the Dynamax Band; Jordan 12-07): three turns of double HP and Max Moves; a Pokemon
+  with the Gigantamax Factor Gigantamaxes. The rules and tables are in src/pokemon/dynamax.py. Galar's Gym Leaders and
+  Leon Dynamax their last Pokemon."""
+import os
+import random
+
+import pygame
+
+from src.pokemon import zpower, dynamax, moves as movelib
 
 LEADERS = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 
@@ -114,7 +122,7 @@ class GimmickEffects:
         """A species' Z-Move's effect on the field after it lands (Genesis Supernova, Splintered Stormshards)."""
         fx = d.get("_z_fx")
         if fx == "psychic_terrain":
-            return self.set_terrain("psychic") if self.terrain() != "psychic" else []
+            return self.set_terrain("psychic", attacker) if self.terrain() != "psychic" else []
         if fx == "no_terrain" and self.terrain():
             self.field().pop("terrain", None)
             return ["The terrain was shattered!"]
@@ -197,6 +205,325 @@ class GimmickEffects:
             return 1.5 if move_type in types or move_type in old else 1.0
         return 1.5 if move_type in types else 1.0
 
+    # ------------------------------------------------------------------ Dynamax / Gigantamax (src/pokemon/dynamax.py)
+    def _dmax(self):
+        """side -> {"mon", "start"}: who is Dynamaxed now, from which turn."""
+        return self._gimmicks().setdefault("dmax", {})
+
+    def power_spot(self):
+        """Galar's Power Spots: a Gym Leader, the Champion Cup and Leon, the Battle Tower, a Max Raid, the Max Lair
+        (or a battle that says so: battle option "power_spot")."""
+        opts = getattr(self, "battle_options", None) or {}
+        if opts.get("power_spot"):
+            return True
+        if str(self.game.story_manager.get_current_region()).upper() != "GALAR":
+            return False
+        fac = getattr(self, "facility", None)
+        return (self.trainer_class in LEADERS or bool(getattr(self.opponent_pokemon, "raid_stage", None))
+                or getattr(self, "frontier", None) in ("gtower", "gtower2")
+                or (isinstance(fac, dict) and fac.get("world") == "max_lair"))
+
+    def _can_dynamax(self, mon):
+        return bool(mon and not getattr(mon, "_dynamax", None) and not getattr(mon, "_form_state", None)
+                    and not getattr(mon, "_tera_types", None) and not getattr(mon, "raid_stage", None)
+                    and dynamax.species(mon) not in dynamax.NO_DYNAMAX)
+
+    def _field_mons(self):
+        """Everyone out: both sides' two in a Double Battle, else the pair."""
+        if "p_slots" in self.__dict__:
+            return self.battlers("player") + self.battlers("opponent")
+        return [m for m in (self.player_pokemon, self.opponent_pokemon) if m is not None]
+
+    def _dmax_out(self, mon):
+        if "p_slots" in self.__dict__:
+            return any(m is mon for m in self.p_slots + self.o_slots if m is not None)
+        return mon is self.player_pokemon or mon is self.opponent_pokemon
+
+    def dynamax_option(self):
+        """True if the DYNAMAX button should show."""
+        return bool(not getattr(self, "starter_battle", False) and self._can_dynamax(self.player_pokemon)
+                    and self.game.story_manager.inventory.get(dynamax.BAND)
+                    and not self._gimmicks().get("dmax_used", {}).get("player") and self.power_spot())
+
+    def dynamax_button(self):
+        if not self.dynamax_option():
+            return []
+        label = "G-MAX" if dynamax.can_gigantamax(self.player_pokemon) else "DYNAMAX"
+        return [(label, self.activate_dynamax, (220, 40, 90))]
+
+    def activate_dynamax(self):
+        if not self.dynamax_option() or self.phase != "MENU":
+            return
+        lines = self.dynamax(self.player_pokemon)
+        self.setup_action_menu()
+        self.show_message(lines, callback=self.return_to_menu)
+
+    def dynamax(self, mon):
+        """Dynamax (or Gigantamax) for three turns: double HP, the same share of it. Returns the lines."""
+        side = self.side_of(mon)
+        self._gimmicks().setdefault("dmax_used", {})[side] = True
+        share = self._hp(mon) / max(1, self._max_hp(mon))
+        g = dynamax.gmax_entry(mon)
+        mon._dynamax = "gmax" if g else "dmax"
+        mon._dmax_images = {k: getattr(mon, k, None) for k in ("image", "back_image", "sidebar_image")}
+        self._dmax_look(mon, g)
+        self._dmax()[side] = {"mon": mon, "start": getattr(self, "turn_count", 0)}
+        self._dmax_set_hp(mon, share)
+        label = self._label(mon)
+        return [f"{label} is drawing in the Dynamax energy!", f"{label} {'Gigantamaxed' if g else 'Dynamaxed'}!"]
+
+    def _dmax_set_hp(self, mon, share):
+        """After a change of size: its HP (and the battle's bars) at the same share."""
+        new = max(1, round(share * mon.get_max_hp())) if share > 0 else 0
+        mon.current_hp = new
+        if mon is self.player_pokemon:
+            self.player_max_hp, self.player_hp = mon.get_max_hp(), new
+        elif mon is self.opponent_pokemon:
+            self.opp_max_hp = mon.get_max_hp() * getattr(self, "opp_hp_mult", 1)
+            self.opponent_hp = max(1, round(share * self.opp_max_hp)) if share > 0 else 0
+            mon.current_hp = self.opponent_hp
+
+    def _dmax_look(self, mon, g):
+        """Its G-Max form's sprites (sprites/pokemon/gmax; a back from gmax/back, else its front turned), else its own
+        in Dynamax red."""
+        folder = getattr(self.game.assets, "gmax_sprites_dir", None)
+        front = None
+        if g and folder:
+            path = os.path.join(folder, dynamax.front_file(mon))
+            front = pygame.image.load(path).convert_alpha() if os.path.exists(path) else None
+        for attr in ("image", "back_image", "sidebar_image"):
+            cur = getattr(mon, attr, None)
+            if cur is None:
+                continue
+            img = None
+            if front is not None and attr == "back_image":
+                path = os.path.join(folder, "back", f"{g[4]}.png") if g[4] else ""
+                img = (pygame.image.load(path).convert_alpha() if path and os.path.exists(path)
+                       else pygame.transform.flip(front, True, False))
+            elif front is not None:
+                img = front
+            if img is not None:
+                img = pygame.transform.scale(img, cur.get_size())
+            else:
+                img = cur.copy()
+                img.fill((90, 0, 40), special_flags=pygame.BLEND_RGB_ADD)
+            setattr(mon, attr, img)
+
+    def dynamax_revert(self, mon, quiet=False):
+        """Back to its normal size (three turns up, switched out, fainted). Returns the lines."""
+        if not getattr(mon, "_dynamax", None):
+            return []
+        label = self._label(mon)
+        if "p_slots" in self.__dict__:
+            pass   # (a Double Battle: each Pokemon's own HP is the truth)
+        elif mon is self.player_pokemon:
+            mon.current_hp = self.player_hp
+        elif mon is self.opponent_pokemon:
+            mon.current_hp = self.opponent_hp
+        share = mon.current_hp / max(1, self._max_hp(mon)) if mon.current_hp > 0 else 0
+        end_dynamax(mon)
+        if mon is self.player_pokemon or mon is self.opponent_pokemon:
+            self._dmax_set_hp(mon, share)
+        for side, e in list(self._dmax().items()):
+            if e["mon"] is mon:
+                del self._dmax()[side]
+        return [] if quiet or mon.current_hp <= 0 else [f"{label} returned to its normal size!"]
+
+    def dynamax_expire(self, quiet=False):
+        """Three turns up (or no longer out): back to normal. Returns the lines."""
+        lines = []
+        for e in list(self._dmax().values()):
+            mon = e["mon"]
+            out = self._dmax_out(mon)
+            if not out or getattr(self, "turn_count", 0) - e["start"] >= dynamax.TURNS:
+                lines += self.dynamax_revert(mon, quiet=quiet or not out)
+        return lines
+
+    def dynamax_ran_out(self):
+        """Quietly back to normal if its turns are up (a turn that ended in a faint skips the end-of-turn lines).
+        True if anyone changed back."""
+        before = len(self._dmax())
+        self.dynamax_expire(quiet=True)
+        return len(self._dmax()) < before
+
+    def dynamax_end_of_turn(self):
+        return self.dynamax_expire() + self._gmax_chip_tick()
+
+    def _gmax_chip_tick(self):
+        """G-Max Vine Lash, Wildfire, Cannonade, Volcalith: a sixth of its HP each turn, four turns, to the side's
+        Pokemon not of the move's type."""
+        lines, ticked = [], set()
+        for mon in self._field_mons():
+            s = self.side(mon)
+            chip = s.get("gmax_chip")
+            if not chip:
+                continue
+            turns, t, name = chip
+            if self._hp(mon) > 0 and t not in (mon.types or []) and self.ab(mon) != "MAGICGUARD":
+                full = self._max_hp(mon) // (dynamax.HP_MULT if getattr(mon, "_dynamax", None) else 1)
+                self._adjust_hp(mon, -min(self._hp(mon), max(1, full // 6)))
+                lines.append(f"{self._label(mon)} is hurt by {dynamax.nice(name)}!")
+            if id(s) in ticked:   # (both Pokemon of a side take it; its four turns count once)
+                continue
+            ticked.add(id(s))
+            if turns <= 1:
+                s.pop("gmax_chip", None)
+            else:
+                s["gmax_chip"] = (turns - 1, t, name)
+        return lines
+
+    def no_flinch(self, mon):
+        return bool(getattr(mon, "_dynamax", None))
+
+    def max_convert(self, attacker, name, d):
+        """(d, name): a Dynamax Pokemon's move as its Max Move (its G-Max Move, of that type); a status move becomes
+        Max Guard."""
+        if not getattr(attacker, "_dynamax", None) or name == movelib.STRUGGLE or d.get("_z_name"):
+            return d, name
+        if d.get("category") == "STATUS":
+            return dict(d, name=dynamax.GUARD, power=0, accuracy=None, target="user", priority=4, ailment="none",
+                        ailment_chance=0, stat_changes=[], stat_chance=0, healing=0, drain=0,
+                        _max_name="Max Guard"), dynamax.GUARD
+        t = d.get("type")
+        g = dynamax.gmax_entry(attacker) if attacker._dynamax == "gmax" else None
+        if g and g[0] == t:
+            mname, fx, power = g[1], ("gmax", g[2]), g[3] or dynamax.max_power(d.get("power"), t)
+        else:
+            mname, fx = dynamax.MAX_MOVES.get(t, dynamax.MAX_MOVES["NORMAL"])
+            power = dynamax.max_power(d.get("power"), t)
+        return dict(d, name=mname, power=power, accuracy=None, ailment="none", ailment_chance=0, flinch=0,
+                    stat_chance=0, stat_changes=[], drain=0, healing=0, max_hits=None, min_hits=None, crit_rate=0,
+                    category_meta="damage", min_turns=None, max_turns=None, _max_name=dynamax.nice(mname),
+                    _max_fx=fx), mname
+
+    def max_move_card(self, name, d, mtype, power, effect, chart):
+        """The move list while Dynamaxed: (label, type, detail, effect, power) of the Max Move each move becomes."""
+        md, mname = self.max_convert(self.player_pokemon, name, dict(d, type=mtype or d.get("type"), power=power))
+        label = "G-MAX " + mname[6:].replace("-", " ") if mname.startswith("G-MAX-") else mname.replace("-", " ")
+        if mname == dynamax.GUARD:
+            return label, "NORMAL", "Protects  First", None, 0
+        return label, md.get("type"), f"Pow {md['power']}  Sure hit", effect, md["power"]
+
+    def max_order(self, mon, d):
+        """A Dynamax Pokemon's move for the turn order: Max Guard goes first (+4), Max Moves at 0."""
+        if not getattr(mon, "_dynamax", None) or d.get("name") == movelib.STRUGGLE:
+            return d
+        return dict(d, priority=4 if d.get("category") == "STATUS" else 0)
+
+    def max_after_hit(self, attacker, defender, d):
+        """A Max Move's effect after it hits: stats, weather, a terrain; a G-Max Move's own."""
+        kind, arg = d["_max_fx"]
+        up = defender is not attacker and self._hp(defender) > 0
+        if kind == "foe":   # (every foe out: both in a Double Battle)
+            foes = [m for m in self.opponents_of(attacker) if self._hp(m) > 0] if "p_slots" in self.__dict__ else (
+                [defender] if up else [])
+            return [ln for m in foes for ln in self.change_stages(m, arg, by_foe=True)]
+        if kind == "own":   # (the user and its partner)
+            return [ln for m in [attacker] + [a for a in self.allies(attacker) if self._hp(a) > 0]
+                    for ln in self.change_stages(m, arg)]
+        if kind == "weather":
+            if getattr(self, "weather_primal", None) or getattr(self, "weather", None) == arg:
+                return []
+            self.set_weather(arg)
+            self._weather_announced = True
+            return [self.WEATHER_TEXT[arg][0]]
+        if kind == "terrain":
+            return self.set_terrain(arg, attacker) if self.terrain() != arg else []
+        return self._gmax_effect(arg, attacker, defender, d, up) if arg else []
+
+    def _gmax_effect(self, fx, a, dfn, d, up):
+        al, dl, name = self._label(a), self._label(dfn), d.get("name", "")
+        fv = self.vol(dfn)
+        if fx == "chip":
+            if self.side(dfn).get("gmax_chip"):
+                return []
+            self.side(dfn)["gmax_chip"] = (4, d.get("type"), name)
+            return [f"{self._team_word(dfn).capitalize()} is caught in {dynamax.nice(name)}!"]
+        if fx in ("befuddle", "paralysis", "poison", "poison_para"):
+            pick = {"befuddle": ("poison", "paralysis", "sleep"), "poison_para": ("poison", "paralysis")}.get(fx, (fx,))
+            ail = random.choice(pick)
+            if up and self._can_inflict(ail, dfn) and not self.side(dfn).get("safeguard"):
+                return [self._inflict(ail, dfn, dl)]
+            return []
+        if fx in ("confuse", "infatuate", "bind") and up:
+            ail = {"confuse": "confusion", "infatuate": "infatuation", "bind": "trap"}[fx]
+            return self.ailment_effect(ail, name, a, dfn, al, dl, chance=True) or []
+        if fx == "yawn" and up and random.random() < 0.5:
+            return self.ailment_effect("yawn", name, a, dfn, al, dl, chance=True) or []
+        if fx == "trap" and up and not fv.get("no_escape"):
+            fv["no_escape"] = True
+            return [f"{dl} can no longer escape!"]
+        if fx == "focus" and not self.vol(a).get("focus"):
+            self.vol(a)["focus"] = 2
+            return [f"{al} is getting pumped!"]
+        if fx == "speed2" and up:
+            return self.change_stages(dfn, [["SPEED", -2]], by_foe=True)
+        if fx == "evasion" and up:
+            return self.change_stages(dfn, [["EVASION", -1]], by_foe=True)
+        if fx == "veil" and not self.side(a).get("aurora_veil"):
+            self.side(a)["aurora_veil"] = 5
+            return [f"Aurora Veil made {self._team_word(a)} stronger against attacks!"]
+        if fx == "torment" and up and not fv.get("tormented"):
+            fv["tormented"] = True
+            return [f"{dl} was subjected to torment!"]
+        if fx == "replenish" and random.random() < 0.5:
+            lost = self._mv()["lost_item"].get(id(a))
+            if lost and str(lost).endswith("_BERRY") and not self._item_of(a):
+                return self.mv_status("RECYCLE", {}, a, dfn, al, dl) or []
+            return []
+        if fx == "wind":
+            gone = False
+            for key in ("reflect", "light_screen", "aurora_veil", "safeguard", "mist"):
+                gone = bool(self.side(dfn).pop(key, None)) or gone
+            for s in (self.side(a), self.side(dfn)):
+                for key in ("spikes", "toxic_spikes", "stealth_rock", "sticky_web", "steelsurge"):
+                    gone = bool(s.pop(key, None)) or gone
+            if self.terrain():
+                self.field().pop("terrain", None)
+                gone = True
+            return ["The wind blew it all away!"] if gone else []
+        if fx == "gravity" and not self.field().get("gravity"):
+            self.field()["gravity"] = 5
+            return ["Gravity intensified!"]
+        if fx in ("rocks", "steel"):
+            key = "stealth_rock" if fx == "rocks" else "steelsurge"
+            return [] if self.side(dfn).get(key) else self.lay_hazard(key, dfn)
+        if fx == "sweetness":
+            team = self.game.story_manager.player_team if a is self.player_pokemon else self.opponent_team
+            sick = [p for p in team or [] if p and getattr(p, "status", None)]
+            for p in sick:
+                p.status = None
+            return [f"{al}'s team was cured of its conditions!"] if sick else []
+        if fx == "finale":
+            before = self._hp(a)
+            self._adjust_hp(a, max(1, self._max_hp(a) // 6))
+            return [f"{al}'s HP was restored."] if self._hp(a) > before else []
+        if fx == "depletion" and up:
+            last = fv.get("last_move")
+            if last:
+                from src.pokemon import pp as pplib
+                pplib.spend(self.game, dfn, last, 2)
+                return [f"It reduced the PP of {dl}'s {str(last).replace('-', ' ').title()}!"]
+        return []
+
+    def foe_dynamax_on_entry(self, foe):
+        """Galar's Gym Leaders, Champion Cup and Leon Dynamax their last Pokemon (Gigantamax, a species that can),
+        as in Sword / Shield; Piers doesn't (Spikemuth has no Power Spot)."""
+        opts = getattr(self, "battle_options", None) or {}
+        forced = opts.get("foe_dynamax")
+        if not forced and (self.trainer_class not in LEADERS or not self.power_spot()
+                           or str(self.game.story_manager.get_current_region()).upper() != "GALAR"
+                           or "PIERS" in str(getattr(self, "trainer_name", "")).upper()):
+            return []
+        if self._gimmicks().get("dmax_used", {}).get("opponent") or not self._can_dynamax(foe):
+            return []
+        team = [p for p in (self.opponent_team or []) if p]
+        if not team or foe is not team[-1]:
+            return []
+        if dynamax.species(foe) in dynamax.GMAX or dynamax.species(foe) == dynamax.URSHIFU:
+            foe.gmax_factor = True
+        return self.dynamax(foe)
+
 
 def end_battle(mon):
     """After the battle: back to its own types."""
@@ -205,3 +532,15 @@ def end_battle(mon):
         mon.types = old
         del mon._tera_types
     mon.__dict__.pop("_stellar", None)
+    end_dynamax(mon)
+
+
+def end_dynamax(mon):
+    """Back to its normal size (its own sprites; the same share of its HP)."""
+    if mon.__dict__.get("_dynamax"):
+        share = mon.current_hp / max(1, mon.get_max_hp()) if mon.current_hp > 0 else 0
+        del mon._dynamax
+        mon.current_hp = max(1, round(share * mon.get_max_hp())) if share > 0 else 0
+    mon.__dict__.pop("_dynamax", None)
+    for k, v in (mon.__dict__.pop("_dmax_images", None) or {}).items():
+        setattr(mon, k, v)

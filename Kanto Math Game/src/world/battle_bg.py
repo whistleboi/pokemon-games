@@ -15,7 +15,9 @@ How a battle's background is found (pick):
     "gym"); the Elite Four "elite" by their place in the League (else "leader"); a trainer "trainer" (else "wild"); wild
     "wild"; a plain string for every battle but a Gym / League one (those look only at their own keys);
   - a walked town's room with an entry "AREA/room" of its own (a plain string): that picture for every battle in it,
-    the Leader's too (Shalour's Tower of Mastery rooms: X's Mega Evolution scene);
+    the Leader's too (Shalour's Tower of Mastery rooms: X's Mega Evolution scene); a route map's room floor too;
+  - a map whose game names a stage per zone: the index's "parts" {AREA: {"rows", "pics"}} gives the one for the tile you
+    stand on (wild and trainer battles on the ground, not on the water: Galar's Isle of Armor, 12-07);
   - else the region's "terrain" by how the area looks (its battle_type: grass, cave, water, sand, inside, snow...);
   - time of day as the games do: a picture "<name>_eve.png" / "<name>_night.png" beside the chosen one is used in the
     evening / at night (assets.time_of_day: eve 5-8pm, night 8pm-6am); the season too: "<name>_summer.png" / _autumn /
@@ -78,6 +80,42 @@ def _on_water():
         return False
 
 
+def _place(game, area_key):
+    """(room, (x, y)) where you stand in area_key: a walked town's room (walk_town_room), else a route map's room floor
+    (as music.place_key finds it); the tile on the outdoor ground, None in a room or unknown."""
+    room = getattr(game, "walk_town_room", None) or (None, None)
+    room = room[-1] if room[0] == area_key else None
+    st = getattr(game, "current_state", None)
+    run = getattr(st, "run", None)
+    pos = None
+    if run is not None and getattr(run, "recipe", None):
+        art = run.recipe.get("art") or {}
+        i = getattr(run, "index", 0)
+        room = room or next((n for n, f in (art.get("room_floors") or {}).items() if f == i), None)
+        if not room and i < max(1, int(art.get("outdoor_floors") or 1)):
+            pos = getattr(run, "player", None)
+    elif not room and getattr(st, "area_key", None) == area_key:
+        pos = getattr(st, "player", None)
+    try:
+        pos = (int(pos[0]), int(pos[1])) if pos is not None else None
+    except (TypeError, ValueError, IndexError):
+        pos = None
+    return (room if isinstance(room, str) else None), pos
+
+
+def _part(ix, area_key, spot):
+    """The picture of the zone at spot, from the index's "parts" {AREA: {"rows": a character a tile, "pics": {character:
+    picture}}} - a map whose game names a stage per zone (Galar's Isle of Armor: Shield's swplace zone "battle",
+    kanto_handoff/galar_rom_tools/swbattlebg.py parts, 12-07). None off the parts (the area's own entry then)."""
+    p = (ix.get("parts") or {}).get(area_key)
+    if not p or spot is None:
+        return None
+    x, y = spot
+    rows = p.get("rows") or []
+    ch = rows[y][x] if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+    return (p.get("pics") or {}).get(ch)
+
+
 def pick(game, area_key, *, trainer=False, gym=False, leader=False, elite_index=None, water=None, now=None):
     """The picture (a path) for a battle in area_key, from its region's own game, or None (see the module's notes)."""
     story = game.story_manager
@@ -88,10 +126,13 @@ def pick(game, area_key, *, trainer=False, gym=False, leader=False, elite_index=
     water = _on_water() if water is None else water
     entry = (ix.get("areas") or {}).get(area_key)
     name = None
-    room = getattr(game, "walk_town_room", None) or (None, None)   # (a room of a walked town with a picture of its own,
-    own = (ix.get("areas") or {}).get("%s/%s" % (area_key, room[-1])) if room[0] == area_key else None   # "AREA/room":
-    if isinstance(own, str):                                         # every battle there, the Leader's too: Kalos's
-        entry, gym, leader, elite_index = own, False, False, None     # Tower of Mastery, 12-01)
+    room, spot = _place(game, area_key)   # (a room of a walked town or a route's room floor with a picture of its own,
+    own = (ix.get("areas") or {}).get("%s/%s" % (area_key, room)) if room else None   # "AREA/room": every battle there,
+    if isinstance(own, str):                                         # the Leader's too: Kalos's Tower of Mastery, 12-01;
+        entry, gym, leader, elite_index = own, False, False, None     # the Isle of Armor's towers, Galar 12-07)
+    part = None if (room or water or gym or leader or elite_index is not None) else _part(ix, area_key, spot)
+    if part:   # (the stage of the zone you stand in: "parts", Galar 12-07)
+        entry = part
     if isinstance(entry, str):
         name = None if (gym or leader or elite_index is not None) else entry
     elif isinstance(entry, dict):

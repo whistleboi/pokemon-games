@@ -449,7 +449,10 @@ _mo[_mi][-1:-1] = [_ev("Mustard", MUSTARD, {
               "(Urshifu slurps the soup down. It can Gigantamax now!)",
               "Mustard: And now... one more battle, on the Battle Court. Just you and me!",
               "Hop: I'll leave you two to it. Thanks for the help, mate - see you back home!"],
-    "flag": "gl_ioa_soup", "take_item": {"MAX_MUSHROOMS": 3, "MAX_HONEY": 1}}, ["gl_ioa_maxhoney", "not:gl_ioa_soup"])]
+    "flag": "gl_ioa_soup", "take_item": {"MAX_MUSHROOMS": 3, "MAX_HONEY": 1}, "world": "galar_story", "max_soup": True,
+    "requires": ["world:galar_story:items:MAX_MUSHROOMS:3", "world:galar_story:items:MAX_HONEY:1"],
+    "fail": ["Mustard: Max Honey! Splendid! But Max Soup needs three Max Mushrooms too - they grow in the forests. Hoo hoo!"]},
+    ["gl_ioa_maxhoney", "not:gl_ioa_soup"])]
 _MF = [(620, ["FAKE-OUT", "CLOSE-COMBAT", "BLAZE-KICK", "U-TURN"]), (405, ["WILD-CHARGE", "CRUNCH", "PSYCHIC-FANGS", "PLAY-ROUGH"]),
        (823, ["IRON-HEAD", "BRAVE-BIRD", "LIGHT-SCREEN", "BODY-PRESS"]), (745, ["STONE-EDGE", "ACCELEROCK", "PLAY-ROUGH", "STEALTH-ROCK"]),
        (784, ["CLANGING-SCALES", "FLASH-CANNON", "AURA-SPHERE", "CLANGOROUS-SOUL"])]

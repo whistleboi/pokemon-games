@@ -70,21 +70,8 @@ if not gsp["GLIMWOOD_TANGLE"].get("area_boss"):
     G.set("GLIMWOOD_TANGLE", "route_menu", menu)
     G.set("GLIMWOOD_TANGLE", "area_boss", {"id": 893, "name": "Zarude", "victory_flag": "GLIMWOOD_TANGLE_boss_defeated"})
 
-# Crown Tundra: Peony's expedition, and the road to Dyna Tree Hill (the Galarian birds).
-ct = gsp["CROWN_TUNDRA"]
-if not any(o.get("text") == "PEONY'S EXPEDITION" for o in ct["route_menu"]):
-    menu = list(ct["route_menu"])
-    exit_i = next(i for i, o in enumerate(menu) if o.get("action") == "EXIT")
-    menu[exit_i:exit_i] = [
-        event("PEONY'S EXPEDITION", {
-            "lines": ["Peony: Hey hey! I'm Peony, leader of the Peony Expedition Team!",
-                      "Legends all over the Crown Tundra: a king who rules the harvest, giants in the ruins,",
-                      "and three strange birds seen near the giant tree on Dyna Tree Hill!",
-                      "Let's go find 'em all, eh?"],
-            "flag": "met_peony"})]
-    menu.append({"text": "DYNA TREE HILL", "action": "EXIT", "target_area": "DYNA_TREE_HILL",
-                 "condition": "met_peony", "color": "RED"})
-    G.set("CROWN_TUNDRA", "route_menu", menu)
+# (Crown Tundra: walked in Galar since batch 11 - Peony, the Clues, Dyna Tree Hill's birds; its Journal pages
+#  galar_ct1-7 and galar_gst, 12-07)
 
 # (Enamorus: the walked Hisui's Forces of Nature now - hisui-2's batch 7; the menu-era SPACE_TIME_DISTORTION is gone, 12-02)
 G.save()
@@ -138,22 +125,8 @@ P.set("AREA_ZERO_UNDERDEPTHS", "route_menu",
        else o for o in uz["route_menu"]])
 P.save()
 
-# ---- New areas: Dyna Tree Hill (Galar), Blueberry Academy and the Terarium (Paldea's Indigo Disk).
+# ---- New areas: Blueberry Academy and the Terarium (Paldea's Indigo Disk).
 S = Sub("GALAR", None, "DLC", {})
-S.wild("DYNA_TREE_HILL", "Dyna Tree Hill", 68, "grass",
-       {831: 10, 832: 6, 829: 12, 830: 6, 833: 10, 819: 12, 820: 6, 852: 10, 870: 4, 2024: 10, 875: 6, 862: 8},
-       [("Crown Tundra", "CROWN_TUNDRA")],
-       [trainer("Expedition Member Rae", "EXPEDITION", "hiker.png", [873, 820, 832])],
-       extra=[boss("SEE GALARIAN ARTICUNO", 2027, "Galarian Articuno", 70, "dlc_galarian_articuno",
-                   ["Something cold and graceful glides between the trees... Galarian Articuno!"],
-                   ["Galarian Articuno vanishes in a flash of psychic light."], ["met_peony"], no_catch=False,
-                   color="BLUE"),
-              boss("SEE GALARIAN ZAPDOS", 2028, "Galarian Zapdos", 70, "dlc_galarian_zapdos",
-                   ["Thundering footsteps! Galarian Zapdos sprints across the hill!"],
-                   ["Galarian Zapdos dashes away over the hill."], ["met_peony"], no_catch=False, color="ORANGE"),
-              boss("SEE GALARIAN MOLTRES", 2029, "Galarian Moltres", 70, "dlc_galarian_moltres",
-                   ["The sky darkens. Galarian Moltres lands on the giant tree, burning with dark flames!"],
-                   ["Galarian Moltres flies off into the clouds."], ["met_peony"], no_catch=False, color="PURPLE")])
 S.region = "PALDEA"
 S.town("BLUEBERRY_ACADEMY", "Blueberry Academy", 70, [
     event("Briar's Expedition", {
@@ -193,10 +166,7 @@ S.wild("TERARIUM", "The Terarium", 70, "grass",
            "lines": ["The Terarium is a giant dome under the sea with four biomes:",
                      "savanna, coastal, canyon and polar. Pokemon from all over the world live here!"]})])
 # (dlc_ioa retired 12-07: the Isle of Armor is walked in Galar, its Journal pages galar_ioa1-4)
-S.mission("dlc_ct", "SIDE", "The Crown Tundra",
-          "Join Peony's expedition: the King of Bountiful Harvests, the giants, and the Galarian birds on Dyna Tree Hill.",
-          {"flag": "beat_galar_champion", "flag_not": "met_peony"}, "Galarian birds")
-S.missions[-1]["region"] = S.missions[-1]["condition"]["required_region"] = "GALAR"
+# (dlc_ct retired 12-07: the Crown Tundra is walked in Galar, its Journal pages galar_ct1-7 and galar_gst)
 S.mission("dlc_id", "SIDE", "The Indigo Disk",
           "Go on exchange to Blueberry Academy, beat the BB League, and join Briar's expedition for Terapagos.",
           {"flag": "KITAKAMI_boss_defeated", "flag_not": "briar_expedition"}, "Terapagos")
