@@ -354,7 +354,7 @@ class RouteLive:
         self._draw_tap_marks(screen, at)
         # the ways out: one sign over each road saying where it goes (as the flat map does)
         ways = {}
-        for (x, y), target in f.exits.items():
+        for (x, y), target in (() if self._backdrop else f.exits.items()):   # (none behind a battle: a Titan's, titan_view)
             if str(target).startswith("WARP:") or target == "BOSS":
                 continue
             ways.setdefault(target, []).append((x, y))
