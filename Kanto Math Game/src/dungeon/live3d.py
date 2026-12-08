@@ -243,7 +243,12 @@ class Scene:
         if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's la_3d, a sky per Legends: Arceus area, 12-07)
             _pick = _sky_index(_sj).get(os.path.splitext(os.path.basename(path))[0])
             _sp = os.path.join(os.path.dirname(_sj), _pick) if _pick else _sp
-        self.sky_pic = _sp if os.path.exists(_sp) else None   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        self.sky_pic = _sp if os.path.exists(_sp) else None
+        _gp = os.path.splitext(os.path.abspath(path))[0] + "_gap.png"
+        self.gap_pic = _gp if os.path.exists(_gp) else None   # (12-07, sky batch: <ZONE>_gap.png beside a scene - the game's
+        #  own flat backdrop for that one place, fixed to the screen as on the DS, drawn behind it in place of the plain
+        #  clear (the dark gap, or a room's black): Platinum's Spear Pillar, its event's red-ring sky (sinnoh_map_tools/psky.py).
+        #  None: as before. render(backdrop=False) and fog keep the plain clear)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
         self.parts = []
         solid, cam_solid = [], []
@@ -803,6 +808,35 @@ class Scene:
         ctx.depth_mask = True
         ctx.enable(_CTX["mgl"].DEPTH_TEST)
 
+    def _draw_gap_pic(self, ctx, prog, size):
+        """The scene's gap picture (gap_pic) over the whole frame, behind everything (no depth): scaled to cover it and
+        centred, fixed to the screen as the DS draws its backdrop."""
+        key = ("gap", self.gap_pic, tuple(size))
+        if key not in _CTX:
+            mgl = _CTX["mgl"]
+            tk = ("gaptex", self.gap_pic)
+            if tk not in _CTX:
+                img = pygame.image.load(self.gap_pic)
+                tex = ctx.texture(img.get_size(), 4, pygame.image.tobytes(img, "RGBA", False))
+                tex.filter = (mgl.LINEAR, mgl.LINEAR)
+                _CTX[tk] = (tex, img.get_size())
+            tex, (w, h) = _CTX[tk]
+            k = max(size[0] / w, size[1] / h)
+            du, dv = size[0] / (w * k) / 2, size[1] / (h * k) / 2   # (half the picture's part that shows, each way)
+            u0, u1, v0, v1 = 0.5 - du, 0.5 + du, 0.5 - dv, 0.5 + dv   # (v 0: the picture's top row, the frame's top)
+            q = [[-1, 1, 0, u0, v0], [1, 1, 0, u1, v0], [1, -1, 0, u1, v1], [-1, -1, 0, u0, v1]]
+            buf = ctx.buffer(np.array([q[0], q[1], q[2], q[0], q[2], q[3]], "f4").tobytes())
+            _CTX[key] = (tex, buf, ctx.vertex_array(prog, [(buf, "3f 2f", "pos", "uv")]))
+        tex, _buf, vao = _CTX[key]
+        prog["mvp"].write(np.eye(4, dtype="f4").tobytes())
+        prog["kind"].value = 1
+        ctx.disable(_CTX["mgl"].DEPTH_TEST)
+        ctx.depth_mask = False
+        tex.use(0)
+        vao.render()
+        ctx.depth_mask = True
+        ctx.enable(_CTX["mgl"].DEPTH_TEST)
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -856,6 +890,10 @@ class Scene:
             prog["fog_on"].value = 0
             _uset(prog, "cut_on", 0)
             self._draw_sky(ctx, prog, cam, mvp)
+        elif backdrop and self.gap_pic and not fog:   # (12-07: the place's own flat backdrop, in place of the plain clear)
+            prog["fog_on"].value = 0
+            _uset(prog, "cut_on", 0)
+            self._draw_gap_pic(ctx, prog, size)
         prog["mvp"].write(mvp.T.astype("f4").tobytes())
         prog["fog_on"].value = 1 if fog else 0
         if fog:

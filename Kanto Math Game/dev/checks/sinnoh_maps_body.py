@@ -605,6 +605,9 @@ for _q in range(_n - 1):
         r._descend(); frames(r, 2); _down += 1
     except Exception as _e:
         break
+from src.dungeon import art as _dart
+check(r._floor_surf.get_colorkey()[:3] == _dart.DW_VOID and os.path.exists("assets/backdrops/distortion_world.png"),
+      "Distortion World: the void is see-through, Platinum's own blue backdrop behind it (12-07 sky batch, psky.py)")
 _dw = _tm["DISTORTION_WORLD"]
 _ok_each = all(any("+" in row for row in f["art"]) for f in _dw["floors"][:-1]) and all(any("-" in row for row in f["art"]) for f in _dw["floors"][1:])
 _last_reach = core.distances(r.run.floor, r.run.player)
