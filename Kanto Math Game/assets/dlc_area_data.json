@@ -234,133 +234,6 @@
       "next_area": "TERARIUM",
         "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Carmine", "class": "KITAKAMI_TRAINER", "sprite": "carmine.png", "is_boss_battle": true, "team": [262, 733, 560, 1013], "levels": [74, 74, 74, 75], "rewards": {"balls": 6}, "victory_flag": "defeated_carmine_central_plaza", "dialogue": {"intro": ["Carmine: Welcome to Blueberry! Let me show you how we battle here!"], "player_won": ["Carmine: Okay, you're still good."]}}, "flag_check": "defeated_carmine_central_plaza", "condition": "beat_paldea_champion"}]
     },
-    "DYNA_TREE_HILL": {
-      "area_type": "wild_route",
-      "route_name": "Dyna Tree Hill",
-      "region": "GALAR",
-      "level": 68,
-      "wild_pool_percentages": "DLC_DYNA_TREE_HILL_PERCENTAGES",
-      "battle_type": "grass",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Expedition Member Rae",
-          "class": "EXPEDITION",
-          "sprite": "hiker.png",
-          "team": [
-            873,
-            820,
-            832
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        }
-      ],
-      "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
-        {
-          "text": "BATTLE TRAINER",
-          "action": "TRAINER",
-          "condition": "has_trainers",
-          "color": "GREEN"
-        },
-        {
-          "text": "SEE GALARIAN ARTICUNO",
-          "action": "BOSS",
-          "color": "BLUE",
-          "condition": [
-            "met_peony"
-          ],
-          "flag_condition": "not dlc_galarian_articuno",
-          "boss": {
-            "id": 2027,
-            "name": "Galarian Articuno",
-            "level": 70,
-            "no_catch": false,
-            "victory_flag": "dlc_galarian_articuno",
-            "lines": [
-              "Something cold and graceful glides between the trees... Galarian Articuno!"
-            ],
-            "won": [
-              "Galarian Articuno vanishes in a flash of psychic light."
-            ],
-            "rewards": {
-              "balls": 5
-            }
-          }
-        },
-        {
-          "text": "SEE GALARIAN ZAPDOS",
-          "action": "BOSS",
-          "color": "ORANGE",
-          "condition": [
-            "met_peony"
-          ],
-          "flag_condition": "not dlc_galarian_zapdos",
-          "boss": {
-            "id": 2028,
-            "name": "Galarian Zapdos",
-            "level": 70,
-            "no_catch": false,
-            "victory_flag": "dlc_galarian_zapdos",
-            "lines": [
-              "Thundering footsteps! Galarian Zapdos sprints across the hill!"
-            ],
-            "won": [
-              "Galarian Zapdos dashes away over the hill."
-            ],
-            "rewards": {
-              "balls": 5
-            }
-          }
-        },
-        {
-          "text": "SEE GALARIAN MOLTRES",
-          "action": "BOSS",
-          "color": "PURPLE",
-          "condition": [
-            "met_peony"
-          ],
-          "flag_condition": "not dlc_galarian_moltres",
-          "boss": {
-            "id": 2029,
-            "name": "Galarian Moltres",
-            "level": 70,
-            "no_catch": false,
-            "victory_flag": "dlc_galarian_moltres",
-            "lines": [
-              "The sky darkens. Galarian Moltres lands on the giant tree, burning with dark flames!"
-            ],
-            "won": [
-              "Galarian Moltres flies off into the clouds."
-            ],
-            "rewards": {
-              "balls": 5
-            }
-          }
-        },
-        {
-          "text": "Crown Tundra",
-          "action": "EXIT",
-          "target_area": "CROWN_TUNDRA",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "CROWN_TUNDRA"
-    },
     "BLUEBERRY_ACADEMY": {
       "area_type": "town",
       "route_name": "Blueberry Academy",
@@ -463,32 +336,6 @@
   },
   "JOURNAL_MISSIONS": [
     {
-      "id": "dlc_ioa",
-      "type": "SIDE",
-      "title": "The Isle of Armor",
-      "description": "Train at Mustard's Master Dojo, beat Klara and Avery, and climb a Tower of Two Fists with Kubfu.",
-      "condition": {
-        "flag": "beat_galar_champion",
-        "flag_not": "mustard_gave_kubfu",
-        "required_region": "GALAR"
-      },
-      "reward": "Kubfu",
-      "region": "GALAR"
-    },
-    {
-      "id": "dlc_ct",
-      "type": "SIDE",
-      "title": "The Crown Tundra",
-      "description": "Join Peony's expedition: the King of Bountiful Harvests, the giants, and the Galarian birds on Dyna Tree Hill.",
-      "condition": {
-        "flag": "beat_galar_champion",
-        "flag_not": "met_peony",
-        "required_region": "GALAR"
-      },
-      "reward": "Galarian birds",
-      "region": "GALAR"
-    },
-    {
       "id": "dlc_id",
       "type": "SIDE",
       "title": "The Indigo Disk",
@@ -502,20 +349,6 @@
       "region": "PALDEA"
     }
   ],
-  "DLC_DYNA_TREE_HILL_PERCENTAGES": {
-    "831": 10,
-    "832": 6,
-    "829": 12,
-    "830": 6,
-    "833": 10,
-    "819": 12,
-    "820": 6,
-    "852": 10,
-    "870": 4,
-    "2024": 10,
-    "875": 6,
-    "862": 8
-  },
   "DLC_TERARIUM_PERCENTAGES": {
     "128": 8,
     "111": 6,

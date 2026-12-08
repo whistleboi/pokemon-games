@@ -29,12 +29,14 @@ PROTECT = {"PROTECT", "DETECT", "KINGS-SHIELD", "SPIKY-SHIELD", "BANEFUL-BUNKER"
 RAMPAGE = {"THRASH", "OUTRAGE", "PETAL-DANCE", "RAGING-FURY"}
 CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB"}
 HAZARDS = {"SPIKES": "spikes", "TOXIC-SPIKES": "toxic_spikes", "STEALTH-ROCK": "stealth_rock", "STICKY-WEB": "sticky_web"}
-HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1}
+HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1, "steelsurge": 1}
+# (G-Max Steelsurge's sharp steel: Stealth Rock's hurt, Steel against the Pokemon coming in - battle_gimmicks.py, 12-07)
+ALL_HAZARDS = tuple(HAZARDS.values()) + ("steelsurge",)
 # Moves that clear entry hazards (Jordan, 11-17): Rapid Spin / Mortal Spin the user's side (after a hit), Defog both
 # sides (and the target's screens), Tidy Up both sides (and substitutes); Court Change swaps the two sides' conditions.
 HAZARD_CLEAR = {"RAPID-SPIN", "MORTAL-SPIN", "DEFOG", "TIDY-UP", "COURT-CHANGE"}
 SIDE_SWAP = ("spikes", "toxic_spikes", "stealth_rock", "sticky_web", "reflect", "light_screen", "aurora_veil",
-             "safeguard", "mist", "tailwind", "lucky_chant")
+             "safeguard", "mist", "tailwind", "lucky_chant", "steelsurge")
 SCREENS = {"REFLECT": ("reflect", 5, "Reflect"), "LIGHT-SCREEN": ("light_screen", 5, "Light Screen"),
            "AURORA-VEIL": ("aurora_veil", 5, "Aurora Veil"), "SAFEGUARD": ("safeguard", 5, "Safeguard"),
            "MIST": ("mist", 5, "the mist"), "TAILWIND": ("tailwind", 4, "the tailwind"),
@@ -136,11 +138,12 @@ class MoveEffects:
         t = self.field().get("terrain")
         return t[0] if t else None
 
-    def set_terrain(self, kind):
-        """A terrain for 5 turns (a move, or a Surge ability). Returns its lines."""
+    def set_terrain(self, kind, user=None):
+        """A terrain for 5 turns (a move, or a Surge ability), 8 when its user holds a Terrain Extender (Galar 12-07).
+        Returns its lines."""
         if self.terrain() == kind:
             return ["But it failed!"]
-        self.field()["terrain"] = (kind, 5)
+        self.field()["terrain"] = (kind, 8 if user is not None and self.held(user) == "TERRAIN_EXTENDER" else 5)
         return [next(t[1] for t in TERRAINS.values() if t[0] == kind)] + self.held_seeds_all()   # (a terrain seed: 12-02)
 
     def terrain_power_mult(self, attacker, defender, d):
@@ -205,6 +208,9 @@ class MoveEffects:
                 return [f"{label} is protected by the mist!"]
             if self.vol(mon).get("substitute") and not (user[0] is not None and self.ability_ignores_sub(*user)):
                 return [f"But it failed!"]
+        if by_foe and any(n < 0 for _, n in changes) and self.held_stat_guard(mon):   # (a Clear Amulet)
+            changes = [[s, n] for s, n in changes if n > 0]
+            lines = lines + [f"{label}'s Clear Amulet stops its stats from being lowered!"]
         st = self.stages(mon)
         for stat, n in changes:
             if stat not in st:
@@ -219,7 +225,7 @@ class MoveEffects:
             st[stat] = new
             lines.append(f"{label}'s {name} {(RISE if n > 0 else FALL)[min(3, abs(n))]}")
         lines += self.ability_after_drop(mon, by_foe, dropped)  # Defiant, Competitive
-        return lines + (self.held_after_stat_drop(mon) if dropped else [])  # (a White Herb)
+        return lines + (self.held_after_stat_drop(mon) + self.held_eject_pack(mon) if dropped else [])  # (a White Herb, an Eject Pack)
 
     # ------------------------------------------------------------------ before moving
     def before_move(self, mon):
@@ -271,6 +277,8 @@ class MoveEffects:
         v = self.vol(mon)
         if v.get("taunt") and not (d.get("power") or 0):
             return f"{self._label(mon)} can't use {name.replace('-', ' ')} after the taunt!"
+        if not (d.get("power") or 0) and d.get("category") == "STATUS" and self.held(mon) == "ASSAULT_VEST":
+            return f"{self._label(mon)} can't use status moves while it wears an Assault Vest!"
         foe = self._foe_of(mon)
         if foe and self.vol(foe).get("imprison") and name in (getattr(foe, "moves", None) or []):
             return f"{self._label(mon)} can't use its sealed {name.replace('-', ' ')}!"
@@ -332,7 +340,7 @@ class MoveEffects:
             team = "Your team" if attacker is self.player_pokemon else "The foe's team"
             return [f"{team} is covered by {label}!" if key != "tailwind" else f"The tailwind blew from behind {team.lower()}!"]
         if name in TERRAINS:
-            return self.set_terrain(TERRAINS[name][0])
+            return self.set_terrain(TERRAINS[name][0], attacker)
         if name in ("POWER-SWAP", "GUARD-SWAP"):
             stats = ("ATTACK", "SPATK") if name == "POWER-SWAP" else ("DEFENSE", "SPDEF")
             mine, theirs = self.stages(attacker), self.stages(defender)
@@ -363,7 +371,8 @@ class MoveEffects:
                 f.pop("trick_room")
                 return ["The twisted dimensions returned to normal!"]
             f["trick_room"] = 5
-            return [f"{att_label} twisted the dimensions!"]
+            return [f"{att_label} twisted the dimensions!"] + [x for side in ("player", "opponent")
+                                                               for m in self.battlers(side) for x in self.held_room_service(m)]
         if name in ("MUD-SPORT", "WATER-SPORT"):
             self.field()[name.lower().replace("-", "_")] = 5
             return ["Electricity's power was weakened!" if name == "MUD-SPORT" else "Fire's power was weakened!"]
@@ -538,7 +547,9 @@ class MoveEffects:
         if ailment == "trap":
             if fv.get("trapped"):
                 return []
-            fv["trapped"] = (7 if str(self._item_of(attacker) or "") == "GRIP_CLAW" else random.randint(4, 5), name.replace("-", " "))   # (Grip Claw: 7 turns)
+            fv["trapped"] = (7 if str(self._item_of(attacker) or "") == "GRIP_CLAW" else random.randint(4, 5), name.replace("-", " "))
+            if self.held(attacker) == "BINDING_BAND":   # (1/6 a turn, not 1/8)
+                fv["trapped_band"] = True   # (Grip Claw: 7 turns)
             return [f"{def_label} was trapped by {name.replace('-', ' ').title()}!"]
         if ailment == "leech-seed":
             if "GRASS" in (defender.types or []) or fv.get("seeded"):
@@ -631,7 +642,8 @@ class MoveEffects:
         return {"spikes": [f"Spikes were scattered around {team}'s feet!"],
                 "toxic_spikes": [f"Poison spikes were scattered around {team}'s feet!"],
                 "stealth_rock": [f"Pointed stones float in the air around {team}!"],
-                "sticky_web": [f"A sticky web spreads out under {team}!"]}[key]
+                "sticky_web": [f"A sticky web spreads out under {team}!"],
+                "steelsurge": [f"Sharp-pointed steel floats around {team}!"]}[key]
 
     def clear_hazards(self, name, attacker, defender, att_label, def_label):
         """Rapid Spin / Mortal Spin (the user's side; free of trapping and Leech Seed too), Defog (both sides, the
@@ -648,9 +660,9 @@ class MoveEffects:
                     theirs[key] = a
             return [f"{att_label} swapped the effects on each side of the field!"]
         sides = [mine] if name in ("RAPID-SPIN", "MORTAL-SPIN") else [mine, theirs]
-        gone = [key for s in sides for key in HAZARDS.values() if s.pop(key, None)]
+        gone = [key for s in sides for key in ALL_HAZARDS if s.pop(key, None)]
         shown = {"spikes": "spikes", "toxic_spikes": "poison spikes", "stealth_rock": "pointed stones",
-                 "sticky_web": "sticky web"}
+                 "sticky_web": "sticky web", "steelsurge": "sharp steel"}
         for key in dict.fromkeys(gone):
             lines.append(f"The {shown[key]} disappeared!")
         if name in ("RAPID-SPIN", "MORTAL-SPIN"):
@@ -681,8 +693,8 @@ class MoveEffects:
         Flying types and Levitate (not with an Iron Ball) are above Spikes, Toxic Spikes and Sticky Web; Magic Guard
         takes no damage from them; a grounded Poison type soaks up Toxic Spikes."""
         s, label, lines = self.side(mon), self._label(mon), []
-        if not mon or not any(s.get(k) for k in HAZARDS.values()) or self._hp(mon) <= 0:
-            return lines
+        if not mon or not any(s.get(k) for k in ALL_HAZARDS) or self._hp(mon) <= 0 or self.held_hazard_proof(mon):
+            return lines   # (Heavy-Duty Boots step over them all)
         flying = not self.grounded(mon)
         mx = self._max_hp(mon)
         guard = self.ab(mon) == "MAGICGUARD"  # no damage from hazards (Toxic Spikes and Sticky Web still work)
@@ -692,6 +704,14 @@ class MoveEffects:
             dmg = max(1, int(mx * chart.get_multiplier("ROCK", mon.types) / 8))
             self._adjust_hp(mon, -dmg)
             lines.append(f"Pointed stones dug into {label}!")
+            if self._hp(mon) <= 0:
+                return lines
+        if s.get("steelsurge") and not guard:  # (G-Max Steelsurge: as Stealth Rock, Steel's effectiveness)
+            from src.pokemon.mechanics import TypeAdvantage
+            chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
+            dmg = max(1, int(mx * chart.get_multiplier("STEEL", mon.types) / 8))
+            self._adjust_hp(mon, -dmg)
+            lines.append(f"The sharp steel bit into {label}!")
             if self._hp(mon) <= 0:
                 return lines
         if s.get("spikes") and not flying and not guard:  # 1/8, 1/6, 1/4 for 1-3 layers
@@ -742,10 +762,11 @@ class MoveEffects:
                 lines.append(f"{label}'s health is sapped by Leech Seed!")
             if v.get("trapped"):
                 turns, move = v["trapped"]
-                self._adjust_hp(mon, -max(1, mx // 8))
+                self._adjust_hp(mon, -max(1, mx // (6 if v.get("trapped_band") else 8)))
                 lines.append(f"{label} is hurt by {move.title()}!")
                 if turns <= 1:
                     v.pop("trapped")
+                    v.pop("trapped_band", None)
                     lines.append(f"{label} was freed from {move.title()}!")
                 else:
                     v["trapped"] = (turns - 1, move)

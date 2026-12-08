@@ -2,6 +2,8 @@
 League in Part 2). The area's data names the other Gym and when it takes over:
 
     "gym_when": [{"flags": ["orre_part2"], "use": "gym_league"}]     (the first entry whose flags are all set wins)
+    "gym_when": [{"flag_is": {"galar_version": "SWORD"}, "use": "sword_gym"}]   (a flag with that value: Galar's Bea and Gordie
+                                                                                   on a Sword save, Jordan 12-06)
 
 apply(game) puts that Gym in the loaded area data's "gym" (the area's own is kept as "_gym_base"), so everything that reads an
 area's Gym - the lobby, the League's Hall of Fame and title, the League Redo, the closed-Gym words - sees the one in force.
@@ -19,7 +21,8 @@ def apply(game):
             area["_gym_base"] = area.get("gym")
         gym = area["_gym_base"]
         for rule in area["gym_when"]:
-            if all(flags.get(f) for f in rule.get("flags") or []) and area.get(rule.get("use")):
+            if all(flags.get(f) for f in rule.get("flags") or []) and all(
+                    flags.get(f) == v for f, v in (rule.get("flag_is") or {}).items()) and area.get(rule.get("use")):
                 gym = area[rule["use"]]
                 break
         area["gym"] = gym

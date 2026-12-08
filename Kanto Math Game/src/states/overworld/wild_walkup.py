@@ -183,6 +183,8 @@ class WildWalkUps:
         return movers
 
     def _wu_tick(self):
+        if self._barrage_tick():
+            return
         wu = getattr(self, "_wu", None)
         if not wu:
             self.mode = "MAP"
@@ -465,6 +467,9 @@ class WildWalkUps:
         self._sw = {"order": order, "k": 0, "phase": "TALK", "t": 0, "fx": []}
         self.mode = "SWARM"
         name = order[0].payload.display_name.upper()
+        if getattr(self, "_barrage", None):   # (Team Star's Star Barrage: no catching theirs, on the clock)
+            self._wu_say([f"Team Star's Pokemon charge in!", "Answer right to knock them out - quick, the clock's running!"], then=self._sw_ask)
+            return
         self._wu_say([f"A swarm of {name} surrounds you!", "Answer right to knock them out, one at a time!"], then=self._sw_ask)
 
     def _sw_target(self):
@@ -567,6 +572,8 @@ class WildWalkUps:
         return max(1, int(((2 * foe.level / 5 + 2) * 40 * atk / dfn / 50 + 2) * random.uniform(0.85, 1.0)))
 
     def _sw_tick(self):
+        if self._barrage_tick():
+            return
         sw = getattr(self, "_sw", None)
         if not sw:
             self.mode = "MAP"
@@ -586,7 +593,7 @@ class WildWalkUps:
             tgt._wu_hp = max(0.0, 1.0 - t / L) if sw["k"] < 2 else max(0.15, 1.0 - t / L)
             if t >= L:
                 self._sw_atk_end()
-                if sw["k"] >= len(sw["order"]) - 1:   # (the last one: catch it, or knock it out)
+                if sw["k"] >= len(sw["order"]) - 1 and not getattr(self, "_barrage", None):   # (the last one: catch it, or knock it out)
                     sw["phase"], sw["t"], sw["pick"] = "PICK", 0, 0 if self._sw_can_catch() else 1
                 else:
                     sw["phase"], sw["t"] = "FAINT", 0
@@ -598,7 +605,7 @@ class WildWalkUps:
             if t >= FAINT:
                 self._wu_drop(tgt)
                 last = sw["k"] >= len(sw["order"]) - 1
-                lines = [f"The wild {tgt.payload.display_name.upper()} fainted!"] + \
+                lines = [f"{self._sw_who()} {tgt.payload.display_name.upper()} fainted!"] + \
                     self._sw_exp(tgt.payload, 1.0 if last else 0.5)
                 sw["k"] += 1
                 sw["phase"] = "TALK"
@@ -611,7 +618,7 @@ class WildWalkUps:
             if t >= L:
                 self._sw_atk_end()
                 name = sw["attacker"].payload.display_name.upper()
-                lines = [f"The wild {name} attacked! {lead.display_name.upper()} took {sw['dmg']} damage!"]
+                lines = [f"{self._sw_who()} {name} attacked! {lead.display_name.upper()} took {sw['dmg']} damage!"]
                 sw["phase"] = "TALK"
                 if lead.current_hp <= 0:
                     lines.append(f"{lead.display_name.upper()} fainted!")
@@ -620,12 +627,19 @@ class WildWalkUps:
                         self._wu_say(lines + ["Your team is exhausted!", f"{self.game.player_name} whited out!"],
                                  then=self._sw_whiteout)
                         return
+                    if getattr(self, "_barrage", None):   # (the Star Barrage: your next Pokemon fights on)
+                        self._wu_say(lines, then=self._sw_ask)
+                        return
                     self._wu_say(lines + ["The swarm ran off!"], then=self._sw_run_off)
                     return
                 self._wu_say(lines, then=self._sw_ask)
         elif ph == "THROW":
             if t >= THROW:
                 self._sw_caught(tgt)
+
+    def _sw_who(self):
+        """How the swarm's Pokemon are named: "The wild", or Team Star's own in a Star Barrage."""
+        return "Team Star's" if getattr(self, "_barrage", None) else "The wild"
 
     def _sw_can_catch(self):
         return self._can_catch() and catching.total_balls(self.game.story_manager) > 0
@@ -665,11 +679,91 @@ class WildWalkUps:
         self._wu_keep(tgt, sw.get("ball"))
 
     def _sw_end(self):
+        b = getattr(self, "_barrage", None)
+        n = len(self._sw["order"]) if b and getattr(self, "_sw", None) else 0
         self._wu_hud(True)
         self._sw = None
         self._wu = None
         self.mode = "MAP"
+        if b:
+            b["beaten"] += n
+            if b["beaten"] >= int(b["spec"].get("count", 30)):
+                self._barrage_done(True)
+            else:
+                self._barrage_wave()
+            return
         self._wu_evolve()
+
+    # ---------------------------------------------------------------- Team Star's Star Barrage (Paldea, Jordan 12-07)
+    # A base's Pokemon come at you three at a time and are fought as a swarm is (a right answer knocks one out); beat
+    # spec["count"] of them (Scarlet's 30) before spec["seconds"] run out (its 10 minutes). Your next Pokemon fights on when
+    # one faints; whiting out, or the time running out, and the run is over - start again from its grunt.
+    # spec: {"count", "seconds", "pool": [[species, level], ...], "flag": set when won, "win": [lines], "lose": [lines]}
+    def barrage_start(self, spec, intro=()):
+        self._barrage = {"spec": dict(spec), "beaten": 0, "frames": FPS * int(spec.get("seconds", 600)), "wave": 0}
+        if intro:
+            self._wu_say(list(intro), then=self._barrage_wave)
+        else:
+            self._barrage_wave()
+
+    def _barrage_wave(self):
+        from src.pokemon.data import Pokemon
+        b = self._barrage
+        pool = b["spec"].get("pool") or [[198, 10]]
+        mons = []
+        for i in range(min(3, int(b["spec"].get("count", 30)) - b["beaten"])):
+            sp, lv = pool[(b["wave"] * 3 + i) % len(pool)]
+            raw = self.game.loader._fetch_raw(id_pool=[int(sp)], area_data=self.area_data)
+            if not raw or raw.get("id", 0) == 0:
+                continue
+            mon = Pokemon(raw, self.game.assets, size_mult=3.125)
+            mon.level = int(lv)
+            mon.current_hp = mon.get_max_hp()
+            mon.star_barrage = True
+            mons.append(mon)
+        b["wave"] += 1
+        if not mons:
+            return self._barrage_done(True)
+        group = self.walkup_start(mons, lambda: self._sw_begin(group))
+        self._wu["kind"] = "barrage"
+
+    def _barrage_tick(self):
+        """The clock: True when the time ran out just now (the run is over)."""
+        b = getattr(self, "_barrage", None)
+        if not b:
+            return False
+        b["frames"] -= 1
+        if b["frames"] > 0:
+            return False
+        self._barrage_done(False)
+        return True
+
+    def _barrage_done(self, won):
+        b = self._barrage
+        self._barrage = None
+        sw, wu = getattr(self, "_sw", None), getattr(self, "_wu", None)
+        left = (sw["order"][sw["k"]:] if sw else []) or ((wu or {}).get("movers") or [])
+        self._sw = None
+        self._wu_hud(True)
+        self.mode = "MAP"
+        if left:
+            self._wu = {"movers": list(left), "water": self._wu_water()}
+            self.walkup_leave()
+        else:
+            self._wu = None
+        story = self.game.story_manager
+        if won and b["spec"].get("flag"):
+            story.story_flags[b["spec"]["flag"]] = True
+        lines = b["spec"].get("win" if won else "lose") or (
+            [f"Star Barrage cleared! {b['beaten']} Pokemon knocked out!"] if won else ["Time's up! The Star Barrage is over."])
+        self._wu_say(list(lines))
+
+    def barrage_left(self):
+        """(knocked out, to beat, seconds left) while a Star Barrage runs, else None."""
+        b = getattr(self, "_barrage", None)
+        if not b:
+            return None
+        return b["beaten"], int(b["spec"].get("count", 30)), max(0, b["frames"] // FPS)
 
     def _sw_run_off(self):
         self._wu_hud(True)
@@ -680,6 +774,7 @@ class WildWalkUps:
         self.walkup_leave()
 
     def _sw_whiteout(self):
+        self._barrage = None   # (a Star Barrage is over: start again from its grunt)
         self._wu_hud(True)
         self._sw = None
         self._wu = None
@@ -704,10 +799,11 @@ class WildWalkUps:
         base_yield = self.game.assets.movesets.get(str(base_id(foe)), {}).get("base_xp") or 100
         cap = levels.xp_cap(story)
         lines = []
+        from src.world import meals as _meals
         for p, k in shares:
             gain_battle_evs(self.game, p, base_id(foe))
             gained = max(1, int(growth.battle_xp(base_yield, foe.level, p.level) * affection.xp_mult(p)
-                                * xp_held_mult(p) * k * share))
+                                * xp_held_mult(p) * k * share * _meals.exp_mult(self.game)))   # (an Exp. Point Power meal, 12-07)
             if p.level >= cap:
                 if p is lead and p.level < 100:
                     lines.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")
@@ -835,6 +931,9 @@ class WildWalkUps:
         left = len(sw["order"]) - sw["k"]
         kind = sw["order"][-1].payload.display_name.upper()
         head = f"{kind} SWARM!  {left} left" if sw["phase"] != "PICK" else "The last one is worn out!"
+        _bl = self.barrage_left()
+        if _bl:   # (Team Star's Star Barrage: how many down, the clock)
+            head = f"STAR BARRAGE  {_bl[0]}/{_bl[1]}   {_bl[2] // 60}:{_bl[2] % 60:02d}"
         tag = fonts["label"].render(head, True, (255, 255, 255))
         hr = tag.get_rect(midtop=(self._view().centerx, 70)).inflate(24, 10)
         pygame.draw.rect(screen, (30, 36, 58), hr, border_radius=10)

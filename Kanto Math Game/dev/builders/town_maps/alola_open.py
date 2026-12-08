@@ -440,3 +440,351 @@ _mina_opt = next(c for o in _sv["people"] for c in (o if isinstance(o, list) els
 _sv.setdefault("scenes", []).append(
     {"trigger": {"zone": [29, 18, 38, 28]}, "condition": ["not:al_seafolk_mina"], "flag": "al_seafolk_mina",
      "cast": [{"person": "Mina", "look": [11, 34, -5.9], "lines": list(_mina_opt["event"]["lines"])}]})
+
+# (12-06, Jordan: the Centers' Mart clerks were stand-ins - no look of their own, so the townsperson fallback. No fan-made
+#  Sun / Moon clerk sheet found (sources, PokeCommunity); Alola's townsfolk wear Kalos's fan sheets, so the Mart clerks
+#  (Centers, the Thrifty Megamart, every "Shop" counter) wear Kalos's Mart clerk, as Seafolk's Z-Noodles already does.)
+_clerks = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        for _o in _opts19(_part):
+            if _o.get("action") == "SHOP" and str(_o.get("text", "")).strip() == "Shop" and not _o.get("_look"):
+                _o["_look"] = "sheet:kx_clerk.png"
+                _clerks += 1
+print("  (after closing: %d Mart clerks in Kalos's clerk sheet)" % _clerks)
+
+# ---------------------------------------------------------------- swimmers in the water, everyone else on land (12-06)
+# Jordan (via the hub): "swimming trainers and pokemon cannot be on land, and vice versa". Alola's route trainers stand
+# where the build put them (Ultra Moon's own spots are parked, A1), and a few landed wrong:
+#  - Swimmers on dry ground move to the nearest open water (Route 14's Keoni beside him; Route 12's Sara to its southern
+#    sea). In USUM a Swimmer is always out in the sea; a Surfer walks the beach with a board (stays on land).
+#  - Black Belts out at sea: Hano Beach's Ross to the nearest sand; Melemele Sea's Francis onto the rock islet beside him
+#    (USUM's Black Belts train on rocks out at sea; the sea map has no shore).
+#  - Poni Breaker Coast's Swimmer Derek stays on the shore: the coast's sea isn't walked. (Swimsuit walker, as on a beach.)
+# Every Swimmer standing in the water draws as Platinum's swimmer - a head in the water - not Kalos's beach walker
+# (dungeon_sprites trainers_ALOLA "name:" sheets / a person's look).
+def _move_spot(m, name, to, gk):
+    rows = [list(r) for r in m["art"]]
+    _g = GEO[gk]["rows"]
+    xs = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "X"]
+    spots = list(zip(xs, m["trainer_spots"]))
+    moves = dict(m.get("moves") or {})
+    out = []
+    for (x, y), n in spots:
+        if n == name:
+            rows[y][x] = _g[y][x] if _g[y][x] in '."so' else "."   # (the ground the file has there: the sea stays sea)
+            mv = moves.pop("%d,%d" % (x, y), None)
+            x, y = to
+            rows[y][x] = "X"
+            if mv is not None:
+                moves["%d,%d" % (x, y)] = mv
+        out.append((y, x, n))
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted(out)]
+    m["moves"] = moves
+
+
+def _nearest(m, at, ok):
+    return min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in ok),
+               key=lambda t: (abs(t[0] - at[0]) + abs(t[1] - at[1]), t[1], t[0]))
+
+
+_move_spot(MAPS["ALOLA_ROUTE_14"], "Swimmer Keoni", _nearest(MAPS["ALOLA_ROUTE_14"], (68, 24), "o"), "ALOLA_ROUTE_14")
+_move_spot(MAPS["ALOLA_ROUTE_12"], "Swimmer Sara", _nearest(MAPS["ALOLA_ROUTE_12"], (75, 85), "o"), "ALOLA_ROUTE_12")
+_move_spot(MAPS["HANO_BEACH"], "Black Belt Ross", _nearest(MAPS["HANO_BEACH"], (50, 41), '."s'), "HANO_BEACH")
+_move_spot(MAPS["MELEMELE_SEA"], "Black Belt Francis", (70, 41), "MELEMELE_SEA")   # (the islet's rock, sea all round)
+MAPS["MELEMELE_SEA"].setdefault("rock_spots", []).append([70, 41])   # (a trainer standing on a rock out at sea: the land check)
+# (Hau'oli Outskirts' Swimmer Natasha out into the sea off the beach; Route 8's Karate Family stand on the rock out in the
+#  sea there, as in USUM - reached by Lapras.)
+_ho = MAPS["HAUOLI_OUTSKIRTS"]
+_nat = next((x, y) for y, r in enumerate(_ho["art"]) for x, c in enumerate(r) if c == "N" and (x, y) == (47, 42))
+_move_person(_ho, _nat, _nearest(_ho, _nat, "o"), {})
+MAPS["ALOLA_ROUTE_8"].setdefault("rock_spots", []).append([2, 65])
+# the Swimmers who are people (a battle of their own) and stand in the water: Platinum's swimmer sheet
+_SWIM_SEA = "o"
+_sw_people = 0
+for _mk, _mm in MAPS.items():
+    for _part in [_mm] + list((_mm.get("rooms") or {}).values()):
+        _a = _part["art"]
+        _ns = sorted((y, x) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "N")
+        for (y, x), _p in zip(_ns, _part.get("people") or []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if not isinstance(_o, dict):
+                    continue
+                _b = (_o.get("event") or {}).get("battle") or {}
+                if "SWIMMER" not in str(_b.get("class") or "").upper():
+                    continue
+                _sea = sum(1 for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                           if 0 <= v < len(_a) and 0 <= u < len(_a[v]) and _a[v][u] in _SWIM_SEA)
+                if _sea >= 2:
+                    _o["_look"] = "sheet:pt_swimmerw.png" if "swimmerf" in str(_b.get("sprite") or "") else "sheet:pt_swimmerm.png"
+                    _sw_people += 1
+print("  (swimmers: %d in the water as Platinum's swimmer)" % _sw_people)
+# Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
+_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (37, 25), {})
+
+# ---------------------------------------------------------------------------- route trainers stood sensibly (12-07)
+# Jordan 12-07: the exact spots from the file can wait (A1), but trainers should stand in sensible places, not
+# spread in reading order or bunched up. Each route's "road" is the walk between its ways out; a trainer stands
+# beside it (not on it, never cutting a narrow way), at least 6 tiles from the next, facing across it so you pass
+# through their sight. Ones that already fit stay put (only a wall-facing one turns round) - so a side path or a
+# meadow's far corner keeps its trainer (12-07: re-spreading Poni's zones along their roads left Poni Plains' west arm
+# empty and bunched three in its north-east, so it's off; respread=True still does it); Bulbapedia's
+# double-battle pairs (Twins Isa and Nico, Rising Star Duo Lauren and Justin, Capoeira Couple Cara and Douglas,
+# Veteran Duo Tsunekazu and Nobuko) stand side by side. Swimmers, fishermen, Team Skull, workers and Trial Guides
+# keep their spots, as do the maps whose spots come from the file (Routes 1 and 2, the Cemetery).
+import collections  # noqa: E402
+
+_DIRS4 = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}
+
+
+def _tidy_trainers(m, keep=(), pairs=(), respread=False, reach=8, gap=6, faces=None):
+    art = m["art"]
+    H = len(art)
+    ex_ch = set((m.get("exits") or {}).keys())
+    xs = [(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c == "X"]
+    spots = list(zip(xs, m.get("trainer_spots") or []))
+    if not spots:
+        return []
+    def at(x, y):
+        return art[y][x] if 0 <= y < H and 0 <= x < len(art[y]) else "c"
+    def passable(x, y):
+        c = at(x, y)
+        return c not in "coN" and c != "b"
+    def bfs(starts, block=()):
+        dist, par = {}, {}
+        q = collections.deque()
+        for s in starts:
+            dist[s] = 0
+            q.append(s)
+        while q:
+            p = q.popleft()
+            for dx, dy in _DIRS4.values():
+                n = (p[0] + dx, p[1] + dy)
+                if n not in dist and n not in block and passable(*n):
+                    dist[n] = dist[p] + 1
+                    par[n] = p
+                    q.append(n)
+        return dist, par
+    groups = collections.defaultdict(list)
+    for y, r in enumerate(art):
+        for x, c in enumerate(r):
+            if c in ex_ch and c not in '."sXcoN':
+                groups[c].append((x, y))
+    G = list(groups.values())
+    if not G:
+        return []
+    road, seen, d0, done = [], set(), {}, set()
+    for gi, g in enumerate(G):   # (each piece of ground with a way out: the walk between its ways out, else to its far end)
+        if gi in done:
+            continue
+        dg, pg = bfs(g)
+        d0.update(dg)
+        done.add(gi)
+        others = [g2 for gj, g2 in enumerate(G) if gj not in done and any(p in dg for p in g2)]
+        done |= {gj for gj, g2 in enumerate(G) if any(p in dg for p in g2)}
+        targets = [min((p for p in g2 if p in dg), key=lambda p: dg[p]) for g2 in others] or [max(dg, key=dg.get)]
+        for t in targets:
+            out = []
+            while t in pg:
+                out.append(t)
+                t = pg[t]
+            out.append(t)
+            for p in out[::-1]:
+                if p not in seen:
+                    seen.add(p)
+                    road.append(p)
+    roadset = set(road)
+    droad, _ = bfs(road)
+    fixed = [(p, n) for p, n in spots if n in keep]
+    movers = [(p, n) for p, n in spots if n not in keep]
+    partner = {}
+    for a, b in pairs:
+        partner[b] = a
+    placed = {n: p for p, n in fixed}
+    face = {}
+    taken = set(p for p, _ in fixed)
+    walk_all = set(d0)
+    def splits(t):
+        # standing on t would cut the walkable ground in two (a narrow way through)
+        nb = [(t[0] + dx, t[1] + dy) for dx, dy in _DIRS4.values() if passable(t[0] + dx, t[1] + dy) and (t[0] + dx, t[1] + dy) not in taken]
+        if len(nb) <= 1:
+            return False
+        dd, _ = bfs([nb[0]], block=set(taken) | {t})
+        return any(n not in dd for n in nb[1:]) or len(dd) < len(walk_all) - len(taken) - 1 - 2
+    def look(t):
+        best = None
+        for d, (dx, dy) in _DIRS4.items():
+            for k in range(1, 6):
+                q = (t[0] + dx * k, t[1] + dy * k)
+                if not passable(*q):
+                    break
+                if q in roadset:
+                    if best is None or k < best[1]:
+                        best = (d, k)
+                    break
+        return best
+    orig = {nm: p for p, nm in movers}
+    if respread:
+        n = len([1 for _p, nm in movers if nm not in partner])
+        anchors = [road[int((i + 0.5) * len(road) / n)] for i in range(n)] if n else []
+        it = iter(anchors)
+        movers = [((next(it) if nm not in partner else p), nm) for p, nm in movers]
+    faces = faces or {}
+    def run(t, d):
+        k = 0
+        while passable(t[0] + _DIRS4[d][0] * (k + 1), t[1] + _DIRS4[d][1] * (k + 1)) and k < 8:
+            k += 1
+        return k
+    def ok_as_is(a, nm):
+        if not any((a[0] + dx, a[1] + dy) in d0 for dx, dy in _DIRS4.values()):
+            return False   # (walled in: no way up to them)
+        if nm in partner or any(partner.get(o) == nm for o in partner):
+            return False
+        if a in roadset:
+            return False
+        if any(abs(a[0] - q[0]) + abs(a[1] - q[1]) < gap for o, q in placed.items() if o != nm):
+            return False
+        if any(abs(a[0] - q[0]) + abs(a[1] - q[1]) < gap for q, o in movers if o != nm and q != a and o not in placed):
+            return False
+        return True
+    moved = []
+    for a, nm in movers:
+        if not respread and ok_as_is(a, nm):
+            fd = faces.get(nm)
+            if fd is None or run(a, fd) == 0:
+                lk = look(a)
+                fd = lk[0] if lk else max(_DIRS4, key=lambda d: run(a, d))
+            placed[nm], face[nm] = a, fd
+            taken.add(a)
+            moved.append((a, a, nm, fd))
+            continue
+        if nm in partner and partner[nm] in placed:
+            pa = placed[partner[nm]]
+            fd = face.get(partner[nm], "d")
+            side = [(1, 0), (-1, 0)] if fd in "ud" else [(0, 1), (0, -1)]
+            cand = [(pa[0] + dx, pa[1] + dy) for dx, dy in side]
+            cand = [t for t in cand if at(*t) in '."s' and t not in taken and passable(t[0] + _DIRS4[fd][0], t[1] + _DIRS4[fd][1])]
+            cand = [t for t in cand if t not in roadset and not splits(t)] or [t for t in cand if not splits(t)]
+            if cand:
+                t = cand[0]
+                placed[nm], face[nm] = t, fd
+                taken.add(t)
+                moved.append((a, t, nm, fd))
+                continue
+        best = None
+        for R in ((reach, reach * 2, reach * 4) if respread else (reach,)):
+            for y in range(a[1] - R, a[1] + R + 1):
+                for x in range(a[0] - R, a[0] + R + 1):
+                    t = (x, y)
+                    if at(x, y) not in '."s' or t in roadset or t in taken or t not in d0:
+                        continue
+                    dist = abs(x - a[0]) + abs(y - a[1])
+                    if dist > R:
+                        continue
+                    if any(abs(x - q[0]) + abs(y - q[1]) < gap for q in placed.values()):
+                        continue
+                    lk = look(t)
+                    if not lk:
+                        lk = (max(_DIRS4, key=lambda d: run(t, d)), 9)   # (no road in view: looking along the open ground)
+                        if run(t, lk[0]) < 3:
+                            continue
+                    sc = dist + 2 * abs(lk[1] - 2) + (1 if at(x, y) == '"' else 0)
+                    if best is None or sc < best[0]:
+                        if not splits(t):
+                            best = (sc, t, lk[0])
+            if best:
+                break
+        if best is None:
+            lk = look(a)
+            fd = lk[0] if lk else (faces.get(nm) if faces.get(nm) and run(a, faces[nm]) else max(_DIRS4, key=lambda d: run(a, d)))
+            placed[nm], face[nm] = a, fd
+            taken.add(a)
+            moved.append((a, a, nm, fd))
+            continue
+        _sc, t, fd = best
+        placed[nm], face[nm] = t, fd
+        taken.add(t)
+        moved.append((a, t, nm, fd))
+    return [(orig[n], t, n, f) for _a, t, n, f in moved], road
+
+
+_TIDY_KEEP_WORDS = ("Swimmer ", "Surfer ", "Fisherman ", "Team Skull Grunt", "Worker ", "Trial Guide ")   # (classes: the name's start)
+_TIDY_PAIRS = [("Preschooler Isa", "Preschooler Nico"), ("Rising Star Lauren", "Rising Star Justin"),
+               ("Black Belt Douglas", "Dancer Cara"), ("Veteran Tsunekazu", "Veteran Nobuko")]
+_TIDY_RESPREAD = ("PONI_GROVE", "PONI_PLAINS", "PONI_COAST", "PONI_GAUNTLET", "PONI_MEADOW")
+_TIDY_MAPS = ("ALOLA_ROUTE_3", "ALOLA_ROUTE_4", "ALOLA_ROUTE_5", "BROOKLET_HILL", "ALOLA_ROUTE_6", "WELA_VOLCANO_PARK",
+              "ALOLA_ROUTE_9", "MEMORIAL_HILL", "AKALA_OUTSKIRTS", "ALOLA_ROUTE_8", "MALIE_GARDEN", "ALOLA_ROUTE_10",
+              "MOUNT_HOKULANI", "ALOLA_ROUTE_11", "ALOLA_ROUTE_12", "BLUSH_MOUNTAIN", "ALOLA_ROUTE_15", "ALOLA_ROUTE_14",
+              "ALOLA_ROUTE_16", "ULAULA_MEADOW", "PONI_WILDS", "ANCIENT_PONI_PATH", "PONI_BREAKER_COAST",
+              "VAST_PONI_CANYON", "PANIOLA_RANCH") + _TIDY_RESPREAD
+_tidied = 0
+_cvr = MAPS["VAST_PONI_CANYON"]["rooms"]
+for _tk, _tm in [(k, MAPS[k]) for k in _TIDY_MAPS] + [("PONI_CAVE_276", _cvr["cave1"]), ("PONI_CAVE_275", _cvr["cave2"]),
+                                                    ("PONI_CAVE_278", _cvr["cave3"])]:
+    _txs = [(x, y) for y, r in enumerate(_tm["art"]) for x, c in enumerate(r) if c == "X"]
+    _tsp = list(zip(_txs, _tm.get("trainer_spots") or []))
+    _tmv = dict(_tm.get("moves") or {})
+    _tkeep = {n for p, n in _tsp if n.startswith(_TIDY_KEEP_WORDS)}
+    _tres = _tidy_trainers(_tm, keep=_tkeep, pairs=_TIDY_PAIRS, respread=False,
+                           faces={n: (_tmv.get("%d,%d" % p) or {}).get("d") for p, n in _tsp})
+    if not _tres:
+        continue
+    _trows = [list(r) for r in _tm["art"]]
+    _tg = GEO[_tk]["rows"]
+    _tout, _tnew = [], {}
+    for (a, t, n, fd) in _tres[0]:
+        _old = _tmv.pop("%d,%d" % a, None) or {"m": "face", "s": 3}
+        _trows[a[1]][a[0]] = _tg[a[1]][a[0]] if _tg[a[1]][a[0]] in '."s' else "."
+        if all(_trows[a[1] + dy][a[0] + dx] == "c" for dx, dy in _DIRS4.values()
+               if 0 <= a[1] + dy < len(_trows) and 0 <= a[0] + dx < len(_trows[a[1] + dy])):
+            _trows[a[1]][a[0]] = "c"   # (a walled-in spot stays shut)
+        _old = dict(_old, d=fd or _old.get("d", "d"))
+        _tnew[t] = _old
+        _tout.append((t[1], t[0], n))
+        _tidied += (a != t)
+    for t, mv in _tnew.items():
+        _trows[t[1]][t[0]] = "X"
+        _tmv["%d,%d" % t] = mv
+    for p, n in _tsp:   # (the kept ones)
+        if n in _tkeep:
+            _tout.append((p[1], p[0], n))
+    _tm["art"] = ["".join(r) for r in _trows]
+    _tm["trainer_spots"] = [n for _y, _x, n in sorted(_tout)]
+    _tm["moves"] = _tmv
+print("  (route and cave trainers: %d re-stood beside their roads)" % _tidied)
+
+# Swimmers, Fishermen and a trainer on a rock out at sea who stood facing a wall or a rock: turned to the water (a Fisherman
+# to the water beside him, else the widest open way). Not the file's own (Routes 1, 2, the Cemetery: the game's facing - a
+# mourner faces the grave), Team Skull's gate guards or the tunnel's Workers (at the rock face).
+_turned = 0
+for _tk in [k for k in MAPS if k in GEO and k not in ("ALOLA_ROUTE_1", "ALOLA_ROUTE_2", "HAUOLI_CEMETERY")]:
+    _tm = MAPS[_tk]
+    _ta = _tm["art"]
+    _tmv = _tm.get("moves") or {}
+    _txs = [(x, y) for y, r in enumerate(_ta) for x, c in enumerate(r) if c == "X"]
+    for (_x, _y), _n in zip(_txs, _tm.get("trainer_spots") or []):
+        _mv = _tmv.get("%d,%d" % (_x, _y))
+        if _n.startswith(("Team Skull Grunt", "Worker ")) or not _mv or _mv.get("m") != "face":
+            continue
+        def _ch(u, v, _ta=_ta):
+            return _ta[v][u] if 0 <= v < len(_ta) and 0 <= u < len(_ta[v]) else "c"
+        _d = _DIRS4.get(_mv.get("d"), (0, 1))
+        if _ch(_x + _d[0], _y + _d[1]) in '."soX':
+            continue
+        def _ray(d, _x=_x, _y=_y, _ch=_ch):
+            k = 0
+            while k < 8 and _ch(_x + _DIRS4[d][0] * (k + 1), _y + _DIRS4[d][1] * (k + 1)) in '."so':
+                k += 1
+            return k
+        _sea = [d for d in _DIRS4 if _ch(_x + _DIRS4[d][0], _y + _DIRS4[d][1]) == "o"]
+        _mv["d"] = _sea[0] if _n.startswith("Fisherman ") and _sea else max(_DIRS4, key=_ray)
+        _turned += 1
+print("  (trainers turned from a wall: %d)" % _turned)
+# Diglett's Tunnel's Worker Frank stood shut in the rock (his only way up was through the worker beside him): a step down
+# the side passage, looking up it.
+_move_spot(MAPS["DIGLETTS_TUNNEL"], "Worker Frank", (89, 34), "DIGLETTS_TUNNEL")
+MAPS["DIGLETTS_TUNNEL"]["moves"]["89,34"]["d"] = "u"
+_dta = MAPS["DIGLETTS_TUNNEL"]["art"]
+if all(_dta[32 + v][90 + u] == "c" for u, v in ((1, 0), (-1, 0), (0, -1))):
+    _dta[32] = _dta[32][:90] + "c" + _dta[32][91:]   # (his old spot back to rock)

@@ -385,7 +385,7 @@ BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
 check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
       f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
 pk = _bb.pick(g, "HORSESHOE_PLAINS")
-check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
+check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.jpg"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
 check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
 
 print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
@@ -410,4 +410,20 @@ for _tod, _want in (("", "ha_fi_area01_day"), ("eve", "ha_fi_area01_day"), ("nig
 (setattr(g.assets, "time_of_day", _tod0) if _tod0 else g.assets.__dict__.pop("time_of_day", None))
 check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
       "the Galaxy Hall and the clans' tents their own themes")
+print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the water, no sea Pokemon on land)")
+# (kanto_maps' scan: a figure's own tile (N) hides its ground, so its four neighbours decide; Water and Flying kinds may
+# be over the water, and Unown float)
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_HK = set(json.load(open("assets/hisui_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_mon_wrong, _seen_mons = ls_mons(sorted(k for k in _tm if k in _HK or k.startswith("HISUI_")), _tm,
+                                 sea_only=LS_SEA_ONLY - {120, 121, 382, 489, 490})   # (Hisui: PLA spawns its Phione and Manaphy on Seaside Hollow's dry floor - the room has no pool)
+check(_seen_mons > 100 and not _mon_wrong, f"Hisui: every Pokemon on a map stands on the right ground ({_seen_mons} looked at) {_mon_wrong[:6]}")
+_LL = _tm["LUNKERS_LAIR"]
+_wx = [(x, y) for y, r in enumerate(_LL["art"]) for x, c in enumerate(r) if c == "N"]
+check(_wx and ls_ground(_LL["art"], *_wx[0]) == "land" and _LL["people"][0].get("text") == "A wisp",
+      f"Lunker's Lair's wisp stands on the rock islet's shelf, met from the water - not out on the sea ({_wx})")
+_SHo = _tm["SEASIDE_HOLLOW"]
+_px = [(x, y) for y, r in enumerate(_SHo["art"]) for x, c in enumerate(r) if c == "N"]
+check(_px == [(18, 28)] and ls_ground(_SHo["art"], 18, 28) == "land" and "o" not in "".join(_SHo["art"]),
+      f"Seaside Hollow's three Phione where the file's spawners stand, (20, 40) in the world = (18, 28) on the cave floor - PLA's room has no pool ({_px})")
 print(f"##### {len(fails)} failures")

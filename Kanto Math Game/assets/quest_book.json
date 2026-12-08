@@ -862,5 +862,78 @@
       {"mission": "hisui_db4", "title": "A Trick of the Light", "say": "Two Mais in Jubilife. One leads to the Secret Hollow."},
       {"mission": "hisui_db5", "title": "Daybreak", "say": "Outbreaks in the mountains and the snow, and then a sunrise on Aspiration Hill with Irida."}
     ]}
+  ],
+  "GALAR": [
+    {"title": "A Champion Comes Home", "chapters": [
+      {"mission": "galar_m1", "title": "The Champion Comes Home", "say": "Postwick, and Hop at the door. Down Route 1 to Wedgehurst, where the Champion steps off the train to a crowd."},
+      {"mission": "galar_m2", "title": "A Partner from Leon", "say": "Leon's three in Hop's garden: Grookey, Scorbunny and Sobble. Hop takes the one yours beats, and wants a battle at once."}
+    ]},
+    {"title": "The Slumbering Weald", "chapters": [
+      {"mission": "galar_m3", "title": "The Slumbering Weald", "say": "A broken gate, a runaway Wooloo, and a forest full of mist. Something there can't be touched."}
+    ]},
+    {"title": "Wedgehurst and Route 2", "chapters": [
+      {"mission": "galar_m4", "title": "Sonia's Lab", "say": "Sonia's lab in Wedgehurst, and a Pokedex of your own."},
+      {"mission": "galar_m5", "title": "Professor Magnolia", "say": "Leon's Poke Balls on Route 2, Hop's rematch at Professor Magnolia's, and a wish on two falling stars."}
+    ]},
+    {"title": "The Gym Challenge", "chapters": [
+      {"mission": "galar_m6", "title": "The Wild Area", "say": "The train north, and the Wild Area's long walk to Motostoke."},
+      {"mission": "galar_m7", "title": "The Gym Challenge", "say": "A Pokemon Center, a registration desk, Team Yell in the hotel lobby, and the opening ceremony."},
+      {"mission": "galar_m8", "title": "Hop on Route 3", "say": "Hop again, at the edge of Motostoke."},
+      {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym. Bede is in the mine."},
+      {"mission": "galar_m10", "title": "Milo's Gym Mission", "say": "A field of Wooloo to herd through Turffield Stadium, then Milo on the pitch."},
+      {"mission": "galar_m11", "title": "The Turffield Geoglyph", "say": "Sonia on the hill behind Turffield, and the geoglyph no one can name."}
+    ]},
+    {"title": "The Sea and the Mine", "chapters": [
+      {"mission": "galar_m12", "title": "Route 5", "say": "Route 5 down to the sea: Team Yell on the road, a bike from the Pokemon Nursery's doctor, and Hop on the viaduct."},
+      {"mission": "galar_m13", "title": "Nessa's Gym Mission", "say": "Hulbury's harbour, Chairman Rose, and Nessa at the lighthouse. Her Gym's mission is a maze of water switches."},
+      {"mission": "galar_m14", "title": "The Captain's Table", "say": "Seafood at the Captain's Table with Sonia, Hop and the Chairman."},
+      {"mission": "galar_m15", "title": "Galar Mine No. 2", "say": "Galar Mine No. 2's tunnels: Bede, Team Yell blocking the way, and Kabu at the far end."}
+    ]},
+    {"title": "Fire and Stone", "chapters": [
+      {"mission": "galar_m16", "title": "Marnie", "say": "Back into Motostoke, and Marnie at the Budew Drop Inn: Team Yell's cheers are for her."},
+      {"mission": "galar_m17", "title": "Kabu's Gym Mission", "say": "Three patches of grass and three Gym Trainers, then Kabu on the pitch."},
+      {"mission": "galar_m18", "title": "The Wild Area North", "say": "The Wild Area's northern half, and Bede on the stairs to the Hammerlocke Hills."},
+      {"mission": "galar_m19", "title": "Hammerlocke", "say": "Hammerlocke: the Chairman's stadium tour, Leon in the street, and Sonia in the Vault with Raihan's blessing."}
+    ]},
+    {"title": "Stow-on-Side and Ballonlea", "chapters": [
+      {"mission": "galar_m20", "title": "Route 6", "say": "Route 6's dusty hills, Team Yell twice, and an old woman with a League Card."},
+      {"mission": "galar_m21", "title": "Stow-on-Side", "say": "Stow-on-Side's bazaar, Hop at the stadium stairs, and Opal again."},
+      {"mission": "galar_m22", "title": "Allister's Gym Mission", "say": "A long hall full of tricks and its Gym Trainers, then Allister on the pitch."},
+      {"mission": "galar_m23", "title": "The Mural", "say": "Bede and the old mural. Chairman Rose disqualifies him, and Sonia finds something behind it."},
+      {"mission": "galar_m24", "title": "Opal's Gym Mission", "say": "The Glimwood Tangle's glowing mushrooms, Ballonlea, and Opal's quiz in three rooms."},
+      {"mission": "galar_m25", "title": "Back to Hammerlocke", "say": "Opal's ride to Hammerlocke, where she takes Bede on as her apprentice."}
+    ]},
+    {"title": "Circhester and Spikemuth", "chapters": [
+      {"mission": "galar_m26", "title": "Route 7", "say": "Route 7's old bridge, and Hop on it."},
+      {"mission": "galar_m27", "title": "To Circhester", "say": "Route 8's ruins and the snow of Steamdrift Way, to Circhester and Hop at the stadium."},
+      {"mission": "galar_m28", "title": "Melony's Gym Mission", "say": "Four Gym Trainers and a tricky floor, then Melony on the pitch."},
+      {"mission": "galar_m29", "title": "The Hero's Bath", "say": "Dinner with Hop and Sonia, the Hero's Bath and its old statue, and Hop's battle."},
+      {"mission": "galar_m30", "title": "Route 9", "say": "Team Yell holding up the bike doctor, and a bike that rides on water."},
+      {"mission": "galar_m31", "title": "Outer Spikemuth", "say": "Across Circhester Bay to Spikemuth's shuttered gate, and Marnie."},
+      {"mission": "galar_m32", "title": "Piers", "say": "Spikemuth's street of Team Yell, and Piers at the end of it."},
+      {"mission": "galar_m33", "title": "Leon at Spikemuth", "say": "Leon outside the gate, with seven badges."}
+    ]},
+    {"title": "The Dragon and the Cup", "chapters": [
+      {"mission": "galar_m34", "title": "The Route 9 Tunnel", "say": "The tunnel off Route 7, and Hop waiting at it."},
+      {"mission": "galar_m35", "title": "Raihan's Gym Mission", "say": "Professor Magnolia at Hammerlocke Stadium, Raihan's Double Battles, and the eighth badge."}
+    ]},
+    {"title": "The Champion Cup", "chapters": [
+      {"mission": "galar_m36", "title": "Route 10", "say": "A new coat outside the stadium, and the train up snowy Route 10."},
+      {"mission": "galar_m37", "title": "The Semifinals", "say": "Wyndon, the semifinals against Marnie and Hop, and Leon on the pitch."},
+      {"mission": "galar_m38", "title": "Rose Tower", "say": "Team Yell on Wyndon's streets, then up Rose Tower floor by floor to the Chairman."},
+      {"mission": "galar_m39", "title": "The Finals", "say": "Four Gym Leaders in a row in the finals - then the sky turns red."}
+    ]},
+    {"title": "The Darkest Day", "chapters": [
+      {"mission": "galar_m40", "title": "The Hero's Sword and Shield", "say": "Sonia in Postwick, and the shrine deep in the Slumbering Weald: a rusted sword and shield."},
+      {"mission": "galar_m41", "title": "The Darkest Day", "say": "The Energy Plant, Chairman Rose, and Eternatus on the summit."},
+      {"mission": "galar_m42", "title": "The Champion", "say": "The final at last: you and Leon, for the title of Champion."}
+    ]},
+    {"title": "The Sword and Shield Brothers", "chapters": [
+      {"mission": "galar_m43", "title": "Sword and Shield", "say": "A Master Ball, a gift from Leon, and Hop in the Weald - then two brothers at the altar who say they're Galar's true kings."},
+      {"mission": "galar_m44", "title": "Power Spots", "say": "Sonia's Power Spot Detector, wild Dynamax Pokemon in three stadiums, and the Wishing Stars stolen from her lab."},
+      {"mission": "galar_m45", "title": "The Stadiums in Danger", "say": "Four more stadiums, Bede wanting a battle, and Yamper opening the Energy Plant's lift."},
+      {"mission": "galar_m46", "title": "The Legends Return", "say": "Shielbert in the plant, Zacian maddened on the roof, and Zamazenta crowned."},
+      {"mission": "galar_m47", "title": "Rivals Forever", "say": "Hop's last battle as your rival, and the dream he finds instead."}
+    ]}
   ]
 }

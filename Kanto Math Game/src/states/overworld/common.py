@@ -149,6 +149,10 @@ def _fill_names(game, text):
     if "{" in text and getattr(game, "story_manager", None) is not None and str(game.story_manager.get_current_region() or "") == "UNOVA":
         from src.world import unova_version as _uv   # (Black 2 or White 2's names: {legend}, {kyurem}, {city}...)
         text = _uv.fill(game.story_manager, text)
+    if "{" in text and getattr(game, "story_manager", None) is not None and str(game.story_manager.get_current_region() or "") == "PALDEA":
+        from src.world import paldea_version as _pv   # (Scarlet or Violet's names: {legend}, {academy}, {professor}...; 12-06)
+        for k, v in sorted(_pv.words(game.story_manager).items(), key=lambda kv: -len(kv[0])):
+            text = text.replace("{" + k + "}", v)
     if "{kanto_" in text:  # Mew's hint: Kanto species #1-150 only (other regions don't count)
         caught = game.story_manager.kanto_caught_count()
         text = text.replace("{kanto_caught}", str(caught)).replace("{kanto_missing}", str(150 - caught))
@@ -492,6 +496,11 @@ def _run_story_event(state, key, check, show):
     if ev.get("battle"):
         from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
         t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
+        if ev.get("quiz") and not story.story_flags.get(ev.get("quiz_flag") or "quiz_done"):   # (questions first, then the battle:
+            area = story.current_area_key                                                      #  Opal's Gym Trainers, Shield 12-07)
+            _run_quiz(state, ev, lines, show, done=lambda out: game.change_state(
+                _start_event_battle(game, area, dict(t_info, _intro_lines=out or None), flag)))
+            return
         game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
         return
     if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
@@ -939,6 +948,9 @@ def _run_story_event(state, key, check, show):
     if ev.get("quiz"):  # HGSS's Dragon Shrine: the Elder's questions, one menu each ({"q", "options", "right"}); answered,
         _run_quiz(state, ev, lines, show)   #  "quiz_flag" is set (and "<quiz_flag>_perfect" when all were right the first time)
         return
+    if ev.get("barrage") and hasattr(state, "barrage_start"):   # (Team Star's Star Barrage, Paldea 12-07: their base's Pokemon
+        state.barrage_start(ev["barrage"], intro=_resolve_lines(game, lines))   #  at you three at a time, on the clock -
+        return                                                                    #  wild_walkup.barrage_start)
     if ev.get("give_badge"):  # a badge given outside its Gym's battle (HGSS: Clair's Rising Badge, at the Dragon Shrine)
         lines += _give_badge(game, ev["give_badge"])
     if ev.get("tutor"):  # a move tutor (Pacifidlog's Explosion man): {"move", "like": a TM move whose learners can learn it too,
@@ -1451,10 +1463,12 @@ def _give_badge(game, badge):
     return [f"{getattr(game, 'player_name', 'You')} received the {badge.replace('_', ' ').title()} Badge!"]
 
 
-def _run_quiz(state, ev, lines, show):
+def _run_quiz(state, ev, lines, show, done=None):
     """Ask ev["quiz"]'s questions one menu at a time, then show ev["after"] lines (and give ev["give_badge"]).
     Only the first time through counts for "<quiz_flag>_perfect" (HGSS: the Dratini knows Extreme Speed).
-    "must_be_right": any wrong answer shows ev["wrong"] and sets nothing, so it can be asked again (Platinum's clowns)."""
+    "must_be_right": any wrong answer shows ev["wrong"] and sets nothing, so it can be asked again (Platinum's clowns).
+    done(lines): called with the closing lines instead of showing them (a battle follows: Opal's Gym). "after_right" /
+    "after_wrong": the closing lines when every answer was right / not."""
     from src.states.systems.pick_list import PickListState
     game = state.game
     story = game.story_manager
@@ -1469,10 +1483,13 @@ def _run_quiz(state, ev, lines, show):
             if not story.story_flags.get(flag):
                 story.story_flags[flag + "_perfect"] = all(right)
             story.story_flags[flag] = True
-            out = _resolve_lines(game, ev.get("after") or [])
+            out = _resolve_lines(game, ev.get("after_right" if all(right) else "after_wrong") or ev.get("after") or [])
             if ev.get("give_badge"):
                 out += _give_badge(game, ev["give_badge"])
             out += _resolve_lines(game, ev.get("after_badge") or [])
+            if done:
+                done(out)
+                return
             show(out or ["..."])
             return
         q = qs[i]
@@ -1780,6 +1797,10 @@ def _draw_season_hud(game, screen, area_key, x, y=HUD_INFO_Y):
         lines.append(label)
     if getattr(game.story_manager, "repel_routes", 0) > 0:
         lines.append((f"Repel: {game.story_manager.repel_routes} routes left", WHITE))
+    from src.world import meals as _meals   # (a meal's power going, 12-07)
+    _ml = _meals.hud_line(game.story_manager)
+    if _ml:
+        lines.append((_ml, WHITE))
     lines += [(line, GOLD) for line in guide.cached(game, "hud")]  # where to go next
     if not lines:
         return

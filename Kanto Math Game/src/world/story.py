@@ -91,6 +91,7 @@ class StoryManager:
         self.battle_style = "TRADITIONAL"  # Options: or "OVERWORLD" (Jordan, 11-07: trainer battles drawn on the map)
         self.tracked_mission = None  # the Journal mission the route guide points to (None: the first story one)
         self.repel_routes = 0        # routes a Repel still keeps wild Pokemon away on
+        self.meal = None             # a meal's power going (src/world/meals.py: Paldea's restaurants, 12-07)
         self.selected_ball = None    # the ball you throw (catching.selected)
 
     # ---- Regional storage --------------------------------------------------------------
@@ -1115,6 +1116,8 @@ class StoryManager:
 
     def has_badge(self, name):
         """True if a badge with this name was earned in any region ("COAL", "Coal_Badge"...)."""
+        if isinstance(name, (list, tuple)):   # (any of them: a Gym that differs by version - Galar's Stow-on-Side, Circhester; 12-06)
+            return any(self.has_badge(n) for n in name)
         from src.world.hms import _norm
         want = _norm(name)
         return any(_norm(b) == want for earned in self.badges.values() for b in earned)
@@ -1369,6 +1372,7 @@ class StoryManager:
         if area not in self.defeated_trainers:
             self.defeated_trainers[area] = set()
         self.defeated_trainers[area].add(index)
+        self.story_flags["trainer_wins"] = int(self.story_flags.get("trainer_wins", 0)) + 1   # (every win, rematches too: Galar's Spiritomb, 12-07)
         self.sync_trainer_flags(area)   # (a door that opens once its guards are beaten: the Rocket Hideout's B4F)
         self.story_flags.setdefault("trainers_beaten_on", {}).setdefault(area, {})[str(index)] = self._today()
 
@@ -1583,9 +1587,11 @@ class StoryManager:
                 ("GRASS_BADGE", "GALAR_MAP"),
                 ("GRASS_BADGE", "FLYING_TAXI"),  # Corviknight taxis run from the start (Sword/Shield)
                 ("FIRE_BADGE", "OLD_ROD"),
-                ("FIGHTING_BADGE", "AMULET_COIN"),
+                ("GHOST_BADGE", "AMULET_COIN"),   # (Shield: Allister, the Ghost Badge)
+                ("FIGHTING_BADGE", "AMULET_COIN"),   # (Sword: Bea, the Fighting Badge - the version pick, Jordan 12-06)
                 ("FAIRY_BADGE", "ROTOM_BIKE"),
-                ("ROCK_BADGE", "SUPER_ROD"),
+                ("ICE_BADGE", "SUPER_ROD"),   # (Shield: Melony, the Ice Badge)
+                ("ROCK_BADGE", "SUPER_ROD"),   # (Sword: Gordie, the Rock Badge)
                 ("DARK_BADGE", "CONTRABAND_PASS"),
                 ("DRAGON_BADGE", "WYNDON_PASS"),
             ],
@@ -1691,7 +1697,7 @@ class StoryManager:
             "game_speed": self.game_speed,
             "battle_style": self.battle_style,
             "tracked_mission": self.tracked_mission,
-            "repel_routes": self.repel_routes, "selected_ball": self.selected_ball,
+            "repel_routes": self.repel_routes, "selected_ball": self.selected_ball, "meal": self.meal,
         }
 
     @staticmethod
@@ -1730,7 +1736,7 @@ class StoryManager:
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "evs": dict(getattr(p, "evs", None) or {}),
-            "ability_slot": getattr(p, "ability_slot", 0), "gender": getattr(p, "gender", "?"),
+            "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None), "gender": getattr(p, "gender", "?"),
             "is_egg": bool(getattr(p, "is_egg", False)), "egg_steps": getattr(p, "egg_steps", 0),
             "tera_type": getattr(p, "tera_type", None), "held_item": getattr(p, "held_item", None),
             "pp": dict(getattr(p, "pp", None) or {}), "pp_ups": dict(getattr(p, "pp_ups", None) or {}),
@@ -1766,6 +1772,8 @@ class StoryManager:
         if p_data.get("size") is not None:   # (an older save's Pokemon: the size rolled as it loads, then kept)
             pokemon.size = int(p_data["size"])
         pokemon.alpha = bool(p_data.get("alpha", False))
+        if p_data.get("mint"):   # (a Mint's nature: items.NATURE_STATS)
+            pokemon.mint = p_data["mint"]
         if "ability_slot" in p_data:  # (older saves: the slot rolled when it loads, then kept)
             pokemon.ability_slot = p_data["ability_slot"]
         if p_data.get("gender", "?") != "?":
@@ -1867,6 +1875,7 @@ class StoryManager:
         self.battle_style = "OVERWORLD" if data.get("battle_style") in ("OVERWORLD", "REALTIME") else "TRADITIONAL"
         self.tracked_mission = data.get("tracked_mission")
         self.repel_routes = data.get("repel_routes", 0)
+        self.meal = data.get("meal") if isinstance(data.get("meal"), dict) else None
         self.selected_ball = data.get("selected_ball")
 
         self.region_stores = {}

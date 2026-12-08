@@ -1,38 +1,17 @@
-# Galar's walked story (12-06): Sword / Shield's opening on Shield's own maps (2 m a tile, rooms 1 m, live 3D), from a
-# new game. The pilot: you wake in Postwick (Mum), Hop outside, Route 1 to Wedgehurst for Leon's arrival, back to Hop's
-# garden for the starter, Hop's first battle; Wedgehurst's Center, shop and rooms. Batch 1: the crash, the Slumbering
-# Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's Poke Balls,
-# its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild Area Station,
-# Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up, Bede), Team Yell at
-# the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3.
+# Galar's walked story, part 1 of 2 (12-06): Sword / Shield's opening on Shield's own maps (2 m a tile, rooms 1 m, live
+# 3D), from a new game. The pilot: you wake in Postwick (Mum), Hop outside, Route 1 to Wedgehurst for Leon's arrival, back
+# to Hop's garden for the starter, Hop's first battle; Wedgehurst's Center, shop and rooms. Batch 1: the crash, the
+# Slumbering Weald (three wild Pokemon, the mist battle you can't win or lose, Leon), Sonia's Pokedex, Route 2 (Leon's
+# Poke Balls, its trainers, Hop's second battle at Magnolia's), the Dynamax Band, Hop's TM, the train. Batch 2: the Wild
+# Area Station, Sonia and Hop, the Wild Area's parts (their own Pokemon), Motostoke (Sonia, Leon's present, sign-up,
+# Bede), Team Yell at the Budew Drop Inn (Hop's tag battle, Marnie), the opening ceremony, Hop's battle by Route 3.
+# Batch 3: the joins (Route 3, the mine's doors, Route 4, Turffield), Bede in the Galar Mine, Milo on Route 4, Turffield's
+# Gym (sign-up, the field, the Leader's game, Milo, the Grass Badge back on the pitch).
+# Batch 4 on: galar_story_2_body.py (Checks 12-06), from the save this part writes at its end (galar_story_lib.py).
 # Maps: dev/builders/town_maps/galar.py; events src/world/story_events.py (galar_*), src/world/galar_story.py.
-# Screenshots dev/checks/out/galar_p*. Only what galar_playthrough can't show, once it exists (Checks, 12-06).
+# Screenshots dev/checks/out/galar_p*. Keep it under ~90 s.
 # Glue after harness_head.py:  bash dev/checks/run.sh galar_story
-import json
-from src.states.overworld.walk_town import WalkTownState as _WTS
-from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
-
-fails = []
-said = []
-
-
-def check(c, m):
-    print(("   ok  " if c else "   FAIL ") + m)
-    if not c:
-        fails.append(m)
-
-
-exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-flags = story.story_flags
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
-
-
-def shot(name):
-    if isinstance(g.current_state, _WTS) or hasattr(g.current_state, "draw"):
-        g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/galar_{name}.png")
-
+exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check, settle, shot, the save: shared with part 2)
 
 print("1) the maps: Shield's own ground, live; the rooms")
 for key in ("POSTWICK", "GALAR_ROUTE_1", "WEDGEHURST", "GALAR_ROUTE_2", "GALAR_ROUTE_2_LAKESIDE", "SLUMBERING_WEALD"):
@@ -55,7 +34,7 @@ check(_tm["WILD_AREA"]["exits"].get("m") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["ex
 
 print("2) a new game in Galar: your room, Mum")
 from src.states.menus import StarterSelectionState as _SSS, region_opening_state
-for _f in [k for k in flags if k.startswith("gl_") or k.endswith("_galar")]:
+for _f in [k for k in flags if k.startswith("gl_") or k.endswith("_galar")] + ["galar_version"]:
     flags.pop(_f, None)
 story.player_team = []
 story.current_area_key = None
@@ -64,6 +43,10 @@ story.starting_region = "GALAR"
 g.rival_name = "Hop"; g.rival_character = "hop"
 st = region_opening_state(g, "GALAR")
 g.change_state(st)
+check(type(st).__name__ == "GalarVersionState", f"a new Galar game asks Sword or Shield first ({type(st).__name__})")
+settle(60)
+if hasattr(st, "choose"):   # (Shield: the story these parts walk; Sword's Gyms are galar_version's)
+    st.choose("SHIELD")
 until(("WalkTownState",), 1500); settle(200)
 t = g.current_state
 check(getattr(t, "area_key", None) == "POSTWICK" and getattr(t, "room", None) == "home",
@@ -138,6 +121,14 @@ from src.world import galar_story as _gs
 t = walked("SLUMBERING_WEALD", (64, 108)); settle(300)
 check(flags.get("gl_weald_in"), f"in through the gate after the Wooloo ({said[:1]})")
 shot("p6_weald")
+from src.world import levels as _lv, version_pools as _vpw   # (12-07, Jordan: the first visit low, as Shield's Lv 2-3)
+_wd = g.loader.area_data["STORY_PROGRESSION"]["SLUMBERING_WEALD"]
+_early = (_lv.canon_area_level(g, "SLUMBERING_WEALD"), _vpw.pool_name(story, _wd, _wd["wild_pool_percentages"]))
+flags["beat_galar_champion"] = True
+_late = (_lv.canon_area_level(g, "SLUMBERING_WEALD"), _vpw.pool_name(story, _wd, _wd["wild_pool_percentages"]))
+flags.pop("beat_galar_champion")
+check(_early == (3, "GALAR_SLUMBERING_WEALD_EARLY_PERCENTAGES") and _late == (47, "GALAR_SLUMBERING_WEALD_PERCENTAGES"),
+      f"the Weald's wild Pokemon: Lv 3 and the early pool now, Lv 47 after the title ({_early}, {_late})")
 for n, (xy, want) in enumerate((((56, 113), (819, 3)), ((41, 124), (821, 4)), ((31, 127), (819, 4))), 1):
     t = walked("SLUMBERING_WEALD", xy); settle(200)
     b = until(("WildBattleState",), 600)
@@ -270,4 +261,50 @@ check(team_of(cur) == [(831, 11), (821, 12), (810, 14)], f"Hop's battle: Wooloo,
 if type(cur).__name__ in BATTLES:
     win(cur)
 check(flags.get("gl_hop_battle_3"), "Hop beaten, Route 3 ahead")
-print(f"##### {len(fails)} failures")
+print("14) batch 3's joins: Route 3 - Motostoke, the Galar Mine's doors, Route 4 - Turffield")
+r3, gm, r4, tf = (_tm[k] for k in ("GALAR_ROUTE_3", "GALAR_MINE", "GALAR_ROUTE_4", "TURFFIELD"))
+check(r3["exits"].get(">") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["exits"].get("<") == "GALAR_ROUTE_3"
+      and _tm["MOTOSTOKE"]["barred"][0]["until"]["condition"] == ["gl_hop_battle_3"], "Route 3 west of Motostoke, open after Hop")
+check(gm["edge_to"].get("29,61") == [9, 1] and gm["edge_to"].get("16,65") == [2, 9] and r3["edge_to"].get("2,9") == [16, 65]
+      and gm["exits"].get("q") == "GALAR_ROUTE_4" and r4["exits"].get("^") == "TURFFIELD", "the mine's doors each lead back by their own")
+_pools = g.loader.area_data["STORY_PROGRESSION"]
+check(all(n in {t["name"] for t in _pools[k]["trainer_pool"]} for k in ("GALAR_ROUTE_3", "GALAR_MINE", "GALAR_ROUTE_4")
+          for n in _tm[k]["trainer_spots"]) and len(r3["trainer_spots"]) == 6 and len(gm["trainer_spots"]) == 4
+      and len(r4["trainer_spots"]) == 6 and not _pools["GALAR_MINE"].get("on_enter_event"),
+      "Shield's trainers where the file stands them, each from the area's own list")
+
+print("15) the Galar Mine: Bede at the far end")
+t = walked("GALAR_MINE", (5, 12)); settle(300)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(577, 13), (574, 15), (856, 16)], f"Bede at the mine's far end: Solosis, Gothita, Hatenna ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check(flags.get("gl_bede_mine"), "Bede beaten")
+shot("p15_mine")
+
+print("16) Route 4: Milo; Turffield: the Gym mission, Milo on the pitch")
+t = walked("GALAR_ROUTE_4", (12, 11)); settle(400)
+check(flags.get("gl_r4_milo"), f"Milo after his Wooloo ({said[-1:]})")
+t = town("TURFFIELD", (32, 28)); settle(60)
+shot("p16_turffield")
+t = town("TURFFIELD", (18, 11), room="stadium")
+ok = talk(t, "Receptionist"); settle(300)
+check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: out onto the mission field ({said[-1:]})")
+shot("p16_field")
+t = town("TURFFIELD", (33, 22), room="gym"); settle(400)
+t = g.current_state
+check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
+check(talk(t, "Gym"), "Milo waits at the centre circle")
+settle(200)
+if hasattr(g.current_state, "on_done"):   # (the Leader's game before the battle, every Gym: counted as won)
+    g.current_state.on_done(True)
+cur = until(BATTLES, 900)
+check(team_of(cur) == [(829, 19), (830, 20)], f"Milo: Gossifleur, Eldegoss ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+check("GRASS" in story.badges.get("GALAR", []) and getattr(g.current_state, "room", None) == "gym_pitch",
+      f"the Grass Badge, back on the pitch ({story.badges.get('GALAR')}, {getattr(g.current_state, 'room', None)})")
+shot("p16_pitch")
+gs_write_save(1)
+if not GS_MAKING:
+    print(f"##### {len(fails)} failures")

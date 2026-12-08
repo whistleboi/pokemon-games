@@ -4,6 +4,7 @@
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
+#        after=<suite> = starts from a save that suite writes: run_par.sh runs them as one job, in order (chains too)
 #   region:<lane> runs every suite with that owner (not the long ones) + walk:<lane>.
 #   alias <old name> <new name(s)>   keeps an old suite name working after a move (the C7 renames, at the end)
 # New suite: add its line here (run.sh lint lists any body without one).
@@ -228,6 +229,7 @@ orre_shadow_parity     orre     forms
 kalos_tools            kalos    canon,report
 kalos_pilot            kalos    story,start
 kalos_live3d           kalos    live3d
+kalos_free             kalos    world,live3d
 kalos_b1               kalos    story
 kalos_b2               kalos    story
 kalos_b3               kalos    story
@@ -390,4 +392,24 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
 galar_live3d           galar    live3d
-galar_story            galar    story,start   # (12-06: Galar walked from a new game - the pilot (Postwick, Route 1, Wedgehurst) + batch 1 (the Weald, Route 2, Magnolia); only what galar_playthrough can't show, once it exists)
+galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
+galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
+galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
+galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; writes part 5's save)
+galar_story_5          galar    story,after=galar_story_4   # (12-06: part 5, batch 9 on (the post-game: the brothers, the stadiums, the heroes, the Battle Tower; Shield then Sword), from part 4's save; new batches here, under ~90 s, then a part 6)
+galar_version          galar    story,after=galar_story_2   # (12-06: the Sword/Shield pick - both picks reach their own Gym Leaders (Bea/Gordie vs Allister/Melony), old saves stay Shield, version wild pools; from part 2's save)
+galar_max_lair         galar    world,battle   # (12-07: the Crown Tundra's Dynamax Adventure - desk, rentals, partners' picks, path map, shared knockouts, catch/swap, keep one; lean, no battle fought out)
+galar_story_6          galar    story,after=galar_story   # (12-07: batch 10, the Isle of Armor at its Gym Challenge levels - the station Slowpoke, the rival, Mustard, the three trials, Kubfu; the post-game set; from part 1's save)
+galar_story_7          galar    story,after=galar_story   # (12-07: batch 11, the Crown Tundra - the train, the three parts and rooms in 3D, Peony, Calyrex and its steed, the Regis, the birds, the Swords of Justice, the Star Tournament; from part 1's save)
+galar_story_8          galar    story,after=galar_story   # (12-07: batch 11's second half - the Regis, the birds, the Swords of Justice, Keldeo, Spiritomb, the Star Tournament; from part 1's save, part 7's flags set; split from part 7 for time)
+galar_cup              galar    world,battle   # (12-07: the Champion tournaments - Shield's teams by version/starter/Star Tournament, the desk, the bracket, a round turn by turn, the prize, a lost run; lean, a fresh game)
+galar_leaders          galar    battle   # (12-07: the eight Gym Leaders started from their pitch (gym_lobby) and fought turn by turn - team, levels, the Dynamax (Piers none), Badge and TM; Shield, then Sword's Bea and Gordie; lean, a fresh game)
+galar_gates            galar    story,gates   # (12-07: every Galar story gate read from the data (walked maps' barred tiles, conditioned ways out, route exits) - opens with what it asks for, shut with any one taken away, each flag set somewhere in Galar; table in dev/checks/out/galar_gates.md; ~6 s)
+canon_species_galar    galar    dex   # (12-07: every Galar dex species (810-898 + extras) in one playthrough, Sword and Shield each: tables, dens, the Max Lair, gifts, trades, events, then the game's own evolutions (items Galar gives or sells) and hatching; fossil halves counted)
+galar_old_saves        galar    story   # (12-07: Jordan's frozen Galar saves (dev/checks/old_saves/galar): the walked one at Motostoke stays Shield, lands and reaches its places; the menu-era Champion loads, is asked the pick, stays Champion; ~17 s)
+galar_centers          galar    look   # (12-07: every Galar Center room is Shield's own with its people: the nurse, the clerks (the big cities' second clerk with its own shelf, Bulbapedia's prices), Hammerlocke's BP exchange, townsfolk at the file's spots; ~10 s)
+galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_handoff/galar_rom_tools swcanon.py export) against our walked maps: standing trainers' teams and levels (doubles as our pairs), hidden items tile by tile; 0 fails; 17 known differences printed as a report, waiting on Galar (Route 9 / Wyndon / Route 8 items swapped, the DLC maps' hidden items, Samuel's Gossifleur); ~23 s)
+
+# paldea (12-07: only Meal Powers is in main; the region's own suites stay on region/paldea till it merges)
+paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
+paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)

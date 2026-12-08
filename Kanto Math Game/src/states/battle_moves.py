@@ -706,7 +706,7 @@ class MoveMechanics:
                 lines.append(f"It broke through {def_label}'s protection!")
             return False, lines
         lines.append(f"{def_label} protected itself!")
-        contact = "contact" in self._flags(name) and self.ab(attacker) != "LONGREACH"
+        contact = self.held_makes_contact(attacker, name) and self.ab(attacker) != "LONGREACH"
         shield = kind if isinstance(kind, str) else "PROTECT"
         if contact and d.get("category") != "STATUS" or (contact and shield == "SPIKY-SHIELD"):
             if shield == "KINGS-SHIELD" and d.get("category") != "STATUS":
@@ -891,7 +891,7 @@ class MoveMechanics:
             gone = "FIRE" if name == "BURN-UP" else "ELECTRIC"
             self._set_types(attacker, [x for x in attacker.types if x != gone] or ["???"])
             lines.append(f"{att_label} burned itself out!" if name == "BURN-UP" else f"{att_label} used up all its electricity!")
-        if name == "CORE-ENFORCER" and survives and self._moved(defender):
+        if name == "CORE-ENFORCER" and survives and self._moved(defender) and not self.held_ability_shield(defender):
             fv["ability"] = "NONE"
             lines.append(f"{def_label}'s Ability was suppressed!")
         if name == "THROAT-CHOP" and survives:
@@ -1697,6 +1697,9 @@ class MoveMechanics:
                  "ASONESPECTRIER", "GULPMISSILE", "ZENMODE"}
         a, b = self.ab(attacker), self.ab(defender)
         v, fv = self.vol(attacker), self.vol(defender)
+        if (name in ("SKILL-SWAP", "ENTRAINMENT", "SIMPLE-BEAM", "WORRY-SEED", "GASTRO-ACID") and self.held_ability_shield(defender)) \
+                or (name in ("SKILL-SWAP", "ROLE-PLAY", "DOODLE") and self.held_ability_shield(attacker)):
+            return [f"The Ability Shield protects its holder's Ability!"]
         if name == "SKILL-SWAP":
             if not a or not b or a in fixed or b in fixed or a in ("WONDERGUARD",) or b in ("WONDERGUARD",):
                 return [FAIL]
@@ -1861,6 +1864,9 @@ class MoveMechanics:
     def mv_mask_form(self, mon):
         """Ogerpon holding a mask (Wellspring, Hearthflame, Cornerstone) is in that mask's form in battle: Grass and
         the mask's type, the mask's Ability, its picture. No mask: the Teal Mask form (Grass, Defiant)."""
+        crown = itemlib.CROWNED.get((int(getattr(mon, "id", 0) or 0), getattr(mon, "held_item", None)))
+        if crown:   # (Zacian / Zamazenta with its Rusted Sword / Shield: its Crowned form - Galar 12-07)
+            return self.mv_crown_form(mon, crown)
         mask = itemlib.OGERPON_MASKS.get(getattr(mon, "held_item", None))
         if int(getattr(mon, "id", 0) or 0) != OGERPON or not mask:
             return []
@@ -1883,6 +1889,23 @@ class MoveMechanics:
                     if img is not None and cur is not None:
                         setattr(mon, attr, pygame.transform.scale(img, cur.get_size()))
         return []
+
+    def mv_crown_form(self, mon, crown):
+        """Its Crowned form for this battle (forms.apply_form: stats, types, picture; put back by forms.revert_form as the
+        battle ends), Iron Head turned into Behemoth Blade / Bash while it lasts."""
+        from src.pokemon import forms
+        if forms.is_changed(mon):
+            return []
+        old = mon.display_name.upper()
+        forms.apply_form(self.game.assets, mon, crown)
+        mon._form_state["moves"] = list(mon.moves or [])
+        if mon.moves and "IRON-HEAD" in mon.moves:
+            mon.moves = [crown["move"] if m == "IRON-HEAD" else m for m in mon.moves]
+            pp = getattr(mon, "pp", None)
+            if isinstance(pp, dict) and "IRON-HEAD" in pp:
+                pp[crown["move"]] = pp["IRON-HEAD"]
+        item = forms.item_label(mon.held_item).upper()
+        return [f"{old}'s {item} began to glow!", f"{old} took its Crowned form!"]
 
     def mv_redirect(self, attacker, defender, name, d):
         """Snatch and Magic Coat: (user, target, lines) the status move really runs with."""

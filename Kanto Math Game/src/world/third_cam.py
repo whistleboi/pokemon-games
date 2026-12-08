@@ -17,6 +17,7 @@ Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes an
 import math
 
 TURN = 0.16   # (how far the camera swings toward behind you each frame)
+FREE_TURN = 0.3   # (free movement's smooth turning: the camera keeps up closer behind the way you head - free_move, 12-07)
 
 
 def fixed(game, area_key, indoor=False):
@@ -55,9 +56,12 @@ def goal(face):
 
 def yaw(state, face, snap=False):
     """The camera's yaw now, swung a step from where it was toward behind face (kept on state._tp_yaw)."""
-    g = goal(face)
+    fh = getattr(state, "_fh", None)   # (free movement on a route: the way you head, any angle - src/world/free_move.py;
+    if fh is not None and tuple(face or ()) != getattr(state, "_fh_face", None):   #  turned since by a tile step: that way)
+        fh = None
+    g = fh if fh is not None else goal(face)
     cur = getattr(state, "_tp_yaw", None)
-    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * TURN
+    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * (FREE_TURN if fh is not None else TURN)
     state._tp_yaw = cur
     return cur
 
@@ -107,3 +111,54 @@ def facing(face, yaw_deg):
     wx, wz = face
     dx, dy = wx * math.cos(a) - wz * math.sin(a), wx * math.sin(a) + wz * math.cos(a)
     return (1 if dx > 0 else -1, 0) if abs(dx) >= abs(dy) else (0, 1 if dy > 0 else -1)
+
+
+# ---------------------------------------------------------------------------------------- the camera turned N / E / S / W
+# 12-06, Jordan: "have the camera able to orient along NSEW. give a button for it, this would allow the camera to swing
+# when in tight corners. this camera mode should be for the open world free movement switch games. the gba/ds/3ds should
+# not change." So only Legends: Arceus's Hisui and Scarlet's Paldea. The game's own camera turns freely with the right
+# stick (Scarlet's field_camera: RotationTurn 90 degrees a second, kanto_handoff/paldea_rom_tools/svbfbs.py cameras); here a
+# button (or C) turns it a quarter at a time, clockwise. In a town or a room (fixed()) the camera looks that way and the
+# arrows go by the screen, up away from the camera; on a route it stays behind you, turned by that much more.
+SWING_REGIONS = {"HISUI", "PALDEA"}
+SWING_EASE = 0.22   # (how far the shown turn moves toward the chosen one each frame)
+SWING_NAMES = {0: "N", 270: "E", 180: "S", 90: "W"}   # (a yaw of -90 looks east: goal((1, 0)))
+
+
+def can_swing(game):
+    """The camera can be turned here (an open-world Switch region: SWING_REGIONS)."""
+    try:
+        return str(game.story_manager.get_current_region()).upper() in SWING_REGIONS
+    except AttributeError:
+        return False
+
+
+def swing(state):
+    """Turn the camera a quarter, clockwise: looking north -> east -> south -> west."""
+    state._cam_swing = (getattr(state, "_cam_swing", 0) - 90) % 360
+
+
+def swing_name(state):
+    return SWING_NAMES.get(getattr(state, "_cam_swing", 0) % 360, "N")
+
+
+def swung(state, game):
+    """The yaw (degrees) the camera is turned by now, eased toward the chosen quarter; 0 where it can't turn."""
+    goal_deg = getattr(state, "_cam_swing", 0) if can_swing(game) else 0
+    cur = getattr(state, "_cam_swing_shown", None)
+    cur = goal_deg if cur is None else cur + ((goal_deg - cur + 540) % 360 - 180) * SWING_EASE
+    if abs((goal_deg - cur + 540) % 360 - 180) < 0.5:
+        cur = goal_deg
+    state._cam_swing_shown = cur
+    return cur
+
+
+def look_face(state, game):
+    """The map way the camera looks along when turned (north (0, -1) unturned): for the arrows in a town or a room."""
+    s = (getattr(state, "_cam_swing", 0) if can_swing(game) else 0) % 360
+    return {0: (0, -1), 270: (1, 0), 180: (0, 1), 90: (-1, 0)}.get(s, (0, -1))
+
+
+def fixed_way(state, game, way):
+    """An arrow (a way on screen) in a town or a room -> the map way: up is away from the camera, as it is turned."""
+    return key_way(look_face(state, game), way) if way and any(way) else way

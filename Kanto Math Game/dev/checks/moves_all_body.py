@@ -929,6 +929,8 @@ def gifts(area, region):
     out = {}
     for o in (a.get("route_menu") or []) + (a.get("explore_options") or []):
         out.update((o.get("event") or {}).get("gift_item") or {})
+    for t in a.get("trainer_pool") or []:   # (a trainer's win reward: Alola batch 9 gives Ula'ula Meadow's Flame Orb as Golfer Dean's, bbbdbebea)
+        out.update({k: v for k, v in ((t.get("rewards") or {}) if isinstance(t, dict) else {}).items() if k != "balls"})
     return out
 
 
@@ -937,8 +939,11 @@ _rmi = _json.load(open("assets/town_maps.json", encoding="utf-8"))["REVERSAL_MOU
 _rm_balls = [o for m in [_rmi] + [sm["map"] for sm in _rmi.get("story_maps") or []] for r in (m.get("rooms") or {}).values()
              for p in r.get("people") or [] for o in (p if isinstance(p, list) else [p])
              if isinstance(o, dict) and set(((o.get("event") or {}).get("gift_item") or {})) & {"FLAME_ORB", "TOXIC_ORB"}]
+_wyn = _json.load(open("assets/town_maps.json", encoding="utf-8"))["WYNDON"]   # (Galar's: the walked stadium lobby's ball, 12-07)
+_wy_balls = {k for r in (_wyn.get("rooms") or {}).values() for p in r.get("people") or [] for o in (p if isinstance(p, list) else [p])
+             if isinstance(o, dict) for k in ((o.get("event") or {}).get("gift_item") or {})}
 check({"FLAME_ORB", "TOXIC_ORB"} <= {k for o in _rm_balls for k in o["event"]["gift_item"]} and "FLAME_ORB" in gifts("ULAULA_MEADOW", "alola")
-      and "TOXIC_ORB" in gifts("RESOLUTION_CAVE", "alola") and {"FLAME_ORB", "TOXIC_ORB"} <= set(gifts("WYNDON", "galar"))
+      and "TOXIC_ORB" in gifts("RESOLUTION_CAVE", "alola") and {"FLAME_ORB", "TOXIC_ORB"} <= _wy_balls
       and {e["item"] for e in _d["paldea"]["LEVINCIA"]["extra_stock"]} == {"FLAME_ORB", "TOXIC_ORB"},
       "Flame / Toxic Orb: Reversal Mountain, Ula'ula Meadow, Resolution Cave, Wyndon Stadium, Levincia's shop")
 check({"WELLSPRING_MASK", "HEARTHFLAME_MASK", "CORNERSTONE_MASK"} <= set(gifts("KITAKAMI", "paldea")),

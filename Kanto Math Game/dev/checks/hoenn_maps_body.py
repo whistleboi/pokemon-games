@@ -3314,6 +3314,7 @@ for _k6, _came6 in (("HOENN_ROUTE_107", "DEWFORD_TOWN"), ("HOENN_ROUTE_129", "HO
     check(_ok_down and _no_btn and _stayed and st.run.index == 0 and _in6(tuple(st.run.player), _lk6["up"])
           and len(_bed6["hidden"]) >= 2 and _bed6.get("pool") == "HOENN_SEABED_SEAWEED_PERCENTAGES",
           f"{_k6}: Dive from a dark patch to its own sunlit patch {_down6}, no coming up off the sunlit tiles, back up in the patch {st.run.player}")
+_md6 = story.mirage_day; story.mirage_day = lambda day=None: False   # (not a Mirage day: on one Route 130 is Mirage Island's map, 12-06)
 st = open_map("HOENN_ROUTE_129", "HOENN_ROUTE_128")
 st.run.jump_floor(1, (1, 25)); _calm(st)
 _row6 = next(y for y in range(13, 38) if _tm6["HOENN_ROUTE_129"]["floors"][1]["art"][y][0] == "<" and st.run.floor.walkable(1, y) and not st.run.floor.mover_at(1, y))
@@ -3326,6 +3327,7 @@ for _ in range(400):
 frames(2)
 check(getattr(g.current_state, "area_key", None) == "HOENN_ROUTE_130" and g.current_state.run.index == 1,
       f"Route 129's seabed runs on into Route 130's: you stay on the seabed ({getattr(g.current_state, 'area_key', None)})")
+story.mirage_day = _md6
 story.inventory.clear(); story.inventory.update(_inv6)
 
 # ---- H7 (Jordan 11-24, DECISIONS #25): the last route buildings walked inside, from Emerald's maps (h_h7_rooms.py), and

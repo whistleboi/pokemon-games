@@ -475,6 +475,18 @@ _jump = [(k, o.get("target_area")) for k in _sin for o in _prog[k].get("route_me
                                                               for v in (f.get("exits") or {}).values()}   # (a gatehouse's far door counts: the Frontier's gate, 11-22)
          and o["target_area"] in _tm and o["target_area"] in _sin]   # (a trip to another region is no jump: the Rift to Hisui, 12-01)
 check(not _jump, f"the area data lists no jump between two mapped places that aren't joined on the maps {_jump[:6]}")
+# Swimmers in the water, everyone else on land (Jordan 12-06, to Kanto: "swimming trainers and pokemon cannot be on land, and vice
+# versa"; kanto_maps' scan). A trainer's own spot (X) hides its ground, so its four neighbours decide. Platinum's Tubers walk the
+# beaches (pt_beachboy / pt_beachgirl: on foot in a float ring; Routes 213, 219, 222, their spots from Platinum's own people), so
+# they may stand on the sand; Swimmers must be in the sea, any other trainer out of it. Pokemon standing on a map: no sea-only
+# kind on land, no land kind out on the sea (Water and Flying ones may).
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
+_cls12 = ls_pool_classes()
+_wrong12, _seen12 = ls_trainers(_sin, _tm, cls=lambda k, w: _cls12.get(k, {}).get(w, "") or w.split(" ")[0].upper(),
+                                swim=("SWIMMER",), free=("TUBER",))
+check(_seen12 > 300 and not _wrong12, f"Sinnoh: every Swimmer in the water, every other trainer out of it ({_seen12} trainers) {_wrong12[:6]}")
+_monw12, _ = ls_mons(_sin, _tm)
+check(not _monw12, f"Sinnoh: no sea Pokemon standing on land and no land Pokemon out on the sea {_monw12[:6]}")
 _sv = dict(story.story_flags); _team = list(story.player_team)
 story.story_flags.pop("received_starter_sinnoh", None)
 t = town("TWINLEAF_TOWN", None)
@@ -1809,10 +1821,13 @@ _again = str(r.run.floor.decor.get((12, 30), "")).startswith("box:")
 r._push_box((12, 30), 1, 0)
 r.run.jump_floor(6, (11, 19)); frames(r, 3); r._place_boxes()
 _t = (10, 19)
+for _q in range(8):   # (Checks 12-07: a floor item lying on the boulder's line stops it - 1 run in 30 under the hub's guard; the
+    r.run.floor.items.pop((_t[0] - 1 - _q, 19), None)   #  passage is two wide, so a player steps round and picks it up first)
+_pushed = []
 for _q in range(7):                                             # (west along the passage to its own pit, then north into it)
-    r._push_box(_t, -1, 0); _t = (_t[0] - 1, _t[1])
-r._push_box(_t, 0, -1)
-_right = bool(story.story_flags.get("dw_mesprit_pit")) and story.story_flags.get("dw_mesprit_dropped")
+    _pushed.append(r._push_box(_t, -1, 0) is not False); _t = (_t[0] - 1, _t[1]) if _pushed[-1] else _t
+r._push_box(_t, 0, -1) if all(_pushed) else None
+_right = all(_pushed) and bool(story.story_flags.get("dw_mesprit_pit")) and story.story_flags.get("dw_mesprit_dropped")
 _shut = str(r.run.floor.decor.get((21, 38), "")).startswith("barrier:")
 check(_b5 and _drop and _land and _back and _again and _right and _shut,
       f"Distortion World: Mesprit's boulder pushed off B5F falls to B6F; a wrong pit sends it back to B5F, its own pit holds it; the way down waits for all three ({_b5}, {_drop}, {_land}, {_back}, {_again}, {_right}, {_shut})")

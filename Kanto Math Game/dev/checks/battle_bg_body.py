@@ -112,13 +112,17 @@ check(b.background is not None, "background_image given as a path loads")
 print("platforms under both sides where the region's own scenes have none (12-06: Kalos, Alola, Hisui; DS-style)")
 from src.world import battle_bg as _B
 from src.vfx import animations as _an
-for _reg, _f in (("ALOLA", "kusa1.png"), ("KALOS", "kusa.png"), ("HISUI", "HORSESHOE_PLAINS.png")):
-    _p = os.path.join(_B.folder(g, _reg), _f)
+def _pic(reg, stem):   # (12-07: the HD pictures are JPGs; a branch may still have the old PNGs)
+    return next((q for q in (os.path.join(_B.folder(g, reg), stem + e) for e in (".jpg", ".png")) if os.path.isfile(q)), stem)
+
+
+for _reg, _f in (("ALOLA", "kusa1"), ("KALOS", "kusa"), ("HISUI", "HORSESHOE_PLAINS")):
+    _p = _pic(_reg, _f)
     check(_B.wants_platforms(g, _p), f"{_reg}: platforms drawn on its own pictures")
 _sp = os.path.join(_B.folder(g, "SINNOH"), sorted(f for f in os.listdir(_B.folder(g, "SINNOH")) if f.endswith(".png"))[0])
 check(not _B.wants_platforms(g, _sp), "Sinnoh: Platinum's own platforms, none drawn over them")
 story.enter_region("ALOLA")
-_p = os.path.join(_B.folder(g, "ALOLA"), "kusa1.png")
+_p = _pic("ALOLA", "kusa1")
 b = TrainerBattleState(g, [mk(19)], trainer_class="YOUNGSTER", trainer_name="Joey", area_name=story.current_area_key, background_image=_p)
 _plain = pygame.transform.scale(pygame.image.load(_p).convert(), b.background.get_size())
 _fx, _fy = _an.feet_spot(g, "opponent")

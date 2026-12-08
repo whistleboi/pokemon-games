@@ -41,7 +41,7 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
             from src.dungeon import live3d
@@ -65,6 +65,12 @@ class RouteLive:
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
+        _c = getattr(self, "_climb", None)
+        if _c:   # (you, on the ladder or walking to it: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            _f = _lc.feet(_c)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _lc.height(_c)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -91,16 +97,23 @@ class RouteLive:
 
     def _dl_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_climb", None):   # (to, up or down the lighthouse's ladder)
+            from src.world import ladder_climb as _lc
+            return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
-        return fx + (tx - fx) * k, fy + (ty - fy) * k
+        from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
+        return _fm.feet(self, fx + (tx - fx) * k, fy + (ty - fy) * k, self.run.player, self.anim, self.anim_from, STEP_FRAMES)
 
     def _dl_cam(self):
         """Black 2's camera for this place, following you (a moving strip's zoom and pan, a scene's look elsewhere)."""
         from src.dungeon import live3d
         sc, _cam = self._dl_live()
         c = [float(v) for v in sc.cam]
+        if getattr(self, "_climb", None):   # (the climb: looking at you through the building's cut-away front, 12-06)
+            from src.world import ladder_climb as _lc
+            return _lc.cam(self, sc, live3d)
         focus = getattr(self, "_cam_focus", None)
         fx, fy = focus if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
@@ -110,10 +123,15 @@ class RouteLive:
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
-        self._dl_yaw = yaw
+        if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
+            yaw += third_cam.swung(self, self.game)
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self)   # (a map's fog; eased - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)
+        if rc:
+            yaw += float(rc.get("yaw", 0.0))
+        self._dl_yaw = yaw
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
@@ -217,12 +235,16 @@ class RouteLive:
                 from src.states.overworld.dungeon import live_height
                 sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
-        for (x, y), what in f.decor.items():   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
+        for (x, y), what in core.marked_decor(f.decor):   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
                 from src.dungeon import art as _art_s
                 _got = _art_s._model(self._stone_model(int(str(what).split(":")[1])) or "")
                 if _got:
                     put(_got[0], x, y)
+        if getattr(sc, "bdhc", None) is None and self._here_art().get("boxes"):   # (a crate you push, stood on the 3D ground:
+            for (x, y), what in core.marked_decor(f.decor):                      #  Katy's giant olive, Paldea 12-07 - box_look)
+                if str(what).startswith("box:") and (x, y) in f.seen:
+                    put(self._box_img(48), x, y)
         _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
         _boss_prop = None                                                    #  Snorlax - Kalos 11-29: the game's own field model when
         if _boss:                                                            #  there is one, b2_3d/prop_xy_<id>.npz, else as the flat map)
@@ -235,7 +257,7 @@ class RouteLive:
             if (x, y) in f.seen:
                 put(self._item_img(key) or self._ball_img(), x, y)
         if getattr(sc, "bdhc", None) is not None:   # (SoulSilver's own obstacles: to the game they are people, not part of the map's
-            for (x, y), what in f.decor.items():      #  model, so the scene has none; 11-22: Tohjo Falls' hidden room had lost its rocks)
+            for (x, y), what in core.marked_decor(f.decor):   #  model, so the scene has none; 11-22: Tohjo Falls' hidden room had lost its rocks)
                 if str(what).startswith("barrier:") and (x, y) in f.seen:   # (something barring the way, drawn as on the flat map:
                     _look = str(getattr(self, "_bars", {}).get((x, y), {}).get("look") or "")   # the Warehouse's shutters, 11-22)
                     if _look.startswith(("sheet:", "ow:", "mon:")):

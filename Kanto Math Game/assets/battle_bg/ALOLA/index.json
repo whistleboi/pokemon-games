@@ -1,457 +1,457 @@
 {
  "_about": "Pokemon Ultra Moon's own battle scenes (a/0/8/1: ground, near ring, far ring and props, by name), rendered by kanto_handoff/alola_rom_tools/smbattlebg.py under the field's own sky (a/1/6/6's colour bar: day, _eve, _night). Ultra Moon's zone records carry no battle background number, so each place takes the scene its name matches, with its own island's far ring (Melemele, Akala, Ula'ula, Poni): grass, roads, the flower meadows, cemeteries, jungle, volcano, snow, desert, canyon, each town's own, beaches and the island seas, caves, the ruins, the trial places, the Elite Four's rooms by member (Molayne's for USUM's League), the Champion's, the Battle Royal, the Battle Tree, Aether Paradise, the altar, Ultra Space, Megalo Tower and Rainbow Rocket's castle.",
  "terrain": {
-  "grass": "kusa1.png",
-  "cave": "do_0.png",
-  "water": "sea1.png",
-  "inside": "heya.png",
-  "snow": "yuki.png",
-  "sand": "hama1.png",
-  "volcano": "kaza.png"
+  "grass": "kusa1.jpg",
+  "cave": "do_0.jpg",
+  "water": "sea1.jpg",
+  "inside": "heya.jpg",
+  "snow": "yuki.jpg",
+  "sand": "hama1.jpg",
+  "volcano": "kaza.jpg"
  },
  "areas": {
   "ALOLA_ROUTE_1": {
-   "wild": "road1.png",
-   "trainer": "road1.png",
-   "water": "sea1.png"
+   "wild": "road1.jpg",
+   "trainer": "road1.jpg",
+   "water": "sea1.jpg"
   },
   "ALOLA_ROUTE_2": {
-   "wild": "road1.png",
-   "trainer": "road1.png",
-   "water": "sea1.png"
+   "wild": "road1.jpg",
+   "trainer": "road1.jpg",
+   "water": "sea1.jpg"
   },
   "ALOLA_ROUTE_3": {
-   "wild": "yama1.png",
-   "trainer": "yama1.png",
-   "water": "sea1.png"
+   "wild": "yama1.jpg",
+   "trainer": "yama1.jpg",
+   "water": "sea1.jpg"
   },
   "HAUOLI_OUTSKIRTS": {
-   "wild": "sc_g.png",
-   "trainer": "sc_g.png",
-   "water": "sea1.png"
+   "wild": "sc_g.jpg",
+   "trainer": "sc_g.jpg",
+   "water": "sea1.jpg"
   },
   "HAUOLI_CITY": {
-   "wild": "city.png",
-   "trainer": "city.png",
-   "water": "sea1.png"
+   "wild": "city.jpg",
+   "trainer": "city.jpg",
+   "water": "sea1.jpg"
   },
   "IKI_TOWN": {
-   "wild": "lili.png",
-   "trainer": "lili.png"
+   "wild": "lili.jpg",
+   "trainer": "lili.jpg"
   },
   "MAHALO_TRAIL": {
-   "wild": "kusa1.png",
-   "trainer": "kusa1.png"
+   "wild": "kusa1.jpg",
+   "trainer": "kusa1.jpg"
   },
-  "MAHALO_BRIDGE": "m_has.png",
+  "MAHALO_BRIDGE": "m_has.jpg",
   "HAUOLI_CEMETERY": {
-   "wild": "haka1.png",
-   "trainer": "haka1.png"
+   "wild": "haka1.jpg",
+   "trainer": "haka1.jpg"
   },
   "MELEMELE_MEADOW": {
-   "wild": "f_ye.png",
-   "trainer": "f_ye.png"
+   "wild": "f_ye.jpg",
+   "trainer": "f_ye.jpg"
   },
-  "MELEMELE_SEA": "sea1.png",
+  "MELEMELE_SEA": "sea1.jpg",
   "KALAE_BAY": {
-   "wild": "hama1.png",
-   "trainer": "hama1.png",
-   "water": "sea1.png"
+   "wild": "hama1.jpg",
+   "trainer": "hama1.jpg",
+   "water": "sea1.jpg"
   },
   "BIG_WAVE_BEACH": {
-   "wild": "hama1.png",
-   "trainer": "hama1.png",
-   "water": "sea1.png"
+   "wild": "hama1.jpg",
+   "trainer": "hama1.jpg",
+   "water": "sea1.jpg"
   },
   "SEAWARD_CAVE": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png",
-   "water": "mz_d.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg",
+   "water": "mz_d.jpg"
   },
   "SANDY_CAVE": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png",
-   "water": "mz_d.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg",
+   "water": "mz_d.jpg"
   },
   "TEN_CARAT_HILL": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png",
-   "water": "mz_d.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg",
+   "water": "mz_d.jpg"
   },
   "FARTHEST_HOLLOW": {
-   "wild": "kusa1.png",
-   "trainer": "kusa1.png"
+   "wild": "kusa1.jpg",
+   "trainer": "kusa1.jpg"
   },
   "VERDANT_CAVERN": {
-   "wild": "do_k.png",
-   "trainer": "do_k.png"
+   "wild": "do_k.jpg",
+   "trainer": "do_k.jpg"
   },
-  "RUINS_OF_CONFLICT": "ise.png",
+  "RUINS_OF_CONFLICT": "ise.jpg",
   "HEAHEA_CITY": {
-   "wild": "city2.png",
-   "trainer": "city2.png",
-   "water": "sea2.png"
+   "wild": "city2.jpg",
+   "trainer": "city2.jpg",
+   "water": "sea2.jpg"
   },
   "HEAHEA_BEACH": {
-   "wild": "hama2.png",
-   "trainer": "hama2.png",
-   "water": "sea2.png"
+   "wild": "hama2.jpg",
+   "trainer": "hama2.jpg",
+   "water": "sea2.jpg"
   },
   "ALOLA_ROUTE_4": {
-   "wild": "dirt2.png",
-   "trainer": "dirt2.png"
+   "wild": "dirt2.jpg",
+   "trainer": "dirt2.jpg"
   },
   "ALOLA_ROUTE_5": {
-   "wild": "dirt2.png",
-   "trainer": "dirt2.png"
+   "wild": "dirt2.jpg",
+   "trainer": "dirt2.jpg"
   },
   "ALOLA_ROUTE_6": {
-   "wild": "kusa2.png",
-   "trainer": "kusa2.png"
+   "wild": "kusa2.jpg",
+   "trainer": "kusa2.jpg"
   },
   "ALOLA_ROUTE_7": {
-   "wild": "hama2.png",
-   "trainer": "hama2.png",
-   "water": "sea2.png"
+   "wild": "hama2.jpg",
+   "trainer": "hama2.jpg",
+   "water": "sea2.jpg"
   },
   "ALOLA_ROUTE_8": {
-   "wild": "road2.png",
-   "trainer": "road2.png",
-   "water": "sea2.png"
+   "wild": "road2.jpg",
+   "trainer": "road2.jpg",
+   "water": "sea2.jpg"
   },
   "ALOLA_ROUTE_9": {
-   "wild": "road2.png",
-   "trainer": "road2.png",
-   "water": "sea2.png"
+   "wild": "road2.jpg",
+   "trainer": "road2.jpg",
+   "water": "sea2.jpg"
   },
   "PANIOLA_TOWN": {
-   "wild": "pani.png",
-   "trainer": "pani.png"
+   "wild": "pani.jpg",
+   "trainer": "pani.jpg"
   },
   "PANIOLA_RANCH": {
-   "wild": "boku.png",
-   "trainer": "boku.png"
+   "wild": "boku.jpg",
+   "trainer": "boku.jpg"
   },
   "ROYAL_AVENUE": {
-   "wild": "city2.png",
-   "trainer": "city2.png"
+   "wild": "city2.jpg",
+   "trainer": "city2.jpg"
   },
   "BROOKLET_HILL": {
-   "wild": "taki.png",
-   "trainer": "taki.png",
-   "water": "taki.png"
+   "wild": "taki.jpg",
+   "trainer": "taki.jpg",
+   "water": "taki.jpg"
   },
   "LUSH_JUNGLE": {
-   "wild": "jyan.png",
-   "trainer": "jyan.png"
+   "wild": "jyan.jpg",
+   "trainer": "jyan.jpg"
   },
   "DIGLETTS_TUNNEL": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg"
   },
   "WELA_VOLCANO_PARK": {
-   "wild": "kaza.png",
-   "trainer": "kaza.png"
+   "wild": "kaza.jpg",
+   "trainer": "kaza.jpg"
   },
   "KONIKONI_CITY": {
-   "wild": "city2.png",
-   "trainer": "city2.png",
-   "water": "sea2.png"
+   "wild": "city2.jpg",
+   "trainer": "city2.jpg",
+   "water": "sea2.jpg"
   },
   "MEMORIAL_HILL": {
-   "wild": "haka2.png",
-   "trainer": "haka2.png"
+   "wild": "haka2.jpg",
+   "trainer": "haka2.jpg"
   },
   "AKALA_OUTSKIRTS": {
-   "wild": "kusa2.png",
-   "trainer": "kusa2.png",
-   "water": "sea2.png"
+   "wild": "kusa2.jpg",
+   "trainer": "kusa2.jpg",
+   "water": "sea2.jpg"
   },
   "HANO_BEACH": {
-   "wild": "ham1.png",
-   "trainer": "ham1.png",
-   "water": "sea2.png"
+   "wild": "ham1.jpg",
+   "trainer": "ham1.jpg",
+   "water": "sea2.jpg"
   },
   "HANO_GRAND_RESORT": {
-   "wild": "ham1.png",
-   "trainer": "ham1.png",
-   "water": "sea2.png"
+   "wild": "ham1.jpg",
+   "trainer": "ham1.jpg",
+   "water": "sea2.jpg"
   },
-  "RUINS_OF_LIFE": "ise.png",
+  "RUINS_OF_LIFE": "ise.jpg",
   "PIKACHU_VALLEY": {
-   "wild": "kusa2.png",
-   "trainer": "kusa2.png"
+   "wild": "kusa2.jpg",
+   "trainer": "kusa2.jpg"
   },
   "DIVIDING_PEAK_TUNNEL": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg"
   },
   "AETHER_PARADISE": {
-   "wild": "et_i.png",
-   "trainer": "et_i.png",
-   "water": "sea2.png"
+   "wild": "et_i.jpg",
+   "trainer": "et_i.jpg",
+   "water": "sea2.jpg"
   },
   "AETHER_HOUSE": {
-   "wild": "heya.png",
-   "trainer": "heya.png"
+   "wild": "heya.jpg",
+   "trainer": "heya.jpg"
   },
   "MALIE_CITY": {
-   "wild": "asia.png",
-   "trainer": "asia.png",
-   "water": "sea3.png"
+   "wild": "asia.jpg",
+   "trainer": "asia.jpg",
+   "water": "sea3.jpg"
   },
   "MALIE_GARDEN": {
-   "wild": "mari.png",
-   "trainer": "mari.png",
-   "water": "mz1.png"
+   "wild": "mari.jpg",
+   "trainer": "mari.jpg",
+   "water": "mz1.jpg"
   },
   "ALOLA_ROUTE_10": {
-   "wild": "road3.png",
-   "trainer": "road3.png"
+   "wild": "road3.jpg",
+   "trainer": "road3.jpg"
   },
   "ALOLA_ROUTE_11": {
-   "wild": "kusa3.png",
-   "trainer": "kusa3.png"
+   "wild": "kusa3.jpg",
+   "trainer": "kusa3.jpg"
   },
   "ALOLA_ROUTE_12": {
-   "wild": "yama3.png",
-   "trainer": "yama3.png"
+   "wild": "yama3.jpg",
+   "trainer": "yama3.jpg"
   },
   "ALOLA_ROUTE_13": {
-   "wild": "road3.png",
-   "trainer": "road3.png",
-   "water": "sea3.png"
+   "wild": "road3.jpg",
+   "trainer": "road3.jpg",
+   "water": "sea3.jpg"
   },
   "ALOLA_ROUTE_14": {
-   "wild": "hama3.png",
-   "trainer": "hama3.png",
-   "water": "sea3.png"
+   "wild": "hama3.jpg",
+   "trainer": "hama3.jpg",
+   "water": "sea3.jpg"
   },
   "ALOLA_ROUTE_15": {
-   "wild": "hama3.png",
-   "trainer": "hama3.png",
-   "water": "sea3.png"
+   "wild": "hama3.jpg",
+   "trainer": "hama3.jpg",
+   "water": "sea3.jpg"
   },
   "ALOLA_ROUTE_16": {
-   "wild": "road3.png",
-   "trainer": "road3.png",
-   "water": "sea3.png"
+   "wild": "road3.jpg",
+   "trainer": "road3.jpg",
+   "water": "sea3.jpg"
   },
   "ALOLA_ROUTE_17": {
-   "wild": "road3.png",
-   "trainer": "road3.png"
+   "wild": "road3.jpg",
+   "trainer": "road3.jpg"
   },
   "MOUNT_HOKULANI": {
-   "wild": "yama3.png",
-   "trainer": "yama3.png"
+   "wild": "yama3.jpg",
+   "trainer": "yama3.jpg"
   },
   "HOKULANI_OBSERVATORY": {
-   "wild": "heya.png",
-   "trainer": "heya.png"
+   "wild": "heya.jpg",
+   "trainer": "heya.jpg"
   },
   "BLUSH_MOUNTAIN": {
-   "wild": "yama3.png",
-   "trainer": "yama3.png"
+   "wild": "yama3.jpg",
+   "trainer": "yama3.jpg"
   },
   "ULAULA_BEACH": {
-   "wild": "hama3.png",
-   "trainer": "hama3.png",
-   "water": "sea3.png"
+   "wild": "hama3.jpg",
+   "trainer": "hama3.jpg",
+   "water": "sea3.jpg"
   },
   "HAINA_DESERT": {
-   "wild": "saba.png",
-   "trainer": "saba.png"
+   "wild": "saba.jpg",
+   "trainer": "saba.jpg"
   },
   "TAPU_VILLAGE": {
-   "wild": "kusa3.png",
-   "trainer": "kusa3.png"
+   "wild": "kusa3.jpg",
+   "trainer": "kusa3.jpg"
   },
   "PO_TOWN": {
-   "wild": "poo.png",
-   "trainer": "poo.png"
+   "wild": "poo.jpg",
+   "trainer": "poo.jpg"
   },
   "ULAULA_MEADOW": {
-   "wild": "f_re.png",
-   "trainer": "f_re.png",
-   "water": "mz3.png"
+   "wild": "f_re.jpg",
+   "trainer": "f_re.jpg",
+   "water": "mz3.jpg"
   },
   "THRIFTY_MEGAMART": {
-   "wild": "haik.png",
-   "trainer": "haik.png"
+   "wild": "haik.jpg",
+   "trainer": "haik.jpg"
   },
   "MOUNT_LANAKILA": {
-   "wild": "yuki.png",
-   "trainer": "yuki.png"
+   "wild": "yuki.jpg",
+   "trainer": "yuki.jpg"
   },
   "LAKE_OF_THE_SUNNE_MOONE": {
-   "wild": "kusa3.png",
-   "trainer": "kusa3.png",
-   "water": "mz3.png"
+   "wild": "kusa3.jpg",
+   "trainer": "kusa3.jpg",
+   "water": "mz3.jpg"
   },
   "LAKE_OF_THE_MOONE": {
-   "wild": "kusa3.png",
-   "trainer": "kusa3.png",
-   "water": "mz3.png"
+   "wild": "kusa3.jpg",
+   "trainer": "kusa3.jpg",
+   "water": "mz3.jpg"
   },
-  "RUINS_OF_ABUNDANCE": "ise.png",
+  "RUINS_OF_ABUNDANCE": "ise.jpg",
   "SEAFOLK_VILLAGE": {
-   "wild": "basi.png",
-   "trainer": "basi.png",
-   "water": "sea4.png"
+   "wild": "basi.jpg",
+   "trainer": "basi.jpg",
+   "water": "sea4.jpg"
   },
   "PONI_WILDS": {
-   "wild": "kusa4.png",
-   "trainer": "kusa4.png",
-   "water": "sea4.png"
+   "wild": "kusa4.jpg",
+   "trainer": "kusa4.jpg",
+   "water": "sea4.jpg"
   },
   "ANCIENT_PONI_PATH": {
-   "wild": "kusa4.png",
-   "trainer": "kusa4.png"
+   "wild": "kusa4.jpg",
+   "trainer": "kusa4.jpg"
   },
   "PONI_BREAKER_COAST": {
-   "wild": "hama4.png",
-   "trainer": "hama4.png",
-   "water": "sea4.png"
+   "wild": "hama4.jpg",
+   "trainer": "hama4.jpg",
+   "water": "sea4.jpg"
   },
   "PONI_GROVE": {
-   "wild": "mori.png",
-   "trainer": "mori.png"
+   "wild": "mori.jpg",
+   "trainer": "mori.jpg"
   },
   "PONI_PLAINS": {
-   "wild": "kusa4.png",
-   "trainer": "kusa4.png"
+   "wild": "kusa4.jpg",
+   "trainer": "kusa4.jpg"
   },
   "PONI_COAST": {
-   "wild": "hama4.png",
-   "trainer": "hama4.png",
-   "water": "sea4.png"
+   "wild": "hama4.jpg",
+   "trainer": "hama4.jpg",
+   "water": "sea4.jpg"
   },
   "PONI_GAUNTLET": {
-   "wild": "yama4.png",
-   "trainer": "yama4.png",
-   "water": "sea4.png"
+   "wild": "yama4.jpg",
+   "trainer": "yama4.jpg",
+   "water": "sea4.jpg"
   },
   "PONI_MEADOW": {
-   "wild": "f_pu.png",
-   "trainer": "f_pu.png",
-   "water": "sea4.png"
+   "wild": "f_pu.jpg",
+   "trainer": "f_pu.jpg",
+   "water": "sea4.jpg"
   },
   "VAST_PONI_CANYON": {
-   "wild": "kyok.png",
-   "trainer": "kyok.png"
+   "wild": "kyok.jpg",
+   "trainer": "kyok.jpg"
   },
-  "ALTAR_SUNNE_MOONE": "p_mo.png",
-  "RUINS_OF_HOPE": "ise.png",
+  "ALTAR_SUNNE_MOONE": "p_mo.jpg",
+  "RUINS_OF_HOPE": "ise.jpg",
   "RESOLUTION_CAVE": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg"
   },
   "EXEGGUTOR_ISLAND": {
-   "wild": "eg.png",
-   "trainer": "eg.png",
-   "water": "sea4.png"
+   "wild": "eg.jpg",
+   "trainer": "eg.jpg",
+   "water": "sea4.jpg"
   },
   "BATTLE_TREE": {
-   "wild": "b_t1.png",
-   "trainer": "b_t1.png"
+   "wild": "b_t1.jpg",
+   "trainer": "b_t1.jpg"
   },
   "ALOLA_POKEMON_LEAGUE": {
-   "wild": "4t_1.png",
-   "trainer": "4t_1.png",
+   "wild": "4t_1.jpg",
+   "trainer": "4t_1.jpg",
    "elite": [
-    "4t_1.png",
-    "4t_2.png",
-    "4t_3.png",
-    "4t_4.png"
+    "4t_1.jpg",
+    "4t_2.jpg",
+    "4t_3.jpg",
+    "4t_4.jpg"
    ],
-   "leader": "cham.png",
-   "gym": "cham.png"
+   "leader": "cham.jpg",
+   "gym": "cham.jpg"
   },
-  "ULTRA_DEEP_SEA": "para.png",
-  "MEGALO_TOWER": "m_ub2.png",
+  "ULTRA_DEEP_SEA": "para.jpg",
+  "MEGALO_TOWER": "m_ub2.jpg",
   "ULTRA_RUIN": {
-   "wild": "ise.png",
-   "trainer": "ise.png"
+   "wild": "ise.jpg",
+   "trainer": "ise.jpg"
   },
   "ULTRA_FOREST": {
-   "wild": "mori.png",
-   "trainer": "mori.png"
+   "wild": "mori.jpg",
+   "trainer": "mori.jpg"
   },
   "ULTRA_CRATER": {
-   "wild": "ara.png",
-   "trainer": "ara.png"
+   "wild": "ara.jpg",
+   "trainer": "ara.jpg"
   },
   "ULTRA_PLANT": {
-   "wild": "haik.png",
-   "trainer": "haik.png"
+   "wild": "haik.jpg",
+   "trainer": "haik.jpg"
   },
   "ULTRA_DESERT": {
-   "wild": "saba.png",
-   "trainer": "saba.png"
+   "wild": "saba.jpg",
+   "trainer": "saba.jpg"
   },
   "ULTRA_JUNGLE": {
-   "wild": "jyan.png",
-   "trainer": "jyan.png"
+   "wild": "jyan.jpg",
+   "trainer": "jyan.jpg"
   },
   "ULTRA_SPACE_CLIFF": {
-   "wild": "ara.png",
-   "trainer": "ara.png"
+   "wild": "ara.jpg",
+   "trainer": "ara.jpg"
   },
   "ULTRA_SPACE_WATER": {
-   "wild": "ara.png",
-   "trainer": "ara.png",
-   "water": "mz_d.png"
+   "wild": "ara.jpg",
+   "trainer": "ara.jpg",
+   "water": "mz_d.jpg"
   },
   "ULTRA_SPACE_ROCKY": {
-   "wild": "ara.png",
-   "trainer": "ara.png"
+   "wild": "ara.jpg",
+   "trainer": "ara.jpg"
   },
   "ULTRA_SPACE_CAVE": {
-   "wild": "do_0.png",
-   "trainer": "do_0.png"
+   "wild": "do_0.jpg",
+   "trainer": "do_0.jpg"
   },
   "ROCKET_CASTLE": {
-   "wild": "rkr.png",
-   "trainer": "rkr.png"
+   "wild": "rkr.jpg",
+   "trainer": "rkr.jpg"
   },
-  "ALOLA_POKEMON_LEAGUE/molayne": "m_4t5.png",
-  "ALOLA_POKEMON_LEAGUE/olivia": "4t_2.png",
-  "ALOLA_POKEMON_LEAGUE/acerola": "4t_3.png",
-  "ALOLA_POKEMON_LEAGUE/kahili": "4t_4.png",
-  "ALOLA_POKEMON_LEAGUE/champion": "cham.png",
-  "VERDANT_CAVERN/den": "do_k.png",
-  "BROOKLET_HILL/den": "taki.png",
-  "WELA_VOLCANO_PARK/summit": "kaza.png",
-  "MOUNT_HOKULANI/trial_room": "gym.png",
-  "THRIFTY_MEGAMART/back_room": "haik.png",
-  "SEAFOLK_VILLAGE/houseboat": "heya.png",
-  "VAST_PONI_CANYON/trial": "kyok.png",
-  "LUSH_JUNGLE/cave": "do_k.png",
-  "ROYAL_AVENUE/dome": "br.png",
-  "MALIE_CITY/kantonian_gym": "gym.png",
-  "AETHER_PARADISE/entrance": "et_o.png",
-  "AETHER_PARADISE/conservation": "et_p.png",
-  "AETHER_PARADISE/lab_a": "hone.png",
-  "AETHER_PARADISE/lab_b": "hone.png",
-  "AETHER_PARADISE/mansion_hall": "et_i.png",
-  "AETHER_PARADISE/mansion_room": "et_i.png",
-  "PO_TOWN/shady": "ika.png",
-  "PO_TOWN/shady_2f": "ika.png",
-  "PO_TOWN/shady_boss": "ika.png",
-  "ROCKET_CASTLE/giovanni": "rkb.png",
-  "RUINS_OF_LIFE/shrine": "ise.png",
-  "RUINS_OF_HOPE/shrine": "ise.png",
-  "RUINS_OF_ABUNDANCE/shrine": "ise.png",
-  "RUINS_OF_CONFLICT/shrine": "ise.png",
-  "ALTAR_SUNNE_MOONE/top": "p_mo.png",
-  "MOUNT_LANAKILA/cave206": "do_0.png",
-  "VAST_PONI_CANYON/cave1": "do_0.png",
-  "VAST_PONI_CANYON/cave2": "do_0.png",
-  "VAST_PONI_CANYON/cave2b": "do_0.png",
-  "VAST_PONI_CANYON/cave3": "do_0.png",
-  "RESOLUTION_CAVE/inner": "do_0.png",
-  "PONI_PLAINS/grotto": "do_0.png",
-  "BLUSH_MOUNTAIN/plant": "heya.png",
-  "HAUOLI_OUTSKIRTS/school": "sc_r.png"
+  "ALOLA_POKEMON_LEAGUE/molayne": "m_4t5.jpg",
+  "ALOLA_POKEMON_LEAGUE/olivia": "4t_2.jpg",
+  "ALOLA_POKEMON_LEAGUE/acerola": "4t_3.jpg",
+  "ALOLA_POKEMON_LEAGUE/kahili": "4t_4.jpg",
+  "ALOLA_POKEMON_LEAGUE/champion": "cham.jpg",
+  "VERDANT_CAVERN/den": "do_k.jpg",
+  "BROOKLET_HILL/den": "taki.jpg",
+  "WELA_VOLCANO_PARK/summit": "kaza.jpg",
+  "MOUNT_HOKULANI/trial_room": "gym.jpg",
+  "THRIFTY_MEGAMART/back_room": "haik.jpg",
+  "SEAFOLK_VILLAGE/houseboat": "heya.jpg",
+  "VAST_PONI_CANYON/trial": "kyok.jpg",
+  "LUSH_JUNGLE/cave": "do_k.jpg",
+  "ROYAL_AVENUE/dome": "br.jpg",
+  "MALIE_CITY/kantonian_gym": "gym.jpg",
+  "AETHER_PARADISE/entrance": "et_o.jpg",
+  "AETHER_PARADISE/conservation": "et_p.jpg",
+  "AETHER_PARADISE/lab_a": "hone.jpg",
+  "AETHER_PARADISE/lab_b": "hone.jpg",
+  "AETHER_PARADISE/mansion_hall": "et_i.jpg",
+  "AETHER_PARADISE/mansion_room": "et_i.jpg",
+  "PO_TOWN/shady": "ika.jpg",
+  "PO_TOWN/shady_2f": "ika.jpg",
+  "PO_TOWN/shady_boss": "ika.jpg",
+  "ROCKET_CASTLE/giovanni": "rkb.jpg",
+  "RUINS_OF_LIFE/shrine": "ise.jpg",
+  "RUINS_OF_HOPE/shrine": "ise.jpg",
+  "RUINS_OF_ABUNDANCE/shrine": "ise.jpg",
+  "RUINS_OF_CONFLICT/shrine": "ise.jpg",
+  "ALTAR_SUNNE_MOONE/top": "p_mo.jpg",
+  "MOUNT_LANAKILA/cave206": "do_0.jpg",
+  "VAST_PONI_CANYON/cave1": "do_0.jpg",
+  "VAST_PONI_CANYON/cave2": "do_0.jpg",
+  "VAST_PONI_CANYON/cave2b": "do_0.jpg",
+  "VAST_PONI_CANYON/cave3": "do_0.jpg",
+  "RESOLUTION_CAVE/inner": "do_0.jpg",
+  "PONI_PLAINS/grotto": "do_0.jpg",
+  "BLUSH_MOUNTAIN/plant": "heya.jpg",
+  "HAUOLI_OUTSKIRTS/school": "sc_r.jpg"
  }
 }

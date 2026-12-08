@@ -416,8 +416,11 @@ class RouteActions:
         area = self.game.story_manager.current_area_key
         rods = ["SUPER_ROD", "GOOD_ROD", "OLD_ROD"]
         tried = rods[rods.index(rod):]
+        from src.world import version_pools as _vp   # (the save's version's own pools: Galar's Sword / Shield, 12-06)
+        _ad = (data.get("STORY_PROGRESSION", {}) or {}).get(area) or {}
         for key in ([f"{area}_{r}_PERCENTAGES" for r in tried] + [f"{region}_{r}_POOL_PERCENTAGES" for r in tried]
                     + [f"{rod}_POOL_PERCENTAGES"]):
+            key = _vp.pool_name(self.game.story_manager, _ad, key)
             if data.get(key):
                 from src.world import swarms as _swarms   # (a swarm on the line: Violet's Whiscash, SoulSilver; 11-19)
                 return _swarms.adjust(self.game, data[key], area, rod.lower())

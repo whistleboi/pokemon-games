@@ -181,8 +181,11 @@ def catch_rate(game, target):
 def crit_multiplier(game):
     """Critical captures get likelier the more species you've caught (Gen 8)."""
     caught = len({v.get("id") for v in game.data.data.get("pokedex", {}).values() if isinstance(v, dict)})
-    return 2.5 if caught > 600 else 2.0 if caught > 450 else 1.5 if caught > 300 else 1.0 if caught > 150 \
+    mult = 2.5 if caught > 600 else 2.0 if caught > 450 else 1.5 if caught > 300 else 1.0 if caught > 150 \
         else 0.5 if caught > 30 else 0.0
+    if game.story_manager.inventory.get("CATCHING_CHARM", 0) > 0:   # (the Catching Charm doubles it, as in Sword / Shield; Galar 12-07)
+        mult *= 2
+    return mult
 
 
 def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0):
@@ -199,6 +202,8 @@ def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terra
     if level < 13:  # the games' low-level bonus (Gen 8)
         a *= (36 - 2 * level) / 10
     a *= bonus
+    from src.world import meals as _meals   # (a Catching Power meal: Paldea's restaurants, 12-07)
+    a *= _meals.catch_mult(game)
     if a >= 255:
         return True, 3, False
     a = max(1.0, a)
@@ -236,6 +241,8 @@ def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terr
     level = int(getattr(target, "level", 5) or 5)
     a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain)
          / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus
+    from src.world import meals as _meals
+    a *= _meals.catch_mult(game)
     if level < 13:
         a *= (36 - 2 * level) / 10
     if a >= 255:

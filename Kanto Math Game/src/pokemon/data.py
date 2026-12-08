@@ -327,7 +327,11 @@ class Pokemon:
     def stat_value(self, stat_name, level=None):
         """The actual stat at a level, as in the games: floor((2 x Base + IV + EV/4) x Lv / 100) + 5."""
         lv = self.level if level is None else level
-        return int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
+        value = int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
+        if getattr(self, "mint", None):   # (a Mint's nature, Paldea 12-07: items.NATURE_STATS)
+            from src.pokemon import items as _items
+            value = int(value * _items.nature_mult(self, self.IV_ALIASES.get(stat_name.upper(), stat_name.upper())))
+        return value
 
     def cure_status(self):
         """Clear burn/paralysis/poison/sleep/freeze (Pokemon Center, whiteout, Full Heal)."""
@@ -344,7 +348,8 @@ class Pokemon:
     def get_max_hp(self, level=None, **_legacy):
         """Real HP: floor((2 x Base + IV) x Lv / 100) + Lv + 10."""
         lv = self.level if level is None else level
-        return int((2 * self.get_stat("HP") + self.iv("HP") + self.ev("HP") // 4) * lv / 100) + int(lv) + 10
+        hp = int((2 * self.get_stat("HP") + self.iv("HP") + self.ev("HP") // 4) * lv / 100) + int(lv) + 10
+        return hp * 2 if self.__dict__.get("_dynamax") else hp   # (Dynamaxed in battle: double HP - src/pokemon/dynamax.py)
 
     def get_stat(self, stat_name):
         """Gets a base stat value."""

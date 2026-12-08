@@ -54,7 +54,56 @@ check(_n3d > 300 and not _gaps, f"every Alola place and room ({_n3d}) has its sc
 # (12-06: an Alola scene shows the sky past its edge, not the dark gap SoulSilver's block seams need)
 _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)
-check(tuple(_img.get_at((48, 1)))[:3] == (150, 190, 235), f"the sky behind Alola's 3D view, not the gap colour ({tuple(_img.get_at((48, 1)))[:3]})")
+check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2))
+      or _sc.sky_pic, "the sky behind Alola's 3D view, not the gap colour")
+# (12-07, Jordan: "sky and cloud textures" - Ultra Moon's own sky dome baked to assets/sm_3d/_sky.png, drawn round the
+#  camera: the top of the view is the game's sky blue with its clouds, not the flat colour; the edge tests still see it)
+_px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)]
+_blue = [p for p in _px if p[2] > 180 and p[2] > p[0] + 60 and p != (150, 190, 235)]
+_white = [p for p in _px if min(p) > 170]
+check(_sc.sky_pic and len(_blue) > 40 and (150, 190, 235) not in _px,
+      f"Alola's sky: the game's own sky picture behind the scene, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
+_flat = _sc.render((96, 64), _cam, backdrop=False)
+check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)),
+      "the edge tests still see the flat sky colour (backdrop=False)")
+
+# (12-06, Jordan via the hub: swimmers in the water and everyone else on land - the shared scan, dev/checks/land_sea_lib.py.
+#  Alola's own: a Surfer is USUM's beach class (either ground); Poni Breaker Coast's Swimmer Derek stays ashore (that
+#  coast's sea isn't walked) - not looked at; rock_spots (Francis's, the Karate Family's) are land; battling people too; Wishiwashi, Bruxish and Dhelmise are sea-only too.)
+exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
+KEYS = [k for k, m in _tm.items() if str(((m.get("roofs") or {}).get("_picture") or {}).get("f", "")).startswith("sm_ground/")]
+_cls12 = ls_pool_classes()
+_cls12.get("PONI_BREAKER_COAST", {}).pop("Swimmer Derek", None)   # (ashore: not looked at; Francis's rock is in rock_spots)
+_wrong, _n = ls_trainers(KEYS, _tm, _cls12, free=("TUBER", "SURFER", "POKEMON"), people=True)   # (POKEMON: a wild one met on the map - ls_mons looks at those)
+check(not _wrong, f"Alola: every Swimmer in the water, every other trainer on land ({_n}) {_wrong[:6]}")
+_mw, _ = ls_mons(KEYS, _tm, sea_only=LS_SEA_ONLY | {746, 779, 781})
+check(not _mw, f"Alola: no sea Pokemon on land, no land Pokemon out on the sea {_mw[:6]}")
+# (12-07, Jordan: trainers in sensible spots, not bunched up or facing a wall - alola_open's _tidy_trainers; the pairs are
+#  Bulbapedia's double battles, Team Skull's two at Po Town's gate stand together on purpose)
+_PAIRS12 = {frozenset(p) for p in (("Preschooler Isa", "Preschooler Nico"), ("Rising Star Lauren", "Rising Star Justin"),
+                                   ("Black Belt Douglas", "Dancer Cara"), ("Veteran Tsunekazu", "Veteran Nobuko"),
+                                   ("Team Skull Grunt 4", "Team Skull Grunt 5"))}
+_bunch, _wall, _nt = [], [], 0
+for _k in KEYS:
+    _a = _tm[_k]["art"]
+    _xs = [(x, y) for y, r in enumerate(_a) for x, c in enumerate(r) if c == "X"]
+    _sp = list(zip(_xs, _tm[_k].get("trainer_spots") or []))
+    _mv = _tm[_k].get("moves") or {}
+    _nt += len(_sp)
+    for _i, ((x, y), n) in enumerate(_sp):
+        for (u, v), o in _sp[_i + 1:]:
+            if abs(u - x) + abs(v - y) < 4 and frozenset((n, o)) not in _PAIRS12:
+                _bunch.append((_k, n, o))
+        _f = (_mv.get("%d,%d" % (x, y)) or {}).get("d")
+        if not any(0 <= y + v < len(_a) and 0 <= x + u < len(_a[y + v]) and _a[y + v][x + u] in '."soX' for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            _wall.append((_k, n, (x, y), "walled in"))
+        _dx, _dy = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(_f, (0, 0))
+        _q = (x + _dx, y + _dy)
+        if _f and _k not in ("ALOLA_ROUTE_1", "ALOLA_ROUTE_2", "HAUOLI_CEMETERY") and not n.startswith(("Worker ", "Team Skull Grunt")) and not (0 <= _q[1] < len(_a) and 0 <= _q[0] < len(_a[_q[1]])
+                                                                       and _a[_q[1]][_q[0]] in '."soX'):
+            _wall.append((_k, n, (x, y), _f))
+check(not _bunch, f"Alola: no trainers bunched up (only the double-battle pairs side by side) - {_nt} trainers {_bunch[:6]}")
+check(not _wall, f"Alola: no trainer stands facing a wall or walled in {_wall[:6]}")
 
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))
