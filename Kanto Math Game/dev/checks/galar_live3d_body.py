@@ -225,7 +225,7 @@ _ist.run = _irun
 _iwas, _iroom = g.current_state, getattr(g, "walk_town_room", None)
 g.current_state, g.walk_town_room = _ist, None
 _igot = []
-for _s in ("a_btl57_wr02.png", "a_btl78_wr02.png", "a_btl53_wr02.png"):
+for _s in ("a_btl57_wr02.jpg", "a_btl78_wr02.jpg", "a_btl53_wr02.jpg"):
     _irun.player = _ispot(_s)
     _igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", water=False) or ""))
 _irun.index = 3
@@ -233,7 +233,7 @@ _igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", trainer=True, 
 _irun.index = 0
 _igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", water=True) or ""))
 g.current_state, g.walk_town_room = _iwas, _iroom
-check(_igot == ["a_btl57_wr02.png", "a_btl78_wr02.png", "a_btl53_wr02.png", "a_btl51_i0201.png", "a_btl77_wr02.png"],
+check(_igot == ["a_btl57_wr02.jpg", "a_btl78_wr02.jpg", "a_btl53_wr02.jpg", "a_btl51_i0201.jpg", "a_btl77_wr02.jpg"],
       f"Isle North by where you stand: each zone's own stage; a Tower of Darkness floor its own; on the water the sea ({_igot})")
 
 print("15) Shield's own camera angles (12-06, Jordan: their angles; 13 m back outdoors, the Wild Area ours, rooms as now)")
