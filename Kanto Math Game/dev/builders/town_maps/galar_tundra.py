@@ -143,7 +143,7 @@ _add(WH["rooms"]["station"], 9, 2, [
 # ============================================================================== 11b: Peony, Freezington, Calyrex (12-07)
 # Bulbapedia, The Crown Tundra parts 1-2. Every battle has two level sets, as the Isle's: A while you're on the Gym
 # Challenge (the tundra opens at the sign-up - Jordan "Like the Isle"), B once you're Champion (the game's own).
-PEONY, PEONIA = "sheet:kx_wulfric.png", "sheet:kx_punk_f.png"           # (stand-ins till their sheets)
+PEONY, PEONIA = "sheet:gl_peony.png", "sheet:kx_punk_f.png"            # (Peony: Jordan's sheet 12-07; Peonia a stand-in)
 MAYOR, LAIR_SCI = "sheet:kx_ramos.png", "sheet:kx_scientist_f.png"
 OLD_M, OLD_F = "sheet:kx_gentleman.png", "sheet:kx_lady.png"
 CALYREX, GLASTRIER, SPECTRIER, ICE_RIDER, SHADOW_RIDER = 898, 896, 897, 8006, 8007

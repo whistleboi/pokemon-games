@@ -2634624,7 +2634624,7 @@
       "Raising Pokemon is all about patience. And a good brush."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2644310,7 +2644310,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644375,7 +2644375,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644386,7 +2644386,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644593,7 +2644593,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644642,7 +2644642,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644757,7 +2644757,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644779,7 +2644779,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644807,7 +2644807,7 @@
    {
     "text": "Pokemon Breeder",
     "action": "HEAL",
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "lines": [
      "Breeder: Your Pokemon look worn out! Let me help."
     ]
@@ -2648804,7 +2648804,7 @@
      "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
+     "ccccc.......N..cccc",
      "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
@@ -2648867,6 +2648867,17 @@
         "TM130$10000"
        ]
       }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The power plant keeps this whole city running. Hot work, mind!"
+       ]
+      },
+      "_look": "sheet:pt_workman.png",
+      "no_tag": true
      },
      {
       "text": "Townsperson",
@@ -2650346,7 +2650357,7 @@
         "Chairman Rose built half of Galar's power plants. Motostoke owes him a lot."
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:gl_gentleman.png"
      }
     ],
     "edge_to": {},
@@ -2650504,7 +2650515,7 @@
         "My son's a Gym Challenger! I've come to cheer him on at every stadium."
        ]
       },
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:gl_madame.png"
      }
     ],
     "edge_to": {},
@@ -2656877,7 +2656888,7 @@
       "Raising Pokemon is all about patience. And a good brush."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    }
   ],
@@ -2658712,7 +2658723,7 @@
         "The farmers here say the Wooloo know Milo better than his own family."
        ]
       },
-      "_look": "sheet:kx_breeder_m.png",
+      "_look": "sheet:gl_breeder_m.png",
       "no_tag": true
      },
      {
@@ -2658723,7 +2658734,7 @@
         "Milo's Gym mission is all about Wooloo. Herd 'em gently - no rushing!"
        ]
       },
-      "_look": "sheet:kx_breeder_f.png"
+      "_look": "sheet:gl_breeder_f.png"
      }
     ],
     "edge_to": {},
@@ -2659782,7 +2659793,7 @@
        "Doctor: Please, I need to get past! These two won't budge."
       ]
      },
-     "_look": "sheet:pt_doctor.png",
+     "_look": "sheet:gl_doctor_m.png",
      "condition": [
       "not:gl_r5_yell_2"
      ]
@@ -2659795,7 +2659806,7 @@
        "Doctor: That bike's yours now. Ride it over the viaduct to Hulbury!"
       ]
      },
-     "_look": "sheet:pt_doctor.png",
+     "_look": "sheet:gl_doctor_m.png",
      "condition": [
       "gl_r5_bike"
      ]
@@ -2659889,7 +2659900,7 @@
       "Raising Pokemon is all about patience. The Nursery up the hill knows that best."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2660791,7 +2660802,7 @@
       {
        "text": "Breeder",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "not:gl_r5_toxel"
        ],
@@ -2660822,7 +2660833,7 @@
          "Breeder: How's Toxel? It'll evolve into Toxtricity one day - amped or low key, depending on its nature!"
         ]
        },
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "gl_r5_toxel"
        ]
@@ -2660978,7 +2660989,7 @@
     "flag": "gl_r5_bike_s",
     "cast": [
      {
-      "sheet": "pt_doctor.png",
+      "sheet": "gl_doctor_m.png",
       "from": [
        42,
        33
@@ -2661328,7 +2661339,7 @@
       "Water types love the sea air. Mine's never been happier!"
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2664661,7 +2664672,7 @@
      {
       "text": "Gentleman",
       "action": "EVENT",
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:gl_gentleman.png",
       "condition": [
        "gl_hb_d2",
        "not:gl_hb_d2_done"
@@ -2667477,7 +2667488,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667488,7 +2667499,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667537,7 +2667548,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667635,7 +2667646,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667668,7 +2667679,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667690,7 +2667701,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667718,7 +2667729,7 @@
    {
     "text": "Pokemon Nursery",
     "action": "DAYCARE",
-    "_look": "sheet:kx_breeder_f.png"
+    "_look": "sheet:gl_breeder_f.png"
    },
    {
     "text": "Pokemon Breeder",
@@ -2667728,7 +2667739,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667739,7 +2667750,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2670103,7 +2670114,7 @@
      "ccc....ccccc.N..ccc",
      "ccc.N.........N.ccc",
      "ccc...........c.ccc",
-     "ccc............cccc",
+     "ccc..N.........cccc",
      "ccccc......N...cccc",
      "cccc..c....cc..cccc",
      "ccccccc..vccccccccc",
@@ -2670170,6 +2670181,17 @@
         "TM138$20000"
        ]
       }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Trains from Hammerlocke run to Wyndon, Motostoke and beyond. Busy station!"
+       ]
+      },
+      "_look": "sheet:kx_worker_2.png",
+      "no_tag": true
      },
      {
       "text": "Businessman",
@@ -2670928,8 +2670950,8 @@
      "ccc.N.........N.ccc",
      "ccc...........cNccc",
      "ccc............cccc",
-     "ccccc......N...cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.N....N...cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2670999,6 +2671021,17 @@
       "_look": "sheet:kx_worker_1.png"
      },
      {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Raihan's last in line before the Finals. Nobody gets past him easily!"
+       ]
+      },
+      "_look": "sheet:kx_lass.png",
+      "no_tag": true
+     },
+     {
       "text": "Young man",
       "action": "EVENT",
       "event": {
@@ -2671007,6 +2671040,17 @@
        ]
       },
       "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I practise my routine for the stadium crowds. The Wyndon stage is next!"
+       ]
+      },
+      "_look": "sheet:gl_dancer_f.png",
       "no_tag": true
      }
     ],
@@ -2671790,7 +2671834,7 @@
         "The Vault holds Galar's oldest treasures. The Chairman funds the research."
        ]
       },
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:gl_madame.png"
      }
     ],
     "edge_to": {},
@@ -2671865,7 +2671909,7 @@
       {
        "text": "Gentleman",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_gentleman.png",
        "condition": [
         "not:gl_hl_heatrock"
        ],
@@ -2671887,7 +2671931,7 @@
          "Gentleman: A sunny day in Galar! Make the most of it."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_gentleman.png",
        "condition": [
         "gl_hl_heatrock"
        ]
@@ -2674312,7 +2674356,7 @@
     "flag": "gl_r6_yell_s2",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "gl_yell_f.png",
       "from": [
        12,
        53
@@ -2674820,7 +2674864,7 @@
       "Evelyn: We're on call for Challengers who push too hard. Rest when you need to!"
      ]
     },
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:gl_doctor_f.png"
    }
   ],
   "edge_to": {
@@ -2681704,7 +2681748,7 @@
      "ccc.N...........ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
+     "ccccc.......N..cccc",
      "cccc.NcN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
@@ -2681748,6 +2681792,17 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I hiked in through Glimwood Tangle. Mind the glowing mushrooms!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png",
+      "no_tag": true
      },
      {
       "text": "Old lady",
@@ -2682330,7 +2682385,7 @@
       {
        "text": "Breeder Elena",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "not:gl_bl_elena"
        ],
@@ -2682369,7 +2682424,7 @@
          "Elena: Dottler will evolve one day. Till then, the Eviolite keeps it safe."
         ]
        },
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "gl_bl_elena"
        ]
@@ -2683493,7 +2683548,7 @@
       "Madame: Circhester's hot springs are just the thing after a long walk. Up Route 8, dear!"
      ]
     },
-    "_look": "sheet:kx_lady.png",
+    "_look": "sheet:gl_madame.png",
     "no_tag": true
    },
    {
@@ -2683533,7 +2683588,7 @@
       "Grunt: The tunnel's shut! Team Yell's orders. Up Route 8 with you, yeah?"
      ]
     },
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2686138,7 +2686193,7 @@
       "Grunt: Oi! Nobody's going to Spikemuth!"
      ]
     },
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "condition": [
      "not:gl_r9_yell"
     ]
@@ -2686152,7 +2686207,7 @@
        "Doctor: Those two won't let me through. My poor Drednaw..."
       ]
      },
-     "_look": "sheet:kx_nurse.png",
+     "_look": "sheet:gl_doctor_f.png",
      "condition": [
       "not:gl_r9_yell"
      ]
@@ -2687169,7 +2687224,7 @@
     "flag": "gl_r9_bike_s",
     "cast": [
      {
-      "sheet": "kx_nurse.png",
+      "sheet": "gl_doctor_f.png",
       "from": [
        47,
        49
@@ -2689836,7 +2689891,7 @@
         "We come every winter. Circhester's so romantic in the snow."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:gl_madame.png",
       "no_tag": true
      }
     ],
@@ -2690763,7 +2690818,7 @@
         "Officer: Off duty. Even police need a hot bath now and then."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:pt_policeman.png"
      }
     ],
     "edge_to": {},
@@ -2691397,7 +2691452,7 @@
         "Doctor: The springs are good for sore muscles. Doctor's orders!"
        ]
       },
-      "_look": "sheet:kx_nurse.png"
+      "_look": "sheet:gl_doctor_f2.png"
      }
     ],
     "edge_to": {},
@@ -2694052,7 +2694107,7 @@
       "Officer: Spikemuth's south across the bay. Watch out for Team Yell!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    {
     "text": "Item ball",
@@ -2695021,7 +2695076,7 @@
       "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:pt_policeman.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2696058,7 +2696113,7 @@
       "Officer: Team Yell are mostly harmless. Loud, mind."
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    [
     {
@@ -2696205,7 +2696260,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "event": {
      "lines": [
       "Grunt: You won't get any further!"
@@ -2696271,7 +2696326,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "event": {
      "lines": [
       "Grunt: Weavile! Show 'em how it's done!"
@@ -2696427,7 +2696482,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2696479,7 +2696534,18 @@
         "Grunt: We're only on a break! Don't tell Marnie!"
        ]
       },
-      "_look": "sheet:kx_punk_f.png",
+      "_look": "sheet:gl_yell_f.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Spikemuth's got no Power Spot, so no Dynamax here. We like it that way!"
+       ]
+      },
+      "_look": "sheet:gl_yell_m.png",
       "no_tag": true
      }
     ],
@@ -2696801,7 +2696867,7 @@
       "Officer: Mind how you go - there's been a power cut in here."
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    {
     "text": "Backpacker",
@@ -2701710,7 +2701776,7 @@
      "ccc....ccccc.N..ccc",
      "ccc.N.........N.ccc",
      "ccc...........c.ccc",
-     "ccc............cccc",
+     "ccc..N.........cccc",
      "ccccc.......N.Ncccc",
      "cccc..c....cc.Ncccc",
      "ccccccc..vccccccccc",
@@ -2701776,6 +2701842,17 @@
         "CARBOS$10000"
        ]
       }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I've watched every Championship since Leon's first. What a run."
+       ]
+      },
+      "_look": "sheet:gl_gentleman.png",
+      "no_tag": true
      },
      {
       "text": "Fan",
@@ -2701892,7 +2701969,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc......NN..cccc",
-     "cccc..c....cc..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2701978,6 +2702055,17 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Big crowds for the Finals. Keep your Poke Balls close, Trainer!"
+       ]
+      },
+      "_look": "sheet:pt_policeman.png",
       "no_tag": true
      }
     ],
@@ -2702191,7 +2702279,7 @@
         "The Chairman owns this hotel too, you know. And the tower. And the trains..."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:gl_madame.png",
       "no_tag": true
      }
     ],
@@ -2706395,7 +2706483,7 @@
         "battle": {
          "name": "Macro Cosmos's Adalyn",
          "class": "MACRO_COSMOSS",
-         "sprite": "sd_officeworker.png",
+         "sprite": "sd_officeworkerf.png",
          "team": [
           208
          ],
@@ -2706538,7 +2706626,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Carla",
            "class": "MACRO_COSMOSS",
-           "sprite": "sd_officeworker.png",
+           "sprite": "sd_officeworkerf.png",
            "team": [
             303
            ],
@@ -2706586,7 +2706674,7 @@
         "battle": {
          "name": "Macro Cosmos's Jane",
          "class": "MACRO_COSMOSS",
-         "sprite": "sd_officeworker.png",
+         "sprite": "sd_officeworkerf.png",
          "team": [
           878
          ],
@@ -2708058,7 +2708146,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Very well. A formal battle - let us see what this so-called new student can do."
@@ -2708110,7 +2708198,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Very well. A formal battle - let us see what this so-called new student can do."
@@ -2708182,7 +2708270,7 @@
        "Avery: The Dojo is just ahead. Not that I'd recommend it."
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "condition": [
       "gl_ioa_rival1",
       "not:gl_ioa_door",
@@ -2708389,7 +2708477,7 @@
         "Gentleman: The whole island's a training ground. Even the Pokemon here look like they've been doing push-ups!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:gl_gentleman.png"
      },
      {
       "text": "Nurse",
@@ -2708562,7 +2708650,7 @@
         ]
        },
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          8,
          3
@@ -2708647,7 +2708735,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: Hello hello! A new student! I'm Mustard, the Dojo Master. Before anything else - let's have a battle!"
@@ -2708699,7 +2708787,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: Hello hello! A new student! I'm Mustard, the Dojo Master. Before anything else - let's have a battle!"
@@ -2708751,7 +2708839,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: All three Slowpoke beaten! You pass the first trial!",
@@ -2708795,7 +2708883,7 @@
          "Mustard: Your uniform's on - you look the part! Now, the first trial: three speedy Slowpoke ran off with the uniform. Find them in the Soothing Wetlands, west of here, and beat all three!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard1",
         "not:gl_ioa_trial1"
@@ -2708804,7 +2708892,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Max Mushrooms! Splendid. You pass the second trial!",
@@ -2708827,7 +2708915,7 @@
          "Mustard: The second trial! Bring back Max Mushrooms - three of them, growing together. The Forest of Focus's have all been eaten, mind... Try the Warm-Up Tunnel, past the Training Lowlands!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial1",
         "not:gl_ioa_trial2"
@@ -2708841,7 +2708929,7 @@
          "Mustard: The final trial waits on the Battle Court, out the back. Off you go!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial2",
         "not:mustard_gave_kubfu"
@@ -2708850,7 +2708938,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Oh ho! Kubfu trusts you completely now - the best of friends!",
@@ -2708876,7 +2708964,7 @@
          "Mustard: The Tower of Darkness, or the Tower of Waters... Only Kubfu can go in, mind. I'll be waiting at the top!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_friends",
         "not:gl_ioa_urshifu"
@@ -2708890,7 +2708978,7 @@
          "Mustard: Urshifu! Splendid, splendid. You two make a fine team."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_urshifu"
        ]
@@ -2708898,7 +2708986,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Max Honey! Of course, of course - I knew it all along. Hoo hoo!",
@@ -2708935,7 +2709023,7 @@
          "Mustard: How's Kubfu getting on? Walk with it, camp with it - the closer you are, the stronger it grows!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "mustard_gave_kubfu",
         "not:gl_ioa_friends"
@@ -2709056,7 +2709144,7 @@
       "flag": "gl_ioa_mustard1_s",
       "cast": [
        {
-        "sheet": "kx_veteran_m.png",
+        "sheet": "gl_mustard_battle.png",
         "from": [
          20,
          9
@@ -2709126,7 +2709214,7 @@
       "flag": "gl_ioa_mustard1_s",
       "cast": [
        {
-        "sheet": "kx_veteran_m.png",
+        "sheet": "gl_mustard_battle.png",
         "from": [
          20,
          9
@@ -2709457,7 +2709545,7 @@
       {
        "text": "Rival",
        "action": "EVENT",
-       "_look": "sheet:kx_psychic.png",
+       "_look": "sheet:gl_avery.png",
        "event": {
         "lines": [
          "Avery: The secret armour belongs to me. And to be sure of it... Psychic power, rise!",
@@ -2709524,7 +2709612,7 @@
       {
        "text": "Rival",
        "action": "EVENT",
-       "_look": "sheet:kx_psychic.png",
+       "_look": "sheet:gl_avery.png",
        "event": {
         "lines": [
          "Avery: The secret armour belongs to me. And to be sure of it... Psychic power, rise!",
@@ -2709606,7 +2709694,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: No holding back now! This is the real me!"
@@ -2709694,7 +2709782,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: No holding back now! This is the real me!"
@@ -2709787,7 +2709875,7 @@
          "Mustard: My rare League Card - it's yours. And now... Max Soup for every student! Hoo hoo!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_final"
        ]
@@ -2709795,7 +2709883,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Splendid! You've passed all three trials. The secret armour is yours!",
@@ -2709820,7 +2709908,7 @@
          "Mustard: The final trial! You against your fellow student, here on the Battle Court. Winner takes the secret armour!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial2",
         "not:gl_ioa_rival3"
@@ -2709834,7 +2709922,7 @@
          "Mustard: Kubfu looks happy already! Bring it back to me once you're the best of friends."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "mustard_gave_kubfu"
        ]
@@ -2710098,7 +2710186,7 @@
       "flag": "gl_ioa_rival3_s",
       "cast": [
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          81,
          45
@@ -2710183,7 +2710271,7 @@
       "flag": "gl_ioa_rival3_s",
       "cast": [
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          81,
          45
@@ -2710416,7 +2710504,7 @@
     "flag": "gl_ioa_rival1_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        132,
        86
@@ -2710486,7 +2710574,7 @@
     "flag": "gl_ioa_rival1_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        132,
        86
@@ -2710598,7 +2710686,7 @@
     "flag": "gl_ioa_door",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        182,
        18
@@ -2711139,7 +2711227,7 @@
        "Avery: You. I am training a Slowpoke for our next battle. Take my rare League Card... and remember the name Avery!"
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "condition": [
       "gl_ioa_final",
       "world:galar_story:version_shield"
@@ -2711304,7 +2711392,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Those Max Mushrooms are mine. I spotted them first. Surrender them at once!"
@@ -2711363,7 +2711451,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Those Max Mushrooms are mine. I spotted them first. Surrender them at once!"
@@ -2712976,7 +2713064,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2713025,7 +2713113,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2713074,7 +2713162,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: The scroll of the Tower of Waters! Kubfu, read it well...",
@@ -2713105,7 +2713193,7 @@
          "Mustard: Rapid Strike Urshifu! You'll be unstoppable, the pair of you."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard_waters",
         "gl_ioa_urshifu"
@@ -2714046,7 +2714134,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2714095,7 +2714183,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2714144,7 +2714232,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: The scroll of the Tower of Darkness! Kubfu, read it well...",
@@ -2714175,7 +2714263,7 @@
          "Mustard: Single Strike Urshifu! You'll be unstoppable, the pair of you."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard_darkness",
         "gl_ioa_urshifu"
@@ -2714478,7 +2714566,7 @@
     "flag": "gl_ioa_rival2_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        258,
        74
@@ -2714558,7 +2714646,7 @@
     "flag": "gl_ioa_rival2_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        258,
        74
@@ -2715075,7 +2715163,7 @@
     {
      "text": "Peony",
      "action": "EVENT",
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "event": {
       "lines": [
        "Peony: Hey hey hey! A Trainer, fresh off the train! Perfect timing - you can settle this!",
@@ -2715135,7 +2715223,7 @@
     {
      "text": "Peony",
      "action": "EVENT",
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "event": {
       "lines": [
        "Peony: Hey hey hey! A Trainer, fresh off the train! Perfect timing - you can settle this!",
@@ -2715200,7 +2715288,7 @@
        "Peony: Nia ran off while we were battling! She was on about the Max Lair... it's east, across the Slippery Slope. Come on!"
       ]
      },
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "condition": [
       "gl_ct_peony",
       "not:gl_ct_lair"
@@ -2715614,7 +2715702,7 @@
     {
      "text": "Gentleman",
      "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "event": {
       "lines": [
        "Gentleman: Carrot seeds? I've a few. Eight Dynite Ore and they're yours.",
@@ -2715643,7 +2715731,7 @@
        "Gentleman: Carrot seeds cost eight Dynite Ore. You'll find it round the tundra, or in the Max Lair."
       ]
      },
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "condition": [
       "gl_ct_carrots",
       "not:gl_ct_seeds"
@@ -2715657,7 +2715745,7 @@
        "Gentleman: The crops do look happier lately."
       ]
      },
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "condition": [
       "gl_ct_seeds"
      ]
@@ -2716539,7 +2716627,7 @@
      {
       "text": "Peony",
       "action": "EVENT",
-      "_look": "sheet:kx_wulfric.png",
+      "_look": "sheet:gl_peony.png",
       "event": {
        "lines": [],
        "world": "max_lair",
@@ -2716600,7 +2716688,7 @@
       "flag": "gl_ct_lair",
       "cast": [
        {
-        "sheet": "kx_wulfric.png",
+        "sheet": "gl_peony.png",
         "from": [
          9,
          10
@@ -2716662,7 +2716750,7 @@
         ]
        },
        {
-        "sheet": "kx_wulfric.png",
+        "sheet": "gl_peony.png",
         "from": [
          9,
          10
@@ -2716719,7 +2716807,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Welcome to base camp! I've got three legends for us: the King of Bountiful Harvests, a red tree where legendary Pokemon gather, and giants who sleep in ruins!",
@@ -2716740,7 +2716828,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Oh, and since you're the Champion - take this. A Master Ball! For the legends."
@@ -2716764,7 +2716852,7 @@
          "Peony: That block on the table? My new pillow! ...What, you reckon it's legendary? Take it, then!"
         ]
        },
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "condition": [
         "gl_ct_inn",
         "not:gl_ct_crown"
@@ -2716773,7 +2716861,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: I had the strangest dream... a king with a massive head, riding a horse! ...You caught it? For real?!",
@@ -2716789,7 +2716877,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Giants sleeping in ruins - and you woke one up and caught it?! Legendary Clue 2, solved!"
@@ -2716809,7 +2716897,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: All three birds from the red tree?! Legendary Clue 3, done and dusted!",
@@ -2716832,7 +2716920,7 @@
          "Peony: How's the expedition going, chief? I'll hold the fort here!"
         ]
        },
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "condition": [
         "gl_ct_crown"
        ]
@@ -2716973,7 +2717061,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Mayor: Weave the Reins of Unity? I'll try... no, it's no good. My hands aren't what they were.",
@@ -2717828,7 +2717916,7 @@
     "flag": "gl_ct_peony_s",
     "cast": [
      {
-      "sheet": "kx_wulfric.png",
+      "sheet": "gl_peony.png",
       "from": [
        10,
        132
@@ -2717906,7 +2717994,7 @@
     "flag": "gl_ct_peony_s",
     "cast": [
      {
-      "sheet": "kx_wulfric.png",
+      "sheet": "gl_peony.png",
       "from": [
        10,
        132

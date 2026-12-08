@@ -37,6 +37,60 @@ def main():
             f.write(data)
         got += 1
     print(got, "of", len(L.sprites()), "sprites;", "missing:", bad)
+    print("route trainers:", area_data(), "sprites changed; walking sheets:", walk_sheets())
+
+
+def area_data():
+    """The walked routes' trainers (assets/galar_area_data.json trainer_pool) take their class's sprite as the maps' do
+    (town_maps/galar.py _class_portraits). Only the "sprite" values change, in place: the file's own layout stays."""
+    import json
+    import re
+    path = os.path.join(GAME, "assets", "galar_area_data.json")
+    raw = open(path, "rb").read().decode("utf-8")
+    sp = json.loads(raw).get("STORY_PROGRESSION", {})
+    todo = []
+    for _a, v in sp.items():
+        for t in v.get("trainer_pool") or []:
+            new = L.pick(t.get("class"), t.get("name"), t.get("sprite"))
+            if new and new != t.get("sprite"):
+                todo.append((t["name"], t["sprite"], new))
+    pos, out, n = 0, [], 0
+    for name, old, new in todo:   # (in the file's order: each name, then its own "sprite" after it)
+        i = raw.index(json.dumps(name), pos)
+        m = re.compile(r'"sprite":\s*%s' % re.escape(json.dumps(old))).search(raw, i)
+        assert m and raw.find("}", i) > m.start(), (name, old)
+        out.append(raw[pos:m.start()] + '"sprite": ' + json.dumps(new))
+        pos, n = m.end(), n + 1
+    if n:
+        open(path, "wb").write((("".join(out)) + raw[pos:]).encode("utf-8"))
+    return n
+
+
+def walk_sheets():
+    """Each battle sprite's walking sheet on the maps: assets/dungeon_sprites.json "trainers_GALAR" (the engine's
+    per-region table, dungeon.py _trainer_img), from galar_looks.WALK. Only that key is rewritten."""
+    import json
+    path = os.path.join(GAME, "assets", "dungeon_sprites.json")
+    raw = open(path, "rb").read().decode("utf-8-sig")
+    d = json.loads(raw)
+    table = L.walk_sheets()
+    chars = os.path.join(GAME, "assets", "dungeon", "characters")
+    lost = [v for v in table.values() if not os.path.exists(os.path.join(chars, v))]
+    assert not lost, lost
+    if d.get("trainers_GALAR") == table:
+        return len(table)
+    import re
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    block = '"trainers_GALAR": {' + nl + ("," + nl).join("    %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in sorted(table.items())) \
+        + nl + "  }"
+    if '"trainers_GALAR"' in raw:   # (this key's own block, as written here before)
+        raw = re.sub(r'"trainers_GALAR": \{.*?\n  \}', lambda _m: block, raw, count=1, flags=re.S)
+    else:   # (the file's other keys stay as they are: the new key goes in before the closing brace)
+        end = raw.rstrip().rfind("}")
+        raw = raw[:end].rstrip() + "," + nl + "  " + block + nl + raw[end:]
+    assert json.loads(raw)["trainers_GALAR"] == table
+    open(path, "wb").write(raw.encode("utf-8"))
+    return len(table)
 
 
 if __name__ == "__main__":

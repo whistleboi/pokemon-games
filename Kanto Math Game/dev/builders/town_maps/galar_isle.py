@@ -104,8 +104,9 @@ _add(_wst, 7, 2, [
 # Bulbapedia, The Isle of Armor parts 1-3. The rival student is Klara in Sword, Avery in Shield. Every battle has the
 # walkthrough's two level sets, Lv.A/B: A while you're on the Gym Challenge, B once you're Champion (the Isle's wild
 # Pokemon are Lv 60+ after the title: part 6) - two copies of each battle, one per set.
-KLARA, AVERY = "sheet:gl_klara.png", "sheet:kx_psychic.png"          # (Avery: a stand-in till his sheet, Jordan 12-07)
-MUSTARD, HONEY = "sheet:kx_veteran_m.png", "sheet:kx_lady.png"        # (stand-ins till their sheets)
+KLARA, AVERY = "sheet:gl_klara.png", "sheet:gl_avery.png"           # (Avery: Jordan's sheet 12-07)
+MUSTARD, HONEY = "sheet:gl_mustard.png", "sheet:kx_lady.png"         # (Mustard: Jordan's sheet 12-07; Honey a stand-in)
+MUSTARD_FIGHT = "sheet:gl_mustard_battle.png"   # (Mustard as he battles you: Jordan's "called battle" sheet)
 STUDENT_M, STUDENT_F = "sheet:kx_blackbelt.png", "sheet:kx_battle_girl.png"
 LOW, HIGH = "not:beat_galar_champion", "beat_galar_champion"
 _RIVAL = {SWORD: ("Klara", KLARA, "lass.png"), SHIELD: ("Avery", AVERY, "psychic_m.png")}
@@ -208,9 +209,9 @@ IOA_M1 = _ioa_fight("gl_ioa_mustard1", "Mustard", [619, 403], [13, 13], [61, 61]
                 won=["Mustard: Oh ho! Marvellous! You'll make a fine student. Welcome to the Master Dojo!"],
                 lost=["Mustard: Hmm hm! Not bad at all. Come back and try again whenever you like!"],
                 cls="DOJO_MASTER", sprite="mustard.png", balls=6)
-_dj["scenes"] = _fight_scenes((14, 14, 26, 18), (20, 9), "gl_ioa_mustard1_s", IOA_M1, look=MUSTARD)
+_dj["scenes"] = _fight_scenes((14, 14, 26, 18), (20, 9), "gl_ioa_mustard1_s", IOA_M1, look=MUSTARD_FIGHT)
 SLOW_FLAGS = ["gl_ioa_slow1", "gl_ioa_slow2", "gl_ioa_slow3"]
-_add(_dj, 20, 8, _fight_opts("Mustard", IOA_M1, look=MUSTARD) + [
+_add(_dj, 20, 8, _fight_opts("Mustard", IOA_M1, look=MUSTARD_FIGHT) + [
     # Trial 1 passed: the rival's uniform back, and Honey's gift (part 2: Bulbasaur or Squirtle, Lv 5).
     _ev("Mustard", MUSTARD, {"lines": ["Mustard: All three Slowpoke beaten! You pass the first trial!",
                                         "Honey: And here's a present for passing, dear. Pick whichever you like!"],
@@ -394,7 +395,7 @@ for _tn, (_label, _ursh, _style, _students) in TOWERS.items():
                      lines=["Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"],
                      won=["Mustard: Hoo hoo! Your Kubfu's grown strong indeed. Go on - let it read the scroll."],
                      cls="DOJO_MASTER", sprite="mustard.png", balls=10, held_items={"891": "FOCUS_SASH"})
-    _add(_f5, 7, 7 if _tn == "waters" else 6, _fight_opts("Mustard", _mk, look=MUSTARD) + [
+    _add(_f5, 7, 7 if _tn == "waters" else 6, _fight_opts("Mustard", _mk, look=MUSTARD_FIGHT) + [
         _ev("Mustard", MUSTARD, {"lines": ["Mustard: The scroll of the %s! Kubfu, read it well..." % _label.title().replace(" Of ", " of "),
                                             "(Kubfu studies the scroll... and a fierce light fills its eyes!)",
                                             "Mustard: Here - my League Card, too. You've earned it!"],
