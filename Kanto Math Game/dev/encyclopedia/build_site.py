@@ -32,7 +32,7 @@ REGIONS = [("kanto", "Kanto + Sevii Islands", "FireRed and LeafGreen, with Heart
 if F.ALOLA_READY:   # (Alola joins once its file is on the branch: region/alola, then main)
     REGIONS.append(("alola", "Alola", "Ultra Sun and Ultra Moon's story on Ultra Moon's own maps, with Sun and Moon's Aether story"))
 REGIONS.append(("hisui", "Hisui", "Legends: Arceus, on maps walked from its own world"))
-REGIONS.append(("galar", "Galar", "Sword and Shield, on maps walked from Shield's own world (through the post-game)"))
+REGIONS.append(("galar", "Galar", "Sword and Shield, on maps walked from Shield's own world (the story, the post-game, the Isle of Armor and the Crown Tundra)"))
 LATER = []
 IMPORTANT = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL", "ROCKET_LEADER")
 

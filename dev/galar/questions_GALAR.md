@@ -32,3 +32,14 @@ stretches from saves, PT_MARKERS per mission, lean checks, merge_main.sh only.
     Oleana and 13 trainer classes; ~25 named people still need one (Magnolia, Bede, Milo, Kabu, Allister, Opal, Melony,
     Gordie, Piers, Raihan, Team Yell, Sordward, Shielbert...). (a) **You gather sheets; we list exact names from the
     file first; stand-ins only until close (rec)** (b) We recolour bases where none exist.
+
+## Batch 11, the Crown Tundra (Jordan's cards, 12-07)
+- **Opens:** Like the Isle. The train runs after the Motostoke sign-up. Low levels before the Champion, Lv 60+ after.
+- **Max Lair:** "I want the run with the path map and ai partners and swapping as in the game, with the helpers on
+  different paths. multiple dynamax battles solo with random mons would be tough." So the full Dynamax Adventure
+  (galar-2 builds it, hook {"world": "max_lair", "desk": True}).
+- **Galarian Star Tournament:** yes, simple. Pick a partner, three doubles, rematch for BP.
+- **Galarian birds:** "they travel in a path around their areas like in the games. they can be battled and if defeated
+  they respawn until caught." Walking legends on a route, a battle on touch, back until caught.
+- **Swords of Justice footprints:** condensed to 20 each (from the game's 50).
+- **Spiritomb:** 32 trainers beaten (look at the tombstone, beat 32, look again).

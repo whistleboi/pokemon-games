@@ -1821,10 +1821,13 @@ _again = str(r.run.floor.decor.get((12, 30), "")).startswith("box:")
 r._push_box((12, 30), 1, 0)
 r.run.jump_floor(6, (11, 19)); frames(r, 3); r._place_boxes()
 _t = (10, 19)
+for _q in range(8):   # (Checks 12-07: a floor item lying on the boulder's line stops it - 1 run in 30 under the hub's guard; the
+    r.run.floor.items.pop((_t[0] - 1 - _q, 19), None)   #  passage is two wide, so a player steps round and picks it up first)
+_pushed = []
 for _q in range(7):                                             # (west along the passage to its own pit, then north into it)
-    r._push_box(_t, -1, 0); _t = (_t[0] - 1, _t[1])
-r._push_box(_t, 0, -1)
-_right = bool(story.story_flags.get("dw_mesprit_pit")) and story.story_flags.get("dw_mesprit_dropped")
+    _pushed.append(r._push_box(_t, -1, 0) is not False); _t = (_t[0] - 1, _t[1]) if _pushed[-1] else _t
+r._push_box(_t, 0, -1) if all(_pushed) else None
+_right = all(_pushed) and bool(story.story_flags.get("dw_mesprit_pit")) and story.story_flags.get("dw_mesprit_dropped")
 _shut = str(r.run.floor.decor.get((21, 38), "")).startswith("barrier:")
 check(_b5 and _drop and _land and _back and _again and _right and _shut,
       f"Distortion World: Mesprit's boulder pushed off B5F falls to B6F; a wrong pit sends it back to B5F, its own pit holds it; the way down waits for all three ({_b5}, {_drop}, {_land}, {_back}, {_again}, {_right}, {_shut})")

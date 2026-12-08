@@ -1079,8 +1079,8 @@ _NURSERY = _door_of("ROUTE_5", "ROUTE_5_NURSERY")
 _door(R5, *_NURSERY, "house", "nursery", _letters)
 R5["rooms"] = {"nursery": _room("ROUTE_5_NURSERY", _NURSERY)}
 _ns = R5["rooms"]["nursery"]
-_add(_ns, 6, 2, _say("Nursery lady", "Nursery lady: Leave a pair of Pokemon with us and who knows - an Egg might turn up!",
-                     _look=STAND_INS["tr0154_00_oldF"]))
+_add(_ns, 6, 2, {"text": "Pokemon Nursery", "action": "DAYCARE",   # (she runs it: the menu era's NURSERY button retired 12-07)
+                 "_look": STAND_INS["tr0154_00_oldF"]})
 _add(_ns, 9, 4, [
     {"text": "Breeder", "action": "EVENT", "_look": STAND_INS["tr0043_00_breederF"], "condition": ["not:gl_r5_toxel"],
      "event": {"lines": ["Breeder: An Egg hatched here, but we've no room for another little one.",
@@ -2868,6 +2868,8 @@ _wsl = _wr["stadium"]
 _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),
+    _ev("Receptionist", STAFF, {"lines": [], "world": "galar_cup", "desk": True}, ["beat_galar_champion"]),   # (the Champion
+    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07)
     _say("Receptionist", "Receptionist: The Champion Cup! Eight badges to enter.", _look=STAFF,
          condition=["not:has_dragon_badge"]),
     _say("Receptionist", "Receptionist: The finals are tomorrow. Rest up!", _look=STAFF,
@@ -3031,8 +3033,7 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Conkeldurr at Stow-on-Side, Gordie's Gigalith at Circhester, Zamazenta maddened on the roof and Zacian crowned (the catch),
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
 # Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
-# one-on-one here), the Champion Cup rematches (a tournament of invited Leaders and Challengers - its own job, like Unova's
-# PWT), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
+# one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
 SHIELBERT, SORDWARD = "sheet:kx_gentleman.png", "sheet:kx_gentleman.png"   # (stand-ins till their sheets)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"
@@ -3232,6 +3233,9 @@ ST["labels"] = {"gym": "STOW-ON-SIDE STADIUM"}
 # Batch 10 (12-07): the Isle of Armor - its own file, run here so it shares these helpers.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_isle.py"), encoding="utf-8").read(),
              "galar_isle.py", "exec"))
+# Batch 11 (12-07): the Crown Tundra - its own file too.
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_tundra.py"), encoding="utf-8").read(),
+             "galar_tundra.py", "exec"))
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
@@ -3239,7 +3243,8 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "GALAR_ROUTE_6": R6, "STOW_ON_SIDE": ST, "GLIMWOOD_TANGLE": TG, "BALLONLEA": BL,
         "GALAR_ROUTE_7": R7, "GALAR_ROUTE_8": R8, "STEAMDRIFT_WAY": SW, "CIRCHESTER": CI, "GALAR_ROUTE_9": BY,
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
-        "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN}
+        "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
+        "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

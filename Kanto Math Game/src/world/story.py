@@ -1372,6 +1372,7 @@ class StoryManager:
         if area not in self.defeated_trainers:
             self.defeated_trainers[area] = set()
         self.defeated_trainers[area].add(index)
+        self.story_flags["trainer_wins"] = int(self.story_flags.get("trainer_wins", 0)) + 1   # (every win, rematches too: Galar's Spiritomb, 12-07)
         self.sync_trainer_flags(area)   # (a door that opens once its guards are beaten: the Rocket Hideout's B4F)
         self.story_flags.setdefault("trainers_beaten_on", {}).setdefault(area, {})[str(index)] = self._today()
 

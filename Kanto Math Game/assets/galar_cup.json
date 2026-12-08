@@ -1,0 +1,4755 @@
+{
+ "_about": "Galar's Champion tournaments: Pokemon Shield's own tournament teams (*_TN, *_TN_2 after the Galarian Star Tournament); dev/builders/galar_cup.py, read by src/world/galar_cup.py.",
+ "trainers": [
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 810,
+   "late": false,
+   "team": [
+    {
+     "id": 681,
+     "level": 70,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 68,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 537,
+     "level": 69,
+     "moves": [
+      "TOXIC",
+      "DRAIN-PUNCH",
+      "LIQUIDATION",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 70,
+     "moves": [
+      "PYRO-BALL",
+      "FEINT",
+      "ACROBATICS",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 70,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 810,
+   "late": true,
+   "team": [
+    {
+     "id": 681,
+     "level": 80,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 78,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 537,
+     "level": 79,
+     "moves": [
+      "TOXIC",
+      "DRAIN-PUNCH",
+      "LIQUIDATION",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 80,
+     "moves": [
+      "PYRO-BALL",
+      "FEINT",
+      "ACROBATICS",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 80,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 813,
+   "late": false,
+   "team": [
+    {
+     "id": 681,
+     "level": 70,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 68,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 69,
+     "moves": [
+      "TEETER-DANCE",
+      "PSYCHIC",
+      "FREEZE-DRY",
+      "THUNDERBOLT"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 70,
+     "moves": [
+      "SNIPE-SHOT",
+      "DARK-PULSE",
+      "MUD-SHOT",
+      "TEARFUL-LOOK"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 70,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 813,
+   "late": true,
+   "team": [
+    {
+     "id": 681,
+     "level": 80,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 78,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 79,
+     "moves": [
+      "TEETER-DANCE",
+      "PSYCHIC",
+      "FREEZE-DRY",
+      "THUNDERBOLT"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 80,
+     "moves": [
+      "SNIPE-SHOT",
+      "DARK-PULSE",
+      "MUD-SHOT",
+      "TEARFUL-LOOK"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 80,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 816,
+   "late": false,
+   "team": [
+    {
+     "id": 681,
+     "level": 70,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 68,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 464,
+     "level": 69,
+     "moves": [
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "MEGAHORN",
+      "HEAT-CRASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 70,
+     "moves": [
+      "DRUM-BEATING",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER",
+      "ENDEAVOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 70,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Leon",
+   "class": "PKMN_TRAINER",
+   "sprite": "leon.png",
+   "special": true,
+   "version": null,
+   "starter": 816,
+   "late": true,
+   "team": [
+    {
+     "id": 681,
+     "level": 80,
+     "moves": [
+      "KINGS-SHIELD",
+      "SHADOW-BALL",
+      "SACRED-SWORD",
+      "STEEL-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 887,
+     "level": 78,
+     "moves": [
+      "SHADOW-BALL",
+      "FLAMETHROWER",
+      "THUNDERBOLT",
+      "DRACO-METEOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 464,
+     "level": 79,
+     "moves": [
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "MEGAHORN",
+      "HEAT-CRASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 80,
+     "moves": [
+      "DRUM-BEATING",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER",
+      "ENDEAVOR"
+     ],
+     "item": null
+    },
+    {
+     "id": 6,
+     "level": 80,
+     "moves": [
+      "FIRE-BLAST",
+      "AIR-SLASH",
+      "SOLAR-BEAM",
+      "ANCIENT-POWER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 810,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 70,
+     "moves": [
+      "SNIPE-SHOT",
+      "SUCKER-PUNCH",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 810,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 70,
+     "moves": [
+      "SNIPE-SHOT",
+      "SUCKER-PUNCH",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 810,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 70,
+     "moves": [
+      "SNIPE-SHOT",
+      "SUCKER-PUNCH",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 810,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 818,
+     "level": 70,
+     "moves": [
+      "SNIPE-SHOT",
+      "SUCKER-PUNCH",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 813,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 70,
+     "moves": [
+      "DRUM-BEATING",
+      "SLAM",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 813,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 70,
+     "moves": [
+      "DRUM-BEATING",
+      "SLAM",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "LIGHT-SCREEN",
+      "SWAGGER"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 813,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 70,
+     "moves": [
+      "DRUM-BEATING",
+      "SLAM",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 813,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 812,
+     "level": 70,
+     "moves": [
+      "DRUM-BEATING",
+      "SLAM",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 816,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 70,
+     "moves": [
+      "GUNK-SHOT",
+      "IRON-HEAD",
+      "PYRO-BALL",
+      "LOW-SWEEP"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": 816,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 70,
+     "moves": [
+      "GUNK-SHOT",
+      "IRON-HEAD",
+      "PYRO-BALL",
+      "LOW-SWEEP"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 889,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BASH",
+      "IRON-DEFENSE",
+      "PLAY-ROUGH"
+     ],
+     "item": "RUSTED_SHIELD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 816,
+   "late": false,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 70,
+     "moves": [
+      "GUNK-SHOT",
+      "IRON-HEAD",
+      "PYRO-BALL",
+      "LOW-SWEEP"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Hop",
+   "class": "PKMN_TRAINER",
+   "sprite": "hop.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": 816,
+   "late": true,
+   "team": [
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "COTTON-GUARD",
+      "DOUBLE-KICK",
+      "DOUBLE-EDGE",
+      "HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 68,
+     "moves": [
+      "HAMMER-ARM",
+      "EARTHQUAKE",
+      "HEAVY-SLAM",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 815,
+     "level": 70,
+     "moves": [
+      "GUNK-SHOT",
+      "IRON-HEAD",
+      "PYRO-BALL",
+      "LOW-SWEEP"
+     ],
+     "item": null
+    },
+    {
+     "id": 823,
+     "level": 70,
+     "moves": [
+      "STEEL-WING",
+      "DRILL-PECK",
+      "SWAGGER",
+      "LIGHT-SCREEN"
+     ],
+     "item": null
+    },
+    {
+     "id": 888,
+     "level": 70,
+     "moves": [
+      "CRUNCH",
+      "BEHEMOTH-BLADE",
+      "SWORDS-DANCE",
+      "CLOSE-COMBAT"
+     ],
+     "item": "RUSTED_SWORD"
+    }
+   ]
+  },
+  {
+   "name": "Bede",
+   "class": "GYM_LEADER",
+   "sprite": "bede.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 303,
+     "level": 61,
+     "moves": [
+      "IRON-HEAD",
+      "FAKE-TEARS",
+      "CRUNCH",
+      "PLAY-ROUGH"
+     ],
+     "item": null
+    },
+    {
+     "id": 282,
+     "level": 61,
+     "moves": [
+      "SHADOW-BALL",
+      "ENERGY-BALL",
+      "PSYCHIC",
+      "DAZZLING-GLEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 2021,
+     "level": 62,
+     "moves": [
+      "ZEN-HEADBUTT",
+      "SMART-STRIKE",
+      "DAZZLING-GLEAM",
+      "DRILL-RUN"
+     ],
+     "item": null
+    },
+    {
+     "id": 700,
+     "level": 62,
+     "moves": [
+      "MOONBLAST",
+      "LIGHT-SCREEN",
+      "SHADOW-BALL",
+      "PSYSHOCK"
+     ],
+     "item": null
+    },
+    {
+     "id": 858,
+     "level": 63,
+     "moves": [
+      "PSYCHIC",
+      "DAZZLING-GLEAM",
+      "DARK-PULSE",
+      "CALM-MIND"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Bede",
+   "class": "GYM_LEADER",
+   "sprite": "bede.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 303,
+     "level": 72,
+     "moves": [
+      "IRON-HEAD",
+      "FAKE-TEARS",
+      "CRUNCH",
+      "PLAY-ROUGH"
+     ],
+     "item": null
+    },
+    {
+     "id": 282,
+     "level": 72,
+     "moves": [
+      "SHADOW-BALL",
+      "ENERGY-BALL",
+      "PSYCHIC",
+      "DAZZLING-GLEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 2021,
+     "level": 73,
+     "moves": [
+      "ZEN-HEADBUTT",
+      "SMART-STRIKE",
+      "DAZZLING-GLEAM",
+      "DRILL-RUN"
+     ],
+     "item": null
+    },
+    {
+     "id": 700,
+     "level": 73,
+     "moves": [
+      "MOONBLAST",
+      "LIGHT-SCREEN",
+      "SHADOW-BALL",
+      "PSYSHOCK"
+     ],
+     "item": null
+    },
+    {
+     "id": 858,
+     "level": 74,
+     "moves": [
+      "PSYCHIC",
+      "DAZZLING-GLEAM",
+      "DARK-PULSE",
+      "CALM-MIND"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Milo",
+   "class": "GYM_LEADER",
+   "sprite": "milo.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 275,
+     "level": 60,
+     "moves": [
+      "LEAF-BLADE",
+      "THROAT-CHOP",
+      "BODY-SLAM",
+      "FAKE-OUT"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 60,
+     "moves": [
+      "GIGA-DRAIN",
+      "COTTON-GUARD",
+      "PROTECT",
+      "HYPER-VOICE"
+     ],
+     "item": null
+    },
+    {
+     "id": 182,
+     "level": 61,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "SLUDGE-BOMB",
+      "MOONBLAST"
+     ],
+     "item": null
+    },
+    {
+     "id": 421,
+     "level": 61,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "DAZZLING-GLEAM",
+      "WEATHER-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 841,
+     "level": 62,
+     "moves": [
+      "GRAV-APPLE",
+      "DRAGON-RUSH",
+      "DRAGON-DANCE",
+      "ACROBATICS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Milo",
+   "class": "GYM_LEADER",
+   "sprite": "milo.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 275,
+     "level": 72,
+     "moves": [
+      "LEAF-BLADE",
+      "THROAT-CHOP",
+      "BODY-SLAM",
+      "FAKE-OUT"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 72,
+     "moves": [
+      "GIGA-DRAIN",
+      "COTTON-GUARD",
+      "PROTECT",
+      "HYPER-VOICE"
+     ],
+     "item": null
+    },
+    {
+     "id": 763,
+     "level": 73,
+     "moves": [
+      "SUNNY-DAY",
+      "TROP-KICK",
+      "HIGH-JUMP-KICK",
+      "ZEN-HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 421,
+     "level": 73,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "DAZZLING-GLEAM",
+      "WEATHER-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 841,
+     "level": 74,
+     "moves": [
+      "GRAV-APPLE",
+      "DRAGON-RUSH",
+      "DRAGON-DANCE",
+      "ACROBATICS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Milo",
+   "class": "GYM_LEADER",
+   "sprite": "milo.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 272,
+     "level": 60,
+     "moves": [
+      "SEED-BOMB",
+      "WATERFALL",
+      "BODY-SLAM",
+      "FAKE-OUT"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 60,
+     "moves": [
+      "GIGA-DRAIN",
+      "COTTON-GUARD",
+      "PROTECT",
+      "HYPER-VOICE"
+     ],
+     "item": null
+    },
+    {
+     "id": 182,
+     "level": 61,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "SLUDGE-BOMB",
+      "MOONBLAST"
+     ],
+     "item": null
+    },
+    {
+     "id": 421,
+     "level": 61,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "DAZZLING-GLEAM",
+      "WEATHER-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 842,
+     "level": 62,
+     "moves": [
+      "APPLE-ACID",
+      "DRAGON-PULSE",
+      "IRON-DEFENSE",
+      "RECOVER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Milo",
+   "class": "GYM_LEADER",
+   "sprite": "milo.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 272,
+     "level": 72,
+     "moves": [
+      "SEED-BOMB",
+      "WATERFALL",
+      "BODY-SLAM",
+      "FAKE-OUT"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 72,
+     "moves": [
+      "GIGA-DRAIN",
+      "COTTON-GUARD",
+      "PROTECT",
+      "HYPER-VOICE"
+     ],
+     "item": null
+    },
+    {
+     "id": 763,
+     "level": 73,
+     "moves": [
+      "SUNNY-DAY",
+      "TROP-KICK",
+      "HIGH-JUMP-KICK",
+      "ZEN-HEADBUTT"
+     ],
+     "item": null
+    },
+    {
+     "id": 421,
+     "level": 73,
+     "moves": [
+      "SUNNY-DAY",
+      "SOLAR-BEAM",
+      "DAZZLING-GLEAM",
+      "WEATHER-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 842,
+     "level": 74,
+     "moves": [
+      "APPLE-ACID",
+      "DRAGON-PULSE",
+      "IRON-DEFENSE",
+      "RECOVER"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Nessa",
+   "class": "GYM_LEADER",
+   "sprite": "nessa.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 768,
+     "level": 60,
+     "moves": [
+      "FIRST-IMPRESSION",
+      "LIQUIDATION",
+      "SWORDS-DANCE",
+      "SHADOW-CLAW"
+     ],
+     "item": null
+    },
+    {
+     "id": 279,
+     "level": 60,
+     "moves": [
+      "ROOST",
+      "HURRICANE",
+      "WATER-PULSE",
+      "TAILWIND"
+     ],
+     "item": null
+    },
+    {
+     "id": 195,
+     "level": 61,
+     "moves": [
+      "EARTHQUAKE",
+      "SCALD",
+      "ICE-PUNCH",
+      "TOXIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 748,
+     "level": 61,
+     "moves": [
+      "BANEFUL-BUNKER",
+      "RECOVER",
+      "VENOSHOCK",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 834,
+     "level": 62,
+     "moves": [
+      "LIQUIDATION",
+      "JAW-LOCK",
+      "ROCK-TOMB",
+      "CRUNCH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Nessa",
+   "class": "GYM_LEADER",
+   "sprite": "nessa.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 768,
+     "level": 72,
+     "moves": [
+      "FIRST-IMPRESSION",
+      "LIQUIDATION",
+      "SWORDS-DANCE",
+      "SHADOW-CLAW"
+     ],
+     "item": null
+    },
+    {
+     "id": 279,
+     "level": 72,
+     "moves": [
+      "ROOST",
+      "HURRICANE",
+      "WATER-PULSE",
+      "TAILWIND"
+     ],
+     "item": null
+    },
+    {
+     "id": 195,
+     "level": 73,
+     "moves": [
+      "EARTHQUAKE",
+      "SCALD",
+      "ICE-PUNCH",
+      "TOXIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 748,
+     "level": 73,
+     "moves": [
+      "BANEFUL-BUNKER",
+      "RECOVER",
+      "VENOSHOCK",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 834,
+     "level": 74,
+     "moves": [
+      "LIQUIDATION",
+      "JAW-LOCK",
+      "ROCK-TOMB",
+      "CRUNCH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Kabu",
+   "class": "GYM_LEADER",
+   "sprite": "kabu.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 324,
+     "level": 60,
+     "moves": [
+      "HEAT-CRASH",
+      "STEALTH-ROCK",
+      "BODY-PRESS",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 38,
+     "level": 60,
+     "moves": [
+      "EXTRASENSORY",
+      "FIRE-BLAST",
+      "SOLAR-BEAM",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 61,
+     "moves": [
+      "EXTREME-SPEED",
+      "FLARE-BLITZ",
+      "PLAY-ROUGH",
+      "IRON-HEAD"
+     ],
+     "item": null
+    },
+    {
+     "id": 758,
+     "level": 61,
+     "moves": [
+      "FLAMETHROWER",
+      "DRAGON-PULSE",
+      "SLUDGE-WAVE",
+      "FOUL-PLAY"
+     ],
+     "item": null
+    },
+    {
+     "id": 851,
+     "level": 62,
+     "moves": [
+      "FIRE-LASH",
+      "LUNGE",
+      "CRUNCH",
+      "POWER-WHIP"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Kabu",
+   "class": "GYM_LEADER",
+   "sprite": "kabu.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 324,
+     "level": 72,
+     "moves": [
+      "HEAT-CRASH",
+      "STEALTH-ROCK",
+      "BODY-PRESS",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 38,
+     "level": 72,
+     "moves": [
+      "EXTRASENSORY",
+      "FIRE-BLAST",
+      "SOLAR-BEAM",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 73,
+     "moves": [
+      "EXTREME-SPEED",
+      "FLARE-BLITZ",
+      "PLAY-ROUGH",
+      "IRON-HEAD"
+     ],
+     "item": null
+    },
+    {
+     "id": 758,
+     "level": 73,
+     "moves": [
+      "FLAMETHROWER",
+      "DRAGON-PULSE",
+      "SLUDGE-WAVE",
+      "FOUL-PLAY"
+     ],
+     "item": null
+    },
+    {
+     "id": 851,
+     "level": 74,
+     "moves": [
+      "FIRE-LASH",
+      "LUNGE",
+      "CRUNCH",
+      "POWER-WHIP"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Bea",
+   "class": "GYM_LEADER",
+   "sprite": "bea_fighting_allister_ghost.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 701,
+     "level": 60,
+     "moves": [
+      "FLYING-PRESS",
+      "SWORDS-DANCE",
+      "HIGH-JUMP-KICK",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 853,
+     "level": 60,
+     "moves": [
+      "OCTOLOCK",
+      "DETECT",
+      "LIQUIDATION",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 865,
+     "level": 61,
+     "moves": [
+      "LEAF-BLADE",
+      "METEOR-ASSAULT",
+      "KNOCK-OFF",
+      "FIRST-IMPRESSION"
+     ],
+     "item": null
+    },
+    {
+     "id": 870,
+     "level": 61,
+     "moves": [
+      "NO-RETREAT",
+      "MEGAHORN",
+      "CLOSE-COMBAT",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    },
+    {
+     "id": 68,
+     "level": 62,
+     "moves": [
+      "FIRE-PUNCH",
+      "KNOCK-OFF",
+      "CROSS-CHOP",
+      "ICE-PUNCH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Bea",
+   "class": "GYM_LEADER",
+   "sprite": "bea_fighting_allister_ghost.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 701,
+     "level": 72,
+     "moves": [
+      "FLYING-PRESS",
+      "SWORDS-DANCE",
+      "HIGH-JUMP-KICK",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 853,
+     "level": 72,
+     "moves": [
+      "OCTOLOCK",
+      "DETECT",
+      "LIQUIDATION",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 865,
+     "level": 73,
+     "moves": [
+      "LEAF-BLADE",
+      "METEOR-ASSAULT",
+      "KNOCK-OFF",
+      "FIRST-IMPRESSION"
+     ],
+     "item": null
+    },
+    {
+     "id": 870,
+     "level": 73,
+     "moves": [
+      "NO-RETREAT",
+      "MEGAHORN",
+      "CLOSE-COMBAT",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    },
+    {
+     "id": 68,
+     "level": 74,
+     "moves": [
+      "FIRE-PUNCH",
+      "KNOCK-OFF",
+      "CROSS-CHOP",
+      "ICE-PUNCH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Allister",
+   "class": "GYM_LEADER",
+   "sprite": "bea_fighting_allister_ghost.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 477,
+     "level": 60,
+     "moves": [
+      "SHADOW-PUNCH",
+      "FIRE-PUNCH",
+      "ICE-PUNCH",
+      "DISABLE"
+     ],
+     "item": null
+    },
+    {
+     "id": 609,
+     "level": 60,
+     "moves": [
+      "SHADOW-BALL",
+      "HEAT-WAVE",
+      "ENERGY-BALL",
+      "WILL-O-WISP"
+     ],
+     "item": null
+    },
+    {
+     "id": 864,
+     "level": 61,
+     "moves": [
+      "HEX",
+      "STRENGTH-SAP",
+      "ANCIENT-POWER",
+      "AMNESIA"
+     ],
+     "item": null
+    },
+    {
+     "id": 867,
+     "level": 61,
+     "moves": [
+      "EARTHQUAKE",
+      "SHADOW-CLAW",
+      "DISABLE",
+      "ROCK-TOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 94,
+     "level": 62,
+     "moves": [
+      "SHADOW-BALL",
+      "SLUDGE-BOMB",
+      "DARK-PULSE",
+      "HYPNOSIS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Allister",
+   "class": "GYM_LEADER",
+   "sprite": "bea_fighting_allister_ghost.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 477,
+     "level": 72,
+     "moves": [
+      "SHADOW-PUNCH",
+      "FIRE-PUNCH",
+      "ICE-PUNCH",
+      "DISABLE"
+     ],
+     "item": null
+    },
+    {
+     "id": 609,
+     "level": 72,
+     "moves": [
+      "SHADOW-BALL",
+      "HEAT-WAVE",
+      "ENERGY-BALL",
+      "WILL-O-WISP"
+     ],
+     "item": null
+    },
+    {
+     "id": 864,
+     "level": 73,
+     "moves": [
+      "HEX",
+      "STRENGTH-SAP",
+      "ANCIENT-POWER",
+      "AMNESIA"
+     ],
+     "item": null
+    },
+    {
+     "id": 867,
+     "level": 73,
+     "moves": [
+      "EARTHQUAKE",
+      "SHADOW-CLAW",
+      "DISABLE",
+      "ROCK-TOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 94,
+     "level": 74,
+     "moves": [
+      "SHADOW-BALL",
+      "SLUDGE-BOMB",
+      "DARK-PULSE",
+      "HYPNOSIS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Gordie",
+   "class": "GYM_LEADER",
+   "sprite": "gordie_rock_melony_ice.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 689,
+     "level": 60,
+     "moves": [
+      "SHELL-SMASH",
+      "STONE-EDGE",
+      "EARTHQUAKE",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 213,
+     "level": 60,
+     "moves": [
+      "STICKY-WEB",
+      "STEALTH-ROCK",
+      "GASTRO-ACID",
+      "ROCK-TOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 874,
+     "level": 61,
+     "moves": [
+      "STEALTH-ROCK",
+      "ROCK-TOMB",
+      "BODY-PRESS",
+      "WONDER-ROOM"
+     ],
+     "item": null
+    },
+    {
+     "id": 248,
+     "level": 61,
+     "moves": [
+      "CRUNCH",
+      "STONE-EDGE",
+      "BODY-PRESS",
+      "ICE-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 839,
+     "level": 62,
+     "moves": [
+      "TAR-SHOT",
+      "EARTHQUAKE",
+      "FLARE-BLITZ",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Gordie",
+   "class": "GYM_LEADER",
+   "sprite": "gordie_rock_melony_ice.png",
+   "special": true,
+   "version": "SWORD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 689,
+     "level": 72,
+     "moves": [
+      "SHELL-SMASH",
+      "STONE-EDGE",
+      "EARTHQUAKE",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 213,
+     "level": 72,
+     "moves": [
+      "STICKY-WEB",
+      "STEALTH-ROCK",
+      "GASTRO-ACID",
+      "ROCK-TOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 874,
+     "level": 73,
+     "moves": [
+      "STEALTH-ROCK",
+      "ROCK-TOMB",
+      "BODY-PRESS",
+      "WONDER-ROOM"
+     ],
+     "item": null
+    },
+    {
+     "id": 248,
+     "level": 73,
+     "moves": [
+      "CRUNCH",
+      "STONE-EDGE",
+      "BODY-PRESS",
+      "ICE-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 839,
+     "level": 74,
+     "moves": [
+      "TAR-SHOT",
+      "EARTHQUAKE",
+      "FLARE-BLITZ",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Melony",
+   "class": "GYM_LEADER",
+   "sprite": "gordie_rock_melony_ice.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 873,
+     "level": 60,
+     "moves": [
+      "HURRICANE",
+      "BLIZZARD",
+      "TAILWIND",
+      "HAIL"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 60,
+     "moves": [
+      "FREEZE-DRY",
+      "PSYCHIC",
+      "ENERGY-BALL",
+      "NASTY-PLOT"
+     ],
+     "item": null
+    },
+    {
+     "id": 875,
+     "level": 61,
+     "moves": [
+      "HAIL",
+      "FREEZE-DRY",
+      "SURF",
+      "REST"
+     ],
+     "item": null
+    },
+    {
+     "id": 2035,
+     "level": 61,
+     "moves": [
+      "FLARE-BLITZ",
+      "ICICLE-CRASH",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 131,
+     "level": 62,
+     "moves": [
+      "BLIZZARD",
+      "HYDRO-PUMP",
+      "THUNDER",
+      "LIFE-DEW"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Melony",
+   "class": "GYM_LEADER",
+   "sprite": "gordie_rock_melony_ice.png",
+   "special": true,
+   "version": "SHIELD",
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 873,
+     "level": 72,
+     "moves": [
+      "HURRICANE",
+      "BLIZZARD",
+      "TAILWIND",
+      "HAIL"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 72,
+     "moves": [
+      "FREEZE-DRY",
+      "PSYCHIC",
+      "ENERGY-BALL",
+      "NASTY-PLOT"
+     ],
+     "item": null
+    },
+    {
+     "id": 875,
+     "level": 73,
+     "moves": [
+      "HAIL",
+      "FREEZE-DRY",
+      "SURF",
+      "REST"
+     ],
+     "item": null
+    },
+    {
+     "id": 2035,
+     "level": 73,
+     "moves": [
+      "FLARE-BLITZ",
+      "ICICLE-CRASH",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 131,
+     "level": 74,
+     "moves": [
+      "BLIZZARD",
+      "HYDRO-PUMP",
+      "THUNDER",
+      "LIFE-DEW"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Piers",
+   "class": "PKMN_TRAINER",
+   "sprite": "piers.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 560,
+     "level": 60,
+     "moves": [
+      "FAKE-OUT",
+      "SAND-ATTACK",
+      "BRICK-BREAK",
+      "PAYBACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 687,
+     "level": 60,
+     "moves": [
+      "NIGHT-SLASH",
+      "FOUL-PLAY",
+      "PSYCHO-CUT",
+      "PAYBACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 435,
+     "level": 61,
+     "moves": [
+      "SUCKER-PUNCH",
+      "SCREECH",
+      "TOXIC",
+      "SNARL"
+     ],
+     "item": null
+    },
+    {
+     "id": 849,
+     "level": 61,
+     "moves": [
+      "OVERDRIVE",
+      "SLUDGE-BOMB",
+      "TAUNT",
+      "VENOM-DRENCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 862,
+     "level": 62,
+     "moves": [
+      "OBSTRUCT",
+      "THROAT-CHOP",
+      "COUNTER",
+      "SHADOW-CLAW"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Piers",
+   "class": "PKMN_TRAINER",
+   "sprite": "piers.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 560,
+     "level": 72,
+     "moves": [
+      "FAKE-OUT",
+      "SAND-ATTACK",
+      "BRICK-BREAK",
+      "PAYBACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 687,
+     "level": 72,
+     "moves": [
+      "NIGHT-SLASH",
+      "FOUL-PLAY",
+      "PSYCHO-CUT",
+      "PAYBACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 435,
+     "level": 73,
+     "moves": [
+      "SUCKER-PUNCH",
+      "SCREECH",
+      "TOXIC",
+      "SNARL"
+     ],
+     "item": null
+    },
+    {
+     "id": 849,
+     "level": 73,
+     "moves": [
+      "OVERDRIVE",
+      "SLUDGE-BOMB",
+      "TAUNT",
+      "VENOM-DRENCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 862,
+     "level": 74,
+     "moves": [
+      "OBSTRUCT",
+      "THROAT-CHOP",
+      "COUNTER",
+      "SHADOW-CLAW"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Raihan",
+   "class": "GYM_LEADER",
+   "sprite": "raihan.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 324,
+     "level": 60,
+     "moves": [
+      "LAVA-PLUME",
+      "BODY-PRESS",
+      "SOLAR-BEAM",
+      "GYRO-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 706,
+     "level": 60,
+     "moves": [
+      "LIFE-DEW",
+      "THUNDER",
+      "HYDRO-PUMP",
+      "SLUDGE-BOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 776,
+     "level": 61,
+     "moves": [
+      "SUNNY-DAY",
+      "DRAGON-PULSE",
+      "SHELL-TRAP",
+      "FIRE-BLAST"
+     ],
+     "item": null
+    },
+    {
+     "id": 330,
+     "level": 61,
+     "moves": [
+      "SANDSTORM",
+      "DRAGON-CLAW",
+      "EARTHQUAKE",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 884,
+     "level": 62,
+     "moves": [
+      "DRAGON-CLAW",
+      "IRON-HEAD",
+      "STONE-EDGE",
+      "BODY-PRESS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Raihan",
+   "class": "GYM_LEADER",
+   "sprite": "raihan.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 324,
+     "level": 74,
+     "moves": [
+      "LAVA-PLUME",
+      "BODY-PRESS",
+      "SOLAR-BEAM",
+      "GYRO-BALL"
+     ],
+     "item": null
+    },
+    {
+     "id": 706,
+     "level": 74,
+     "moves": [
+      "LIFE-DEW",
+      "THUNDER",
+      "HYDRO-PUMP",
+      "SLUDGE-BOMB"
+     ],
+     "item": null
+    },
+    {
+     "id": 776,
+     "level": 75,
+     "moves": [
+      "SUNNY-DAY",
+      "DRAGON-PULSE",
+      "SHELL-TRAP",
+      "FIRE-BLAST"
+     ],
+     "item": null
+    },
+    {
+     "id": 330,
+     "level": 75,
+     "moves": [
+      "SANDSTORM",
+      "DRAGON-CLAW",
+      "EARTHQUAKE",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 884,
+     "level": 76,
+     "moves": [
+      "DRAGON-CLAW",
+      "IRON-HEAD",
+      "STONE-EDGE",
+      "BODY-PRESS"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Marnie",
+   "class": "PKMN_TRAINER",
+   "sprite": "marnie.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 510,
+     "level": 59,
+     "moves": [
+      "FAKE-OUT",
+      "TORMENT",
+      "NASTY-PLOT",
+      "SNARL"
+     ],
+     "item": null
+    },
+    {
+     "id": 454,
+     "level": 59,
+     "moves": [
+      "DRAIN-PUNCH",
+      "GUNK-SHOT",
+      "EARTHQUAKE",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 560,
+     "level": 59,
+     "moves": [
+      "ICE-PUNCH",
+      "THUNDER-PUNCH",
+      "DRAIN-PUNCH",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 877,
+     "level": 60,
+     "moves": [
+      "AURA-WHEEL",
+      "SEED-BOMB",
+      "TORMENT",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 861,
+     "level": 60,
+     "moves": [
+      "SPIRIT-BREAK",
+      "DARKEST-LARIAT",
+      "BULK-UP",
+      "PLAY-ROUGH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Marnie",
+   "class": "PKMN_TRAINER",
+   "sprite": "marnie.png",
+   "special": true,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 510,
+     "level": 73,
+     "moves": [
+      "FAKE-OUT",
+      "TORMENT",
+      "NASTY-PLOT",
+      "SNARL"
+     ],
+     "item": null
+    },
+    {
+     "id": 454,
+     "level": 72,
+     "moves": [
+      "DRAIN-PUNCH",
+      "GUNK-SHOT",
+      "EARTHQUAKE",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 560,
+     "level": 72,
+     "moves": [
+      "ICE-PUNCH",
+      "THUNDER-PUNCH",
+      "DRAIN-PUNCH",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 877,
+     "level": 73,
+     "moves": [
+      "AURA-WHEEL",
+      "SEED-BOMB",
+      "TORMENT",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 861,
+     "level": 74,
+     "moves": [
+      "SPIRIT-BREAK",
+      "DARKEST-LARIAT",
+      "BULK-UP",
+      "PLAY-ROUGH"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Yue",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 820,
+     "level": 56,
+     "moves": [
+      "STOCKPILE",
+      "REST",
+      "PSYCHIC-FANGS",
+      "SUPER-FANG"
+     ],
+     "item": null
+    },
+    {
+     "id": 573,
+     "level": 56,
+     "moves": [
+      "TAIL-SLAP",
+      "BULLET-SEED",
+      "ROCK-BLAST",
+      "BABY-DOLL-EYES"
+     ],
+     "item": null
+    },
+    {
+     "id": 660,
+     "level": 57,
+     "moves": [
+      "EARTHQUAKE",
+      "HAMMER-ARM",
+      "BODY-SLAM",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 832,
+     "level": 57,
+     "moves": [
+      "DOUBLE-KICK",
+      "BODY-SLAM",
+      "ZEN-HEADBUTT",
+      "COTTON-GUARD"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 58,
+     "moves": [
+      "HEAVY-SLAM",
+      "PROTECT",
+      "YAWN",
+      "FACADE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Yue",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 820,
+     "level": 68,
+     "moves": [
+      "STOCKPILE",
+      "REST",
+      "PSYCHIC-FANGS",
+      "SUPER-FANG"
+     ],
+     "item": null
+    },
+    {
+     "id": 573,
+     "level": 68,
+     "moves": [
+      "TAIL-SLAP",
+      "BULLET-SEED",
+      "ROCK-BLAST",
+      "BABY-DOLL-EYES"
+     ],
+     "item": null
+    },
+    {
+     "id": 660,
+     "level": 69,
+     "moves": [
+      "EARTHQUAKE",
+      "HAMMER-ARM",
+      "BODY-SLAM",
+      "QUICK-ATTACK"
+     ],
+     "item": null
+    },
+    {
+     "id": 832,
+     "level": 69,
+     "moves": [
+      "DOUBLE-KICK",
+      "BODY-SLAM",
+      "ZEN-HEADBUTT",
+      "COTTON-GUARD"
+     ],
+     "item": null
+    },
+    {
+     "id": 143,
+     "level": 70,
+     "moves": [
+      "HEAVY-SLAM",
+      "PROTECT",
+      "YAWN",
+      "FACADE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Polaire",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 743,
+     "level": 56,
+     "moves": [
+      "QUIVER-DANCE",
+      "BUG-BUZZ",
+      "DAZZLING-GLEAM",
+      "PSYCHIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 768,
+     "level": 56,
+     "moves": [
+      "FIRST-IMPRESSION",
+      "LIQUIDATION",
+      "SUCKER-PUNCH",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    },
+    {
+     "id": 558,
+     "level": 57,
+     "moves": [
+      "STEALTH-ROCK",
+      "STONE-EDGE",
+      "X-SCISSOR",
+      "HEAVY-SLAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 826,
+     "level": 57,
+     "moves": [
+      "MIRROR-COAT",
+      "BUG-BUZZ",
+      "CALM-MIND",
+      "FUTURE-SIGHT"
+     ],
+     "item": null
+    },
+    {
+     "id": 738,
+     "level": 58,
+     "moves": [
+      "THUNDERBOLT",
+      "BUG-BUZZ",
+      "FLASH-CANNON",
+      "ENERGY-BALL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Polaire",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 743,
+     "level": 68,
+     "moves": [
+      "QUIVER-DANCE",
+      "BUG-BUZZ",
+      "DAZZLING-GLEAM",
+      "PSYCHIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 768,
+     "level": 68,
+     "moves": [
+      "FIRST-IMPRESSION",
+      "LIQUIDATION",
+      "SUCKER-PUNCH",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    },
+    {
+     "id": 558,
+     "level": 69,
+     "moves": [
+      "STEALTH-ROCK",
+      "STONE-EDGE",
+      "X-SCISSOR",
+      "HEAVY-SLAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 826,
+     "level": 69,
+     "moves": [
+      "MIRROR-COAT",
+      "BUG-BUZZ",
+      "CALM-MIND",
+      "FUTURE-SIGHT"
+     ],
+     "item": null
+    },
+    {
+     "id": 738,
+     "level": 70,
+     "moves": [
+      "THUNDERBOLT",
+      "BUG-BUZZ",
+      "FLASH-CANNON",
+      "ENERGY-BALL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Kent",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 561,
+     "level": 56,
+     "moves": [
+      "PSYCHIC",
+      "AIR-SLASH",
+      "ICE-BEAM",
+      "DAZZLING-GLEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 521,
+     "level": 56,
+     "moves": [
+      "QUICK-ATTACK",
+      "U-TURN",
+      "SKY-ATTACK",
+      "STEEL-WING"
+     ],
+     "item": null
+    },
+    {
+     "id": 630,
+     "level": 57,
+     "moves": [
+      "TOXIC",
+      "PROTECT",
+      "IRON-DEFENSE",
+      "AIR-SLASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 845,
+     "level": 57,
+     "moves": [
+      "SURF",
+      "HURRICANE",
+      "WEATHER-BALL",
+      "BLIZZARD"
+     ],
+     "item": null
+    },
+    {
+     "id": 628,
+     "level": 58,
+     "moves": [
+      "CLOSE-COMBAT",
+      "BRAVE-BIRD",
+      "ZEN-HEADBUTT",
+      "IRON-HEAD"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Kent",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 561,
+     "level": 68,
+     "moves": [
+      "PSYCHIC",
+      "AIR-SLASH",
+      "ICE-BEAM",
+      "DAZZLING-GLEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 521,
+     "level": 68,
+     "moves": [
+      "QUICK-ATTACK",
+      "U-TURN",
+      "SKY-ATTACK",
+      "STEEL-WING"
+     ],
+     "item": null
+    },
+    {
+     "id": 630,
+     "level": 69,
+     "moves": [
+      "TOXIC",
+      "PROTECT",
+      "IRON-DEFENSE",
+      "AIR-SLASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 845,
+     "level": 69,
+     "moves": [
+      "SURF",
+      "HURRICANE",
+      "WEATHER-BALL",
+      "BLIZZARD"
+     ],
+     "item": null
+    },
+    {
+     "id": 628,
+     "level": 70,
+     "moves": [
+      "CLOSE-COMBAT",
+      "BRAVE-BIRD",
+      "ZEN-HEADBUTT",
+      "IRON-HEAD"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 279,
+     "level": 56,
+     "moves": [
+      "SCALD",
+      "HURRICANE",
+      "BLIZZARD",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 847,
+     "level": 56,
+     "moves": [
+      "LIQUIDATION",
+      "THROAT-CHOP",
+      "DRILL-RUN",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 537,
+     "level": 57,
+     "moves": [
+      "DRAIN-PUNCH",
+      "EARTHQUAKE",
+      "LIQUIDATION",
+      "RAIN-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 752,
+     "level": 57,
+     "moves": [
+      "LEECH-LIFE",
+      "LIQUIDATION",
+      "CRUNCH",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 58,
+     "moves": [
+      "AQUA-TAIL",
+      "DRAGON-DANCE",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 279,
+     "level": 68,
+     "moves": [
+      "SCALD",
+      "HURRICANE",
+      "BLIZZARD",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 847,
+     "level": 68,
+     "moves": [
+      "LIQUIDATION",
+      "THROAT-CHOP",
+      "DRILL-RUN",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 537,
+     "level": 69,
+     "moves": [
+      "DRAIN-PUNCH",
+      "EARTHQUAKE",
+      "LIQUIDATION",
+      "RAIN-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 752,
+     "level": 69,
+     "moves": [
+      "LEECH-LIFE",
+      "LIQUIDATION",
+      "CRUNCH",
+      "POISON-JAB"
+     ],
+     "item": null
+    },
+    {
+     "id": 130,
+     "level": 70,
+     "moves": [
+      "AQUA-TAIL",
+      "DRAGON-DANCE",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Cher",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 526,
+     "level": 56,
+     "moves": [
+      "STONE-EDGE",
+      "EARTHQUAKE",
+      "STEALTH-ROCK",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 874,
+     "level": 56,
+     "moves": [
+      "HEAVY-SLAM",
+      "BODY-SLAM",
+      "ROCK-TOMB",
+      "HEAT-CRASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 213,
+     "level": 57,
+     "moves": [
+      "SLUDGE-BOMB",
+      "PROTECT",
+      "SAND-TOMB",
+      "SANDSTORM"
+     ],
+     "item": null
+    },
+    {
+     "id": 185,
+     "level": 57,
+     "moves": [
+      "SUCKER-PUNCH",
+      "HEAD-SMASH",
+      "BODY-PRESS",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 689,
+     "level": 58,
+     "moves": [
+      "STONE-EDGE",
+      "RAZOR-SHELL",
+      "CROSS-CHOP",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Cher",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 526,
+     "level": 68,
+     "moves": [
+      "STONE-EDGE",
+      "EARTHQUAKE",
+      "STEALTH-ROCK",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 874,
+     "level": 68,
+     "moves": [
+      "HEAVY-SLAM",
+      "BODY-SLAM",
+      "ROCK-TOMB",
+      "HEAT-CRASH"
+     ],
+     "item": null
+    },
+    {
+     "id": 213,
+     "level": 69,
+     "moves": [
+      "SLUDGE-BOMB",
+      "PROTECT",
+      "SAND-TOMB",
+      "SANDSTORM"
+     ],
+     "item": null
+    },
+    {
+     "id": 185,
+     "level": 69,
+     "moves": [
+      "SUCKER-PUNCH",
+      "HEAD-SMASH",
+      "BODY-PRESS",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 689,
+     "level": 70,
+     "moves": [
+      "STONE-EDGE",
+      "RAZOR-SHELL",
+      "CROSS-CHOP",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Deneb",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 870,
+     "level": 56,
+     "moves": [
+      "MEGAHORN",
+      "NO-RETREAT",
+      "FIRST-IMPRESSION",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 853,
+     "level": 56,
+     "moves": [
+      "OCTOLOCK",
+      "BRICK-BREAK",
+      "BODY-SLAM",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 701,
+     "level": 57,
+     "moves": [
+      "HIGH-JUMP-KICK",
+      "AERIAL-ACE",
+      "ZEN-HEADBUTT",
+      "SWORDS-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 448,
+     "level": 57,
+     "moves": [
+      "AURA-SPHERE",
+      "FLASH-CANNON",
+      "SHADOW-BALL",
+      "DRAGON-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 865,
+     "level": 58,
+     "moves": [
+      "METEOR-ASSAULT",
+      "LEAF-BLADE",
+      "BRAVE-BIRD",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Deneb",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 870,
+     "level": 68,
+     "moves": [
+      "MEGAHORN",
+      "NO-RETREAT",
+      "FIRST-IMPRESSION",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 853,
+     "level": 68,
+     "moves": [
+      "OCTOLOCK",
+      "BRICK-BREAK",
+      "BODY-SLAM",
+      "LIQUIDATION"
+     ],
+     "item": null
+    },
+    {
+     "id": 701,
+     "level": 69,
+     "moves": [
+      "HIGH-JUMP-KICK",
+      "AERIAL-ACE",
+      "ZEN-HEADBUTT",
+      "SWORDS-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 448,
+     "level": 69,
+     "moves": [
+      "AURA-SPHERE",
+      "FLASH-CANNON",
+      "SHADOW-BALL",
+      "DRAGON-PULSE"
+     ],
+     "item": null
+    },
+    {
+     "id": 865,
+     "level": 70,
+     "moves": [
+      "METEOR-ASSAULT",
+      "LEAF-BLADE",
+      "BRAVE-BIRD",
+      "THROAT-CHOP"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Icla",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 454,
+     "level": 56,
+     "moves": [
+      "TOXIC",
+      "PROTECT",
+      "SUCKER-PUNCH",
+      "REVENGE"
+     ],
+     "item": null
+    },
+    {
+     "id": 452,
+     "level": 56,
+     "moves": [
+      "CROSS-POISON",
+      "X-SCISSOR",
+      "CRUNCH",
+      "ICE-FANG"
+     ],
+     "item": null
+    },
+    {
+     "id": 569,
+     "level": 57,
+     "moves": [
+      "AMNESIA",
+      "TOXIC-SPIKES",
+      "DRAIN-PUNCH",
+      "SPIKES"
+     ],
+     "item": null
+    },
+    {
+     "id": 2025,
+     "level": 57,
+     "moves": [
+      "SLUDGE-BOMB",
+      "STRANGE-STEAM",
+      "FLAMETHROWER",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 748,
+     "level": 58,
+     "moves": [
+      "TOXIC",
+      "VENOSHOCK",
+      "HYDRO-PUMP",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Icla",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 454,
+     "level": 68,
+     "moves": [
+      "TOXIC",
+      "PROTECT",
+      "SUCKER-PUNCH",
+      "REVENGE"
+     ],
+     "item": null
+    },
+    {
+     "id": 452,
+     "level": 68,
+     "moves": [
+      "CROSS-POISON",
+      "X-SCISSOR",
+      "CRUNCH",
+      "ICE-FANG"
+     ],
+     "item": null
+    },
+    {
+     "id": 569,
+     "level": 69,
+     "moves": [
+      "AMNESIA",
+      "TOXIC-SPIKES",
+      "DRAIN-PUNCH",
+      "SPIKES"
+     ],
+     "item": null
+    },
+    {
+     "id": 2025,
+     "level": 69,
+     "moves": [
+      "SLUDGE-BOMB",
+      "STRANGE-STEAM",
+      "FLAMETHROWER",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 748,
+     "level": 70,
+     "moves": [
+      "TOXIC",
+      "VENOSHOCK",
+      "HYDRO-PUMP",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Wei",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 855,
+     "level": 56,
+     "moves": [
+      "SHADOW-BALL",
+      "GIGA-DRAIN",
+      "PSYCHIC",
+      "FOUL-PLAY"
+     ],
+     "item": null
+    },
+    {
+     "id": 478,
+     "level": 56,
+     "moves": [
+      "WILL-O-WISP",
+      "HEX",
+      "BLIZZARD",
+      "DRAINING-KISS"
+     ],
+     "item": null
+    },
+    {
+     "id": 709,
+     "level": 57,
+     "moves": [
+      "SHADOW-CLAW",
+      "WOOD-HAMMER",
+      "CURSE",
+      "LEECH-SEED"
+     ],
+     "item": null
+    },
+    {
+     "id": 623,
+     "level": 57,
+     "moves": [
+      "SHADOW-PUNCH",
+      "THUNDER-PUNCH",
+      "FIRE-PUNCH",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 593,
+     "level": 58,
+     "moves": [
+      "WATER-SPOUT",
+      "SHADOW-BALL",
+      "BLIZZARD",
+      "ENERGY-BALL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Wei",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 855,
+     "level": 68,
+     "moves": [
+      "SHADOW-BALL",
+      "GIGA-DRAIN",
+      "PSYCHIC",
+      "FOUL-PLAY"
+     ],
+     "item": null
+    },
+    {
+     "id": 478,
+     "level": 68,
+     "moves": [
+      "WILL-O-WISP",
+      "HEX",
+      "BLIZZARD",
+      "DRAINING-KISS"
+     ],
+     "item": null
+    },
+    {
+     "id": 709,
+     "level": 69,
+     "moves": [
+      "SHADOW-CLAW",
+      "WOOD-HAMMER",
+      "CURSE",
+      "LEECH-SEED"
+     ],
+     "item": null
+    },
+    {
+     "id": 623,
+     "level": 69,
+     "moves": [
+      "SHADOW-PUNCH",
+      "THUNDER-PUNCH",
+      "FIRE-PUNCH",
+      "EARTHQUAKE"
+     ],
+     "item": null
+    },
+    {
+     "id": 593,
+     "level": 70,
+     "moves": [
+      "WATER-SPOUT",
+      "SHADOW-BALL",
+      "BLIZZARD",
+      "ENERGY-BALL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Izar",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 584,
+     "level": 56,
+     "moves": [
+      "BLIZZARD",
+      "FLASH-CANNON",
+      "PROTECT",
+      "FREEZE-DRY"
+     ],
+     "item": null
+    },
+    {
+     "id": 873,
+     "level": 56,
+     "moves": [
+      "QUIVER-DANCE",
+      "BLIZZARD",
+      "BUG-BUZZ",
+      "HURRICANE"
+     ],
+     "item": null
+    },
+    {
+     "id": 614,
+     "level": 57,
+     "moves": [
+      "FROST-BREATH",
+      "AQUA-JET",
+      "ICICLE-CRASH",
+      "SWORDS-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 57,
+     "moves": [
+      "BLIZZARD",
+      "PSYCHIC",
+      "HAIL",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 473,
+     "level": 58,
+     "moves": [
+      "EARTHQUAKE",
+      "ICE-SHARD",
+      "HEAVY-SLAM",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Izar",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 584,
+     "level": 68,
+     "moves": [
+      "BLIZZARD",
+      "FLASH-CANNON",
+      "PROTECT",
+      "FREEZE-DRY"
+     ],
+     "item": null
+    },
+    {
+     "id": 873,
+     "level": 68,
+     "moves": [
+      "QUIVER-DANCE",
+      "BLIZZARD",
+      "BUG-BUZZ",
+      "HURRICANE"
+     ],
+     "item": null
+    },
+    {
+     "id": 614,
+     "level": 69,
+     "moves": [
+      "FROST-BREATH",
+      "AQUA-JET",
+      "ICICLE-CRASH",
+      "SWORDS-DANCE"
+     ],
+     "item": null
+    },
+    {
+     "id": 866,
+     "level": 69,
+     "moves": [
+      "BLIZZARD",
+      "PSYCHIC",
+      "HAIL",
+      "PROTECT"
+     ],
+     "item": null
+    },
+    {
+     "id": 473,
+     "level": 70,
+     "moves": [
+      "EARTHQUAKE",
+      "ICE-SHARD",
+      "HEAVY-SLAM",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Dunne",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 844,
+     "level": 56,
+     "moves": [
+      "EARTHQUAKE",
+      "COIL",
+      "STONE-EDGE"
+     ],
+     "item": null
+    },
+    {
+     "id": 51,
+     "level": 56,
+     "moves": [
+      "EARTHQUAKE",
+      "SHADOW-CLAW",
+      "ROCK-SLIDE",
+      "SUCKER-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 344,
+     "level": 57,
+     "moves": [
+      "EARTH-POWER",
+      "EXTRASENSORY",
+      "DAZZLING-GLEAM",
+      "ICE-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 750,
+     "level": 57,
+     "moves": [
+      "HIGH-HORSEPOWER",
+      "HEAVY-SLAM",
+      "COUNTER",
+      "BODY-SLAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 330,
+     "level": 58,
+     "moves": [
+      "EARTHQUAKE",
+      "DRAGON-RUSH",
+      "STONE-EDGE",
+      "IRON-TAIL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Dunne",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 844,
+     "level": 68,
+     "moves": [
+      "EARTHQUAKE",
+      "COIL",
+      "STONE-EDGE"
+     ],
+     "item": null
+    },
+    {
+     "id": 51,
+     "level": 68,
+     "moves": [
+      "EARTHQUAKE",
+      "SHADOW-CLAW",
+      "ROCK-SLIDE",
+      "SUCKER-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 344,
+     "level": 69,
+     "moves": [
+      "EARTH-POWER",
+      "EXTRASENSORY",
+      "DAZZLING-GLEAM",
+      "ICE-BEAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 750,
+     "level": 69,
+     "moves": [
+      "HIGH-HORSEPOWER",
+      "HEAVY-SLAM",
+      "COUNTER",
+      "BODY-SLAM"
+     ],
+     "item": null
+    },
+    {
+     "id": 330,
+     "level": 70,
+     "moves": [
+      "EARTHQUAKE",
+      "DRAGON-RUSH",
+      "STONE-EDGE",
+      "IRON-TAIL"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Pia",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 756,
+     "level": 56,
+     "moves": [
+      "SPORE",
+      "MOONBLAST",
+      "GIGA-DRAIN",
+      "DREAM-EATER"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 56,
+     "moves": [
+      "COTTON-GUARD",
+      "SYNTHESIS",
+      "GIGA-DRAIN",
+      "POLLEN-PUFF"
+     ],
+     "item": null
+    },
+    {
+     "id": 598,
+     "level": 57,
+     "moves": [
+      "CURSE",
+      "GYRO-BALL",
+      "POWER-WHIP",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 45,
+     "level": 57,
+     "moves": [
+      "PETAL-DANCE",
+      "MOONBLAST",
+      "SLUDGE-BOMB",
+      "GRASSY-TERRAIN"
+     ],
+     "item": null
+    },
+    {
+     "id": 763,
+     "level": 58,
+     "moves": [
+      "TROP-KICK",
+      "HIGH-JUMP-KICK",
+      "PLAY-ROUGH",
+      "ZEN-HEADBUTT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Pia",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_f.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 756,
+     "level": 68,
+     "moves": [
+      "SPORE",
+      "MOONBLAST",
+      "GIGA-DRAIN",
+      "DREAM-EATER"
+     ],
+     "item": null
+    },
+    {
+     "id": 830,
+     "level": 68,
+     "moves": [
+      "COTTON-GUARD",
+      "SYNTHESIS",
+      "GIGA-DRAIN",
+      "POLLEN-PUFF"
+     ],
+     "item": null
+    },
+    {
+     "id": 598,
+     "level": 69,
+     "moves": [
+      "CURSE",
+      "GYRO-BALL",
+      "POWER-WHIP",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 45,
+     "level": 69,
+     "moves": [
+      "PETAL-DANCE",
+      "MOONBLAST",
+      "SLUDGE-BOMB",
+      "GRASSY-TERRAIN"
+     ],
+     "item": null
+    },
+    {
+     "id": 763,
+     "level": 70,
+     "moves": [
+      "TROP-KICK",
+      "HIGH-JUMP-KICK",
+      "PLAY-ROUGH",
+      "ZEN-HEADBUTT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Corvin",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 836,
+     "level": 56,
+     "moves": [
+      "THUNDER",
+      "HYPER-VOICE",
+      "SNARL",
+      "ELECTRIC-TERRAIN"
+     ],
+     "item": null
+    },
+    {
+     "id": 26,
+     "level": 56,
+     "moves": [
+      "PLAY-ROUGH",
+      "WILD-CHARGE",
+      "NUZZLE",
+      "IRON-TAIL"
+     ],
+     "item": null
+    },
+    {
+     "id": 171,
+     "level": 57,
+     "moves": [
+      "HYDRO-PUMP",
+      "BLIZZARD",
+      "THUNDER",
+      "AGILITY"
+     ],
+     "item": null
+    },
+    {
+     "id": 849,
+     "level": 57,
+     "moves": [
+      "OVERDRIVE",
+      "BOOMBURST",
+      "GUNK-SHOT",
+      "NUZZLE"
+     ],
+     "item": null
+    },
+    {
+     "id": 880,
+     "level": 58,
+     "moves": [
+      "DRAGON-PULSE",
+      "BOLT-BEAK",
+      "STONE-EDGE",
+      "LOW-KICK"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Corvin",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 836,
+     "level": 68,
+     "moves": [
+      "THUNDER",
+      "HYPER-VOICE",
+      "SNARL",
+      "ELECTRIC-TERRAIN"
+     ],
+     "item": null
+    },
+    {
+     "id": 26,
+     "level": 68,
+     "moves": [
+      "PLAY-ROUGH",
+      "WILD-CHARGE",
+      "NUZZLE",
+      "IRON-TAIL"
+     ],
+     "item": null
+    },
+    {
+     "id": 171,
+     "level": 69,
+     "moves": [
+      "HYDRO-PUMP",
+      "BLIZZARD",
+      "THUNDER",
+      "AGILITY"
+     ],
+     "item": null
+    },
+    {
+     "id": 849,
+     "level": 69,
+     "moves": [
+      "OVERDRIVE",
+      "BOOMBURST",
+      "GUNK-SHOT",
+      "NUZZLE"
+     ],
+     "item": null
+    },
+    {
+     "id": 880,
+     "level": 70,
+     "moves": [
+      "DRAGON-PULSE",
+      "BOLT-BEAK",
+      "STONE-EDGE",
+      "LOW-KICK"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Terry",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 780,
+     "level": 56,
+     "moves": [
+      "HYPER-VOICE",
+      "DRAGON-PULSE",
+      "EXTRASENSORY",
+      "GLARE"
+     ],
+     "item": null
+    },
+    {
+     "id": 715,
+     "level": 56,
+     "moves": [
+      "DRAGON-PULSE",
+      "PSYCHIC",
+      "AIR-SLASH",
+      "FLAMETHROWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 776,
+     "level": 57,
+     "moves": [
+      "SHELL-TRAP",
+      "DRAGON-PULSE",
+      "FOCUS-BLAST",
+      "FLASH-CANNON"
+     ],
+     "item": null
+    },
+    {
+     "id": 882,
+     "level": 57,
+     "moves": [
+      "FISHIOUS-REND",
+      "DRAGON-RUSH",
+      "CRUNCH",
+      "PSYCHIC-FANGS"
+     ],
+     "item": null
+    },
+    {
+     "id": 612,
+     "level": 58,
+     "moves": [
+      "DUAL-CHOP",
+      "CRUNCH",
+      "X-SCISSOR",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Terry",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 780,
+     "level": 68,
+     "moves": [
+      "HYPER-VOICE",
+      "DRAGON-PULSE",
+      "EXTRASENSORY",
+      "GLARE"
+     ],
+     "item": null
+    },
+    {
+     "id": 715,
+     "level": 68,
+     "moves": [
+      "DRAGON-PULSE",
+      "PSYCHIC",
+      "AIR-SLASH",
+      "FLAMETHROWER"
+     ],
+     "item": null
+    },
+    {
+     "id": 776,
+     "level": 69,
+     "moves": [
+      "SHELL-TRAP",
+      "DRAGON-PULSE",
+      "FOCUS-BLAST",
+      "FLASH-CANNON"
+     ],
+     "item": null
+    },
+    {
+     "id": 882,
+     "level": 69,
+     "moves": [
+      "FISHIOUS-REND",
+      "DRAGON-RUSH",
+      "CRUNCH",
+      "PSYCHIC-FANGS"
+     ],
+     "item": null
+    },
+    {
+     "id": 612,
+     "level": 70,
+     "moves": [
+      "DUAL-CHOP",
+      "CRUNCH",
+      "X-SCISSOR",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Theemin",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 863,
+     "level": 56,
+     "moves": [
+      "IRON-HEAD",
+      "FAKE-OUT",
+      "THROAT-CHOP",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 303,
+     "level": 56,
+     "moves": [
+      "IRON-HEAD",
+      "PLAY-ROUGH",
+      "SUCKER-PUNCH",
+      "PSYCHIC-FANGS"
+     ],
+     "item": null
+    },
+    {
+     "id": 437,
+     "level": 57,
+     "moves": [
+      "TRICK-ROOM",
+      "GYRO-BALL",
+      "ZEN-HEADBUTT",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 208,
+     "level": 57,
+     "moves": [
+      "STONE-EDGE",
+      "GYRO-BALL",
+      "EARTHQUAKE",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 879,
+     "level": 58,
+     "moves": [
+      "HEAVY-SLAM",
+      "HEAT-CRASH",
+      "EARTHQUAKE",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Theemin",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 863,
+     "level": 68,
+     "moves": [
+      "IRON-HEAD",
+      "FAKE-OUT",
+      "THROAT-CHOP",
+      "CLOSE-COMBAT"
+     ],
+     "item": null
+    },
+    {
+     "id": 303,
+     "level": 68,
+     "moves": [
+      "IRON-HEAD",
+      "PLAY-ROUGH",
+      "SUCKER-PUNCH",
+      "PSYCHIC-FANGS"
+     ],
+     "item": null
+    },
+    {
+     "id": 437,
+     "level": 69,
+     "moves": [
+      "TRICK-ROOM",
+      "GYRO-BALL",
+      "ZEN-HEADBUTT",
+      "BODY-PRESS"
+     ],
+     "item": null
+    },
+    {
+     "id": 208,
+     "level": 69,
+     "moves": [
+      "STONE-EDGE",
+      "GYRO-BALL",
+      "EARTHQUAKE",
+      "CRUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 879,
+     "level": 70,
+     "moves": [
+      "HEAVY-SLAM",
+      "HEAT-CRASH",
+      "EARTHQUAKE",
+      "STONE-EDGE"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Phoebus",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": false,
+   "team": [
+    {
+     "id": 324,
+     "level": 56,
+     "moves": [
+      "EARTH-POWER",
+      "FIRE-BLAST",
+      "SLUDGE-BOMB",
+      "WILL-O-WISP"
+     ],
+     "item": null
+    },
+    {
+     "id": 631,
+     "level": 56,
+     "moves": [
+      "FIRE-LASH",
+      "THROAT-CHOP",
+      "SHADOW-CLAW",
+      "DRAIN-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 479,
+     "level": 57,
+     "moves": [
+      "OVERHEAT",
+      "THUNDERBOLT",
+      "SHADOW-BALL",
+      "VOLT-SWITCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 609,
+     "level": 57,
+     "moves": [
+      "SHADOW-BALL",
+      "OVERHEAT",
+      "ENERGY-BALL",
+      "PSYCHIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 58,
+     "moves": [
+      "EXTREME-SPEED",
+      "FLARE-BLITZ",
+      "WILD-CHARGE",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  },
+  {
+   "name": "Phoebus",
+   "class": "GYM_CHALLENGER",
+   "sprite": "acetrainer_m.png",
+   "special": false,
+   "version": null,
+   "starter": null,
+   "late": true,
+   "team": [
+    {
+     "id": 324,
+     "level": 68,
+     "moves": [
+      "EARTH-POWER",
+      "FIRE-BLAST",
+      "SLUDGE-BOMB",
+      "WILL-O-WISP"
+     ],
+     "item": null
+    },
+    {
+     "id": 631,
+     "level": 68,
+     "moves": [
+      "FIRE-LASH",
+      "THROAT-CHOP",
+      "SHADOW-CLAW",
+      "DRAIN-PUNCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 479,
+     "level": 69,
+     "moves": [
+      "OVERHEAT",
+      "THUNDERBOLT",
+      "SHADOW-BALL",
+      "VOLT-SWITCH"
+     ],
+     "item": null
+    },
+    {
+     "id": 609,
+     "level": 69,
+     "moves": [
+      "SHADOW-BALL",
+      "OVERHEAT",
+      "ENERGY-BALL",
+      "PSYCHIC"
+     ],
+     "item": null
+    },
+    {
+     "id": 59,
+     "level": 70,
+     "moves": [
+      "EXTREME-SPEED",
+      "FLARE-BLITZ",
+      "WILD-CHARGE",
+      "PROTECT"
+     ],
+     "item": null
+    }
+   ]
+  }
+ ]
+}

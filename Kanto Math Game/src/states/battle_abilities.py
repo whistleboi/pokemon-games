@@ -174,7 +174,7 @@ class AbilityEffects:
                 lines.append(f"{label} traced {self._label(foe)}'s {ablib.name(self.game, copy)}!")
                 lines += self.ability_on_entry(mon)
         elif a in SURGE:
-            lines += [f"{label}'s {self.ab_name(mon)}!"] + self.set_terrain(SURGE[a])
+            lines += [f"{label}'s {self.ab_name(mon)}!"] + self.set_terrain(SURGE[a], mon)
         elif a in ANNOUNCE:
             lines.append(ANNOUNCE[a].format(n=label))
         return lines

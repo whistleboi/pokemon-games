@@ -286,6 +286,8 @@ class DoubleBattleState(TrainerBattleState):
             self._form_msgs.extend(self.entry_hazards(mon))
             self._form_msgs.extend(self.ability_on_entry(mon))
             self._form_msgs.extend(self.held_on_entry(mon))   # (a terrain seed, 12-02)
+            if self.side_of(mon) == "opponent":
+                self._form_msgs.extend(self.foe_dynamax_on_entry(mon))   # (Galar's Leaders: Raihan's Duraludon)
         seen.intersection_update({id(m) for m in self.p_slots + self.o_slots if m is not None})
         self._focus(*keep)
 
@@ -374,6 +376,8 @@ class DoubleBattleState(TrainerBattleState):
 
     def _move_target_kind(self, name):
         d = movelib.info(self.game, self.mv_alias(self.player_pokemon, name))
+        if getattr(self.player_pokemon, "_dynamax", None):   # (a Max Move: pick its one target; Max Guard: none)
+            return "user" if d.get("category") == "STATUS" else "selected-pokemon"
         return d.get("target") or "selected-pokemon"
 
     def choose_move(self, name):
@@ -531,6 +535,7 @@ class DoubleBattleState(TrainerBattleState):
             return (-7, 0, 0, random.random())   # (switching and items before any move)
         self._focus_pair(mon, None)
         d = movelib.info(self.game, self._forced_move(mon) or plan.get("move") or movelib.STRUGGLE)
+        d = self.max_order(mon, d)   # (Dynamaxed: Max Guard +4, Max Moves 0)
         pri = d.get("priority", 0) + self.ability_priority(mon, d) + self.mv_priority(mon, d)
         return (-pri, -self.held_order(mon), -self._speed(mon), random.random())
 
@@ -606,6 +611,8 @@ class DoubleBattleState(TrainerBattleState):
             self.foe_arms_z(mon)
         d = movelib.info(self.game, name)
         kind = d.get("target") or "selected-pokemon"
+        if getattr(mon, "_dynamax", None):   # (a Max Move hits the one it's aimed at; Max Guard guards the user)
+            kind = "user" if d.get("category") == "STATUS" else "selected-pokemon"
         chosen = self.redirect_target(mon, chosen, d)   # (Follow Me / Rage Powder / Spotlight)
         if kind in SPREAD:
             targets = [t for t in self.move_targets(mon, d, chosen) if t is not None and t is not mon and self._alive(t)]
@@ -734,6 +741,7 @@ class DoubleBattleState(TrainerBattleState):
                          else f"Come back, {old.display_name.upper()}!")
         if old is not None:
             self.__dict__.get("_out_since", {}).pop(id(old), None)
+            self.dynamax_revert(old, quiet=True)   # (back to its normal size on leaving the field)
         slots[k] = new
         self._d_down.discard(id(new))
         if dragged:
@@ -822,6 +830,7 @@ class DoubleBattleState(TrainerBattleState):
         self._focus(pa, oa)
         lines = self._weather_end_of_turn() + self.effects_end_of_turn()
         lines += [ln for ln in extra if ln not in lines]
+        lines += self.dynamax_end_of_turn()   # (three turns up: back to normal; G-Max fire and vines)
         for m in self.battlers("player") + self.battlers("opponent"):
             self.vol(m).pop("helping_hand", None)
             self.vol(m).pop("center_of_attention", None)

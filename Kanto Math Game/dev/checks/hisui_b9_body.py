@@ -385,7 +385,7 @@ BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
 check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
       f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
 pk = _bb.pick(g, "HORSESHOE_PLAINS")
-check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
+check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.jpg"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
 check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
 
 print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
@@ -416,7 +416,7 @@ print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the
 exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
 _HK = set(json.load(open("assets/hisui_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 _mon_wrong, _seen_mons = ls_mons(sorted(k for k in _tm if k in _HK or k.startswith("HISUI_")), _tm,
-                                 sea_only=LS_SEA_ONLY - {120, 121, 382, 489, 490})   # (Hisui's list: its Phione stand by the pool)
+                                 sea_only=LS_SEA_ONLY - {120, 121, 382, 489, 490})   # (Hisui: PLA spawns its Phione and Manaphy on Seaside Hollow's dry floor - the room has no pool)
 check(_seen_mons > 100 and not _mon_wrong, f"Hisui: every Pokemon on a map stands on the right ground ({_seen_mons} looked at) {_mon_wrong[:6]}")
 _LL = _tm["LUNKERS_LAIR"]
 _wx = [(x, y) for y, r in enumerate(_LL["art"]) for x, c in enumerate(r) if c == "N"]

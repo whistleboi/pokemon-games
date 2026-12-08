@@ -69,14 +69,14 @@ two = next(int(k) for k, e in ablib.species_table(g).items() if str(k).isdigit()
 p = _mon(two)
 p.ability_slot = 0
 before = ablib.ability(g, p)
-ok, line = itemlib.use_more(g, p, "ABILITY_CAPSULE")
+ok, line = itemlib.use_ability_item(g, p, "ABILITY_CAPSULE")
 check(ok and p.ability_slot == 1 and ablib.ability(g, p) != before, f"Ability Capsule: #{two} swaps to its other Ability {line!r}")
 p.ability_slot = ablib.HIDDEN_SLOT
-check(not itemlib.use_more(g, p, "ABILITY_CAPSULE")[0], "a Hidden Ability: no effect")
+check(not itemlib.use_ability_item(g, p, "ABILITY_CAPSULE")[0], "a Hidden Ability: no effect")
 one = next(int(k) for k, e in ablib.species_table(g).items() if str(k).isdigit() and len(set(e.get("abilities") or [])) == 1)
 p = _mon(one)
 p.ability_slot = 0
-check(not itemlib.use_more(g, p, "ABILITY_CAPSULE")[0], f"only one Ability (#{one}): no effect")
+check(not itemlib.use_ability_item(g, p, "ABILITY_CAPSULE")[0], f"only one Ability (#{one}): no effect")
 app = _mon(840)
 _vr = story.visited_regions
 story.visited_regions = lambda: set(_vr()) | {"PALDEA"}   # (Applin's line: open once Paldea is reached)
