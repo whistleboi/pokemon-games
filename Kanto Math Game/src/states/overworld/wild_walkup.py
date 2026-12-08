@@ -799,10 +799,11 @@ class WildWalkUps:
         base_yield = self.game.assets.movesets.get(str(base_id(foe)), {}).get("base_xp") or 100
         cap = levels.xp_cap(story)
         lines = []
+        from src.world import meals as _meals
         for p, k in shares:
             gain_battle_evs(self.game, p, base_id(foe))
             gained = max(1, int(growth.battle_xp(base_yield, foe.level, p.level) * affection.xp_mult(p)
-                                * xp_held_mult(p) * k * share))
+                                * xp_held_mult(p) * k * share * _meals.exp_mult(self.game)))   # (an Exp. Point Power meal, 12-07)
             if p.level >= cap:
                 if p is lead and p.level < 100:
                     lines.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")

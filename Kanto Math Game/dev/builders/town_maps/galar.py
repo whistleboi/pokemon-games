@@ -1079,8 +1079,8 @@ _NURSERY = _door_of("ROUTE_5", "ROUTE_5_NURSERY")
 _door(R5, *_NURSERY, "house", "nursery", _letters)
 R5["rooms"] = {"nursery": _room("ROUTE_5_NURSERY", _NURSERY)}
 _ns = R5["rooms"]["nursery"]
-_add(_ns, 6, 2, _say("Nursery lady", "Nursery lady: Leave a pair of Pokemon with us and who knows - an Egg might turn up!",
-                     _look=STAND_INS["tr0154_00_oldF"]))
+_add(_ns, 6, 2, {"text": "Pokemon Nursery", "action": "DAYCARE",   # (she runs it: the menu era's NURSERY button retired 12-07)
+                 "_look": STAND_INS["tr0154_00_oldF"]})
 _add(_ns, 9, 4, [
     {"text": "Breeder", "action": "EVENT", "_look": STAND_INS["tr0043_00_breederF"], "condition": ["not:gl_r5_toxel"],
      "event": {"lines": ["Breeder: An Egg hatched here, but we've no room for another little one.",

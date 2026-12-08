@@ -401,3 +401,6 @@ galar_max_lair         galar    world,battle   # (12-07: the Crown Tundra's Dyna
 galar_story_6          galar    story,after=galar_story   # (12-07: batch 10, the Isle of Armor at its Gym Challenge levels - the station Slowpoke, the rival, Mustard, the three trials, Kubfu; the post-game set; from part 1's save)
 galar_story_7          galar    story,after=galar_story   # (12-07: batch 11, the Crown Tundra - the train, the three parts and rooms in 3D, Peony, Calyrex and its steed, the Regis, the birds, the Swords of Justice, the Star Tournament; from part 1's save)
 galar_story_8          galar    story,after=galar_story   # (12-07: batch 11's second half - the Regis, the birds, the Swords of Justice, Keldeo, Spiritomb, the Star Tournament; from part 1's save, part 7's flags set; split from part 7 for time)
+
+# paldea (12-07: only Meal Powers is in main; the region's own suites stay on region/paldea till it merges)
+paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)

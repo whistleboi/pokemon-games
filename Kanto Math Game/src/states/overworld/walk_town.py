@@ -1367,6 +1367,10 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.step(self, to)
+        from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
+        _worn = _meals.on_step(self.game)
+        if _worn:
+            self.flash(_worn, 150)
         _party = any(p is not None and not getattr(p, "is_egg", False) for p in (self.game.story_manager.player_team or []))
         if to not in self.exits and _party and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):   # (no Pokemon yet: no
             #  wild battle - Alola's Hau'oli Outskirts has town grass before Kukui's starter; the battle screen had nothing to send

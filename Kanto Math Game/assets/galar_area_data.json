@@ -408,8 +408,7 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" },
-        { "text": "Challenge Gym", "action": "GYM" },
-        { "text": "Meet Chairman Rose", "action": "NPC", "target": "galar_rose_intro", "flag_condition": "not met_rose" }
+        { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GALAR_ROUTE_6",
         "can_fish": true
@@ -431,9 +430,7 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" },
-        { "text": "Challenge Gym", "action": "GYM" },
-        { "text": "Sonia's Research (murals)", "action": "NPC", "target": "galar_sonia_murals", "flag_condition": "not saw_stow_murals" },
-        { "text": "Cara Liss (Fossil Restorer)", "action": "NPC", "target": "fossil_lab" }
+        { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GLIMWOOD_TANGLE",
       "trainer_pool": [{"name": "Artist Duncan", "class": "ARTIST", "sprite": "exdy_artistm.png", "team": [109, 185], "levels": [29, 31], "rewards": {"balls": 2}}, {"name": "Model Nicola", "class": "MODEL", "sprite": "beauty.png", "team": [451, 624], "levels": [30, 30], "rewards": {"balls": 2}}, {"name": "Backpacker Diane", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [539], "levels": [31], "rewards": {"balls": 2}}, {"name": "Medical Team Iwan and Evelyn", "class": "DOCTOR", "sprite": "b2_doctor.png", "team": [624, 176], "levels": [31, 31], "rewards": {"balls": 3}}]
@@ -474,8 +471,7 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" },
-        { "text": "Challenge Gym", "action": "GYM" },
-        { "text": "Hero's Bath (Sonia research)", "action": "NPC", "target": "galar_sonia_bath", "flag_condition": "not saw_circhester_monument" }
+        { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GALAR_ROUTE_9"
     },
@@ -493,8 +489,7 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Shop", "action": "SHOP" },
-        { "text": "Challenge Gym", "action": "GYM" },
-        { "text": "Marnie Battle", "action": "NPC", "target": "galar_marnie_spikemuth", "flag_condition": "not defeated_marnie_spikemuth" }
+        { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GALAR_ROUTE_9"
     },
@@ -516,15 +511,7 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Department Store", "action": "SHOP" },
-        { "text": "Challenge Gym", "action": "GYM" },
-        {
-          "text": "Stop Chairman Rose",
-          "action": "NPC",
-          "target": "galar_rose_villain",
-          "condition": "has_dragon_badge",
-          "flag_condition": "not rose_tower_cleared",
-          "color": "GOLD"
-        }
+        { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GALAR_ROUTE_10",
       "department_store": true
@@ -540,9 +527,7 @@
       "explore_options": [
         {"text": "Pokémon Center", "action": "HEAL"},
         {"text": "Shop", "action": "SHOP"},
-        {"text": "CHALLENGE CHAMPIONSHIP CUP", "action": "GYM", "condition": "has_all_galar_badges", "color": "GOLD"},
-        {"text": "LOOK AROUND THE STADIUM", "action": "EVENT", "color": "GOLD", "condition": "has_all_galar_badges", "flag_condition": "not wyndon_stadium_orbs", "event": {"lines": ["Someone left two orbs behind in the stadium's changing room..."], "gift_item": {"FLAME_ORB": 1, "TOXIC_ORB": 1}, "flag": "wyndon_stadium_orbs"}},
-        {"text": "Battle Tower: Leon", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_leon_battle_tower", "event": {"lines": ["Leon: Welcome to the Battle Tower! Let's have a champion time!"], "flag": "defeated_leon_battle_tower", "battle": {"name": "Leon", "class": "PKMN_TRAINER", "sprite": "leon.png", "is_boss_battle": true, "team": [681, 887, 537, 815, 6], "levels": [70, 68, 69, 70, 70], "team_choice": {"810": [681, 887, 537, 815, 6], "813": [681, 887, 866, 818, 6], "816": [681, 887, 464, 812, 6]}, "rewards": {"balls": 15}, "dialogue": {"intro": ["Leon: Welcome to the Battle Tower! Let's have a champion time!"], "player_won": ["Leon: What a battle! Again sometime!"]}}}, "condition": "beat_galar_champion"}
+        {"text": "CHALLENGE CHAMPIONSHIP CUP", "action": "GYM", "condition": "has_all_galar_badges", "color": "GOLD"}
       ],
       "post_champion_events": [
         { "type": "npc_dialogue", "target": "galar_departure_to_paldea", "flag_condition": "not left_for_paldea", "victory_flag": "left_for_paldea" }
@@ -560,18 +545,14 @@
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Encounter Zacian (post-game)", "action": "BOSS", "condition": "boss_not_defeated", "flag_condition": "beat_galar_champion", "color": "GOLD"},
         {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "Battle {rival_name}", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_hop_weald_final", "event": {"lines": ["{rival_name}: Champion! One more battle in the Weald, for real this time!"], "flag": "defeated_hop_weald_final", "battle": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [832, 143, 871, 823, 818], "levels": [69, 68, 68, 69, 70], "team_choice": {"813": [832, 143, 871, 823, 818], "816": [832, 143, 871, 823, 812], "810": [832, 143, 871, 823, 815]}, "rewards": {"balls": 6}, "dialogue": {"intro": ["{rival_name}: Champion! One more battle in the Weald, for real this time!"], "player_won": ["{rival_name}: Aw, man! You're the real deal, mate!"], "player_lost": ["{rival_name}: Yes! I'm getting there!"]}}}, "condition": "beat_galar_champion"},
         {"text": "DEEPER INTO THE WEALD", "action": "EXIT", "target_area": "WEALD_ALTAR", "condition": "boss_defeated", "color": "GOLD"},
         {"text": "Postwick", "action": "EXIT", "target_area": "POSTWICK", "condition": "can_exit", "color": "RED"}
       ],
-      "area_boss": { "id": 888, "name": "Zacian", "victory_flag": "SLUMBERING_WEALD_boss_defeated" },
         "can_fish": true
     },
     "WILD_AREA_NORTH": {"version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "dungeon", "route_name": "Wild Area (North)", "zones": [{"key": "bridge_field", "name": "Bridge Field"}, {"key": "hammerlocke_hills", "name": "Hammerlocke Hills"}], "region": "GALAR", "battle_type": "field", "level": 26, "wild_pool_percentages": "GALAR_WILD_AREA_NORTH_PERCENTAGES", "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [814, 817, 811], "levels": [30, 30, 30], "rewards": {"balls": 4}, "dialogue": {"player_won": ["Chloe: Three badges already? My little ones have grown, and so have you!"], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}], "min_rounds": 2, "description": "The northern half of the Wild Area: Bridge Field, Stony Wilderness, Dusty Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap and the Lake of Outrage.", "route_menu": [
-      { "text": "POKéMON NURSERY", "action": "DAYCARE", "color": "ORANGE", "zone": "bridge_field" },
       {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
       {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
       {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
@@ -1087,7 +1068,6 @@
         {"name": "Office Worker Gabrielle", "class": "OFFICE_WORKER", "sprite": "lass.png", "team": [453], "rewards": {"balls": 2}, "levels": [19]}
       ],
       "route_menu": [
-        { "text": "POKéMON NURSERY", "action": "DAYCARE", "color": "ORANGE" },
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},

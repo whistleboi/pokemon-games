@@ -108,7 +108,7 @@ settle(200)
 cur = until(BATTLES, 1500)
 inner = getattr(cur, "next_state", None) or cur
 from src.utils import Utils as _U
-_arena = pygame.transform.scale(pygame.image.load("assets/battle_bg/KALOS/vs1.png").convert(), (g.width, _U.get_full_dialogue_rect(g).top))
+_arena = pygame.transform.scale(pygame.image.load("assets/battle_bg/KALOS/vs1.jpg").convert(), (g.width, _U.get_full_dialogue_rect(g).top))
 bg = getattr(inner, "background", None)
 check(bg is not None and all(bg.get_at(p_)[:3] == _arena.get_at(p_)[:3] for p_ in ((40, 40), (g.width // 2, 200), (g.width - 30, 100))),
       "the streak's battles stand in X's Maison arena (btl_G_vs1)")
