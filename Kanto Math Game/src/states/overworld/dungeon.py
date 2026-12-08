@@ -2116,7 +2116,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 got = _bh.roll(self.game, self.area_key, rng)
                 if got is not None:
                     return got
-            return self._wild_for_pool(rng)
+            from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
+            return _meals.pick(self.game, lambda: self._wild_for_pool(rng))
         finally:
             if keep is not None:
                 story.story_flags[flag] = keep
@@ -2599,6 +2600,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._copy_step(dx, dy)
             self._note_area()
             self._contest_tick()
+            from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
+            _worn = _meals.on_step(self.game)
+            if _worn:
+                self.say([_worn])
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)

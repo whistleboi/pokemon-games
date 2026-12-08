@@ -4,7 +4,7 @@
 #   paldea_story_3  part 3: batch 2 (Cortondo: Katy's Gym Test, the olive roll, and Katy)
 #   paldea_story_4  part 4: batch 3 (Artazon's Sunflora and Brassius, the Segin base, Bombirdier)
 # A new part: its body, its name below, its suites.txt line with after=.
-SP_PARTS = ["paldea_story", "paldea_story_2", "paldea_story_3", "paldea_story_4"]
+SP_PARTS = ["paldea_story", "paldea_story_2", "paldea_story_3", "paldea_story_4", "paldea_story_5"]
 SP_LIB = "dev/checks/paldea_story_lib.py"
 SP_CODE = ["src/world/paldea_story.py", "src/world/paldea_version.py"]
 SP_RIVAL = ("Nemona", "nemona")

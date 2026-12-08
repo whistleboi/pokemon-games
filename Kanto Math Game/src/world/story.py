@@ -91,6 +91,7 @@ class StoryManager:
         self.battle_style = "TRADITIONAL"  # Options: or "OVERWORLD" (Jordan, 11-07: trainer battles drawn on the map)
         self.tracked_mission = None  # the Journal mission the route guide points to (None: the first story one)
         self.repel_routes = 0        # routes a Repel still keeps wild Pokemon away on
+        self.meal = None             # a meal's power going (src/world/meals.py: Paldea's restaurants, 12-07)
         self.selected_ball = None    # the ball you throw (catching.selected)
 
     # ---- Regional storage --------------------------------------------------------------
@@ -1695,7 +1696,7 @@ class StoryManager:
             "game_speed": self.game_speed,
             "battle_style": self.battle_style,
             "tracked_mission": self.tracked_mission,
-            "repel_routes": self.repel_routes, "selected_ball": self.selected_ball,
+            "repel_routes": self.repel_routes, "selected_ball": self.selected_ball, "meal": self.meal,
         }
 
     @staticmethod
@@ -1871,6 +1872,7 @@ class StoryManager:
         self.battle_style = "OVERWORLD" if data.get("battle_style") in ("OVERWORLD", "REALTIME") else "TRADITIONAL"
         self.tracked_mission = data.get("tracked_mission")
         self.repel_routes = data.get("repel_routes", 0)
+        self.meal = data.get("meal") if isinstance(data.get("meal"), dict) else None
         self.selected_ball = data.get("selected_ball")
 
         self.region_stores = {}

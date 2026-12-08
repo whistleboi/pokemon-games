@@ -161,3 +161,14 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Shut, building fronts the file gives no door: banks (2), post offices (2), bookshops (2), variety stores (5), and food or item fronts with no door: in Mesagoza 1 Chansey Supply, 1 Sure Cans, 1 bakery, 1 cafe, 1 deli, 1 Spanish bar, 1 family restaurant, 1 seafood and 1 sandwich shop; in Artazon 1 bakery, 1 cafe and 1 deli; in Cortondo a deli and a patisserie; in Levincia 1 deli, 1 seafood and 1 sushi.
 - Three Mesagoza doors lie outside every built Mesagoza map (east end, about 2536-2562, 1748-1778): Barato's, Go-For-Broke Grill and Every Wich Way. Not opened.
 - Chic Kebab (on Serebii) has no stand placed in the file's five towns: not built.
+
+## Batch 4 story (region-paldea, 12-07)
+- Iono's Gym Test: you walk up to Mr. Walksabout and talk to him in each round's crowd. In Scarlet you point a cursor at a camera feed. There's no Give Up and no wrong-pick count. The stream window's chat lines and hints are ours (the file's pop-up texts are empty in this copy).
+- Mr. Walksabout uses the kx_gentleman walking sheet (no sprite for Clavell's disguise). In round 3 he stands on the quay below the bridge, because the file's boat isn't built.
+- The crowd Pokemon have no species in the file: ours are Pichu, Mareep, Shinx, Wattrel, Tadbulb and Pawmi. Crowd looks are mapped from the file's townsfolk kinds to our sheets.
+- The file has four fan trainers, but the test has two fan battles. We use gym_denki_02 (Tynamo, Flaaffy) after round 1 and gym_denki_04 (Magnemite, Dedenne) after round 2. Luxio's and Pincurchin's fans aren't used.
+- Iono: Wattrel, Bellibolt and Luxio 23, Mismagius 24 (Tera Electric), with 5 Poke Balls and TM048 Volt Switch. Moves are level-up moves. Her mid-battle chat and the three-way intro choice are lines only.
+- Mela: Torkoal Lv27, then the Starmobile as Revavroom Lv27 (Tera Fire). Her levels and TM038 Flame Charge are from memory, not the file; check them. She and the grunts use the kx_punk_f walking sheet.
+- The Schedar Star Barrage: the file's first-visit numbers (30 Pokemon, Lv15-20, weighted by the Fire crew's slots, drawn once in a fixed order), with ten minutes as before.
+- Orthworm: two battles at the file's nushi_hagane spots (Lv29, then Lv29 with a +1 Defense/Sp. Def aura). The level and aura aren't checked against the file. The chase as it tunnels and the den's wall aren't built.
+- Shops (Jordan 12-07): every food and shop door opens into a shared room of its kind (a_com_sandwich01, a_t06_g10, a_sch_shop01), being built by paldea-2. Meals give a short Meal Power (src/world/meals.py, 12-07): Encounter (a type), Catching or Exp., for 500 steps. The dishes, prices, step count and x1.5 strengths are ours, not Scarlet's; its Sparkling, Humungo, Item and Raid powers and its levels 1-3 are not built. Fronts with no door in the file stay shut.

@@ -1671,6 +1671,53 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
                                     "Arven: That's two Titans down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
+    "paldea_mela": {"flag": "pd_mela_1", "heal": True, "battle": {   # (the Schedar Squad's boss, after the Star Barrage: 12-07)
+        "name": "Mela", "class": "BOSS", "sprite": "mela.png", "team": [324], "levels": [27], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Mela: Tch! You actually burned through my Torkoal?", "Mela: Fine. Then you get the full blast - Starmobile, roll out!"],
+                     "player_lost": ["Mela: Burned out already? Come back when you can take the heat."]}}},
+    "paldea_schedar_starmobile": {"flag": "pd_mela", "battle": {   # (her Starmobile, the Schedar Squad's Revavroom, Tera Fire)
+        "name": "Schedar Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [27], "tera": ["FIRE"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM038": 1},
+        "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Mela: ...Okay. You win. The Schedar Squad's done.",
+                                    "Mela: Here - Flame Charge. Don't make me regret it.",
+                                    "(Your phone buzzes.) Cassiopeia: The Fire crew's base is down. Two down, three to go."],
+                     "player_lost": ["Mela: Ha! The Starmobile runs hot. Try again when you've cooled off."]}}},
+    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {   # (the Lurking Steel Titan, first round: 12-07)
+        "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Orthworm burrowed into the ground and tunneled off!", "Arven: It's heading for its den up the valley - after it!"],
+                     "player_lost": ["Arven: That thing's tough. Let's heal up and go again."]}}},
+    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
+        "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
+                                    "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+                                    "Arven: I'll mark the next Titan on your map. See you there!"],
+                     "player_lost": ["Arven: The herb made it super tough. Rest up and we'll try again."]}}},
+    "paldea_iono_fan_1": {"flag": "pd_walksabout_1", "heal": True,   # (Iono's Gym Test, round 1 found: a fan battles you on stream, 12-07)
+                          "lines": ["Mr. Walksabout: Oh! You spotted me already?", "Iono: Found him! Chat's going wild!",
+                                    "Iono: Before the next round - one of my fans wants a battle. Ready?",
+                                    "Fan: The Iono fan club is here! Watch me, Iono!"], "battle": {
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [602, 180], "levels": [22, 22],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Fan: Aw... I lost in front of Iono!", "Iono: Scene change! Next stop: the Pokemon Center up north!"],
+                     "player_lost": ["Iono: Ouch! Heal up and find Mr. Walksabout again - he's still out there."]}}},
+    "paldea_iono_fan_2": {"flag": "pd_walksabout_2", "heal": True,   # (round 2 found, by the Pokemon Center: the second fan)
+                          "lines": ["Mr. Walksabout: Ah! And I thought I blended right in.", "Iono: Two for two! The viewers love it!",
+                                    "Fan: I'm not losing in front of Iono. Battle me!"], "battle": {
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [81, 702], "levels": [22, 22],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Fan: Iono, I'm sorry...!", "Iono: Last stage - the battle court on the bridge! Can you spot him in the crowd?"],
+                     "player_lost": ["Iono: So close! Heal up and find Mr. Walksabout again - he's still by the Center."]}}},
+    "paldea_iono": {"flag": "pd_iono", "heal": True,   # (Levincia's Gym Leader on the bridge court, after her stream test: 12-07)
+                    "lines": ["Iono: Hey hey, it's the big battle! Your eyeballs are MINE - caught in my Electroweb!",
+                              "Iono: Viewers, our challenger's here. Let's make this stream legendary!"], "battle": {
+        "name": "Iono", "class": "GYM_LEADER", "sprite": "iono.png", "team": [940, 939, 404, 429], "levels": [23, 23, 23, 24],
+        "tera": [None, None, None, "ELECTRIC"], "badge_reward": "ELECTRIC", "is_boss_battle": True, "rewards": {"balls": 5, "TM048": 1},
+        "dialogue": {"player_won": ["Iono: Whoa! Your battling's so shocking, my chat can't keep up!",
+                                    "Iono: Here's the Electric Badge - and my TM, Volt Switch. Thanks for watching, everyone!"],
+                     "player_lost": ["Iono: And that's the stream! Come back for a rematch - my viewers want one!"]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},
