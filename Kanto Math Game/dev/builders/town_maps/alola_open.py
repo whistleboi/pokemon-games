@@ -788,3 +788,72 @@ MAPS["DIGLETTS_TUNNEL"]["moves"]["89,34"]["d"] = "u"
 _dta = MAPS["DIGLETTS_TUNNEL"]["art"]
 if all(_dta[32 + v][90 + u] == "c" for u, v in ((1, 0), (-1, 0), (0, -1))):
     _dta[32] = _dta[32][:90] + "c" + _dta[32][91:]   # (his old spot back to rock)
+
+
+# ---------------------------------------------------------------- Black 2's class sheets for the basic classes (12-08)
+# Jordan (via the hub, kanto_handoff/standin_sprites/README.md): a basic trainer class or townsperson Alola has no sheet of
+# its own for walks in Black 2's own class sheet (b2_c*), not a Kalos fan sheet or another game's. Ultra Moon's people are
+# 3D, so there is nothing of Alola's to lift; Gen 5 is the look new sheets are drawn in anyway. Named people and classes
+# Black 2 lacks (Kantonian Gym, Eevee users, Trial Guide, Mantine Surf staff, Golfer, Punk Girl, Beauty, the hula Dancer,
+# Sailor, Teacher, Rainbow Rocket grunts - HGSS's Rocket is closer than Plasma) keep their stand-in, for Gemini.
+# The route trainers' sheets are the same swap in dungeon_sprites trainers_ALOLA (battle picture -> sheet).
+B2_SHEET = {   # stand-in sheet -> Black 2 sheet (by the person's own class or look, as Unova's maps use them)
+    "kx_man_2.png": "b2_c18.png", "kx_man_1.png": "b2_c24.png", "kx_tourist_m.png": "b2_c19.png", "kx_man.png": "b2_c27.png",
+    "kx_pokefan_f.png": "b2_c26.png", "kx_woman_1.png": "b2_c22.png", "kx_woman.png": "b2_c23.png",
+    "kx_youngster.png": "b2_c11.png", "kx_schoolboy.png": "b2_c14.png", "kx_lass.png": "b2_c16.png",
+    "kx_schoolgirl.png": "b2_c16.png", "hg_girl2.png": "b2_c16.png", "kx_teenager.png": "b2_c19.png",
+    "kx_roller_m.png": "b2_c12.png", "kx_roller_f.png": "b2_c15.png",
+    "kx_preschooler_m.png": "b2_c153.png", "kx_preschooler_f.png": "b2_c154.png", "kx_twins.png": "b2_c9.png",
+    "kx_ace_m.png": "b2_c30.png", "kx_ace_f.png": "b2_c31.png",
+    "kx_rising_star_m.png": "b2_c30.png", "kx_rising_star_f.png": "b2_c31.png",
+    "kx_veteran_m.png": "b2_c32.png", "kx_veteran_f.png": "b2_c33.png", "kx_gentleman.png": "b2_c44.png",
+    "kx_blackbelt.png": "b2_c46.png", "kx_hiker.png": "b2_c64.png", "kx_backpacker.png": "b2_c48.png",
+    "kx_worker_1.png": "b2_c67.png", "kx_worker_2.png": "b2_c67.png", "kx_fisher.png": "b2_c63.png",
+    "kx_scientist_m.png": "b2_c73.png", "kx_scientist_f.png": "b2_c74.png",
+    "kx_breeder_m.png": "b2_c34.png", "kx_breeder_f.png": "b2_c35.png", "kx_pokefan_m.png": "b2_c24.png",
+    "kx_lady.png": "b2_c17.png", "kx_clerk.png": "b2_c79.png", "hg_policeman.png": "b2_c72.png",
+    "hg_delivery.png": "b2_c70.png", "pt_swimmerm.png": "b2_c40.png", "pt_swimmerw.png": "b2_c41.png",
+}
+B2_BY_NAME = [   # (name starts, stand-in sheet) -> Black 2 sheet: where one stand-in sheet covers several looks
+    ("Old man", "kx_gentleman.png", "b2_c28.png"), ("Old man", "kx_veteran_m.png", "b2_c28.png"),
+    ("Old woman", "kx_veteran_f.png", "b2_c29.png"), ("Dragon Ascent", "kx_veteran_f.png", "b2_c29.png"),
+    ("Draco Meteor", "kx_veteran_m.png", "b2_c28.png"),
+    ("Boy", "kx_youngster.png", "b2_c10.png"), ("Girl", "kx_lass.png", "b2_c16.png"), ("Lass", "kx_lass.png", "b2_c15.png"),
+    ("Hiker", "kx_backpacker.png", "b2_c64.png"), ("Herb seller", "kx_hiker.png", "b2_c64.png"), ("Backpacker", "kx_backpacker.png", "b2_c49.png"),
+    ("Janitor", "kx_worker_1.png", "b2_c69.png"), ("Janitor", "kx_worker_2.png", "b2_c69.png"),
+    ("Nursery Lady", "kx_breeder_f.png", "b2_c23.png"), ("Chef", "kx_man_2.png", "b2_c66.png"),
+    ("Office Worker", "kx_tourist_m.png", "b2_c52.png"), ("Office Worker", "kx_lady.png", "b2_c53.png"),
+    ("Shopkeeper", "kx_clerk.png", "b2_c77.png"), ("Malasada counter", "kx_waitress.png", "b2_c43.png"),
+]
+B2_KEEP = ("Kagetora", "Kantonian Gym", "Trial Guide", "Fan Club Chairman", "Mantine Surf", "Surf Spot",
+           "Glaceon User", "Vaporeon User", "Leafeon User", "Jolteon User", "Umbreon User", "Flareon User", "Espeon User",
+           "Sylveon User", "Swimmer")   # (Gemini's, or a beach Swimmer: Black 2's swimmers are in the water)
+
+
+def _b2_look(text, sheet):
+    t = str(text)
+    if sheet in ("pt_swimmerm.png", "pt_swimmerw.png"):   # (a Swimmer out at sea: Black 2's head in the water)
+        return B2_SHEET[sheet]
+    if t.startswith(B2_KEEP):
+        return None
+    for start, was, now in B2_BY_NAME:
+        if sheet == was and t.startswith(start):
+            return now
+    return B2_SHEET.get(sheet)
+
+
+_b2n = 0
+for _k, _m in MAPS.items():
+    _places = [_m] + list((_m.get("rooms") or {}).values())
+    for _sm in _m.get("story_maps") or []:
+        if isinstance(_sm.get("map"), dict):
+            _places += [_sm["map"]] + list((_sm["map"].get("rooms") or {}).values())
+    for _pl in _places:
+        for _p in _pl.get("people", []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if isinstance(_o, dict) and str(_o.get("_look", "")).startswith("sheet:"):
+                    _new = _b2_look(_o.get("text", ""), _o["_look"][6:])
+                    if _new:
+                        _o["_look"] = "sheet:" + _new
+                        _b2n += 1
+print("  (people in Black 2's class sheets: %d)" % _b2n)
