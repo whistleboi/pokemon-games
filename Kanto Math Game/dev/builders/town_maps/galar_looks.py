@@ -69,7 +69,7 @@ WALK = {
     "lass-gen8": "b2_c15", "schoolkid-gen8": "b2_c12", "schoolkidf-gen8": "b2_c16", "officeworker": "b2_c52",
     "officeworkerf": "b2_c53", "chef": "b2_c66", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",
     "policeman-gen8": "b2_c72", "worker-gen8": "b2_c67", "workerf-gen8": "b2_c67", "hiker-gen8": "b2_c64",
-    "pokemonbreeder-gen8": "gl_breeder_m", "pokemonbreederf-gen8": "gl_breeder_f", "artist-gen8": "kx_artist_m",
+    "pokemonbreeder-gen8": "gl_breeder_m", "pokemonbreederf-gen8": "gl_breeder_f", "artist-gen8": "b2_c28",
     "backpacker-gen8": "b2_c48", "backpackerf": "b2_c49", "gentleman-gen8": "gl_gentleman",
     "madame-gen8": "gl_madame", "fisher-gen8": "b2_c63", "blackbelt-gen8": "b2_c46", "battlegirl-gen6": "b2_c47",
     "beauty-gen8": "b2_c17", "model-gen8": "gl_model", "swimmer-gen8": "b2_c38", "swimmerf-gen8": "b2_c39",
