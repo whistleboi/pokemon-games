@@ -2673569,7 +2673569,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_eternatus"
+      ],
+      "flag": "gl_ep_summit_in",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2687209,6 +2687219,21 @@
       "then": "event:galar_r9_bike"
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      33,
+      0,
+      38,
+      4
+     ]
+    },
+    "condition": [
+     "not:gl_sd_east"
+    ],
+    "flag": "gl_sd_east",
+    "cast": []
    }
   ]
  },
@@ -2696019,8 +2696044,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc.....N......cccccc",
    "cccccc..ccN.D..cccc............c...cccc....cc...ccccccc...c.............c...ccc...cccc.........c............cccccc",
    "cccccc.i......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
-   "cccccc................................................N............................cc......................ccccccc",
-   "ccccccccccccj.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
+   "cccccc.............................................................................cc......................ccccccc",
+   "ccccccccccccj.cccc...ccccc...cccccc...ccccccccc.ccccc.Nccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
