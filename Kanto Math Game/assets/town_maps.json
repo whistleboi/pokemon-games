@@ -129171,7 +129171,7 @@
      "battle": {
       "name": "Victor",
       "class": "PKMN_TRAINER",
-      "sprite": "gentleman.png",
+      "sprite": "em_tp_51.png",
       "team": [
        276,
        263
@@ -129222,7 +129222,7 @@
        "battle": {
         "name": "Victoria",
         "class": "PKMN_TRAINER",
-        "sprite": "pokefan_f.png",
+        "sprite": "em_tp_52.png",
         "team": [
          315
         ],
@@ -129272,7 +129272,7 @@
        "battle": {
         "name": "Vivi",
         "class": "PKMN_TRAINER",
-        "sprite": "lass.png",
+        "sprite": "em_tp_77.png",
         "team": [
          118,
          285,
@@ -129326,7 +129326,7 @@
        "battle": {
         "name": "Vicky",
         "class": "PKMN_TRAINER",
-        "sprite": "elder.png",
+        "sprite": "em_tp_24.png",
         "team": [
          307
         ],
