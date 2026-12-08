@@ -128,4 +128,25 @@ _plain = pygame.transform.scale(pygame.image.load(_p).convert(), b.background.ge
 _fx, _fy = _an.feet_spot(g, "opponent")
 _a, _b2 = b.background.get_at((int(_fx), int(_fy)))[:3], _plain.get_at((int(_fx), int(_fy)))[:3]
 check(sum(_a) > sum(_b2) + 30, f"a battle in Alola: a lighter platform under the foe's feet ({_b2} -> {_a})")
+print("Dynamax / Gigantamax foes drawn bigger, set back, head on screen (12-07)")
+from src.vfx import animations as _an
+from src.pokemon.data import Pokemon as _P
+for _pid, _form in ((6, "gmax"), (143, "normal")):
+    _raw = g.loader.fetch_specific(_pid, form=_form)
+    _dm = _P(_raw, g.assets, size_mult=2.0); _dm.raid_stage = 2
+    _norm = _P(g.loader.fetch_specific(_pid, form="normal"), g.assets)
+    _img = _an.battle_sprite(_dm, "opponent")
+    _big, (_dx, _dy) = _an.giant_sprite(g, _dm, _img)
+    _r = _an.sprite_rect(g, _big, "opponent").move(int(_dx), int(_dy))
+    _nh = _an.battle_sprite(_norm, "opponent").get_bounding_rect().height
+    _bb = _big.get_bounding_rect()
+    check(_an.is_giant(_dm) and _bb.height > _nh * 1.2, f"{_raw.get('name')}: {_bb.height} px tall, a normal one {_nh}")
+    check(_r.y + _bb.y >= 0 and _dx > 0, f"...its head on screen (top {_r.y + _bb.y}), set back to the right ({int(_dx)})")
+print("your Pokemon in live 3D: at least a tile tall (Jordan 12-07)")
+from src.states.overworld import dungeon as _dn
+for _pid in (813, 25, 143):
+    _m = mk(_pid)
+    _s = pygame.Surface((64, 64), pygame.SRCALPHA); _s.fill((255, 0, 0, 255), (16, 24, 32, 40))
+    _t = _dn.follower_height(_m, _s, 1.5) * _s.get_bounding_rect().height / _s.get_height()
+    check(_t >= 0.99, f"{_m.display_name}: {_t:.2f} tiles")
 print(f"##### {len(fails)} failures")

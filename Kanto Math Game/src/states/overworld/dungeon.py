@@ -969,9 +969,12 @@ def follower_height(mon, img, live_sprite):
     except (TypeError, ValueError):
         pid = base = 0
     metres = _DEX_H.get(pid) or _DEX_H.get(base)
-    if not metres or img is None:
+    if img is None:
         return live_height(img, live_sprite)
-    tall = LIVE_PERSON * max(0.35, min(1.4, metres / 1.6))
+    if not metres:   # (unknown species: by the picture, still at least a tile)
+        box = img.get_bounding_rect()
+        return max(live_height(img, live_sprite), img.get_height() / max(1, box.height))
+    tall = max(1.0, LIVE_PERSON * max(0.35, min(1.4, metres / 1.6)))   # (at least a tile: Jordan 12-07)
     box = img.get_bounding_rect()
     return tall * img.get_height() / max(1, box.height)
 
