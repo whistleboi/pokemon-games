@@ -2651751,7 +2651751,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_MOTOSTOKE",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2659576,7 +2659583,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_TURFFIELD",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2666157,7 +2666171,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_HULBURY",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2672612,7 +2672633,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_HAMMERLOCKE",
+      "cast": []
+     }
+    ]
    },
    "energy_plant": {
     "art": [
@@ -2679490,7 +2679518,14 @@
      "condition": [
       "world:galar_story:version_sword"
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_STOW_ON_SIDE",
+      "cast": []
+     }
+    ]
    },
    "gym_front_sw": {
     "art": [
@@ -2680547,7 +2680582,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_STOW_ON_SIDE",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2683403,7 +2683445,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_BALLONLEA",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
@@ -2692553,7 +2692602,14 @@
      "condition": [
       "world:galar_story:version_sword"
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_CIRCHESTER",
+      "cast": []
+     }
+    ]
    },
    "gym_front_sw": {
     "art": [
@@ -2693883,7 +2693939,14 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_pitch_CIRCHESTER",
+      "cast": []
+     }
+    ]
    }
   },
   "inside": {
