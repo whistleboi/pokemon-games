@@ -22946,7 +22946,14 @@
     "valerie.png": "kx_valerie.png",
     "viola.png": "kx_viola.png",
     "wikstrom.png": "kx_wikstrom.png",
-    "wulfric.png": "kx_wulfric.png"
+    "wulfric.png": "kx_wulfric.png",
+    "exdy_swimmer_m.png": "b2_c38.png",
+    "exdy_swimmer_f.png": "b2_c39.png",
+    "exdy_tourist_f.png": "b2_c48.png",
+    "exdy_chef.png": "b2_c66.png",
+    "exdy_owner.png": "b2_c44.png",
+    "exdy_richboy.png": "b2_c13.png",
+    "exdy_waiter.png": "b2_c42.png"
   },
   "trainers_ALOLA": {
     "name:Swimmer Alexandria": "pt_swimmerw.png",

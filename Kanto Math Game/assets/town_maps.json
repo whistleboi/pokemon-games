@@ -2396257,7 +2396257,7 @@
    {
     "text": "Driver Zach",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c68.png",
     "condition": [
      "world:kalos_story:za_mode",
      "za_mm03"
@@ -2397740,7 +2397740,7 @@
       {
        "text": "Full Course *",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm10",
@@ -2397754,7 +2397754,7 @@
         "battle": {
          "name": "Gourmet Audrey",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_socialite.png",
          "team": [
           511,
           672
@@ -2397780,7 +2397780,7 @@
       {
        "text": "Full Course *",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm10",
@@ -2397795,7 +2397795,7 @@
         "battle": {
          "name": "Gourmet Thomas",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           515,
           318
@@ -2397821,7 +2397821,7 @@
       {
        "text": "Full Course *",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm10",
@@ -2397835,7 +2397835,7 @@
         "battle": {
          "name": "Gourmet Thierry",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           513,
           667
@@ -2397863,7 +2397863,7 @@
       {
        "text": "Full Course **",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm19",
@@ -2397878,7 +2397878,7 @@
         "battle": {
          "name": "Gourmet Talia",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_socialite.png",
          "team": [
           18,
           334,
@@ -2397906,7 +2397906,7 @@
       {
        "text": "Full Course **",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm19",
@@ -2397922,7 +2397922,7 @@
         "battle": {
          "name": "Gourmet Georges",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           95,
           689,
@@ -2397950,7 +2397950,7 @@
       {
        "text": "Full Course **",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm19",
@@ -2397966,7 +2397966,7 @@
         "battle": {
          "name": "Gourmet Michelle",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_socialite.png",
          "team": [
           315,
           71,
@@ -2397994,7 +2397994,7 @@
       {
        "text": "Full Course **",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm19",
@@ -2398010,7 +2398010,7 @@
         "battle": {
          "name": "Gourmet Adeline",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_socialite.png",
          "team": [
           225,
           713,
@@ -2398038,7 +2398038,7 @@
       {
        "text": "Full Course **",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm19",
@@ -2398053,7 +2398053,7 @@
         "battle": {
          "name": "Gourmet Yannick",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           65,
           80,
@@ -2398083,7 +2398083,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398098,7 +2398098,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           71,
           545,
@@ -2398126,7 +2398126,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398142,7 +2398142,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           323,
           663,
@@ -2398170,7 +2398170,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398186,7 +2398186,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           703,
           36,
@@ -2398214,7 +2398214,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398230,7 +2398230,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           713,
           302,
@@ -2398258,7 +2398258,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398274,7 +2398274,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           115,
           94,
@@ -2398302,7 +2398302,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398318,7 +2398318,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           212,
           448,
@@ -2398346,7 +2398346,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398362,7 +2398362,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           142,
           121,
@@ -2398390,7 +2398390,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398406,7 +2398406,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           24,
           673,
@@ -2398434,7 +2398434,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398450,7 +2398450,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           130,
           691,
@@ -2398478,7 +2398478,7 @@
       {
        "text": "Full Course ***",
        "action": "EVENT",
-       "_look": "sheet:kx_man.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:kalos_story:za_mode",
         "za_mm26",
@@ -2398493,7 +2398493,7 @@
         "battle": {
          "name": "Gourmet",
          "class": "GOURMET",
-         "sprite": "b2_waiter.png",
+         "sprite": "b2_gentleman.png",
          "team": [
           780,
           227,
@@ -2399139,7 +2399139,7 @@
        "battle": {
         "name": "Rust Syndicate Grunt",
         "class": "PUNK",
-        "sprite": "b2_lass.png",
+        "sprite": "exdy_punktrainer_m.png",
         "team": [
          569,
          305
@@ -2429286,7 +2429286,7 @@
    {
     "text": "Bird Keeper",
     "action": "EVENT",
-    "_look": "sheet:orre_trainer_birdkeeper.png",
+    "_look": "sheet:b2_c71.png",
     "condition": [
      "world:kalos_story:za_mode",
      "za_mm19"
@@ -2442342,7 +2442342,7 @@
    {
     "text": "Office Worker Yvon",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c52.png",
     "condition": [
      "world:kalos_story:za_mode",
      "za_mm05"
@@ -2445523,7 +2445523,7 @@
    {
     "text": "Safety Group Rep",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c52.png",
     "condition": [
      "world:kalos_story:za_mode",
      "za_mm20_vivica"

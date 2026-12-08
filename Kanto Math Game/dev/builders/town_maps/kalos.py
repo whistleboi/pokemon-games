@@ -5318,7 +5318,7 @@ _add_person(LUMIOSE_SOUTH["rooms"]["lab_3f"], *_near_open(LUMIOSE_SOUTH["rooms"]
 # The promotion to Rank Y: Zach the Driver at South Boulevard's taxi lot (by the Center's Lumi Cab).
 _TAXI = _door_spot(LUMIOSE_SOUTH, 63, 75)
 _add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _TAXI[0] + 5, _TAXI[1] + 2), _za_fight(
-    "Driver Zach", "kx_man_1.png", ["Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"],
+    "Driver Zach", "b2_c68.png", ["Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"],
     "za_mm04", _za_battle("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [8, 9, 9], "Zach: Rank Y's yours. Mind the traffic!"),
     ["za_mm03"], done=["Zach: Need a lift? Ha - you'd rather walk and battle."]))
 
@@ -5336,7 +5336,7 @@ _add_person(BUREAU, *_near_open(BUREAU, 6, 6), _za_fight(
 
 # ---------------------------------------------------------------------- Main Missions 6-8: Ranks X, W and V
 _add_person(LUMIOSE_PLAZAS_S, *_near_open(LUMIOSE_PLAZAS_S, 120, 60), _za_fight(
-    "Office Worker Yvon", "kx_man_2.png", ["Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"], "za_mm06",
+    "Office Worker Yvon", "b2_c52.png", ["Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"], "za_mm06",
     _za_battle("Office Worker Yvon", "OFFICE_WORKER", "b2_clerk_m.png", [682, 684, 666], [15, 15, 16], "Yvon: Back to the office for me..."),
     ["za_mm05"], done=["Yvon: Rank X suits you."]))
 _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 16, 9), _za_fight("Naveen", "kxz_naveen.png", ["Naveen: Lida says if you beat me she'll tell you why I joined. Ha! As if."], "za_naveen",
@@ -5544,7 +5544,7 @@ _add_person(DOJO, 10, 6, _za_fight(
 # -------------------------------------------------------- MM20-23: the Rust Syndicate's debt, three Rogue Megas
 _add_person(RUST, 6, 6, _za_fight(
     "Rust Syndicate Grunt", "kx_punk_m.png", ["Grunt: Team MZ? Your partner owes the Rust Syndicate. Come in - after this."], "za_mm20_grunt",
-    _za_battle("Rust Syndicate Grunt", "PUNK", "b2_lass.png", [569, 305], [44, 44], "Grunt: Philippe'll see you."),
+    _za_battle("Rust Syndicate Grunt", "PUNK", "exdy_punktrainer_m.png", [569, 305], [44, 44], "Grunt: Philippe'll see you."),
     ["za_mm19"], done=["Grunt: Philippe does the talking here."]))
 _add_person(RUST, 10, 6, _za_fight(
     "Philippe", "kxz_philippe.png", ["Philippe: Your partner borrowed $100,000 for hotel adverts. With interest it's a million now. You'll work it off."],
@@ -5574,7 +5574,7 @@ _add_person(CENTRICO, *_at(CENTRICO, _CRT, 5, 2), _za_fight(
     _za_battle("Connoisseur Vivica", "LADY", "b2_lady.png", [683, 685], [48, 48], "Vivica: Hmph!"),
     ["za_mm20_francois"], done=["Vivica: Jacinthe will hear of this."]))
 _add_person(CENTRICO, *_at(CENTRICO, _CRT, 7, 3), _za_fight(
-    "Safety Group Rep", "kx_man_2.png", ["(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau keeps the rest of the mob back.)",
+    "Safety Group Rep", "b2_c52.png", ["(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau keeps the rest of the mob back.)",
                                          "Rep: The Lumiose Safety Group won't let this stand!"], "za_mm20",
     _za_battle("Safety Group Rep", "OFFICE_WORKER", "b2_clerk_m.png", [127, 95, 362], [47, 48, 48],
                "(The mob breaks up.) Corbeau: L is Lysandre, you know. He helped me when I was small. ...The interest is cleared."),
@@ -6176,15 +6176,19 @@ def _sm_reward(m, no, gift, lines):
     _gift_scene(m, "za_sm%03d" % no, "za_sm%03d_got" % no, lines, {"gift_item": dict(gift)})
 
 
+_GOURMET_F = {"Audrey", "Talia", "Michelle", "Adeline"}
+
+
 def _course(no, stages, tm, cond):
     """Rintaro's Full Course of Battles at Le Nah: the Gourmets one after another (Z-A's no-healing rule isn't built -
     each is its own battle). One table, its options in order; the last sets za_sm<no>."""
     out, prev = [], list(cond)
     for i, (who, team, lv) in enumerate(stages):
         flag = "za_sm%03d" % no if i == len(stages) - 1 else "za_sm%03d_%d" % (no, i + 1)
-        out.append(_za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "kx_man.png",
+        out.append(_za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "b2_c44.png",   # (Jordan 12-08: a class Kalos has no sheet
+                             #  or picture for wears Black 2's - a Gourmet the Gentleman / Socialite, kanto_handoff/standin_sprites)
                              ["Rintaro: Full Course of Battles, course %d of %d - %s, at your table." % (i + 1, len(stages), who)],
-                             flag, _za_battle(who, "GOURMET", "b2_waiter.png", team, [lv] * len(team),
+                             flag, _za_battle(who, "GOURMET", "b2_socialite.png" if who.split()[-1] in _GOURMET_F else "b2_gentleman.png", team, [lv] * len(team),
                                               "%s: My compliments to the Trainer." % who,
                                               **({"mega": 248} if 248 in team else {})),
                              prev, done=["Rintaro: The full course, finished. Bravo."]))
@@ -6219,7 +6223,7 @@ _add_person(LUMIOSE_SOUTH_W, *_street(LUMIOSE_SOUTH_W, 50, 120), _sm(
               "569": ["TOXIC-SPIKES", "SLUDGE-BOMB", "BODY-SLAM", "STOCKPILE"]}))
 _sm_reward(LUMIOSE_SOUTH_W, 41, {"TM090": 1}, ["(You receive TM Spikes.)"])
 _add_person(LUMIOSE_NORTH, *_street(LUMIOSE_NORTH, 120, 60), _sm(
-    46, "Bird Keeper", "orre_trainer_birdkeeper.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
+    46, "Bird Keeper", "b2_c71.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
     [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]],
     name="Bird Keeper Roland", cls="BIRD_KEEPER", sprite="exdy_birdkeeper.png"))
 _sm_reward(LUMIOSE_NORTH, 46, {"TM097": 1}, ["(You receive TM Fly.)"])
