@@ -2792,7 +2792,7 @@ for _n, _rank, _cake, _wares, _say1, _cond in (
         (43, 3, "BEAN_CAKE", "hi_store_wares_2", "More wares? Tao Hua wants three Bean Cakes this time.", ["hi_rq23_done"]),
         (61, 4, "HONEY_CAKE", "hi_store_wares_3", "Tao Hua again! Three Honey Cakes, he says.", ["hi_rq43_done"]),
         (71, 5, "MUSHROOM_CAKE", "hi_store_wares_4", "One last time: three Mushroom Cakes for Tao Hua.", ["hi_rq61_done"])):
-    _rq(_n, "Choy", V_M, ("J", 38, 30), _rank, ["Choy: " + _say1],
+    _rq(_n, "Choy", "sheet:hi_choy.png", ("J", 38, 30), _rank, ["Choy: " + _say1],
         [_RQW + "item:%s:3" % _cake], ["Tao Hua: Fine, fine - I'll send Choy new goods. (Choy's shop has new wares!)"],
         take={_cake: 3}, gift={"STAR_PIECE": 1}, flag_also=[_wares], cond=_cond,
         wait="Choy: Three %s for Tao Hua, please!" % _cake.replace("_", " ").title())
