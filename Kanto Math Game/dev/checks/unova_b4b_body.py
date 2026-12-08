@@ -246,7 +246,7 @@ missing = sorted({f for e in _ix["areas"].values() for f in ([e] if isinstance(e
                   if not os.path.isfile(os.path.join("assets", "battle_bg", "UNOVA", f))})
 check(not missing, f"every picture it names is there ({missing})")
 import re as _re
-check(_re.search(r"bg01(_summer|_autumn|_winter)?\.png$", str(_bb.pick(g, "UNOVA_ROUTE_19"))) and str(_bb.pick(g, "LOSTLORN_FOREST")).endswith("bg06.png"),
+check(_re.search(r"bg01(_summer|_autumn|_winter)?\.jpg$", str(_bb.pick(g, "UNOVA_ROUTE_19"))) and str(_bb.pick(g, "LOSTLORN_FOREST")).endswith("bg06.jpg"),
       f"Route 19 on Black 2's open field (its season's), Lostlorn Forest on its forest (zone values 1 and 6) ({_bb.pick(g, 'UNOVA_ROUTE_19')})")
-check(str(_bb.pick(g, "NIMBASA_CITY", trainer=True, gym=True)).endswith("bg09.png"), "Elesa's Gym: its room's own background")
+check(str(_bb.pick(g, "NIMBASA_CITY", trainer=True, gym=True)).endswith("bg09.jpg"), "Elesa's Gym: its room's own background")
 print(f"##### {len(fails)} failures")
