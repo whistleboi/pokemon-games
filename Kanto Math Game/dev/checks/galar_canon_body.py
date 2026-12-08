@@ -50,6 +50,7 @@ KNOWN_HIDDEN = {"GALAR_ROUTE_2": (0, 2), "GALAR_ROUTE_2_LAKESIDE": (0, 1), "SLUM
                 "STOW_ON_SIDE": (1, 0), "GALAR_ROUTE_8": (2, 0), "GALAR_ROUTE_9": (10, 0), "WYNDON": (6, 0),
                 "ISLE_OF_ARMOR_NORTH": (0, 151), "CROWN_TUNDRA_SOUTH": (0, 147), "CROWN_TUNDRA_EAST": (0, 68)}
 REPORT = []
+AGREED_N = [0]   # (differences agreed on purpose: swcanon_decisions.json)
 
 
 def differs(known, m):
@@ -110,7 +111,10 @@ for place, e in GEO.items():
     for t in e.get("trainers", []):
         trid = t["trainer"]
         s = _tr.get(trid)
-        if not s or trid in AGREED.get("trainers", {}):
+        if not s:
+            continue
+        if trid in AGREED.get("trainers", {}):
+            AGREED_N[0] += 1
             continue
         full = f'{s["class"]} {s["name"]}'.replace("é", "e")
         want = sorted((m["no"], m["level"]) for m in s["team"])
@@ -156,6 +160,7 @@ for place, e in GEO.items():
         xy = f'{i["x"]},{i["y"]}'
         got = ours.get(xy)
         if f"{key} {xy}" in _hid:
+            AGREED_N[0] += 1
             continue
         if got is None:
             missing.append(f"{xy} {want}")
@@ -171,9 +176,11 @@ for place, e in GEO.items():
 check(_ok >= 300, f"{_ok} of the file's hidden items on walked maps match ours, tile by tile (300 at 12-07)")
 print(f"   (not compared, our maps name them differently: {', '.join(_off)})")
 
-print(f"4) known differences from Shield, waiting on Galar's decision ({len(REPORT)}; report only)")
+print("4) differences from Shield, sorted")
 for m in REPORT:
-    print("   known difference:", m)
+    print("   LEFT " + m)
+print(f"   ..  galar_canon: {AGREED_N[0]} agreed differences, {len(REPORT)} known leftovers (waiting on Galar's decision), "
+      f"{len(fails)} unsorted")
 
 for f_ in fails:
     print("  -", f_)
