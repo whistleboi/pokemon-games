@@ -202,6 +202,8 @@ def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terra
     if level < 13:  # the games' low-level bonus (Gen 8)
         a *= (36 - 2 * level) / 10
     a *= bonus
+    from src.world import meals as _meals   # (a Catching Power meal: Paldea's restaurants, 12-07)
+    a *= _meals.catch_mult(game)
     if a >= 255:
         return True, 3, False
     a = max(1.0, a)
@@ -239,6 +241,8 @@ def chance(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terr
     level = int(getattr(target, "level", 5) or 5)
     a = ((3 * max_hp - 2 * hp) * catch_rate(game, target) * ball_bonus(ball, game, target, turn, fishing, terrain)
          / (3 * max_hp)) * STATUS_BONUS.get(getattr(target, "status", None), 1.0) * bonus
+    from src.world import meals as _meals
+    a *= _meals.catch_mult(game)
     if level < 13:
         a *= (36 - 2 * level) / 10
     if a >= 255:
