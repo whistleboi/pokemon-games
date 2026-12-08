@@ -183,7 +183,7 @@ give it; a later batch never needs a place built after it. Area names are the fi
   **Built 12-07 (region/paldea):** maps merged (paldea-2); Kofu's test (wallet, Hugo, the auction as a bidding sum),
   Kofu on the court (Water Badge, TM022); the Navi base (Youssef, the Star Barrage from the file, Atticus, the Starmobile,
   TM102); the Quaking Earth Titan by side (Great Tusk / Iron Treads, Lv45 twice); Cascarrafa's Delibird shelf (six new
-  held items). Check: paldea_story_6 (from part 5's save).- **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
+  held items). Checks: paldea_story_6 (maps, Kofu) and paldea_story_7 (Navi base, Titan).- **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
   Three, the secret menu test, Dalizapa Passage, the double-battle rap.
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
   Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.
