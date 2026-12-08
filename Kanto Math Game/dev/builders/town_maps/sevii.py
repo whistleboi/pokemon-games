@@ -9,3 +9,7 @@ MAPS = dict(SEVII)
 from .firered import KANTO as _FIRERED  # noqa: E402
 
 MAPS.update({k: v for k, v in _FIRERED.items() if k in MAPS})
+
+# The event islands opened up for their Omega Ruby remakes (12-07, the Hoenn pilot: dev/builders/town_maps/oras_remake.py), last.
+from . import oras_remake as _REMAKE  # noqa: E402
+_REMAKE.apply(MAPS)

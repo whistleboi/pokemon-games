@@ -306,7 +306,8 @@ while _todo:  # (the same walk without Surf: the ponds are in the way)
         if _n not in _land and f0.inside(*_n) and f0.walkable(*_n) and f0.tile(*_n) != core.SURF:
             _land.add(_n); _todo.append(_n)
 _pics = [((MAPS["FARAWAY_ISLAND"]["floors"][i].get("roofs") or {}).get("_picture") or {}).get("f") for i in (0, 1)]
-check((22, 8) in _land and (9, 16) in _land and _pics == ["fr_ground/26_56.png", "fr_ground/26_57.png"],
+check((22, 8) in _land and (9, 16) in _land and _pics in (["fr_ground/26_56.png", "fr_ground/26_57.png"],
+                                                            ["fr_ground/26_56_or.png", "fr_ground/26_57_or.png"]),   # (_or: the Omega Ruby remake's flat render, 12-07)
       f"...as Emerald's own map data has it (11-23: built from Jordan's Emerald file, k_batch38): on foot, no Surf, from the pier up to the forest's way in; drawn from Emerald's own pictures ({_pics})")
 
 # Tanoby Ruins: the Unown are in the chambers, not out on the sea; each of the seven ruins leads into its own chamber
@@ -343,7 +344,8 @@ REDRAWN = {"FOUR_ISLAND": ["3_15", "35_0", "35_1", "35_2", "35_3", "35_4", "35_5
            "NAVEL_ROCK": ["2_0", "2_36", "2_37", "2_38", "2_55", "2_59"], "BIRTH_ISLAND": ["2_56", "2_58"]}
 for _a, _pics in REDRAWN.items():
     _s = json.dumps(MAPS[_a])
-    check(all(f"fr_ground/{_p}.png" in _s for _p in _pics), f"{_a}: drawn on FireRed's own pictures, every floor and room ({_pics})")
+    check(all(f"fr_ground/{_p}.png" in _s or f"fr_ground/{_p}_or.png" in _s for _p in _pics),   # (_or: the Omega Ruby remakes, 12-07)
+          f"{_a}: drawn on FireRed's own pictures, every floor and room ({_pics})")
 
 
 def _town_people(t, room=None):
