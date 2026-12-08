@@ -208,6 +208,33 @@ check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "ba
 check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
           ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
       "each Gym town: its trainers' arena and its Leader's stage")
+_pt = _bix.get("parts") or {}
+_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmb = _tmb.get("maps", _tmb)
+check(set(_pt) >= {"ISLE_OF_ARMOR", "ISLE_OF_ARMOR_NORTH"} and all(
+      [len(r) for r in p["rows"]] == [len(r) for r in _tmb[k]["art"]] and set(p["pics"].values()) <= set(os.listdir(os.path.join("assets", "battle_bg", "GALAR")))
+      for k, p in _pt.items()), f"Shield's stage per zone (12-07): {sorted(_pt)} - rows the map's size, every picture there")
+from src.world import battle_bg as _bbg   # (where you stand on the Isle: the zone's stage, the tower's own in a tower)
+_ipr = _pt["ISLE_OF_ARMOR_NORTH"]
+_ich = {v: k for k, v in _ipr["pics"].items()}
+_ispot = lambda s: next((x, y) for y, r in enumerate(_ipr["rows"]) for x, c in enumerate(r) if c == _ich[s])   # noqa: E731
+_irun = type("R", (), {})()
+_irun.recipe, _irun.index = {"art": {"room_floors": {"darkness_1": 3}, "outdoor_floors": 1}}, 0
+_ist = type("S", (), {})()
+_ist.run = _irun
+_iwas, _iroom = g.current_state, getattr(g, "walk_town_room", None)
+g.current_state, g.walk_town_room = _ist, None
+_igot = []
+for _s in ("a_btl57_wr02.png", "a_btl78_wr02.png", "a_btl53_wr02.png"):
+    _irun.player = _ispot(_s)
+    _igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", water=False) or ""))
+_irun.index = 3
+_igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", trainer=True, water=False) or ""))
+_irun.index = 0
+_igot.append(os.path.basename(_bbg.pick(g, "ISLE_OF_ARMOR_NORTH", water=True) or ""))
+g.current_state, g.walk_town_room = _iwas, _iroom
+check(_igot == ["a_btl57_wr02.png", "a_btl78_wr02.png", "a_btl53_wr02.png", "a_btl51_i0201.png", "a_btl77_wr02.png"],
+      f"Isle North by where you stand: each zone's own stage; a Tower of Darkness floor its own; on the water the sea ({_igot})")
 
 print("15) Shield's own camera angles (12-06, Jordan: their angles; 13 m back outdoors, the Wild Area ours, rooms as now)")
 _tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))

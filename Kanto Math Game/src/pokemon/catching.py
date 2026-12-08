@@ -181,8 +181,11 @@ def catch_rate(game, target):
 def crit_multiplier(game):
     """Critical captures get likelier the more species you've caught (Gen 8)."""
     caught = len({v.get("id") for v in game.data.data.get("pokedex", {}).values() if isinstance(v, dict)})
-    return 2.5 if caught > 600 else 2.0 if caught > 450 else 1.5 if caught > 300 else 1.0 if caught > 150 \
+    mult = 2.5 if caught > 600 else 2.0 if caught > 450 else 1.5 if caught > 300 else 1.0 if caught > 150 \
         else 0.5 if caught > 30 else 0.0
+    if game.story_manager.inventory.get("CATCHING_CHARM", 0) > 0:   # (the Catching Charm doubles it, as in Sword / Shield; Galar 12-07)
+        mult *= 2
+    return mult
 
 
 def throw(game, target, ball, hp=None, max_hp=None, turn=1, fishing=False, terrain="", bonus=1.0):
