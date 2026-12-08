@@ -1,5 +1,5 @@
 {
- "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md).",
+ "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md); Alfornada added for Batch 7 (paldea2/batch7/BATCH7_BLOCKOUT.md).",
  "rooms": {
   "sandwich": "ARTAZON_SANDWICH",
   "eatery": "SHOP_EATERY",
@@ -1083,6 +1083,50 @@
    "name": "Every Wich Way",
    "kind": "sandwich",
    "file": "objects_un_sandwichshop01_door01_013"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    814.6,
+    1083.8
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_012"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    834.5,
+    1084.7
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_004"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    824.9,
+    1066.9
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_013"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    836.8,
+    1067.4
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_004"
   }
  ],
  "counters": [

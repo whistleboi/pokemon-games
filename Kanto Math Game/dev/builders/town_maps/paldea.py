@@ -39,6 +39,10 @@ OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROA
            "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
            "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
            "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
+# Batch 7 (paldea-2 12-08): its maps' keys and the outdoor list
+B7_KEYS = {"ALFORNADA": "PALDEA_ALFORNADA", "RUCHBAH_BASE": "PALDEA_RUCHBAH_BASE", "CAPH_BASE": "PALDEA_CAPH_BASE", "ALFORNADA_CAVERN": "PALDEA_ALFORNADA_CAVERN", "SOUTH_SIX": "PALDEA_SOUTH_SIX", "NORTH_THREE": "PALDEA_NORTH_THREE", "NORTH_TWO": "PALDEA_NORTH_TWO", "GLASEADO_NORTH": "PALDEA_GLASEADO_NORTH"}
+KEYS.update(B7_KEYS)
+OUTSIDE += tuple(B7_KEYS)
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -101,7 +105,8 @@ def _cell(key, x, y):
     return round(ox / 2) + x, round(oz / 2) - y
 
 
-CAVE_MAPS = ("DALIZAPA",)   # (Batch 6: a tunnel under another map's ground - its seams only where the two grounds meet)
+CAVE_MAPS = ("DALIZAPA",)
+CAVE_MAPS += ("ALFORNADA_CAVERN",)   # (Batch 7: Alfornada Cavern, under the plateau)   # (Batch 6: a tunnel under another map's ground - its seams only where the two grounds meet)
 
 
 def _walk_h(key):
@@ -370,6 +375,25 @@ _door(MV, *MONTENEVERA_GYM_DOOR, "gym", "gym", _letters)
 MV["rooms"] = {"gym": _room("MONTENEVERA_GYM")}
 MV["labels"] = {"gym": "MONTENEVERA GYM"}
 
+# ---- Batch 7 bases
+AF = _base("ALFORNADA")
+RB = _base("RUCHBAH_BASE")
+CB = _base("CAPH_BASE")
+AV = _base("ALFORNADA_CAVERN")
+S6 = _base("SOUTH_SIX")
+N3 = _base("NORTH_THREE")
+N2 = _base("NORTH_TWO")
+GN = _base("GLASEADO_NORTH")
+# Jordan 12-08 (paldea2/batch7/BATCH7_BLOCKOUT.md): one map per file area, all whole. Alfornada Cavern is the tunnel under
+# the plateau (paldea_import CAVES); North Two is a_w22's land; GLASEADO_NORTH is the rest of a_w19, built now so North
+# Three is walked to (Batch 8's Center and slope test inside it). Tulip's Gym lobby a_t09_g01 (Artazon's lobby model).
+_letters = iter(LETTERS)
+ALFORNADA_GYM_DOOR = _door_of("ALFORNADA", "ALFORNADA_GYM")
+_door(AF, *ALFORNADA_GYM_DOOR, "gym", "gym", _letters)
+AF["rooms"] = {"gym": _room("ALFORNADA_GYM")}
+AF["labels"] = {"gym": "ALFORNADA GYM"}
+B7 = {"ALFORNADA": AF, "RUCHBAH_BASE": RB, "CAPH_BASE": CB, "ALFORNADA_CAVERN": AV, "SOUTH_SIX": S6, "NORTH_THREE": N3, "NORTH_TWO": N2, "GLASEADO_NORTH": GN}
+
 
 
 def _gate_gap(ka, A, kb, B, box, most=6):
@@ -414,7 +438,8 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                 "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME,
                 "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
                 "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
-                "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL})
+                "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
+               **B7})
 
 
 
@@ -455,11 +480,54 @@ SCHEDAR_SHUT = (_gates_only("SCHEDAR_BASE", SC, "EAST_ONE", E1, SCHEDAR_GATES) +
 # Batch 5: the Navi base - one gate (event_pos_ajito_doku_010_exit) onto Tagtree; its edge with East Three shut whole
 NAVI_GATES = ((3195.8, 3273.4),)
 NAVI_SHUT = _gates_only("NAVI_BASE", NB, "TAGTREE", TT, NAVI_GATES) + _gates_only("NAVI_BASE", NB, "EAST_THREE", E3, ())
+# Batch 7: the Ruchbah and Caph bases - one gate each (event_pos_ajito_fairy / kakutou_010_exit) onto their areas
+RUCHBAH_SHUT = _gates_only("RUCHBAH_BASE", RB, "NORTH_THREE", N3, ((2287.4, 4608.6),))
+CAPH_SHUT = _gates_only("CAPH_BASE", CB, "NORTH_TWO", N2, ((4171.6, 3750.4),))
+
+
+def _mouth(ka, A, at_a, kb, B, at_b):
+    """Batch 7: a cave mouth joined by hand - tile at_a of map A steps to tile at_b of map B and back (Alfornada
+    Cavern's entrance passages, 40-50 m each, have no floor in the walk grid: the tiles are the outside ground at the
+    file's cave_entrance_trigger and the cave's first floor at the same height inside)."""
+    for k, m, (x, y), o, (x2, y2) in ((ka, A, at_a, kb, at_b), (kb, B, at_b, ka, at_a)):
+        assert m["art"][y][x] in OPEN, (k, x, y, m["art"][y][x])
+        to = KEYS.get(o, o)
+        ch = next((c for c, t in m["exits"].items() if t == to), None) or next(c for c in EXIT_CHARS if c not in m["exits"])
+        m["exits"][ch] = to
+        m["art"][y][x] = ch
+        m["edge_to"]["%d,%d" % (x, y)] = [x2, y2]
+
+
+# Alfornada Cavern's four mouths (paldea-2 12-08, measured in paldea2/batch7): by Alfornada's west side, two low on South
+# Six's west cliffs, and the north end onto West One South.
+_mouth("ALFORNADA", AF, (25, 53), "ALFORNADA_CAVERN", AV, (20, 184))
+_mouth("SOUTH_SIX", S6, (72, 156), "ALFORNADA_CAVERN", AV, (17, 154))
+_mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (28, 110))
+_mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
+
+
+def _shut_holes(key, m):
+    """Batch 7: shut every walked tile the map's live scene has no floor under (the game shows a scene only when it
+    covers every walked tile, else the flat picture). Alfornada Cavern's cave-mode export leaves 258 such tiles at its
+    walls, so it drew flat."""
+    from src.dungeon import live3d as _l3
+    sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+                                GEO[key]["scene"] + ".npz"), (0, 0))
+    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN}
+    for t in sc.holes(list(at)):
+        x, y = at[t]
+        m["art"][y][x] = "c"
+        m["edge_to"].pop("%d,%d" % (x, y), None)
+    return len(at)
+
+
+_shut_holes("ALFORNADA_CAVERN", AV)
 
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
             "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
             "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
+NEW_MAPS += tuple(B7)   # (Batch 7)
 
 
 def _pocket_seams(maps):
@@ -522,7 +590,8 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ARTAZON": AZ, "SEGIN_BASE": SB,
                "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
-               "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL})
+               "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
+               **B7})
 
 
 # ================================================================================================================ story
@@ -974,7 +1043,8 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA_FOUR"), (A5, "AREA_FIVE"),
                (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH"), (LV, "LEVINCIA"), (ZP, "ZAPAPICO"), (E1, "EAST_ONE"),
                (E2, "EAST_TWO"), (E3, "EAST_THREE"), (CA, "CASCARRAFA"), (PM, "PORTO_MARINADA"), (AD, "ASADO_DESERT"),
-               (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO")):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
+               (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO")) \
+               + tuple((_v, _k) for _k, _v in B7.items()):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
     _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
     _heals = [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]
     for _h in _heals:
@@ -1562,7 +1632,8 @@ _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": C
            "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC, "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4,
            "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
            "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
-           "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL}
+           "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
+           **B7}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -1609,7 +1680,8 @@ _SHOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "ACADEMY"),   # (ACADEMY: its part of the city holds three fronts)
               "CORTONDO": ("AREA_TWO",),
               "ARTAZON": ("ARTAZON",), "LEVINCIA": ("LEVINCIA",), "ZAPAPICO": ("ZAPAPICO",),
-              "CASCARRAFA": ("CASCARRAFA",), "MEDALI": ("MEDALI",), "MONTENEVERA": ("MONTENEVERA",)}
+              "CASCARRAFA": ("CASCARRAFA",), "MEDALI": ("MEDALI",), "MONTENEVERA": ("MONTENEVERA",),
+              "ALFORNADA": ("ALFORNADA",)}
 _CLERK_AT = {"sandwich": (11, 3), "eatery": (12, 30), "store": (8, 2)}   # (behind each room's counter)
 _SHOP_LINES = {"sandwich": "Clerk: Welcome to {name}! Take a seat - what can I get you?",
                "eatery": "Waiter: Welcome to {name}! A table for one? Right this way.",
@@ -1894,7 +1966,173 @@ _add(MV, *RYME_STAGE, [
     _ev("Ryme", RYME, "paldea_ryme", ["pd_ryme_3", "not:pd_ryme"]),
     _say("Ryme", "Ryme: That was a show to remember. Keep your rhythm going!", _look=RYME, condition=["pd_ryme"])])
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+# ---- Batch 7 story (12-08): Nemona before Tulip's test (the seventh Gym), Tulip's Emotional Spectrum Practice (two
+# halves, a Gym Trainer after each), Tulip at the observatory; the Ruchbah base (Ortega) and the Caph base (Eri), each a
+# Star Barrage from the file, the boss, then the Starmobile. Spots: Scarlet's file (paldea2/batch7/BATCH7_TIP.md). The
+# practice is a pick-list: Dendra strikes a pose, you copy it (the Switch's four expression buttons, here four choices).
+# Not built (skip list): the practice's timing; Rika and Poppy at the Gym's door after the badge; the bosses' flashbacks.
+def _w7(key, x, n):
+    ox, on = GEO[key]["origin"]
+    return int((x - ox) / 2), int((on - n) / 2)
+
+
+TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:kx_ace_f.png", "sheet:kx_psychic.png"
+_EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
+
+
+def _emo_menu(flag, poses, right):
+    return {"flag": flag, "asks": [[p, list(_EMOS), a] for p, a in poses], "right": right,
+            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"]}
+
+
+TULIP_PRACTICE_1 = _emo_menu("pd_tulip_1", [
+    ("Dendra flings her arms wide with a huge grin!", "Joy"),
+    ("Dendra stamps her foot and scowls!", "Anger"),
+    ("Dendra's eyes go wide and she jumps back!", "Surprise"),
+    ("Dendra pumps both fists, bouncing on her toes!", "Excitement")],
+    ["Dendra: Beautiful! The first half's done. Now, a battle to warm up those feelings!"])
+TULIP_PRACTICE_2 = _emo_menu("pd_tulip_3", [
+    ("Dendra bounces on her toes, fists pumping!", "Excitement"),
+    ("Dendra gasps, hands flying to her cheeks!", "Surprise"),
+    ("Dendra beams and twirls round!", "Joy"),
+    ("Dendra crosses her arms with a fierce glare!", "Anger"),
+    ("Dendra laughs and claps her hands!", "Joy")],
+    ["Dendra: Flawless! That's the whole practice. One last battle!"])
+_TULIP_DOOR = _door_of("ALFORNADA", "ALFORNADA_GYM")
+_NEM7 = _spot(AF, _TULIP_DOOR[0], _TULIP_DOOR[1] + 2)
+_add(AF, *_NEM7, [
+    _ev("Nemona", NEMONA, "paldea_nemona_7", ["pd_ryme", "not:pd_nemona_7"]),
+    _say("Nemona", "Nemona: Go get that seventh Badge! I'll be cheering!", _look=NEMONA, condition=["pd_nemona_7", "not:pd_tulip"]),
+    _say("Nemona", "Nemona: Seven Badges! Just one more to go!", _look=NEMONA, condition=["pd_tulip"])])
+_add(AF["rooms"]["gym"], 15, 8, [
+    _say("Receptionist", "Receptionist: Welcome to the Alfornada Gym! A friend of yours is waiting just outside.",
+         _look=CLERK, condition=["pd_ryme", "not:pd_nemona_7"]),
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_nemona_7", "not:pd_tulip_signup"], "event": {
+        "lines": ["Receptionist: Tulip's Gym Test is her Emotional Spectrum Practice.",
+                  "Receptionist: Find Dendra in the field just east of here, and copy every feeling she shows you!"],
+        "flag": "pd_tulip_signup"}},
+    _say("Receptionist", "Receptionist: Welcome to the Alfornada Gym! Come back once you've six Badges.", _look=CLERK,
+         condition=["not:pd_ryme"]),
+    _say("Receptionist", "Receptionist: Dendra's in the field east of the Gym. Good luck!", _look=CLERK,
+         condition=["pd_tulip_signup", "not:pd_tulip"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Psychic Badge!", _look=CLERK, condition=["pd_tulip"])])
+TULIP_FIELD = _w7("ALFORNADA", 928, 1102)
+_add(AF, *TULIP_FIELD, [
+    _say("Dendra", "Dendra: Hi! I run Tulip's Emotional Spectrum Practice. Sign up at the Gym first!", _look=DENDRA,
+         condition=["not:pd_tulip_signup"]),
+    {"text": "Dendra", "action": "EVENT", "_look": DENDRA, "condition": ["pd_tulip_signup", "not:pd_tulip_1"],
+     "event": {"world": "paldea_story", "menu": TULIP_PRACTICE_1,
+               "lines": ["Dendra: Ready? I'll show you a feeling - you copy it. First half, let's go!"]}},
+    _say("Dendra", "Dendra: Gym Trainer Emily's waiting just beside me!", _look=DENDRA, condition=["pd_tulip_1", "not:pd_tulip_2"]),
+    {"text": "Dendra", "action": "EVENT", "_look": DENDRA, "condition": ["pd_tulip_2", "not:pd_tulip_3"],
+     "event": {"world": "paldea_story", "menu": TULIP_PRACTICE_2,
+               "lines": ["Dendra: Second half! It gets faster - keep up!"]}},
+    _say("Dendra", "Dendra: Gym Trainer Rafael's next!", _look=DENDRA, condition=["pd_tulip_3", "not:pd_tulip_4"]),
+    _say("Dendra", "Dendra: You passed! Tulip's at the observatory, west of the Gym.", _look=DENDRA,
+         condition=["pd_tulip_4", "not:pd_tulip"]),
+    _say("Dendra", "Dendra: Your feelings were so bright today!", _look=DENDRA, condition=["pd_tulip"])])
+_add(AF, TULIP_FIELD[0] - 2, TULIP_FIELD[1], [
+    _say("Emily", "Emily: Practice with Dendra first, then we'll battle.", _look=PSYCHIC, condition=["not:pd_tulip_1"]),
+    _ev("Emily", PSYCHIC, "paldea_tulip_emily", ["pd_tulip_1", "not:pd_tulip_2"]),
+    _say("Emily", "Emily: Keep those feelings flowing!", _look=PSYCHIC, condition=["pd_tulip_2"])])
+_add(AF, TULIP_FIELD[0] + 2, TULIP_FIELD[1], [
+    _say("Rafael", "Rafael: Finish the whole practice, then come see me.", _look=PSYCHIC, condition=["not:pd_tulip_3"]),
+    _ev("Rafael", PSYCHIC, "paldea_tulip_rafael", ["pd_tulip_3", "not:pd_tulip_4"]),
+    _say("Rafael", "Rafael: Tulip will love your colors.", _look=PSYCHIC, condition=["pd_tulip_4"])])
+TULIP_COURT = _w7("ALFORNADA", 865, 1130)
+_add(AF, *TULIP_COURT, [
+    _say("Tulip", "Tulip: Hello there. Pass Dendra's practice first, and then we'll battle.", _look=TULIP,
+         condition=["not:pd_tulip_4"]),
+    _ev("Tulip", TULIP, "paldea_tulip", ["pd_tulip_4", "not:pd_tulip"]),
+    _say("Tulip", "Tulip: Every feeling has its own lovely color. Keep yours vivid.", _look=TULIP, condition=["pd_tulip"])])
+
+
+def _barrage(kind, seed, flag, boss, more):
+    _b = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_star_barrage_%s.json" % kind),
+                        encoding="utf-8"))
+    _l = next(l for l in _b["levels"] if l["ajitoDifficultEnum"] == 0)
+    _r = __import__("random").Random(seed)
+    _bg = [sp["national"] for sp in _b["species"] for _ in range(sp["slots"])]
+    pool = [[_bg.pop(_r.randrange(len(_bg))), _r.randint(_l["minPokemonLv"], _l["maxPokemonLv"])] for _ in range(_l["clearPokemonNum"])]
+    return {"count": _l["clearPokemonNum"], "seconds": 600, "pool": pool, "flag": flag,
+            "win": ["Star Barrage cleared! Every Pokemon in the base is down!", "Grunt: Boss %s's not gonna like this..." % boss],
+            "lose": ["Time's up! The base's Pokemon scattered back inside.", "Grunt: Too slow! " + more]}
+
+
+# The Ruchbah base (Team Star's Fairy crew, North Province Area Three; its one gate onto North Three): once Cassiopeia's
+# called, the grunt at the gate starts the Star Barrage (30 Pokemon, Lv30-40), then Ortega by the lighthouse - three
+# Pokemon - and his Starmobile (Revavroom, Tera Fairy) for TM079 Dazzling Gleam.
+RUCHBAH_BARRAGE = _barrage("fairy", 20231121, "pd_ruchbah_barrage", "Ortega", "Come back cuter next time!")
+RUCHBAH_GRUNT = _w7("RUCHBAH_BASE", 2286, 4631)
+ORTEGA_SPOT = _w7("RUCHBAH_BASE", 2227, 4800)
+_ORTEGA_IN = _w7("RUCHBAH_BASE", 2247, 4787)
+_add(RB, *RUCHBAH_GRUNT, [
+    _say("Team Star Grunt", "Grunt: This is the Ruchbah Squad's base. Scram!", _look="sheet:kx_punk_m.png",
+         condition=["not:pd_cassiopeia_1"]),
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+     "condition": ["pd_cassiopeia_1", "not:pd_ruchbah_barrage"], "event": {
+         "lines": ["Grunt: You're raiding the Fairy crew? Then it's a Star Barrage!",
+                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+         "barrage": RUCHBAH_BARRAGE}},
+    _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:kx_punk_m.png", condition=["pd_ruchbah_barrage"])])
+RB.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ruchbah_barrage", "not:pd_ortega_1"],
+     "flag": "pd_ortega_1_on",
+     "cast": [_cast(RB, "kx_punk_m.png", ORTEGA_SPOT,
+                    ["Ortega: So you're the one who wrecked my whole crew? Not cool!",
+                     "Ortega: I'm Ortega, boss of the Ruchbah Squad. You're going down!"],
+                    stay=True, then="event:paldea_ortega")]},
+    {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ortega_1", "not:pd_ortega"],
+     "flag": "pd_ortega_2_on",
+     "cast": [_cast(RB, "kx_punk_m.png", ORTEGA_SPOT, ["Ortega: Starmobile, make it sparkle!"], stay=True,
+                    then="event:paldea_ruchbah_starmobile")]}])
+_add(RB, *ORTEGA_SPOT, [
+    _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ortega", ["pd_ruchbah_barrage", "not:pd_ortega_1"]),
+    _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
+    {"text": "Ortega", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
+        "lines": ["Ortega: Ugh, your phone. Just answer it already.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."],
+        "gift_item": {"money": 8000}, "flag": "pd_ruchbah_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+    _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:kx_punk_m.png",
+         condition=["pd_ruchbah_lp"])])
+# The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
+# 30 Pokemon Lv40-50, then Eri on the hilltop - four Pokemon - and her Starmobile (Tera Fighting) for TM167 Close Combat.
+CAPH_BARRAGE = _barrage("fighting", 20231122, "pd_caph_barrage", "Eri", "Toughen up and try again!")
+CAPH_GRUNT = _w7("CAPH_BASE", 4183, 3733)
+ERI_SPOT = _w7("CAPH_BASE", 4472, 3630)
+_ERI_IN = _w7("CAPH_BASE", 4466, 3630)
+_add(CB, *CAPH_GRUNT, [
+    _say("Team Star Grunt", "Grunt: This is the Caph Squad's base. Turn around!", _look="sheet:kx_punk_f.png",
+         condition=["not:pd_cassiopeia_1"]),
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+     "condition": ["pd_cassiopeia_1", "not:pd_caph_barrage"], "event": {
+         "lines": ["Grunt: You're taking on the Fighting crew? Then it's a Star Barrage!",
+                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+         "barrage": CAPH_BARRAGE}},
+    _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:kx_punk_f.png", condition=["pd_caph_barrage"])])
+CB.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_caph_barrage", "not:pd_eri_1"],
+     "flag": "pd_eri_1_on",
+     "cast": [_cast(CB, "kx_punk_f.png", ERI_SPOT,
+                    ["Eri: You're the one who beat down my whole crew.",
+                     "Eri: I'm Eri, boss of the Caph Squad. I'll protect them - with everything I've got!"],
+                    stay=True, then="event:paldea_eri")]},
+    {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_eri_1", "not:pd_eri"],
+     "flag": "pd_eri_2_on",
+     "cast": [_cast(CB, "kx_punk_f.png", ERI_SPOT, ["Eri: Starmobile - full power!"], stay=True,
+                    then="event:paldea_caph_starmobile")]}])
+_add(CB, *ERI_SPOT, [
+    _ev("Eri", "sheet:kx_punk_f.png", "paldea_eri", ["pd_caph_barrage", "not:pd_eri_1"]),
+    _ev("Eri", "sheet:kx_punk_f.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
+    {"text": "Eri", "action": "EVENT", "_look": "sheet:kx_punk_f.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
+        "lines": ["Eri: Someone's calling you. Go on.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."],
+        "gift_item": {"money": 9000}, "flag": "pd_caph_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
+    _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:kx_punk_f.png",
+         condition=["pd_caph_lp"])])
+
+
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
@@ -1905,6 +2143,7 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
         "PALDEA_CASCARRAFA": CA, "PALDEA_PORTO_MARINADA": PM, "PALDEA_NAVI_BASE": NB, "PALDEA_ASADO_DESERT": AD,
         "PALDEA_WEST_TWO": W2, "PALDEA_TAGTREE": TT,
         "PALDEA_MEDALI": MD, "PALDEA_MONTENEVERA": MV, "PALDEA_DALIZAPA": DZ, "PALDEA_WEST_THREE": W3, "PALDEA_GLASEADO": GL}
+MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

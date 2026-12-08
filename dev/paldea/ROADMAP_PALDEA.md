@@ -215,6 +215,18 @@ give it; a later batch never needs a place built after it. Area names are the fi
   and Ryme's concert scene; Geeta gives one TM171, not five; SKIPPED_TO_VERIFY "Batch 6" sections.
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
   Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.
+  **Jordan 12-08 (block-out, paldea2/batch7):** one map per file area, all whole; North Two is a_w22's land only;
+  GLASEADO_NORTH (the rest of a_w19) built now, since North Three is only reached through it (Batch 8's things inside it
+  shut); Alfornada Cavern is one cave map, the DLC caves and Groudon shut.
+  **Built 12-08 (paldea-2, region/paldea-ahead):** the eight maps with Centers, Tulip's Gym lobby, Alfornada's four open
+  shops, trainers, balls, hidden items, wild pools and music; the Cavern's four mouths joined by hand. Nemona's seventh-Gym
+  battle (Max Potion x3); Tulip's Emotional Spectrum Practice as a pick-list (Dendra's two halves, Emily, Rafael) and
+  Tulip (Psychic Badge, TM120); the Ruchbah and Caph bases (the file's Star Barrages, Ortega / Eri, their Starmobiles,
+  TM079 / TM167, Cassiopeia's LP). Checks: paldea_story_10 (maps), _11 (Alfornada) and _12 (bases).
+  **Places (Batch 7):** PALDEA_SOUTH_SIX, PALDEA_ALFORNADA, PALDEA_ALFORNADA_CAVERN, PALDEA_GLASEADO_NORTH,
+  PALDEA_NORTH_THREE, PALDEA_RUCHBAH_BASE, PALDEA_NORTH_TWO, PALDEA_CAPH_BASE. Gym: Tulip. Bases: Ortega (Fairy), Eri
+  (Fighting). **Left out:** the Cavern's entrance passages (mouths join straight in); the live pose test and its timer;
+  the bosses' flashbacks; the finale gathering; SKIPPED_TO_VERIFY "Batch 7" sections.
 - **Batch 8 - Glaseado Gym (Grusha, Ice), False Dragon Titan (Dondozo + Tatsugiri):** the ski-slope test, Casseroya
   Lake and Socarrat Trail, North Province Area One.
 - **Batch 9 - The three finales:** Victory Road (the Pokemon League's interview, Rika, Poppy, Larry, Hassel, Geeta; then

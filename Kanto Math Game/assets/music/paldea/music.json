@@ -36,7 +36,15 @@
   "PALDEA_MONTENEVERA": "north_town",
   "PALDEA_DALIZAPA": "north_normal",
   "PALDEA_WEST_THREE": "west_mountain",
-  "PALDEA_GLASEADO": "north_normal"
+  "PALDEA_GLASEADO": "north_normal",
+  "PALDEA_ALFORNADA": "south_t09",
+  "PALDEA_RUCHBAH_BASE": "north_normal",
+  "PALDEA_CAPH_BASE": "north_w22",
+  "PALDEA_ALFORNADA_CAVERN": "south_d0401",
+  "PALDEA_SOUTH_SIX": "south_normal",
+  "PALDEA_NORTH_THREE": "north_normal",
+  "PALDEA_NORTH_TWO": "north_w22",
+  "PALDEA_GLASEADO_NORTH": "north_normal"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -61,7 +69,8 @@
   "PALDEA_LEVINCIA:gym": "gym_front_in_east",
   "PALDEA_CASCARRAFA:gym": "gym_front_in_west",
   "PALDEA_MEDALI:gym": "gym_front_in_west",
-  "PALDEA_MONTENEVERA:gym": "gym_front_in_north"
+  "PALDEA_MONTENEVERA:gym": "gym_front_in_north",
+  "PALDEA_ALFORNADA:gym": "gym_front_in_south"
  },
  "kinds": {}
 }
