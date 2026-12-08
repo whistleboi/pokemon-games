@@ -955,7 +955,8 @@
       {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."},
       {"mission": "paldea_m17", "title": "Cascarrafa Gym", "say": "Kofu's lost wallet, an auction in Porto Marinada, and his Water-type team."},
       {"mission": "paldea_m20", "title": "Medali Gym", "say": "Four clues to a secret menu, Larry's Normal-type team, and Nemona with the League's chair watching."},
-      {"mission": "paldea_m21", "title": "Montenevera Gym", "say": "A Lucky Egg from Mr. Jacq, three Double Battles on stage, and Ryme's Ghost-type team."}
+      {"mission": "paldea_m21", "title": "Montenevera Gym", "say": "A Lucky Egg from Mr. Jacq, three Double Battles on stage, and Ryme's Ghost-type team."},
+      {"mission": "paldea_m22", "title": "Alfornada Gym", "say": "Nemona before the seventh Gym, an Emotional Spectrum Practice, and Tulip's Psychic-type team."}
     ]},
     {"title": "Path of Legends", "chapters": [
       {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
@@ -966,7 +967,9 @@
     {"title": "Starfall Street", "chapters": [
       {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
       {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
-      {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."}
+      {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
+      {"mission": "paldea_m23", "title": "The Fairy Crew's Base", "say": "Team Star's Fairy Crew, and Ortega on his Starmobile."},
+      {"mission": "paldea_m24", "title": "The Fighting Crew's Base", "say": "Team Star's Fighting Crew, and Eri on her Starmobile."}
     ]}
   ]
 }

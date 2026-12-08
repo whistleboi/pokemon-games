@@ -2617,7 +2617,8 @@ _add(SP, 106, 8, [
 ])
 _add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's"
                       " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
-_ball(SP, 54, 12, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")
+_ball(SP, 54, 13, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")   # (the file's (54, 12), one down into the nook:
+#  on the street it shut the way on beside the beaten Scrafty grunt - 12-08, galar_playthrough m32)
 _ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
 _warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "i", at_a=(24, 14), at_b=(7, 11))   # (Spikemuth a town: exit letters,
 _warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "j", at_a=(29, 18), at_b=(12, 13))   #  not "s" (ground) / "b"; 12-07)
@@ -3286,6 +3287,9 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
 # Batch 11 (12-07): the Crown Tundra - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_tundra.py"), encoding="utf-8").read(),
              "galar_tundra.py", "exec"))
+# 12-08: the people Shield's v1.3.2 update added (Wedgehurst Station, the lab, Wyndon Stadium, the Battle Tower).
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_update.py"), encoding="utf-8").read(),
+             "galar_update.py", "exec"))
 # 12-07: the Centers' second clerks, BP exchange and townsfolk from Shield's file - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_centers.py"), encoding="utf-8").read(),
              "galar_centers.py", "exec"))
@@ -3305,6 +3309,10 @@ for _town in ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", 
         _gr = (MAPS[_town].get("rooms") or {}).get(_gn)
         if _gr is not None:
             _gr.setdefault("scenes", []).insert(0, {"trigger": "enter", "flag": "gl_signed_" + _town, "cast": []})
+    for _pn in ("gym_pitch", "gym_pitch_sw"):   # (12-08: clearing a Gym mission rides you onto the pitch - a ride sets no flag,
+        _pr = (MAPS[_town].get("rooms") or {}).get(_pn)   #  so the arrival marks one for the mission's last step)
+        if _pr is not None:
+            _pr.setdefault("scenes", []).append({"trigger": "enter", "flag": "gl_pitch_" + _town, "cast": []})
 # Wyndon Stadium the same: the desk -> the locker room -> the pitch, a flag for each trip in (the semifinals, the finals,
 # Champion day), the Journal's steps by them; and Rose Tower's rides up.
 for _rn, _cond, _fl in (("locker", ["not:defeated_marnie_semis"], "gl_wy_locker_semis"),
@@ -3315,6 +3323,13 @@ for _rn, _cond, _fl in (("locker", ["not:defeated_marnie_semis"], "gl_wy_locker_
                         ("rose_office", ["not:gl_rt_done"], "gl_rt_office_in"),   #  the office's lift - each a ride the
                         ("rose_top", ["not:gl_rt_done"], "gl_rt_top_in")):   #  Journal's next step waits on)
     WY["rooms"][_rn].setdefault("scenes", []).append({"trigger": "enter", "condition": _cond, "flag": _fl, "cast": []})
+# (12-08, the playthrough's last marker gaps: the Energy Plant's roof is a ride on Rose's lift; Steamdrift Way's
+#  east entrance (Circhester's east way out) is the half that reaches Team Yell and Route 9 - its west half only joins
+#  Route 8. Each arrival marks a flag the Journal's step waits on.)
+HL["rooms"]["summit"].setdefault("scenes", []).append({"trigger": "enter", "condition": ["not:gl_eternatus"],
+                                                      "flag": "gl_ep_summit_in", "cast": []})
+SW.setdefault("scenes", []).append({"trigger": {"zone": [33, 0, 38, 4]}, "condition": ["not:gl_sd_east"],
+                                    "flag": "gl_sd_east", "cast": []})
 # Hidden items (12-07, galar_canon): Shield's own on every map - galar_hidden.json (kanto_handoff/galar_rom_tools
 # swcanon.py hidden: each the likeliest of its table, at the file's tile; two on one tile, the second beside it). A
 # hand-placed one is kept only where the file has nothing like it within a tile (Wedgehurst's second Revive).
