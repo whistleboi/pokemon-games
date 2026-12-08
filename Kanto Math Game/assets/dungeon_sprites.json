@@ -31,7 +31,7 @@
     "engineer.png": "trchar013.png",
     "juggler.png": "trchar020.png",
     "blackbelt.png": "trchar007.png",
-    "jessie_james.png": "oi_74.png",
+    "jessie_james.png": "g5_james.png",
     "proton.png": "trchar027.png",
     "archer.png": "trchar030.png",
     "ariana.png": "trchar029.png",
@@ -7508,8 +7508,8 @@
     "VIOLET_CITY:Strawberry": {
       "pokemon": 16
     },
-    "VIRIDIAN_CITY:Jessie and James": {"sheet": "oi_74.png"},
-    "VIRIDIAN_CITY:Jessie": {"sheet": "oi_75.png"},
+    "VIRIDIAN_CITY:Jessie and James": {"sheet": "g5_james.png"},
+    "VIRIDIAN_CITY:Jessie": {"sheet": "g5_jessie.png"},
     "NATIONAL_PARK:TM055": {
       "item": "POKE_BALL"
     },
@@ -16528,10 +16528,10 @@
       "item": "POKE_BALL"
     },
     "ICEFALL_CAVE:STOP TEAM ROCKET": {
-      "sheet": "oi_74.png",
+      "sheet": "g5_james.png",
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
@@ -16700,10 +16700,10 @@
       "sheet": "fr_89.png"
     },
     "MT_EMBER:JESSIE AND JAMES": {
-      "sheet": "oi_74.png",
+      "sheet": "g5_james.png",
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
@@ -23582,7 +23582,7 @@
       ],
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
