@@ -2715843,7 +2715843,7 @@
      "cccc..cN....c.cccccc",
      "ccc.c.......c..ccccc",
      "c.c..............ccc",
-     "cc.............c..cc",
+     "cc..N.......N..c..cc",
      "cc.............c..cc",
      "ccc............c..cc",
      "ccc...............cc",
@@ -2715906,17 +2715906,58 @@
       {
        "text": "Scientist",
        "action": "EVENT",
+       "_look": "sheet:kx_scientist_f.png",
        "event": {
         "lines": [
-         "Scientist: Have a lovely Dynamax Adventure! The desk's right there when you're ready."
+         "Scientist: Ready for a Dynamax Adventure?"
+        ],
+        "world": "max_lair",
+        "desk": true
+       },
+       "condition": [
+        "gl_ct_lair"
+       ]
+      },
+      {
+       "text": "Scientist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Scientist: Nobody goes in without hearing the rules first!"
         ]
        },
        "_look": "sheet:kx_scientist_f.png",
        "condition": [
-        "gl_ct_lair"
+        "not:gl_ct_lair"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Peonia",
+      "action": "EVENT",
+      "_look": "sheet:kx_punk_f.png",
+      "event": {
+       "lines": [],
+       "world": "max_lair",
+       "peonia": true
+      },
+      "condition": [
+       "gl_ct_peonia"
+      ]
+     },
+     {
+      "text": "Peony",
+      "action": "EVENT",
+      "_look": "sheet:kx_wulfric.png",
+      "event": {
+       "lines": [],
+       "world": "max_lair",
+       "peony": true
+      },
+      "condition": [
+       "gl_ct_peonia"
+      ]
+     }
     ],
     "edge_to": {},
     "cam": {

@@ -102,6 +102,9 @@ check(flags.get("gl_ct_lair") and "Dynamax" in heard(), f"the Lair's scientist e
 flags["gl_ct_adventure1"] = True   # (a finished run: galar-2's Max Lair sets it)
 t = walked("CROWN_TUNDRA", (9, 21), floor=_fl["lair"]); settle(600)
 check(flags.get("gl_ct_peonia") and "League Card" in heard(), f"Peonia's decoy; Peony's League Card ({said[-1:]})")
+_lw = [(c.get("event") or {}) for o in n["rooms"]["lair"]["people"] for c in _opts(o) if isinstance(c, dict)]
+check(all(any(ev.get("world") == "max_lair" and ev.get(k) for ev in _lw) for k in ("desk", "peonia", "peony")),
+      "the Lair's desk, Peonia and Peony run the Max Lair's own events")
 shot("p52_max_lair")
 
 print("53) Freezington: the Mayor; the Freeze Inn - three Legendary Clues, the Wooden Crown")

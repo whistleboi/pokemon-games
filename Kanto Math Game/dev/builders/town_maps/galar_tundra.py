@@ -201,8 +201,13 @@ _lr["scenes"] = [
                   "Peony: Ha! Then you're on my expedition team! Here - my League Card. Meet me at my place in"
                   " Freezington, down the hill. Let's go on an adven-tour!"], leave=[9, 23])]},
 ]
-_add(_lr, 7, 6, [_say("Scientist", "Scientist: Have a lovely Dynamax Adventure! The desk's right there when you're ready.",
-                      _look=LAIR_SCI, condition=["gl_ct_lair"])])
+_add(_lr, 7, 6, [_ev("Scientist", LAIR_SCI, {"lines": ["Scientist: Ready for a Dynamax Adventure?"], "world": "max_lair",
+                                              "desk": True}, ["gl_ct_lair"]),
+                 _say("Scientist", "Scientist: Nobody goes in without hearing the rules first!", _look=LAIR_SCI,
+                      condition=["not:gl_ct_lair"])])
+# After the first run (galar-2's hooks): Peonia's Pokemon of the day; Peony, his daily battle once Clue 4 is solved.
+_add(_lr, 4, 9, _ev("Peonia", PEONIA, {"lines": [], "world": "max_lair", "peonia": True}, ["gl_ct_peonia"]))
+_add(_lr, 12, 9, _ev("Peony", PEONY, {"lines": [], "world": "max_lair", "peony": True}, ["gl_ct_peonia"]))
 
 # Part 1 - Freezington: the Mayor; Peony's base, the Freeze Inn (Shield's i0201: the pillow on the table is the Wooden Crown).
 CTN["scenes"] += [
