@@ -360,10 +360,25 @@ walkable with its mission (feedback walkable Gyms), music, Journal chapter (Jour
   Left out: trainer Dynamax + the Toxic Spikes / Psychic Terrain cheats (narrated), the trial Slowpoke's +6 Speed,
   G-Max Factor, daily rematches, Hyde's Porygon, Isle item balls, per-zone wild tables, outer sea maps, Galarica /
   Lady Clear / Regina. Journal: four Galar SIDE pages galar_ioa1-4 (main 3d4ac75dc; dlc_ioa retired).
-- Next, in order: (1) batch 11, the Crown Tundra story (its checks in a new galar_story_7 - part 6 is at 83 s, Checks 12-07;
-  if it should start from the Isle's end, add part 6 to SP_PARTS + gs_write_save(6)); (2) Isle / Tundra cameras from the v1.3.2 update's
-  area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15, 17,
-  19/20, 24, 34-36: ask Jordan).
+- **Batch 11, the Crown Tundra: DONE 12-07** (d64284842, cfdc3acc4, 8824815c8; Jordan's cards in questions_GALAR.md).
+  11a the maps: Shield's three tundra parts in 3D (north, south, east; joined on land and water, the Frigid Sea's outer
+  edge walled), the station, Max Lair, Freezington's four houses, the Crown Shrine, the four ruins; the train from
+  Wedgehurst after the Motostoke sign-up ("Like the Isle"), low till the title. 11b Peony, Peonia, the Mayor, the Freeze
+  Inn, the Wooden Crown, Calyrex, the villagers, the book, Dynite Ore for Carrot Seeds, Iceroot / Shaderoot, the steed,
+  the Reins, the Crown Shrine's rider catch. 11c the Regis (four door riddles, Shield's panel spots, Regieleki or
+  Regidrago), Dyna Tree Hill's birds walking their patches (Articuno / Zapdos / Moltres - Jordan), Clues 2 and 3, Sonia's
+  Swords of Justice (20 footprints each - Jordan), Keldeo, Spiritomb after 32 trainer wins (Jordan; engine
+  trainer_wins, cfdc3acc4). 11d the Galarian Star Tournament at Wyndon Stadium (Hop or Marnie, three tag doubles, 10 BP,
+  enter again). Check: galar_story_7 (79 checks, from part 1's save).
+  Left out: the Max Lair run itself (galar-2's branch, hook {"world": "max_lair", "desk": True} - sets
+  gl_ct_adventure1, Dynite Ore, Necrozma / Clue 4, Poipole, Peony's daily battle), the birds' own moves (default
+  learnsets), Peony's calls, unfusing Calyrex, Dynamax Crystals, Regi rematches by Peony's ring, Spiritomb's 50-in-game
+  lights, the Star Tournament's full rosters (two Pokemon each), stand-in looks for Peony / Peonia / Mayor.
+  Cleanups waiting: build_dlc's old CROWN_TUNDRA menu step and DYNA_TREE_HILL (Journal's), dungeon_routes'
+  SPLIT_DECISION_RUINS. Possible bug: a rider Calyrex's name shows "ICE_RIDER CALYREX - ICE RIDER" (form label).
+- Next, in order: (1) merge galar-2's Max Lair when it's handed over; (2) Isle / Tundra cameras from the v1.3.2 update's
+  area_resident (they use the Wild Area's now); (3) the unidentified sheets in sources/galar (contact sheet 5, 11, 15,
+  17, 19/20, 24, 34-36: ask Jordan).
 
 ## People (fan 2D walking sheets; Jordan supplies or picks)
 Already in `sources\galar` (Zender1752, "free use, credit appreciated" - check each page): player M (Victor) + F
