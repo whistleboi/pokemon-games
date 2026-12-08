@@ -71,4 +71,18 @@ else:
     check(len(_pp) >= 50 and _hop == ["tr0002_00_friend"] and all(p["look"][:2] in ("tr", "pc", "nc") for p in _pp),
           f"every pilot person's look by the game's model name ({len(_pp)}; Hop {_hop})")
 
+print("4) Galar's own music (Shield's place music; dev/builders/galar_music.py, the region checklist 12-07)")
+import json as _json
+from src.core import music as _mu
+MJ = _json.load(open("assets/music/galar/music.json", encoding="utf-8"))
+_all = list(MJ["areas"].values()) + list(MJ["rooms"].values()) + list(MJ["kinds"].values())
+check(len(MJ["areas"]) >= 30 and all(os.path.exists("assets/music/galar/%s.ogg" % t) for t in _all),
+      f"every walked map has its own track, each there ({len(MJ['areas'])} maps, {len(MJ['rooms'])} rooms, {len(set(_all))} tracks)")
+mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
+story.current_area_key = "POSTWICK"
+tr = mm.region_track("town", "GALAR") or ""
+check(tr.replace("\\", "/").endswith("galar/or_fi_t01.ogg"), f"Postwick plays Postwick's theme ({tr})")
+check((mm.region_track("center", "GALAR") or "").endswith("or_fc_pokecen.ogg"), "a Pokemon Center plays Shield's Center theme")
+check(MJ["areas"].get("POSTWICK") != MJ["areas"].get("WYNDON"), "towns differ (Postwick, Wyndon)")
+
 print(f"\n##### {len(fails)} failures")
