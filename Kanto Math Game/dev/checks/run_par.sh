@@ -26,13 +26,26 @@ one() {   # one <name>: run it into its log, its time and exit code on the last 
   timeout $lim python "$RUN/check_$n.py" "$O/par_$n" > "$RUN/$n.log" 2>&1
   echo "exit $?" >> "$RUN/$n.log"; echo "secs $((SECONDS - s))" >> "$RUN/$n.log"
 }
+after_of() { _rows | awk -v n="$1" '$1 == n { k = split($3, a, ","); for (i = 1; i <= k; i++) if (a[i] ~ /^after=/) print substr(a[i], 7) }'; }
+# (tag after=<suite>: a suite that starts from a save the other one writes (galar_story_2 from galar_story, Checks 12-06).
+#  Named together, a suite runs right after the one it starts from; two that start from the same one (galar_story_3 and
+#  galar_version, both after galar_story_2) then run side by side - a tree, each suite once. Named alone, a suite runs
+#  alone and makes the save it needs itself.)
+tree() {   # tree <name>: run it, then (side by side) every named suite that starts from it, and theirs
+  local t=$1 u
+  one "$t"
+  for u in "${names[@]}"; do [ "$(after_of "$u")" = "$t" ] && exists "$u" && { tree "$u" & }; done
+  wait
+}
 ran=()
 for t in "${names[@]}"; do
   why=$(_gone "$t") && { echo "== $t: taken out ($why)"; continue; }
   exists "$t" || { echo "== $t: no such suite"; continue; }
-  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
-  one "$t" &
   ran+=("$t")
+  a=$(after_of "$t")
+  [ -n "$a" ] && [[ " ${names[*]} " == *" $a "* ]] && exists "$a" && continue   # (runs in its parent's tree)
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
+  tree "$t" &
 done
 wait
 total=0

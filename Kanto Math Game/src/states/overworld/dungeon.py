@@ -105,6 +105,11 @@ def side_buttons(game):
             pygame.Rect(x, H - 404, SIDE_W, 86), pygame.Rect(x, H - 474, SIDE_W, 60)]
 
 
+def camera_rect(game):
+    """The CAMERA button (12-06, Hisui and Paldea: third_cam.swing): bottom left, under MEGA."""
+    return pygame.Rect(20, game.height - 74, 170, 60)
+
+
 def mini_scale(w, h, room_w, room_h):
     """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band."""
     return max(1, min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h)))
@@ -473,7 +478,8 @@ def with_rooms(m):
         return m
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
-                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges") if k in m}]   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges",
+                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -925,7 +931,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44))   # (gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -977,7 +983,7 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
@@ -2187,7 +2193,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         x, y = tuple(run.player)[:2]
         rows = parts.get("rows") or []
-        own = (parts.get("tables") or {}).get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
+        from src.world import version_pools as _vp   # (the save's version's own tables: "wild_parts_sword", Galar 12-06)
+        _side = _vp.side(self.game.story_manager)
+        _alt = (self.area_data.get("wild_parts_" + _side.lower()) or {}) if _side else {}
+        tables = _alt.get("tables") or parts.get("tables") or {}
+        own = tables.get(rows[y][x]) if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else None
         if not own:
             return None
         from src.world import weather_fx
@@ -2657,6 +2667,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if _to:                                                                      # Platinum's Turnback Cave, Sinnoh 11-24)
                         _i, _x, _y = _to[:3]
                         self._warp_say = list(_to[3]) if len(_to) > 3 and _to[3] else None
+                if not ev[1].endswith(":fall") and self._climb_door(_i, _x, _y):   # (a ladder inside: climbed in sight - ladder_climb)
+                    return
                 if self._canon_changes():   # (as the games: the door's, panel's, hole's or stairs' fade, no words)
                     _ac = __import__("src.vfx.area_changes", fromlist=["change"])
                     _fall = ev[1].endswith(":fall")
@@ -2753,6 +2765,32 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self._reset_trail()
         self.banner = 120
         self._floor_sign(True)
+
+    def _climb_door(self, i, x, y):
+        """Into a building whose ladder is climbed in sight (the map's "climbs": Poco Path's lighthouse, 12-06): up it first,
+        seen through the cut-away front, then the room; out again: the room's door, then down the ladder and out. True if so."""
+        if not self._dl_live():
+            return False
+        from src.world import ladder_climb as _lc
+        _ac = __import__("src.vfx.area_changes", fromlist=["change"])
+        m = self.recipe.get("art") if isinstance(self.recipe.get("art"), dict) else {}
+        here = tuple(self.run.player)
+        if not self._indoors(self.run.index) and self._indoors(i):
+            s = _lc.spec_in(m, here)
+            if s:
+                _lc.start(self, s, here, then=lambda: _ac.change(self, "door_in", lambda: self._warp(i, x, y)))
+                return True
+        elif self._indoors(self.run.index) and not self._indoors(i):
+            d, s = _lc.near_out(m, (x, y))
+            if s:
+                def land(lx, ly):
+                    self.run.player = (lx, ly)
+                    self.anim = 0
+                    self.anim_from = self.partner = self.partner_from = self.run.player
+                    self._reset_trail()
+                _ac.change(self, "door_out", lambda: (self._warp(i, x, y), _lc.start(self, s, d, down=True, land=land)))
+                return True
+        return False
 
     def _warp(self, index, x, y, land=False):
         if self.zones and self._indoors(self.run.index) and not self._indoors(index):  # (out of a house: the area its door is in, said nothing)
@@ -3610,6 +3648,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             (side[0], "BRAKE" if self._downhill() and not self.braking else "WAIT", theme.RUN, self.wait_turn, True,
              "hold still" if self._downhill() and not self.braking else "a turn"),
         ]
+        from src.world import third_cam as _tc
+        if _tc.can_swing(self.game) and self._dl_live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
+            buttons.append((camera_rect(self.game), "CAMERA", (90, 110, 150), lambda: _tc.swing(self), True,
+                            "looking " + _tc.swing_name(self)))
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
@@ -3801,8 +3843,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         q = self._grav_q()
         live = self._dl_live() if not q and way else None
         if live:   # (12-06: the camera behind you - up walks on, left / right turn, down turns round; indoors by the screen)
-            if getattr(live[0], "indoor", False):
-                return way
+            if getattr(live[0], "indoor", False):   # (by the screen: up away from the camera, as it is turned)
+                from src.world import third_cam
+                return third_cam.fixed_way(self, self.game, way)
             from src.world import third_cam
             return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
@@ -3848,6 +3891,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def handle_events(self, events):
         if self.mode == "CATCH":
             return super().handle_events(events)
+        if getattr(self, "_climb", None):   # (up or down a ladder in sight: wait for it - src/world/ladder_climb.py)
+            return
         if getattr(self, "_walker", None) and (not self._walker.get("spoke") or self._walker.get("leaving")):  # (someone is walking up to you, or off again: wait for them)
             return
         if getattr(self, "_vs_anim", None):   # (the VS Seeker is playing: wait for it)
@@ -3898,6 +3943,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._open_party()
             elif e.key == pygame.K_x:
                 self._open_pokedex()
+            elif e.key == pygame.K_c and self._dl_live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
+                from src.world import third_cam as _tc
+                if _tc.can_swing(self.game):
+                    _tc.swing(self)
             elif e.key in (pygame.K_ESCAPE, pygame.K_m) and self.hud_buttons:
                 self.hud_buttons[0].callback()  # MENU
         elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
@@ -4119,7 +4168,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 elif t not in f.decor or (f.decor[t] == "building" and bar.get("look")):  # (or on the picture's own solid ground: the legend asleep in its pool)
                     f.decor[t] = f"{kind}:{t[0]},{t[1]}"
                     f.tiles[t[1]][t[0]] = core.WALL
-        for t, what in list(f.decor.items()):
+        for t, what in core.marked_decor(f.decor):   # (only "kind:x,y" entries are looked at: not a whole-area map's every wall, 12-07)
             if str(what).startswith(("boulder:", "crate:")) and flags.get(self._boulder_flag(t)):
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR
@@ -4552,6 +4601,30 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             o = at(0, 0)
             plate((fx + (px - fx) * k) * TILE + TILE / 2 + o.x, (fy + (py - fy) * k) * TILE + TILE / 2 + o.y)
 
+    def _box_img(self, size=None):
+        """A pushed crate's picture by the floor's "box_look": "boulder" (Platinum's Distortion World), "img:<path under
+        assets>" a picture of its own (Katy's giant olive, Cortondo's Gym test, Paldea 12-07; a drawn olive-green ball
+        if the file is missing), else the region's crate."""
+        look = str(self._here_art().get("box_look") or "")
+        if look == "boulder":
+            return self._sheet_frame("Object boulder.png", col=0, height=TILE - 4)
+        if not look.startswith("img:"):
+            return self._crate_img()
+        size = size or TILE
+        cache = self.game.__dict__.setdefault("_box_looks", {})
+        if (look, size) not in cache:
+            import os
+            try:
+                img = pygame.image.load(os.path.join(self.game.assets.assets_dir, look[4:])).convert_alpha()
+                img = pygame.transform.smoothscale(img, (size, max(1, img.get_height() * size // max(1, img.get_width()))))
+            except Exception:
+                img = pygame.Surface((size, size), pygame.SRCALPHA)
+                pygame.draw.circle(img, (96, 120, 40), (size // 2, size // 2), size // 2 - 2)
+                pygame.draw.circle(img, (150, 176, 70), (size // 3, size // 3), max(2, size // 7))
+                pygame.draw.circle(img, (50, 66, 20), (size // 2, size // 2), size // 2 - 2, 2)
+            cache[(look, size)] = img
+        return cache[(look, size)]
+
     def _crate_img(self):
         """A crate as the region's own art draws it (assets/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
         else a plain wooden box."""
@@ -4852,6 +4925,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
+            from src.world import ladder_climb as _lc
+            return _lc.tick(self)
         if getattr(self, "_ride", None) and getattr(self, "anim", 0) == 0 and getattr(self, "run", None) is not None:
             self._ride_step()
         if getattr(self, "run", None) is not None and self._here_art().get("stones") and not self._here_art().get("boxes"):
@@ -5005,7 +5081,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 grid = [row.replace("2", ".") for row in grid]
             own = m["floors"][self.run.index].get("theme") if m.get("floors") else None  # (a floor's own look: the seabed under a sea route)
             own_roofs = m["floors"][self.run.index].get("roofs") if m.get("floors") else None  # (a floor's own room look: its floor and wall colours, its furniture)
-            self._floor_surf = _art.surface(grid, m.get("buildings", {}), TILE, own_roofs or m.get("roofs"), own or m.get("theme"))
+            _make = lambda: _art.surface(grid, m.get("buildings", {}), TILE, own_roofs or m.get("roofs"), own or m.get("theme"))
+            if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
+                self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
+                self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
+            else:
+                self._floor_surf = _make()
             self._floor_index = self.run.index
             _roofs = own_roofs or m.get("roofs") or {}
             self._live_roofs, self._live_grid, self._live_map = _roofs, grid, m   # (the live 3D camera's: dungeon_live.py)
@@ -5100,7 +5181,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _map_backdrop(self):
         """The map around you, sized for the part of the screen above the text box."""
-        if self._floor_index != self.run.index or self._floor_surf is None:
+        if self._floor_stale():
             self._render_floor()
         W, top = self.game.width, Utils.get_full_dialogue_rect(self.game).top
         mw, mh = self._floor_surf.get_size()
@@ -5619,6 +5700,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     _backdrop = False
     _ow_foe = None  # (the wild Pokemon an OVERWORLD-style battle is drawing itself)
 
+    BIG_MAP = 300   # (tiles a side past which a map's flat picture waits until it is drawn: _floor_surf)
+
+    @property
+    def _floor_surf(self):
+        img = self.__dict__.get("_floor_surf")
+        if img is None and "_floor_make" in self.__dict__:
+            img = self.__dict__["_floor_surf"] = self.__dict__.pop("_floor_make")()
+        return img
+
+    @_floor_surf.setter
+    def _floor_surf(self, img):
+        self.__dict__["_floor_surf"] = img
+        self.__dict__.pop("_floor_make", None)
+
+    def _floor_stale(self):
+        """The floor's picture is for another floor, or none is made or waiting to be made."""
+        return self._floor_index != self.run.index or (self.__dict__.get("_floor_surf") is None and "_floor_make" not in self.__dict__)
+
     def draw_backdrop(self, screen):
         """Just the map (its tiles, the people on it, you): behind an OVERWORLD-style battle."""
         self._backdrop = True
@@ -5634,7 +5733,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         view = self._view()
         fonts = self.game.assets.fonts
         screen.fill(FRAME_BLACK)
-        if self._floor_index != self.run.index or self._floor_surf is None:
+        if self._floor_stale():
             self._render_floor()
         z = getattr(self, "zoom", 1.0)
         deg = self._grav_turn()
@@ -5888,8 +5987,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 continue
             if str(what).startswith(("crate:", "box:")) and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:  # (a crate: the map's own crate picture)
                 r = at(x, y)
-                img = self._sheet_frame("Object boulder.png", col=0, height=TILE - 4) if self._here_art().get("box_look") == "boulder" \
-                    else self._crate_img()   # (a boulder you push: Platinum's Distortion World)
+                img = self._box_img()   # (box_look: a boulder - Platinum's Distortion World - Katy's olive, or a crate)
                 screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom)))
                 continue
             if str(what).startswith(("boulder:", "fallen:", "rubble:", "pressed:")) and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:
@@ -6313,8 +6411,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     self._guide_hit = (t, wanted.get((self.run.index, *t), label) if label == "Here" else label)
                     return self._guide_hit
         for m in f.movers:  # someone here the mission needs
-            if m.kind == "figure" and isinstance(m.payload, dict) and guide.advances_goal(self.game, self.area_key, m.payload):
-                self._guide_hit = ((m.x, m.y), m.payload.get("text") or "Here")
+            if m.kind == "figure" and isinstance(m.payload, dict) and mission and guide.advances_goal(self.game, self.area_key, m.payload, mission):   # (the mission
+                self._guide_hit = ((m.x, m.y), m.payload.get("text") or "Here")                                                                       #  in hand: not the Journal read again per person, 12-07)
                 return self._guide_hit
             if m.kind == "trainer" and need and isinstance(m.payload, tuple) and \
                     (m.payload[1] or {}).get("victory_flag") in need:
@@ -7070,6 +7168,19 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         return pygame.Rect(16, 126, FRAME_LEFT - 32, 106)  # (in the left band, beside the map)
 
+    def _mini_ground(self, f, s):
+        """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        c = self.__dict__.get("_mini_cache")
+        if not c or c[0] is not f or c[1] != s:
+            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+        if len(c[3]) != len(f.seen):
+            new = f.seen - c[3]
+            for (x, y) in new:
+                if f.walkable(x, y):
+                    c[2].fill((150, 190, 230), (x * s, y * s, s, s))
+            c[3] |= new
+        return c[2]
+
     def _mini_room(self):
         """The left band's space for the mini-map: (top, width, height), under the Journal, above MEGA."""
         jr = self._journal_rect()
@@ -7186,9 +7297,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         panel.fill((10, 14, 24, 170))
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
-        for (x, y) in f.seen:
-            if f.walkable(x, y):
-                screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+        if max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
+            screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
+        else:
+            for (x, y) in f.seen:
+                if f.walkable(x, y):
+                    screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
                 screen.fill((250, 200, 60), (mm.x + 3 + x * s, mm.y + 3 + y * s, s + 2, s + 2))

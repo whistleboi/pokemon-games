@@ -6,12 +6,55 @@ Weald's Skwovet and Rookidee, as Shield's script has them on the way in) - a wil
 {"world": "galar_story", "mist": {"id", "level"}}: the Slumbering Weald's mist battle (Shield's MAIN_EV0160). A
 Pokemon shown only as "?????" stands in the fog: no move of yours touches it, you can't run, the Bag stays shut, it only
 howls, and after three turns the mist swallows everything and the battle ends (Bulbapedia's walkthrough, part 1). Shield's
-is Zamazenta. Nothing is won or lost; the event's flag says it happened.
+is Zamazenta, Sword's Zacian (the save's version). Nothing is won or lost; the event's flag says it happened.
 
 {"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
 item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
+
+{"world": "galar_story", "boss": {"id", "level", "flag", "catch"?}}: a wild Pokemon you must beat and can't catch or run from -
+Eternatus on the Energy Plant's roof, then its Eternamax form (batch 8; Bulbapedia's walkthrough, part 19: "you can't
+throw any balls"). The win sets the flag; the catch afterwards is its own event (a gift: the game's forced catch).
 """
 MIST_TURNS = 3
+STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shield's Leader, Sword's: Allister / Bea, Melony / Gordie)
+
+
+def condition(story, arg):
+    """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
+    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock); diglett_<n> -
+    the Isle of Armor's Diglett found, n or more; items:<ITEM>:<n> - n or more of that item in the Bag (the Crown Tundra's
+    Dynite Ore, batch 11); steed:ice / steed:shadow - the steed you lured with your carrot (gl_ct_steed); flag:<name>:<value>; count:<prefix>:<n>
+    (the Swords of Justice's footprints); lead_holds:<ITEM> (Rock Peak Ruins' Everstone); wins_since:<flag>:<n> (Spiritomb's
+    32 trainers, counted from the tombstone's first look - {"count_wins": flag})."""
+    from src.world import galar_version
+    if arg in ("version_sword", "version_shield"):
+        return galar_version.version(story) == arg[8:].upper()
+    if arg in ("badge_stow", "badge_circhester"):
+        from src.world.hms import _norm
+        got = {_norm(b) for b in (story.badges or {}).get("GALAR", [])}
+        return bool(got & set(STOW_BADGES if arg == "badge_stow" else CIRCHESTER_BADGES))
+    if arg.startswith("diglett_"):   # (the Isle of Armor's Diglett hunt: at least this many found - gl_ioa_dig_<n>, batch 10)
+        return sum(1 for k, v in (story.story_flags or {}).items() if v and k.startswith("gl_ioa_dig_")
+                   and k[11:].isdigit()) >= int(arg[8:])
+    if arg.startswith("items:"):
+        item, n = arg[6:].rsplit(":", 1)
+        return int((story.inventory or {}).get(item, 0)) >= int(n)
+    if arg.startswith("steed:"):
+        return (story.story_flags or {}).get("gl_ct_steed") == arg[6:]
+    if arg.startswith("flag:"):   # (flag:<name>:<value> - a flag a pick set to that value: Split-Decision's Regi)
+        name, val = arg[5:].rsplit(":", 1)
+        return str((story.story_flags or {}).get(name)) == val
+    if arg.startswith("count:"):   # (count:<prefix>:<n> - n or more flags set that start with prefix: the footprints)
+        pre, n = arg[6:].rsplit(":", 1)
+        return sum(1 for k, v in (story.story_flags or {}).items() if v is True and k.startswith(pre)) >= int(n)
+    if arg.startswith("lead_holds:"):   # (the first Pokemon in the party holds that item: Rock Peak's Everstone)
+        team = [p for p in (story.player_team or []) if p is not None and not getattr(p, "is_egg", False)]
+        return bool(team) and str(getattr(team[0], "held_item", None) or "").upper() == arg[11:].upper()
+    if arg.startswith("wins_since:"):   # (wins_since:<flag>:<n> - n trainer wins since the flag's count was taken)
+        name, n = arg[11:].rsplit(":", 1)
+        base = (story.story_flags or {}).get(name)
+        return isinstance(base, int) and not isinstance(base, bool) and             int((story.story_flags or {}).get("trainer_wins", 0)) - base >= int(n)
+    return False
 
 
 def event(state, ev, lines, show):
@@ -21,6 +64,20 @@ def event(state, ev, lines, show):
         return _mist(state, ev, lines)
     if ev.get("starter_item"):
         return _starter_item(state, ev, lines, show)
+    if ev.get("boss"):
+        return _boss(state, ev, lines)
+    if ev.get("tower"):
+        return _tower(state, ev)
+    if ev.get("bp"):   # (Battle Points for a win: the Galarian Star Tournament's, batch 11)
+        from src.world import battle_points
+        got = battle_points.add_bp(state.game.story_manager, int(ev["bp"]))
+        show(list(lines or []) + ["You got %d BP!" % got])
+        return True
+    if ev.get("count_wins"):   # (the Old Cemetery's tombstone: the trainer wins so far, kept in the named flag)
+        flags = state.game.story_manager.story_flags
+        flags[ev["count_wins"]] = int(flags.get("trainer_wins", 0))
+        show(lines or ["..."])
+        return True
     show(lines or ["..."])
     return True
 
@@ -44,6 +101,7 @@ def _wild_fixed(state, ev, lines):
 
     def go():
         battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key)
+        battle.catch_flag = ev.get("catch_flag")   # (set only if you catch it: Wedgehurst station's Galarian Slowpoke)
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
@@ -86,7 +144,11 @@ def _mist(state, ev, lines):
     from src.pokemon.data import Pokemon
     from src.states.overworld.common import _say_then
     game, b = state.game, ev["mist"]
-    raw = dict(game.loader.fetch_specific(int(b["id"])))
+    pid = int(b["id"])
+    if pid in (888, 889):   # (the fog hides this save's own hero: Zacian on Sword, Zamazenta on Shield - Jordan 12-06)
+        from src.world import galar_version
+        pid = galar_version.info(game.story_manager)["legend_id"]
+    raw = dict(game.loader.fetch_specific(pid))
     raw["name"] = raw["display_name"] = b.get("name") or "?????"
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b.get("level", 70))
@@ -112,4 +174,48 @@ def _starter_item(state, ev, lines, show):
     name = item.replace("_", " ").title()
     show(list(lines or []) + ["Leon: Here - a little something for your partner. It'll power up its moves!",
                               "{} received a {}!".format(getattr(game, "player_name", None) or "You", name)])
+    return True
+
+
+def _boss(state, ev, lines):
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game, b = state.game, ev["boss"]
+    mon = Pokemon(game.loader.fetch_specific(int(b["id"])), game.assets, size_mult=2.0)
+    mon.level = int(b.get("level", 60))
+    mon.current_hp = mon.get_max_hp()
+
+    class BossBattle(WildBattleState):
+        def handle_run(self):
+            self.show_message("There's no running from this one!", callback=self.return_to_menu)
+
+    def go():
+        battle = BossBattle(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
+                            is_boss_battle=True)
+        battle.no_catch = not b.get("catch")   # (no balls: the win goes through trigger_outro and sets the flag;
+        #  "catch": a legend you may catch - the flag on the catch, or on a win with its rematch the next day)
+        battle.victory_flag = b.get("flag")
+        _back(state, battle)
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+    return True
+
+
+def _tower(state, ev):
+    """{"world": "galar_story", "tower": "gtower" | "gtower2"}: Wyndon's Battle Tower desk (batch 9) - the streak's next battle
+    (src/world/frontier.py's Galar facilities) from the walked town: healed first, no whiting out, BP for each win, Leon at
+    the end of the streak (as Kalos's Maison, kalos_story._maison)."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game, fac = state.game, ev["tower"]
+    able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if fac in frontier.DOUBLES and len(able) < 2:
+        return _say_then(state, ["Double Battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    frontier.heal(game)
+    info = frontier.next_trainer(game, fac)
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.frontier = fac
+    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
     return True

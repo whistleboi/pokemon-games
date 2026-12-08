@@ -1115,6 +1115,8 @@ class StoryManager:
 
     def has_badge(self, name):
         """True if a badge with this name was earned in any region ("COAL", "Coal_Badge"...)."""
+        if isinstance(name, (list, tuple)):   # (any of them: a Gym that differs by version - Galar's Stow-on-Side, Circhester; 12-06)
+            return any(self.has_badge(n) for n in name)
         from src.world.hms import _norm
         want = _norm(name)
         return any(_norm(b) == want for earned in self.badges.values() for b in earned)
@@ -1369,6 +1371,7 @@ class StoryManager:
         if area not in self.defeated_trainers:
             self.defeated_trainers[area] = set()
         self.defeated_trainers[area].add(index)
+        self.story_flags["trainer_wins"] = int(self.story_flags.get("trainer_wins", 0)) + 1   # (every win, rematches too: Galar's Spiritomb, 12-07)
         self.sync_trainer_flags(area)   # (a door that opens once its guards are beaten: the Rocket Hideout's B4F)
         self.story_flags.setdefault("trainers_beaten_on", {}).setdefault(area, {})[str(index)] = self._today()
 
@@ -1583,9 +1586,11 @@ class StoryManager:
                 ("GRASS_BADGE", "GALAR_MAP"),
                 ("GRASS_BADGE", "FLYING_TAXI"),  # Corviknight taxis run from the start (Sword/Shield)
                 ("FIRE_BADGE", "OLD_ROD"),
-                ("FIGHTING_BADGE", "AMULET_COIN"),
+                ("GHOST_BADGE", "AMULET_COIN"),   # (Shield: Allister, the Ghost Badge)
+                ("FIGHTING_BADGE", "AMULET_COIN"),   # (Sword: Bea, the Fighting Badge - the version pick, Jordan 12-06)
                 ("FAIRY_BADGE", "ROTOM_BIKE"),
-                ("ROCK_BADGE", "SUPER_ROD"),
+                ("ICE_BADGE", "SUPER_ROD"),   # (Shield: Melony, the Ice Badge)
+                ("ROCK_BADGE", "SUPER_ROD"),   # (Sword: Gordie, the Rock Badge)
                 ("DARK_BADGE", "CONTRABAND_PASS"),
                 ("DRAGON_BADGE", "WYNDON_PASS"),
             ],

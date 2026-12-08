@@ -153,11 +153,14 @@ def arcs(game, region=None):
                 if c.get("mission") in taken:
                     st = "unknown"
                 taken.add(c.get("mission"))
-            title = c.get("title") or (entry or {}).get("text") or "?"
             from src.world.guide import mission_words as _mw
             _mid = c.get("mission")   # (a White 2 player's past: its own dragons and stone - guide.mission_words, Unova-14)
-            ch = {"title": _mw(story, _mid, _words(story, title)),
-                  "say": _mw(story, _mid, _words(story, c.get("say") or (entry or {}).get("desc", ""))),
+            # (the mission's own text is already in the save's words (story._prepare_mission_for_ui): only the book's
+            # words are swapped here - a second pass would undo Galar's two-way Sword swap, batch 9)
+            title = _mw(story, _mid, _words(story, c["title"])) if c.get("title") else ((entry or {}).get("text") or "?")
+            say = _mw(story, _mid, _words(story, c["say"])) if c.get("say") else (entry or {}).get("desc", "")
+            ch = {"title": title,
+                  "say": say,
                   "state": st, "mission": entry, "arc": len(out)}
             chs.append(ch)
             flat.append(ch)

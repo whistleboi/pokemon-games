@@ -385,7 +385,7 @@ BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
 check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
       f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
 pk = _bb.pick(g, "HORSESHOE_PLAINS")
-check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
+check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.jpg"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
 check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
 
 print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")

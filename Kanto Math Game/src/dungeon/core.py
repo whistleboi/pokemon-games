@@ -63,6 +63,61 @@ class Room:
         return [(x, y) for y in range(self.y, self.y + self.h) for x in range(self.x, self.x + self.w)]
 
 
+class Decor(dict):
+    """A floor's decor that keeps apart its few marked entries ("kind:x,y": stones, crates, barriers, pressed
+    switches), which the live 3D view draws every frame (12-07: Paldea's whole-area routes have ~270,000 plain
+    decor tiles, and scanning them all took 100 ms a frame)."""
+
+    def _m(self):
+        return self.__dict__.setdefault("marked_keys", set())   # (also before __init__: a pickled or copied floor)
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.marked_keys = {t for t, v in self.items() if isinstance(v, str) and ":" in v}
+
+    def __setitem__(self, t, v):
+        super().__setitem__(t, v)
+        (self._m().add if isinstance(v, str) and ":" in v else self._m().discard)(t)
+
+    def __delitem__(self, t):
+        super().__delitem__(t)
+        self._m().discard(t)
+
+    def pop(self, t, *d):
+        self._m().discard(t)
+        return super().pop(t, *d)
+
+    def popitem(self):
+        t, v = super().popitem()
+        self._m().discard(t)
+        return t, v
+
+    def setdefault(self, t, v=None):
+        if t not in self:
+            self[t] = v
+        return self[t]
+
+    def update(self, *a, **k):
+        for t, v in dict(*a, **k).items():
+            self[t] = v
+
+    def clear(self):
+        super().clear()
+        self._m().clear()
+
+    def marked(self):
+        """The (tile, what) entries with a "kind:..." value, in the dict's own order."""
+        m = self._m()
+        if len(m) * 8 < len(self):
+            return sorted(((t, self[t]) for t in m), key=lambda tv: tv[0][::-1])
+        return [(t, v) for t, v in self.items() if t in m]
+
+
+def marked_decor(decor):
+    """decor's "kind:..." entries (all of a plain dict's items, for one made elsewhere)."""
+    return decor.marked() if isinstance(decor, Decor) else list(decor.items())
+
+
 class Floor:
     def __init__(self, w, h, style="field"):
         self.w, self.h, self.style = w, h, style
@@ -74,7 +129,7 @@ class Floor:
         self.tm_spots = {}   # (x, y) -> TM spot id (fixed spots; the TM inside is picked per save)
         self.movers = []     # wild Pokemon and trainers
         self.seen = set()    # tiles the player has seen (the mini-map and the fog)
-        self.decor = {}      # (x, y) -> what stands on that wall tile (a drawn place's slot machines)
+        self.decor = Decor()  # (x, y) -> what stands on that wall tile (a drawn place's slot machines)
         self.spots = {}      # figure text -> (x, y): where a drawn place's figures stand
         self.ice = set()     # sheet ice: step on it and you slide till something stops you (the Ice Path)
         self.current = {}    # (x, y) -> (dx, dy): a sea current carries you that way (Routes 132-134)

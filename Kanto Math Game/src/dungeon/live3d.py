@@ -42,6 +42,14 @@ FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they
 GLASS = (118, 146, 176, 190)   # (a tower's window pane: Black 2 leaves it open, an inner model behind; 11-21)
 ALLOW_HOLES = False    # (the checks: draw a scene with holes anyway, to try its camera)
 
+def _uset(prog, name, value):
+    """A shader uniform, if the compiled program kept it."""
+    try:
+        prog[name].value = value
+    except KeyError:
+        pass
+
+
 VERT = """
 #version 330
 uniform mat4 mvp;
@@ -62,6 +70,7 @@ uniform int kind;
 uniform vec3 tint;
 uniform float alpha;
 uniform int glass;
+uniform int glowcol;   // (12-06, Kalos: a scene whose glows take their corners' colour - X tints its additive light pictures)
 uniform int terrain;   // (12-01, Hisui: the ground painted from the game's own layers - see Scene._terrain_part)
 uniform sampler2D splat_a;
 uniform sampler2D splat_b;
@@ -77,6 +86,9 @@ in float v_dist;
 uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"})
 uniform vec3 fog_col;
 uniform vec2 fog_range;
+uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
+uniform vec4 cut_cn;     // (the middle x, z; the way to the camera x, z)
+uniform vec2 cut_rl;     // (how far round the middle, tiles; the lowest height cut)
 out vec4 frag_out;
 vec4 color;
 void base() {
@@ -103,7 +115,7 @@ void base() {
     }
     if (kind == 3 && c.a < 0.999) {   // (a glow with its own see-through level: SoulSilver's stage spotlights, 11-22)
         if (c.a < 0.02) discard;
-        color = vec4(c.rgb * tint, c.a);
+        color = vec4(c.rgb * (glowcol == 1 ? 1.0 - v_dark : vec3(1.0)) * tint, c.a);
         return;
     }
     if (c.a < (kind < 2 ? 0.95 : 0.5)) discard;
@@ -111,6 +123,10 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (cut_on == 1) {
+        vec2 d = v_wp - cut_cn.xy;
+        if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
+    }
     base();
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
@@ -251,11 +267,14 @@ class Scene:
         self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
         self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
         self._covers = {}
+        self._pre = {k: data[k] for k in ("pre_hit", "pre_wh", "pre_low") if k in data.files}   # (12-07, Paldea: the arrival
+        #  work stored at export - svexport3d.prebake; holes() and walk_heights() use it when asked exactly what was stored)
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
+        self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
 
@@ -296,10 +315,18 @@ class Scene:
             b0, b1 = self._solid_box
             c0 = np.floor(b0[:, [0, 2]] / self.CELL).astype(int)
             c1 = np.floor(b1[:, [0, 2]] / self.CELL).astype(int)
-            for i in range(len(c0)):
+            one = np.all(c0 == c1, 1)   # (12-07: most triangles sit in one cell - grouped at once; Paldea's whole areas hold
+            ids = np.nonzero(one)[0]    #  two million, seconds tile by tile)
+            if len(ids):
+                order = np.lexsort((c0[ids, 1], c0[ids, 0]))
+                ks, ids = c0[ids][order], ids[order]
+                cut = np.nonzero(np.any(np.diff(ks, axis=0) != 0, axis=1))[0] + 1
+                for k, part in zip(ks[np.r_[0, cut]], np.split(ids, cut)):
+                    grid[(int(k[0]), int(k[1]))] = list(part)
+            for i in np.nonzero(~one)[0]:
                 for cx in range(c0[i, 0], c1[i, 0] + 1):
                     for cz in range(c0[i, 1], c1[i, 1] + 1):
-                        grid.setdefault((cx, cz), []).append(i)
+                        grid.setdefault((cx, cz), []).append(int(i))
             grid = {k: np.array(v, int) for k, v in grid.items()}
             self._solid_grid = grid
         out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
@@ -528,6 +555,9 @@ class Scene:
         (the place's own height map) picks between a road and its kerb. Tiles cut off from the rest take their lowest."""
         import heapq
         tiles = set(tiles)
+        pre = self._pre_heights(tiles, hint, high, low)
+        if pre is not None:
+            return pre
         S = {t: self.surfaces(*t) for t in tiles}
         levels = {hint(*t) for t in tiles} if hint else set()
         if len(levels) == 1 and None not in levels:   # (one height for the whole floor: a level of a stacked room, the Gym's)
@@ -596,6 +626,23 @@ class Scene:
                 H[t] = max(v for v in ys if v - ys[0] < 1.0)
         return H
 
+    def _pre_heights(self, tiles, hint, high, low):
+        """walk_heights() as stored at export (svexport3d.prebake: over the map's own open tiles), when asked with no bridge
+        tiles, the same water tiles and no height hints. None: work it out."""
+        wh = self._pre.get("pre_wh")
+        if wh is None or high or self.zshift is not None or self.origin != (0.0, 0.0):
+            return None
+        H, W = wh.shape
+        if not all(0 <= x < W and 0 <= y < H for x, y in tiles):
+            return None
+        pl = self._pre["pre_low"]
+        low = set(low)
+        if any(bool(pl[y, x]) != ((x, y) in low) for x, y in tiles):
+            return None
+        if hint and any(hint(x, y) is not None for x, y in tiles):
+            return None
+        return {(x, y): float(wh[y, x]) for x, y in tiles if wh[y, x] == wh[y, x]}
+
     def covers(self, tiles):
         """True when every tile (x, y) given has the scene's ground (or a building's floor) under its middle: a scene
         exported with holes where you walk would show the sky there and drop you through it (11-21)."""
@@ -611,6 +658,9 @@ class Scene:
         the tile-by-tile test over every triangle took seconds on Alola's big towns, enough for a frame to freeze past
         the hang watch on a slower machine. The old test agreed on every map's tiles.)"""
         tiles = list(tiles)
+        hit = self._pre.get("pre_hit") if self.zshift is None and self.origin == (0.0, 0.0) else None
+        if hit is not None and all(0 <= x < hit.shape[1] and 0 <= y < hit.shape[0] for x, y in tiles):
+            return [(x, y) for x, y in tiles if not hit[y, x]]
         tris = self._flat
         if not tiles:
             return []
@@ -742,10 +792,16 @@ class Scene:
         prog["tint"].value = (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
+        prog["glowcol"].value = 0
         prog["fog_on"].value = 1 if fog else 0
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])
             prog["fog_range"].value = (float(fog[1]), float(fog[2]))
+        cut = cam.get("cut")
+        _uset(prog, "cut_on", 1 if cut else 0)
+        if cut:
+            _uset(prog, "cut_cn", (float(cut["c"][0]), float(cut["c"][1]), float(cut["n"][0]), float(cut["n"][1])))
+            _uset(prog, "cut_rl", (float(cut["r"]), float(cut["lo"])))
         light = []
         for kind, tex, vao in self.parts:
             if kind == 3:
@@ -770,6 +826,7 @@ class Scene:
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
+        _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
         for item in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's storefronts on their lots,
             prop, (px_, py_, pz_), flip = item[:3]      #  11-21; a 4th (yaw, tilt, scale) in degrees turns, tips and sizes
             T = np.eye(4, dtype="f4")                   #  one - Hyperspace's out-of-place pieces, 12-01)
@@ -815,6 +872,7 @@ class Scene:
         if light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
+            prog["glowcol"].value = self.glow_col
             for tex, vao in light:
                 tex.use(0)
                 vao.render()
@@ -1041,9 +1099,11 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
+        if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/or_3d - kanto_handoff/oras_map_tools; the rest keep the picture)
+            kind = "or"
         key = (kind, name, at)
         if key not in _SCENES:
             path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")
@@ -1112,24 +1172,60 @@ CAM_EASE = 0.18
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
 
 
-def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
+def zone_cam(cam, x, z):
+    """A map's own camera where you stand (12-06, Jordan: Galar takes Shield's angles - kanto_handoff/galar_rom_tools/
+    swcams.py): cam = the map's "cam" {"zones": [{"pri", "pitch": [one, or two to blend], "tris": [[[x, z, w] x3]]}],
+    "pitch": the map's own fallback, "dist": tiles back (none: as now)}. (x, z) in map tiles. Of the zones you stand in,
+    the highest priority; a blend zone's pitch goes from its first to its second by w across the triangle. Returns
+    (pitch, dist) - either may be None - or None without a cam."""
+    if not cam:
+        return None
+    best = None
+    for zn in cam.get("zones") or ():
+        if best is not None and zn.get("pri", 0) < best[0]:
+            continue
+        for (ax, az, aw), (bx, bz, bw), (cx, cz, cw) in zn.get("tris") or ():
+            d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz)
+            if abs(d) < 1e-9:
+                continue
+            u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d
+            v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d
+            if u < -1e-6 or v < -1e-6 or u + v > 1 + 1e-6:
+                continue
+            ps = zn.get("pitch") or []
+            w = u * aw + v * bw + (1 - u - v) * cw
+            p = ps[0] + (ps[-1] - ps[0]) * max(0.0, min(1.0, w)) if ps else None
+            best = (zn.get("pri", 0), p)
+            break
+    return ((best[1] if best else None) or cam.get("pitch"), cam.get("dist"))
+
+
+def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):
     """The one camera you play with in a live 3D place (THIRD): low behind you at (px, py, pz), turned by yaw (degrees, 0:
     looking north, as you face it - third_cam.yaw), looking a little ahead of you; with the place's scene sc, pulled in
     where something stands between it and you. Outdoors the sky shows past the scene ("sky"); indoors (a room, or a scene
     exported as one) none, and the camera higher, looking down more (INDOOR). Something behind you in the way: the
     lowest angle that keeps most of its distance (CAM_KEEP), rising only to CAM_RISE; past that it stays low and comes in
     closer (12-06, Jordan: not snapping to top-down, "to allow the player visibility and control for fluid movement").
-    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently."""
+    state (the walking state): the angle and distance eased from frame to frame - in at once, out and up gently.
+    room: a room's own camera (its map's "cam3d" {"pitch", "dist", "lift"}, tiles; its "yaw" the callers add - 12-06,
+    Paldea's rooms from Scarlet's field_interior_camera tables): looking at you, not ahead of you.
+    zone: (pitch, dist) from the map's own camera where you stand (zone_cam), either None to keep THIRD's / INDOOR's."""
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
-    base, dist = (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"])
+    rc = room if indoor and room else None
+    base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
+                  (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
+    lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
+    if zone and not rc:
+        base, dist = zone[0] or base, zone[1] or dist
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
-    me = (px, py + t["lift"], pz)
+    me = (px, py + lift, pz)
 
     def _try(pitch, d):
         k = min(1.0, d / dist)   # (closer in: looking at you more than ahead of you, so you stay in the picture)
-        tx, ty, tz = px - math.sin(a) * t["ahead"] * k, py + t["lift"], pz - math.cos(a) * t["ahead"] * k
+        tx, ty, tz = px - math.sin(a) * ahead * k, py + lift, pz - math.cos(a) * ahead * k
         c = follow(tx, ty, tz, pitch, d, yaw, t["fov"])
         if sc is None:
             return c, d
@@ -1179,7 +1275,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None):
     if sc is not None:   # (12-06, Galar's Route 1: on rising ground behind you the eye sat in the hillside - not in the
         ex, ey, ez = cam["eye"]   # line to you, so clip_eye let it be: kept a tile above the ground under it)
         try:
-            g = sc.ground_under(ex, ez, below=py + t["lift"])   # (the ground under the eye, not a canopy over it: 12-06, the Weald)
+            g = sc.ground_under(ex, ez, below=py + lift)   # (the ground under the eye, not a canopy over it: 12-06, the Weald)
         except Exception:
             g = None
         if g is not None and ey < g + CAM_CLEAR:

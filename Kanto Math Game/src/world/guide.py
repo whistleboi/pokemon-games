@@ -78,8 +78,23 @@ _PAST_SWAP = {"Reshiram": "Zekrom", "Zekrom": "Reshiram", "Dark Stone": "Light S
 _PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len, reverse=True)))
 
 
+# Galar (12-06): the Journal's Galar chapters are written for Shield; a Sword save (galar_version, src/world/galar_version.py)
+# reads Sword's Leaders, their types and badges; the legends and the brothers trade places (both ways, in one pass:
+# Shield fights Shielbert and Zacian and catches Zamazenta, Sword the other way round - batch 9's post-game).
+_SWORD_SWAP = {"Allister": "Bea", "Melony": "Gordie", "Ghost-type": "Fighting-type", "Ice-type": "Rock-type",
+               "Ghost Badge": "Fighting Badge", "Ice Badge": "Rock Badge", "Zamazenta": "Zacian", "Zacian": "Zamazenta",
+               "Shielbert": "Sordward", "Sordward": "Shielbert",
+               "Avery": "Klara"}   # (the Isle of Armor's rival student, batch 10)
+_SWORD_RE = re.compile(r"\b(" + "|".join(re.escape(k) for k in sorted(_SWORD_SWAP, key=len, reverse=True)) + r")\b")
+
+
 def mission_words(story, mission_id, text):
-    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone."""
+    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone; a Sword
+    save's Galar chapters (galar_*) its own Leaders and legend."""
+    if isinstance(text, str) and str(mission_id or "").startswith("galar_"):
+        if str((getattr(story, "story_flags", None) or {}).get("galar_version") or "").upper() == "SWORD":
+            return _SWORD_RE.sub(lambda m: _SWORD_SWAP[m.group(0)], text)
+        return text
     if not isinstance(text, str) or not str(mission_id or "").startswith("w1_"):
         return text
     if str((getattr(story, "story_flags", None) or {}).get("unova_version") or "").upper() != "WHITE_2":
