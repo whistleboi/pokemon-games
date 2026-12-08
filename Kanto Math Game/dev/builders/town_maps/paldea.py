@@ -1374,7 +1374,7 @@ for _h in _CONTENT["hidden"]:
 # item shops open, each door into its kind's one shared room from the file - sandwich shops, cafes and bakeries into
 # a_com_sandwich01 (Artazon's), restaurants into a_t06_g10 (Medali's Treasure Eatery), Sure Cans, Aquiesta, Chansey
 # Supply and Delibird Presents into a_sch_shop01 (the Academy store) - each with its own name and clerk (the room's
-# "shop": name, kind; the clerk's "meal": the kind, for region-paldea's meals). Churros stands, crepe and ice-cream carts:
+# "shop": name, kind; the clerk runs region-paldea's meals event, {"world": "meals", "meal": kind}). Churros stands, crepe and ice-cream carts:
 # counters outdoors. Doors the file doesn't place stay shut (dev/paldea/SKIPPED_TO_VERIFY.md). Data: paldea_shops.json.
 _SHOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_shops.json"), encoding="utf-8"))
 _TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST"), "CORTONDO": ("AREA_TWO",),
@@ -1428,6 +1428,13 @@ def _shop_room(kind, out_xy):
     return rm
 
 
+def _meal_clerk(name, kind, line):
+    """A food counter: region-paldea's meals (src/world/meals.py) - the sweets stands eat from the patisserie's menu."""
+    meal = {"churros": "patisserie", "crepes": "patisserie", "ice cream": "patisserie"}.get(kind, kind.lower())
+    return {"text": name, "action": "EVENT", "_look": CLERK,
+            "event": {"world": "meals", "meal": meal, "shop": name, "lines": [line]}}
+
+
 SHOPS_OPENED, SHOPS_SKIPPED = [], []
 _used = {}
 for _s in _SHOPS["doors"]:
@@ -1456,7 +1463,7 @@ for _s in _SHOPS["doors"]:
     if _s["kind"].startswith("shop:"):
         _opt = {"text": _s["name"], "action": "SHOP", "shop": _s["kind"][5:], "_look": CLERK}
     else:
-        _opt = _say(_s["name"], _line, "(The menu isn't ready yet - come back soon!)", _look=CLERK, meal=_s["kind"])
+        _opt = _meal_clerk(_s["name"], _s["kind"], _line)
     _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
     _m.setdefault("rooms", {})[_rk] = _rm
     _used.setdefault(_key, []).append((_tx, _ty))
@@ -1467,8 +1474,8 @@ for _c in _SHOPS["counters"]:
         SHOPS_SKIPPED.append((_c["name"], _c["at"], "no map tile"))
         continue
     _key, _tx, _ty = _hit
-    _add(_BY_GEO[_key], _tx, _ty, _say(_c["name"], "Vendor: Fresh %s! Get them while they're hot - or cold!" % _c["kind"],
-                                       "(The menu isn't ready yet - come back soon!)", _look=CLERK, meal=_c["kind"]))
+    _add(_BY_GEO[_key], _tx, _ty, _meal_clerk(_c["name"], _c["kind"], "Vendor: Fresh %s at %s! Something sweet for the road?"
+                                                % (_c["kind"], _c["name"])))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
