@@ -2726160,7 +2726160,7 @@
    {
     "text": "Elian",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Elian: If you talk to a Pokemon Trainer like me, it means we're gonna battle!"
@@ -2726169,7 +2726169,7 @@
      "battle": {
       "name": "Elian",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        917
       ],
@@ -2730940,12 +2730940,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    [
     {
@@ -2731962,7 +2731962,7 @@
    {
     "text": "Paula",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Paula: Pop quiz! What happens when a Pokemon's HP runs out?"
@@ -2731971,7 +2731971,7 @@
      "battle": {
       "name": "Paula",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        287
       ],
@@ -2731995,7 +2731995,7 @@
    {
     "text": "League Rep",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "lines": [
       "League Rep: You beat the Trainers around here - Iker, Luka, Carlota, Paula! For the Pokemon League, take this TM!"
@@ -2732095,7 +2732095,7 @@
    {
     "text": "Iker",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Iker: I came to Mesagoza to make some deliveries... but let's have a quick battle!"
@@ -2732104,7 +2732104,7 @@
      "battle": {
       "name": "Iker",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        821
       ],
@@ -2732224,7 +2732224,7 @@
    {
     "text": "Luka",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Luka: Lemme show you this awesome-lookin' Pokemon I just caught!"
@@ -2732233,7 +2732233,7 @@
      "battle": {
       "name": "Luka",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        833
       ],
@@ -2732418,7 +2732418,7 @@
    {
     "text": "Ruben",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c69.png",
     "event": {
      "lines": [
       "Ruben: Got time to battle a fella like me on your way to school?"
@@ -2732427,7 +2732427,7 @@
      "battle": {
       "name": "Ruben",
       "class": "JANITOR",
-      "sprite": "janitor.png",
+      "sprite": "b2_janitor.png",
       "team": [
        316
       ],
@@ -2733989,7 +2733989,7 @@
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2734641,7 +2734641,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2734700,7 +2734700,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2734759,7 +2734759,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2734818,7 +2734818,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2734877,7 +2734877,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2734959,7 +2734959,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2735041,7 +2735041,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2735123,7 +2735123,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2735205,7 +2735205,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2735287,7 +2735287,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2735343,7 +2735343,7 @@
      {
       "text": "Chansey Supply",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Chansey Supply! Have a look around."
@@ -2735439,7 +2735439,7 @@
      {
       "text": "Delibird Presents",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Delibird Presents! Have a look around."
@@ -2735815,12 +2735815,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2736371,7 +2736371,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2736422,7 +2736422,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2736481,7 +2736481,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2736540,7 +2736540,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2736599,7 +2736599,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2736658,7 +2736658,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2736717,7 +2736717,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2736799,7 +2736799,7 @@
      {
       "text": "Barato's",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "family",
@@ -2736881,7 +2736881,7 @@
      {
       "text": "Barato's",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "family",
@@ -2736963,7 +2736963,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2737045,7 +2737045,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2737127,7 +2737127,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2737209,7 +2737209,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2737268,7 +2737268,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2737327,7 +2737327,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2737739,12 +2737739,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2737781,7 +2737781,7 @@
    {
     "text": "Smoochurro",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2738176,7 +2738176,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2738227,7 +2738227,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2738309,7 +2738309,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2738368,7 +2738368,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2738427,7 +2738427,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2738483,7 +2738483,7 @@
      {
       "text": "Chansey Supply",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Chansey Supply! Have a look around."
@@ -2739258,7 +2739258,7 @@
       "flag": "pd_homeroom",
       "cast": [
        {
-        "sheet": "kx_scientist_m.png",
+        "sheet": "b2_c73.png",
         "from": [
          14,
          6
@@ -2741249,7 +2741249,7 @@
    {
     "text": "Simon",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Simon: What's two feet, four inches tall and weighs 45.2 pounds?"
@@ -2741258,7 +2741258,7 @@
      "battle": {
       "name": "Simon",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        443
       ],
@@ -2741620,7 +2741620,7 @@
    {
     "text": "Gym Trainer Antonio",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c30.png",
     "event": {
      "lines": [
       "Antonio: Katy's Gym Test isn't just about olives! Let's battle!"
@@ -2741629,7 +2741629,7 @@
      "battle": {
       "name": "Gym Trainer Antonio",
       "class": "GYM_TRAINER",
-      "sprite": "acetrainer_m.png",
+      "sprite": "b2_ace_trainer_m.png",
       "team": [
        48
       ],
@@ -2741717,7 +2741717,7 @@
    {
     "text": "Gym Trainer Esmeralda",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_f.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Esmeralda: Katy's Gym Test isn't just about olives! Let's battle!"
@@ -2741726,7 +2741726,7 @@
      "battle": {
       "name": "Gym Trainer Esmeralda",
       "class": "GYM_TRAINER",
-      "sprite": "acetrainer_f.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        402
       ],
@@ -2741788,7 +2741788,7 @@
        "Gym Staff: This is Katy's olive course. Sign up at the Gym lobby to take the test!"
       ]
      },
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "not:pd_katy_signup"
      ]
@@ -2741796,7 +2741796,7 @@
     {
      "text": "Gym Staff",
      "action": "EVENT",
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "pd_katy_signup",
       "not:pd_olive_goal"
@@ -2741819,7 +2741819,7 @@
        "Gym Staff: Great rolling! Katy's waiting for you on her court."
       ]
      },
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "pd_olive_goal"
      ]
@@ -2741988,7 +2741988,7 @@
    {
     "text": "Aday",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Aday: You've got a Tera Orb, right?! That's so cool! Lemme see, lemme see, lemme see!"
@@ -2741997,7 +2741997,7 @@
      "battle": {
       "name": "Aday",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        664
       ],
@@ -2742374,22 +2742374,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2742442,7 +2742442,7 @@
    {
     "text": "Alba",
     "action": "EVENT",
-    "_look": "sheet:kx_waitress.png",
+    "_look": "sheet:b2_c43.png",
     "event": {
      "lines": [
       "Alba: Can I interest you in our daily battle special? Our regulars say it's electrifying!"
@@ -2742451,7 +2742451,7 @@
      "battle": {
       "name": "Alba",
       "class": "WAITRESS",
-      "sprite": "exdy_waitress.png",
+      "sprite": "b2_waitress.png",
       "team": [
        172
       ],
@@ -2742507,22 +2742507,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2742738,7 +2742738,7 @@
    {
     "text": "David",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "David: I bought some delicious cake from Patisserie Soapberry! Let's celebrate with a battle!"
@@ -2742747,7 +2742747,7 @@
      "battle": {
       "name": "David",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        231
       ],
@@ -2742835,17 +2742835,17 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Alex",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Alex: Where am I supposed to go from here? I haven't got a clue—I'm just aimlessly wandering..."
@@ -2742854,7 +2742854,7 @@
      "battle": {
       "name": "Alex",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        58,
        302
@@ -2742896,7 +2742896,7 @@
    {
     "text": "Angelines",
     "action": "EVENT",
-    "_look": "sheet:hg_waiter.png",
+    "_look": "sheet:b2_c66.png",
     "event": {
      "lines": [
       "Angelines: I hope you're getting enough to eat!"
@@ -2742905,7 +2742905,7 @@
      "battle": {
       "name": "Angelines",
       "class": "CHEF",
-      "sprite": "exdy_chef.png",
+      "sprite": "b2_baker.png",
       "team": [
        415,
        928
@@ -2743027,22 +2743027,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2743143,7 +2743143,7 @@
    {
     "text": "Sergio",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Sergio: Want to know the way to one of the Ten Sights of Paldea?!"
@@ -2743152,7 +2743152,7 @@
      "battle": {
       "name": "Sergio",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        194
       ],
@@ -2743192,7 +2743192,7 @@
    {
     "text": "Angel",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Angel: You go to the academy, right? Do you know about Team Star?"
@@ -2743201,7 +2743201,7 @@
      "battle": {
       "name": "Angel",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        54,
        942,
@@ -2743373,7 +2743373,7 @@
    {
     "text": "Roi",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Roi: I'm out getting my bug Pokemon a lot of experience!"
@@ -2743382,7 +2743382,7 @@
      "battle": {
       "name": "Roi",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        401
       ],
@@ -2747025,7 +2747025,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_katy_signup"
        ],
@@ -2747045,7 +2747045,7 @@
          "Receptionist: Katy's Gym Test is the olive roll, on the course west of town."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_katy_signup"
        ]
@@ -2747100,7 +2747100,7 @@
         "Woman: Cortondo's olives are the best in Paldea. Even the Smoliv think so."
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:b2_c20.png"
      }
     ],
     "edge_to": {},
@@ -2747151,7 +2747151,7 @@
         "Old Man: I've grown olives on these slopes all my life. The trees are older than I am!"
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:b2_c28.png"
      }
     ],
     "edge_to": {},
@@ -2747202,7 +2747202,7 @@
         "Girl: Katy bakes the yummiest treats. Her Gym smells like a bakery!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png"
+      "_look": "sheet:b2_c154.png"
      }
     ],
     "edge_to": {},
@@ -2747253,7 +2747253,7 @@
         "Gardener: Rolling a giant olive into a goal - only in Cortondo, eh?"
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:b2_c25.png"
      }
     ],
     "edge_to": {},
@@ -2747305,7 +2747305,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2747364,7 +2747364,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2748612,7 +2748612,7 @@
    {
     "text": "Adrian",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Adrian: I'm out making the rounds! Which means I'm on the job, but I'm out and about!"
@@ -2748621,7 +2748621,7 @@
      "battle": {
       "name": "Adrian",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        667
       ],
@@ -2748773,7 +2748773,7 @@
    {
     "text": "Irene",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Irene: I think my next work shall be a portrait...of you, collapsed in defeat!"
@@ -2748782,7 +2748782,7 @@
      "battle": {
       "name": "Irene",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        926
       ],
@@ -2749375,7 +2749375,7 @@
    {
     "text": "Laura",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Laura: There was—! That rock wall—! There was a—! That Pokemon—! Incredible! You know?!"
@@ -2749384,7 +2749384,7 @@
      "battle": {
       "name": "Laura",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        666
       ],
@@ -2750024,7 +2750024,7 @@
    {
     "text": "Andrea",
     "action": "EVENT",
-    "_look": "sheet:kx_beauty.png",
+    "_look": "sheet:b2_c45.png",
     "event": {
      "lines": [
       "Andrea: You're doing the Treasure Hunt, aren't you? I did it too, back in the day."
@@ -2750033,7 +2750033,7 @@
      "battle": {
       "name": "Andrea",
       "class": "MODEL",
-      "sprite": "exdy_beauty.png",
+      "sprite": "b2_socialite.png",
       "team": [
        669
       ],
@@ -2750217,7 +2750217,7 @@
    {
     "text": "Noelia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Noelia: I want to write a song, but it just won't come to me... I need some kind of spark!"
@@ -2750226,7 +2750226,7 @@
      "battle": {
       "name": "Noelia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        848
       ],
@@ -2750330,7 +2750330,7 @@
    {
     "text": "Severino",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Severino: Battle me, for I have given my Pokemon a mighty item to hold...and I am mighty!"
@@ -2750339,7 +2750339,7 @@
      "battle": {
       "name": "Severino",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        39,
        672
@@ -2750541,7 +2750541,7 @@
    {
     "text": "Alicia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Alicia: Dun, dun, dun-da-dun! ♪ That's the sound of healing up at the Pokemon Center!"
@@ -2750550,7 +2750550,7 @@
      "battle": {
       "name": "Alicia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        174
       ],
@@ -2750751,22 +2750751,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2751126,7 +2751126,7 @@
    {
     "text": "Arnau",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Arnau: Here, I'll show you my Pokemon first!"
@@ -2751135,7 +2751135,7 @@
      "battle": {
       "name": "Arnau",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        246
       ],
@@ -2751335,7 +2751335,7 @@
    {
     "text": "Samuel",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Samuel: Hey! I gotta tell you about this! It was all sparkly...and all twinkly!"
@@ -2751344,7 +2751344,7 @@
      "battle": {
       "name": "Samuel",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        396
       ],
@@ -2751641,7 +2751641,7 @@
    {
     "text": "Alberto",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Alberto: I'm gonna defeat you so my Pokemon can get even tougher!"
@@ -2751650,7 +2751650,7 @@
      "battle": {
       "name": "Alberto",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        403
       ],
@@ -2755797,7 +2755797,7 @@
    {
     "text": "Alejandro",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Alejandro: Do you think you can topple me—the mightiest martial artist here?!"
@@ -2755806,7 +2755806,7 @@
      "battle": {
       "name": "Alejandro",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        744,
        915,
@@ -2758545,12 +2758545,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    [
     {
@@ -2758588,12 +2758588,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    [
     {
@@ -2758677,22 +2758677,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    [
     {
@@ -2758764,7 +2758764,7 @@
     {
      "text": "Gym Staff",
      "action": "EVENT",
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "pd_brassius_signup",
       "not:pd_sunflora_done"
@@ -2758804,7 +2758804,7 @@
        "Gym Staff: Sign up at the Gym lobby to take Brassius's test."
       ]
      },
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "not:pd_brassius_signup"
      ]
@@ -2758817,7 +2758817,7 @@
        "Gym Staff: Brassius is on the court by the windmill. Go show him your art!"
       ]
      },
-     "_look": "sheet:kx_gym_guide.png",
+     "_look": "sheet:b2_c187.png",
      "condition": [
       "pd_sunflora_done"
      ]
@@ -2758990,7 +2758990,7 @@
    {
     "text": "Smoochurro",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2760467,7 +2760467,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_brassius_signup"
        ],
@@ -2760487,7 +2760487,7 @@
          "Receptionist: Find the ten Sunflora round town, then see the Gym staff outside."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_brassius_signup"
        ]
@@ -2760542,7 +2760542,7 @@
         "Artist: Brassius made the sculptures all over town. Art you can climb on - how lovely!"
        ]
       },
-      "_look": "sheet:kx_artist_f.png"
+      "_look": "sheet:b2_c17.png"
      }
     ],
     "edge_to": {},
@@ -2760593,7 +2760593,7 @@
         "Old Man: The Sunflora love it here. Artazon's sunflowers face the sun all day long."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:b2_c28.png"
      }
     ],
     "edge_to": {},
@@ -2760644,7 +2760644,7 @@
         "Girl: The windmill in the middle of town is the Gym's battle court!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png"
+      "_look": "sheet:b2_c154.png"
      }
     ],
     "edge_to": {},
@@ -2760696,7 +2760696,7 @@
      {
       "text": "Sandwich Shop",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2760760,7 +2760760,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2760811,7 +2760811,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2760870,7 +2760870,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2760929,7 +2760929,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2760988,7 +2760988,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2761070,7 +2761070,7 @@
      {
       "text": "Barato's",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "family",
@@ -2761152,7 +2761152,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2763004,7 +2763004,7 @@
    {
     "text": "Armando",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Armando: Let's get down to it. Please forgive my being barefoot."
@@ -2763013,7 +2763013,7 @@
      "battle": {
       "name": "Armando",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        453
       ],
@@ -2763278,7 +2763278,7 @@
    {
     "text": "Julen",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Julen: This Berry is my ace in the hole! It's covered up my weakness!"
@@ -2763287,7 +2763287,7 @@
      "battle": {
       "name": "Julen",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        938,
        133
@@ -2763714,12 +2763714,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2763852,7 +2763852,7 @@
    {
     "text": "Carla",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Carla: It feels like such a waste to hit a dead end and just turn back with nothing to show. So...shall we?"
@@ -2763861,7 +2763861,7 @@
      "battle": {
       "name": "Carla",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        322
       ],
@@ -2764305,7 +2764305,7 @@
    {
     "text": "Jaime",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Jaime: This right here is my secret base! I'm gonna beat you and then you gotta go!"
@@ -2764314,7 +2764314,7 @@
      "battle": {
       "name": "Jaime",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        741,
        397,
@@ -2764614,7 +2764614,7 @@
    {
     "text": "Iago",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Iago: Begging your pardon... Could I trouble you for a battle?"
@@ -2764623,7 +2764623,7 @@
      "battle": {
       "name": "Iago",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        870
       ],
@@ -2764823,7 +2764823,7 @@
    {
     "text": "Matias",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Matias: Are you washing your Pokemon nice and clean?"
@@ -2764832,7 +2764832,7 @@
      "battle": {
       "name": "Matias",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        610
       ],
@@ -2768650,7 +2768650,7 @@
    {
     "text": "Marius",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Marius: I'm a worker! If you need work done, I'm your man!"
@@ -2768659,7 +2768659,7 @@
      "battle": {
       "name": "Marius",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        100,
        81
@@ -2768765,7 +2768765,7 @@
    {
     "text": "Marina",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Marina: I heard that I'd be super popular if I became a Hiker!"
@@ -2768774,7 +2768774,7 @@
      "battle": {
       "name": "Marina",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        948
       ],
@@ -2769346,7 +2769346,7 @@
    {
     "text": "Ricard",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c69.png",
     "event": {
      "lines": [
       "Ricard: Yes, I'll take care of this mess... I'll clean you out!"
@@ -2769355,7 +2769355,7 @@
      "battle": {
       "name": "Ricard",
       "class": "JANITOR",
-      "sprite": "janitor.png",
+      "sprite": "b2_janitor.png",
       "team": [
        88
       ],
@@ -2769780,7 +2769780,7 @@
    {
     "text": "Nerea",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Nerea: A mountain of an opponent! Let me reach your summit!"
@@ -2769789,7 +2769789,7 @@
      "battle": {
       "name": "Nerea",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        185,
        215,
@@ -2770025,7 +2770025,7 @@
    {
     "text": "Roman",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Roman: Hoo hah! Hoo hah!"
@@ -2770034,7 +2770034,7 @@
      "battle": {
       "name": "Roman",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        935,
        214
@@ -2770188,7 +2770188,7 @@
    {
     "text": "Federico",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Federico: Do you wanna see my super cool Pokemon figurines?"
@@ -2770197,7 +2770197,7 @@
      "battle": {
       "name": "Federico",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        633
       ],
@@ -2770237,7 +2770237,7 @@
    {
     "text": "Antoni",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Antoni: A superstrong girl asked me to battle! I lost before I could even blink!"
@@ -2770246,7 +2770246,7 @@
      "battle": {
       "name": "Antoni",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        56
       ],
@@ -2770575,7 +2770575,7 @@
    {
     "text": "Iban",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Iban: I love Pokemon that are like the monsters in movies!"
@@ -2770584,7 +2770584,7 @@
      "battle": {
       "name": "Iban",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        371
       ],
@@ -2770880,7 +2770880,7 @@
    {
     "text": "Sofia",
     "action": "EVENT",
-    "_look": "sheet:kx_waitress.png",
+    "_look": "sheet:b2_c43.png",
     "event": {
      "lines": [
       "Sofia: Hey, did I just catch you littering?! I need to battle you to protect the beach!"
@@ -2770889,7 +2770889,7 @@
      "battle": {
       "name": "Sofia",
       "class": "WAITRESS",
-      "sprite": "exdy_waitress.png",
+      "sprite": "b2_waitress.png",
       "team": [
        876,
        316,
@@ -2770981,7 +2770981,7 @@
    {
     "text": "Ainhoa",
     "action": "EVENT",
-    "_look": "sheet:kx_beauty.png",
+    "_look": "sheet:b2_c45.png",
     "event": {
      "lines": [
       "Ainhoa: I need a real workout!"
@@ -2770990,7 +2770990,7 @@
      "battle": {
       "name": "Ainhoa",
       "class": "MODEL",
-      "sprite": "exdy_beauty.png",
+      "sprite": "b2_socialite.png",
       "team": [
        872
       ],
@@ -2771097,22 +2771097,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2775790,7 +2775790,7 @@
    {
     "text": "Felipe",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Felipe: Aha! My hypothesis was correct! People in this region talk to each other to start battles!"
@@ -2775799,7 +2775799,7 @@
      "battle": {
       "name": "Felipe",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        316,
        81
@@ -2775873,7 +2775873,7 @@
    {
     "text": "Kevin",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Kevin: Inside my backpack, I have...Pokemon!"
@@ -2775882,7 +2775882,7 @@
      "battle": {
       "name": "Kevin",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        203
       ],
@@ -2776582,7 +2776582,7 @@
    {
     "text": "Alejandra",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Alejandra: I'm a brand-spankin' new Dragon Tamer! I'll rawr at ya with my dragon power!"
@@ -2776591,7 +2776591,7 @@
      "battle": {
       "name": "Alejandra",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        885
       ],
@@ -2776663,22 +2776663,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2776811,7 +2776811,7 @@
    {
     "text": "Adam",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Adam: Ahhh! I'm just no good! No good at all!"
@@ -2776820,7 +2776820,7 @@
      "battle": {
       "name": "Adam",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        878
       ],
@@ -2776876,7 +2776876,7 @@
    {
     "text": "Hernan",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Hernan: Watch out for Team Star. They have a real unique way of battling."
@@ -2776885,7 +2776885,7 @@
      "battle": {
       "name": "Hernan",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        434
       ],
@@ -2777297,7 +2777297,7 @@
    {
     "text": "Jon",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Jon: Black Belts just HAVE to choose Fighting-type Pokemon!"
@@ -2777306,7 +2777306,7 @@
      "battle": {
       "name": "Jon",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        307
       ],
@@ -2777760,7 +2777760,7 @@
    {
     "text": "Mateo",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Mateo: Getting to interact with the locals wherever you go is one of the best parts of traveling."
@@ -2777769,7 +2777769,7 @@
      "battle": {
       "name": "Mateo",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        133
       ],
@@ -2778017,7 +2778017,7 @@
    {
     "text": "Candina",
     "action": "EVENT",
-    "_look": "sheet:kx_beauty.png",
+    "_look": "sheet:b2_c45.png",
     "event": {
      "lines": [
       "Candina: I've taught my Pokemon all sorts of strong moves using TMs, you know!"
@@ -2778026,7 +2778026,7 @@
      "battle": {
       "name": "Candina",
       "class": "MODEL",
-      "sprite": "exdy_beauty.png",
+      "sprite": "b2_socialite.png",
       "team": [
        916,
        404
@@ -2782268,7 +2782268,7 @@
    {
     "text": "Asier",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Asier: Hey there! Hey! I'm hitchhiking! Can I catch a ride on your Pokemon?"
@@ -2782277,7 +2782277,7 @@
      "battle": {
       "name": "Asier",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        590
       ],
@@ -2782558,27 +2782558,27 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Esteban",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Esteban: Once I master the martial arts...what am I supposed to do afterward?!"
@@ -2782587,7 +2782587,7 @@
      "battle": {
       "name": "Esteban",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        447
       ],
@@ -2782868,7 +2782868,7 @@
    {
     "text": "Mireia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Mireia: If I win, you've gotta buy my CD!"
@@ -2782877,7 +2782877,7 @@
      "battle": {
       "name": "Mireia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        52
       ],
@@ -2783271,7 +2783271,7 @@
    {
     "text": "Tristan",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Tristan: I won't lose! In terms of being energetic, anyway!"
@@ -2783280,7 +2783280,7 @@
      "battle": {
       "name": "Tristan",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        757
       ],
@@ -2783336,12 +2783336,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2783477,7 +2783477,7 @@
    {
     "text": "Nicolas",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Nicolas: Ahhhhhh! You scared me! What?! A battle?! Y-yeah, OK! Sure!"
@@ -2783486,7 +2783486,7 @@
      "battle": {
       "name": "Nicolas",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        132
       ],
@@ -2783510,7 +2783510,7 @@
    {
     "text": "Ahmed",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Ahmed: Are you the one who ordered a pizza to be delivered out here?"
@@ -2783519,7 +2783519,7 @@
      "battle": {
       "name": "Ahmed",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        278
       ],
@@ -2783704,7 +2783704,7 @@
    {
     "text": "Oriol",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Oriol: Are you a Pokemon Trainer? Flying Taxi fees are waived for Trainers."
@@ -2783713,7 +2783713,7 @@
      "battle": {
       "name": "Oriol",
       "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        822,
        931
@@ -2786202,7 +2786202,7 @@
    {
     "text": "Sugar-N-Ice",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2786265,12 +2786265,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    [
     {
@@ -2786318,7 +2786318,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_man_1.png",
+     "_look": "sheet:b2_c19.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786342,7 +2786342,7 @@
       "battle": {
        "name": "Iono Fan",
        "class": "PKMN_TRAINER",
-       "sprite": "pokemaniac.png",
+       "sprite": "b2_pokefan_m.png",
        "team": [
         81,
         702
@@ -2786383,7 +2786383,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_beauty.png",
+     "_look": "sheet:b2_c22.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786394,12 +2786394,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    [
     {
@@ -2786411,7 +2786411,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786447,7 +2786447,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_lady.png",
+     "_look": "sheet:b2_c17.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786458,7 +2786458,7 @@
    {
     "text": "Smoochurro",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2786478,7 +2786478,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786514,7 +2786514,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_man_1.png",
+     "_look": "sheet:b2_c19.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786568,7 +2786568,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_beauty.png",
+     "_look": "sheet:b2_c22.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786586,7 +2786586,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_teenager.png",
+     "_look": "sheet:b2_c10.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786604,7 +2786604,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:b2_c15.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786615,7 +2786615,7 @@
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2786635,7 +2786635,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_teenager.png",
+     "_look": "sheet:b2_c10.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786671,7 +2786671,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786689,7 +2786689,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_woman_1.png",
+     "_look": "sheet:b2_c21.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_1",
@@ -2786865,7 +2786865,7 @@
    {
     "text": "Sugar-N-Ice",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2786910,7 +2786910,7 @@
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2786930,7 +2786930,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787122,7 +2787122,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_man_1.png",
+     "_look": "sheet:b2_c19.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787140,7 +2787140,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787158,7 +2787158,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787176,7 +2787176,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787194,7 +2787194,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_teenager.png",
+     "_look": "sheet:b2_c10.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787212,7 +2787212,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_beauty.png",
+     "_look": "sheet:b2_c22.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787230,7 +2787230,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2787410,7 +2787410,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787428,7 +2787428,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_man_1.png",
+     "_look": "sheet:b2_c19.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787487,7 +2787487,7 @@
    {
     "text": "Sugar-N-Ice",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2787523,7 +2787523,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_woman_1.png",
+     "_look": "sheet:b2_c21.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787541,7 +2787541,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787591,7 +2787591,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787695,7 +2787695,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_beauty.png",
+     "_look": "sheet:b2_c22.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787713,7 +2787713,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_teenager.png",
+     "_look": "sheet:b2_c10.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787731,7 +2787731,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:b2_c15.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787774,7 +2787774,7 @@
       "battle": {
        "name": "Iono Fan",
        "class": "PKMN_TRAINER",
-       "sprite": "pokemaniac.png",
+       "sprite": "b2_pokefan_m.png",
        "team": [
         602,
         180
@@ -2787831,7 +2787831,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:kx_man_1.png",
+     "_look": "sheet:b2_c19.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787883,7 +2787883,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_c20.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2787901,7 +2787901,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:kx_teenager.png",
+     "_look": "sheet:b2_c10.png",
      "no_tag": true,
      "condition": [
       "pd_iono_signup",
@@ -2788024,7 +2788024,7 @@
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2788069,7 +2788069,7 @@
    {
     "text": "Smoochurro",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2788082,22 +2788082,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    }
   ],
   "edge_to": {
@@ -2788464,7 +2788464,7 @@
          "Receptionist: Welcome to the Levincia Gym! Oh - your friend over there's been waiting for you."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_nemona_3",
         "not:pd_iono_signup"
@@ -2788473,7 +2788473,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_nemona_3",
         "not:pd_iono_signup"
@@ -2788490,7 +2788490,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_iono_signup",
         "not:pd_iono_test"
@@ -2788523,7 +2788523,7 @@
          "Receptionist: Iono's on the battle court on the bridge. Good luck!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_iono_test"
        ]
@@ -2788677,7 +2788677,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2788728,7 +2788728,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2788787,7 +2788787,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2788869,7 +2788869,7 @@
      {
       "text": "Jade Palace Garden",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "chinese",
@@ -2788951,7 +2788951,7 @@
      {
       "text": "Barato's",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "family",
@@ -2789033,7 +2789033,7 @@
      {
       "text": "Gastronome En Famille",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "french",
@@ -2789115,7 +2789115,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2789197,7 +2789197,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2789279,7 +2789279,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2789361,7 +2789361,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2789443,7 +2789443,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2789525,7 +2789525,7 @@
      {
       "text": "Sushi High Roller",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sushi",
@@ -2789607,7 +2789607,7 @@
      {
       "text": "Sushi High Roller",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sushi",
@@ -2789689,7 +2789689,7 @@
      {
       "text": "Sushi High Roller",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sushi",
@@ -2789748,7 +2789748,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2789807,7 +2789807,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2789863,7 +2789863,7 @@
      {
       "text": "Chansey Supply",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Chansey Supply! Have a look around."
@@ -2789959,7 +2789959,7 @@
      {
       "text": "Delibird Presents",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Delibird Presents! Have a look around."
@@ -2790075,7 +2790075,7 @@
      {
       "text": "Delibird Presents",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Delibird Presents! Have a look around."
@@ -2790198,7 +2790198,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2790411,47 +2790411,47 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2790464,7 +2790464,7 @@
    {
     "text": "Sugar-N-Ice",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2791035,7 +2791035,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2791094,7 +2791094,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2793217,7 +2793217,7 @@
    {
     "text": "Abel",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Abel: All right! Just one bout! This'll be a good warm-up before I head to the work site!"
@@ -2793226,7 +2793226,7 @@
      "battle": {
       "name": "Abel",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        924
       ],
@@ -2793506,7 +2793506,7 @@
    {
     "text": "Javier",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Javier: My work is my reason for living! It's something that's worth doing, and it gives me purpose!"
@@ -2793515,7 +2793515,7 @@
      "battle": {
       "name": "Javier",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        479
       ],
@@ -2794348,7 +2794348,7 @@
    {
     "text": "Laia",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Laia: Pop quiz! What should I throw if I want to start a battle?"
@@ -2794357,7 +2794357,7 @@
      "battle": {
       "name": "Laia",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        840
       ],
@@ -2794701,7 +2794701,7 @@
    {
     "text": "Saul",
     "action": "EVENT",
-    "_look": "sheet:hg_waiter.png",
+    "_look": "sheet:b2_c42.png",
     "event": {
      "lines": [
       "Saul: To be a waiter is to wait. I'll wait for the perfect moment to take care of you!"
@@ -2794710,7 +2794710,7 @@
      "battle": {
       "name": "Saul",
       "class": "WAITER",
-      "sprite": "exdy_waiter.png",
+      "sprite": "b2_waiter.png",
       "team": [
        447
       ],
@@ -2794750,17 +2794750,17 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2794781,7 +2794781,7 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2794834,7 +2794834,7 @@
    {
     "text": "Mario",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Mario: Are you the client? Did you manage to bring the, ah, sample that I contacted you about?"
@@ -2794843,7 +2794843,7 @@
      "battle": {
       "name": "Mario",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        198,
        453,
@@ -2795064,7 +2795064,7 @@
    {
     "text": "Eleonor",
     "action": "EVENT",
-    "_look": "sheet:hg_waiter.png",
+    "_look": "sheet:b2_c66.png",
     "event": {
      "lines": [
       "Eleonor: Oh-ho-ho-ho-ho-hooo! Get ready to see a real chef at work!"
@@ -2795073,7 +2795073,7 @@
      "battle": {
       "name": "Eleonor",
       "class": "CHEF",
-      "sprite": "exdy_chef.png",
+      "sprite": "b2_baker.png",
       "team": [
        79
       ],
@@ -2795225,7 +2795225,7 @@
    {
     "text": "Pablo",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Pablo: What powers our Flying Taxis? Squawkabilly's plucky spirit!"
@@ -2795234,7 +2795234,7 @@
      "battle": {
       "name": "Pablo",
       "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        931
       ],
@@ -2795306,7 +2795306,7 @@
    {
     "text": "Salvador",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c69.png",
     "event": {
      "lines": [
       "Salvador: Enjoying your day off? 'Cause I am!"
@@ -2795315,7 +2795315,7 @@
      "battle": {
       "name": "Salvador",
       "class": "JANITOR",
-      "sprite": "janitor.png",
+      "sprite": "b2_janitor.png",
       "team": [
        747
       ],
@@ -2795435,7 +2795435,7 @@
    {
     "text": "Isabella",
     "action": "EVENT",
-    "_look": "sheet:kx_waitress.png",
+    "_look": "sheet:b2_c43.png",
     "event": {
      "lines": [
       "Isabella: If you lose to me, your bill will be 1,000,000!"
@@ -2795444,7 +2795444,7 @@
      "battle": {
       "name": "Isabella",
       "class": "WAITRESS",
-      "sprite": "exdy_waitress.png",
+      "sprite": "b2_waitress.png",
       "team": [
        54
       ],
@@ -2801477,7 +2801477,7 @@
    {
     "text": "Rebeca",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Rebeca: We Dragon Tamers are wielders of dragon Pokemon!"
@@ -2801486,7 +2801486,7 @@
      "battle": {
       "name": "Rebeca",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        690,
        333,
@@ -2801530,7 +2801530,7 @@
    {
     "text": "Jonathan",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Jonathan: I want to be like the wind and travel across the whole wide world!"
@@ -2801539,7 +2801539,7 @@
      "battle": {
       "name": "Jonathan",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        585,
        234
@@ -2801632,7 +2801632,7 @@
    {
     "text": "Cristian",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Cristian: I don't wanna do my job! No!"
@@ -2801641,7 +2801641,7 @@
      "battle": {
       "name": "Cristian",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        707
       ],
@@ -2801826,22 +2801826,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Beatriz",
@@ -2801928,7 +2801928,7 @@
    {
     "text": "Arturo",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Arturo: Have you been to the Great Crater of Paldea?"
@@ -2801937,7 +2801937,7 @@
      "battle": {
       "name": "Arturo",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        551
       ],
@@ -2801993,7 +2801993,7 @@
    {
     "text": "Omar",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Omar: Gah! Where'd you come from?! I was singing to myself thinking there was no one around!"
@@ -2802002,7 +2802002,7 @@
      "battle": {
       "name": "Omar",
       "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        965
       ],
@@ -2806674,7 +2806674,7 @@
    {
     "text": "Marta",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Marta: Did you talk to me because you thought I'd use Dragon-type Pokemon?"
@@ -2806683,7 +2806683,7 @@
      "battle": {
       "name": "Marta",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        842
       ],
@@ -2806931,7 +2806931,7 @@
    {
     "text": "Cristobal",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Cristobal: My baby is due any day now! I gotta get serious!"
@@ -2806940,7 +2806940,7 @@
      "battle": {
       "name": "Cristobal",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        97
       ],
@@ -2807737,17 +2807737,17 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2807768,7 +2807768,7 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2808030,7 +2808030,7 @@
    {
     "text": "Dario",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Dario: Want to help my newly evolved Pokemon with some target practice?"
@@ -2808039,7 +2808039,7 @@
      "battle": {
       "name": "Dario",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        130
       ],
@@ -2808399,7 +2808399,7 @@
    {
     "text": "Oliver",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Oliver: I'll show you how strong and sturdy Steel-type Pokemon can be!"
@@ -2808408,7 +2808408,7 @@
      "battle": {
       "name": "Oliver",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        965
       ],
@@ -2808432,7 +2808432,7 @@
    {
     "text": "Angela",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Angela: Do you think people can go hiking in mines?"
@@ -2808441,7 +2808441,7 @@
      "battle": {
       "name": "Angela",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        194
       ],
@@ -2808660,7 +2808660,7 @@
    {
     "text": "Herminio",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Herminio: Harsh landscapes like this are the best for good-quality training!"
@@ -2808669,7 +2808669,7 @@
      "battle": {
       "name": "Herminio",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        297
       ],
@@ -2808741,7 +2808741,7 @@
    {
     "text": "Efren",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Efren: Area Three of the East Province is a mining belt! We dig, dig, dig for metals!"
@@ -2808750,7 +2808750,7 @@
      "battle": {
       "name": "Efren",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        874
       ],
@@ -2809062,7 +2809062,7 @@
    {
     "text": "Lidia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Lidia: Are you a fan of sad songs? Or not so much? My personal opinion is...they're OK, I guess!"
@@ -2809071,7 +2809071,7 @@
      "battle": {
       "name": "Lidia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        402
       ],
@@ -2809306,7 +2809306,7 @@
    {
     "text": "Celia",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Celia: I want to battle someone with serious moxie! Are you that someone?"
@@ -2809315,7 +2809315,7 @@
      "battle": {
       "name": "Celia",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        933,
        297,
@@ -2809651,7 +2809651,7 @@
    {
     "text": "Lander",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Lander: Come on! Let's have a battle of luck!"
@@ -2809660,7 +2809660,7 @@
      "battle": {
       "name": "Lander",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        859
       ],
@@ -2810231,7 +2810231,7 @@
    {
     "text": "Eva",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Eva: Are you a student, child? Allow me to test your abilities!"
@@ -2810240,7 +2810240,7 @@
      "battle": {
       "name": "Eva",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        841
       ],
@@ -2814144,22 +2814144,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2814552,22 +2814552,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2815600,7 +2815600,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_kofu_wallet"
        ],
@@ -2815621,7 +2815621,7 @@
          "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_kofu_wallet",
         "not:pd_kofu_test"
@@ -2815635,7 +2815635,7 @@
          "Receptionist: Kofu's back! He's waiting for you on the battle court."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_kofu_test",
         "not:pd_kofu"
@@ -2815649,7 +2815649,7 @@
          "Receptionist: Congratulations on the Water Badge!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_kofu"
        ]
@@ -2815709,7 +2815709,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2815783,7 +2815783,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2815865,7 +2815865,7 @@
      {
       "text": "Gastronome En Famille",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "french",
@@ -2815924,7 +2815924,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2815980,7 +2815980,7 @@
      {
       "text": "Delibird Presents",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Delibird Presents! Have a look around."
@@ -2816100,7 +2816100,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2816156,7 +2816156,7 @@
      {
       "text": "Chansey Supply",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Chansey Supply! Have a look around."
@@ -2816278,7 +2816278,7 @@
      {
       "text": "Jade Palace Garden",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "chinese",
@@ -2816360,7 +2816360,7 @@
      {
       "text": "Jade Palace Garden",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "chinese",
@@ -2816419,7 +2816419,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2816475,7 +2816475,7 @@
      {
       "text": "Delibird Presents",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Delibird Presents! Have a look around."
@@ -2816750,22 +2816750,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2816872,7 +2816872,7 @@
        "Auctioneer: Today's big lot: legendary wakame, all the way from Hoenn!"
       ]
      },
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "condition": [
       "not:pd_kofu_hugo"
      ]
@@ -2816880,7 +2816880,7 @@
     {
      "text": "Auctioneer",
      "action": "EVENT",
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "condition": [
       "pd_kofu_hugo",
       "not:pd_kofu_auction"
@@ -2816934,7 +2816934,7 @@
        "Auctioneer: Thanks for bidding! Come back for the next lot."
       ]
      },
-     "_look": "sheet:kx_man_2.png",
+     "_look": "sheet:b2_c18.png",
      "condition": [
       "pd_kofu_auction"
      ]
@@ -2820389,7 +2820389,7 @@
    {
     "text": "Gregorio",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Gregorio: Why is the Great Crater of Paldea off-limits, I wonder?"
@@ -2820398,7 +2820398,7 @@
      "battle": {
       "name": "Gregorio",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        147
       ],
@@ -2820507,7 +2820507,7 @@
    {
     "text": "Fabio",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Fabio: Kofu, the Cascarrafa Gym Leader, is quite strong!"
@@ -2820516,7 +2820516,7 @@
      "battle": {
       "name": "Fabio",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        701
       ],
@@ -2820764,7 +2820764,7 @@
    {
     "text": "Claudia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Claudia: I've got a guitar that doesn't make a sound!"
@@ -2820773,7 +2820773,7 @@
      "battle": {
       "name": "Claudia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        585,
        40
@@ -2820815,7 +2820815,7 @@
    {
     "text": "Renardo",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Renardo: There was a weird Pokemon! There was a weird Pokemon!"
@@ -2820824,7 +2820824,7 @@
      "battle": {
       "name": "Renardo",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        88
       ],
@@ -2820929,7 +2820929,7 @@
    {
     "text": "Elias",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Elias: Yaaa! Huagh?! Hey, how'd you get up here?!"
@@ -2820938,7 +2820938,7 @@
      "battle": {
       "name": "Elias",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        286,
        214
@@ -2821233,7 +2821233,7 @@
    {
     "text": "Beltran",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Beltran: If you shorten pants, do you get a pan?"
@@ -2821242,7 +2821242,7 @@
      "battle": {
       "name": "Beltran",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        418
       ],
@@ -2825795,7 +2825795,7 @@
    {
     "text": "Mikel",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Mikel: You want to see my strong and rare Pokemon, don't you? DON'T YOU?"
@@ -2825804,7 +2825804,7 @@
      "battle": {
       "name": "Mikel",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        935,
        442
@@ -2825862,7 +2825862,7 @@
    {
     "text": "Virginia",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Virginia: I want power!"
@@ -2825871,7 +2825871,7 @@
      "battle": {
       "name": "Virginia",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        444
       ],
@@ -2826055,7 +2826055,7 @@
    {
     "text": "Aina",
     "action": "EVENT",
-    "_look": "sheet:kx_waitress.png",
+    "_look": "sheet:b2_c43.png",
     "event": {
      "lines": [
       "Aina: Welcome to the outdoor cafe! Our special today is the taste of defeat—coming right up!"
@@ -2826064,7 +2826064,7 @@
      "battle": {
       "name": "Aina",
       "class": "WAITRESS",
-      "sprite": "exdy_waitress.png",
+      "sprite": "b2_waitress.png",
       "team": [
        281
       ],
@@ -2826120,7 +2826120,7 @@
    {
     "text": "Juan",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Juan: I prefer the indoors, but I came here to see this amazing sight."
@@ -2826129,7 +2826129,7 @@
      "battle": {
       "name": "Juan",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        180
       ],
@@ -2826457,7 +2826457,7 @@
    {
     "text": "Fatima",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Fatima: Mountains are a top spot in my book...because they're so high up! Get it?"
@@ -2826466,7 +2826466,7 @@
      "battle": {
       "name": "Fatima",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        203
       ],
@@ -2826794,7 +2826794,7 @@
    {
     "text": "Joaquin",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Joaquin: If I win, can you help me by making my deliveries in my stead?"
@@ -2826803,7 +2826803,7 @@
      "battle": {
       "name": "Joaquin",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        627
       ],
@@ -2830016,7 +2830016,7 @@
    {
     "text": "Pol",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Pol: You wouldn't happen to know the address for the Team Star Poison crew's base, would you?"
@@ -2830025,7 +2830025,7 @@
      "battle": {
       "name": "Pol",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        279
       ],
@@ -2831319,7 +2831319,7 @@
    {
     "text": "Sugar-N-Ice",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2831332,7 +2831332,7 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    [
     {
@@ -2831420,7 +2831420,7 @@
    {
     "text": "Kanto Crepes",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2831464,17 +2831464,17 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    [
     {
@@ -2831774,7 +2831774,7 @@
    {
     "text": "Smoochurro",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "world": "meals",
      "meal": "patisserie",
@@ -2831787,7 +2831787,7 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2831808,17 +2831808,17 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2832920,7 +2832920,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_larry_signup"
        ],
@@ -2832941,7 +2832941,7 @@
          "Receptionist: The Treasure Eatery's just east of here. Good luck with the order!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_larry_signup",
         "not:pd_larry"
@@ -2832955,7 +2832955,7 @@
          "Receptionist: Congratulations on the Normal Badge!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_larry"
        ]
@@ -2833034,7 +2833034,7 @@
      {
       "text": "Jade Palace Garden",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "chinese",
@@ -2833116,7 +2833116,7 @@
      {
       "text": "Jade Palace Garden",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "chinese",
@@ -2833175,7 +2833175,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2833234,7 +2833234,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2833293,7 +2833293,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2833352,7 +2833352,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2833411,7 +2833411,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2833474,7 +2833474,7 @@
         "Clerk: (Making sandwiches isn't open yet - come back another time!)"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "edge_to": {},
@@ -2833548,7 +2833548,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2833630,7 +2833630,7 @@
      {
       "text": "Go-For-Broke Grill",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "spanish bar",
@@ -2833712,7 +2833712,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2833794,7 +2833794,7 @@
      {
       "text": "Seafood Fresco",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "seafood",
@@ -2833876,7 +2833876,7 @@
      {
       "text": "Gastronome En Famille",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "french",
@@ -2833958,7 +2833958,7 @@
      {
       "text": "Gastronome En Famille",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "french",
@@ -2834040,7 +2834040,7 @@
      {
       "text": "Sushi High Roller",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sushi",
@@ -2834204,7 +2834204,7 @@
       {
        "text": "Regular",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "pd_larry_signup"
        ],
@@ -2834224,7 +2834224,7 @@
          "Regular: Best food in Medali, this place."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "not:pd_larry_signup"
        ]
@@ -2834233,7 +2834233,7 @@
      {
       "text": "Treasure Eatery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "treasure eatery",
@@ -2834247,7 +2834247,7 @@
       {
        "text": "Waiter",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_larry_signup",
         "not:pd_larry_menu"
@@ -2834317,7 +2834317,7 @@
          "Waiter: Larry's at the back table. Bon appetit!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_larry_menu",
         "not:pd_larry"
@@ -2834331,7 +2834331,7 @@
          "Waiter: Come back anytime!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_larry_signup"
        ]
@@ -2834344,7 +2834344,7 @@
          "Waiter: Come back anytime!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_larry"
        ]
@@ -2834547,22 +2834547,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2834677,7 +2834677,7 @@
        "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:b2_c56.png",
      "condition": [
       "not:pd_ryme_signup"
      ]
@@ -2834685,7 +2834685,7 @@
     {
      "text": "MC Sledge",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:b2_c56.png",
      "condition": [
       "pd_ryme_signup",
       "not:pd_ryme_3"
@@ -2834769,7 +2834769,7 @@
         "battle": {
          "name": "Gym Trainer MC Sledge",
          "class": "PKMN_TRAINER",
-         "sprite": "rocker.png",
+         "sprite": "b2_musician.png",
          "team": [
           302,
           426
@@ -2834805,7 +2834805,7 @@
        "MC Sledge: Ryme's on! Make some noise!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:b2_c56.png",
      "condition": [
       "pd_ryme_3"
      ]
@@ -2835094,7 +2835094,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_ryme_signup"
        ],
@@ -2835114,7 +2835114,7 @@
          "Receptionist: The stage is just outside. Break a leg!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_ryme_signup",
         "not:pd_ryme"
@@ -2835128,7 +2835128,7 @@
          "Receptionist: Congratulations on the Ghost Badge!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_ryme"
        ]
@@ -2835243,7 +2835243,7 @@
      {
       "text": "Sushi High Roller",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sushi",
@@ -2835299,7 +2835299,7 @@
      {
       "text": "Chansey Supply",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Clerk: Welcome to Chansey Supply! Have a look around."
@@ -2835398,7 +2835398,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2835866,7 +2835866,7 @@
    {
     "text": "Leire",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Leire: Hey, you! You're not treatin' the mountain with the respect it deserves!"
@@ -2835875,7 +2835875,7 @@
      "battle": {
       "name": "Leire",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        740
       ],
@@ -2836157,7 +2836157,7 @@
    {
     "text": "Andre",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Andre: In cold places like this, my life gets a bit easier!"
@@ -2836166,7 +2836166,7 @@
      "battle": {
       "name": "Andre",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        823
       ],
@@ -2836206,7 +2836206,7 @@
    {
     "text": "Helena",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Helena: Hey there! Want me ta tell ya the best thing 'bout the snowy peaks?"
@@ -2836215,7 +2836215,7 @@
      "battle": {
       "name": "Helena",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        423,
        423
@@ -2836241,7 +2836241,7 @@
    {
     "text": "Mar",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Mar: If I had to pick between the hike up a mountain and the hike down...the hike down's more fun!"
@@ -2836250,7 +2836250,7 @@
      "battle": {
       "name": "Mar",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        750
       ],
@@ -2836611,12 +2836611,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2836653,12 +2836653,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2836920,7 +2836920,7 @@
    {
     "text": "Sara",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Sara: I heard that Ryme, the world-famous rapper, is having a concert over in Montenevera!"
@@ -2836929,7 +2836929,7 @@
      "battle": {
       "name": "Sara",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        849
       ],
@@ -2838766,7 +2838766,7 @@
    {
     "text": "Nil",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Nil: A backpacker's only weakness is Steel-type moves!"
@@ -2838775,7 +2838775,7 @@
      "battle": {
       "name": "Nil",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        470,
        981
@@ -2838881,7 +2838881,7 @@
    {
     "text": "Estela",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Estela: Hey, you talked to me! Thanks. Now let's battle!"
@@ -2838890,7 +2838890,7 @@
      "battle": {
       "name": "Estela",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        340
       ],
@@ -2839090,7 +2839090,7 @@
    {
     "text": "Alfonso",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Alfonso: I need to make a delivery to Medali's battle court!"
@@ -2839099,7 +2839099,7 @@
      "battle": {
       "name": "Alfonso",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        334,
        673,
@@ -2839159,7 +2839159,7 @@
    {
     "text": "Daniel",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c52.png",
     "event": {
      "lines": [
       "Daniel: Right! I've made up my mind! I'll go to work if I win this battle!"
@@ -2839168,7 +2839168,7 @@
      "battle": {
       "name": "Daniel",
       "class": "BUSINESSMAN",
-      "sprite": "sd_officeworker.png",
+      "sprite": "b2_clerk_m.png",
       "team": [
        215,
        335
@@ -2839707,7 +2839707,7 @@
    {
     "text": "Ander",
     "action": "EVENT",
-    "_look": "sheet:hg_waiter.png",
+    "_look": "sheet:b2_c42.png",
     "event": {
      "lines": [
       "Ander: You seem to have a discerning eye. Have a look at the cutest Pokemon there is!"
@@ -2839716,7 +2839716,7 @@
      "battle": {
       "name": "Ander",
       "class": "WAITER",
-      "sprite": "exdy_waiter.png",
+      "sprite": "b2_waiter.png",
       "team": [
        712
       ],
@@ -2839852,7 +2839852,7 @@
    {
     "text": "Tomas",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c69.png",
     "event": {
      "lines": [
       "Tomas: Could you be...what I'm here to clean up?"
@@ -2839861,7 +2839861,7 @@
      "battle": {
       "name": "Tomas",
       "class": "JANITOR",
-      "sprite": "janitor.png",
+      "sprite": "b2_janitor.png",
       "team": [
        317
       ],
@@ -2839917,7 +2839917,7 @@
    {
     "text": "Salma",
     "action": "EVENT",
-    "_look": "sheet:kx_beauty.png",
+    "_look": "sheet:b2_c45.png",
     "event": {
      "lines": [
       "Salma: I will show you the illusion of the century!"
@@ -2839926,7 +2839926,7 @@
      "battle": {
       "name": "Salma",
       "class": "MODEL",
-      "sprite": "exdy_beauty.png",
+      "sprite": "b2_socialite.png",
       "team": [
        570,
        426
@@ -2839952,7 +2839952,7 @@
    {
     "text": "Elsa",
     "action": "EVENT",
-    "_look": "sheet:kx_waitress.png",
+    "_look": "sheet:b2_c43.png",
     "event": {
      "lines": [
       "Elsa: Hee hee hee! I'm kinda the main attraction at my cafe!"
@@ -2839961,7 +2839961,7 @@
      "battle": {
       "name": "Elsa",
       "class": "WAITRESS",
-      "sprite": "exdy_waitress.png",
+      "sprite": "b2_waitress.png",
       "team": [
        53
       ],
@@ -2840482,7 +2840482,7 @@
    {
     "text": "Isaac",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Isaac: They say there's a tunnel around here that leads into the Great Crater of Paldea!"
@@ -2840491,7 +2840491,7 @@
      "battle": {
       "name": "Isaac",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        82
       ],
@@ -2840515,7 +2840515,7 @@
    {
     "text": "Sheila",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Sheila: Wanna know the cutest Pokemon of them all? 'Cause I'm gonna tell you!"
@@ -2840524,7 +2840524,7 @@
      "battle": {
       "name": "Sheila",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        922
       ],
@@ -2844065,7 +2844065,7 @@
    {
     "text": "Edgar",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Edgar: I twisted my ankle climbing over some rocks. Maybe a battle will distract me from the pain!"
@@ -2844074,7 +2844074,7 @@
      "battle": {
       "name": "Edgar",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        225
       ],
@@ -2844114,7 +2844114,7 @@
    {
     "text": "Nancy",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Nancy: White snow all around... ♪ I cross paths with a schoolkid... ♪ Argh, I can't come up with the last line!"
@@ -2844123,7 +2844123,7 @@
      "battle": {
       "name": "Nancy",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        844
       ],
@@ -2844371,7 +2844371,7 @@
    {
     "text": "Julia",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Julia: Glaseado Mountain has such nice, fresh air! I can sing so well up here!"
@@ -2844380,7 +2844380,7 @@
      "battle": {
       "name": "Julia",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        849
       ],
@@ -2844532,22 +2844532,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2844728,7 +2844728,7 @@
    {
     "text": "Anna",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Anna: You ought to be careful. There's no shortage of strong Trainers in these parts."
@@ -2844737,7 +2844737,7 @@
      "battle": {
       "name": "Anna",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        148
       ],
@@ -2844777,7 +2844777,7 @@
    {
     "text": "Marcos",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Marcos: I've got three Gym Badges, but I failed the interview at the Pokemon League!"
@@ -2844786,7 +2844786,7 @@
      "battle": {
       "name": "Marcos",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        923
       ],
@@ -2844874,7 +2844874,7 @@
    {
     "text": "Martin",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Martin: 'Sup! Wild Bull Transport, at your service! What say we have a quick battle?"
@@ -2844883,7 +2844883,7 @@
      "battle": {
       "name": "Martin",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        128
       ],
@@ -2845697,7 +2845697,7 @@
    {
     "text": "Carolina",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Carolina: What is art? I...I don't even know anymore."
@@ -2845706,7 +2845706,7 @@
      "battle": {
       "name": "Carolina",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        671,
        779,
@@ -2846530,7 +2846530,7 @@
    {
     "text": "Tania",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Tania: I'm going to use snow to make art! That's why I came up here!"
@@ -2846539,7 +2846539,7 @@
      "battle": {
       "name": "Tania",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        457,
        478
@@ -2846789,7 +2846789,7 @@
    {
     "text": "Roger",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Roger: All opponents will meet my fists of fury! KAPOW! KABLAM!"
@@ -2846798,7 +2846798,7 @@
      "battle": {
       "name": "Roger",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        57
       ],
@@ -2846998,7 +2846998,7 @@
    {
     "text": "Luisa",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Luisa: I come to harsh environments like this to train my body and soul. That's just my style!"
@@ -2847007,7 +2847007,7 @@
      "battle": {
       "name": "Luisa",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        997
       ],
@@ -2847095,7 +2847095,7 @@
    {
     "text": "Sayid",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Sayid: If you clear your mind of all worldly thoughts, even fire will feel cool!"
@@ -2847104,7 +2847104,7 @@
      "battle": {
       "name": "Sayid",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        308
       ],
@@ -2850219,7 +2850219,7 @@
        "Emily: Practice with Dendra first, then we'll battle."
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c184.png",
      "condition": [
       "not:pd_tulip_1"
      ]
@@ -2850227,7 +2850227,7 @@
     {
      "text": "Emily",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c184.png",
      "event": {
       "flag": "pd_tulip_2",
       "heal": true,
@@ -2850237,7 +2850237,7 @@
       "battle": {
        "name": "Gym Trainer Emily",
        "class": "PKMN_TRAINER",
-       "sprite": "psychic_f.png",
+       "sprite": "b2_psychic_f.png",
        "team": [
         575,
         281
@@ -2850273,7 +2850273,7 @@
        "Emily: Keep those feelings flowing!"
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c184.png",
      "condition": [
       "pd_tulip_2"
      ]
@@ -2850512,7 +2850512,7 @@
        "Rafael: Finish the whole practice, then come see me."
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c183.png",
      "condition": [
       "not:pd_tulip_3"
      ]
@@ -2850520,7 +2850520,7 @@
     {
      "text": "Rafael",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c183.png",
      "event": {
       "flag": "pd_tulip_4",
       "heal": true,
@@ -2850530,7 +2850530,7 @@
       "battle": {
        "name": "Gym Trainer Rafael",
        "class": "PKMN_TRAINER",
-       "sprite": "psychic_m.png",
+       "sprite": "b2_psychic_m.png",
        "team": [
         326,
         876,
@@ -2850568,7 +2850568,7 @@
        "Rafael: Tulip will love your colors."
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:b2_c183.png",
      "condition": [
       "pd_tulip_4"
      ]
@@ -2850577,22 +2850577,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    [
     {
@@ -2850714,7 +2850714,7 @@
    {
     "text": "Izan",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Izan: I built up these muscles by many trips to the gym! My brilliant brawn will surely lead me to victory!"
@@ -2850723,7 +2850723,7 @@
      "battle": {
       "name": "Izan",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        966
       ],
@@ -2851921,7 +2851921,7 @@
          "Receptionist: Welcome to the Alfornada Gym! A friend of yours is waiting just outside."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_ryme",
         "not:pd_nemona_7"
@@ -2851930,7 +2851930,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_nemona_7",
         "not:pd_tulip_signup"
@@ -2851951,7 +2851951,7 @@
          "Receptionist: Welcome to the Alfornada Gym! Come back once you've six Badges."
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "not:pd_ryme"
        ]
@@ -2851964,7 +2851964,7 @@
          "Receptionist: Dendra's in the field east of the Gym. Good luck!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_tulip_signup",
         "not:pd_tulip"
@@ -2851978,7 +2851978,7 @@
          "Receptionist: Congratulations on the Psychic Badge!"
         ]
        },
-       "_look": "sheet:kx_clerk.png",
+       "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_tulip"
        ]
@@ -2852034,7 +2852034,7 @@
      {
       "text": "Every Wich Way",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "sandwich",
@@ -2852093,7 +2852093,7 @@
      {
       "text": "Artisan Bakery",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "bakery",
@@ -2852152,7 +2852152,7 @@
      {
       "text": "Seabreeze Cafe",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "cafe",
@@ -2852234,7 +2852234,7 @@
      {
       "text": "Gastronome En Famille",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "world": "meals",
        "meal": "french",
@@ -2854384,7 +2854384,7 @@
    {
     "text": "Domingo",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Domingo: Let me see your future. Let's see if you'll make it out of this cave!"
@@ -2854393,7 +2854393,7 @@
      "battle": {
       "name": "Domingo",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        101
       ],
@@ -2854481,7 +2854481,7 @@
    {
     "text": "Adan",
     "action": "EVENT",
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c11.png",
     "event": {
      "lines": [
       "Adan: I was running after Pokemon and...now I'm completely lost!"
@@ -2854490,7 +2854490,7 @@
      "battle": {
       "name": "Adan",
       "class": "YOUNGSTER",
-      "sprite": "exdy_youngster.png",
+      "sprite": "b2_youngster.png",
       "team": [
        49,
        205
@@ -2854596,7 +2854596,7 @@
    {
     "text": "Tamara",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Tamara: I didn't know there was a Pokemon that could climb these steep slopes with a rider..."
@@ -2854605,7 +2854605,7 @@
      "battle": {
       "name": "Tamara",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        372,
        705,
@@ -2854633,7 +2854633,7 @@
    {
     "text": "Aitor",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Aitor: I swore to myself that I'd make my way to town without riding on my Pokemon."
@@ -2854642,7 +2854642,7 @@
      "battle": {
       "name": "Aitor",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        405
       ],
@@ -2854878,7 +2854878,7 @@
    {
     "text": "Daniela",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Daniela: I'll tell you why I'm so worried about the weather!"
@@ -2854887,7 +2854887,7 @@
      "battle": {
       "name": "Daniela",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        450,
        745
@@ -2855092,7 +2855092,7 @@
    {
     "text": "Joel",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Joel: *huff* *puff* It's so much work to get to town from here!"
@@ -2855101,7 +2855101,7 @@
      "battle": {
       "name": "Joel",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        750
       ],
@@ -2855722,7 +2855722,7 @@
    {
     "text": "Pau",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Pau: Let's have a battle. It'll help me feel less alone and lost."
@@ -2855731,7 +2855731,7 @@
      "battle": {
       "name": "Pau",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        673
       ],
@@ -2855771,7 +2855771,7 @@
    {
     "text": "Rocio",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Rocio: This is an absolute paradise for us hikers!"
@@ -2855780,7 +2855780,7 @@
      "battle": {
       "name": "Rocio",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        947
       ],
@@ -2856164,7 +2856164,7 @@
    {
     "text": "Jacobo",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Jacobo: I lost at the Alfornada Gym so I'm doing some more training."
@@ -2856173,7 +2856173,7 @@
      "battle": {
       "name": "Jacobo",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        766,
        57
@@ -2856471,7 +2856471,7 @@
    {
     "text": "Eric",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "event": {
      "lines": [
       "Eric: A child, out all on your own? Why, you have me worried sick! I've got to get you back to town!"
@@ -2856480,7 +2856480,7 @@
      "battle": {
       "name": "Eric",
       "class": "WORKER",
-      "sprite": "exdy_worker2.png",
+      "sprite": "b2_worker.png",
       "team": [
        26,
        405,
@@ -2856572,12 +2856572,12 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2856630,12 +2856630,12 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2858565,7 +2858565,7 @@
    {
     "text": "Tatiana",
     "action": "EVENT",
-    "_look": "sheet:kx_rising_star_m.png",
+    "_look": "sheet:b2_c297.png",
     "event": {
      "lines": [
       "Tatiana: The power of music can bring joy to the world!"
@@ -2858574,7 +2858574,7 @@
      "battle": {
       "name": "Tatiana",
       "class": "MUSICIAN",
-      "sprite": "b2_musician.png",
+      "sprite": "b2_guitarist.png",
       "team": [
        40,
        402,
@@ -2858714,7 +2858714,7 @@
    {
     "text": "Jordi",
     "action": "EVENT",
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Jordi: I came here to join Team Star!"
@@ -2858723,7 +2858723,7 @@
      "battle": {
       "name": "Jordi",
       "class": "POKEMANIAC",
-      "sprite": "pokemaniac.png",
+      "sprite": "b2_pokefan_m.png",
       "team": [
        636,
        603
@@ -2858765,7 +2858765,7 @@
    {
     "text": "Ester",
     "action": "EVENT",
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c53.png",
     "event": {
      "lines": [
       "Ester: Maybe working at the Pokemon Center near here would be more fun than my current job..."
@@ -2858774,7 +2858774,7 @@
      "battle": {
       "name": "Ester",
       "class": "OFFICE_LADY",
-      "sprite": "sm_officeworkerf.png",
+      "sprite": "b2_clerk_f.png",
       "team": [
        308
       ],
@@ -2858846,7 +2858846,7 @@
    {
     "text": "Desiree",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Desiree: Such beauty, only to be marred by ugly piles of junk! I can't stand it!"
@@ -2858855,7 +2858855,7 @@
      "battle": {
       "name": "Desiree",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        576
       ],
@@ -2858911,22 +2858911,22 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    }
   ],
   "edge_to": {
@@ -2860514,17 +2860514,17 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Item ball",
@@ -2860545,7 +2860545,7 @@
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2861002,7 +2861002,7 @@
    {
     "text": "Blanca",
     "action": "EVENT",
-    "_look": "sheet:kx_artist_f.png",
+    "_look": "sheet:b2_c17.png",
     "event": {
      "lines": [
       "Blanca: These falls are said to be quite famous. I'll help commemorate your visit with a fine battle!"
@@ -2861011,7 +2861011,7 @@
      "battle": {
       "name": "Blanca",
       "class": "ARTIST",
-      "sprite": "exdy_artistf.png",
+      "sprite": "b2_lady.png",
       "team": [
        779,
        671
@@ -2861101,7 +2861101,7 @@
    {
     "text": "Alexia",
     "action": "EVENT",
-    "_look": "sheet:kx_beauty.png",
+    "_look": "sheet:b2_c45.png",
     "event": {
      "lines": [
       "Alexia: I'm super strong! I'll. Show. YOU! ♥"
@@ -2861110,7 +2861110,7 @@
      "battle": {
       "name": "Alexia",
       "class": "MODEL",
-      "sprite": "exdy_beauty.png",
+      "sprite": "b2_socialite.png",
       "team": [
        758,
        873,
@@ -2861172,7 +2861172,7 @@
    {
     "text": "Lola",
     "action": "EVENT",
-    "_look": "sheet:hg_waiter.png",
+    "_look": "sheet:b2_c66.png",
     "event": {
      "lines": [
       "Lola: I came out hunting for bamboo shoots, but I guess I could forage for battles while I'm at it!"
@@ -2861181,7 +2861181,7 @@
      "battle": {
       "name": "Lola",
       "class": "CHEF",
-      "sprite": "exdy_chef.png",
+      "sprite": "b2_baker.png",
       "team": [
        930
       ],
@@ -2861333,7 +2861333,7 @@
    {
     "text": "Fernando",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Fernando: I got my black belt through an online course!"
@@ -2861342,7 +2861342,7 @@
      "battle": {
       "name": "Fernando",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        454,
        128,
@@ -2864083,7 +2864083,7 @@
    {
     "text": "Ignacio",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Ignacio: I've decided my research subject for the day! Allow me to collect some data from YOU!"
@@ -2864092,7 +2864092,7 @@
      "battle": {
       "name": "Ignacio",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        462,
        89,
@@ -2864120,7 +2864120,7 @@
    {
     "text": "Sebastian",
     "action": "EVENT",
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "event": {
      "lines": [
       "Sebastian: I understand! Here! In this freezing land! I've finally come to understand a great truth!"
@@ -2864129,7 +2864129,7 @@
      "battle": {
       "name": "Sebastian",
       "class": "BLACK BELT",
-      "sprite": "exdy_blackbelt.png",
+      "sprite": "b2_black_belt.png",
       "team": [
        448
       ],
@@ -2864201,7 +2864201,7 @@
    {
     "text": "Markel",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c48.png",
     "event": {
      "lines": [
       "Markel: That uniform looks really good on you! Do you think it would look good on me too?"
@@ -2864210,7 +2864210,7 @@
      "battle": {
       "name": "Markel",
       "class": "BACKPACKER",
-      "sprite": "exdy_backpacker.png",
+      "sprite": "b2_backpacker_m.png",
       "team": [
        943,
        134,
@@ -2864318,7 +2864318,7 @@
    {
     "text": "Manuela",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Manuela: This is my spot! If you want to camp, go find a spot of your own!"
@@ -2864327,7 +2864327,7 @@
      "battle": {
       "name": "Manuela",
       "class": "HIKER",
-      "sprite": "hiker.png",
+      "sprite": "b2_hiker.png",
       "team": [
        323,
        702,
@@ -2864774,7 +2864774,7 @@
    {
     "text": "Xabier",
     "action": "EVENT",
-    "_look": "sheet:hg_delivery.png",
+    "_look": "sheet:b2_c68.png",
     "event": {
      "lines": [
       "Xabier: I'm a courier...fan! I just like to dress up like this!"
@@ -2864783,7 +2864783,7 @@
      "battle": {
       "name": "Xabier",
       "class": "COURIER",
-      "sprite": "exdy_worker.png",
+      "sprite": "b2_depot_agent.png",
       "team": [
        398
       ],
@@ -2864988,22 +2864988,22 @@
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Shop",
     "action": "SHOP",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Pokemon Center",
     "action": "HEAL",
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:b2_c78.png"
    },
    {
     "text": "Item ball",
@@ -2865024,7 +2865024,7 @@
    {
     "text": "Elisabet",
     "action": "EVENT",
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c31.png",
     "event": {
      "lines": [
       "Elisabet: I am strong. And so I battle."
@@ -2865033,7 +2865033,7 @@
      "battle": {
       "name": "Elisabet",
       "class": "DRAGON TAMER",
-      "sprite": "dragon_tamer.png",
+      "sprite": "b2_ace_trainer_f.png",
       "team": [
        334
       ],
@@ -2865105,7 +2865105,7 @@
    {
     "text": "Roberto",
     "action": "EVENT",
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "event": {
      "lines": [
       "Roberto: I'm just so sick of research! Help distract me so I can forget about my work for a while!"
@@ -2865114,7 +2865114,7 @@
      "battle": {
       "name": "Roberto",
       "class": "SCIENTIST",
-      "sprite": "exdy_scientist_m.png",
+      "sprite": "b2_scientist_m.png",
       "team": [
        135
       ],
