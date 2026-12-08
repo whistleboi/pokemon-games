@@ -1981,7 +1981,8 @@ _EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 def _emo_menu(flag, poses, right):
     return {"flag": flag, "asks": [[p, list(_EMOS), a] for p, a in poses], "right": right,
-            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"]}
+            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"],
+            "ask": "", "title": "FEELING", "wait": ["Dendra: Take your time - copy me when you're ready."]}
 
 
 TULIP_PRACTICE_1 = _emo_menu("pd_tulip_1", [

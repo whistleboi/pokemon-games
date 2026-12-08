@@ -47,7 +47,7 @@
     "paldea_post_champion": "With Paldea's championship won, all three paths complete, and the Paradox Machine dark forever, you sit with Arven, Penny, and {rival_name} under the stars above Area Zero. {rival_name} grabs your arm. 'You are the best rival I have ever had. I am going to catch up — I promise.' You believe her.",
     "paldea_newgame_intro": [
       "You and Mom have just moved into a seaside cottage in Cabo Poco.",
-      "Tomorrow is your first day at {academy}. Director Clavell is visiting to welcome you!",
+      "You start at {academy} soon, and its Director has come to welcome you!",
       "Mom: Look sharp, {player_name}! The Director is here, and he brought Pokémon!"
     ],
     "paldea_clavell_intro": [

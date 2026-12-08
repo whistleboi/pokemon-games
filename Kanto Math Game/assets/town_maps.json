@@ -2849901,6 +2849901,11 @@
        "wrong": [
         "Dendra: Not quite! Watch closely and copy my feelings exactly.",
         "Dendra: Let's take it from the top!"
+       ],
+       "ask": "",
+       "title": "FEELING",
+       "wait": [
+        "Dendra: Take your time - copy me when you're ready."
        ]
       },
       "lines": [
@@ -2849992,6 +2849997,11 @@
        "wrong": [
         "Dendra: Not quite! Watch closely and copy my feelings exactly.",
         "Dendra: Let's take it from the top!"
+       ],
+       "ask": "",
+       "title": "FEELING",
+       "wait": [
+        "Dendra: Take your time - copy me when you're ready."
        ]
       },
       "lines": [
