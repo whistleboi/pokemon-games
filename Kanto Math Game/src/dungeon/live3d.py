@@ -50,6 +50,7 @@ def _uset(prog, name, value):
         pass
 
 
+CLOUD_SHADOW = (24.0, (0.45, 0.25), 0.85)   # (tiles one picture covers, its drift in tiles a second (x, z), how dark - 12-07)
 SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/smsky.py LOW)
 _SKY_IDX = {}
 
@@ -101,6 +102,10 @@ uniform vec2 fog_range;
 uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
 uniform vec4 cut_cn;     // (the middle x, z; the way to the camera x, z)
 uniform vec2 cut_rl;     // (how far round the middle, tiles; the lowest height cut)
+uniform int cshade_on;   // (12-07, Kalos: the cloud shadows drifting over the ground outdoors - the game's own picture, _cloud_shadow.png)
+uniform sampler2D cshade;
+uniform vec3 cshade_m;   // (its drift x, z (pictures) and how many tiles one picture covers)
+uniform float cshade_k;  // (how dark: 1 = the picture's own grey)
 out vec4 frag_out;
 vec4 color;
 void base() {
@@ -140,6 +145,10 @@ void main() {
         if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
     }
     base();
+    if (cshade_on == 1 && kind != 2 && kind != 3) {   // (white = sunlit; X's picture is 240 grey at its brightest)
+        float s = clamp(texture(cshade, v_wp / cshade_m.z + cshade_m.xy).r / 0.94, 0.0, 1.0);
+        color = vec4(color.rgb * mix(1.0, s, cshade_k), color.a);
+    }
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on == 1) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
@@ -193,6 +202,7 @@ def _context():
             prog = ctx.program(vertex_shader=VERT, fragment_shader=FRAG)
             prog["splat_a"].value, prog["splat_b"].value, prog["layers"].value = 1, 2, 3   # (a terrain part's own units)
             prog["terrain"].value = 0
+            _uset(prog, "cshade", 4)   # (the cloud shadows' own unit)
             _CTX["ctx"], _CTX["prog"], _CTX["mgl"] = ctx, prog, moderngl
         except Exception:
             _CTX["ctx"] = None
@@ -248,7 +258,10 @@ class Scene:
         self.gap_pic = _gp if os.path.exists(_gp) else None   # (12-07, sky batch: <ZONE>_gap.png beside a scene - the game's
         #  own flat backdrop for that one place, fixed to the screen as on the DS, drawn behind it in place of the plain
         #  clear (the dark gap, or a room's black): Platinum's Spear Pillar, its event's red-ring sky (sinnoh_map_tools/psky.py).
-        #  None: as before. render(backdrop=False) and fog keep the plain clear)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        #  None: as before. render(backdrop=False) and fog keep the plain clear)
+        _cs = os.path.join(os.path.dirname(os.path.abspath(path)), "_cloud_shadow.png")
+        self.shade_pic = _cs if os.path.exists(_cs) else None   # (12-07, Jordan: the cloud shadows the game drifts over the ground
+        #  outdoors - Kalos's xy_3d: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
         self.parts = []
         solid, cam_solid = [], []
@@ -840,6 +853,26 @@ class Scene:
         ctx.depth_mask = True
         ctx.enable(_CTX["mgl"].DEPTH_TEST)
 
+    def _cloud_shade(self, ctx, prog, cam, sky):
+        """The cloud shadows drifting over everything outdoors (a scene folder's _cloud_shadow.png, CLOUD_SHADOW), else off."""
+        on = bool(self.shade_pic) and not (self.indoor or cam.get("indoor")) and not self.gap and sky == (150, 190, 235)
+        _uset(prog, "cshade_on", 1 if on else 0)
+        if not on:
+            return
+        key = ("cshade", self.shade_pic)
+        if key not in _CTX:
+            mgl = _CTX["mgl"]
+            img = pygame.image.load(self.shade_pic)
+            tex = ctx.texture(img.get_size(), 4, pygame.image.tobytes(img, "RGBA", False))
+            tex.filter = (mgl.LINEAR, mgl.LINEAR)
+            tex.repeat_x = tex.repeat_y = True
+            _CTX[key] = tex
+        tiles, (wx, wz), k = CLOUD_SHADOW
+        t = float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0
+        _CTX[key].use(4)
+        _uset(prog, "cshade_m", ((-wx * t / tiles) % 1.0, (-wz * t / tiles) % 1.0, float(tiles)))
+        _uset(prog, "cshade_k", float(k))
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -898,6 +931,7 @@ class Scene:
             _uset(prog, "cut_on", 0)
             self._draw_gap_pic(ctx, prog, size)
         prog["mvp"].write(mvp.T.astype("f4").tobytes())
+        self._cloud_shade(ctx, prog, cam, sky)
         prog["fog_on"].value = 1 if fog else 0
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])
