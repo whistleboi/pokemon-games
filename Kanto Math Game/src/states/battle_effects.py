@@ -136,11 +136,12 @@ class MoveEffects:
         t = self.field().get("terrain")
         return t[0] if t else None
 
-    def set_terrain(self, kind):
-        """A terrain for 5 turns (a move, or a Surge ability). Returns its lines."""
+    def set_terrain(self, kind, user=None):
+        """A terrain for 5 turns (a move, or a Surge ability), 8 when its user holds a Terrain Extender (Galar 12-07).
+        Returns its lines."""
         if self.terrain() == kind:
             return ["But it failed!"]
-        self.field()["terrain"] = (kind, 5)
+        self.field()["terrain"] = (kind, 8 if user is not None and self.held(user) == "TERRAIN_EXTENDER" else 5)
         return [next(t[1] for t in TERRAINS.values() if t[0] == kind)] + self.held_seeds_all()   # (a terrain seed: 12-02)
 
     def terrain_power_mult(self, attacker, defender, d):
@@ -332,7 +333,7 @@ class MoveEffects:
             team = "Your team" if attacker is self.player_pokemon else "The foe's team"
             return [f"{team} is covered by {label}!" if key != "tailwind" else f"The tailwind blew from behind {team.lower()}!"]
         if name in TERRAINS:
-            return self.set_terrain(TERRAINS[name][0])
+            return self.set_terrain(TERRAINS[name][0], attacker)
         if name in ("POWER-SWAP", "GUARD-SWAP"):
             stats = ("ATTACK", "SPATK") if name == "POWER-SWAP" else ("DEFENSE", "SPDEF")
             mine, theirs = self.stages(attacker), self.stages(defender)

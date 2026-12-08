@@ -1,0 +1,250 @@
+# The Crown Tundra's Dynamax Adventure, the Max Lair (Galar 12-07: src/world/max_lair.py + src/states/max_lair.py; Shield's
+# table in assets/galar_max_lair.json): the desk, the rental, the partners and their picks, the path map, a Dynamax battle
+# with the run's shared knockouts, the catch and swap, a lost run, the one you keep. Lean: no battle is fought out.
+#   bash dev/checks/run.sh galar_max_lair
+import json, os
+from src.world import max_lair as ml
+from src.states import max_lair as sml
+from src.states.battle import TrainerBattleState
+
+fails = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+story.enter_region("GALAR")
+story.current_area_key = ml.AREA
+real = list(story.player_team)
+
+print("1) Shield's table")
+d = ml.data(g)
+moves = json.load(open(os.path.join(g.assets.assets_dir, "moves.json"), encoding="utf-8"))
+check(len(d["pool"]) == 226 and len(d["legends"]) == 47, f"226 rentals / path Pokemon and 47 legends ({len(d['pool'])}, {len(d['legends'])})")
+check(all(s["level"] == 65 for s in d["pool"]) and all(s["level"] == 70 for s in d["legends"]), "Lv 65 on the paths, Lv 70 the legends")
+miss = sorted({m for s in d["pool"] + d["legends"] for m in s["moves"] if m not in moves})
+check(not miss, f"every move is one of ours {miss[:5]}")
+rai = next(s for s in d["pool"] if s["id"] == 26 and s["form"] == "alolan")
+check("PSYCHIC" in [t.upper() for t in ml.types(g, rai)], f"Raichu is the Alolan one ({ml.types(g, rai)})")
+check({s["id"] for s in d["legends"]} >= {150, 249, 250, 793, 800}, "legends and Ultra Beasts (Mewtwo, Lugia, Ho-Oh, Nihilego, Necrozma)")
+
+print("2) the desk and a run")
+said = []
+_St = type("S", (), {"game": g})
+ml.event(_St(), {"world": "max_lair", "desk": True}, [], lambda lines: said.extend(lines))
+st = g.current_state
+check(isinstance(st, sml.LairState) and st.mode == "desk", f"the desk opens the Lair ({type(st).__name__})")
+st._begin()
+run = ml.current(g)
+check(run is not None and len(run["offer"]) == 3 and len(run["partners"]) == 3, "three rentals offered, three partners")
+check([len(r) for r in run["rows"]] == [2, 3, 2, 1] and run["rows"][-1][0].get("legend"), "the path map: 2, 3, 2 then the legend")
+ids = [(s["id"], s.get("form")) for s in run["offer"]] + [(m.max_lair_spec["id"], m.max_lair_spec.get("form")) for _n, _s, m in run["partners"]] \
+      + [(n["spec"]["id"], n["spec"].get("form")) for row in run["rows"][:-1] for n in row]
+check(len(ids) == len(set(ids)), "no Pokemon twice on a run")
+check(all(m.level == 65 and m.current_hp == m.get_max_hp() for _n, _s, m in run["partners"]), "the partners' rentals: Lv 65, full HP")
+st._rent(run["offer"][0])
+check(run["rental"] is not None and run["rental"].moves == run["offer"][0]["moves"], "your rental, with the table's own moves")
+v = ml.votes(g, run)
+check(len(v) == 3 and len({j for _k, j, _l in v}) >= 2, f"the partners don't all pick the same way ({[j for _k, j, _l in v]})")
+check(all(line.startswith(run["partners"][k][0]) for k, _j, line in v), "each says why, by name")
+# (whatever the seed: three partners agreeing are split up)
+same = []
+for seed in range(12):
+    r2 = ml.new_run(g, None, seed=seed)
+    r2["rental"] = ml.make(g, r2["offer"][0])
+    if len({j for _k, j, _l in ml.votes(g, r2)}) < 2:
+        same.append(seed)
+check(not same, f"12 runs: the partners never all pick the same way {same}")
+story.__dict__["max_lair_run"] = run
+
+print("3) a Dynamax battle")
+rc = ml.options(run)[0]
+b = ml.start_battle(g, run, rc)
+g.change_state(b)
+check(story.player_team == [run["rental"]] and run["real"] is not None, "your rental alone on your side; your team waits")
+check(len(b.raid_allies) == 3 and b.no_catch and b.facility.get("world") == "max_lair", "the partners beside you, no catch prompt, the Lair's hook")
+check(b.opponent_pokemon.display_name.upper().startswith("DYNAMAX") and b.opponent_pokemon.raid_stage, "the foe is Dynamaxed")
+check(b.battle_options.get("raid_kos") is run["kos"] and b._award_battle_xp() == [], "the run's knockouts; no Exp.")
+b.handle_run()
+check(g.current_state is b and "no way out" in " ".join(b.dialogue_box.text_lines), "no running from the den")
+msgs = []
+mon = story.player_team[0]
+mon.current_hp = 0
+check(b._raid_ko_back(mon, msgs) and run["kos"]["left"] == 3 and mon.current_hp == mon.get_max_hp(), "knocked out: back at once, 3 knockouts left")
+TrainerBattleState.RAID_ALLY_HIT, _hit = 1.0, TrainerBattleState.RAID_ALLY_HIT
+for _n, _s, m in b.raid_allies:
+    m.current_hp = 1
+from src.pokemon.mechanics import TypeAdvantage
+lines = b._raid_partner_hit(b.opponent_pokemon, TypeAdvantage(g.loader.area_data.get("TYPE_CHART", {})))
+TrainerBattleState.RAID_ALLY_HIT = _hit
+check(run["kos"]["left"] == 2 and any("fainted" in l for l in lines), f"a partner knocked out uses one too (left {run['kos']['left']})")
+check(all(m.current_hp > 0 for _n, _s, m in b.raid_allies), "and is back in the fight")
+b.player_won = True
+b.exit_battle()
+st = g.current_state
+check(story.player_team is not None and [p for p in story.player_team] == real, "your own team back after the battle")
+check(isinstance(st, sml.LairState) and st.mode == "won" and len(run["caught"]) == 1, "won: the Pokemon is caught")
+check(ml.node(run, rc)["done"], "the spot is done")
+st._swap_yes()
+check(run["rental"] is run["caught"][0], "swapped to it")
+
+print("4) on to the legend")
+for _ in range(3):
+    opts = ml.options(run)
+    if not opts:
+        break
+    rc = opts[-1]
+    b = ml.start_battle(g, run, rc)
+    g.change_state(b)
+    b.player_won = True
+    b.exit_battle()
+    g.current_state._swap_no() if not ml.is_legend(run, rc) else None
+check(ml.is_legend(run, rc) and run["won_legend"], "four battles down a path, the last the legend")
+check(len(run["caught"]) == 4 and ml.is_legend_mon(run["caught"][-1]) and run["caught"][-1].level == 70, "four caught, the legend at Lv 70")
+before = len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p])
+legend = run["caught"][-1]
+said = ml.keep(g, run, legend)
+ml.leave(g, run, [said])
+check(legend in story.player_team or legend in story.pc_pokemon, f"the one you keep is yours ({said})")
+check(len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p]) == before + 1, "just the one")
+check(ml.current(g) is None and type(g.current_state).__name__ == "AreaTransitionState", "back by the desk")
+check(story.story_flags.get("gl_ct_adventure1") and story.inventory.get("DYNITE_ORE", 0) == 5, f"the story's first-run flag; Dynite Ore: 4 beaten + the legend ({story.inventory.get('DYNITE_ORE')})")
+
+print("5) a lost run")
+run = ml.new_run(g, None, seed=3)
+ml.choose_rental(g, run, run["offer"][1])
+b = ml.start_battle(g, run, ml.options(run)[0])
+g.change_state(b)
+run["kos"]["left"] = 1
+m = story.player_team[0]
+msgs = []
+check(not b._raid_ko_back(m, msgs) and run["kos"]["left"] == 0, "the last knockout ends it")
+b.player_won = False
+b.continue_after_starter_loss()
+st = g.current_state
+check(isinstance(st, sml.LairState) and st.mode == "lost" and story.player_team[0] is not m, "lost: your own team back, the run's end")
+st._to_end()
+check(ml.current(g) is None, "nothing caught: straight out")
+
+print("6) the Ultra Beasts, Necrozma's clue, Poipole")
+flags = story.story_flags
+check(not any(int(s["id"]) in ml.ULTRA for s in ml.legends(g)) and len(ml.legends(g)) == 37, "before Clue 3: legends only (37)")
+flags["gl_ct_clue3"] = True
+check(len(ml.legends(g)) == 47, "after it the Ultra Beasts and Necrozma join (47)")
+check(ml.tip(g) == ml.NECROZMA, "Peonia's tip while the clue is open: Necrozma")
+run = ml.new_run(g, None, seed=5, target=ml.NECROZMA)
+check(run["rows"][-1][0]["spec"]["id"] == ml.NECROZMA, "the scientist sends you to the one you're after")
+ml.choose_rental(g, run, run["offer"][0])
+rc = (3, 0)
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = False; b.continue_after_starter_loss()
+check(ml.NECROZMA in ml.saved(g) and run.get("remembered"), "lost at the legend: the scientist remembers it")
+run = ml.new_run(g, None, seed=6, target=ml.NECROZMA)
+ml.choose_rental(g, run, run["offer"][0])
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = True; b.exit_battle()
+nec = run["caught"][-1]
+said = [ml.keep(g, run, nec)] + ml.rewards(g, run)
+check(flags.get("gl_ct_clue4") and story.inventory.get("ABILITY_PATCH") == 1 and story.inventory.get("BEAST_BALL", 0) >= 1, "Necrozma kept: Clue? done, an Ability Patch and a Beast Ball")
+check(ml.NECROZMA not in ml.saved(g), "and it's off the scientist's list")
+flags[ml.UBS] = 4
+run = ml.new_run(g, None, seed=7, target=794)
+ml.choose_rental(g, run, run["offer"][0])
+b = ml.start_battle(g, run, rc); g.change_state(b); b.player_won = True; b.exit_battle()
+n_before = len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p])
+said = [ml.keep(g, run, run["caught"][-1])] + ml.rewards(g, run)
+check(flags.get("max_lair_poipole") and n_before + 2 == len([p for p in story.player_team if p]) + len([p for p in story.pc_pokemon if p]),
+      f"the fifth Ultra Beast: Poipole Lv 20 too ({said[-1]})")
+story.inventory["DYNITE_ORE"] = 3
+check("PREMIER BALL" in ml.buy(g, "PREMIER_BALL", 1).upper() and story.inventory["DYNITE_ORE"] == 2, "the ore trade")
+check("need" in ml.buy(g, "ABILITY_PATCH", 200), "...not without the ore")
+
+print("7) Peony's daily battle")
+said = []
+S = type("S", (), {"game": g, "show_message": lambda self, l, callback=None: said.extend(l)})()
+ml.peony(S, said.extend)
+st = g.current_state
+b = getattr(st, "next_state", None) or st
+check(type(b).__name__ in ("TrainerBattleState", "TrainerIntroState") or hasattr(b, "opponent_team"), f"Peony battles you ({type(st).__name__})")
+check([p.id for p in (getattr(b, "opponent_team", None) or [])] == [863, 437, 212, 306, 879], "his five Steel types")
+said.clear(); ml.peony(S, said.extend)
+check(any("tomorrow" in l for l in said), "once a day")
+story.player_team = real
+
+print("8) the Ability Patch and Capsule")
+from src.pokemon import items as itemlib, abilities as ablib
+from src.states.systems import BagState
+pika = mk(25); pika.ability_slot = 0
+bag = BagState(g, g.current_state)
+check(bag.usable("ABILITY_PATCH") and bag.usable("ABILITY_CAPSULE"), "both can be used from the Bag")
+check(bool(itemlib.describe("ABILITY_PATCH")) and bool(itemlib.describe("DYNITE_ORE")), "the Patch and Dynite Ore have their text")
+story.player_team = [pika]
+story.inventory["ABILITY_PATCH"] = 1
+bag.on_pokemon_select_ability(0, "ABILITY_PATCH")
+check(pika.ability_slot == ablib.HIDDEN_SLOT and ablib.ability(g, pika) == ablib.species(g, 25)["hidden"]
+      and not story.inventory.get("ABILITY_PATCH"), f"the Patch: Pikachu's hidden Ability ({ablib.ability(g, pika)}), the Patch used up")
+check(not itemlib.use_ability_item(g, pika, "ABILITY_PATCH")[0], "...not again on a hidden one")
+check(not itemlib.use_ability_item(g, pika, "ABILITY_CAPSULE")[0], "the Capsule doesn't touch a hidden Ability")
+check(not itemlib.use_ability_item(g, mk(25), "ABILITY_CAPSULE")[0] if len(ablib.species(g, 25).get("abilities") or []) < 2 else True, "...nor one with a single usual Ability")
+lax = mk(143); lax.ability_slot = 0
+ok, line = itemlib.use_ability_item(g, lax, "ABILITY_CAPSULE")
+check(ok and lax.ability_slot == 1, f"the Capsule: Snorlax's other usual Ability ({line})")
+
+print("9) Max Honey; the Rusted Sword and Shield")
+pika = mk(25); pika.current_hp = 0
+ok, _l = itemlib.medicine_effect("MAX_HONEY", pika)
+check(ok and pika.current_hp == pika.get_max_hp(), "Max Honey: revived with all its HP")
+check(itemlib.holdable("RUSTED_SWORD") and itemlib.holdable("RUSTED_SHIELD"), "the Rusted Sword and Shield can be held")
+for pid, item, move, kinds in ((888, "RUSTED_SWORD", "BEHEMOTH-BLADE", ["FAIRY", "STEEL"]), (889, "RUSTED_SHIELD", "BEHEMOTH-BASH", ["FIGHTING", "STEEL"])):
+    z = mk(pid); z.level = 70; z.moves = ["IRON-HEAD", "CRUNCH"]; z.current_hp = z.get_max_hp(); z.held_item = item
+    story.inventory[item] = 1
+    atk = z.stat_value("ATTACK")
+    story.player_team = [z]
+    b = WildBattleState(g, mk(143), story.current_area_key)
+    g.change_state(b)
+    seen = drive(b, 400)
+    check(z.types == kinds and z.moves[0] == move and z.stat_value("ATTACK") > atk and any("Crowned" in l for l in seen),
+          f"{z.display_name}: {kinds}, {move}, Attack {atk} -> {z.stat_value('ATTACK')}")
+    check(os.path.exists(os.path.join(g.assets.mega_sprites_dir, f"{pid}_crowned.png")), "  with its own picture")
+    b.player_won = True; b.exit_battle()
+    check(z.types != kinds and z.moves[0] == "IRON-HEAD" and z.stat_value("ATTACK") == atk and z.held_item == item,
+          f"  itself again after the battle, still holding the {item.replace('_', ' ').title()}")
+z = mk(888); z.moves = ["IRON-HEAD"]
+story.player_team = [z]
+b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
+check(z.types == ["FAIRY"] and z.moves == ["IRON-HEAD"], "Zacian holding nothing: its Hero form")
+b.player_won = True; b.exit_battle()
+
+print("10) Catching Charm, Max Mushrooms, Terrain Extender")
+from src.pokemon import catching
+story.inventory.pop("CATCHING_CHARM", None)
+g.data.data.setdefault("pokedex", {}).update({f"cc{i}": {"id": i} for i in range(1, 200)})
+base = catching.crit_multiplier(g)
+story.inventory["CATCHING_CHARM"] = 1
+check(base > 0 and catching.crit_multiplier(g) == 2 * base, f"Catching Charm: critical captures twice as likely ({base} -> {catching.crit_multiplier(g)})")
+story.inventory.pop("CATCHING_CHARM", None)
+char, pika = mk(6), mk(25)
+story.inventory["MAX_MUSHROOMS"] = 4
+story.player_team = [char, pika]
+bag = BagState(g, g.current_state)
+check(bag.usable("MAX_MUSHROOMS"), "Max Mushrooms can be used from the Bag")
+bag.on_pokemon_select_max_soup(1)
+check(not pika.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 4, "Max Soup: not for Pikachu (its G-Max came another way)")
+bag.on_pokemon_select_max_soup(0)
+check(char.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 1, "Max Soup: Charizard gains the Gigantamax Factor, three Max Mushrooms used")
+check(not itemlib.use_max_soup(g, mk(9))[0], "...and it takes three")
+check(itemlib.holdable("TERRAIN_EXTENDER") and itemlib.holdable("ELECTRIC_SEED"), "the Terrain Extender and terrain seeds can be held")
+user = mk(25); user.moves = ["ELECTRIC-TERRAIN"]
+story.player_team = [user]
+b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
+b.field().pop("terrain", None)
+b.set_terrain("electric", user)
+check(b.field()["terrain"] == ("electric", 5), "a terrain: 5 turns")
+b.field().pop("terrain", None)
+user.held_item = "TERRAIN_EXTENDER"
+b.set_terrain("electric", user)
+check(b.field()["terrain"] == ("electric", 8), "with a Terrain Extender: 8 turns")
+b.player_won = True; b.exit_battle()
+story.player_team = real
+print(f"##### {len(fails)} failures")
