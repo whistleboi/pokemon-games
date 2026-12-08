@@ -3306,6 +3306,10 @@ for _town in ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", 
         _gr = (MAPS[_town].get("rooms") or {}).get(_gn)
         if _gr is not None:
             _gr.setdefault("scenes", []).insert(0, {"trigger": "enter", "flag": "gl_signed_" + _town, "cast": []})
+    for _pn in ("gym_pitch", "gym_pitch_sw"):   # (12-08: clearing a Gym mission rides you onto the pitch - a ride sets no flag,
+        _pr = (MAPS[_town].get("rooms") or {}).get(_pn)   #  so the arrival marks one for the mission's last step)
+        if _pr is not None:
+            _pr.setdefault("scenes", []).append({"trigger": "enter", "flag": "gl_pitch_" + _town, "cast": []})
 # Wyndon Stadium the same: the desk -> the locker room -> the pitch, a flag for each trip in (the semifinals, the finals,
 # Champion day), the Journal's steps by them; and Rose Tower's rides up.
 for _rn, _cond, _fl in (("locker", ["not:defeated_marnie_semis"], "gl_wy_locker_semis"),
