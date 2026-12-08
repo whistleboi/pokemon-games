@@ -2415,9 +2415,858 @@
    }
   },
   {
-   "map": "AREA_THREE",
-   "x": 407,
-   "y": 30,
+   "map": "EAST_THREE",
+   "x": 588,
+   "y": 271,
+   "id": "area14_trainer_sch_middle_m",
+   "name": "Ernesto",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_schoolboy",
+   "team": [
+    916,
+    916
+   ],
+   "levels": [
+    23,
+    23
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0641_smiddlem/tr0641_smiddlem.ccdatam",
+   "lines": {
+    "start": "Oh ho ho! You bought it—my fake out, that is! Now it's battle time!",
+    "lose": "That little joke really cost me!",
+    "after": "Did you know that shops will buy your items? But you'll only get a quarter what you'd pay for 'em. If you want to make money, sell items like Nuggets—that's really all they're good for!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 542,
+   "y": 221,
+   "id": "area14_trainer_worker_1",
+   "name": "Oliver",
+   "class": "WORKER",
+   "sprite": "exdy_worker2",
+   "sheet": "kx_worker_2",
+   "team": [
+    942
+   ],
+   "levels": [
+    23
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0370_worker/tr0370_worker.ccdatam",
+   "lines": {
+    "start": "I'll show you how strong and sturdy Steel-type Pokemon can be!",
+    "lose": "Did you already know how to get around Steel-type Pokemon's sturdy strength?",
+    "after": "Steel types don't have all that many weaknesses, and they can't be poisoned! They get KAPOW'ed by Fighting-type moves, though...plus Fire-type moves melt them down!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 624,
+   "y": 245,
+   "id": "area14_trainer_worker_2",
+   "name": "Efren",
+   "class": "WORKER",
+   "sprite": "exdy_worker2",
+   "sheet": "kx_worker_2",
+   "team": [
+    874
+   ],
+   "levels": [
+    23
+   ],
+   "money": 23,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0370_worker/tr0370_worker.ccdatam",
+   "lines": {
+    "start": "Area Three of the East Province is a mining belt! We dig, dig, dig for metals!",
+    "lose": "I see you're no stranger to hard work!",
+    "after": "Maybe this is a good time for me to head back to Zapapico and rest up!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 704,
+   "y": 221,
+   "id": "area14_trainer_mountain",
+   "name": "Angela",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    194
+   ],
+   "levels": [
+    24
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "Do you think people can go hiking in mines?",
+    "lose": "I guess you wouldn't know, huh?",
+    "after": "No matter the reason, kids like you should stay outta mines! You're a minor, not a miner!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 622,
+   "y": 190,
+   "id": "area14_trainer_mania",
+   "name": "Dario",
+   "class": "POKEMANIAC",
+   "sprite": "pokemaniac",
+   "sheet": "kx_man_2",
+   "team": [
+    130
+   ],
+   "levels": [
+    23
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0410_mania/tr0410_mania.ccdatam",
+   "lines": {
+    "start": "Want to help my newly evolved Pokemon with some target practice?",
+    "lose": "My Pokemon's so newly evolved, it doesn't know how to battle!",
+    "after": "It's amazing how Magikarp evolves into Gyarados. I wish I could evolve into a Pokemon, too..."
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 587,
+   "y": 162,
+   "id": "area14_trainer_sch_young_f",
+   "name": "Esther",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    192,
+    284,
+    232
+   ],
+   "levels": [
+    29,
+    29,
+    29
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "There's so much sand around here, my mouth's getting all gritty...",
+    "lose": "What, the battle's over? I was still spitting out sand...",
+    "after": "Even sandstorms won't give you any trouble if you've got Safety Goggles in hand! The sand will still get in your mouth though!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 699,
+   "y": 238,
+   "id": "area14_trainer_karate",
+   "name": "Herminio",
+   "class": "BLACK BELT",
+   "sprite": "exdy_blackbelt",
+   "sheet": "kx_blackbelt",
+   "team": [
+    297
+   ],
+   "levels": [
+    24
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0330_karate/tr0330_karate.ccdatam",
+   "lines": {
+    "start": "Harsh landscapes like this are the best for good-quality training!",
+    "lose": "So harsh!!!",
+    "after": "What would happen if I trained on a tropical beach instead? Would it be...not very effective?"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 505,
+   "y": 302,
+   "id": "area14_trainer_sch_infant_f",
+   "name": "Lea",
+   "class": "STUDENT",
+   "sprite": "preschooler_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    459
+   ],
+   "levels": [
+    24
+   ],
+   "money": 8,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0700_sinfantmf/tr0700_sinfantmf.ccdatam",
+   "lines": {
+    "start": "Oh my gosh, I saw something amazing! Wanna know what it was?",
+    "lose": "I saw an amaaazing Pokemon right here!",
+    "after": "A huuuge Pokemon like one of those big towers in Levincia came right out of the ground! It looked just like the giant Diglett statues they have in some other region!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 377,
+   "y": 270,
+   "id": "area14_trainer_musician_1",
+   "name": "Lidia",
+   "class": "MUSICIAN",
+   "sprite": "b2_musician",
+   "sheet": "kx_rising_star_m",
+   "team": [
+    402
+   ],
+   "levels": [
+    25
+   ],
+   "money": 25,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0380_musician/tr0380_musician.ccdatam",
+   "lines": {
+    "start": "Are you a fan of sad songs? Or not so much? My personal opinion is...they're OK, I guess!",
+    "lose": "It's a sad, sad loss in a sad, sad world. ♪ Tra la la laaa. ♪",
+    "after": "Just a theory of mine, but I think cheery people tend to be more fond of sad songs!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 235,
+   "y": 353,
+   "id": "area14_trainer_backpacker_1",
+   "name": "Lander",
+   "class": "BACKPACKER",
+   "sprite": "exdy_backpacker",
+   "sheet": "kx_backpacker",
+   "team": [
+    859
+   ],
+   "levels": [
+    24
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0440_backpacker/tr0440_backpacker.ccdatam",
+   "lines": {
+    "start": "Come on! Let's have a battle of luck!",
+    "lose": "Is your luck good? Or is mine just bad?",
+    "after": "Metronome is a move that leaves everything to luck! So it wasn't my skill that failed me."
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 400,
+   "y": 386,
+   "id": "area14_trainer_sch_young_f_1",
+   "name": "Aitana",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    549,
+    416
+   ],
+   "levels": [
+    24,
+    24
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "Hey! Don't you think I'm awful cute?",
+    "lose": "I wish you'd show a little more respect for my cuteness.",
+    "after": "Maybe I should have spent more time making my Pokemon really cute?"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 392,
+   "y": 416,
+   "id": "area14_trainer_dragontamer",
+   "name": "Eva",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    841
+   ],
+   "levels": [
+    24
+   ],
+   "money": 30,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "Are you a student, child? Allow me to test your abilities!",
+    "lose": "That was conceited of me...",
+    "after": "My apologies. You were the superior Trainer."
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 232,
+   "y": 297,
+   "id": "area14_trainer_mountain_1",
+   "name": "Celia",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    964,
+    297,
+    136
+   ],
+   "levels": [
+    29,
+    29,
+    29
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "I want to battle someone with serious moxie! Are you that someone?",
+    "lose": "You outmoxied me!",
+    "after": "That was the best battle I've had in a while! Thanks for talking to me, kid!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 140,
+   "y": 314,
+   "id": "area14_trainer_sch_middle_m_1",
+   "name": "Lorenzo",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_schoolboy",
+   "team": [
+    456,
+    211
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "money": 15,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0641_smiddlem/tr0641_smiddlem.ccdatam",
+   "lines": {
+    "start": "Seems rough and rugged places like this attract a lot of hardy Pokemon, huh?",
+    "lose": "Wow! The Trainers are hardy, too!",
+    "after": "If I want to find soft, fluffy Pokemon, should I look in a flower meadow or something?"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 205,
+   "y": 207,
+   "id": "area14_trainer_sch_middle_f_1",
+   "name": "Veronica",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    820,
+    735
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "money": 25,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0691_smiddlef/tr0691_smiddlef.ccdatam",
+   "lines": {
+    "start": "Tagtree Thicket up ahead isn't safe—you'll run into a bunch of delinquents.",
+    "lose": "Wow, you're strong. I guess you didn't need my advice!",
+    "after": "They're from a group called Team Star? People say they're delinquents, right? Not that they've done anything to me, mind you, but still..."
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 303,
+   "y": 41,
+   "id": "area14_trainer_dragontamer_1",
+   "name": "Marta",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    842
+   ],
+   "levels": [
+    26
+   ],
+   "money": 30,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "Did you talk to me because you thought I'd use Dragon-type Pokemon?",
+    "lose": "You were right! It's dragons all the way!",
+    "after": "Maybe this outfit isn't doing me any good. Everyone can tell which type I'll be using..."
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 386,
+   "y": 78,
+   "id": "area14_trainer_worker_4",
+   "name": "Cristobal",
+   "class": "WORKER",
+   "sprite": "exdy_worker2",
+   "sheet": "kx_worker_2",
+   "team": [
+    97
+   ],
+   "levels": [
+    27
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0370_worker/tr0370_worker.ccdatam",
+   "lines": {
+    "start": "My baby is due any day now! I gotta get serious!",
+    "lose": "I wish I could've gotten a bit more serious in that battle!",
+    "after": "When my kid is old enough, I'll be sure to send them to the same school you go to!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 167,
+   "y": 232,
+   "id": "area14_trainer_sch_young_m_2",
+   "name": "Gerard",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    745,
+    123
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "money": 13,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "I calculated it all, and I knew the likelihood you'd come talk to me was 100 percent!",
+    "lose": "I failed to calculate my chances of winning...",
+    "after": "Do you have lessons with Ms. Tyme? They're really fun if you love math!"
+   }
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 326,
+   "y": 186,
+   "id": "area14_trainer_sch_young_f_2",
+   "name": "Judith",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    933
+   ],
+   "levels": [
+    24
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "If I beat you, I'm gonna tell my crush how I feel!",
+    "lose": "I lost! Oh, thank goodness!",
+    "after": "At this rate, I'll always be holding back on making any decisive moves..."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 510,
+   "y": 477,
+   "id": "area15_trainer_cleaning",
+   "name": "Salvador",
+   "class": "JANITOR",
+   "sprite": "janitor",
+   "sheet": "kx_worker_1",
+   "team": [
+    747
+   ],
+   "levels": [
+    17
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0470_cleaning/tr0470_cleaning.ccdatam",
+   "lines": {
+    "start": "Enjoying your day off? 'Cause I am!",
+    "lose": "Goodness, you're strong!",
+    "after": "I finally took some time off work, but I just couldn't leave my cleaning supplies behind... Maybe I work too much..."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 528,
+   "y": 426,
+   "id": "area15_trainer_chef",
+   "name": "Eleonor",
+   "class": "CHEF",
+   "sprite": "exdy_chef",
+   "sheet": "hg_waiter",
+   "team": [
+    79
+   ],
+   "levels": [
+    17
+   ],
+   "money": 25,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0430_chef/tr0430_chef.ccdatam",
+   "lines": {
+    "start": "Oh-ho-ho-ho-ho-hooo! Get ready to see a real chef at work!",
+    "lose": "Now why'd you go and do that?! I just wanted to make some sandwiches for a picnic!",
+    "after": "When your Pokemon are feeling rough after battling, feed them sandwiches to perk them up."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 583,
+   "y": 527,
+   "id": "area15_trainer_waitress",
+   "name": "Isabella",
+   "class": "WAITRESS",
+   "sprite": "exdy_waitress",
+   "sheet": "kx_waitress",
+   "team": [
+    54
+   ],
+   "levels": [
+    17
+   ],
+   "money": 23,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0460_waitress/tr0460_waitress.ccdatam",
+   "lines": {
+    "start": "If you lose to me, your bill will be 1,000,000!",
+    "lose": "Wait, I got the math wrong!",
+    "after": "I-I was only kidding before! You didn't really expect me to pay you THAT much, did you?"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 682,
+   "y": 340,
+   "id": "area15_trainer_dragontamer_1",
+   "name": "Laia",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    840
+   ],
+   "levels": [
+    20
+   ],
+   "money": 30,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "Pop quiz! What should I throw if I want to start a battle?",
+    "lose": "Well, that result sure threw me!",
+    "after": "It's so nice how you can just throw a Poke Ball containing one of your Pokemon at a wild Pokemon to dive right into a battle!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 571,
+   "y": 303,
+   "id": "area15_trainer_sch_middle_m",
+   "name": "Xavier",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_schoolboy",
+   "team": [
+    281,
+    714,
+    335
+   ],
+   "levels": [
+    23,
+    23,
+    23
+   ],
+   "money": 40,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0641_smiddlem/tr0641_smiddlem.ccdatam",
+   "lines": {
+    "start": "I'll show you! I'm tenacious, and I'll stick it out no matter how hard the battle gets!",
+    "lose": "Even though you've beat me, I still won't give up!",
+    "after": "Attacking isn't the only way to be strong! There are all kinds of moves that help you stick it out!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 666,
+   "y": 471,
+   "id": "area15_trainer_taxidriver_1",
+   "name": "Pablo",
+   "class": "DRIVER",
+   "sprite": "sd_cabbie",
+   "sheet": "kx_man_2",
+   "team": [
+    960
+   ],
+   "levels": [
+    18
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0500_taxidriver/tr0500_taxidriver.ccdatam",
+   "lines": {
+    "start": "What powers our Flying Taxis? Squawkabilly's plucky spirit!",
+    "lose": "What spirit! I love it!",
+    "after": "Did you know that wild Squawkabilly of the same color tend to flock together?"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 756,
+   "y": 382,
+   "id": "area15_trainer_waiter",
+   "name": "Saul",
+   "class": "WAITER",
+   "sprite": "exdy_waiter",
+   "sheet": "hg_waiter",
+   "team": [
+    447
+   ],
+   "levels": [
+    20
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0450_waiter/tr0450_waiter.ccdatam",
+   "lines": {
+    "start": "To be a waiter is to wait. I'll wait for the perfect moment to take care of you!",
+    "lose": "N-now wait just a moment!",
+    "after": "My battle strategy hinges on sometimes waiting for my opponent to land a blow before I do. But sometimes I lose if I wait too long..."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 758,
+   "y": 403,
+   "id": "area15_trainer_sch_young_m_1",
+   "name": "Felix",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    192
+   ],
+   "levels": [
+    20
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "Sunflora flood the floral fiefdom in formation! Sunflora flood the floral fiefdom in formation! I made up my own tongue twister!",
+    "lose": "Sunflora flood the flooof— Dah! No! I messed up!",
+    "after": "Sunflora flood the floral fiefdom in formation! I made my tongue twister 'cause I love Sunflora. The Gym Test in Artazon was right up my alley!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 749,
+   "y": 310,
+   "id": "area15_trainer_sch_young_f_1",
+   "name": "Petra",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    926,
+    184
+   ],
+   "levels": [
+    21,
+    21
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "Did you know Team Star's Fire crew has a base near here?",
+    "lose": "You're on fire!",
+    "after": "The boss of the Fire crew is this girl named Mela. She talks real tough and scares me silly!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 201,
+   "y": 259,
+   "id": "area15_trainer_sch_young_m",
+   "name": "Valentin",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    974
+   ],
+   "levels": [
+    19
+   ],
+   "money": 13,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "I just can't decide! What do you think? Should I go to Artazon to experience real art? Or Levincia for big-city thrills?",
+    "lose": "I guess I should have been worrying more about which move to use in battle...",
+    "after": "Maybe I'll go experience the art in Artazon... There are a bunch of different art installations on display all over the town."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 255,
+   "y": 162,
+   "id": "area15_trainer_worker",
+   "name": "Abel",
+   "class": "WORKER",
+   "sprite": "exdy_worker2",
+   "sheet": "kx_worker_2",
+   "team": [
+    945
+   ],
+   "levels": [
+    17
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0370_worker/tr0370_worker.ccdatam",
+   "lines": {
+    "start": "All right! Just one bout! This'll be a good warm-up before I head to the work site!",
+    "lose": "That didn't warm me up at all...",
+    "after": "You're real strong, kid! What do you do to warm up?"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 181,
+   "y": 111,
+   "id": "area15_trainer_sch_senior_m_1",
+   "name": "Jorge",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_teenager",
+   "team": [
+    775
+   ],
+   "levels": [
+    18
+   ],
+   "money": 18,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0650_soldm/tr0650_soldm.ccdatam",
+   "lines": {
+    "start": "The map app in my phone keeps spinning! Make it stop!",
+    "lose": "I'm in a real downward spiral now!",
+    "after": "So you can set your map so that north is always at the top, can you? As you get up in years like me, figuring out these smartphones can make you feel awful dumb!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 210,
+   "y": 82,
+   "id": "area15_trainer_sch_senior_f_1",
+   "name": "Mercedes",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    922
+   ],
+   "levels": [
+    18
+   ],
+   "money": 18,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0692_soldf/tr0692_soldf.ccdatam",
+   "lines": {
+    "start": "I saw you at the school, talking so familiarly with Director Clavell!",
+    "lose": "Oh, sweet Clavell, what do you see in this ne'er-do-well...",
+    "after": "Director Clavell has such a gentle and refined demeanor. He's simply lovely..."
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 94,
+   "y": 231,
+   "id": "area15_trainer_worker_1",
+   "name": "Javier",
+   "class": "WORKER",
+   "sprite": "exdy_worker2",
+   "sheet": "kx_worker_2",
+   "team": [
+    479
+   ],
+   "levels": [
+    21
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0370_worker/tr0370_worker.ccdatam",
+   "lines": {
+    "start": "My work is my reason for living! It's something that's worth doing, and it gives me purpose!",
+    "lose": "Well, since I lost, I guess I'll be getting back to work now!",
+    "after": "If you do what you love for work, then at least you know you'll enjoy that part of your life! It won't be all fun and games, but it's still better than a kick in the teeth!"
+   }
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 185,
+   "y": 398,
    "id": "area15_trainer_businessman_1",
    "name": "Mario",
    "class": "BUSINESSMAN",
@@ -2441,6 +3290,293 @@
     "start": "Are you the client? Did you manage to bring the, ah, sample that I contacted you about?",
     "lose": "I-I'm pretty sure you aren't my client! Please! Don't make me battle any more!",
     "after": "Sh-shove off, won't you! Before anyone sees! I'm supposed to meet someone here who said they'd show me some super cute Pokemon!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 247,
+   "y": 344,
+   "id": "area16_trainer_sch_young_f",
+   "name": "Beatriz",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    594
+   ],
+   "levels": [
+    20
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "It's just no good! I...I can't control my power!",
+    "lose": "Phew! Thanks for helping me tamp down my power like that! It can be pretty overwhelming!",
+    "after": "My power is too great for my own good. Sometimes it runs amok, and I just defeat every Trainer I meet. Glad that didn't happen to you!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 277,
+   "y": 410,
+   "id": "area16_trainer_taxidriver",
+   "name": "Omar",
+   "class": "DRIVER",
+   "sprite": "sd_cabbie",
+   "sheet": "kx_man_2",
+   "team": [
+    942
+   ],
+   "levels": [
+    20
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0500_taxidriver/tr0500_taxidriver.ccdatam",
+   "lines": {
+    "start": "Gah! Where'd you come from?! I was singing to myself thinking there was no one around!",
+    "lose": "I couldn't even win, I was so embarrassed...",
+    "after": "I was trying to think up a jingle to use on our commercials for the Flying Taxi... \"All through the sky...\" ♪"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 349,
+   "y": 358,
+   "id": "area16_trainer_backpacker_1",
+   "name": "Arturo",
+   "class": "BACKPACKER",
+   "sprite": "exdy_backpacker",
+   "sheet": "kx_backpacker",
+   "team": [
+    551
+   ],
+   "levels": [
+    21
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0440_backpacker/tr0440_backpacker.ccdatam",
+   "lines": {
+    "start": "Have you been to the Great Crater of Paldea?",
+    "lose": "What! You beat me?! My confidence is cratering!",
+    "after": "They say that there's this mysterious place called Area Zero inside the Great Crater of Paldea— and that great treasures sleep within it!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 396,
+   "y": 352,
+   "id": "area16_trainer_sch_infant_f",
+   "name": "Lina",
+   "class": "STUDENT",
+   "sprite": "preschooler_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    613
+   ],
+   "levels": [
+    21
+   ],
+   "money": 8,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0700_sinfantmf/tr0700_sinfantmf.ccdatam",
+   "lines": {
+    "start": "Y'know what? I wanna become real strong. Jus' like Missy Nemona is!",
+    "lose": "G-gotta be like Missy Nemona!",
+    "after": "*sniffle* O-oh... *sniffle* Thanks for the battle... Does Missy Nemona cry when she loses? I...I guess I've gotta be...t-tough..."
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 403,
+   "y": 283,
+   "id": "area16_trainer_businessman",
+   "name": "Cristian",
+   "class": "BUSINESSMAN",
+   "sprite": "sd_officeworker",
+   "sheet": "kx_man_1",
+   "team": [
+    707
+   ],
+   "levels": [
+    22
+   ],
+   "money": 23,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0390_businessman/tr0390_businessman.ccdatam",
+   "lines": {
+    "start": "I don't wanna do my job! No!",
+    "lose": "Waaaaaahhh! You meaniehead!",
+    "after": "I've actually been having a really tough time at work lately, but that sure helped! There's nothing like letting yourself act childish when you're feeling overwhelmed!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 500,
+   "y": 339,
+   "id": "area16_trainer_sch_middle_f",
+   "name": "Monica",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    422
+   ],
+   "levels": [
+    20
+   ],
+   "money": 15,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0691_smiddlef/tr0691_smiddlef.ccdatam",
+   "lines": {
+    "start": "My Pokemon! And your Pokemon! What's so different about them?!",
+    "lose": "E-everything's different!",
+    "after": "Individual Pokemon have different individual strengths, even if they're the same species."
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 488,
+   "y": 282,
+   "id": "area16_trainer_sch_infant_m",
+   "name": "Anas",
+   "class": "STUDENT",
+   "sprite": "exdy_preschooler_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    921,
+    627
+   ],
+   "levels": [
+    26,
+    26
+   ],
+   "money": 40,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0660_sinfantm/tr0660_sinfantm.ccdatam",
+   "lines": {
+    "start": "I wanna be number one! I'm gonna be the strongest!",
+    "lose": "I guess maybe we can share being number one!",
+    "after": "Outta all the Champions, there's a number-one strongest one called the Top Champion! Boy, that's what I wanna be someday!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 441,
+   "y": 275,
+   "id": "area16_trainer_backpacker",
+   "name": "Jonathan",
+   "class": "BACKPACKER",
+   "sprite": "exdy_backpacker",
+   "sheet": "kx_backpacker",
+   "team": [
+    585,
+    234
+   ],
+   "levels": [
+    22,
+    22
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0440_backpacker/tr0440_backpacker.ccdatam",
+   "lines": {
+    "start": "I want to be like the wind and travel across the whole wide world!",
+    "lose": "Why are the winds of fate always blowing against me?!",
+    "after": "I saw this floaty Pokemon wafting along on the breeze nearby!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 240,
+   "y": 262,
+   "id": "area16_trainer_sch_senior_m",
+   "name": "Ramon",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_teenager",
+   "team": [
+    627,
+    834
+   ],
+   "levels": [
+    23,
+    23
+   ],
+   "money": 18,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0650_soldm/tr0650_soldm.ccdatam",
+   "lines": {
+    "start": "Wahaha! I'm out here enjoying my youth on my Treasure Hunt!",
+    "lose": "Wahaha! Nothing will stop my enjoyment!",
+    "after": "The only way to win in life is to enjoy it! It's a waste to think you should or shouldn't do something simply because of your age!"
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 333,
+   "y": 224,
+   "id": "area16_trainer_sch_senior_f",
+   "name": "Rosario",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    741,
+    229
+   ],
+   "levels": [
+    24,
+    24
+   ],
+   "money": 18,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0692_soldf/tr0692_soldf.ccdatam",
+   "lines": {
+    "start": "Astounding! You have a Tera Orb, do you?",
+    "lose": "How dazzling!",
+    "after": "Tera Orbs are quite precious, so only the best students and teachers are allowed to have them."
+   }
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 188,
+   "y": 270,
+   "id": "area16_trainer_dragontamer_1",
+   "name": "Rebeca",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    690,
+    333,
+    704
+   ],
+   "levels": [
+    26,
+    26,
+    26
+   ],
+   "money": 40,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "We Dragon Tamers are wielders of dragon Pokemon!",
+    "lose": "It seems you are even better at wielding your preferred Pokemon than I am.",
+    "after": "Dragons are a challenge to raise, but they have few weaknesses. If you can raise them to be strong enough, victory will be yours."
    }
   }
  ],
@@ -10938,6 +12074,2085 @@
    "src": "itemball_area12_130"
   },
   {
+   "map": "LEVINCIA",
+   "x": 81,
+   "y": 7,
+   "flag": "pd_levincia_1",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_1"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 603,
+   "y": 159,
+   "flag": "pd_east_three_1",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_10"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 428,
+   "y": 359,
+   "flag": "pd_east_three_2",
+   "item": "GUARD_SPEC",
+   "num": 1,
+   "name": "Guard Spec.",
+   "rare": false,
+   "src": "itemball_area14_100"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 430,
+   "y": 373,
+   "flag": "pd_east_three_3",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_101"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 402,
+   "y": 378,
+   "flag": "pd_east_three_4",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area14_102"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 339,
+   "y": 400,
+   "flag": "pd_east_three_5",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_103"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 369,
+   "y": 408,
+   "flag": "pd_east_three_6",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_104"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 328,
+   "y": 405,
+   "flag": "pd_east_three_7",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_105"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 427,
+   "y": 408,
+   "flag": "pd_east_three_8",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area14_106"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 449,
+   "y": 410,
+   "flag": "pd_east_three_9",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area14_107"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 448,
+   "y": 385,
+   "flag": "pd_east_three_10",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area14_108"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 488,
+   "y": 349,
+   "flag": "pd_east_three_11",
+   "item": "X_DEFENSE",
+   "num": 1,
+   "name": "X Defense",
+   "rare": false,
+   "src": "itemball_area14_109"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 550,
+   "y": 143,
+   "flag": "pd_east_three_12",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_11"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 507,
+   "y": 367,
+   "flag": "pd_east_three_13",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area14_110"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 290,
+   "y": 336,
+   "flag": "pd_east_three_14",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_111"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 293,
+   "y": 291,
+   "flag": "pd_east_three_15",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_112"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 259,
+   "y": 370,
+   "flag": "pd_east_three_16",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area14_113"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 193,
+   "y": 368,
+   "flag": "pd_east_three_17",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area14_114"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 187,
+   "y": 388,
+   "flag": "pd_east_three_18",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_115"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 182,
+   "y": 376,
+   "flag": "pd_east_three_19",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_116"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 140,
+   "y": 399,
+   "flag": "pd_east_three_20",
+   "item": "IRON",
+   "num": 1,
+   "name": "Iron",
+   "rare": false,
+   "src": "itemball_area14_117"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 102,
+   "y": 389,
+   "flag": "pd_east_three_21",
+   "item": "X_DEFENSE",
+   "num": 1,
+   "name": "X Defense",
+   "rare": false,
+   "src": "itemball_area14_118"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 135,
+   "y": 381,
+   "flag": "pd_east_three_22",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_119"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 467,
+   "y": 281,
+   "flag": "pd_east_three_23",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_12"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 114,
+   "y": 370,
+   "flag": "pd_east_three_24",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area14_120"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 164,
+   "y": 303,
+   "flag": "pd_east_three_25",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area14_121"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 111,
+   "y": 311,
+   "flag": "pd_east_three_26",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_122"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 158,
+   "y": 252,
+   "flag": "pd_east_three_27",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_123"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 90,
+   "y": 246,
+   "flag": "pd_east_three_28",
+   "item": "X_SPEED",
+   "num": 1,
+   "name": "X Speed",
+   "rare": false,
+   "src": "itemball_area14_124"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 101,
+   "y": 245,
+   "flag": "pd_east_three_29",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area14_125"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 117,
+   "y": 225,
+   "flag": "pd_east_three_30",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area14_126"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 253,
+   "y": 260,
+   "flag": "pd_east_three_31",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area14_127"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 297,
+   "y": 277,
+   "flag": "pd_east_three_32",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_128"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 201,
+   "y": 222,
+   "flag": "pd_east_three_33",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area14_129"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 508,
+   "y": 263,
+   "flag": "pd_east_three_34",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area14_13"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 182,
+   "y": 177,
+   "flag": "pd_east_three_35",
+   "item": "X_ACCURACY",
+   "num": 1,
+   "name": "X Accuracy",
+   "rare": false,
+   "src": "itemball_area14_130"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 238,
+   "y": 183,
+   "flag": "pd_east_three_36",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area14_131"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 271,
+   "y": 155,
+   "flag": "pd_east_three_37",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_132"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 237,
+   "y": 122,
+   "flag": "pd_east_three_38",
+   "item": "X_SP_ATK",
+   "num": 1,
+   "name": "X Sp. Atk",
+   "rare": false,
+   "src": "itemball_area14_133"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 250,
+   "y": 91,
+   "flag": "pd_east_three_39",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_134"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 271,
+   "y": 109,
+   "flag": "pd_east_three_40",
+   "item": "HEAL_POWDER",
+   "num": 1,
+   "name": "Heal Powder",
+   "rare": false,
+   "src": "itemball_area14_135"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 319,
+   "y": 151,
+   "flag": "pd_east_three_41",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_136"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 331,
+   "y": 181,
+   "flag": "pd_east_three_42",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_137"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 425,
+   "y": 201,
+   "flag": "pd_east_three_43",
+   "item": "EXP_CANDY_M",
+   "num": 1,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area14_138"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 453,
+   "y": 209,
+   "flag": "pd_east_three_44",
+   "item": "HEAL_BALL",
+   "num": 1,
+   "name": "Heal Ball",
+   "rare": false,
+   "src": "itemball_area14_139"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 483,
+   "y": 154,
+   "flag": "pd_east_three_45",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_140"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 490,
+   "y": 106,
+   "flag": "pd_east_three_46",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area14_141"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 470,
+   "y": 98,
+   "flag": "pd_east_three_47",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_142"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 455,
+   "y": 103,
+   "flag": "pd_east_three_48",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area14_143"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 442,
+   "y": 97,
+   "flag": "pd_east_three_49",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area14_144"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 409,
+   "y": 87,
+   "flag": "pd_east_three_50",
+   "item": "LUXURY_BALL",
+   "num": 1,
+   "name": "Luxury Ball",
+   "rare": false,
+   "src": "itemball_area14_145"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 405,
+   "y": 78,
+   "flag": "pd_east_three_51",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area14_146"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 409,
+   "y": 76,
+   "flag": "pd_east_three_52",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area14_147"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 398,
+   "y": 87,
+   "flag": "pd_east_three_53",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_148"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 398,
+   "y": 80,
+   "flag": "pd_east_three_54",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area14_149"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 510,
+   "y": 148,
+   "flag": "pd_east_three_55",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_15"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 394,
+   "y": 72,
+   "flag": "pd_east_three_56",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area14_150"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 384,
+   "y": 71,
+   "flag": "pd_east_three_57",
+   "item": "ETHER",
+   "num": 2,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area14_151"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 401,
+   "y": 71,
+   "flag": "pd_east_three_58",
+   "item": "AWAKENING",
+   "num": 1,
+   "name": "Awakening",
+   "rare": false,
+   "src": "itemball_area14_152"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 353,
+   "y": 113,
+   "flag": "pd_east_three_59",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_153"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 293,
+   "y": 71,
+   "flag": "pd_east_three_60",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area14_154"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 268,
+   "y": 55,
+   "flag": "pd_east_three_61",
+   "item": "EXP_CANDY_S",
+   "num": 3,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area14_155"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 336,
+   "y": 66,
+   "flag": "pd_east_three_62",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area14_156"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 315,
+   "y": 22,
+   "flag": "pd_east_three_63",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_157"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 514,
+   "y": 159,
+   "flag": "pd_east_three_64",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area14_16"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 532,
+   "y": 120,
+   "flag": "pd_east_three_65",
+   "item": "FRESH_WATER",
+   "num": 1,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area14_17"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 323,
+   "y": 48,
+   "flag": "pd_east_three_66",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_18"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 255,
+   "y": 165,
+   "flag": "pd_east_three_67",
+   "item": "X_ATTACK",
+   "num": 1,
+   "name": "X Attack",
+   "rare": false,
+   "src": "itemball_area14_19"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 468,
+   "y": 34,
+   "flag": "pd_east_two_1",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_2"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 372,
+   "y": 180,
+   "flag": "pd_east_three_68",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_20"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 452,
+   "y": 172,
+   "flag": "pd_east_three_69",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_21"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 246,
+   "y": 296,
+   "flag": "pd_east_three_70",
+   "item": "BURN_HEAL",
+   "num": 2,
+   "name": "Burn Heal",
+   "rare": false,
+   "src": "itemball_area14_22"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 223,
+   "y": 289,
+   "flag": "pd_east_three_71",
+   "item": "EXP_CANDY_M",
+   "num": 1,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area14_23"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 166,
+   "y": 359,
+   "flag": "pd_east_three_72",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area14_26"
+  },
+  {
+   "map": "ZAPAPICO",
+   "x": 60,
+   "y": 81,
+   "flag": "pd_zapapico_1",
+   "item": "ROCKY_HELMET",
+   "num": 1,
+   "name": "Rocky Helmet",
+   "rare": false,
+   "src": "itemball_area14_27"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 253,
+   "y": 343,
+   "flag": "pd_east_three_73",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_28"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 291,
+   "y": 315,
+   "flag": "pd_east_three_74",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area14_29"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 629,
+   "y": 250,
+   "flag": "pd_east_three_75",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area14_3"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 344,
+   "y": 387,
+   "flag": "pd_east_three_76",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area14_30"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 485,
+   "y": 342,
+   "flag": "pd_east_three_77",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_31"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 473,
+   "y": 289,
+   "flag": "pd_east_three_78",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_32"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 362,
+   "y": 232,
+   "flag": "pd_east_three_79",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area14_33"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 250,
+   "y": 323,
+   "flag": "pd_east_three_80",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area14_34"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 310,
+   "y": 189,
+   "flag": "pd_east_three_81",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area14_35"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 300,
+   "y": 50,
+   "flag": "pd_east_three_82",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_36"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 657,
+   "y": 333,
+   "flag": "pd_east_three_83",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area14_37"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 646,
+   "y": 292,
+   "flag": "pd_east_three_84",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_38"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 626,
+   "y": 277,
+   "flag": "pd_east_three_85",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_39"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 611,
+   "y": 204,
+   "flag": "pd_east_three_86",
+   "item": "X_ACCURACY",
+   "num": 1,
+   "name": "X Accuracy",
+   "rare": false,
+   "src": "itemball_area14_4"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 648,
+   "y": 249,
+   "flag": "pd_east_three_87",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_40"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 664,
+   "y": 236,
+   "flag": "pd_east_three_88",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_41"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 712,
+   "y": 255,
+   "flag": "pd_east_three_89",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area14_42"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 756,
+   "y": 244,
+   "flag": "pd_east_three_90",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_43"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 648,
+   "y": 216,
+   "flag": "pd_east_three_91",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area14_44"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 678,
+   "y": 198,
+   "flag": "pd_east_three_92",
+   "item": "X_SP_DEF",
+   "num": 1,
+   "name": "X Sp. Def",
+   "rare": false,
+   "src": "itemball_area14_45"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 695,
+   "y": 199,
+   "flag": "pd_east_three_93",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_46"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 720,
+   "y": 229,
+   "flag": "pd_east_three_94",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_47"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 773,
+   "y": 201,
+   "flag": "pd_east_three_95",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area14_48"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 733,
+   "y": 176,
+   "flag": "pd_east_three_96",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_49"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 618,
+   "y": 182,
+   "flag": "pd_east_three_97",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area14_5"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 700,
+   "y": 158,
+   "flag": "pd_east_three_98",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_50"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 685,
+   "y": 179,
+   "flag": "pd_east_three_99",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_51"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 690,
+   "y": 174,
+   "flag": "pd_east_three_100",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_53"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 693,
+   "y": 178,
+   "flag": "pd_east_three_101",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area14_54"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 672,
+   "y": 170,
+   "flag": "pd_east_three_102",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area14_55"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 692,
+   "y": 161,
+   "flag": "pd_east_three_103",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_57"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 705,
+   "y": 171,
+   "flag": "pd_east_three_104",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area14_59"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 646,
+   "y": 233,
+   "flag": "pd_east_three_105",
+   "item": "ENERGY_POWDER",
+   "num": 1,
+   "name": "Energy Powder",
+   "rare": false,
+   "src": "itemball_area14_6"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 704,
+   "y": 177,
+   "flag": "pd_east_three_106",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area14_60"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 657,
+   "y": 154,
+   "flag": "pd_east_three_107",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_61"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 643,
+   "y": 170,
+   "flag": "pd_east_three_108",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_62"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 646,
+   "y": 188,
+   "flag": "pd_east_three_109",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_63"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 653,
+   "y": 174,
+   "flag": "pd_east_three_110",
+   "item": "GUARD_SPEC",
+   "num": 1,
+   "name": "Guard Spec.",
+   "rare": false,
+   "src": "itemball_area14_64"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 619,
+   "y": 179,
+   "flag": "pd_east_three_111",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area14_65"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 598,
+   "y": 173,
+   "flag": "pd_east_three_112",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_66"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 593,
+   "y": 159,
+   "flag": "pd_east_three_113",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_67"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 536,
+   "y": 207,
+   "flag": "pd_east_three_114",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area14_68"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 526,
+   "y": 185,
+   "flag": "pd_east_three_115",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area14_69"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 775,
+   "y": 208,
+   "flag": "pd_east_three_116",
+   "item": "X_SP_ATK",
+   "num": 1,
+   "name": "X Sp. Atk",
+   "rare": false,
+   "src": "itemball_area14_7"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 547,
+   "y": 155,
+   "flag": "pd_east_three_117",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_70"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 539,
+   "y": 159,
+   "flag": "pd_east_three_118",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area14_71"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 538,
+   "y": 145,
+   "flag": "pd_east_three_119",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_72"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 533,
+   "y": 145,
+   "flag": "pd_east_three_120",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area14_73"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 495,
+   "y": 153,
+   "flag": "pd_east_three_121",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area14_74"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 508,
+   "y": 131,
+   "flag": "pd_east_three_122",
+   "item": "BURN_HEAL",
+   "num": 1,
+   "name": "Burn Heal",
+   "rare": false,
+   "src": "itemball_area14_75"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 541,
+   "y": 193,
+   "flag": "pd_east_three_123",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area14_76"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 619,
+   "y": 207,
+   "flag": "pd_east_three_124",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area14_77"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 592,
+   "y": 233,
+   "flag": "pd_east_three_125",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area14_78"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 574,
+   "y": 238,
+   "flag": "pd_east_three_126",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area14_79"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 703,
+   "y": 199,
+   "flag": "pd_east_three_127",
+   "item": "GREAT_BALL",
+   "num": 2,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_8"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 572,
+   "y": 214,
+   "flag": "pd_east_three_128",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_80"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 540,
+   "y": 277,
+   "flag": "pd_east_three_129",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area14_81"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 465,
+   "y": 272,
+   "flag": "pd_east_three_130",
+   "item": "DUSK_BALL",
+   "num": 1,
+   "name": "Dusk Ball",
+   "rare": false,
+   "src": "itemball_area14_82"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 509,
+   "y": 264,
+   "flag": "pd_east_three_131",
+   "item": "PROTEIN",
+   "num": 1,
+   "name": "Protein",
+   "rare": false,
+   "src": "itemball_area14_83"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 428,
+   "y": 308,
+   "flag": "pd_east_three_132",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area14_84"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 393,
+   "y": 261,
+   "flag": "pd_east_three_133",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area14_85"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 387,
+   "y": 261,
+   "flag": "pd_east_three_134",
+   "item": "EXP_CANDY_M",
+   "num": 1,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area14_86"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 345,
+   "y": 299,
+   "flag": "pd_east_three_135",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_87"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 373,
+   "y": 238,
+   "flag": "pd_east_three_136",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area14_88"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 334,
+   "y": 243,
+   "flag": "pd_east_three_137",
+   "item": "X_SPEED",
+   "num": 1,
+   "name": "X Speed",
+   "rare": false,
+   "src": "itemball_area14_89"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 748,
+   "y": 184,
+   "flag": "pd_east_three_138",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area14_9"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 298,
+   "y": 226,
+   "flag": "pd_east_three_139",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_90"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 294,
+   "y": 265,
+   "flag": "pd_east_three_140",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area14_91"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 338,
+   "y": 356,
+   "flag": "pd_east_three_141",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area14_92"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 318,
+   "y": 341,
+   "flag": "pd_east_three_142",
+   "item": "X_ATTACK",
+   "num": 1,
+   "name": "X Attack",
+   "rare": false,
+   "src": "itemball_area14_93"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 329,
+   "y": 372,
+   "flag": "pd_east_three_143",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area14_94"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 335,
+   "y": 394,
+   "flag": "pd_east_three_144",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area14_95"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 312,
+   "y": 381,
+   "flag": "pd_east_three_145",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area14_96"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 394,
+   "y": 370,
+   "flag": "pd_east_three_146",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area14_97"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 419,
+   "y": 336,
+   "flag": "pd_east_three_147",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area14_98"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 424,
+   "y": 365,
+   "flag": "pd_east_three_148",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area14_99"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 584,
+   "y": 528,
+   "flag": "pd_east_one_1",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area15_1"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 378,
+   "y": 177,
+   "flag": "pd_east_two_2",
+   "item": "GREAT_BALL",
+   "num": 3,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_10"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 84,
+   "y": 170,
+   "flag": "pd_east_one_2",
+   "item": "X_DEFENSE",
+   "num": 1,
+   "name": "X Defense",
+   "rare": false,
+   "src": "itemball_area15_100"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 88,
+   "y": 150,
+   "flag": "pd_east_one_3",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area15_101"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 164,
+   "y": 176,
+   "flag": "pd_east_one_4",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area15_102"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 135,
+   "y": 197,
+   "flag": "pd_east_one_5",
+   "item": "NET_BALL",
+   "num": 1,
+   "name": "Net Ball",
+   "rare": false,
+   "src": "itemball_area15_103"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 131,
+   "y": 226,
+   "flag": "pd_east_one_6",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area15_104"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 110,
+   "y": 232,
+   "flag": "pd_east_one_7",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area15_105"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 74,
+   "y": 220,
+   "flag": "pd_east_one_8",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area15_106"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 96,
+   "y": 275,
+   "flag": "pd_east_one_9",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area15_107"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 78,
+   "y": 289,
+   "flag": "pd_east_one_10",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_108"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 109,
+   "y": 310,
+   "flag": "pd_east_one_11",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area15_109"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 370,
+   "y": 265,
+   "flag": "pd_east_two_3",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area15_11"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 122,
+   "y": 317,
+   "flag": "pd_east_one_12",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area15_110"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 56,
+   "y": 364,
+   "flag": "pd_east_one_13",
+   "item": "X_SP_ATK",
+   "num": 1,
+   "name": "X Sp. Atk",
+   "rare": false,
+   "src": "itemball_area15_111"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 84,
+   "y": 353,
+   "flag": "pd_east_one_14",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area15_112"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 104,
+   "y": 359,
+   "flag": "pd_east_one_15",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area15_113"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 136,
+   "y": 374,
+   "flag": "pd_east_one_16",
+   "item": "REPEAT_BALL",
+   "num": 1,
+   "name": "Repeat Ball",
+   "rare": false,
+   "src": "itemball_area15_114"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 102,
+   "y": 348,
+   "flag": "pd_east_one_17",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_115"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 145,
+   "y": 321,
+   "flag": "pd_east_one_18",
+   "item": "EXP_CANDY_XS",
+   "num": 3,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area15_116"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 158,
+   "y": 331,
+   "flag": "pd_east_one_19",
+   "item": "ETHER",
+   "num": 3,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_117"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 190,
+   "y": 334,
+   "flag": "pd_east_one_20",
+   "item": "SUPER_POTION",
+   "num": 3,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_118"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 232,
+   "y": 375,
+   "flag": "pd_east_one_21",
+   "item": "HYPER_POTION",
+   "num": 2,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area15_119"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 232,
+   "y": 362,
+   "flag": "pd_east_two_4",
+   "item": "X_SP_DEF",
+   "num": 1,
+   "name": "X Sp. Def",
+   "rare": false,
+   "src": "itemball_area15_12"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 223,
+   "y": 394,
+   "flag": "pd_east_one_22",
+   "item": "PEARL_STRING",
+   "num": 1,
+   "name": "Pearl String",
+   "rare": false,
+   "src": "itemball_area15_120"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 256,
+   "y": 381,
+   "flag": "pd_east_one_23",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area15_121"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 263,
+   "y": 387,
+   "flag": "pd_east_one_24",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_122"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 283,
+   "y": 359,
+   "flag": "pd_east_one_25",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area15_123"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 277,
+   "y": 352,
+   "flag": "pd_east_one_26",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area15_124"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 278,
+   "y": 339,
+   "flag": "pd_east_one_27",
+   "item": "POKE_BALLS",
+   "num": 3,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area15_125"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 225,
+   "y": 352,
+   "flag": "pd_east_one_28",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area15_126"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 28,
+   "y": 14,
+   "flag": "pd_east_one_29",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_127"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 40,
+   "y": 43,
+   "flag": "pd_east_one_30",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area15_128"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 17,
+   "y": 24,
+   "flag": "pd_east_one_31",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area15_129"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 282,
+   "y": 411,
+   "flag": "pd_east_two_5",
+   "item": "PARALYZE_HEAL",
+   "num": 3,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area15_13"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 57,
+   "y": 84,
+   "flag": "pd_east_one_32",
+   "item": "LUXURY_BALL",
+   "num": 1,
+   "name": "Luxury Ball",
+   "rare": false,
+   "src": "itemball_area15_130"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 497,
+   "y": 288,
+   "flag": "pd_east_two_6",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_14"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 708,
+   "y": 289,
+   "flag": "pd_east_one_33",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area15_15"
+  },
+  {
    "map": "ARTAZON",
    "x": 49,
    "y": 35,
@@ -10991,6 +14206,1557 @@
    "name": "Poké Ball",
    "rare": false,
    "src": "itemball_area15_20"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 388,
+   "y": 569,
+   "flag": "pd_east_one_34",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area15_21"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 362,
+   "y": 579,
+   "flag": "pd_east_one_35",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area15_22"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 402,
+   "y": 597,
+   "flag": "pd_east_one_36",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_23"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 405,
+   "y": 630,
+   "flag": "pd_east_one_37",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area15_24"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 411,
+   "y": 622,
+   "flag": "pd_east_one_38",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_25"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 476,
+   "y": 557,
+   "flag": "pd_east_one_39",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_26"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 489,
+   "y": 564,
+   "flag": "pd_east_one_40",
+   "item": "X_SPEED",
+   "num": 1,
+   "name": "X Speed",
+   "rare": false,
+   "src": "itemball_area15_27"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 405,
+   "y": 403,
+   "flag": "pd_east_one_41",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_28"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 455,
+   "y": 424,
+   "flag": "pd_east_one_42",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_29"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 636,
+   "y": 374,
+   "flag": "pd_east_one_43",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_3"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 440,
+   "y": 402,
+   "flag": "pd_east_one_44",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area15_30"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 543,
+   "y": 561,
+   "flag": "pd_east_one_45",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area15_31"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 555,
+   "y": 542,
+   "flag": "pd_east_one_46",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_32"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 589,
+   "y": 535,
+   "flag": "pd_east_one_47",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area15_33"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 508,
+   "y": 454,
+   "flag": "pd_east_one_48",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_34"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 538,
+   "y": 466,
+   "flag": "pd_east_one_49",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_35"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 524,
+   "y": 500,
+   "flag": "pd_east_one_50",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area15_36"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 445,
+   "y": 593,
+   "flag": "pd_east_one_51",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area15_37"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 519,
+   "y": 529,
+   "flag": "pd_east_one_52",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_38"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 550,
+   "y": 530,
+   "flag": "pd_east_one_53",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_39"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 578,
+   "y": 510,
+   "flag": "pd_east_one_54",
+   "item": "REPEAT_BALL",
+   "num": 1,
+   "name": "Repeat Ball",
+   "rare": false,
+   "src": "itemball_area15_4"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 605,
+   "y": 387,
+   "flag": "pd_east_one_55",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_40"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 621,
+   "y": 504,
+   "flag": "pd_east_one_56",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_41"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 662,
+   "y": 527,
+   "flag": "pd_east_one_57",
+   "item": "PROTEIN",
+   "num": 1,
+   "name": "Protein",
+   "rare": false,
+   "src": "itemball_area15_42"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 631,
+   "y": 522,
+   "flag": "pd_east_one_58",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_43"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 644,
+   "y": 500,
+   "flag": "pd_east_one_59",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_44"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 641,
+   "y": 473,
+   "flag": "pd_east_one_60",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_45"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 607,
+   "y": 444,
+   "flag": "pd_east_one_61",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area15_46"
+  },
+  {
+   "map": "SCHEDAR_BASE",
+   "x": 136,
+   "y": 95,
+   "flag": "pd_schedar_base_1",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area15_47"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 597,
+   "y": 408,
+   "flag": "pd_east_one_62",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area15_48"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 643,
+   "y": 408,
+   "flag": "pd_east_one_63",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_49"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 721,
+   "y": 272,
+   "flag": "pd_east_one_64",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area15_5"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 572,
+   "y": 367,
+   "flag": "pd_east_one_65",
+   "item": "POTION",
+   "num": 2,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area15_50"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 310,
+   "y": 316,
+   "flag": "pd_east_one_66",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area15_51"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 607,
+   "y": 319,
+   "flag": "pd_east_one_67",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area15_52"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 571,
+   "y": 318,
+   "flag": "pd_east_one_68",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_53"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 532,
+   "y": 339,
+   "flag": "pd_east_one_69",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_54"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 592,
+   "y": 299,
+   "flag": "pd_east_one_70",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_55"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 589,
+   "y": 330,
+   "flag": "pd_east_one_71",
+   "item": "POKE_BALLS",
+   "num": 1,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area15_56"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 651,
+   "y": 297,
+   "flag": "pd_east_one_72",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area15_57"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 638,
+   "y": 309,
+   "flag": "pd_east_one_73",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_58"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 658,
+   "y": 338,
+   "flag": "pd_east_one_74",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_59"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 693,
+   "y": 470,
+   "flag": "pd_east_one_75",
+   "item": "PEARL_STRING",
+   "num": 1,
+   "name": "Pearl String",
+   "rare": false,
+   "src": "itemball_area15_6"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 684,
+   "y": 347,
+   "flag": "pd_east_one_76",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area15_60"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 697,
+   "y": 311,
+   "flag": "pd_east_one_77",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_61"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 752,
+   "y": 318,
+   "flag": "pd_east_one_78",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area15_62"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 735,
+   "y": 298,
+   "flag": "pd_east_one_79",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_63"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 711,
+   "y": 288,
+   "flag": "pd_east_one_80",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area15_64"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 692,
+   "y": 436,
+   "flag": "pd_east_one_81",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area15_65"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 744,
+   "y": 429,
+   "flag": "pd_east_one_82",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_66"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 733,
+   "y": 403,
+   "flag": "pd_east_one_83",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_67"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 763,
+   "y": 403,
+   "flag": "pd_east_one_84",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area15_68"
+  },
+  {
+   "map": "SCHEDAR_BASE",
+   "x": 110,
+   "y": 128,
+   "flag": "pd_schedar_base_2",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area15_69"
+  },
+  {
+   "map": "SCHEDAR_BASE",
+   "x": 94,
+   "y": 43,
+   "flag": "pd_schedar_base_3",
+   "item": "BURN_HEAL",
+   "num": 1,
+   "name": "Burn Heal",
+   "rare": false,
+   "src": "itemball_area15_70"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 484,
+   "y": 359,
+   "flag": "pd_east_one_85",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_71"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 452,
+   "y": 387,
+   "flag": "pd_east_one_86",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_72"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 423,
+   "y": 357,
+   "flag": "pd_east_one_87",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_73"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 385,
+   "y": 362,
+   "flag": "pd_east_one_88",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area15_74"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 338,
+   "y": 289,
+   "flag": "pd_east_one_89",
+   "item": "ENERGY_POWDER",
+   "num": 1,
+   "name": "Energy Powder",
+   "rare": false,
+   "src": "itemball_area15_75"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 301,
+   "y": 290,
+   "flag": "pd_east_one_90",
+   "item": "NET_BALL",
+   "num": 1,
+   "name": "Net Ball",
+   "rare": false,
+   "src": "itemball_area15_76"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 281,
+   "y": 262,
+   "flag": "pd_east_one_91",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area15_77"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 220,
+   "y": 277,
+   "flag": "pd_east_one_92",
+   "item": "IRON",
+   "num": 1,
+   "name": "Iron",
+   "rare": false,
+   "src": "itemball_area15_78"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 253,
+   "y": 288,
+   "flag": "pd_east_one_93",
+   "item": "NEST_BALL",
+   "num": 1,
+   "name": "Nest Ball",
+   "rare": false,
+   "src": "itemball_area15_79"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 65,
+   "y": 137,
+   "flag": "pd_levincia_2",
+   "item": "WISE_GLASSES",
+   "num": 1,
+   "name": "Wise Glasses",
+   "rare": false,
+   "src": "itemball_area15_8"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 271,
+   "y": 216,
+   "flag": "pd_east_one_94",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_80"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 306,
+   "y": 248,
+   "flag": "pd_east_one_95",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area15_81"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 285,
+   "y": 224,
+   "flag": "pd_east_one_96",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area15_82"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 197,
+   "y": 203,
+   "flag": "pd_east_one_97",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area15_83"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 198,
+   "y": 147,
+   "flag": "pd_east_one_98",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_84"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 240,
+   "y": 114,
+   "flag": "pd_east_one_99",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_85"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 221,
+   "y": 129,
+   "flag": "pd_east_one_100",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area15_86"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 224,
+   "y": 71,
+   "flag": "pd_east_one_101",
+   "item": "X_ATTACK",
+   "num": 1,
+   "name": "X Attack",
+   "rare": false,
+   "src": "itemball_area15_87"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 215,
+   "y": 88,
+   "flag": "pd_east_one_102",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area15_88"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 96,
+   "y": 424,
+   "flag": "pd_east_three_149",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area15_89"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 127,
+   "y": 177,
+   "flag": "pd_east_one_103",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area15_90"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 54,
+   "y": 104,
+   "flag": "pd_east_one_104",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area15_91"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 85,
+   "y": 99,
+   "flag": "pd_east_one_105",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area15_92"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 99,
+   "y": 85,
+   "flag": "pd_east_one_106",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area15_93"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 118,
+   "y": 88,
+   "flag": "pd_east_one_107",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_94"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 120,
+   "y": 114,
+   "flag": "pd_east_one_108",
+   "item": "HEAL_BALL",
+   "num": 1,
+   "name": "Heal Ball",
+   "rare": false,
+   "src": "itemball_area15_95"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 119,
+   "y": 126,
+   "flag": "pd_east_one_109",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area15_96"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 97,
+   "y": 125,
+   "flag": "pd_east_one_110",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area15_97"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 76,
+   "y": 211,
+   "flag": "pd_east_one_111",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area15_98"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 60,
+   "y": 222,
+   "flag": "pd_east_one_112",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area15_99"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 502,
+   "y": 376,
+   "flag": "pd_east_one_113",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_1"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 314,
+   "y": 329,
+   "flag": "pd_east_two_7",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area16_10"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 370,
+   "y": 310,
+   "flag": "pd_east_two_8",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_11"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 360,
+   "y": 307,
+   "flag": "pd_east_two_9",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area16_12"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 245,
+   "y": 284,
+   "flag": "pd_east_two_10",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area16_13"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 215,
+   "y": 248,
+   "flag": "pd_east_two_11",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area16_14"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 293,
+   "y": 298,
+   "flag": "pd_east_two_12",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area16_15"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 290,
+   "y": 227,
+   "flag": "pd_east_two_13",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area16_16"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 350,
+   "y": 192,
+   "flag": "pd_east_two_14",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area16_17"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 154,
+   "y": 202,
+   "flag": "pd_east_two_15",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area16_18"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 116,
+   "y": 178,
+   "flag": "pd_east_two_16",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area16_19"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 127,
+   "y": 137,
+   "flag": "pd_east_two_17",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area16_20"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 147,
+   "y": 258,
+   "flag": "pd_east_two_18",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area16_21"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 394,
+   "y": 228,
+   "flag": "pd_east_two_19",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_22"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 354,
+   "y": 251,
+   "flag": "pd_east_two_20",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_23"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 424,
+   "y": 311,
+   "flag": "pd_east_two_21",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_24"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 457,
+   "y": 258,
+   "flag": "pd_east_two_22",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_25"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 400,
+   "y": 207,
+   "flag": "pd_east_two_23",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_26"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 490,
+   "y": 39,
+   "flag": "pd_east_two_24",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_27"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 520,
+   "y": 50,
+   "flag": "pd_east_two_25",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_28"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 430,
+   "y": 37,
+   "flag": "pd_east_two_26",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_29"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 129,
+   "y": 154,
+   "flag": "pd_levincia_3",
+   "item": "LUXURY_BALL",
+   "num": 1,
+   "name": "Luxury Ball",
+   "rare": false,
+   "src": "itemball_area16_30"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 135,
+   "y": 125,
+   "flag": "pd_levincia_4",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area16_31"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 136,
+   "y": 123,
+   "flag": "pd_levincia_5",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area16_32"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 135,
+   "y": 127,
+   "flag": "pd_levincia_6",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area16_33"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 141,
+   "y": 80,
+   "flag": "pd_levincia_7",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area16_34"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 133,
+   "y": 85,
+   "flag": "pd_levincia_8",
+   "item": "POTION",
+   "num": 3,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area16_35"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 67,
+   "y": 130,
+   "flag": "pd_levincia_9",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area16_36"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 101,
+   "y": 137,
+   "flag": "pd_levincia_10",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area16_37"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 71,
+   "y": 158,
+   "flag": "pd_levincia_11",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area16_38"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 49,
+   "y": 157,
+   "flag": "pd_levincia_12",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area16_39"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 216,
+   "y": 291,
+   "flag": "pd_east_one_114",
+   "item": "PROTEIN",
+   "num": 1,
+   "name": "Protein",
+   "rare": false,
+   "src": "itemball_area16_4"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 33,
+   "y": 135,
+   "flag": "pd_levincia_13",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area16_40"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 44,
+   "y": 178,
+   "flag": "pd_levincia_14",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area16_41"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 93,
+   "y": 141,
+   "flag": "pd_levincia_15",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area16_42"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 104,
+   "y": 20,
+   "flag": "pd_levincia_16",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area16_43"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 109,
+   "y": 43,
+   "flag": "pd_levincia_17",
+   "item": "X_SPEED",
+   "num": 1,
+   "name": "X Speed",
+   "rare": false,
+   "src": "itemball_area16_44"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 63,
+   "y": 153,
+   "flag": "pd_levincia_18",
+   "item": "X_ACCURACY",
+   "num": 1,
+   "name": "X Accuracy",
+   "rare": false,
+   "src": "itemball_area16_45"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 47,
+   "y": 159,
+   "flag": "pd_levincia_19",
+   "item": "PARALYZE_HEAL",
+   "num": 2,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area16_46"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 49,
+   "y": 83,
+   "flag": "pd_levincia_20",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_47"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 77,
+   "y": 132,
+   "flag": "pd_levincia_21",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area16_48"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 116,
+   "y": 118,
+   "flag": "pd_levincia_22",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area16_49"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 218,
+   "y": 269,
+   "flag": "pd_east_one_115",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area16_5"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 56,
+   "y": 17,
+   "flag": "pd_levincia_23",
+   "item": "STAR_PIECE",
+   "num": 1,
+   "name": "Star Piece",
+   "rare": false,
+   "src": "itemball_area16_50"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 48,
+   "y": 59,
+   "flag": "pd_levincia_24",
+   "item": "EXP_CANDY_XS",
+   "num": 2,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area16_51"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 81,
+   "y": 72,
+   "flag": "pd_levincia_25",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area16_52"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 146,
+   "y": 115,
+   "flag": "pd_levincia_26",
+   "item": "GREAT_BALL",
+   "num": 3,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area16_53"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 123,
+   "y": 172,
+   "flag": "pd_levincia_27",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_54"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 79,
+   "y": 61,
+   "flag": "pd_levincia_28",
+   "item": "SODA_POP",
+   "num": 2,
+   "name": "Soda Pop",
+   "rare": false,
+   "src": "itemball_area16_55"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 83,
+   "y": 63,
+   "flag": "pd_levincia_29",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area16_56"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 93,
+   "y": 158,
+   "flag": "pd_levincia_30",
+   "item": "POKE_BALLS",
+   "num": 3,
+   "name": "Poké Ball",
+   "rare": false,
+   "src": "itemball_area16_58"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 42,
+   "y": 173,
+   "flag": "pd_levincia_31",
+   "item": "EXP_CANDY_XS",
+   "num": 1,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area16_59"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 232,
+   "y": 177,
+   "flag": "pd_east_one_116",
+   "item": "FULL_HEAL",
+   "num": 2,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area16_7"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 175,
+   "y": 142,
+   "flag": "pd_east_one_117",
+   "item": "X_SP_ATK",
+   "num": 1,
+   "name": "X Sp. Atk",
+   "rare": false,
+   "src": "itemball_area16_8"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 267,
+   "y": 372,
+   "flag": "pd_east_two_27",
+   "item": "SUPER_POTION",
+   "num": 1,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area16_9"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 384,
+   "y": 54,
+   "flag": "pd_east_three_150",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area22_82"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 767,
+   "y": 168,
+   "flag": "pd_east_three_151",
+   "item": "X_ACCURACY",
+   "num": 1,
+   "name": "X Accuracy",
+   "rare": false,
+   "src": "itemball_area22_93"
   },
   {
    "map": "CABO_POCO",
@@ -12841,6 +17607,358 @@
    "src": "itemball_rare_area12_2"
   },
   {
+   "map": "EAST_TWO",
+   "x": 574,
+   "y": 67,
+   "flag": "pd_east_two_28",
+   "item": "TM034",
+   "num": 1,
+   "name": "TM034",
+   "rare": true,
+   "src": "itemball_rare_area14_1"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 612,
+   "y": 253,
+   "flag": "pd_east_three_152",
+   "item": "TM107",
+   "num": 1,
+   "name": "TM107",
+   "rare": true,
+   "src": "itemball_rare_area14_10"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 728,
+   "y": 248,
+   "flag": "pd_east_three_153",
+   "item": "TM086",
+   "num": 1,
+   "name": "TM086",
+   "rare": true,
+   "src": "itemball_rare_area14_11"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 674,
+   "y": 163,
+   "flag": "pd_east_three_154",
+   "item": "TM045",
+   "num": 1,
+   "name": "TM045",
+   "rare": true,
+   "src": "itemball_rare_area14_12"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 548,
+   "y": 182,
+   "flag": "pd_east_three_155",
+   "item": "TM058",
+   "num": 1,
+   "name": "TM058",
+   "rare": true,
+   "src": "itemball_rare_area14_13"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 464,
+   "y": 277,
+   "flag": "pd_east_three_156",
+   "item": "TM029",
+   "num": 1,
+   "name": "TM029",
+   "rare": true,
+   "src": "itemball_rare_area14_14"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 389,
+   "y": 259,
+   "flag": "pd_east_three_157",
+   "item": "TM051",
+   "num": 1,
+   "name": "TM051",
+   "rare": true,
+   "src": "itemball_rare_area14_15"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 421,
+   "y": 384,
+   "flag": "pd_east_three_158",
+   "item": "TM039",
+   "num": 1,
+   "name": "TM039",
+   "rare": true,
+   "src": "itemball_rare_area14_16"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 478,
+   "y": 381,
+   "flag": "pd_east_three_159",
+   "item": "TM016",
+   "num": 1,
+   "name": "TM016",
+   "rare": true,
+   "src": "itemball_rare_area14_17"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 454,
+   "y": 396,
+   "flag": "pd_east_three_160",
+   "item": "TM036",
+   "num": 1,
+   "name": "TM036",
+   "rare": true,
+   "src": "itemball_rare_area14_18"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 497,
+   "y": 382,
+   "flag": "pd_east_three_161",
+   "item": "TM026",
+   "num": 1,
+   "name": "TM026",
+   "rare": true,
+   "src": "itemball_rare_area14_19"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 542,
+   "y": 48,
+   "flag": "pd_east_two_29",
+   "item": "TM168",
+   "num": 1,
+   "name": "TM168",
+   "rare": true,
+   "src": "itemball_rare_area14_2"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 232,
+   "y": 368,
+   "flag": "pd_east_three_162",
+   "item": "TM138",
+   "num": 1,
+   "name": "TM138",
+   "rare": true,
+   "src": "itemball_rare_area14_20"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 178,
+   "y": 362,
+   "flag": "pd_east_three_163",
+   "item": "TM023",
+   "num": 1,
+   "name": "TM023",
+   "rare": true,
+   "src": "itemball_rare_area14_21"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 156,
+   "y": 263,
+   "flag": "pd_east_three_164",
+   "item": "TM001",
+   "num": 1,
+   "name": "TM001",
+   "rare": true,
+   "src": "itemball_rare_area14_22"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 75,
+   "y": 249,
+   "flag": "pd_east_three_165",
+   "item": "TM024",
+   "num": 1,
+   "name": "TM024",
+   "rare": true,
+   "src": "itemball_rare_area14_23"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 235,
+   "y": 310,
+   "flag": "pd_east_three_166",
+   "item": "TM044",
+   "num": 1,
+   "name": "TM044",
+   "rare": true,
+   "src": "itemball_rare_area14_24"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 251,
+   "y": 185,
+   "flag": "pd_east_three_167",
+   "item": "TM104",
+   "num": 1,
+   "name": "TM104",
+   "rare": true,
+   "src": "itemball_rare_area14_25"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 433,
+   "y": 201,
+   "flag": "pd_east_three_168",
+   "item": "TM032",
+   "num": 1,
+   "name": "TM032",
+   "rare": true,
+   "src": "itemball_rare_area14_26"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 455,
+   "y": 138,
+   "flag": "pd_east_three_169",
+   "item": "TM090",
+   "num": 1,
+   "name": "TM090",
+   "rare": true,
+   "src": "itemball_rare_area14_27"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 403,
+   "y": 73,
+   "flag": "pd_east_three_170",
+   "item": "TM014",
+   "num": 1,
+   "name": "TM014",
+   "rare": true,
+   "src": "itemball_rare_area14_28"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 410,
+   "y": 88,
+   "flag": "pd_east_three_171",
+   "item": "TM101",
+   "num": 1,
+   "name": "TM101",
+   "rare": true,
+   "src": "itemball_rare_area14_29"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 666,
+   "y": 190,
+   "flag": "pd_east_three_172",
+   "item": "TM106",
+   "num": 1,
+   "name": "TM106",
+   "rare": true,
+   "src": "itemball_rare_area14_3"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 300,
+   "y": 52,
+   "flag": "pd_east_three_173",
+   "item": "TM128",
+   "num": 1,
+   "name": "TM128",
+   "rare": true,
+   "src": "itemball_rare_area14_30"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 762,
+   "y": 189,
+   "flag": "pd_east_three_174",
+   "item": "TM126",
+   "num": 1,
+   "name": "TM126",
+   "rare": true,
+   "src": "itemball_rare_area14_4"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 517,
+   "y": 137,
+   "flag": "pd_east_three_175",
+   "item": "TM053",
+   "num": 1,
+   "name": "TM053",
+   "rare": true,
+   "src": "itemball_rare_area14_5"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 523,
+   "y": 152,
+   "flag": "pd_east_three_176",
+   "item": "TM078",
+   "num": 1,
+   "name": "TM078",
+   "rare": true,
+   "src": "itemball_rare_area14_6"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 447,
+   "y": 303,
+   "flag": "pd_east_three_177",
+   "item": "TM108",
+   "num": 1,
+   "name": "TM108",
+   "rare": true,
+   "src": "itemball_rare_area14_7"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 315,
+   "y": 253,
+   "flag": "pd_east_three_178",
+   "item": "TM089",
+   "num": 1,
+   "name": "TM089",
+   "rare": true,
+   "src": "itemball_rare_area14_8"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 388,
+   "y": 74,
+   "flag": "pd_east_three_179",
+   "item": "TM074",
+   "num": 1,
+   "name": "TM074",
+   "rare": true,
+   "src": "itemball_rare_area14_9"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 747,
+   "y": 267,
+   "flag": "pd_east_one_118",
+   "item": "TM053",
+   "num": 1,
+   "name": "TM053",
+   "rare": true,
+   "src": "itemball_rare_area15_1"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 363,
+   "y": 615,
+   "flag": "pd_east_one_119",
+   "item": "TM032",
+   "num": 1,
+   "name": "TM032",
+   "rare": true,
+   "src": "itemball_rare_area15_10"
+  },
+  {
    "map": "AREA_FIVE",
    "x": 616,
    "y": 220,
@@ -12850,6 +17968,347 @@
    "name": "TM046",
    "rare": true,
    "src": "itemball_rare_area15_11"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 503,
+   "y": 473,
+   "flag": "pd_east_one_120",
+   "item": "TM075",
+   "num": 1,
+   "name": "TM075",
+   "rare": true,
+   "src": "itemball_rare_area15_12"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 513,
+   "y": 552,
+   "flag": "pd_east_one_121",
+   "item": "TM137",
+   "num": 1,
+   "name": "TM137",
+   "rare": true,
+   "src": "itemball_rare_area15_13"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 576,
+   "y": 528,
+   "flag": "pd_east_one_122",
+   "item": "TM055",
+   "num": 1,
+   "name": "TM055",
+   "rare": true,
+   "src": "itemball_rare_area15_14"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 620,
+   "y": 508,
+   "flag": "pd_east_one_123",
+   "item": "TM037",
+   "num": 1,
+   "name": "TM037",
+   "rare": true,
+   "src": "itemball_rare_area15_15"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 684,
+   "y": 471,
+   "flag": "pd_east_one_124",
+   "item": "TM040",
+   "num": 1,
+   "name": "TM040",
+   "rare": true,
+   "src": "itemball_rare_area15_16"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 612,
+   "y": 457,
+   "flag": "pd_east_one_125",
+   "item": "TM009",
+   "num": 1,
+   "name": "TM009",
+   "rare": true,
+   "src": "itemball_rare_area15_17"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 728,
+   "y": 332,
+   "flag": "pd_east_one_126",
+   "item": "TM041",
+   "num": 1,
+   "name": "TM041",
+   "rare": true,
+   "src": "itemball_rare_area15_18"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 711,
+   "y": 288,
+   "flag": "pd_east_one_127",
+   "item": "TM113",
+   "num": 1,
+   "name": "TM113",
+   "rare": true,
+   "src": "itemball_rare_area15_19"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 749,
+   "y": 277,
+   "flag": "pd_east_one_128",
+   "item": "TM003",
+   "num": 1,
+   "name": "TM003",
+   "rare": true,
+   "src": "itemball_rare_area15_20"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 700,
+   "y": 464,
+   "flag": "pd_east_one_129",
+   "item": "TM030",
+   "num": 1,
+   "name": "TM030",
+   "rare": true,
+   "src": "itemball_rare_area15_21"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 239,
+   "y": 261,
+   "flag": "pd_east_one_130",
+   "item": "TM065",
+   "num": 1,
+   "name": "TM065",
+   "rare": true,
+   "src": "itemball_rare_area15_22"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 228,
+   "y": 224,
+   "flag": "pd_east_one_131",
+   "item": "TM125",
+   "num": 1,
+   "name": "TM125",
+   "rare": true,
+   "src": "itemball_rare_area15_23"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 229,
+   "y": 212,
+   "flag": "pd_east_one_132",
+   "item": "TM134",
+   "num": 1,
+   "name": "TM134",
+   "rare": true,
+   "src": "itemball_rare_area15_24"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 106,
+   "y": 451,
+   "flag": "pd_east_three_180",
+   "item": "TM094",
+   "num": 1,
+   "name": "TM094",
+   "rare": true,
+   "src": "itemball_rare_area15_25"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 61,
+   "y": 145,
+   "flag": "pd_east_one_133",
+   "item": "TM111",
+   "num": 1,
+   "name": "TM111",
+   "rare": true,
+   "src": "itemball_rare_area15_26"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 136,
+   "y": 87,
+   "flag": "pd_east_one_134",
+   "item": "TM077",
+   "num": 1,
+   "name": "TM077",
+   "rare": true,
+   "src": "itemball_rare_area15_27"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 60,
+   "y": 180,
+   "flag": "pd_east_one_135",
+   "item": "TM104",
+   "num": 1,
+   "name": "TM104",
+   "rare": true,
+   "src": "itemball_rare_area15_28"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 128,
+   "y": 254,
+   "flag": "pd_east_one_136",
+   "item": "TM105",
+   "num": 1,
+   "name": "TM105",
+   "rare": true,
+   "src": "itemball_rare_area15_29"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 69,
+   "y": 244,
+   "flag": "pd_east_one_137",
+   "item": "TM085",
+   "num": 1,
+   "name": "TM085",
+   "rare": true,
+   "src": "itemball_rare_area15_30"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 248,
+   "y": 317,
+   "flag": "pd_east_one_138",
+   "item": "TM097",
+   "num": 1,
+   "name": "TM097",
+   "rare": true,
+   "src": "itemball_rare_area15_31"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 83,
+   "y": 309,
+   "flag": "pd_east_one_139",
+   "item": "TM135",
+   "num": 1,
+   "name": "TM135",
+   "rare": true,
+   "src": "itemball_rare_area15_32"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 59,
+   "y": 372,
+   "flag": "pd_east_one_140",
+   "item": "TM071",
+   "num": 1,
+   "name": "TM071",
+   "rare": true,
+   "src": "itemball_rare_area15_33"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 128,
+   "y": 389,
+   "flag": "pd_east_one_141",
+   "item": "TM045",
+   "num": 1,
+   "name": "TM045",
+   "rare": true,
+   "src": "itemball_rare_area15_34"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 190,
+   "y": 342,
+   "flag": "pd_east_one_142",
+   "item": "TM103",
+   "num": 1,
+   "name": "TM103",
+   "rare": true,
+   "src": "itemball_rare_area15_35"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 163,
+   "y": 295,
+   "flag": "pd_east_one_143",
+   "item": "TM127",
+   "num": 1,
+   "name": "TM127",
+   "rare": true,
+   "src": "itemball_rare_area15_36"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 263,
+   "y": 373,
+   "flag": "pd_east_one_144",
+   "item": "TM052",
+   "num": 1,
+   "name": "TM052",
+   "rare": true,
+   "src": "itemball_rare_area15_37"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 176,
+   "y": 254,
+   "flag": "pd_east_one_145",
+   "item": "TM023",
+   "num": 1,
+   "name": "TM023",
+   "rare": true,
+   "src": "itemball_rare_area15_38"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 116,
+   "y": 53,
+   "flag": "pd_levincia_32",
+   "item": "TM161",
+   "num": 1,
+   "name": "TM161",
+   "rare": true,
+   "src": "itemball_rare_area15_4"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 33,
+   "y": 58,
+   "flag": "pd_east_one_146",
+   "item": "TM078",
+   "num": 1,
+   "name": "TM078",
+   "rare": true,
+   "src": "itemball_rare_area15_40"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 192,
+   "y": 276,
+   "flag": "pd_east_two_30",
+   "item": "TM060",
+   "num": 1,
+   "name": "TM060",
+   "rare": true,
+   "src": "itemball_rare_area15_5"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 425,
+   "y": 421,
+   "flag": "pd_east_one_147",
+   "item": "TM049",
+   "num": 1,
+   "name": "TM049",
+   "rare": true,
+   "src": "itemball_rare_area15_6"
   },
   {
    "map": "ARTAZON",
@@ -12883,6 +18342,237 @@
    "name": "TM043",
    "rare": true,
    "src": "itemball_rare_area15_9"
+  },
+  {
+   "map": "SCHEDAR_BASE",
+   "x": 42,
+   "y": 115,
+   "flag": "pd_schedar_base_4",
+   "item": "TM008",
+   "num": 1,
+   "name": "TM008",
+   "rare": true,
+   "src": "itemball_rare_area16_1"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 191,
+   "y": 354,
+   "flag": "pd_east_two_31",
+   "item": "TM138",
+   "num": 1,
+   "name": "TM138",
+   "rare": true,
+   "src": "itemball_rare_area16_10"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 150,
+   "y": 172,
+   "flag": "pd_levincia_33",
+   "item": "TM074",
+   "num": 1,
+   "name": "TM074",
+   "rare": true,
+   "src": "itemball_rare_area16_1_1"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 34,
+   "y": 148,
+   "flag": "pd_levincia_34",
+   "item": "TM015",
+   "num": 1,
+   "name": "TM015",
+   "rare": true,
+   "src": "itemball_rare_area16_1_10"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 49,
+   "y": 129,
+   "flag": "pd_levincia_35",
+   "item": "TM075",
+   "num": 1,
+   "name": "TM075",
+   "rare": true,
+   "src": "itemball_rare_area16_1_2"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 72,
+   "y": 88,
+   "flag": "pd_levincia_36",
+   "item": "TM136",
+   "num": 1,
+   "name": "TM136",
+   "rare": true,
+   "src": "itemball_rare_area16_1_3"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 75,
+   "y": 148,
+   "flag": "pd_levincia_37",
+   "item": "TM166",
+   "num": 1,
+   "name": "TM166",
+   "rare": true,
+   "src": "itemball_rare_area16_1_4"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 73,
+   "y": 180,
+   "flag": "pd_levincia_38",
+   "item": "TM123",
+   "num": 1,
+   "name": "TM123",
+   "rare": true,
+   "src": "itemball_rare_area16_1_5"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 142,
+   "y": 89,
+   "flag": "pd_levincia_39",
+   "item": "TM063",
+   "num": 1,
+   "name": "TM063",
+   "rare": true,
+   "src": "itemball_rare_area16_1_6"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 137,
+   "y": 140,
+   "flag": "pd_levincia_40",
+   "item": "TM122",
+   "num": 1,
+   "name": "TM122",
+   "rare": true,
+   "src": "itemball_rare_area16_1_7"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 149,
+   "y": 160,
+   "flag": "pd_levincia_41",
+   "item": "TM099",
+   "num": 1,
+   "name": "TM099",
+   "rare": true,
+   "src": "itemball_rare_area16_1_8"
+  },
+  {
+   "map": "LEVINCIA",
+   "x": 95,
+   "y": 175,
+   "flag": "pd_levincia_42",
+   "item": "TM113",
+   "num": 1,
+   "name": "TM113",
+   "rare": true,
+   "src": "itemball_rare_area16_1_9"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 186,
+   "y": 274,
+   "flag": "pd_east_one_148",
+   "item": "TM026",
+   "num": 1,
+   "name": "TM026",
+   "rare": true,
+   "src": "itemball_rare_area16_2"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 386,
+   "y": 284,
+   "flag": "pd_east_two_32",
+   "item": "TM075",
+   "num": 1,
+   "name": "TM075",
+   "rare": true,
+   "src": "itemball_rare_area16_3"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 292,
+   "y": 253,
+   "flag": "pd_east_two_33",
+   "item": "TM033",
+   "num": 1,
+   "name": "TM033",
+   "rare": true,
+   "src": "itemball_rare_area16_4"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 363,
+   "y": 168,
+   "flag": "pd_east_two_34",
+   "item": "TM035",
+   "num": 1,
+   "name": "TM035",
+   "rare": true,
+   "src": "itemball_rare_area16_5"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 157,
+   "y": 150,
+   "flag": "pd_east_two_35",
+   "item": "TM073",
+   "num": 1,
+   "name": "TM073",
+   "rare": true,
+   "src": "itemball_rare_area16_6"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 164,
+   "y": 275,
+   "flag": "pd_east_two_36",
+   "item": "TM093",
+   "num": 1,
+   "name": "TM093",
+   "rare": true,
+   "src": "itemball_rare_area16_7"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 238,
+   "y": 283,
+   "flag": "pd_east_two_37",
+   "item": "TM091",
+   "num": 1,
+   "name": "TM091",
+   "rare": true,
+   "src": "itemball_rare_area16_8"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 476,
+   "y": 410,
+   "flag": "pd_east_one_149",
+   "item": "TM050",
+   "num": 1,
+   "name": "TM050",
+   "rare": true,
+   "src": "itemball_rare_area16_9"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 398,
+   "y": 66,
+   "flag": "pd_east_three_181",
+   "item": "TM117",
+   "num": 1,
+   "name": "TM117",
+   "rare": true,
+   "src": "itemball_rare_area22_23"
   }
  ],
  "hidden": [
@@ -18023,6 +23713,2855 @@
    "y": 336,
    "item": "ENERGY_ROOT",
    "biome": "mountain"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 404,
+   "y": 189,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 697,
+   "y": 224,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 252,
+   "y": 222,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 272,
+   "y": 353,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 313,
+   "y": 138,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 109,
+   "y": 264,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 177,
+   "y": 215,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 450,
+   "y": 306,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 221,
+   "y": 222,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 353,
+   "y": 187,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 185,
+   "y": 260,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 266,
+   "y": 110,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 621,
+   "y": 168,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 378,
+   "y": 375,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 194,
+   "y": 313,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 268,
+   "y": 110,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 389,
+   "y": 308,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 266,
+   "y": 150,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 302,
+   "y": 347,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 237,
+   "y": 117,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 583,
+   "y": 225,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 369,
+   "y": 244,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 193,
+   "y": 245,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 393,
+   "y": 396,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 472,
+   "y": 208,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 565,
+   "y": 169,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 125,
+   "y": 324,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 439,
+   "y": 138,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 140,
+   "y": 358,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 198,
+   "y": 366,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 160,
+   "y": 336,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 336,
+   "y": 210,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 186,
+   "y": 178,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 490,
+   "y": 235,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 191,
+   "y": 351,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 227,
+   "y": 365,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 184,
+   "y": 285,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 286,
+   "y": 109,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 440,
+   "y": 301,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 463,
+   "y": 263,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 187,
+   "y": 204,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 399,
+   "y": 411,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 211,
+   "y": 192,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 374,
+   "y": 64,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 288,
+   "y": 367,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 115,
+   "y": 393,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 207,
+   "y": 168,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 343,
+   "y": 253,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 434,
+   "y": 329,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 392,
+   "y": 269,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 388,
+   "y": 322,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 228,
+   "y": 274,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 135,
+   "y": 244,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 173,
+   "y": 204,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 231,
+   "y": 233,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 235,
+   "y": 175,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 70,
+   "y": 276,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 109,
+   "y": 279,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 286,
+   "y": 260,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 410,
+   "y": 160,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 140,
+   "y": 387,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 302,
+   "y": 312,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 307,
+   "y": 269,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 367,
+   "y": 186,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 279,
+   "y": 126,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 444,
+   "y": 165,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 186,
+   "y": 270,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 174,
+   "y": 188,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 593,
+   "y": 174,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 473,
+   "y": 178,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 319,
+   "y": 94,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 292,
+   "y": 168,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 151,
+   "y": 313,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 247,
+   "y": 293,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 210,
+   "y": 385,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 444,
+   "y": 261,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 196,
+   "y": 380,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 361,
+   "y": 163,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 272,
+   "y": 261,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 288,
+   "y": 347,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 409,
+   "y": 313,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 245,
+   "y": 105,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 182,
+   "y": 325,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 263,
+   "y": 246,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 325,
+   "y": 60,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 624,
+   "y": 209,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 473,
+   "y": 158,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 576,
+   "y": 198,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 156,
+   "y": 261,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 311,
+   "y": 40,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 191,
+   "y": 233,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 155,
+   "y": 298,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 415,
+   "y": 278,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 682,
+   "y": 204,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 384,
+   "y": 282,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 207,
+   "y": 342,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 263,
+   "y": 129,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 324,
+   "y": 390,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 521,
+   "y": 267,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 164,
+   "y": 357,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 403,
+   "y": 308,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 133,
+   "y": 275,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 224,
+   "y": 321,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 318,
+   "y": 328,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 253,
+   "y": 238,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 394,
+   "y": 362,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 252,
+   "y": 160,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 246,
+   "y": 209,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 303,
+   "y": 72,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 299,
+   "y": 201,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 276,
+   "y": 192,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 395,
+   "y": 313,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 220,
+   "y": 194,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 378,
+   "y": 332,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 338,
+   "y": 406,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 419,
+   "y": 151,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 397,
+   "y": 317,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 366,
+   "y": 184,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 383,
+   "y": 311,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 300,
+   "y": 153,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 345,
+   "y": 133,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 406,
+   "y": 216,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 340,
+   "y": 53,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 502,
+   "y": 304,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 353,
+   "y": 142,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 520,
+   "y": 237,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 417,
+   "y": 220,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 497,
+   "y": 172,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 348,
+   "y": 358,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 408,
+   "y": 326,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 531,
+   "y": 135,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 480,
+   "y": 268,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 640,
+   "y": 191,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 366,
+   "y": 170,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 439,
+   "y": 227,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 452,
+   "y": 375,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 490,
+   "y": 138,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 477,
+   "y": 236,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 450,
+   "y": 203,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 582,
+   "y": 258,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 455,
+   "y": 232,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 460,
+   "y": 345,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 701,
+   "y": 250,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 723,
+   "y": 207,
+   "item": "DAMP_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 505,
+   "y": 209,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 544,
+   "y": 257,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 667,
+   "y": 211,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 611,
+   "y": 218,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 401,
+   "y": 103,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 559,
+   "y": 203,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 612,
+   "y": 189,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 634,
+   "y": 234,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 639,
+   "y": 198,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 680,
+   "y": 227,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 669,
+   "y": 189,
+   "item": "HEAT_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 749,
+   "y": 208,
+   "item": "STARDUST",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 714,
+   "y": 221,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 741,
+   "y": 236,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 703,
+   "y": 208,
+   "item": "SMOOTH_ROCK",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 765,
+   "y": 232,
+   "item": "POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_THREE",
+   "x": 720,
+   "y": 187,
+   "item": "SUPER_POTION",
+   "biome": "mine"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 652,
+   "y": 398,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 428,
+   "y": 380,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 243,
+   "y": 239,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 697,
+   "y": 462,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 253,
+   "y": 144,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 707,
+   "y": 372,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 174,
+   "y": 185,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 263,
+   "y": 179,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 490,
+   "y": 518,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 252,
+   "y": 191,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 272,
+   "y": 214,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 608,
+   "y": 388,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 200,
+   "y": 204,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 158,
+   "y": 191,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 203,
+   "y": 162,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 158,
+   "y": 358,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 285,
+   "y": 213,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 343,
+   "y": 301,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 265,
+   "y": 233,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 134,
+   "y": 367,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 244,
+   "y": 333,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 132,
+   "y": 169,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 242,
+   "y": 203,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 153,
+   "y": 126,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 267,
+   "y": 360,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 740,
+   "y": 335,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 177,
+   "y": 84,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 474,
+   "y": 408,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 95,
+   "y": 230,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 114,
+   "y": 252,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 327,
+   "y": 279,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 202,
+   "y": 201,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 597,
+   "y": 396,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 269,
+   "y": 272,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 169,
+   "y": 216,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 557,
+   "y": 380,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 298,
+   "y": 330,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 192,
+   "y": 92,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 211,
+   "y": 126,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 257,
+   "y": 223,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 248,
+   "y": 226,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 270,
+   "y": 184,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 225,
+   "y": 351,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 156,
+   "y": 177,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 4,
+   "y": 16,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 263,
+   "y": 386,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 243,
+   "y": 210,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 281,
+   "y": 245,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 272,
+   "y": 219,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 663,
+   "y": 336,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 295,
+   "y": 231,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 179,
+   "y": 218,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 129,
+   "y": 176,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 260,
+   "y": 188,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 156,
+   "y": 250,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 226,
+   "y": 302,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 224,
+   "y": 190,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 230,
+   "y": 198,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 251,
+   "y": 354,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 737,
+   "y": 292,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 150,
+   "y": 353,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 177,
+   "y": 132,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 232,
+   "y": 264,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 104,
+   "y": 371,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 177,
+   "y": 230,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 147,
+   "y": 154,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 194,
+   "y": 102,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 224,
+   "y": 386,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 196,
+   "y": 347,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 265,
+   "y": 363,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 290,
+   "y": 242,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 147,
+   "y": 267,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 163,
+   "y": 244,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 187,
+   "y": 296,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 221,
+   "y": 367,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 115,
+   "y": 185,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 325,
+   "y": 317,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 218,
+   "y": 302,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 309,
+   "y": 306,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 209,
+   "y": 299,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 259,
+   "y": 302,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 210,
+   "y": 339,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 248,
+   "y": 219,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 293,
+   "y": 260,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 163,
+   "y": 314,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 246,
+   "y": 221,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 291,
+   "y": 294,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 161,
+   "y": 248,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 172,
+   "y": 329,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 243,
+   "y": 166,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 217,
+   "y": 154,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 97,
+   "y": 229,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 631,
+   "y": 399,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 187,
+   "y": 98,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 221,
+   "y": 247,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 261,
+   "y": 161,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 165,
+   "y": 205,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 249,
+   "y": 234,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 241,
+   "y": 331,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 395,
+   "y": 363,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 708,
+   "y": 266,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 599,
+   "y": 377,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 238,
+   "y": 273,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 208,
+   "y": 184,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 592,
+   "y": 399,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 213,
+   "y": 319,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 318,
+   "y": 262,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 206,
+   "y": 83,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 222,
+   "y": 275,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 800,
+   "y": 354,
+   "item": "STARDUST",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 504,
+   "y": 423,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 266,
+   "y": 318,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 692,
+   "y": 352,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 304,
+   "y": 237,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 602,
+   "y": 297,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 257,
+   "y": 184,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 216,
+   "y": 148,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 260,
+   "y": 269,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 459,
+   "y": 388,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 596,
+   "y": 379,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 649,
+   "y": 355,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 641,
+   "y": 272,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 377,
+   "y": 333,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 536,
+   "y": 362,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 466,
+   "y": 410,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 584,
+   "y": 364,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 571,
+   "y": 555,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 518,
+   "y": 401,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 529,
+   "y": 402,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 558,
+   "y": 393,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 734,
+   "y": 328,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 534,
+   "y": 389,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 653,
+   "y": 423,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 763,
+   "y": 314,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 613,
+   "y": 365,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 685,
+   "y": 423,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 633,
+   "y": 371,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 724,
+   "y": 318,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 667,
+   "y": 466,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 678,
+   "y": 380,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 729,
+   "y": 364,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 752,
+   "y": 424,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 706,
+   "y": 265,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 670,
+   "y": 334,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 769,
+   "y": 360,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 755,
+   "y": 346,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 723,
+   "y": 425,
+   "item": "QUALOT_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 751,
+   "y": 382,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 689,
+   "y": 334,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 718,
+   "y": 308,
+   "item": "GREPA_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 733,
+   "y": 387,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 738,
+   "y": 397,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_ONE",
+   "x": 760,
+   "y": 316,
+   "item": "TAMATO_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 138,
+   "y": 241,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 285,
+   "y": 358,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 215,
+   "y": 359,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 408,
+   "y": 301,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 191,
+   "y": 200,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 322,
+   "y": 272,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 115,
+   "y": 190,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 336,
+   "y": 185,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 212,
+   "y": 282,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 329,
+   "y": 399,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 424,
+   "y": 290,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 181,
+   "y": 278,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 291,
+   "y": 402,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 174,
+   "y": 221,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 412,
+   "y": 320,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 417,
+   "y": 336,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 250,
+   "y": 300,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 272,
+   "y": 392,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 210,
+   "y": 348,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 221,
+   "y": 355,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 149,
+   "y": 242,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 471,
+   "y": 297,
+   "item": "BIG_PEARL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 204,
+   "y": 262,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 123,
+   "y": 142,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 483,
+   "y": 275,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 280,
+   "y": 358,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 136,
+   "y": 233,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 324,
+   "y": 396,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 176,
+   "y": 297,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 268,
+   "y": 366,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 186,
+   "y": 214,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 267,
+   "y": 265,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 251,
+   "y": 362,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 104,
+   "y": 167,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 173,
+   "y": 207,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 240,
+   "y": 358,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 408,
+   "y": 283,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 127,
+   "y": 208,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 340,
+   "y": 347,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 472,
+   "y": 314,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 352,
+   "y": 404,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 225,
+   "y": 203,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 237,
+   "y": 249,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 227,
+   "y": 254,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 200,
+   "y": 260,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 281,
+   "y": 415,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 410,
+   "y": 272,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 390,
+   "y": 336,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 145,
+   "y": 257,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 304,
+   "y": 347,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 197,
+   "y": 345,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 178,
+   "y": 204,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 320,
+   "y": 205,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 213,
+   "y": 272,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 184,
+   "y": 341,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 295,
+   "y": 419,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 361,
+   "y": 345,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 104,
+   "y": 184,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 242,
+   "y": 260,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 116,
+   "y": 186,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 287,
+   "y": 355,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 286,
+   "y": 260,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 316,
+   "y": 364,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 258,
+   "y": 309,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 260,
+   "y": 354,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 519,
+   "y": 30,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 265,
+   "y": 348,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 477,
+   "y": 280,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 386,
+   "y": 311,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 335,
+   "y": 234,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 427,
+   "y": 309,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 237,
+   "y": 367,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 404,
+   "y": 274,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 237,
+   "y": 301,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 428,
+   "y": 273,
+   "item": "STARDUST",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 318,
+   "y": 401,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 381,
+   "y": 173,
+   "item": "PEARL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 327,
+   "y": 251,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 348,
+   "y": 392,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 446,
+   "y": 292,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 465,
+   "y": 287,
+   "item": "PEARL_STRING",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 357,
+   "y": 368,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 543,
+   "y": 310,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 391,
+   "y": 290,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 410,
+   "y": 313,
+   "item": "POKE_DOLL",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 113,
+   "y": 179,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 491,
+   "y": 286,
+   "item": "PEARL_STRING",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 509,
+   "y": 312,
+   "item": "STARDUST",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 455,
+   "y": 249,
+   "item": "STARDUST",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 511,
+   "y": 64,
+   "item": "POMEG_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 473,
+   "y": 35,
+   "item": "KELPSY_BERRY",
+   "biome": "prairie"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 521,
+   "y": 319,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "EAST_TWO",
+   "x": 525,
+   "y": 53,
+   "item": "HONDEW_BERRY",
+   "biome": "prairie"
   }
  ],
  "skipped": [
@@ -18050,6 +26589,19 @@
   "ball WEST_ONE_NORTH 101,455: Flying Tera Shard x3 (not in our game)",
   "ball SEGIN_BASE 136,93: Dark Tera Shard x3 (not in our game)",
   "ball WEST_ONE_NORTH 762,188: Dusk Stone x1 (not in our game)",
+  "ball EAST_THREE 515,142: Sun Stone x1 (not in our game)",
+  "ball EAST_THREE 114,252: Sassy Mint x1 (not in our game)",
+  "ball ZAPAPICO 56,27: Steel Tera Shard x3 (not in our game)",
+  "ball EAST_THREE 681,175: Dawn Stone x1 (not in our game)",
+  "ball EAST_THREE 683,164: Fire Stone x1 (not in our game)",
+  "ball EAST_THREE 704,164: Oval Stone x1 (not in our game)",
+  "ball EAST_ONE 486,414: Lax Mint x1 (not in our game)",
+  "ball LEVINCIA 163,129: Thunder Stone x1 (not in our game)",
+  "ball LEVINCIA 51,22: Electric Tera Shard x3 (not in our game)",
+  "ball EAST_TWO 317,339: Fire Stone x1 (not in our game)",
+  "ball SCHEDAR_BASE 3,73: Fire Tera Shard x3 (not in our game)",
+  "ball LEVINCIA 91,59: Oval Stone x1 (not in our game)",
+  "ball EAST_ONE 240,204: Serious Mint x1 (not in our game)",
   "hidden AREA_THREE 80,246: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 197,74: area 1 lake has no draw table",
   "hidden AREA_ONE_EAST 31,154: area 1 ocean has no draw table",
@@ -18357,6 +26909,201 @@
   "hidden WEST_ONE_NORTH 9,428: area 9 ocean has no draw table",
   "hidden WEST_ONE_NORTH 69,243: area 9 ocean has no draw table",
   "hidden WEST_ONE_SOUTH 27,58: area 9 ocean has no draw table",
+  "hidden EAST_THREE 282,320: area 14 lake has no draw table",
+  "hidden EAST_THREE 317,111: area 14 riverside has no draw table",
+  "hidden EAST_THREE 334,109: area 14 riverside has no draw table",
+  "hidden EAST_THREE 283,378: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 572,135: area 14 riverside has no draw table",
+  "hidden EAST_THREE 281,87: area 14 riverside has no draw table",
+  "hidden EAST_THREE 362,193: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 443,84: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 383,424: area 14 riverside has no draw table",
+  "hidden EAST_THREE 246,383: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 279,43: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 469,90: area 14 rocky_area has no draw table",
+  "hidden EAST_THREE 279,80: area 14 riverside has no draw table",
+  "hidden EAST_THREE 454,110: area 14 riverside has no draw table",
+  "hidden EAST_THREE 331,118: area 14 riverside has no draw table",
+  "hidden EAST_THREE 609,153: area 14 riverside has no draw table",
+  "hidden EAST_THREE 375,426: area 14 riverside has no draw table",
+  "hidden EAST_THREE 728,162: area 14 riverside has no draw table",
+  "hidden EAST_THREE 594,155: area 14 riverside has no draw table",
+  "hidden EAST_THREE 709,271: area 14 ocean has no draw table",
+  "hidden EAST_THREE 671,310: area 14 ocean has no draw table",
+  "hidden EAST_THREE 678,150: area 14 riverside has no draw table",
+  "hidden EAST_THREE 752,169: area 14 riverside has no draw table",
+  "hidden EAST_ONE 483,578: area 15 town has no draw table",
+  "hidden EAST_ONE 555,500: area 15 forest has no draw table",
+  "hidden EAST_ONE 43,38: area 15 mountain has no draw table",
+  "hidden EAST_ONE 554,449: area 15 forest has no draw table",
+  "hidden EAST_ONE 193,264: area 15 forest has no draw table",
+  "hidden EAST_ONE 378,591: area 15 town has no draw table",
+  "hidden EAST_ONE 378,313: area 15 riverside has no draw table",
+  "hidden EAST_ONE 655,487: area 15 forest has no draw table",
+  "hidden EAST_ONE 84,249: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 569,497: area 15 forest has no draw table",
+  "hidden EAST_ONE 359,580: area 15 town has no draw table",
+  "hidden EAST_ONE 562,460: area 15 forest has no draw table",
+  "hidden EAST_ONE 526,464: area 15 forest has no draw table",
+  "hidden EAST_ONE 59,135: area 15 mountain has no draw table",
+  "hidden EAST_ONE 59,316: area 15 mountain has no draw table",
+  "hidden EAST_ONE 397,595: area 15 town has no draw table",
+  "hidden EAST_ONE 101,171: area 15 mountain has no draw table",
+  "hidden EAST_ONE 78,127: area 15 mountain has no draw table",
+  "hidden EAST_ONE 459,569: area 15 forest has no draw table",
+  "hidden EAST_ONE 413,599: area 15 town has no draw table",
+  "hidden EAST_ONE 81,338: area 15 mountain has no draw table",
+  "hidden EAST_ONE 98,147: area 15 mountain has no draw table",
+  "hidden EAST_ONE 93,210: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 61,240: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 627,578: area 15 ocean has no draw table",
+  "hidden EAST_ONE 547,508: area 15 forest has no draw table",
+  "hidden EAST_ONE 177,165: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 90,216: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 176,71: area 15 riverside has no draw table",
+  "hidden EAST_ONE 35,3: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 112,241: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 480,547: area 15 forest has no draw table",
+  "hidden EAST_ONE 81,182: area 15 mountain has no draw table",
+  "hidden EAST_ONE 140,199: area 15 forest has no draw table",
+  "hidden EAST_ONE 96,145: area 15 mountain has no draw table",
+  "hidden EAST_ONE 108,275: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 129,146: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 171,111: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 551,441: area 15 forest has no draw table",
+  "hidden EAST_ONE 687,542: area 15 ocean has no draw table",
+  "hidden EAST_ONE 437,391: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 626,501: area 15 forest has no draw table",
+  "hidden EAST_ONE 549,447: area 15 forest has no draw table",
+  "hidden EAST_ONE 510,447: area 15 forest has no draw table",
+  "hidden EAST_ONE 125,108: area 15 mountain has no draw table",
+  "hidden EAST_ONE 183,190: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 409,395: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 191,220: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 107,114: area 15 mountain has no draw table",
+  "hidden EAST_ONE 67,216: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 185,242: area 15 forest has no draw table",
+  "hidden EAST_ONE 87,117: area 15 mountain has no draw table",
+  "hidden EAST_ONE 97,309: area 15 mountain has no draw table",
+  "hidden EAST_ONE 66,96: area 15 mountain has no draw table",
+  "hidden EAST_ONE 382,568: area 15 forest has no draw table",
+  "hidden EAST_ONE 509,459: area 15 forest has no draw table",
+  "hidden EAST_ONE 147,189: area 15 forest has no draw table",
+  "hidden EAST_ONE 556,454: area 15 forest has no draw table",
+  "hidden EAST_ONE 595,437: area 15 forest has no draw table",
+  "hidden EAST_ONE 79,115: area 15 mountain has no draw table",
+  "hidden EAST_ONE 102,168: area 15 mountain has no draw table",
+  "hidden EAST_ONE 113,107: area 15 mountain has no draw table",
+  "hidden EAST_ONE 445,354: area 15 riverside has no draw table",
+  "hidden EAST_ONE 598,585: area 15 ocean has no draw table",
+  "hidden EAST_ONE 145,203: area 15 forest has no draw table",
+  "hidden EAST_ONE 516,542: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 395,327: area 15 riverside has no draw table",
+  "hidden EAST_ONE 561,439: area 15 forest has no draw table",
+  "hidden EAST_ONE 457,602: area 15 town has no draw table",
+  "hidden EAST_ONE 496,615: area 15 ocean has no draw table",
+  "hidden EAST_ONE 453,409: area 15 town has no draw table",
+  "hidden EAST_ONE 487,486: area 15 town has no draw table",
+  "hidden EAST_ONE 318,248: area 15 riverside has no draw table",
+  "hidden EAST_ONE 533,440: area 15 forest has no draw table",
+  "hidden EAST_ONE 624,436: area 15 forest has no draw table",
+  "hidden EAST_ONE 516,516: area 15 forest has no draw table",
+  "hidden EAST_ONE 506,458: area 15 forest has no draw table",
+  "hidden EAST_ONE 701,512: area 15 ocean has no draw table",
+  "hidden EAST_ONE 438,355: area 15 riverside has no draw table",
+  "hidden EAST_ONE 371,602: area 15 town has no draw table",
+  "hidden EAST_ONE 374,306: area 15 riverside has no draw table",
+  "hidden EAST_ONE 604,449: area 15 forest has no draw table",
+  "hidden EAST_ONE 442,590: area 15 town has no draw table",
+  "hidden EAST_ONE 529,524: area 15 forest has no draw table",
+  "hidden EAST_ONE 534,521: area 15 forest has no draw table",
+  "hidden EAST_ONE 623,473: area 15 forest has no draw table",
+  "hidden EAST_ONE 575,293: area 15 riverside has no draw table",
+  "hidden EAST_ONE 823,334: area 15 ocean has no draw table",
+  "hidden EAST_ONE 664,585: area 15 ocean has no draw table",
+  "hidden EAST_ONE 524,592: area 15 ocean has no draw table",
+  "hidden EAST_ONE 586,413: area 15 forest has no draw table",
+  "hidden EAST_ONE 769,284: area 15 ocean has no draw table",
+  "hidden EAST_ONE 572,488: area 15 forest has no draw table",
+  "hidden EAST_ONE 508,500: area 15 forest has no draw table",
+  "hidden EAST_ONE 495,350: area 15 riverside has no draw table",
+  "hidden EAST_ONE 554,478: area 15 forest has no draw table",
+  "hidden EAST_ONE 587,411: area 15 forest has no draw table",
+  "hidden EAST_ONE 509,530: area 15 forest has no draw table",
+  "hidden EAST_ONE 602,504: area 15 forest has no draw table",
+  "hidden EAST_ONE 623,413: area 15 forest has no draw table",
+  "hidden EAST_ONE 638,468: area 15 forest has no draw table",
+  "hidden EAST_ONE 717,479: area 15 ocean has no draw table",
+  "hidden EAST_ONE 623,453: area 15 forest has no draw table",
+  "hidden EAST_ONE 805,326: area 15 ocean has no draw table",
+  "hidden EAST_ONE 115,122: area 15 mountain has no draw table",
+  "hidden EAST_ONE 785,412: area 15 ocean has no draw table",
+  "hidden EAST_ONE 774,266: area 15 ocean has no draw table",
+  "hidden EAST_ONE 781,444: area 15 ocean has no draw table",
+  "hidden EAST_ONE 764,312: area 15 rocky_area has no draw table",
+  "hidden EAST_ONE 804,385: area 15 ocean has no draw table",
+  "hidden EAST_ONE 795,334: area 15 ocean has no draw table",
+  "hidden EAST_TWO 558,70: area 16 town has no draw table",
+  "hidden EAST_TWO 587,87: area 16 ocean has no draw table",
+  "hidden EAST_TWO 331,165: area 16 riverside has no draw table",
+  "hidden EAST_TWO 21,137: area 16 riverside has no draw table",
+  "hidden EAST_TWO 174,153: area 16 riverside has no draw table",
+  "hidden EAST_TWO 385,200: area 16 town has no draw table",
+  "hidden EAST_TWO 390,239: area 16 town has no draw table",
+  "hidden EAST_TWO 128,165: area 16 riverside has no draw table",
+  "hidden EAST_TWO 188,327: area 16 riverside has no draw table",
+  "hidden EAST_TWO 198,192: area 16 riverside has no draw table",
+  "hidden EAST_TWO 185,314: area 16 riverside has no draw table",
+  "hidden EAST_TWO 493,253: area 16 ocean has no draw table",
+  "hidden EAST_TWO 97,139: area 16 riverside has no draw table",
+  "hidden EAST_TWO 144,118: area 16 riverside has no draw table",
+  "hidden EAST_TWO 181,149: area 16 riverside has no draw table",
+  "hidden EAST_TWO 274,327: area 16 riverside has no draw table",
+  "hidden EAST_TWO 110,153: area 16 riverside has no draw table",
+  "hidden EAST_TWO 106,119: area 16 riverside has no draw table",
+  "hidden EAST_TWO 93,127: area 16 riverside has no draw table",
+  "hidden EAST_TWO 85,144: area 16 riverside has no draw table",
+  "hidden EAST_TWO 423,262: area 16 riverside has no draw table",
+  "hidden EAST_TWO 192,186: area 16 riverside has no draw table",
+  "hidden EAST_TWO 168,319: area 16 riverside has no draw table",
+  "hidden EAST_TWO 99,156: area 16 riverside has no draw table",
+  "hidden EAST_TWO 290,152: area 16 riverside has no draw table",
+  "hidden EAST_TWO 235,199: area 16 riverside has no draw table",
+  "hidden EAST_TWO 304,167: area 16 riverside has no draw table",
+  "hidden EAST_TWO 150,153: area 16 riverside has no draw table",
+  "hidden EAST_TWO 379,271: area 16 riverside has no draw table",
+  "hidden EAST_TWO 332,303: area 16 riverside has no draw table",
+  "hidden EAST_TWO 221,174: area 16 riverside has no draw table",
+  "hidden EAST_TWO 299,290: area 16 forest has no draw table",
+  "hidden EAST_TWO 253,163: area 16 riverside has no draw table",
+  "hidden EAST_TWO 260,199: area 16 riverside has no draw table",
+  "hidden EAST_TWO 234,176: area 16 riverside has no draw table",
+  "hidden EAST_TWO 375,217: area 16 town has no draw table",
+  "hidden EAST_TWO 482,319: area 16 riverside has no draw table",
+  "hidden EAST_TWO 217,151: area 16 riverside has no draw table",
+  "hidden EAST_TWO 190,165: area 16 riverside has no draw table",
+  "hidden EAST_TWO 293,183: area 16 riverside has no draw table",
+  "hidden EAST_TWO 299,332: area 16 riverside has no draw table",
+  "hidden EAST_TWO 273,291: area 16 forest has no draw table",
+  "hidden EAST_TWO 219,187: area 16 riverside has no draw table",
+  "hidden EAST_TWO 269,321: area 16 riverside has no draw table",
+  "hidden EAST_TWO 564,139: area 16 ocean has no draw table",
+  "hidden EAST_TWO 552,176: area 16 ocean has no draw table",
+  "hidden EAST_TWO 237,317: area 16 riverside has no draw table",
+  "hidden EAST_TWO 520,39: area 16 rocky_area has no draw table",
+  "hidden EAST_TWO 370,210: area 16 town has no draw table",
+  "hidden EAST_TWO 528,103: area 16 ocean has no draw table",
+  "hidden EAST_TWO 374,188: area 16 rocky_area has no draw table",
+  "hidden EAST_TWO 390,174: area 16 ocean has no draw table",
+  "hidden EAST_TWO 543,103: area 16 ocean has no draw table",
+  "hidden EAST_TWO 347,250: area 16 rocky_area has no draw table",
+  "hidden EAST_TWO 436,252: area 16 ocean has no draw table",
+  "hidden EAST_TWO 515,279: area 16 ocean has no draw table",
+  "hidden EAST_TWO 540,43: area 16 rocky_area has no draw table",
+  "hidden EAST_TWO 527,261: area 16 ocean has no draw table",
+  "hidden EAST_TWO 562,73: area 16 town has no draw table",
+  "hidden EAST_TWO 561,115: area 16 ocean has no draw table",
+  "hidden EAST_TWO 594,65: area 16 ocean has no draw table",
   "hidden CABO_POCO 184,27: area 24 ocean has no draw table"
  ]
 }

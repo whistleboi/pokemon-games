@@ -131,3 +131,17 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Giacomo and the grunts use the kx_punk_m walking sheet (no Giacomo overworld sprite yet). Cassiopeia's call after is one line.
 - Bombirdier: two battles at the file's nushi_hiko spots (Lv20, then Lv20 with a +1 Sp. Atk/Speed aura); its aura stats and moves aren't checked against the file. The rock drops on the climb aren't built.
 - After Bombirdier, your ride doesn't learn to swim: the engine has no ride swimming in Paldea yet. Arven's sandwich is only lines.
+
+## Batch 4 build (paldea-2, 12-07)
+- Levincia's Gym lobby (a_c03_g01) uses Artazon's lobby model (a_t04_g01): the same untextured placeholder with no collision file. Its grid comes from the model's own faces.
+- Levincia's music: SET_STATE_EAST_C03 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays Zapapico's town track (east_town) for now.
+- The Schedar base plays East Province's field track (east_normal), as the file's area table gives it. The base's event music is region-paldea's.
+- The Schedar base: as with the Segin base, every seam tile more than 12 tiles from its two gates (both onto East One) is shut on both sides, and its edges with Artazon and Area Three are shut whole: 250 tiles. 53 seam tiles stay at the gates. Check this against Scarlet's own fence.
+- Levincia's two inner districts (town_c03_02 / _03 streaming scenes) and Zapapico's small props are missing from the field pack the placement index reads. svscene.EXTRA_SCENES reads them from their copies in the resident_gym_koori_course packs. Mesagoza's town_c01_01 and parts of Cortondo's are missing too and are left out, so the built towns don't change. To check whether the built towns lack people or doors because of it.
+- Levincia's shops, restaurants and stands: not opened. They wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md). Cosmetic shops (hair salon, boutiques, eyewear, phone shops, picnic goods) stay shut under that rule.
+- The towns' own sandwich rooms (a_c01_sandwich01-06, a_t03/t04/t07_sandwich01, a_c03_sandwich01/02) and Levincia's hair salon (a_c03_hairsalon01) have no model or collision in this copy of Scarlet.
+- Hidden spots with no draw table in the file: in East Province Areas One to Three (rocky_area, town, ocean and others; listed in paldea_content.json "skipped").
+- New trainer class: waiter (exdy_waiter, hg_waiter).
+- Wild pools: Scarlet's area tables 15, 16 and 14 (version S) for East Province Areas One, Two and Three, at levels 20, 23 and 26 (the middle of each area's trainer levels). As before, the file's biomes and time of day are not used.
+- The Orthworm den: fought outdoors at the file's spots. The file's a_w14_nushi room has no model in this copy.
+- East Province Area One is the biggest map so far (828 x 674). Its in-game entry is measured in the build notes (paldea2/batch4/BATCH4_BUILD.md).

@@ -26,11 +26,14 @@ KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
         "ACADEMY": "PALDEA_ACADEMY", "AREA_TWO": "PALDEA_AREA_TWO", "AREA_THREE": "PALDEA_AREA_THREE",
         "AREA_ONE_EAST": "PALDEA_AREA_ONE_EAST", "ARTAZON": "PALDEA_ARTAZON", "SEGIN_BASE": "PALDEA_SEGIN_BASE",
         "AREA_FOUR": "PALDEA_AREA_FOUR", "AREA_FIVE": "PALDEA_AREA_FIVE", "WEST_ONE_NORTH": "PALDEA_WEST_ONE_NORTH",
-        "WEST_ONE_SOUTH": "PALDEA_WEST_ONE_SOUTH"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
+        "WEST_ONE_SOUTH": "PALDEA_WEST_ONE_SOUTH", "LEVINCIA": "PALDEA_LEVINCIA", "ZAPAPICO": "PALDEA_ZAPAPICO",
+        "SCHEDAR_BASE": "PALDEA_SCHEDAR_BASE", "EAST_ONE": "PALDEA_EAST_ONE", "EAST_TWO": "PALDEA_EAST_TWO",
+        "EAST_THREE": "PALDEA_EAST_THREE"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
 #  MESAGOZA / NARANJA_ACADEMY hold the menu story and the League - region-paldea's to fold in)
 OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH",
            "ACADEMY", "MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "AREA_TWO", "AREA_THREE", "AREA_ONE_EAST",
-           "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH", "WEST_ONE_SOUTH")
+           "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH", "WEST_ONE_SOUTH",
+           "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE")
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -273,6 +276,23 @@ _door(AZ, *_door_of("ARTAZON", "ARTAZON_SANDWICH"), "house", "sandwich", _letter
 AZ["rooms"]["sandwich"] = _room("ARTAZON_SANDWICH")
 AZ["labels"] = {"gym": "ARTAZON GYM"}
 
+# ============================================== Batch 4: Levincia, Zapapico, the Schedar base, East Province One to Three
+# Jordan 12-07 (paldea2/batch4/BATCH4_BLOCKOUT.md): one map per file area, all whole (East One measured in game before any
+# split); Area Three re-cut at the Schedar base's outline; the base's only ways in its two gates onto East One. Levincia's
+# Gym lobby a_c03_g01 (Artazon's lobby model; the door objects_un_gym_door01_004 from town_c03_03's scene, svscene
+# EXTRA_SCENES). Its shops wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md).
+LV = _base("LEVINCIA")
+ZP = _base("ZAPAPICO")
+SC = _base("SCHEDAR_BASE")
+E1 = _base("EAST_ONE")
+E2 = _base("EAST_TWO")
+E3 = _base("EAST_THREE")
+_letters = iter(LETTERS)
+LEVINCIA_GYM_DOOR = _door_of("LEVINCIA", "LEVINCIA_GYM")
+_door(LV, *LEVINCIA_GYM_DOOR, "gym", "gym", _letters)
+LV["rooms"] = {"gym": _room("LEVINCIA_GYM")}
+LV["labels"] = {"gym": "LEVINCIA GYM"}
+
 
 
 def _gate_gap(ka, A, kb, B, box, most=6):
@@ -315,7 +335,8 @@ GATES_OPENED = {"MESAGOZA_WEST": _gate_gap("MESAGOZA_WEST", MW, "AREA_TWO", AT, 
 
 SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
                 "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME,
-                "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS})
+                "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
+                "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3})
 
 
 
@@ -328,7 +349,7 @@ def _gates_only(ka, A, kb, B, gates, r=12):
     n = 0
     for k, (x2, y2) in list(A["edge_to"].items()):
         x, y = (int(v) for v in k.split(","))
-        if A["exits"].get(A["art"][y][x]) != to_b or min((x - a) ** 2 + (y - b) ** 2 for a, b in gt) <= r * r:
+        if A["exits"].get(A["art"][y][x]) != to_b or min(((x - a) ** 2 + (y - b) ** 2 for a, b in gt), default=1e9) <= r * r:
             continue
         A["edge_to"].pop(k)
         A["art"][y][x] = "c"
@@ -348,9 +369,14 @@ def _gates_only(ka, A, kb, B, gates, r=12):
 
 SEGIN_GATES = ((1398.3, 2634.6), (1304.0, 2534.0))   # (the file's event_pos_ajito_aku_010_exit: east and west gates)
 SEGIN_SHUT = _gates_only("SEGIN_BASE", SB, "WEST_ONE_NORTH", WN, SEGIN_GATES)
+# Batch 4: the Schedar base the same - its two gates (event_pos_ajito_honoo_010_exit / exit2) both open onto East One; its
+# edges with Artazon and Area Three shut whole (no gate there)
+SCHEDAR_GATES = ((3698.2, 2031.1), (3559.0, 2145.0))
+SCHEDAR_SHUT = (_gates_only("SCHEDAR_BASE", SC, "EAST_ONE", E1, SCHEDAR_GATES) + _gates_only("SCHEDAR_BASE", SC, "ARTAZON", AZ, ())
+                + _gates_only("SCHEDAR_BASE", SC, "AREA_THREE", A3, ()))
 
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
-            "WEST_ONE_SOUTH")
+            "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE")
 
 
 def _pocket_seams(maps):
@@ -411,7 +437,8 @@ def _pocket_seams(maps):
 _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP,
                "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "ACADEMY": AC,
                "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ARTAZON": AZ, "SEGIN_BASE": SB,
-               "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS})
+               "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
+               "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3})
 
 
 # ================================================================================================================ story
@@ -861,7 +888,8 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 # the nearest clerk's; Katy waits on her court; Cortondo's four houses' people (the file has none: the houses are shut in
 # Scarlet - ours, Jordan 12-07)
 for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA_FOUR"), (A5, "AREA_FIVE"),
-               (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH")):   # (Batch 3: Artazon's, Areas Four / Five, West One's four)
+               (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH"), (LV, "LEVINCIA"), (ZP, "ZAPAPICO"), (E1, "EAST_ONE"),
+               (E2, "EAST_TWO"), (E3, "EAST_THREE")):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
     _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
     _heals = [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]
     for _h in _heals:
@@ -1113,7 +1141,8 @@ _CONTENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)
                           encoding="utf-8"))
 _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP, "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ,
            "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC, "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4,
-           "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS}
+           "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
+           "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -1150,13 +1179,14 @@ for _h in _CONTENT["hidden"]:
     _m = _BY_GEO[_h["map"]]
     _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
         "PALDEA_ACADEMY": AC, "PALDEA_AREA_TWO": AT, "PALDEA_AREA_THREE": A3, "PALDEA_AREA_ONE_EAST": AE,
         "PALDEA_ARTAZON": AZ, "PALDEA_SEGIN_BASE": SB, "PALDEA_AREA_FOUR": A4, "PALDEA_AREA_FIVE": A5,
-        "PALDEA_WEST_ONE_NORTH": WN, "PALDEA_WEST_ONE_SOUTH": WS}
+        "PALDEA_WEST_ONE_NORTH": WN, "PALDEA_WEST_ONE_SOUTH": WS, "PALDEA_LEVINCIA": LV, "PALDEA_ZAPAPICO": ZP,
+        "PALDEA_SCHEDAR_BASE": SC, "PALDEA_EAST_ONE": E1, "PALDEA_EAST_TWO": E2, "PALDEA_EAST_THREE": E3}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
