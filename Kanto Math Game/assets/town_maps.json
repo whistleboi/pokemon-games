@@ -3720,7 +3720,7 @@
        "battle": {
         "name": "Camper Liam",
         "class": "CAMPER",
-        "sprite": "camper.png",
+        "sprite": "fr_camper.png",
         "team": [
          74,
          27
@@ -27561,7 +27561,7 @@
        "battle": {
         "name": "Super Nerd Erik",
         "class": "SUPER_NERD",
-        "sprite": "supernerd.png",
+        "sprite": "fr_super_nerd.png",
         "team": [
          37,
          37,
@@ -27598,7 +27598,7 @@
        "battle": {
         "name": "Super Nerd Avery",
         "class": "SUPER_NERD",
-        "sprite": "supernerd.png",
+        "sprite": "fr_super_nerd.png",
         "team": [
          77,
          4,
@@ -27637,7 +27637,7 @@
        "battle": {
         "name": "Super Nerd Zac",
         "class": "SUPER_NERD",
-        "sprite": "supernerd.png",
+        "sprite": "fr_super_nerd.png",
         "team": [
          58,
          37
@@ -27672,7 +27672,7 @@
        "battle": {
         "name": "Burglar Ramon",
         "class": "BURGLAR",
-        "sprite": "burglar.png",
+        "sprite": "fr_burglar.png",
         "team": [
          77
         ],
@@ -27705,7 +27705,7 @@
        "battle": {
         "name": "Burglar Quinn",
         "class": "BURGLAR",
-        "sprite": "burglar.png",
+        "sprite": "fr_burglar.png",
         "team": [
          58,
          37,
@@ -27742,7 +27742,7 @@
        "battle": {
         "name": "Super Nerd Derek",
         "class": "SUPER_NERD",
-        "sprite": "supernerd.png",
+        "sprite": "fr_super_nerd.png",
         "team": [
          78
         ],
@@ -27775,7 +27775,7 @@
        "battle": {
         "name": "Burglar Dusty",
         "class": "BURGLAR",
-        "sprite": "burglar.png",
+        "sprite": "fr_burglar.png",
         "team": [
          37,
          58
@@ -29525,7 +29525,7 @@
        "battle": {
         "name": "Black Belt Mike",
         "class": "BLACKBELT",
-        "sprite": "blackbelt.png",
+        "sprite": "fr_black_belt.png",
         "team": [
          56,
          56,
@@ -29562,7 +29562,7 @@
        "battle": {
         "name": "Black Belt Aaron",
         "class": "BLACKBELT",
-        "sprite": "blackbelt.png",
+        "sprite": "fr_black_belt.png",
         "team": [
          57
         ],
@@ -29595,7 +29595,7 @@
        "battle": {
         "name": "Black Belt Hideki",
         "class": "BLACKBELT",
-        "sprite": "blackbelt.png",
+        "sprite": "fr_black_belt.png",
         "team": [
          66,
          67
@@ -29630,7 +29630,7 @@
        "battle": {
         "name": "Black Belt Hitoshi",
         "class": "BLACKBELT",
-        "sprite": "blackbelt.png",
+        "sprite": "fr_black_belt.png",
         "team": [
          66,
          56,
@@ -29770,7 +29770,7 @@
        "battle": {
         "name": "Psychic Preston",
         "class": "PSYCHIC",
-        "sprite": "supernerd.png",
+        "sprite": "fr_psychic_m.png",
         "team": [
          80
         ],
@@ -29803,7 +29803,7 @@
        "battle": {
         "name": "Channeler Amanda",
         "class": "CHANNELER",
-        "sprite": "channeler.png",
+        "sprite": "fr_channeler.png",
         "team": [
          92,
          93
@@ -29838,7 +29838,7 @@
        "battle": {
         "name": "Psychic Johan",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "fr_psychic_m.png",
         "team": [
          64,
          79,
@@ -29877,7 +29877,7 @@
        "battle": {
         "name": "Channeler Stacy",
         "class": "CHANNELER",
-        "sprite": "channeler.png",
+        "sprite": "fr_channeler.png",
         "team": [
          93
         ],
@@ -29910,7 +29910,7 @@
        "battle": {
         "name": "Psychic Tyron",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "fr_psychic_m.png",
         "team": [
          122,
          64
@@ -29946,7 +29946,7 @@
        "battle": {
         "name": "Channeler Tasha",
         "class": "CHANNELER",
-        "sprite": "channeler.png",
+        "sprite": "fr_channeler.png",
         "team": [
          92,
          92,
@@ -29983,7 +29983,7 @@
        "battle": {
         "name": "Psychic Cameron",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "fr_psychic_m.png",
         "team": [
          79,
          79,
