@@ -333,7 +333,9 @@ def _run(b, frames=3000):
 
 def _fight(b, move, target=None):
     _click(b.action_menu.buttons[0].rect.center)
-    _click(next(x for x in b.move_buttons[:-1] if x.text == move.replace("-", " ")).rect.center)
+    btns = b.move_buttons[:-1]   # (by its name, else its place: a Dynamax Pokemon's list shows Max Moves)
+    btn = next((x for x in btns if x.text == move.replace("-", " ")), None) or btns[b.player_pokemon.moves.index(move)]
+    _click(btn.rect.center)
     names = []
     if b.phase == "TARGET_SELECT":
         names = [x.text for x in b._target_buttons]
@@ -371,6 +373,10 @@ check(b.phase == "MENU" and b.player_pokemon is char and [x[0] for x in b.dynama
 full = char.get_max_hp()
 b.activate_dynamax(); _run(b)
 check(char.__dict__.get("_dynamax") == "gmax" and char.current_hp == 2 * full, f"it Gigantamaxes: {full} -> {char.current_hp} HP")
+_click(b.action_menu.buttons[0].rect.center)
+cards = [(x.text, getattr(x, "detail", None)) for x in b.move_buttons[:-1]]
+check([c[0] for c in cards] == ["G-MAX WILDFIRE", "MAX AIRSTREAM", "MAX GUARD"], f"the move list shows its Max Moves ({cards})")
+_click(b.move_buttons[-1].rect.center)   # (BACK)
 names = _fight(b, "HEAT-WAVE")
 check(len(names) >= 2, f"Heat Wave (a move that hits both) as G-Max Wildfire asks which foe ({names})")
 _run(b)
@@ -398,5 +404,8 @@ check(b._gimmicks().get("dmax_used", {}).get("opponent") and any("DURALUDON Giga
 b.player_won = True; b.exit_battle()
 check(not dura.__dict__.get("_dynamax") and not char.__dict__.get("_dynamax"), "everyone their own size after it")
 story.story_flags.pop("gl_dmax_check", None)
+from src.world import battle_bg as _bbg
+_pic = str(_bbg.pick(g, ml.AREA, trainer=True) or "")
+check(_pic.endswith("a_btl75_wr03.png"), f"the Lair's battles on Shield's own den stage, btl75 ({_pic[-20:]})")
 story.player_team = real
 print(f"##### {len(fails)} failures")

@@ -19,6 +19,16 @@ g.data.save = lambda *a, **k: None
 def fresh(area="HOENN_ROUTE_101", me=25, foe=19, moves=None):
     """A wild battle where your Pokemon outlasts a weak foe with lots of HP (every turn gets played)."""
     b = battle(area, me, foe)
+    for _ in range(800):   # (Checks 12-07: the opening plays out to the move menu, as a player closes it - Route 101 opens
+        if b.phase == "MENU":  #  in rain, and "It started to rain!" kept its return_to_menu callback; the first move of the
+            break              #  turn then ran it and dropped the other one: after the foe's Quick Attack, your Tackle)
+        if b.dialogue_box.visible:
+            b.dialogue_box.is_finished = True
+        if b.dialogue_box.callback:
+            cb, b.dialogue_box.callback = b.dialogue_box.callback, None
+            cb()
+        b.feedback_timer = 0
+        b.update()
     p = b.player_pokemon
     if moves:
         p.moves = list(moves)
