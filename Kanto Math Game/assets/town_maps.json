@@ -2661226,7 +2661226,7 @@
       "Gym Trainer: Nessa's not in. She's usually down by the lighthouse, east of town."
      ]
     },
-    "_look": "sheet:kx_swimmer_f.png",
+    "_look": "sheet:b2_c39.png",
     "condition": [
      "not:gl_hu_nessa"
     ]
@@ -2665161,7 +2665161,7 @@
      {
       "text": "Gym Trainer Lynn",
       "action": "EVENT",
-      "_look": "sheet:kx_swimmer_f.png",
+      "_look": "sheet:b2_c39.png",
       "event": {
        "lines": [
         "Gym Trainer Lynn: Last stop before Nessa! Dive in!"
@@ -2665196,7 +2665196,7 @@
      {
       "text": "Gym Trainer Heather",
       "action": "EVENT",
-      "_look": "sheet:kx_swimmer_f.png",
+      "_look": "sheet:b2_c39.png",
       "event": {
        "lines": [
         "Gym Trainer Heather: Pinch, pinch! My crabs won't let go!"
@@ -2665231,7 +2665231,7 @@
      {
       "text": "Gym Trainer Julia",
       "action": "EVENT",
-      "_look": "sheet:kx_swimmer_f.png",
+      "_look": "sheet:b2_c39.png",
       "event": {
        "lines": [
         "Gym Trainer Julia: Ready to get soaked? Nessa's Gym makes a splash!"
@@ -2694323,7 +2694323,7 @@
     {
      "text": "Swimmer",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:b2_c39.png",
      "condition": [
       "not:gl_by_tm45"
      ],
@@ -2694347,7 +2694347,7 @@
        "Swimmer: Brr! Even the swimmers wear wetsuits up here."
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:b2_c39.png",
      "condition": [
       "gl_by_tm45"
      ]
