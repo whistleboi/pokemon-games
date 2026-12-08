@@ -2708540,7 +2708540,16 @@
         "take_item": {
          "MAX_MUSHROOMS": 3,
          "MAX_HONEY": 1
-        }
+        },
+        "world": "galar_story",
+        "max_soup": true,
+        "requires": [
+         "world:galar_story:items:MAX_MUSHROOMS:3",
+         "world:galar_story:items:MAX_HONEY:1"
+        ],
+        "fail": [
+         "Mustard: Max Honey! Splendid! But Max Soup needs three Max Mushrooms too - they grow in the forests. Hoo hoo!"
+        ]
        },
        "condition": [
         "gl_ioa_maxhoney",
