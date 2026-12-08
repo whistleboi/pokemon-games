@@ -41,3 +41,5 @@ stretches from saves, PT_MARKERS per mission, lean checks, merge_main.sh only.
 - **Galarian Star Tournament:** yes, simple. Pick a partner, three doubles, rematch for BP.
 - **Galarian birds:** "they travel in a path around their areas like in the games. they can be battled and if defeated
   they respawn until caught." Walking legends on a route, a battle on touch, back until caught.
+- **Swords of Justice footprints:** condensed to 20 each (from the game's 50).
+- **Spiritomb:** 32 trainers beaten (look at the tombstone, beat 32, look again).

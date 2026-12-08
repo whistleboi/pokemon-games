@@ -382,3 +382,243 @@ _add(_sh, 18, 20, [_ev("Calyrex", "mon:%d" % _rid, {
     ["gl_ct_fused", "not:gl_ct_calyrex", "world:galar_story:steed:" + _val, c], no_tag=True)
     for _val, _rid in (("ice", ICE_RIDER), ("shadow", SHADOW_RIDER))
     for lv, c in ((CT_LV["rider"][0], LOW), (CT_LV["rider"][1], HIGH))])
+
+
+# ============================================================================== 11c: the Regis, the birds, the Swords (12-07)
+# Bulbapedia, The Crown Tundra parts 3-4 (Legendary Clues 2 and 3, Sonia's Swords of Justice), Jordan's cards 12-07:
+# the birds walk their areas and come back till caught; 20 footprints each; Spiritomb after 32 trainers beaten.
+CT_LV.update({"regi": (34, 70), "bird": (34, 70), "sword": (34, 70), "keldeo": (36, 65), "tomb": (34, 65)})
+_CT_KEY = {id(CTN): "CROWN_TUNDRA_NORTH", id(CTS): "CROWN_TUNDRA_SOUTH", id(CTE): "CROWN_TUNDRA_EAST"}
+
+
+def _ct_spot(m, x, y, taken=()):
+    """The open tile nearest (x, y) on a tundra part that you can walk to from the station."""
+    ox, oz = GEO[_CT_KEY[id(m)]]["origin"]
+    return min(((a, b) for b, r in enumerate(m["art"]) for a, c in enumerate(r)
+                if c in OPEN and (a + ox, b + oz) in CT_REACH and (a, b) not in taken),
+               key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+
+
+def _wild_opts(text, pid, flag, which, lines, cond, look=None):
+    """A legend you can battle again and again till you catch it: its Gym Challenge level, its post-game one."""
+    lo, hi = CT_LV[which]
+    return [_ev(text, look or "mon:%d" % pid, {"lines": list(lines), "world": "galar_story", "wild_fixed": [pid, lv],
+                                                "catch_flag": flag},
+                list(cond) + ["not:" + flag, c], no_tag=True) for lv, c in ((lo, LOW), (hi, HIGH))]
+
+
+# The Regis (Legendary Clue 2): four ruins, each door sealed by its own riddle; inside, step on every panel (Shield's
+# RegiPanel spots), then the statue wakes. Split-Decision: one of Regieleki or Regidrago, your pick, for good.
+REGIROCK, REGICE, REGISTEEL, REGIELEKI, REGIDRAGO = 377, 378, 379, 894, 895
+_REGI_DOORS = (
+    (CTS, "ROCK_PEAK_RUINS", "rock", ["world:galar_story:lead_holds:EVERSTONE"],
+     ["(Words are carved on the door: 'The one who leads must carry a stone that never changes.')"],
+     ["(The Pokemon at the front of your party holds an Everstone... The door rumbles open!)"]),
+    (CTN, "ICEBERG_RUINS", "iceberg", ["party_first:615"],
+     ["(Words are carved on the door: 'Let the one who leads be a crystal of snow.')"],
+     ["(Your Cryogonal glitters at the front of your party... The door rumbles open!)"]),
+    (CTS, "IRON_RUINS", "iron", [],
+     ["(Words are carved on the door: 'Sing out with a whistle.')"],
+     ["(Words are carved on the door: 'Sing out with a whistle.')", "(You whistle a tune... The door rumbles open!)"]),
+    (CTE, "SPLIT_DECISION_RUINS", "split", ["party_has:377", "party_has:378", "party_has:379"],
+     ["(Words are carved on the door: 'Rock, ice and iron, come together.')"],
+     ["(Regirock, Regice and Registeel stir in their Poke Balls... The door rumbles open!)"]),
+)
+for _m, _rk, _rn, _cond, _shut, _opened in _REGI_DOORS:
+    _dx, _dy = _door_of(_CT_KEY[id(_m)], _rk)
+    _m.setdefault("barred", []).append({"tiles": [[_dx, _dy]], "look": "unseen", "lines": _shut,
+                                        "until": {"flag_condition": "gl_ct_%s_open" % _rn},
+                                        "open_with": {"condition": _cond, "flag": "gl_ct_%s_open" % _rn, "lines": _opened}})
+    _rm = _m["rooms"][_rn]
+    _pans = [(t["x"], t["y"]) for t in GEO[_rk]["triggers"] if "_PanelPos_" in t["id"]]
+    _rm.setdefault("scenes", [])
+    for _i, (_px, _py) in enumerate(_pans, 1):
+        _rm["scenes"].append({"trigger": {"zone": [_px, _py, _px, _py]}, "flag": "gl_ct_%s_p%d" % (_rn, _i), "cast": [],
+                              "call": ["(The panel under your feet lights up!)"]})
+    _lit = ["gl_ct_%s_p%d" % (_rn, _i) for _i in range(1, len(_pans) + 1)]
+    if _rn != "split":
+        _pid = {"rock": REGIROCK, "iceberg": REGICE, "iron": REGISTEEL}[_rn]
+        _nm = {"rock": "Regirock", "iceberg": "Regice", "iron": "Registeel"}[_rn]
+        _add(_rm, 10, 3, _wild_opts(_nm, _pid, "gl_ct_" + _nm.lower(), "regi",
+                                    ["(Every panel shines... The statue's eyes flash. It's moving!)"], _lit) +
+             [_say("Statue", "(A great statue, its patterned face dark. The panels on the floor are dim.)", _look="unseen",
+                   no_tag=True, condition=[{"any": ["not:" + f for f in _lit]}]),
+              _say("Statue", "(Only an empty pedestal now.)", _look="unseen", no_tag=True,
+                   condition=["gl_ct_" + _nm.lower()])])
+    else:
+        _add(_rm, 10, 3, [
+            _ev("Statue", "unseen", {"lines": ["(Every panel shines... Two shapes stir in the stone. Only one can wake.)"],
+                                     "choose": {"flag": "gl_ct_split_pick", "ask": "Which one will you wake?", "choices": [
+                                         {"text": "Regieleki", "value": "eleki"}, {"text": "Regidrago", "value": "drago"}],
+                                         "done": ["(The other shape crumbles back into the stone.)"]}},
+                _lit + ["not:gl_ct_split_pick"], no_tag=True)] +
+            [o for _v, _pid, _nm in (("eleki", REGIELEKI, "Regieleki"), ("drago", REGIDRAGO, "Regidrago"))
+             for o in _wild_opts(_nm, _pid, "gl_ct_" + _nm.lower(), "regi", ["(The statue's eyes flash. It's moving!)"],
+                                 _lit + ["world:galar_story:flag:gl_ct_split_pick:" + _v])] +
+            [_say("Statue", "(Two shapes are carved together in the stone. The panels on the floor are dim.)",
+                  _look="unseen", no_tag=True, condition=[{"any": ["not:" + f for f in _lit]}]),
+             _say("Statue", "(Only an empty pedestal now.)", _look="unseen", no_tag=True,
+                  condition=[{"any": ["gl_ct_regieleki", "gl_ct_regidrago"]}])])
+
+# The birds (Legendary Clue 3): at Dyna Tree Hill three birds land on the red tree, then scatter - Articuno to the
+# Snowslide Slope, Zapdos to the Wild Area round Lake Axewell, Moltres to the Isle of Armor by the station. Each walks
+# its patch (Jordan 12-07: "they travel in a path around their areas") and fights you again till caught.
+ARTICUNO_G, ZAPDOS_G, MOLTRES_G = 2027, 2028, 2029
+CTS.setdefault("scenes", []).append(
+    {"trigger": {"zone": [192, 184, 204, 196]}, "condition": ["gl_ct_inn", "not:gl_ct_birds"], "flag": "gl_ct_birds",
+     "cast": [], "call": ["(A huge red tree crowns the hill. Three great birds swoop down onto its branches...)",
+                          "(They look nothing like the birds in the old stories - dark, fierce, strange.)",
+                          "(With a cry they scatter: one into the snow, one toward the Wild Area, one over the sea.)"]})
+
+
+def _bird(m, xy, pid, name, flag, walk=(6, 6)):
+    x, y = xy
+    _add(m, x, y, _wild_opts(name, pid, flag, "bird", ["(%s spots you and swoops!)" % name], ["gl_ct_birds"]))
+    m.setdefault("moves", {})["%d,%d" % (x, y)] = {"m": "wander", "r": list(walk)}
+
+
+def _open_near(m, x, y):
+    return min(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+
+
+_bird(CTN, _ct_spot(CTN, 167, 144), ARTICUNO_G, "Articuno", "gl_ct_articuno")
+_bird(WA, _open_near(WA, 154, 109), ZAPDOS_G, "Zapdos", "gl_ct_zapdos")
+_bird(IS, _open_near(IS, 133, 90), MOLTRES_G, "Moltres", "gl_ct_moltres")
+
+# Peony's thanks for Clues 2 and 3, at the inn (his list, before his everyday line).
+_innp = next(o for o in _inn["people"] if isinstance(o, list) and any(p.get("text") == "Peony" for p in o))
+_innp[-1:-1] = [
+    _ev("Peony", PEONY, {"lines": ["Peony: Giants sleeping in ruins - and you woke one up and caught it?! Legendary Clue 2,"
+                                   " solved!"], "flag": "gl_ct_clue2"},
+        [{"any": ["gl_ct_regieleki", "gl_ct_regidrago"]}, "not:gl_ct_clue2"]),
+    _ev("Peony", PEONY, {"lines": ["Peony: All three birds from the red tree?! Legendary Clue 3, done and dusted!",
+                                   "Peony: You're the best expedition chief a fella could ask for!"], "flag": "gl_ct_clue3"},
+        ["gl_ct_articuno", "gl_ct_zapdos", "gl_ct_moltres", "not:gl_ct_clue3"]),
+]
+
+# The Swords of Justice (Sonia, Frostpoint Field): 20 footprints each (Jordan 12-07, condensed from the game's 50), taken
+# from Shield's own footprint spots; once you've 20, Sonia works out where it is.
+COBALION, TERRAKION, VIRIZION, KELDEO, SPIRITOMB = 638, 639, 640, 647, 442
+_SWORDS = (("virizion", "BIRIZION", VIRIZION, "Virizion", CTS, (155, 52), "the Giant's Bed", "EXP_CANDY_S"),
+           ("cobalion", "KOBARUON", COBALION, "Cobalion", CTE, (119, 80), "the Frigid Sea", "EXP_CANDY_M"),
+           ("terrakion", "TERAKION", TERRAKION, "Terrakion", CTS, (254, 154), "Lakeside Cave", "EXP_CANDY_L"))
+_sx, _sy = 55, 178
+_add(CTN, _sx, _sy, [
+    _ev("Sonia", SONIA, {"lines": [
+        "Sonia: Oh! Fancy meeting you here! I'm researching a legend - three Pokemon who protect other Pokemon.",
+        "Sonia: The Swords of Justice! Their footprints are all over the tundra. Find twenty of one kind and I'll work out"
+        " where it's hiding."], "flag": "gl_ct_sonia"}, ["gl_ct_inn", "not:gl_ct_sonia"])] +
+    [_ev("Sonia", SONIA, {"lines": ["Sonia: Twenty %s footprints! Let me see... they all lead toward %s. Go!" % (_nm, _pl)],
+                          "flag": "gl_ct_sonia_" + _k},
+         ["gl_ct_sonia", "world:galar_story:count:gl_ct_fp_%s_:20" % _k, "not:gl_ct_sonia_" + _k])
+     for _k, _g, _pid, _nm, _m, _at, _pl, _c in _SWORDS] +
+    [_ev("Sonia", SONIA, {"lines": ["Sonia: You caught %s?! Here - take this, for helping my research." % _nm,
+                                    "You got an %s!" % _c.replace("_", " ").title().replace("Exp", "Exp.")],
+                          "gift_item": {_c: 1}, "flag": "gl_ct_candy_" + _k}, ["gl_ct_" + _k, "not:gl_ct_candy_" + _k])
+     for _k, _g, _pid, _nm, _m, _at, _pl, _c in _SWORDS] +
+    [_say("Sonia", "Sonia: Keep an eye out for footprints - twenty of a kind and I'll know where to look!", _look=SONIA,
+          condition=["gl_ct_sonia"])])
+for _k, _g, _pid, _nm, _m, _at, _pl, _c in _SWORDS:
+    _x, _y = _ct_spot(_m, *_at)
+    _add(_m, _x, _y, _wild_opts(_nm, _pid, "gl_ct_" + _k, "sword", ["(%s stands proud before you!)" % _nm],
+                                ["gl_ct_sonia_" + _k]))
+# Keldeo: on Ballimere Lake's island once the three Swords are with you (Shield's KELDHIO_BIG spot).
+_add(CTS, *_ct_spot(CTS, 145, 219), _wild_opts("Keldeo", KELDEO, "gl_ct_keldeo", "keldeo",
+                                               ["(A Pokemon gallops over the water to meet the three Swords... Keldeo!)"],
+                                               ["party_has:638", "party_has:639", "party_has:640"]))
+# Spiritomb: the Old Cemetery's tombstone - look at it, beat 32 Trainers, look again (Jordan 12-07).
+_add(CTS, *_ct_spot(CTS, 162, 70), [
+    _ev("Tombstone", "unseen", {"lines": ["(An old tombstone. Something stirs... a voice: 'Bring me the strength of"
+                                          " thirty-two Trainers...')"],
+                                "world": "galar_story", "count_wins": "gl_ct_tomb_wins"},
+        ["not:gl_ct_tomb_wins", "not:gl_ct_spiritomb"], no_tag=True)] +
+    _wild_opts("Tombstone", SPIRITOMB, "gl_ct_spiritomb", "tomb", ["(The tombstone shudders... Spiritomb!)"],
+               ["world:galar_story:wins_since:gl_ct_tomb_wins:32"], look="unseen") +
+    [_say("Tombstone", "(The tombstone is silent. Beat more Trainers and come back.)", _look="unseen", no_tag=True,
+          condition=["not:gl_ct_spiritomb"]),
+     _say("Tombstone", "(An old, quiet tombstone.)", _look="unseen", no_tag=True, condition=["gl_ct_spiritomb"])])
+
+# The footprints last (zones on open ground, not under anyone): 20 of each, evenly through Shield's spots.
+_fp_taken = {}
+for _k, _g, _pid, _nm, _m0, _at, _pl, _c in _SWORDS:
+    _spots = []
+    for _mk, _m in _CT.items():
+        for _t in GEO[_mk]["file_gates"]:
+            if _g in str(_t.get("id")):
+                _xy = _ct_spot(_m, _t["x"], _t["y"], _fp_taken.setdefault(id(_m), set()))
+                if abs(_xy[0] - _t["x"]) + abs(_xy[1] - _t["y"]) <= 4:
+                    _spots.append((_m, _xy))
+                    _fp_taken[id(_m)].add(_xy)
+    _pick = [_spots[round(i * (len(_spots) - 1) / 19)] for i in range(20)]
+    assert len({(id(a), b) for a, b in _pick}) == 20, (_nm, len(_spots))
+    for _i, (_m, (_x, _y)) in enumerate(_pick, 1):
+        _m.setdefault("scenes", []).append({"trigger": {"zone": [_x, _y, _x, _y]}, "condition": ["gl_ct_sonia"],
+                                            "flag": "gl_ct_fp_%s_%d" % (_k, _i), "cast": [],
+                                            "call": ["(Footprints in the snow... %s's! Sonia will want to know.)" % _nm]})
+
+
+# ============================================================================== 11d: the Galarian Star Tournament (12-07)
+# Wyndon Stadium, once you're Champion and Legendary Clue 1 is solved (Jordan 12-07: "Yes, simple"): pick Hop or Marnie,
+# three tag Double Battles (Bulbapedia, The Crown Tundra part 7's line-ups, two Pokemon each), then enter again for BP.
+GST_LV = 70
+
+
+def _gst_tr(name, cls, sprite, team, lv=GST_LV, moves=None):
+    b = {"name": name, "class": cls, "sprite": sprite, "team": list(team), "levels": [lv] * len(team), "rewards": {"balls": 2}}
+    if moves:
+        b["movesets"] = {str(k): v for k, v in moves.items()}
+    return b
+
+
+GST_PARTNER = {"hop": _gst_tr("Hop", "PKMN_TRAINER", "hop.png", [832, 823]),
+               "marnie": _gst_tr("Marnie", "PKMN_TRAINER", "marnie.png", [861, 510])}
+GST_R1 = (_gst_tr("Milo", "GYM_LEADER", "milo.png", [830, 841]), _gst_tr("Nessa", "GYM_LEADER", "nessa.png", [834, 847]))
+GST_R2 = {SWORD: (_gst_tr("Bea", "GYM_LEADER", "bea_fighting_allister_ghost.png", [870, 865]),
+                  _gst_tr("Gordie", "GYM_LEADER", "gordie_rock_melony_ice.png", [839, 874])),
+          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "bea_fighting_allister_ghost.png", [94, 864]),
+                   _gst_tr("Melony", "GYM_LEADER", "gordie_rock_melony_ice.png", [875, 873]))}
+GST_FINAL = {"hop": (_gst_tr("Leon", "CHAMPION", "leon.png", [6, 887]), _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330])),
+             "marnie": (_gst_tr("Piers", "GYM_LEADER", "piers.png", [862, 849]),
+                        _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330]))}
+GST_OPEN = ["beat_galar_champion", "gl_ct_clue1"]
+GST_FLAGS = ["gl_gst_r1", "gl_gst_r2", "gl_gst_r3", "gl_gst_paid", "gl_gst_partner"]
+
+
+def _gst_fight(flag, pk, foes, lines, won, cond):
+    a, b = foes
+    battle = dict(a, is_boss_battle=True, battle_options={"double": True, "partner": GST_PARTNER[pk], "second_trainer": b},
+                  dialogue={"player_won": list(won), "player_lost": ["%s: Good match! Try again any time." % a["name"]]})
+    return _ev("Receptionist", STAFF, {"lines": list(lines), "flag": flag, "heal": True, "battle": battle},
+               list(cond) + ["world:galar_story:flag:gl_gst_partner:" + pk, "not:" + flag])
+
+
+_gst = [_ev("Receptionist", STAFF, {"lines": [
+    "Receptionist: Welcome to the Galarian Star Tournament! Champions, Gym Leaders and friends, battling in pairs!",
+    "Receptionist: Who'll be your partner?"],
+    "choose": {"flag": "gl_gst_partner", "ask": "Pick your partner",
+               "choices": [{"text": "Hop", "value": "hop"}, {"text": "Marnie", "value": "marnie"}],
+               "done": ["Receptionist: A fine team! Talk to me when you're ready for the first round."]}},
+    GST_OPEN + ["not:gl_gst_partner"])]
+for _pk in ("hop", "marnie"):
+    _gst.append(_gst_fight("gl_gst_r1", _pk, GST_R1, ["Receptionist: Round one: Milo and Nessa! Off you go!"],
+                           ["Milo: Well, that's us out! You two make a grand pair."], GST_OPEN))
+    for _side in (SWORD, SHIELD):
+        _a, _b = GST_R2[_side]
+        _gst.append(_gst_fight("gl_gst_r2", _pk, GST_R2[_side],
+                               ["Receptionist: The semi-final: %s and %s!" % (_a["name"], _b["name"])],
+                               ["%s: ...We lost. You were the stronger pair." % _a["name"]], GST_OPEN + ["gl_gst_r1", _side]))
+    _a, _b = GST_FINAL[_pk]
+    _gst.append(_gst_fight("gl_gst_r3", _pk, GST_FINAL[_pk],
+                           ["Receptionist: The final! %s and %s await!" % (_a["name"], _b["name"])],
+                           ["%s: What a final! The Star Tournament's yours!" % _a["name"]], GST_OPEN + ["gl_gst_r2"]))
+_gst += [
+    _ev("Receptionist", STAFF, {"lines": ["Receptionist: Champions of the Galarian Star Tournament! Congratulations!"],
+                                "world": "galar_story", "bp": 10, "flag": "gl_gst_paid"},
+        GST_OPEN + ["gl_gst_r3", "not:gl_gst_paid"]),
+    _ev("Receptionist", STAFF, {"lines": ["Receptionist: Enter again? The bracket's reset - pick your partner when you're"
+                                          " ready!"], "unset_flags": list(GST_FLAGS)}, GST_OPEN + ["gl_gst_paid"]),
+    _say("Receptionist", "Receptionist: The Galarian Star Tournament - for Champions only, I'm afraid. And Peony's been"
+         " asking for you up on the Crown Tundra...", _look=STAFF,
+         condition=[{"any": ["not:beat_galar_champion", "not:gl_ct_clue1"]}]),
+]
+_add(_wsl, 24, 5, _gst)
