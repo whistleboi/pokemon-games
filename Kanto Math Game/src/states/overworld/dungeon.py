@@ -2497,6 +2497,41 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return False
         return not any(self._level_edge(p, q) or self._height_edge(p, q) for p, q in ((here, a), (a, t), (here, b), (b, t)))
 
+    # ---------------------------------------------------------------- free movement (src/world/free_move.py, 12-07: Kalos first)
+    def _fm_here(self):
+        return tuple(self.run.player)
+
+    def _fm_fixed(self):
+        live = self._dl_live()
+        return bool(live and getattr(live[0], "indoor", False))
+
+    def _fm_fast(self):
+        return self._may_run() or (skating(self.game) and self._may_skate())
+
+    def _fm_keys(self):
+        return self.KEYS
+
+    def _fm_step_frames(self):
+        return STEP_FRAMES
+
+    def _fm_step(self, dx, dy):
+        return self.step(dx, dy)
+
+    def _fm_plain(self, dx, dy):
+        """The neighbouring tile (dx, dy) is plain ground, walked over freely: walkable, nobody on it, no ledge, crate, ice,
+        current, bridge, way out, water's edge or level edge (as _diag_ok's tiles); not on a slope or a wall."""
+        f = self.run.floor
+        x, y = self.run.player
+        here, q = (x, y), (x + dx, y + dy)
+        if self.sliding or self._grav_q() or self._downhill():
+            return False
+        if not f.walkable(*q) or f.mover_at(*q) is not None or f.decor.get(q) or q in f.exits or here in f.bridge or q in f.bridge \
+                or q in getattr(f, "ice", ()) or q in getattr(f, "current", {}) or q in (getattr(self, "_stones", None) or ()):
+            return False
+        if bool(self._on_surf(q)) != bool(self._on_surf(here)):
+            return False
+        return not (self._level_edge(here, q) or self._height_edge(here, q))
+
     def step(self, dx, dy):
         if not self._ready():
             return
@@ -3926,7 +3961,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _map_event(self, e):
         if e.type == pygame.KEYDOWN:
-            if e.key in self.KEYS:
+            if e.key in self.KEYS and not self._grav_q() and __import__("src.world.free_move", fromlist=["on"]).on(self):
+                self.walk_goal = None   # (free movement: the held arrows walk you each frame - update)
+            elif e.key in self.KEYS:
                 self.walk_goal = None
                 _w = self.KEYS[e.key]
                 if self._dl_live() and not self._grav_q():   # (two arrows held: the diagonal between them, 12-06)
@@ -5012,7 +5049,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self.area_key == "ROYAL_UNOVA":   # (the voyage's clock and whistles: src/world/royal_unova.py, 11-21)
                 __import__("src.world.royal_unova", fromlist=["tick"]).tick(self)
             self._phone_check()
-            self._follow_hold()
+            from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
+            _free = hasattr(self, "run") and not self._grav_q() and _fm.on(self)
+            if not _free:
+                _fm.off(self)
+                self._follow_hold()
+            elif not (self.dialogue_box.visible or self.sliding or getattr(self, "_ride", None) or getattr(self, "_pose_then", None)
+                      or getattr(self, "_scene_lock", False) or (self.anim > 0 and not _fm.gliding(self))) and _fm.tick(self):
+                self.walk_goal = None
             if self.sliding and self._ready():  # (still sliding on the ice)
                 self.step(*self.sliding)
             elif not self.walk_goal and self._ready() and self._downhill():  # (the Cycling Road: you roll on downhill)
