@@ -2660654,13 +2660654,8 @@
     "signs": [],
     "people": [
      {
-      "text": "Nursery lady",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Nursery lady: Leave a pair of Pokemon with us and who knows - an Egg might turn up!"
-       ]
-      },
+      "text": "Pokemon Nursery",
+      "action": "DAYCARE",
       "_look": "sheet:kx_lady.png"
      },
      [
