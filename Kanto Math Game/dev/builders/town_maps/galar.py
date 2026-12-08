@@ -3239,6 +3239,9 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
 # Batch 11 (12-07): the Crown Tundra - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_tundra.py"), encoding="utf-8").read(),
              "galar_tundra.py", "exec"))
+# 12-07: the Centers' second clerks, BP exchange and townsfolk from Shield's file - its own file too.
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_centers.py"), encoding="utf-8").read(),
+             "galar_centers.py", "exec"))
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
