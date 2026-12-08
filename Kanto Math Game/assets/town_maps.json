@@ -2632421,7 +2632421,7 @@
    {
     "text": "Professor Magnolia",
     "action": "EVENT",
-    "_look": "sheet:kx_lady.png",
+    "_look": "sheet:gl_magnolia.png",
     "event": {
      "lines": [
       "Professor Magnolia: Our new Champion! Galar owes you a great deal, dear.",
@@ -2636149,7 +2636149,7 @@
          "Shielbert: Humble work, brother! Most humbling! ...Mind the bucket."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_shielbert.png",
        "condition": [
         "gl_pg_hop_final"
        ]
@@ -2636164,7 +2636164,7 @@
          "Sordward: We sweep floors for Professor Sonia now. To make amends, you understand."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_sordward.png",
        "condition": [
         "gl_pg_hop_final"
        ]
@@ -2640870,7 +2640870,7 @@
          "Professor Magnolia: I study Dynamax - how Pokemon grow giant where Galar particles gather. Do stay a while."
         ]
        },
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:gl_magnolia.png",
        "condition": [
         "not:gl_dynamax_band"
        ]
@@ -2640883,7 +2640883,7 @@
          "Professor Magnolia: Wishing Stars falling from the sky, right on cue. Galar is full of surprises. Good luck in the Gym Challenge!"
         ]
        },
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:gl_magnolia.png",
        "condition": [
         "gl_dynamax_band"
        ]
@@ -2641134,7 +2641134,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_lady.png",
+      "sheet": "gl_magnolia.png",
       "from": [
        51,
        35
@@ -2644454,7 +2644454,7 @@
       "League staff, here to keep Challengers safe. Don't wander too far from the paths!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2644732,7 +2644732,7 @@
       "The north half of the Wild Area opens to Challengers with a Fire Badge."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2644792,7 +2644792,7 @@
       "The north half of the Wild Area opens to Challengers with a Fire Badge."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2644858,7 +2644858,7 @@
       "League staff, here to keep Challengers safe. Don't wander too far from the paths!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2649076,7 +2649076,7 @@
          "Receptionist: Gym Challengers sign up here! Bring your endorsement."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "not:gl_leon_item"
        ]
@@ -2649084,7 +2649084,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "(You hand over your endorsement. The receptionist taps a screen...)",
@@ -2649106,7 +2649106,7 @@
          "Receptionist: The opening ceremony's tomorrow morning! Rest up at the Budew Drop Inn."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_registered",
         "not:gl_inn_night"
@@ -2649120,7 +2649120,7 @@
          "Receptionist: Good luck in the Gym Challenge! Turffield's Gym is the first."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_ceremony"
        ]
@@ -2649459,7 +2649459,7 @@
       "flag": "gl_pitch_go",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          25,
          10
@@ -2651470,7 +2651470,7 @@
         "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see you on the pitch!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
      {
       "text": "Gym Trainer Darren",
@@ -2651600,7 +2651600,7 @@
       "flag": "gl_mo_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          22,
          22
@@ -2652260,7 +2652260,7 @@
       "League staff: Challengers! Turffield's that way - through the Galar Mine and up Route 4."
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    {
     "text": "Item ball",
@@ -2658555,7 +2658555,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Welcome to the Turffield Stadium! Milo's Gym mission is about to start.",
@@ -2658581,7 +2658581,7 @@
          "Receptionist: Congratulations on the Grass Badge! Hulbury's Gym is next - by way of Route 5."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "has_grass_badge"
        ]
@@ -2659332,7 +2659332,7 @@
         "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to stop you."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2659432,7 +2659432,7 @@
       "flag": "gl_tf_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          33,
          20
@@ -2663829,7 +2663829,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Welcome to the Hulbury Stadium! Nessa's Gym mission is ready.",
@@ -2663855,7 +2663855,7 @@
          "Receptionist: The Water Badge! Kabu's Fire Gym in Motostoke is next - out through the mine."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "has_water_badge"
        ]
@@ -2665269,7 +2665269,7 @@
         "Referee: The water in the pipes blocks the middle way. Find your way round to the far end!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2666020,7 +2666020,7 @@
       "flag": "gl_hu_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          24,
          13
@@ -2667527,7 +2667527,7 @@
       "League staff: Hammerlocke's up the stairs. Mind the dragon - it's only stone!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    {
     "text": "Hiker",
@@ -2667548,7 +2667548,7 @@
       "The north half of the Wild Area opens to Challengers with a Fire Badge."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2667652,7 +2667652,7 @@
       "League staff, here to keep Challengers safe. Don't wander too far from the paths!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2667816,7 +2667816,7 @@
       "League staff, here to keep Challengers safe. Don't wander too far from the paths!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "no_tag": true
    },
    {
@@ -2668537,7 +2668537,7 @@
       "League staff: Route 7 is for Challengers with five badges. Ballonlea first!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "condition": [
      "not:gl_hl_opal"
     ]
@@ -2671115,7 +2671115,7 @@
       "text": "BP exchange",
       "action": "BP_SHOP",
       "shop": "swsh_hammerlocke",
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
      {
       "text": "Townsperson",
@@ -2671376,7 +2671376,7 @@
         "Receptionist: Raihan's Gym Challenge is for Challengers with seven badges. See you then!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "condition": [
        "not:gl_hl_magnolia"
       ]
@@ -2671385,7 +2671385,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Raihan's Gym has no mission. Three Double Battles in the Vault, then Raihan himself - two Pokemon at a time!",
@@ -2671412,7 +2671412,7 @@
          "Receptionist: Eight badges! The Champion Cup's in Wyndon - the train from the station."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "has_dragon_badge"
        ]
@@ -2672407,7 +2672407,7 @@
         "Referee: Raihan's Gym: Double Battles only. Weather and Dragons - think about both!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2672483,7 +2672483,7 @@
       "flag": "gl_hl_vault_done",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          9,
          10
@@ -2672936,7 +2672936,7 @@
       {
        "text": "Sordward",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_sordward.png",
        "event": {
         "flag": "gl_pg_brother2",
         "heal": true,
@@ -2672983,7 +2672983,7 @@
       {
        "text": "Shielbert",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_shielbert.png",
        "event": {
         "flag": "gl_pg_brother2",
         "heal": true,
@@ -2673044,7 +2673044,7 @@
      {
       "text": "Lift",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "lines": [
         "(The lift rises to the Energy Plant's roof.)"
@@ -2673515,7 +2673515,7 @@
          "Shielbert: The Galar particles will drive it wild! Watch the 'hero' fall!"
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_shielbert.png",
        "condition": [
         "gl_pg_brother2",
         "not:gl_pg_mad",
@@ -2673530,7 +2673530,7 @@
          "Sordward: The Galar particles will drive it wild! Watch the 'hero' fall!"
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_sordward.png",
        "condition": [
         "gl_pg_brother2",
         "not:gl_pg_mad",
@@ -2673978,7 +2673978,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_lady.png",
+      "sheet": "gl_magnolia.png",
       "from": [
        85,
        36
@@ -2674019,7 +2674019,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_lady.png",
+      "sheet": "gl_magnolia.png",
       "from": [
        86,
        38
@@ -2674214,7 +2674214,7 @@
       "League staff: Stow-on-Side's west along the route. Its Gym is the next one!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    {
     "text": "Item ball",
@@ -2679205,7 +2679205,7 @@
         "Referee: All the way up the hall, Challenger! The ghosts will try to stop you."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2679355,7 +2679355,7 @@
       "flag": "gl_st_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          16,
          16
@@ -2680281,7 +2680281,7 @@
         "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2680431,7 +2680431,7 @@
       "flag": "gl_st_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          16,
          16
@@ -2682669,7 +2682669,7 @@
         "Referee: Beat the Gym Trainer in each room to move on!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
      {
       "text": "Opal",
@@ -2683134,7 +2683134,7 @@
         "Referee: The last room! Then the pitch."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
      {
       "text": "Gym Trainer Theodora",
@@ -2683243,7 +2683243,7 @@
       "flag": "gl_bl_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          31,
          19
@@ -2690988,7 +2690988,7 @@
         "Officer: Off duty. Even police need a hot bath now and then."
        ]
       },
-      "_look": "sheet:pt_policeman.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2691987,7 +2691987,7 @@
         "Referee: Three fields of ice and pitfalls, Challenger! The Gym Trainers will try to stop you."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2692439,7 +2692439,7 @@
       "flag": "gl_ci_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          12,
          10
@@ -2693336,7 +2693336,7 @@
         "Referee: Three rocky fields full of pitfalls, Challenger! The Gym Trainers will try to stop you."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      }
     ],
     "edge_to": {},
@@ -2693788,7 +2693788,7 @@
       "flag": "gl_ci_field",
       "cast": [
        {
-        "sheet": "kx_worker_1.png",
+        "sheet": "gl_league_staff.png",
         "from": [
          12,
          10
@@ -2694301,7 +2694301,7 @@
       "Officer: Spikemuth's south across the bay. Watch out for Team Yell!"
      ]
     },
-    "_look": "sheet:pt_policeman.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    {
     "text": "Item ball",
@@ -2695270,7 +2695270,7 @@
       "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot."
      ]
     },
-    "_look": "sheet:pt_policeman.png",
+    "_look": "sheet:gl_league_staff.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2696307,7 +2696307,7 @@
       "Officer: Team Yell are mostly harmless. Loud, mind."
      ]
     },
-    "_look": "sheet:pt_policeman.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    [
     {
@@ -2697061,7 +2697061,7 @@
       "Officer: Mind how you go - there's been a power cut in here."
      ]
     },
-    "_look": "sheet:pt_policeman.png"
+    "_look": "sheet:gl_league_staff.png"
    },
    {
     "text": "Backpacker",
@@ -2698555,7 +2698555,7 @@
    {
     "text": "Macro Cosmos's Eric",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "event": {
      "flag": "gl_wy_eric_1",
      "battle": {
@@ -2698677,7 +2698677,7 @@
    {
     "text": "Macro Cosmos's Eric",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "event": {
      "flag": "gl_wy_eric_3",
      "battle": {
@@ -2698736,7 +2698736,7 @@
    {
     "text": "Macro Cosmos's Eric",
     "action": "EVENT",
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:gl_league_staff.png",
     "event": {
      "flag": "gl_wy_eric_2",
      "battle": {
@@ -2701497,7 +2701497,7 @@
          "Staff: The monorail to Rose Tower's for Macro Cosmos key holders only."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "not:gl_wy_key"
        ]
@@ -2701505,7 +2701505,7 @@
       {
        "text": "Monorail staff",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "(The monorail glides up to Rose Tower's plaza.)"
@@ -2702397,7 +2702397,7 @@
       {
        "text": "League staff",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "League staff: Good morning! The Champion Cup finals start today. The stadium's waiting!",
@@ -2702425,7 +2702425,7 @@
          "League staff: Good luck in the finals!"
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_wy_finals",
         "not:gl_eternatus"
@@ -2702975,7 +2702975,7 @@
          "Sordward: We sponsor the tournament now! Every penny well spent."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_sordward.png",
        "condition": [
         "beat_galar_champion",
         "gl_ct_clue1"
@@ -2703002,7 +2703002,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Welcome to the Champion Cup! The semi-finals start now.",
@@ -2703024,7 +2703024,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The Champion is ready for you. Into your uniform - this is it!"
@@ -2703045,7 +2703045,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [],
         "world": "galar_cup",
@@ -2703063,7 +2703063,7 @@
          "Receptionist: The Champion Cup! Eight badges to enter."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "not:has_dragon_badge"
        ]
@@ -2703076,7 +2703076,7 @@
          "Receptionist: The finals are tomorrow. Rest up!"
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "defeated_hop_semis",
         "not:gl_wy_champ_day"
@@ -2703087,7 +2703087,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Welcome to the Galarian Star Tournament! Champions, Gym Leaders and friends, battling in pairs!",
@@ -2703120,7 +2703120,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Round one: Milo and Nessa! Off you go!"
@@ -2703198,7 +2703198,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The semi-final: Bea and Gordie!"
@@ -2703278,7 +2703278,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The semi-final: Allister and Melony!"
@@ -2703358,7 +2703358,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The final! Leon and Raihan await!"
@@ -2703437,7 +2703437,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Round one: Milo and Nessa! Off you go!"
@@ -2703515,7 +2703515,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The semi-final: Bea and Gordie!"
@@ -2703595,7 +2703595,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The semi-final: Allister and Melony!"
@@ -2703675,7 +2703675,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: The final! Piers and Raihan await!"
@@ -2703754,7 +2703754,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Champions of the Galarian Star Tournament! Congratulations!"
@@ -2703774,7 +2703774,7 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Receptionist: Enter again? The bracket's reset - pick your partner when you're ready!"
@@ -2703801,7 +2703801,7 @@
          "Receptionist: The Galarian Star Tournament - for Champions only, I'm afraid. And Peony's been asking for you up on the Crown Tundra..."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         {
          "any": [
@@ -2703821,7 +2703821,7 @@
          "Shielbert: Quite right, brother! Royalty gives back!"
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_shielbert.png",
        "condition": [
         "beat_galar_champion",
         "gl_ct_clue1"
@@ -2704977,7 +2704977,7 @@
       {
        "text": "League Staff Isaac",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "not:gl_wy_isaac"
        ],
@@ -2705019,7 +2705019,7 @@
          "Isaac: A Rotom in every appliance. My electricity bill's a nightmare!"
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_wy_isaac"
        ]
@@ -2705188,7 +2705188,7 @@
       {
        "text": "League staff",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "League staff: You're on! Out onto the pitch!"
@@ -2705213,7 +2705213,7 @@
          "League staff: The locker room's yours, Champion."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_wy_darkest"
        ]
@@ -2706524,7 +2706524,7 @@
      {
       "text": "Monorail staff",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "lines": [
         "(Back down the monorail to Wyndon.)"
@@ -2706688,7 +2706688,7 @@
       {
        "text": "Macro Cosmos's Elijah",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "flag": "gl_rt_elijah",
         "battle": {
@@ -2706722,7 +2706722,7 @@
       {
        "text": "Lift",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "(Hop jumps into the lift with you. Up it goes...)"
@@ -2706880,7 +2706880,7 @@
       {
        "text": "Lift",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "(The lift rises to the top of Rose Tower.)"
@@ -2706902,7 +2706902,7 @@
       {
        "text": "Macro Cosmos's Adalyn",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_rt_multi_2",
         "not:gl_rt_multi_3"
@@ -2706988,7 +2706988,7 @@
          "Adalyn: Go on, then. Up you go."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_rt_multi_3"
        ]
@@ -2706998,7 +2706998,7 @@
       {
        "text": "Macro Cosmos's Kevin",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_rt_multi_1",
         "not:gl_rt_multi_2"
@@ -2707084,7 +2707084,7 @@
          "Kevin: Go on, then. Up you go."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_rt_multi_2"
        ]
@@ -2707094,7 +2707094,7 @@
       {
        "text": "Macro Cosmos's Jane",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "not:gl_rt_multi_1"
        ],
@@ -2707179,7 +2707179,7 @@
          "Jane: Go on, then. Up you go."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_rt_multi_1"
        ]
@@ -2707201,7 +2707201,7 @@
      {
       "text": "Lift",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "lines": [
         "(Down to the lobby.)"
@@ -2707629,7 +2707629,7 @@
      {
       "text": "Lift",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "lines": [
         "(Down to the lobby.)"
@@ -2707704,7 +2707704,7 @@
      "cccccccccc........................cccccccccc",
      "cccccccc.c.............c...........ccccccccc",
      "ccccccccc.........................cccccccccc",
-     "ccccccc.............................cccccccc",
+     "ccccccc............................Ncccccccc",
      "cccccccc...............c...........ccccccccc",
      "ccccccc................c............cccccccc",
      "cccccc..............................cccccccc",
@@ -2707740,7 +2707740,7 @@
      {
       "text": "Receptionist: singles",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "world": "galar_story",
        "tower": "gtower"
@@ -2707763,7 +2707763,7 @@
       {
        "text": "Staff",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "event": {
         "lines": [
          "Staff: This Type: Null was left here when the tower changed hands. Leon says it's yours now, Champion.",
@@ -2707786,7 +2707786,7 @@
          "Staff: Look after that Type: Null. It's been waiting a long time for a trainer."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:gl_league_staff.png",
        "condition": [
         "gl_bt_type_null"
        ]
@@ -2707800,12 +2707800,12 @@
         "Staff: Rental teams aren't being lent out yet - bring your own Pokemon!"
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
      {
       "text": "Receptionist: doubles",
       "action": "EVENT",
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:gl_league_staff.png",
       "event": {
        "world": "galar_story",
        "tower": "gtower2"
@@ -2707815,8 +2707815,27 @@
       "text": "Battle Tower: items",
       "action": "BP_SHOP",
       "shop": "swsh_tower",
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:gl_league_staff.png"
      },
+     [
+      {
+       "text": "Battle Tower: TMs",
+       "action": "SHOP",
+       "_look": "sheet:kx_worker_1.png",
+       "stock": [
+        "TM111$100000",
+        "TM260$100000",
+        "TM258$100000",
+        "TM245$100000",
+        "TM043$100000",
+        "TM237$100000",
+        "TM092$100000",
+        "TM161$50000",
+        "TM253$50000",
+        "TM254$50000"
+       ]
+      }
+     ],
      {
       "text": "Visitor",
       "action": "EVENT",

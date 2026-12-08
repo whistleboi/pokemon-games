@@ -121,6 +121,9 @@ settle(200)
 check(_fac == "gtower" and _bp.bp(story) > _was, f"a Battle Tower streak's first win: BP ({_fac}, {_was} -> {_bp.bp(story)})")
 check("swsh_tower" in _bp.SHOPS and any(o.get("shop") == "swsh_tower" for o in _tm["WYNDON"]["rooms"]["battle_tower"]["people"]
       if isinstance(o, dict)), "the tower's BP shop")
+_tms = [p for o in _tm["WYNDON"]["rooms"]["battle_tower"]["people"] for p in (o if isinstance(o, list) else [o])
+        if p.get("text") == "Battle Tower: TMs"]
+check(len(_tms) == 1 and len(_tms[0]["stock"]) == 10 and "TM161$50000" in _tms[0]["stock"], "the tower's TM seller (Bulbapedia's ten)")
 shot("p40_battle_tower")
 gs_write_save(5)
 

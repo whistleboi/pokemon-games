@@ -47,10 +47,10 @@ KEYS = {"ROUTE_1": "GALAR_ROUTE_1", "ROUTE_2": "GALAR_ROUTE_2", "ROUTE_2_LAKESID
 
 # The cast's sheets (gl_*.png: dev/builders/galar_people.py).
 HOP, LEON, SONIA = "sheet:gl_hop.png", "sheet:gl_leon.png", "sheet:gl_sonia.png"
-MAGNOLIA = "sheet:kx_lady.png"   # (stand-in till her sheet: PEOPLE_LOOKS.md)
+MAGNOLIA = "sheet:gl_magnolia.png"   # (Jordan's Gemini sheet 12-08)
 ROSE = "sheet:gl_rose.png"
-# Stand-ins till their sheets (PEOPLE_LOOKS.md): League staff, the railway, Ball Guy.
-BEDE, YELL, STAFF = "sheet:gl_bede.png", "sheet:gl_yell_m.png", "sheet:kx_worker_1.png"   # (Bede, Team Yell: Jordan's sheets 12-06)
+# League staff: Jordan's Gemini sheet (12-08); stand-ins till their sheets (PEOPLE_LOOKS.md): the railway, Ball Guy.
+BEDE, YELL, STAFF = "sheet:gl_bede.png", "sheet:gl_yell_m.png", "sheet:gl_league_staff.png"   # (Bede, Team Yell: Jordan's sheets 12-06)
 RAILMAN, BALL_GUY = "sheet:kx_worker_2.png", "sheet:kx_preschooler_m.png"
 BALL = "sheet:b2_item_ball.png"
 # Stand-ins till Jordan's sheets (the file's model -> our look); kx_ = Kalos's fan townsfolk.
@@ -65,7 +65,7 @@ STAND_INS = {
     "tr0138_00_pc": "sheet:kx_nurse.png", "tr0142_00_clerkM": "sheet:kx_clerk.png",
     "tr0035_00_waiter": "sheet:kx_butler.png", "tr0051_00_women": "sheet:kx_stylist.png",
     "tr0048_00_angler": "sheet:kx_fisher.png", "tr0049_00_wondervogel": "sheet:kx_hiker.png",
-    "tr0043_00_breederF": "sheet:gl_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:kx_worker_1.png",
+    "tr0043_00_breederF": "sheet:gl_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:gl_league_staff.png",
     "tr0050_00_backpacker": "sheet:kx_backpacker.png",
     # (12-07, the Centers' last eight: Jordan's Sword / Shield sheets where he has one, else an older game's class - Jordan:
     #  "suitable stand-in overworld trainer classes from older gens")
@@ -3085,7 +3085,7 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
 # Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
 # one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
-SHIELBERT, SORDWARD = "sheet:kx_gentleman.png", "sheet:kx_gentleman.png"   # (stand-ins till their sheets)
+SHIELBERT, SORDWARD = "sheet:gl_shielbert.png", "sheet:gl_sordward.png"   # (Jordan's Gemini sheets 12-08)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"
 _mid = lambda m: (len(m["art"][0]) // 2, len(m["art"]) // 2)

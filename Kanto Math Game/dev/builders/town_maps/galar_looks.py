@@ -62,7 +62,7 @@ MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", 
 # the closest older-game trainer class (Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
 # multiregional list of who still needs their own is kanto_handoff/PEOPLE_SHEETS_NEEDED.md).
 WALK = {
-    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "kx_worker_1", "leaguestafff": "kx_worker_1",
+    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "gl_league_staff", "leaguestafff": "kx_worker_1",
     "pokekid-gen8": "kx_preschooler_m", "pokekidf-gen8": "kx_preschooler_f", "youngster-gen8": "kx_youngster",
     "lass-gen8": "kx_lass", "schoolkid-gen8": "kx_schoolboy", "schoolkidf-gen8": "kx_schoolgirl", "officeworker": "hg_suit",
     "officeworkerf": "pt_pcwoman1", "chef": "kx_butler", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",
