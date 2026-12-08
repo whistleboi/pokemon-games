@@ -385,12 +385,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if name not in movelib.WEATHER_MOVES and d.get("target") != "user":  # its accuracy (Jordan, 11-04)
                 acc = d.get("accuracy")
                 detail += f"  Acc {acc}%" if acc else "  Sure hit"
+            label = shown_name.replace("-", " ")
+            if getattr(self.player_pokemon, "_dynamax", None) and name != movelib.STRUGGLE:   # (Dynamaxed: its Max Move)
+                label, mtype, detail, effect, power = self.max_move_card(shown_name, d, mtype, power, effect, chart)
             x = box.x + pad + (i % 2) * (bw + gap)
             y = box.y + pad + (i // 2) * (bh + gap)
             have = None if name == movelib.STRUGGLE or self.starter_battle else (
                 pplib.left(self.game, self.player_pokemon, name), pplib.max_pp(self.game, self.player_pokemon, name))
             pick = (lambda n=name: self.choose_move(n)) if not have or have[0] > 0 else (lambda n=name: self._no_pp(n))
-            btn = (_owb.MapMoveCard if on_map else MoveButton)(map_cards[i] if on_map else (x, y, bw, bh), shown_name.replace("-", " "), font, small,
+            btn = (_owb.MapMoveCard if on_map else MoveButton)(map_cards[i] if on_map else (x, y, bw, bh), label, font, small,
                              pick, mtype or "???",
                              self.TYPE_COLORS.get(mtype, (120, 120, 120)), detail, effect,
                              stab=bool(power and mtype) and mtype.upper() in own_types, pp=have)

@@ -225,7 +225,14 @@ class MoveButton(Button):
             right -= 2 * rad + 10
         name = self.text.upper()
         name_font = self.font if self.font.size(name)[0] <= right - x else small
-        theme.shadow_text(surface, name, name_font, x, cy - name_font.get_height() // 2)
+        room = right - x
+        if name_font is small and small.size(name)[0] > room > 20:   # (still too long - G-MAX WILDFIRE: squeezed to fit)
+            w, h = small.size(name)
+            tmp = pygame.Surface((w + 4, h + 4), pygame.SRCALPHA)
+            theme.shadow_text(tmp, name, small, 0, 0)
+            surface.blit(pygame.transform.scale(tmp, (room, h + 4)), (x, cy - h // 2))
+        else:
+            theme.shadow_text(surface, name, name_font, x, cy - name_font.get_height() // 2)
         if two_rows and self.detail:
             text = self.detail.replace("Sure hit", "--")
             theme.shadow_text(surface, text, small, r.x + c + 2, r.bottom - small.get_height() - 8, color=theme.TEXT_DIM)
