@@ -301,5 +301,102 @@ check(gname == "G-MAX-REPLENISH", "  and uses its G-Max Move")
 b.player_won = True; b.exit_battle()
 check(not foe.__dict__.get("_dynamax") and not char.__dict__.get("_dynamax") and char.current_hp <= char.get_max_hp(),
       "everyone their own size after the battle")
+print("12) Dynamax in a Double Battle (Raihan's Gym)")
+from src.states.overworld import common as _common
+from src.states.battle_double import DoubleBattleState
+
+
+def _click(pos):
+    for kind in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+        left = g.ui_manager.unconsumed([pygame.event.Event(kind, button=1, pos=pos)])
+        if left:
+            g.current_state.handle_events(left)
+
+
+DLOG = []
+
+
+def _run(b, frames=3000):
+    for _ in range(frames):
+        st = g.current_state
+        box = getattr(st, "dialogue_box", None)
+        if box is not None and box.visible and not box.is_finished:
+            DLOG.extend(box.text_lines)
+            _click(box.rect.center)
+        st.update()
+        if st is b and b.phase == "MENU" and not b.dialogue_box.visible:
+            return True
+        if st is not b and type(st).__name__ != "TrainerIntroState":
+            return False
+    return False
+
+
+def _fight(b, move, target=None):
+    _click(b.action_menu.buttons[0].rect.center)
+    _click(next(x for x in b.move_buttons[:-1] if x.text == move.replace("-", " ")).rect.center)
+    names = []
+    if b.phase == "TARGET_SELECT":
+        names = [x.text for x in b._target_buttons]
+        _click(next((x for x in b._target_buttons if x.text == target), b._target_buttons[0]).rect.center)
+    b.math_ui.on_click(b.options.index(b.correct_ans))
+    for _ in range(80):
+        b.update()
+        if b.phase != "ANSWER_FEEDBACK":
+            break
+    return names
+
+
+story.current_area_key = "HAMMERLOCKE"
+story.level_cap_mode = "NONE"
+char = mk(6); char.level = 80; char.gmax_factor = True; char.moves = ["HEAT-WAVE", "AIR-SLASH", "PROTECT"]
+char.current_hp = char.get_max_hp()
+mate = mk(143); mate.level = 80; mate.moves = ["PROTECT", "BODY-SLAM"]; mate.current_hp = mate.get_max_hp()
+story.player_team = [char, mate]
+story.inventory[dmx.BAND] = 1
+_rai = dict(g.loader.area_data["STORY_PROGRESSION"]["HAMMERLOCKE"]["gym"]["leader"])
+intro = _common._start_event_battle(g, "HAMMERLOCKE", _rai, "gl_dmax_check")
+b = intro.next_state
+check(isinstance(b, DoubleBattleState), f"Raihan's Gym is a Double Battle ({type(b).__name__})")
+g.change_state(intro)
+for _ in range(800):
+    st = g.current_state
+    if st is b:
+        break
+    if st.dialogue_box.visible and not st.dialogue_box.is_finished:
+        st.dialogue_box.advance()
+    st.update()
+_run(b)
+check(b.phase == "MENU" and b.player_pokemon is char and [x[0] for x in b.dynamax_button()] == ["G-MAX"],
+      "Charizard's turn to pick: the G-MAX button")
+full = char.get_max_hp()
+b.activate_dynamax(); _run(b)
+check(char.__dict__.get("_dynamax") == "gmax" and char.current_hp == 2 * full, f"it Gigantamaxes: {full} -> {char.current_hp} HP")
+names = _fight(b, "HEAT-WAVE")
+check(len(names) >= 2, f"Heat Wave (a move that hits both) as G-Max Wildfire asks which foe ({names})")
+_run(b)
+check(b.player_pokemon is mate and not b.dynamax_option(), "Snorlax's turn: no button (once a battle)")
+DLOG.clear()
+_fight(b, "PROTECT")
+_run(b)
+used = [l for l in DLOG if "G-Max Wildfire" in l or "Max Wildfire" in l]
+check(any("USED G-Max Wildfire" in l for l in DLOG) and any("caught in G-Max Wildfire" in l for l in DLOG),
+      f"the turn: G-Max Wildfire hits one foe and sets the fire ({used[:2]})")
+for _ in range(2):
+    if b.phase != "MENU":
+        break
+    _fight(b, "AIR-SLASH") if b.player_pokemon is char else _fight(b, "PROTECT")
+    _run(b)
+    if b.player_pokemon is mate and b.phase == "MENU":
+        _fight(b, "PROTECT"); _run(b)
+check(not char.__dict__.get("_dynamax") and 0 <= char.current_hp <= full and any("normal size" in l for l in DLOG),
+      f"three turns: back to its normal size ({char.current_hp}/{full})")
+dura = b.opponent_team[-1]
+if not b._gimmicks().get("dmax_used", {}).get("opponent"):   # (not out yet: send it in)
+    b._switch_in("opponent", 0, dura); _run(b)
+check(b._gimmicks().get("dmax_used", {}).get("opponent") and any("DURALUDON Gigantamaxed" in l for l in DLOG + b._form_msgs)
+      or dura.__dict__.get("_dynamax") == "gmax", f"Raihan's last, {dura.display_name}, Gigantamaxes")
+b.player_won = True; b.exit_battle()
+check(not dura.__dict__.get("_dynamax") and not char.__dict__.get("_dynamax"), "everyone their own size after it")
+story.story_flags.pop("gl_dmax_check", None)
 story.player_team = real
 print(f"##### {len(fails)} failures")

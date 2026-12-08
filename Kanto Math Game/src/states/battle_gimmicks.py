@@ -219,7 +219,18 @@ class GimmickEffects:
     def _can_dynamax(self, mon):
         return bool(mon and not getattr(mon, "_dynamax", None) and not getattr(mon, "_form_state", None)
                     and not getattr(mon, "_tera_types", None) and not getattr(mon, "raid_stage", None)
-                    and dynamax.species(mon) not in dynamax.NO_DYNAMAX and "Double" not in type(self).__name__)
+                    and dynamax.species(mon) not in dynamax.NO_DYNAMAX)
+
+    def _field_mons(self):
+        """Everyone out: both sides' two in a Double Battle, else the pair."""
+        if "p_slots" in self.__dict__:
+            return self.battlers("player") + self.battlers("opponent")
+        return [m for m in (self.player_pokemon, self.opponent_pokemon) if m is not None]
+
+    def _dmax_out(self, mon):
+        if "p_slots" in self.__dict__:
+            return any(m is mon for m in self.p_slots + self.o_slots if m is not None)
+        return mon is self.player_pokemon or mon is self.opponent_pokemon
 
     def dynamax_option(self):
         """True if the DYNAMAX button should show."""
@@ -296,7 +307,9 @@ class GimmickEffects:
         if not getattr(mon, "_dynamax", None):
             return []
         label = self._label(mon)
-        if mon is self.player_pokemon:
+        if "p_slots" in self.__dict__:
+            pass   # (a Double Battle: each Pokemon's own HP is the truth)
+        elif mon is self.player_pokemon:
             mon.current_hp = self.player_hp
         elif mon is self.opponent_pokemon:
             mon.current_hp = self.opponent_hp
@@ -314,7 +327,7 @@ class GimmickEffects:
         lines = []
         for e in list(self._dmax().values()):
             mon = e["mon"]
-            out = mon is self.player_pokemon or mon is self.opponent_pokemon
+            out = self._dmax_out(mon)
             if not out or getattr(self, "turn_count", 0) - e["start"] >= dynamax.TURNS:
                 lines += self.dynamax_revert(mon, quiet=quiet or not out)
         return lines
@@ -332,10 +345,8 @@ class GimmickEffects:
     def _gmax_chip_tick(self):
         """G-Max Vine Lash, Wildfire, Cannonade, Volcalith: a sixth of its HP each turn, four turns, to the side's
         Pokemon not of the move's type."""
-        lines = []
-        for mon in (self.player_pokemon, self.opponent_pokemon):
-            if not mon:
-                continue
+        lines, ticked = [], set()
+        for mon in self._field_mons():
             s = self.side(mon)
             chip = s.get("gmax_chip")
             if not chip:
@@ -345,6 +356,9 @@ class GimmickEffects:
                 full = self._max_hp(mon) // (dynamax.HP_MULT if getattr(mon, "_dynamax", None) else 1)
                 self._adjust_hp(mon, -min(self._hp(mon), max(1, full // 6)))
                 lines.append(f"{self._label(mon)} is hurt by {dynamax.nice(name)}!")
+            if id(s) in ticked:   # (both Pokemon of a side take it; its four turns count once)
+                continue
+            ticked.add(id(s))
             if turns <= 1:
                 s.pop("gmax_chip", None)
             else:
@@ -385,10 +399,13 @@ class GimmickEffects:
         """A Max Move's effect after it hits: stats, weather, a terrain; a G-Max Move's own."""
         kind, arg = d["_max_fx"]
         up = defender is not attacker and self._hp(defender) > 0
-        if kind == "foe":
-            return self.change_stages(defender, arg, by_foe=True) if up else []
-        if kind == "own":
-            return self.change_stages(attacker, arg)
+        if kind == "foe":   # (every foe out: both in a Double Battle)
+            foes = [m for m in self.opponents_of(attacker) if self._hp(m) > 0] if "p_slots" in self.__dict__ else (
+                [defender] if up else [])
+            return [ln for m in foes for ln in self.change_stages(m, arg, by_foe=True)]
+        if kind == "own":   # (the user and its partner)
+            return [ln for m in [attacker] + [a for a in self.allies(attacker) if self._hp(a) > 0]
+                    for ln in self.change_stages(m, arg)]
         if kind == "weather":
             if getattr(self, "weather_primal", None) or getattr(self, "weather", None) == arg:
                 return []
