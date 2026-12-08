@@ -1,5 +1,5 @@
 {
- "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py.",
+ "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md).",
  "rooms": {
   "sandwich": "ARTAZON_SANDWICH",
   "eatery": "SHOP_EATERY",
@@ -753,6 +753,127 @@
    "name": "Every Wich Way",
    "kind": "sandwich",
    "file": "objects_un_sandwichshop01_door01_007"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1393.0,
+    2867.6
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1407.2,
+    2823.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1417.1,
+    2838.5
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1440.0,
+    2764.9
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1464.6,
+    2769.3
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door02_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1508.3,
+    2962.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_008"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1529.7,
+    2965.1
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1539.2,
+    2951.2
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1548.3,
+    2872.9
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_c02restaurantchinese_door01"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1574.3,
+    2821.2
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_008"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1584.0,
+    2858.4
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door01_001"
   }
  ],
  "counters": [
