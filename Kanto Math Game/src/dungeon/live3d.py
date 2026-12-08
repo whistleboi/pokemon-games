@@ -50,6 +50,7 @@ def _uset(prog, name, value):
         pass
 
 
+SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/smsky.py LOW)
 VERT = """
 #version 330
 uniform mat4 mvp;
@@ -226,6 +227,9 @@ class Scene:
         self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("ss_3d", "pt_3d")   # (the dark
         #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
         #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
+        _sp = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.png")
+        self.sky_pic = _sp if os.path.exists(_sp) else None   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
         self.parts = []
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
@@ -371,7 +375,7 @@ class Scene:
     def _uncovered(self, cam, size=(160, 120)):
         """Where the camera cam sees past the scene - its edge, or a hole in it - in a small test picture: (dx, dy) of the
         offending pixels from the middle (screen right, screen down), [] when the view is whole."""
-        img = self.render(size, cam)
+        img = self.render(size, cam, backdrop=False)   # (the flat sky colour: past the scene shows as that, not the clouds)
         a = pygame.surfarray.pixels3d(img)
         sky = (0, 0, 0) if self.indoor else GAP if self.gap else (150, 190, 235)
         bad = np.argwhere((a[:, :, 0] == sky[0]) & (a[:, :, 1] == sky[1]) & (a[:, :, 2] == sky[2]))
@@ -746,6 +750,44 @@ class Scene:
             self.fbo = fbos[tuple(size)]
         return self.fbo
 
+    def _draw_sky(self, ctx, prog, cam, mvp):
+        """The sky picture on a dome round the eye, behind everything (no depth): its u once round, its v from the crown
+        (top) down to SKY_LOW degrees below the horizon (smsky.py's LOW), the bottom row below that."""
+        key = ("sky", self.sky_pic)
+        if key not in _CTX:
+            mgl = _CTX["mgl"]
+            img = pygame.image.load(self.sky_pic).convert() if pygame.display.get_surface() else pygame.image.load(self.sky_pic)
+            tex = ctx.texture(img.get_size(), 4, pygame.image.tobytes(img, "RGBA", False))
+            tex.filter = (mgl.LINEAR, mgl.LINEAR)
+            tex.repeat_x, tex.repeat_y = True, False
+            rows = []
+            es = [-90.0, SKY_LOW] + [float(e) for e in range(int(SKY_LOW) + 5, 91, 5)]
+            n = 64
+            for a, b in zip(es, es[1:]):
+                for j in range(n):
+                    q = []
+                    for e, k in ((a, j), (a, j + 1), (b, j + 1), (b, j)):
+                        y = math.radians(e)
+                        t = 2 * math.pi * k / n
+                        v = min(1.0, max(0.0, (90.0 - e) / (90.0 - SKY_LOW)))
+                        q.append([math.cos(y) * math.cos(t), math.sin(y), math.cos(y) * math.sin(t), k / n, v])
+                    rows += [q[0], q[1], q[2], q[0], q[2], q[3]]
+            buf = ctx.buffer(np.array(rows, "f4").tobytes())
+            _CTX[key] = (tex, buf, ctx.vertex_array(prog, [(buf, "3f 2f", "pos", "uv")]))
+        tex, _buf, vao = _CTX[key]
+        near, far = cam.get("clip") or (0.3, 400.0)
+        r = max(near * 4, far * 0.6)
+        T = np.diag([r, r, r, 1.0])
+        T[:3, 3] = np.array(cam["eye"], "f8")
+        prog["mvp"].write((mvp @ T).T.astype("f4").tobytes())
+        prog["kind"].value = 1
+        ctx.disable(_CTX["mgl"].DEPTH_TEST)
+        ctx.depth_mask = False
+        tex.use(0)
+        vao.render()
+        ctx.depth_mask = True
+        ctx.enable(_CTX["mgl"].DEPTH_TEST)
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -763,12 +805,13 @@ class Scene:
         self._sprites[key] = (surf, tex)
         return tex
 
-    def render(self, size, cam, sprites=(), sky=(150, 190, 235), shadows=(), you=None):
+    def render(self, size, cam, sprites=(), sky=(150, 190, 235), shadows=(), you=None, backdrop=True):
         """The scene from cam (eye, target, fov degrees, up) at size (w, h): a pygame Surface. sprites: [(surface,
         (x, y, z) of its feet in tiles, height in tiles)] stood upright facing the camera; shadows: [(x, y, z)] the oval
         under someone's feet, lying on the ground. you: the player's own surface (one of sprites): where a building or
         tree stands between it and the camera it still shows, faint (11-22: the Battle Frontier's Tower and Arcade hid you
-        whole, as on the DS; the game's camera, so kept, but you can always see where you are)."""
+        whole, as on the DS; the game's camera, so kept, but you can always see where you are). backdrop: the scene's sky
+        picture (sky_pic) behind it outdoors; False keeps the flat sky colour (the edge tests look for it)."""
         ctx, prog = _context(), _CTX["prog"]
         fbo = self._target(size)
         fbo.use()
@@ -788,11 +831,15 @@ class Scene:
             k = float(np.linalg.norm(np.array(cam["eye"], "f8") - np.array(cam["target"], "f8"))) / max(1e-6, float(self.cam[1]))   # zoom)
             cam = dict(cam, clip=(max(0.3, self.clip[0] * k), max(self.clip[1] * k, self.clip[1])))
         mvp = _mvp(size, cam)
-        prog["mvp"].write(mvp.T.astype("f4").tobytes())
         prog["tint"].value = (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
         prog["glowcol"].value = 0
+        if backdrop and self.sky_pic and sky == (150, 190, 235):   # (outdoors, no fog, not a DS gap scene)
+            prog["fog_on"].value = 0
+            _uset(prog, "cut_on", 0)
+            self._draw_sky(ctx, prog, cam, mvp)
+        prog["mvp"].write(mvp.T.astype("f4").tobytes())
         prog["fog_on"].value = 1 if fog else 0
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])

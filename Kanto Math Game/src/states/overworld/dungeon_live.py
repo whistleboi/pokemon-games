@@ -104,7 +104,8 @@ class RouteLive:
         from src.states.overworld.dungeon import STEP_FRAMES
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
-        return fx + (tx - fx) * k, fy + (ty - fy) * k
+        from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
+        return _fm.feet(self, fx + (tx - fx) * k, fy + (ty - fy) * k, self.run.player, self.anim, self.anim_from, STEP_FRAMES)
 
     def _dl_cam(self):
         """Black 2's camera for this place, following you (a moving strip's zoom and pan, a scene's look elsewhere)."""

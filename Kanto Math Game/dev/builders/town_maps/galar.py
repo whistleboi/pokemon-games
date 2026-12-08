@@ -996,7 +996,7 @@ _add(_gm, 53, 286, _say("Referee", "Referee: Herd the Wooloo to the far end of t
                         " stop you.", _look=STAFF))
 _gm["moves"], _gm["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumerate((
-        (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [830], [16],
+        (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [829], [16],
          "Gym Trainer Samuel: These Wooloo aren't going anywhere while I'm here!", "Gym Trainer Samuel: Baa-d luck...",
          "Gym Trainer Samuel: Keep the Wooloo moving! Milo's waiting at the end."),
         (58, 161, "Gym Trainer Mark", "r", "GYM_TRAINER", "youngster.png", [406, 43], [16, 17],
@@ -1471,8 +1471,8 @@ WN["scenes"] = [
                                          " aren't cut out for it.", "Bede: The Chairman's waiting for me in Hammerlocke."
                                          " Don't follow me."], leave=[176, 36])]},
 ]
-# The hidden items (the file's own, each the likeliest of its table; a Large Leek given as a Leek). Left out: the 21 on
-# the Lake of Outrage's shore and Bridge Field's island (cut off by water).
+# The hidden items (the file's own, each the likeliest of its table; a Large Leek given as a Leek). 12-07: the 21 on the
+# Lake of Outrage's shore and Bridge Field's island are added too, with every map's, by _canon_hidden below.
 WN["hidden"] = {
     "221,224": "POKE_BALLS", "188,246": "PUNGENT_ROOT", "162,273": "PUNGENT_ROOT", "161,272": "PUNGENT_ROOT",
     "221,209": "POKE_BALLS", "247,233": "POKE_BALLS", "205,207": "POKE_BALLS", "175,206": "REVIVE", "176,208":
@@ -2865,6 +2865,9 @@ _add(_wh, 31, 23, _say("Madame", "The Chairman owns this hotel too, you know. An
                        _look="sheet:kx_lady.png", no_tag=True))
 # The stadium: the lobby (the desk, Ball Guy), the locker room, the pitch.
 _wsl = _wr["stadium"]
+# The Flame Orb and Toxic Orb the menu-era stadium gave ("left behind in the changing room"), kept on the walked lobby
+# so Galar still has both (moves_all; 12-07): Shield's own spots for them not looked up yet.
+_ball(_wsl, 4, 4, "wyndon_stadium_orbs", {"FLAME_ORB": 1, "TOXIC_ORB": 1}, "a Flame Orb and a Toxic Orb")
 _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),
@@ -3245,6 +3248,73 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
         "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
         "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
+# Hidden items (12-07, galar_canon): Shield's own on every map - galar_hidden.json (kanto_handoff/galar_rom_tools
+# swcanon.py hidden: each the likeliest of its table, at the file's tile; two on one tile, the second beside it). A
+# hand-placed one is kept only where the file has nothing like it within a tile (Wedgehurst's second Revive).
+# Left out: HIDDEN_LEFT_OUT (not in the game yet).
+HIDDEN_LEFT_OUT = {"ABSORB_BULB"}
+_CANON_HIDDEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_hidden.json"), encoding="utf-8"))
+_PLACE = {v: k for k, v in KEYS.items()}
+_PLACE.update({"ISLE_OF_ARMOR": "ISLE_OF_ARMOR_SOUTH", "CROWN_TUNDRA": "CROWN_TUNDRA_NORTH"})
+
+
+def _canon_hidden(key, m):
+    rows = _CANON_HIDDEN.get(_PLACE.get(key, key)) or []
+    if not rows:
+        return
+    h = {}
+    for x, y, it in rows:
+        if it in HIDDEN_LEFT_OUT:
+            continue
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            if f"{x + dx},{y + dy}" not in h:
+                h[f"{x + dx},{y + dy}"] = it
+                break
+    for xy, it in (m.get("hidden") or {}).items():
+        x, y = map(int, xy.split(","))
+        if xy not in h and not any(abs(x - a) + abs(y - b) <= 1 and i2 == it for a, b, i2 in rows):
+            h[xy] = it
+    m["hidden"] = h
+
+
+for _k, _m in MAPS.items():
+    _canon_hidden(_k, _m)
+
+
+# Trainer class portraits (12-07, Jordan: 2D Gen 8 sprites): every trainer of a class gets its class's picture, Showdown's
+# (galar_looks.py: which; dev/builders/galar_portraits.py fetches them). A borrowed woman's picture keeps the trainer a woman;
+# Avery, Klara, Allister and Melony get their own; Gym Trainers keep their Gyms' older-game picks (no Gen 8 sprite).
+import importlib.util as _ilu   # noqa: E402 (galar_looks.py beside this file, however this one's loaded)
+_spec = _ilu.spec_from_file_location("galar_looks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_looks.py"))
+_looks = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_looks)
+
+
+def _class_portraits(o, area, room=""):
+    if isinstance(o, dict):
+        cls, spr = o.get("class"), o.get("sprite")
+        if isinstance(cls, str) and isinstance(spr, str) and ("team" in o or "levels" in o):
+            woman = spr in _looks.WOMEN
+            first = str(o.get("name") or "").split(" and ")[-1].split()[-1:] or [""]
+            if first[0] in _looks.NAMED:
+                o["sprite"] = _looks.picture(_looks.NAMED[first[0]])
+            elif cls == "TEAM_YELL" or (cls in _looks.CLASSES and spr not in ("{rival_character}",)):
+                if cls == "HIKER" and str(o.get("name", "")).startswith("Worker"):
+                    cls = "WORKER"
+                o["sprite"] = _looks.picture(_looks.CLASSES[cls][woman])
+        for k, v in o.items():
+            if k == "rooms" and isinstance(v, dict):
+                for rn, r in v.items():
+                    _class_portraits(r, area, rn)
+            else:
+                _class_portraits(v, area, room)
+    elif isinstance(o, list):
+        for v in o:
+            _class_portraits(v, area, room)
+
+
+for _k, _m in MAPS.items():
+    _class_portraits(_m, _k)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

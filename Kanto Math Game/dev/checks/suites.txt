@@ -229,6 +229,7 @@ orre_shadow_parity     orre     forms
 kalos_tools            kalos    canon,report
 kalos_pilot            kalos    story,start
 kalos_live3d           kalos    live3d
+kalos_free             kalos    world,live3d
 kalos_b1               kalos    story
 kalos_b2               kalos    story
 kalos_b3               kalos    story
@@ -402,6 +403,12 @@ galar_story_6          galar    story,after=galar_story   # (12-07: batch 10, th
 galar_story_7          galar    story,after=galar_story   # (12-07: batch 11, the Crown Tundra - the train, the three parts and rooms in 3D, Peony, Calyrex and its steed, the Regis, the birds, the Swords of Justice, the Star Tournament; from part 1's save)
 galar_story_8          galar    story,after=galar_story   # (12-07: batch 11's second half - the Regis, the birds, the Swords of Justice, Keldeo, Spiritomb, the Star Tournament; from part 1's save, part 7's flags set; split from part 7 for time)
 galar_cup              galar    world,battle   # (12-07: the Champion tournaments - Shield's teams by version/starter/Star Tournament, the desk, the bracket, a round turn by turn, the prize, a lost run; lean, a fresh game)
+galar_leaders          galar    battle   # (12-07: the eight Gym Leaders started from their pitch (gym_lobby) and fought turn by turn - team, levels, the Dynamax (Piers none), Badge and TM; Shield, then Sword's Bea and Gordie; lean, a fresh game)
+galar_gates            galar    story,gates   # (12-07: every Galar story gate read from the data (walked maps' barred tiles, conditioned ways out, route exits) - opens with what it asks for, shut with any one taken away, each flag set somewhere in Galar; table in dev/checks/out/galar_gates.md; ~6 s)
+canon_species_galar    galar    dex   # (12-07: every Galar dex species (810-898 + extras) in one playthrough, Sword and Shield each: tables, dens, the Max Lair, gifts, trades, events, then the game's own evolutions (items Galar gives or sells) and hatching; fossil halves counted)
+galar_old_saves        galar    story   # (12-07: Jordan's frozen Galar saves (dev/checks/old_saves/galar): the walked one at Motostoke stays Shield, lands and reaches its places; the menu-era Champion loads, is asked the pick, stays Champion; ~17 s)
+galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_handoff/galar_rom_tools swcanon.py export) against our walked maps: standing trainers' teams and levels (doubles as our pairs), hidden items tile by tile; 0 fails; 17 known differences printed as a report, waiting on Galar (Route 9 / Wyndon / Route 8 items swapped, the DLC maps' hidden items, Samuel's Gossifleur); ~23 s)
 
 # paldea (12-07: only Meal Powers is in main; the region's own suites stay on region/paldea till it merges)
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
+paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)

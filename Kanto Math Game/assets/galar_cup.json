@@ -19,7 +19,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -30,7 +31,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 537,
@@ -41,7 +43,8 @@
       "LIQUIDATION",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -52,7 +55,8 @@
       "ACROBATICS",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -63,7 +67,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -85,7 +90,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -96,7 +102,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 537,
@@ -107,7 +114,8 @@
       "LIQUIDATION",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -118,7 +126,8 @@
       "ACROBATICS",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -129,7 +138,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -151,7 +161,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -162,7 +173,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -173,7 +185,8 @@
       "FREEZE-DRY",
       "THUNDERBOLT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -184,7 +197,8 @@
       "MUD-SHOT",
       "TEARFUL-LOOK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -195,7 +209,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -217,7 +232,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -228,7 +244,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -239,7 +256,8 @@
       "FREEZE-DRY",
       "THUNDERBOLT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -250,7 +268,8 @@
       "MUD-SHOT",
       "TEARFUL-LOOK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -261,7 +280,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -283,7 +303,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -294,7 +315,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 464,
@@ -305,7 +327,8 @@
       "MEGAHORN",
       "HEAT-CRASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -316,7 +339,8 @@
       "HIGH-HORSEPOWER",
       "ENDEAVOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -327,7 +351,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -349,7 +374,8 @@
       "SACRED-SWORD",
       "STEEL-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 887,
@@ -360,7 +386,8 @@
       "THUNDERBOLT",
       "DRACO-METEOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 464,
@@ -371,7 +398,8 @@
       "MEGAHORN",
       "HEAT-CRASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -382,7 +410,8 @@
       "HIGH-HORSEPOWER",
       "ENDEAVOR"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 6,
@@ -393,7 +422,8 @@
       "SOLAR-BEAM",
       "ANCIENT-POWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -415,7 +445,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -426,7 +457,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -437,7 +469,8 @@
       "ICE-BEAM",
       "DARK-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -448,7 +481,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -459,7 +493,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -481,7 +516,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -492,7 +528,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -503,7 +540,8 @@
       "ICE-BEAM",
       "DARK-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -514,7 +552,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -525,7 +564,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -547,7 +587,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -558,7 +599,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -569,7 +611,8 @@
       "ICE-BEAM",
       "DARK-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -580,7 +623,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -591,7 +635,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -613,7 +658,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -624,7 +670,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 818,
@@ -635,7 +682,8 @@
       "ICE-BEAM",
       "DARK-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -646,7 +694,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -657,7 +706,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -679,7 +729,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -690,7 +741,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -701,7 +753,8 @@
       "KNOCK-OFF",
       "HIGH-HORSEPOWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -712,7 +765,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -723,7 +777,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -745,7 +800,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -756,7 +812,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -767,7 +824,8 @@
       "KNOCK-OFF",
       "HIGH-HORSEPOWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -778,7 +836,8 @@
       "LIGHT-SCREEN",
       "SWAGGER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -789,7 +848,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -811,7 +871,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -822,7 +883,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -833,7 +895,8 @@
       "KNOCK-OFF",
       "HIGH-HORSEPOWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -844,7 +907,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -855,7 +919,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -877,7 +942,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -888,7 +954,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 812,
@@ -899,7 +966,8 @@
       "KNOCK-OFF",
       "HIGH-HORSEPOWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -910,7 +978,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -921,7 +990,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -943,7 +1013,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -954,7 +1025,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -965,7 +1037,8 @@
       "PYRO-BALL",
       "LOW-SWEEP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -976,7 +1049,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -987,7 +1061,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -1009,7 +1084,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -1020,7 +1096,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -1031,7 +1108,8 @@
       "PYRO-BALL",
       "LOW-SWEEP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -1042,7 +1120,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 889,
@@ -1053,7 +1132,8 @@
       "IRON-DEFENSE",
       "PLAY-ROUGH"
      ],
-     "item": "RUSTED_SHIELD"
+     "item": "RUSTED_SHIELD",
+     "gmax": false
     }
    ]
   },
@@ -1075,7 +1155,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -1086,7 +1167,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -1097,7 +1179,8 @@
       "PYRO-BALL",
       "LOW-SWEEP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -1108,7 +1191,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -1119,7 +1203,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -1141,7 +1226,8 @@
       "DOUBLE-EDGE",
       "HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -1152,7 +1238,8 @@
       "HEAVY-SLAM",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 815,
@@ -1163,7 +1250,8 @@
       "PYRO-BALL",
       "LOW-SWEEP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 823,
@@ -1174,7 +1262,8 @@
       "SWAGGER",
       "LIGHT-SCREEN"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     },
     {
      "id": 888,
@@ -1185,7 +1274,8 @@
       "SWORDS-DANCE",
       "CLOSE-COMBAT"
      ],
-     "item": "RUSTED_SWORD"
+     "item": "RUSTED_SWORD",
+     "gmax": false
     }
    ]
   },
@@ -1207,7 +1297,8 @@
       "CRUNCH",
       "PLAY-ROUGH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 282,
@@ -1218,7 +1309,8 @@
       "PSYCHIC",
       "DAZZLING-GLEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2021,
@@ -1229,7 +1321,8 @@
       "DAZZLING-GLEAM",
       "DRILL-RUN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 700,
@@ -1240,7 +1333,8 @@
       "SHADOW-BALL",
       "PSYSHOCK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 858,
@@ -1251,7 +1345,8 @@
       "DARK-PULSE",
       "CALM-MIND"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1273,7 +1368,8 @@
       "CRUNCH",
       "PLAY-ROUGH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 282,
@@ -1284,7 +1380,8 @@
       "PSYCHIC",
       "DAZZLING-GLEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2021,
@@ -1295,7 +1392,8 @@
       "DAZZLING-GLEAM",
       "DRILL-RUN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 700,
@@ -1306,7 +1404,8 @@
       "SHADOW-BALL",
       "PSYSHOCK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 858,
@@ -1317,7 +1416,8 @@
       "DARK-PULSE",
       "CALM-MIND"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1339,7 +1439,8 @@
       "BODY-SLAM",
       "FAKE-OUT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -1350,7 +1451,8 @@
       "PROTECT",
       "HYPER-VOICE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 182,
@@ -1361,7 +1463,8 @@
       "SLUDGE-BOMB",
       "MOONBLAST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 421,
@@ -1372,7 +1475,8 @@
       "DAZZLING-GLEAM",
       "WEATHER-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 841,
@@ -1383,7 +1487,8 @@
       "DRAGON-DANCE",
       "ACROBATICS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1405,7 +1510,8 @@
       "BODY-SLAM",
       "FAKE-OUT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -1416,7 +1522,8 @@
       "PROTECT",
       "HYPER-VOICE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 763,
@@ -1427,7 +1534,8 @@
       "HIGH-JUMP-KICK",
       "ZEN-HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 421,
@@ -1438,7 +1546,8 @@
       "DAZZLING-GLEAM",
       "WEATHER-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 841,
@@ -1449,7 +1558,8 @@
       "DRAGON-DANCE",
       "ACROBATICS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1471,7 +1581,8 @@
       "BODY-SLAM",
       "FAKE-OUT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -1482,7 +1593,8 @@
       "PROTECT",
       "HYPER-VOICE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 182,
@@ -1493,7 +1605,8 @@
       "SLUDGE-BOMB",
       "MOONBLAST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 421,
@@ -1504,7 +1617,8 @@
       "DAZZLING-GLEAM",
       "WEATHER-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 842,
@@ -1515,7 +1629,8 @@
       "IRON-DEFENSE",
       "RECOVER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1537,7 +1652,8 @@
       "BODY-SLAM",
       "FAKE-OUT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -1548,7 +1664,8 @@
       "PROTECT",
       "HYPER-VOICE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 763,
@@ -1559,7 +1676,8 @@
       "HIGH-JUMP-KICK",
       "ZEN-HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 421,
@@ -1570,7 +1688,8 @@
       "DAZZLING-GLEAM",
       "WEATHER-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 842,
@@ -1581,7 +1700,8 @@
       "IRON-DEFENSE",
       "RECOVER"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1603,7 +1723,8 @@
       "SWORDS-DANCE",
       "SHADOW-CLAW"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 279,
@@ -1614,7 +1735,8 @@
       "WATER-PULSE",
       "TAILWIND"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 195,
@@ -1625,7 +1747,8 @@
       "ICE-PUNCH",
       "TOXIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 748,
@@ -1636,7 +1759,8 @@
       "VENOSHOCK",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 834,
@@ -1647,7 +1771,8 @@
       "ROCK-TOMB",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1669,7 +1794,8 @@
       "SWORDS-DANCE",
       "SHADOW-CLAW"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 279,
@@ -1680,7 +1806,8 @@
       "WATER-PULSE",
       "TAILWIND"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 195,
@@ -1691,7 +1818,8 @@
       "ICE-PUNCH",
       "TOXIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 748,
@@ -1702,7 +1830,8 @@
       "VENOSHOCK",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 834,
@@ -1713,7 +1842,8 @@
       "ROCK-TOMB",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1735,7 +1865,8 @@
       "BODY-PRESS",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 38,
@@ -1746,7 +1877,8 @@
       "SOLAR-BEAM",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 59,
@@ -1757,7 +1889,8 @@
       "PLAY-ROUGH",
       "IRON-HEAD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 758,
@@ -1768,7 +1901,8 @@
       "SLUDGE-WAVE",
       "FOUL-PLAY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 851,
@@ -1779,7 +1913,8 @@
       "CRUNCH",
       "POWER-WHIP"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1801,7 +1936,8 @@
       "BODY-PRESS",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 38,
@@ -1812,7 +1948,8 @@
       "SOLAR-BEAM",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 59,
@@ -1823,7 +1960,8 @@
       "PLAY-ROUGH",
       "IRON-HEAD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 758,
@@ -1834,7 +1972,8 @@
       "SLUDGE-WAVE",
       "FOUL-PLAY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 851,
@@ -1845,7 +1984,8 @@
       "CRUNCH",
       "POWER-WHIP"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1867,7 +2007,8 @@
       "HIGH-JUMP-KICK",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 853,
@@ -1878,7 +2019,8 @@
       "LIQUIDATION",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 865,
@@ -1889,7 +2031,8 @@
       "KNOCK-OFF",
       "FIRST-IMPRESSION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 870,
@@ -1900,7 +2043,8 @@
       "CLOSE-COMBAT",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 68,
@@ -1911,7 +2055,8 @@
       "CROSS-CHOP",
       "ICE-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -1933,7 +2078,8 @@
       "HIGH-JUMP-KICK",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 853,
@@ -1944,7 +2090,8 @@
       "LIQUIDATION",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 865,
@@ -1955,7 +2102,8 @@
       "KNOCK-OFF",
       "FIRST-IMPRESSION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 870,
@@ -1966,7 +2114,8 @@
       "CLOSE-COMBAT",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 68,
@@ -1977,14 +2126,15 @@
       "CROSS-CHOP",
       "ICE-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
   {
    "name": "Allister",
    "class": "GYM_LEADER",
-   "sprite": "bea_fighting_allister_ghost.png",
+   "sprite": "sd_allister.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -1999,7 +2149,8 @@
       "ICE-PUNCH",
       "DISABLE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 609,
@@ -2010,7 +2161,8 @@
       "ENERGY-BALL",
       "WILL-O-WISP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 864,
@@ -2021,7 +2173,8 @@
       "ANCIENT-POWER",
       "AMNESIA"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 867,
@@ -2032,7 +2185,8 @@
       "DISABLE",
       "ROCK-TOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 94,
@@ -2043,14 +2197,15 @@
       "DARK-PULSE",
       "HYPNOSIS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
   {
    "name": "Allister",
    "class": "GYM_LEADER",
-   "sprite": "bea_fighting_allister_ghost.png",
+   "sprite": "sd_allister.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2065,7 +2220,8 @@
       "ICE-PUNCH",
       "DISABLE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 609,
@@ -2076,7 +2232,8 @@
       "ENERGY-BALL",
       "WILL-O-WISP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 864,
@@ -2087,7 +2244,8 @@
       "ANCIENT-POWER",
       "AMNESIA"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 867,
@@ -2098,7 +2256,8 @@
       "DISABLE",
       "ROCK-TOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 94,
@@ -2109,7 +2268,8 @@
       "DARK-PULSE",
       "HYPNOSIS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2131,7 +2291,8 @@
       "EARTHQUAKE",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 213,
@@ -2142,7 +2303,8 @@
       "GASTRO-ACID",
       "ROCK-TOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 874,
@@ -2153,7 +2315,8 @@
       "BODY-PRESS",
       "WONDER-ROOM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 248,
@@ -2164,7 +2327,8 @@
       "BODY-PRESS",
       "ICE-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 839,
@@ -2175,7 +2339,8 @@
       "FLARE-BLITZ",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2197,7 +2362,8 @@
       "EARTHQUAKE",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 213,
@@ -2208,7 +2374,8 @@
       "GASTRO-ACID",
       "ROCK-TOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 874,
@@ -2219,7 +2386,8 @@
       "BODY-PRESS",
       "WONDER-ROOM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 248,
@@ -2230,7 +2398,8 @@
       "BODY-PRESS",
       "ICE-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 839,
@@ -2241,14 +2410,15 @@
       "FLARE-BLITZ",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
   {
    "name": "Melony",
    "class": "GYM_LEADER",
-   "sprite": "gordie_rock_melony_ice.png",
+   "sprite": "sd_melony.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2263,7 +2433,8 @@
       "TAILWIND",
       "HAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -2274,7 +2445,8 @@
       "ENERGY-BALL",
       "NASTY-PLOT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 875,
@@ -2285,7 +2457,8 @@
       "SURF",
       "REST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2035,
@@ -2296,7 +2469,8 @@
       "STONE-EDGE",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 131,
@@ -2307,14 +2481,15 @@
       "THUNDER",
       "LIFE-DEW"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
   {
    "name": "Melony",
    "class": "GYM_LEADER",
-   "sprite": "gordie_rock_melony_ice.png",
+   "sprite": "sd_melony.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2329,7 +2504,8 @@
       "TAILWIND",
       "HAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -2340,7 +2516,8 @@
       "ENERGY-BALL",
       "NASTY-PLOT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 875,
@@ -2351,7 +2528,8 @@
       "SURF",
       "REST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2035,
@@ -2362,7 +2540,8 @@
       "STONE-EDGE",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 131,
@@ -2373,7 +2552,8 @@
       "THUNDER",
       "LIFE-DEW"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2395,7 +2575,8 @@
       "BRICK-BREAK",
       "PAYBACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 687,
@@ -2406,7 +2587,8 @@
       "PSYCHO-CUT",
       "PAYBACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 435,
@@ -2417,7 +2599,8 @@
       "TOXIC",
       "SNARL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 849,
@@ -2428,7 +2611,8 @@
       "TAUNT",
       "VENOM-DRENCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 862,
@@ -2439,7 +2623,8 @@
       "COUNTER",
       "SHADOW-CLAW"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -2461,7 +2646,8 @@
       "BRICK-BREAK",
       "PAYBACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 687,
@@ -2472,7 +2658,8 @@
       "PSYCHO-CUT",
       "PAYBACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 435,
@@ -2483,7 +2670,8 @@
       "TOXIC",
       "SNARL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 849,
@@ -2494,7 +2682,8 @@
       "TAUNT",
       "VENOM-DRENCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 862,
@@ -2505,7 +2694,8 @@
       "COUNTER",
       "SHADOW-CLAW"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -2527,7 +2717,8 @@
       "SOLAR-BEAM",
       "GYRO-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 706,
@@ -2538,7 +2729,8 @@
       "HYDRO-PUMP",
       "SLUDGE-BOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 776,
@@ -2549,7 +2741,8 @@
       "SHELL-TRAP",
       "FIRE-BLAST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 330,
@@ -2560,7 +2753,8 @@
       "EARTHQUAKE",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 884,
@@ -2571,7 +2765,8 @@
       "STONE-EDGE",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2593,7 +2788,8 @@
       "SOLAR-BEAM",
       "GYRO-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 706,
@@ -2604,7 +2800,8 @@
       "HYDRO-PUMP",
       "SLUDGE-BOMB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 776,
@@ -2615,7 +2812,8 @@
       "SHELL-TRAP",
       "FIRE-BLAST"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 330,
@@ -2626,7 +2824,8 @@
       "EARTHQUAKE",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 884,
@@ -2637,7 +2836,8 @@
       "STONE-EDGE",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2659,7 +2859,8 @@
       "NASTY-PLOT",
       "SNARL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 454,
@@ -2670,7 +2871,8 @@
       "EARTHQUAKE",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 560,
@@ -2681,7 +2883,8 @@
       "DRAIN-PUNCH",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 877,
@@ -2692,7 +2895,8 @@
       "TORMENT",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 861,
@@ -2703,7 +2907,8 @@
       "BULK-UP",
       "PLAY-ROUGH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2725,7 +2930,8 @@
       "NASTY-PLOT",
       "SNARL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 454,
@@ -2736,7 +2942,8 @@
       "EARTHQUAKE",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 560,
@@ -2747,7 +2954,8 @@
       "DRAIN-PUNCH",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 877,
@@ -2758,7 +2966,8 @@
       "TORMENT",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 861,
@@ -2769,7 +2978,8 @@
       "BULK-UP",
       "PLAY-ROUGH"
      ],
-     "item": null
+     "item": null,
+     "gmax": true
     }
    ]
   },
@@ -2791,7 +3001,8 @@
       "PSYCHIC-FANGS",
       "SUPER-FANG"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 573,
@@ -2802,7 +3013,8 @@
       "ROCK-BLAST",
       "BABY-DOLL-EYES"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 660,
@@ -2813,7 +3025,8 @@
       "BODY-SLAM",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 832,
@@ -2824,7 +3037,8 @@
       "ZEN-HEADBUTT",
       "COTTON-GUARD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -2835,7 +3049,8 @@
       "YAWN",
       "FACADE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -2857,7 +3072,8 @@
       "PSYCHIC-FANGS",
       "SUPER-FANG"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 573,
@@ -2868,7 +3084,8 @@
       "ROCK-BLAST",
       "BABY-DOLL-EYES"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 660,
@@ -2879,7 +3096,8 @@
       "BODY-SLAM",
       "QUICK-ATTACK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 832,
@@ -2890,7 +3108,8 @@
       "ZEN-HEADBUTT",
       "COTTON-GUARD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 143,
@@ -2901,14 +3120,15 @@
       "YAWN",
       "FACADE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
   {
    "name": "Polaire",
    "class": "GYM_CHALLENGER",
-   "sprite": "acetrainer_f.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -2923,7 +3143,8 @@
       "DAZZLING-GLEAM",
       "PSYCHIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 768,
@@ -2934,7 +3155,8 @@
       "SUCKER-PUNCH",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 558,
@@ -2945,7 +3167,8 @@
       "X-SCISSOR",
       "HEAVY-SLAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 826,
@@ -2956,7 +3179,8 @@
       "CALM-MIND",
       "FUTURE-SIGHT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 738,
@@ -2967,14 +3191,15 @@
       "FLASH-CANNON",
       "ENERGY-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
   {
    "name": "Polaire",
    "class": "GYM_CHALLENGER",
-   "sprite": "acetrainer_f.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -2989,7 +3214,8 @@
       "DAZZLING-GLEAM",
       "PSYCHIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 768,
@@ -3000,7 +3226,8 @@
       "SUCKER-PUNCH",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 558,
@@ -3011,7 +3238,8 @@
       "X-SCISSOR",
       "HEAVY-SLAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 826,
@@ -3022,7 +3250,8 @@
       "CALM-MIND",
       "FUTURE-SIGHT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 738,
@@ -3033,7 +3262,8 @@
       "FLASH-CANNON",
       "ENERGY-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3055,7 +3285,8 @@
       "ICE-BEAM",
       "DAZZLING-GLEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 521,
@@ -3066,7 +3297,8 @@
       "SKY-ATTACK",
       "STEEL-WING"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 630,
@@ -3077,7 +3309,8 @@
       "IRON-DEFENSE",
       "AIR-SLASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 845,
@@ -3088,7 +3321,8 @@
       "WEATHER-BALL",
       "BLIZZARD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 628,
@@ -3099,7 +3333,8 @@
       "ZEN-HEADBUTT",
       "IRON-HEAD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3121,7 +3356,8 @@
       "ICE-BEAM",
       "DAZZLING-GLEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 521,
@@ -3132,7 +3368,8 @@
       "SKY-ATTACK",
       "STEEL-WING"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 630,
@@ -3143,7 +3380,8 @@
       "IRON-DEFENSE",
       "AIR-SLASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 845,
@@ -3154,7 +3392,8 @@
       "WEATHER-BALL",
       "BLIZZARD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 628,
@@ -3165,7 +3404,8 @@
       "ZEN-HEADBUTT",
       "IRON-HEAD"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3187,7 +3427,8 @@
       "BLIZZARD",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 847,
@@ -3198,7 +3439,8 @@
       "DRILL-RUN",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 537,
@@ -3209,7 +3451,8 @@
       "LIQUIDATION",
       "RAIN-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 752,
@@ -3220,7 +3463,8 @@
       "CRUNCH",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 130,
@@ -3231,7 +3475,8 @@
       "STONE-EDGE",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3253,7 +3498,8 @@
       "BLIZZARD",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 847,
@@ -3264,7 +3510,8 @@
       "DRILL-RUN",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 537,
@@ -3275,7 +3522,8 @@
       "LIQUIDATION",
       "RAIN-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 752,
@@ -3286,7 +3534,8 @@
       "CRUNCH",
       "POISON-JAB"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 130,
@@ -3297,7 +3546,8 @@
       "STONE-EDGE",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3319,7 +3569,8 @@
       "STEALTH-ROCK",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 874,
@@ -3330,7 +3581,8 @@
       "ROCK-TOMB",
       "HEAT-CRASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 213,
@@ -3341,7 +3593,8 @@
       "SAND-TOMB",
       "SANDSTORM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 185,
@@ -3352,7 +3605,8 @@
       "BODY-PRESS",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 689,
@@ -3363,7 +3617,8 @@
       "CROSS-CHOP",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3385,7 +3640,8 @@
       "STEALTH-ROCK",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 874,
@@ -3396,7 +3652,8 @@
       "ROCK-TOMB",
       "HEAT-CRASH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 213,
@@ -3407,7 +3664,8 @@
       "SAND-TOMB",
       "SANDSTORM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 185,
@@ -3418,7 +3676,8 @@
       "BODY-PRESS",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 689,
@@ -3429,7 +3688,8 @@
       "CROSS-CHOP",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3451,7 +3711,8 @@
       "FIRST-IMPRESSION",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 853,
@@ -3462,7 +3723,8 @@
       "BODY-SLAM",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 701,
@@ -3473,7 +3735,8 @@
       "ZEN-HEADBUTT",
       "SWORDS-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 448,
@@ -3484,7 +3747,8 @@
       "SHADOW-BALL",
       "DRAGON-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 865,
@@ -3495,7 +3759,8 @@
       "BRAVE-BIRD",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3517,7 +3782,8 @@
       "FIRST-IMPRESSION",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 853,
@@ -3528,7 +3794,8 @@
       "BODY-SLAM",
       "LIQUIDATION"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 701,
@@ -3539,7 +3806,8 @@
       "ZEN-HEADBUTT",
       "SWORDS-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 448,
@@ -3550,7 +3818,8 @@
       "SHADOW-BALL",
       "DRAGON-PULSE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 865,
@@ -3561,7 +3830,8 @@
       "BRAVE-BIRD",
       "THROAT-CHOP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3583,7 +3853,8 @@
       "SUCKER-PUNCH",
       "REVENGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 452,
@@ -3594,7 +3865,8 @@
       "CRUNCH",
       "ICE-FANG"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 569,
@@ -3605,7 +3877,8 @@
       "DRAIN-PUNCH",
       "SPIKES"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2025,
@@ -3616,7 +3889,8 @@
       "FLAMETHROWER",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 748,
@@ -3627,7 +3901,8 @@
       "HYDRO-PUMP",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3649,7 +3924,8 @@
       "SUCKER-PUNCH",
       "REVENGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 452,
@@ -3660,7 +3936,8 @@
       "CRUNCH",
       "ICE-FANG"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 569,
@@ -3671,7 +3948,8 @@
       "DRAIN-PUNCH",
       "SPIKES"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 2025,
@@ -3682,7 +3960,8 @@
       "FLAMETHROWER",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 748,
@@ -3693,7 +3972,8 @@
       "HYDRO-PUMP",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3715,7 +3995,8 @@
       "PSYCHIC",
       "FOUL-PLAY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 478,
@@ -3726,7 +4007,8 @@
       "BLIZZARD",
       "DRAINING-KISS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 709,
@@ -3737,7 +4019,8 @@
       "CURSE",
       "LEECH-SEED"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 623,
@@ -3748,7 +4031,8 @@
       "FIRE-PUNCH",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 593,
@@ -3759,7 +4043,8 @@
       "BLIZZARD",
       "ENERGY-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3781,7 +4066,8 @@
       "PSYCHIC",
       "FOUL-PLAY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 478,
@@ -3792,7 +4078,8 @@
       "BLIZZARD",
       "DRAINING-KISS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 709,
@@ -3803,7 +4090,8 @@
       "CURSE",
       "LEECH-SEED"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 623,
@@ -3814,7 +4102,8 @@
       "FIRE-PUNCH",
       "EARTHQUAKE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 593,
@@ -3825,14 +4114,15 @@
       "BLIZZARD",
       "ENERGY-BALL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
   {
    "name": "Izar",
    "class": "GYM_CHALLENGER",
-   "sprite": "acetrainer_m.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3847,7 +4137,8 @@
       "PROTECT",
       "FREEZE-DRY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 873,
@@ -3858,7 +4149,8 @@
       "BUG-BUZZ",
       "HURRICANE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 614,
@@ -3869,7 +4161,8 @@
       "ICICLE-CRASH",
       "SWORDS-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -3880,7 +4173,8 @@
       "HAIL",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 473,
@@ -3891,14 +4185,15 @@
       "HEAVY-SLAM",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
   {
    "name": "Izar",
    "class": "GYM_CHALLENGER",
-   "sprite": "acetrainer_m.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3913,7 +4208,8 @@
       "PROTECT",
       "FREEZE-DRY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 873,
@@ -3924,7 +4220,8 @@
       "BUG-BUZZ",
       "HURRICANE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 614,
@@ -3935,7 +4232,8 @@
       "ICICLE-CRASH",
       "SWORDS-DANCE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 866,
@@ -3946,7 +4244,8 @@
       "HAIL",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 473,
@@ -3957,7 +4256,8 @@
       "HEAVY-SLAM",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -3978,7 +4278,8 @@
       "COIL",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 51,
@@ -3989,7 +4290,8 @@
       "ROCK-SLIDE",
       "SUCKER-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 344,
@@ -4000,7 +4302,8 @@
       "DAZZLING-GLEAM",
       "ICE-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 750,
@@ -4011,7 +4314,8 @@
       "COUNTER",
       "BODY-SLAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 330,
@@ -4022,7 +4326,8 @@
       "STONE-EDGE",
       "IRON-TAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4043,7 +4348,8 @@
       "COIL",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 51,
@@ -4054,7 +4360,8 @@
       "ROCK-SLIDE",
       "SUCKER-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 344,
@@ -4065,7 +4372,8 @@
       "DAZZLING-GLEAM",
       "ICE-BEAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 750,
@@ -4076,7 +4384,8 @@
       "COUNTER",
       "BODY-SLAM"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 330,
@@ -4087,7 +4396,8 @@
       "STONE-EDGE",
       "IRON-TAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4109,7 +4419,8 @@
       "GIGA-DRAIN",
       "DREAM-EATER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -4120,7 +4431,8 @@
       "GIGA-DRAIN",
       "POLLEN-PUFF"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 598,
@@ -4131,7 +4443,8 @@
       "POWER-WHIP",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 45,
@@ -4142,7 +4455,8 @@
       "SLUDGE-BOMB",
       "GRASSY-TERRAIN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 763,
@@ -4153,7 +4467,8 @@
       "PLAY-ROUGH",
       "ZEN-HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4175,7 +4490,8 @@
       "GIGA-DRAIN",
       "DREAM-EATER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 830,
@@ -4186,7 +4502,8 @@
       "GIGA-DRAIN",
       "POLLEN-PUFF"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 598,
@@ -4197,7 +4514,8 @@
       "POWER-WHIP",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 45,
@@ -4208,7 +4526,8 @@
       "SLUDGE-BOMB",
       "GRASSY-TERRAIN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 763,
@@ -4219,7 +4538,8 @@
       "PLAY-ROUGH",
       "ZEN-HEADBUTT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4241,7 +4561,8 @@
       "SNARL",
       "ELECTRIC-TERRAIN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 26,
@@ -4252,7 +4573,8 @@
       "NUZZLE",
       "IRON-TAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 171,
@@ -4263,7 +4585,8 @@
       "THUNDER",
       "AGILITY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 849,
@@ -4274,7 +4597,8 @@
       "GUNK-SHOT",
       "NUZZLE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 880,
@@ -4285,7 +4609,8 @@
       "STONE-EDGE",
       "LOW-KICK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4307,7 +4632,8 @@
       "SNARL",
       "ELECTRIC-TERRAIN"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 26,
@@ -4318,7 +4644,8 @@
       "NUZZLE",
       "IRON-TAIL"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 171,
@@ -4329,7 +4656,8 @@
       "THUNDER",
       "AGILITY"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 849,
@@ -4340,7 +4668,8 @@
       "GUNK-SHOT",
       "NUZZLE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 880,
@@ -4351,7 +4680,8 @@
       "STONE-EDGE",
       "LOW-KICK"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4373,7 +4703,8 @@
       "EXTRASENSORY",
       "GLARE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 715,
@@ -4384,7 +4715,8 @@
       "AIR-SLASH",
       "FLAMETHROWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 776,
@@ -4395,7 +4727,8 @@
       "FOCUS-BLAST",
       "FLASH-CANNON"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 882,
@@ -4406,7 +4739,8 @@
       "CRUNCH",
       "PSYCHIC-FANGS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 612,
@@ -4417,7 +4751,8 @@
       "X-SCISSOR",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4439,7 +4774,8 @@
       "EXTRASENSORY",
       "GLARE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 715,
@@ -4450,7 +4786,8 @@
       "AIR-SLASH",
       "FLAMETHROWER"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 776,
@@ -4461,7 +4798,8 @@
       "FOCUS-BLAST",
       "FLASH-CANNON"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 882,
@@ -4472,7 +4810,8 @@
       "CRUNCH",
       "PSYCHIC-FANGS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 612,
@@ -4483,7 +4822,8 @@
       "X-SCISSOR",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4505,7 +4845,8 @@
       "THROAT-CHOP",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 303,
@@ -4516,7 +4857,8 @@
       "SUCKER-PUNCH",
       "PSYCHIC-FANGS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 437,
@@ -4527,7 +4869,8 @@
       "ZEN-HEADBUTT",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 208,
@@ -4538,7 +4881,8 @@
       "EARTHQUAKE",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 879,
@@ -4549,7 +4893,8 @@
       "EARTHQUAKE",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4571,7 +4916,8 @@
       "THROAT-CHOP",
       "CLOSE-COMBAT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 303,
@@ -4582,7 +4928,8 @@
       "SUCKER-PUNCH",
       "PSYCHIC-FANGS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 437,
@@ -4593,7 +4940,8 @@
       "ZEN-HEADBUTT",
       "BODY-PRESS"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 208,
@@ -4604,7 +4952,8 @@
       "EARTHQUAKE",
       "CRUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 879,
@@ -4615,7 +4964,8 @@
       "EARTHQUAKE",
       "STONE-EDGE"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4637,7 +4987,8 @@
       "SLUDGE-BOMB",
       "WILL-O-WISP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 631,
@@ -4648,7 +4999,8 @@
       "SHADOW-CLAW",
       "DRAIN-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 479,
@@ -4659,7 +5011,8 @@
       "SHADOW-BALL",
       "VOLT-SWITCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 609,
@@ -4670,7 +5023,8 @@
       "ENERGY-BALL",
       "PSYCHIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 59,
@@ -4681,7 +5035,8 @@
       "WILD-CHARGE",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   },
@@ -4703,7 +5058,8 @@
       "SLUDGE-BOMB",
       "WILL-O-WISP"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 631,
@@ -4714,7 +5070,8 @@
       "SHADOW-CLAW",
       "DRAIN-PUNCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 479,
@@ -4725,7 +5082,8 @@
       "SHADOW-BALL",
       "VOLT-SWITCH"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 609,
@@ -4736,7 +5094,8 @@
       "ENERGY-BALL",
       "PSYCHIC"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     },
     {
      "id": 59,
@@ -4747,7 +5106,8 @@
       "WILD-CHARGE",
       "PROTECT"
      ],
-     "item": null
+     "item": null,
+     "gmax": false
     }
    ]
   }

@@ -969,11 +969,24 @@ def follower_height(mon, img, live_sprite):
     except (TypeError, ValueError):
         pid = base = 0
     metres = _DEX_H.get(pid) or _DEX_H.get(base)
-    if not metres or img is None:
+    if img is None:
         return live_height(img, live_sprite)
-    tall = LIVE_PERSON * max(0.35, min(1.4, metres / 1.6))
+    if not metres:   # (unknown species: by the picture, still at least a tile)
+        box = img.get_bounding_rect()
+        return max(live_height(img, live_sprite), img.get_height() / max(1, box.height))
+    tall = max(1.0, LIVE_PERSON * max(0.35, min(1.4, metres / 1.6)))   # (at least a tile: Jordan 12-07)
     box = img.get_bounding_rect()
     return tall * img.get_height() / max(1, box.height)
+
+
+# A Dynamax or Gigantamax Pokemon on the map - a Max Raid den's, a G-Max one, a raid boss fought on the map - stands this
+# tall (Jordan 12-07: "i meant for dynamax pokemon to be bigger when walking or battling in the overworld"; was JUMBO).
+GIANT_H = TILE * 3 + 40
+
+
+def is_giant(pokemon):
+    """A Dynamax raid boss or a Gigantamax Pokemon."""
+    return bool(pokemon is not None and (getattr(pokemon, "raid_stage", None) or str(getattr(pokemon, "form", "") or "").lower() == "gmax"))
 
 
 def same_kind(new, old):
@@ -2494,6 +2507,41 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return False
         return not any(self._level_edge(p, q) or self._height_edge(p, q) for p, q in ((here, a), (a, t), (here, b), (b, t)))
 
+    # ---------------------------------------------------------------- free movement (src/world/free_move.py, 12-07: Kalos first)
+    def _fm_here(self):
+        return tuple(self.run.player)
+
+    def _fm_fixed(self):
+        live = self._dl_live()
+        return bool(live and getattr(live[0], "indoor", False))
+
+    def _fm_fast(self):
+        return self._may_run() or (skating(self.game) and self._may_skate())
+
+    def _fm_keys(self):
+        return self.KEYS
+
+    def _fm_step_frames(self):
+        return STEP_FRAMES
+
+    def _fm_step(self, dx, dy):
+        return self.step(dx, dy)
+
+    def _fm_plain(self, dx, dy):
+        """The neighbouring tile (dx, dy) is plain ground, walked over freely: walkable, nobody on it, no ledge, crate, ice,
+        current, bridge, way out, water's edge or level edge (as _diag_ok's tiles); not on a slope or a wall."""
+        f = self.run.floor
+        x, y = self.run.player
+        here, q = (x, y), (x + dx, y + dy)
+        if self.sliding or self._grav_q() or self._downhill():
+            return False
+        if not f.walkable(*q) or f.mover_at(*q) is not None or f.decor.get(q) or q in f.exits or here in f.bridge or q in f.bridge \
+                or q in getattr(f, "ice", ()) or q in getattr(f, "current", {}) or q in (getattr(self, "_stones", None) or ()):
+            return False
+        if bool(self._on_surf(q)) != bool(self._on_surf(here)):
+            return False
+        return not (self._level_edge(here, q) or self._height_edge(here, q))
+
     def step(self, dx, dy):
         if not self._ready():
             return
@@ -3923,7 +3971,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _map_event(self, e):
         if e.type == pygame.KEYDOWN:
-            if e.key in self.KEYS:
+            if e.key in self.KEYS and not self._grav_q() and __import__("src.world.free_move", fromlist=["on"]).on(self):
+                self.walk_goal = None   # (free movement: the held arrows walk you each frame - update)
+            elif e.key in self.KEYS:
                 self.walk_goal = None
                 _w = self.KEYS[e.key]
                 if self._dl_live() and not self._grav_q():   # (two arrows held: the diagonal between them, 12-06)
@@ -5009,7 +5059,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self.area_key == "ROYAL_UNOVA":   # (the voyage's clock and whistles: src/world/royal_unova.py, 11-21)
                 __import__("src.world.royal_unova", fromlist=["tick"]).tick(self)
             self._phone_check()
-            self._follow_hold()
+            from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
+            _free = hasattr(self, "run") and not self._grav_q() and _fm.on(self)
+            if not _free:
+                _fm.off(self)
+                self._follow_hold()
+            elif not (self.dialogue_box.visible or self.sliding or getattr(self, "_ride", None) or getattr(self, "_pose_then", None)
+                      or getattr(self, "_scene_lock", False) or (self.anim > 0 and not _fm.gliding(self))) and _fm.tick(self):
+                self.walk_goal = None
             if self.sliding and self._ready():  # (still sliding on the ice)
                 self.step(*self.sliding)
             elif not self.walk_goal and self._ready() and self._downhill():  # (the Cycling Road: you roll on downhill)
@@ -5279,8 +5336,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img, cw, ch, box, set_k = data
             box = box or pygame.Rect(0, 0, cw, ch)
             cell = img.subsurface((frame * cw + box.x, row * ch + box.y, box.w, box.h))
-            if form_key == "gmax":  # Gigantamax: jumbo, over 2 x 2 tiles (Jordan, 11-06)
-                return self._jumbo(cell)
+            if form_key == "gmax":  # Gigantamax: giant (Jordan, 11-06; 12-07 bigger, GIANT_H)
+                return self._jumbo(cell, GIANT_H)
             # (Jordan 11-29: a region's own sheet - 5.7's, Black 2's - is drawn at the scale its own people are, so a Squirtle
             #  stands beside you as that game draws them side by side; at the follower sheets' scale it was half that size)
             k = set_k or self._trainer_scale()
@@ -5622,14 +5679,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if img is None:
             from src.minigames.base import icon
             img = icon(self.game, pid, TILE * 2)
-        return self._jumbo(img)
+        return self._jumbo(img, GIANT_H)
 
-    def _jumbo(self, img):
-        """A sprite grown (or shrunk) to the jumbo height, its pixels kept square where they can be."""
+    def _jumbo(self, img, height=None):
+        """A sprite grown (or shrunk) to the jumbo height (or `height`), its pixels kept square where they can be."""
+        height = height or self.JUMBO
         def make():  # (a whole number of times, so its pixels stay square; at least 2 tiles tall)
-            k = max(1, round(self.JUMBO / max(1, img.get_height())))
+            k = max(1, round(height / max(1, img.get_height())))
             return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
-        return self._sprite(("jumbo", id(img)), make)  # (the frames it's made from are kept: their ids hold)
+        return self._sprite(("jumbo", id(img), height), make)  # (the frames it's made from are kept: their ids hold)
 
     def _fit_jumbo(self, m):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""
