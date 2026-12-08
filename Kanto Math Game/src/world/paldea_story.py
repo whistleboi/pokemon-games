@@ -10,6 +10,10 @@ Events ({"world": "paldea_story", ...}):
         can't run or open the Bag. The event's flag says it happened.
     "legend": True - the dragon (Koraidon / Miraidon by side) comes with you, its Poke Ball from Arven: your ride, not a
         member of your team (flag pd_legend; the ride itself comes with Systems' shared rides).
+    "auction": {"purse", "rounds": [[their bid, [your choices...]], ...], "flag", "lot"} - Kofu's Gym Test at Porto
+        Marinada's market (12-07, Batch 5): each round another bidder calls a price and you pick yours - it must beat
+        theirs and stay within the purse Kofu gave you. A wrong pick is told why and asked again; you can walk away (ask
+        again later). Win: the flag, and you keep what's left of the purse (Scarlet: "keep the change").
 """
 from src.world import paldea_version as pv
 
@@ -26,6 +30,8 @@ def condition(story, arg):
 def event(state, ev, lines, show):
     if ev.get("houndoom"):
         return _houndoom(state, ev, lines)
+    if ev.get("auction"):
+        return _auction(state, ev["auction"], lines)
     if ev.get("legend"):
         story = state.game.story_manager
         story.story_flags["pd_legend"] = True
@@ -92,4 +98,40 @@ def _houndoom(state, ev, lines):
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+def _auction(state, au, lines, at=0):
+    """Kofu's auction: see the module's notes. at: the round being bid."""
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    purse, rounds = int(au["purse"]), au["rounds"]
+    theirs, choices = rounds[at]
+
+    def picked(bid):
+        if bid is None:
+            _say_then(state, ["Auctioneer: No bid? The lot stays open - come back before it goes!"], lambda: None)
+            return
+        if bid > purse:
+            why = ["(You only have ${:,} from Kofu - you can't bid ${:,}!)".format(purse, bid)]
+        elif bid <= theirs:
+            why = ["Auctioneer: ${:,}? The bid already stands at ${:,} - you have to go higher!".format(bid, theirs)]
+        else:
+            why = None
+        if why:
+            _say_then(state, why, lambda: _auction(state, au, [], at))
+            return
+        if at + 1 < len(rounds):
+            _say_then(state, ["You: ${:,}!".format(bid)], lambda: _auction(state, au, [], at + 1))
+            return
+        story.story_flags[au["flag"]] = True
+        story.money = getattr(story, "money", 0) + purse - bid
+        _say_then(state, ["You: ${:,}!".format(bid), "Auctioneer: ...No one? Sold! The {} goes for ${:,}!".format(au["lot"], bid),
+                          "You keep the change: ${:,}.".format(purse - bid)] + list(au.get("won") or []), lambda: None)
+
+    ask = list(lines or []) + ["Bidder: ${:,}!".format(theirs), "(You have ${:,}. Beat the bid!)".format(purse)]
+    rows = [("${:,}".format(c), c) for c in choices]
+    _say_then(state, ask, lambda: game.change_state(PickListState(game, state, "YOUR BID?", rows, picked)))
     return True

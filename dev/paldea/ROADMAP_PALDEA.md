@@ -180,7 +180,10 @@ give it; a later batch never needs a place built after it. Area names are the fi
   **Jordan 12-07 (block-out, paldea2/batch5):** WEST_ONE_NORTH re-cut without Cascarrafa (the whole city, both
   Centers, one map); PORTO_MARINADA grown to take its Center and the lighthouse knoll; EAST_THREE re-cut without the
   Navi base, the base gated like Schedar's (Tagtree's 257 route cells stay in EAST_THREE); all six maps whole.
-- **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
+  **Built 12-07 (region/paldea):** maps merged (paldea-2); Kofu's test (wallet, Hugo, the auction as a bidding sum),
+  Kofu on the court (Water Badge, TM022); the Navi base (Youssef, the Star Barrage from the file, Atticus, the Starmobile,
+  TM102); the Quaking Earth Titan by side (Great Tusk / Iron Treads, Lv45 twice); Cascarrafa's Delibird shelf (six new
+  held items). Check: paldea_story_6 (from part 5's save).- **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
   Three, the secret menu test, Dalizapa Passage, the double-battle rap.
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
   Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.

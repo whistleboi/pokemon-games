@@ -2812370,7 +2812370,7 @@
    "ccccccvv............ccccc.c/...ccc.c..........................c............c...cc............ccc......cc.ccccccccccccccccccc",
    "ccccvv..............ccc..../....cc...........................cc...c......................c.cc.cc.......cc.cccccccccccccccccc",
    "ccvv................c.c..../c...cc.c.........................cc........c....c.............cc...........cc.cccccccccccccccccc",
-   "cv.....................c....c...cc...............................cc....c....c..........ccccc.........cccc..ccccccccccccccccc",
+   "cv.....................c....c...cc................N..............cc....c....c..........ccccc.........cccc..ccccccccccccccccc",
    "cv..............c......cc....c....cc..c..........................ccc.................ccc...........ccccc...ccccccccccccccccc",
    "cv...........ccccc......cc....c......ccc.........................ccccc............ccc............ccccc......cccccccccccccccc",
    "cv..........cccccc.......c....c...c...c..........................ccN....c.......cc............../cccccN.....cccccccccccccccc",
@@ -2812609,6 +2812609,74 @@
      "flag": "pd_cascarrafa_8"
     }
    },
+   [
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "_look": "sheet:pd_kofu.png",
+     "event": {
+      "flag": "pd_kofu",
+      "heal": true,
+      "lines": [
+       "Kofu: The wakame's in the pot, and now it's time for the main course!",
+       "Kofu: I'm Kofu, Cascarrafa's Gym Leader. Let's make this battle a feast!"
+      ],
+      "battle": {
+       "name": "Kofu",
+       "class": "GYM_LEADER",
+       "sprite": "kofu.png",
+       "team": [
+        976,
+        961,
+        740
+       ],
+       "levels": [
+        29,
+        29,
+        30
+       ],
+       "tera": [
+        null,
+        null,
+        "WATER"
+       ],
+       "badge_reward": "WATER",
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5,
+        "TM022": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Kofu: Now THAT was a full-course battle! I'm stuffed!",
+         "Kofu: Here's the Water Badge - and my TM, Chilling Water. You earned every bite!"
+        ],
+        "player_lost": [
+         "Kofu: Too soon out of the oven, kiddo! Come back when you're cooked through."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_kofu",
+     "condition": [
+      "pd_kofu_test",
+      "not:pd_kofu"
+     ]
+    },
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kofu: What a feast of a battle! Come back hungry anytime."
+      ]
+     },
+     "_look": "sheet:pd_kofu.png",
+     "condition": [
+      "pd_kofu"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2813741,7 +2813809,7 @@
      "cccccccccc...........ccccccccc",
      "cccccccccc...........ccccccccc",
      "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
+     "cccccccccc.....N....cccccccccc",
      "cccccccccc..........cccccccccc",
      "cccccccccc..........cccccccccc",
      "ccccccccc............ccccccccc",
@@ -2813775,7 +2813843,67 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "not:pd_kofu_wallet"
+       ],
+       "event": {
+        "lines": [
+         "Receptionist: Oh no - Kofu just ran off to the auction in Porto Marinada, and he forgot his wallet!",
+         "Receptionist: Could you take it to him? That's where his Gym Test is anyway.",
+         "You got Kofu's Wallet!"
+        ],
+        "flag": "pd_kofu_wallet"
+       }
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west."
+        ]
+       },
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_kofu_wallet",
+        "not:pd_kofu_test"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Kofu's back! He's waiting for you on the battle court."
+        ]
+       },
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_kofu_test",
+        "not:pd_kofu"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Congratulations on the Water Badge!"
+        ]
+       },
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_kofu"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -2814138,35 +2814266,36 @@
         "POWER_LENS$10000",
         "POWER_BAND$10000",
         "POWER_ANKLET$10000",
-        "MIRACLE_SEED$3000",
-        "CHARCOAL$3000",
-        "MYSTIC_WATER$3000",
-        "SILK_SCARF$3000",
-        "SHARP_BEAK$3000",
-        "SILVER_POWDER$3000",
-        "MUSCLE_BAND$8000",
-        "WISE_GLASSES$8000",
-        "PUNCHING_GLOVE@4$15000",
-        "EXPERT_BELT@4$30000",
-        "FOCUS_BAND$10000",
-        "FOCUS_SASH@4$50000",
-        "CHOICE_BAND@post$100000",
-        "CHOICE_SPECS@post$100000",
-        "CHOICE_SCARF@4$100000",
-        "LIFE_ORB@post$50000",
-        "ABILITY_SHIELD$20000",
-        "CLEAR_AMULET@4$30000",
-        "ROCKY_HELMET@4$50000",
-        "EVIOLITE@post$50000",
-        "ASSAULT_VEST@post$50000",
-        "QUICK_CLAW$8000",
-        "RAZOR_CLAW@4$15000",
-        "GRIP_CLAW@4$10000",
-        "KINGS_ROCK@4$10000",
-        "WEAKNESS_POLICY@post$50000",
-        "BLUNDER_POLICY@post$30000",
-        "THROAT_SPRAY@4$20000",
-        "DESTINY_KNOT@4$20000"
+        "MAGNET$3000",
+        "HARD_STONE$3000",
+        "POISON_BARB$3000",
+        "SPELL_TAG$3000",
+        "DRAGON_FANG$3000",
+        "NORMAL_GEM$15000",
+        "LEFTOVERS@4$20000",
+        "BIG_ROOT$10000",
+        "BRIGHT_POWDER@post$30000",
+        "LIGHT_CLAY$20000",
+        "UTILITY_UMBRELLA@4$15000",
+        "TERRAIN_EXTENDER@post$15000",
+        "AIR_BALLOON@4$15000",
+        "SHED_SHELL$20000",
+        "WHITE_HERB@4$20000",
+        "MENTAL_HERB@4$10000",
+        "POWER_HERB@post$30000",
+        "MIRROR_HERB$30000",
+        "ABSORB_BULB@4$5000",
+        "CELL_BATTERY@4$5000",
+        "LUMINOUS_MOSS@4$5000",
+        "SNOWBALL@4$5000",
+        "HEAT_ROCK@4$8000",
+        "DAMP_ROCK@4$8000",
+        "SMOOTH_ROCK@4$8000",
+        "ICY_ROCK@4$8000",
+        "ELECTRIC_SEED@post$30000",
+        "PSYCHIC_SEED@post$30000",
+        "MISTY_SEED@post$20000",
+        "GRASSY_SEED@post$20000"
        ]
       }
      }
@@ -2814632,35 +2814761,36 @@
         "POWER_LENS$10000",
         "POWER_BAND$10000",
         "POWER_ANKLET$10000",
-        "MIRACLE_SEED$3000",
-        "CHARCOAL$3000",
-        "MYSTIC_WATER$3000",
-        "SILK_SCARF$3000",
-        "SHARP_BEAK$3000",
-        "SILVER_POWDER$3000",
-        "MUSCLE_BAND$8000",
-        "WISE_GLASSES$8000",
-        "PUNCHING_GLOVE@4$15000",
-        "EXPERT_BELT@4$30000",
-        "FOCUS_BAND$10000",
-        "FOCUS_SASH@4$50000",
-        "CHOICE_BAND@post$100000",
-        "CHOICE_SPECS@post$100000",
-        "CHOICE_SCARF@4$100000",
-        "LIFE_ORB@post$50000",
-        "ABILITY_SHIELD$20000",
-        "CLEAR_AMULET@4$30000",
-        "ROCKY_HELMET@4$50000",
-        "EVIOLITE@post$50000",
-        "ASSAULT_VEST@post$50000",
-        "QUICK_CLAW$8000",
-        "RAZOR_CLAW@4$15000",
-        "GRIP_CLAW@4$10000",
-        "KINGS_ROCK@4$10000",
-        "WEAKNESS_POLICY@post$50000",
-        "BLUNDER_POLICY@post$30000",
-        "THROAT_SPRAY@4$20000",
-        "DESTINY_KNOT@4$20000"
+        "MAGNET$3000",
+        "HARD_STONE$3000",
+        "POISON_BARB$3000",
+        "SPELL_TAG$3000",
+        "DRAGON_FANG$3000",
+        "NORMAL_GEM$15000",
+        "LEFTOVERS@4$20000",
+        "BIG_ROOT$10000",
+        "BRIGHT_POWDER@post$30000",
+        "LIGHT_CLAY$20000",
+        "UTILITY_UMBRELLA@4$15000",
+        "TERRAIN_EXTENDER@post$15000",
+        "AIR_BALLOON@4$15000",
+        "SHED_SHELL$20000",
+        "WHITE_HERB@4$20000",
+        "MENTAL_HERB@4$10000",
+        "POWER_HERB@post$30000",
+        "MIRROR_HERB$30000",
+        "ABSORB_BULB@4$5000",
+        "CELL_BATTERY@4$5000",
+        "LUMINOUS_MOSS@4$5000",
+        "SNOWBALL@4$5000",
+        "HEAT_ROCK@4$8000",
+        "DAMP_ROCK@4$8000",
+        "SMOOTH_ROCK@4$8000",
+        "ICY_ROCK@4$8000",
+        "ELECTRIC_SEED@post$30000",
+        "PSYCHIC_SEED@post$30000",
+        "MISTY_SEED@post$20000",
+        "GRASSY_SEED@post$20000"
        ]
       }
      }
@@ -2814736,9 +2814866,9 @@
    "oooooooooooooooooooooooocc.........................................................c...ccc...............cc......ccc.........................^",
    "oooooooooooooooooooooooocc......................N.......................................cc...............cc.......ccc........................^",
    "oooooooooooooooooooooooooc..............................................................cc...............cc........ccc/c.....................^",
-   "oooooooooooooooooooooooooc..............................................................//...............//..........c/ccccc/c...............^",
+   "oooooooooooooooooooooooooc......................................N.......................//...............//..........c/ccccc/c...............^",
    "oooooooooooooooooooooooooc..............................................................cc...............ccc............cccc/ccccc/ccccc/ccccc",
-   "ooooooooooooooooooooooooocc.............................................................cc...............ccc....................../ccccc/c....",
+   "ooooooooooooooooooooooooocc.....................N.......................................cc...............ccc....................../ccccc/c....",
    "ooooooooooooooooooooooooocc.............................................................cc................cc.................................^",
    "ooooooooooooooooooooooooooc..............................................................cc........ccc....cc.................................^",
    "ooooooooooooooooooooooooooc...............................................cc.............cc.......c..c....cc.................................^",
@@ -2814981,6 +2815111,170 @@
      "flag": "pd_porto_marinada_7"
     }
    },
+   [
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Auctioneer: Today's big lot: legendary wakame, all the way from Hoenn!"
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "condition": [
+      "not:pd_kofu_hugo"
+     ]
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "_look": "sheet:kx_man_2.png",
+     "condition": [
+      "pd_kofu_hugo",
+      "not:pd_kofu_auction"
+     ],
+     "event": {
+      "world": "paldea_story",
+      "auction": {
+       "purse": 50000,
+       "flag": "pd_kofu_auction",
+       "lot": "legendary Hoenn wakame",
+       "rounds": [
+        [
+         12000,
+         [
+          11000,
+          13000,
+          52000
+         ]
+        ],
+        [
+         21000,
+         [
+          55000,
+          20000,
+          22000
+         ]
+        ],
+        [
+         34000,
+         [
+          35000,
+          30000,
+          51000
+         ]
+        ]
+       ],
+       "won": [
+        "Kofu: You got it! Bellissimo! Now back to Cascarrafa - I'll meet you on the court!"
+       ]
+      },
+      "lines": [
+       "Auctioneer: Bidding's open for the legendary Hoenn wakame!"
+      ]
+     }
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Auctioneer: Thanks for bidding! Come back for the next lot."
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "condition": [
+      "pd_kofu_auction"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kofu: Where's my wallet... the auction's about to start!"
+      ]
+     },
+     "_look": "sheet:pd_kofu.png",
+     "condition": [
+      "not:pd_kofu_wallet"
+     ]
+    },
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "_look": "sheet:pd_kofu.png",
+     "event": {
+      "flag": "pd_kofu_hugo",
+      "heal": true,
+      "lines": [
+       "Kofu: My wallet! You're a lifesaver, kiddo!",
+       "Kofu: But a Gym Test's a Gym Test. Show me what you've got against my Gym Trainer first!"
+      ],
+      "battle": {
+       "name": "Gym Trainer Hugo",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_fisherman.png",
+       "team": [
+        419,
+        692
+       ],
+       "levels": [
+        28,
+        28
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Hugo: Washed right out! Go on, Kofu's waiting."
+        ],
+        "player_lost": [
+         "Hugo: Ha! Heal up and come back, Kofu's still at the market."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_kofu_hugo",
+     "condition": [
+      "pd_kofu_wallet",
+      "not:pd_kofu_hugo"
+     ]
+    },
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kofu: Here's $50,000. Win me that wakame at the auction - the stall right there!"
+      ]
+     },
+     "_look": "sheet:pd_kofu.png",
+     "condition": [
+      "pd_kofu_hugo",
+      "not:pd_kofu_auction"
+     ]
+    },
+    {
+     "text": "Kofu",
+     "action": "EVENT",
+     "_look": "sheet:pd_kofu.png",
+     "condition": [
+      "pd_kofu_auction",
+      "not:pd_kofu_test"
+     ],
+     "event": {
+      "lines": [
+       "Kofu: With this wakame, my broth will be the stuff of legends!",
+       "Kofu: Back to Cascarrafa - I'll be waiting on the battle court!"
+      ],
+      "flag": "pd_kofu_test"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2816582,10 +2816876,10 @@
    "cccccccccccc.................................cc....c....c....................cc...................cc.........^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.............................../.ccc................c............c......................cc.........^cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc................................ccccc..............cccc....................................cc........^^cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccc..................................ccccc.c............ccc......................................cc........^ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc..................................ccccc.c............ccc......................................cc.......N^ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc...................................ccccccc............ccc........................................ccc......^^ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc..............................ccc....cccc...............c..........................................ccc.......^cccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc................................ccc....cc.............................................................c......cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc................................ccc....cc.............................................................c.N....cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccc.................................ccc.....................................................................ccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccc...................................cc......................................................................ccc......ccccccccccccccccccccccccccccccccccccccccccc",
    "cccc..........................................................................................cc..................cc......cccccccccccccccccccccccccccccccccccccccccc",
@@ -2816608,7 +2816902,7 @@
    "ccc....................................c.......................................................................cc.........................c....ccccccccccccccccccccc",
    "cc..............................cc....ccccccc..................................................................c................................cccccccccccccccccccc",
    "cc....................................ccccccccc...............................................................c............................c....cccccccccccccccccccc",
-   "cc....................................ccccccc...............................................................................................c...cccccccccccccccccccc",
+   "cc....................................ccccccc..................................N............................................................c...cccccccccccccccccccc",
    "cc....................................ccccccc...............................................................................................c....ccccccccccccccccccc",
    "cc....................................ccccccc................................................................................................c...ccccccccccccccccccc",
    "cc...................cc...............ccccccc................................................................................................c....cccccccccccccccccc",
@@ -2816752,6 +2817046,254 @@
      "flag": "pd_navi_base_11"
     }
    },
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Get past Youssef first, if you can!"
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "not:pd_youssef"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_youssef",
+      "not:pd_navi_barrage"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
+       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+      ],
+      "barrage": {
+       "count": 30,
+       "seconds": 600,
+       "pool": [
+        [
+         48,
+         25
+        ],
+        [
+         93,
+         28
+        ],
+        [
+         48,
+         26
+        ],
+        [
+         317,
+         28
+        ],
+        [
+         944,
+         20
+        ],
+        [
+         965,
+         24
+        ],
+        [
+         316,
+         29
+        ],
+        [
+         945,
+         20
+        ],
+        [
+         317,
+         28
+        ],
+        [
+         966,
+         24
+        ],
+        [
+         945,
+         20
+        ],
+        [
+         945,
+         22
+        ],
+        [
+         944,
+         27
+        ],
+        [
+         980,
+         22
+        ],
+        [
+         194,
+         30
+        ],
+        [
+         945,
+         26
+        ],
+        [
+         92,
+         25
+        ],
+        [
+         194,
+         22
+        ],
+        [
+         980,
+         22
+        ],
+        [
+         945,
+         23
+        ],
+        [
+         590,
+         24
+        ],
+        [
+         591,
+         20
+        ],
+        [
+         945,
+         20
+        ],
+        [
+         966,
+         27
+        ],
+        [
+         590,
+         29
+        ],
+        [
+         316,
+         29
+        ],
+        [
+         590,
+         30
+        ],
+        [
+         965,
+         25
+        ],
+        [
+         93,
+         27
+        ],
+        [
+         88,
+         27
+        ]
+       ],
+       "flag": "pd_navi_barrage",
+       "win": [
+        "Star Barrage cleared! Every Pokemon in the base is down!",
+        "Grunt: Boss Atticus won't like this..."
+       ],
+       "lose": [
+        "Time's up! The base's Pokemon scattered back inside.",
+        "Grunt: Too slow! Come back when you're ready."
+       ]
+      }
+     }
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Boss Atticus lost? ...No way."
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_navi_barrage"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Youssef",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors."
+      ]
+     },
+     "_look": "sheet:kx_schoolboy.png",
+     "condition": [
+      "not:pd_cassiopeia_1"
+     ]
+    },
+    {
+     "text": "Youssef",
+     "action": "EVENT",
+     "_look": "sheet:kx_schoolboy.png",
+     "event": {
+      "flag": "pd_youssef",
+      "heal": true,
+      "lines": [
+       "Youssef: Hey! You're the one who sent that note? Atticus's crew isn't going down!",
+       "Youssef: You'll have to get past me first!"
+      ],
+      "battle": {
+       "name": "Youssef",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_youngster.png",
+       "team": [
+        316,
+        944
+       ],
+       "levels": [
+        30,
+        31
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Youssef: Ugh... Fine, go in. But the crew won't make it easy!"
+        ],
+        "player_lost": [
+         "Youssef: Ha! Turn around and go home!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_youssef",
+     "condition": [
+      "pd_cassiopeia_1",
+      "not:pd_youssef"
+     ]
+    },
+    {
+     "text": "Youssef",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Youssef: Atticus... I hope he's okay."
+      ]
+     },
+     "_look": "sheet:kx_schoolboy.png",
+     "condition": [
+      "pd_youssef"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2816784,6 +2817326,107 @@
      "flag": "pd_navi_base_2"
     }
    },
+   [
+    {
+     "text": "Atticus",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "event": {
+      "flag": "pd_atticus_1",
+      "heal": true,
+      "battle": {
+       "name": "Atticus",
+       "class": "BOSS",
+       "sprite": "atticus.png",
+       "team": [
+        435,
+        89,
+        966
+       ],
+       "levels": [
+        32,
+        32,
+        33
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Atticus: Alas... my verses falter.",
+         "Atticus: Then hear the final stanza - Starmobile, rise!"
+        ],
+        "player_lost": [
+         "Atticus: The poem ends here. Return when your spirit is stronger."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_atticus",
+     "condition": [
+      "pd_navi_barrage",
+      "not:pd_atticus_1"
+     ]
+    },
+    {
+     "text": "Atticus",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "event": {
+      "flag": "pd_atticus",
+      "battle": {
+       "name": "Navi Starmobile",
+       "class": "POKEMON",
+       "sprite": "mon:966",
+       "team": [
+        966
+       ],
+       "levels": [
+        32
+       ],
+       "tera": [
+        "POISON"
+       ],
+       "is_boss_battle": true,
+       "no_catch": true,
+       "rewards": {
+        "balls": 5,
+        "TM102": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "The Starmobile coughed out a cloud of smoke and stopped!",
+         "Atticus: ...Defeated. The Navi Squad bows.",
+         "Atticus: Take Gunk Shot. Let it remind you of this day.",
+         "(Your phone buzzes.) Cassiopeia: The Poison crew's base is down. Three down, two to go."
+        ],
+        "player_lost": [
+         "Atticus: The poison lingers. Come again when you've recovered."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_navi_starmobile",
+     "condition": [
+      "pd_atticus_1",
+      "not:pd_atticus"
+     ]
+    },
+    {
+     "text": "Atticus",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Atticus: The Navi Squad's verse is done. Yet a new one may begin."
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_atticus"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2816935,6 +2817578,69 @@
     135
    ]
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      73,
+      49,
+      85,
+      61
+     ]
+    },
+    "condition": [
+     "pd_navi_barrage",
+     "not:pd_atticus_1"
+    ],
+    "flag": "pd_atticus_1_on",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       79,
+       55
+      ],
+      "to": "player",
+      "lines": [
+       "Atticus: So, the one who scattered my crew like petals in the wind.",
+       "Atticus: I am Atticus, boss of the Navi Squad. Let our battle be a poem!"
+      ],
+      "stay": true,
+      "then": "event:paldea_atticus"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      73,
+      49,
+      85,
+      61
+     ]
+    },
+    "condition": [
+     "pd_atticus_1",
+     "not:pd_atticus"
+    ],
+    "flag": "pd_atticus_2_on",
+    "cast": [
+     {
+      "sheet": "kx_punk_m.png",
+      "from": [
+       79,
+       55
+      ],
+      "to": "player",
+      "lines": [
+       "Atticus: Starmobile, sing your poison song!"
+      ],
+      "stay": true,
+      "then": "event:paldea_navi_starmobile"
+     }
+    ]
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_ASADO_DESERT": {
@@ -2817157,7 +2817863,7 @@
    "ccccccccccccccccccccc.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc............................................................................................................................................N........................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc....................................................................................................................................................................................................................................................................................................................................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc...................................................N.....................................................................................................................................................................................N.........................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...................................................N..............................N......................................................................................................................................................N.........................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc...................................................................................................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...............................................................................c...................................................................................................................................................................................................................................................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...............................................................................c..................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2818551,6 +2819257,115 @@
      "flag": "pd_asado_desert_49"
     }
    },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_tusk",
+      "heal": true,
+      "battle": {
+       "name": "Great Tusk",
+       "class": "POKEMON",
+       "sprite": "mon:984",
+       "team": [
+        984
+       ],
+       "levels": [
+        45
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "ATK": 1,
+         "DEF": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Great Tusk shrank back down and wandered off into the desert.",
+         "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+         "Arven: I'll mark the last Titan on your map. Thanks, really."
+        ],
+        "player_lost": [
+         "Arven: The herb made it even stronger. Rest up and we'll try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_great_tusk_2",
+     "condition": [
+      "pd_tusk_1",
+      "not:pd_tusk",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_tusk",
+      "heal": true,
+      "battle": {
+       "name": "Iron Treads",
+       "class": "POKEMON",
+       "sprite": "mon:990",
+       "team": [
+        990
+       ],
+       "levels": [
+        45
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "ATK": 1,
+         "DEF": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Iron Treads shrank back down and wandered off into the desert.",
+         "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+         "Arven: I'll mark the last Titan on your map. Thanks, really."
+        ],
+        "player_lost": [
+         "Arven: The herb made it even stronger. Rest up and we'll try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_iron_treads_2",
+     "condition": [
+      "pd_tusk_1",
+      "not:pd_tusk",
+      "world:paldea_story:violet"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: Four Herba Mystica! Mabosstiff's almost back to its old self."
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_tusk"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2822131,6 +2822946,136 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      145,
+      166,
+      153,
+      174
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_tusk_1",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_tusk_1_on_scarlet",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       155,
+       162
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Feel that rumbling? Something big's charging across the sand!",
+       "Arven: That's the Quaking Earth Titan, Great Tusk. Here it comes!"
+      ],
+      "stay": true,
+      "then": "event:paldea_great_tusk_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      95,
+      219,
+      101,
+      225
+     ]
+    },
+    "condition": [
+     "pd_tusk_1",
+     "not:pd_tusk",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_tusk_2_on_scarlet",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       103,
+       218
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Its den's through the broken wall - and there's the Herba Mystica!",
+       "Arven: It's eating it! Here it comes again - stronger!"
+      ],
+      "stay": true,
+      "then": "event:paldea_great_tusk_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      145,
+      166,
+      153,
+      174
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_tusk_1",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_tusk_1_on_violet",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       155,
+       162
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Feel that rumbling? Something big's charging across the sand!",
+       "Arven: That's the Quaking Earth Titan, Iron Treads. Here it comes!"
+      ],
+      "stay": true,
+      "then": "event:paldea_iron_treads_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      95,
+      219,
+      101,
+      225
+     ]
+    },
+    "condition": [
+     "pd_tusk_1",
+     "not:pd_tusk",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_tusk_2_on_violet",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       103,
+       218
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Its den's through the broken wall - and there's the Herba Mystica!",
+       "Arven: It's eating it! Here it comes again - stronger!"
+      ],
+      "stay": true,
+      "then": "event:paldea_iron_treads_2"
+     }
+    ]
+   }
+  ],
   "moves": {
    "499,84": {
     "m": "face",

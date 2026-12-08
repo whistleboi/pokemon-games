@@ -1350,6 +1350,127 @@ _add(E3, *ARVEN_STEEL, [
     _ev("Arven", ARVEN, "paldea_orthworm_2", ["pd_orthworm_1", "not:pd_orthworm"]),
     _say("Arven", "Arven: Three Herba Mystica. Mabosstiff's tail is wagging again!", _look=ARVEN,
          condition=["pd_orthworm"])])
+# ---- Batch 5 story (12-07): Kofu's Gym Test, the Navi base, the Quaking Earth Titan. Spots: Scarlet's file (paldea2/batch5/
+# batch5_spots.json, world metres -> each map's tiles). Kofu runs off to Porto Marinada's auction without his wallet; the
+# lobby asks you to take it to him. At the market he has his Gym Trainer battle you, then gives you $50,000 to win the
+# legendary Hoenn wakame - our auction is a short sum: each bid must beat the last and stay within the $50,000 (you keep
+# the change, as in Scarlet). Then Kofu's on Cascarrafa's court. Not built (skip list): gym_mizu_020_other (761, 3111),
+# the file's other spot for Kofu on West Two's road; the court's watching crowd; the base's drink machines and Clive.
+
+
+def _w5(key, x, n):
+    ox, on = GEO[key]["origin"]
+    return int((x - ox) / 2), int((on - n) / 2)
+
+
+KOFU = "sheet:pd_kofu.png"
+_KOFU_PM = _w5("PORTO_MARINADA", 473, 3062)
+_AUCTION_AT = _w5("PORTO_MARINADA", 505, 3067)
+KOFU_COURT = _w5("CASCARRAFA", 1465, 2913)
+KOFU_AUCTION = {"purse": 50000, "flag": "pd_kofu_auction", "lot": "legendary Hoenn wakame",
+                "rounds": [[12000, [11000, 13000, 52000]], [21000, [55000, 20000, 22000]], [34000, [35000, 30000, 51000]]],
+                "won": ["Kofu: You got it! Bellissimo! Now back to Cascarrafa - I'll meet you on the court!"]}
+_add(CA["rooms"]["gym"], 15, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_kofu_wallet"], "event": {
+        "lines": ["Receptionist: Oh no - Kofu just ran off to the auction in Porto Marinada, and he forgot his wallet!",
+                  "Receptionist: Could you take it to him? That's where his Gym Test is anyway.",
+                  "You got Kofu's Wallet!"],
+        "flag": "pd_kofu_wallet"}},
+    _say("Receptionist", "Receptionist: Kofu's at the market in Porto Marinada, down the coast to the west.", _look=CLERK,
+         condition=["pd_kofu_wallet", "not:pd_kofu_test"]),
+    _say("Receptionist", "Receptionist: Kofu's back! He's waiting for you on the battle court.", _look=CLERK,
+         condition=["pd_kofu_test", "not:pd_kofu"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Water Badge!", _look=CLERK, condition=["pd_kofu"])])
+_add(PM, *_KOFU_PM, [
+    _say("Kofu", "Kofu: Where's my wallet... the auction's about to start!", _look=KOFU, condition=["not:pd_kofu_wallet"]),
+    _ev("Kofu", KOFU, "paldea_kofu_hugo", ["pd_kofu_wallet", "not:pd_kofu_hugo"]),
+    _say("Kofu", "Kofu: Here's $50,000. Win me that wakame at the auction - the stall right there!", _look=KOFU,
+         condition=["pd_kofu_hugo", "not:pd_kofu_auction"]),
+    {"text": "Kofu", "action": "EVENT", "_look": KOFU, "condition": ["pd_kofu_auction", "not:pd_kofu_test"], "event": {
+        "lines": ["Kofu: With this wakame, my broth will be the stuff of legends!",
+                  "Kofu: Back to Cascarrafa - I'll be waiting on the battle court!"], "flag": "pd_kofu_test"}}])
+_add(PM, *_AUCTION_AT, [
+    _say("Auctioneer", "Auctioneer: Today's big lot: legendary wakame, all the way from Hoenn!", _look="sheet:kx_man_2.png",
+         condition=["not:pd_kofu_hugo"]),
+    {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_hugo", "not:pd_kofu_auction"],
+     "event": {"world": "paldea_story", "auction": KOFU_AUCTION,
+               "lines": ["Auctioneer: Bidding's open for the legendary Hoenn wakame!"]}},
+    _say("Auctioneer", "Auctioneer: Thanks for bidding! Come back for the next lot.", _look="sheet:kx_man_2.png",
+         condition=["pd_kofu_auction"])])
+_add(CA, *KOFU_COURT, [
+    _ev("Kofu", KOFU, "paldea_kofu", ["pd_kofu_test", "not:pd_kofu"]),
+    _say("Kofu", "Kofu: What a feast of a battle! Come back hungry anytime.", _look=KOFU, condition=["pd_kofu"])])
+# The Navi base: Team Star's Poison crew (its own map, its only way in the gate onto Tagtree). Once Cassiopeia's called,
+# Atticus's friend Youssef battles you at the gate; then a grunt starts the Star Barrage (the file's first visit), and
+# Atticus comes out - three Pokemon, then his Starmobile (Revavroom, Tera Poison) for TM102 Gunk Shot.
+_BP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_star_barrage_poison.json"), encoding="utf-8"))
+_lvp = next(l for l in _BP["levels"] if l["ajitoDifficultEnum"] == 0)
+_rng = __import__("random").Random(20231120)
+_bag = [sp["national"] for sp in _BP["species"] for _ in range(sp["slots"])]
+NAVI_POOL = [[_bag.pop(_rng.randrange(len(_bag))), _rng.randint(_lvp["minPokemonLv"], _lvp["maxPokemonLv"])]
+             for _ in range(_lvp["clearPokemonNum"])]
+NAVI_BARRAGE = {"count": _lvp["clearPokemonNum"], "seconds": 600, "pool": NAVI_POOL, "flag": "pd_navi_barrage",
+                "win": ["Star Barrage cleared! Every Pokemon in the base is down!", "Grunt: Boss Atticus won't like this..."],
+                "lose": ["Time's up! The base's Pokemon scattered back inside.", "Grunt: Too slow! Come back when you're ready."]}
+NAVI_GATE = _w5("NAVI_BASE", 3182, 3248)
+NAVI_GRUNT = _w5("NAVI_BASE", 3186, 3254)
+ATTICUS_SPOT = _w5("NAVI_BASE", 3118, 3202)
+_add(NB, *NAVI_GATE, [
+    _say("Youssef", "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors.", _look="sheet:kx_schoolboy.png",
+         condition=["not:pd_cassiopeia_1"]),
+    _ev("Youssef", "sheet:kx_schoolboy.png", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
+    _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:kx_schoolboy.png", condition=["pd_youssef"])])
+_add(NB, *NAVI_GRUNT, [
+    _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:kx_punk_m.png", condition=["not:pd_youssef"]),
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+     "condition": ["pd_youssef", "not:pd_navi_barrage"], "event": {
+         "lines": ["Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
+                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+         "barrage": NAVI_BARRAGE}},
+    _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:kx_punk_m.png", condition=["pd_navi_barrage"])])
+NB.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_navi_barrage", "not:pd_atticus_1"],
+     "flag": "pd_atticus_1_on",
+     "cast": [_cast(NB, "kx_punk_m.png", ATTICUS_SPOT,
+                    ["Atticus: So, the one who scattered my crew like petals in the wind.",
+                     "Atticus: I am Atticus, boss of the Navi Squad. Let our battle be a poem!"],
+                    stay=True, then="event:paldea_atticus")]},
+    {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_atticus_1", "not:pd_atticus"],
+     "flag": "pd_atticus_2_on",
+     "cast": [_cast(NB, "kx_punk_m.png", ATTICUS_SPOT, ["Atticus: Starmobile, sing your poison song!"], stay=True,
+                    then="event:paldea_navi_starmobile")]}])
+_add(NB, *ATTICUS_SPOT, [
+    _ev("Atticus", "sheet:kx_punk_m.png", "paldea_atticus", ["pd_navi_barrage", "not:pd_atticus_1"]),
+    _ev("Atticus", "sheet:kx_punk_m.png", "paldea_navi_starmobile", ["pd_atticus_1", "not:pd_atticus"]),
+    _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:kx_punk_m.png",
+         condition=["pd_atticus"])])
+# The Quaking Earth Titan (Asado Desert; Scarlet's nushi_jimen spots): Great Tusk in Scarlet, Iron Treads in Violet, by
+# the side you picked. It fights by the trigger, breaks through the rock wall to its den, eats the Herba Mystica there and
+# fights again stronger, with Arven.
+TUSK_ONE = _w5("ASADO_DESERT", 646, 2839)
+_TUSK_IN = _w5("ASADO_DESERT", 659, 2856)
+TUSK_DEN = _w5("ASADO_DESERT", 544, 2736)
+ARVEN_GROUND = _w5("ASADO_DESERT", 555, 2743)
+for _side, _cond in SIDES:
+    _ek = "paldea_great_tusk_" if _side == "scarlet" else "paldea_iron_treads_"
+    _nm = "Great Tusk" if _side == "scarlet" else "Iron Treads"
+    AD.setdefault("scenes", []).extend([
+        {"trigger": {"zone": _zone(AD, *_spot(AD, *TUSK_ONE), 4)}, "condition": ["pd_treasure_hunt", "not:pd_tusk_1", _cond],
+         "flag": "pd_tusk_1_on_" + _side,
+         "cast": [_cast(AD, "pd_arven.png", _TUSK_IN,
+                        ["Arven: Feel that rumbling? Something big's charging across the sand!",
+                         "Arven: That's the Quaking Earth Titan, %s. Here it comes!" % _nm],
+                        stay=True, then="event:" + _ek + "1")]},
+        {"trigger": {"zone": _zone(AD, *_spot(AD, *TUSK_DEN), 3)}, "condition": ["pd_tusk_1", "not:pd_tusk", _cond],
+         "flag": "pd_tusk_2_on_" + _side,
+         "cast": [_cast(AD, "pd_arven.png", ARVEN_GROUND,
+                        ["Arven: Its den's through the broken wall - and there's the Herba Mystica!",
+                         "Arven: It's eating it! Here it comes again - stronger!"],
+                        stay=True, then="event:" + _ek + "2")]}])
+_add(AD, *ARVEN_GROUND, [
+    _ev("Arven", ARVEN, "paldea_great_tusk_2", ["pd_tusk_1", "not:pd_tusk", "world:paldea_story:scarlet"]),
+    _ev("Arven", ARVEN, "paldea_iron_treads_2", ["pd_tusk_1", "not:pd_tusk", "world:paldea_story:violet"]),
+    _say("Arven", "Arven: Four Herba Mystica! Mabosstiff's almost back to its old self.", _look=ARVEN, condition=["pd_tusk"])])
 # ---- Batch 1 content (paldea-2)
 # Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
 # paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).
@@ -1497,14 +1618,19 @@ _DELIBIRD_CITY = {
                        "Metronome; Scope Lens; Wide Lens; Zoom Lens@4; Safety Goggles@4; Protective Pads@4; Heavy-Duty Boots@4; "
                        "Covert Cloak; Red Card@post; Eject Button; Eject Pack@4; Adrenaline Orb@4; Room Service@post; "
                        "Iron Ball@post; Toxic Orb@post; Flame Orb@post; Lagging Tail@post; Black Sludge@4; Sticky Barb@post; "
-                       "Ring Target@post; Binding Band@4")}
+                       "Ring Target@post; Binding Band@4"),
+    "CASCARRAFA": _shelf("Magnet; Hard Stone; Poison Barb; Spell Tag; Dragon Fang; Normal Gem; Leftovers@4; Big Root; "
+                         "Bright Powder@post; Light Clay; Utility Umbrella@4; Terrain Extender@post; Air Balloon@4; Shed Shell; "
+                         "White Herb@4; Mental Herb@4; Power Herb@post; Mirror Herb; Absorb Bulb@4; Cell Battery@4; "
+                         "Luminous Moss@4; Snowball@4; Heat Rock@4; Damp Rock@4; Smooth Rock@4; Icy Rock@4; Electric Seed@post; "
+                         "Psychic Seed@post; Misty Seed@post; Grassy Seed@post")}
 _CHANSEY = _shelf("X Attack; X Defense; X Sp. Atk; X Sp. Def; X Speed; X Accuracy; Dire Hit; Guard Spec.; Energy Powder; "
                   "Energy Root; Heal Powder; Revival Herb; HP Up@3; Protein@3; Iron@3; Calcium@3; Zinc@3; Carbos@3; PP Up@post; "
                   "Ability Capsule@post; " + "; ".join("%s Mint@6" % m for m in (
                       "Serious", "Lonely", "Adamant", "Naughty", "Brave", "Bold", "Impish", "Lax", "Relaxed", "Modest", "Mild",
                       "Rash", "Quiet", "Calm", "Gentle", "Careful", "Sassy", "Timid", "Hasty", "Jolly", "Naive")))
 _RENAME = {"POKE_BALL": "POKE_BALLS"}
-_PRICE = {'Poke Ball': None, 'Great Ball': 600, 'Ultra Ball': 800, 'Heal Ball': 300, 'Net Ball': 1000, 'Repeat Ball': 1000, 'Nest Ball': 1000, 'Luxury Ball': 3000, 'Dive Ball': 1000, 'Quick Ball': 1000, 'Dusk Ball': 1000, 'Timer Ball': 1000, 'Bottle Cap': 20000, 'Fire Stone': 3000, 'Thunder Stone': 3000, 'Leaf Stone': 3000, 'Water Stone': 3000, 'Sweet Apple': 2200, 'Tart Apple': 2200, 'Red Nectar': 300, 'Yellow Nectar': 300, 'Pink Nectar': 300, 'Purple Nectar': 300, 'Smoke Ball': 5000, 'Soothe Bell': 5000, 'Everstone': 3000, 'Power Weight': 10000, 'Power Bracer': 10000, 'Power Belt': 10000, 'Power Lens': 10000, 'Power Band': 10000, 'Power Anklet': 10000, 'Miracle Seed': 3000, 'Charcoal': 3000, 'Mystic Water': 3000, 'Silk Scarf': 3000, 'Sharp Beak': 3000, 'Silver Powder': 3000, 'Muscle Band': 8000, 'Wise Glasses': 8000, 'Punching Glove': 15000, 'Expert Belt': 30000, 'Focus Band': 10000, 'Focus Sash': 50000, 'Choice Band': 100000, 'Choice Specs': 100000, 'Choice Scarf': 100000, 'Life Orb': 50000, 'Ability Shield': 20000, 'Clear Amulet': 30000, 'Rocky Helmet': 50000, 'Eviolite': 50000, 'Assault Vest': 50000, 'Quick Claw': 8000, 'Razor Claw': 15000, 'Grip Claw': 10000, "King's Rock": 10000, 'Weakness Policy': 50000, 'Blunder Policy': 30000, 'Throat Spray': 20000, 'Destiny Knot': 20000, 'Soft Sand': 3000, 'Black Glasses': 3000, 'Black Belt': 3000, 'Never-Melt Ice': 3000, 'Twisted Spoon': 3000, 'Metal Coat': 3000, 'Loaded Dice': 20000, 'Shell Bell': 20000, 'Metronome': 15000, 'Scope Lens': 15000, 'Wide Lens': 20000, 'Zoom Lens': 10000, 'Safety Goggles': 20000, 'Protective Pads': 15000, 'Heavy-Duty Boots': 20000, 'Covert Cloak': 20000, 'Red Card': 30000, 'Eject Button': 30000, 'Eject Pack': 30000, 'Adrenaline Orb': 5000, 'Room Service': 20000, 'Iron Ball': 20000, 'Toxic Orb': 15000, 'Flame Orb': 15000, 'Lagging Tail': 20000, 'Black Sludge': 10000, 'Sticky Barb': 10000, 'Ring Target': 10000, 'Binding Band': 20000, 'X Attack': 1000, 'X Defense': 2000, 'X Sp. Atk': 1000, 'X Sp. Def': 2000, 'X Speed': 1000, 'X Accuracy': 1000, 'Dire Hit': 1000, 'Guard Spec.': 1500, 'Energy Powder': 500, 'Energy Root': 1200, 'Heal Powder': 300, 'Revival Herb': 2800, 'HP Up': 10000, 'Protein': 10000, 'Iron': 10000, 'Calcium': 10000, 'Zinc': 10000, 'Carbos': 10000, 'PP Up': 10000, 'Ability Capsule': 100000}   # (Bulbapedia's prices, sources/paldea; Mints $20,000)
+_PRICE = {'Poke Ball': None, 'Great Ball': 600, 'Ultra Ball': 800, 'Heal Ball': 300, 'Net Ball': 1000, 'Repeat Ball': 1000, 'Nest Ball': 1000, 'Luxury Ball': 3000, 'Dive Ball': 1000, 'Quick Ball': 1000, 'Dusk Ball': 1000, 'Timer Ball': 1000, 'Bottle Cap': 20000, 'Fire Stone': 3000, 'Thunder Stone': 3000, 'Leaf Stone': 3000, 'Water Stone': 3000, 'Sweet Apple': 2200, 'Tart Apple': 2200, 'Red Nectar': 300, 'Yellow Nectar': 300, 'Pink Nectar': 300, 'Purple Nectar': 300, 'Smoke Ball': 5000, 'Soothe Bell': 5000, 'Everstone': 3000, 'Power Weight': 10000, 'Power Bracer': 10000, 'Power Belt': 10000, 'Power Lens': 10000, 'Power Band': 10000, 'Power Anklet': 10000, 'Miracle Seed': 3000, 'Charcoal': 3000, 'Mystic Water': 3000, 'Silk Scarf': 3000, 'Sharp Beak': 3000, 'Silver Powder': 3000, 'Muscle Band': 8000, 'Wise Glasses': 8000, 'Punching Glove': 15000, 'Expert Belt': 30000, 'Focus Band': 10000, 'Focus Sash': 50000, 'Choice Band': 100000, 'Choice Specs': 100000, 'Choice Scarf': 100000, 'Life Orb': 50000, 'Ability Shield': 20000, 'Clear Amulet': 30000, 'Rocky Helmet': 50000, 'Eviolite': 50000, 'Assault Vest': 50000, 'Quick Claw': 8000, 'Razor Claw': 15000, 'Grip Claw': 10000, "King's Rock": 10000, 'Weakness Policy': 50000, 'Blunder Policy': 30000, 'Throat Spray': 20000, 'Destiny Knot': 20000, 'Soft Sand': 3000, 'Black Glasses': 3000, 'Black Belt': 3000, 'Never-Melt Ice': 3000, 'Twisted Spoon': 3000, 'Metal Coat': 3000, 'Loaded Dice': 20000, 'Shell Bell': 20000, 'Metronome': 15000, 'Scope Lens': 15000, 'Wide Lens': 20000, 'Zoom Lens': 10000, 'Safety Goggles': 20000, 'Protective Pads': 15000, 'Heavy-Duty Boots': 20000, 'Covert Cloak': 20000, 'Red Card': 30000, 'Eject Button': 30000, 'Eject Pack': 30000, 'Adrenaline Orb': 5000, 'Room Service': 20000, 'Iron Ball': 20000, 'Toxic Orb': 15000, 'Flame Orb': 15000, 'Lagging Tail': 20000, 'Black Sludge': 10000, 'Sticky Barb': 10000, 'Ring Target': 10000, 'Binding Band': 20000, 'Magnet': 3000, 'Hard Stone': 3000, 'Poison Barb': 3000, 'Spell Tag': 3000, 'Dragon Fang': 3000, 'Normal Gem': 15000, 'Leftovers': 20000, 'Big Root': 10000, 'Bright Powder': 30000, 'Light Clay': 20000, 'Utility Umbrella': 15000, 'Terrain Extender': 15000, 'Air Balloon': 15000, 'Shed Shell': 20000, 'White Herb': 20000, 'Mental Herb': 10000, 'Power Herb': 30000, 'Mirror Herb': 30000, 'Absorb Bulb': 5000, 'Cell Battery': 5000, 'Luminous Moss': 5000, 'Snowball': 5000, 'Heat Rock': 8000, 'Damp Rock': 8000, 'Smooth Rock': 8000, 'Icy Rock': 8000, 'Electric Seed': 30000, 'Psychic Seed': 30000, 'Misty Seed': 20000, 'Grassy Seed': 20000, 'X Attack': 1000, 'X Defense': 2000, 'X Sp. Atk': 1000, 'X Sp. Def': 2000, 'X Speed': 1000, 'X Accuracy': 1000, 'Dire Hit': 1000, 'Guard Spec.': 1500, 'Energy Powder': 500, 'Energy Root': 1200, 'Heal Powder': 300, 'Revival Herb': 2800, 'HP Up': 10000, 'Protein': 10000, 'Iron': 10000, 'Calcium': 10000, 'Zinc': 10000, 'Carbos': 10000, 'PP Up': 10000, 'Ability Capsule': 100000}   # (Bulbapedia's prices, sources/paldea; Mints $20,000)
 STOCK_LEFT_OFF = set()
 
 

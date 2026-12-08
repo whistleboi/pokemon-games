@@ -39,7 +39,7 @@ else:
     pb = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pb)
     pb.STOCK_LEFT_OFF.clear()
-    for shelf in [pb._DELIBIRD_ALL + pb._DELIBIRD_CITY["MESAGOZA"] + pb._DELIBIRD_CITY["LEVINCIA"], pb._CHANSEY]:
+    for shelf in [pb._DELIBIRD_ALL + pb._DELIBIRD_CITY["MESAGOZA"] + pb._DELIBIRD_CITY["LEVINCIA"] + pb._DELIBIRD_CITY["CASCARRAFA"], pb._CHANSEY]:
         pb._stock(shelf)
     check(not pb.STOCK_LEFT_OFF, f"nothing left off the shelves {sorted(pb.STOCK_LEFT_OFF)}")
 NEW = list(itemlib.MINTS) + ["BOTTLE_CAP", "ABILITY_CAPSULE", "SWEET_APPLE", "TART_APPLE", "ABILITY_SHIELD", "ADRENALINE_ORB",
@@ -166,4 +166,30 @@ b = _trainer([me], [_mon(26)])
 before = b.ab(me)
 lines = b._ability_move("GASTRO-ACID", b.opponent_pokemon, me, "Foe", "Me")
 check(b.ab(me) == before and any("Ability Shield" in x for x in lines), f"Ability Shield: Gastro Acid fails {lines}")
+
+print("4) Cascarrafa's shelf (12-07): Absorb Bulb, Luminous Moss, Snowball, Utility Umbrella, Mirror Herb, Psychic Seed")
+NEW5 = ["ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "UTILITY_UMBRELLA", "MIRROR_HERB", "PSYCHIC_SEED"]
+bad = [k for k in NEW5 if not (itemlib.known(k) and itemlib.describe(k) and itemlib.holdable(k))]
+check(not bad, f"six more items, each with words, holdable {bad}")
+for item, move, stat in (("ABSORB_BULB", "WATER-GUN", "SPATK"), ("LUMINOUS_MOSS", "WATER-GUN", "SPDEF"), ("SNOWBALL", "POWDER-SNOW", "ATTACK"),
+                         ("CELL_BATTERY", "THUNDER-SHOCK", "ATTACK")):
+    me = _mon(25, item=item)
+    b = _trainer([me], [_mon(26)])
+    lines = b.held_after_hit(b.opponent_pokemon, me, move, 5, b._hp(me), 1.0)
+    check(b.stages(me).get(stat) == 1 and me.held_item is None, f"{item}: hit by {move}, {stat} +1, used up {lines}")
+    me = _mon(25, item=item)
+    b = _trainer([me], [_mon(26)])
+    b.held_after_hit(b.opponent_pokemon, me, "TACKLE", 5, b._hp(me), 1.0)
+    check(me.held_item == item, f"{item}: a Tackle leaves it")
+me = _mon(25, item="UTILITY_UMBRELLA")
+b = _trainer([me], [_mon(26)])
+b.weather = "RAIN"
+check(b._weather_mult("WATER", b.opponent_pokemon, me) == 1.0 and b._weather_mult("FIRE", me, b.opponent_pokemon) == 1.0
+      and b._weather_mult("WATER", b.opponent_pokemon, b.opponent_pokemon) == 1.5, "Utility Umbrella: rain leaves its holder's moves and the moves at it as they are")
+me = _mon(25, item="MIRROR_HERB")
+b = _trainer([me], [_mon(26)])
+lines = b.change_stages(b.opponent_pokemon, [["ATTACK", 2]])
+check(b.stages(me).get("ATTACK") == 2 and me.held_item is None and any("Mirror Herb" in x for x in lines), f"Mirror Herb: copies the foe's +2 Attack, used up {lines}")
+b.change_stages(b.opponent_pokemon, [["SPEED", 1]])
+check(b.stages(me).get("SPEED", 0) == 0, "once only")
 print(f"##### {fails} failures")

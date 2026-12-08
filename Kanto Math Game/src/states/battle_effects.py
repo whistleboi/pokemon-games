@@ -225,6 +225,11 @@ class MoveEffects:
             st[stat] = new
             lines.append(f"{label}'s {name} {(RISE if n > 0 else FALL)[min(3, abs(n))]}")
         lines += self.ability_after_drop(mon, by_foe, dropped)  # Defiant, Competitive
+        rose = [[s, n] for s, n in changes if n > 0 and s in st]
+        foe = self._foe_of(mon) if rose and hasattr(self, "_foe_of") else None
+        if foe is not None and hasattr(self, "held") and self.held(foe) == "MIRROR_HERB" and self._hp(foe) > 0:
+            self.consume_held(foe)   # (a Mirror Herb: the foe copies those rises, used up - Gen 9)
+            lines += [f"{self._label(foe)} used its Mirror Herb!"] + self.change_stages(foe, rose)
         return lines + (self.held_after_stat_drop(mon) + self.held_eject_pack(mon) if dropped else [])  # (a White Herb, an Eject Pack)
 
     # ------------------------------------------------------------------ before moving

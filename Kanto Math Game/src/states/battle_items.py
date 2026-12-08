@@ -38,6 +38,8 @@ STATUS_BERRIES = {"CHERI_BERRY": ("paralysis",), "CHESTO_BERRY": ("sleep",), "PE
                   "RAWST_BERRY": ("burn",), "ASPEAR_BERRY": ("freeze",)}
 SEEDS = {"GRASSY_SEED": ("grassy", "DEFENSE"), "MISTY_SEED": ("misty", "SPDEF"),   # (12-02: Gen 7's terrain seeds -
          "ELECTRIC_SEED": ("electric", "DEFENSE"), "PSYCHIC_SEED": ("psychic", "SPDEF")}   #  its terrain up: +1, used up)
+HIT_BOOST = {"CELL_BATTERY": ("ELECTRIC", "ATTACK"), "ABSORB_BULB": ("WATER", "SPATK"), "LUMINOUS_MOSS": ("WATER", "SPDEF"),
+             "SNOWBALL": ("ICE", "ATTACK")}   # (held: hit by a move of the type -> that stat +1, used up)
 STAT_WORD = {"ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
 
 
@@ -231,9 +233,11 @@ class HeldItemEffects:
             self._get_item(attacker, "STICKY_BARB")
             lines.append(f"The Sticky Barb stuck to {self._label(attacker)}!")
         survived = damage < defender_hp and self._hp(defender) > 0
-        if survived and self.held(defender) == "CELL_BATTERY" and                 str(self.held_move_type(attacker, name, movelib_info(self, name)).get("type") or "").upper() == "ELECTRIC":
-            self.consume_held(defender)   # (an Electric move hit it: Attack +1, used up - Gen 5)
-            lines += [f"{self._label(defender)} used its Cell Battery!"] + self.change_stages(defender, [["ATTACK", 1]])
+        _hb = HIT_BOOST.get(self.held(defender) or "")
+        if survived and _hb and str(self.held_move_type(attacker, name, movelib_info(self, name)).get("type") or "").upper() == _hb[0]:
+            _nm = self.held(defender).replace("_", " ").title()   # (a move of its type hit it: the stat +1, used up - the
+            self.consume_held(defender)                            #  Cell Battery Gen 5, the Absorb Bulb, Luminous Moss, Snowball)
+            lines += [f"{self._label(defender)} used its {_nm}!"] + self.change_stages(defender, [[_hb[1], 1]])
         if survived and eff > 1 and self.held(defender) == "WEAKNESS_POLICY":   # (hit super-effectively: Attack and
             self.consume_held(defender)                                           #  Sp. Atk +2, used up - Gen 6)
             lines += [f"{self._label(defender)} used its Weakness Policy!"] + self.change_stages(defender, [["ATTACK", 2], ["SPATK", 2]])

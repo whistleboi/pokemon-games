@@ -878,9 +878,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return {"WATER": 1.5, "FIRE": 0.0}.get(attack_type, 1.0)
         return 1.0
 
-    def _weather_mult(self, attack_type, defender):
+    def _weather_mult(self, attack_type, defender, attacker=None):
         if not self.weather:
             return 1.0
+        if self.weather in ("RAIN", "SUN", "HARSH_SUN", "HEAVY_RAIN") and any(   # (a Utility Umbrella: rain and sun leave its
+                m is not None and (getattr(self, "held", None) and self.held(m)) == "UTILITY_UMBRELLA" for m in (attacker, defender)):
+            return 1.0                                                         #  holder's moves, and moves at it, as they are)
         mult = self._weather_type_mult(attack_type)
         defender_types = defender.types if defender else []
         if (self.weather == "STRONG_WINDS" and "FLYING" in defender_types
@@ -1998,7 +2001,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.ability_wonder_guard(attacker, defender, eff):
             return 0, lines + [f"{def_label}'s Wonder Guard!", f"It doesn't affect {def_label}...",
                                "Only super-effective moves can hit it!"], False
-        weather_mult = self.mv_weather_mult(name, self._weather_mult(d["type"], defender))
+        weather_mult = self.mv_weather_mult(name, self._weather_mult(d["type"], defender, attacker))
         if self.ab(attacker) == "MEGASOL" and self.move_weather(attacker) == "SUN":   # (Mega Sol: always as in harsh sunlight)
             weather_mult = self.mv_weather_mult(name, {"FIRE": 1.5, "WATER": 0.5}.get(d["type"], 1.0))
         lines += self.mv_before_hit(attacker, defender, name, d, att_label, def_label)  # (Brick Break's screens...)

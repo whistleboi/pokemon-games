@@ -1731,6 +1731,64 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Iono: Whoa! Your battling's so shocking, my chat can't keep up!",
                                     "Iono: Here's the Electric Badge - and my TM, Volt Switch. Thanks for watching, everyone!"],
                      "player_lost": ["Iono: And that's the stream! Come back for a rematch - my viewers want one!"]}}},
+    "paldea_kofu_hugo": {"flag": "pd_kofu_hugo", "heal": True,   # (Kofu's Gym Test at Porto Marinada: his Gym Trainer first, 12-07)
+                         "lines": ["Kofu: My wallet! You're a lifesaver, kiddo!",
+                                   "Kofu: But a Gym Test's a Gym Test. Show me what you've got against my Gym Trainer first!"], "battle": {
+        "name": "Gym Trainer Hugo", "class": "PKMN_TRAINER", "sprite": "b2_fisherman.png", "team": [419, 692], "levels": [28, 28],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Hugo: Washed right out! Go on, Kofu's waiting."],
+                     "player_lost": ["Hugo: Ha! Heal up and come back, Kofu's still at the market."]}}},
+    "paldea_kofu": {"flag": "pd_kofu", "heal": True,   # (Cascarrafa's Gym Leader on the court, after the auction: 12-07)
+                    "lines": ["Kofu: The wakame's in the pot, and now it's time for the main course!",
+                              "Kofu: I'm Kofu, Cascarrafa's Gym Leader. Let's make this battle a feast!"], "battle": {
+        "name": "Kofu", "class": "GYM_LEADER", "sprite": "kofu.png", "team": [976, 961, 740], "levels": [29, 29, 30],
+        "tera": [None, None, "WATER"], "badge_reward": "WATER", "is_boss_battle": True, "rewards": {"balls": 5, "TM022": 1},
+        "dialogue": {"player_won": ["Kofu: Now THAT was a full-course battle! I'm stuffed!",
+                                    "Kofu: Here's the Water Badge - and my TM, Chilling Water. You earned every bite!"],
+                     "player_lost": ["Kofu: Too soon out of the oven, kiddo! Come back when you're cooked through."]}}},
+    "paldea_youssef": {"flag": "pd_youssef", "heal": True,   # (the Navi base's gate: Atticus's friend tries to stop you, 12-07)
+                       "lines": ["Youssef: Hey! You're the one who sent that note? Atticus's crew isn't going down!",
+                                 "Youssef: You'll have to get past me first!"], "battle": {
+        "name": "Youssef", "class": "PKMN_TRAINER", "sprite": "b2_youngster.png", "team": [316, 944], "levels": [30, 31],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Youssef: Ugh... Fine, go in. But the crew won't make it easy!"],
+                     "player_lost": ["Youssef: Ha! Turn around and go home!"]}}},
+    "paldea_atticus": {"flag": "pd_atticus_1", "heal": True, "battle": {   # (the Navi Squad's boss, after the Star Barrage: 12-07)
+        "name": "Atticus", "class": "BOSS", "sprite": "atticus.png", "team": [435, 89, 966], "levels": [32, 32, 33], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Atticus: Alas... my verses falter.", "Atticus: Then hear the final stanza - Starmobile, rise!"],
+                     "player_lost": ["Atticus: The poem ends here. Return when your spirit is stronger."]}}},
+    "paldea_navi_starmobile": {"flag": "pd_atticus", "battle": {   # (his Starmobile, the Navi Squad's Revavroom, Tera Poison)
+        "name": "Navi Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [32], "tera": ["POISON"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM102": 1},
+        "dialogue": {"player_won": ["The Starmobile coughed out a cloud of smoke and stopped!", "Atticus: ...Defeated. The Navi Squad bows.",
+                                    "Atticus: Take Gunk Shot. Let it remind you of this day.",
+                                    "(Your phone buzzes.) Cassiopeia: The Poison crew's base is down. Three down, two to go."],
+                     "player_lost": ["Atticus: The poison lingers. Come again when you've recovered."]}}},
+    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
+        "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Great Tusk smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
+                     "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
+    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
+        "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
+                                    "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Arven: I'll mark the last Titan on your map. Thanks, really."],
+                     "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
+    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
+        "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Iron Treads smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
+                     "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
+    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
+        "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
+                                    "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Arven: I'll mark the last Titan on your map. Thanks, really."],
+                     "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},
