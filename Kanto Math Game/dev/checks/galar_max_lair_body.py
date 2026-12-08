@@ -190,5 +190,30 @@ check(not itemlib.use_ability_item(g, mk(25), "ABILITY_CAPSULE")[0] if len(ablib
 lax = mk(143); lax.ability_slot = 0
 ok, line = itemlib.use_ability_item(g, lax, "ABILITY_CAPSULE")
 check(ok and lax.ability_slot == 1, f"the Capsule: Snorlax's other usual Ability ({line})")
+
+print("9) Max Honey; the Rusted Sword and Shield")
+pika = mk(25); pika.current_hp = 0
+ok, _l = itemlib.medicine_effect("MAX_HONEY", pika)
+check(ok and pika.current_hp == pika.get_max_hp(), "Max Honey: revived with all its HP")
+check(itemlib.holdable("RUSTED_SWORD") and itemlib.holdable("RUSTED_SHIELD"), "the Rusted Sword and Shield can be held")
+for pid, item, move, kinds in ((888, "RUSTED_SWORD", "BEHEMOTH-BLADE", ["FAIRY", "STEEL"]), (889, "RUSTED_SHIELD", "BEHEMOTH-BASH", ["FIGHTING", "STEEL"])):
+    z = mk(pid); z.level = 70; z.moves = ["IRON-HEAD", "CRUNCH"]; z.current_hp = z.get_max_hp(); z.held_item = item
+    story.inventory[item] = 1
+    atk = z.stat_value("ATTACK")
+    story.player_team = [z]
+    b = WildBattleState(g, mk(143), story.current_area_key)
+    g.change_state(b)
+    seen = drive(b, 400)
+    check(z.types == kinds and z.moves[0] == move and z.stat_value("ATTACK") > atk and any("Crowned" in l for l in seen),
+          f"{z.display_name}: {kinds}, {move}, Attack {atk} -> {z.stat_value('ATTACK')}")
+    check(os.path.exists(os.path.join(g.assets.mega_sprites_dir, f"{pid}_crowned.png")), "  with its own picture")
+    b.player_won = True; b.exit_battle()
+    check(z.types != kinds and z.moves[0] == "IRON-HEAD" and z.stat_value("ATTACK") == atk and z.held_item == item,
+          f"  itself again after the battle, still holding the {item.replace('_', ' ').title()}")
+z = mk(888); z.moves = ["IRON-HEAD"]
+story.player_team = [z]
+b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
+check(z.types == ["FAIRY"] and z.moves == ["IRON-HEAD"], "Zacian holding nothing: its Hero form")
+b.player_won = True; b.exit_battle()
 story.player_team = real
 print(f"##### {len(fails)} failures")

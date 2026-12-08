@@ -44,6 +44,7 @@ MEDICINE = {
     "RAGECANDYBAR": {"cure": "all", "price": 300, "text": "Mahogany Town's famous candy. Cures any status condition."},   # (its Saturday prize)
     "REVIVE": {"revive": 0.5, "price": 2000, "text": "Revives a fainted Pokemon with half its HP."},
     "MAX_REVIVE": {"revive": 1.0, "price": 4000, "text": "Revives a fainted Pokemon with all its HP."},
+    "MAX_HONEY": {"revive": 1.0, "price": 8000, "text": "Sweet honey that revives a fainted Pokemon and fully restores its HP."},   # (Galar's Max Raid dens; 12-07)
     "RARE_CANDY": {"price": 10000, "text": "Raises a Pokemon's level by one."},
     # Berries that heal (Hoenn's berry patches, Jordan 11-12): used from the Berries pocket, in or out of battle
     # (no price here: the shops' berry price stands)
@@ -127,7 +128,9 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
+HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+        "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
+        "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
         "BLACK_GLASSES": {"price": 1000, "text": "Give it to a Pokemon to hold: its Dark-type moves hit harder."},   # (FireRed: the Rocket Hideout, 11-14)
         "LEFTOVERS": {"price": 4000, "text": "Held: its holder gets back a little HP at the end of every turn."},   # (FireRed: hidden under Route 12's Snorlax, 11-14)
@@ -458,6 +461,18 @@ def use_vitamin(pokemon, item):
     return True, f"{pokemon.display_name}'s {label} rose!"
 
 
+# The Crowned forms (Galar, 12-07, Jordan "make ... the Rusted Sword and Shield work"): Zacian holding the Rusted Sword /
+# Zamazenta holding the Rusted Shield takes its Crowned form as it enters a battle (Sword / Shield's stats and types; its
+# Iron Head becomes Behemoth Blade / Bash), and is itself again after. Pictures: sprites/pokemon/mega/<id>_crowned.png
+# (dev/builders/import_crowned_sprites.py). (species, item): a battle form, as mega_forms.json's.
+CROWNED = {(888, "RUSTED_SWORD"): {"form": "crowned", "name": "CROWNED ZACIAN", "types": ["FAIRY", "STEEL"], "move": "BEHEMOTH-BLADE",
+                                   "stats": {"HP": 92, "ATTACK": 170, "DEFENSE": 115, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 115, "SPEED": 148},
+                                   "sprite": "888_crowned.png"},
+           (889, "RUSTED_SHIELD"): {"form": "crowned", "name": "CROWNED ZAMAZENTA", "types": ["FIGHTING", "STEEL"], "move": "BEHEMOTH-BASH",
+                                    "stats": {"HP": 92, "ATTACK": 130, "DEFENSE": 145, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 145, "SPEED": 128},
+                                    "sprite": "889_crowned.png"}}
+
+
 # Ability items (Galar, 12-07: the Max Lair's Ability Patch, Jordan "make the Ability Patch work"): the Capsule swaps a
 # Pokemon between its species' two usual abilities; the Patch gives it its hidden one (Sword / Shield: one way only).
 ABILITY_ITEMS = {"ABILITY_CAPSULE": {"price": 10000, "text": "Swaps a Pokemon between its species' two usual Abilities."},
@@ -539,10 +554,7 @@ OTHER_TEXT = {
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "CATCHING_CHARM": "A charm that makes a critical capture, a ball that shakes just once, happen more often.",
     "ELECTRIC_SEED": "Held, it raises its holder's Defense once on Electric Terrain. Used up.",
-    "MAX_HONEY": "Sweet honey that revives a fainted Pokemon and fully restores its HP.",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cooked into Max Soup, they can let a Pokemon Gigantamax.",
-    "RUSTED_SHIELD": "A worn old shield from the forest. Held by Zamazenta, it takes on its Crowned Shield form.",
-    "RUSTED_SWORD": "A worn old sword from the forest. Held by Zacian, it takes on its Crowned Sword form.",
     "TERRAIN_EXTENDER": "Held, it makes the terrain its holder sets up last 8 turns instead of 5.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
     "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
