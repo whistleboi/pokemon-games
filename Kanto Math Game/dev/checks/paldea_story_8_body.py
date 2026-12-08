@@ -75,6 +75,13 @@ _want = _figs.looks("paldea")
 _have = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
 _miss = sorted(k for k, v in _want.items() if _have.get(k) != v)
 check(not _miss, f"every Paldea person has their own look ({len(_want)}; missing {_miss[:5]})")
+# Every Paldea area's wild pools are where the game looks them up: the area file's top level (12-08: 19 sat inside
+#  STORY_PROGRESSION, so from Area Two on nothing was wild)
+_ad = json.load(open("assets/paldea_area_data.json", encoding="utf-8"))
+_bad = sorted({v for k, a in _ad["STORY_PROGRESSION"].items() if k.startswith(("PALDEA_", "INLET", "CABO")) and isinstance(a, dict)
+               for f, v in a.items() if f.endswith("pool_percentages") and isinstance(v, str) and not _ad.get(v)})
+_inside = sorted(k for k in _ad["STORY_PROGRESSION"] if k.endswith("_PERCENTAGES"))
+check(not _bad and not _inside, f"Paldea's wild pools all found at the top level (missing {_bad[:5]}, inside {_inside[:5]})")
 gs_write_save(8)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

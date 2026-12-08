@@ -832,7 +832,7 @@ _add(LP, 76, 46, {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
 _add(LP, 76, 45, {"text": "Shop", "action": "SHOP", "_look": CLERK})
 _add(LP, 78, 46, [
     _ev("Nemona", NEMONA, "paldea_lp", ["pd_legend", "not:pd_lp"]),
-    _say("Nemona", "Nemona: Mesagoza's up the road - the Academy's right at the top of the town! (Batch 1.)",
+    _say("Nemona", "Nemona: Mesagoza's up the road - the Academy's right at the top of the town!",
          _look=NEMONA, condition=["pd_lp"]),
 ])
 
@@ -902,8 +902,7 @@ AC["scenes"] = [
     {"trigger": {"zone": _zone(AC, 47, 106, 6)}, "condition": ["pd_star_2", "not:pd_star_done"], "flag": "pd_star_done",
      "call": ["(The Grunts scramble off down the stairs.)"],
      "cast": [_cast(AC, "pd_nemona.png", (47, 108),
-                    ["Nemona: A Pokemon's Tera Type isn't always its usual type, you know. And charge your Tera Orb at a "
-                     "Pokemon Center after you use it!",
+                    ["Nemona: A Pokemon's Tera Type isn't always its usual type, you know. You can use your Tera Orb once in each battle!",
                      "Nemona: Team Star are students who skip class and cause trouble. Even the teachers don't know what "
                      "to do about them..."], stay=True),
               _cast(AC, "pd_penny.png", (47, 100), ["Penny: ...Th-thanks."], leave=[47, 86]),
@@ -1302,7 +1301,7 @@ for _g in ("east", "west"):
         {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
          "condition": ["pd_cassiopeia_1", "not:pd_segin_barrage"], "event": {
              "lines": ["Grunt: You wanna raid our base? Then it's a Star Barrage!",
-                       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"],
+                       "Grunt: Your team versus 30 of ours - you've got ten minutes. Go!"],
              "barrage": SEGIN_BARRAGE}},
         _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:kx_punk_m.png",
              condition=["pd_segin_barrage"])])
@@ -1447,7 +1446,7 @@ for _g, (_gr, _pl) in enumerate(((_SCH["event_npc_ajito_honoo_010_sitappa_d"], _
         {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
          "condition": ["pd_cassiopeia_1", "not:pd_schedar_barrage"], "event": {
              "lines": ["Grunt: You're here to raid us? Then it's a Star Barrage!",
-                       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+                       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
              "barrage": SCHEDAR_BARRAGE}},
         _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:kx_punk_f.png", condition=["pd_schedar_barrage"])])
 _MP = _SCH["event_pos_ajito_honoo_030_player"]
@@ -1567,7 +1566,7 @@ _add(NB, *NAVI_GRUNT, [
     {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
      "condition": ["pd_youssef", "not:pd_navi_barrage"], "event": {
          "lines": ["Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
-                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+                   "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": NAVI_BARRAGE}},
     _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:kx_punk_m.png", condition=["pd_navi_barrage"])])
 NB.setdefault("scenes", []).extend([
@@ -1887,9 +1886,9 @@ _add(MD["rooms"]["gym"], 15, 8, [
          _look=CLERK, condition=["pd_larry_signup", "not:pd_larry"]),
     _say("Receptionist", "Receptionist: Congratulations on the Normal Badge!", _look=CLERK, condition=["pd_larry"])])
 for _who, _sh, (_x, _n), _ek, _fl in (
-        ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_medali_1"),
-        ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_medali_2"),
-        ("Adara", "sheet:kx_ace_f.png", (2020.1, 3204.5), "paldea_medali_adara", "pd_medali_3")):
+        ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_larry_hint_1"),
+        ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_larry_hint_2"),
+        ("Adara", "sheet:kx_ace_f.png", (2020.1, 3204.5), "paldea_medali_adara", "pd_larry_hint_3")):
     _add(MD, *_w6("MEDALI", _x, _n), [
         _say(_who, "%s: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!" % _who, _look=_sh,
              condition=["not:pd_larry_signup"]),
@@ -2072,7 +2071,7 @@ _add(RB, *RUCHBAH_GRUNT, [
     {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
      "condition": ["pd_cassiopeia_1", "not:pd_ruchbah_barrage"], "event": {
          "lines": ["Grunt: You're raiding the Fairy crew? Then it's a Star Barrage!",
-                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+                   "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": RUCHBAH_BARRAGE}},
     _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:kx_punk_m.png", condition=["pd_ruchbah_barrage"])])
 RB.setdefault("scenes", []).extend([
@@ -2107,7 +2106,7 @@ _add(CB, *CAPH_GRUNT, [
     {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
      "condition": ["pd_cassiopeia_1", "not:pd_caph_barrage"], "event": {
          "lines": ["Grunt: You're taking on the Fighting crew? Then it's a Star Barrage!",
-                   "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+                   "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": CAPH_BARRAGE}},
     _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:kx_punk_f.png", condition=["pd_caph_barrage"])])
 CB.setdefault("scenes", []).extend([

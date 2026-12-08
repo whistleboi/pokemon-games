@@ -232,3 +232,21 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Tulip at the observatory: Farigiraf, Gardevoir, Espathra, Florges (Tera Psychic), Lv44/44/44/45. She gives the Psychic Badge and TM120 Psychic.
 - The Ruchbah and Caph bases: the grunt at the gate starts the file's Star Barrage (Fairy: 30 Pokemon, Lv30-40; Fighting: 30, Lv40-50; paldea_star_barrage_fairy/_fighting.json). Then the boss battles you, then their Starmobile (Revavroom Lv50, Tera Fairy / Lv56, Tera Fighting). Ortega gives TM079 Dazzling Gleam and Eri TM167 Close Combat. Cassiopeia's LP comes after each, as region-paldea's cleanup did for the first three bases: 8,000 and 9,000, our numbers on the same steps (check against Scarlet). Not built: the bosses' flashback scenes, the finale gathering at the Ruchbah base, Rika and Poppy.
 - Ortega's team: Azumarill, Wigglytuff, Dachsbun (Lv50/50/51). Eri's: Toxicroak, Passimian, Lucario, Annihilape (Lv55/55/55/56). Both from Bulbapedia's pages. Moves are level-up moves.
+
+## The Encyclopedia's findings (12-08, main f78940dd8; notes encyclopedia-paldea-oddities.md)
+- Fixed 12-08 (region-paldea):
+  - The wild pools from Area Two on sat inside STORY_PROGRESSION, so those areas had no wild Pokemon; they are moved to the top level, and paldea_story_8 checks it.
+  - Medali's hint students had their own flags renamed to pd_larry_hint_1-3; they shared pd_medali_1-3 with item balls.
+  - The side Journal entries now follow pd_arven_met / pd_star_done, which the walked story sets.
+  - The barrage grunts now say "your team", Nemona's Tera Orb line says once per battle, Los Platos's "(Batch 1.)" is gone, and the new-game intro uses {academy}.
+- Sent to paldea-2: Gen 9 species read as Scarlet's internal numbers on trainers (Silvia's Koraidon, Ting-Lu, Iron Valiant, Gholdengo); duplicate TM balls across overlapping maps; raw [VAR] codes in two trainer lines.
+- Kept as Scarlet has it: the Titans open in any order once the Treasure Hunt starts; the Quaking Earth Titan is Lv45, as in Scarlet.
+- Not built, to verify at the end:
+  - The Titan dens give Poke Balls, not Herba Mystica (the Journal names Herba Mystica as the reward).
+  - Battles show the map person's name: Iono's fans as "Passerby", Hugo as "Kofu", the Starmobiles as their boss, the dens as "Arven".
+  - The Treasure Eatery's meal falls back to the family restaurant's.
+  - pd_legend isn't read for riding: only pd_ride_climb is.
+  - Towns keep area level 7, the town default: Artazon, the Segin base, Medali and Montenevera.
+  - Empty rooms: the Academy's School Store and Schoolyard, and Nemona's house. Sign-up lines point at a front desk with no one at it.
+  - Old menu-era exits remain in STORY_PROGRESSION route menus: West Three, Glaseado and Dalizapa list Asado Desert and Porto Marinada, and Los Platos's TRAVEL row points at SOUTH_PROVINCE_AREA_3.
+  - Route 1's old on_enter Arven battle needs met_nemona, which nothing sets: menu-era, unused on the walked map.

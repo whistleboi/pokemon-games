@@ -110,7 +110,7 @@ check(talk(t, "Receptionist") and flags.get("pd_larry_signup") and "secret" in h
 t, k = go_to(MD, "Santiago", at=(46, 70))
 check(k is not None and talk(t, "Santiago"), f"Santiago ({k}) {said[:1]}")
 battle([(206, 34)])
-check(flags.get("pd_medali_1"), f"beat Santiago for his hint {said[-2:]}")
+check(flags.get("pd_larry_hint_1"), f"beat Santiago for his hint {said[-2:]}")
 for who, spot, word in (("Menu board", (63, 35), "rice balls"), ("Squawkabilly", (78, 43), "medium"),
                         ("Grate", (35, 38), "fire blast")):
     t, k = go_to(MD, who, at=spot)

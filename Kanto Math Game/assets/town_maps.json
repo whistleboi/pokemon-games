@@ -2730537,7 +2730537,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Nemona: Mesagoza's up the road - the Academy's right at the top of the town! (Batch 1.)"
+       "Nemona: Mesagoza's up the road - the Academy's right at the top of the town!"
       ]
      },
      "_look": "sheet:pd_nemona.png",
@@ -2739970,7 +2739970,7 @@
       ],
       "to": "player",
       "lines": [
-       "Nemona: A Pokemon's Tera Type isn't always its usual type, you know. And charge your Tera Orb at a Pokemon Center after you use it!",
+       "Nemona: A Pokemon's Tera Type isn't always its usual type, you know. You can use your Tera Orb once in each battle!",
        "Nemona: Team Star are students who skip class and cause trouble. Even the teachers don't know what to do about them..."
       ],
       "stay": true
@@ -2761171,7 +2761171,7 @@
      "event": {
       "lines": [
        "Grunt: You wanna raid our base? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"
+       "Grunt: Your team versus 30 of ours - you've got ten minutes. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2761481,7 +2761481,7 @@
      "event": {
       "lines": [
        "Grunt: You wanna raid our base? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - you've got ten minutes. Go!"
+       "Grunt: Your team versus 30 of ours - you've got ten minutes. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2790880,7 +2790880,7 @@
      "event": {
       "lines": [
        "Grunt: You're here to raid us? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2791074,7 +2791074,7 @@
      "event": {
       "lines": [
        "Grunt: You're here to raid us? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2818381,7 +2818381,7 @@
      "event": {
       "lines": [
        "Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2830910,7 +2830910,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_ace_f.png",
      "event": {
-      "flag": "pd_medali_2",
+      "flag": "pd_larry_hint_2",
       "heal": true,
       "lines": [
        "Gisela: A hint? You'll have to earn it!"
@@ -2830941,7 +2830941,7 @@
      "_from_event": "paldea_medali_gisela",
      "condition": [
       "pd_larry_signup",
-      "not:pd_medali_2"
+      "not:pd_larry_hint_2"
      ]
     },
     {
@@ -2830954,7 +2830954,7 @@
      },
      "_look": "sheet:kx_ace_f.png",
      "condition": [
-      "pd_medali_2"
+      "pd_larry_hint_2"
      ]
     }
    ],
@@ -2831113,7 +2831113,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_ace_f.png",
      "event": {
-      "flag": "pd_medali_3",
+      "flag": "pd_larry_hint_3",
       "heal": true,
       "lines": [
        "Adara: Let's battle! Winner gets a clue!"
@@ -2831146,7 +2831146,7 @@
      "_from_event": "paldea_medali_adara",
      "condition": [
       "pd_larry_signup",
-      "not:pd_medali_3"
+      "not:pd_larry_hint_3"
      ]
     },
     {
@@ -2831159,7 +2831159,7 @@
      },
      "_look": "sheet:kx_ace_f.png",
      "condition": [
-      "pd_medali_3"
+      "pd_larry_hint_3"
      ]
     }
    ],
@@ -2831444,7 +2831444,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_schoolboy.png",
      "event": {
-      "flag": "pd_medali_1",
+      "flag": "pd_larry_hint_1",
       "heal": true,
       "lines": [
        "Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"
@@ -2831476,7 +2831476,7 @@
      "_from_event": "paldea_medali_santiago",
      "condition": [
       "pd_larry_signup",
-      "not:pd_medali_1"
+      "not:pd_larry_hint_1"
      ]
     },
     {
@@ -2831489,7 +2831489,7 @@
      },
      "_look": "sheet:kx_schoolboy.png",
      "condition": [
-      "pd_medali_1"
+      "pd_larry_hint_1"
      ]
     }
    ]
@@ -2852264,7 +2852264,7 @@
      "event": {
       "lines": [
        "Grunt: You're raiding the Fairy crew? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"
       ],
       "barrage": {
        "count": 30,
@@ -2852811,7 +2852811,7 @@
      "event": {
       "lines": [
        "Grunt: You're taking on the Fighting crew? Then it's a Star Barrage!",
-       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+       "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"
       ],
       "barrage": {
        "count": 30,
