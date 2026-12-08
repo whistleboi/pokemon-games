@@ -2553282,7 +2553282,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "flag": "hi_rq61_task",
       "lines": [
@@ -2553298,7 +2553298,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "world": "hisui_requests",
       "take": {
@@ -2553329,7 +2553329,7 @@
        "Choy: Three Honey Cake for Tao Hua, please!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq61_task",
       "not:hi_rq61_done",
@@ -2553344,7 +2553344,7 @@
        "Choy: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq61_done"
      ]
@@ -2553682,7 +2553682,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "flag": "hi_rq43_task",
       "lines": [
@@ -2553698,7 +2553698,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "world": "hisui_requests",
       "take": {
@@ -2553729,7 +2553729,7 @@
        "Choy: Three Bean Cake for Tao Hua, please!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq43_task",
       "not:hi_rq43_done",
@@ -2553744,7 +2553744,7 @@
        "Choy: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq43_done"
      ]
@@ -2554218,7 +2554218,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "flag": "hi_rq23_task",
       "lines": [
@@ -2554233,7 +2554233,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "world": "hisui_requests",
       "take": {
@@ -2554264,7 +2554264,7 @@
        "Choy: Three Grain Cake for Tao Hua, please!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq23_task",
       "not:hi_rq23_done",
@@ -2554279,7 +2554279,7 @@
        "Choy: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq23_done"
      ]
@@ -2554646,7 +2554646,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "flag": "hi_rq71_task",
       "lines": [
@@ -2554662,7 +2554662,7 @@
     {
      "text": "Choy",
      "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "event": {
       "world": "hisui_requests",
       "take": {
@@ -2554693,7 +2554693,7 @@
        "Choy: Three Mushroom Cake for Tao Hua, please!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq71_task",
       "not:hi_rq71_done",
@@ -2554708,7 +2554708,7 @@
        "Choy: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_villager_m.png",
+     "_look": "sheet:hi_choy.png",
      "condition": [
       "hi_rq71_done"
      ]

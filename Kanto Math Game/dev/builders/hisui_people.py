@@ -140,6 +140,8 @@ def main():
     hisui_recolour.main(out)
     import hisui_wardens   # (the ten wardens from the clan bases 7 / 8, Jordan 12-01)
     hisui_wardens.main()
+    import hisui_gemini   # (Jordan's own Gemini sheets, 12-08: Kamado, Mai, Arezu, Choy - over the older stand-ins above)
+    hisui_gemini.main(out)
     print("wrote %d Zender + Jordan's + %d Apotheosis sheets%s" % (len(ZENDER) + len(JORDAN) - len(bad), len(APOTHEOSIS),
                                                         ("; failed: " + "; ".join(bad)) if bad else ""))
 
