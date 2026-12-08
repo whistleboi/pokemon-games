@@ -56,8 +56,18 @@ desk = [c for p in tm["WYNDON"]["rooms"]["stadium"]["people"] if isinstance(p, l
         if isinstance(c, dict) and (c.get("event") or {}).get("world") == "galar_cup"]
 check(len(desk) == 1 and desk[0]["condition"] == ["beat_galar_champion"], "Wyndon Stadium's receptionist runs it")
 
-print("3) the bracket")
+print("3) League Cards, the bracket, an invitation")
 F.update({"beat_galar_champion": True, cup.OPEN: True})
+check(cup.cards(g) == ["Hop"], f"the post-game story's end: only Hop's rare card yet ({cup.cards(g)})")
+spec = [n for _ in range(30) for n in cup.draw(g) if names[n]]
+check(set(spec) <= {"Hop"}, f"  so no other special Trainer enters ({sorted(set(spec))})")
+F.update({k: True for ks in cup.CARDS.values() for k in ks})
+check(sorted(cup.cards(g)) == special, "every rare card: all eleven")
+from src.world import story_events as _se
+won_card = [k for k, e in _se.EVENTS.items() if k.startswith("galar_pg_") and "rare League Card" in str(e)]
+check(len(won_card) == 13, f"the post-game events hand them over: 8 stadiums, Bede, Piers, Hop (two versions), Marnie ({len(won_card)})")
+inv = [cup.draw(g, "Marnie") for _ in range(30)]
+check(all(o[2] == "Marnie" and o.count("Marnie") == 1 and len(set(o)) == 3 for o in inv), "invite Marnie: you meet her in the final")
 bad = []
 for _ in range(60):
     opp = cup.draw(g)
@@ -67,9 +77,12 @@ check(not bad, f"60 draws: three different entrants each {bad[:2]}")
 finals = [cup.draw(g)[2] for _ in range(60)]
 check(sum(1 for n in finals if names[n]) >= 50, f"the final is nearly always a special Trainer (the stronger side wins: {sum(1 for n in finals if names[n])}/60)")
 info = cup.battle_info(g, {"round": 1, "opponents": ["Leon", "Piers", "Yue"]})
-check(info["battle_options"] == {"power_spot": True, "foe_dynamax": True} and info["is_boss_battle"], "Leon: a Power Spot, he Gigantamaxes")
+check(info["battle_options"] == {"power_spot": True, "foe_dynamax": True, "foe_dynamax_slot": 4} and info["is_boss_battle"],
+      "Leon: a Power Spot, he Gigantamaxes his last")
 info = cup.battle_info(g, {"round": 2, "opponents": ["Leon", "Piers", "Yue"]})
 check("foe_dynamax" not in info["battle_options"], "Piers doesn't")
+info = cup.battle_info(g, {"round": 1, "opponents": ["Hop", "Piers", "Yue"]})
+check(info["battle_options"].get("foe_dynamax_slot") == 3 and info["team"][3] == 823, "Hop: his Corviknight (Shield's mark), not his legend")
 
 
 def _click(pos):
@@ -107,6 +120,9 @@ def _play(b):
                 break
         if g.current_state is not b or b.phase != "MENU":
             continue
+        for p in story.player_team:   # (kept standing: Hop's Swagger and a Swords Danced Zacian can beat a lone Mewtwo)
+            p.current_hp = p.get_max_hp()
+            p.__dict__.pop("confused", None)
         _click(b.action_menu.buttons[0].rect.center)
         _click(b.move_buttons[0].rect.center)
         b.math_ui.on_click(b.options.index(b.correct_ans))
@@ -123,11 +139,28 @@ def _finish(b):
         b.update()
 
 
-print("4) a tournament: Nessa and Leon fought turn by turn")
+print("  the desk's list")
+from src.states.overworld import CityState
+home = CityState(g); g.states["city"] = home; g.change_state(home)
+cup.event(home, {"desk": True}, [], lambda lines: None)
+for _ in range(300):
+    st = g.current_state
+    if type(st).__name__ == "PickListState":
+        break
+    box = getattr(st, "npc_dialogue", None) or getattr(st, "dialogue_box", None)
+    if box is not None:
+        box.advance()
+    st.update()
+rows = [r[0] for r in getattr(g.current_state, "choices", None) or getattr(g.current_state, "rows", None) or []]
+check(type(g.current_state).__name__ == "PickListState" and rows[:1] == ["ENTER"] and "INVITE LEON" in rows and len(rows) == 12,
+      f"enter, or invite any of the eleven ({rows[:3]}...)")
+g.change_state(home)
+
+print("4) a tournament: Nessa, Hop and Leon fought turn by turn")
 mew = mk(150); mew.level = 100; mew.moves = ["PSYSTRIKE"]; mew.current_hp = mew.get_max_hp()
 story.player_team = [mew]
 money0 = story.money
-run = {"round": 1, "opponents": ["Nessa", "Yue", "Leon"]}   # (a known bracket, no Dark types for Psystrike: Nessa, Yue, Leon)
+run = {"round": 1, "opponents": ["Nessa", "Hop", "Leon"]}   # (a known bracket, no Dark types for Psystrike)
 F["gl_cup_run"] = run
 cup.start_battle(g, run)
 b = _to_battle()
@@ -141,8 +174,15 @@ check(getattr(b, "player_won", False) and turns >= len(want), f"won in {turns} t
 b2 = _to_battle()
 run = F.get("gl_cup_run") or {}
 check(b2 is not None and run.get("round") == 2 and b2.trainer_name == run["opponents"][1], f"round two: {run.get('opponents', [None, None])[1]}")
-check(mew.current_hp == mew.get_max_hp(), "  healed before it")
-b2.player_won = True; b2.exit_battle()
+check(mew.current_hp == mew.get_max_hp(), "  at full HP for it")
+mew.moves = ["THUNDERBOLT"]   # (Hop's Corviknight and Inteleon: Psystrike's resisted)
+t2 = _play(b2)
+gm = [p.id for p in b2.opponent_team if getattr(p, "gmax_factor", False)]
+check(getattr(b2, "player_won", False) and gm == [823], f"  Hop beaten ({t2} turns); his Corviknight Gigantamaxed ({gm})"
+      + ("" if getattr(b2, "player_won", False) else " [%s hp %d; foes %s; %s]" % (b2.phase, mew.current_hp,
+         [(p.id, p.current_hp) for p in b2.opponent_team], type(g.current_state).__name__)))
+_finish(b2)
+mew.moves = ["PSYSTRIKE"]
 b3 = _to_battle()
 check(b3 is not None and (F.get("gl_cup_run") or {}).get("round") == 3, "the final")
 inv0 = dict(story.inventory)
@@ -161,6 +201,7 @@ check(story.inventory.get("WISHING_PIECE", 0) == inv0.get("WISHING_PIECE", 0) + 
 print("5) a lost run")
 cup.begin(g)
 b = _to_battle()
+mew.current_hp = 1   # (the heal after it shows)
 b.player_won = False
 b.exit_battle(lost=True)
 for _ in range(200):

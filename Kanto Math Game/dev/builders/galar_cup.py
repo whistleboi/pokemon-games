@@ -67,7 +67,8 @@ def main():
             mv = [move_key(m) for m in p["moves"]]
             missing.update(m for m in mv if m not in moves)
             out.append({"id": pid, "level": p["level"], "moves": [m for m in mv if m in moves],
-                        "item": move_key(p["item"]).replace("-", "_") if p["item"] else None})
+                        "item": move_key(p["item"]).replace("-", "_") if p["item"] else None,
+                        "gmax": bool(p.get("gmax"))})   # (Shield marks the one its Trainer Gigantamaxes)
         return out
 
     trainers = []
