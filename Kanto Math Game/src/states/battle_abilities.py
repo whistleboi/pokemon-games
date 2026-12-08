@@ -426,6 +426,8 @@ class AbilityEffects:
         """An added effect's chance: Serene Grace doubles it; Sheer Force and Shield Dust stop it."""
         if self.ab(attacker) == "SHEERFORCE" or self.def_ab(attacker, defender) == "SHIELDDUST":
             return 0
+        if defender is not None and defender is not attacker and self.held(defender) == "COVERT_CLOAK":
+            return 0   # (a Covert Cloak: no added effects from foes' moves)
         if self.side(attacker).get("rainbow"):  # (Water + Fire Pledge, a doubles combination)
             chance *= 2
         return chance * 2 if self.ab(attacker) == "SERENEGRACE" else chance
@@ -498,7 +500,7 @@ class AbilityEffects:
         if knocked_out and fa == "INNARDSOUT" and self._hp(attacker) > 0:   # (the HP it had before the hit, back at the attacker)
             self._adjust_hp(attacker, -max(1, min(hp_before or damage, self._hp(attacker))))
             lines.append(f"{al} was hurt by {dl}'s Innards Out!")
-        contact = "contact" in self._flags(name)
+        contact = self.held_makes_contact(attacker, name)   # (not with Protective Pads / a Punching Glove)
         t = d.get("type")
         # the defender's abilities
         if contact and self._hp(attacker) > 0:
