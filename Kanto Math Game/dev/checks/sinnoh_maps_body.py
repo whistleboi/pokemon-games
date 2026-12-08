@@ -39,7 +39,7 @@ def town(area, came):
     return st
 
 
-def route(area, came):
+def route(area, came, n=3):
     story.current_area_key, story.last_area_key = area, came
     story.player_team = [mk(387)]
     story.player_team[0].level = 12
@@ -47,10 +47,12 @@ def route(area, came):
     p = PlayState(g)
     g.states["play"] = p
     g.change_state(p)
-    frames(p, 3)
+    frames(p, n)
     return p
 
 
+_TMJ = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))   # (read once: 53 MB; the checks only read it)
+_SAD = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))
 story.story_flags["received_starter_sinnoh"] = True
 
 # ---- Twinleaf Town
@@ -90,7 +92,7 @@ check(isinstance(r, DungeonState) and r.run.n_floors == 2 and r.run.index == 0 a
       and "VERITY_LAKEFRONT" in f.exits.values() and core.STAIRS in f.exits.values(),
       f"Lake Verity: the lake (50 x 44) and Verity Cavern under its island; in from the lakefront at the bottom {r.run.player}")
 check(sum(row.count(core.SURF) for row in f.tiles) > 600, "Lake Verity: the lake is Surf water")
-_lv = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["LAKE_VERITY"]
+_lv = _TMJ["LAKE_VERITY"]
 check(_lv["figure_floors"].get("Confront Galactic at the Lake") == 0 and _lv["figure_floors"].get("Mesprit's Lair") == 1 and _lv["floors"][1]["people"] == ["Mesprit's Lair"],   # (11-19: the shore's item ball stands there too)
       "Lake Verity: Team Galactic stand on the shore, Mesprit inside the cavern")
 
@@ -159,7 +161,7 @@ check(g.current_state is not t or abs(t.player[0] - _mine[0][0]) + abs(t.player[
       f"Oreburgh City: you can walk from the Gate, through town and down the steps to the mine mouth ({t.player})")
 
 # ---- Oreburgh's conveyor belts, overhead
-_tm = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _TMJ
 _ov = _tm["OREBURGH_CITY"].get("overheads", [])
 check(len(_ov) == 1 and _ov[0]["kind"] == "belt" and len(_ov[0]["runs"]) > 30 and len(t.overheads) == 1,
       "Oreburgh City: the mine's conveyor belts are an overhead layer you walk under")
@@ -225,9 +227,9 @@ for _k in _sin:
     _m = _tm[_k]
     _targets = sorted({v for f in (_m.get("floors") or [_m]) for v in (f.get("exits") or {}).values()})
     _is_town = _prog[_k].get("area_type") == "town"
-    for _t in _targets or [None]:
+    for _ti, _t in enumerate(_targets or [None]):   # (12-08: the first way in draws the map; the rest only check where you stand)
         try:
-            _st = town(_k, _t) if _is_town else route(_k, _t)
+            _st = town(_k, _t) if _is_town else route(_k, _t, n=3 if _ti == 0 else 0)
             _n += 1
             if _is_town:
                 if not isinstance(_st, _WTS):
@@ -708,7 +710,7 @@ def _enter_door(t, door):
     t.step(0, -1); t.anim = 0
 
 
-_area = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_area = _SAD["STORY_PROGRESSION"]
 _rooms_seen = 0
 for _key in [k for k, v in _tm.items() if v.get("rooms") and _area.get(k, {}).get("region") == "SINNOH"
              and _area[k].get("area_type") != "dungeon"]:   # (a place walked as a dungeon, its rooms floors of it: the Battle Frontier - battle_points walks it, 11-22)
@@ -814,7 +816,7 @@ if _girl is not None:
 check(_girl is not None and story.story_flags.get("sinnoh_r205_girl"), f"Route 205: the girl whose papa is trapped in the Windworks asks for help ({_girl is not None})")
 t = town("FLOAROMA_TOWN", "SINNOH_ROUTE_204")
 check((2, 3) not in t.barred, "Floaroma: then the grunts have gone into the Meadow")
-_mg = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["FLOAROMA_MEADOW"]["trainer_pool"]
+_mg = _SAD["STORY_PROGRESSION"]["FLOAROMA_MEADOW"]["trainer_pool"]
 check(_mg[-1].get("rewards", {}).get("WORKS_KEY") == 1, "Floaroma Meadow: the second grunt gives the Works Key")
 r = route("VALLEY_WINDWORKS", "SINNOH_ROUTE_205")
 _door = next((b for f in (_tm["VALLEY_WINDWORKS"].get("floors") or [_tm["VALLEY_WINDWORKS"]]) for b in f.get("barred") or [] if b.get("item") == "WORKS_KEY"), None)
@@ -998,7 +1000,7 @@ for _fl in (3, 0):
     _done = _drive(r, 900, lambda: not (r._scene_run and r._scene_run.busy()))
     _seen.append((_fl, bool(_was), bool(_done), r.run.index))
 _oc.condition = _roll
-_dp = [o for o in __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["OLD_CHATEAU"]["route_menu"]
+_dp = [o for o in _SAD["STORY_PROGRESSION"]["OLD_CHATEAU"]["route_menu"]
        if str(o.get("text")).strip() == "DREAD PLATE"]
 check(all(w and d and i == fl for fl, w, d, i in _seen) and len(_dp) == 1,
       f"Old Chateau: the ghost girl drifts through Bedroom 4 and the butler through the dining hall, then are gone; one Dread Plate ({_seen}, {len(_dp)})")
@@ -1058,7 +1060,7 @@ if r.run.index != 0:
     r._warp(0, 1, 1); frames(r, 3)
 r.run.player = (14, 113); r.anim = 0; r.step(0, -1); frames(r, 3)
 _g_in = r.run.index == (r.recipe.get("art") or {}).get("room_floors", {}).get("gate")
-_tmg = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SINNOH_ROUTE_206"]["rooms"]["gate"]["art"]
+_tmg = _TMJ["SINNOH_ROUTE_206"]["rooms"]["gate"]["art"]
 _vm = next(((mx, my) for my, rr in enumerate(_tmg) for mx, c in enumerate(rr) if c == "v"), None)
 if _g_in and _vm:
     r.run.player = (_vm[0], _vm[1] + 1); r.anim = 0; r.step(0, -1); frames(r, 3)
@@ -1369,7 +1371,7 @@ t = town("CANALAVE_CITY", "SINNOH_ROUTE_218"); frames(t, 3); _drive(t, 100, lamb
 t.player = t.anim_from = (16, 20); t.anim = 0; t.walk_goal = None; t.step(-1, 0)   # (west over the bridge, onto x=15)
 _drive(t, 60, lambda: t._busy())
 _stopped = t._busy()
-_ad = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["CANALAVE_CITY"]
+_ad = _SAD["STORY_PROGRESSION"]["CANALAVE_CITY"]
 check(_stopped and not _ad.get("on_enter_event"), f"Canalave: Barry stops you on the bridge before the Gym (Platinum's), no arrival battle ({_stopped})")
 story.story_flags["defeated_rival_canalave"] = True
 story.badges["SINNOH"] = _bv[:0] + ["COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE"]
@@ -1420,7 +1422,7 @@ _sv = dict(story.story_flags)
 for _k in ("volkner_returned_to_gym", "sunyshore_gym_gears", "sunyshore_gym_kept"):
     story.story_flags.pop(_k, None)
 story.story_flags["spear_pillar_resolved"] = True
-_ad = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["SUNYSHORE_CITY"]
+_ad = _SAD["STORY_PROGRESSION"]["SUNYSHORE_CITY"]
 _req = _ad["gym"]["requirements"].get("flag") == "volkner_returned_to_gym"
 t = town("SUNYSHORE_CITY", "SINNOH_ROUTE_222"); frames(t, 3)
 _door = t._room_for((54, 54)) == "lighthouse" if hasattr(t, "_room_for") else (54, 54) in t.doors
@@ -1850,7 +1852,7 @@ story.inventory["SPRAYDUCK"] = 1; story.inventory.pop("WAILMER_PAIL", None)
 _bz._all(story)["SINNOH_ROUTE_211:19,12"] = {"berry": "ORAN_BERRY", "t": __import__("time").time(), "water": []}
 _wl, _ = _bz.touch(story, "SINNOH_ROUTE_211", (19, 12), "ORAN_BERRY")
 _wet = any("Sprayduck" in l for l in _wl)
-_boss = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["SNOWPOINT_TEMPLE"]["area_boss"]
+_boss = _SAD["STORY_PROGRESSION"]["SNOWPOINT_TEMPLE"]["area_boss"]
 story.player_team = [mk(387)]
 r = route("SNOWPOINT_TEMPLE", "SNOWPOINT_CITY")
 r.action_challenge_boss(dict(_boss)); frames(r, 5)
@@ -1933,7 +1935,7 @@ story.story_flags["battleground_buck_talked"] = story.story_flags["battleground_
 r = route("STARK_MOUNTAIN", "SINNOH_ROUTE_227")
 r.run.jump_floor(3, (5, 14)); frames(r, 3)
 _f3c = set(_figs(r))
-_lv = _tm and __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["STARK_MOUNTAIN"]["area_boss"]["level"]
+_lv = _tm and _SAD["STORY_PROGRESSION"]["STARK_MOUNTAIN"]["area_boss"]["level"]
 check(_nb == (7, 3) and {"Crasher Wake", "Barry", "Buck"} <= _r227 and {"Mars", "Charon"} <= _f1 and _mars and _mt == [437, 42, 432]
       and _jup and _jt == [437, 42, 435] and _gone and {"Charon", "Stranger"} <= _f3 and _arrest and "Charon" not in _f3b
       and "Face Heatran" not in _f3b and "Face Heatran" in _f3c and _lv == 50,
@@ -2236,7 +2238,7 @@ r.safari["steps"] = 0
 _drive(r, 900, lambda: story.current_area_key == "PASTORIA_CITY")
 check(_sf.get("balls") == 30 and _sf.get("steps") == 500 and _step == 499 and _nobattle and story.current_area_key == "PASTORIA_CITY",
       f"Great Marsh: the Safari Game - 30 Safari Balls and 500 steps, a step counts down, catching only, out of steps back in Pastoria ({_sf}, {_step}, {_nobattle}, {story.current_area_key})")
-_dc = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SOLACEON_TOWN"]["rooms"]["daycare"]["people"]
+_dc = _TMJ["SOLACEON_TOWN"]["rooms"]["daycare"]["people"]
 _opts = {o.get("text"): o for o in _area["SOLACEON_TOWN"].get("explore_options", [])}
 check(any(isinstance(p, str) and (_opts.get(p) or {}).get("action") == "DAYCARE" for p in _dc),
       f"Solaceon: the Day Care's counter inside its house runs the Day Care ({_dc})")
@@ -2317,7 +2319,7 @@ story.story_flags.clear(); story.story_flags.update(_sv)
 # ---- 11-29 (Jordan, questions Q8; s_clean_snow.py, src/dungeon/snow.py): deep snow's three depths - you sink 12, 14 or 16
 #      of 32 in Platinum's deep, deeper and deepest snow
 from src.dungeon import snow as _sn
-_sd = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SINNOH_ROUTE_217"].get("snow_depth") or {}
+_sd = _TMJ["SINNOH_ROUTE_217"].get("snow_depth") or {}
 _img = pygame.Surface((32, 64))
 _h = [(_sn.sink(_img, d).get_height()) for d in (1, 2, 3)]
 r = route("SINNOH_ROUTE_217", "SINNOH_ROUTE_216")
