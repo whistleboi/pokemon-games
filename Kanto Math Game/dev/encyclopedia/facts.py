@@ -700,6 +700,36 @@ def gifts_in(person, where, out):
         gifts_in(alt, where, out)
 
 
+_FLAG_TEXT = None
+
+
+def never_set(flags):
+    """True when one of a pool trainer's "when_flags" is never set anywhere (dungeon.py places a pool trainer only once
+    all its when_flags hold): the flag's name shows up in no code and in the data only as a when_flags entry - Galar's
+    gl_not_in_shield keeps Sword/Shield's Shield-less trainers off the maps for good."""
+    global _FLAG_TEXT
+    if not flags:
+        return False
+    if _FLAG_TEXT is None:
+        import glob
+        parts = []
+        for f in glob.glob("src/**/*.py", recursive=True) + glob.glob("assets/*.json"):
+            try:
+                parts.append(open(f, encoding="utf-8", errors="ignore").read())
+            except OSError:
+                pass
+        _FLAG_TEXT = "\n".join(parts)
+    import re
+    for f in flags:
+        if ":" in f:   # (a "badge:NAME"-style test, not a flag: story._holds reads it)
+            continue
+        total = _FLAG_TEXT.count(f)
+        as_gate = len(re.findall(r'"when_flags":\s*\[[^\]]*"' + re.escape(f) + '"', _FLAG_TEXT))
+        if total and total == as_gate:
+            return True
+    return False
+
+
 def trainers_of(key):
     p = PLACES.get(key) or {}
     m = MAPS.get(key) or {}
@@ -871,11 +901,12 @@ def place(key):
                        or any(w in str(t.get("class", "")).upper() for w in ("RIVAL", "LEADER", "ELITE", "CHAMPION")))
             tt = team(t, "on the map")
             k = (tt["name"], tuple(m["id"] for m in tt["team"]))
-            if not special and k not in seen and tt["team"]:
+            if not special and k not in seen and tt["team"] and not never_set(t.get("when_flags")):
                 seen.add(k)
                 facts["trainers"].append(dict(tt, spot=True))
     extra = []
-    scene_battles({k: v for k, v in p.items() if k != "gym"}, "story data", extra)
+    scene_battles({k: (v if k != "trainer_pool" else [t for t in v if not never_set(t.get("when_flags"))])
+                   for k, v in p.items() if k != "gym"}, "story data", extra)
     scene_battles({k: v for k, v in (p.get("gym") or {}).items() if k not in ("trainers", "leader")}, "story data", extra)
     for t in extra:
         k = (t["name"], tuple(m["id"] for m in t["team"]))

@@ -618,7 +618,8 @@ for _pk in ("hop", "marnie"):
                            ["%s: What a final! The Star Tournament's yours!" % _a["name"]], GST_OPEN + ["gl_gst_r2"]))
 _gst += [
     _ev("Receptionist", STAFF, {"lines": ["Receptionist: Champions of the Galarian Star Tournament! Congratulations!"],
-                                "world": "galar_story", "bp": 10, "flag": "gl_gst_paid"},
+                                "world": "galar_story", "bp": 10, "flag": "gl_gst_paid",
+                                "also_flag": "gl_gst_won"},
         GST_OPEN + ["gl_gst_r3", "not:gl_gst_paid"]),
     _ev("Receptionist", STAFF, {"lines": ["Receptionist: Enter again? The bracket's reset - pick your partner when you're"
                                           " ready!"], "unset_flags": list(GST_FLAGS)}, GST_OPEN + ["gl_gst_paid"]),

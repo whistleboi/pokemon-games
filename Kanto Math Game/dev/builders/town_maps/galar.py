@@ -2868,6 +2868,8 @@ _wsl = _wr["stadium"]
 _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),
+    _ev("Receptionist", STAFF, {"lines": [], "world": "galar_cup", "desk": True}, ["beat_galar_champion"]),   # (the Champion
+    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07)
     _say("Receptionist", "Receptionist: The Champion Cup! Eight badges to enter.", _look=STAFF,
          condition=["not:has_dragon_badge"]),
     _say("Receptionist", "Receptionist: The finals are tomorrow. Rest up!", _look=STAFF,
@@ -3031,8 +3033,7 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Conkeldurr at Stow-on-Side, Gordie's Gigalith at Circhester, Zamazenta maddened on the roof and Zacian crowned (the catch),
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
 # Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
-# one-on-one here), the Champion Cup rematches (a tournament of invited Leaders and Challengers - its own job, like Unova's
-# PWT), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
+# one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
 SHIELBERT, SORDWARD = "sheet:kx_gentleman.png", "sheet:kx_gentleman.png"   # (stand-ins till their sheets)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"

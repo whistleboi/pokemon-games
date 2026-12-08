@@ -413,7 +413,7 @@ Exact names and who stands where come from the file (0h) before Jordan is asked 
 - **Trainer battle portraits:** Showdown's Gen 8 set (credited). -> yes.
 - **Overworld sprites, no stand-ins:** People above; none left at close (Team Yell / Rail Staff today).
 - **Own music:** Shield's area BGM (0g). -> yes (12-07, main d559d51ac: dev/builders/galar_music.py, 41 tracks, 32 maps + 101 rooms + Center/Lab/Gym lobby; battle themes still to find - another bank's battle state).
-- **12-07 checklist audit, still open:** Champion Cup rematches (Gym + League rows: no), old menu entries on walked areas (part), stand-ins (Peony, Mayor, Mustard: part), canon checker (?), canon_species_galar (part), turn-by-turn Leaders/Leon check (part).
+- **12-07 checklist audit, still open:** ~~Champion Cup rematches~~ (done 12-07, main 84636c2a6: src/world/galar_cup.py, galar_cup 27; invites + League Cards not yet), ~~old menu entries~~ (done 12-07, b7cd3f2bc), stand-ins (Peony, Mayor, Mustard: part), canon checker (?), canon_species_galar (part), turn-by-turn Leaders/Leon check (part).
 - **Live 3D from the game's models:** 0b-0e. -> yes.
 - **Centers / Marts, one builder, own people:** SwSh's Center holds the Mart counter: one builder from `a_*_pc0101`,
   each town's own people. -> yes.

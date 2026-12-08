@@ -71,14 +71,35 @@ def event(state, ev, lines, show):
     if ev.get("bp"):   # (Battle Points for a win: the Galarian Star Tournament's, batch 11)
         from src.world import battle_points
         got = battle_points.add_bp(state.game.story_manager, int(ev["bp"]))
+        if ev.get("also_flag"):   # (a flag that stays: the Star Tournament won once - gl_gst_won, for the Champion tournaments)
+            state.game.story_manager.story_flags[ev["also_flag"]] = True
         show(list(lines or []) + ["You got %d BP!" % got])
         return True
+    if ev.get("max_soup"):   # (the Isle's secret armour: Max Soup from the Max Honey - your Urshifu, or Kubfu, can Gigantamax)
+        return _max_soup(state, ev, lines, show)
     if ev.get("count_wins"):   # (the Old Cemetery's tombstone: the trainer wins so far, kept in the named flag)
         flags = state.game.story_manager.story_flags
         flags[ev["count_wins"]] = int(flags.get("trainer_wins", 0))
         show(lines or ["..."])
         return True
     show(lines or ["..."])
+    return True
+
+
+URSHIFU_LINE = (891, 892, 8004, 8005)   # (Kubfu, Urshifu and its two styles)
+
+
+def _max_soup(state, ev, lines, show):
+    """{"max_soup": true, "take_item": {...}}: the ingredients go into the pot, and the first Kubfu / Urshifu in your party
+    (else your boxes) gets the Gigantamax Factor (Bulbapedia, The Isle of Armor part 6)."""
+    story = state.game.story_manager
+    for item, n in (ev.get("take_item") or {}).items():
+        story.inventory[item] = max(0, int(story.inventory.get(item, 0)) - int(n))
+    mons = [p for p in list(story.player_team or []) + list(story.pc_pokemon or [])
+            if p is not None and int(getattr(p, "id", 0)) in URSHIFU_LINE]
+    if mons:
+        mons[0].gmax_factor = True
+    show(list(lines or []) if mons else list(lines or [])[:2] + ["(...but there's no Urshifu here to drink it.)"])
     return True
 
 
