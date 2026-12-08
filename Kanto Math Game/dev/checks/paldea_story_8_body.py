@@ -67,6 +67,14 @@ for area in B6:
         check(hit, f"{area}: from '{first}' ({_tm[area]['exits'][first]}) you walk to '{ch}' ({_tm[area]['exits'][ch]})")
     shot("p28_" + area.lower())
     lap(area)
+# Every Paldea person's own look is in dungeon_sprites.json "figures" (12-08: none were, so all drew the one townsperson;
+#  python dev/builders/unova_figures.py paldea writes them - run it whenever people change)
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("_figs", os.path.join("dev", "builders", "unova_figures.py")); _figs = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_figs)
+_want = _figs.looks("paldea")
+_have = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+_miss = sorted(k for k, v in _want.items() if _have.get(k) != v)
+check(not _miss, f"every Paldea person has their own look ({len(_want)}; missing {_miss[:5]})")
 gs_write_save(8)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

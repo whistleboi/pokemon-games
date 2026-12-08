@@ -155,14 +155,20 @@ give it; a later batch never needs a place built after it. Area names are the fi
 - **Pilot - Cabo Poco, Poco Path, Inlet Grotto, Los Platos:** your house (Mum, Director Clavell), Nemona's house and the
   starter pick (Sprigatito / Fuecoco / Quaxly), the first Nemona battle, the lighthouse, Arven, the fall to the beach,
   Koraidon in Inlet Grotto, Poco Path's catching lesson, Los Platos's Center. Block-out first, then build.
+  **Places (Pilot, story order):** CABO_POCO, PALDEA_ROUTE_1 (Poco Path), INLET_GROTTO, LOS_PLATOS. **Left out:** see
+  SKIPPED_TO_VERIFY "Pilot close-out".
 - **Batch 1 - South Province (Area One), Mesagoza, Naranja Academy:** the road to Mesagoza, Nemona at the gate, Team
   Star at the Academy steps (Penny), the Academy (entrance, classroom, Clavell, Jacq, dorm, the cafeteria), the Treasure
   Hunt opening and Nemona's battle at the entrance plaza; Mesagoza's shops and Center.
+  **Places (Batch 1):** PALDEA_AREA_ONE_ROAD, PALDEA_AREA_ONE_NORTH, PALDEA_MESAGOZA (+ _WEST, _EAST), PALDEA_ACADEMY.
+  **Left out:** SKIPPED_TO_VERIFY "Batch 1 content".
 - **Batch 2 - Cortondo (Katy, Bug), Stony Cliff Titan (Klawf):** South Province Areas Two and Three, the olive-roll
   Gym test, Arven and the Herba Mystica (Koraidon's first move back).
   **BUILT 12-07** (paldea-2 256d27567 + region-paldea cacda4c2a, be09ef168): Areas Two (Cortondo inside), Three and One East,
   the load fix 9aaaad293 (on main 05341b54d), the olive course as a push puzzle, Katy, Nemona on the court, Klawf with
   Arven; paldea_story_3. The ride's Dash isn't in yet (skip list).
+  **Places (Batch 2):** PALDEA_AREA_TWO (Cortondo inside), PALDEA_AREA_THREE, PALDEA_AREA_ONE_EAST. Gym: Katy. Titan:
+  Klawf. **Left out:** the ride's Dash; sandwich making; SKIPPED_TO_VERIFY "Batch 2" sections.
 - **Batch 3 - Artazon (Brassius, Grass), Team Star Dark Crew (Giacomo), Open Sky Titan (Bombirdier):** South Province
   Areas Four and Five, Artazon's Sunflora hunt, West Province Area One, the Segin base, the Open Sky den.
   **Jordan 12-07 (block-out, paldea2/batch3):** WEST_ONE split in two on a cliff band (whole: ~12 s entry); AREA_THREE
@@ -172,8 +178,15 @@ give it; a later batch never needs a place built after it. Area names are the fi
   the Segin base, Areas Four and Five, West One in two; the Sunflora hunt (ten found, a line behind you), Brassius on
   the court, the Star Barrage (30 at Lv10-15, ten minutes), Giacomo and the Starmobile, Bombirdier twice with Arven;
   paldea_story_4. Swim after Bombirdier isn't in yet (skip list).
+  **Places (Batch 3):** PALDEA_AREA_FOUR, PALDEA_ARTAZON, PALDEA_AREA_FIVE, PALDEA_WEST_ONE_SOUTH, PALDEA_WEST_ONE_NORTH,
+  PALDEA_SEGIN_BASE. Gym: Brassius. Base: Giacomo (Dark). Titan: Bombirdier. **Left out:** swimming after Bombirdier;
+  the den room; SKIPPED_TO_VERIFY "Batch 3" sections.
 - **Batch 4 - Levincia (Iono, Electric), Team Star Fire Crew (Mela), Lurking Steel Titan (Orthworm):** East Province
   Areas One-Three, Iono's hide-and-seek stream, the Schedar base, Zapapico, the Lurking Steel den.
+  **Built 12-07 (region/paldea):** PALDEA_EAST_ONE, PALDEA_LEVINCIA, PALDEA_EAST_TWO, PALDEA_SCHEDAR_BASE, PALDEA_EAST_THREE,
+  PALDEA_ZAPAPICO. Gym: Iono (her stream test, Mr. Walksabout; Nemona's third-Gym battle first, 12-08). Base: Mela
+  (Fire). Titan: Orthworm. **Left out:** the boat in the stream's round 3; Orthworm's chase; Chic Kebab;
+  SKIPPED_TO_VERIFY "Batch 4" sections.
 - **Batch 5 - Cascarrafa (Kofu, Water), Porto Marinada, Team Star Poison Crew (Atticus), Quaking Earth Titan:**
   Asado Desert, West Province Area Two, the market errand and the auction, Tagtree Thicket's Navi base, Scarlet's
   Great Tusk.
@@ -184,6 +197,10 @@ give it; a later batch never needs a place built after it. Area names are the fi
   Kofu on the court (Water Badge, TM022); the Navi base (Youssef, the Star Barrage from the file, Atticus, the Starmobile,
   TM102); the Quaking Earth Titan by side (Great Tusk / Iron Treads, Lv45 twice); Cascarrafa's Delibird shelf (six new
   held items). Checks: paldea_story_6 (maps, Kofu) and paldea_story_7 (Navi base, Titan).
+  **Places (Batch 5):** PALDEA_ASADO_DESERT, PALDEA_WEST_TWO, PALDEA_CASCARRAFA, PALDEA_PORTO_MARINADA, PALDEA_TAGTREE,
+  PALDEA_NAVI_BASE. Gym: Kofu. Base: Atticus (Poison). Titan: Great Tusk / Iron Treads by side. **Left out:** Kofu's
+  second road spot and court crowd; Clive's healing and the drink machines; the TM machine upgrade and Penny's
+  materials; SKIPPED_TO_VERIFY "Batch 5" sections.
 - **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
   Three, the secret menu test, Dalizapa Passage, the double-battle rap.
   **Jordan 12-08 (block-out, paldea2/batch6):** one GLASEADO map (a_w17 + a_w19's south-east piece: the road to
@@ -193,6 +210,9 @@ give it; a later batch never needs a place built after it. Area names are the fi
   (students, four clues, the waiter's four-part order) and Larry (Normal Badge, TM025); Nemona with Geeta (TM171 x5);
   Jacq's Lucky Egg; Ryme's three Double Battles and Ryme (Ghost Badge, TM114). Checks: paldea_story_8 (maps) and
   paldea_story_9 (story).
+  **Places (Batch 6):** PALDEA_WEST_THREE, PALDEA_MEDALI, PALDEA_GLASEADO, PALDEA_DALIZAPA, PALDEA_MONTENEVERA. Gyms:
+  Larry, Ryme (with the crowd). **Left out:** Nemona's seventh-Gym battle; Montenevera's other lobby and stage people
+  and Ryme's concert scene; Geeta gives one TM171, not five; SKIPPED_TO_VERIFY "Batch 6" sections.
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
   Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.
 - **Batch 8 - Glaseado Gym (Grusha, Ice), False Dragon Titan (Dondozo + Tatsugiri):** the ski-slope test, Casseroya

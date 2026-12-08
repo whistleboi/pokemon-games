@@ -2761019,6 +2761019,25 @@
     {
      "text": "Giacomo",
      "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_giacomo",
+      "not:pd_segin_lp"
+     ],
+     "event": {
+      "lines": [
+       "Giacomo: Hey. You did good in there. Go on - someone's calling you.",
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."
+      ],
+      "gift_item": {
+       "money": 5000
+      },
+      "flag": "pd_segin_lp"
+     }
+    },
+    {
+     "text": "Giacomo",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound."
@@ -2761026,7 +2761045,7 @@
      },
      "_look": "sheet:kx_punk_m.png",
      "condition": [
-      "pd_giacomo"
+      "pd_segin_lp"
      ]
     }
    ],
@@ -2787390,7 +2787409,7 @@
      "ccccccccc............ccccccccc",
      "c............................c",
      "c............................c",
-     "c............................c",
+     "c...........N................c",
      "c............................c",
      "c............................c",
      "c............................c",
@@ -2787423,8 +2787442,23 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Welcome to the Levincia Gym! Oh - your friend over there's been waiting for you."
+        ]
+       },
        "_look": "sheet:kx_clerk.png",
        "condition": [
+        "not:pd_nemona_3",
+        "not:pd_iono_signup"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_nemona_3",
         "not:pd_iono_signup"
        ],
        "event": {
@@ -2787475,6 +2787509,100 @@
        "_look": "sheet:kx_clerk.png",
        "condition": [
         "pd_iono_test"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "_look": "sheet:pd_nemona.png",
+       "event": {
+        "flag": "pd_nemona_3",
+        "heal": true,
+        "lines": [
+         "Nemona: There you are! You're in Levincia, so I came running.",
+         "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"
+        ],
+        "battle": {
+         "name": "Nemona",
+         "class": "PKMN_TRAINER",
+         "sprite": "nemona.png",
+         "team": [
+          744,
+          921,
+          913
+         ],
+         "levels": [
+          21,
+          21,
+          22
+         ],
+         "team_choice": {
+          "906": [
+           744,
+           921,
+           913
+          ],
+          "909": [
+           744,
+           921,
+           907
+          ],
+          "912": [
+           744,
+           921,
+           910
+          ]
+         },
+         "tera_choice": {
+          "906": [
+           null,
+           null,
+           "WATER"
+          ],
+          "909": [
+           null,
+           null,
+           "GRASS"
+          ],
+          "912": [
+           null,
+           null,
+           "FIRE"
+          ]
+         },
+         "rewards": {
+          "FULL_HEAL": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."
+          ],
+          "player_lost": [
+           "Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_nemona_3",
+       "condition": [
+        "not:pd_nemona_3",
+        "not:pd_iono_signup"
+       ]
+      },
+      {
+       "text": "Nemona",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nemona: Go get that Electric Badge! I'll be cheering on the stream!"
+        ]
+       },
+       "_look": "sheet:pd_nemona.png",
+       "condition": [
+        "pd_nemona_3",
+        "not:pd_iono"
        ]
       }
      ]
@@ -2790607,6 +2790735,25 @@
     {
      "text": "Mela",
      "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_mela",
+      "not:pd_schedar_lp"
+     ],
+     "event": {
+      "lines": [
+       "Mela: Your phone's going off. Better answer it.",
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."
+      ],
+      "gift_item": {
+       "money": 6000
+      },
+      "flag": "pd_schedar_lp"
+     }
+    },
+    {
+     "text": "Mela",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Mela: The Schedar Squad's finished. I'll... figure out what's next."
@@ -2790614,7 +2790761,7 @@
      },
      "_look": "sheet:kx_punk_f.png",
      "condition": [
-      "pd_mela"
+      "pd_schedar_lp"
      ]
     }
    ],
@@ -2817512,6 +2817659,29 @@
     {
      "text": "Atticus",
      "action": "EVENT",
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "pd_atticus",
+      "not:pd_navi_lp"
+     ],
+     "event": {
+      "lines": [
+       "Youssef: Atticus... thank you. Team Star drove the bullies out. You helped us when no one else would.",
+       "Atticus: Our boss, who formed Team Star, has vanished. We guard the bases till they return - though none of us has met them.",
+       "(Your phone buzzes.) Cassiopeia: Well done. Here's 7,000 LP for your trouble.",
+       "Cassiopeia: Operation Starfall's real goal is Team Star's boss. Take down every base, and they'll show themselves.",
+       "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
+       "Penny: Taking down the boss matters to me too. ...Bye."
+      ],
+      "gift_item": {
+       "money": 7000
+      },
+      "flag": "pd_navi_lp"
+     }
+    },
+    {
+     "text": "Atticus",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Atticus: The Navi Squad's verse is done. Yet a new one may begin."
@@ -2817519,7 +2817689,7 @@
      },
      "_look": "sheet:kx_punk_m.png",
      "condition": [
-      "pd_atticus"
+      "pd_navi_lp"
      ]
     }
    ],
@@ -2832954,7 +2833124,8 @@
         "TM114": 1
        },
        "battle_options": {
-        "double": true
+        "double": true,
+        "crowd": true
        },
        "dialogue": {
         "player_won": [

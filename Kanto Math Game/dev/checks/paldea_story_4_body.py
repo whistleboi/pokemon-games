@@ -158,6 +158,8 @@ if type(cur).__name__ in BATTLES:
 no_evolve()
 check(flags.get("pd_giacomo") and story.inventory.get("TM062"), f"Segin Squad beaten: TM062 Foul Play {said[-2:]}")
 shot("p19_giacomo")
+_m0 = story.money   # (Cassiopeia's LP after the base, 12-08)
+check(talk(g.current_state, "Giacomo") and flags.get("pd_segin_lp") and story.money - _m0 == 5000, f"Giacomo: Cassiopeia's 5,000 LP ({story.money - _m0}) {said[-1:]}")
 
 print("26) the Open Sky Titan: Bombirdier, with Arven")
 heal()

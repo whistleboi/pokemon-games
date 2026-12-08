@@ -171,6 +171,15 @@ check(k is not None and talk(t, "Ryme"), f"Ryme on her stage ({k}) {said[:1]}")
 cur = until(BATTLES, 900)
 check(dbl(cur) and team_of(cur) == [(354, 41), (778, 41), (972, 41), (849, 42)],
       f"Ryme: a Double Battle ({type(cur).__name__} {team_of(cur)})")
+_b = getattr(cur, "next_state", None) or cur   # (the crowd: three right answers cheer you on, two wrong cheer Ryme's side)
+_b.resolve_turn = lambda c: None
+_seen = []
+_b.show_message = lambda text, callback=None: _seen.append(list(text))
+for _ok in (True, True, True, False, False):
+    _b._crowd_then_turn(_ok)
+check(len(_seen) == 2 and "wild for you" in _seen[0][0] and any("rose" in l for l in _seen[0])
+      and "your opponent" in _seen[1][0] and any("rose" in l for l in _seen[1]), f"Ryme's crowd cheers each side ({_seen})")
+del _b.resolve_turn, _b.show_message
 if type(cur).__name__ in BATTLES:
     win(cur)
 no_evolve()

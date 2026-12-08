@@ -1280,8 +1280,12 @@ for _g in ("east", "west"):
 _add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
     _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_giacomo", ["pd_segin_barrage", "not:pd_giacomo_1"]),
     _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_starmobile", ["pd_giacomo_1", "not:pd_giacomo"]),
+    {"text": "Giacomo", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_giacomo", "not:pd_segin_lp"], "event": {
+        "lines": ["Giacomo: Hey. You did good in there. Go on - someone's calling you.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."],
+        "gift_item": {"money": 5000}, "flag": "pd_segin_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:kx_punk_m.png",
-         condition=["pd_giacomo"])])
+         condition=["pd_segin_lp"])])
 # The Open Sky Titan: Bombirdier, with Arven (West Province Area One, north; Scarlet's nushi_hiko spots). It fights at the
 # cliff, flies up to its nest, eats the Herba Mystica there and fights again stronger. Its rock drops are on the skip list.
 _BB = {k: tuple(v["stand"]) for k, v in _B3["WEST_ONE_NORTH"].items()}
@@ -1345,6 +1349,10 @@ for _r, _on in enumerate(_ROUND_ON):
                                              "Iono: That's all three! My subscriber count's soaring!",
                                              "Iono: Head back to the Gym lobby, and then it's you and me on the court!"],
                                    "flag": "pd_walksabout_3"}}])
+_add(LV["rooms"]["gym"], 12, 14, [   # (Nemona's battle at the third Gym: she comes to the lobby before Iono's test, 12-08)
+    _ev("Nemona", NEMONA, "paldea_nemona_3", ["not:pd_nemona_3", "not:pd_iono_signup"]),
+    _say("Nemona", "Nemona: Go get that Electric Badge! I'll be cheering on the stream!", _look=NEMONA,
+         condition=["pd_nemona_3", "not:pd_iono"])])
 LV["stream"] = {
     "while": ["pd_iono_signup"], "until": "pd_iono_test", "title": "Iono's Hide-and-Seek!", "host": "Iono",
     "host_sprite": "iono.png", "flags": WALKSABOUT_FLAGS, "need": 3,
@@ -1358,7 +1366,9 @@ LV["stream"] = {
     "found_chat": [["ZapFan", "FOUND HIM"], ["voltz", "no way, so fast!"], ["kilowatt", "GG challenger"]],
     "done": "All found! Go back to the Gym lobby for the real battle."}
 _add(LV["rooms"]["gym"], 15, 8, [
-    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_iono_signup"], "event": {
+    _say("Receptionist", "Receptionist: Welcome to the Levincia Gym! Oh - your friend over there's been waiting for you.",
+         _look=CLERK, condition=["not:pd_nemona_3", "not:pd_iono_signup"]),   # (Nemona's third-Gym battle first, 12-08)
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_nemona_3", "not:pd_iono_signup"], "event": {
         "lines": ["Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
                   "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
                   "Receptionist: Head outside - the stream's about to start!"],
@@ -1414,8 +1424,12 @@ SC.setdefault("scenes", []).extend([
 _add(SC, *MELA_SPOT, [
     _ev("Mela", "sheet:kx_punk_f.png", "paldea_mela", ["pd_schedar_barrage", "not:pd_mela_1"]),
     _ev("Mela", "sheet:kx_punk_f.png", "paldea_schedar_starmobile", ["pd_mela_1", "not:pd_mela"]),
+    {"text": "Mela", "action": "EVENT", "_look": "sheet:kx_punk_f.png", "condition": ["pd_mela", "not:pd_schedar_lp"], "event": {
+        "lines": ["Mela: Your phone's going off. Better answer it.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."],
+        "gift_item": {"money": 6000}, "flag": "pd_schedar_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:kx_punk_f.png",
-         condition=["pd_mela"])])
+         condition=["pd_schedar_lp"])])
 # The Lurking Steel Titan: Orthworm, with Arven (East Province Area Three; Scarlet's nushi_hagane spots). It fights in the
 # valley, tunnels off to its den, eats the Herba Mystica there and fights again stronger.
 _OW = {k: tuple(v["stand"]) for k, v in _B4["EAST_THREE"].items() if v["stand"]}
@@ -1531,8 +1545,16 @@ NB.setdefault("scenes", []).extend([
 _add(NB, *ATTICUS_SPOT, [
     _ev("Atticus", "sheet:kx_punk_m.png", "paldea_atticus", ["pd_navi_barrage", "not:pd_atticus_1"]),
     _ev("Atticus", "sheet:kx_punk_m.png", "paldea_navi_starmobile", ["pd_atticus_1", "not:pd_atticus"]),
+    {"text": "Atticus", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_atticus", "not:pd_navi_lp"], "event": {
+        "lines": ["Youssef: Atticus... thank you. Team Star drove the bullies out. You helped us when no one else would.",
+                  "Atticus: Our boss, who formed Team Star, has vanished. We guard the bases till they return - though none of us has met them.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 7,000 LP for your trouble.",
+                  "Cassiopeia: Operation Starfall's real goal is Team Star's boss. Take down every base, and they'll show themselves.",
+                  "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
+                  "Penny: Taking down the boss matters to me too. ...Bye."],
+        "gift_item": {"money": 7000}, "flag": "pd_navi_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
     _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:kx_punk_m.png",
-         condition=["pd_atticus"])])
+         condition=["pd_navi_lp"])])
 # The Quaking Earth Titan (Asado Desert; Scarlet's nushi_jimen spots): Great Tusk in Scarlet, Iron Treads in Violet, by
 # the side you picked. It fights by the trigger, breaks through the rock wall to its den, eats the Herba Mystica there and
 # fights again stronger, with Arven.

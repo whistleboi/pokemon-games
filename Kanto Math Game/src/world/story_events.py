@@ -1789,6 +1789,15 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
+    "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)
+                        "lines": ["Nemona: There you are! You're in Levincia, so I came running.",
+                                  "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"], "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [744, 921, 913], "levels": [21, 21, 22],
+        "team_choice": {"906": [744, 921, 913], "909": [744, 921, 907], "912": [744, 921, 910]},
+        "tera_choice": {"906": [None, None, "WATER"], "909": [None, None, "GRASS"], "912": [None, None, "FIRE"]},
+        "rewards": {"FULL_HEAL": 3},
+        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
+                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
     "paldea_medali_santiago": {"flag": "pd_medali_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
         "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
@@ -1855,7 +1864,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                               "Ryme: I'm Ryme, and my Ghosts bring the beat. Let's battle, two on two!"], "battle": {
         "name": "Ryme", "class": "GYM_LEADER", "sprite": "ryme.png", "team": [354, 778, 972, 849], "levels": [41, 41, 41, 42],
         "tera": [None, None, None, "GHOST"], "badge_reward": "GHOST", "is_boss_battle": True, "rewards": {"balls": 5, "TM114": 1},
-        "battle_options": {"double": True},
+        "battle_options": {"double": True, "crowd": True},
         "dialogue": {"player_won": ["Ryme: That verse was fire! You earned this - the Ghost Badge.",
                                     "Ryme: And my TM, Shadow Ball. Keep that rhythm going!"],
                      "player_lost": ["Ryme: The show's over for now. Come back with a better beat!"]}}},
