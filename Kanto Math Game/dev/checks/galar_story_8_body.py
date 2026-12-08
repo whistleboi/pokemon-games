@@ -160,7 +160,7 @@ for _a in sorted({a for a, _at in _fp}):   # (each map loaded once; then onto ea
     walked(_a, tuple(next(at for a, at in _fp if a == _a))); settle(150)
     for _at in [at for a, at in _fp if a == _a]:
         _t = g.current_state
-        _t.run.player = tuple(_at); settle(90)
+        _t.run.player = tuple(_at); settle(25)
 _lap()
 _got = sum(1 for k in flags if k.startswith("gl_ct_fp_virizion_") and flags[k] is True)
 check(_got == 20, f"walked over all twenty of Virizion's ({_got})")
