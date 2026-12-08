@@ -1099,11 +1099,13 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/", "fr_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/or_3d - kanto_handoff/oras_map_tools; the rest keep the picture)
             kind = "or"
+        elif kind == "fr":   # (12-07 Hoenn pilot step 6: Faraway / Birth Island and Navel Rock, FireRed's pictures, in Omega Ruby's look:
+            kind, name = "or", "fr_" + name   #  assets/or_3d/fr_<picture>.npz; every other FireRed place has none and stays flat)
         key = (kind, name, at)
         if key not in _SCENES:
             path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")
