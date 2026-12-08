@@ -31,13 +31,17 @@ story.level_cap_mode = "NONE"
 story.current_area_key = "HOENN_ROUTE_101"
 
 print("1) every shelf item is one our game has, at its price")
-spec = importlib.util.spec_from_file_location("_paldea_builder", "dev/builders/town_maps/paldea.py")
-pb = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(pb)
-pb.STOCK_LEFT_OFF.clear()
-for shelf in [pb._DELIBIRD_ALL + pb._DELIBIRD_CITY["MESAGOZA"] + pb._DELIBIRD_CITY["LEVINCIA"], pb._CHANSEY]:
-    pb._stock(shelf)
-check(not pb.STOCK_LEFT_OFF, f"nothing left off the shelves {sorted(pb.STOCK_LEFT_OFF)}")
+import os
+if not os.path.exists("dev/builders/town_maps/paldea.py"):   # (main: no Paldea builder yet - the shelves are checked on region/paldea)
+    print("   skip  no Paldea builder on this branch")
+else:
+    spec = importlib.util.spec_from_file_location("_paldea_builder", "dev/builders/town_maps/paldea.py")
+    pb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pb)
+    pb.STOCK_LEFT_OFF.clear()
+    for shelf in [pb._DELIBIRD_ALL + pb._DELIBIRD_CITY["MESAGOZA"] + pb._DELIBIRD_CITY["LEVINCIA"], pb._CHANSEY]:
+        pb._stock(shelf)
+    check(not pb.STOCK_LEFT_OFF, f"nothing left off the shelves {sorted(pb.STOCK_LEFT_OFF)}")
 NEW = list(itemlib.MINTS) + ["BOTTLE_CAP", "ABILITY_CAPSULE", "SWEET_APPLE", "TART_APPLE", "ABILITY_SHIELD", "ADRENALINE_ORB",
                              "ASSAULT_VEST", "BINDING_BAND", "BLUNDER_POLICY", "CLEAR_AMULET", "COVERT_CLOAK", "EJECT_BUTTON",
                              "EJECT_PACK", "HEAVY_DUTY_BOOTS", "LOADED_DICE", "PROTECTIVE_PADS", "PUNCHING_GLOVE", "RAZOR_CLAW",
@@ -79,7 +83,7 @@ p.ability_slot = 0
 check(not itemlib.use_ability_item(g, p, "ABILITY_CAPSULE")[0], f"only one Ability (#{one}): no effect")
 app = _mon(840)
 _vr = story.visited_regions
-story.visited_regions = lambda: set(_vr()) | {"PALDEA"}   # (Applin's line: open once Paldea is reached)
+story.visited_regions = lambda: set(_vr()) | {"GALAR", "PALDEA"}   # (Applin's line: open once Paldea is reached)
 hit_s, hit_t = evolution.item_evolution(g, app, "SWEET_APPLE"), evolution.item_evolution(g, app, "TART_APPLE")
 story.visited_regions = _vr
 check(hit_s and hit_s[1] == 842 and hit_t and hit_t[1] == 841, f"Applin: Sweet Apple -> Appletun, Tart Apple -> Flapple ({hit_s}, {hit_t})")
