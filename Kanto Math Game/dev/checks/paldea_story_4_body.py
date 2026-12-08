@@ -63,6 +63,34 @@ check(tf.get("species") == 192 and len(tf.get("flags") or []) == 10 and tf.get("
 check(len((_tm.get(SB) or {}).get("scenes") or []) == 4 and len((_tm.get(WN) or {}).get("scenes") or []) >= 2,
       "Giacomo's scenes at both gates; Bombirdier's two rounds")
 
+print("23b) Brassius's court: a stage on stilts, walked on top (its stairs at the south-west corner), not under")
+
+
+def _go(t, d, n=20):
+    t.anim = 0; t.walk_goal = None
+    t.step(*d)
+    for _ in range(n):
+        t.update()
+
+
+check(len(m.get("walk_h") or {}) > 150, f"the stage's tiles walk at its own height ({len(m.get('walk_h') or {})})")
+t = town(AZ, (56, 90)); settle(30)
+_hs = [t._live_height(*t.player)]
+for d in ((0, 1), (1, 0), (1, 0), (0, 1), (1, 0), (1, 0), (0, -1)):
+    _go(t, d)
+    _hs.append(t._live_height(*t.player))
+check(tuple(t.player) == (60, 91) and all(b > a for a, b in zip(_hs, _hs[1:])) and _hs[-1] > _hs[0] + 1.5,
+      f"up the stairs, a step at a time, onto the stage ({t.player}, {[round(h, 2) for h in _hs]})")
+check(abs(t._live_height(62, 84) - t._live_height(60, 91)) < 0.3, "the court's grass is the stage's top")
+t = town(AZ, (53, 84)); settle(30)
+_go(t, (-1, 0)); _go(t, (-1, 0))
+check(tuple(t.player) == (52, 84), f"no stepping off the stage's edge ({t.player})")
+t = town(AZ, (51, 84)); settle(30)
+_go(t, (1, 0))
+check(tuple(t.player) == (51, 84), f"no stepping up onto it from the ground ({t.player})")
+_cam = town(AZ, (62, 86))._live_cam()
+check(_cam["eye"][1] > g.current_state._live_height(62, 86) + 2, f"the camera's over the stage, not under it ({[round(v, 2) for v in _cam['eye']]})")
+
 print("24) Artazon: Brassius's Gym Test, the Sunflora hunt")
 CRT = tuple(_B3["ARTAZON"]["court"])
 t = town(AZ, (CRT[0], CRT[1] + 2)); settle(100)
