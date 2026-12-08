@@ -8,7 +8,8 @@ galar_isle.py, GST_OPEN from galar_tundra.py) are in reach. The words are ours, 
 - Wyndon Stadium's lobby (z_pl0101), once the Star Tournament's open: the Leaders, Piers, Marnie, Bede and the brothers
   (its sponsors) standing at the file's spots; Bea / Gordie on Sword, Allister / Melony on Shield.
 - The Battle Tower (z_bt0101): a regular climbing the ranks.
-Left out: the tower's second counter (z_bt0101_SHOP_WAZA_04 - what it sells isn't in the placement).
+- The tower's TM seller (z_bt0101_SHOP_WAZA_04, 12-08): Bulbapedia's Battle Tower (Galar) page (Jordan's save) - ten TMs
+  for money, price for price. (The page's left attendant, the Mints for BP, stays out: no Nature swaps here.)
 """
 
 
@@ -68,6 +69,11 @@ for _x, _y, _o in (
         _p["condition"] = list(GST_OPEN) + list(_p.get("condition") or [])
     _join(WY["rooms"]["stadium"], _x, _y, _o)
 
+# The tower's TM seller at the file's spot (League Staff, a woman: the Kalos stand-in till her sheet).
+_join(WY["rooms"]["battle_tower"], 35, 15, {"text": "Battle Tower: TMs", "action": "SHOP", "_look": "sheet:kx_worker_1.png",
+                                            "stock": ["TM111$100000", "TM260$100000", "TM258$100000", "TM245$100000",
+                                                      "TM043$100000", "TM237$100000", "TM092$100000", "TM161$50000",
+                                                      "TM253$50000", "TM254$50000"]})
 # The Battle Tower: a regular at the file's spot.
 _join(WY["rooms"]["battle_tower"], 24, 5, _say("Trainer", "Trainer: Win, win, lose, win... My rank keeps climbing. Slowly!",
                        _look=STAND_INS["tr0151_00_middleM"], no_tag=True))
