@@ -17,7 +17,7 @@ check(_tm["HAMMERLOCKE"]["exits"].get("y") == "GALAR_ROUTE_7" and r7["exits"] ==
       and sw["exits"] == {"j": "GALAR_ROUTE_8", "^": "CIRCHESTER", "w": "GALAR_ROUTE_9"} and ci["exits"] == {"v": "STEAMDRIFT_WAY"}
       and by["exits"] == {"u": "STEAMDRIFT_WAY", "v": "OUTER_SPIKEMUTH"}
       and os_["exits"] == {"^": "GALAR_ROUTE_9", "s": "SPIKEMUTH", "b": "SPIKEMUTH", "h": "GALAR_ROUTE_9_TUNNEL"}
-      and sp["exits"] == {"s": "OUTER_SPIKEMUTH", "b": "OUTER_SPIKEMUTH"} and tu["exits"] == {"h": "GALAR_ROUTE_7", "t": "OUTER_SPIKEMUTH"}
+      and sp["exits"] == {"i": "OUTER_SPIKEMUTH", "j": "OUTER_SPIKEMUTH"} and tu["exits"] == {"h": "GALAR_ROUTE_7", "t": "OUTER_SPIKEMUTH"}
       and {"gl_hl_opal"} <= {c for b in _tm["HAMMERLOCKE"]["barred"] for c in b["until"]["condition"]}
       and ci["barred"][0]["until"]["condition"] == ["defeated_hop_circhester"]
       and [b["until"]["condition"] for b in os_["barred"]] == [["has_dark_badge"], ["defeated_marnie_route9"], ["has_dark_badge"]]
