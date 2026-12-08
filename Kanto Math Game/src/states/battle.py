@@ -16,7 +16,7 @@ from src.pokemon import catching
 from src.states.battle_effects import MoveEffects, usable_status, HAZARDS, HAZARD_CAP
 from src.states.battle_abilities import AbilityEffects
 from src.states.battle_items import HeldItemEffects
-from src.states.battle_gimmicks import GimmickEffects, end_battle as gimmick_end_battle
+from src.states.battle_gimmicks import GimmickEffects, end_battle as gimmick_end_battle, end_dynamax
 from src.states.battle_moves import MoveMechanics, TARGET_DEFENSE, IGNORE_DEF_STAGES
 from src.states.battle_doubles import DoublesSlots
 from src.states.battle_shadow import ShadowBattle
@@ -731,6 +731,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._foe_form = form
         if mon and not form:
             self._form_msgs.extend(self.foe_tera_on_entry(mon))
+            self._form_msgs.extend(self.foe_dynamax_on_entry(mon))   # (Galar's Leaders: battle_gimmicks.py)
 
     def _quiz_stages(self):
         """A quiz asked before the battle (Opal's Gym, Shield; Jordan 12-07): battle option "quiz_stages": {"flag": the quiz's
@@ -802,7 +803,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         # entry hazards hurt the Pokemon that just came out, not the one that left: Jordan, 11-17.)
         self.player_max_hp = self.player_pokemon.get_max_hp()
         foe = self.opponent_pokemon
-        self.opp_hp_mult = forms.DYNAMAX_HP_MULT if forms.is_dynamax(foe) else 1
+        self.opp_hp_mult = forms.DYNAMAX_HP_MULT if getattr(foe, "raid_stage", None) else 1   # (a Dynamax from the button doubles its own: dynamax.py)
         self.opp_max_hp = foe.get_max_hp() * self.opp_hp_mult
         self.player_hp = max(0, self.player_pokemon.current_hp)
         if reset_opponent_hp:
@@ -1162,6 +1163,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             mega_label="PRIMAL" if form and form["form"] == "primal" else "MEGA",
             extra=([("Z-MOVE", self.activate_z, (230, 170, 40))] if self.z_option() else [])
             + ([("TERA", self.activate_tera, (90, 190, 220))] if self.tera_option() else [])
+            + self.dynamax_button()
             + self._noble_buttons(),
         )
         self.action_menu.set_visibility(True)
@@ -1372,6 +1374,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.old_pkmn and self.player_hp > 0:  # Natural Cure, Regenerator
             self.old_pkmn.current_hp = self.player_hp
             self.ability_on_switch_out(self.old_pkmn)
+        if self.old_pkmn:
+            self.dynamax_revert(self.old_pkmn, quiet=True)   # (back to its normal size on leaving the field)
         self.new_pkmn_switch = team[slot_index]
         self.is_forced_switch = is_forced
 
@@ -1552,6 +1556,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         theirs = movelib.info(self.game, self._forced_move(self.opponent_pokemon)
                               or self._ai_choose(self.opponent_pokemon, self.player_pokemon))
         self._foe_next_move = theirs["name"]
+        mine, theirs = self.max_order(self.player_pokemon, mine), self.max_order(self.opponent_pokemon, theirs)   # (Max Guard +4; Max Moves 0)
         self._form_msgs.extend(self.mv_turn_start({id(self.player_pokemon): mine["name"],
                                                    id(self.opponent_pokemon): theirs["name"]}))  # (Focus Punch...)
         p_pri = mine.get("priority", 0) + self.ability_priority(self.player_pokemon, mine) \
@@ -1770,6 +1775,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if id(mon) in recharging:
             recharging.discard(id(mon))
             return True, [f"{label} must recharge!"]
+        if id(mon) in getattr(self, "_flinched", ()) and self.no_flinch(mon):
+            self._flinched.discard(id(mon))   # (a Dynamax Pokemon can't flinch)
         if id(mon) in getattr(self, "_flinched", ()):
             self._flinched.discard(id(mon))
             steady = self.change_stages(mon, [["SPEED", 1]]) if self.ab(mon) == "STEADFAST" else []
@@ -1832,7 +1839,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return 0, [blocked], False
         self.vol(attacker)["last_move"] = name
         d, z_lines = self.z_convert(attacker, name, d, defender)  # the Z-MOVE button: this move's Z-Move
-        shown = d.get("_z_name") or name.replace("-", " ")
+        if getattr(attacker, "_dynamax", None):   # (Dynamaxed: its Max Move / G-Max Move, Max Guard - battle_gimmicks.py)
+            d, name = self.max_convert(attacker, name, d)
+            self._mv_last_d = d
+        shown = d.get("_z_name") or d.get("_max_name") or name.replace("-", " ")
         lines = z_lines + self.ability_protean(attacker, d, name) + [self.game.assets.get_text("used_move", name=att_label, move=shown)]
         if d.get("_z_done") is not None:   # (a status Z-Move, Extreme Evoboost: done - no hit)
             return 0, lines + list(d["_z_done"]), False
@@ -2095,6 +2105,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         lines += self.after_hit(name, d, attacker, defender, att_label, def_label, damage, damage < defender_hp)
         if damage and d.get("_z_fx"):   # (a species' Z-Move on the field: battle_gimmicks.z_after_hit)
             lines += self.z_after_hit(attacker, d)
+        if damage and d.get("_max_fx"):   # (a Max Move's weather, terrain, stats; a G-Max Move's own: battle_gimmicks.py)
+            lines += self.max_after_hit(attacker, defender, d)
         lines += self.mv_after_damage(name, d, attacker, defender, att_label, def_label, damage, defender_hp)
         lines += self.ability_after_hit(attacker, defender, name, d, damage, damage >= defender_hp, defender_hp)
         if name in movelib.SELF_KO and name not in movelib.EXPLODE and self._hp(attacker) > 0:  # (Explosion's kin: _use_move)
@@ -2647,6 +2659,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         coins = self.mv_battle_end()  # (types, items and Transform back as they were)
         if coins and not lost:  # (Pay Day / Make It Rain)
             self.game.story_manager.money += coins
+        for p in [*(getattr(self, "opponent_team", None) or []), getattr(self, "opponent_pokemon", None)]:
+            if p is not None:
+                end_dynamax(p)   # (a Leader's Dynamax Pokemon its own size again)
         for p in self.game.story_manager.player_team:
             gimmick_end_battle(p)  # (a Terastallized Pokemon's own types)
             if p is not kept:  # (a Mega from the map stays one for the rest of its minute)
@@ -3327,12 +3342,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     action()
                 elif not self._turn_end_done and self.player_hp > 0 and self.opponent_hp > 0:
                     self._turn_end_done = True
-                    weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn()
+                    weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn() + self.dynamax_end_of_turn()
                     if weather_msgs:
                         self.dialogue_box.reset(weather_msgs)
                         self.dialogue_box.set_visibility(True)
                         self.feedback_timer = 30
                 else:
+                    if self.dynamax_ran_out():   # (its three turns ran out on a turn that ended in a faint)
+                        self.setup_action_menu()
                     self.phase = "MENU"
                     self.action_menu.set_visibility(True)
                     self.dialogue_box.set_visibility(False)

@@ -29,12 +29,14 @@ PROTECT = {"PROTECT", "DETECT", "KINGS-SHIELD", "SPIKY-SHIELD", "BANEFUL-BUNKER"
 RAMPAGE = {"THRASH", "OUTRAGE", "PETAL-DANCE", "RAGING-FURY"}
 CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB"}
 HAZARDS = {"SPIKES": "spikes", "TOXIC-SPIKES": "toxic_spikes", "STEALTH-ROCK": "stealth_rock", "STICKY-WEB": "sticky_web"}
-HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1}
+HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1, "steelsurge": 1}
+# (G-Max Steelsurge's sharp steel: Stealth Rock's hurt, Steel against the Pokemon coming in - battle_gimmicks.py, 12-07)
+ALL_HAZARDS = tuple(HAZARDS.values()) + ("steelsurge",)
 # Moves that clear entry hazards (Jordan, 11-17): Rapid Spin / Mortal Spin the user's side (after a hit), Defog both
 # sides (and the target's screens), Tidy Up both sides (and substitutes); Court Change swaps the two sides' conditions.
 HAZARD_CLEAR = {"RAPID-SPIN", "MORTAL-SPIN", "DEFOG", "TIDY-UP", "COURT-CHANGE"}
 SIDE_SWAP = ("spikes", "toxic_spikes", "stealth_rock", "sticky_web", "reflect", "light_screen", "aurora_veil",
-             "safeguard", "mist", "tailwind", "lucky_chant")
+             "safeguard", "mist", "tailwind", "lucky_chant", "steelsurge")
 SCREENS = {"REFLECT": ("reflect", 5, "Reflect"), "LIGHT-SCREEN": ("light_screen", 5, "Light Screen"),
            "AURORA-VEIL": ("aurora_veil", 5, "Aurora Veil"), "SAFEGUARD": ("safeguard", 5, "Safeguard"),
            "MIST": ("mist", 5, "the mist"), "TAILWIND": ("tailwind", 4, "the tailwind"),
@@ -632,7 +634,8 @@ class MoveEffects:
         return {"spikes": [f"Spikes were scattered around {team}'s feet!"],
                 "toxic_spikes": [f"Poison spikes were scattered around {team}'s feet!"],
                 "stealth_rock": [f"Pointed stones float in the air around {team}!"],
-                "sticky_web": [f"A sticky web spreads out under {team}!"]}[key]
+                "sticky_web": [f"A sticky web spreads out under {team}!"],
+                "steelsurge": [f"Sharp-pointed steel floats around {team}!"]}[key]
 
     def clear_hazards(self, name, attacker, defender, att_label, def_label):
         """Rapid Spin / Mortal Spin (the user's side; free of trapping and Leech Seed too), Defog (both sides, the
@@ -649,9 +652,9 @@ class MoveEffects:
                     theirs[key] = a
             return [f"{att_label} swapped the effects on each side of the field!"]
         sides = [mine] if name in ("RAPID-SPIN", "MORTAL-SPIN") else [mine, theirs]
-        gone = [key for s in sides for key in HAZARDS.values() if s.pop(key, None)]
+        gone = [key for s in sides for key in ALL_HAZARDS if s.pop(key, None)]
         shown = {"spikes": "spikes", "toxic_spikes": "poison spikes", "stealth_rock": "pointed stones",
-                 "sticky_web": "sticky web"}
+                 "sticky_web": "sticky web", "steelsurge": "sharp steel"}
         for key in dict.fromkeys(gone):
             lines.append(f"The {shown[key]} disappeared!")
         if name in ("RAPID-SPIN", "MORTAL-SPIN"):
@@ -682,7 +685,7 @@ class MoveEffects:
         Flying types and Levitate (not with an Iron Ball) are above Spikes, Toxic Spikes and Sticky Web; Magic Guard
         takes no damage from them; a grounded Poison type soaks up Toxic Spikes."""
         s, label, lines = self.side(mon), self._label(mon), []
-        if not mon or not any(s.get(k) for k in HAZARDS.values()) or self._hp(mon) <= 0:
+        if not mon or not any(s.get(k) for k in ALL_HAZARDS) or self._hp(mon) <= 0:
             return lines
         flying = not self.grounded(mon)
         mx = self._max_hp(mon)
@@ -693,6 +696,14 @@ class MoveEffects:
             dmg = max(1, int(mx * chart.get_multiplier("ROCK", mon.types) / 8))
             self._adjust_hp(mon, -dmg)
             lines.append(f"Pointed stones dug into {label}!")
+            if self._hp(mon) <= 0:
+                return lines
+        if s.get("steelsurge") and not guard:  # (G-Max Steelsurge: as Stealth Rock, Steel's effectiveness)
+            from src.pokemon.mechanics import TypeAdvantage
+            chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
+            dmg = max(1, int(mx * chart.get_multiplier("STEEL", mon.types) / 8))
+            self._adjust_hp(mon, -dmg)
+            lines.append(f"The sharp steel bit into {label}!")
             if self._hp(mon) <= 0:
                 return lines
         if s.get("spikes") and not flying and not guard:  # 1/8, 1/6, 1/4 for 1-3 layers

@@ -246,5 +246,60 @@ user.held_item = "TERRAIN_EXTENDER"
 b.set_terrain("electric", user)
 check(b.field()["terrain"] == ("electric", 8), "with a Terrain Extender: 8 turns")
 b.player_won = True; b.exit_battle()
+print("11) Dynamax and Gigantamax in battle")
+from src.pokemon import dynamax as dmx, moves as movelib
+check(dmx.max_power(90, "FIRE") == 130 and dmx.max_power(120, "FIGHTING") == 95 and dmx.max_power(40, "NORMAL") == 90
+      and dmx.max_power(150, "WATER") == 150, "Max Move power from the move's own (90 -> 130; Fighting 120 -> 95)")
+char = mk(6); char.level = 50; char.gmax_factor = True; char.moves = ["FLAMETHROWER", "AIR-SLASH", "GROWL", "SURF"]
+char.current_hp = char.get_max_hp() // 2
+story.player_team = [char]
+story.inventory.pop(dmx.BAND, None)
+b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
+check(not b.dynamax_option(), "no Dynamax Band: no button")
+story.inventory[dmx.BAND] = 1
+check(not b.dynamax_option(), "a wild Pokemon on a route isn't a Power Spot: no button")
+b.battle_options["power_spot"] = True
+check(b.dynamax_option() and b.dynamax_button()[0][0] == "G-MAX", "at a Power Spot with the band: the G-MAX button (Gigantamax Factor)")
+hp, mx, img = b.player_hp, b.player_max_hp, char.back_image
+b.phase = "MENU"
+b.activate_dynamax()
+check(char.__dict__.get("_dynamax") == "gmax" and b.player_max_hp == 2 * mx and abs(b.player_hp - 2 * hp) <= 1,
+      f"Charizard Gigantamaxes: HP {hp}/{mx} -> {b.player_hp}/{b.player_max_hp}")
+check(char.back_image is not img, "  in its G-Max form's picture")
+check(not b.dynamax_option(), "  once a battle")
+fl = movelib.info(g, "FLAMETHROWER")
+gd, gname = b.max_convert(char, "FLAMETHROWER", fl)
+ad, aname = b.max_convert(char, "AIR-SLASH", movelib.info(g, "AIR-SLASH"))
+sd, sname = b.max_convert(char, "GROWL", movelib.info(g, "GROWL"))
+check(gname == "G-MAX-WILDFIRE" and gd["power"] == 130 and gd["accuracy"] is None, f"Flamethrower -> G-Max Wildfire, 130 ({gname}, {gd['power']})")
+check(aname == "MAX-AIRSTREAM" and ad["flinch"] == 0, "Air Slash -> Max Airstream, no flinch")
+check(sname == "MAX-GUARD" and sd["priority"] == 4, "Growl -> Max Guard")
+foe = b.opponent_pokemon
+before = b.opponent_hp
+_dmg, lines, _e = b._use_move(char, foe, "FLAMETHROWER", "CHARIZARD", "Foe SNORLAX", b.opp_max_hp, b.opponent_hp)
+check(any("G-Max Wildfire" in l for l in lines) and _dmg > 0 and b.side(foe).get("gmax_chip"),
+      f"used in battle: G-Max Wildfire hits and sets its fire ({lines[:3]})")
+b.vol(char)["last_move"] = None
+sd2, _n = b.max_convert(char, "SURF", movelib.info(g, "SURF"))
+b.weather = None
+check(any("rain" in l.lower() for l in b.max_after_hit(char, foe, sd2)) and b.weather == "RAIN", "Surf -> Max Geyser: rain")
+before = b.opponent_hp
+end = b.dynamax_end_of_turn()
+check(b.opponent_hp < before and any("Wildfire" in l for l in end), "G-Max Wildfire burns the foe at the turn's end")
+b._flinched = {id(char)}
+check(not b._status_stops(char, "CHARIZARD")[0], "a Dynamax Pokemon can't flinch")
+b.turn_count = b._dmax()["player"]["start"] + 3
+end = b.dynamax_end_of_turn()
+check(not char.__dict__.get("_dynamax") and char.back_image is img and b.player_max_hp == mx and b.player_hp <= mx
+      and any("normal size" in l for l in end), f"three turns: back to normal ({b.player_hp}/{b.player_max_hp})")
+b.trainer_class = "GYM_LEADER"; b.opponent_team = [foe]
+fl = b.foe_dynamax_on_entry(foe)
+check(foe.__dict__.get("_dynamax") == "gmax" and b.opp_max_hp == 2 * foe.get_max_hp() // 2 and any("Gigantamax" in l for l in fl),
+      "a Gym Leader's last Pokemon Gigantamaxes (Snorlax)")
+gd, gname = b.max_convert(foe, "BODY-SLAM", movelib.info(g, "BODY-SLAM"))
+check(gname == "G-MAX-REPLENISH", "  and uses its G-Max Move")
+b.player_won = True; b.exit_battle()
+check(not foe.__dict__.get("_dynamax") and not char.__dict__.get("_dynamax") and char.current_hp <= char.get_max_hp(),
+      "everyone their own size after the battle")
 story.player_team = real
 print(f"##### {len(fails)} failures")
