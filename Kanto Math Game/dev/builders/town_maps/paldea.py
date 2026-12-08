@@ -523,6 +523,13 @@ def _shut_holes(key, m):
 
 _shut_holes("ALFORNADA_CAVERN", AV)
 
+# (12-08 looks, Jordan's round 2: a cave map's 3D scene keeps only what is under the ground, so past its walls - where
+#  the game's cave has rock the scene left out - the sky showed through, white. A dark cave fog: what is past the walls
+#  clears to the cave's dark, and the far end of a long tunnel fades into it, as in Scarlet's caves.)
+CAVE_FOG = {"color": [22, 20, 26], "near": 22, "far": 48}
+for _cm in (DZ, AV):
+    _cm["fog3d"] = dict(CAVE_FOG)
+
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
             "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
@@ -1981,7 +1988,8 @@ _EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 def _emo_menu(flag, poses, right):
     return {"flag": flag, "asks": [[p, list(_EMOS), a] for p, a in poses], "right": right,
-            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"]}
+            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"],
+            "ask": "", "title": "FEELING", "wait": ["Dendra: Take your time - copy me when you're ready."]}
 
 
 TULIP_PRACTICE_1 = _emo_menu("pd_tulip_1", [

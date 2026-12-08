@@ -31,7 +31,7 @@
     "engineer.png": "trchar013.png",
     "juggler.png": "trchar020.png",
     "blackbelt.png": "trchar007.png",
-    "jessie_james.png": "oi_74.png",
+    "jessie_james.png": "g5_james.png",
     "proton.png": "trchar027.png",
     "archer.png": "trchar030.png",
     "ariana.png": "trchar029.png",
@@ -676,6 +676,19 @@
     "WELA_VOLCANO_PARK:Poke Ball": {"sheet": "b2_item_ball.png"},
     "WELA_VOLCANO_PARK:Poke Finder spot": {"pokemon": 479},
     "WELA_VOLCANO_PARK:Totem's den": {"pokemon": 758},
+    "OLIVINE_CITY:Gym": {
+      "sheet": "hg_gsleader6.png"
+    },
+    "AZALEA_TOWN:Gym": {
+      "sheet": "hg_gsleader2.png"
+    },
+    "PETALBURG_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "MOSSDEEP_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "PETALBURG_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "MOSSDEEP_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "HOENN_ROUTE_131:BATTLE WALLACE": {"sheet": "em_133.png"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL": {"item": "POKE_BALLS"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL ": {"item": "POKE_BALLS"},
     "CABO_POCO:Director Clavell": {"sheet": "pd_clavell_violet.png"},
     "CABO_POCO:Item ball": {"sheet": "b2_item_ball.png"},
     "CABO_POCO:Mum": {"sheet": "pm_mom.png"},
@@ -6574,6 +6587,37 @@
     "PLASMA_FRIGATE:Doctor            ": {"sheet": "b2_c50.png"},
     "PLASMA_FRIGATE:Plasma Grunt          ": {"sheet": "b2_c293.png"},
     "PLASMA_FRIGATE:Plasma Grunt           ": {"sheet": "b2_c294.png"},
+    "SINNOH_BATTLE_FRONTIER:Frontier fan": {"sheet": "pt_boy1.png"},
+    "SINNOH_BATTLE_FRONTIER:Pikachu fan": {"sheet": "pt_pikachu.png"},
+    "SINNOH_BATTLE_FRONTIER:Lift fan": {"sheet": "pt_artist.png"},
+    "SINNOH_BATTLE_FRONTIER:Off-duty nurse": {"sheet": "pt_pcwoman2.png"},
+    "SINNOH_BATTLE_FRONTIER:Proud girl": {"sheet": "pt_idol.png"},
+    "SINNOH_BATTLE_FRONTIER:Scratch-Off clerk": {"sheet": "pt_bfsw2.png"},
+    "SINNOH_BATTLE_FRONTIER:Training stall": {"sheet": "pt_bfsw2.png"},
+    "SINNOH_BATTLE_FRONTIER:Move stall": {"sheet": "pt_bfsw2.png"},
+    "SANDGEM_TOWN:Talk to Dawn": {"sheet": "pt_heroine.png"},
+    "JUBILIFE_CITY:Repel Team Galactic": {"sheet": "pt_gingam.png"},
+    "JUBILIFE_CITY:Talk to Looker": {"sheet": "pt_icpo.png"},
+    "ETERNA_CITY:Name Rater": {"sheet": "pt_oldman1.png"},
+    "HEARTHOME_CITY:Lass Molly": {"sheet": "pt_girl1.png"},
+    "HEARTHOME_CITY:Youngster Donny": {"sheet": "pt_boy2.png"},
+    "HEARTHOME_CITY:Ace Trainer Allen": {"sheet": "pt_man3.png"},
+    "HEARTHOME_CITY:Ace Trainer Catherine": {"sheet": "pt_woman3.png"},
+    "HEARTHOME_CITY:School Kid Mackenzie": {"sheet": "pt_girl3.png"},
+    "HEARTHOME_CITY:School Kid Chance": {"sheet": "pt_boy1.png"},
+    "VEILSTONE_CITY:Meteorite man": {"sheet": "pt_man2.png"},
+    "PASTORIA_CITY:Move Reminder": {"sheet": "pt_bigman.png"},
+    "CANALAVE_CITY:Move Deleter": {"sheet": "pt_oldman2.png"},
+    "SUNYSHORE_CITY:Poké Kid Meghan": {"sheet": "pt_pikachu.png"},
+    "SUNYSHORE_CITY:School Kid Forrest": {"sheet": "pt_boy1.png"},
+    "SUNYSHORE_CITY:Guitarist Jerry": {"sheet": "pt_man2.png"},
+    "SUNYSHORE_CITY:Guitarist Preston": {"sheet": "pt_man2.png"},
+    "SUNYSHORE_CITY:Guitarist Lonnie": {"sheet": "pt_man2.png"},
+    "SUNYSHORE_CITY:Ace Trainer Zachery": {"sheet": "pt_man3.png"},
+    "SUNYSHORE_CITY:Ace Trainer Destiny": {"sheet": "pt_woman3.png"},
+    "SUNYSHORE_CITY:Youngster": {"sheet": "pt_boy2.png"},
+    "SUNYSHORE_CITY:Volkner": {"sheet": "pt_leader8.png"},
+    "OREBURGH_MINE:Find Roark": {"sheet": "pt_leader1.png"},
     "SINNOH_BATTLE_FRONTIER:Board worker": {"sheet": "pt_workman.png"},
     "SINNOH_BATTLE_FRONTIER:Record keeper": {"sheet": "pt_oldman1.png"},
     "SINNOH_BATTLE_FRONTIER:Hopeful trainer": {"sheet": "pt_woman2.png"},
@@ -7464,8 +7508,8 @@
     "VIOLET_CITY:Strawberry": {
       "pokemon": 16
     },
-    "VIRIDIAN_CITY:Jessie and James": {"sheet": "oi_74.png"},
-    "VIRIDIAN_CITY:Jessie": {"sheet": "oi_75.png"},
+    "VIRIDIAN_CITY:Jessie and James": {"sheet": "g5_james.png"},
+    "VIRIDIAN_CITY:Jessie": {"sheet": "g5_jessie.png"},
     "NATIONAL_PARK:TM055": {
       "item": "POKE_BALL"
     },
@@ -7935,7 +7979,7 @@
       "sheet": "em_14.png"
     },
     "FORTREE_CITY_UPPER:Aarune": {
-      "sheet": "em_83.png"
+      "sheet": "aarune.png"
     },
     "ROCKET_WAREHOUSE:UNLOCK THE DOORS": {
       "pic": "dungeon/characters/fr_prop_pc.png"
@@ -12539,7 +12583,7 @@
       "item": "ROOT_FOSSIL"
     },
     "HOENN_BATTLE_FRONTIER:Salon Maiden Anabel": {
-      "sheet": "em_34.png"
+      "sheet": "em_70.png"
     },
     "HOENN_ROUTE_123:Chomper": {
       "pokemon": 261
@@ -12629,7 +12673,7 @@
       "sheet": "em_85.png"
     },
     "HOENN_BATTLE_FRONTIER:Chatelaine Nita": {
-      "sheet": "em_23.png"
+      "sheet": "kx_chatelaine_nita.png"
     },
     "HOENN_BATTLE_FRONTIER:Maison fan": {
       "sheet": "em_18.png"
@@ -12644,22 +12688,22 @@
       "sheet": "em_26.png"
     },
     "HOENN_BATTLE_FRONTIER:Dome Ace Tucker": {
-      "sheet": "em_33.png"
+      "sheet": "em_71.png"
     },
     "HOENN_BATTLE_FRONTIER:Palace Maven Spenser": {
-      "sheet": "em_33.png"
+      "sheet": "em_73.png"
     },
     "HOENN_BATTLE_FRONTIER:Pyramid King Brandon": {
-      "sheet": "em_33.png"
+      "sheet": "em_69.png"
     },
     "HOENN_BATTLE_FRONTIER:Arena Tycoon Greta": {
-      "sheet": "em_34.png"
+      "sheet": "em_72.png"
     },
     "HOENN_BATTLE_FRONTIER:Factory Head Noland": {
-      "sheet": "em_33.png"
+      "sheet": "em_74.png"
     },
     "HOENN_BATTLE_FRONTIER:Pike Queen Lucy": {
-      "sheet": "em_34.png"
+      "sheet": "em_75.png"
     },
     "HOENN_BATTLE_FRONTIER:Pike attendant": {
       "sheet": "em_45.png"
@@ -15218,10 +15262,10 @@
       "sheet": "hg_middlewoman1.png"
     },
     "GOLDENROD_CITY:Big man ": {
-      "sheet": "hg_pcwoman2.png"
+      "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:Little girl ": {
-      "sheet": "hg_gsdsboy.png"
+      "sheet": "hg_gsbabygirl1.png"
     },
     "GOLDENROD_CITY:Gentleman": {
       "sheet": "hg_gsgentleman.png"
@@ -15230,7 +15274,7 @@
       "sheet": "hg_middlewoman1.png"
     },
     "GOLDENROD_CITY:Camper": {
-      "sheet": "hg_shopm1.png"
+      "sheet": "hg_campboy.png"
     },
     "GOLDENROD_CITY:Gentleman ": {
       "sheet": "hg_gsgentleman.png"
@@ -15242,13 +15286,13 @@
       "sheet": "hg_gsman2.png"
     },
     "GOLDENROD_CITY:Tough guy": {
-      "sheet": "hg_gsdsboy.png"
-    },
-    "GOLDENROD_CITY:Kid": {
       "sheet": "hg_gsman2.png"
     },
+    "GOLDENROD_CITY:Kid": {
+      "sheet": "hg_gsdsboy.png"
+    },
     "GOLDENROD_CITY:Man ": {
-      "sheet": "hg_shopm1.png"
+      "sheet": "hg_gsmiddleman1.png"
     },
     "GOLDENROD_CITY:Girl ": {
       "sheet": "hg_gsgirl3.png"
@@ -15257,16 +15301,16 @@
       "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:TM lady": {
-      "sheet": "hg_gsmiddleman1.png"
+      "sheet": "hg_gswoman1.png"
     },
     "GOLDENROD_CITY:Man  ": {
       "sheet": "hg_gsman1.png"
     },
     "GOLDENROD_CITY:Girl  ": {
-      "sheet": "hg_gsleader3.png"
+      "sheet": "hg_gsgirl2.png"
     },
     "GOLDENROD_CITY:Whitney": {
-      "sheet": "hg_gsgirl2.png"
+      "sheet": "hg_gsleader3.png"
     },
     "GOLDENROD_CITY:Bill's mother": {
       "sheet": "hg_masaki.png"
@@ -15278,16 +15322,16 @@
       "sheet": "hg_gswoman1.png"
     },
     "GOLDENROD_CITY:Little girl": {
-      "sheet": "hg_gsmiddleman1.png"
-    },
-    "GOLDENROD_CITY:Man   ": {
       "sheet": "hg_gsbabygirl1.png"
     },
+    "GOLDENROD_CITY:Man   ": {
+      "sheet": "hg_gsmiddleman1.png"
+    },
     "GOLDENROD_CITY:Big man": {
-      "sheet": "hg_gsgirl1.png"
+      "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:Girl   ": {
-      "sheet": "hg_gsbigman.png"
+      "sheet": "hg_gsgirl1.png"
     },
     "GOLDENROD_CITY:Name Rater": {
       "sheet": "hg_gsoldman1.png"
@@ -16484,10 +16528,10 @@
       "item": "POKE_BALL"
     },
     "ICEFALL_CAVE:STOP TEAM ROCKET": {
-      "sheet": "oi_74.png",
+      "sheet": "g5_james.png",
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
@@ -16656,10 +16700,10 @@
       "sheet": "fr_89.png"
     },
     "MT_EMBER:JESSIE AND JAMES": {
-      "sheet": "oi_74.png",
+      "sheet": "g5_james.png",
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
@@ -22814,7 +22858,50 @@
     "b2_dancer.png": "b2_c55.png",
     "b2_harlequin.png": "b2_c54.png",
     "b2_burgh.png": "b2_c225.png",
-    "b2_colress.png": "b2_c250.png"
+    "b2_colress.png": "b2_c250.png",
+    "b2_ace_trainer_m.png": "b2_c30.png",
+    "b2_ace_trainer_f.png": "b2_c31.png",
+    "b2_ranger_m.png": "b2_c36.png",
+    "b2_ranger_f.png": "b2_c37.png",
+    "b2_veteran_m.png": "b2_c32.png",
+    "b2_veteran_f.png": "b2_c33.png",
+    "b2_veteran.png": "b2_c32.png",
+    "b2_fisherman.png": "b2_c63.png",
+    "b2_hiker.png": "b2_c64.png",
+    "b2_youngster.png": "b2_c11.png",
+    "b2_backpacker_m.png": "b2_c48.png",
+    "b2_backpacker_f.png": "b2_c49.png",
+    "b2_battle_girl.png": "b2_c47.png",
+    "b2_black_belt.png": "b2_c46.png",
+    "b2_school_kid_m.png": "b2_c12.png",
+    "b2_school_kid_f.png": "b2_c16.png",
+    "b2_lass.png": "b2_c15.png",
+    "b2_preschooler_m.png": "b2_c153.png",
+    "b2_preschooler_f.png": "b2_c154.png",
+    "b2_psychic_m.png": "b2_c183.png",
+    "b2_psychic_f.png": "b2_c184.png",
+    "b2_parasol_lady.png": "b2_c84.png",
+    "b2_breeder.png": "b2_c35.png",
+    "b2_pokefan_m.png": "b2_c24.png",
+    "b2_pokefan_f.png": "b2_c26.png",
+    "b2_nursery_aide.png": "b2_c23.png",
+    "b2_nurse.png": "b2_c51.png",
+    "b2_policeman.png": "b2_c72.png",
+    "b2_biker.png": "b2_c62.png",
+    "b2_motorcyclist.png": "b2_c62.png",
+    "b2_gentleman.png": "b2_c44.png",
+    "b2_socialite.png": "b2_c45.png",
+    "b2_smasher.png": "b2_c60.png",
+    "b2_hoopster.png": "b2_c133.png",
+    "b2_baker.png": "b2_c66.png",
+    "b2_depot_agent.png": "b2_c68.png",
+    "b2_janitor.png": "b2_c69.png",
+    "b2_lady.png": "b2_c17.png",
+    "b2_rich_boy.png": "b2_c13.png",
+    "name:Pokemon Breeder Addison": "b2_c34.png",
+    "name:Pokemon Breeder Eustace": "b2_c34.png",
+    "name:Pokemon Breeder Galen": "b2_c34.png",
+    "name:Pokemon Breeder Marcus": "b2_c34.png"
   },
   "player_extra": {
     "_about": "Your trainer's own extra overworld sheets, by character (4 x 4 like a walking sheet, rows down/left/right/up; or {file, cols, rows}: a strip of frames). bike: riding (columns: still, pedal, still, pedal); surf: sitting on your Pokemon; fish: casting (4 frames a way); field: using a field move (Strength, Rock Smash); dive: swimming underwater; run: running. Anyone without one keeps the walking sheet (and the drawn Bicycle). vsseeker / vsseeker_bike: holding up the VS Seeker (FireRed's own frames for Red and Leaf, 11-19; \"scale\": 2, FireRed's pixels beside Journeys' walking sheets). Not used yet: capback (the cap turned backwards).",
@@ -22887,6 +22974,8 @@
     "acetrainer_m.png": "pt_man3.png",
     "acetrainer_f.png": "pt_woman3.png",
     "galactic_grunt.png": "pt_gingam.png",
+    "pt_galactic_grunt_m.png": "pt_gingam.png",
+    "pt_galactic_grunt_f.png": "pt_gingaw.png",
     "swimmer_m.png": "pt_swimmerm.png",
     "swimmer_f.png": "pt_swimmerw.png",
     "scientist.png": "pt_assistantm.png",
@@ -22914,8 +23003,8 @@
     "gentleman.png": "pt_gentleman.png",
     "cyrus.png": "pt_gingaboss.png",
     "mars.png": "pt_gkanbu1.png",
-    "jupiter.png": "pt_gkanbu2.png",
-    "saturn.png": "pt_gkanbu3.png",
+    "jupiter.png": "pt_gkanbu3.png",
+    "saturn.png": "pt_gkanbu2.png",
     "charon.png": "pt_gkanbu4.png",
     "sage.png": "pt_oldman1.png",
     "sage2.png": "pt_oldman2.png",
@@ -23034,6 +23123,15 @@
     "orre_matron.png": "orre_trainer_old_lady.png"
   },
   "trainers_HOENN": {
+    "em_tp_82.png": "em_70.png",
+    "em_tp_83.png": "em_71.png",
+    "em_tp_84.png": "em_73.png",
+    "em_tp_85.png": "em_72.png",
+    "em_tp_86.png": "em_74.png",
+    "em_tp_87.png": "em_75.png",
+    "em_tp_88.png": "em_69.png",
+    "em_tp_34.png": "em_37.png",
+    "name:Vicky": "em_22.png",
     "em_tp_0.png": "em_55.png",
     "em_tp_1.png": "em_117.png",
     "em_tp_10.png": "em_117.png",
@@ -23220,9 +23318,12 @@
     "fr_leader_giovanni.png": "fr_87.png"
   },
   "trainers_JOHTO": {
+    "ss_skier.png": "hg_skierw.png",
+    "ss_boarder.png": "hg_boarder.png",
+    "ss_medium.png": "hg_itako.png",
     "ss_ace_trainer_f.png": "hg_gswoman3.png",
     "ss_ace_trainer_m.png": "hg_gsman3.png",
-    "ss_archer.png": "trchar030.png",
+    "ss_archer.png": "hg_rkanbum.png",
     "ss_ariana.png": "hg_rkanbuw.png",
     "ss_beauty.png": "hg_gswoman2.png",
     "ss_bird_keeper.png": "hg_gsman2.png",
@@ -23239,25 +23340,25 @@
     "ss_hiker.png": "hg_mount.png",
     "ss_juggler.png": "hg_juggrer.png",
     "ss_kimono_girl.png": "hg_dancer.png",
-    "ss_lass.png": "hg_picnicgirl.png",
+    "ss_lass.png": "hg_gsgirl1.png",
     "ss_petrel.png": "hg_rkanbum.png",
     "ss_picnicker.png": "hg_picnicgirl.png",
     "ss_poke_maniac.png": "hg_mania.png",
     "ss_pokefan_f.png": "hg_middlewoman1.png",
     "ss_pokefan_m.png": "hg_gsmiddleman1.png",
     "ss_policeman.png": "hg_policeman.png",
-    "ss_proton.png": "trchar027.png",
+    "ss_proton.png": "hg_rkanbum.png",
     "ss_psychic.png": "hg_mystery.png",
     "ss_red.png": "hg_red.png",
-    "ss_rocket_grunt_f.png": "trchar025.png",
+    "ss_rocket_grunt_f.png": "hg_rocketw.png",
     "ss_rocket_grunt_m.png": "hg_rocketm.png",
     "ss_sage.png": "hg_bozu.png",
     "ss_sailor.png": "hg_seaman.png",
     "ss_school_kid.png": "hg_gsboy1.png",
     "ss_scientist.png": "hg_assistantm.png",
-    "ss_super_nerd.png": "hg_mania.png",
+    "ss_super_nerd.png": "hg_gsassistantm.png",
     "ss_swimmer_f.png": "hg_gsswimmerw.png",
-    "ss_swimmer_m.png": "hg_gsswimmerw.png",
+    "ss_swimmer_m.png": "hg_gsswimmerm.png",
     "ss_teacher.png": "hg_middlewoman1.png",
     "ss_twins.png": "hg_gsbabygirl1.png",
     "ss_youngster.png": "hg_gsboy2.png",
@@ -23286,7 +23387,7 @@
     "gentleman.png": "hg_gsgentleman.png",
     "hiker.png": "hg_mount.png",
     "juggler.png": "hg_juggrer.png",
-    "lass.png": "hg_picnicgirl.png",
+    "lass.png": "hg_gsgirl1.png",
     "officer.png": "hg_policeman.png",
     "picknicker.png": "hg_picnicgirl.png",
     "picnicker.png": "hg_picnicgirl.png",
@@ -23313,11 +23414,11 @@
     "youngster.png": "hg_gsboy2.png"
   },
   "trainers_ORANGE": {
-    "fr_cooltrainer_f.png": "trchar011.png",
-    "fr_cooltrainer_m.png": "trchar010.png",
-    "fr_beauty.png": "trchar004.png",
+    "fr_cooltrainer_f.png": "b2_c31.png",
+    "fr_cooltrainer_m.png": "b2_c30.png",
+    "fr_beauty.png": "b2_c303.png",
     "fr_pokemaniac.png": "trchar022.png",
-    "fr_scientist.png": "trchar033.png",
+    "fr_scientist.png": "b2_c73.png",
     "fr_gamer.png": "oi_18.png",
     "fr_youngster.png": "oi_18.png",
     "fr_bug_catcher.png": "oi_20.png",
@@ -23384,7 +23485,63 @@
   "trainers_KALOS": {
     "name:Swimmer Coral": "kx_swimmer_f.png",
     "name:Swimmer Genevieve": "kx_swimmer_f.png",
-    "name:Swimmer Marissa": "kx_swimmer_f.png"
+    "name:Swimmer Marissa": "kx_swimmer_f.png",
+    "name:Battle Girl Gabrielle": "kx_battle_girl.png",
+    "exdy_artistm.png": "kx_artist_m.png",
+    "exdy_backpacker.png": "kx_backpacker.png",
+    "exdy_battlegirl.png": "kx_battle_girl.png",
+    "exdy_beauty.png": "kx_beauty.png",
+    "exdy_blackbelt.png": "kx_blackbelt.png",
+    "exdy_cooltrainer_f.png": "kx_ace_f.png",
+    "exdy_cooltrainer_m.png": "kx_ace_m.png",
+    "exdy_fairytalegirl.png": "kx_fairy_tale_girl.png",
+    "exdy_fisherman.png": "kx_fisher.png",
+    "exdy_gardener.png": "kx_gardener.png",
+    "exdy_hexmaniac.png": "kx_hex_maniac.png",
+    "exdy_hiker.png": "kx_hiker.png",
+    "exdy_lass.png": "kx_lass.png",
+    "exdy_pokefan_f.png": "kx_pokefan_f.png",
+    "exdy_pokefan_m.png": "kx_pokefan_m.png",
+    "exdy_pokemonbreeder_f.png": "kx_breeder_f.png",
+    "exdy_pokemonbreeder_m.png": "kx_breeder_m.png",
+    "exdy_pokemonranger_f.png": "kx_ranger_f.png",
+    "exdy_pokemonranger_m.png": "kx_ranger_m.png",
+    "exdy_preschooler_f.png": "kx_preschooler_f.png",
+    "exdy_preschooler_m.png": "kx_preschooler_m.png",
+    "exdy_psychic_m.png": "kx_psychic.png",
+    "exdy_punktrainer_f.png": "kx_punk_f.png",
+    "exdy_punktrainer_m.png": "kx_punk_m.png",
+    "exdy_risingstar_f.png": "kx_rising_star_f.png",
+    "exdy_risingstar_m.png": "kx_rising_star_m.png",
+    "exdy_rollerskater_f.png": "kx_roller_f.png",
+    "exdy_rollerskater_m.png": "kx_roller_m.png",
+    "exdy_schoolboy.png": "kx_schoolboy.png",
+    "exdy_schoolgirl.png": "kx_schoolgirl.png",
+    "exdy_scientist_f.png": "kx_scientist_f.png",
+    "exdy_teamflare_aliana.png": "kx_aliana.png",
+    "exdy_teamflare_f.png": "kx_flare_f.png",
+    "exdy_teamflare_m.png": "kx_flare_m.png",
+    "exdy_tourist_m.png": "kx_tourist_m.png",
+    "exdy_twins.png": "kx_twins.png",
+    "exdy_veteran_f.png": "kx_veteran_f.png",
+    "exdy_veteran_m.png": "kx_veteran_m.png",
+    "exdy_waitress.png": "kx_waitress.png",
+    "exdy_worker.png": "kx_worker_1.png",
+    "exdy_worker2.png": "kx_worker_2.png",
+    "exdy_youngster.png": "kx_youngster.png",
+    "clemont.png": "kx_clemont.png",
+    "diantha.png": "kx_diantha.png",
+    "drasna.png": "kx_drasna.png",
+    "grant.png": "kx_grant.png",
+    "korrina.png": "kx_korrina.png",
+    "malva.png": "kx_malva.png",
+    "olympia.png": "kx_olympia.png",
+    "ramos.png": "kx_ramos.png",
+    "siebold.png": "kx_siebold.png",
+    "valerie.png": "kx_valerie.png",
+    "viola.png": "kx_viola.png",
+    "wikstrom.png": "kx_wikstrom.png",
+    "wulfric.png": "kx_wulfric.png"
   },
   "trainers_ALOLA": {
     "name:Swimmer Alexandria": "b2_c41.png",
@@ -23425,7 +23582,7 @@
       ],
       "escorts": [
         {
-          "sheet": "oi_75.png",
+          "sheet": "g5_jessie.png",
           "name": "Jessie"
         },
         {
@@ -23510,50 +23667,59 @@
     "who": ["PALLET_TOWN:Talk to Mom", "VALENCIA_ISLAND:Talk to Mom", "NEW_BARK_TOWN:Visit Mom", "LITTLEROOT_TOWN:Talk to Mom", "LITTLEROOT_TOWN:Mom ", "TWINLEAF_TOWN:Visit Mom", "ASPERTIA_CITY:Mom", "ASPERTIA_CITY:Mom "]
   },
   "trainers_GALAR": {
-    "acetrainer_f.png": "kx_ace_f.png",
-    "acetrainer_m.png": "kx_ace_m.png",
+    "acetrainer_f.png": "b2_c31.png",
+    "acetrainer_m.png": "b2_c30.png",
+    "b2_ace_trainer_f.png": "b2_c31.png",
+    "b2_ace_trainer_m.png": "b2_c30.png",
+    "b2_battle_girl.png": "b2_c47.png",
+    "b2_dancer.png": "b2_c55.png",
+    "b2_parasol_lady.png": "b2_c84.png",
+    "b2_psychic_f.png": "b2_c184.png",
+    "b2_psychic_m.png": "b2_c183.png",
+    "b2_roughneck.png": "b2_c372.png",
+    "b2_veteran_m.png": "b2_c32.png",
     "sd_allister.png": "gl_allister.png",
     "sd_artist-gen8.png": "kx_artist_m.png",
     "sd_avery.png": "gl_avery.png",
-    "sd_backpacker-gen8.png": "kx_backpacker.png",
-    "sd_backpackerf.png": "kx_backpacker.png",
-    "sd_battlegirl-gen6.png": "kx_battle_girl.png",
-    "sd_beauty-gen8.png": "kx_beauty.png",
-    "sd_blackbelt-gen8.png": "kx_blackbelt.png",
-    "sd_cabbie.png": "kx_man_1.png",
-    "sd_chef.png": "kx_butler.png",
+    "sd_backpacker-gen8.png": "b2_c48.png",
+    "sd_backpackerf.png": "b2_c49.png",
+    "sd_battlegirl-gen6.png": "b2_c47.png",
+    "sd_beauty-gen8.png": "b2_c17.png",
+    "sd_blackbelt-gen8.png": "b2_c46.png",
+    "sd_cabbie.png": "b2_c19.png",
+    "sd_chef.png": "b2_c66.png",
     "sd_dancer-gen8.png": "gl_dancer_f.png",
     "sd_doctor-gen8.png": "gl_doctor_m.png",
     "sd_doctorf-gen8.png": "gl_doctor_f.png",
-    "sd_fisher-gen8.png": "kx_fisher.png",
+    "sd_fisher-gen8.png": "b2_c63.png",
     "sd_gentleman-gen8.png": "gl_gentleman.png",
-    "sd_hiker-gen8.png": "kx_hiker.png",
+    "sd_hiker-gen8.png": "b2_c64.png",
     "sd_klara.png": "gl_klara.png",
-    "sd_lass-gen8.png": "kx_lass.png",
-    "sd_leaguestaff.png": "kx_worker_1.png",
+    "sd_lass-gen8.png": "b2_c15.png",
+    "sd_leaguestaff.png": "gl_league_staff.png",
     "sd_leaguestafff.png": "kx_worker_1.png",
     "sd_madame-gen8.png": "gl_madame.png",
     "sd_melony.png": "gl_melony.png",
     "sd_model-gen8.png": "gl_model.png",
-    "sd_musician-gen8.png": "kx_rising_star_m.png",
-    "sd_officeworker.png": "hg_suit.png",
-    "sd_officeworkerf.png": "pt_pcwoman1.png",
-    "sd_pokekid-gen8.png": "kx_preschooler_m.png",
-    "sd_pokekidf-gen8.png": "kx_preschooler_f.png",
+    "sd_musician-gen8.png": "b2_c132.png",
+    "sd_officeworker.png": "b2_c52.png",
+    "sd_officeworkerf.png": "b2_c53.png",
+    "sd_pokekid-gen8.png": "b2_c153.png",
+    "sd_pokekidf-gen8.png": "b2_c154.png",
     "sd_pokemonbreeder-gen8.png": "gl_breeder_m.png",
     "sd_pokemonbreederf-gen8.png": "gl_breeder_f.png",
-    "sd_policeman-gen8.png": "pt_policeman.png",
+    "sd_policeman-gen8.png": "b2_c72.png",
     "sd_postman.png": "gl_postman.png",
-    "sd_railstaff.png": "kx_worker_2.png",
+    "sd_railstaff.png": "b2_c71.png",
     "sd_reporter-gen8.png": "gl_reporter.png",
-    "sd_schoolkid-gen8.png": "kx_schoolboy.png",
-    "sd_schoolkidf-gen8.png": "kx_schoolgirl.png",
+    "sd_schoolkid-gen8.png": "b2_c12.png",
+    "sd_schoolkidf-gen8.png": "b2_c16.png",
     "sd_swimmer-gen8.png": "kx_swimmer_m.png",
     "sd_swimmerf-gen8.png": "kx_swimmer_f.png",
-    "sd_worker-gen8.png": "pt_workman.png",
-    "sd_workerf-gen8.png": "kx_worker_2.png",
+    "sd_worker-gen8.png": "b2_c67.png",
+    "sd_workerf-gen8.png": "b2_c67.png",
     "sd_yellgrunt.png": "gl_yell_m.png",
     "sd_yellgruntf.png": "gl_yell_f.png",
-    "sd_youngster-gen8.png": "kx_youngster.png"
+    "sd_youngster-gen8.png": "b2_c11.png"
   }
 }

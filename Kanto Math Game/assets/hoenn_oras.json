@@ -1712,7 +1712,7 @@
     {
      "name": "Tuber Carmen",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_18.png",
      "team": [
       184
      ],
@@ -1727,7 +1727,7 @@
     {
      "name": "Ace Trainer Portia",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       352,
       219
@@ -3036,7 +3036,7 @@
     {
      "name": "Collector HectorOR",
      "class": "POKEMANIAC",
-     "sprite": "em_tp_33.png",
+     "sprite": "em_tp_5.png",
      "team": [
       336
      ],
@@ -3051,7 +3051,7 @@
     {
      "name": "Collector HectorAS",
      "class": "POKEMANIAC",
-     "sprite": "em_tp_33.png",
+     "sprite": "em_tp_5.png",
      "team": [
       335
      ],
@@ -4347,7 +4347,7 @@
     {
      "name": "Pokémon Ranger Carlos",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_20.png",
+     "sprite": "em_tp_74.png",
      "team": [
       274,
       310
@@ -5293,7 +5293,7 @@
     {
      "name": "Sis & Bro Rita & Sam",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_80.png",
      "team": [
       279,
       340
@@ -5628,7 +5628,7 @@
     {
      "name": "Ace Trainer Harriet",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       169
      ],
@@ -5817,7 +5817,7 @@
     {
      "name": "Ace Trainer Claudia",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       361,
       284,
@@ -6011,7 +6011,7 @@
     {
      "name": "Tuber Delmar",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_19.png",
      "team": [
       370
      ],
@@ -6026,7 +6026,7 @@
     {
      "name": "Tuber Marlene",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_18.png",
      "team": [
       370
      ],
@@ -6104,7 +6104,7 @@
     {
      "name": "Ace Trainer Honor",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       324,
       308
@@ -6329,7 +6329,7 @@
     {
      "name": "Sis & Bro Rell & Ian",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_80.png",
      "team": [
       184,
       364
@@ -6651,7 +6651,7 @@
     {
      "name": "Ace Trainer Elaine",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       305,
       357
@@ -7568,7 +7568,7 @@
     {
      "name": "Expert Bryn",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_9.png",
      "team": [
       237,
       538
@@ -7637,7 +7637,7 @@
     {
      "name": "Expert Theodore",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_9.png",
      "team": [
       539
      ],
@@ -7652,7 +7652,7 @@
     {
      "name": "Dragon Tamer Egon",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_62.png",
      "team": [
       230
      ],

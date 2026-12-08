@@ -94,6 +94,32 @@ for who, spr in (("Viola", "viola.png"), ("Lass", "exdy_lass.png")):
     img = g.assets.get_trainer_image(spr)
     check(img is not None and img.get_height() == int(g.assets.height * 0.6), f"{who}: the portrait loads at the battle's size")
 
+print("3) every area trainer walks on its own Kalos sheet (hub 12-08: kanto_handoff/standin_sprites/kalos.md)")
+# (the route walker draws a trainer from dungeon_sprites.json trainers_KALOS - by "name:", else by its battle sprite;
+#  without one it stands as its shrunken battle portrait. Only the classes with no Kalos walking sheet yet may do that:
+#  they are on kalos.md for Jordan to draw. The sea Swimmers stay too: kx_swimmer is X's beach walker, not a swimmer.)
+from src.states.overworld.dungeon import sprite_map as _spm
+_own = _spm(g).get("trainers_KALOS") or {}
+NO_SHEET_YET = {"exdy_tourist_f.png", "exdy_chef.png", "exdy_owner.png", "exdy_richboy.png", "exdy_waiter.png",
+                "exdy_pokemontrainer_alain.png", "exdy_swimmer_m.png", "exdy_swimmer_f.png"}
+_bare, _n, _miss = [], 0, []
+for _k, _a in A.items():
+    if not (isinstance(_a, dict) and _a.get("region") == "KALOS"):
+        continue
+    for _b in battles(_a):
+        _n += 1
+        _sh = _own.get("name:%s" % _b.get("name")) or _own.get(_b["sprite"])
+        if _sh and not os.path.isfile(os.path.join("assets", "dungeon", "characters", _sh)):
+            _miss.append(_sh)
+        if not _sh and _b["sprite"] not in NO_SHEET_YET:
+            _bare.append((_k, _b.get("name"), _b["sprite"]))
+check(_n > 200 and not _bare, f"Kalos: every area trainer has its Kalos walking sheet ({_n}; bare: {len(_bare)} {_bare[:5]})")
+check(not _miss, f"Kalos: every walking sheet named is in assets/dungeon/characters {sorted(set(_miss))[:5]}")
+_sw = [b.get("name") for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a)
+       if b["sprite"].startswith("exdy_swimmer") and not str(_own.get("name:%s" % b.get("name"), "")).startswith("kx_swimmer")]
+check(_sw and not any(_own.get(s) for s in ("exdy_swimmer_m.png", "exdy_swimmer_f.png")),
+      f"Kalos: the sea Swimmers ({len(_sw)}) are not given X's beach walker's sheet")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

@@ -69,9 +69,27 @@ for area in B6:
     lap(area)
 # Every Paldea person's own look is in dungeon_sprites.json "figures" (12-08: none were, so all drew the one townsperson;
 #  python dev/builders/unova_figures.py paldea writes them - run it whenever people change)
-import importlib.util as _ilu
-_spec = _ilu.spec_from_file_location("_figs", os.path.join("dev", "builders", "unova_figures.py")); _figs = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_figs)
-_want = _figs.looks("paldea")
+def _paldea_looks():   # (as dev/builders/unova_figures.py looks("paldea"), read from the built town_maps.json: importing the
+    out = {}           #  builder took 52 s, 12-08)
+    for key, m in _tm.items():
+        if not (key.startswith("PALDEA_") or key in ("CABO_POCO", "INLET_GROTTO", "LOS_PLATOS")):
+            continue
+        places = [m] + list((m.get("rooms") or {}).values())
+        for sm in m.get("story_maps") or []:
+            if isinstance(sm.get("map"), dict):
+                places += [sm["map"]] + list((sm["map"].get("rooms") or {}).values())
+        for pl in places:
+            for p in pl.get("people", []):
+                for o in (p if isinstance(p, list) else [p]):
+                    look = str(o.get("_look", "")) if isinstance(o, dict) else ""
+                    if look.startswith("sheet:"):
+                        out[f"{key}:{o['text']}"] = {"sheet": look[6:]}
+                    elif look.startswith(("pokemon:", "mon:")):
+                        out[f"{key}:{o['text']}"] = {"pokemon": int(look.split(":", 1)[1])}
+                    elif look == "none":
+                        out[f"{key}:{o['text']}"] = {"draw": "none"}
+    return out
+_want = _paldea_looks()
 _have = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
 _miss = sorted(k for k, v in _want.items() if _have.get(k) != v)
 check(not _miss, f"every Paldea person has their own look ({len(_want)}; missing {_miss[:5]})")

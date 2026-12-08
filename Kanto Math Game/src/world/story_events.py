@@ -1116,7 +1116,7 @@ EVENTS = {
                                                    "390": [446, 78, 214, 407, 398, 395],
                                                    "393": [446, 78, 214, 419, 398, 389]},
                                    "levels": [40, 40, 42, 40, 42, 44]},
-                       "second_trainer": {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "galactic_grunt.png",
+                       "second_trainer": {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "jupiter.png",
                                           "team": [436, 42, 435], "levels": [44, 44, 46], "rewards": {"balls": 3},
                                           "movesets": {"436": ["GYRO-BALL", "EXTRASENSORY", "ROCK-SLIDE", "REFLECT"], "42": ["SLUDGE-BOMB", "AIR-CUTTER", "GIGA-DRAIN", "MEAN-LOOK"], "435": ["NIGHT-SLASH", "POISON-JAB", "FLAMETHROWER", "SMOKESCREEN"]}}},   # (Platinum's trainer 407)
                    "dialogue": {"player_won": ["Mars: Ugh... Go, then. Cyrus will finish you himself.",

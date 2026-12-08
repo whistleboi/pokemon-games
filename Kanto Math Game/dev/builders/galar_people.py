@@ -6,7 +6,8 @@ Sources (credited in CREDITS.md): Zender1752's DeviantArt Sword / Shield overwor
 pokemon-games/sources/galar ("free use, credit appreciated"), cut by hisui_people.zender (big 3 x 4 grid on a flat colour).
 Bea's JPEG (269 x 417) is laid out differently - the cutter misreads it: cut by hand for batch 6.
 The trainer-class PNGs there (trCafemaster ...) are added when a batch needs them. Who still needs a sheet:
-kanto_handoff/galar_check/PEOPLE_LOOKS.md (Jordan gathers; stand-ins until close).
+kanto_handoff/galar_check/PEOPLE_LOOKS.md (Jordan gathers; stand-ins until close). Jordan's Gemini-made sheets
+(12-08): gemini() below.
 
     python dev/builders/galar_people.py
 """
@@ -88,6 +89,111 @@ def _keyed_column(path):
     return sheet
 
 
+# Jordan's Gemini-made sheets (12-08: he gives Gemini a sprite base and the character's pictures). 1024 x 1024: a 4 x 4
+# grid of 256 px frames (rows down / left / right / up) drawn at 4x on a mottled grey-brown backdrop with a soft smudge
+# round each figure. gemini() keys the backdrop out and shrinks each frame to 64 px: the backdrop is a plane fitted to
+# the frame's edges; a pixel is backdrop if the edge flood reaches it through colours near that plane (the colour cut),
+# and a pixel is figure if it lies inside the dark outline (gaps closed by 3) - the two are joined, since pale hair can
+# sit close to the backdrop and the outline isn't always whole. Smudge left on the rim is peeled, specks dropped, feet
+# set on the cell's row 62, and a frame that came out much smaller than its row's standing frame (the outline and the
+# colours both open) takes that frame's upper body.
+GEMINI = {"magnolia": "gemini_magnolia.png", "sordward": "gemini_sordward.png", "shielbert": "gemini_shielbert.png",
+          "league_staff": "gemini_league_staff.png"}
+
+
+def _label(mask):
+    from collections import deque
+    import numpy as np
+    h, w = mask.shape
+    lab = np.zeros((h, w), int)
+    n = 0
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if lab[y0, x0]:
+            continue
+        n += 1
+        lab[y0, x0] = n
+        q = deque([(y0, x0)])
+        while q:
+            y, x = q.popleft()
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and mask[yy, xx] and not lab[yy, xx]:
+                    lab[yy, xx] = n
+                    q.append((yy, xx))
+    return lab, n
+
+
+def _edge_reached(mask):
+    import numpy as np
+    lab, _ = _label(mask)
+    edge = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
+    return np.isin(lab, list(edge))
+
+
+def _grow(m, k):
+    import numpy as np
+    for _ in range(k):
+        p = np.pad(m, 1)
+        m = m | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    return m
+
+
+def _plane(cell):
+    import numpy as np
+    h, w, _ = cell.shape
+    ys, xs = np.mgrid[0:h, 0:w]
+    m = np.zeros((h, w), bool)
+    m[:6] = m[-6:] = True
+    m[:, :6] = m[:, -6:] = True
+    a = np.c_[xs[m], ys[m], xs[m] * ys[m], np.ones(m.sum())]
+    full = np.c_[xs.ravel(), ys.ravel(), (xs * ys).ravel(), np.ones(h * w)]
+    out = np.zeros(cell.shape)
+    for k in range(3):
+        coef = np.linalg.lstsq(a, cell[:, :, k][m], rcond=None)[0]
+        out[:, :, k] = (full @ coef).reshape(h, w)
+    return out
+
+
+def gemini(path, out, dark=95, gap=3):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert("RGB")).astype(float)
+    assert a.shape[:2] == (1024, 1024), (path, a.shape)
+    frames = {}
+    for r in range(4):
+        for c in range(4):
+            cell = a[r * 256:(r + 1) * 256, c * 256:(c + 1) * 256]
+            dist = np.sqrt(((cell - _plane(cell)) ** 2).sum(2))
+            lum = cell.mean(2)
+            rim = np.r_[dist[:6].ravel(), dist[-6:].ravel(), dist[:, :6].ravel(), dist[:, -6:].ravel()]
+            near = max(22.0, np.percentile(rim, 99) + 6)
+            fg = ~_edge_reached(~_grow((lum < dark) & (dist >= near), gap))       # inside the outline
+            fg |= ~_edge_reached((lum >= 70) & (dist < near))                     # unlike the backdrop
+            for _ in range(gap + 3):                                              # peel the smudge
+                p = np.pad(fg, 1)
+                rimpx = fg & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+                fg &= ~(rimpx & ((dist < near) | (lum < dark) & (dist < near * 1.8)))
+            lab, n = _label(fg)
+            if n:
+                size = np.bincount(lab.ravel())[1:]
+                fg = np.isin(lab, [i + 1 for i, s in enumerate(size) if s >= size.max() * 0.03])
+            alpha = fg.reshape(64, 4, 64, 4).mean(axis=(1, 3)) >= 0.5
+            col = np.asarray(Image.fromarray(cell.astype(np.uint8)).resize((64, 64), Image.BOX))
+            frames[r, c] = (col, alpha)
+    sheet = np.zeros((256, 256, 4), np.uint8)
+    for r in range(4):
+        col0, a0 = frames[r, 0]
+        for c in range(4):
+            col, al = frames[r, c]
+            if c and al.sum() < 0.85 * a0.sum():
+                top = int(np.nonzero(a0.any(1))[0].max() * 0.75)
+                col, al = col.copy(), al.copy()
+                col[:top], al[:top] = col0[:top], a0[:top]
+            blk = np.dstack([col, al * 255]).astype(np.uint8)
+            blk = np.roll(blk, 62 - np.nonzero(al.any(1))[0].max(), axis=0)
+            sheet[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64] = blk
+    Image.fromarray(sheet).save(out)
+
+
 def plain(src, out):
     import pygame
     pygame.init()
@@ -113,6 +219,9 @@ def main():
             bad.append("%s: %s" % (name, e))
     print("wrote %d gl_ sheets%s" % (len(ZENDER) - len(bad), ("; failed: " + "; ".join(bad)) if bad else ""))
     print("and %d sheets as given" % plain(src, out))
+    for name, f in GEMINI.items():
+        gemini(os.path.join(src, f), os.path.join(out, "gl_%s.png" % name))
+    print("and %d Gemini sheets" % len(GEMINI))
 
 
 if __name__ == "__main__":
