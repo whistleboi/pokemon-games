@@ -2725948,9 +2725948,34 @@
     "people": [
      {
       "text": "Chansey Supply",
-      "action": "SHOP",
-      "shop": "medicine",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Chansey Supply! Have a look around."
+       ],
+       "stock": [
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "DIRE_HIT$1000",
+        "GUARD_SPEC$1500",
+        "ENERGY_POWDER$500",
+        "ENERGY_ROOT$1200",
+        "HEAL_POWDER$300",
+        "REVIVAL_HERB$2800",
+        "HP_UP@3$10000",
+        "PROTEIN@3$10000",
+        "IRON@3$10000",
+        "CALCIUM@3$10000",
+        "ZINC@3$10000",
+        "CARBOS@3$10000",
+        "PP_UP@post$10000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2725997,9 +2726022,65 @@
     "people": [
      {
       "text": "Delibird Presents",
-      "action": "SHOP",
-      "shop": "items",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Delibird Presents! Have a look around."
+       ],
+       "stock": [
+        "POKE_BALLS",
+        "GREAT_BALL@1$600",
+        "ULTRA_BALL@5$800",
+        "HEAL_BALL$300",
+        "NET_BALL@3$1000",
+        "REPEAT_BALL@3$1000",
+        "NEST_BALL@3$1000",
+        "LUXURY_BALL@4$3000",
+        "DIVE_BALL@5$1000",
+        "QUICK_BALL@6$1000",
+        "DUSK_BALL@7$1000",
+        "TIMER_BALL@8$1000",
+        "FIRE_STONE@3$3000",
+        "THUNDER_STONE@3$3000",
+        "LEAF_STONE@3$3000",
+        "WATER_STONE@3$3000",
+        "RED_NECTAR@3$300",
+        "YELLOW_NECTAR@3$300",
+        "PINK_NECTAR@3$300",
+        "PURPLE_NECTAR@3$300",
+        "SMOKE_BALL$5000",
+        "SOOTHE_BELL$5000",
+        "EVERSTONE$3000",
+        "POWER_WEIGHT$10000",
+        "POWER_BRACER$10000",
+        "POWER_BELT$10000",
+        "POWER_LENS$10000",
+        "POWER_BAND$10000",
+        "POWER_ANKLET$10000",
+        "MIRACLE_SEED$3000",
+        "CHARCOAL$3000",
+        "MYSTIC_WATER$3000",
+        "SILK_SCARF$3000",
+        "SHARP_BEAK$3000",
+        "SILVER_POWDER$3000",
+        "MUSCLE_BAND$8000",
+        "WISE_GLASSES$8000",
+        "EXPERT_BELT@4$30000",
+        "FOCUS_BAND$10000",
+        "FOCUS_SASH@4$50000",
+        "CHOICE_BAND@post$100000",
+        "CHOICE_SPECS@post$100000",
+        "CHOICE_SCARF@4$100000",
+        "LIFE_ORB@post$50000",
+        "ROCKY_HELMET@4$50000",
+        "EVIOLITE@post$50000",
+        "QUICK_CLAW$8000",
+        "GRIP_CLAW@4$10000",
+        "KINGS_ROCK@4$10000",
+        "DESTINY_KNOT@4$20000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2726855,8 +2726936,14 @@
     "people": [
      {
       "text": "Sure Cans",
-      "action": "SHOP",
-      "shop": "ingredients",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Sure Cans! Have a look around.",
+        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+       ]
+      },
       "_look": "sheet:kx_clerk.png"
      }
     ],
@@ -2728654,8 +2728741,14 @@
     "people": [
      {
       "text": "Sure Cans",
-      "action": "SHOP",
-      "shop": "ingredients",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Sure Cans! Have a look around.",
+        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+       ]
+      },
       "_look": "sheet:kx_clerk.png"
      }
     ],
@@ -2728962,9 +2729055,34 @@
     "people": [
      {
       "text": "Chansey Supply",
-      "action": "SHOP",
-      "shop": "medicine",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Chansey Supply! Have a look around."
+       ],
+       "stock": [
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "DIRE_HIT$1000",
+        "GUARD_SPEC$1500",
+        "ENERGY_POWDER$500",
+        "ENERGY_ROOT$1200",
+        "HEAL_POWDER$300",
+        "REVIVAL_HERB$2800",
+        "HP_UP@3$10000",
+        "PROTEIN@3$10000",
+        "IRON@3$10000",
+        "CALCIUM@3$10000",
+        "ZINC@3$10000",
+        "CARBOS@3$10000",
+        "PP_UP@post$10000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2751137,8 +2751255,14 @@
     "people": [
      {
       "text": "Sure Cans",
-      "action": "SHOP",
-      "shop": "ingredients",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Sure Cans! Have a look around.",
+        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+       ]
+      },
       "_look": "sheet:kx_clerk.png"
      }
     ],
@@ -2776630,8 +2776754,14 @@
     "people": [
      {
       "text": "Sure Cans",
-      "action": "SHOP",
-      "shop": "ingredients",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Sure Cans! Have a look around.",
+        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+       ]
+      },
       "_look": "sheet:kx_clerk.png"
      }
     ],
@@ -2777817,9 +2777947,34 @@
     "people": [
      {
       "text": "Chansey Supply",
-      "action": "SHOP",
-      "shop": "medicine",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Chansey Supply! Have a look around."
+       ],
+       "stock": [
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "DIRE_HIT$1000",
+        "GUARD_SPEC$1500",
+        "ENERGY_POWDER$500",
+        "ENERGY_ROOT$1200",
+        "HEAL_POWDER$300",
+        "REVIVAL_HERB$2800",
+        "HP_UP@3$10000",
+        "PROTEIN@3$10000",
+        "IRON@3$10000",
+        "CALCIUM@3$10000",
+        "ZINC@3$10000",
+        "CARBOS@3$10000",
+        "PP_UP@post$10000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2777866,9 +2778021,66 @@
     "people": [
      {
       "text": "Delibird Presents",
-      "action": "SHOP",
-      "shop": "items",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Delibird Presents! Have a look around."
+       ],
+       "stock": [
+        "POKE_BALLS",
+        "GREAT_BALL@1$600",
+        "ULTRA_BALL@5$800",
+        "HEAL_BALL$300",
+        "NET_BALL@3$1000",
+        "REPEAT_BALL@3$1000",
+        "NEST_BALL@3$1000",
+        "LUXURY_BALL@4$3000",
+        "DIVE_BALL@5$1000",
+        "QUICK_BALL@6$1000",
+        "DUSK_BALL@7$1000",
+        "TIMER_BALL@8$1000",
+        "FIRE_STONE@3$3000",
+        "THUNDER_STONE@3$3000",
+        "LEAF_STONE@3$3000",
+        "WATER_STONE@3$3000",
+        "RED_NECTAR@3$300",
+        "YELLOW_NECTAR@3$300",
+        "PINK_NECTAR@3$300",
+        "PURPLE_NECTAR@3$300",
+        "SMOKE_BALL$5000",
+        "SOOTHE_BELL$5000",
+        "EVERSTONE$3000",
+        "POWER_WEIGHT$10000",
+        "POWER_BRACER$10000",
+        "POWER_BELT$10000",
+        "POWER_LENS$10000",
+        "POWER_BAND$10000",
+        "POWER_ANKLET$10000",
+        "SOFT_SAND$3000",
+        "BLACK_GLASSES$3000",
+        "BLACK_BELT$3000",
+        "NEVER_MELT_ICE$3000",
+        "TWISTED_SPOON$3000",
+        "METAL_COAT$3000",
+        "SHELL_BELL$20000",
+        "METRONOME$15000",
+        "SCOPE_LENS$15000",
+        "WIDE_LENS$20000",
+        "ZOOM_LENS@4$10000",
+        "SAFETY_GOGGLES@4$20000",
+        "RED_CARD@post$30000",
+        "EJECT_BUTTON$30000",
+        "ADRENALINE_ORB@4$5000",
+        "IRON_BALL@post$20000",
+        "TOXIC_ORB@post$15000",
+        "FLAME_ORB@post$15000",
+        "LAGGING_TAIL@post$20000",
+        "BLACK_SLUDGE@4$10000",
+        "STICKY_BARB@post$10000",
+        "RING_TARGET@post$10000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2777915,9 +2778127,66 @@
     "people": [
      {
       "text": "Delibird Presents",
-      "action": "SHOP",
-      "shop": "items",
-      "_look": "sheet:kx_clerk.png"
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Delibird Presents! Have a look around."
+       ],
+       "stock": [
+        "POKE_BALLS",
+        "GREAT_BALL@1$600",
+        "ULTRA_BALL@5$800",
+        "HEAL_BALL$300",
+        "NET_BALL@3$1000",
+        "REPEAT_BALL@3$1000",
+        "NEST_BALL@3$1000",
+        "LUXURY_BALL@4$3000",
+        "DIVE_BALL@5$1000",
+        "QUICK_BALL@6$1000",
+        "DUSK_BALL@7$1000",
+        "TIMER_BALL@8$1000",
+        "FIRE_STONE@3$3000",
+        "THUNDER_STONE@3$3000",
+        "LEAF_STONE@3$3000",
+        "WATER_STONE@3$3000",
+        "RED_NECTAR@3$300",
+        "YELLOW_NECTAR@3$300",
+        "PINK_NECTAR@3$300",
+        "PURPLE_NECTAR@3$300",
+        "SMOKE_BALL$5000",
+        "SOOTHE_BELL$5000",
+        "EVERSTONE$3000",
+        "POWER_WEIGHT$10000",
+        "POWER_BRACER$10000",
+        "POWER_BELT$10000",
+        "POWER_LENS$10000",
+        "POWER_BAND$10000",
+        "POWER_ANKLET$10000",
+        "SOFT_SAND$3000",
+        "BLACK_GLASSES$3000",
+        "BLACK_BELT$3000",
+        "NEVER_MELT_ICE$3000",
+        "TWISTED_SPOON$3000",
+        "METAL_COAT$3000",
+        "SHELL_BELL$20000",
+        "METRONOME$15000",
+        "SCOPE_LENS$15000",
+        "WIDE_LENS$20000",
+        "ZOOM_LENS@4$10000",
+        "SAFETY_GOGGLES@4$20000",
+        "RED_CARD@post$30000",
+        "EJECT_BUTTON$30000",
+        "ADRENALINE_ORB@4$5000",
+        "IRON_BALL@post$20000",
+        "TOXIC_ORB@post$15000",
+        "FLAME_ORB@post$15000",
+        "LAGGING_TAIL@post$20000",
+        "BLACK_SLUDGE@4$10000",
+        "STICKY_BARB@post$10000",
+        "RING_TARGET@post$10000"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -2777964,8 +2778233,14 @@
     "people": [
      {
       "text": "Aquiesta Supermarket",
-      "action": "SHOP",
-      "shop": "ingredients",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Aquiesta Supermarket! Have a look around.",
+        "Clerk: Our shelves are all picnic ingredients - perfect for sandwiches on the road.",
+        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+       ]
+      },
       "_look": "sheet:kx_clerk.png"
      }
     ],

@@ -113,4 +113,39 @@ if type(t).__name__ == "WalkTownState":
             break
     check(story.meal["steps"] == n0 - 1, f"a step in town wears it down ({n0} -> {story.meal['steps']})")
 story.meal = None
+print("8) the item stores: Delibird Presents and Chansey Supply, their shelves by badges and their own prices")
+from src.states.systems import PokeMartState as _Mart
+_tm8 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+
+
+def _clerk(area, name):
+    for r in (_tm8[area].get("rooms") or {}).values():
+        for o in r.get("people", []):
+            for c in (o if isinstance(o, list) else [o]):
+                if isinstance(c, dict) and c.get("text") == name:
+                    return c
+    return None
+
+
+dl, ch, sc = _clerk("PALDEA_LEVINCIA", "Delibird Presents"), _clerk("PALDEA_LEVINCIA", "Chansey Supply"), _clerk("PALDEA_LEVINCIA", "Sure Cans")
+check(dl and ch and (dl.get("event") or {}).get("stock") and (ch.get("event") or {}).get("stock"), "Levincia's Delibird Presents and Chansey Supply have shelves")
+check(sc and not (sc.get("event") or {}).get("stock") and "sandwich" in " ".join((sc.get("event") or {}).get("lines") or []).lower(),
+      "Sure Cans: picnic ingredients, talk only")
+story.current_area_key = "PALDEA_LEVINCIA"
+_had = list(story.badges.get("PALDEA", []))
+story.badges["PALDEA"] = []
+m = _Mart(g, g.current_state, stock=dl["event"]["stock"])
+got = m._shop_items()
+check("POKE_BALLS" in got and "HEAL_BALL" in got and "GREAT_BALL" not in got and "ZOOM_LENS" not in got and "METAL_COAT" in got
+      and "RED_CARD" not in got, f"no badges: Poke Balls, Heal Balls, Levincia's Metal Coat; no Great Balls, Zoom Lens or postgame ({len(got)} items)")
+check(m._price("METAL_COAT") == 3000 and m._price("SHELL_BELL") == 20000, f"its own prices: Metal Coat ${m._price('METAL_COAT')}, Shell Bell ${m._price('SHELL_BELL')}")
+story.badges["PALDEA"] = ["BUG", "GRASS", "ELECTRIC", "WATER"]
+got = _Mart(g, g.current_state, stock=dl["event"]["stock"])._shop_items()
+check("GREAT_BALL" in got and "ZOOM_LENS" in got and "FIRE_STONE" in got and "ULTRA_BALL" not in got and "RED_CARD" not in got,
+      "four badges: Great Balls, Zoom Lens, Fire Stones; not yet Ultra Balls or postgame")
+mc = _Mart(g, g.current_state, stock=ch["event"]["stock"])
+got = mc._shop_items()
+check("X_ATTACK" in got and "PROTEIN" in got and "PP_UP" not in got and mc._price("X_DEFENSE") == 2000,
+      f"Chansey Supply: X items, vitamins from 3 badges, PP Up after the League; X Defense ${mc._price('X_DEFENSE')}")
+story.badges["PALDEA"] = _had
 print(f"##### {len(fails)} failures")
