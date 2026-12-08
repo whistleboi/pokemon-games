@@ -27,7 +27,7 @@ alola_totem	10	2026-12-06
 ambush	26	2026-11-24
 area_changes	146	2026-11-24
 battle2	14	2026-11-24
-battle_bg	51	2026-12-08
+battle_bg	57	2026-12-08
 battle_intros	81	2026-11-24
 battle_points	62	2026-11-25
 canon_species	9	2026-11-24
@@ -62,6 +62,7 @@ galar_leaders	62	2026-12-07
 galar_live3d	218	2026-12-07
 galar_max_lair	101	2026-12-07
 galar_old_saves	8	2026-12-07
+galar_quests	16	2026-12-08
 galar_story	77	2026-12-07
 galar_story_2	62	2026-12-07
 galar_story_3	34	2026-12-07
@@ -72,7 +73,6 @@ galar_story_7	43	2026-12-07
 galar_story_8	37	2026-12-07
 galar_tools	24	2026-12-08
 galar_version	44	2026-12-06
-galar_quests	16	2026-12-08
 guide_exits	12	2026-11-24
 gym_tms	10	2026-11-24
 held_more	16	2026-12-02

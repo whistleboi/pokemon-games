@@ -341,7 +341,10 @@ def _start_event_battle(game, area_key, t_info, flag):
             t_info = _h._villain(dict(t_info), v)
             if "{" in str(keep or ""):   # (a name of its own with the team's word in it: "{team} Grunts")
                 t_info["name"] = keep
+    from src.states.overworld import titan_view   # (a Titan, Scarlet/Violet's: fought on the map behind your back - 12-08;
+    t_info = titan_view.prepare(t_info)            #  round two with Arven beside you, the Titan at twice its HP)
     team = _story_team(game, area_key, t_info)
+    titan_view.prepare_team(team, t_info)
     sprite = _trainer_sprite(game, t_info.get("sprite"))
     dlg = t_info.get("dialogue") or {}
     battle = TrainerBattleState(
@@ -353,7 +356,6 @@ def _start_event_battle(game, area_key, t_info, flag):
         badge_reward=t_info.get("badge_reward"),   # (a Leader met on a map, not in a Gym: Danny atop Navel Mountain, Orange 5.7; 11-17)
         options=battle_options(t_info))   # (a double battle, no switching...: src/states/battle_double.py)
     battle.totem = t_info.get("totem")   # (a Totem's aura and allies: TrainerBattleState._totem_open / _totem_call)
-    from src.states.overworld import titan_view   # (a Titan, Scarlet/Violet's: fought on the map behind your back - 12-08)
     titan_view.start(game, battle, t_info)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
