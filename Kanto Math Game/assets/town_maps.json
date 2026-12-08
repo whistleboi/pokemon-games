@@ -2545112,7 +2545112,7 @@
         "battle": {
          "name": "Team Plasma Ghetsis",
          "class": "PLASMA_BOSS",
-         "sprite": "ghetsis.png",
+         "sprite": "b2_ghetsis.png",
          "team": [
           563,
           626,
@@ -2545185,7 +2545185,7 @@
         "battle": {
          "name": "Team Plasma Ghetsis",
          "class": "PLASMA_BOSS",
-         "sprite": "ghetsis.png",
+         "sprite": "b2_ghetsis.png",
          "team": [
           563,
           626,
