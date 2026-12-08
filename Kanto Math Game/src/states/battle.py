@@ -3824,6 +3824,11 @@ class WildBattleState(TrainerBattleState):
                         caught = self.opponent_pokemon
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
+                            from src.world import feats as _feats
+                            _feats.note(self.game.story_manager, "raids")   # (Galar's Feats: Max Raid catches, 12-07)
+                        if getattr(caught, "gmax_factor", False):
+                            from src.world import feats as _feats
+                            _feats.note(self.game.story_manager, "gmax_caught")   # (and Pokemon that can Gigantamax)
 
                         self.player_won = True
                         self.catch_phase = "CAUGHT"
