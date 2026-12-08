@@ -12,7 +12,7 @@ _pools = g.loader.area_data["STORY_PROGRESSION"]   # (part 1's, used below)
 print("26) Route 7 (Hop on the bridge), Route 8, Steamdrift Way: batch 7's joins")
 r7, r8, sw, ci, by, os_, sp, tu = (_tm[k] for k in ("GALAR_ROUTE_7", "GALAR_ROUTE_8", "STEAMDRIFT_WAY", "CIRCHESTER",
                                                     "GALAR_ROUTE_9", "OUTER_SPIKEMUTH", "SPIKEMUTH", "GALAR_ROUTE_9_TUNNEL"))
-check(_tm["HAMMERLOCKE"]["exits"].get("r") == "GALAR_ROUTE_7" and r7["exits"] == {"h": "HAMMERLOCKE", "k": "GALAR_ROUTE_8",
+check(_tm["HAMMERLOCKE"]["exits"].get("y") == "GALAR_ROUTE_7" and r7["exits"] == {"h": "HAMMERLOCKE", "k": "GALAR_ROUTE_8",
       "t": "GALAR_ROUTE_9_TUNNEL"} and r8["exits"] == {"j": "GALAR_ROUTE_7", "k": "STEAMDRIFT_WAY"}
       and sw["exits"] == {"j": "GALAR_ROUTE_8", "^": "CIRCHESTER", "w": "GALAR_ROUTE_9"} and ci["exits"] == {"v": "STEAMDRIFT_WAY"}
       and by["exits"] == {"u": "STEAMDRIFT_WAY", "v": "OUTER_SPIKEMUTH"}
