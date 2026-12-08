@@ -7,10 +7,7 @@ partner (01/A Grookey, 02/B Scorbunny, 03/C Sobble - the starter that beats your
 Hop's legend by version (K Zamazenta on Sword, T Zacian on Shield); Milo, Bea / Allister and Gordie / Melony by version.
 
     python -I dev/builders/galar_cup.py        (needs the Shield cache swcontent reads)
-    python -I dev/builders/galar_cup.py --pics the Challengers' battle pictures too (galar_rom_tools/swtrainerpic.py: each one's
-                                               own battle model, drawn full-body at 80x80 -> assets/sprites/trainers/gc_<name>.png)
 """
-import subprocess
 import json
 import os
 import re
@@ -34,26 +31,23 @@ SPECIAL = {
     "Nessa": ("GYM_LEADER", "nessa.png", [("TRID_GYM02L_TN", None, None)]),
     "Kabu": ("GYM_LEADER", "kabu.png", [("TRID_GYM03L_TN", None, None)]),
     "Bea": ("GYM_LEADER", "bea_fighting_allister_ghost.png", [("TRID_GYM04LA_TN", "SWORD", None)]),
-    "Allister": ("GYM_LEADER", "bea_fighting_allister_ghost.png", [("TRID_GYM04LB_TN", "SHIELD", None)]),
+    "Allister": ("GYM_LEADER", "sd_allister.png", [("TRID_GYM04LB_TN", "SHIELD", None)]),
     "Gordie": ("GYM_LEADER", "gordie_rock_melony_ice.png", [("TRID_GYM06LA_TN", "SWORD", None)]),
-    "Melony": ("GYM_LEADER", "gordie_rock_melony_ice.png", [("TRID_GYM06LB_TN", "SHIELD", None)]),
+    "Melony": ("GYM_LEADER", "sd_melony.png", [("TRID_GYM06LB_TN", "SHIELD", None)]),
     "Piers": ("PKMN_TRAINER", "piers.png", [("TRID_GYM07L_TN", None, None)]),
     "Raihan": ("GYM_LEADER", "raihan.png", [("TRID_GYM08L_TN", None, None)]),
     "Marnie": ("PKMN_TRAINER", "marnie.png", [("TRID_SISTER_TN", None, None)]),
 }
 # The 15 Gym Challengers (Shield's SEED_TN01-15, in order) and their battle models (trainer_type's model hash ->
-# resident_chara_table: bin/archive/chara/data/tr/mdl/<model>.gfpak). Polaire is a man and Izar a woman in Shield's file.
+# resident_chara_table: bin/archive/chara/data/tr/mdl/<model>.gfpak). Their battle pictures are 2D Ace Trainers (Jordan 12-07:
+# 2D sprites, and there's no Gen 8 one for them), a man's or a woman's as the model is - Polaire a man, Izar a woman.
+WOMEN = {"Yue", "Vega", "Cher", "Deneb", "Icla", "Izar", "Pia"}
 CHALLENGERS = [("Yue", "tr0108_00_seedNormal1"), ("Polaire", "tr0110_00_seedInsect1"), ("Kent", "tr0112_00_seedSky1"),
                ("Vega", "tr0114_00_seedWater1"), ("Cher", "tr0116_00_seedRock1"), ("Deneb", "tr0118_00_seedCombat1"),
                ("Icla", "tr0120_00_seedPoison1"), ("Wei", "tr0122_00_seedGhost1"), ("Izar", "tr0124_00_seedIce1"),
                ("Dunne", "tr0126_00_seedGround1"), ("Pia", "tr0128_00_seedLeaves1"), ("Corvin", "tr0130_00_seedVolt1"),
                ("Terry", "tr0132_00_seedDragon1"), ("Theemin", "tr0134_00_seedSteel1"), ("Phoebus", "tr0136_00_seedFire1")]
 
-
-def pictures():
-    for name, model in CHALLENGERS:
-        out = os.path.join(GAME, "assets", "sprites", "trainers", "gc_%s.png" % name.lower())
-        subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "swtrainerpic.py"), model, out, "80", "full"], check=True)
 
 
 def move_key(name):
@@ -91,7 +85,7 @@ def main():
                                  "starter": STARTERS.get(sk), "late": late, "team": team(trid + ("_2" if late else ""))})
     for i, (name, _model) in enumerate(CHALLENGERS, 1):
         for late in (False, True):
-            trainers.append({"name": name, "class": "GYM_CHALLENGER", "sprite": "gc_%s.png" % name.lower(), "special": False,
+            trainers.append({"name": name, "class": "GYM_CHALLENGER", "sprite": "acetrainer_%s.png" % ("f" if name in WOMEN else "m"), "special": False,
                              "version": None, "starter": None, "late": late,
                              "team": team("TRID_SEED_TN%02d%s" % (i, "_2" if late else ""))})
     data = {"_about": "Galar's Champion tournaments: Pokemon Shield's own tournament teams (*_TN, *_TN_2 after the Galarian"
@@ -104,6 +98,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--pics" in sys.argv:
-        pictures()
     main()

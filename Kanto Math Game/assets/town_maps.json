@@ -2671376,7 +2671376,7 @@
         "battle": {
          "name": "Black Belt Brian",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "team": [
           546
          ],
@@ -2672481,7 +2672481,7 @@
         "battle": {
          "name": "Chairman Rose",
          "class": "MACRO_COSMOSS",
-         "sprite": "rose.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           589,
@@ -2682149,7 +2682149,7 @@
         "battle": {
          "name": "Pokemon Breeder Elena",
          "class": "BREEDER",
-         "sprite": "exdy_pokemonbreeder_f.png",
+         "sprite": "sd_pokemonbreederf-gen8.png",
          "team": [
           825
          ],
@@ -2695988,7 +2695988,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        2033
       ],
@@ -2696021,7 +2696021,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        828
       ],
@@ -2696054,7 +2696054,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        560
       ],
@@ -2696087,7 +2696087,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        461
       ],
@@ -2698108,7 +2698108,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        2019,
        632
@@ -2698230,7 +2698230,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        597,
        208
@@ -2698289,7 +2698289,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        303,
        530
@@ -2702625,7 +2702625,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702659,7 +2702659,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2702942,7 +2702942,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702976,7 +2702976,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2704246,7 +2704246,7 @@
         "battle": {
          "name": "League Staff Isaac",
          "class": "LEAGUE_STAFF",
-         "sprite": "worker.png",
+         "sprite": "sd_leaguestaff.png",
          "team": [
           479,
           479,
@@ -2705221,7 +2705221,7 @@
         "battle": {
          "name": "Gym Leader Allister",
          "class": "GYM_LEADER",
-         "sprite": "allister.png",
+         "sprite": "sd_allister.png",
          "is_boss_battle": true,
          "team": [
           477,
@@ -2705904,7 +2705904,7 @@
         "battle": {
          "name": "Macro Cosmos's Elijah",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           632
          ],
@@ -2706126,7 +2706126,7 @@
         "battle": {
          "name": "Macro Cosmos's Adalyn",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           208
          ],
@@ -2706173,7 +2706173,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Justin",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             2038
            ],
@@ -2706222,7 +2706222,7 @@
         "battle": {
          "name": "Macro Cosmos's Kevin",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           600
          ],
@@ -2706269,7 +2706269,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Carla",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             303
            ],
@@ -2706317,7 +2706317,7 @@
         "battle": {
          "name": "Macro Cosmos's Jane",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           878
          ],
@@ -2706364,7 +2706364,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Mateo",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             437
            ],
@@ -2706745,7 +2706745,7 @@
         "battle": {
          "name": "Oleana",
          "class": "MACRO_COSMOSS",
-         "sprite": "oleana.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           478,
@@ -2707695,7 +2707695,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707747,7 +2707747,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707799,7 +2707799,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2707851,7 +2707851,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2709065,7 +2709065,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709132,7 +2709132,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709199,7 +2709199,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709266,7 +2709266,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709676,7 +2709676,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709761,7 +2709761,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709846,7 +2709846,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2709931,7 +2709931,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2710023,7 +2710023,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710093,7 +2710093,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710163,7 +2710163,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710233,7 +2710233,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710927,7 +2710927,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2710986,7 +2710986,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711045,7 +2711045,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711104,7 +2711104,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711934,7 +2711934,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2711974,7 +2711974,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2712153,7 +2712153,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712193,7 +2712193,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712341,7 +2712341,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712381,7 +2712381,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712529,7 +2712529,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2712569,7 +2712569,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2713005,7 +2713005,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713045,7 +2713045,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713224,7 +2713224,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713264,7 +2713264,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713412,7 +2713412,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713452,7 +2713452,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713600,7 +2713600,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2713640,7 +2713640,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2714065,7 +2714065,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714145,7 +2714145,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714225,7 +2714225,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714305,7 +2714305,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,
