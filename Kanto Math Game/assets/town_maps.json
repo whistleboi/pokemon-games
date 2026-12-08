@@ -2748697,13 +2748697,15 @@
      {
       "text": "Sandwich Shop",
       "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
       "event": {
+       "world": "meals",
+       "meal": "sandwich",
+       "shop": "the Artazon sandwich shop",
        "lines": [
-        "Clerk: Welcome to the sandwich shop! Our Artazon special is stacked with fresh greens.",
-        "Clerk: (Making sandwiches isn't open yet - come back another time!)"
+        "Clerk: Welcome! Every sandwich comes with a little boost for your adventure."
        ]
-      },
-      "_look": "sheet:kx_clerk.png"
+      }
      }
     ],
     "edge_to": {},

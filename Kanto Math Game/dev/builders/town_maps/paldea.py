@@ -1023,9 +1023,10 @@ for _i, (_sh, _nm, _ln) in enumerate([
     _rm = AZ["rooms"]["house_%d" % _i]
     _add(_rm, len(_rm["art"][0]) // 2, 2, _say(_nm, *_ln, _look="sheet:" + _sh))
 _SW = AZ["rooms"]["sandwich"]
-_add(_SW, *_spot(_SW, len(_SW["art"][0]) // 2, 3), _say(
-    "Sandwich Shop", "Clerk: Welcome to the sandwich shop! Our Artazon special is stacked with fresh greens.",
-    "Clerk: (Making sandwiches isn't open yet - come back another time!)", _look=CLERK))
+_add(_SW, *_spot(_SW, len(_SW["art"][0]) // 2, 3), {   # (a meal's power: src/world/meals.py, Jordan 12-07)
+    "text": "Sandwich Shop", "action": "EVENT", "_look": CLERK,
+    "event": {"world": "meals", "meal": "sandwich", "shop": "the Artazon sandwich shop",
+              "lines": ["Clerk: Welcome! Every sandwich comes with a little boost for your adventure."]}})
 
 # ---- Batch 3 story (12-07). Spots from Scarlet's file (paldea_batch3_spots.json, paldea-2: tiles in the built maps).
 _B3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_batch3_spots.json"), encoding="utf-8"))

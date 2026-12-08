@@ -1801,6 +1801,10 @@ def _draw_season_hud(game, screen, area_key, x, y=HUD_INFO_Y):
         lines.append(label)
     if getattr(game.story_manager, "repel_routes", 0) > 0:
         lines.append((f"Repel: {game.story_manager.repel_routes} routes left", WHITE))
+    from src.world import meals as _meals   # (a meal's power going, 12-07)
+    _ml = _meals.hud_line(game.story_manager)
+    if _ml:
+        lines.append((_ml, WHITE))
     lines += [(line, GOLD) for line in guide.cached(game, "hud")]  # where to go next
     if not lines:
         return

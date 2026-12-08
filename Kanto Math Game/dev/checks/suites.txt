@@ -406,3 +406,4 @@ paldea_story_2         paldea   story,after=paldea_story   # (12-07: part 2, bat
 paldea_story_3         paldea   story,after=paldea_story_2   # (12-07: part 3, batch 2 (Cortondo: Katy's olive-roll Gym Test, its trainers and reset, Katy and the Bug Badge), from part 2's save)
 paldea_story_4         paldea   story,after=paldea_story_3   # (12-07: part 4, batch 3 (Artazon's Sunflora hunt and Brassius, the Segin base's Star Barrage and Giacomo, Bombirdier), from part 3's save)
 paldea_story_5         paldea   story,after=paldea_story_4   # (12-07: part 5, batch 4 (Levincia: Iono's stream test and Iono, the Schedar base's Star Barrage and Mela, Orthworm), from part 4's save)
+paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)

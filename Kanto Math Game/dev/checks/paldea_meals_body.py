@@ -1,0 +1,116 @@
+# Meal Powers (Paldea, 12-07; Jordan: "Small buff, like Meal Powers"): src/world/meals.py - a restaurant counter's menu
+# (event {"world": "meals", "meal": kind}), one meal's power at a time for STEPS steps: Encounter (a type turns up more),
+# Catching (catch rate x1.5) or Exp. Point (battle Exp. x1.5); saved with the story, on the HUD, worn down a step at a time.
+#   bash dev/checks/run.sh paldea_meals
+import json
+import random
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+from src.world import meals
+from src.pokemon import catching
+from src.pokemon.data import Pokemon as _P
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+story = g.story_manager
+from src.world.seasons import species_types
+TYPES = {"NORMAL", "FIRE", "WATER", "GRASS", "ELECTRIC", "ICE", "FIGHTING", "POISON", "GROUND", "FLYING", "PSYCHIC", "BUG",
+         "ROCK", "GHOST", "DRAGON", "DARK", "STEEL", "FAIRY"}
+
+print("1) the menus")
+bad = [(k, d) for k, ds in meals.MENUS.items() for d in ds
+       if d[2] not in ("encounter", "catch", "exp") or (d[2] == "encounter") != (d[3] in TYPES) or d[1] <= 0]
+check(not bad and len(meals.MENUS) >= 11, f"{len(meals.MENUS)} kinds, every dish a power and a price ({bad[:2]})")
+check(meals.menu("Spanish Bar") == meals.MENUS["spanish bar"] and meals.menu("restaurant") == meals.MENUS["family"]
+      and meals.menu("nowhere") == meals.MENUS["family"], "a kind's menu, any case; an unknown kind the family one")
+
+print("2) eating: it costs money, one meal at a time")
+story.meal, story.money = None, 100
+check(not meals.eat(story, meals.MENUS["cafe"][0]) and story.money == 100 and meals.active(story) is None, "too little money: nothing eaten")
+story.money = 5000
+check(meals.eat(story, meals.MENUS["cafe"][0]) and story.money == 4600 and meals.catch_mult(g) == meals.CATCH_MULT
+      and meals.exp_mult(g) == 1.0 and meals.type_power(g) is None, f"a Cafe Latte: Catching Power, $400 ({story.meal})")
+meals.eat(story, meals.MENUS["sushi"][0])
+check(meals.type_power(g) == "WATER" and meals.catch_mult(g) == 1.0, "a second meal replaces the first: Encounter Power: Water")
+check(meals.hud_line(story) == "Encounter Power: Water (%d steps)" % meals.STEPS, f"on the HUD ({meals.hud_line(story)!r})")
+
+print("3) its steps wear it down")
+story.meal["steps"] = 2
+check(meals.on_step(g) is None and story.meal["steps"] == 1, "a step: one fewer")
+worn = meals.on_step(g)
+check(worn and "wore off" in worn and meals.active(story) is None and meals.hud_line(story) is None, f"the last step: worn off ({worn!r})")
+
+print("4) the save keeps it")
+meals.eat(story, meals.MENUS["family"][1])
+data = json.loads(json.dumps(story._serialize()))
+check(data.get("meal", {}).get("power") == "exp", "saved")
+story.meal = None
+story.meal = data.get("meal") if isinstance(data.get("meal"), dict) else None
+check(meals.exp_mult(g) == meals.EXP_MULT, "loaded: Exp. Point Power again")
+story.meal = None
+
+print("5) Encounter Power: its type turns up more")
+mk = lambda pid: _P(g.loader.fetch_specific(pid), g.assets, size_mult=2.5)
+pool = [mk(16), mk(19), mk(129)]   # (Pidgey, Rattata, Magikarp: one Water in three)
+rng = random.Random(1)
+
+
+def draw_many(n=300):
+    return sum(1 for _ in range(n) if "WATER" in [str(t).upper() for t in meals.pick(g, lambda: rng.choice(pool)).types])
+
+
+off = draw_many()
+meals.eat(story, meals.MENUS["seafood"][0])
+on = draw_many()
+check(on > off * 1.8, f"Water picks: {off} of 300 without, {on} of 300 with a Grilled Fish")
+story.meal = None
+
+print("6) Catching Power: the ball works better")
+foe = mk(147)   # (Dratini: catch rate 45)
+foe.level = 30; foe.current_hp = foe.get_max_hp()
+c0 = catching.chance(g, foe, "POKE_BALL", hp=foe.get_max_hp(), max_hp=foe.get_max_hp())
+meals.eat(story, meals.MENUS["cafe"][0])
+c1 = catching.chance(g, foe, "POKE_BALL", hp=foe.get_max_hp(), max_hp=foe.get_max_hp())
+check(c1 > c0, f"a full-HP Dratini Lv30: {c0:.3f} -> {c1:.3f}")
+story.meal = None
+
+print("7) Artazon's sandwich shop: the counter's menu")
+story.money = 3000
+story.story_flags["paldea_version"] = "VIOLET"
+if not any(story.player_team or []):
+    story.player_team = [mk(906)] + [None] * 5
+g.walk_towns = True
+t = town("PALDEA_ARTAZON", (0, 0), room="sandwich"); settle(150)
+t = g.current_state
+check(type(t).__name__ == "WalkTownState", f"in the shop ({type(t).__name__})")
+sp = next((k for k, o in (getattr(t, "people", None) or {}).items() for c in ([o] if isinstance(o, dict) else o)
+           if isinstance(c, dict) and c.get("text") == "Sandwich Shop"), None)
+check(sp is not None, "a clerk at the counter")
+if sp:
+    said.clear(); t._talk(sp)
+pk = until(("PickListState",), 300)
+rows = getattr(pk, "choices", [])
+check(type(pk).__name__ == "PickListState" and len(rows) == len(meals.MENUS["sandwich"]) and "$" in rows[0][0],
+      f"the menu: {len(rows)} sandwiches ({rows[:1]})")
+if type(pk).__name__ == "PickListState":
+    pk.pick(1); settle(60)
+check(meals.type_power(g) == "GRASS" and story.money == 3000 - meals.MENUS["sandwich"][1][1] and "delicious" in heard(),
+      f"a Veggie Sandwich: Encounter Power: Grass ({story.meal}, ${story.money}) {said[-2:]}")
+t = g.current_state
+if type(t).__name__ == "WalkTownState":
+    n0 = story.meal["steps"]
+    for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        x, y = t.player
+        if t._open((x + d[0], y + d[1])):
+            t.step(*d); settle(20)
+            break
+    check(story.meal["steps"] == n0 - 1, f"a step in town wears it down ({n0} -> {story.meal['steps']})")
+story.meal = None
+print(f"##### {len(fails)} failures")
