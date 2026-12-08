@@ -21,6 +21,9 @@ def main():
     got, bad = 0, []
     for name in L.sprites():
         out = os.path.join(OUT, L.picture(name))
+        if name.endswith(".png"):   # (the game's own pictures, not Showdown's: Black 2's classes, Rose, Oleana)
+            got += os.path.exists(out)
+            continue
         if os.path.exists(out) and "--force" not in sys.argv:
             got += 1
             continue
