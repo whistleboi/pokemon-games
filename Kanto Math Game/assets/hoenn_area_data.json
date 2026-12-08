@@ -278,7 +278,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_22.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "em_tp_77.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_20.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_3.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}}],
+      "trainer_pool": [{"name": "Aroma Lady Carnation", "class": "BEAUTY", "sprite": "em_tp_15.png", "team": [465, 189, 272, 71], "rewards": {"balls": 5}}, {"name": "Rich Boy Antoin", "class": "RICH_BOY", "sprite": "em_tp_23.png", "team": [169, 452, 110, 89], "rewards": {"balls": 5}}, {"name": "Fairy Tale Girl Josephine", "class": "LASS", "sprite": "em_tp_77.png", "team": [547, 40, 685, 210], "rewards": {"balls": 5}}, {"name": "Poke Maniac Kelvin", "class": "PKMN_TRAINER", "sprite": "em_tp_25.png", "team": [464, 34, 473, 450], "rewards": {"balls": 5}}, {"name": "Bug Maniac Felix", "class": "PKMN_TRAINER", "sprite": "em_tp_31.png", "team": [212, 596, 214, 127], "rewards": {"balls": 5}}],
       "route_menu": [
         {"text": "Game Corner clerk", "action": "GAME_CORNER"},
         {"text": "Tower attendant", "action": "FRONTIER", "facility": "tower"},
@@ -458,7 +458,7 @@
         {
           "name": "Lady Anette",
           "class": "BEAUTY",
-          "sprite": "em_tp_22.png",
+          "sprite": "em_tp_21.png",
           "team": [
             53
           ],
@@ -1430,7 +1430,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Black Belt Yuji", "class": "BLACKBELT", "sprite": "em_tp_11.png", "team": [296, 66], "levels": [16, 18], "rewards": {"balls": 3}},
-        {"name": "Schoolkid Georgie", "class": "SCHOOL_KID", "sprite": "school_kid_f.png", "team": [285, 267], "levels": [16, 16], "rewards": {"balls": 3}},
+        {"name": "Schoolkid Georgie", "class": "SCHOOL_KID", "sprite": "em_tp_49.png", "team": [285, 267], "levels": [16, 16], "rewards": {"balls": 3}},
         {"name": "Schoolkid Paul", "class": "SCHOOL_KID", "sprite": "em_tp_48.png", "team": [322, 43, 278], "levels": [15, 15, 15], "rewards": {"balls": 3}},
         {"name": "Pokémon Ranger Sophia", "class": "COOLTRAINER", "sprite": "em_tp_75.png", "team": [333, 315], "levels": [17, 17], "rewards": {"balls": 3}}
       ],
@@ -2529,8 +2529,8 @@
         {"name": "Admin Tabitha", "class": "ROCKET", "sprite": "magma_grunt.png", "team": [262, 322], "rewards": {"balls": 10}, "is_boss_battle": true, "victory_flag": "meteor_falls_cleared", "villain": "admin_a", "team_by_version": {"OMEGA_RUBY": [262, 322], "ALPHA_SAPPHIRE": [262, 318]}, "levels": [23, 23]},
         { "rematch": {"source": "Emerald", "tiers": [{"team": [308, 297], "levels": [43, 43], "team_moves": [["PSYCHIC", "FIRE-PUNCH", "PSYCH-UP", "PROTECT"], ["FOCUS-PUNCH", "ROCK-TOMB", "REST", "BELLY-DRUM"]]}, {"team": [308, 297], "levels": [46, 46], "team_moves": [["PSYCHIC", "FIRE-PUNCH", "PSYCH-UP", "PROTECT"], ["FOCUS-PUNCH", "ROCK-TOMB", "REST", "BELLY-DRUM"]]}, {"team": [308, 297], "levels": [49, 49], "team_moves": [["PSYCHIC", "FIRE-PUNCH", "PSYCH-UP", "PROTECT"], ["FOCUS-PUNCH", "ROCK-TOMB", "REST", "BELLY-DRUM"]]}, {"team": [308, 297], "levels": [52, 52], "team_moves": [["PSYCHIC", "FIRE-PUNCH", "PSYCH-UP", "PROTECT"], ["FOCUS-PUNCH", "ROCK-TOMB", "REST", "BELLY-DRUM"]]}], "needs": {"badges": 5}},"battle_options": {"double": true}, "name": "Old Couple John & Jay", "class": "COOLTRAINER", "sprite": "em_tp_79.png", "team": [308, 297], "levels": [47, 47], "rewards": {"balls": 10}},
         { "rematch": {"source": "Emerald", "tiers": [{"team": [334, 334], "levels": [41, 41]}, {"team": [334, 334], "levels": [44, 44]}, {"team": [371, 334, 334], "levels": [46, 46, 46]}, {"team": [334, 334, 372], "levels": [49, 49, 49]}], "needs": {"badges": 5}},"name": "Dragon Tamer Nicolas", "class": "PKMN_TRAINER", "sprite": "em_tp_62.png", "team": [330], "levels": [47], "rewards": {"balls": 3}},
-        {"name": "Battle Girl Tess", "class": "COOLTRAINER", "sprite": "em_tp_20.png", "team": [620], "levels": [46], "rewards": {"balls": 3}},
-        {"name": "Dragon Tamer Dray", "class": "PKMN_TRAINER", "sprite": "em_tp_3.png", "team": [334], "levels": [47], "rewards": {"balls": 3}}
+        {"name": "Battle Girl Tess", "class": "COOLTRAINER", "sprite": "em_tp_64.png", "team": [620], "levels": [46], "rewards": {"balls": 3}},
+        {"name": "Dragon Tamer Dray", "class": "PKMN_TRAINER", "sprite": "em_tp_62.png", "team": [334], "levels": [47], "rewards": {"balls": 3}}
       ],
       "route_menu": [{"text": "AERODACTYLITE", "action": "EVENT", "flag_condition": "not got_aerodactylite", "event": {"lines": ["Something glints on the ground... It's a Mega Stone!", "You found the AERODACTYLITE!"], "gift_item": {"AERODACTYLITE": 1}, "flag": "got_aerodactylite"}}, {"text": "AN OLD WOMAN", "action": "EVENT", "flag_condition": "not got_salamencite", "event": {"lines": ["An old woman: My granddaughter loves this stone. I think you should have it.", "You found the SALAMENCITE!"], "gift_item": {"SALAMENCITE": 1}, "flag": "got_salamencite"}},
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers" },

@@ -82,6 +82,13 @@
     "AZALEA_TOWN:Gym": {
       "sheet": "hg_gsleader2.png"
     },
+    "PETALBURG_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "MOSSDEEP_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "PETALBURG_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "MOSSDEEP_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "HOENN_ROUTE_131:BATTLE WALLACE": {"sheet": "em_133.png"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL": {"item": "POKE_BALLS"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL ": {"item": "POKE_BALLS"},
     "CABO_POCO:Director Clavell": {"sheet": "pd_clavell_violet.png"},
     "CABO_POCO:Item ball": {"sheet": "b2_item_ball.png"},
     "CABO_POCO:Mum": {"sheet": "pm_mom.png"},
@@ -7941,7 +7948,7 @@
       "sheet": "em_14.png"
     },
     "FORTREE_CITY_UPPER:Aarune": {
-      "sheet": "em_83.png"
+      "sheet": "aarune.png"
     },
     "ROCKET_WAREHOUSE:UNLOCK THE DOORS": {
       "pic": "dungeon/characters/fr_prop_pc.png"
@@ -12545,7 +12552,7 @@
       "item": "ROOT_FOSSIL"
     },
     "HOENN_BATTLE_FRONTIER:Salon Maiden Anabel": {
-      "sheet": "em_34.png"
+      "sheet": "em_70.png"
     },
     "HOENN_ROUTE_123:Chomper": {
       "pokemon": 261
@@ -12635,7 +12642,7 @@
       "sheet": "em_85.png"
     },
     "HOENN_BATTLE_FRONTIER:Chatelaine Nita": {
-      "sheet": "em_23.png"
+      "sheet": "kx_chatelaine_nita.png"
     },
     "HOENN_BATTLE_FRONTIER:Maison fan": {
       "sheet": "em_18.png"
@@ -12650,22 +12657,22 @@
       "sheet": "em_26.png"
     },
     "HOENN_BATTLE_FRONTIER:Dome Ace Tucker": {
-      "sheet": "em_33.png"
+      "sheet": "em_71.png"
     },
     "HOENN_BATTLE_FRONTIER:Palace Maven Spenser": {
-      "sheet": "em_33.png"
+      "sheet": "em_73.png"
     },
     "HOENN_BATTLE_FRONTIER:Pyramid King Brandon": {
-      "sheet": "em_33.png"
+      "sheet": "em_69.png"
     },
     "HOENN_BATTLE_FRONTIER:Arena Tycoon Greta": {
-      "sheet": "em_34.png"
+      "sheet": "em_72.png"
     },
     "HOENN_BATTLE_FRONTIER:Factory Head Noland": {
-      "sheet": "em_33.png"
+      "sheet": "em_74.png"
     },
     "HOENN_BATTLE_FRONTIER:Pike Queen Lucy": {
-      "sheet": "em_34.png"
+      "sheet": "em_75.png"
     },
     "HOENN_BATTLE_FRONTIER:Pike attendant": {
       "sheet": "em_45.png"
@@ -23040,6 +23047,15 @@
     "orre_matron.png": "orre_trainer_old_lady.png"
   },
   "trainers_HOENN": {
+    "em_tp_82.png": "em_70.png",
+    "em_tp_83.png": "em_71.png",
+    "em_tp_84.png": "em_73.png",
+    "em_tp_85.png": "em_72.png",
+    "em_tp_86.png": "em_74.png",
+    "em_tp_87.png": "em_75.png",
+    "em_tp_88.png": "em_69.png",
+    "em_tp_34.png": "em_37.png",
+    "name:Vicky": "em_22.png",
     "em_tp_0.png": "em_55.png",
     "em_tp_1.png": "em_117.png",
     "em_tp_10.png": "em_117.png",
