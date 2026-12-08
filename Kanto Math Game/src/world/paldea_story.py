@@ -32,6 +32,8 @@ def event(state, ev, lines, show):
         return _houndoom(state, ev, lines)
     if ev.get("auction"):
         return _auction(state, ev["auction"], lines)
+    if ev.get("menu"):
+        return _secret_menu(state, ev["menu"], lines)
     if ev.get("legend"):
         story = state.game.story_manager
         story.story_flags["pd_legend"] = True
@@ -134,4 +136,31 @@ def _auction(state, au, lines, at=0):
     ask = list(lines or []) + ["Bidder: ${:,}!".format(theirs), "(You have ${:,}. Beat the bid!)".format(purse)]
     rows = [("${:,}".format(c), c) for c in choices]
     _say_then(state, ask, lambda: game.change_state(PickListState(game, state, "YOUR BID?", rows, picked)))
+    return True
+
+
+def _secret_menu(state, menu, lines, at=0, right=True):
+    """Larry's Gym Test (Medali): order the secret menu at the Treasure Eatery. menu: {"flag", "asks": [[question,
+    [choices], answer], ...], "right", "wrong"}. Every question is asked; only an order right on all four passes."""
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    asks = menu["asks"]
+    if at >= len(asks):
+        if right:
+            game.story_manager.story_flags[menu["flag"]] = True
+            _say_then(state, list(menu["right"]), lambda: None)
+        else:
+            _say_then(state, list(menu["wrong"]), lambda: None)
+        return True
+    question, choices, answer = asks[at]
+
+    def picked(c):
+        if c is None:
+            _say_then(state, ["Waiter: Take your time. Call me when you're ready to order."], lambda: None)
+            return
+        _secret_menu(state, menu, [], at + 1, right and c == answer)
+
+    _say_then(state, list(lines or []) + ["Waiter: " + question],
+              lambda: game.change_state(PickListState(game, state, "ORDER", [(c, c) for c in choices], picked)))
     return True

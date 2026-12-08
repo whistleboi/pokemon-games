@@ -1789,6 +1789,76 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
+    "paldea_medali_santiago": {"flag": "pd_medali_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
+                               "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
+        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
+                                    "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
+                     "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
+    "paldea_medali_gisela": {"flag": "pd_medali_2", "heal": True,
+                             "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
+        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
+                     "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
+    "paldea_medali_adara": {"flag": "pd_medali_3", "heal": True,
+                            "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
+        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Adara: You win. Look for a dark spot with stairs all around it - by the amphitheater."],
+                     "player_lost": ["Adara: Ha! The clue's mine!"]}}},
+    "paldea_larry": {"flag": "pd_larry", "heal": True,   # (Medali's Gym Leader at the Treasure Eatery, after the secret menu: 12-08)
+                     "lines": ["Larry: ...So you cracked the secret menu. Guess I'm working overtime.",
+                               "Larry: I'm Larry. Gym Leader, regular guy. Let's keep this simple."], "battle": {
+        "name": "Larry", "class": "GYM_LEADER", "sprite": "larry.png", "team": [775, 982, 398], "levels": [35, 35, 36],
+        "tera": [None, None, "NORMAL"], "badge_reward": "NORMAL", "is_boss_battle": True, "rewards": {"balls": 5, "TM025": 1},
+        "dialogue": {"player_won": ["Larry: Well. That's that. You beat a normal guy fair and square.",
+                                    "Larry: Here's the Normal Badge, and my TM, Facade. Now I can finally finish my lunch."],
+                     "player_lost": ["Larry: That's normal. Go rest up - the eatery's open all day."]}}},
+    "paldea_nemona_5": {"flag": "pd_nemona_5", "heal": True,   # (after Larry: Geeta watches Nemona's promised battle; 12-08)
+                        "lines": ["Nemona: Five Badges! Okay, that battle you promised me - right now!",
+                                  "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."], "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [745, 704, 922, 914], "levels": [36, 36, 36, 37],
+        "team_choice": {"906": [745, 704, 922, 914], "909": [745, 704, 922, 908], "912": [745, 704, 922, 911]},
+        "tera_choice": {"906": [None, None, None, "WATER"], "909": [None, None, None, "GRASS"], "912": [None, None, None, "FIRE"]},
+        "rewards": {"TM171": 5},
+        "dialogue": {"player_won": ["Nemona: That was SO good! You're the best rival ever!",
+                                    "Geeta: Impressive. Take these - Tera Blast. It takes on your Tera Type when you Terastallize.",
+                                    "Geeta: I look forward to seeing you at the League."],
+                     "player_lost": ["Nemona: Yes! But wow, that was close. Again soon, okay?",
+                                     "Geeta: Take these Tera Blast TMs anyway. I'll be watching."]}}},
+    "paldea_jacq_egg": {"flag": "pd_jacq_egg",   # (Jacq's call before the sixth Gym: a Lucky Egg; 12-08)
+                        "lines": ["Jacq: Hey, it's Mr. Jacq! Five Badges already? Here, take this for your next Gym.",
+                                  "Jacq: A Lucky Egg - whoever holds it earns extra experience."],
+                        "gift_item": {"LUCKY_EGG": 1}},
+    "paldea_ryme_tas": {"flag": "pd_ryme_1", "heal": True,   # (Montenevera's Gym Test: three Double Battles on Ryme's stage, 12-08)
+                        "lines": ["MC Sledge: First up on the mic: Gym Trainer Tas! Double Battle - let's go!"], "battle": {
+        "name": "Gym Trainer Tas", "class": "PKMN_TRAINER", "sprite": "b2_musician.png", "team": [353, 971], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["Tas: You dropped the beat on me! Next up!"],
+                     "player_lost": ["Tas: The crowd wants a better show. Try again!"]}}},
+    "paldea_ryme_lani": {"flag": "pd_ryme_2", "heal": True,
+                         "lines": ["MC Sledge: Round two! Gym Trainer Lani takes the stage!"], "battle": {
+        "name": "Gym Trainer Lani", "class": "PKMN_TRAINER", "sprite": "b2_guitarist.png", "team": [93, 200], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["Lani: Okay, you've got rhythm. One more!"],
+                     "player_lost": ["Lani: Off-key! Come back and try again."]}}},
+    "paldea_ryme_sledge": {"flag": "pd_ryme_3", "heal": True,
+                           "lines": ["MC Sledge: And last, it's me - MC Sledge! Show me your flow!"], "battle": {
+        "name": "Gym Trainer MC Sledge", "class": "PKMN_TRAINER", "sprite": "rocker.png", "team": [302, 426], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["MC Sledge: That's a pass! Ryme's coming out - make some noise!"],
+                     "player_lost": ["MC Sledge: The crowd's not feeling it. Heal up and try again!"]}}},
+    "paldea_ryme": {"flag": "pd_ryme", "heal": True,   # (Montenevera's Gym Leader on her stage, a Double Battle: 12-08)
+                    "lines": ["Ryme: Yo, challenger! You passed the test, now it's time for the best!",
+                              "Ryme: I'm Ryme, and my Ghosts bring the beat. Let's battle, two on two!"], "battle": {
+        "name": "Ryme", "class": "GYM_LEADER", "sprite": "ryme.png", "team": [354, 778, 972, 849], "levels": [41, 41, 41, 42],
+        "tera": [None, None, None, "GHOST"], "badge_reward": "GHOST", "is_boss_battle": True, "rewards": {"balls": 5, "TM114": 1},
+        "battle_options": {"double": True},
+        "dialogue": {"player_won": ["Ryme: That verse was fire! You earned this - the Ghost Badge.",
+                                    "Ryme: And my TM, Shadow Ball. Keep that rhythm going!"],
+                     "player_lost": ["Ryme: The show's over for now. Come back with a better beat!"]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
         "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},
