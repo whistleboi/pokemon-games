@@ -30,13 +30,15 @@ KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
         "SCHEDAR_BASE": "PALDEA_SCHEDAR_BASE", "EAST_ONE": "PALDEA_EAST_ONE", "EAST_TWO": "PALDEA_EAST_TWO",
         "EAST_THREE": "PALDEA_EAST_THREE", "CASCARRAFA": "PALDEA_CASCARRAFA", "PORTO_MARINADA": "PALDEA_PORTO_MARINADA",
         "NAVI_BASE": "PALDEA_NAVI_BASE", "ASADO_DESERT": "PALDEA_ASADO_DESERT", "WEST_TWO": "PALDEA_WEST_TWO",
-        "TAGTREE": "PALDEA_TAGTREE"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
+        "TAGTREE": "PALDEA_TAGTREE",
+        "MEDALI": "PALDEA_MEDALI", "MONTENEVERA": "PALDEA_MONTENEVERA", "DALIZAPA": "PALDEA_DALIZAPA", "WEST_THREE": "PALDEA_WEST_THREE", "GLASEADO": "PALDEA_GLASEADO"}   # (geo key -> map key; Mesagoza and the Academy new keys too, 12-07: the menu-era
 #  MESAGOZA / NARANJA_ACADEMY hold the menu story and the League - region-paldea's to fold in)
 OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROAD", "AREA_ONE_NORTH",
            "ACADEMY", "MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "AREA_TWO", "AREA_THREE", "AREA_ONE_EAST",
            "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH", "WEST_ONE_SOUTH",
            "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
-           "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE")
+           "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
+           "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -99,14 +101,48 @@ def _cell(key, x, y):
     return round(ox / 2) + x, round(oz / 2) - y
 
 
+CAVE_MAPS = ("DALIZAPA",)   # (Batch 6: a tunnel under another map's ground - its seams only where the two grounds meet)
+
+
+def _walk_h(key):
+    """A map's walked height per tile (its scene's prebake, 2 m units)."""
+    import numpy as _np
+    return _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+                                 GEO[key]["scene"] + ".npz"))["pre_wh"]
+
+
+def _in_tunnel(key, x, y):
+    t = GEO[key].get("tunnel")
+    return bool(t) and t[y][x] == "1"
+
+
 def _seams(maps):
-    """Join every pair of outdoor maps wherever an open tile of one touches an open tile of the other in the world."""
+    """Join every pair of outdoor maps wherever an open tile of one touches an open tile of the other in the world.
+    Batch 6: a cave map (CAVE_MAPS) shares its tunnel's cells with the map over it - there both are kept in `where`,
+    and a seam with a cave map is made only where the two tiles' walked heights are within 1.5 units (3 m)."""
+    hts = {key: _walk_h(key) for key in maps if key in CAVE_MAPS or any(c in maps for c in CAVE_MAPS)}
+    under = {}   # (cell -> [(key, x, y)] of every map there, for the cave maps' shared cells)
     where = {}
     for key in maps:
         for y, r in enumerate(GEO[key]["rows"]):
             for x, c in enumerate(r):
                 if c in OPEN:
                     where[_cell(key, x, y)] = (key, x, y)
+                    under.setdefault(_cell(key, x, y), []).append((key, x, y))
+
+    def _hit(key, x, y, cell):
+        """The other map's tile at cell that this tile may step to, or None."""
+        for o in under.get(cell, ()) if (key in CAVE_MAPS or any(k in CAVE_MAPS for k, _x, _y in under.get(cell, ()))) else [where.get(cell)]:
+            if not o or o[0] == key:
+                continue
+            if (key in CAVE_MAPS or o[0] in CAVE_MAPS) and abs(float(hts[key][y, x]) - float(hts[o[0]][o[2], o[1]])) > 1.5:
+                continue
+            if key in CAVE_MAPS and o[0] not in CAVE_MAPS and _in_tunnel(key, x, y):   # (only from its mouths)
+                continue
+            if o[0] in CAVE_MAPS and key not in CAVE_MAPS and _in_tunnel(o[0], o[1], o[2]):
+                continue
+            return o
+        return None
     meets = {key: {} for key in maps}   # (Batch 2: each map's four biggest seams take ^ v < > - walked over like ground -
     for key in maps:                    #  and smaller ones the lowercase letters, in the order the scan meets them)
         for y, r in enumerate(GEO[key]["rows"]):
@@ -114,7 +150,7 @@ def _seams(maps):
                 if c in OPEN:
                     cx, cz = _cell(key, x, y)
                     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                        hit = where.get((cx + dx, cz + dz))
+                        hit = _hit(key, x, y, (cx + dx, cz + dz))
                         if hit and hit[0] != key:
                             meets[key][hit[0]] = meets[key].get(hit[0], 0) + 1
                             break
@@ -129,7 +165,7 @@ def _seams(maps):
                     continue
                 cx, cz = _cell(key, x, y)
                 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    hit = where.get((cx + dx, cz + dz))
+                    hit = _hit(key, x, y, (cx + dx, cz + dz))
                     if not hit or hit[0] == key:
                         continue
                     other, x2, y2 = hit
@@ -313,6 +349,27 @@ _door(CA, *CASCARRAFA_GYM_DOOR, "gym", "gym", _letters)
 CA["rooms"] = {"gym": _room("CASCARRAFA_GYM")}
 CA["labels"] = {"gym": "CASCARRAFA GYM"}
 
+# ---- Batch 6 bases
+MD = _base("MEDALI")
+MV = _base("MONTENEVERA")
+DZ = _base("DALIZAPA")
+W3 = _base("WEST_THREE")
+GL = _base("GLASEADO")
+# Jordan 12-08 (paldea2/batch6/BATCH6_BLOCKOUT.md): one map per file area, all whole. Dalizapa Passage is the two mouths
+# plus the tunnel under Glaseado (the cave-floor mode, paldea_import CAVES); Glaseado is a_w17 plus a_w19's south-east
+# piece up to Montenevera, the Batch 8 Gym shut inside it. Larry's and Ryme's Gym lobbies a_t06_g01 / a_t08_g01
+# (Artazon's lobby model, as Levincia's).
+_letters = iter(LETTERS)
+MEDALI_GYM_DOOR = _door_of("MEDALI", "MEDALI_GYM")
+_door(MD, *MEDALI_GYM_DOOR, "gym", "gym", _letters)
+MD["rooms"] = {"gym": _room("MEDALI_GYM")}
+MD["labels"] = {"gym": "MEDALI GYM"}
+_letters = iter(LETTERS)
+MONTENEVERA_GYM_DOOR = _door_of("MONTENEVERA", "MONTENEVERA_GYM")
+_door(MV, *MONTENEVERA_GYM_DOOR, "gym", "gym", _letters)
+MV["rooms"] = {"gym": _room("MONTENEVERA_GYM")}
+MV["labels"] = {"gym": "MONTENEVERA GYM"}
+
 
 
 def _gate_gap(ka, A, kb, B, box, most=6):
@@ -357,7 +414,7 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                 "AREA_ONE_NORTH": AN, "ACADEMY": AC, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME,
                 "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
                 "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
-                "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT})
+                "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL})
 
 
 
@@ -401,7 +458,8 @@ NAVI_SHUT = _gates_only("NAVI_BASE", NB, "TAGTREE", TT, NAVI_GATES) + _gates_onl
 
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
-            "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE")
+            "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
+            "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
 
 
 def _pocket_seams(maps):
@@ -464,7 +522,7 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ARTAZON": AZ, "SEGIN_BASE": SB,
                "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
-               "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT})
+               "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL})
 
 
 # ================================================================================================================ story
@@ -916,7 +974,7 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA_FOUR"), (A5, "AREA_FIVE"),
                (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH"), (LV, "LEVINCIA"), (ZP, "ZAPAPICO"), (E1, "EAST_ONE"),
                (E2, "EAST_TWO"), (E3, "EAST_THREE"), (CA, "CASCARRAFA"), (PM, "PORTO_MARINADA"), (AD, "ASADO_DESERT"),
-               (W2, "WEST_TWO"), (TT, "TAGTREE")):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
+               (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO")):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
     _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
     _heals = [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]
     for _h in _heals:
@@ -1482,7 +1540,7 @@ _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": C
            "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ACADEMY": AC, "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4,
            "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
            "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
-           "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT}
+           "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -1529,7 +1587,7 @@ _SHOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST", "ACADEMY"),   # (ACADEMY: its part of the city holds three fronts)
               "CORTONDO": ("AREA_TWO",),
               "ARTAZON": ("ARTAZON",), "LEVINCIA": ("LEVINCIA",), "ZAPAPICO": ("ZAPAPICO",),
-              "CASCARRAFA": ("CASCARRAFA",)}
+              "CASCARRAFA": ("CASCARRAFA",), "MEDALI": ("MEDALI",), "MONTENEVERA": ("MONTENEVERA",)}
 _CLERK_AT = {"sandwich": (11, 3), "eatery": (12, 30), "store": (8, 2)}   # (behind each room's counter)
 _SHOP_LINES = {"sandwich": "Clerk: Welcome to {name}! Take a seat - what can I get you?",
                "eatery": "Waiter: Welcome to {name}! A table for one? Right this way.",
@@ -1702,7 +1760,7 @@ for _c in _SHOPS["counters"]:
                                                 % (_c["kind"], _c["name"])))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
@@ -1711,7 +1769,8 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
         "PALDEA_WEST_ONE_NORTH": WN, "PALDEA_WEST_ONE_SOUTH": WS, "PALDEA_LEVINCIA": LV, "PALDEA_ZAPAPICO": ZP,
         "PALDEA_SCHEDAR_BASE": SC, "PALDEA_EAST_ONE": E1, "PALDEA_EAST_TWO": E2, "PALDEA_EAST_THREE": E3,
         "PALDEA_CASCARRAFA": CA, "PALDEA_PORTO_MARINADA": PM, "PALDEA_NAVI_BASE": NB, "PALDEA_ASADO_DESERT": AD,
-        "PALDEA_WEST_TWO": W2, "PALDEA_TAGTREE": TT}
+        "PALDEA_WEST_TWO": W2, "PALDEA_TAGTREE": TT,
+        "PALDEA_MEDALI": MD, "PALDEA_MONTENEVERA": MV, "PALDEA_DALIZAPA": DZ, "PALDEA_WEST_THREE": W3, "PALDEA_GLASEADO": GL}
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

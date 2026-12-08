@@ -1,5 +1,5 @@
 {
- "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md).",
+ "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md).",
  "rooms": {
   "sandwich": "ARTAZON_SANDWICH",
   "eatery": "SHOP_EATERY",
@@ -874,6 +874,215 @@
    "name": "Delibird Presents",
    "kind": "shop:items",
    "file": "objects_un_shoppingselect_door01_001"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1970.7,
+    3153.0
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1940.4,
+    3171.5
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1996.2,
+    3206.2
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_010"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2000.2,
+    3178.7
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_011"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1927.6,
+    3177.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_012"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2012.5,
+    3194.3
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_015"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2006.5,
+    3157.8
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_005"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1988.8,
+    3143.8
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_004"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1955.2,
+    3173.5
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1962.8,
+    3142.3
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1949.8,
+    3179.9
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_001"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2026.9,
+    3174.9
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1962.8,
+    3163.5
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1968.6,
+    3134.9
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1946.8,
+    3163.1
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2047.0,
+    3201.5
+   ],
+   "room": "eatery",
+   "name": "Treasure Eatery",
+   "kind": "Treasure Eatery",
+   "file": "objects_un_t06restaurant_door001_001"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2694.5,
+    4120.7
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_001"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2694.5,
+    4078.3
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_002"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2731.1,
+    4078.9
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_013"
   }
  ],
  "counters": [
@@ -993,6 +1202,33 @@
    ],
    "name": "Sugar-N-Ice",
    "kind": "ice cream"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2010.9,
+    3229.4
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2006.7,
+    3226.1
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1940.6,
+    3193.8
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
   }
  ]
 }
