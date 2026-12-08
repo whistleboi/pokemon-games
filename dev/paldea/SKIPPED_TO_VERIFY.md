@@ -145,3 +145,5 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Wild pools: Scarlet's area tables 15, 16 and 14 (version S) for East Province Areas One, Two and Three, at levels 20, 23 and 26 (the middle of each area's trainer levels). As before, the file's biomes and time of day are not used.
 - The Orthworm den: fought outdoors at the file's spots. The file's a_w14_nushi room has no model in this copy.
 - East Province Area One is the biggest map so far (828 x 674). Its in-game entry is measured in the build notes (paldea2/batch4/BATCH4_BUILD.md).
+- Levincia walks on the city's own collision (svcity, like Mesagoza). Land with no city model on it is walked on the terrain, over the bay's 18.9 m sheet. Check in game: the north-west hills behind the city (under trees and hedges, left shut), the west beach patch (not joined to the streets), and the court's walk height (43.9 m against the event spot's 45.2).
+- Zapapico's terrace walls and cliffs and the Schedar base's ledges stand 3-7 m over the walk floor (1,279 and 678 tiles). Flagged to region-paldea, not changed. Verify in game whether any are terraces to walk on top of.
