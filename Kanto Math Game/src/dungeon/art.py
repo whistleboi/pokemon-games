@@ -230,6 +230,35 @@ def signs(art):
     return [(x, y) for y, row in enumerate(art) for x, c in enumerate(row) if c == "!"]
 
 
+
+DW_VOID = (22, 28, 112)   # (the Distortion World's void colour: see_through_void)
+_BACKDROPS = {}
+
+
+def see_through_void(surf):
+    """A Distortion World floor's picture with its void (DW_VOID) see-through, so the backdrop drawn behind it shows
+    (12-07, sky batch: Platinum's own, data/tw_arc_etc.narc 2 - sinnoh_map_tools/psky.py)."""
+    surf.set_colorkey(DW_VOID)
+    return surf
+
+
+def backdrop(screen, view, name):
+    """assets/backdrops/<name>.png over the view, scaled to cover it and centred: a flat picture fixed to the frame, as
+    the DS draws a background layer behind its map. Missing: nothing drawn (the fill under it shows)."""
+    key = (name, view.size)
+    if key not in _BACKDROPS:
+        path = os.path.join("assets", "backdrops", name + ".png")
+        img = None
+        if os.path.exists(path):
+            pic = pygame.image.load(path)
+            w, h = pic.get_size()
+            k = max(view.w / w, view.h / h)
+            pic = pygame.transform.smoothscale(pic, (max(1, round(w * k)), max(1, round(h * k))))
+            img = pic.subsurface(((pic.get_width() - view.w) // 2, (pic.get_height() - view.h) // 2, view.w, view.h)).copy()
+        _BACKDROPS[key] = img
+    if _BACKDROPS[key] is not None:
+        screen.blit(_BACKDROPS[key], view.topleft)
+
 def surface(art, kinds, tile, roofs=None, theme=None):
     """The whole map drawn, tile px a tile (roofs: {building letter: roof colour}, the map's own; theme
     "cave": a cave's floor and walls)."""
@@ -768,7 +797,7 @@ def _ground(surf, art, x, y, tile, rng, as_c=None):
             pygame.draw.rect(surf, (244, 196, 180), mat, 3, border_radius=4)
         return
     if _THEME == "distortion":  # the Distortion World: slabs of red rock adrift in a deep blue void, small stones to step across on
-        void = (22, 28, 112)
+        void = DW_VOID   # (see-through in the walked map: Platinum's own backdrop shows there, see_through_void)
         if c in "c,":
             pygame.draw.rect(surf, void, r)
             if rng.random() < 0.06:  # a far-off slab, glowing faintly below

@@ -145,4 +145,77 @@ for _pid in (813, 25, 143):
     _s = pygame.Surface((64, 64), pygame.SRCALPHA); _s.fill((255, 0, 0, 255), (16, 24, 32, 40))
     _t = _dn.follower_height(_m, _s, 1.5) * _s.get_bounding_rect().height / _s.get_height()
     check(_t >= 0.99, f"{_m.display_name}: {_t:.2f} tiles")
+print("a Max Raid at its den on the map: its own view (Jordan 12-07) - walking sprites, the stage raid-lit, clouds")
+from src.states.overworld import raid_view as _rv
+class _Play:   # (just what the view asks of the walking map)
+    game, facing = g, (0, 1)
+    def _follower_img(self, mon, facing):
+        s = pygame.Surface((40, 40), pygame.SRCALPHA); s.fill((200, 80, 60, 255) if facing == (0, 1) else (60, 80, 200, 255), (8, 4, 24, 32)); return s
+    def _trainer_img(self, info, facing=(0, 1)):
+        return self._follower_img(None, facing)
+    def _player_img(self):
+        return self._follower_img(None, self.facing)
+class _Den:
+    x, y, size = 10, 10, 2
+_vb = TrainerBattleState(g, [mk(19)], trainer_class="YOUNGSTER", trainer_name="Joey", area_name=story.current_area_key)
+_view = _rv.RaidView(_Play(), _Den(), _vb)
+_was_state, _was_look = g.current_state, _an.LOOK
+_an.LOOK = _view
+try:
+    g.current_state = None
+    check(_an.look() is None, "another screen showing: the classic look")
+    g.current_state = _vb
+    _foe, _me = _an.battle_sprite(_dm, "opponent"), _an.battle_sprite(_nm, "player")
+    check(abs(_foe.get_height() - g.height * _rv.GIANT) <= 2, f"the boss its walking sprite, {_foe.get_height()} px tall")
+    check(_me.get_at((_me.get_width() // 2, _me.get_height() // 2))[2] > 150, "your Pokemon its walking sprite from behind")
+    check(_an.feet_spot(g, "opponent") == _view.feet("opponent"), "the boss's spot is the view's")
+    _stage = pygame.Surface((g.width, 540)); _stage.fill((90, 150, 230))
+    _bg = _view.background(_stage)
+    _c = _bg.get_at((g.width // 2, 10))
+    check(_bg.get_width() == g.width and _c[0] > _c[1] and _c[2] > _c[1], f"the stage in the raid's red-purple light ({tuple(_c)[:3]})")
+    _scr = pygame.Surface((g.width, g.height)); _scr.fill((0, 0, 0))
+    _view.draw_clouds(_scr)
+    _avg = pygame.transform.average_color(_scr, pygame.Rect(0, 0, g.width, int(g.height * 0.5)))
+    check(_avg[2] > _avg[1] and _avg[2] > 8, f"purple clouds swirl round the boss (sky average {tuple(_avg)[:3]})")
+finally:
+    g.current_state, _an.LOOK = _was_state, _was_look
+print("a Titan (Scarlet/Violet): its own battle - the map behind your back, the Titan huge, round two's aura (Jordan 12-08)")
+from src.states.overworld import titan_view as _tv
+from src.utils import Utils
+_kl = {"name": "Klawf", "class": "POKEMON", "team": [950], "no_catch": True, "is_boss_battle": True}
+check(_tv.titan(_kl) == 1 and _tv.titan(dict(_kl, totem={"aura": {"DEF": 1}})) == 2, "Klawf alone, no Poke Balls: a Titan, round two with its aura")
+check(_tv.titan(dict(_kl, no_catch=False)) == 0 and _tv.titan(dict(_kl, team=[19])) == 0 and _tv.titan({"class": "GYM_LEADER", "team": [950]}) == 0,
+      "a catchable one, another kind, a trainer: no Titan")
+check(_tv.titan({"titan": 2, "team": [1]}) == 2, "a battle may say it is one (\"titan\")")
+class _TPlay(_Play):
+    def draw_backdrop(self, screen):
+        screen.fill((40, 160, 60))
+        if self._player_img() is not None:
+            screen.fill((255, 255, 255), (g.width // 2 - 20, g.height // 2 - 40, 40, 80))
+_was_state, _was_look = g.current_state, _an.LOOK
+try:
+    _tb = TrainerBattleState(g, [mk(19)], trainer_class="POKEMON", trainer_name="Klawf", area_name=story.current_area_key)
+    _tp = _TPlay()
+    g.current_state = _tp
+    _v1 = _tv.start(g, _tb, _kl)
+    g.current_state = _tb
+    check(_v1 is not None and _an.LOOK is _v1 and _tb.titan_view is _v1, "the battle takes the Titan view")
+    _c = _tb.background.get_at((g.width // 2, g.height // 2))
+    check(_c[1] > 120 and _c[0] < 100, f"its place the map you stood on, you off it ({tuple(_c)[:3]})")
+    _foe = _an.battle_sprite(_dm, "opponent")
+    check(abs(_foe.get_height() - g.height * _tv.TitanView.GIANT) <= 2, f"the Titan huge: {_foe.get_height()} px")
+    _v2 = _tv.TitanView(_tp, _tb, 2)
+    _an.LOOK = _v2
+    _foe2 = _an.battle_sprite(_dm, "opponent")
+    check(_foe2.get_height() > _foe.get_height(), "round two: grown on the Herba Mystica")
+    _tb.opponent_pokemon, _tb.opponent_hp = _dm, 10
+    _scr = pygame.Surface((g.width, g.height)); _scr.fill((0, 0, 0))
+    _v2.draw_field(_scr)
+    _avg = pygame.transform.average_color(_scr, pygame.Rect(0, 0, g.width, int(g.height * 0.6)))
+    check(_avg[0] > _avg[1] + 3, f"round two: its pink-red aura ({tuple(_avg)[:3]})")
+    _fx, _fy = _v2.feet("player")
+    check(_fy < Utils.get_full_dialogue_rect(g).top and _v2.YOU[0][1] * g.height < Utils.get_full_dialogue_rect(g).top,
+          "you and your Pokemon stand clear of the text box")
+finally:
+    g.current_state, _an.LOOK = _was_state, _was_look
 print(f"##### {len(fails)} failures")

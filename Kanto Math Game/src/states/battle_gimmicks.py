@@ -265,6 +265,9 @@ class GimmickEffects:
         share = self._hp(mon) / max(1, self._max_hp(mon))
         g = dynamax.gmax_entry(mon)
         mon._dynamax = "gmax" if g else "dmax"
+        if side == "player":
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "dynamax")   # (Galar's Feats: Dynamax / Gigantamax used, 12-07)
         mon._dmax_images = {k: getattr(mon, k, None) for k in ("image", "back_image", "sidebar_image")}
         self._dmax_look(mon, g)
         self._dmax()[side] = {"mon": mon, "start": getattr(self, "turn_count", 0)}

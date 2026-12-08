@@ -61,12 +61,18 @@ STAND_INS = {
     "tr0149_00_youngM": "sheet:kx_man_1.png", "tr0150_00_youngF": "sheet:kx_woman_1.png",
     "tr0151_00_middleM": "sheet:kx_man.png", "tr0152_00_middleF": "sheet:kx_woman.png",
     "tr0153_00_oldM": "sheet:kx_gentleman.png", "tr0154_00_oldF": "sheet:kx_lady.png",
-    "tr0155_00_muscle": "sheet:kx_blackbelt.png", "tr0042_00_breederM": "sheet:kx_breeder_m.png",
+    "tr0155_00_muscle": "sheet:kx_blackbelt.png", "tr0042_00_breederM": "sheet:gl_breeder_m.png",
     "tr0138_00_pc": "sheet:kx_nurse.png", "tr0142_00_clerkM": "sheet:kx_clerk.png",
     "tr0035_00_waiter": "sheet:kx_butler.png", "tr0051_00_women": "sheet:kx_stylist.png",
     "tr0048_00_angler": "sheet:kx_fisher.png", "tr0049_00_wondervogel": "sheet:kx_hiker.png",
-    "tr0043_00_breederF": "sheet:kx_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:kx_worker_1.png",
+    "tr0043_00_breederF": "sheet:gl_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:kx_worker_1.png",
     "tr0050_00_backpacker": "sheet:kx_backpacker.png",
+    # (12-07, the Centers' last eight: Jordan's Sword / Shield sheets where he has one, else an older game's class - Jordan:
+    #  "suitable stand-in overworld trainer classes from older gens")
+    "tr0045_00_backpacker": "sheet:kx_backpacker.png", "tr0029_00_miniskirt": "sheet:kx_lass.png",
+    "tr0056_00_dancerF": "sheet:gl_dancer_f.png", "tr0060_00_railroadman": "sheet:kx_worker_2.png",
+    "tr0040_00_workerM": "sheet:pt_workman.png", "tr0022_00_yellM": "sheet:gl_yell_m.png",
+    "tr0046_00_gentleman": "sheet:gl_gentleman.png", "tr0039_00_police": "sheet:pt_policeman.png",
 }
 _WA_LOOK_NAME = {"tr0048_00_angler": "Fisher", "tr0049_00_wondervogel": "Hiker", "tr0043_00_breederF": "Pokemon Breeder",
                  "tr0024_00_leagueStaffM": "League staff"}
@@ -227,6 +233,39 @@ def _room(key, out_xy, links=()):
     return m
 
 
+def _cuts(m, x, y, r=14):
+    """True when someone standing at (x, y) would split the walkable tiles around it (within r tiles): its open
+    neighbours no longer reach each other. Exits and doors count as ground to walk around, not through."""
+    rows = m["art"]
+    h, w = len(rows), len(rows[0])
+
+    def ok(a, b):
+        return 0 <= b < h and 0 <= a < w and rows[b][a] in OPEN and (a, b) != (x, y) and abs(a - x) <= r and abs(b - y) <= r
+    nb = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if ok(x + dx, y + dy)]
+    if len(nb) < 2:
+        return False
+    seen, todo = {nb[0]}, [nb[0]]
+    while todo:
+        a, b = todo.pop()
+        for t in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if t not in seen and ok(*t):
+                seen.add(t)
+                todo.append(t)
+    return any(t not in seen for t in nb[1:])
+
+
+def _walk_round(m, x, y):
+    """A door the file puts mid-trail, where the trail only touches corners: open the corner tiles beside it so the
+    ground on either side joins without stepping on the door (you walk in beside it - the Weald's gate; 12-07)."""
+    rows = m["art"]
+    for dx, dy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        if not _cuts(m, x, y):
+            return
+        a, b = x + dx, y + dy
+        if 0 <= b < len(rows) and 0 <= a < len(rows[0]) and rows[b][a] not in OPEN and                 rows[y][a] in OPEN + "N" and rows[b][x] in OPEN + "N":
+            rows[b][a] = "."
+
+
 def _folk(m, key, skip=()):
     """The file's townsfolk at their everyday spot (the last story stand before the pilot's end), each with a line."""
     used = {}
@@ -237,6 +276,8 @@ def _folk(m, key, skip=()):
         x, y = (st[-1]["x"], st[-1]["y"]) if st else (p["x"], p["y"])
         if x < 0 or y < 0:
             continue
+        if _cuts(m, x, y):   # (never in the one-tile gap a path runs through: Wedgehurst's lane to Route 2; 12-07)
+            x, y = next(t for t in sorted(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y)) if not _cuts(m, *t))
         lines = CHAT[p["look"]]
         n = used.get(p["look"], 0)
         used[p["look"]] = n + 1
@@ -372,6 +413,7 @@ for _x, _y in ((7, 23), (5, 24), (4, 25)):   # (the trail to the gate runs corne
 _wx, _wy = _door_of("POSTWICK", "SLUMBERING_WEALD")
 PW["art"][_wy][_wx] = "g"
 PW["exits"]["g"] = "SLUMBERING_WEALD"
+_walk_round(PW, _wx, _wy)
 _wg = [(x, y) for x, y in _open(PW) if x <= 4 and y >= 24] + [(_wx, _wy)]
 PW["barred"] = [{"tiles": [list(t) for t in _wg], "look": "unseen", "until": {"condition": ["gl_weald_open"]},
                  "lines": ["(A sign on the gate: SLUMBERING WEALD - KEEP OUT. The mist beyond is thick and still.)"]}]
@@ -541,6 +583,7 @@ WD["fog3d"] = {"color": [190, 202, 210], "near": 5, "far": 20}
 _ex, _ey = _door_of("SLUMBERING_WEALD", "POSTWICK")
 WD["art"][_ey][_ex] = "g"
 WD["exits"]["g"] = "POSTWICK"
+_walk_round(WD, _ex, _ey)
 WD["scenes"] = [
     {"trigger": "enter", "condition": ["gl_weald_open", "not:gl_weald_in"], "flag": "gl_weald_in",
      "cast": [_cast("gl_hop.png", (63, 108), ["Hop: Wooloo! Wooloo, where are you?",
@@ -848,8 +891,8 @@ _wx, _wy = _door_of("WILD_AREA_SOUTH", "MOTOSTOKE")
 WA["art"][_wy][_wx] = "m"
 WA["exits"]["m"] = "MOTOSTOKE"
 _mx, _my = _mdoors["WILD_AREA_SOUTH"]
-MO["art"][_my][_mx] = "m"
-MO["exits"]["m"] = "WILD_AREA"
+MO["art"][_my][_mx] = "q"   # (a town's ways out take the exit letters only: "m" there is a counter - the run found no way
+MO["exits"]["q"] = "WILD_AREA"   #  out to the Wild Area, 12-07; the Wild Area's own side, a route map, keeps "m")
 
 # ============================================================================================================== Route 3
 # Batch 3 (Bulbapedia's walkthrough, parts 5-6): west out of Motostoke, past the factories and down into the dip, six
@@ -1072,7 +1115,7 @@ TF["hidden"] = {"12,42": "LEAF_STONE", "45,37": "ENERGY_ROOT", "40,33": "EVERSTO
 # Batch 4 (Bulbapedia's walkthrough, parts 6-7): east out of Turffield once Milo's beaten. The Nursery (Toxel, Exp. Candy);
 # two Team Yell grunts blocking a doctor - he gives you a bike (the Rotom Bike in Shield); the long viaduct, with Hop's
 # battle on it; down to Hulbury at the far end. Shield's file stands the trainers where they are here.
-DOCTOR, NESSA, KABU = "sheet:pt_doctor.png", "sheet:gl_nessa.png", "sheet:gl_kabu.png"   # (Kabu: Jordan's sheet 12-06)
+DOCTOR, NESSA, KABU = "sheet:gl_doctor_m.png", "sheet:gl_nessa.png", "sheet:gl_kabu.png"   # (Kabu: Jordan's sheet 12-06)
 R5 = _base("ROUTE_5")
 _letters = iter(LETTERS)
 _NURSERY = _door_of("ROUTE_5", "ROUTE_5_NURSERY")
@@ -1452,10 +1495,14 @@ for _p in GEO["WILD_AREA_NORTH"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(WN, _p["x"], _p["y"], _say(_WA_LOOK_NAME[_p["look"]], _WA_CHAT[_p["look"]][_n % 2],
                                     _look=STAND_INS[_p["look"]], no_tag=True))
-_add(WN, 215, 235, _say("Digger", "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
-_add(WN, 213, 235, _say("Digger", "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
+# (the Digging Duo dig for money - Watts aren't built: src/world/galar_dig.py; Jordan 12-07, so Sword's second Fossilized
+#  Drake is found as in the games)
+_add(WN, 215, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "skill", "lines": [
+    "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
+_add(WN, 213, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "stamina", "lines": [
+    "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
 _add(WN, 178, 37, _say("League staff", "League staff: Hammerlocke's up the stairs. Mind the dragon - it's only stone!",
                        _look=STAFF))
 for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Water Stone"),
@@ -1702,7 +1749,7 @@ R6["scenes"] = [
                                         "Grunt: Fewer Challengers, better chances for Marnie!"],
                     then="event:galar_r6_yell_1")]},
     {"trigger": {"zone": [14, 51, 24, 55]}, "condition": ["gl_r6_yell_1", "not:gl_r6_yell_2"], "flag": "gl_r6_yell_s2",
-     "cast": [_cast("kx_punk_f.png", (12, 53), ["Grunt: My turn! You won't get past me!"], then="event:galar_r6_yell_2")]},
+     "cast": [_cast("gl_yell_f.png", (12, 53), ["Grunt: My turn! You won't get past me!"], then="event:galar_r6_yell_2")]},
     {"trigger": {"zone": [10, 51, 24, 55]}, "condition": ["gl_r6_yell_2", "not:gl_r6_opal"], "flag": "gl_r6_opal_s",
      "cast": [_cast("gl_hop.png", (18, 52), ["Hop: Oh... hey. I lost to Bede. Properly lost.",
                                             "Hop: I'm still going, though. Stow-on-Side's next. See you there."],
@@ -1850,7 +1897,7 @@ for _sfx, _who, _look, _tlook, _tspr, _mission, _w, _gtr in _STOW_GYMS:
 _trainers(ST, [(57, 64, "Artist Duncan", "l"), (52, 74, "Model Nicola", "d"), (48, 78, "Backpacker Diane", "r"),
                (50, 82, "Medical Team Iwan and Evelyn", "d")])
 _add(ST, 49, 82, _say("Doctor Evelyn", "Evelyn: We're on call for Challengers who push too hard. Rest when you need to!",
-                      _look="sheet:kx_nurse.png"))
+                      _look="sheet:gl_doctor_f.png"))
 _add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:kx_scientist_f.png"})
 _add(ST, 46, 71, _say("Backpacker", "Camping's the best! Cook a curry, and your Pokemon will love you for it.",
                       _look=STAND_INS["tr0050_00_backpacker"], no_tag=True))
@@ -2121,7 +2168,7 @@ for _x, _y, _f, _g, _nm in ((43, 11, "gl_r7_quick", {"QUICK_BALL": 3}, "3 Quick 
                             (49, 20, "gl_r7_goggles", {"SAFETY_GOGGLES": 1}, "Safety Goggles")):
     _ball(R7, _x, _y, _f, _g, _nm)
 R7["hidden"] = {"33,23": "ETHER", "32,16": "BALM_MUSHROOM", "71,20": "PP_UP"}
-for _y, _sheet in ((20, YELL), (21, "sheet:kx_punk_f.png")):   # (the east half - the Route 9 Tunnel - till the Dark Badge)
+for _y, _sheet in ((20, YELL), (21, "sheet:gl_yell_f.png")):   # (the east half - the Route 9 Tunnel - till the Dark Badge)
     _add(R7, 40, _y, _say("Team Yell Grunt", "Grunt: The tunnel's shut! Team Yell's orders. Up Route 8 with you, yeah?",
                           _look=_sheet, condition=["not:has_dark_badge"]))
 _add(R7, 45, 18, _say("Madame", "Madame: Circhester's hot springs are just the thing after a long walk. Up Route 8, dear!",
@@ -2132,7 +2179,7 @@ R7["scenes"] = [
                                             " it.", "Hop: Battle me! I want to see how far I've come."],
                     then="event:galar_hop_r7")]},
 ]
-_warp(R7, "ROUTE_7", "h", HL, "HAMMERLOCKE", "r")
+_warp(R7, "ROUTE_7", "h", HL, "HAMMERLOCKE", "y")   # (Hammerlocke a town: an exit letter, not "r"; 12-07)
 HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look": "unseen",
                      "until": {"condition": ["gl_hl_opal"]},
                      "lines": ["(League staff: Route 7 is for Challengers with five badges. Come back after Ballonlea!)"]})
@@ -2168,11 +2215,11 @@ _trainers(SW, [(15, 3, "Police Officer Bobby", "d"), (43, 36, "Dancer Zoe", "l")
 _ball(SW, 44, 27, "gl_sw_maxpot", {"MAX_POTION": 1}, "a Max Potion")
 _ball(SW, 23, 26, "gl_sw_tm64", {"TM046": 1}, "TM046 (Avalanche)")
 SW["hidden"] = {"5,7": "STAR_PIECE"}
-for _x, _y, _sheet in ((47, 49, YELL), (47, 50, "sheet:kx_punk_f.png")):
+for _x, _y, _sheet in ((47, 49, YELL), (47, 50, "sheet:gl_yell_f.png")):
     _add(SW, _x, _y, _say("Team Yell Grunt", "Grunt: Oi! Nobody's going to Spikemuth!", _look=_sheet,
                           condition=["not:gl_r9_yell"]))
 _add(SW, 49, 50, [
-    _say("Doctor", "Doctor: Those two won't let me through. My poor Drednaw...", _look="sheet:kx_nurse.png",
+    _say("Doctor", "Doctor: Those two won't let me through. My poor Drednaw...", _look="sheet:gl_doctor_f.png",
          condition=["not:gl_r9_yell"]),
     _say("Doctor", "Doctor: Ride straight onto the water - the Rotom Bike does the rest!", _look="sheet:kx_nurse.png",
          condition=["gl_r9_yell"]),
@@ -2183,7 +2230,7 @@ SW["scenes"] = [
                                         "Grunt: We're keeping everyone away from Spikemuth. Including this doctor!"],
                     then="event:galar_r9_yell")]},
     {"trigger": {"zone": [40, 41, 49, 48]}, "condition": ["gl_r9_yell", "not:gl_bike_water"], "flag": "gl_r9_bike_s",
-     "cast": [_cast("kx_nurse.png", (47, 49), ["Doctor: Oh, thank goodness!"], then="event:galar_r9_bike")]},
+     "cast": [_cast("gl_doctor_f.png", (47, 49), ["Doctor: Oh, thank goodness!"], then="event:galar_r9_bike")]},
 ]
 _warp(R8, "ROUTE_8", "k", SW, "STEAMDRIFT_WAY", "j")
 
@@ -2312,7 +2359,7 @@ _add(_cr["hotel_2_r3"], 10, 10, [
          _look=STAND_INS["tr0153_00_oldM"], condition=["gl_ci_lens"]),
 ])
 _add(_cr["hotel_2_r4"], 7, 8, _say("Doctor", "Doctor: The springs are good for sore muscles. Doctor's orders!",
-                                   _look="sheet:kx_nurse.png"))
+                                   _look="sheet:gl_doctor_f2.png"))
 # Circhester Stadium, built once for each version (Jordan 12-06), as Stow-on-Side's: Shield's Melony (Ice), Sword's Gordie (Rock)
 # in his own rooms (CIRCHESTER_GYM_GORDIE...: the same pitfall halls, the third in a sandstorm instead of a snowstorm,
 # Bulbapedia's walkthrough part 12); on a Sword save each room "becomes" his.
@@ -2527,7 +2574,7 @@ _add(_spc, 9, 5, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_
 _add(_spc, 13, 6, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
 _add(_spc, 4, 7, _say("Cafe waiter", "Waiter: Spikemuth's quiet these days. Not much call for coffee.",
                       _look=STAND_INS["tr0035_00_waiter"]))
-_add(_spc, 12, 11, _say("Team Yell Grunt", "Grunt: We're only on a break! Don't tell Marnie!", _look="sheet:kx_punk_f.png",
+_add(_spc, 12, 11, _say("Team Yell Grunt", "Grunt: We're only on a break! Don't tell Marnie!", _look="sheet:gl_yell_f.png",
                         no_tag=True))
 _add(SP, 17, 10, _say("Team Yell Grunt", "Grunt: Spikemuth's Gym is the whole street! Get past all of us, then Piers.",
                       _look=YELL))
@@ -2552,7 +2599,7 @@ for _i, (_x, _y, _nm, _team, _lv, _intro, _won, _done, _bar) in enumerate((
          "Joshua: Last line before Piers! Two of us, two Pokemon!", "Joshua: You've earned your shot at Piers.",
          "Joshua: Up on the stage. Piers is waiting.", 96))):
     _fl = "gym_trainer_SPIKEMUTH_%d" % _i
-    _add(SP, _x, _y, {"text": _nm, "action": "EVENT", "_look": YELL if _i % 2 == 0 else "sheet:kx_punk_f.png",
+    _add(SP, _x, _y, {"text": _nm, "action": "EVENT", "_look": YELL if _i % 2 == 0 else "sheet:gl_yell_f.png",
                       "event": {"lines": [_intro], "flag": _fl, "battle": {
                           "name": _nm, "class": "TEAM_YELL" if _i < 4 else "GYM_TRAINER", "sprite": "roughneck.png",
                           "team": _team, "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}},
@@ -2572,8 +2619,8 @@ _add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. 
                       " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
 _ball(SP, 54, 12, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")
 _ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
-_warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "s", at_a=(24, 14), at_b=(7, 11))
-_warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "b", at_a=(29, 18), at_b=(12, 13))
+_warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "i", at_a=(24, 14), at_b=(7, 11))   # (Spikemuth a town: exit letters,
+_warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "j", at_a=(29, 18), at_b=(12, 13))   #  not "s" (ground) / "b"; 12-07)
 
 # ======================================================================================================= Route 9 Tunnel
 # Under the hills from Route 7's east half to Outer Spikemuth: shut till the Dark Badge (Leon's scene in it is batch 8).
@@ -3239,6 +3286,9 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
 # Batch 11 (12-07): the Crown Tundra - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_tundra.py"), encoding="utf-8").read(),
              "galar_tundra.py", "exec"))
+# 12-07: the Centers' second clerks, BP exchange and townsfolk from Shield's file - its own file too.
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_centers.py"), encoding="utf-8").read(),
+             "galar_centers.py", "exec"))
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,
         "SLUMBERING_WEALD": WD, "WILD_AREA": WA, "MOTOSTOKE": MO, "GALAR_ROUTE_3": R3, "GALAR_MINE": GM,
         "GALAR_ROUTE_4": R4, "TURFFIELD": TF, "GALAR_ROUTE_5": R5, "HULBURY": HU,
@@ -3248,6 +3298,23 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
         "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
         "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
+# Into each Gym, a flag (12-07, the playthrough): gl_signed_<TOWN> set as you first walk in, however you came (the desk's
+# Receptionist, the Gym Trainer at the front) - the Journal's "Sign up" step done, so inside the marker leads on, not out.
+for _town in ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE"):
+    for _gn in ("gym", "gym_sw"):   # (Stow-on-Side's and Circhester's Sword halls too)
+        _gr = (MAPS[_town].get("rooms") or {}).get(_gn)
+        if _gr is not None:
+            _gr.setdefault("scenes", []).insert(0, {"trigger": "enter", "flag": "gl_signed_" + _town, "cast": []})
+# Wyndon Stadium the same: the desk -> the locker room -> the pitch, a flag for each trip in (the semifinals, the finals,
+# Champion day), the Journal's steps by them; and Rose Tower's rides up.
+for _rn, _cond, _fl in (("locker", ["not:defeated_marnie_semis"], "gl_wy_locker_semis"),
+                        ("pitch", ["not:defeated_marnie_semis"], "gl_wy_pitch_semis"),
+                        ("pitch", ["gl_wy_finals", "not:defeated_bede_finals"], "gl_wy_pitch_finals"),
+                        ("pitch", ["gl_wy_champ_day"], "gl_wy_pitch_final"),
+                        ("plaza", ["not:gl_rt_done"], "gl_rt_plaza_in"),   # (Rose Tower: the monorail, the lobby's lift,
+                        ("rose_office", ["not:gl_rt_done"], "gl_rt_office_in"),   #  the office's lift - each a ride the
+                        ("rose_top", ["not:gl_rt_done"], "gl_rt_top_in")):   #  Journal's next step waits on)
+    WY["rooms"][_rn].setdefault("scenes", []).append({"trigger": "enter", "condition": _cond, "flag": _fl, "cast": []})
 # Hidden items (12-07, galar_canon): Shield's own on every map - galar_hidden.json (kanto_handoff/galar_rom_tools
 # swcanon.py hidden: each the likeliest of its table, at the file's tile; two on one tile, the second beside it). A
 # hand-placed one is kept only where the file has nothing like it within a tile (Wedgehurst's second Revive).
@@ -3279,6 +3346,66 @@ def _canon_hidden(key, m):
 
 for _k, _m in MAPS.items():
     _canon_hidden(_k, _m)
+
+
+# Trainer class portraits (12-07, Jordan: 2D Gen 8 sprites): every trainer of a class gets its class's picture, Showdown's
+# (galar_looks.py: which; dev/builders/galar_portraits.py fetches them). A borrowed woman's picture keeps the trainer a woman;
+# Avery, Klara, Allister and Melony get their own; Gym Trainers keep their Gyms' older-game picks (no Gen 8 sprite).
+import importlib.util as _ilu   # noqa: E402 (galar_looks.py beside this file, however this one's loaded)
+_spec = _ilu.spec_from_file_location("galar_looks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_looks.py"))
+_looks = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_looks)
+
+
+def _class_portraits(o, area, room=""):
+    if isinstance(o, dict):
+        cls, spr = o.get("class"), o.get("sprite")
+        if isinstance(cls, str) and isinstance(spr, str) and ("team" in o or "levels" in o):
+            first = str(o.get("name") or "").split(" and ")[-1].split()[-1:] or [""]
+            woman = first[0] in _looks.WOMEN_NAMES or (first[0] not in _looks.MEN_NAMES and spr in _looks.WOMEN)
+            if first[0] in _looks.NAMED:
+                o["sprite"] = _looks.picture(_looks.NAMED[first[0]])
+            elif cls == "TEAM_YELL" or (cls in _looks.CLASSES and spr not in ("{rival_character}",)):
+                if cls == "HIKER" and str(o.get("name", "")).startswith("Worker"):
+                    cls = "WORKER"
+                o["sprite"] = _looks.picture(_looks.CLASSES[cls][woman])
+        for k, v in o.items():
+            if k == "rooms" and isinstance(v, dict):
+                for rn, r in v.items():
+                    _class_portraits(r, area, rn)
+            else:
+                _class_portraits(v, area, room)
+    elif isinstance(o, list):
+        for v in o:
+            _class_portraits(v, area, room)
+
+
+for _k, _m in MAPS.items():
+    _class_portraits(_m, _k)
+# The townsfolk named by their class, still on a Kalos stand-in: Jordan's Sword / Shield class sheets (12-07,
+# dev/builders/galar_people.py), or an older game's class where he has none (the police).
+_BY_TEXT = (("Gentleman", "gl_gentleman"), ("Madam", "gl_madame"), ("Police", "pt_policeman"), ("Breeder", None),
+            ("Pokemon Breeder", None))
+
+
+def _town_looks(o):
+    if isinstance(o, dict):
+        lk, txt = o.get("_look"), str(o.get("text") or "")
+        if isinstance(lk, str) and lk.startswith("sheet:kx_"):
+            for word, sheet in _BY_TEXT:
+                if txt.startswith(word):
+                    sheet = sheet or ("gl_breeder_f" if lk.endswith("_f.png") else "gl_breeder_m")
+                    o["_look"] = "sheet:%s.png" % sheet
+                    break
+        for v in o.values():
+            _town_looks(v)
+    elif isinstance(o, list):
+        for v in o:
+            _town_looks(v)
+
+
+for _m in MAPS.values():
+    _town_looks(_m)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

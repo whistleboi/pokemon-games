@@ -45661,38 +45661,38 @@
      "cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccc",
-     "ccccccccccccc..ccccccccccccccccccc",
      "ccccccccccc.c..ccccccccccccccccccc",
-     "ccccccccc.......cccccc11cccccccccc",
-     "cccccccc....ccc..c..cc..cccccccccc",
-     "cccccccc...cc.cc........cccccccccc",
-     "cccccccc..cc..c.c...c..ccccccccccc",
-     "ccccccccc.......c.....cccccccccccc",
-     "ccccccccccc.....cc...ccccccccccccc",
-     "ccccccccc.ccc.c...c.cc.ccccccccccc",
-     "ccccccccc....c.....cc..ccccccccccc",
-     "ccccccccc......ccc.....ccccccccccc",
-     "ccccccccc.ccc.cccccccccccccccccccc",
-     "ccccccccc.cccccccccccccccccccccccc",
-     "cccccccc...ccccccccccccccccccccccc",
-     "cccccccccc.ccccc....cccccccccccccc",
-     "ccc.cccccc.cccc....ccccccccccccccc",
-     "ccc.cccccc.cccc.c.cccccccccccccccc",
-     "ccc...cccc.cccc.c.cccccccccccccccc",
-     "ccc.c.cccc.ccc..c.cccccccccccccccc",
-     "cc..c.cccc.ccc..c.cccccccccccccccc",
-     "cc..c.cccc..cc.cc.cccccccccccccccc",
-     "cc..c.cccc..c..c..cccccccccccccccc",
-     "cc..c.cccc..c..c..cccccccccccccccc",
-     "cc..c.ccccc.c.cc...ccccccccccccccc",
-     "cc..c..cccc...c....ccccccccccccccc",
-     "cc..c..cccc.ccc...cccccccccccccccc",
-     "cc..c...ccccc.....ccccccccccccc~cc",
-     "cc.!ccc..cc.......cccccccccccccccc",
-     "cc....cc..........cccccccccccccccc",
-     "cc.....cccccccc..ccccccccccccccccc",
-     "cc..ccccccccccc..ccccccccccccccccc",
-     "cc.ccccccc~~~~c..ccccccccccccccccc",
+     "ccccccccccc.c..c.cccc....ccccccccc",
+     "ccccccccc........cccc.11.ccccccccc",
+     "cccccccc....ccc..c..c....ccccccccc",
+     "cccccccc...cc.cc.........ccccccccc",
+     "cccccccc..cc..c.c...c....ccccccccc",
+     "ccccccc.........c.......cccccccccc",
+     "ccccccccccc.....cc......cccccccccc",
+     "cccccccc..c.......c.cc..cccccccccc",
+     "cccccccc...........cc...cccccccccc",
+     "cccccccc................cccccccccc",
+     "cccccccc................cccccccccc",
+     "ccccccc........ccccccccccccccccccc",
+     "ccccccc.....ccc......ccccccccccccc",
+     "cc...cc.....cc.......ccccccccccccc",
+     "cc...cccc...cc.......ccccccccccccc",
+     "cc.....cc...cc......cccccccccccccc",
+     "cc.....cc..........ccccccccccccccc",
+     "cc.....cc..........ccccccccccccccc",
+     "cc.....cc.......c..ccccccccccccccc",
+     "cc.....cc......cc..ccccccccccccccc",
+     "cc..c..cc......c...ccccccccccccccc",
+     "cc..c..cc......c....cccccccccccccc",
+     "cc..c...c.....cc....cccccccccccccc",
+     "cc..c...cc....c.....cccccccccccccc",
+     "cc..c....c..ccc.....cccccccccccccc",
+     "cc..c.....ccc......cccccccccccc~cc",
+     "cc.!ccc............ccccccccccccccc",
+     "cc....cc...........ccccccccccccccc",
+     "cc.....c...........ccccccccccccccc",
+     "cc...cccccccccc..ccccccccccccccccc",
+     "cc..cccccc~~~~c..ccccccccccccccccc",
      "cc.cccccccc......ccccccccccccccccc",
      "ccccccccccc......ccccccccccccccccc",
      "cccccccccccccvvccccccccccccccccccc",
@@ -45709,7 +45709,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/26_56.png",
+      "f": "fr_ground/26_56_or.png",
       "at": [
        0,
        0
@@ -45735,21 +45735,7 @@
       19
      ]
     },
-    "parts": true,
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "fr_top/26_56.png",
-      "at": [
-       0,
-       0
-      ],
-      "size": [
-       34,
-       46
-      ]
-     }
-    ]
+    "parts": true
    },
    {
     "art": [
@@ -45757,23 +45743,23 @@
      "ccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccc",
-     "cccccccc............ccccccccc",
      "ccccccc..............cccccccc",
-     "ccccc................cccccccc",
-     "ccccc................cccccccc",
-     "ccccc.........c...c.ccccccccc",
-     "ccccc....c..........ccccccccc",
-     "cccccc...............cccccccc",
-     "cccccc...............cccccccc",
-     "cccccc.......c......ccccccccc",
-     "ccccccc.............ccccccccc",
-     "cccccccc...........cccccccccc",
-     "ccccccccc....N.....cccccccccc",
-     "ccccccccc....N....ccccccccccc",
-     "cccccccccc.......cccccccccccc",
-     "cccccccccccc11ccccccccccccccc",
-     "ccccccccccccccccccccccccccccc",
+     "cccccc................ccccccc",
+     "cccc..................ccccccc",
+     "cccc..................ccccccc",
+     "cccc..................ccccccc",
+     "cccc..................ccccccc",
+     "cccc..................ccccccc",
+     "ccccc.................ccccccc",
+     "cccccc................ccccccc",
+     "cccccc................ccccccc",
+     "ccccccc..............cccccccc",
+     "cccccccc.............cccccccc",
+     "cccccccc.....N......ccccccccc",
+     "cccccccc.....N......ccccccccc",
+     "cccccccc.........cccccccccccc",
+     "ccccccccc...11...cccccccccccc",
+     "ccccccccccc....cccccccccccccc",
      "ccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc",
@@ -45784,7 +45770,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/26_57.png",
+      "f": "fr_ground/26_57_or.png",
       "at": [
        0,
        0
@@ -45816,21 +45802,7 @@
       "g": 1
      }
     },
-    "parts": true,
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "fr_top/26_57.png",
-      "at": [
-       0,
-       0
-      ],
-      "size": [
-       29,
-       26
-      ]
-     }
-    ]
+    "parts": true
    }
   ],
   "floor_names": [
@@ -45928,11 +45900,11 @@
      "~~ccccccccccccccc~~~",
      "~~ccccccccccccccc~~~",
      "~~ccccccccccccccc~~~",
-     "~~ccccccccccccccc~~~",
-     "~~ccccccccccccccc~~~",
-     "~~ccccccc1ccccccc~~~",
      "~~ccccc.....ccccc~~~",
-     "~~ccccc.....ccccc~~~",
+     "~~ccc.........ccc~~~",
+     "~~ccc....1....ccc~~~",
+     "~~ccc.........ccc~~~",
+     "~~ccc.........ccc~~~",
      "~~~ccccc...ccccc~~~~",
      "~~~~~~~~...~~~~~~~~~",
      "~~~~~~~~...~~~~~~~~~",
@@ -45952,7 +45924,7 @@
     },
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_0.png",
+      "f": "fr_ground/2_0_or.png",
       "at": [
        0,
        0
@@ -45971,48 +45943,34 @@
       23
      ]
     },
-    "parts": true,
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "fr_top/2_0.png",
-      "at": [
-       0,
-       0
-      ],
-      "size": [
-       20,
-       23
-      ]
-     }
-    ]
+    "parts": true
    },
    {
     "art": [
      "ccccccccccccccccc",
      "ccccccccccccccccc",
-     "cccc.cc......cccc",
+     "cc.............cc",
+     "cc.............cc",
+     "cc......1......cc",
+     "cc.............cc",
+     "cc.............cc",
+     "cc.............cc",
+     "ccc............cc",
      "cccc.........cccc",
-     "cccc....1....cccc",
-     "cccc.........cccc",
-     "ccccc........cccc",
-     "cccccc.....cccccc",
-     "ccccccc..cccccccc",
-     "ccccccc...ccccccc",
-     "cccccccc..ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc..cccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc..cccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc...ccccccc",
-     "cccccccc..ccccccc",
-     "ccccccc...ccccccc",
-     "ccccccc.1.ccccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc.......ccccc",
+     "ccccc...1...ccccc",
      "ccccccccccccccccc",
      "ccccccccccccccccc"
     ],
@@ -46020,7 +45978,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_36.png",
+      "f": "fr_ground/2_36_or.png",
       "at": [
        0,
        0
@@ -46047,9 +46005,9 @@
     "art": [
      "ccccccccccccccccc",
      "ccccccccccccccccc",
-     "ccc.1........cccc",
-     "ccc..........cccc",
-     "ccc..........cccc",
+     "cc..1..........cc",
+     "cc.............cc",
+     "cc.............cc",
      "ccc........1.cccc",
      "ccccccccccccccccc"
     ],
@@ -46057,7 +46015,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_54.png",
+      "f": "fr_ground/2_54_or.png",
       "at": [
        0,
        0
@@ -46086,100 +46044,100 @@
      "cc.1......................1.cc",
      "cc..........................cc",
      "cc..........................cc",
-     "ccccccccccccc...cccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc.cccccccccc.cccc",
-     "ccc.cccccccccc............cccc",
-     "ccc.cccccccccc..cccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc.cccccccccc.ccccccccccccccc",
-     "ccc............ccccccccccccccc",
-     "ccccccccccccc..ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
-     "ccccccccccccc1..cccccccccccccc",
-     "ccccccccccccc...cccccccccccccc",
-     "cccccccccccccc.ccccccccccccccc",
+     "cc..........................cc",
+     "cc..........................cc",
+     "ccccccccccc.......cccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc.....cccccc.....cc",
+     "cc....cccccc................cc",
+     "cc....cccccc................cc",
+     "cc....cccccc................cc",
+     "cc....cccccc................cc",
+     "cc....cccccc................cc",
+     "cc....cccccc......cccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc....cccccc.....ccccccccccccc",
+     "cc...............ccccccccccccc",
+     "cc...............ccccccccccccc",
+     "cc...............ccccccccccccc",
+     "cc...............ccccccccccccc",
+     "cc...............ccccccccccccc",
+     "ccccccccccc......ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "cccccccccccc.....ccccccccccccc",
+     "ccccccccccc.......cccccccccccc",
+     "ccccccccccc.......cccccccccccc",
+     "ccccccccccc..1....cccccccccccc",
+     "ccccccccccc.......cccccccccccc",
+     "ccccccccccc.......cccccccccccc",
      "cccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc"
     ],
@@ -46187,7 +46145,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_55.png",
+      "f": "fr_ground/2_55_or.png",
       "at": [
        0,
        0
@@ -46378,15 +46336,15 @@
      "ccccccccccccccccccc",
      "cccccccccNccccccccc",
      "ccccccccc.ccccccccc",
-     "ccccccccc.ccccccccc",
-     "ccccccccc.ccccccccc",
-     "ccccccccc.ccccccccc",
+     "cccccccc...cccccccc",
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
-     "ccccccc...1.ccccccc",
      "ccccccc.....ccccccc",
-     "ccccccccccccccccccc",
-     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccc.....1...ccccc",
+     "ccccc.........ccccc",
+     "ccccc.........ccccc",
+     "ccccc.........ccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -46395,7 +46353,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_37.png",
+      "f": "fr_ground/2_37_or.png",
       "at": [
        0,
        0
@@ -46840,15 +46798,15 @@
      "ccccccccc~~~ccccccccc",
      "ccccccccc~~~ccccccccc",
      "ccccccccc~~~ccccccccc",
-     "ccccccccc~~~ccccccccc",
-     "ccccccccccccccccccccc",
-     "cccccccc.....cccccccc",
-     "ccccccccc.N.ccccccccc",
-     "cccccccccc.cccccccccc",
-     "cccccccccc.cccccccccc",
-     "ccccccccc...ccccccccc",
-     "cccccccccc..ccccccccc",
-     "cccccccc.....1ccccccc",
+     "cccccc..c~~~c..cccccc",
+     "cccccc..ccccc..cccccc",
+     "cccccc.........cccccc",
+     "cccccc....N....cccccc",
+     "cccccc.........cccccc",
+     "cccccc.........cccccc",
+     "cccccc..........ccccc",
+     "cccccc..........ccccc",
+     "cccccc.......1..ccccc",
      "ccccccccc....cccccccc",
      "ccccccccccccccccccccc"
     ],
@@ -46856,7 +46814,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "fr_ground/2_38.png",
+      "f": "fr_ground/2_38_or.png",
       "at": [
        0,
        0
@@ -46881,21 +46839,7 @@
       "d": "d"
      }
     },
-    "parts": true,
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "fr_top/2_38.png",
-      "at": [
-       0,
-       0
-      ],
-      "size": [
-       21,
-       23
-      ]
-     }
-    ]
+    "parts": true
    }
   ],
   "rooms": {
@@ -46986,20 +46930,20 @@
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~ccc~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~ccccc~~~~~~~~~~~~",
-   "~~~~~~~~~~~~ccccccc~~~~~~~~~~~",
+   "~~~~~~~~~~~~cc...cc~~~~~~~~~~~",
    "~~~~~~~~~~~c.......c~~~~~~~~~~",
    "~~~~~~~~~~c.........c~~~~~~~~~",
    "~~~~~~~~~cc.........cc~~~~~~~~",
    "~~~~~~~~c.............c~~~~~~~",
    "~~~~~~~cc.............cc~~~~~~",
    "~~~~~~cc...............cc~~~~~",
-   "~~~~~ccc.......N........cc~~~~",
-   "~~~~cc..................ccc~~~",
-   "~~~ccc...................ccc~~",
-   "~~cccc..cc...........cc..cccc~",
-   "~~ccc...cc...........cc...ccc~",
-   "~~ccccccccccccc.ccccccccccccc~",
-   "~~ccccccccccccc.ccccccccccccc~",
+   "~~~~~cc........N........cc~~~~",
+   "~~~~cc...................cc~~~",
+   "~~~cc.....................cc~~",
+   "~~cc.......................cc~",
+   "~~c.........................c~",
+   "~~c.........................c~",
+   "~~c.........................c~",
    "~~ccccccccccccc.ccccccccccccc~",
    "~~~~~~~~~~~~~~...~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~...~~~~~~~~~~~~~",
@@ -47018,7 +46962,7 @@
   },
   "roofs": {
    "_picture": {
-    "f": "fr_ground/2_56.png",
+    "f": "fr_ground/2_56_or.png",
     "at": [
      0,
      0
@@ -47047,20 +46991,6 @@
   ],
   "parts": true,
   "theme": "cave",
-  "overheads": [
-   {
-    "kind": "picture",
-    "f": "fr_top/2_56.png",
-    "at": [
-     0,
-     0
-    ],
-    "size": [
-     30,
-     30
-    ]
-   }
-  ],
   "rooms": {
    "harbor": {
     "art": [
@@ -167207,21 +167137,21 @@
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
-     "ccccccccccccccccccccc",
-     "cccccc1cccccccNcccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc.ccccccc.cccccc",
-     "cccccc...ccc...cccccc",
-     "cccccc...ccc...cccccc",
-     "ccccccc..ccc..ccccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc.1.ccccc.N.ccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc...ccccc...ccccc",
+     "ccccc.....c.....ccccc",
+     "ccccc...........ccccc",
+     "ccccc...........ccccc",
+     "ccccc...........ccccc",
+     "cccccc.........cccccc",
+     "ccccccc.......ccccccc",
+     "cccccccc..n..cccccccc",
      "cccccccc.....cccccccc",
-     "ccccccccc...ccccccccc",
-     "ccccccccc.n.ccccccccc",
-     "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc"
@@ -167232,7 +167162,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "em_ground/24_100.png",
+      "f": "em_ground/24_100_or.png",
       "at": [
        0,
        0
@@ -167265,52 +167195,52 @@
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccc..cccccccccccc.....ccccccccc..1ccccccc",
-     "cccccccc..cccccccccccc.................ccccccc",
-     "ccccccccc.ccccccccccc....c..c..........ccccccc",
-     "ccccccccc.ccccccccccc...cccccc.........ccccccc",
-     "ccccccccc..............ccc..ccc........ccccccc",
-     "ccccccccc......c..................c....ccccccc",
-     "ccccccccc.....cccccccc............cc...ccccccc",
-     "ccccccccc....ccccccccc.ccccccccc.cccc..ccccccc",
-     "ccccccccc....ccccccccc.ccccccccc.cccc..ccccccc",
-     "ccccccccc....ccccccccc.ccccccccc.cccc..ccccccc",
-     "cccccccc....cccccccccc.ccc.............ccccccc",
-     "cccccccc....cccccccccc.ccc..cccccc.....ccccccc",
-     "ccccccc...cccccccccccc.ccc.cccccccc....ccccccc",
-     "ccccccc.cccccccc.ccccc.......ccccccc...ccccccc",
-     "ccccccc.cccccccc.ccccc.........ccccccccccccccc",
-     "ccccccc.ccc......ccccc..cccccccccccccccccccccc",
-     "ccccccc.ccc......ccccc..cccccccccccccccccccccc",
-     "ccccccc.ccc.cccc.ccccc..cccccccccccccccccccccc",
-     "ccccccc.cc.....c.ccccc..cccccccccccccccccccccc",
-     "ccccccc.cc.ccccc.ccc....cccccccccccccccccccccc",
-     "ccccccc.c.....cc.ccc....cccc........cccccccccc",
-     "ccccccc.c.....cc.ccc....cccc.ccc.ccccccccccccc",
-     "ccccccc.c.....cc.ccc....ccc..ccc.ccccccccccccc",
-     "ccccccc.cccccccc.ccc....ccc..cc...cccccccccccc",
-     "ccccccc......ccc.ccc....ccc..cc.c.cccccccccccc",
-     "ccccccc......ccc.ccc....ccc.ccc...cccccccccccc",
-     "ccccccccc....ccc.cc.....ccc.cccccccccccccccccc",
-     "ccccccccc....ccc.cc.....ccc..ccccccccccccccccc",
-     "cccccccccc...ccc.cc.....ccc..ccccccccccccccccc",
-     "cccccccccc...ccc........ccc.........cccccccccc",
-     "cccccccccc...cccccccc.c......ccc.ccccccccccccc",
-     "ccccccccc..c..c.......c......ccc.ccccccccccccc",
-     "ccccccccc..c..cccc.c..c.cccc.cc...cccccccccccc",
-     "ccccccccc..c.......c..c.cccc.cc.N.cccccccccccc",
-     "ccccccccc..c.ccc.ccc..c.cccc.cc...cccccccccccc",
-     "ccccccc....c.c....ccc.c.cccccccccccccccccccccc",
-     "ccccccc....c.c....ccccc.cccccccccccccccccccccc",
-     "ccccccc....ccc....cccccccccccccccccccccccccccc",
-     "ccccccc....cc......ccccccccccccccccccccccccccc",
-     "ccccccc....cc......ccccccccccccccccccccccccccc",
-     "ccccccc....cc.......cccccccccccccccccccccccccc",
-     "ccccccc....cc.........cccccccccccccccccccccccc",
-     "ccccccc....cc.........cccccccccccccccccccccccc",
-     "ccccccc.n.............cccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccc.......ccccccc.....cccccc",
+     "ccccccc....cccccccccc.................1.cccccc",
+     "ccccccc....ccccccccc....................cccccc",
+     "ccccccc....ccccccccc....................cccccc",
+     "cccccccc................................cccccc",
+     "cccccccc................................cccccc",
+     "cccccccc................................cccccc",
+     "cccccccc................................cccccc",
+     "cccccccc.......cccccc...................cccccc",
+     "cccccccc......ccccccc...ccccc...........cccccc",
+     "ccccccc.......ccccccc...c...............cccccc",
+     "ccccccc.......ccccccc...................cccccc",
+     "cccccc.......cccccccc...................cccccc",
+     "cccccc.......cc...ccc...........c.......cccccc",
+     "cccccc.......cc...ccc...........cc......cccccc",
+     "cccccc............ccc...........ccc.....cccccc",
+     "cccccc............ccc...........cccccccccccccc",
+     "cccccc............ccc....ccccccccccccccccccccc",
+     "cccccc.........c..ccc....ccccccccccccccccccccc",
+     "cccccc.........c..c......ccccccccccccccccccccc",
+     "cccccc........cc..c......cc..........ccccccccc",
+     "cccccc............c......cc..........ccccccccc",
+     "cccccc..c.........c......c...........ccccccccc",
+     "cccccc..c.........c......c.........ccccccccccc",
+     "cccccc..cccccc...........c.........ccccccccccc",
+     "cccccc........c..........c.........ccccccccccc",
+     "cccccc........c..........c.........ccccccccccc",
+     "cccccc........c..........c.........ccccccccccc",
+     "cccccccc......c.................cccccccccccccc",
+     "cccccccc......c......................ccccccccc",
+     "cccccccc......c......................ccccccccc",
+     "cccccccc......cccc...................ccccccccc",
+     "cccccccc......c....................ccccccccccc",
+     "cccccccc......c....................ccccccccccc",
+     "cccccccc..............c..cc.....N..ccccccccccc",
+     "cccccc.....c..........c..cc........ccccccccccc",
+     "cccccc.....c.c........c..cc........ccccccccccc",
+     "cccccc.....c.c........c..ccccccccccccccccccccc",
+     "cccccc.....ccc......cc...ccccccccccccccccccccc",
+     "cccccc..............cccccccccccccccccccccccccc",
+     "cccccc...............ccccccccccccccccccccccccc",
+     "cccccc.................ccccccccccccccccccccccc",
+     "cccccc.................ccccccccccccccccccccccc",
+     "cccccc.................ccccccccccccccccccccccc",
+     "cccccc..n..............ccccccccccccccccccccccc",
+     "cccccc.................ccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -167322,7 +167252,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "em_ground/24_99.png",
+      "f": "em_ground/24_99_or.png",
       "at": [
        0,
        0
@@ -167368,23 +167298,23 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccc.cccccccccccccc.ccccccccccccccccc..ccccc.ccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccc..cccccc",
-     "ccccccccccccccccccccccccccccccc.cccccccccccccc.cccccccccccccccc..cccccc..cccccccccccccccccccccccccccc..cccccccccccccccccccccccccccc...ccccc",
-     "cccccccccccccccc.cccccccccccccc...cccccccccccc..cccccccccccccc..ccccccc..cccccccccccccccccccccccccccc..ccccccccccccc..cccccccccccc.....cccc",
-     "ccccccccccccccc...ccccc............ccccccccc....ccccc..ccccccc..ccccccc....ccccccccccc.cc....ccccccc....cccccccccc....ccccc..cccc.......ccc",
-     "ccccccccc..............................ccccc.....ccc....ccc.....ccccc......ccc..ccccc..cc.....cccccc.........ccccc.....ccc..............ccc",
-     "ccccccc............................................................................................................................NN...ccc",
-     "ccccccccc....cccccc................cccc....................c........cccc.....................ccc.......................c....ccc.........ccc",
-     "ccccccccc.n.cccccccc..c..cc.......cccccc..cc..........cccc........ccccccccc........cccc.....cccccc..............ccccc......ccccc........ccc",
-     "ccccccccccccccccccccc....ccc.....cccccccccccc.......cccccccc......cccccccccc......ccccc.ccc..cccccc....ccccc...ccccccc...ccccccccc.....cccc",
-     "ccccccccccccccccccccc....cccc...cccccccccccccc.....ccccccccccccc...cccccccccccc...ccc...ccccccccccccccccccccccccccccccc..cccccccccc...ccccc",
-     "cccccccccccccccccccccc...cccc..ccccccccccccccc.....ccccccccccccccc..cccccccccccc..........cccccccccccccccccccccccccccccc.cccccccccccccccccc",
-     "ccccccccccccccccccccccc...ccc..ccccccccccccccc....ccccccccccccccccc..cccccccccccc..cc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccc......cccccccccccccccc...cccccccccccccccccc..cccccccccccc.ccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccc..ccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc..cccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc...cccccccccccc...ccccccccccccccc..........ccccccccccccccccccccccccccc.........ccccccccccccccccccccc....ccccc",
+     "cccccccccccccccccccccccccccccc...cccccccccccc...cccccccccccccc............cccccccccccccccccccccccccc........cccccccccccccccccccccc.....cccc",
+     "ccccccccccccccc...cccccccccccc.....cccccccccc....cccccccccccc......ccc....cccccccccccccccccccccccccc.....cccccccccc....cccccccccc.......ccc",
+     "cccccccccccccc.....ccc..............ccccccc......ccc....ccccc.....cccc......ccccccccc.........ccccc......cccccccc......ccc....cc........ccc",
+     "cccccccc................................ccc.......................cc.............ccc...........cccc...........ccc.......................ccc",
+     "cccccc..................................................................................................................................ccc",
+     "cccccc.............................................................................................................................NN...ccc",
+     "cccccc..................................................................................................................................ccc",
+     "cccccccc..n...cccc..................cc...............................cc.................................................................ccc",
+     "cccccccc.....cccccc................cccc................cc............ccccc....................ccc................ccc........ccc.........ccc",
+     "cccccccccccccccccccc..............cccccccccc.........cccccc..........cccccc...................cccc......ccc.....ccccc.....ccccccc.......ccc",
+     "cccccccccccccccccccc.............cccccccccccc.......ccccccccccc.......cccccccc.............ccccccccccccccccccccccccccc....cccccccc.....cccc",
+     "ccccccccccccccccccccc...........ccccccccccccc.......ccccccccccccc.....ccccccccc............cccccccccccccccccccccccccccc...ccccccccccccccccc",
+     "cccccccccccccccccccccc..........ccccccccccccc......ccccccccccccccc.....ccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc........cccccccccccccc.....cccccccccccccccc......cccccccc...ccc...cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc.......ccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -167395,7 +167325,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "em_ground/24_98.png",
+      "f": "em_ground/24_98_or.png",
       "at": [
        0,
        0
@@ -167428,24 +167358,24 @@
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
      "cccccc...ccccccccccccccccccccccc",
-     "ccccc...cccccccccccccccccccccccc",
-     "cccc......cccccccccccccccccccccc",
-     "cccc......cccccccccccccccccccccc",
-     "cccc.c.............ccccccccccccc",
-     "ccccccccccc........ccccccccccccc",
-     "ccccccccccccccccc..ccccccccccccc",
-     "ccccccccccccccccc..ccccc......cc",
-     "ccc...ccccccccccc..ccccc......cc",
-     "cc........ccccccc.cc...c......cc",
-     "c.........cccccc..cccc.c......cc",
-     "c.........ccccc........cc.....cc",
-     "c.........ccccc.........cc..cccc",
-     "c..........cccc................c",
-     "cc...........cc................c",
-     "ccc..........c.................c",
-     "ccccc.................cccccccccc",
-     "cccccccccccccc........cccccccccc",
-     "cccccccccccccc........cccccccccc",
+     "ccc........ccccccccccccccccccccc",
+     "ccc........ccccccccccccccccccccc",
+     "ccc.................cccccccccccc",
+     "ccc.................cccccccccccc",
+     "ccc.................cccccccccccc",
+     "cccccccccc..........ccc......ccc",
+     "ccc....ccccccccc....ccc.......cc",
+     "ccc........ccccc...c...c......cc",
+     "cc.........cccc........c......cc",
+     "c..........ccc.........c......cc",
+     "c..........ccc.........c......cc",
+     "c...........cc...............ccc",
+     "c..............................c",
+     "cc.............................c",
+     "ccc............................c",
+     "ccc..........................ccc",
+     "cccc...................ccccccccc",
+     "ccccccccccccc..........ccccccccc",
      "cccccccccccccc.......ccccccccccc",
      "ccccccccccccccccc.n..ccccccccccc",
      "cccccccccccccccccccccccccccccccc"
@@ -167456,7 +167386,7 @@
     "buildings": {},
     "roofs": {
      "_picture": {
-      "f": "em_ground/24_106.png",
+      "f": "em_ground/24_106_or.png",
       "at": [
        0,
        0
@@ -2632289,7 +2632219,7 @@
    "cccc..cccccccccccccccccccccccccccccccc",
    "cc...ccccccccccccccccccccccccccccccccc",
    "c.g.cccccccccccccccccccccccccccccccccc",
-   "...ccccccccccccccccccccccccccccccccccc",
+   "....cccccccccccccccccccccccccccccccccc",
    "c.cccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
@@ -2633891,6 +2633821,10 @@
       27
      ],
      [
+      3,
+      27
+     ],
+     [
       1,
       28
      ],
@@ -2634438,7 +2634372,7 @@
    "cccccccccccccccccccccc..cccccocccc",
    "ccccccccccccccccccc...N..ccccocccc",
    "cccccccccccccccc.N..N....ccccocc.>",
-   "cccccccccccccc...N...........N...c",
+   "cccccccccccccc...N..........N....c",
    "ccccccccccccc....N............cccc",
    "ccccccccccccGD.........ccccccccccc",
    "ccccccccccc........ccccccccccccccc",
@@ -2634624,7 +2634558,7 @@
       "Raising Pokemon is all about patience. And a good brush."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2641806,7 +2641740,7 @@
    "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccc.gccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2644310,7 +2644244,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644375,7 +2644309,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644386,7 +2644320,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644593,7 +2644527,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644642,7 +2644576,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644757,7 +2644691,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644779,7 +2644713,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2644807,7 +2644741,7 @@
    {
     "text": "Pokemon Breeder",
     "action": "HEAL",
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "lines": [
      "Breeder: Your Pokemon look worn out! Let me help."
     ]
@@ -2645460,9 +2645394,9 @@
    "cccccccccccc....N.....................ccccc..................N.ccccccccccccccccccccccc",
    "cccccccccccc..........................ccccc..................N.ccccccccccccccccccccccc",
    "cccccccccccc.........c........N.......ccccc..........N.........ccccccccccccccccccccccc",
-   "cccccccccccc..c.cc....ccccc...ccccc...ccccc......D.............ccccccccccccccccccccccc",
+   "cccccccccccc..c.cc....ccccc...ccccc..Nccccc......D.............ccccccccccccccccccccccc",
    "cccccccccccc...N.....................N....N...............................cccccccccccc",
-   "cccccccccccc..N......................N................................NN..cccccccccccc",
+   "cccccccccccc..N.......................................................NN..cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccc",
@@ -2645481,7 +2645415,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...m...cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...q...cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
@@ -2645494,7 +2645428,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc"
   ],
   "exits": {
-   "m": "WILD_AREA",
+   "q": "WILD_AREA",
    ">": "MOTOSTOKE_OUTSKIRTS",
    "<": "GALAR_ROUTE_3"
   },
@@ -2646289,6 +2646223,17 @@
     "action": "EVENT",
     "event": {
      "lines": [
+      "Every kid in Galar wants an endorsement for the Gym Challenge."
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
       "I'm gonna be Champion like Leon when I grow up!"
      ]
     },
@@ -2646326,17 +2646271,6 @@
      ]
     },
     "_look": "sheet:kx_schoolgirl.png",
-    "no_tag": true
-   },
-   {
-    "text": "Townsperson",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Every kid in Galar wants an endorsement for the Gym Challenge."
-     ]
-    },
-    "_look": "sheet:kx_schoolboy.png",
     "no_tag": true
    },
    {
@@ -2648567,11 +2648501,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc........N..Ncccc",
-     "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.N.....N..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648616,6 +2648550,25 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: This counter's got Motostoke's specials. Handy for a new Challenger!"
+       ],
+       "stock": [
+        "HEAL_BALL$300",
+        "NET_BALL$1000",
+        "NEST_BALL$1000",
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000"
+       ]
+      }
+     },
+     {
       "text": "Sonia",
       "action": "EVENT",
       "event": {
@@ -2648638,6 +2648591,39 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "These cafe seats are always full on match days."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Poke Jobs pay well if you've got Pokemon to spare. Check the computer!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I came for the opening ceremony and stayed for the curry!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2648749,11 +2648735,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.......N..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648796,6 +2648782,47 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Moves for the battles ahead - every one a TM."
+       ],
+       "stock": [
+        "TM057$10000",
+        "TM256$10000",
+        "TM075$10000",
+        "TM074$10000",
+        "TM236$10000",
+        "TM007$10000",
+        "TM130$10000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The power plant keeps this whole city running. Hot work, mind!"
+       ]
+      },
+      "_look": "sheet:pt_workman.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kabu trains in the stadium every morning. Hot stuff!"
+       ]
+      },
+      "_look": "sheet:kx_blackbelt.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2650264,7 +2650291,7 @@
         "Chairman Rose built half of Galar's power plants. Motostoke owes him a lot."
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:gl_gentleman.png"
      }
     ],
     "edge_to": {},
@@ -2650422,7 +2650449,7 @@
         "My son's a Gym Challenger! I've come to cheer him on at every stadium."
        ]
       },
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:gl_madame.png"
      }
     ],
     "edge_to": {},
@@ -2651427,6 +2651454,11 @@
     "theme": "room",
     "moves": {},
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_MOTOSTOKE",
+      "cast": []
+     },
      {
       "trigger": {
        "zone": [
@@ -2656795,7 +2656827,7 @@
       "Raising Pokemon is all about patience. And a good brush."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    }
   ],
@@ -2658566,8 +2658598,8 @@
      "ccc.N...........ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
-     "cccc..cN...cc..cccc",
+     "ccccc......N...cccc",
+     "cccc.NcN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2658612,6 +2658644,28 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Have you seen the giant drawing on the hillside? Nobody knows who made it!"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The farmers here say the Wooloo know Milo better than his own family."
+       ]
+      },
+      "_look": "sheet:gl_breeder_m.png",
+      "no_tag": true
+     },
+     {
       "text": "Breeder",
       "action": "EVENT",
       "event": {
@@ -2658619,7 +2658673,7 @@
         "Milo's Gym mission is all about Wooloo. Herd 'em gently - no rushing!"
        ]
       },
-      "_look": "sheet:kx_breeder_f.png"
+      "_look": "sheet:gl_breeder_f.png"
      }
     ],
     "edge_to": {},
@@ -2659202,6 +2659256,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_TURFFIELD",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Samuel",
       "trigger": "sight",
       "approach": true,
@@ -2659678,7 +2659737,7 @@
        "Doctor: Please, I need to get past! These two won't budge."
       ]
      },
-     "_look": "sheet:pt_doctor.png",
+     "_look": "sheet:gl_doctor_m.png",
      "condition": [
       "not:gl_r5_yell_2"
      ]
@@ -2659691,7 +2659750,7 @@
        "Doctor: That bike's yours now. Ride it over the viaduct to Hulbury!"
       ]
      },
-     "_look": "sheet:pt_doctor.png",
+     "_look": "sheet:gl_doctor_m.png",
      "condition": [
       "gl_r5_bike"
      ]
@@ -2659785,7 +2659844,7 @@
       "Raising Pokemon is all about patience. The Nursery up the hill knows that best."
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2660687,7 +2660746,7 @@
       {
        "text": "Breeder",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "not:gl_r5_toxel"
        ],
@@ -2660718,7 +2660777,7 @@
          "Breeder: How's Toxel? It'll evolve into Toxtricity one day - amped or low key, depending on its nature!"
         ]
        },
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "gl_r5_toxel"
        ]
@@ -2660874,7 +2660933,7 @@
     "flag": "gl_r5_bike_s",
     "cast": [
      {
-      "sheet": "pt_doctor.png",
+      "sheet": "gl_doctor_m.png",
       "from": [
        42,
        33
@@ -2661224,7 +2661283,7 @@
       "Water types love the sea air. Mine's never been happier!"
      ]
     },
-    "_look": "sheet:kx_breeder_m.png",
+    "_look": "sheet:gl_breeder_m.png",
     "no_tag": true
    },
    {
@@ -2663411,7 +2663470,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc..........cccc",
-     "cccc..c....ccN.cccc",
+     "cccc..cN...ccN.cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2663454,6 +2663513,17 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Fresh fish from the harbour every morning. The seafood restaurant's the best!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      },
      [
       {
@@ -2664546,7 +2664616,7 @@
      {
       "text": "Gentleman",
       "action": "EVENT",
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:gl_gentleman.png",
       "condition": [
        "gl_hb_d2",
        "not:gl_hb_d2_done"
@@ -2665766,6 +2665836,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_HULBURY",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Julia",
       "trigger": "sight",
@@ -2667362,7 +2667437,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667373,7 +2667448,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667422,7 +2667497,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667520,7 +2667595,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667553,7 +2667628,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667575,7 +2667650,7 @@
       "Watchtower Ruins! Nobody knows who built that old tower."
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667603,7 +2667678,7 @@
    {
     "text": "Pokemon Nursery",
     "action": "DAYCARE",
-    "_look": "sheet:kx_breeder_f.png"
+    "_look": "sheet:gl_breeder_f.png"
    },
    {
     "text": "Pokemon Breeder",
@@ -2667613,7 +2667688,7 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
@@ -2667624,15 +2667699,17 @@
       "The Pokemon Dens glow when there's a Dynamax Pokemon inside. Exciting, isn't it?"
      ]
     },
-    "_look": "sheet:kx_breeder_f.png",
+    "_look": "sheet:gl_breeder_f.png",
     "no_tag": true
    },
    {
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "stamina",
      "lines": [
-      "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!"
+      "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
@@ -2667641,8 +2667718,10 @@
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "skill",
      "lines": [
-      "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!"
+      "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
@@ -2667954,7 +2668033,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......cNN............D....cccccccc",
    ".......cccccccc..cccccND.cccccc...D.Ncccccccc...NN........Nccccccccccccccccccccccccccccccccccccccccccccccccccc..c..NN.............................cc",
    ".........N..............................................N..ccccccccccccccccccccccccccccccccccccccccccccccccccc..cNNN....N.....N...................cc",
-   ".......w..................................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................r.....cc",
+   ".......w..................................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
    ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..c.....N............N..............cc",
    "ccccccccccccccc...ccc.........ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccc.N...N.cccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
@@ -2667990,7 +2668069,7 @@
   "exits": {
    "h": "WILD_AREA_NORTH",
    "w": "GALAR_ROUTE_6",
-   "r": "GALAR_ROUTE_7"
+   "y": "GALAR_ROUTE_7"
   },
   "buildings": {
    "A": "center",
@@ -2669986,9 +2670065,9 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
-     "ccc............cccc",
+     "ccc..N.........cccc",
      "ccccc......N...cccc",
      "cccc..c....cc..cccc",
      "ccccccc..vccccccccc",
@@ -2670033,6 +2670112,39 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Our east counter's TMs. Strong moves for the road to Wyndon."
+       ],
+       "stock": [
+        "TM231$10000",
+        "TM232$40000",
+        "TM009$30000",
+        "TM010$30000",
+        "TM008$30000",
+        "TM193$30000",
+        "TM137$20000",
+        "TM139$20000",
+        "TM136$20000",
+        "TM138$20000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Trains from Hammerlocke run to Wyndon, Motostoke and beyond. Busy station!"
+       ]
+      },
+      "_look": "sheet:kx_worker_2.png",
+      "no_tag": true
      },
      {
       "text": "Businessman",
@@ -2670123,11 +2670235,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc...........Ncccc",
      "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2670172,6 +2670284,26 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Weather and more! Hammerlocke's west counter sells these TMs."
+       ],
+       "stock": [
+        "TM056$10000",
+        "TM024$10000",
+        "TM246$10000",
+        "TM018$10000",
+        "TM051$10000",
+        "TM050$10000",
+        "TM049$10000",
+        "TM241$10000"
+       ]
+      }
+     },
+     {
       "text": "Hiker",
       "action": "EVENT",
       "event": {
@@ -2670180,6 +2670312,17 @@
        ]
       },
       "_look": "sheet:kx_hiker.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The vault under the stadium holds Galar's oldest treasures, they say."
+       ]
+      },
+      "_look": "sheet:kx_man.png",
       "no_tag": true
      }
     ],
@@ -2670757,11 +2670900,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
-     "ccc...........c.ccc",
+     "ccc.N.........N.ccc",
+     "ccc...........cNccc",
      "ccc............cccc",
-     "ccccc......N...cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.N....N...cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2670806,6 +2670949,42 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Special Poke Balls and battle items - a city this old has seen every kind."
+       ],
+       "stock": [
+        "DIVE_BALL$1000",
+        "DUSK_BALL$1000",
+        "TIMER_BALL$1000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "GUARD_SPEC$1500",
+        "DIRE_HIT$1000"
+       ]
+      }
+     },
+     {
+      "text": "BP exchange",
+      "action": "BP_SHOP",
+      "shop": "swsh_hammerlocke",
+      "_look": "sheet:kx_worker_1.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Raihan's last in line before the Finals. Nobody gets past him easily!"
+       ]
+      },
+      "_look": "sheet:kx_lass.png",
+      "no_tag": true
+     },
+     {
       "text": "Young man",
       "action": "EVENT",
       "event": {
@@ -2670814,6 +2670993,17 @@
        ]
       },
       "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I practise my routine for the stadium crowds. The Wyndon stage is next!"
+       ]
+      },
+      "_look": "sheet:gl_dancer_f.png",
       "no_tag": true
      }
     ],
@@ -2671376,7 +2671566,7 @@
         "battle": {
          "name": "Black Belt Brian",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "team": [
           546
          ],
@@ -2671597,7 +2671787,7 @@
         "The Vault holds Galar's oldest treasures. The Chairman funds the research."
        ]
       },
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:gl_madame.png"
      }
     ],
     "edge_to": {},
@@ -2671672,7 +2671862,7 @@
       {
        "text": "Gentleman",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_gentleman.png",
        "condition": [
         "not:gl_hl_heatrock"
        ],
@@ -2671694,7 +2671884,7 @@
          "Gentleman: A sunny day in Galar! Make the most of it."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:gl_gentleman.png",
        "condition": [
         "gl_hl_heatrock"
        ]
@@ -2672127,6 +2672317,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_HAMMERLOCKE",
+      "cast": []
+     },
+     {
       "trigger": {
        "zone": [
         3,
@@ -2672481,7 +2672676,7 @@
         "battle": {
          "name": "Chairman Rose",
          "class": "MACRO_COSMOSS",
-         "sprite": "rose.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           589,
@@ -2674119,7 +2674314,7 @@
     "flag": "gl_r6_yell_s2",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "gl_yell_f.png",
       "from": [
        12,
        53
@@ -2674627,7 +2674822,7 @@
       "Evelyn: We're on call for Challengers who push too hard. Rest when you need to!"
      ]
     },
-    "_look": "sheet:kx_nurse.png"
+    "_look": "sheet:gl_doctor_f.png"
    }
   ],
   "edge_to": {
@@ -2678953,6 +2679148,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_STOW_ON_SIDE",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Clive",
       "trigger": "sight",
       "approach": true,
@@ -2680016,6 +2680216,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_STOW_ON_SIDE",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Ian",
       "trigger": "sight",
@@ -2681511,7 +2681716,7 @@
      "ccc.N...........ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
+     "ccccc.......N..cccc",
      "cccc.NcN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
@@ -2681555,6 +2681760,17 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I hiked in through Glimwood Tangle. Mind the glowing mushrooms!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png",
+      "no_tag": true
      },
      {
       "text": "Old lady",
@@ -2682137,7 +2682353,7 @@
       {
        "text": "Breeder Elena",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "not:gl_bl_elena"
        ],
@@ -2682149,7 +2682365,7 @@
         "battle": {
          "name": "Pokemon Breeder Elena",
          "class": "BREEDER",
-         "sprite": "exdy_pokemonbreeder_f.png",
+         "sprite": "sd_pokemonbreederf-gen8.png",
          "team": [
           825
          ],
@@ -2682176,7 +2682392,7 @@
          "Elena: Dottler will evolve one day. Till then, the Eviolite keeps it safe."
         ]
        },
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:gl_breeder_f.png",
        "condition": [
         "gl_bl_elena"
        ]
@@ -2682471,6 +2682687,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_BALLONLEA",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Annette",
       "trigger": "sight",
@@ -2683300,7 +2683521,7 @@
       "Madame: Circhester's hot springs are just the thing after a long walk. Up Route 8, dear!"
      ]
     },
-    "_look": "sheet:kx_lady.png",
+    "_look": "sheet:gl_madame.png",
     "no_tag": true
    },
    {
@@ -2683340,7 +2683561,7 @@
       "Grunt: The tunnel's shut! Team Yell's orders. Up Route 8 with you, yeah?"
      ]
     },
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2685945,7 +2686166,7 @@
       "Grunt: Oi! Nobody's going to Spikemuth!"
      ]
     },
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "condition": [
      "not:gl_r9_yell"
     ]
@@ -2685959,7 +2686180,7 @@
        "Doctor: Those two won't let me through. My poor Drednaw..."
       ]
      },
-     "_look": "sheet:kx_nurse.png",
+     "_look": "sheet:gl_doctor_f.png",
      "condition": [
       "not:gl_r9_yell"
      ]
@@ -2686976,7 +2687197,7 @@
     "flag": "gl_r9_bike_s",
     "cast": [
      {
-      "sheet": "kx_nurse.png",
+      "sheet": "gl_doctor_f.png",
       "from": [
        47,
        49
@@ -2687029,10 +2687250,10 @@
    "cccccc.ID..cccccc..........cccccc...D.cccccccccc",
    "ccccccccc..ccccGD..........DHcccc..ccccccccccccc",
    "ccccccccc..ccccc............ccccc..ccccccccccccc",
+   "ccccccccc..cccc..............cccc..cccN.cccccccc",
    "ccccccccc..cccc..............cccc..ccc..cccccccc",
-   "ccccccccc..cccc..............cccc..ccc..cccccccc",
-   "cccc.D.....c...........NN.......c....NNDFccccccc",
-   "cccc.N..................................cccccccc",
+   "cccc.D.....c...........NN.......c....N.DFccccccc",
+   "cccc..N.................................cccccccc",
    "ccccc.................N......N.........ccccccccc",
    "ccccccc......................N.......ccccccccccc",
    "cccccccc.........N..................cccccccccccc",
@@ -2687264,6 +2687485,17 @@
     "action": "EVENT",
     "event": {
      "lines": [
+      "The Champion grew up just down the road in Postwick, you know."
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
       "I'm gonna be Champion like Leon when I grow up!"
      ]
     },
@@ -2687287,17 +2687519,6 @@
     "event": {
      "lines": [
       "Professor Magnolia lives up on Route 2. She studies Dynamax!"
-     ]
-    },
-    "_look": "sheet:kx_woman_1.png",
-    "no_tag": true
-   },
-   {
-    "text": "Townsperson",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "The Champion grew up just down the road in Postwick, you know."
      ]
     },
     "_look": "sheet:kx_woman_1.png",
@@ -2689643,7 +2689864,7 @@
         "We come every winter. Circhester's so romantic in the snow."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:gl_madame.png",
       "no_tag": true
      }
     ],
@@ -2690570,7 +2690791,7 @@
         "Officer: Off duty. Even police need a hot bath now and then."
        ]
       },
-      "_look": "sheet:kx_worker_1.png"
+      "_look": "sheet:pt_policeman.png"
      }
     ],
     "edge_to": {},
@@ -2691204,7 +2691425,7 @@
         "Doctor: The springs are good for sore muscles. Doctor's orders!"
        ]
       },
-      "_look": "sheet:kx_nurse.png"
+      "_look": "sheet:gl_doctor_f2.png"
      }
     ],
     "edge_to": {},
@@ -2691965,6 +2692186,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_CIRCHESTER",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Lewis",
       "trigger": "sight",
@@ -2693303,6 +2693529,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_CIRCHESTER",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Abigail",
       "trigger": "sight",
       "approach": true,
@@ -2693859,7 +2694090,7 @@
       "Officer: Spikemuth's south across the bay. Watch out for Team Yell!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    {
     "text": "Item ball",
@@ -2694828,7 +2695059,7 @@
       "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:pt_policeman.png",
     "condition": [
      "not:has_dark_badge"
     ]
@@ -2695787,9 +2696018,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N.cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc.....N......cccccc",
    "cccccc..ccN.D..cccc............c...cccc....cc...ccccccc...c.............c...ccc...cccc.........c............cccccc",
-   "cccccc.s......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
+   "cccccc.i......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
    "cccccc................................................N............................cc......................ccccccc",
-   "ccccccccccccb.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
+   "ccccccccccccj.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2695800,8 +2696031,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "s": "OUTER_SPIKEMUTH",
-   "b": "OUTER_SPIKEMUTH"
+   "i": "OUTER_SPIKEMUTH",
+   "j": "OUTER_SPIKEMUTH"
   },
   "buildings": {
    "A": "center"
@@ -2695865,7 +2696096,7 @@
       "Officer: Team Yell are mostly harmless. Loud, mind."
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    [
     {
@@ -2695988,7 +2696219,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        2033
       ],
@@ -2696012,7 +2696243,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "event": {
      "lines": [
       "Grunt: You won't get any further!"
@@ -2696021,7 +2696252,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        828
       ],
@@ -2696054,7 +2696285,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        560
       ],
@@ -2696078,7 +2696309,7 @@
    {
     "text": "Team Yell Grunt",
     "action": "EVENT",
-    "_look": "sheet:kx_punk_f.png",
+    "_look": "sheet:gl_yell_f.png",
     "event": {
      "lines": [
       "Grunt: Weavile! Show 'em how it's done!"
@@ -2696087,7 +2696318,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        461
       ],
@@ -2696234,7 +2696465,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2696286,7 +2696517,18 @@
         "Grunt: We're only on a break! Don't tell Marnie!"
        ]
       },
-      "_look": "sheet:kx_punk_f.png",
+      "_look": "sheet:gl_yell_f.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Spikemuth's got no Power Spot, so no Dynamax here. We like it that way!"
+       ]
+      },
+      "_look": "sheet:gl_yell_m.png",
       "no_tag": true
      }
     ],
@@ -2696608,7 +2696850,7 @@
       "Officer: Mind how you go - there's been a power cut in here."
      ]
     },
-    "_look": "sheet:kx_worker_1.png"
+    "_look": "sheet:pt_policeman.png"
    },
    {
     "text": "Backpacker",
@@ -2698108,7 +2698350,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        2019,
        632
@@ -2698230,7 +2698472,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        597,
        208
@@ -2698289,7 +2698531,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        303,
        530
@@ -2701515,11 +2701757,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
-     "ccc............cccc",
-     "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "ccc..N.........cccc",
+     "ccccc.......N.Ncccc",
+     "cccc..c....cc.Ncccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2701564,6 +2701806,38 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The best of the best, for Trainers who've come all the way to Wyndon."
+       ],
+       "stock": [
+        "LUXURY_BALL$3000",
+        "QUICK_BALL$1000",
+        "REPEAT_BALL$1000",
+        "HP_UP$10000",
+        "PROTEIN$10000",
+        "IRON$10000",
+        "CALCIUM$10000",
+        "ZINC$10000",
+        "CARBOS$10000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I've watched every Championship since Leon's first. What a run."
+       ]
+      },
+      "_look": "sheet:gl_gentleman.png",
+      "no_tag": true
+     },
+     {
       "text": "Fan",
       "action": "EVENT",
       "event": {
@@ -2701572,6 +2701846,28 @@
        ]
       },
       "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Rose Tower stands right in the middle of the city. Can't miss it!"
+       ]
+      },
+      "_look": "sheet:kx_man.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm gonna watch Leon in the big stadium!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_m.png",
       "no_tag": true
      }
     ],
@@ -2701652,11 +2701948,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "ccccc......NN..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2701701,6 +2701997,39 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The strongest TMs in Galar. Priced to match!"
+       ],
+       "stock": [
+        "TM067$50000",
+        "TM069$50000",
+        "TM068$50000",
+        "TM073$50000",
+        "TM190$50000",
+        "TM163$50000",
+        "TM152$50000",
+        "TM249$30000",
+        "TM250$30000",
+        "TM251$30000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Wyndon has the best boutiques in Galar. Worth every penny."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png",
+      "no_tag": true
+     },
+     {
       "text": "Woman",
       "action": "EVENT",
       "event": {
@@ -2701709,6 +2702038,17 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Big crowds for the Finals. Keep your Poke Balls close, Trainer!"
+       ]
+      },
+      "_look": "sheet:pt_policeman.png",
       "no_tag": true
      }
     ],
@@ -2701922,7 +2702262,7 @@
         "The Chairman owns this hotel too, you know. And the tower. And the trains..."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:gl_madame.png",
       "no_tag": true
      }
     ],
@@ -2702625,7 +2702965,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702659,7 +2702999,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2702942,7 +2703282,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702976,7 +2703316,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2704246,7 +2704586,7 @@
         "battle": {
          "name": "League Staff Isaac",
          "class": "LEAGUE_STAFF",
-         "sprite": "worker.png",
+         "sprite": "sd_leaguestaff.png",
          "team": [
           479,
           479,
@@ -2704577,7 +2704917,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:defeated_marnie_semis"
+      ],
+      "flag": "gl_wy_locker_semis",
+      "cast": []
+     }
+    ]
    },
    "pitch": {
     "art": [
@@ -2705221,7 +2705571,7 @@
         "battle": {
          "name": "Gym Leader Allister",
          "class": "GYM_LEADER",
-         "sprite": "allister.png",
+         "sprite": "sd_allister.png",
          "is_boss_battle": true,
          "team": [
           477,
@@ -2705601,7 +2705951,34 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:defeated_marnie_semis"
+      ],
+      "flag": "gl_wy_pitch_semis",
+      "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "gl_wy_finals",
+       "not:defeated_bede_finals"
+      ],
+      "flag": "gl_wy_pitch_finals",
+      "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "gl_wy_champ_day"
+      ],
+      "flag": "gl_wy_pitch_final",
+      "cast": []
+     }
+    ]
    },
    "plaza": {
     "art": [
@@ -2705843,7 +2706220,17 @@
     },
     "arrive_as": {
      "ROOM:battle_tower": "ROOM:rose_lobby"
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_plaza_in",
+      "cast": []
+     }
+    ]
    },
    "rose_lobby": {
     "art": [
@@ -2705904,7 +2706291,7 @@
         "battle": {
          "name": "Macro Cosmos's Elijah",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           632
          ],
@@ -2706126,7 +2706513,7 @@
         "battle": {
          "name": "Macro Cosmos's Adalyn",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworkerf.png",
          "team": [
           208
          ],
@@ -2706173,7 +2706560,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Justin",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             2038
            ],
@@ -2706222,7 +2706609,7 @@
         "battle": {
          "name": "Macro Cosmos's Kevin",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           600
          ],
@@ -2706269,7 +2706656,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Carla",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworkerf.png",
            "team": [
             303
            ],
@@ -2706317,7 +2706704,7 @@
         "battle": {
          "name": "Macro Cosmos's Jane",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworkerf.png",
          "team": [
           878
          ],
@@ -2706364,7 +2706751,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Mateo",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             437
            ],
@@ -2706458,7 +2706845,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_office_in",
+      "cast": []
+     }
+    ]
    },
    "rose_top": {
     "art": [
@@ -2706745,7 +2707142,7 @@
         "battle": {
          "name": "Oleana",
          "class": "MACRO_COSMOSS",
-         "sprite": "oleana.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           478,
@@ -2706876,7 +2707273,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_top_in",
+      "cast": []
+     }
+    ]
    },
    "battle_tower": {
     "art": [
@@ -2707695,7 +2708102,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707747,7 +2708154,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707789,7 +2708196,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Very well. A formal battle - let us see what this so-called new student can do."
@@ -2707799,7 +2708206,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2707841,7 +2708248,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Very well. A formal battle - let us see what this so-called new student can do."
@@ -2707851,7 +2708258,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2707913,7 +2708320,7 @@
        "Avery: The Dojo is just ahead. Not that I'd recommend it."
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "condition": [
       "gl_ioa_rival1",
       "not:gl_ioa_door",
@@ -2708120,7 +2708527,7 @@
         "Gentleman: The whole island's a training ground. Even the Pokemon here look like they've been doing push-ups!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:gl_gentleman.png"
      },
      {
       "text": "Nurse",
@@ -2708293,7 +2708700,7 @@
         ]
        },
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          8,
          3
@@ -2708378,7 +2708785,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: Hello hello! A new student! I'm Mustard, the Dojo Master. Before anything else - let's have a battle!"
@@ -2708430,7 +2708837,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: Hello hello! A new student! I'm Mustard, the Dojo Master. Before anything else - let's have a battle!"
@@ -2708482,7 +2708889,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: All three Slowpoke beaten! You pass the first trial!",
@@ -2708526,7 +2708933,7 @@
          "Mustard: Your uniform's on - you look the part! Now, the first trial: three speedy Slowpoke ran off with the uniform. Find them in the Soothing Wetlands, west of here, and beat all three!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard1",
         "not:gl_ioa_trial1"
@@ -2708535,7 +2708942,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Max Mushrooms! Splendid. You pass the second trial!",
@@ -2708558,7 +2708965,7 @@
          "Mustard: The second trial! Bring back Max Mushrooms - three of them, growing together. The Forest of Focus's have all been eaten, mind... Try the Warm-Up Tunnel, past the Training Lowlands!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial1",
         "not:gl_ioa_trial2"
@@ -2708572,7 +2708979,7 @@
          "Mustard: The final trial waits on the Battle Court, out the back. Off you go!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial2",
         "not:mustard_gave_kubfu"
@@ -2708581,7 +2708988,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Oh ho! Kubfu trusts you completely now - the best of friends!",
@@ -2708607,7 +2709014,7 @@
          "Mustard: The Tower of Darkness, or the Tower of Waters... Only Kubfu can go in, mind. I'll be waiting at the top!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_friends",
         "not:gl_ioa_urshifu"
@@ -2708621,7 +2709028,7 @@
          "Mustard: Urshifu! Splendid, splendid. You two make a fine team."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_urshifu"
        ]
@@ -2708629,7 +2709036,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Max Honey! Of course, of course - I knew it all along. Hoo hoo!",
@@ -2708666,7 +2709073,7 @@
          "Mustard: How's Kubfu getting on? Walk with it, camp with it - the closer you are, the stronger it grows!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "mustard_gave_kubfu",
         "not:gl_ioa_friends"
@@ -2708787,7 +2709194,7 @@
       "flag": "gl_ioa_mustard1_s",
       "cast": [
        {
-        "sheet": "kx_veteran_m.png",
+        "sheet": "gl_mustard_battle.png",
         "from": [
          20,
          9
@@ -2708857,7 +2709264,7 @@
       "flag": "gl_ioa_mustard1_s",
       "cast": [
        {
-        "sheet": "kx_veteran_m.png",
+        "sheet": "gl_mustard_battle.png",
         "from": [
          20,
          9
@@ -2709065,7 +2709472,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709132,7 +2709539,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709188,7 +2709595,7 @@
       {
        "text": "Rival",
        "action": "EVENT",
-       "_look": "sheet:kx_psychic.png",
+       "_look": "sheet:gl_avery.png",
        "event": {
         "lines": [
          "Avery: The secret armour belongs to me. And to be sure of it... Psychic power, rise!",
@@ -2709199,7 +2709606,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709255,7 +2709662,7 @@
       {
        "text": "Rival",
        "action": "EVENT",
-       "_look": "sheet:kx_psychic.png",
+       "_look": "sheet:gl_avery.png",
        "event": {
         "lines": [
          "Avery: The secret armour belongs to me. And to be sure of it... Psychic power, rise!",
@@ -2709266,7 +2709673,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709337,7 +2709744,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: No holding back now! This is the real me!"
@@ -2709425,7 +2709832,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: No holding back now! This is the real me!"
@@ -2709518,7 +2709925,7 @@
          "Mustard: My rare League Card - it's yours. And now... Max Soup for every student! Hoo hoo!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_final"
        ]
@@ -2709526,7 +2709933,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: Splendid! You've passed all three trials. The secret armour is yours!",
@@ -2709551,7 +2709958,7 @@
          "Mustard: The final trial! You against your fellow student, here on the Battle Court. Winner takes the secret armour!"
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_trial2",
         "not:gl_ioa_rival3"
@@ -2709565,7 +2709972,7 @@
          "Mustard: Kubfu looks happy already! Bring it back to me once you're the best of friends."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "mustard_gave_kubfu"
        ]
@@ -2709676,7 +2710083,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709761,7 +2710168,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709829,7 +2710236,7 @@
       "flag": "gl_ioa_rival3_s",
       "cast": [
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          81,
          45
@@ -2709846,7 +2710253,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2709914,7 +2710321,7 @@
       "flag": "gl_ioa_rival3_s",
       "cast": [
        {
-        "sheet": "kx_psychic.png",
+        "sheet": "gl_avery.png",
         "from": [
          81,
          45
@@ -2709931,7 +2710338,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2710023,7 +2710430,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710093,7 +2710500,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710147,7 +2710554,7 @@
     "flag": "gl_ioa_rival1_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        132,
        86
@@ -2710163,7 +2710570,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710217,7 +2710624,7 @@
     "flag": "gl_ioa_rival1_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        132,
        86
@@ -2710233,7 +2710640,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710329,7 +2710736,7 @@
     "flag": "gl_ioa_door",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        182,
        18
@@ -2710870,7 +2711277,7 @@
        "Avery: You. I am training a Slowpoke for our next battle. Take my rare League Card... and remember the name Avery!"
       ]
      },
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "condition": [
       "gl_ioa_final",
       "world:galar_story:version_shield"
@@ -2710927,7 +2711334,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2710986,7 +2711393,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711035,7 +2711442,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Those Max Mushrooms are mine. I spotted them first. Surrender them at once!"
@@ -2711045,7 +2711452,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711094,7 +2711501,7 @@
     {
      "text": "Rival",
      "action": "EVENT",
-     "_look": "sheet:kx_psychic.png",
+     "_look": "sheet:gl_avery.png",
      "event": {
       "lines": [
        "Avery: Those Max Mushrooms are mine. I spotted them first. Surrender them at once!"
@@ -2711104,7 +2711511,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711934,7 +2712341,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2711974,7 +2712381,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2712153,7 +2712560,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712193,7 +2712600,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712341,7 +2712748,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712381,7 +2712788,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712529,7 +2712936,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2712569,7 +2712976,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2712707,7 +2713114,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2712756,7 +2713163,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2712805,7 +2713212,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: The scroll of the Tower of Waters! Kubfu, read it well...",
@@ -2712836,7 +2713243,7 @@
          "Mustard: Rapid Strike Urshifu! You'll be unstoppable, the pair of you."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard_waters",
         "gl_ioa_urshifu"
@@ -2713005,7 +2713412,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713045,7 +2713452,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713224,7 +2713631,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713264,7 +2713671,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713412,7 +2713819,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713452,7 +2713859,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713600,7 +2714007,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2713640,7 +2714047,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2713777,7 +2714184,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2713826,7 +2714233,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard_battle.png",
        "event": {
         "lines": [
          "Mustard: You made it to the top! Now, Kubfu against Kubfu - show me how far you've come!"
@@ -2713875,7 +2714282,7 @@
       {
        "text": "Mustard",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "event": {
         "lines": [
          "Mustard: The scroll of the Tower of Darkness! Kubfu, read it well...",
@@ -2713906,7 +2714313,7 @@
          "Mustard: Single Strike Urshifu! You'll be unstoppable, the pair of you."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:gl_mustard.png",
        "condition": [
         "gl_ioa_mustard_darkness",
         "gl_ioa_urshifu"
@@ -2714065,7 +2714472,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714145,7 +2714552,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714209,7 +2714616,7 @@
     "flag": "gl_ioa_rival2_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        258,
        74
@@ -2714225,7 +2714632,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714289,7 +2714696,7 @@
     "flag": "gl_ioa_rival2_s",
     "cast": [
      {
-      "sheet": "kx_psychic.png",
+      "sheet": "gl_avery.png",
       "from": [
        258,
        74
@@ -2714305,7 +2714712,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714806,7 +2715213,7 @@
     {
      "text": "Peony",
      "action": "EVENT",
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "event": {
       "lines": [
        "Peony: Hey hey hey! A Trainer, fresh off the train! Perfect timing - you can settle this!",
@@ -2714866,7 +2715273,7 @@
     {
      "text": "Peony",
      "action": "EVENT",
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "event": {
       "lines": [
        "Peony: Hey hey hey! A Trainer, fresh off the train! Perfect timing - you can settle this!",
@@ -2714931,7 +2715338,7 @@
        "Peony: Nia ran off while we were battling! She was on about the Max Lair... it's east, across the Slippery Slope. Come on!"
       ]
      },
-     "_look": "sheet:kx_wulfric.png",
+     "_look": "sheet:gl_peony.png",
      "condition": [
       "gl_ct_peony",
       "not:gl_ct_lair"
@@ -2715345,7 +2715752,7 @@
     {
      "text": "Gentleman",
      "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "event": {
       "lines": [
        "Gentleman: Carrot seeds? I've a few. Eight Dynite Ore and they're yours.",
@@ -2715374,7 +2715781,7 @@
        "Gentleman: Carrot seeds cost eight Dynite Ore. You'll find it round the tundra, or in the Max Lair."
       ]
      },
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "condition": [
       "gl_ct_carrots",
       "not:gl_ct_seeds"
@@ -2715388,7 +2715795,7 @@
        "Gentleman: The crops do look happier lately."
       ]
      },
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:gl_gentleman.png",
      "condition": [
       "gl_ct_seeds"
      ]
@@ -2716270,7 +2716677,7 @@
      {
       "text": "Peony",
       "action": "EVENT",
-      "_look": "sheet:kx_wulfric.png",
+      "_look": "sheet:gl_peony.png",
       "event": {
        "lines": [],
        "world": "max_lair",
@@ -2716331,7 +2716738,7 @@
       "flag": "gl_ct_lair",
       "cast": [
        {
-        "sheet": "kx_wulfric.png",
+        "sheet": "gl_peony.png",
         "from": [
          9,
          10
@@ -2716393,7 +2716800,7 @@
         ]
        },
        {
-        "sheet": "kx_wulfric.png",
+        "sheet": "gl_peony.png",
         "from": [
          9,
          10
@@ -2716450,7 +2716857,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Welcome to base camp! I've got three legends for us: the King of Bountiful Harvests, a red tree where legendary Pokemon gather, and giants who sleep in ruins!",
@@ -2716471,7 +2716878,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Oh, and since you're the Champion - take this. A Master Ball! For the legends."
@@ -2716495,7 +2716902,7 @@
          "Peony: That block on the table? My new pillow! ...What, you reckon it's legendary? Take it, then!"
         ]
        },
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "condition": [
         "gl_ct_inn",
         "not:gl_ct_crown"
@@ -2716504,7 +2716911,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: I had the strangest dream... a king with a massive head, riding a horse! ...You caught it? For real?!",
@@ -2716520,7 +2716927,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: Giants sleeping in ruins - and you woke one up and caught it?! Legendary Clue 2, solved!"
@@ -2716540,7 +2716947,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Peony: All three birds from the red tree?! Legendary Clue 3, done and dusted!",
@@ -2716563,7 +2716970,7 @@
          "Peony: How's the expedition going, chief? I'll hold the fort here!"
         ]
        },
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "condition": [
         "gl_ct_crown"
        ]
@@ -2716704,7 +2717111,7 @@
       {
        "text": "Peony",
        "action": "EVENT",
-       "_look": "sheet:kx_wulfric.png",
+       "_look": "sheet:gl_peony.png",
        "event": {
         "lines": [
          "Mayor: Weave the Reins of Unity? I'll try... no, it's no good. My hands aren't what they were.",
@@ -2717559,7 +2717966,7 @@
     "flag": "gl_ct_peony_s",
     "cast": [
      {
-      "sheet": "kx_wulfric.png",
+      "sheet": "gl_peony.png",
       "from": [
        10,
        132
@@ -2717637,7 +2718044,7 @@
     "flag": "gl_ct_peony_s",
     "cast": [
      {
-      "sheet": "kx_wulfric.png",
+      "sheet": "gl_peony.png",
       "from": [
        10,
        132

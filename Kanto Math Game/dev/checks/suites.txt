@@ -162,7 +162,8 @@ sinnoh_start           sinnoh   story,start
 unova_grottoes         unova    world
 unova_gusts            unova    world
 unova_liberty          unova    live3d
-unova_live3d           unova    live3d
+unova_live3d           unova    long,live3d
+unova_live3d_quick     unova    live3d
 unova_royal            unova    world
 unova_music            unova    sound
 unova_playthrough      unova    long,playthrough
@@ -406,7 +407,10 @@ galar_cup              galar    world,battle   # (12-07: the Champion tournament
 galar_leaders          galar    battle   # (12-07: the eight Gym Leaders started from their pitch (gym_lobby) and fought turn by turn - team, levels, the Dynamax (Piers none), Badge and TM; Shield, then Sword's Bea and Gordie; lean, a fresh game)
 galar_gates            galar    story,gates   # (12-07: every Galar story gate read from the data (walked maps' barred tiles, conditioned ways out, route exits) - opens with what it asks for, shut with any one taken away, each flag set somewhere in Galar; table in dev/checks/out/galar_gates.md; ~6 s)
 canon_species_galar    galar    dex   # (12-07: every Galar dex species (810-898 + extras) in one playthrough, Sword and Shield each: tables, dens, the Max Lair, gifts, trades, events, then the game's own evolutions (items Galar gives or sells) and hatching; fossil halves counted)
+galar_playthrough      galar    long,playthrough   # (12-07: a new Shield game, Postwick to Leon by the Journal's marker; stretches from saves (PT_FROM); joins WALKED_REGIONS at 0 stuck)
 galar_old_saves        galar    story   # (12-07: Jordan's frozen Galar saves (dev/checks/old_saves/galar): the walked one at Motostoke stays Shield, lands and reaches its places; the menu-era Champion loads, is asked the pick, stays Champion; ~17 s)
+galar_centers          galar    look   # (12-07: every Galar Center room is Shield's own with its people: the nurse, the clerks (the big cities' second clerk with its own shelf, Bulbapedia's prices), Hammerlocke's BP exchange, townsfolk at the file's spots; ~10 s)
+galar_quests           galar    journal   # (12-07: Galar's Quest Book side pages - every step on a walked map, every flag a page waits on set by the maps, a world hook or the code - and its own Feats (Max Raids, Dynamax, Gigantamax, Dynamax Adventures, the wilds); ~10 s)
 galar_canon            galar    canon,report   # (12-07: Shield's file (kanto_handoff/galar_rom_tools swcanon.py export) against our walked maps: standing trainers' teams and levels (doubles as our pairs), hidden items tile by tile; 0 fails; 17 known differences printed as a report, waiting on Galar (Route 9 / Wyndon / Route 8 items swapped, the DLC maps' hidden items, Samuel's Gossifleur); ~23 s)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)

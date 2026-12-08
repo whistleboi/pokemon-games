@@ -96,4 +96,90 @@ check(not _left, f"every story button on a walked Galar map is one of its people
 _nur = _tm["GALAR_ROUTE_5"]["rooms"]["nursery"]["people"]
 check(any(isinstance(p, dict) and p.get("action") == "DAYCARE" for p in _nur), "Route 5's Nursery: the lady inside runs it")
 
+print("6) Trainer class portraits, 2D Gen 8 sprites (the region checklist 12-07, Jordan: dev/builders/galar_portraits.py)")
+import sys as _sys
+_sys.path.insert(0, "dev/builders/town_maps")
+import galar_looks as _gl
+_own = {"leon.png", "hop.png", "bede.png", "marnie.png", "milo.png", "nessa.png", "kabu.png", "bea_fighting_allister_ghost.png",
+        "opal.png", "gordie_rock_melony_ice.png", "piers.png", "raihan.png", "mustard.png", "peony.png", "sordward.png",
+        "shielbert.png", "rose.png", "oleana.png", "eternatus.png", "{rival_character}"}   # (the named cast's own pictures)
+_pics = []
+
+
+def _walk_pics(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("sprite"), str) and ("team" in o or "levels" in o):
+            _pics.append((o.get("name"), o["sprite"]))
+        for v in o.values():
+            _walk_pics(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_pics(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_pics(_tm[a])
+_wrong = []
+
+
+def _walk_cls(o):
+    if isinstance(o, dict):
+        c = o.get("class")
+        if c in _gl.CLASSES and isinstance(o.get("sprite"), str) and ("team" in o or "levels" in o) \
+                and str(o.get("name", "")).split()[-1:] not in [[n] for n in _gl.NAMED]:
+            if o["sprite"] not in {_gl.picture(x) for x in _gl.CLASSES[c]} | {_gl.picture(x) for x in _gl.CLASSES["WORKER"]}:
+                _wrong.append("%s (%s)" % (o.get("name"), o["sprite"]))
+        for v in o.values():
+            _walk_cls(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_cls(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_cls(_tm[a])
+_borrowed = sorted(set(_wrong))
+_missing = sorted({p[1] for p in _pics if p[1] != "{rival_character}" and not os.path.exists(os.path.join("assets", "sprites", "trainers", p[1]))})
+check(len(_pics) > 150 and not _borrowed, f"every class trainer on a walked Galar map wears their class's 2D Gen 8 sprite ({len(_pics)} trainers; {_borrowed[:4]})")
+check(not _missing, f"each picture is there ({_missing})")
+_names = {n: s for n, s in _pics}
+check(_names.get("Allister") == "sd_allister.png" and _names.get("Melony") == "sd_melony.png" and _names.get("Klara") == "sd_klara.png",
+      "Allister and Melony: their own pictures, not Bea's and Gordie's; Klara hers")
+_route = [(t.get("name"), t.get("class"), t.get("sprite")) for a, v in _sp.items() if v.get("region") == "GALAR" and a in _tm
+          for t in v.get("trainer_pool") or []]
+_rwrong = [f"{n} ({s})" for n, c, s in _route if _gl.pick(c, n, s) not in (None, s)]
+check(len(_route) > 60 and not _rwrong, f"the routes' trainers too: their class's 2D sprite ({len(_route)}; {_rwrong[:4]})")
+check(g.loader.area_data["STORY_PROGRESSION"]["GALAR_ROUTE_2"]["trainer_pool"][0]["sprite"] == "sd_youngster-gen8.png"
+      and any(n == "Worker Yvonne" and s == "sd_workerf-gen8.png" for n, c, s in _route),
+      "  Route 2's Youngster Jake and Worker Yvonne (a woman, though her old stand-in was a man)")
+from src.states.overworld import dungeon as _dg
+_walk = _dg.sprite_map(g).get("trainers_GALAR") or {}
+_need = {s for _n, _c, s in _route + [(None, None, p[1]) for p in _pics] if s.startswith("sd_") or s.startswith("acetrainer_")}
+_nowalk = sorted(s for s in _need if not os.path.exists(os.path.join("assets", "dungeon", "characters", _walk.get(s, "-"))))
+check(not _nowalk, f"each trainer's walking sheet on the maps (dungeon_sprites trainers_GALAR, {len(_walk)}; none: {_nowalk})")
+_looks = {}
+
+
+def _walk_looks(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("_look"), str) and o.get("text"):
+            _looks.setdefault(str(o["text"]).split(":")[0], set()).add(o["_look"])
+        for v in o.values():
+            _walk_looks(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_looks(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_looks(_tm[a])
+check(_looks.get("Mustard", set()) <= {"sheet:gl_mustard.png", "sheet:gl_mustard_battle.png"} and _looks.get("Mustard")
+      and _looks.get("Peony") == {"sheet:gl_peony.png"} and _looks.get("Avery") == {"sheet:gl_avery.png"},
+      f"Jordan's sheets for Mustard, Peony and Avery ({_looks.get('Mustard')}, {_looks.get('Peony')}, {_looks.get('Avery')})")
+_yell = _looks.get("Team Yell Grunt", set())
+check(_yell and _yell <= {"sheet:gl_yell_m.png", "sheet:gl_yell_f.png"}, f"Team Yell in their own sheets ({_yell})")
+
 print(f"\n##### {len(fails)} failures")

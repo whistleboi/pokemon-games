@@ -30,6 +30,7 @@ BASE = {int(k): int(v["form_of"]) for k, v in SD.items() if k.isdigit() and isin
 LAIR = json.load(open("assets/galar_max_lair.json", encoding="utf-8"))
 from src.states.overworld.town_kanto import KantoTown as _KT   # noqa: E402
 FOSSILS = _KT.FOSSIL_COMBOS
+from src.world import galar_dig as _DIG   # noqa: E402
 GALAR = [k for k, a in P.items() if isinstance(a, dict) and str(a.get("region", "")).upper() == "GALAR"]
 
 
@@ -125,6 +126,14 @@ def obtainable(side):
                     for stars in v.values():
                         for s in (stars or {}):
                             add(s, f"{area}: Max Raid den")
+                elif k == "version_dens" and isinstance(v, dict):   # (a side's own den tables: Shield's Stonjourner, 12-07)
+                    for stars in (v.get(side) or {}).values():
+                        for s in (stars or {}):
+                            add(s, f"{area}: {side.title()}'s Max Raid den")
+                elif k == "world" and v == "galar_dig":   # (the Digging Duo: a dig for money, again and again -
+                    for it in _DIG.DIG:                   #  src/world/galar_dig.py; Jordan 12-07)
+                        if it.startswith("FOSSILIZED_"):
+                            halves[it] = halves.get(it, 0) + 99
                 elif k == "wild" and isinstance(v, list):
                     for r in v:
                         if isinstance(r, list) and r:
@@ -173,8 +182,8 @@ def obtainable(side):
 
 
 # Known gaps waiting on Galar's decision (12-07): skipped and printed, so any new gap still fails. Drop each as it is filled.
-KNOWN_GAPS = {("SHIELD", 874): "Stonjourner is only in Sword's Wild Area North table",
-              ("SWORD", "FOSSILIZED_DRAKE"): "Sword's Stow-on-Side fossil man gives 2 Birds, so 1 Drake for Dracozolt and Dracovish"}
+# (12-07, Jordan: none now - Shield's Stonjourner from its Wild Area North dens, Sword's second Drake from the Digging Duo)
+KNOWN_GAPS = {}
 
 for side in ("SHIELD", "SWORD"):
     print(f"{side.title()}: the whole Galar dex")
@@ -195,4 +204,34 @@ for side in ("SHIELD", "SWORD"):
     check(not short, f"{side}: enough fossil halves for every fossil Pokemon only Cara Liss gives ({[I2N.get(n) for _p, n in only]}; "
                      f"have {dict(sorted(halves.items()))}; short {short})")
 
+print("Shield's Stonjourner and the Digging Duo (12-07)")
+import random as _rnd   # noqa: E402
+from src.states.overworld.route_encounters import RouteEncounters as _RE   # noqa: E402
+
+
+class _Den:   # (just enough of a walked map's state to roll its den)
+    roll_raid = _RE.roll_raid
+    _raid_next = None
+
+    def __init__(self, area, star):
+        self.area_data, self.game, self._star = P[area], g, star
+
+    def _roll_raid_star(self):
+        return self._star
+
+
+_got = {}
+for _side in ("SHIELD", "SWORD"):
+    story.story_flags["galar_version"] = _side
+    _got[_side] = set()
+    for _ in range(400):
+        _d = _Den("WILD_AREA_NORTH", _rnd.choice((4, 5)))
+        _got[_side].add(_d.roll_raid()[1])
+check("874" in _got["SHIELD"] and "874" not in _got["SWORD"], f"the Wild Area North's 4-5 star dens raise Stonjourner in Shield only ({sorted(_got['SHIELD'])})")
+_dig = [q for q in T["WILD_AREA_NORTH"]["people"] if isinstance(q, dict) and (q.get("event") or {}).get("world") == "galar_dig"]
+check(sorted(q["event"]["brother"] for q in _dig) == ["skill", "stamina"], "Bridge Field's Digging Duo dig: the Skill brother and the Stamina brother")
+_haul = [it for b in ("skill", "stamina") for _ in range(300) for it in _DIG.haul(b)]
+check({"FOSSILIZED_BIRD", "FOSSILIZED_FISH", "FOSSILIZED_DRAKE", "FOSSILIZED_DINO"} <= set(_haul), "a dig turns up all four fossils")
+_n = {b: [len(_DIG.haul(b)) for _ in range(300)] for b in ("skill", "stamina")}
+check(set(_n["stamina"]) == {2, 3} and min(_n["skill"]) == 1 and max(_n["skill"]) >= 4, f"the Stamina brother finds 2-3 a dig, the Skill brother 1 to a big haul ({min(_n['skill'])}-{max(_n['skill'])})")
 print(f"##### {len(fails)} failures")

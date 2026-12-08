@@ -12,12 +12,12 @@ _pools = g.loader.area_data["STORY_PROGRESSION"]   # (part 1's, used below)
 print("26) Route 7 (Hop on the bridge), Route 8, Steamdrift Way: batch 7's joins")
 r7, r8, sw, ci, by, os_, sp, tu = (_tm[k] for k in ("GALAR_ROUTE_7", "GALAR_ROUTE_8", "STEAMDRIFT_WAY", "CIRCHESTER",
                                                     "GALAR_ROUTE_9", "OUTER_SPIKEMUTH", "SPIKEMUTH", "GALAR_ROUTE_9_TUNNEL"))
-check(_tm["HAMMERLOCKE"]["exits"].get("r") == "GALAR_ROUTE_7" and r7["exits"] == {"h": "HAMMERLOCKE", "k": "GALAR_ROUTE_8",
+check(_tm["HAMMERLOCKE"]["exits"].get("y") == "GALAR_ROUTE_7" and r7["exits"] == {"h": "HAMMERLOCKE", "k": "GALAR_ROUTE_8",
       "t": "GALAR_ROUTE_9_TUNNEL"} and r8["exits"] == {"j": "GALAR_ROUTE_7", "k": "STEAMDRIFT_WAY"}
       and sw["exits"] == {"j": "GALAR_ROUTE_8", "^": "CIRCHESTER", "w": "GALAR_ROUTE_9"} and ci["exits"] == {"v": "STEAMDRIFT_WAY"}
       and by["exits"] == {"u": "STEAMDRIFT_WAY", "v": "OUTER_SPIKEMUTH"}
       and os_["exits"] == {"^": "GALAR_ROUTE_9", "s": "SPIKEMUTH", "b": "SPIKEMUTH", "h": "GALAR_ROUTE_9_TUNNEL"}
-      and sp["exits"] == {"s": "OUTER_SPIKEMUTH", "b": "OUTER_SPIKEMUTH"} and tu["exits"] == {"h": "GALAR_ROUTE_7", "t": "OUTER_SPIKEMUTH"}
+      and sp["exits"] == {"i": "OUTER_SPIKEMUTH", "j": "OUTER_SPIKEMUTH"} and tu["exits"] == {"h": "GALAR_ROUTE_7", "t": "OUTER_SPIKEMUTH"}
       and {"gl_hl_opal"} <= {c for b in _tm["HAMMERLOCKE"]["barred"] for c in b["until"]["condition"]}
       and ci["barred"][0]["until"]["condition"] == ["defeated_hop_circhester"]
       and [b["until"]["condition"] for b in os_["barred"]] == [["has_dark_badge"], ["defeated_marnie_route9"], ["has_dark_badge"]]

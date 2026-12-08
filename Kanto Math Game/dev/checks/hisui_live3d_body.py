@@ -197,4 +197,30 @@ check(not _bad, f"each Noble arena's middle is joined to its map's main ground (
 _dang = sorted((k, d["id"]) for k, e in _geo.items() for d in e["doors"] if not d.get("to"))
 check(not _dang, f"every door leads to a built map (the Stone Portal's way up to the Temple of Sinnoh's path too): {_dang or 'none left'}")
 
+print("11) Legends: Arceus's sky and clouds behind the outdoor scenes, each area its own (Jordan 12-07; plsky.py)")
+import os as _os
+_skj = json.load(open("assets/la_3d/_sky.json", encoding="utf-8"))
+_skp = sorted(set(_skj.values()))
+check(len(_skp) == 7 and all(_os.path.exists("assets/la_3d/" + v) for v in _skp)
+      and all(_k.startswith("L_") and _os.path.exists("assets/la_3d/%s.npz" % _k) for _k in _skj),
+      f"seven sky pictures, Jubilife to the Ancient Retreat, each named for its scenes ({len(_skj)} outdoor scenes)")
+_want = {_e["scene"]: "_sky_%s.png" % _e["area"] for _e in _geo.values() if _e["outdoor"]}
+check(_want == _skj, "every outdoor map shows its own area's sky (the Fieldlands', the Coastlands' deep blue, ...)")
+_hs = _l3.scene_of(g, "la_ground/L_HORSESHOE_PLAINS.png", at=(0, 0))
+_seen = [v for v in _l3._SCENES.values() if v is not None and "la_3d" in v.path]   # (the scenes this suite already loaded -
+#  loading more runs out of memory)
+_out = [v for v in _seen if not v.indoor]
+_in = [v for v in _seen if v.indoor]
+_pk = lambda v: _skj.get(_os.path.splitext(_os.path.basename(v.path))[0])
+check(len(_out) >= 10 and len(_in) >= 10 and all(v.sky_pic and v.sky_pic.endswith(_pk(v)) for v in _out)
+      and all(v.sky_pic is None for v in _in) and _hs.sky_pic.endswith("_sky_ha_area01.png"),
+      f"each scene finds its picture from the folder's _sky.json ({len(_out)} outdoor scenes looked at); caves and rooms ({len(_in)}) have none")
+_hy = [(y, x) for y, r in enumerate(_geo["HORSESHOE_PLAINS"]["rows"]) for x, c in enumerate(r) if c == "."][0]
+_cam = _l3.follow(_hy[1] + 0.5, (_hs.ground_at(_hy[1], _hy[0]) or 0.0) + 1.5, _hy[0] + 0.5, 6.0, 9.0, 0.0, 60.0)
+_a = pygame.surfarray.array3d(_hs.render((320, 180), _cam))[:, :20].reshape(-1, 3)
+_b = pygame.surfarray.array3d(_hs.render((320, 180), _cam, backdrop=False))[:, :20].reshape(-1, 3)
+_flat = lambda px: float(((px == (150, 190, 235)).all(1)).mean())
+check(_flat(_a) < 0.02 and _flat(_b) > 0.3 and len({tuple(x) for x in _a[::7]}) > 40,
+      f"over the Horseshoe Plains the top of the view is sky and clouds, not the flat blue (flat {_flat(_a):.2f}; edge tests {_flat(_b):.2f})")
+
 print(f"\n##### {len(fails)} failures")

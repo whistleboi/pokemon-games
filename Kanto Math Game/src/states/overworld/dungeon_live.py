@@ -41,7 +41,8 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/")):   # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
+              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
             from src.dungeon import live3d
@@ -224,6 +225,7 @@ class RouteLive:
         from src.dungeon import core
         sc, _cam = self._dl_live()
         cam = self._dl_cam()
+        self._dl_last = (sc, cam, view)   # (an OVERWORLD-style battle places its Pokemon on this same camera, 12-07)
         size = view.size
         f = self.run.floor
         h = self._dl_height
@@ -286,7 +288,14 @@ class RouteLive:
                 _lm = getattr(_esc.leader_of(m), "motion", None)
                 img = _esc.image(self, m, _lm.frame() if _lm is not None else 0)
             elif m.kind == "figure":
+                self._fit_jumbo(m)   # (a Max Raid den's figure: on open ground, as on the flat map - 12-07)
                 img = self._figure_img(m.payload, _tf(mo.facing), mo.frame()) if mo is not None else self._figure_img(m.payload)
+                if getattr(m, "size", 1) > 1:   # (stood in the middle of its 2 x 2, as tall as a giant in an
+                    fx, fy = fx + 0.5, fy + 0.5                  #  OVERWORLD-style battle: 3.6 tiles of picture)
+                    if img is not None:
+                        _bb = img.get_bounding_rect()
+                        put(img, fx, fy, tall=3.6 * img.get_height() / max(1, _bb.height))
+                        continue
             else:
                 img = self._trainer_img(m.payload[1], _tf(m.facing), mo.frame() if mo is not None else 0)
             put(img, fx, fy)
@@ -345,7 +354,7 @@ class RouteLive:
         self._draw_tap_marks(screen, at)
         # the ways out: one sign over each road saying where it goes (as the flat map does)
         ways = {}
-        for (x, y), target in f.exits.items():
+        for (x, y), target in (() if self._backdrop else f.exits.items()):   # (none behind a battle: a Titan's, titan_view)
             if str(target).startswith("WARP:") or target == "BOSS":
                 continue
             ways.setdefault(target, []).append((x, y))

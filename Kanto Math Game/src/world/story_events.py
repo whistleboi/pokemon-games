@@ -450,7 +450,7 @@ EVENTS = {
         "dialogue": {"player_won": ["Nessa: You've come a long way since Hulbury. Go and win the whole thing!"],
                      "player_lost": ["Nessa: Washed away!"]}}},
     "galar_wy_allister": {"flag": "defeated_allister_finals", "heal": True, "battle": {
-        "name": "Gym Leader Allister", "class": "GYM_LEADER", "sprite": "allister.png", "is_boss_battle": True,
+        "name": "Gym Leader Allister", "class": "GYM_LEADER", "sprite": "sd_allister.png", "is_boss_battle": True,
         "team": [477, 609, 864, 855, 94], "levels": [52, 52, 53, 53, 54], "rewards": {"balls": 8},
         "movesets": {"477": ["SHADOW-PUNCH", "THUNDER-PUNCH", "ROCK-TOMB", "DISABLE"],
                      "609": ["SHADOW-BALL", "MYSTICAL-FIRE", "WILL-O-WISP"],

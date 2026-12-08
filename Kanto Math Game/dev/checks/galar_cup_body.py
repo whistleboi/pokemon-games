@@ -46,8 +46,9 @@ check("Bea" in sw and "Allister" not in sw and cup.entry(g, "Hop")["team"][-1]["
       "Sword: Bea instead of Allister, Hop's Zamazenta")
 F.pop("galar_version")
 pics = [cup.entry(g, n)["sprite"] for n, s in cup.roster(g) if not s]
-check(len(set(pics)) == 15 and all(p.startswith("gc_") and os.path.exists(os.path.join(g.assets.assets_dir, "sprites", "trainers", p))
-                                   for p in pics), "the 15 Challengers: each one's own picture (Shield's battle models)")
+check(len(pics) == 15 and all(os.path.exists(os.path.join(g.assets.assets_dir, "sprites", "trainers", p)) for p in pics)
+      and cup.entry(g, "Polaire")["sprite"] == "acetrainer_m.png" and cup.entry(g, "Izar")["sprite"] == "acetrainer_f.png",
+      "the 15 Challengers: 2D Ace Trainers, each as Shield's model is (Polaire a man, Izar a woman)")
 
 print("2) the desk")
 said = []
