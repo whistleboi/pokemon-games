@@ -2048,6 +2048,9 @@ class WalkTownState(TownWalkUps, CityState):
                 if hit:
                     hit[3]()
                     return
+                from src.states.overworld import stream_overlay as _so
+                if _so.tap(self, self._view(), e.pos):   # (a tap on the livestream window folds it or opens it)
+                    continue
                 goal = self._tile_at(e.pos)
                 if self._minimap_rect().collidepoint(e.pos) or not self._view().collidepoint(e.pos):
                     continue  # (the black round the map: nothing there)
@@ -2068,6 +2071,8 @@ class WalkTownState(TownWalkUps, CityState):
                 self._map_press = False
 
     def update(self):
+        from src.states.overworld import stream_overlay as _so
+        _so.tick(self)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
         if self.npc_active:
             return super().update()
         self._npc_tick()
@@ -2752,6 +2757,12 @@ class WalkTownState(TownWalkUps, CityState):
                 _ts = [(a, b) for b in range(self.h) for a in range(self.w) if self.rows[b][a] != "#" or (a, b) in self.people]
                 memo[(id(sc), getattr(self, "room", None))] = sc.walk_heights(_ts, near, high=[t for t in _ts if self._art_char(t) in "|;"],
                                                                                   low=[t for t in _ts if self._art_char(t) in "o~x"])   # (a bridge's deck, the water: 11-22)
+                _tm0 = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+                _wh = (((_tm0.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm0) or {}).get("walk_h")
+                if _wh:   # (a map's "walk_h" {"x,y": height}: tiles walked at their own height - a stage on stilts and its
+                    G = dict(memo[(id(sc), getattr(self, "room", None))])   #  stairs, over the ground the walk grid reads
+                    G.update({tuple(int(v) for v in k.split(",")): float(h) for k, h in _wh.items()})   #  under them (Artazon's court, 12-07)
+                    memo[(id(sc), getattr(self, "room", None))] = G
             G = memo[(id(sc), getattr(self, "room", None))]
             own = G.get((x, y))
             if own is not None:   # (blended between the tiles around you, so a kerb is a slope mid-step, not a snap)
@@ -3902,6 +3913,8 @@ class WalkTownState(TownWalkUps, CityState):
             screen.blit(panel, r.topleft)
             t.set_alpha(min(255, self.banner * 5))
             screen.blit(t, t.get_rect(center=r.center))
+        from src.states.overworld import stream_overlay as _so
+        _so.draw(self, screen, fonts, dn.map_view(self.game))   # (a livestream over the map: Iono's Gym Test, Paldea)
         if not self._busy():
             mouse = pygame.mouse.get_pos()
             for rect, label, color, _a in self._buttons():
