@@ -32,6 +32,7 @@ battle_intros	81	2026-11-24
 battle_points	62	2026-11-25
 canon_species	9	2026-11-24
 canon_species_alola	1	2026-12-06
+canon_species_galar	4	2026-12-07
 canon_species_hoenn	17	2026-11-24
 canon_species_johto	9	2026-11-24
 canon_species_kalos	12	2026-11-30
@@ -53,9 +54,11 @@ faces	8	2026-11-24
 flyrule	10	2026-11-24
 fog3d	10	2026-12-06
 followers	524	2026-11-24
+galar_canon	4	2026-12-07
 galar_cup	37	2026-12-07
 galar_live3d	214	2026-12-07
 galar_max_lair	101	2026-12-07
+galar_old_saves	8	2026-12-07
 galar_story	77	2026-12-07
 galar_story_2	62	2026-12-07
 galar_story_3	34	2026-12-07
