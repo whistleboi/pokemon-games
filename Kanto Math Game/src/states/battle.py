@@ -412,6 +412,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         back = CommandButton((box.right - pad - back_w, box.y + pad + info_h + gap, back_w, 52), "BACK",
                              self.game.assets.fonts["button"], self.close_move_menu, bg_color=(120, 124, 144),
                              autosize=False)
+        info.tiny = self.game.assets.fonts["small"]   # (when the rows and the effect line don't fit: widgets.MoveInfoPanel)
         self._move_info = info  # (beside the buttons, not one of them)
         self.game.ui_manager.add_element(info)
         self.move_buttons.append(back)

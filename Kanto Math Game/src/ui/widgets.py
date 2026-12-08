@@ -272,6 +272,7 @@ class MoveInfoPanel(UIElement):
         small = self.small
         lh = small.get_height() + 6
         y = r.y + 10
+        eff = cur.effect in cur.EFFECT
         parts = [p for p in (cur.detail or "").split("  ") if p]
         rows = []
         for p in parts:
@@ -285,16 +286,29 @@ class MoveInfoPanel(UIElement):
                 rows.append(("Power", "Fixed"))
             else:
                 rows.append(("Kind", p))
-        for label, value in rows[:3]:
+        rows = rows[:3]
+        # (A short panel - the Double Battle's, 82 px - can't fit the rows and the effect line in this font: the smaller
+        #  font, and only the rows that fit above the effect line, so nothing is drawn over anything.)
+        def need(f, gap):
+            return 10 + len(rows) * (f.get_height() + gap) + ((f.get_height() + 6) if eff else 0)
+        tiny = getattr(self, "tiny", None)
+        top = 10
+        if need(small, 6) > r.h and tiny is not None:
+            small, lh, top = tiny, tiny.get_height() + 2, 6
+            y = r.y + top
+        if eff:
+            fit = max(1, (r.h - top - small.get_height() - 6 + lh - small.get_height()) // lh)
+            rows = rows[:fit]
+        for label, value in rows:
             theme.shadow_text(surface, label, small, r.x + 14, y, color=theme.TEXT_LABEL)
             theme.shadow_text(surface, value, small, r.right - 14, y, align="right")
             y += lh
-        if cur.effect in cur.EFFECT:
+        if eff:
             ecol, word = cur.EFFECT[cur.effect]
             word = {"SUPER!": "SUPER EFFECTIVE", "WEAK": "NOT VERY EFFECTIVE"}.get(word, word)
-            f = small if small.size(word)[0] <= r.w - 60 else small
-            cur._badge(surface, r.x + 24, r.bottom - 20, 11)
-            theme.shadow_text(surface, word, f, r.x + 44, r.bottom - 20 - f.get_height() // 2,
+            cy = r.bottom - 6 - small.get_height() // 2
+            cur._badge(surface, r.x + 24, cy, min(11, small.get_height() // 2))
+            theme.shadow_text(surface, word, small, r.x + 44, cy - small.get_height() // 2,
                               color=theme.mix(ecol, (255, 255, 255), 0.35))
 
 
