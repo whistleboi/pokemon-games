@@ -1948,8 +1948,7 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "name": "Ruchbah Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [50], "tera": ["FAIRY"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM079": 1},
         "dialogue": {"player_won": ["The Starmobile sputtered and rolled to a stop!", "Ortega: ...You beat me. The Ruchbah Squad is done.",
-                                    "Ortega: Take Dazzling Gleam. Don't make it a big deal.",
-                                    "(Your phone buzzes.) Cassiopeia: The Fairy crew's base is down. Thank you."],
+                                    "Ortega: Take Dazzling Gleam. Don't make it a big deal."],
                      "player_lost": ["Ortega: Hmph! Come back when you're less of a pushover."]}}},
     "paldea_eri": {"flag": "pd_eri_1", "heal": True, "battle": {   # (the Caph Squad's boss, after the Star Barrage)
         "name": "Eri", "class": "BOSS", "sprite": "eri.png", "team": [454, 766, 448, 979], "levels": [55, 55, 55, 56], "is_boss_battle": True,
@@ -1960,7 +1959,6 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "name": "Caph Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [56], "tera": ["FIGHTING"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM167": 1},
         "dialogue": {"player_won": ["The Starmobile let out a roar of smoke and stopped!", "Eri: ...It's over. The Caph Squad lost.",
-                                    "Eri: Take Close Combat. You've earned it.",
-                                    "(Your phone buzzes.) Cassiopeia: The Fighting crew's base is down. Thank you."],
+                                    "Eri: Take Close Combat. You've earned it."],
                      "player_lost": ["Eri: Stand up again when you're stronger. I'll be here."]}}},
 })

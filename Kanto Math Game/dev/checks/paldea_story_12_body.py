@@ -73,7 +73,7 @@ def open_tile(area):
     return next((x, y) for y, r in enumerate(_tm[area]["art"]) for x, c in enumerate(r) if c == ".")
 
 
-def base(area, boss, team, star_lv, tera, flag1, flag, tm, label):
+def base(area, boss, team, star_lv, tera, flag1, flag, tm, label, lp_flag, lp):
     heal()
     t = town(area, open_tile(area)); settle(60)
     gr = spot_of(t, "Team Star Grunt")
@@ -88,7 +88,11 @@ def base(area, boss, team, star_lv, tera, flag1, flag, tm, label):
     t = g.current_state
     at = spot_of(t, boss)
     check(ok and at is not None, f"{label}: Star Barrage cleared, {boss} at {at} {said[-2:]}")
-    t = town(area, (at[0], at[1] + 3) if t._open((at[0], at[1] + 3)) else beside(t, at)); settle(400)
+    z = next(sc["trigger"]["zone"] for sc in _tm[area]["scenes"] if flag1 in str(sc.get("condition")))   # (the boss's scene: Scarlet's trigger spot)
+    zc = ((z[0] + z[2]) // 2, (z[1] + z[3]) // 2)
+    inz = min(((x, y) for y in range(z[1], z[3] + 1) for x in range(z[0], z[2] + 1) if t._open((x, y))),
+              key=lambda p: abs(p[0] - zc[0]) + abs(p[1] - zc[1]))
+    t = town(area, inz); settle(400)
     if type(g.current_state).__name__ not in BATTLES:   # (the scene's zone missed: talk instead)
         t = town(area, beside(g.current_state, at)); settle(60)
         talk(t, boss)
@@ -100,15 +104,18 @@ def base(area, boss, team, star_lv, tera, flag1, flag, tm, label):
         win(cur)
     no_evolve()
     check(flags.get(flag) and story.inventory.get(tm), f"{label} beaten: {tm} {said[-2:]}")
+    _m = story.money
+    t = town(area, beside(g.current_state, at)); settle(60)
+    check(talk(t, boss) and flags.get(lp_flag) and story.money == _m + lp, f"{label}: Cassiopeia's {lp} LP ({story.money - _m}) {said[-1:]}")
 
 
 print("45) the Ruchbah base: the Fairy crew's Star Barrage, Ortega and the Starmobile")
-base("PALDEA_RUCHBAH_BASE", "Ortega", [(184, 50), (40, 50), (927, 51)], 50, "FAIRY", "pd_ortega_1", "pd_ortega", "TM079", "Ruchbah")
+base("PALDEA_RUCHBAH_BASE", "Ortega", [(184, 50), (40, 50), (927, 51)], 50, "FAIRY", "pd_ortega_1", "pd_ortega", "TM079", "Ruchbah", "pd_ruchbah_lp", 8000)
 check(flags.get("pd_ruchbah_barrage"), "the Ruchbah barrage's flag")
 shot("p36_ortega")
 lap("the Ruchbah base")
 print("46) the Caph base: the Fighting crew's Star Barrage, Eri and the Starmobile")
-base("PALDEA_CAPH_BASE", "Eri", [(454, 55), (766, 55), (448, 55), (979, 56)], 56, "FIGHTING", "pd_eri_1", "pd_eri", "TM167", "Caph")
+base("PALDEA_CAPH_BASE", "Eri", [(454, 55), (766, 55), (448, 55), (979, 56)], 56, "FIGHTING", "pd_eri_1", "pd_eri", "TM167", "Caph", "pd_caph_lp", 9000)
 check(flags.get("pd_caph_barrage"), "the Caph barrage's flag")
 shot("p37_eri")
 lap("the Caph base")

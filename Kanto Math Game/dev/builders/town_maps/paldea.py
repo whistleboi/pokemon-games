@@ -484,6 +484,45 @@ NAVI_SHUT = _gates_only("NAVI_BASE", NB, "TAGTREE", TT, NAVI_GATES) + _gates_onl
 RUCHBAH_SHUT = _gates_only("RUCHBAH_BASE", RB, "NORTH_THREE", N3, ((2287.4, 4608.6),))
 CAPH_SHUT = _gates_only("CAPH_BASE", CB, "NORTH_TWO", N2, ((4171.6, 3750.4),))
 
+
+def _mouth(ka, A, at_a, kb, B, at_b):
+    """Batch 7: a cave mouth joined by hand - tile at_a of map A steps to tile at_b of map B and back (Alfornada
+    Cavern's entrance passages, 40-50 m each, have no floor in the walk grid: the tiles are the outside ground at the
+    file's cave_entrance_trigger and the cave's first floor at the same height inside)."""
+    for k, m, (x, y), o, (x2, y2) in ((ka, A, at_a, kb, at_b), (kb, B, at_b, ka, at_a)):
+        assert m["art"][y][x] in OPEN, (k, x, y, m["art"][y][x])
+        to = KEYS.get(o, o)
+        ch = next((c for c, t in m["exits"].items() if t == to), None) or next(c for c in EXIT_CHARS if c not in m["exits"])
+        m["exits"][ch] = to
+        m["art"][y][x] = ch
+        m["edge_to"]["%d,%d" % (x, y)] = [x2, y2]
+
+
+# Alfornada Cavern's four mouths (paldea-2 12-08, measured in paldea2/batch7): by Alfornada's west side, two low on South
+# Six's west cliffs, and the north end onto West One South.
+_mouth("ALFORNADA", AF, (25, 53), "ALFORNADA_CAVERN", AV, (20, 184))
+_mouth("SOUTH_SIX", S6, (72, 156), "ALFORNADA_CAVERN", AV, (17, 154))
+_mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (28, 110))
+_mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
+
+
+def _shut_holes(key, m):
+    """Batch 7: shut every walked tile the map's live scene has no floor under (the game shows a scene only when it
+    covers every walked tile, else the flat picture). Alfornada Cavern's cave-mode export leaves 258 such tiles at its
+    walls, so it drew flat."""
+    from src.dungeon import live3d as _l3
+    sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+                                GEO[key]["scene"] + ".npz"), (0, 0))
+    at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN}
+    for t in sc.holes(list(at)):
+        x, y = at[t]
+        m["art"][y][x] = "c"
+        m["edge_to"].pop("%d,%d" % (x, y), None)
+    return len(at)
+
+
+_shut_holes("ALFORNADA_CAVERN", AV)
+
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
             "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
@@ -1004,7 +1043,7 @@ for _m, _g in ((MW, "MESAGOZA_WEST"), (ME, "MESAGOZA_EAST")):
 for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA_FOUR"), (A5, "AREA_FIVE"),
                (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH"), (LV, "LEVINCIA"), (ZP, "ZAPAPICO"), (E1, "EAST_ONE"),
                (E2, "EAST_TWO"), (E3, "EAST_THREE"), (CA, "CASCARRAFA"), (PM, "PORTO_MARINADA"), (AD, "ASADO_DESERT"),
-               (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO"))
+               (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO")) \
                + tuple((_v, _k) for _k, _v in B7.items()):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
     _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
     _heals = [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]
@@ -2050,8 +2089,12 @@ RB.setdefault("scenes", []).extend([
 _add(RB, *ORTEGA_SPOT, [
     _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ortega", ["pd_ruchbah_barrage", "not:pd_ortega_1"]),
     _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
+    {"text": "Ortega", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
+        "lines": ["Ortega: Ugh, your phone. Just answer it already.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."],
+        "gift_item": {"money": 8000}, "flag": "pd_ruchbah_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
     _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:kx_punk_m.png",
-         condition=["pd_ortega"])])
+         condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
 # 30 Pokemon Lv40-50, then Eri on the hilltop - four Pokemon - and her Starmobile (Tera Fighting) for TM167 Close Combat.
 CAPH_BARRAGE = _barrage("fighting", 20231122, "pd_caph_barrage", "Eri", "Toughen up and try again!")
@@ -2081,8 +2124,12 @@ CB.setdefault("scenes", []).extend([
 _add(CB, *ERI_SPOT, [
     _ev("Eri", "sheet:kx_punk_f.png", "paldea_eri", ["pd_caph_barrage", "not:pd_eri_1"]),
     _ev("Eri", "sheet:kx_punk_f.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
+    {"text": "Eri", "action": "EVENT", "_look": "sheet:kx_punk_f.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
+        "lines": ["Eri: Someone's calling you. Go on.",
+                  "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."],
+        "gift_item": {"money": 9000}, "flag": "pd_caph_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
     _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:kx_punk_f.png",
-         condition=["pd_eri"])])
+         condition=["pd_caph_lp"])])
 
 
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
