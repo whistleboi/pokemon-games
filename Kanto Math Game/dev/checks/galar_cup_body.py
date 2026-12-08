@@ -91,11 +91,43 @@ def _to_battle(n=900):
     return None
 
 
-print("4) a tournament: round one turn by turn, then rounds two and three")
+def _play(b):
+    """Fight it out: the first move, the right answer, turn after turn; the turns taken."""
+    turns = 0
+    for _ in range(80):
+        if g.current_state is not b or getattr(b, "player_won", False):
+            break
+        for _f in range(400):
+            if b.phase == "MENU" and not b.dialogue_box.visible:
+                break
+            if b.dialogue_box.visible and not b.dialogue_box.is_finished:
+                b.dialogue_box.advance()
+            b.update()
+            if g.current_state is not b:
+                break
+        if g.current_state is not b or b.phase != "MENU":
+            continue
+        _click(b.action_menu.buttons[0].rect.center)
+        _click(b.move_buttons[0].rect.center)
+        b.math_ui.on_click(b.options.index(b.correct_ans))
+        turns += 1
+    return turns
+
+
+def _finish(b):
+    for _f in range(3000):   # (the win's lines, then on)
+        if g.current_state is not b:
+            break
+        if b.dialogue_box.visible and not b.dialogue_box.is_finished:
+            b.dialogue_box.advance()
+        b.update()
+
+
+print("4) a tournament: Nessa and Leon fought turn by turn")
 mew = mk(150); mew.level = 100; mew.moves = ["PSYSTRIKE"]; mew.current_hp = mew.get_max_hp()
 story.player_team = [mew]
 money0 = story.money
-run = {"round": 1, "opponents": ["Yue", "Nessa", "Leon"]}   # (a known bracket: Psystrike hits Yue's Normal types)
+run = {"round": 1, "opponents": ["Nessa", "Yue", "Leon"]}   # (a known bracket, no Dark types for Psystrike: Nessa, Yue, Leon)
 F["gl_cup_run"] = run
 cup.start_battle(g, run)
 b = _to_battle()
@@ -103,30 +135,8 @@ run = F.get("gl_cup_run")
 check(b is not None and run and b.trainer_name == run["opponents"][0], f"round one: {run and run['opponents'][0]} ({type(b).__name__})")
 want = cup.entry(g, run["opponents"][0])["team"]
 check([p.level for p in b.opponent_team] == [p["level"] for p in want], "  at Shield's own levels")
-turns = 0
-for _ in range(60):
-    if g.current_state is not b or b.phase in ("VICTORY_TEXT", "REWARD_TEXT", "EXIT") or getattr(b, "player_won", False):
-        break
-    for _f in range(400):
-        if b.phase == "MENU" and not b.dialogue_box.visible:
-            break
-        if b.dialogue_box.visible and not b.dialogue_box.is_finished:
-            b.dialogue_box.advance()
-        b.update()
-        if g.current_state is not b:
-            break
-    if g.current_state is not b or b.phase != "MENU":
-        continue
-    _click(b.action_menu.buttons[0].rect.center)
-    _click(b.move_buttons[0].rect.center)
-    b.math_ui.on_click(b.options.index(b.correct_ans))
-    turns += 1
-for _f in range(3000):   # (the win's lines, then on to round two)
-    if g.current_state is not b:
-        break
-    if b.dialogue_box.visible and not b.dialogue_box.is_finished:
-        b.dialogue_box.advance()
-    b.update()
+turns = _play(b)
+_finish(b)
 check(getattr(b, "player_won", False) and turns >= len(want), f"won in {turns} turns, one Pokemon at a time")
 b2 = _to_battle()
 run = F.get("gl_cup_run") or {}
@@ -136,7 +146,11 @@ b2.player_won = True; b2.exit_battle()
 b3 = _to_battle()
 check(b3 is not None and (F.get("gl_cup_run") or {}).get("round") == 3, "the final")
 inv0 = dict(story.inventory)
-b3.player_won = True; b3.exit_battle()
+check(b3.trainer_name == "Leon" and b3.trainer_class == "PKMN_TRAINER", "the final: Leon")
+t3 = _play(b3)
+check(getattr(b3, "player_won", False) and t3 >= 5, f"  beaten turn by turn ({t3} turns)")
+check(b3._gimmicks().get("dmax_used", {}).get("opponent"), "  his last Pokemon Gigantamaxed")
+_finish(b3)
 for _ in range(200):
     g.current_state.update()
 won = story.money - money0
