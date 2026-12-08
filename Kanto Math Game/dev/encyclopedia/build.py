@@ -64,6 +64,8 @@ def ours():
 
 
 def rate(v):
+    if v < 0.1:
+        return "&lt;0.1%"
     if v < 0.95:
         return "&lt;1%"
     return f"{int(v + 0.5)}%"
