@@ -26,6 +26,19 @@ from src.utils import Utils
 # The Titans: Klawf, Bombirdier, Orthworm, Great Tusk / Iron Treads, Dondozo + Tatsugiri; The Teal Mask's Titanic Loyal Three
 TITANS = {950, 962, 968, 984, 990, 977, 978, 1014, 1015, 1016}
 PARTNER = "sheet:pd_arven.png"
+# Round two: Arven battles beside you, as in Scarlet/Violet (Jordan 12-08: "have Arven battle with the player as in
+# scarlet"): his Pokemon for each Titan (Bulbapedia, "Titan Pokemon": Partner), a tag battle - two of yours against the
+# Titan (src/states/battle_double.py's "partner", run by the AI). The Titan has twice its HP then, as in the games.
+ARVEN_TEAMS = {
+    950: (90, 16, ["WATER-GUN", "ICE-SHARD", "LIFE-DEW", "LEER"]),                   # (Klawf: Shellder)
+    962: (932, 19, ["HEADBUTT", "ROCK-POLISH", "SMACK-DOWN", "ROCK-THROW"]),         # (Bombirdier: Nacli)
+    968: (948, 28, ["GRASS-KNOT", "HEX", "SUPERSONIC", "SCREECH"]),                  # (Orthworm: Toedscool)
+    984: (952, 44, ["FIRE-FANG", "RAZOR-LEAF", "SCARY-FACE", "HEADBUTT"]),           # (Great Tusk: Scovillain)
+    990: (952, 44, ["FIRE-FANG", "RAZOR-LEAF", "SCARY-FACE", "HEADBUTT"]),           # (Iron Treads: Scovillain)
+    977: (820, 55, ["BODY-SLAM", "BULLET-SEED", "TAIL-WHIP", "TAKE-DOWN"]),          # (Dondozo: Greedent)
+    978: (820, 55, ["BODY-SLAM", "BULLET-SEED", "TAIL-WHIP", "TAKE-DOWN"]),          # (Tatsugiri: Greedent)
+}
+TITAN_HP = 2   # (round two: twice the HP)
 AURA = (255, 70, 120)   # (the Herba Mystica's light: Scarlet's pink-red)
 
 
@@ -44,6 +57,33 @@ def titan(info):
     except (TypeError, ValueError):
         return 0
     return 2 if info.get("totem") else 1
+
+
+def prepare(info):
+    """A Titan's round two as a tag battle with Arven (his Pokemon for this Titan), unless the battle names its own partner
+    or says "titan_partner": None. Returns the battle's info (a copy when changed)."""
+    if titan(info) < 2:
+        return info
+    opts = dict(info.get("battle_options") or {})
+    if opts.get("partner") or ("titan_partner" in info and not info["titan_partner"]):
+        return info
+    try:
+        pid, lv, moves = ARVEN_TEAMS[int((info.get("team") or [0])[0])]
+    except (KeyError, TypeError, ValueError):
+        return info
+    opts.update(double=True, partner={"name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [pid],
+                                      "levels": [lv], "movesets": {str(pid): moves}})
+    return dict(info, battle_options=opts)
+
+
+def prepare_team(team, info):
+    """Round two: the Titan with twice its HP (Pokemon.get_max_hp's "_hp_mult"), full."""
+    if titan(info) < 2:
+        return
+    for mon in team:
+        if mon is not None:
+            mon.__dict__["_hp_mult"] = TITAN_HP
+            mon.current_hp = mon.get_max_hp()
 
 
 def find_play(game):
@@ -83,6 +123,7 @@ class TitanView(RaidView):
     YOU = ((0.22, 0.745), PERSON_NEAR)
     HELPERS = []
     ARVEN = ((0.08, 0.70), PERSON_FAR * 1.1)   # (round two: Arven a little back on your left)
+    PARTNER_MON = (0.53, 0.71)                  # (round two, a tag battle: Arven's Pokemon beside yours)
     PILLAR_MS = 2600          # (round two opens with the pillar of light)
 
     def __init__(self, play, battle, rnd=1, partner=PARTNER):
@@ -93,6 +134,21 @@ class TitanView(RaidView):
         rng = random.Random(9)
         self.streaks = [(rng.uniform(-0.5, 0.5), rng.uniform(0, 1), rng.uniform(0.6, 1.4), rng.randrange(2, 5)) for _ in range(26)]
         self._born = None   # (when the battle first shows: the pillar's start)
+
+    def _titan(self):
+        """(the Titan, standing): None once it's down."""
+        b = self.battle
+        if getattr(b, "is_doubles", False):
+            foe = next((m for m in (getattr(b, "opponent_team", None) or []) if m is not None), None)
+            return foe if foe is not None and foe.current_hp > 0 else None
+        foe = getattr(b, "opponent_pokemon", None)
+        return foe if foe is not None and getattr(b, "opponent_hp", 1) > 0 else None
+
+    def slot_feet(self, side, k):
+        """A double battle's spots (battle_double asks): the Titan; your Pokemon, then Arven's beside it."""
+        if side == "player" and k:
+            return self.game.width * self.PARTNER_MON[0], self.game.height * self.PARTNER_MON[1]
+        return self.feet(side)
 
     # ---------------------------------------------------------------- the place: the map you stood on
     def _snap(self):
@@ -162,9 +218,8 @@ class TitanView(RaidView):
     def draw_aura(self, screen):
         if self.round < 2:
             return
-        battle = self.battle
-        foe = getattr(battle, "opponent_pokemon", None)
-        if foe is None or getattr(battle, "opponent_hp", 1) <= 0:
+        foe = self._titan()
+        if foe is None:
             return
         img = self.sprite(foe, "opponent")
         if img is None:
@@ -218,8 +273,9 @@ class TitanView(RaidView):
         screen.set_clip(pygame.Rect(0, 0, w, Utils.get_full_dialogue_rect(self.game).top))
         try:
             # (the Titan's shadow on the ground)
-            img = self.sprite(getattr(self.battle, "opponent_pokemon", None), "opponent") if getattr(self.battle, "opponent_pokemon", None) else None
-            if img is not None and getattr(self.battle, "opponent_hp", 1) > 0:
+            foe = self._titan()
+            img = self.sprite(foe, "opponent") if foe is not None else None
+            if img is not None:
                 fx, fy = self.feet("opponent")
                 sw = int(img.get_width() * 0.9)
                 sh = pygame.Surface((sw, max(4, sw // 5)), pygame.SRCALPHA)
