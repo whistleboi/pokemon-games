@@ -69,6 +69,8 @@ for _j, _s in zip(JOHTO_FIVE, SINNOH_FIVE):
         BRAIN_MOVES[_s] = BRAIN_MOVES[_j]
     if _j in BRAIN_HELD:
         BRAIN_HELD[_s] = BRAIN_HELD[_j]
+for _s, _pic in zip(SINNOH_FIVE, ("palmer.png", "thorton.png", "argenta.png", "darach.png", "dahlia.png")):   # (12-08: Platinum's
+    BRAINS[_s] = (BRAINS[_s][0], _pic) + tuple(BRAINS[_s][2:])                                              #  own portraits, trfgra 97, 99-102)
 GEN4 = set(JOHTO_FIVE) | set(SINNOH_FIVE)   # (Gen IV's facilities: its own trainers, Prints not Symbols)
 FRONTIER_SEVEN = [f for f in BRAINS if f != "maison" and f not in GEN4]   # (the Symbols: the Maison gives none of its own)
 NAMES = {"tower": "Battle Tower", "dome": "Battle Dome", "palace": "Battle Palace", "arena": "Battle Arena",
