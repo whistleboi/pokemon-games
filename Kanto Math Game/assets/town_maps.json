@@ -384458,7 +384458,7 @@
      "battle": {
       "name": "Bud",
       "class": "CAMPER",
-      "sprite": "camper.png",
+      "sprite": "fr_camper.png",
       "team": [
        19,
        32
@@ -384493,7 +384493,7 @@
      "battle": {
       "name": "Blanche",
       "class": "PICNICKER",
-      "sprite": "picnicker.png",
+      "sprite": "fr_picnicker.png",
       "team": [
        29
       ],
