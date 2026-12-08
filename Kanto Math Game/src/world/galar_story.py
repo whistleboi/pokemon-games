@@ -71,6 +71,8 @@ def event(state, ev, lines, show):
     if ev.get("bp"):   # (Battle Points for a win: the Galarian Star Tournament's, batch 11)
         from src.world import battle_points
         got = battle_points.add_bp(state.game.story_manager, int(ev["bp"]))
+        if ev.get("also_flag"):   # (a flag that stays: the Star Tournament won once - gl_gst_won, for the Champion tournaments)
+            state.game.story_manager.story_flags[ev["also_flag"]] = True
         show(list(lines or []) + ["You got %d BP!" % got])
         return True
     if ev.get("count_wins"):   # (the Old Cemetery's tombstone: the trainer wins so far, kept in the named flag)

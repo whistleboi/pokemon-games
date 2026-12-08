@@ -2702280,6 +2702280,19 @@
       {
        "text": "Receptionist",
        "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "event": {
+        "lines": [],
+        "world": "galar_cup",
+        "desk": true
+       },
+       "condition": [
+        "beat_galar_champion"
+       ]
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
        "event": {
         "lines": [
          "Receptionist: The Champion Cup! Eight badges to enter."
@@ -2702983,7 +2702996,8 @@
         ],
         "world": "galar_story",
         "bp": 10,
-        "flag": "gl_gst_paid"
+        "flag": "gl_gst_paid",
+        "also_flag": "gl_gst_won"
        },
        "condition": [
         "beat_galar_champion",
