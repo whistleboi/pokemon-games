@@ -218,6 +218,24 @@ if _l3.available(_G3()):
     _rpx = [tuple(_ri.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4)]
     check(_dk.sky_pic and len(_sea) > 40 and not [p for p in _rpx if p[2] > 180 and p[2] > p[0] + 60] and (0, 0, 0) in _rpx,
           f"the Abandoned Ship's deck shows the sea and the sky past its rails ({len(_sea)} sea blue); its rooms are walled in, black past them")
+    # (12-08, Jordan picked "Start Mirage Tower" - step 5: Omega Ruby has no Mirage Tower, so each floor is a live or_3d
+    #  scene from Sky Pillar's own sand, paving and carved stone (kanto_handoff/oras_map_tools/tower_pilot.py) on Emerald's
+    #  walk grid; on top the fossils sit on a raised shrine, a tile's step up its stair)
+    _tw = _js.load(open("assets/town_maps.json", encoding="utf-8"))["HOENN_MIRAGE_TOWER"]["floors"]
+    _bad = []
+    for _n, _f in enumerate(_tw):
+        _nm = os.path.splitext(os.path.basename(_f["roofs"]["_picture"]["f"]))[0]
+        _p = "assets/or_3d/%s.npz" % _nm
+        if not os.path.isfile(_p):
+            _bad.append(_nm + " missing")
+            continue
+        _z = np.load(_p)
+        _open = np.array([[ch != "c" for ch in r] for r in _f["art"]])
+        if _z["bdhc"].shape[:2] != _open.shape or not (np.isfinite(_z["bdhc"][..., 0]) == _open).all() or not int(_z["indoor"]):
+            _bad.append(_nm + " heights off the grid or not indoors")
+    _top = np.load("assets/or_3d/24_97.npz")["bdhc"][..., 0]
+    check(not _bad and _top[4, 5] == _top[4, 7] == 1.0 and _top[7, 6] == 0.0 and 0 < _top[6, 6] < 1,
+          f"Mirage Tower: all {len(_tw)} floors live in Sky Pillar's look on Emerald's walk grid, the fossils up on their shrine ({_bad})")
 else:
     check(False, "Hoenn's sky: no OpenGL 3.3 here to draw the 3D view")
 
