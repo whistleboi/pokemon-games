@@ -1,0 +1,1593 @@
+{
+ "LEVINCIA": {
+  "gym_door": {
+   "at": [
+    4064.5,
+    2541.6
+   ],
+   "map": "LEVINCIA",
+   "tile": [
+    50,
+    147
+   ],
+   "stand": [
+    47,
+    147
+   ]
+  },
+  "battle_court": {
+   "at": [
+    4103.4,
+    2634.8
+   ],
+   "map": "LEVINCIA",
+   "tile": [
+    69,
+    100
+   ],
+   "stand": [
+    69,
+    100
+   ]
+  },
+  "iono": {
+   "at": [
+    4104.1,
+    2638.5
+   ],
+   "map": "LEVINCIA",
+   "tile": [
+    70,
+    98
+   ],
+   "stand": [
+    70,
+    98
+   ]
+  },
+  "stream_fans": {
+   "at": [
+    4060.0,
+    2533.5
+   ],
+   "map": "LEVINCIA",
+   "tile": [
+    48,
+    151
+   ],
+   "stand": [
+    48,
+    151
+   ]
+  },
+  "cursor_start": {
+   "at": [
+    4058.8,
+    2542.0
+   ],
+   "map": "LEVINCIA",
+   "tile": [
+    47,
+    147
+   ],
+   "stand": [
+    47,
+    147
+   ]
+  },
+  "rounds": {
+   "round_1": {
+    "walksabout": {
+     "at": [
+      4058.9,
+      2521.0
+     ],
+     "map": "LEVINCIA",
+     "tile": [
+      47,
+      157
+     ],
+     "stand": [
+      46,
+      157
+     ]
+    },
+    "pokemon": [
+     {
+      "at": [
+       4045.4,
+       2522.3
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       40,
+       156
+      ],
+      "stand": [
+       40,
+       156
+      ]
+     },
+     {
+      "at": [
+       4070.9,
+       2562.3
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       53,
+       136
+      ],
+      "stand": [
+       53,
+       136
+      ]
+     },
+     {
+      "at": [
+       4055.0,
+       2531.1
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       45,
+       152
+      ],
+      "stand": [
+       45,
+       152
+      ]
+     },
+     {
+      "at": [
+       4055.4,
+       2530.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       45,
+       152
+      ],
+      "stand": [
+       45,
+       152
+      ]
+     },
+     {
+      "at": [
+       4048.7,
+       2518.2
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       42,
+       158
+      ],
+      "stand": [
+       42,
+       158
+      ]
+     },
+     {
+      "at": [
+       4057.0,
+       2517.7
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       46,
+       159
+      ],
+      "stand": [
+       46,
+       159
+      ]
+     }
+    ],
+    "people": [
+     {
+      "at": [
+       4056.2,
+       2561.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       46,
+       137
+      ],
+      "stand": [
+       46,
+       137
+      ],
+      "look": "tr0780_adultm"
+     },
+     {
+      "at": [
+       4055.2,
+       2561.7
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       45,
+       137
+      ],
+      "stand": [
+       45,
+       137
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4045.1,
+       2524.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       40,
+       156
+      ],
+      "stand": [
+       40,
+       156
+      ],
+      "look": "tr0760_youthm"
+     },
+     {
+      "at": [
+       4046.6,
+       2524.4
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       41,
+       155
+      ],
+      "stand": [
+       41,
+       155
+      ],
+      "look": "tr0770_youthf"
+     },
+     {
+      "at": [
+       4046.6,
+       2522.4
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       41,
+       156
+      ],
+      "stand": [
+       41,
+       156
+      ],
+      "look": "tr0750_childf"
+     },
+     {
+      "at": [
+       4060.7,
+       2549.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       48,
+       143
+      ],
+      "stand": [
+       48,
+       143
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4061.5,
+       2548.7
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       48,
+       143
+      ],
+      "stand": [
+       48,
+       143
+      ],
+      "look": "tr0810_middlef"
+     },
+     {
+      "at": [
+       4062.5,
+       2534.2
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       49,
+       150
+      ],
+      "stand": [
+       47,
+       150
+      ],
+      "look": "tr0800_middlem"
+     },
+     {
+      "at": [
+       4049.9,
+       2518.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       42,
+       158
+      ],
+      "stand": [
+       42,
+       158
+      ],
+      "look": "tr0780_adultm"
+     },
+     {
+      "at": [
+       4049.0,
+       2516.4
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       42,
+       159
+      ],
+      "stand": [
+       42,
+       159
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4058.3,
+       2517.3
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       47,
+       159
+      ],
+      "stand": [
+       46,
+       159
+      ],
+      "look": "tr0760_youthm"
+     }
+    ]
+   },
+   "round_2": {
+    "walksabout": {
+     "at": [
+      4106.8,
+      2791.0
+     ],
+     "map": "LEVINCIA",
+     "tile": [
+      71,
+      22
+     ],
+     "stand": [
+      71,
+      22
+     ]
+    },
+    "pokemon": [
+     {
+      "at": [
+       4098.7,
+       2790.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       67,
+       22
+      ],
+      "stand": [
+       67,
+       22
+      ]
+     },
+     {
+      "at": [
+       4104.5,
+       2787.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       70,
+       24
+      ],
+      "stand": [
+       70,
+       24
+      ]
+     },
+     {
+      "at": [
+       4111.1,
+       2778.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       73,
+       28
+      ],
+      "stand": [
+       73,
+       28
+      ]
+     },
+     {
+      "at": [
+       4112.0,
+       2777.5
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       29
+      ],
+      "stand": [
+       74,
+       29
+      ]
+     },
+     {
+      "at": [
+       4111.4,
+       2778.5
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       73,
+       28
+      ],
+      "stand": [
+       73,
+       28
+      ]
+     },
+     {
+      "at": [
+       4111.9,
+       2772.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       73,
+       31
+      ],
+      "stand": [
+       73,
+       31
+      ]
+     }
+    ],
+    "people": [
+     {
+      "at": [
+       4099.0,
+       2793.6
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       67,
+       21
+      ],
+      "stand": [
+       67,
+       21
+      ],
+      "look": "tr0440_backpacker"
+     },
+     {
+      "at": [
+       4099.5,
+       2791.1
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       67,
+       22
+      ],
+      "stand": [
+       67,
+       22
+      ],
+      "look": "tr0440_backpacker"
+     },
+     {
+      "at": [
+       4104.5,
+       2789.2
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       70,
+       23
+      ],
+      "stand": [
+       70,
+       23
+      ],
+      "look": "tr0770_youthf"
+     },
+     {
+      "at": [
+       4104.5,
+       2788.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       70,
+       24
+      ],
+      "stand": [
+       70,
+       24
+      ],
+      "look": "tr0400_ol"
+     },
+     {
+      "at": [
+       4106.6,
+       2788.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       71,
+       23
+      ],
+      "stand": [
+       70,
+       23
+      ],
+      "look": "tr0780_adultm"
+     },
+     {
+      "at": [
+       4113.4,
+       2788.3
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       23
+      ],
+      "stand": [
+       74,
+       23
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4115.3,
+       2777.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       75,
+       29
+      ],
+      "stand": [
+       75,
+       29
+      ],
+      "look": "tr0760_youthm"
+     },
+     {
+      "at": [
+       4113.2,
+       2777.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       29
+      ],
+      "stand": [
+       74,
+       29
+      ],
+      "look": "tr0770_youthf"
+     },
+     {
+      "at": [
+       4101.0,
+       2781.6
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       68,
+       27
+      ],
+      "stand": [
+       68,
+       27
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4100.4,
+       2779.5
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       68,
+       28
+      ],
+      "stand": [
+       68,
+       28
+      ],
+      "look": "tr0780_adultm"
+     },
+     {
+      "at": [
+       4101.7,
+       2773.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       68,
+       31
+      ],
+      "stand": [
+       68,
+       31
+      ],
+      "look": "tr0760_youthm"
+     },
+     {
+      "at": [
+       4100.3,
+       2773.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       68,
+       31
+      ],
+      "stand": [
+       68,
+       31
+      ],
+      "look": "tr0730_infantf"
+     },
+     {
+      "at": [
+       4113.4,
+       2773.0
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       31
+      ],
+      "stand": [
+       74,
+       31
+      ],
+      "look": "tr0800_middlem"
+     },
+     {
+      "at": [
+       4113.1,
+       2771.6
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       32
+      ],
+      "stand": [
+       74,
+       32
+      ],
+      "look": "tr0810_middlef"
+     }
+    ]
+   },
+   "round_3": {
+    "walksabout": {
+     "at": [
+      4127.3,
+      2662.6
+     ],
+     "map": "LEVINCIA",
+     "tile": [
+      81,
+      86
+     ],
+     "stand": [
+      81,
+      76
+     ]
+    },
+    "pokemon": [
+     {
+      "at": [
+       4100.5,
+       2635.2
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       68,
+       100
+      ],
+      "stand": [
+       68,
+       100
+      ]
+     },
+     {
+      "at": [
+       4106.8,
+       2633.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       71,
+       101
+      ],
+      "stand": [
+       71,
+       101
+      ]
+     }
+    ],
+    "people": [
+     {
+      "at": [
+       4116.2,
+       2624.1
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       76,
+       105
+      ],
+      "stand": [
+       76,
+       105
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4115.3,
+       2623.2
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       75,
+       106
+      ],
+      "stand": [
+       75,
+       106
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4108.8,
+       2618.9
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       72,
+       108
+      ],
+      "stand": [
+       72,
+       108
+      ],
+      "look": "tr0800_middlem"
+     },
+     {
+      "at": [
+       4094.9,
+       2619.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       65,
+       108
+      ],
+      "stand": [
+       65,
+       108
+      ],
+      "look": "tr0770_youthf"
+     },
+     {
+      "at": [
+       4093.5,
+       2620.7
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       64,
+       107
+      ],
+      "stand": [
+       64,
+       107
+      ],
+      "look": "tr0760_youthm"
+     },
+     {
+      "at": [
+       4113.9,
+       2647.5
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       94
+      ],
+      "stand": [
+       74,
+       94
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4119.5,
+       2631.1
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       77,
+       102
+      ],
+      "stand": [
+       77,
+       102
+      ],
+      "look": "tr0790_adultf"
+     },
+     {
+      "at": [
+       4119.7,
+       2633.1
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       77,
+       101
+      ],
+      "stand": [
+       77,
+       101
+      ],
+      "look": "tr0780_adultm"
+     },
+     {
+      "at": [
+       4093.8,
+       2635.8
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       64,
+       100
+      ],
+      "stand": [
+       64,
+       100
+      ],
+      "look": "tr0680_s_youthf"
+     },
+     {
+      "at": [
+       4118.1,
+       2642.5
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       77,
+       96
+      ],
+      "stand": [
+       77,
+       96
+      ],
+      "look": "tr0630_s_youthm"
+     },
+     {
+      "at": [
+       4113.5,
+       2633.3
+      ],
+      "map": "LEVINCIA",
+      "tile": [
+       74,
+       101
+      ],
+      "stand": [
+       74,
+       101
+      ],
+      "look": "tr0630_s_youthm"
+     }
+    ]
+   }
+  }
+ },
+ "SCHEDAR_BASE": {
+  "world_ajito_honoo_stopper": {
+   "at": [
+    3656.3,
+    2123.3
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    112,
+    16
+   ],
+   "stand": [
+    101,
+    19
+   ]
+  },
+  "event_npc_ajito_doku_040_honoo_boss": {
+   "at": [
+    3119.0,
+    3200.1
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    53,
+    147
+   ],
+   "stand": null
+  },
+  "event_pos_ajito_honoo_010_start": {
+   "at": [
+    3682.8,
+    2011.6
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    125,
+    72
+   ],
+   "stand": [
+    125,
+    72
+   ]
+  },
+  "event_pos_ajito_honoo_010_start2": {
+   "at": [
+    3550.3,
+    2132.5
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    59,
+    11
+   ],
+   "stand": [
+    59,
+    11
+   ]
+  },
+  "event_npc_ajito_honoo_010_sitappa_d": {
+   "at": [
+    3681.3,
+    2013.4
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    124,
+    71
+   ],
+   "stand": [
+    124,
+    71
+   ]
+  },
+  "event_npc_ajito_honoo_010_sitappa_d2": {
+   "at": [
+    3550.0,
+    2129.0
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    59,
+    13
+   ],
+   "stand": [
+    59,
+    13
+   ]
+  },
+  "event_pos_ajito_honoo_010_player": {
+   "at": [
+    3687.5,
+    2018.7
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    127,
+    68
+   ],
+   "stand": [
+    127,
+    68
+   ]
+  },
+  "event_pos_ajito_honoo_010_player2": {
+   "at": [
+    3549.7,
+    2133.1
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    58,
+    11
+   ],
+   "stand": [
+    58,
+    11
+   ]
+  },
+  "event_pos_ajito_honoo_010_exit": {
+   "at": [
+    3698.2,
+    2031.1
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    133,
+    62
+   ],
+   "stand": [
+    133,
+    65
+   ]
+  },
+  "event_pos_ajito_honoo_010_exit2": {
+   "at": [
+    3559.0,
+    2145.0
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    63,
+    5
+   ],
+   "stand": [
+    63,
+    5
+   ]
+  },
+  "fire_boss_battle_point": {
+   "at": [
+    3542.2,
+    1992.8
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    55,
+    81
+   ],
+   "stand": [
+    55,
+    81
+   ]
+  },
+  "dan_boss_car_garage": {
+   "at": [
+    3518.5,
+    1931.7
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    43,
+    112
+   ],
+   "stand": [
+    43,
+    112
+   ]
+  },
+  "event_npc_ajito_honoo_040_honoo_boss": {
+   "at": [
+    3520.7,
+    1939.9
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    44,
+    108
+   ],
+   "stand": [
+    44,
+    108
+   ]
+  },
+  "event_npc_ajito_honoo_010_nelke": {
+   "at": [
+    3687.2,
+    2014.6
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    127,
+    70
+   ],
+   "stand": [
+    127,
+    70
+   ]
+  },
+  "event_npc_ajito_honoo_010_nelke2": {
+   "at": [
+    3550.9,
+    2129.7
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    59,
+    13
+   ],
+   "stand": [
+    59,
+    13
+   ]
+  },
+  "event_npc_ajito_honoo_040_kakutou_boss": {
+   "at": [
+    3572.2,
+    1971.5
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    70,
+    92
+   ],
+   "stand": [
+    70,
+    92
+   ]
+  },
+  "event_npc_ajito_honoo_040_doku_boss": {
+   "at": [
+    3571.7,
+    1969.9
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    69,
+    93
+   ],
+   "stand": [
+    69,
+    93
+   ]
+  },
+  "event_npc_ajito_honoo_040_fairy_boss": {
+   "at": [
+    3569.5,
+    1971.2
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    68,
+    92
+   ],
+   "stand": [
+    68,
+    92
+   ]
+  },
+  "event_npc_ajito_honoo_040_aku_boss": {
+   "at": [
+    3570.0,
+    1970.3
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    69,
+    92
+   ],
+   "stand": [
+    69,
+    92
+   ]
+  },
+  "event_npc_ajito_honoo_040_nelke": {
+   "at": [
+    3569.6,
+    1976.9
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    68,
+    89
+   ],
+   "stand": [
+    68,
+    89
+   ]
+  },
+  "event_pos_ajito_honoo_040_player": {
+   "at": [
+    3554.1,
+    1979.8
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    61,
+    88
+   ],
+   "stand": [
+    61,
+    88
+   ]
+  },
+  "event_honoo_start": {
+   "at": [
+    3708.0,
+    2040.4
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    137,
+    57
+   ],
+   "stand": [
+    137,
+    68
+   ]
+  },
+  "event_honoo_start2": {
+   "at": [
+    3571.1,
+    2157.6
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    69,
+    0
+   ],
+   "stand": [
+    69,
+    6
+   ]
+  },
+  "event_honoo_clear": {
+   "at": [
+    3708.0,
+    2040.4
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    137,
+    57
+   ],
+   "stand": [
+    137,
+    68
+   ]
+  },
+  "event_honoo_keep_out": {
+   "at": [
+    3557.1,
+    1982.5
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    62,
+    86
+   ],
+   "stand": [
+    62,
+    86
+   ]
+  },
+  "event_npc_ajito_honoo_030_honoo_boss": {
+   "at": [
+    3533.6,
+    1973.1
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    50,
+    91
+   ],
+   "stand": [
+    50,
+    91
+   ]
+  },
+  "event_pos_ajito_honoo_030_player": {
+   "at": [
+    3535.4,
+    1976.1
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    51,
+    89
+   ],
+   "stand": [
+    51,
+    89
+   ]
+  }
+ },
+ "EAST_THREE": {
+  "sub_039_hagane_poke": {
+   "at": [
+    3849.7,
+    2970.0
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    418,
+    263
+   ],
+   "stand": [
+    418,
+    263
+   ]
+  },
+  "npc_event_nushi_hagane_030_friend": {
+   "at": [
+    4013.7,
+    3092.5
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    500,
+    201
+   ],
+   "stand": [
+    500,
+    201
+   ]
+  },
+  "nushi_hagane_trigger_in": {
+   "at": [
+    3887.6,
+    2997.4
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    437,
+    249
+   ],
+   "stand": [
+    437,
+    249
+   ]
+  },
+  "nushi_hagane_trigger_out": {
+   "at": [
+    3887.6,
+    2997.4
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    437,
+    249
+   ],
+   "stand": [
+    437,
+    249
+   ]
+  },
+  "nushi_hagane_020_fp_403_kari": {
+   "at": [
+    4026.0,
+    3081.9
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    506,
+    207
+   ],
+   "stand": [
+    506,
+    207
+   ]
+  },
+  "HaganeNushiModel": {
+   "at": [
+    3832.2,
+    2948.3
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    410,
+    273
+   ],
+   "stand": [
+    410,
+    273
+   ]
+  },
+  "HaganeNushiFirstBattleEventManager": {
+   "at": [
+    3842.9,
+    2957.8
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    415,
+    269
+   ],
+   "stand": [
+    415,
+    269
+   ]
+  },
+  "nushi_first_battle_point": {
+   "at": [
+    3847.2,
+    2971.4
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    417,
+    262
+   ],
+   "stand": [
+    417,
+    262
+   ]
+  },
+  "nushi_escape_start_point": {
+   "at": [
+    3847.6,
+    2970.5
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    417,
+    262
+   ],
+   "stand": [
+    417,
+    262
+   ]
+  },
+  "nushi_hagane_fp_1048_020": {
+   "at": [
+    4011.6,
+    3080.1
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    499,
+    207
+   ],
+   "stand": [
+    499,
+    207
+   ]
+  },
+  "hagane_eat_eff": {
+   "at": [
+    4016.5,
+    3074.0
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    502,
+    211
+   ],
+   "stand": [
+    502,
+    211
+   ]
+  },
+  "nushi_hagane_fp_1048_010": {
+   "at": [
+    3853.0,
+    2973.9
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    420,
+    261
+   ],
+   "stand": [
+    420,
+    261
+   ]
+  },
+  "Hagane_wall": {
+   "at": [
+    4011.8,
+    3094.8
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    499,
+    200
+   ],
+   "stand": [
+    498,
+    200
+   ]
+  },
+  "Hagane_wall_eff": {
+   "at": [
+    4011.3,
+    3094.8
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    499,
+    200
+   ],
+   "stand": [
+    498,
+    200
+   ]
+  },
+  "Hagane_first_battle_wall_in": {
+   "at": [
+    3856.6,
+    2975.6
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    422,
+    260
+   ],
+   "stand": [
+    422,
+    260
+   ]
+  },
+  "Hagane_first_battle_wall_out": {
+   "at": [
+    3930.6,
+    3041.1
+   ],
+   "map": "EAST_THREE",
+   "tile": [
+    459,
+    227
+   ],
+   "stand": [
+    459,
+    227
+   ]
+  }
+ },
+ "EAST_ONE": {
+  "world_ajito_honoo_stopper": {
+   "at": [
+    3656.3,
+    2123.3
+   ],
+   "map": "SCHEDAR_BASE",
+   "tile": [
+    112,
+    16
+   ],
+   "stand": [
+    101,
+    19
+   ]
+  }
+ }
+}

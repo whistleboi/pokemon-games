@@ -1,0 +1,157 @@
+{
+ "c0": 99,
+ "r0": 233,
+ "rows": [
+  "                 =====..                     ",
+  "                .======....                  ",
+  "                .=====........               ",
+  "                ======..........             ",
+  "               .======.............          ",
+  "               .=====.................       ",
+  "               ======................==..    ",
+  "              .=====.................=====.. ",
+  "              .=====..........XX....========.",
+  "              ..====.........XooXX..=========",
+  "             ..........hh....hhooX..=========",
+  "             ..........hh....hhhhh...========",
+  "            ..........hhh.....hhh.......=====",
+  "            ..........hh...................==",
+  "            ..........hh.....................",
+  "           ..................................",
+  "           .....hhh..........................",
+  "           .....hhh.......BoB................",
+  "          .##...hh......GG.oooo..............",
+  "          ..##.hhh.....GGGGG.BB.hh.......... ",
+  "          .....hho.....GGGGG....hh.......... ",
+  "         ..............GGGGG...hhh..s....... ",
+  "         ............ohGGGGG...hh.......s..  ",
+  "         .....h.....hhh=oGG....hh#.........  ",
+  "        ......hh....hhh====...hhh..........  ",
+  "        .....hhh....hh=====...hh..........   ",
+  "       ......hh.....hh====...hhh..........   ",
+  "       ......hh......=====...hhh..........   ",
+  "       .......h.o...======...............    ",
+  "      ..............=====................    ",
+  "      ..............=====.........BB....     ",
+  "      ...............====.........BooB..     ",
+  "     ...O..............=........hhh.WoB.     ",
+  "     .##........................hhh....      ",
+  "     ==##=..........o...........hh.....      ",
+  "    .========.........##.......hhh.....      ",
+  "    .===========.......##......hhh...O       ",
+  "    =======O=====o=...................       ",
+  "    ..=============o==................       ",
+  "       ..=======S========.........##.        ",
+  "          ..===============........#.        ",
+  "             ..=o=============.......        ",
+  "                .=o==============...         ",
+  "              K   ..============..o.         ",
+  "                     ..=========...          ",
+  "                        ..======...          ",
+  "                           ..==..o.          ",
+  "                              ..o.           ",
+  "                                ..           ",
+  "                                             ",
+  "                                             ",
+  "                                             "
+ ],
+ "grid": "CORTONDO cut (proposal, on hold): 2 m tiles, col = (x - 1290) / 2, row = (1890 - north) / 2. rows[i][j] is tile (c0 + j, r0 + i).",
+ "legend": {
+  " ": "outside the course (beyond Scarlet's 4 invisible walls)",
+  ".": "floor",
+  "=": "bridge/ramp boards (objects_un_t03gym_bridge01, up to 4.5 m high)",
+  "#": "net (net02 low 1.6 m, net03 high 5 m)",
+  "h": "hurdle (1 m)",
+  "G": "goal basket",
+  "X": "second basket, full of olives (decor? unclear)",
+  "B": "trainer block wall (8 m, opens when that trainer is beaten - our reading)",
+  "o": "Smoliv",
+  "s": "Tarountula",
+  "O": "olive spot",
+  "S": "start_bridge marker",
+  "W": "Gym Trainer (woman)",
+  "M": "Gym Trainer (man)",
+  "K": "Gym staff"
+ },
+ "spots": {
+  "olive start": [
+   31,
+   49
+  ],
+  "other olive spots": [
+   [
+    28,
+    44
+   ],
+   [
+    57,
+    48
+   ]
+  ],
+  "start_bridge": [
+   36,
+   51
+  ],
+  "goal basket": [
+   [
+    42,
+    31
+   ],
+   [
+    46,
+    35
+   ]
+  ],
+  "goal ramp (middle bridge)": [
+   [
+    41,
+    35
+   ],
+   [
+    45,
+    45
+   ]
+  ],
+  "course_control": [
+   46,
+   35
+  ],
+  "gym staff": [
+   34,
+   55
+  ],
+  "trainer woman (block_wall_01 + 6 Smoliv)": [
+   56,
+   44
+  ],
+  "trainer man (block_wall_02 + 6 Smoliv)": [
+   48,
+   30
+  ],
+  "second basket": [
+   [
+    49,
+    20
+   ],
+   [
+    53,
+    23
+   ]
+  ]
+ },
+ "world": {
+  "walls": "4 invisible walls, 1350.4,1828.2 / 1368.7,1778.3 / 1412.6,1809.9 / 1394.2,1859.2 (course turned -20 deg, about 65 x 85 m)",
+  "olive start": [
+   1353.6,
+   1790.3
+  ],
+  "goal basket": [
+   1376.6,
+   1819.8,
+   1385.3,
+   1828.4
+  ]
+ },
+ "map": "PALDEA_AREA_TWO",
+ "note": "12-07 Batch 2: the course grid in PALDEA_AREA_TWO's tiles: rows[r][c] is tile (99+c, 233+r) (CORTONDO tile (c,r) = AREA_TWO (c+79, r+221)); all 37 Smoliv/Tarountula spots of the geo land on o/s."
+}

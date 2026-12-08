@@ -1,0 +1,260 @@
+"""A Titan battle (Scarlet/Violet's Path of Legends) - its own view (Jordan 12-08: "work on a new battle type for a titan
+battle. Look at how the game does them and mimic as closely as possible while keeping the 2D overworld sprites").
+
+How Scarlet and Violet stage one (Bulbapedia, "Titan Pokemon"): no battle screen of its own - the fight is right where the
+Titan stands on the map, the camera low behind you; the Titan towers over everyone, far bigger than its kind. Each is
+fought twice: alone first, then, once it has eaten its Herba Mystica (a pillar of pink-red light), powered up and glowing,
+with Arven beside you.
+
+So this view (the raid view's sprites and hooks, src/states/overworld/raid_view.py) puts the classic battle screen
+(src/vfx/renderer.py, its animations and boxes) over the map you were just walking - the live 3D place as the camera
+behind you saw it, the game's own ground, with you taken off it - and draws everyone as their walking sprites: your
+Pokemon and you from behind, the Titan facing you, huge. Round two: its aura (a pink-red glow round it and light rising
+off it, the pillar as the battle opens) and Arven at your side. Nothing is drawn into the 3D scene, so nothing clips.
+
+Which battles are Titans (titan()): a story battle's "titan": 1 / 2 (its round), or a lone Pokemon that can't be caught
+(class POKEMON, no_catch) of a Titan's kind - round two when it has a Titan's aura ("totem"); "titan_partner" a look
+("sheet:...") for who stands with you in round two (Arven's, where the region has his sheet)."""
+import math
+import random
+
+import pygame
+
+from src.states.overworld.raid_view import RaidView, PERSON_NEAR, PERSON_FAR, _crop
+from src.utils import Utils
+
+# The Titans: Klawf, Bombirdier, Orthworm, Great Tusk / Iron Treads, Dondozo + Tatsugiri; The Teal Mask's Titanic Loyal Three
+TITANS = {950, 962, 968, 984, 990, 977, 978, 1014, 1015, 1016}
+PARTNER = "sheet:pd_arven.png"
+AURA = (255, 70, 120)   # (the Herba Mystica's light: Scarlet's pink-red)
+
+
+def titan(info):
+    """The Titan round a story battle is (1 or 2), or 0 when it is no Titan."""
+    if not isinstance(info, dict):
+        return 0
+    if info.get("titan"):
+        return 2 if int(info["titan"]) >= 2 else 1
+    team = list(info.get("team") or [])
+    if str(info.get("class", "")).upper() != "POKEMON" or not info.get("no_catch") or len(team) != 1:
+        return 0
+    try:
+        if int(team[0]) not in TITANS:
+            return 0
+    except (TypeError, ValueError):
+        return 0
+    return 2 if info.get("totem") else 1
+
+
+def find_play(game):
+    """The map state the battle starts from (it draws the sprites): the screen on now, or one it came from."""
+    st, seen = getattr(game, "current_state", None), set()
+    while st is not None and id(st) not in seen:
+        seen.add(id(st))
+        if hasattr(st, "_follower_img") and hasattr(st, "_trainer_img"):
+            return st
+        st = getattr(st, "back", None) or getattr(st, "return_state", None) or getattr(st, "previous_state", None)
+    st = (getattr(game, "states", None) or {}).get("play")
+    return st if st is not None and hasattr(st, "_follower_img") else None
+
+
+def start(game, battle, info):
+    """Give a Titan's battle its view (nothing for any other, or with no map to draw it from)."""
+    rnd = titan(info)
+    if not rnd:
+        return None
+    play = find_play(game)
+    if play is None:
+        return None
+    from src.vfx import animations
+    view = TitanView(play, battle, rnd, info.get("titan_partner") or PARTNER)
+    battle.titan_view = animations.LOOK = view
+    try:
+        battle.background = view.background()
+    except Exception:   # (the map couldn't be drawn: the battle's own picture stays)
+        pass
+    return view
+
+
+class TitanView(RaidView):
+    GIANT = 0.44              # (round one: share of the screen's height - Scarlet's Titans tower over everything)
+    GIANT_POWERED = 0.52      # (round two: grown on the Herba Mystica)
+    SPOTS = {"opponent": (0.60, 0.56), "player": (0.40, 0.73)}   # (feet; the text box starts at 0.75)
+    YOU = ((0.22, 0.745), PERSON_NEAR)
+    HELPERS = []
+    ARVEN = ((0.08, 0.70), PERSON_FAR * 1.1)   # (round two: Arven a little back on your left)
+    PILLAR_MS = 2600          # (round two opens with the pillar of light)
+
+    def __init__(self, play, battle, rnd=1, partner=PARTNER):
+        super().__init__(play, None, battle)
+        self.round, self.partner = rnd, partner
+        if rnd >= 2:
+            self.GIANT = self.GIANT_POWERED
+        rng = random.Random(9)
+        self.streaks = [(rng.uniform(-0.5, 0.5), rng.uniform(0, 1), rng.uniform(0.6, 1.4), rng.randrange(2, 5)) for _ in range(26)]
+        self._born = None   # (when the battle first shows: the pillar's start)
+
+    # ---------------------------------------------------------------- the place: the map you stood on
+    def _snap(self):
+        """The map as the camera behind you sees it, without you and your Pokemon (they're drawn big over it)."""
+        play, screen = self.play, self.game.screen
+        keep = screen.copy()
+        had = play.__dict__.get("_player_img")
+        play._player_img = lambda *a, **k: None   # (you off the map: the battle draws you)
+        try:
+            if hasattr(play, "draw_backdrop"):
+                play.draw_backdrop(screen)
+            else:
+                play.draw()
+            return screen.copy()
+        finally:
+            if had is None:
+                play.__dict__.pop("_player_img", None)
+            else:
+                play._player_img = had
+            screen.blit(keep, (0, 0))
+
+    def background(self, stage=None):
+        """The map you were walking (the live 3D place, the game's own ground), the camera a little closer and lower
+        as Scarlet's battles bring it, a touch darker at the edges; round two lit pink-red round the Titan."""
+        w, h = self.game.width, self.game.height
+        try:
+            snap = self._snap()
+        except Exception:
+            snap = None
+        if snap is None:
+            return stage if stage is not None else self._arena()
+        # (closer: the middle of the view, the ground in front of you, filling the screen)
+        k = 1.22
+        cw, ch = int(w / k), int(h / k)
+        box = pygame.Rect((w - cw) // 2, int((h - ch) * 0.35), cw, ch)
+        pic = pygame.transform.smoothscale(snap.subsurface(box), (w, h))
+        vig = pygame.Surface((w, h), pygame.SRCALPHA)   # (the edges a little darker: the fight in the middle)
+        step = max(1, int(w * 0.004))
+        for i in range(20):
+            inset = i * step
+            pygame.draw.rect(vig, (6, 6, 14, max(0, 64 - i * 3)), (inset, inset, w - 2 * inset, h - 2 * inset), step)
+        pic.blit(vig, (0, 0))
+        if self.round >= 2:
+            glow = pygame.Surface((w, h), pygame.SRCALPHA)
+            cx, cy = int(w * self.SPOTS["opponent"][0]), int(h * self.SPOTS["opponent"][1])
+            for r in range(int(w * 0.45), 0, -10):
+                pygame.draw.ellipse(glow, (*AURA, int(34 * (1 - r / (w * 0.45)) ** 2)), (cx - r, cy - r * 0.32, r * 2, r * 0.64))
+            pic.blit(glow, (0, 0))
+        return pic
+
+    # ---------------------------------------------------------------- round two's aura
+    def _halo(self, img):
+        """The Titan's glow: its shape, pink-red, swollen and blurred."""
+        key = ("halo", img.get_size())
+        got = self._cache.get(key)
+        if got is not None:
+            return got
+        sil = pygame.mask.from_surface(img).to_surface(setcolor=(*AURA, 255), unsetcolor=(0, 0, 0, 0))
+        pad = int(img.get_height() * 0.10)
+        big = pygame.Surface((img.get_width() + pad * 2, img.get_height() + pad * 2), pygame.SRCALPHA)
+        big.blit(pygame.transform.smoothscale(sil, (img.get_width() + pad, img.get_height() + pad)), (pad // 2, pad // 2))
+        small = pygame.transform.smoothscale(big, (max(1, big.get_width() // 10), max(1, big.get_height() // 10)))
+        got = pygame.transform.smoothscale(small, big.get_size())
+        self._cache[key] = got
+        return got
+
+    def draw_aura(self, screen):
+        if self.round < 2:
+            return
+        battle = self.battle
+        foe = getattr(battle, "opponent_pokemon", None)
+        if foe is None or getattr(battle, "opponent_hp", 1) <= 0:
+            return
+        img = self.sprite(foe, "opponent")
+        if img is None:
+            return
+        fx, fy = self.feet("opponent")
+        t = pygame.time.get_ticks()
+        halo = self._halo(img)
+        pulse = 0.65 + 0.35 * math.sin(t / 260)
+        h2 = halo.copy()
+        h2.fill((255, 255, 255, int(255 * pulse)), special_flags=pygame.BLEND_RGBA_MULT)
+        screen.blit(h2, h2.get_rect(midbottom=(int(fx), int(fy + img.get_height() * 0.05))))
+        # (light rising off it, as the Herba Mystica's)
+        H = img.get_height()
+        for dx, ph, sp, wid in self.streaks:
+            u = ((t / 1000.0) * sp * 0.5 + ph) % 1.0
+            x = fx + dx * img.get_width() * 1.1
+            y0 = fy - u * H * 1.25
+            ln = H * 0.16
+            a = int(200 * (1 - u) * min(1.0, u * 5))
+            s = pygame.Surface((wid, int(ln)), pygame.SRCALPHA)
+            for j in range(int(ln)):
+                s.fill((255, 110 + int(90 * j / ln), 170, int(a * j / ln)), (0, j, wid, 1))
+            screen.blit(s, (int(x), int(y0 - ln)))
+        # (the pillar of light, as round two opens)
+        if self._born is None:
+            self._born = t
+        age = t - self._born
+        if 0 <= age < self.PILLAR_MS:
+            k = age / self.PILLAR_MS
+            a = 210 * min(1.0, k * 6) * (1 - k) ** 1.2
+            pw = int(img.get_width() * (0.45 + 0.2 * math.sin(k * math.pi)))
+            col = self._cache.get(("pillar", pw, int(fy)))
+            if col is None:   # (soft-edged, pink-red, white at its heart, fading out toward the sky)
+                col = pygame.Surface((pw, int(fy)), pygame.SRCALPHA)
+                for i in range(pw):
+                    e = max(0.0, 1 - abs(i - pw / 2) / (pw / 2))
+                    col.fill((255, int(90 + 150 * e ** 3), int(140 + 100 * e ** 3), int(255 * e ** 2)), (i, 0, 1, int(fy)))
+                fade = pygame.Surface((pw, int(fy)), pygame.SRCALPHA)
+                for y in range(0, int(fy), 4):
+                    fade.fill((255, 255, 255, int(255 * min(1.0, 0.25 + y / max(1, fy)))), (0, y, pw, 4))
+                col.blit(fade, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+                self._cache[("pillar", pw, int(fy))] = col
+            c2 = col.copy()
+            c2.fill((255, 255, 255, int(a)), special_flags=pygame.BLEND_RGBA_MULT)
+            screen.blit(c2, (int(fx - pw / 2), 0))
+
+    # ---------------------------------------------------------------- over the map, under the battlers
+    def draw_field(self, screen):
+        w, h = self.game.width, self.game.height
+        clip = screen.get_clip()
+        screen.set_clip(pygame.Rect(0, 0, w, Utils.get_full_dialogue_rect(self.game).top))
+        try:
+            # (the Titan's shadow on the ground)
+            img = self.sprite(getattr(self.battle, "opponent_pokemon", None), "opponent") if getattr(self.battle, "opponent_pokemon", None) else None
+            if img is not None and getattr(self.battle, "opponent_hp", 1) > 0:
+                fx, fy = self.feet("opponent")
+                sw = int(img.get_width() * 0.9)
+                sh = pygame.Surface((sw, max(4, sw // 5)), pygame.SRCALPHA)
+                pygame.draw.ellipse(sh, (0, 0, 0, 90), sh.get_rect())
+                screen.blit(sh, sh.get_rect(center=(int(fx), int(fy - sw * 0.02))))
+            self.draw_aura(screen)
+            drawn = []
+            if self.round >= 2 and self.partner:
+                (ax, ay), person = self.ARVEN
+                pimg = None
+                try:
+                    if str(self.partner).startswith(("sheet:", "mon:", "ow:")):
+                        pimg = self.play._stand_in_img(self.partner, {"face": "u"}) if hasattr(self.play, "_stand_in_img") else None
+                    else:   # (a trainer class's sprite: "hiker.png")
+                        pimg = self.play._trainer_img({"sprite": self.partner}, (0, -1))
+                except Exception:
+                    pimg = None
+                pimg = self._scaled(("partner", self.partner), pimg, h * person) if pimg is not None else None
+                if pimg is not None:
+                    drawn.append((ay, pimg, pimg.get_rect(midbottom=(int(w * ax), int(h * ay)))))
+            play, face = self.play, self.play.facing
+            had = play.__dict__.get("_player_img")
+            try:
+                play.__dict__.pop("_player_img", None)
+                play.facing = (0, -1)
+                me = play._player_img()
+            finally:
+                play.facing = face
+                if had is not None:
+                    play._player_img = had
+            (yx, yy), person = self.YOU
+            me = self._scaled(("you",), me, h * person)
+            if me is not None:
+                drawn.append((yy, me, me.get_rect(midbottom=(int(w * yx), int(h * yy)))))
+            for _y, im, r in sorted(drawn, key=lambda e: e[0]):
+                screen.blit(im, r)
+        finally:
+            screen.set_clip(clip)

@@ -50,6 +50,8 @@ def _metres(mon):
 
 
 class RaidView:
+    GIANT, SPOTS, HELPERS, YOU = GIANT, SPOTS, HELPERS, YOU   # (a view of its own may set its own: titan_view.py)
+
     def __init__(self, play, den, battle):
         self.play, self.den, self.battle, self.game = play, den, battle, play.game
         self._cache = {}
@@ -92,10 +94,10 @@ class RaidView:
             img = self.play._follower_img(_Look(), (0, 1))
         if img is None:
             return None
-        return self._scaled(("foe", id(pokemon), (pygame.time.get_ticks() // 160) % 4), img, self.game.height * GIANT)
+        return self._scaled(("foe", id(pokemon), (pygame.time.get_ticks() // 160) % 4), img, self.game.height * self.GIANT)
 
     def feet(self, side):
-        x, y = SPOTS[side]
+        x, y = self.SPOTS[side]
         return self.game.width * x, self.game.height * y
 
     # ---------------------------------------------------------------- the field
@@ -115,7 +117,7 @@ class RaidView:
                 sky.fill((55, 8, 60, int(max(0.0, 1 - t / 0.55) * 200)), (0, y, w, 3))
             pic.blit(sky, (0, 0))
             glow = pygame.Surface((w, ph), pygame.SRCALPHA)
-            cx, cy = int(w * SPOTS["opponent"][0]), int(h * SPOTS["opponent"][1])
+            cx, cy = int(w * self.SPOTS["opponent"][0]), int(h * self.SPOTS["opponent"][1])
             for r in range(int(w * 0.5), 0, -10):
                 pygame.draw.ellipse(glow, (255, 60, 140, int(40 * (1 - r / (w * 0.5)) ** 2)), (cx - r, cy - r * 0.3, r * 2, r * 0.6))
             pic.blit(glow, (0, 0))
@@ -155,7 +157,7 @@ class RaidView:
             shade = rng.choice(((70, 26, 66), (150, 70, 130), (52, 18, 50)))
             pygame.draw.ellipse(pic, shade, (x, y, int(size * rng.uniform(1.2, 2.4)), int(size * 0.45)))
         wash = pygame.Surface((w, h), pygame.SRCALPHA)   # (the light: from the den, bright round the giant)
-        cx, cy = int(w * SPOTS["opponent"][0]), int(h * SPOTS["opponent"][1])
+        cx, cy = int(w * self.SPOTS["opponent"][0]), int(h * self.SPOTS["opponent"][1])
         for r in range(int(w * 0.6), 0, -12):
             a = int(55 * (1 - r / (w * 0.6)) ** 2)
             pygame.draw.ellipse(wash, (255, 70, 150, a), (cx - r, cy - r * 0.35, r * 2, r * 0.7))
@@ -178,7 +180,7 @@ class RaidView:
     def draw_clouds(self, screen):
         """Purple clouds swirling round the giant (Jordan 12-07), behind everyone."""
         w, h = self.game.width, self.game.height
-        cx, cy = w * SPOTS["opponent"][0], h * 0.30
+        cx, cy = w * self.SPOTS["opponent"][0], h * 0.30
         t = pygame.time.get_ticks() / 1000.0
         for ang, ring, size, speed, shade in self.clouds:
             a = ang + t * speed / max(0.3, ring)
@@ -203,7 +205,7 @@ class RaidView:
         w, h = self.game.width, self.game.height
         drawn = []
         allies = getattr(self.battle, "raid_allies", None) or []
-        for (name, sprite, mon), ((tx, ty), (mx, my), person) in zip(allies, HELPERS):
+        for (name, sprite, mon), ((tx, ty), (mx, my), person) in zip(allies, self.HELPERS):
             if sprite:
                 img = self.play._trainer_img({"sprite": sprite}, (0, -1))
                 img = self._scaled(("ally", name), img, h * person)
@@ -220,7 +222,7 @@ class RaidView:
             me = play._player_img()
         finally:
             play.facing = face
-        (yx, yy), person = YOU
+        (yx, yy), person = self.YOU
         me = self._scaled(("you",), me, h * person)
         if me is not None:
             drawn.append((yy, me, me.get_rect(midbottom=(int(w * yx), int(h * yy)))))

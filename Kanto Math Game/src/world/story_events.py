@@ -1600,3 +1600,309 @@ def gift_pokemon(game, pid, level=None, held=None, ability=None, no_shiny=False)
     game.data.mark_seen(mon.id)
     game.data.add_pokemon(mon)
     return f"{mon.name.upper()} {where}!"
+
+# ---------------- Paldea (Scarlet / Violet's opening, the walked pilot 12-06: Cabo Poco, Poco Path, Inlet Grotto, Los
+# Platos; the scenes: dev/builders/town_maps/paldea.py; src/world/paldea_story.py; Bulbapedia's walkthrough parts 1-2)
+EVENTS.update({
+    "paldea_starter": {"starter": "PALDEA"},
+    "paldea_nemona_battle": {"flag": "pd_nemona_battled", "heal": True, "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [906], "levels": [5],
+        "team_choice": {"906": [912], "909": [906], "912": [909]},   # (the one weak to yours, as the game)
+        "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Nemona: Oh, wow! That was amazing! You're a natural - I knew it!"],
+                     "player_lost": ["Nemona: Good battle! Don't worry, you'll get the hang of it super fast."]}}},
+    "paldea_sendoff": {"lines": ["Nemona: Let me add the Pokedex app to your phone... done!",
+                                 "{player_name}'s Rotom Phone got the Pokedex app!",
+                                 "Mum: Here, love - a little pocket money, some Potions and a sandwich for the road."],
+                       "gift_item": {"money": 1000, "POTION": 5}, "flag": "pd_sendoff"},
+    "paldea_balls": {"lines": ["Nemona: Here, have some Poke Balls! Let's see you catch something."],
+                     "gift_item": {"balls": 5}, "flag": "pd_balls"},
+    "paldea_lechonk": {"world": "galar_story", "wild_fixed": [915, 3], "flag": "pd_lechonk"},
+    "paldea_more_balls": {"lines": ["Nemona: Nice catch! Take these too - you'll want plenty out here."],
+                          "gift_item": {"balls": 10}, "flag": "pd_more_balls"},
+    "paldea_houndoom": {"world": "paldea_story", "houndoom": {"id": 229, "level": 40}, "flag": "pd_houndoom"},
+    "paldea_swift": {"lines": ["Nemona: You're okay! Let's swap numbers - and take this, a little thank-you present."],
+                     "gift_item": {"TM032": 1}, "flag": "pd_swift"},
+    "paldea_legend": {"world": "paldea_story", "legend": True, "flag": "pd_legend"},
+    "paldea_lp": {"lines": ["Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"],
+                  "gift_item": {"money": 5000}, "flag": "pd_lp"},   # (League Points, as money until LP exist)
+})
+EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt - Bulbapedia's walkthrough parts 2-3, our
+    # words; the scenes dev/builders/town_maps/paldea.py. Teams and levels as the walkthrough's: Nemona's second, the two
+    # Team Star Grunts at the Academy's stairs)
+    "paldea_nemona_2": {"flag": "pd_nemona_2", "heal": True, "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [912, 921], "levels": [8, 9],
+        "team_choice": {"906": [912, 921], "909": [906, 921], "912": [909, 921]}, "tera": [None, "ELECTRIC"],
+        "rewards": {"REVIVE": 3},
+        "dialogue": {"player_won": ["Nemona: You beat a Terastallized Pokemon?! You're even better than I thought!"],
+                     "player_lost": ["Nemona: Ha! That's the power of Terastal! Don't worry - you'll get your own soon."]}}},
+    "paldea_katy": {"flag": "pd_katy", "heal": True,
+                    "lines": ["Katy: You got the olive in! Now let's see how my Bug Pokemon handle you, sweetie!"], "battle": {   # (Cortondo's Gym Leader on her court, once the olive's in: 12-07)
+        "name": "Katy", "class": "GYM_LEADER", "sprite": "katy.png", "team": [919, 917, 216], "levels": [14, 14, 15],
+        "tera": [None, None, "BUG"], "badge_reward": "BUG", "is_boss_battle": True, "rewards": {"balls": 5, "TM021": 1},
+        "dialogue": {"player_won": ["Katy: Oh my, you're a natural! Here's the Bug Badge - and my TM, Pounce. Enjoy!"],
+                     "player_lost": ["Katy: Not quite baked yet! Rest up and try again, sweetie."]}}},
+    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {   # (the Stony Cliff Titan, first round: 12-07)
+        "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Klawf scuttled away up the cliff!", "Arven: It's heading for its hideout - up the slope, quick!"],
+                     "player_lost": ["Arven: Whoa, are you okay? Let's patch up your team and try again."]}}},
+    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {   # (round two: Klawf ate the Herba Mystica - a Titan's aura)
+        "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "ATK": 1}},
+        "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
+                                    "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
+                                    "Arven: Here, your partner gets one too. It looks so happy!",
+                                    "Arven: That's one Titan down. I'll mark the next one on your map."],
+                     "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
+    "paldea_brassius": {"flag": "pd_brassius", "heal": True,   # (Artazon's Gym Leader on the windmill court, once the ten Sunflora are back: 12-07)
+                        "lines": ["Brassius: You found every Sunflora! Now - let us make art together, in battle!"], "battle": {
+        "name": "Brassius", "class": "GYM_LEADER", "sprite": "brassius.png", "team": [548, 928, 185], "levels": [16, 16, 17],
+        "tera": [None, None, "GRASS"], "badge_reward": "GRASS", "is_boss_battle": True, "rewards": {"balls": 5, "TM020": 1},
+        "dialogue": {"player_won": ["Brassius: Magnificent! Your battle was a masterpiece. Take the Grass Badge - and my TM, Trailblaze."],
+                     "player_lost": ["Brassius: The canvas isn't finished yet. Come back when your art has grown!"]}}},
+    "paldea_giacomo": {"flag": "pd_giacomo_1", "heal": True, "battle": {   # (the Segin Squad's boss, after the Star Barrage: 12-07)
+        "name": "Giacomo", "class": "BOSS", "sprite": "giacomo.png", "team": [624], "levels": [21], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Giacomo: Hm. That track had a beat I didn't expect.", "Giacomo: But the show's not over. Starmobile - drop in!"],
+                     "player_lost": ["Giacomo: That's the end of your set. Come back when you've got rhythm."]}}},
+    "paldea_starmobile": {"flag": "pd_giacomo", "battle": {   # (his Starmobile, the Segin Squad's Revavroom, Tera Dark)
+        "name": "Segin Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [20], "tera": ["DARK"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM062": 1},
+        "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
+                                    "Giacomo: Take this TM, Foul Play. You earned it.", "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."],
+                     "player_lost": ["Giacomo: The Starmobile hits the high notes. Try again when you're ready."]}}},
+    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {   # (the Open Sky Titan, first round: 12-07)
+        "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Bombirdier flapped off toward the cliff above!", "Arven: It's going back to its nest - come on!"],
+                     "player_lost": ["Arven: You okay? Let's rest up and give it another go."]}}},
+    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {   # (round two at its nest: the Herba Mystica - a Titan's aura)
+        "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
+        "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
+                                    "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+                                    "Arven: That's two Titans down. I'll mark the next one on your map."],
+                     "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
+    "paldea_mela": {"flag": "pd_mela_1", "heal": True, "battle": {   # (the Schedar Squad's boss, after the Star Barrage: 12-07)
+        "name": "Mela", "class": "BOSS", "sprite": "mela.png", "team": [324], "levels": [27], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Mela: Tch! You actually burned through my Torkoal?", "Mela: Fine. Then you get the full blast - Starmobile, roll out!"],
+                     "player_lost": ["Mela: Burned out already? Come back when you can take the heat."]}}},
+    "paldea_schedar_starmobile": {"flag": "pd_mela", "battle": {   # (her Starmobile, the Schedar Squad's Revavroom, Tera Fire)
+        "name": "Schedar Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [27], "tera": ["FIRE"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM038": 1},
+        "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Mela: ...Okay. You win. The Schedar Squad's done.",
+                                    "Mela: Here - Flame Charge. Don't make me regret it.",
+                                    "(Your phone buzzes.) Cassiopeia: The Fire crew's base is down. Two down, three to go."],
+                     "player_lost": ["Mela: Ha! The Starmobile runs hot. Try again when you've cooled off."]}}},
+    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {   # (the Lurking Steel Titan, first round: 12-07)
+        "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Orthworm burrowed into the ground and tunneled off!", "Arven: It's heading for its den up the valley - after it!"],
+                     "player_lost": ["Arven: That thing's tough. Let's heal up and go again."]}}},
+    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
+        "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
+                                    "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+                                    "Arven: I'll mark the next Titan on your map. See you there!"],
+                     "player_lost": ["Arven: The herb made it super tough. Rest up and we'll try again."]}}},
+    "paldea_iono_fan_1": {"flag": "pd_walksabout_1", "heal": True,   # (Iono's Gym Test, round 1 found: a fan battles you on stream, 12-07)
+                          "lines": ["Mr. Walksabout: Oh! You spotted me already?", "Iono: Found him! Chat's going wild!",
+                                    "Iono: Before the next round - one of my fans wants a battle. Ready?",
+                                    "Fan: The Iono fan club is here! Watch me, Iono!"], "battle": {
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [602, 180], "levels": [22, 22],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Fan: Aw... I lost in front of Iono!", "Iono: Scene change! Next stop: the Pokemon Center up north!"],
+                     "player_lost": ["Iono: Ouch! Heal up and find Mr. Walksabout again - he's still out there."]}}},
+    "paldea_iono_fan_2": {"flag": "pd_walksabout_2", "heal": True,   # (round 2 found, by the Pokemon Center: the second fan)
+                          "lines": ["Mr. Walksabout: Ah! And I thought I blended right in.", "Iono: Two for two! The viewers love it!",
+                                    "Fan: I'm not losing in front of Iono. Battle me!"], "battle": {
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [81, 702], "levels": [22, 22],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Fan: Iono, I'm sorry...!", "Iono: Last stage - the battle court on the bridge! Can you spot him in the crowd?"],
+                     "player_lost": ["Iono: So close! Heal up and find Mr. Walksabout again - he's still by the Center."]}}},
+    "paldea_iono": {"flag": "pd_iono", "heal": True,   # (Levincia's Gym Leader on the bridge court, after her stream test: 12-07)
+                    "lines": ["Iono: Hey hey, it's the big battle! Your eyeballs are MINE - caught in my Electroweb!",
+                              "Iono: Viewers, our challenger's here. Let's make this stream legendary!"], "battle": {
+        "name": "Iono", "class": "GYM_LEADER", "sprite": "iono.png", "team": [940, 939, 404, 429], "levels": [23, 23, 23, 24],
+        "tera": [None, None, None, "ELECTRIC"], "badge_reward": "ELECTRIC", "is_boss_battle": True, "rewards": {"balls": 5, "TM048": 1},
+        "dialogue": {"player_won": ["Iono: Whoa! Your battling's so shocking, my chat can't keep up!",
+                                    "Iono: Here's the Electric Badge - and my TM, Volt Switch. Thanks for watching, everyone!"],
+                     "player_lost": ["Iono: And that's the stream! Come back for a rematch - my viewers want one!"]}}},
+    "paldea_kofu_hugo": {"flag": "pd_kofu_hugo", "heal": True,   # (Kofu's Gym Test at Porto Marinada: his Gym Trainer first, 12-07)
+                         "lines": ["Kofu: My wallet! You're a lifesaver, kiddo!",
+                                   "Kofu: But a Gym Test's a Gym Test. Show me what you've got against my Gym Trainer first!"], "battle": {
+        "name": "Gym Trainer Hugo", "class": "PKMN_TRAINER", "sprite": "b2_fisherman.png", "team": [419, 692], "levels": [28, 28],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Hugo: Washed right out! Go on, Kofu's waiting."],
+                     "player_lost": ["Hugo: Ha! Heal up and come back, Kofu's still at the market."]}}},
+    "paldea_kofu": {"flag": "pd_kofu", "heal": True,   # (Cascarrafa's Gym Leader on the court, after the auction: 12-07)
+                    "lines": ["Kofu: The wakame's in the pot, and now it's time for the main course!",
+                              "Kofu: I'm Kofu, Cascarrafa's Gym Leader. Let's make this battle a feast!"], "battle": {
+        "name": "Kofu", "class": "GYM_LEADER", "sprite": "kofu.png", "team": [976, 961, 740], "levels": [29, 29, 30],
+        "tera": [None, None, "WATER"], "badge_reward": "WATER", "is_boss_battle": True, "rewards": {"balls": 5, "TM022": 1},
+        "dialogue": {"player_won": ["Kofu: Now THAT was a full-course battle! I'm stuffed!",
+                                    "Kofu: Here's the Water Badge - and my TM, Chilling Water. You earned every bite!"],
+                     "player_lost": ["Kofu: Too soon out of the oven, kiddo! Come back when you're cooked through."]}}},
+    "paldea_youssef": {"flag": "pd_youssef", "heal": True,   # (the Navi base's gate: Atticus's friend tries to stop you, 12-07)
+                       "lines": ["Youssef: Hey! You're the one who sent that note? Atticus's crew isn't going down!",
+                                 "Youssef: You'll have to get past me first!"], "battle": {
+        "name": "Youssef", "class": "PKMN_TRAINER", "sprite": "b2_youngster.png", "team": [316, 944], "levels": [30, 31],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Youssef: Ugh... Fine, go in. But the crew won't make it easy!"],
+                     "player_lost": ["Youssef: Ha! Turn around and go home!"]}}},
+    "paldea_atticus": {"flag": "pd_atticus_1", "heal": True, "battle": {   # (the Navi Squad's boss, after the Star Barrage: 12-07)
+        "name": "Atticus", "class": "BOSS", "sprite": "atticus.png", "team": [435, 89, 966], "levels": [32, 32, 33], "is_boss_battle": True,
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Atticus: Alas... my verses falter.", "Atticus: Then hear the final stanza - Starmobile, rise!"],
+                     "player_lost": ["Atticus: The poem ends here. Return when your spirit is stronger."]}}},
+    "paldea_navi_starmobile": {"flag": "pd_atticus", "battle": {   # (his Starmobile, the Navi Squad's Revavroom, Tera Poison)
+        "name": "Navi Starmobile", "class": "POKEMON", "sprite": "mon:966", "team": [966], "levels": [32], "tera": ["POISON"],
+        "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM102": 1},
+        "dialogue": {"player_won": ["The Starmobile coughed out a cloud of smoke and stopped!", "Atticus: ...Defeated. The Navi Squad bows.",
+                                    "Atticus: Take Gunk Shot. Let it remind you of this day.",
+                                    "(Your phone buzzes.) Cassiopeia: The Poison crew's base is down. Three down, two to go."],
+                     "player_lost": ["Atticus: The poison lingers. Come again when you've recovered."]}}},
+    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
+        "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Great Tusk smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
+                     "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
+    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
+        "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
+                                    "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Arven: I'll mark the last Titan on your map. Thanks, really."],
+                     "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
+    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
+        "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Iron Treads smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
+                     "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
+    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
+        "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
+                                    "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Arven: I'll mark the last Titan on your map. Thanks, really."],
+                     "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
+    "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)
+                        "lines": ["Nemona: There you are! You're in Levincia, so I came running.",
+                                  "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"], "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [744, 921, 913], "levels": [21, 21, 22],
+        "team_choice": {"906": [744, 921, 913], "909": [744, 921, 907], "912": [744, 921, 910]},
+        "tera_choice": {"906": [None, None, "WATER"], "909": [None, None, "GRASS"], "912": [None, None, "FIRE"]},
+        "rewards": {"FULL_HEAL": 3},
+        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
+                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
+    "paldea_medali_santiago": {"flag": "pd_medali_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
+                               "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
+        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
+                                    "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
+                     "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
+    "paldea_medali_gisela": {"flag": "pd_medali_2", "heal": True,
+                             "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
+        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
+                     "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
+    "paldea_medali_adara": {"flag": "pd_medali_3", "heal": True,
+                            "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
+        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
+        "rewards": {"balls": 1},
+        "dialogue": {"player_won": ["Adara: You win. Look for a dark spot with stairs all around it - by the amphitheater."],
+                     "player_lost": ["Adara: Ha! The clue's mine!"]}}},
+    "paldea_larry": {"flag": "pd_larry", "heal": True,   # (Medali's Gym Leader at the Treasure Eatery, after the secret menu: 12-08)
+                     "lines": ["Larry: ...So you cracked the secret menu. Guess I'm working overtime.",
+                               "Larry: I'm Larry. Gym Leader, regular guy. Let's keep this simple."], "battle": {
+        "name": "Larry", "class": "GYM_LEADER", "sprite": "larry.png", "team": [775, 982, 398], "levels": [35, 35, 36],
+        "tera": [None, None, "NORMAL"], "badge_reward": "NORMAL", "is_boss_battle": True, "rewards": {"balls": 5, "TM025": 1},
+        "dialogue": {"player_won": ["Larry: Well. That's that. You beat a normal guy fair and square.",
+                                    "Larry: Here's the Normal Badge, and my TM, Facade. Now I can finally finish my lunch."],
+                     "player_lost": ["Larry: That's normal. Go rest up - the eatery's open all day."]}}},
+    "paldea_nemona_5": {"flag": "pd_nemona_5", "heal": True,   # (after Larry: Geeta watches Nemona's promised battle; 12-08)
+                        "lines": ["Nemona: Five Badges! Okay, that battle you promised me - right now!",
+                                  "Geeta: Don't mind me. I'll heal your team first. Show me what you can do."], "battle": {
+        "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [745, 704, 922, 914], "levels": [36, 36, 36, 37],
+        "team_choice": {"906": [745, 704, 922, 914], "909": [745, 704, 922, 908], "912": [745, 704, 922, 911]},
+        "tera_choice": {"906": [None, None, None, "WATER"], "909": [None, None, None, "GRASS"], "912": [None, None, None, "FIRE"]},
+        "rewards": {"TM171": 1},
+        "dialogue": {"player_won": ["Nemona: That was SO good! You're the best rival ever!",
+                                    "Geeta: Impressive. Take this - Tera Blast. It takes on your Tera Type when you Terastallize.",
+                                    "Geeta: I look forward to seeing you at the League."],
+                     "player_lost": ["Nemona: Yes! But wow, that was close. Again soon, okay?",
+                                     "Geeta: Take this Tera Blast TM anyway. I'll be watching."]}}},
+    "paldea_jacq_egg": {"flag": "pd_jacq_egg",   # (Jacq's call before the sixth Gym: a Lucky Egg; 12-08)
+                        "lines": ["Jacq: Hey, it's Mr. Jacq! Five Badges already? Here, take this for your next Gym.",
+                                  "Jacq: A Lucky Egg - whoever holds it earns extra experience."],
+                        "gift_item": {"LUCKY_EGG": 1}},
+    "paldea_ryme_tas": {"flag": "pd_ryme_1", "heal": True,   # (Montenevera's Gym Test: three Double Battles on Ryme's stage, 12-08)
+                        "lines": ["MC Sledge: First up on the mic: Gym Trainer Tas! Double Battle - let's go!"], "battle": {
+        "name": "Gym Trainer Tas", "class": "PKMN_TRAINER", "sprite": "b2_musician.png", "team": [353, 971], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["Tas: You dropped the beat on me! Next up!"],
+                     "player_lost": ["Tas: The crowd wants a better show. Try again!"]}}},
+    "paldea_ryme_lani": {"flag": "pd_ryme_2", "heal": True,
+                         "lines": ["MC Sledge: Round two! Gym Trainer Lani takes the stage!"], "battle": {
+        "name": "Gym Trainer Lani", "class": "PKMN_TRAINER", "sprite": "b2_guitarist.png", "team": [93, 200], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["Lani: Okay, you've got rhythm. One more!"],
+                     "player_lost": ["Lani: Off-key! Come back and try again."]}}},
+    "paldea_ryme_sledge": {"flag": "pd_ryme_3", "heal": True,
+                           "lines": ["MC Sledge: And last, it's me - MC Sledge! Show me your flow!"], "battle": {
+        "name": "Gym Trainer MC Sledge", "class": "PKMN_TRAINER", "sprite": "rocker.png", "team": [302, 426], "levels": [40, 40],
+        "rewards": {"balls": 1}, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["MC Sledge: That's a pass! Ryme's coming out - make some noise!"],
+                     "player_lost": ["MC Sledge: The crowd's not feeling it. Heal up and try again!"]}}},
+    "paldea_ryme": {"flag": "pd_ryme", "heal": True,   # (Montenevera's Gym Leader on her stage, a Double Battle: 12-08)
+                    "lines": ["Ryme: Yo, challenger! You passed the test, now it's time for the best!",
+                              "Ryme: I'm Ryme, and my Ghosts bring the beat. Let's battle, two on two!"], "battle": {
+        "name": "Ryme", "class": "GYM_LEADER", "sprite": "ryme.png", "team": [354, 778, 972, 849], "levels": [41, 41, 41, 42],
+        "tera": [None, None, None, "GHOST"], "badge_reward": "GHOST", "is_boss_battle": True, "rewards": {"balls": 5, "TM114": 1},
+        "battle_options": {"double": True, "crowd": True},
+        "dialogue": {"player_won": ["Ryme: That verse was fire! You earned this - the Ghost Badge.",
+                                    "Ryme: And my TM, Shadow Ball. Keep that rhythm going!"],
+                     "player_lost": ["Ryme: The show's over for now. Come back with a better beat!"]}}},
+    "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Grunt: Whaaat?! Some new kid just beat me?!"],
+                     "player_lost": ["Grunt: Heh. Stay outta Team Star's business, new kid."]}}},
+    "paldea_tera_orb": {"lines": ["Nemona: Here - your very own Tera Orb! I promised, didn't I?",
+                                  "Nemona: Let me see your partner... yep, its Tera Type is the same as its usual type."],
+                        "gift_item": {"TERA_ORB": 1}, "flag": "pd_tera_orb"},
+    "paldea_star_grunt_2": {"flag": "pd_star_2", "battle": {
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_m.png", "team": [734], "levels": [9],
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Grunt: Terastal?! No fair! We're outta here!"],
+                     "player_lost": ["Grunt: Ha! Team Star doesn't lose to new kids!"]}}},
+    "paldea_victory_road": {"lines": ["Nemona: That was Geeta - the Top Champion! \"La Primera\". Cool, strong... everything I "
+                                      "want to be.",
+                                      "Nemona: Hey - you should aim for Champion Rank too! Beat Paldea's eight Gyms, then "
+                                      "pass the Champion Assessment.",
+                                      "Nemona: I made Champion in the last Treasure Hunt. Now it's your turn!"],
+                            "flag": "pd_geeta"},
+    "paldea_path_of_legends": {"lines": ["Arven: Got a minute? I'm after Herba Mystica - five rare herbs that can heal "
+                                         "almost anything.",
+                                         "Arven: Each one's guarded by a Titan Pokemon. Huge ones. I'm not great at "
+                                         "battling... but together we could do it.",
+                                         "Arven: I'll mark the Titans' lairs on your map."],
+                               "gift_item": {"STARDUST": 1}, "flag": "pd_arven_cafe"},
+    "paldea_dorm_rest": {"lines": ["(You lie down on your bed. Your Pokemon curl up beside you...)",
+                                   "(Three days pass...)",
+                                   "(Ding-dong! \"Good morning, students! Today our independent study begins. All students "
+                                   "please gather in front of the Academy!\")"],
+                         "heal": True, "flag": "pd_rested"},
+})
+EVENTS.update({   # (Paldea pilot: the fall to the beach and the climb back up on the dragon's back)
+    "paldea_fall": {"lines": ["(The rope fence gives way!)", "(You tumble down the cliff and land on the sand far below...)"],
+                    "travel": "PALDEA_ROUTE_1", "land_floor": [0, 160, 54], "flag": "pd_fell"},
+    "paldea_climb": {"lines": ["(The dragon lowers itself so you can climb on...)",
+                               "(It bounds up the cliff face and sets you down at the top, by the lighthouse.)"],
+                     "travel": "INLET_GROTTO", "land_floor": [0, 73, 48], "flag": "pd_climbed"},
+})

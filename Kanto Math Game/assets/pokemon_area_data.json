@@ -112,13 +112,13 @@
     "JOURNAL_MISSIONS": [
       {
         "id": "m0a", "type": "MAIN", "text": "Professor Oak", "target": "PALLET_TOWN",
-        "desc": "Today your Pokemon journey begins! Head for Route 1, north of Pallet Town. Professor Oak won't let you into the tall grass without a Pokemon.",
+        "desc": "Today your Pokemon journey begins. Route 1 runs north of Pallet Town, but Professor Oak won't let anyone into the tall grass without a Pokemon.",
         "condition": { "required_region": "KANTO", "flag_not": "received_starter_kanto" }, "completed_flag": "kanto_oak_led",
         "steps": [{"at": [12, 1], "label": "Route 1", "done": "kanto_oak_led"}]
       },
       {
         "id": "m0a2", "type": "MAIN", "text": "Choose Your Pokemon", "target": "PALLET_TOWN",
-        "desc": "Professor Oak has three Pokemon in the Poke Balls on his lab table. Walk up to one and pick your first partner!",
+        "desc": "Professor Oak has three Pokemon in the Poke Balls on his lab table, and one of them will be your first partner.",
         "condition": { "required_region": "KANTO", "flag": "kanto_lab_intro", "flag_not": "received_starter_kanto" }, "completed_flag": "received_starter_kanto",
         "steps": [{"room": "lab", "at": [9, 4], "label": "Poke Ball", "done": "received_starter_kanto"}]
       },
@@ -129,7 +129,7 @@
       },
       {
         "id": "m0c", "type": "MAIN", "text": "A Pokedex", "target": "PALLET_TOWN",
-        "desc": "Take the parcel back to Professor Oak's lab in Pallet Town. He has something for you too!",
+        "desc": "The parcel is for Professor Oak, back at his lab in Pallet Town. He has something for you too.",
         "condition": { "required_region": "KANTO", "flag": "got_oaks_parcel", "flag_not": "received_pokedex_kanto" }, "completed_flag": "received_pokedex_kanto"
       },
       {
@@ -139,7 +139,7 @@
       },
       {
         "id": "m1b", "type": "MAIN", "text": "Through Viridian Forest", "target": "PEWTER_CITY",
-        "desc": "Pewter City lies north, past Route 2 and the winding paths of Viridian Forest. Bug Catchers hide among the trees!",
+        "desc": "Pewter City lies north, past Route 2 and the winding paths of Viridian Forest. Bug Catchers hide among the trees.",
         "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited_not": "PEWTER_CITY", "badges_less": 1 }, "completed_flag": "visited_PEWTER_CITY"
       },
       {
@@ -150,7 +150,7 @@
       },
       {"id": "m1", "type": "SIDE", "text": "Investigation at Viridian", "target": "VIRIDIAN_CITY", "desc": "Two strange characters hang around the locked Viridian Gym, and they're spoiling for a fight. Take them on whenever your team is ready.", "condition": {"start_region": "KANTO", "flag": "received_pokedex_kanto", "flag_not": "viridian_rocket_defeated"}, "completed_flag": "viridian_rocket_defeated", "steps": [{"at": [38, 10], "label": "Jessie and James", "done": "viridian_rocket_defeated"}]},
       {
-        "id": "m2", "type": "MAIN", "text": "Challenge Brock", "target": "PEWTER_CITY", "completed_badge": "BOULDER", "desc": "Head north through Route 2 and Viridian Forest to reach Pewter City. Earn your first badge from Brock, the rock-solid Gym Leader!",
+        "id": "m2", "type": "MAIN", "text": "Challenge Brock", "target": "PEWTER_CITY", "completed_badge": "BOULDER", "desc": "North through Route 2 and Viridian Forest lies Pewter City, where Brock, the rock-solid Gym Leader, gives out the first badge.",
         "condition": { "start_region": "KANTO", "flag": "received_pokedex_kanto", "visited": "PEWTER_CITY", "badges_less": 1 }
       },
       {
@@ -158,7 +158,7 @@
         "condition": { "badges_min": 1, "visited_not": "CERULEAN_CITY" }
       },
       {
-        "id": "m4", "type": "MAIN", "text": "The Cascade Badge", "target": "CERULEAN_CITY", "completed_badge": "CASCADE", "desc": "Challenge Misty at the Cerulean City Gym. You might need to visit her friend on Route 25 first!",
+        "id": "m4", "type": "MAIN", "text": "The Cascade Badge", "target": "CERULEAN_CITY", "completed_badge": "CASCADE", "desc": "Misty leads the Cerulean City Gym. Her friend on Route 25 may be worth a visit first.",
         "condition": { "visited": "CERULEAN_CITY", "badges_less": 2 }
       },
       {
@@ -171,12 +171,12 @@
         "condition": {"visited": "CERULEAN_CITY", "flag_not": "got_ss_ticket_bill"}, "completed_flag": "got_ss_ticket_bill"
       },
       {
-        "id": "m6", "type": "MAIN", "text": "The Thunder Badge", "target": "VERMILLION_CITY", "completed_badge": "THUNDER", "desc": "Challenge Lt. Surge at the Vermilion City Gym. His Electric-type Pokémon are lightning fast!",
+        "id": "m6", "type": "MAIN", "text": "The Thunder Badge", "target": "VERMILLION_CITY", "completed_badge": "THUNDER", "desc": "Lt. Surge leads the Vermilion City Gym. His Electric-type Pokémon are lightning fast.",
         "condition": { "visited": "VERMILLION_CITY", "badges_less": 3 }
       },
       {
         "id": "k_ssanne", "type": "MAIN", "text": "The S.S. Anne", "target": "KANTO_SS_ANNE",
-        "desc": "A small tree blocks the way to Vermilion's Gym, and only Cut can clear it. The S.S. Anne is docked at the harbour at the south end of town: show your S.S. Ticket and go aboard. The Captain's cabin is at the back of the ship, up on 2F. He's seasick! Help him out and he'll give you HM Cut. Teach it to a Pokémon from the Bag, and hurry: the ship sails once you leave.",
+        "desc": "A small tree blocks the way to Vermilion's Gym, and only Cut can clear it. The S.S. Anne is docked at the harbour at the south end of town, and the S.S. Ticket gets you aboard. The Captain's cabin is at the back of the ship, up on 2F, and he's seasick. He keeps HM Cut, which can be taught from the Bag. The ship sails once you leave.",
         "condition": {"visited": "VERMILLION_CITY", "flag": "got_ss_ticket_bill", "item_not": "HM_CUT"}, "completed_flag": "got_hm_cut_kanto", "steps": [{"room": "captain", "at": [5, 4], "label": "Captain", "done": "got_hm_cut_kanto"}]
       },
       {
@@ -194,7 +194,7 @@
       {"id": "k_power", "type": "SIDE", "text": "Lights Out in Lavender", "target": "POWER_PLANT", "desc": "The lights are out in Lavender. Down the channel on Route 10, the Power Plant's generator has gone quiet, and the manager can't fix it alone.", "condition": {"visited": "LAVENDER_TOWN", "flag_not": "power_plant_fixed"}},
 
       {
-        "id": "m9", "type": "MAIN", "text": "The Rainbow Badge", "target": "CELADON_CITY", "completed_badge": "RAINBOW", "desc": "Travel west through Route 8 and Route 7 to reach Celadon City. Challenge Erika for the Rainbow Badge!",
+        "id": "m9", "type": "MAIN", "text": "The Rainbow Badge", "target": "CELADON_CITY", "completed_badge": "RAINBOW", "desc": "West through Route 8 and Route 7 lies Celadon City, where Erika keeps the Rainbow Badge.",
         "condition": { "visited": "CELADON_CITY", "badges_less": 4 }
       },
       {
@@ -210,22 +210,22 @@
       },
       {
         "id": "m10", "type": "MAIN", "text": "Journey to Fuchsia", "target": "FUCHSIA_CITY",
-        "steps": [{"area": "KANTO_ROUTE_12", "floor": 0, "at": [14, 70], "label": "Snorlax", "done": "KANTO_ROUTE_12_boss_defeated"}], "desc": "Travel south to Fuchsia City. A Snorlax sleeps across Route 12, south of Lavender Town: wake it with the Poke Flute, then follow Routes 12 to 15. With a Bicycle, Cycling Road (Routes 16-18) is the fast way!",
+        "steps": [{"area": "KANTO_ROUTE_12", "floor": 0, "at": [14, 70], "label": "Snorlax", "done": "KANTO_ROUTE_12_boss_defeated"}], "desc": "Fuchsia City is south. A Snorlax sleeps across Route 12, south of Lavender Town, and only the Poke Flute will wake it; Routes 12 to 15 follow. With a Bicycle, Cycling Road (Routes 16-18) is the fast way.",
         "condition": { "badges_min": 4, "visited_not": "FUCHSIA_CITY", "item": "POKE_FLUTE" }
       },
       {
-        "id": "m11", "type": "MAIN", "text": "The Soul Badge", "target": "FUCHSIA_CITY", "completed_badge": "SOUL", "desc": "Challenge Koga at the Fuchsia City Gym. His poison and traps are legendary!",
+        "id": "m11", "type": "MAIN", "text": "The Soul Badge", "target": "FUCHSIA_CITY", "completed_badge": "SOUL", "desc": "Koga leads the Fuchsia City Gym. His poison and traps are legendary.",
         "condition": { "visited": "FUCHSIA_CITY", "badges_less": 5 }
       },
       {
         "id": "k_tea", "type": "MAIN", "text": "A Drink for the Guards", "target": "CELADON_CITY",
-        "desc": "The guards at Saffron City's gates won't let anyone by: they're parched! An old woman in Celadon Mansion, the tall building in the north of Celadon City, will give you some Tea. Bring it to any of Saffron's four gatehouses and the guard will let you through.",
+        "desc": "The guards at Saffron City's gates won't let anyone by: they're parched. An old woman in Celadon Mansion, the tall building in the north of Celadon City, has some Tea, and any of Saffron's four gatehouses will open for it.",
         "condition": {"badges_min": 5, "item_not": "TEA", "flag_not": "silph_co_cleared"}, "completed_flag": "got_tea",
         "steps": [{"room": "mansion", "at": [2, 9], "label": "Tea", "done": "got_tea"}]
       },
       {
         "id": "k_teeth", "type": "MAIN", "text": "The Warden's Teeth", "target": "FUCHSIA_CITY",
-        "desc": "The Safari Zone's Warden has lost his Gold Teeth and can't talk! They're lying in the Safari Zone's west area. Take them back to his house in Fuchsia City and he'll give you HM Strength. You'll need it for the boulders of Victory Road.",
+        "desc": "The Safari Zone's Warden has lost his Gold Teeth and can't talk. They're lying in the Safari Zone's west area, and his house is in Fuchsia City. He keeps HM Strength, and Victory Road's boulders won't move without it.",
         "condition": {"badges_min": 5, "visited": "FUCHSIA_CITY", "item_not": "HM_STRENGTH"}, "completed_flag": "got_hm_strength_kanto",
         "steps": [{"area": "SAFARI_ZONE", "floor": 0, "at": [28, 56], "label": "Gold Teeth", "done": {"any": ["has_item:GOLD_TEETH", "got_hm_strength_kanto"]}},
                   {"area": "FUCHSIA_CITY", "room": "warden", "at": [3, 5], "label": "Warden", "done": "got_hm_strength_kanto"}]
@@ -243,23 +243,23 @@
       },
       {
         "id": "s_silph2", "type": "MAIN", "text": "Silph Co. Takeover: the Boardroom", "target": "SILPH_CITY",
-        "desc": "You have the Card Key! Go back down to 3F and open the locked door in the middle of the floor. The warp pad behind it carries you straight up to 7F, where {rival_name} is waiting. Step on the warp pad in that same room to reach 11F, then follow the corridor around to the boardroom: Giovanni, Team Rocket's boss, is holding the President there. Beat him to free Silph Co.",
+        "desc": "The Card Key opens the locked door in the middle of 3F. The warp pad behind it goes straight up to 7F, where {rival_name} is waiting, and the pad in that same room reaches 11F. The corridor there runs around to the boardroom, where Giovanni, Team Rocket's boss, is holding the President.",
         "condition": { "flag": "got_card_key", "flag_not": "silph_co_cleared" }, "completed_flag": "silph_co_cleared",
         "steps": [{ "floor": 10, "at": [6, 11], "label": "Giovanni", "done": "silph_co_cleared" }]
       },
       {
         "id": "s_silph3", "type": "MAIN", "text": "Silph Co. Takeover: the President", "target": "SILPH_CITY",
-        "desc": "Silph Co. is free! The President is in his boardroom on 11F and wants to thank you. (The quick way up: the warp pad behind 3F's middle door to 7F, then 7F's pad to 11F.) While you're in the building, a worker in 7F's locked room has a gift for you too.",
+        "desc": "Silph Co. is free. The President is in his boardroom on 11F and wants to thank you. (The quick way up: the warp pad behind 3F's middle door to 7F, then 7F's pad to 11F.) A worker in 7F's locked room has a gift for you too.",
         "condition": { "flag": "silph_co_cleared" }, "completed_flag": "received_silph_reward",
         "steps": [{ "floor": 10, "at": [9, 9], "label": "President", "done": "received_silph_reward" }]
       },
       {
-        "id": "m12", "type": "MAIN", "text": "The Marsh Badge", "target": "SAFFRON_CITY", "completed_badge": "MARSH", "desc": "Now that Saffron City is accessible, challenge Sabrina at the Saffron Gym for your sixth badge!",
+        "id": "m12", "type": "MAIN", "text": "The Marsh Badge", "target": "SAFFRON_CITY", "completed_badge": "MARSH", "desc": "Saffron City is open at last. Sabrina, the Saffron Gym Leader, holds the sixth badge.",
         "condition": { "badges_min": 5, "badges_less": 6, "flag": ["silph_co_cleared", "received_silph_reward"] }
       },
       {"id": "m13", "type": "MAIN", "text": "Seafoam and Volcanoes", "target": "CINNABAR_ISLAND", "desc": "Surf to Cinnabar Island: south from Pallet Town down Route 21, or from Fuchsia west along Routes 19 and 20, past the Seafoam Islands.", "condition": {"badges_min": 6, "visited_not": "CINNABAR_ISLAND"}},
       {
-        "id": "m14", "type": "MAIN", "text": "The Volcano Badge", "target": "CINNABAR_ISLAND", "completed_badge": "VOLCANO", "desc": "Challenge Blaine at the Cinnabar Island Gym. Only a burning math spirit can win here! Inside, answer the quiz machines' questions: each right answer opens the next gate on the way to Blaine.",
+        "id": "m14", "type": "MAIN", "text": "The Volcano Badge", "target": "CINNABAR_ISLAND", "completed_badge": "VOLCANO", "desc": "Blaine leads the Cinnabar Island Gym, where only a burning math spirit can win. Inside, quiz machines guard the gates: each right answer opens the next one on the way to Blaine.",
         "condition": { "visited": "CINNABAR_ISLAND", "badges_less": 7 }
       },
       {
@@ -268,11 +268,11 @@
         "condition": {"visited": "CINNABAR_ISLAND", "badges_min": 6, "flag_not": "got_secret_key"}, "completed_flag": "got_secret_key"
       },
       {
-        "id": "m15", "type": "MAIN", "text": "The Final Badge", "target": "VIRIDIAN_CITY", "completed_badge": "EARTH", "desc": "The Viridian Gym Leader has finally returned. Head back to Viridian City to earn your final badge!",
+        "id": "m15", "type": "MAIN", "text": "The Final Badge", "target": "VIRIDIAN_CITY", "completed_badge": "EARTH", "desc": "The Viridian Gym Leader has finally returned, and the final badge waits back in Viridian City.",
         "condition": { "badges_min": 7, "badges_less": 8 }
       },
       {
-        "id": "m16", "type": "MAIN", "text": "Become the Champion", "target": "INDIGO_PLATEAU", "desc": "With 8 badges, travel west from Viridian through Victory Road: push its boulders onto the floor switches with Strength. The Elite Four awaits at the Indigo Plateau!",
+        "id": "m16", "type": "MAIN", "text": "Become the Champion", "target": "INDIGO_PLATEAU", "desc": "With 8 badges, Victory Road opens west of Viridian. Its boulders need Strength to push onto the floor switches, and the Elite Four wait at the Indigo Plateau.",
         "condition": { "badges_min": 8, "flag_not": "beat_champion", "item": "HM_STRENGTH" }
       },
       {
