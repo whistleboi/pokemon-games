@@ -147,3 +147,14 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - East Province Area One is the biggest map so far (828 x 674). Its in-game entry is measured in the build notes (paldea2/batch4/BATCH4_BUILD.md).
 - Levincia walks on the city's own collision (svcity, like Mesagoza). Land with no city model on it is walked on the terrain, over the bay's 18.9 m sheet. Check in game: the north-west hills behind the city (under trees and hedges, left shut), the west beach patch (not joined to the streets), and the court's walk height (43.9 m against the event spot's 45.2).
 - Zapapico's terrace walls and cliffs and the Schedar base's ledges stand 3-7 m over the walk floor (1,279 and 678 tiles). Flagged to region-paldea, not changed. Verify in game whether any are terraces to walk on top of.
+
+## Batch 4 story (region-paldea, 12-07)
+- Iono's Gym Test: you walk up to Mr. Walksabout and talk to him in each round's crowd. In Scarlet you point a cursor at a camera feed. There's no Give Up and no wrong-pick count. The stream window's chat lines and hints are ours (the file's pop-up texts are empty in this copy).
+- Mr. Walksabout uses the kx_gentleman walking sheet (no sprite for Clavell's disguise). In round 3 he stands on the quay below the bridge, because the file's boat isn't built.
+- The crowd Pokemon have no species in the file: ours are Pichu, Mareep, Shinx, Wattrel, Tadbulb and Pawmi. Crowd looks are mapped from the file's townsfolk kinds to our sheets.
+- The file has four fan trainers, but the test has two fan battles. We use gym_denki_02 (Tynamo, Flaaffy) after round 1 and gym_denki_04 (Magnemite, Dedenne) after round 2. Luxio's and Pincurchin's fans aren't used.
+- Iono: Wattrel, Bellibolt and Luxio 23, Mismagius 24 (Tera Electric), with 5 Poke Balls and TM048 Volt Switch. Moves are level-up moves. Her mid-battle chat and the three-way intro choice are lines only.
+- Mela: Torkoal Lv27, then the Starmobile as Revavroom Lv27 (Tera Fire). Her levels and TM038 Flame Charge are from memory, not the file; check them. She and the grunts use the kx_punk_f walking sheet.
+- The Schedar Star Barrage: the file's first-visit numbers (30 Pokemon, Lv15-20, weighted by the Fire crew's slots, drawn once in a fixed order), with ten minutes as before.
+- Orthworm: two battles at the file's nushi_hagane spots (Lv29, then Lv29 with a +1 Defense/Sp. Def aura). The level and aura aren't checked against the file. The chase as it tunnels and the den's wall aren't built.
+- Shops (Jordan 12-07): every food and shop door opens into a shared room of its kind (a_com_sandwich01, a_t06_g10, a_sch_shop01), being built by paldea-2. Meals will give a short Meal-Power buff, which isn't built yet. Fronts with no door in the file stay shut.

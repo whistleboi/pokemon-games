@@ -1190,6 +1190,138 @@ _add(WN, *ARVEN_SKY, [
     _say("Arven", "Arven: Two Herba Mystica down. Mabosstiff's getting stronger every day - thanks.", _look=ARVEN,
          condition=["pd_bombirdier"])])
 
+# ---- Batch 4 story (12-07): Iono's Gym Test in Levincia, on her livestream (the map's "stream", stream_overlay.py). Scarlet's
+# file (paldea2/batch4/IONO_STREAM.md): three rounds of finding "Mr. Walksabout" (Director Clavell in disguise) in a crowd,
+# each round somewhere else in town; after rounds 1 and 2 one of her fans battles you. Here you walk the crowd and talk to
+# him (the file points a cursor at a camera feed). The crowd Pokemon have no species in the file - ours, Electric types of
+# the area; his disguise sheet and the round-3 boat (he stands on the quay below the bridge) are on the skip list.
+_B4 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_batch4_spots.json"), encoding="utf-8"))
+_IO = _B4["LEVINCIA"]
+IONO_COURT = tuple(_IO["iono"]["stand"])
+WALKSABOUT = "sheet:kx_gentleman.png"
+WALKSABOUT_FLAGS = ["pd_walksabout_1", "pd_walksabout_2", "pd_walksabout_3"]
+_CROWD = {"childf": "kx_lass", "infantf": "kx_lass", "youthm": "kx_teenager", "youthf": "kx_beauty", "adultm": "kx_man_1",
+          "adultf": "kx_woman", "middlem": "kx_man_2", "middlef": "kx_woman_1", "ol": "kx_lady", "backpacker": "pd_backpacker",
+          "s_youthm": "kx_schoolboy", "s_youthf": "kx_schoolgirl"}
+_DECOYS = [172, 179, 403, 940, 938, 921]   # (Pichu, Mareep, Shinx, Wattrel, Tadbulb, Pawmi)
+_NOPE = ["Iono: Bzzt! That's not him. Look again!", "Iono: Nope, wrong person! Chat's laughing at you!",
+         "Iono: Not him! Mr. Walksabout's still hiding somewhere close."]
+_ROUND_ON = [["pd_iono_signup", "not:pd_walksabout_1"], ["pd_walksabout_1", "not:pd_walksabout_2"],
+             ["pd_walksabout_2", "not:pd_walksabout_3"]]
+for _r, _on in enumerate(_ROUND_ON):
+    _rd = _IO["rounds"]["round_%d" % (_r + 1)]
+    for _j, _pp in enumerate(_rd["people"]):
+        _sh = _CROWD.get(_pp["look"].split("_", 1)[1], "kx_man")
+        _add(LV, *_pp["stand"], [_say("Passerby", "Passerby: Oh! Am I on Iono's stream?", _NOPE[_j % 3],
+                                      _look="sheet:%s.png" % _sh, no_tag=True, condition=list(_on))])
+    for _j, _pk in enumerate(_rd["pokemon"]):
+        _sp = _DECOYS[(_j + _r * 2) % len(_DECOYS)]
+        _add(LV, *_pk["stand"], [_say("Pokemon", "(It's someone's Pokemon, enjoying the crowd.)", _NOPE[(_j + 1) % 3],
+                                      _look="mon:%d" % _sp, no_tag=True, condition=list(_on))])
+    _wk = _rd["walksabout"]["stand"]
+    if _r < 2:
+        _add(LV, *_wk, [_ev("Passerby", WALKSABOUT, "paldea_iono_fan_%d" % (_r + 1), _on, no_tag=True)])
+    else:
+        _add(LV, *_wk, [{"text": "Passerby", "action": "EVENT", "_look": WALKSABOUT, "no_tag": True, "condition": list(_on),
+                         "event": {"lines": ["Mr. Walksabout: Well spotted! Down here by the water, too.",
+                                             "Mr. Walksabout: Good luck finding your treasure!",
+                                             "Iono: That's all three! My subscriber count's soaring!",
+                                             "Iono: Head back to the Gym lobby, and then it's you and me on the court!"],
+                                   "flag": "pd_walksabout_3"}}])
+LV["stream"] = {
+    "while": ["pd_iono_signup"], "until": "pd_iono_test", "title": "Iono's Hide-and-Seek!", "host": "Iono",
+    "host_sprite": "iono.png", "flags": WALKSABOUT_FLAGS, "need": 3,
+    "hints": ["Round 1: he's in the plaza outside the Gym. Find the gentleman trying very hard to look ordinary!",
+              "Round 2: scene change! He's in the crowd by the Pokemon Center up north.",
+              "Round 3: the battle court on the bridge. He's not on the court... try down by the water!"],
+    "chat": [["ZapFan", "IONO!! hi from Mesagoza"], ["mareep_mom", "where is he where is he"],
+             ["voltz", "check the guy by the fountain lol"], ["LevinciaLad", "first time watching, this is great"],
+             ["bellibolt4ever", "he's always so well hidden"], ["kilowatt", "challenger looks nervous haha"],
+             ["NoodleCat", "Iono your hair is amazing today"], ["Spark_77", "chat stop giving hints!!"]],
+    "found_chat": [["ZapFan", "FOUND HIM"], ["voltz", "no way, so fast!"], ["kilowatt", "GG challenger"]],
+    "done": "All found! Go back to the Gym lobby for the real battle."}
+_add(LV["rooms"]["gym"], 15, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_iono_signup"], "event": {
+        "lines": ["Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
+                  "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
+                  "Receptionist: Head outside - the stream's about to start!"],
+        "flag": "pd_iono_signup"}},
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_iono_signup", "not:pd_iono_test"],
+     "event": {"stages": [{"flag": "pd_iono_test", "requires": WALKSABOUT_FLAGS, "lines": [
+         "Receptionist: Congratulations, you've passed the Gym Test! The viewers loved it.",
+         "Receptionist: Iono's waiting for you on the battle court on the bridge."]}],
+         "done": ["Receptionist: Find Mr. Walksabout three times on Iono's stream, then come back here."]}},
+    _say("Receptionist", "Receptionist: Iono's on the battle court on the bridge. Good luck!", _look=CLERK,
+         condition=["pd_iono_test"])])
+_add(LV, *IONO_COURT, [
+    _say("Iono", "Iono: Hiya! Wanna battle me? Sign up at the Gym lobby and pass my stream test first!",
+         _look="sheet:pd_iono.png", condition=["not:pd_iono_test"]),
+    _ev("Iono", "sheet:pd_iono.png", "paldea_iono", ["pd_iono_test", "not:pd_iono"]),
+    _say("Iono", "Iono: That battle got SO many views! Come back anytime, okay?", _look="sheet:pd_iono.png",
+         condition=["pd_iono"])])
+# The Schedar base: Team Star's Fire crew (East Province Area Three's own map, Jordan 12-07). Once Cassiopeia's called, a
+# grunt at either gate starts the Star Barrage (the file's first visit: 30 of the base's Pokemon, Lv15-20, ten minutes),
+# then Mela comes out and battles you, and her Starmobile (Revavroom, Tera Fire) after - TM038 Flame Charge.
+_BF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_star_barrage_fire.json"), encoding="utf-8"))
+_lvf = next(l for l in _BF["levels"] if l["ajitoDifficultEnum"] == 0)
+_rng = __import__("random").Random(20231119)
+_bag = [sp["national"] for sp in _BF["species"] for _ in range(sp["slots"])]
+SCHEDAR_POOL = [[_bag.pop(_rng.randrange(len(_bag))), _rng.randint(_lvf["minPokemonLv"], _lvf["maxPokemonLv"])]
+                for _ in range(_lvf["clearPokemonNum"])]
+SCHEDAR_BARRAGE = {"count": _lvf["clearPokemonNum"], "seconds": 600, "pool": SCHEDAR_POOL, "flag": "pd_schedar_barrage",
+                   "win": ["Star Barrage cleared! Every Pokemon in the base is down!", "Grunt: Boss Mela's gonna be furious..."],
+                   "lose": ["Time's up! The base's Pokemon scattered back inside.", "Grunt: Too slow! Come back with more fire!"]}
+_SCH = {k: tuple(v["stand"]) for k, v in _B4["SCHEDAR_BASE"].items() if v["stand"] and v["map"] == "SCHEDAR_BASE"}
+MELA_SPOT = _SCH["event_npc_ajito_honoo_030_honoo_boss"]
+for _g, (_gr, _pl) in enumerate(((_SCH["event_npc_ajito_honoo_010_sitappa_d"], _SCH["event_pos_ajito_honoo_010_player"]),
+                                 (_SCH["event_npc_ajito_honoo_010_sitappa_d2"], _SCH["event_pos_ajito_honoo_010_player2"]))):
+    _add(SC, *_gr, [
+        _say("Team Star Grunt", "Grunt: This is the Schedar Squad's base. Get lost before you get burned!", _look="sheet:kx_punk_f.png",
+             condition=["not:pd_cassiopeia_1"]),
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+         "condition": ["pd_cassiopeia_1", "not:pd_schedar_barrage"], "event": {
+             "lines": ["Grunt: You're here to raid us? Then it's a Star Barrage!",
+                       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"],
+             "barrage": SCHEDAR_BARRAGE}},
+        _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:kx_punk_f.png", condition=["pd_schedar_barrage"])])
+_MP = _SCH["event_pos_ajito_honoo_030_player"]
+SC.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_schedar_barrage", "not:pd_mela_1"], "flag": "pd_mela_1_on",
+     "cast": [_cast(SC, "kx_punk_f.png", MELA_SPOT,
+                    ["Mela: So you're the one who torched my whole crew.",
+                     "Mela: I'm Mela, boss of the Schedar Squad. Let's see if you can handle real fire!"],
+                    stay=True, then="event:paldea_mela")]},
+    {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_mela_1", "not:pd_mela"], "flag": "pd_mela_2_on",
+     "cast": [_cast(SC, "kx_punk_f.png", MELA_SPOT, ["Mela: Starmobile, full throttle!"], stay=True,
+                    then="event:paldea_schedar_starmobile")]}])
+_add(SC, *MELA_SPOT, [
+    _ev("Mela", "sheet:kx_punk_f.png", "paldea_mela", ["pd_schedar_barrage", "not:pd_mela_1"]),
+    _ev("Mela", "sheet:kx_punk_f.png", "paldea_schedar_starmobile", ["pd_mela_1", "not:pd_mela"]),
+    _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:kx_punk_f.png",
+         condition=["pd_mela"])])
+# The Lurking Steel Titan: Orthworm, with Arven (East Province Area Three; Scarlet's nushi_hagane spots). It fights in the
+# valley, tunnels off to its den, eats the Herba Mystica there and fights again stronger.
+_OW = {k: tuple(v["stand"]) for k, v in _B4["EAST_THREE"].items() if v["stand"]}
+ORTHWORM_ONE, ORTHWORM_TWO = _OW["nushi_first_battle_point"], _OW["nushi_hagane_fp_1048_020"]
+ARVEN_STEEL = _OW["npc_event_nushi_hagane_030_friend"]
+E3.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(E3, *ORTHWORM_ONE, 4)}, "condition": ["pd_treasure_hunt", "not:pd_orthworm_1"],
+     "flag": "pd_orthworm_1_on",
+     "cast": [_cast(E3, "pd_arven.png", _OW["nushi_hagane_trigger_in"],
+                    ["Arven: There - something huge just moved under the sand!",
+                     "Arven: That's the Lurking Steel Titan, Orthworm. Here it comes!"],
+                    stay=True, then="event:paldea_orthworm_1")]},
+    {"trigger": {"zone": _zone(E3, *ORTHWORM_TWO, 3)}, "condition": ["pd_orthworm_1", "not:pd_orthworm"],
+     "flag": "pd_orthworm_2_on",
+     "cast": [_cast(E3, "pd_arven.png", ARVEN_STEEL,
+                    ["Arven: Its den - and a Herba Mystica!",
+                     "Arven: It's eating it! Orthworm's glowing - get ready!"],
+                    stay=True, then="event:paldea_orthworm_2")]},
+])
+_add(E3, *ARVEN_STEEL, [
+    _ev("Arven", ARVEN, "paldea_orthworm_2", ["pd_orthworm_1", "not:pd_orthworm"]),
+    _say("Arven", "Arven: Three Herba Mystica. Mabosstiff's tail is wagging again!", _look=ARVEN,
+         condition=["pd_orthworm"])])
 # ---- Batch 1 content (paldea-2)
 # Scarlet's own trainers, item balls and hidden items, from paldea_content.json (kanto_handoff/paldea_rom_tools/
 # paldea_content.py: the world_trainer / world_item / c01_item scenes, trdata, common/trmsg and the hidden-item stream).

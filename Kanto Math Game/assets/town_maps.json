@@ -2771221,18 +2771221,18 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccc..............c......c....^cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc.........................ccccccccccccccccccccc.N.......c..c..cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc........................ccccccccccccccccccccccccccc...cccccc.cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc............c.NN........ccccccccccccccccccccccccccc...cccccc.ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc...........c.....c......ccccccccccccccccccccccccccc...cccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc..............NNc........cccccccccccccccccccccccccc...cccccc.cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc.................c.....cccc..cccccccccccccccccccccc...cccccc.ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc..........N.c.NN........ccccccccccccccccccccccccccc...cccccc.ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc.........NNc.NN..c......ccccccccccccccccccccccccccc...cccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc.............NNNcN.......cccccccccccccccccccccccccc...cccccc.cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc............NN...c.....cccc..cccccccccccccccccccccc...cccccc.ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc......................c....c.cccccccccccccccccccccc.....ccc.ccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc.c....................c.......ccccccccccccccccccccc............c..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc......................c...c..cccccccccccccccccccccc............c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc.......................ccc.....ccccccc.cccccccccccc...........cc..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc.......................................cccccccccccc...........ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..cccccc....................................c.......c.cccc..............c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..c...cc......................................................ccccc....cc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..c..ccc......................................................cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc............N....N....c...c..cccccccccccccccccccccc............c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc............N....NN....ccc.....ccccccc.cccccccccccc...........cc..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc..................NN...................cccccccccccc...........ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..cccccc............N.......................c.......c.cccc..............c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..c...cc............N....NN...................................ccccc....cc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..c..ccc..................N...................................cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.....ccc.....................................................ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc..c...cc......................................................ccc..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................c............................cc...c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2771276,7 +2771276,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.............................................c..ccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc...................cccccc.c..................cc.cccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccc.cc.ccc.................ccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccc....cccccc...............ccccccccccccccccccccccccccccccccccccc.c..................................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccc....cccccc.N.............ccccccccccccccccccccccccccccccccccccc.c..................................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccc.ccccccccccc..............cccccccccccccccccccccccccccccccccccc...ccc.................................ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc....cccc..c.............................ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccc....ccc...Ncccccccc.....................ccccc",
@@ -2771294,21 +2771294,21 @@
    "cccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc.....Nccccccccccccccccccccc........ccccccccccccccccccccc.....c...........c............c...c............cccccc",
    "cccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccc..........cccccccccccccccccccc........cccccccccccccccccccc......cc.........c................c............cccccc",
    "cccccccccccccccccccccccccccccccccccc.........cccccccccccccccccc.............ccccccccccccccccccc........ccccccccccccccccccc........c.........c................c....c......ccccccc",
-   "ccccccccccccccccccccccccccccccccccc.........cccccccccccccccccc...............cccccccccccccccccc........ccccccccccccccccccc..........c.......c...............c............ccccccc",
+   "ccccccccccccccccccccccccccccccccccc.........cccccccccccccccccc............N..cccccccccccccccccc........ccccccccccccccccccc..........c.......c...............c............ccccccc",
    "ccccccccccccccccccccccccccccccccccc..........ccccccccccccccccc................ccccccccccccccccc.........ccccccccccccccccc..........ccc......c...............c.....c......ccccccc",
-   "ccccccccccccccccccccccccccccccccccc.c...............ccccccccc.................cccccccccccccccccc........ccccccccccccccccc..........cccc...................ccc............ccccccc",
+   "ccccccccccccccccccccccccccccccccccc.c...............ccccccccc................Ncccccccccccccccccc........ccccccccccccccccc..........cccc...................ccc............ccccccc",
    "ccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccc........cccccccccccccccccc..........cc.....cc...........ccccc............ccccccc",
-   "ccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccc........cccccccccccccccc.c.................ccccccccc..ccccccc...c........ccccccc",
+   "ccccccccccccccccccccccccccccccccccc...................................N........ccccccccccccccccc........cccccccccccccccc.c.................ccccccccc..ccccccc...c........ccccccc",
    "ccccccccccccccccccccccccccccccccccc........c...................................ccccccccccccccccc........cccccccccccccccc...........................cccccccccc............ccccccc",
-   "ccccccccccccccccccccccccccccccccccc........c.......................................ccccccccccccc.......ccccccccccccccccc...................................cc............ccccccc",
-   "cccccccccccccccccccccccccccccccccccc.......ccccccccc.....ccc...............................ccccc.......cccccccccccccccc.................................................cccccccc",
-   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccc...........................................cccccccccccccccc.................................................cccccccc",
+   "ccccccccccccccccccccccccccccccccccc........c....................N...N..............ccccccccccccc.......ccccccccccccccccc...................................cc............ccccccc",
+   "cccccccccccccccccccccccccccccccccccc.......ccccccccc.....ccc...........N..N..N.............ccccc.......cccccccccccccccc.................................................cccccccc",
+   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccc.................N.........................cccccccccccccccc.................................................cccccccc",
    "cccccccccccccccccccccccccccccccccccc........ccccccccccccccccc..........................................cccccccccccccccc.................................................cccccccc",
    "cccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.................cccccccc.................ccccccccccccccc...................cccccccccc.....................cccccccc",
-   "ccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc.................cccccccccccccccc.........ccccccccccccccc...................c.........ccccccc..............cccccccc",
-   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccc...............cccccccccccccccccc........ccccccccccccccc...................c...............c..............cccccccc",
-   "ccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccc.............ccccccccccccccccccc........cccccccccccccc....................c...............c..............cccccccc",
-   "ccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccc...........cccccccccccccccccccc........cccccccccccccc...................c................c..............cccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc...............N.cccccccccccccccc.........ccccccccccccccc...................c.........ccccccc..............cccccccc",
+   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccc.............N.cccccccccccccccccc........ccccccccccccccc...................c...............c..............cccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccc.N...........ccccccccccccccccccc........cccccccccccccc....................c...............c..............cccccccc",
+   "ccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccc.N......N..cccccccccccccccccccc........cccccccccccccc...................c................c..............cccccccc",
    "ccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccc.......ccccccccccccccccccccc........ccccccccccccccc...................c................c............cccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccc....................................c.............ccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccc...................c................c....c.c......ccccccccc",
@@ -2771336,30 +2771336,30 @@
    "cccccccccccccccccccccccccccccccccc^cccccc.............cccc..........................cccccccccccccccccccccccccccccc......c........................cccccc......c......cccccccccccc",
    "cccccccccccccccccccccccccccccccccc.cccccc...........cccccccccc...............cc......ccc.cccc.ccccccccccccccccccccc.....c...........................................cccccccccccc",
    "ccccccccccccccccccccccccccccccccc^Ncccccc.............cccccc..ccccccccccccccc.c.....c.......c.ccc.ccccccccccccccccc.........c................................c......cccccccccccc",
-   "cccccccccccccccccccccccccccccccccc.cccccc.............cccccc.cc........cccccc.c......c.............cccccccccccccccc.................................................cccccccccccc",
-   "ccccccccccccccccccccccccccccccccc^.c...cc............ccccccc.....N.....cccccc.cc.....c.............cccccccccccccccc..................ccccc...c......................cccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.cccccc............Ncccccc.cc........cccccc.c......c.............cccccccccccccccc.................................................cccccccccccc",
+   "ccccccccccccccccccccccccccccccccc^.c...cc....NN......ccccccc.....N.....cccccc.cc.....c.............cccccccccccccccc..................ccccc...c......................cccccccccccc",
    "ccccccccccccccccccccccccccccccccc^....ccc............cccccc............cccccc..c...........c.N.....cNccccccccccccc.........c.........c.....cc.ccc...................cccccccccccc",
    "ccccccccccccccccccccccccccccccccc^c...cc.............ccccccc........c.ccccccc..c.....c....ccccccc....cccccccccccccc..................c............cccc..............cccccccccccc",
    "ccccccccccccccccccccccccccccccccc^c...cc..................c...........ccccccc...c.....c...ccccccc.....ccccccccccccc..................c...N...........c..............cccccccccccc",
    "ccccccccccccccccccccccccccccccccc^cccccc..............................ccccccc...c.....c...cccccc.......cccccccccccc.................c................c.............ccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.cccccc...............................c...cc...c.........cccccc....c.ccccccccccccc.................c................c.............ccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.cccccc.........ccccc..........................c.........cccccc......ccccccccccccc.................c................c......c......ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.cccccc........N......................c...cc...c.........cccccc....c.ccccccccccccc.................c................c.............ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.cccccc........Nccccc..........................c.........cccccc......ccccccccccccc.................c................c......c......ccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.cccccc.........cccccccc.c..............................ccccccc.....ccccccccccccc..................c................c....c........ccccccccccccc",
    "cccccccccccccccccccccccccccccccc^.cccccc.........cccccccccc..............................ccccccc....ccccccccccccccc.................c................c.............ccccccccccccc",
    "cccccccccccccccccccccccccccccccc^.cccccc.........cccccccccc..............ccN.............ccccccc....ccccccccccccccc.................c...............c..............ccccccccccccc",
    "cccccccccccccccccccccccccccccccc^.....c.........DAccccccccc..............cccccc...........cccccc....cccccccccccccc..................ccccccc.........c..............ccccccccccccc",
    "ccccccccccccccccccccccccccccccc^..N.............cccccccccc...............cccccc..........cccccc......ccccccccccccc.c.......................cccccccc.c.............cccccccccccccc",
    "ccccccccccccccccccccccccccccccc^................cccccccccc..c............cccccc..........cccccc.......cccccccccccc.................................cc.............cccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.c...............cccccccccc...............cccccc..........cccccccc....ccccccccccccc................................................cccccccccccccc",
-   "cccccccccccccccccccccccccccccc^..ccc.............ccccccccc.........ccc..ccccccc.c........cccccc..c...cccccccccccccc...............................................cccccccccccccc",
-   "cccccccccccccccccccccccccccccc^c...cc.............cccc.ccc........c....cccccccc..........cccccc..c...cccccccccccccc.................c.............................cccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.c..............Ncccccccccc...............cccccc..........cccccccc....ccccccccccccc................................................cccccccccccccc",
+   "cccccccccccccccccccccccccccccc^..ccc.........N...ccccccccc.........ccc..ccccccc.c........cccccc..c...cccccccccccccc...............................................cccccccccccccc",
+   "cccccccccccccccccccccccccccccc^c...cc........N....cccc.ccc........c....cccccccc..........cccccc..c...cccccccccccccc.................c.............................cccccccccccccc",
    "cccccccccccccccccccccccccccccc.c...cc..........................Nccccccccccccccc.........ccccccc..c..ccccccccccccccc..........c......cccccc..cc....................cccccccccccccc",
    "ccccccccccccccccccccccccccccccc...ccc..........ccccccccccccc.ccc.cccccccccccccc.........ccccccc.....ccccccccccccccc..............N..c......ccccccc...............ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc..cc...........ccccccccccccc.....ccccccccccccc..........ccccccc.....ccccccccccccccc.......c.........c.............cccc............cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc........c..cccccccccccccc....ccccccccccccc.c........ccccccc.....cccccccccccccccc................c...............cc..cc.......ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc...........Nccccccccccccc....ccccccccccccc.c........c.ccccc...c..ccccccccccccccc................c...............c..cccc......ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc............cccccccccccc.....cccccccccccccc.........c....N....c.cccccccccccccccc................c...................ccc......ccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc............Ncccccccccccccccccccc.cccN...............c....c.....ccccccccccccccccc...............c................c....c.......ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..cc....NN.....ccccccccccccc.....ccccccccccccc..........ccccccc.....ccccccccccccccc.......c.........c.............cccc............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc....NN..c..cccccccccccccc....ccccccccccccc.c........ccccccc.....cccccccccccccccc................c...............cc..cc.......ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc......N...NNccccccccccccc....ccccccccccccc.c........c.ccccc...c..ccccccccccccccc................c...............c..cccc......ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc......N...N.cccccccccccc.....cccccccccccccc.........c....N....c.cccccccccccccccc................c...................ccc......ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.......N...NNcccccccccccccccccccc.cccN...............c....c.....ccccccccccccccccc...............c................c....c.......ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.............cccccccccccc...................c.........c....c.....cccccccccccccccccc......c.......c................cN...........ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc............cccccc..........................c......c.c.....c....ccccccccccccccccccc......c.......c................c............ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc............ccccc..................................c..cccc.c......ccccccccccccccccc......c.......c................c............ccccccccccccccc",
@@ -2771470,6 +2771470,24 @@
      "flag": "pd_levincia_16"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:pd_backpacker.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
    {
     "text": "Pokemon Center",
     "action": "HEAL",
@@ -2771480,6 +2771498,125 @@
     "action": "SHOP",
     "_look": "sheet:kx_clerk.png"
    },
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "mon:403",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:pd_backpacker.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_man_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "event": {
+      "flag": "pd_walksabout_2",
+      "heal": true,
+      "lines": [
+       "Mr. Walksabout: Ah! And I thought I blended right in.",
+       "Iono: Two for two! The viewers love it!",
+       "Fan: I'm not losing in front of Iono. Battle me!"
+      ],
+      "battle": {
+       "name": "Iono Fan",
+       "class": "PKMN_TRAINER",
+       "sprite": "pokemaniac.png",
+       "team": [
+        81,
+        702
+       ],
+       "levels": [
+        22,
+        22
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Fan: Iono, I'm sorry...!",
+         "Iono: Last stage - the battle court on the bridge! Can you spot him in the crowd?"
+        ],
+        "player_lost": [
+         "Iono: So close! Heal up and find Mr. Walksabout again - he's still by the Center."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_iono_fan_2",
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ],
+     "no_tag": true
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_beauty.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
    {
     "text": "Pokemon Center",
     "action": "HEAL",
@@ -2771490,6 +2771627,276 @@
     "action": "SHOP",
     "_look": "sheet:kx_clerk.png"
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "mon:940",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_lady.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "mon:172",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_man_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "mon:938",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "mon:921",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_beauty.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_teenager.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_lass.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_teenager.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "mon:179",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_woman_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_1",
+      "not:pd_walksabout_2"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771586,6 +2771993,27 @@
      "flag": "pd_levincia_25"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ],
+     "event": {
+      "lines": [
+       "Mr. Walksabout: Well spotted! Down here by the water, too.",
+       "Mr. Walksabout: Good luck finding your treasure!",
+       "Iono: That's all three! My subscriber count's soaring!",
+       "Iono: Head back to the Gym lobby, and then it's you and me on the court!"
+      ],
+      "flag": "pd_walksabout_3"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771666,6 +2772094,324 @@
      "flag": "pd_levincia_36"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_schoolboy.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Iono",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Iono: Hiya! Wanna battle me? Sign up at the Gym lobby and pass my stream test first!"
+      ]
+     },
+     "_look": "sheet:pd_iono.png",
+     "condition": [
+      "not:pd_iono_test"
+     ]
+    },
+    {
+     "text": "Iono",
+     "action": "EVENT",
+     "_look": "sheet:pd_iono.png",
+     "event": {
+      "flag": "pd_iono",
+      "heal": true,
+      "lines": [
+       "Iono: Hey hey, it's the big battle! Your eyeballs are MINE - caught in my Electroweb!",
+       "Iono: Viewers, our challenger's here. Let's make this stream legendary!"
+      ],
+      "battle": {
+       "name": "Iono",
+       "class": "GYM_LEADER",
+       "sprite": "iono.png",
+       "team": [
+        940,
+        939,
+        404,
+        429
+       ],
+       "levels": [
+        23,
+        23,
+        23,
+        24
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        "ELECTRIC"
+       ],
+       "badge_reward": "ELECTRIC",
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5,
+        "TM048": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Iono: Whoa! Your battling's so shocking, my chat can't keep up!",
+         "Iono: Here's the Electric Badge - and my TM, Volt Switch. Thanks for watching, everyone!"
+        ],
+        "player_lost": [
+         "Iono: And that's the stream! Come back for a rematch - my viewers want one!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_iono",
+     "condition": [
+      "pd_iono_test",
+      "not:pd_iono"
+     ]
+    },
+    {
+     "text": "Iono",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Iono: That battle got SO many views! Come back anytime, okay?"
+      ]
+     },
+     "_look": "sheet:pd_iono.png",
+     "condition": [
+      "pd_iono"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_schoolgirl.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "mon:938",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "mon:921",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_schoolboy.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_man_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_teenager.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_beauty.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "no_tag": true,
+     "condition": [
+      "pd_walksabout_2",
+      "not:pd_walksabout_3"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771810,6 +2772556,60 @@
      "flag": "pd_levincia_13"
     }
    },
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "mon:179",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_man_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771874,6 +2772674,42 @@
      "flag": "pd_levincia_40"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_woman_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771906,6 +2772742,60 @@
      "flag": "pd_levincia_34"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_man_2.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "mon:940",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "mon:403",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771938,6 +2772828,144 @@
      "flag": "pd_levincia_3"
     }
    },
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "mon:172",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_beauty.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_teenager.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_lass.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "mon:938",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "event": {
+      "flag": "pd_walksabout_1",
+      "heal": true,
+      "lines": [
+       "Mr. Walksabout: Oh! You spotted me already?",
+       "Iono: Found him! Chat's going wild!",
+       "Iono: Before the next round - one of my fans wants a battle. Ready?",
+       "Fan: The Iono fan club is here! Watch me, Iono!"
+      ],
+      "battle": {
+       "name": "Iono Fan",
+       "class": "PKMN_TRAINER",
+       "sprite": "pokemaniac.png",
+       "team": [
+        602,
+        180
+       ],
+       "levels": [
+        22,
+        22
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Fan: Aw... I lost in front of Iono!",
+         "Iono: Scene change! Next stop: the Pokemon Center up north!"
+        ],
+        "player_lost": [
+         "Iono: Ouch! Heal up and find Mr. Walksabout again - he's still out there."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_iono_fan_1",
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ],
+     "no_tag": true
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771954,6 +2772982,42 @@
      "flag": "pd_levincia_12"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
+      ]
+     },
+     "_look": "sheet:kx_man_1.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pokemon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It's someone's Pokemon, enjoying the crowd.)",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "mon:921",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2771970,6 +2773034,42 @@
      "flag": "pd_levincia_30"
     }
    },
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Bzzt! That's not him. Look again!"
+      ]
+     },
+     "_look": "sheet:kx_woman.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Passerby",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Passerby: Oh! Am I on Iono's stream?",
+       "Iono: Nope, wrong person! Chat's laughing at you!"
+      ]
+     },
+     "_look": "sheet:kx_teenager.png",
+     "no_tag": true,
+     "condition": [
+      "pd_iono_signup",
+      "not:pd_walksabout_1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2772439,7 +2773539,7 @@
      "cccccccccc...........ccccccccc",
      "cccccccccc...........ccccccccc",
      "cccccccccc..........cccccccccc",
-     "cccccccccc..........cccccccccc",
+     "cccccccccc.....N....cccccccccc",
      "cccccccccc..........cccccccccc",
      "cccccccccc..........cccccccccc",
      "ccccccccc............ccccccccc",
@@ -2772473,7 +2773573,67 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "not:pd_iono_signup"
+       ],
+       "event": {
+        "lines": [
+         "Receptionist: Welcome to the Levincia Gym! Your Gym Test stars on one of Iono's live streams.",
+         "Receptionist: Find Mr. Walksabout hiding in the crowd, three times, to win her viewers over.",
+         "Receptionist: Head outside - the stream's about to start!"
+        ],
+        "flag": "pd_iono_signup"
+       }
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_iono_signup",
+        "not:pd_iono_test"
+       ],
+       "event": {
+        "stages": [
+         {
+          "flag": "pd_iono_test",
+          "requires": [
+           "pd_walksabout_1",
+           "pd_walksabout_2",
+           "pd_walksabout_3"
+          ],
+          "lines": [
+           "Receptionist: Congratulations, you've passed the Gym Test! The viewers loved it.",
+           "Receptionist: Iono's waiting for you on the battle court on the bridge."
+          ]
+         }
+        ],
+        "done": [
+         "Receptionist: Find Mr. Walksabout three times on Iono's stream, then come back here."
+        ]
+       }
+      },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Receptionist: Iono's on the battle court on the bridge. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_clerk.png",
+       "condition": [
+        "pd_iono_test"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -2772488,6 +2773648,75 @@
    "gym": "LEVINCIA GYM"
   },
   "split": true,
+  "stream": {
+   "while": [
+    "pd_iono_signup"
+   ],
+   "until": "pd_iono_test",
+   "title": "Iono's Hide-and-Seek!",
+   "host": "Iono",
+   "host_sprite": "iono.png",
+   "flags": [
+    "pd_walksabout_1",
+    "pd_walksabout_2",
+    "pd_walksabout_3"
+   ],
+   "need": 3,
+   "hints": [
+    "Round 1: he's in the plaza outside the Gym. Find the gentleman trying very hard to look ordinary!",
+    "Round 2: scene change! He's in the crowd by the Pokemon Center up north.",
+    "Round 3: the battle court on the bridge. He's not on the court... try down by the water!"
+   ],
+   "chat": [
+    [
+     "ZapFan",
+     "IONO!! hi from Mesagoza"
+    ],
+    [
+     "mareep_mom",
+     "where is he where is he"
+    ],
+    [
+     "voltz",
+     "check the guy by the fountain lol"
+    ],
+    [
+     "LevinciaLad",
+     "first time watching, this is great"
+    ],
+    [
+     "bellibolt4ever",
+     "he's always so well hidden"
+    ],
+    [
+     "kilowatt",
+     "challenger looks nervous haha"
+    ],
+    [
+     "NoodleCat",
+     "Iono your hair is amazing today"
+    ],
+    [
+     "Spark_77",
+     "chat stop giving hints!!"
+    ]
+   ],
+   "found_chat": [
+    [
+     "ZapFan",
+     "FOUND HIM"
+    ],
+    [
+     "voltz",
+     "no way, so fast!"
+    ],
+    [
+     "kilowatt",
+     "GG challenger"
+    ]
+   ],
+   "done": "All found! Go back to the Gym lobby for the real battle."
+  },
   "rock_climb": true
  },
  "PALDEA_ZAPAPICO": {
@@ -2773097,7 +2774326,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.........................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc...........................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc...cccc.....................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc...cccc....N................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc.........................c/cc.......cccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc..........c..ccc............ccccccccc/ccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.............cccccc....../ccccccc...c...cccccc....ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2773155,7 +2774384,7 @@
    "cccc..................cc.........c.cc.c.................................................................cc................................^ccc",
    "ccc...................c...................................................................................c....../ccc......................^^c",
    "ccc..................c.........................................................................................cc..cccc......................^",
-   "cc................/c.........................................................................................ccc.....ccc...................^^^",
+   "cc................/c.........................................................................................ccc.....ccc....N..............^^^",
    "c...............cc/.........................................................................................c...........c..............^^^^ccc",
    "c...............c.......................................................................cc..............................c...........^^^ccccccc",
    "...ccccc.......cc..................................................................................................................^cccccccccc",
@@ -2773175,7 +2774404,7 @@
    "ccccc................................................................................................c.........................ccccccccccccccc",
    "cccccc.........................................................c.................................................................ccccccccccccc",
    "ccccccc...........................................................................................................................cccccccccccc",
-   "cccccccc............................................................................................................................cccccccccc",
+   "cccccccc..........................................N.................................................................................cccccccccc",
    "cccccccc..............................................................................................................................cccccccc",
    "ccccccccc...............................................................................................................................cccccc",
    "ccccccccc............................................................................................................ccc.................ccccc",
@@ -2773260,6 +2774489,184 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: This is the Schedar Squad's base. Get lost before you get burned!"
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "not:pd_cassiopeia_1"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_cassiopeia_1",
+      "not:pd_schedar_barrage"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: You're here to raid us? Then it's a Star Barrage!",
+       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+      ],
+      "barrage": {
+       "count": 30,
+       "seconds": 600,
+       "pool": [
+        [
+         228,
+         20
+        ],
+        [
+         324,
+         18
+        ],
+        [
+         58,
+         17
+        ],
+        [
+         322,
+         18
+        ],
+        [
+         58,
+         18
+        ],
+        [
+         324,
+         16
+        ],
+        [
+         662,
+         15
+        ],
+        [
+         58,
+         20
+        ],
+        [
+         324,
+         17
+        ],
+        [
+         228,
+         19
+        ],
+        [
+         935,
+         16
+        ],
+        [
+         228,
+         20
+        ],
+        [
+         662,
+         18
+        ],
+        [
+         58,
+         20
+        ],
+        [
+         58,
+         19
+        ],
+        [
+         952,
+         16
+        ],
+        [
+         228,
+         18
+        ],
+        [
+         228,
+         20
+        ],
+        [
+         58,
+         17
+        ],
+        [
+         229,
+         15
+        ],
+        [
+         323,
+         20
+        ],
+        [
+         228,
+         17
+        ],
+        [
+         324,
+         20
+        ],
+        [
+         324,
+         15
+        ],
+        [
+         838,
+         16
+        ],
+        [
+         228,
+         18
+        ],
+        [
+         322,
+         20
+        ],
+        [
+         935,
+         18
+        ],
+        [
+         667,
+         15
+        ],
+        [
+         324,
+         19
+        ]
+       ],
+       "flag": "pd_schedar_barrage",
+       "win": [
+        "Star Barrage cleared! Every Pokemon in the base is down!",
+        "Grunt: Boss Mela's gonna be furious..."
+       ],
+       "lose": [
+        "Time's up! The base's Pokemon scattered back inside.",
+        "Grunt: Too slow! Come back with more fire!"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Boss Mela lost? ...Wow."
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_schedar_barrage"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2773276,6 +2774683,281 @@
      "flag": "pd_schedar_base_3"
     }
    },
+   [
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: This is the Schedar Squad's base. Get lost before you get burned!"
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "not:pd_cassiopeia_1"
+     ]
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_cassiopeia_1",
+      "not:pd_schedar_barrage"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: You're here to raid us? Then it's a Star Barrage!",
+       "Grunt: Your first three Pokemon versus 30 of ours - ten minutes on the clock. Go!"
+      ],
+      "barrage": {
+       "count": 30,
+       "seconds": 600,
+       "pool": [
+        [
+         228,
+         20
+        ],
+        [
+         324,
+         18
+        ],
+        [
+         58,
+         17
+        ],
+        [
+         322,
+         18
+        ],
+        [
+         58,
+         18
+        ],
+        [
+         324,
+         16
+        ],
+        [
+         662,
+         15
+        ],
+        [
+         58,
+         20
+        ],
+        [
+         324,
+         17
+        ],
+        [
+         228,
+         19
+        ],
+        [
+         935,
+         16
+        ],
+        [
+         228,
+         20
+        ],
+        [
+         662,
+         18
+        ],
+        [
+         58,
+         20
+        ],
+        [
+         58,
+         19
+        ],
+        [
+         952,
+         16
+        ],
+        [
+         228,
+         18
+        ],
+        [
+         228,
+         20
+        ],
+        [
+         58,
+         17
+        ],
+        [
+         229,
+         15
+        ],
+        [
+         323,
+         20
+        ],
+        [
+         228,
+         17
+        ],
+        [
+         324,
+         20
+        ],
+        [
+         324,
+         15
+        ],
+        [
+         838,
+         16
+        ],
+        [
+         228,
+         18
+        ],
+        [
+         322,
+         20
+        ],
+        [
+         935,
+         18
+        ],
+        [
+         667,
+         15
+        ],
+        [
+         324,
+         19
+        ]
+       ],
+       "flag": "pd_schedar_barrage",
+       "win": [
+        "Star Barrage cleared! Every Pokemon in the base is down!",
+        "Grunt: Boss Mela's gonna be furious..."
+       ],
+       "lose": [
+        "Time's up! The base's Pokemon scattered back inside.",
+        "Grunt: Too slow! Come back with more fire!"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Team Star Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Boss Mela lost? ...Wow."
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_schedar_barrage"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Mela",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "event": {
+      "flag": "pd_mela_1",
+      "heal": true,
+      "battle": {
+       "name": "Mela",
+       "class": "BOSS",
+       "sprite": "mela.png",
+       "team": [
+        324
+       ],
+       "levels": [
+        27
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Mela: Tch! You actually burned through my Torkoal?",
+         "Mela: Fine. Then you get the full blast - Starmobile, roll out!"
+        ],
+        "player_lost": [
+         "Mela: Burned out already? Come back when you can take the heat."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_mela",
+     "condition": [
+      "pd_schedar_barrage",
+      "not:pd_mela_1"
+     ]
+    },
+    {
+     "text": "Mela",
+     "action": "EVENT",
+     "_look": "sheet:kx_punk_f.png",
+     "event": {
+      "flag": "pd_mela",
+      "battle": {
+       "name": "Schedar Starmobile",
+       "class": "POKEMON",
+       "sprite": "mon:966",
+       "team": [
+        966
+       ],
+       "levels": [
+        27
+       ],
+       "tera": [
+        "FIRE"
+       ],
+       "is_boss_battle": true,
+       "no_catch": true,
+       "rewards": {
+        "balls": 5,
+        "TM038": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "The Starmobile sputtered to a stop!",
+         "Mela: ...Okay. You win. The Schedar Squad's done.",
+         "Mela: Here - Flame Charge. Don't make me regret it.",
+         "(Your phone buzzes.) Cassiopeia: The Fire crew's base is down. Two down, three to go."
+        ],
+        "player_lost": [
+         "Mela: Ha! The Starmobile runs hot. Try again when you've cooled off."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_schedar_starmobile",
+     "condition": [
+      "pd_mela_1",
+      "not:pd_mela"
+     ]
+    },
+    {
+     "text": "Mela",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mela: The Schedar Squad's finished. I'll... figure out what's next."
+      ]
+     },
+     "_look": "sheet:kx_punk_f.png",
+     "condition": [
+      "pd_mela"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2773540,6 +2775222,69 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      45,
+      83,
+      57,
+      95
+     ]
+    },
+    "condition": [
+     "pd_schedar_barrage",
+     "not:pd_mela_1"
+    ],
+    "flag": "pd_mela_1_on",
+    "cast": [
+     {
+      "sheet": "kx_punk_f.png",
+      "from": [
+       50,
+       91
+      ],
+      "to": "player",
+      "lines": [
+       "Mela: So you're the one who torched my whole crew.",
+       "Mela: I'm Mela, boss of the Schedar Squad. Let's see if you can handle real fire!"
+      ],
+      "stay": true,
+      "then": "event:paldea_mela"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      45,
+      83,
+      57,
+      95
+     ]
+    },
+    "condition": [
+     "pd_mela_1",
+     "not:pd_mela"
+    ],
+    "flag": "pd_mela_2_on",
+    "cast": [
+     {
+      "sheet": "kx_punk_f.png",
+      "from": [
+       50,
+       91
+      ],
+      "to": "player",
+      "lines": [
+       "Mela: Starmobile, full throttle!"
+      ],
+      "stay": true,
+      "then": "event:paldea_schedar_starmobile"
+     }
+    ]
+   }
+  ],
   "rock_climb": true
  },
  "PALDEA_EAST_ONE": {
@@ -2787772,7 +2789517,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c...........................................................................ccccc................c..........cc.......ccc............................................................................................cc........................................................................................................................cccccccccccccccccc......cccccccc...........................cccccc.........................ccccc.......cc....cc..................................ccc......cc............ccccc..............cc...N............ccccccccc......................cc..............................cc...c........cc....ccccccoooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c.........................................................................cccccc................c..........ccc.....ccc..............................................................................................cc..................................c....................................................................ccccccccc.....ccccccccccccccc...............cccccccc......................ccccc..............................ccccc.ccccc...ccc...........ccccccccccccc...........ccc....cc.............cc..ccccccccccccc...c................ccccccccc...N...................cc..............................c...cc.......ccc.cccccccooooooooooooooooooooooooooooocc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc........cc.......................................................................cc...ccc..............cc...........cc...ccc.................................................................................................cc.................................c..................................................................cccc......ccccccccccccc.......c....................cccc....................cccc......................................ccccccccccc.........cccccccccccccc.............ccc...cc............cc.............ccc...cc................cccccccc........................cc.............................cc...........ccc..ccccccooooooooooooooooooooooooooooocc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.........c..........c..................................................................ccc.............c............cc.cccc...................................................................................................cc.......................................................N.......N..................................cc..........ccc.....c................................cccc..................cccc...........................................................ccc.ccccccccc...c...........ccc..c.............c................cc..cc........cccccc..cccccccc........................................................c............cccNccccccooooooooooooooooooooooooooooocc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.........c..........c..................................................................ccc.............c............cc.cccc...................................................................................................cc.......................................................N.......N..................................cc..........ccc.....c...........N....................cccc..................cccc...........................................................ccc.ccccccccc...c...........ccc..c.............c................cc..cc........cccccc..cccccccc........................................................c............cccNccccccooooooooooooooooooooooooooooocc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.........c.........ccc..................................................................cccc...........c.............cccc......................................................................................................cc................................c...............................................................cc..........cc..........................................ccc................ccc............................................................ccc..ccccccccc................cc..c.............c................cc...cccccccccc........cccccc.........................................................c............ccccccccccooooooooooooooooooooooooooooocc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c.......cc.........cc....................................................................cccc..........c............cccc........................................................................................................cc...............................c..............................................................cc...........c............................................ccc..cccc........ccc.............................................................cc...c...ccccc...c............cc..c.............c.................c...ccccccc.............N............................................................c..........cccccccccccoooooooooooooooooooooooooooooocc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............c.......c.................................................................................cccccc.......c.........cccc............................................................................................................cc.............................................................................................c..........ccc.............................................ccc.cccc.......ccc..............................................................c.....N...cc...................c..c.............c.................c....................................................................................c.........cccccccc.cccoooooooooooooooooooooooooooooocc",
@@ -2789556,6 +2791301,67 @@
      "flag": "pd_east_three_168"
     }
    },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "event": {
+      "flag": "pd_orthworm",
+      "heal": true,
+      "battle": {
+       "name": "Orthworm",
+       "class": "POKEMON",
+       "sprite": "mon:968",
+       "team": [
+        968
+       ],
+       "levels": [
+        29
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "DEF": 1,
+         "SPD": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "Orthworm shrank back down and slithered away.",
+         "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+         "Arven: I'll mark the next Titan on your map. See you there!"
+        ],
+        "player_lost": [
+         "Arven: The herb made it super tough. Rest up and we'll try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_orthworm_2",
+     "condition": [
+      "pd_orthworm_1",
+      "not:pd_orthworm"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: Three Herba Mystica. Mabosstiff's tail is wagging again!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_orthworm"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2793912,6 +2795718,70 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      413,
+      258,
+      421,
+      266
+     ]
+    },
+    "condition": [
+     "pd_treasure_hunt",
+     "not:pd_orthworm_1"
+    ],
+    "flag": "pd_orthworm_1_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       437,
+       249
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: There - something huge just moved under the sand!",
+       "Arven: That's the Lurking Steel Titan, Orthworm. Here it comes!"
+      ],
+      "stay": true,
+      "then": "event:paldea_orthworm_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      496,
+      204,
+      502,
+      210
+     ]
+    },
+    "condition": [
+     "pd_orthworm_1",
+     "not:pd_orthworm"
+    ],
+    "flag": "pd_orthworm_2_on",
+    "cast": [
+     {
+      "sheet": "pd_arven.png",
+      "from": [
+       500,
+       201
+      ],
+      "to": "player",
+      "lines": [
+       "Arven: Its den - and a Herba Mystica!",
+       "Arven: It's eating it! Orthworm's glowing - get ready!"
+      ],
+      "stay": true,
+      "then": "event:paldea_orthworm_2"
+     }
+    ]
+   }
+  ],
   "moves": {
    "588,271": {
     "m": "face",
