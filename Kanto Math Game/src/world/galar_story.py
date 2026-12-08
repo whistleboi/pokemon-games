@@ -217,6 +217,9 @@ def _boss(state, ev, lines):
         battle.no_catch = not b.get("catch")   # (no balls: the win goes through trigger_outro and sets the flag;
         #  "catch": a legend you may catch - the flag on the catch, or on a win with its rematch the next day)
         battle.victory_flag = b.get("flag")
+        if b.get("win_lines"):   # (after the win: the post-game stadiums' Leaders hand over their rare League Cards)
+            who = getattr(game, "player_name", None) or "You"
+            battle.win_lines = [str(x).replace("{player_name}", who) for x in b["win_lines"]]
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
