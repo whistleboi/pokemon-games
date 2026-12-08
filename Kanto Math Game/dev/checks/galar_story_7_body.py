@@ -68,7 +68,7 @@ check(set(n["rooms"]) == {"station", "lair", "inn", "mayor", "house3", "house4",
       and set(s["rooms"]) == {"iron", "rock"} and set(e["rooms"]) == {"split"},
       "the station, the Max Lair, Freezington's four houses, the Crown Shrine and the four ruins")
 check(all(_ar[k]["early"]["until"] == "beat_galar_champion" for k in ("CROWN_TUNDRA", "CROWN_TUNDRA_SOUTH", "CROWN_TUNDRA_EAST"))
-      and not any(k in _ar for k in ("MAX_LAIR", "SPLIT_DECISION_RUINS", "CROWN_OLD_CEMETERY", "CROWN_SNOWSLIDE_SLOPE")),
+      and not any(k in _ar for k in ("SPLIT_DECISION_RUINS", "CROWN_OLD_CEMETERY", "CROWN_SNOWSLIDE_SLOPE")),
       "low till the title; the menu-era tundra pieces gone")
 from src.world import levels as _lv
 check(_lv.canon_area_level(g, "CROWN_TUNDRA") == 16, f"before the title: Lv 16 ({_lv.canon_area_level(g, 'CROWN_TUNDRA')})")

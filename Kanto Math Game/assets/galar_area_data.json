@@ -1373,6 +1373,11 @@
       "next_area": "CROWN_TUNDRA",
         "can_fish": true
     },
+    "MAX_LAIR": {
+      "area_type": "dungeon", "route_name": "Max Lair", "region": "GALAR", "battle_type": "cave", "min_rounds": 0, "level": 65,
+      "description": "The Max Lair's Dynamax Adventures (src/world/max_lair.py): their battles' place. You walk in through the Lair's room on the Crown Tundra.",
+      "route_menu": [{"text": "The Crown Tundra", "action": "EXIT", "target_area": "CROWN_TUNDRA", "condition": "can_exit", "color": "RED"}]
+    },
     "CROWN_TUNDRA_EAST": {
       "version_pools": {"SWORD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SWORD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_CROWN_TUNDRA_PERCENTAGES": "GALAR_CROWN_TUNDRA_SHIELD_PERCENTAGES", "CROWN_TUNDRA_OLD_ROD_PERCENTAGES": "CROWN_TUNDRA_OLD_ROD_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
       "area_type": "dungeon",
