@@ -236,6 +236,18 @@ if _l3.available(_G3()):
     _top = np.load("assets/or_3d/24_97.npz")["bdhc"][..., 0]
     check(not _bad and _top[4, 5] == _top[4, 7] == 1.0 and _top[7, 6] == 0.0 and 0 < _top[6, 6] < 1,
           f"Mirage Tower: all {len(_tw)} floors live in Sky Pillar's look on Emerald's walk grid, the fossils up on their shrine ({_bad})")
+    # (12-08, Jordan: "Go to step 7" - Emerald's Mauville (11-14: Mauville stays Emerald's) in Omega Ruby's look: one live
+    #  or_3d scene, Rustboro's paving, grass and buildings on Emerald's own walk grid (kanto_handoff/oras_map_tools/
+    #  mauville_pilot.py), outdoors under the sky; Trainer Hill was dropped for good 11-14, so step 7 is Mauville alone)
+    _mv = _js.load(open("assets/town_maps.json", encoding="utf-8"))["MAUVILLE_CITY"]
+    _mz = np.load("assets/or_3d/0_2.npz")
+    _mo = np.array([[ch != "c" for ch in r] for r in _mv["art"]])
+    _ms = _l3.Scene("assets/or_3d/0_2.npz")
+    _mi = _ms.render((96, 64), _l3.play_cam(22.5, 0.0, 9.5, _ms))   # (the main street, looking north to the Pokemon Center)
+    _mpx = [tuple(_mi.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 64, 2)]
+    check(_mz["bdhc"].shape[:2] == _mo.shape and (np.isfinite(_mz["bdhc"][..., 0]) == _mo).all() and not int(_mz["indoor"])
+          and _ms.sky_pic and sum(p[1] > p[0] + 40 and p[1] > p[2] for p in _mpx) > 40,
+          "Mauville in Omega Ruby's look: live on Emerald's own walk grid, outdoors under the sky, its grass green")
 else:
     check(False, "Hoenn's sky: no OpenGL 3.3 here to draw the 3D view")
 
