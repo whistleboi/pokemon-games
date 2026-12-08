@@ -186,6 +186,13 @@ give it; a later batch never needs a place built after it. Area names are the fi
   held items). Checks: paldea_story_6 (maps, Kofu) and paldea_story_7 (Navi base, Titan).
 - **Batch 6 - Medali (Larry, Normal), Montenevera (Ryme, Ghost), Glaseado Mountain's south side:** West Province Area
   Three, the secret menu test, Dalizapa Passage, the double-battle rap.
+  **Jordan 12-08 (block-out, paldea2/batch6):** one GLASEADO map (a_w17 + a_w19's south-east piece: the road to
+  Montenevera and the summit, the Batch 8 Gym shut); DALIZAPA = the two mouths plus the tunnel (cave-floor mode, its
+  Center inside); TAGTREE re-exported to north 3624; Glaseado's hidden spots from area 19's snowfield table.
+  **Built 12-08 (region/paldea):** maps merged (paldea-2 a5a69bf70, with the cliff-shell fix); Larry's secret-menu test
+  (students, four clues, the waiter's four-part order) and Larry (Normal Badge, TM025); Nemona with Geeta (TM171 x5);
+  Jacq's Lucky Egg; Ryme's three Double Battles and Ryme (Ghost Badge, TM114). Checks: paldea_story_8 (maps) and
+  paldea_story_9 (story).
 - **Batch 7 - Team Star Fairy (Ortega) and Fighting (Eri) Crews, Alfornada (Tulip, Psychic):** North Province Areas
   Two and Three (the Ruchbah and Caph bases), South Province Area Six, Alfornada Cavern, the emotion test.
 - **Batch 8 - Glaseado Gym (Grusha, Ice), False Dragon Titan (Dondozo + Tatsugiri):** the ski-slope test, Casseroya

@@ -1760,6 +1760,118 @@ for _c in _SHOPS["counters"]:
                                                 % (_c["kind"], _c["name"])))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
+# ---- Batch 6 story (12-08): Larry's Gym Test in Medali (the secret menu), Larry at the Treasure Eatery, Nemona's battle
+# with Geeta watching, Jacq's Lucky Egg, Ryme's Gym Test (three Double Battles on her stage) and Ryme. Spots: Scarlet's
+# file (paldea2/batch6/BATCH6_TIP.md). Once you sign up in the lobby, four clues give the secret order: the Sugar-N-Ice
+# cart's odd one out, the Squawkabilly's word, the grate by the amphitheater, the regular at the eatery's counter; three
+# students battle you for hints. Tell the waiter the whole order (four picks, all right) and Larry battles you. Not built
+# (skip list): the crowd's cheers in Ryme's battle; Nemona's battles at the third and seventh Gyms.
+def _w6(key, x, n):
+    ox, on = GEO[key]["origin"]
+    return int((x - ox) / 2), int((on - n) / 2)
+
+
+LARRY, RYME, GEETA, JACQ = "sheet:pd_larry.png", "sheet:pd_ryme.png", "sheet:pd_geeta.png", "sheet:kx_scientist_m.png"
+_EAT = next(k for k, r in MD["rooms"].items() if (r.get("shop") or {}).get("name") == "Treasure Eatery")
+EATERY = MD["rooms"][_EAT]
+EATERY_DOOR = next(tuple(map(int, k.split(","))) for k, v in MD["inside"].items() if v == _EAT)
+LARRY_MENU = {"flag": "pd_larry_menu", "asks": [
+    ["What will you be ordering?", ["Grilled rice balls", "Grilled fish", "Steak", "Omelet", "Fried eggs"], "Grilled rice balls"],
+    ["And what size serving?", ["Small serving", "Medium serving", "Large serving"], "Medium serving"],
+    ["How do you want that cooked?", ["Lightly charred, Ember style", "Well cooked, Flamethrower style",
+                                      "Extra crispy, Fire Blast style"], "Extra crispy, Fire Blast style"],
+    ["Anything to garnish your order?", ["Cheese powder", "Lemon", "Nothing, thanks"], "Lemon"]],
+    "right": ["Waiter: ...One secret-menu special, coming right up. The gentleman at the back will see you now."],
+    "wrong": ["Waiter: Hmm. I'm afraid that's not on our secret menu.", "(Look for more clues around Medali.)"]}
+_add(MD["rooms"]["gym"], 15, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_larry_signup"], "event": {
+        "lines": ["Receptionist: Welcome to the Medali Gym! Larry's Gym Test is a hunt for the secret menu.",
+                  "Receptionist: Find the clues around town, then tell the waiter at the Treasure Eatery the secret order.",
+                  "Receptionist: Other students are hunting too - battle them for hints!"],
+        "flag": "pd_larry_signup"}},
+    _say("Receptionist", "Receptionist: The Treasure Eatery's just east of here. Good luck with the order!",
+         _look=CLERK, condition=["pd_larry_signup", "not:pd_larry"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Normal Badge!", _look=CLERK, condition=["pd_larry"])])
+for _who, _sh, (_x, _n), _ek, _fl in (
+        ("Santiago", "sheet:kx_schoolboy.png", (1979.7, 3151.6), "paldea_medali_santiago", "pd_medali_1"),
+        ("Gisela", "sheet:kx_ace_f.png", (1968.2, 3226.3), "paldea_medali_gisela", "pd_medali_2"),
+        ("Adara", "sheet:kx_ace_f.png", (2020.1, 3204.5), "paldea_medali_adara", "pd_medali_3")):
+    _add(MD, *_w6("MEDALI", _x, _n), [
+        _say(_who, "%s: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!" % _who, _look=_sh,
+             condition=["not:pd_larry_signup"]),
+        _ev(_who, _sh, _ek, ["pd_larry_signup", "not:" + _fl]),
+        _say(_who, "%s: Good luck with Larry!" % _who, _look=_sh, condition=[_fl])])
+SUGAR_CART, SQUAWK, GRATE = (62, 33), (78, 42), (35, 37)
+_add(MD, SUGAR_CART[0] + 1, SUGAR_CART[1] + 1, [   # (the cart's board, beside its vendor - the shops block's)
+    {"text": "Menu board", "action": "EVENT", "_look": "unseen", "condition": ["pd_larry_signup"], "event": {
+        "lines": ["(Sugar-N-Ice's board: Vanilla, Strawberry, Mango... and Grilled Rice Balls?)",
+                  "(That one's not ice cream at all.)", "(Clue: grilled rice balls!)"], "flag": "pd_clue_dish"}},
+    _say("Menu board", "(Sugar-N-Ice's board: today's ice cream flavors.)", _look="unseen", condition=["not:pd_larry_signup"])])
+_add(MD, *SQUAWK, [
+    {"text": "Squawkabilly", "action": "EVENT", "_look": "mon:931", "condition": ["pd_larry_signup"], "event": {
+        "lines": ["Squawkabilly: Squawk! MEDIUM! MEDIUM!", "(Clue: a medium serving!)"], "flag": "pd_clue_size"}},
+    _say("Squawkabilly", "Squawkabilly: Squawk!", _look="mon:931", condition=["not:pd_larry_signup"])])
+_add(MD, *GRATE, [
+    {"text": "Grate", "action": "EVENT", "_look": "unseen", "condition": ["pd_larry_signup"], "event": {
+        "lines": ["(Something's scratched on the wall behind the grate...)", "\"FIRE BLAST\"",
+                  "(Clue: extra crispy, Fire Blast style!)"], "flag": "pd_clue_cook"}},
+    _say("Grate", "(A dark grate, with steps all around it.)", _look="unseen", condition=["not:pd_larry_signup"])])
+_add(EATERY, 4, 30, [
+    {"text": "Regular", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": ["pd_larry_signup"], "event": {
+        "lines": ["Regular: The secret menu? The regulars always have it with a squeeze of lemon.",
+                  "(Clue: lemon!)"], "flag": "pd_clue_garnish"}},
+    _say("Regular", "Regular: Best food in Medali, this place.", _look="sheet:kx_gentleman.png",
+         condition=["not:pd_larry_signup"])])
+_add(EATERY, 16, 30, [
+    {"text": "Waiter", "action": "EVENT", "_look": CLERK, "condition": ["pd_larry_signup", "not:pd_larry_menu"],
+     "event": {"world": "paldea_story", "menu": LARRY_MENU, "lines": ["Waiter: Welcome. Do you know what you'd like?"]}},
+    _say("Waiter", "Waiter: Larry's at the back table. Bon appetit!", _look=CLERK, condition=["pd_larry_menu", "not:pd_larry"]),
+    _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["not:pd_larry_signup"]),
+    _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["pd_larry"])])
+LARRY_TABLE = (14, 20)
+_add(EATERY, *LARRY_TABLE, [
+    _say("Larry", "Larry: ...I'm just a regular guy eating lunch.", _look=LARRY, condition=["not:pd_larry_menu"]),
+    _ev("Larry", LARRY, "paldea_larry", ["pd_larry_menu", "not:pd_larry"]),
+    _say("Larry", "Larry: Work's done for the day. Now, lunch.", _look=LARRY, condition=["pd_larry"])])
+# Nemona outside the eatery once you've the Normal Badge, with Geeta beside her (the Top Champion's watching).
+_NEM6 = _spot(MD, EATERY_DOOR[0], EATERY_DOOR[1] + 2)
+_add(MD, *_NEM6, [
+    _ev("Nemona", NEMONA, "paldea_nemona_5", ["pd_larry", "not:pd_nemona_5"]),
+    _say("Nemona", "Nemona: Geeta came all this way just to watch us! Wasn't that the best?", _look=NEMONA,
+         condition=["pd_nemona_5"])])
+_add(MD, _NEM6[0] + 2, _NEM6[1], [
+    _say("Geeta", "Geeta: I'm Geeta, chair of the Pokemon League. Don't mind me - I'm only watching.", _look=GEETA,
+         condition=["pd_larry", "not:pd_nemona_5"]),
+    _say("Geeta", "Geeta: Keep collecting those Badges. I'll see you at the League.", _look=GEETA, condition=["pd_nemona_5"])])
+# Montenevera: Jacq waits in the lobby with a Lucky Egg once you've five Badges; the receptionist signs you up; MC Sledge
+# runs the stage's three Double Battles (one talk each, healed between); then Ryme on her stage.
+_add(MV["rooms"]["gym"], 15, 8, [
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["not:pd_ryme_signup"], "event": {
+        "lines": ["Receptionist: Welcome to the Montenevera Gym! Ryme's Gym Test is on the stage outside.",
+                  "Receptionist: Win three Double Battles in a row, and Ryme herself will take the mic!"],
+        "flag": "pd_ryme_signup"}},
+    _say("Receptionist", "Receptionist: The stage is just outside. Break a leg!", _look=CLERK,
+         condition=["pd_ryme_signup", "not:pd_ryme"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Ghost Badge!", _look=CLERK, condition=["pd_ryme"])])
+_add(MV["rooms"]["gym"], 12, 14, [
+    _ev("Mr. Jacq", JACQ, "paldea_jacq_egg", ["pd_nemona_5", "not:pd_jacq_egg"]),
+    _say("Mr. Jacq", "Mr. Jacq: Give that Lucky Egg to a Pokemon you want to train up!", _look=JACQ,
+         condition=["pd_jacq_egg", "not:pd_ryme"])])
+RYME_STAGE = (48, 78)
+_SLEDGE = _spot(MV, RYME_STAGE[0] - 2, RYME_STAGE[1] + 3)
+_RYME_STAGES = [dict(json.loads(json.dumps(__import__('src.world.story_events', fromlist=['EVENTS']).EVENTS[k])), flag=f)
+                for k, f in (("paldea_ryme_tas", "pd_ryme_1"), ("paldea_ryme_lani", "pd_ryme_2"), ("paldea_ryme_sledge", "pd_ryme_3"))]
+_add(MV, *_SLEDGE, [
+    _say("MC Sledge", "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!",
+         _look="sheet:kx_punk_m.png", condition=["not:pd_ryme_signup"]),
+    {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
+     "event": {"stages": _RYME_STAGES}},
+    _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:kx_punk_m.png", condition=["pd_ryme_3"])])
+_add(MV, *RYME_STAGE, [
+    _say("Ryme", "Ryme: Pass the test first, then we'll drop the beat.", _look=RYME, condition=["not:pd_ryme_3"]),
+    _ev("Ryme", RYME, "paldea_ryme", ["pd_ryme_3", "not:pd_ryme"]),
+    _say("Ryme", "Ryme: That was a show to remember. Keep your rhythm going!", _look=RYME, condition=["pd_ryme"])])
+
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
