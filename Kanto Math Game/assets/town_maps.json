@@ -2635876,16 +2635876,16 @@
      "ccccccc....cccccc.....ccccccc",
      "cccccccc..c.........ccccccccc",
      "cccccccc.c.............cccccc",
-     "cccccccc.c......N....cccccccc",
+     "cccccccc.c......NN...cccccccc",
      "cccccccc.c...cccccccc.ccccccc",
      "cccccccc.c...cccccccccccccccc",
      "cccccccc.c...cccccccccccccccc",
      "cccccccc.c..Ncccccccccccccccc",
      "ccccccccc....cccccccccccccccc",
-     "ccc.cccc.....cccccccccccccccc",
+     "ccc.cccc....Ncccccccccccccccc",
      "ccc.c.c......cccccccccccccccc",
      "ccc.cccc.....cccccccccccccccc",
-     "ccc.cccc.....cccccccccccccccc",
+     "ccc.cccc..NN.cccccccccccccccc",
      "ccc..c.cc....cccccccccccccccc",
      "ccccccccc....cccccccccccccccc",
      "cccccccccc.vccccccccccccccccc",
@@ -2635954,6 +2635954,22 @@
        "not:gl_pg_lab2"
       ]
      },
+     [
+      {
+       "text": "Hop",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hop: That Star Tournament's a brilliant idea of Lee's! Studies first... but I might just enter."
+        ]
+       },
+       "_look": "sheet:gl_hop.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
      [
       {
        "text": "Professor Sonia",
@@ -2636106,6 +2636122,51 @@
        "condition": [
         "gl_pg_lab2",
         "not:gl_pg_plant"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Assistant",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Assistant: Hello again, Champion. I'm sorry for my part in the brothers' scheme. Sonia let me come back - I'll really help this time!"
+        ]
+       },
+       "_look": "sheet:kx_woman_1.png",
+       "condition": [
+        "gl_pg_hop_final"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Shielbert",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Shielbert: Humble work, brother! Most humbling! ...Mind the bucket."
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "gl_pg_hop_final"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Sordward",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sordward: We sweep floors for Professor Sonia now. To make amends, you understand."
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "gl_pg_hop_final"
        ]
       }
      ]
@@ -2636580,7 +2636641,7 @@
      "cccccccccccccc",
      "cc.ccc..c....c",
      "c......N.NN..c",
-     "c.N..........c",
+     "c.N.....N....c",
      "c.....N......c",
      "c...N.......cc",
      "ccccccccccv.cc",
@@ -2636755,6 +2636816,68 @@
       ],
       "no_tag": true
      },
+     [
+      {
+       "text": "Klara",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Klara: Course I've got an Armor Pass! ...Ooh, a Galarian Slowpoke! Isn't it the cutest?"
+        ]
+       },
+       "_look": "sheet:gl_klara.png",
+       "condition": [
+        "gl_registered",
+        "not:gl_ioa_slowpoke",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Avery",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Avery: Naturally, I hold an Armor Pass. ...A Galarian Slowpoke, blocking the gate. How elegant."
+        ]
+       },
+       "_look": "sheet:gl_avery.png",
+       "condition": [
+        "gl_registered",
+        "not:gl_ioa_slowpoke",
+        "world:galar_story:version_shield"
+       ]
+      },
+      {
+       "text": "Klara",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Klara: Wow, nice catch! I'm off to the Isle of Armor for some training. See ya around!"
+        ]
+       },
+       "_look": "sheet:gl_klara.png",
+       "condition": [
+        "gl_ioa_slowpoke",
+        "not:gl_ioa_arrived",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Avery",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Avery: A most elegant catch. I am bound for the Isle of Armor. Perhaps we shall meet again."
+        ]
+       },
+       "_look": "sheet:gl_avery.png",
+       "condition": [
+        "gl_ioa_slowpoke",
+        "not:gl_ioa_arrived",
+        "world:galar_story:version_shield"
+       ]
+      }
+     ],
      {
       "text": "Mum",
       "action": "EVENT",
@@ -2702712,14 +2702835,14 @@
      "ccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccc",
      "cc........ccccccccccc........cc",
-     "ccc.......ccccccccccc.......ccc",
-     "ccc.N......ccccccccc..........c",
-     "ccc............N........N.....c",
+     "ccc.......cccccccccccNN.....ccc",
+     "ccc.NN..N..ccccccccc.......N..c",
+     "ccc........N...N........N..NN.c",
      "ccc.........................c.c",
      "cc...........................cc",
      "cc...........................cc",
      "cc...........................cc",
-     "ccN......N...................cc",
+     "ccN..N...N...................cc",
      "cc..........................ccc",
      "cccccc..............N....cccccc",
      "ccccccccccccc.....ccccccccccccc",
@@ -2702746,6 +2702869,38 @@
     },
     "signs": [],
     "people": [
+     [
+      {
+       "text": "Marnie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Marnie: Piers says he's only here for me. He's been practising for weeks."
+        ]
+       },
+       "_look": "sheet:gl_marnie.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Piers",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Piers: Doubles, eh. Marnie dragged me along. ...Fine."
+        ]
+       },
+       "_look": "sheet:gl_piers.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
      {
       "text": "Item ball",
       "action": "EVENT",
@@ -2702763,6 +2702918,86 @@
        "flag": "wyndon_stadium_orbs"
       }
      },
+     [
+      {
+       "text": "Kabu",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kabu: A new tournament, even at my age. The fire's still burning!"
+        ]
+       },
+       "_look": "sheet:gl_kabu.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Bea",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bea: Two on two. My training covers that too."
+        ]
+       },
+       "_look": "sheet:gl_bea.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Allister",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Allister: ...Pairs aren't so scary. Gengar likes them."
+        ]
+       },
+       "_look": "sheet:gl_allister.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:version_shield"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Sordward",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sordward: We sponsor the tournament now! Every penny well spent."
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Bede",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bede: A tournament of champions. And you. I shall win, naturally."
+        ]
+       },
+       "_look": "sheet:gl_bede.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
      [
       {
        "text": "Receptionist",
@@ -2703577,6 +2703812,54 @@
        ]
       }
      ],
+     [
+      {
+       "text": "Shielbert",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Shielbert: Quite right, brother! Royalty gives back!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Gordie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gordie: Mum's not entering. Thank goodness."
+        ]
+       },
+       "_look": "sheet:gl_gordie.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:version_sword"
+       ]
+      },
+      {
+       "text": "Melony",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Melony: Gordie's entered too. I'll go easy on him... perhaps."
+        ]
+       },
+       "_look": "sheet:gl_melony.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1",
+        "world:galar_story:version_shield"
+       ]
+      }
+     ],
      {
       "text": "Fan",
       "action": "EVENT",
@@ -2703588,6 +2703871,22 @@
       "_look": "sheet:kx_schoolgirl.png",
       "no_tag": true
      },
+     [
+      {
+       "text": "Milo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Milo: Battling in pairs! Fancy teaming up one day? I'll bring the Grass types."
+        ]
+       },
+       "_look": "sheet:gl_milo.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ],
      [
       {
        "text": "Ball Guy",
@@ -2703620,20 +2703919,36 @@
        ]
       }
      ],
-     {
-      "text": "Marnie",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Marnie: Semi-finals. Don't go easy on me."
+     [
+      {
+       "text": "Marnie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Marnie: Semi-finals. Don't go easy on me."
+        ]
+       },
+       "_look": "sheet:gl_marnie.png",
+       "condition": [
+        "has_dragon_badge",
+        "not:defeated_marnie_semis"
        ]
       },
-      "_look": "sheet:gl_marnie.png",
-      "condition": [
-       "has_dragon_badge",
-       "not:defeated_marnie_semis"
-      ]
-     }
+      {
+       "text": "Nessa",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nessa: Double battles have a rhythm all their own. I love it."
+        ]
+       },
+       "_look": "sheet:gl_nessa.png",
+       "condition": [
+        "beat_galar_champion",
+        "gl_ct_clue1"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "cam": {
@@ -2707380,7 +2707695,7 @@
      "cccccccccccccc...............ccccccccccccccc",
      "ccccccccccccccccccc....ccccccccccccccccccccc",
      "ccccccccccccc......c...c.....ccccccccccccccc",
-     "ccccccccccccc...N......c......cccccccccccccc",
+     "ccccccccccccc...N......cN.....cccccccccccccc",
      "cccccccccccc...ccc.....c.ccc...ccccccccccccc",
      "cccccccccccc.Nc........c.....N.ccccccccccccc",
      "ccccccccccc.N..........c....c.N.cccccccccccc",
@@ -2707431,6 +2707746,19 @@
        "tower": "gtower"
       }
      },
+     [
+      {
+       "text": "Trainer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Trainer: Win, win, lose, win... My rank keeps climbing. Slowly!"
+        ]
+       },
+       "_look": "sheet:kx_man.png",
+       "no_tag": true
+      }
+     ],
      [
       {
        "text": "Staff",
