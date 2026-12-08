@@ -215,5 +215,36 @@ story.player_team = [z]
 b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
 check(z.types == ["FAIRY"] and z.moves == ["IRON-HEAD"], "Zacian holding nothing: its Hero form")
 b.player_won = True; b.exit_battle()
+
+print("10) Catching Charm, Max Mushrooms, Terrain Extender")
+from src.pokemon import catching
+story.inventory.pop("CATCHING_CHARM", None)
+g.data.data.setdefault("pokedex", {}).update({f"cc{i}": {"id": i} for i in range(1, 200)})
+base = catching.crit_multiplier(g)
+story.inventory["CATCHING_CHARM"] = 1
+check(base > 0 and catching.crit_multiplier(g) == 2 * base, f"Catching Charm: critical captures twice as likely ({base} -> {catching.crit_multiplier(g)})")
+story.inventory.pop("CATCHING_CHARM", None)
+char, pika = mk(6), mk(25)
+story.inventory["MAX_MUSHROOMS"] = 4
+story.player_team = [char, pika]
+bag = BagState(g, g.current_state)
+check(bag.usable("MAX_MUSHROOMS"), "Max Mushrooms can be used from the Bag")
+bag.on_pokemon_select_max_soup(1)
+check(not pika.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 4, "Max Soup: not for Pikachu (its G-Max came another way)")
+bag.on_pokemon_select_max_soup(0)
+check(char.gmax_factor and story.inventory["MAX_MUSHROOMS"] == 1, "Max Soup: Charizard gains the Gigantamax Factor, three Max Mushrooms used")
+check(not itemlib.use_max_soup(g, mk(9))[0], "...and it takes three")
+check(itemlib.holdable("TERRAIN_EXTENDER") and itemlib.holdable("ELECTRIC_SEED"), "the Terrain Extender and terrain seeds can be held")
+user = mk(25); user.moves = ["ELECTRIC-TERRAIN"]
+story.player_team = [user]
+b = WildBattleState(g, mk(143), story.current_area_key); g.change_state(b); drive(b, 200)
+b.field().pop("terrain", None)
+b.set_terrain("electric", user)
+check(b.field()["terrain"] == ("electric", 5), "a terrain: 5 turns")
+b.field().pop("terrain", None)
+user.held_item = "TERRAIN_EXTENDER"
+b.set_terrain("electric", user)
+check(b.field()["terrain"] == ("electric", 8), "with a Terrain Extender: 8 turns")
+b.player_won = True; b.exit_battle()
 story.player_team = real
 print(f"##### {len(fails)} failures")

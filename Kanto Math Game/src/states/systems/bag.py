@@ -143,7 +143,7 @@ class BagState(GameState):
                     or (key in pplib.PP_ITEMS and "ups" not in pplib.PP_ITEMS[key]))
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
-                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
+                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
@@ -384,6 +384,11 @@ class BagState(GameState):
         if tms.is_tm(item_key):  # teach its move (the TM is kept)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_tm))
+            return
+
+        if item_key == "MAX_MUSHROOMS":  # (three cooked into Max Soup: the Gigantamax Factor - Galar 12-07)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_max_soup))
             return
 
         if item_key in itemlib.ABILITY_ITEMS:  # (the Ability Capsule / Patch: another Ability - Galar's Max Lair, 12-07)
@@ -887,6 +892,8 @@ class BagState(GameState):
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
         if item in itemlib.ABILITY_ITEMS:
             return itemlib.use_ability_item(self.game, copy.copy(p), item)[0]
+        if item == "MAX_MUSHROOMS":
+            return itemlib.use_max_soup(self.game, copy.copy(p))[0]
         if item == "RARE_CANDY" or item in itemlib.EXP_CANDY:
             return self.candy_limit(p)[1] is None
         if item in itemlib.ORIGIN_ITEMS:
@@ -922,6 +929,20 @@ class BagState(GameState):
             story.inventory[item] = story.inventory.get(item, 0) - 1
             if story.inventory[item] <= 0:
                 story.inventory.pop(item, None)
+        self.game.change_state(self)
+        self.game.show_dialogue([line])
+
+    def on_pokemon_select_max_soup(self, slot_index):
+        """Max Soup for the chosen Pokemon (three Max Mushrooms, used only if it works)."""
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        story = self.game.story_manager
+        ok, line = itemlib.use_max_soup(self.game, party[slot_index])
+        if ok:
+            story.inventory["MAX_MUSHROOMS"] = story.inventory.get("MAX_MUSHROOMS", 0) - itemlib.MAX_SOUP_MUSHROOMS
+            if story.inventory["MAX_MUSHROOMS"] <= 0:
+                story.inventory.pop("MAX_MUSHROOMS", None)
         self.game.change_state(self)
         self.game.show_dialogue([line])
 

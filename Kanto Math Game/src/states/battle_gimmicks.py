@@ -114,7 +114,7 @@ class GimmickEffects:
         """A species' Z-Move's effect on the field after it lands (Genesis Supernova, Splintered Stormshards)."""
         fx = d.get("_z_fx")
         if fx == "psychic_terrain":
-            return self.set_terrain("psychic") if self.terrain() != "psychic" else []
+            return self.set_terrain("psychic", attacker) if self.terrain() != "psychic" else []
         if fx == "no_terrain" and self.terrain():
             self.field().pop("terrain", None)
             return ["The terrain was shattered!"]

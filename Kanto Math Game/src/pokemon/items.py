@@ -286,10 +286,14 @@ BERRY_TEXT = {**{k: f"A Berry. Held, it's eaten when its holder is in a pinch: i
                  for k, s in EV_BERRIES.items()}}
 
 
+TERRAIN_HELD = ("TERRAIN_EXTENDER", "GRASSY_SEED", "MISTY_SEED", "ELECTRIC_SEED", "PSYCHIC_SEED")   # (held for a terrain:
+# its user's lasts 8 turns / +1 with it up - battle_effects.set_terrain, battle_items.SEEDS; Galar 12-07)
+
+
 def holdable(item):
     """Can a Pokemon be given this to hold? (held items, and the Berries that do something held)"""
     return item in HELD or item in BERRY_TEXT and item not in EV_BERRIES or item in MEDICINE and MEDICINE[item].get("berry") \
-        or item in ("LEPPA_BERRY", "BERRY_JUICE")
+        or item in ("LEPPA_BERRY", "BERRY_JUICE") or item in TERRAIN_HELD
 
 
 def consumed(item):
@@ -473,6 +477,31 @@ CROWNED = {(888, "RUSTED_SWORD"): {"form": "crowned", "name": "CROWNED ZACIAN", 
                                     "sprite": "889_crowned.png"}}
 
 
+# Max Soup (Galar, 12-07, Jordan "make ... Max Mushrooms ... work"): three Max Mushrooms cooked into Max Soup give a
+# Pokemon the Gigantamax Factor (its G-MAX tag; as Sword / Shield's soup, only for the species that can Gigantamax -
+# not Pikachu, Meowth, Eevee or Melmetal, whose G-Max came another way).
+MAX_SOUP_MUSHROOMS = 3
+MAX_SOUP_SPECIES = {3, 6, 9, 12, 68, 94, 99, 131, 143, 569, 812, 815, 818, 823, 826, 834, 839, 841, 842, 844, 849, 851,
+                    858, 861, 869, 879, 884, 892}
+
+
+def use_max_soup(game, pokemon):
+    """(worked, line): three Max Mushrooms cooked into Max Soup for a Pokemon."""
+    have = int(game.story_manager.inventory.get("MAX_MUSHROOMS", 0) or 0)
+    who = pokemon.display_name.upper()
+    species = int(pokemon.id)
+    if species > 1025:   # (a form's own number: its species')
+        species = int((game.loader.area_data.get("FORM_MAP", {}).get(str(species)) or {}).get("id") or species)
+    if species not in MAX_SOUP_SPECIES:
+        return False, f"{who} can't Gigantamax. The Max Soup won't have any effect."
+    if getattr(pokemon, "gmax_factor", False):
+        return False, f"{who} already has the Gigantamax Factor."
+    if have < MAX_SOUP_MUSHROOMS:
+        return False, f"Max Soup takes {MAX_SOUP_MUSHROOMS} Max Mushrooms. (You have {have}.)"
+    pokemon.gmax_factor = True
+    return True, f"You cooked Max Soup! {who} drank it up and gained the Gigantamax Factor!"
+
+
 # Ability items (Galar, 12-07: the Max Lair's Ability Patch, Jordan "make the Ability Patch work"): the Capsule swaps a
 # Pokemon between its species' two usual abilities; the Patch gives it its hidden one (Sword / Shield: one way only).
 ABILITY_ITEMS = {"ABILITY_CAPSULE": {"price": 10000, "text": "Swaps a Pokemon between its species' two usual Abilities."},
@@ -551,10 +580,10 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "CATCHING_CHARM": "A charm that makes a critical capture, a ball that shakes just once, happen more often.",
     "ELECTRIC_SEED": "Held, it raises its holder's Defense once on Electric Terrain. Used up.",
-    "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cooked into Max Soup, they can let a Pokemon Gigantamax.",
     "TERRAIN_EXTENDER": "Held, it makes the terrain its holder sets up last 8 turns instead of 5.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
     "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
