@@ -537,6 +537,13 @@ def describe(item):
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
+    "CATCHING_CHARM": "A charm that makes a critical capture, a ball that shakes just once, happen more often.",
+    "ELECTRIC_SEED": "Held, it raises its holder's Defense once on Electric Terrain. Used up.",
+    "MAX_HONEY": "Sweet honey that revives a fainted Pokemon and fully restores its HP.",
+    "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cooked into Max Soup, they can let a Pokemon Gigantamax.",
+    "RUSTED_SHIELD": "A worn old shield from the forest. Held by Zamazenta, it takes on its Crowned Shield form.",
+    "RUSTED_SWORD": "A worn old sword from the forest. Held by Zacian, it takes on its Crowned Sword form.",
+    "TERRAIN_EXTENDER": "Held, it makes the terrain its holder sets up last 8 turns instead of 5.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
     "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
     "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",
