@@ -31,6 +31,8 @@ VERSION_WORDS = {"team": "Team Magma/Aqua", "team_short": "Magma/Aqua", "leader"
                  "other_legend": "Kyogre/Groudon", "orb": "Red/Blue Orb", "other_orb": "Blue/Red Orb", "eon": "Latios/Latias",
                  "goal": "expand the land/sea", "admin": "Tabitha/Shelly", "other_team": "Team Aqua/Magma",
                  "other_team_short": "Aqua/Magma", "other_leader": "Archie/Maxie", "other_admin": "Shelly/Tabitha"}
+PALDEA_WORDS = {"legend": "Koraidon/Miraidon", "other_legend": "Miraidon/Koraidon", "version": "Scarlet/Violet",
+                "academy": "Naranja/Uva Academy", "professor": "Professor Sada/Turo", "paradox": "ancient/future"}   # (src/world/paldea_version.py)
 UNOVA_WORDS = {"other_legend": "Reshiram/Zekrom", "legend": "Zekrom/Reshiram", "kyurem": "Black/White Kyurem",
                "version": "Black 2/White 2", "other_city": "White Forest/Black City", "city": "Black City/White Forest"}
 CUR = {"region": None}   # (the region of the place being read: place() sets it, fix() uses it)
@@ -45,6 +47,8 @@ def fix(s):
         return s
     s = s.replace("Ã©", "é").replace("�", "é")
     for t, w in (UNOVA_WORDS if CUR["region"] == "UNOVA" else {}).items():   # (Black 2 first, src/world/unova_version.py)
+        s = s.replace("{" + t + "}", w)
+    for t, w in (PALDEA_WORDS if CUR["region"] == "PALDEA" else {}).items():
         s = s.replace("{" + t + "}", w)
     for t, w in VERSION_WORDS.items():   # (Hoenn's text names both versions: src/world/hoenn.py fills one in when you choose)
         s = s.replace("{" + t + "}", w)
@@ -128,7 +132,8 @@ ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "alola_ar
 ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS", []))   # (the walkthrough shows Alola once its last batch is on the branch)
 HISUI = load("hisui_area_data.json") if os.path.exists(os.path.join(A, "hisui_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-02)
 GALAR = load("galar_area_data.json") if os.path.exists(os.path.join(A, "galar_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-06: the walked Galar)
-for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()) + list(GALAR.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
+PALDEA = load("paldea_area_data.json") if os.path.exists(os.path.join(A, "paldea_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-08: the walked Paldea)
+for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()) + list(GALAR.items()) + list(PALDEA.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
     elif k == "JOURNAL_MISSIONS":
@@ -158,7 +163,7 @@ PLACES = DATA["STORY_PROGRESSION"]
 MISSIONS = (AREA["GAME_CONFIG"]["JOURNAL_MISSIONS"] + SEVII.get("JOURNAL_MISSIONS", []) + JOHTO.get("JOURNAL_MISSIONS", [])
             + ORANGE.get("JOURNAL_MISSIONS", []) + HOENN.get("JOURNAL_MISSIONS", []) + SINNOH.get("JOURNAL_MISSIONS", [])
             + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []) + KALOS.get("JOURNAL_MISSIONS", []) + ALOLA.get("JOURNAL_MISSIONS", [])
-            + HISUI.get("JOURNAL_MISSIONS", []) + GALAR.get("JOURNAL_MISSIONS", []))
+            + HISUI.get("JOURNAL_MISSIONS", []) + GALAR.get("JOURNAL_MISSIONS", []) + PALDEA.get("JOURNAL_MISSIONS", []))
 
 
 def region_of(key):
@@ -184,6 +189,8 @@ def region_of(key):
         return "HISUI"
     if key in GALAR["STORY_PROGRESSION"]:
         return "GALAR"
+    if key in PALDEA["STORY_PROGRESSION"]:
+        return "PALDEA"
     return "KANTO"
 MAPS = load("town_maps.json")
 LEVELS = load("area_levels.json")
@@ -1045,11 +1052,13 @@ def region_keys(region):
         return [k for k in MAPS if k in HISUI["STORY_PROGRESSION"]]
     if region == "GALAR":
         return [k for k in MAPS if k in GALAR["STORY_PROGRESSION"]]
+    if region == "PALDEA":
+        return [k for k in MAPS if k in PALDEA["STORY_PROGRESSION"]]
     if region == "LUMIOSE":   # (Legends Z-A, its own region on Kalos's Lumiose maps: REGION_START "shares_areas", 12-01)
         sh = ((KALOS.get("REGION_START") or {}).get("LUMIOSE") or {}).get("shares_areas") or {}
         return [k for k in MAPS if k in (sh.get("areas") or [])]
     kanto = (set(AREA["STORY_PROGRESSION"]) - sevii - set(JOHTO["STORY_PROGRESSION"]) - set(ORANGE["STORY_PROGRESSION"])
-             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]) - set(HISUI["STORY_PROGRESSION"]) - set(GALAR["STORY_PROGRESSION"]))
+             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]) - set(HISUI["STORY_PROGRESSION"]) - set(GALAR["STORY_PROGRESSION"]) - set(PALDEA["STORY_PROGRESSION"]))
     return [k for k in MAPS if k in kanto and (AREA["STORY_PROGRESSION"][k].get("region") in (None, "KANTO"))]
 
 

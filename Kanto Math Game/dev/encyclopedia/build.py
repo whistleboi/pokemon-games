@@ -565,10 +565,19 @@ def stock_html(key, who):
     o, stock = found[0]
     dummy = types.SimpleNamespace(BASE_PRICES=PokeMartState.BASE_PRICES, WEATHER_ROCKS=getattr(PokeMartState, "WEATHER_ROCKS", {}), game=None)
     rows = []
-    for it in stock:
-        price = "—" if tms.is_tm(it) else f"${PokeMartState._price(dummy, it):,}"
-        rows.append(f'<tr><td><span class="item">{icon("i", F.item_sprite(it))}{esc(F.item_name(it))}</span></td><td>{price}</td></tr>')
-    return (f'<div class="frame"><table><caption>{esc(F.fix(o.get("text") or "Shop"))}</caption><thead><tr><th>Item</th><th>Price</th></tr>'
+    tiers = False
+    for e in stock:   # (mart.py _stock_items: "ITEM@3" from 3 of the region's badges, "ITEM@post" after its League; "$3000" its own price)
+        e, _, cost = str(e).partition("$")
+        it, _, need = e.partition("@")
+        tiers = tiers or bool(need)
+        price = f"${int(cost):,}" if cost else ("—" if tms.is_tm(it) else f"${PokeMartState._price(dummy, it):,}")
+        when = "" if not need else ("After the League" if need == "post" else f"{need} badge{'s' if need != '1' else ''}")
+        rows.append(f'<tr><td><span class="item">{icon("i", F.item_sprite(it))}{esc(F.item_name(it))}</span></td><td>{price}</td>'
+                    + '<td>{}</td></tr>'.format(when or "From the start"))
+    if not tiers:
+        rows = [r.rsplit("<td>", 1)[0] + "</tr>" for r in rows]
+    head = "<th>Item</th><th>Price</th>" + ("<th>On sale</th>" if tiers else "")
+    return (f'<div class="frame"><table><caption>{esc(F.fix(o.get("text") or "Shop"))}</caption><thead><tr>{head}</tr>'
             f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
