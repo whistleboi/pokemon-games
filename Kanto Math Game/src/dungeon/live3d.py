@@ -298,6 +298,9 @@ class Scene:
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
+        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "ss_3d" else None
+        #  (outdoors in Johto: the camera's (pitch, distance) instead of THIRD's, and it drops lower when something's behind
+        #  you, as in Kalos and Alola - 12-07)
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
@@ -1272,6 +1275,9 @@ CAM_NEAR = 4.0    #  that it comes in closer, low behind you, CAM_NEAR tiles at 
                   #  you stay in sight; eased - see play_cam)
 CAM_EASE = 0.18
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
+THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and Alola" - SoulSilver's buildings are DS-sized, so
+#  at THIRD's 24 degrees and 8.5 tiles Johto looked far off and top-down; picked "B": 18 degrees down, 6.5 tiles back,
+#  Galar's town angle. Outdoors in SoulSilver scenes only (Scene.third); rooms keep INDOOR)
 
 
 def zone_cam(cam, x, z):
@@ -1319,6 +1325,8 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
                   (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
     lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
+    if not indoor and getattr(sc, "third", None):   # (Johto's own: Scene.third, THIRD_SS)
+        base, dist = sc.third
     if zone and not rc:
         base, dist = zone[0] or base, zone[1] or dist
     top = 70.0 if indoor else CAM_RISE
@@ -1342,9 +1350,10 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         tries = []
         c, got = _try(base, dist)
         tries.append((base, dist, got))
-        if got < dist * CAM_KEEP and not indoor and not getattr(sc, "gap", False):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
+        if got < dist * CAM_KEEP and not indoor and (not getattr(sc, "gap", False) or getattr(sc, "third", None)):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
             for p, d in CAM_LOW:                   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
-                                                   #  Platinum's block worlds, where a low look sees past the edge)
+                                                   #  Platinum's block worlds, where a low look sees past the edge - but in Johto's,
+                                                   #  12-07: its sky shows there now, Scene.third)
                 c, g2 = _try(p, d)
                 tries.append((p, d, g2))
                 if g2 >= dist * CAM_KEEP:
