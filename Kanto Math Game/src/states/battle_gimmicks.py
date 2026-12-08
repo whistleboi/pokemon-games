@@ -500,7 +500,8 @@ class GimmickEffects:
         return []
 
     def foe_dynamax_on_entry(self, foe):
-        """Galar's Gym Leaders, Champion Cup and Leon Dynamax their last Pokemon (Gigantamax, a species that can),
+        """Galar's Gym Leaders, Champion Cup and Leon Dynamax their last Pokemon, or battle option
+        foe_dynamax_slot's (Gigantamax, a species that can),
         as in Sword / Shield; Piers doesn't (Spikemuth has no Power Spot)."""
         opts = getattr(self, "battle_options", None) or {}
         forced = opts.get("foe_dynamax")
@@ -511,7 +512,9 @@ class GimmickEffects:
         if self._gimmicks().get("dmax_used", {}).get("opponent") or not self._can_dynamax(foe):
             return []
         team = [p for p in (self.opponent_team or []) if p]
-        if not team or foe is not team[-1]:
+        slot = opts.get("foe_dynamax_slot")   # (the one its game marks: Hop's Corviknight, not his legend)
+        pick = team[slot] if team and isinstance(slot, int) and -len(team) <= slot < len(team) else (team or [None])[-1]
+        if not team or foe is not pick:
             return []
         if dynamax.species(foe) in dynamax.GMAX or dynamax.species(foe) == dynamax.URSHIFU:
             foe.gmax_factor = True
