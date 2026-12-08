@@ -377,6 +377,21 @@ _click(b.action_menu.buttons[0].rect.center)
 cards = [(x.text, getattr(x, "detail", None)) for x in b.move_buttons[:-1]]
 check([c[0] for c in cards] == ["G-MAX WILDFIRE", "MAX AIRSTREAM", "MAX GUARD"], f"the move list shows its Max Moves ({cards})")
 _click(b.move_buttons[-1].rect.center)   # (BACK)
+import random as _random
+_random.seed(1207)   # (the turns' rolls the same every run)
+
+
+def _topup():
+    """Raihan's Gigalith can knock out even a Dynamax Charizard: full HP before each turn, so it lasts the three turns
+    the check counts (Checks 12-07: 0/217 in 1 run of 5)."""
+    for m in (char, mate):
+        m.current_hp = m.get_max_hp()
+        m.status = None
+        if b.player_pokemon is m:   # (the battle's own mirror of the one it's pointed at)
+            b.player_max_hp, b.player_hp = m.get_max_hp(), m.current_hp
+
+
+_topup()
 names = _fight(b, "HEAT-WAVE")
 check(len(names) >= 2, f"Heat Wave (a move that hits both) as G-Max Wildfire asks which foe ({names})")
 _run(b)
@@ -390,6 +405,7 @@ check(any("USED G-Max Wildfire" in l for l in DLOG) and any("caught in G-Max Wil
 for _ in range(2):
     if b.phase != "MENU":
         break
+    _topup()
     _fight(b, "AIR-SLASH") if b.player_pokemon is char else _fight(b, "PROTECT")
     _run(b)
     if b.player_pokemon is mate and b.phase == "MENU":
