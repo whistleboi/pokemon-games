@@ -929,6 +929,8 @@ def gifts(area, region):
     out = {}
     for o in (a.get("route_menu") or []) + (a.get("explore_options") or []):
         out.update((o.get("event") or {}).get("gift_item") or {})
+    for t in a.get("trainer_pool") or []:   # (a trainer's win reward: Alola batch 9 gives Ula'ula Meadow's Flame Orb as Golfer Dean's, bbbdbebea)
+        out.update({k: v for k, v in ((t.get("rewards") or {}) if isinstance(t, dict) else {}).items() if k != "balls"})
     return out
 
 
