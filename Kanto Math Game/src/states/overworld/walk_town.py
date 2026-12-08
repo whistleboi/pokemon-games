@@ -2048,6 +2048,9 @@ class WalkTownState(TownWalkUps, CityState):
                 if hit:
                     hit[3]()
                     return
+                from src.states.overworld import stream_overlay as _so
+                if _so.tap(self, self._view(), e.pos):   # (a tap on the livestream window folds it or opens it)
+                    continue
                 goal = self._tile_at(e.pos)
                 if self._minimap_rect().collidepoint(e.pos) or not self._view().collidepoint(e.pos):
                     continue  # (the black round the map: nothing there)
@@ -2068,6 +2071,8 @@ class WalkTownState(TownWalkUps, CityState):
                 self._map_press = False
 
     def update(self):
+        from src.states.overworld import stream_overlay as _so
+        _so.tick(self)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
         if self.npc_active:
             return super().update()
         self._npc_tick()
@@ -3902,6 +3907,8 @@ class WalkTownState(TownWalkUps, CityState):
             screen.blit(panel, r.topleft)
             t.set_alpha(min(255, self.banner * 5))
             screen.blit(t, t.get_rect(center=r.center))
+        from src.states.overworld import stream_overlay as _so
+        _so.draw(self, screen, fonts, dn.map_view(self.game))   # (a livestream over the map: Iono's Gym Test, Paldea)
         if not self._busy():
             mouse = pygame.mouse.get_pos()
             for rect, label, color, _a in self._buttons():
