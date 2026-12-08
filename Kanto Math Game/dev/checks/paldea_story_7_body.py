@@ -106,6 +106,8 @@ if type(cur).__name__ in BATTLES:
 no_evolve()
 check(flags.get("pd_atticus") and story.inventory.get("TM102"), f"Navi Squad beaten: TM102 Gunk Shot {said[-2:]}")
 shot("p28_atticus")
+_m0 = story.money   # (Cassiopeia's LP after the base, 12-08)
+check(talk(g.current_state, "Atticus") and flags.get("pd_navi_lp") and story.money - _m0 == 7000, f"Atticus: Cassiopeia's 7,000 LP ({story.money - _m0}) {said[-1:]}")
 
 lap("the Navi base")
 print("36) the Quaking Earth Titan, with Arven (" + str(story.story_flags.get("paldea_version")) + ")")
