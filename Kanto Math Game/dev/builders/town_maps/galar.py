@@ -3287,6 +3287,9 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
 # Batch 11 (12-07): the Crown Tundra - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_tundra.py"), encoding="utf-8").read(),
              "galar_tundra.py", "exec"))
+# 12-08: the people Shield's v1.3.2 update added (Wedgehurst Station, the lab, Wyndon Stadium, the Battle Tower).
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_update.py"), encoding="utf-8").read(),
+             "galar_update.py", "exec"))
 # 12-07: the Centers' second clerks, BP exchange and townsfolk from Shield's file - its own file too.
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_centers.py"), encoding="utf-8").read(),
              "galar_centers.py", "exec"))
