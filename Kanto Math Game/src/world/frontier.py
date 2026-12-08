@@ -31,11 +31,12 @@ BRAINS = {
     # Johto's Battle Frontier (HeartGold / SoulSilver; Jordan 11-16: "real streaks per facility"). The Brains' teams and moves are the
     # game file's own (a/2/0/2 trainers, a/2/0/3 sets; first print = Silver, second = Gold). Thorton (rentals) and Argenta (the Hall's
     # pool) have no fixed team in the game: a random strong one here, as for Emerald's Noland. Prints, not Symbols.
-    "jtower": ("Tower Tycoon Palmer", "master.png", [464, 350, 149], [485, 488, 486], "Tower"),
-    "jfactory": ("Factory Head Thorton", "master.png", None, None, "Factory"),
-    "jhall": ("Hall Matron Argenta", "master.png", None, None, "Hall"),
-    "jcastle": ("Castle Valet Darach", "master.png", [395, 398, 229], [395, 475, 244], "Castle"),
-    "jarcade": ("Arcade Star Dahlia", "master.png", [308, 272, 477], [257, 468, 145], "Arcade"),
+    # (12-08: each Brain's own picture, Platinum's - the same five Brains as HGSS's Frontier; were master.png)
+    "jtower": ("Tower Tycoon Palmer", "palmer.png", [464, 350, 149], [485, 488, 486], "Tower"),
+    "jfactory": ("Factory Head Thorton", "thorton.png", None, None, "Factory"),
+    "jhall": ("Hall Matron Argenta", "argenta.png", None, None, "Hall"),
+    "jcastle": ("Castle Valet Darach", "darach.png", [395, 398, 229], [395, 475, 244], "Castle"),
+    "jarcade": ("Arcade Star Dahlia", "dahlia.png", [308, 272, 477], [257, 468, 145], "Arcade"),
 }
 # The Johto Brains' own moves (HGSS, by species; Darach's first of his two sets for each).
 BRAIN_MOVES = {
