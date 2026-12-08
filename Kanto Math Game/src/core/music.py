@@ -185,6 +185,8 @@ class MusicManager:
             name = (table.get("kinds") or {}).get(kind)
             if kind == "victory" and self.kind == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
                 name = (table.get("kinds") or {}).get("victory_wild") or name
+            elif kind == "victory" and self.kind in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
+                name = (table.get("kinds") or {}).get("victory_gym") or name
         path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
 
@@ -237,6 +239,59 @@ class MusicManager:
         path = os.path.join(folder, f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
 
+    @staticmethod
+    def _load_play(path, loops):
+        """Load and play a track. A looping track with a "<name>_intro.ogg" beside it plays that once first, then loops
+        itself (12-08, Galar's battle themes: Shield plays each one's intro once, then its loop)."""
+        intro = os.path.splitext(path)[0] + "_intro.ogg"
+        if loops == -1 and os.path.isfile(intro):
+            pygame.mixer.music.load(intro)
+            pygame.mixer.music.set_volume(music_volume())
+            pygame.mixer.music.play(0)
+            pygame.mixer.music.queue(path, "", -1)
+            return
+        pygame.mixer.music.load(path)
+        pygame.mixer.music.set_volume(music_volume())
+        pygame.mixer.music.play(loops)
+
+    def foe_dynamax(self, battle):
+        """The foe Dynamaxes: a battle theme with a "<name>_dynamax.ogg" beside it turns to that (Shield: the Gym Leader's
+        and the Tournament's themes, the crowd joining in as the last Pokemon grows). Called by battle_gimmicks.dynamax."""
+        if not self.path or self.path.endswith("_dynamax.ogg"):
+            return
+        path = os.path.splitext(self.path)[0] + "_dynamax.ogg"
+        if os.path.isfile(path) and pygame.mixer.get_init():
+            try:
+                self._layers_stop()
+                self._load_play(path, -1)
+                self.path = path
+            except Exception as e:
+                print(f"Music: couldn't play {path}: {e}")
+
+    def _has_kind(self, kind):
+        """The current region's music.json names a track for this kind."""
+        try:
+            region = self.game.story_manager.get_current_region()
+        except Exception:
+            return False
+        return bool(region and self.region_track(kind, region))
+
+    def _battle_room(self, battle):
+        """A battle's track by the walked room it began in: music.json "battle_rooms" {"AREA:room": track}, a room name
+        ending in "_" or a number matching by its start ("ISLE_OF_ARMOR_NORTH:darkness" for darkness_1..5)."""
+        room = getattr(battle, "from_room", None)
+        try:
+            region = self.game.story_manager.get_current_region()
+            area = self.game.story_manager.current_area_key
+        except Exception:
+            return None
+        table = (self.region_table(region) or {}).get("battle_rooms") if region and room else None
+        if not table:
+            return None
+        name = table.get(f"{area}:{room}") or table.get(f"{area}:{str(room).rstrip('0123456789').rstrip('_')}")
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
+        return f"{str(region).lower()}/{name}" if path and os.path.isfile(path) else None
+
     def play_file(self, name, loop=True):
         """A scene's own track by name (assets/music/<region>/<name>.ogg, e.g. "orre/miror_b")."""
         path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", *f"{name}.ogg".split("/"))
@@ -244,9 +299,7 @@ class MusicManager:
             return
         try:
             self._layers_stop()
-            pygame.mixer.music.load(path)
-            pygame.mixer.music.set_volume(music_volume())
-            pygame.mixer.music.play(-1 if loop else 0)
+            self._load_play(path, -1 if loop else 0)
             self.kind, self.path = "scene", path
         except Exception as e:
             print(f"Music: couldn't play {path}: {e}")
@@ -278,9 +331,7 @@ class MusicManager:
             path = os.path.join(self.game.assets.sounds_dir, random.choice(choices))
         try:
             self._layers_stop()
-            pygame.mixer.music.load(path)
-            pygame.mixer.music.set_volume(music_volume())
-            pygame.mixer.music.play(0 if kind == "victory" else -1)
+            self._load_play(path, 0 if kind == "victory" else -1)
             pygame.mixer.music.set_endevent(self._end_event())
             self.kind = kind
             self.path = path
@@ -413,7 +464,9 @@ class MusicManager:
         if not table or not table.get(what) and what != "trainers":
             return None
         name = None
-        if what == "legends":
+        if what == "classes":
+            name = (table.get("classes") or {}).get(type(battle).__name__)
+        elif what == "legends":
             mons = [p for p in (getattr(battle, "opponent_team", None) or []) if p is not None]
             pid = getattr(mons[0], "id", None) if mons else None
             name = (table.get("legends") or {}).get(str(pid)) if pid is not None else None
@@ -454,19 +507,21 @@ class MusicManager:
         from src.states.overworld import CityState, PlayState, GymLobbyState
         from src.states.menus import MainMenuState
         if isinstance(state, WildBattleState):
-            own = self._region_own(state, "legends")
-            if own:   # (a legend's own battle theme: the region's music.json "legends" {dex number: track}; Unova 11-25)
+            own = self._region_own(state, "classes") or self._region_own(state, "legends")   # (a battle of its own kind by its
+            if own:   #  class first - Galar's fog battle, "classes" {class name: track}, 12-08; then a legend's, "legends" {dex number: track})
                 return self.play_file(own)
             kind = "gym" if getattr(state, "is_boss_battle", False) else "wild"
+            if getattr(getattr(state, "opponent_pokemon", None), "raid_stage", None) and self._has_kind("raid"):
+                kind = "raid"   # (a Max Raid: the region's own raid theme, Galar 12-08)
         elif type(state).__name__ == "TrainerIntroState" and self._orre() and isinstance(getattr(state, "next_state", None), TrainerBattleState):
             return self.for_state(state.next_state)   # (Orre: XD has no "eyes meet" themes; the battle's own track starts)
         elif isinstance(state, TrainerBattleState):
             track = (getattr(state, "battle_options", None) or {}).get("music")
             if track:   # (a battle with its own theme: Willie, Miror B.)
                 return self.play_file(track)
-            own = self._region_own(state, "trainers")
-            if own:   # (the region's music.json: a trainer's own theme by name, the rival's, the Champion's; Unova 11-25)
-                return self.play_file(own)
+            own = self._region_own(state, "trainers") or self._battle_room(state)
+            if own:   # (the region's music.json: a trainer's own theme by name, the rival's, the Champion's; Unova 11-25;
+                return self.play_file(own)   #  then by the room it began in - Galar's towers and Cup, 12-08)
             big = (state.battle_type == "gym" or getattr(state, "is_boss_battle", False)
                    or state.trainer_class in ("GYM_LEADER", "ELITE_FOUR", "CHAMPION"))
             kind = ("final" if state.trainer_class in ("ELITE_FOUR", "CHAMPION")
