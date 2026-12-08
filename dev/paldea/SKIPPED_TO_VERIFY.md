@@ -239,6 +239,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Medali's hint students had their own flags renamed to pd_larry_hint_1-3; they shared pd_medali_1-3 with item balls.
   - The side Journal entries now follow pd_arven_met / pd_star_done, which the walked story sets.
   - The barrage grunts now say "your team", Nemona's Tera Orb line says once per battle, Los Platos's "(Batch 1.)" is gone, and the new-game intro uses {academy}.
+- Repeated TM balls (TM066, TM046, TM105, TM016, TM132, TM052, TM072 and others; TM001 three times) are Scarlet's own: different balls in its file. Kept, as the game has them; a second copy unlocks nothing new. Swapping repeats for other items is Jordan's call at the final pass.
 - Sent to paldea-2: Gen 9 species read as Scarlet's internal numbers on trainers (Silvia's Koraidon, Ting-Lu, Iron Valiant, Gholdengo); duplicate TM balls across overlapping maps; raw [VAR] codes in two trainer lines.
 - Kept as Scarlet has it: the Titans open in any order once the Treasure Hunt starts; the Quaking Earth Titan is Lv45, as in Scarlet.
 - Not built, to verify at the end:

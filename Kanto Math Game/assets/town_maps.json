@@ -2725736,7 +2725736,7 @@
       "class": "YOUNGSTER",
       "sprite": "exdy_youngster.png",
       "team": [
-       918
+       917
       ],
       "levels": [
        5
@@ -2740938,7 +2740938,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       972
+       942
       ],
       "levels": [
        11
@@ -2742473,7 +2742473,7 @@
       "sprite": "exdy_chef.png",
       "team": [
        415,
-       935
+       928
       ],
       "levels": [
        11,
@@ -2742769,7 +2742769,7 @@
       "sprite": "exdy_worker.png",
       "team": [
        54,
-       972,
+       942,
        749
       ],
       "levels": [
@@ -2743222,7 +2743222,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_m.png",
       "team": [
-       940
+       938
       ],
       "levels": [
        11
@@ -2748349,7 +2748349,7 @@
       "class": "ARTIST",
       "sprite": "exdy_artistf.png",
       "team": [
-       970
+       926
       ],
       "levels": [
        14
@@ -2755746,7 +2755746,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       960
+       931
       ],
       "levels": [
        7
@@ -2762854,7 +2762854,7 @@
       "class": "YOUNGSTER",
       "sprite": "exdy_youngster.png",
       "team": [
-       940,
+       938,
        133
       ],
       "levels": [
@@ -2763649,7 +2763649,7 @@
       },
       "dialogue": {
        "player_won": [
-        "Isona: Awww! What [VAR 1101 00FD 0607]a cutiecuties!"
+        "Isona: Awww! What cuties!"
        ]
       }
      },
@@ -2763752,7 +2763752,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_m.png",
       "team": [
-       924
+       971
       ],
       "levels": [
        20
@@ -2768341,7 +2768341,7 @@
       "class": "HIKER",
       "sprite": "hiker.png",
       "team": [
-       1006
+       948
       ],
       "levels": [
        17
@@ -2768622,7 +2768622,7 @@
     "_look": "sheet:kx_school_boy_t.png",
     "event": {
      "lines": [
-      "Rodrigo: I have a classmate whose [VAR 1107 00FF 0303]momdad is a famous professor!"
+      "Rodrigo: I have a classmate whose mom is a famous professor!"
      ],
      "flag": "pd_tr_area07_trainer_sch_young_m",
      "battle": {
@@ -2769601,7 +2769601,7 @@
       "class": "BLACK BELT",
       "sprite": "exdy_blackbelt.png",
       "team": [
-       1003,
+       935,
        214
       ],
       "levels": [
@@ -2769779,7 +2769779,7 @@
       }
      },
      "done": [
-      "Federico: Your Pokemon [VAR 1101 00FD 0302]isare super neat! If they ever make [VAR 1101 00FD 0E0E]a figure of itfigures of 'em, you bet I'll collect [VAR 1101 00FD 0C01]ithe whole set!"
+      "Federico: Your Pokemon are super neat! If they ever make figures of 'em, you bet I'll collect the whole set!"
      ]
     }
    },
@@ -2769974,7 +2769974,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       961
+       973
       ],
       "levels": [
        21
@@ -2770623,7 +2770623,7 @@
       "sprite": "b2_school_kid_f.png",
       "team": [
        90,
-       963
+       932
       ],
       "levels": [
        21,
@@ -2776759,7 +2776759,7 @@
       "sprite": "preschooler_f.png",
       "team": [
        216,
-       1000
+       957
       ],
       "levels": [
        16,
@@ -2781634,7 +2781634,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        204,
-       920
+       919
       ],
       "levels": [
        15,
@@ -2783281,7 +2783281,7 @@
       "sprite": "sd_cabbie.png",
       "team": [
        822,
-       960
+       931
       ],
       "levels": [
        20,
@@ -2792483,7 +2792483,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       922
+       953
       ],
       "levels": [
        18
@@ -2792789,7 +2792789,7 @@
       "class": "WORKER",
       "sprite": "exdy_worker2.png",
       "team": [
-       945
+       924
       ],
       "levels": [
        17
@@ -2793191,7 +2793191,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_m.png",
       "team": [
-       974
+       946
       ],
       "levels": [
        19
@@ -2793645,7 +2793645,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_f.png",
       "team": [
-       926,
+       955,
        184
       ],
       "levels": [
@@ -2794797,7 +2794797,7 @@
       "class": "DRIVER",
       "sprite": "sd_cabbie.png",
       "team": [
-       960
+       931
       ],
       "levels": [
        18
@@ -2801153,7 +2801153,7 @@
       "class": "STUDENT",
       "sprite": "exdy_preschooler_m.png",
       "team": [
-       921,
+       920,
        627
       ],
       "levels": [
@@ -2801565,7 +2801565,7 @@
       "class": "DRIVER",
       "sprite": "sd_cabbie.png",
       "team": [
-       942
+       965
       ],
       "levels": [
        20
@@ -2807517,7 +2807517,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_f.png",
       "team": [
-       933
+       963
       ],
       "levels": [
        24
@@ -2807967,7 +2807967,7 @@
       "class": "WORKER",
       "sprite": "exdy_worker2.png",
       "team": [
-       942
+       965
       ],
       "levels": [
        23
@@ -2808874,7 +2808874,7 @@
       "class": "HIKER",
       "sprite": "hiker.png",
       "team": [
-       964,
+       933,
        297,
        136
       ],
@@ -2820008,7 +2820008,7 @@
       "team": [
        422,
        336,
-       964
+       933
       ],
       "levels": [
        26,
@@ -2821026,7 +2821026,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_f.png",
       "team": [
-       938,
+       951,
        741
       ],
       "levels": [
@@ -2825266,7 +2825266,7 @@
       "class": "STUDENT",
       "sprite": "preschooler_f.png",
       "team": [
-       947
+       974
       ],
       "levels": [
        23
@@ -2825363,7 +2825363,7 @@
       "class": "POKEMANIAC",
       "sprite": "pokemaniac.png",
       "team": [
-       1003,
+       935,
        442
       ],
       "levels": [
@@ -2836255,7 +2836255,7 @@
     "_look": "sheet:kx_schoolboy.png",
     "event": {
      "lines": [
-      "Teo: Your Pokemon seem[VAR 1101 00FD 0001]s really strong! I wanna battle [VAR 1101 00FD 0402]itthem!"
+      "Teo: Your Pokemon seem really strong! I wanna battle them!"
      ],
      "flag": "pd_tr_area17_trainer_sch_boy",
      "battle": {
@@ -2838326,7 +2838326,7 @@
       "sprite": "exdy_backpacker.png",
       "team": [
        470,
-       928
+       981
       ],
       "levels": [
        38,
@@ -2840074,7 +2840074,7 @@
       "class": "MUSICIAN",
       "sprite": "b2_musician.png",
       "team": [
-       955
+       922
       ],
       "levels": [
        30
@@ -2844336,7 +2844336,7 @@
       "class": "BLACK BELT",
       "sprite": "exdy_blackbelt.png",
       "team": [
-       956
+       923
       ],
       "levels": [
        35
@@ -2845794,7 +2845794,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolgirl.png",
       "team": [
-       1007
+       949
       ],
       "levels": [
        35
@@ -2845844,7 +2845844,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        332,
-       930
+       961
       ],
       "levels": [
        36,
@@ -2845911,7 +2845911,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        435,
-       969
+       945
       ],
       "levels": [
        36,
@@ -2846557,7 +2846557,7 @@
       "class": "DRAGON TAMER",
       "sprite": "dragon_tamer.png",
       "team": [
-       950
+       997
       ],
       "levels": [
        35
@@ -2846880,7 +2846880,7 @@
       "sprite": "school_kid_m.png",
       "team": [
        860,
-       958
+       941
       ],
       "levels": [
        35,
@@ -2850263,7 +2850263,7 @@
       "class": "COURIER",
       "sprite": "exdy_worker.png",
       "team": [
-       943
+       966
       ],
       "levels": [
        39
@@ -2854362,7 +2854362,7 @@
       "class": "STUDENT",
       "sprite": "exdy_schoolboy.png",
       "team": [
-       923
+       954
       ],
       "levels": [
        39
@@ -2855311,7 +2855311,7 @@
       "class": "HIKER",
       "sprite": "hiker.png",
       "team": [
-       975
+       947
       ],
       "levels": [
        41
@@ -2855541,7 +2855541,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_m.png",
       "team": [
-       932,
+       976,
        614
       ],
       "levels": [
@@ -2857861,7 +2857861,7 @@
       "class": "STUDENT",
       "sprite": "b2_school_kid_f.png",
       "team": [
-       939,
+       952,
        858
       ],
       "levels": [
@@ -2860429,7 +2860429,7 @@
       "class": "STUDENT",
       "sprite": "school_kid_m.png",
       "team": [
-       941
+       939
       ],
       "levels": [
        51
@@ -2860712,7 +2860712,7 @@
       "class": "CHEF",
       "sprite": "exdy_chef.png",
       "team": [
-       937
+       930
       ],
       "levels": [
        50
@@ -2863741,7 +2863741,7 @@
       "class": "BACKPACKER",
       "sprite": "exdy_backpacker.png",
       "team": [
-       973,
+       943,
        134,
        461
       ],
@@ -2863860,7 +2863860,7 @@
       "team": [
        323,
        702,
-       932
+       976
       ],
       "levels": [
        41,
@@ -2864232,7 +2864232,7 @@
       "sprite": "exdy_schoolboy.png",
       "team": [
        855,
-       917
+       982
       ],
       "levels": [
        36,

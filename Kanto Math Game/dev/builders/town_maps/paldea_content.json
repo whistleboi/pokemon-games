@@ -10,7 +10,7 @@
    "sprite": "exdy_youngster",
    "sheet": "kx_youngster",
    "team": [
-    918
+    917
    ],
    "levels": [
     5
@@ -210,7 +210,7 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_schoolboy",
    "team": [
-    960
+    931
    ],
    "levels": [
     7
@@ -292,7 +292,7 @@
    "sheet": "hg_waiter",
    "team": [
     415,
-    935
+    928
    ],
    "levels": [
     11,
@@ -368,7 +368,7 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_schoolboy",
    "team": [
-    972
+    942
    ],
    "levels": [
     11
@@ -470,7 +470,7 @@
    "sprite": "b2_school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    940
+    938
    ],
    "levels": [
     11
@@ -596,7 +596,7 @@
    "sheet": "hg_delivery",
    "team": [
     54,
-    972,
+    942,
     749
    ],
    "levels": [
@@ -703,7 +703,7 @@
    "sprite": "exdy_youngster",
    "sheet": "kx_youngster",
    "team": [
-    940,
+    938,
     133
    ],
    "levels": [
@@ -730,7 +730,7 @@
    "sprite": "b2_school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    924
+    971
    ],
    "levels": [
     20
@@ -793,7 +793,7 @@
    "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
    "lines": {
     "start": "I wanna see the cute li'l Pokemon you've got with you!",
-    "lose": "Awww! What [VAR 1101 00FD 0607]a cutiecuties!",
+    "lose": "Awww! What cuties!",
     "after": "There're so many kinds of Pokemon! And they're so cute!"
    }
   },
@@ -932,7 +932,7 @@
    "sprite": "b2_school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    932,
+    976,
     614
    ],
    "levels": [
@@ -1044,7 +1044,7 @@
    "sprite": "hiker",
    "sheet": "kx_hiker",
    "team": [
-    975
+    947
    ],
    "levels": [
     41
@@ -1254,7 +1254,7 @@
    "sprite": "exdy_worker",
    "sheet": "hg_delivery",
    "team": [
-    943
+    966
    ],
    "levels": [
     39
@@ -1306,7 +1306,7 @@
    "sprite": "exdy_schoolboy",
    "sheet": "kx_schoolboy",
    "team": [
-    923
+    954
    ],
    "levels": [
     39
@@ -1433,7 +1433,7 @@
    "sprite": "hiker",
    "sheet": "kx_hiker",
    "team": [
-    1006
+    948
    ],
    "levels": [
     17
@@ -1499,7 +1499,7 @@
    "sight": 3,
    "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
    "lines": {
-    "start": "I have a classmate whose [VAR 1107 00FF 0303]momdad is a famous professor!",
+    "start": "I have a classmate whose mom is a famous professor!",
     "lose": "There's nothing particularly cool about me.",
     "after": "Don't you think it'd be cool to have a parent that's famous?"
    }
@@ -1551,7 +1551,7 @@
    "lines": {
     "start": "Do you wanna see my super cool Pokemon figurines?",
     "lose": "Grrryaaa! Craaash! I lost!",
-    "after": "Your Pokemon [VAR 1101 00FD 0302]isare super neat! If they ever make [VAR 1101 00FD 0E0E]a figure of itfigures of 'em, you bet I'll collect [VAR 1101 00FD 0C01]ithe whole set!"
+    "after": "Your Pokemon are super neat! If they ever make figures of 'em, you bet I'll collect the whole set!"
    }
   },
   {
@@ -1590,7 +1590,7 @@
    "sheet": "kx_school_girl_t",
    "team": [
     90,
-    963
+    932
    ],
    "levels": [
     21,
@@ -1616,7 +1616,7 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    961
+    973
    ],
    "levels": [
     21
@@ -1641,7 +1641,7 @@
    "sprite": "exdy_blackbelt",
    "sheet": "kx_blackbelt",
    "team": [
-    1003,
+    935,
     214
    ],
    "levels": [
@@ -2051,7 +2051,7 @@
    "sprite": "exdy_artistf",
    "sheet": "kx_artist_f",
    "team": [
-    970
+    926
    ],
    "levels": [
     14
@@ -2487,7 +2487,7 @@
    "sheet": "kx_man_2",
    "team": [
     822,
-    960
+    931
    ],
    "levels": [
     20,
@@ -2539,7 +2539,7 @@
    "sheet": "kx_teenager",
    "team": [
     204,
-    920
+    919
    ],
    "levels": [
     15,
@@ -2641,7 +2641,7 @@
    "sheet": "kx_school_girl_t",
    "team": [
     216,
-    1000
+    957
    ],
    "levels": [
     16,
@@ -2927,7 +2927,7 @@
    "team": [
     422,
     336,
-    964
+    933
    ],
    "levels": [
     26,
@@ -3031,7 +3031,7 @@
    "sprite": "b2_school_kid_f",
    "sheet": "kx_school_girl_t",
    "team": [
-    938,
+    951,
     741
    ],
    "levels": [
@@ -3162,7 +3162,7 @@
    "sprite": "pokemaniac",
    "sheet": "kx_man_2",
    "team": [
-    1003,
+    935,
     442
    ],
    "levels": [
@@ -3264,7 +3264,7 @@
    "sprite": "preschooler_f",
    "sheet": "kx_school_girl_t",
    "team": [
-    947
+    974
    ],
    "levels": [
     23
@@ -3522,7 +3522,7 @@
    "sprite": "b2_musician",
    "sheet": "kx_rising_star_m",
    "team": [
-    955
+    922
    ],
    "levels": [
     30
@@ -3650,7 +3650,7 @@
    "sheet": "kx_backpacker",
    "team": [
     470,
-    928
+    981
    ],
    "levels": [
     38,
@@ -3807,7 +3807,7 @@
    "sprite": "exdy_worker2",
    "sheet": "kx_worker_2",
    "team": [
-    942
+    965
    ],
    "levels": [
     23
@@ -4088,7 +4088,7 @@
    "sprite": "hiker",
    "sheet": "kx_hiker",
    "team": [
-    964,
+    933,
     297,
     136
    ],
@@ -4248,7 +4248,7 @@
    "sprite": "b2_school_kid_f",
    "sheet": "kx_school_girl_t",
    "team": [
-    933
+    963
    ],
    "levels": [
     24
@@ -4402,7 +4402,7 @@
    "sprite": "sd_cabbie",
    "sheet": "kx_man_2",
    "team": [
-    960
+    931
    ],
    "levels": [
     18
@@ -4477,7 +4477,7 @@
    "sprite": "b2_school_kid_f",
    "sheet": "kx_school_girl_t",
    "team": [
-    926,
+    955,
     184
    ],
    "levels": [
@@ -4504,7 +4504,7 @@
    "sprite": "b2_school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    974
+    946
    ],
    "levels": [
     19
@@ -4529,7 +4529,7 @@
    "sprite": "exdy_worker2",
    "sheet": "kx_worker_2",
    "team": [
-    945
+    924
    ],
    "levels": [
     17
@@ -4579,7 +4579,7 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    922
+    953
    ],
    "levels": [
     18
@@ -4683,7 +4683,7 @@
    "sprite": "sd_cabbie",
    "sheet": "kx_man_2",
    "team": [
-    942
+    965
    ],
    "levels": [
     20
@@ -4808,7 +4808,7 @@
    "sprite": "exdy_preschooler_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    921,
+    920,
     627
    ],
    "levels": [
@@ -4999,7 +4999,7 @@
    "sprite": "exdy_schoolgirl",
    "sheet": "kx_schoolgirl",
    "team": [
-    1007
+    949
    ],
    "levels": [
     35
@@ -5077,7 +5077,7 @@
    "sheet": "kx_schoolboy",
    "team": [
     332,
-    930
+    961
    ],
    "levels": [
     36,
@@ -5103,7 +5103,7 @@
    "sprite": "dragon_tamer",
    "sheet": "kx_ace_m",
    "team": [
-    950
+    997
    ],
    "levels": [
     35
@@ -5210,7 +5210,7 @@
    "sheet": "kx_school_boy_t",
    "team": [
     860,
-    958
+    941
    ],
    "levels": [
     35,
@@ -5262,7 +5262,7 @@
    "sheet": "kx_schoolboy",
    "team": [
     435,
-    969
+    945
    ],
    "levels": [
     36,
@@ -5552,7 +5552,7 @@
    "sight": 3,
    "model": "chara/savm_vr/tr0630_syouthm/tr0630_syouthm.ccdatam",
    "lines": {
-    "start": "Your Pokemon seem[VAR 1101 00FD 0001]s really strong! I wanna battle [VAR 1101 00FD 0402]itthem!",
+    "start": "Your Pokemon seem really strong! I wanna battle them!",
     "lose": "So I was right!",
     "after": "If you made it all the way out here, you've gotta be strong for sure."
    }
@@ -5698,7 +5698,7 @@
    "team": [
     323,
     702,
-    932
+    976
    ],
    "levels": [
     41,
@@ -5726,7 +5726,7 @@
    "sheet": "kx_schoolboy",
    "team": [
     855,
-    917
+    982
    ],
    "levels": [
     36,
@@ -5777,7 +5777,7 @@
    "sprite": "exdy_backpacker",
    "sheet": "kx_backpacker",
    "team": [
-    973,
+    943,
     134,
     461
    ],
@@ -5860,7 +5860,7 @@
    "sprite": "exdy_blackbelt",
    "sheet": "kx_blackbelt",
    "team": [
-    956
+    923
    ],
    "levels": [
     35
@@ -5964,7 +5964,7 @@
    "sprite": "b2_school_kid_f",
    "sheet": "kx_school_girl_t",
    "team": [
-    939,
+    952,
     858
    ],
    "levels": [
@@ -6043,7 +6043,7 @@
    "sprite": "exdy_chef",
    "sheet": "hg_waiter",
    "team": [
-    937
+    930
    ],
    "levels": [
     50
@@ -6068,7 +6068,7 @@
    "sprite": "school_kid_m",
    "sheet": "kx_school_boy_t",
    "team": [
-    941
+    939
    ],
    "levels": [
     51
