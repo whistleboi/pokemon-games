@@ -76,6 +76,13 @@
     ]
   },
   "figures": {
+    "PETALBURG_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "MOSSDEEP_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "PETALBURG_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "MOSSDEEP_CITY:Battle Matt": {"sheet": "em_117.png"},
+    "HOENN_ROUTE_131:BATTLE WALLACE": {"sheet": "em_133.png"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL": {"item": "POKE_BALLS"},
+    "HOENN_TEAM_HIDEOUT:POKE BALL ": {"item": "POKE_BALLS"},
     "CABO_POCO:Director Clavell": {"sheet": "pd_clavell_violet.png"},
     "CABO_POCO:Item ball": {"sheet": "b2_item_ball.png"},
     "CABO_POCO:Mum": {"sheet": "pm_mom.png"},
