@@ -5700,12 +5700,32 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             tiles = [(x + i, y + j) for i in range(2) for j in range(2)]
             return all(f.walkable(*t) and t not in f.exits and (t == (m.x, m.y) or not f.occupied(*t))
                        and t != (px, py) for t in tiles)
+
+        hgt = None
+        try:   # (a live 3D map: the ground's height too - a cliff's top is walkable, but the figure mustn't stand in its face)
+            if getattr(self, "_dl_live", None) and self._dl_live():
+                hgt = self._dl_height
+        except Exception:
+            hgt = None
+
+        def clear(x, y):   # (the giant figure stands over more than its 2 x 2 (GIANT_H): open, level ground two tiles round
+            block = [(x + i, y + j) for i in range(-2, 4) for j in range(-2, 3)]   #  it, not in a cliff - 12-07)
+            if not (fits(x, y) and all(f.walkable(*t) for t in block)):
+                return False
+            if hgt is None:
+                return True
+            hs = [float(hgt(*t)) for t in block]
+            return max(hs) - min(hs) < 0.6
         spots = sorted(((x, y) for x in range(1, f.w - 2) for y in range(1, f.h - 2)),
                        key=lambda t: abs(t[0] - m.x) + abs(t[1] - m.y))
-        spot = next((t for t in spots[:400] if fits(*t)), None)
+        spot = next((t for t in spots[:2500] if clear(*t)), None) or next((t for t in spots[:400] if fits(*t)), None)
         if spot:
             m.x, m.y = spot
             m.size = 2
+            mo = getattr(m, "motion", None)
+            if mo is not None:   # (its own steps' record too: the live 3D view draws it from there)
+                mo.pos = mo.frm = spot
+                mo.path, mo.t = [], 1.0
 
     def _trainer_img(self, info, facing=(0, 1), frame=0):
         name = info.get("sprite") or "rival.png"

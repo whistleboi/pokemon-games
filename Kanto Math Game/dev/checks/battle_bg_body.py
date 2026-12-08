@@ -145,4 +145,38 @@ for _pid in (813, 25, 143):
     _s = pygame.Surface((64, 64), pygame.SRCALPHA); _s.fill((255, 0, 0, 255), (16, 24, 32, 40))
     _t = _dn.follower_height(_m, _s, 1.5) * _s.get_bounding_rect().height / _s.get_height()
     check(_t >= 0.99, f"{_m.display_name}: {_t:.2f} tiles")
+print("a Max Raid at its den on the map: its own view (Jordan 12-07) - walking sprites, the stage raid-lit, clouds")
+from src.states.overworld import raid_view as _rv
+class _Play:   # (just what the view asks of the walking map)
+    game, facing = g, (0, 1)
+    def _follower_img(self, mon, facing):
+        s = pygame.Surface((40, 40), pygame.SRCALPHA); s.fill((200, 80, 60, 255) if facing == (0, 1) else (60, 80, 200, 255), (8, 4, 24, 32)); return s
+    def _trainer_img(self, info, facing=(0, 1)):
+        return self._follower_img(None, facing)
+    def _player_img(self):
+        return self._follower_img(None, self.facing)
+class _Den:
+    x, y, size = 10, 10, 2
+_vb = TrainerBattleState(g, [mk(19)], trainer_class="YOUNGSTER", trainer_name="Joey", area_name=story.current_area_key)
+_view = _rv.RaidView(_Play(), _Den(), _vb)
+_was_state, _was_look = g.current_state, _an.LOOK
+_an.LOOK = _view
+try:
+    g.current_state = None
+    check(_an.look() is None, "another screen showing: the classic look")
+    g.current_state = _vb
+    _foe, _me = _an.battle_sprite(_dm, "opponent"), _an.battle_sprite(_nm, "player")
+    check(abs(_foe.get_height() - g.height * _rv.GIANT) <= 2, f"the boss its walking sprite, {_foe.get_height()} px tall")
+    check(_me.get_at((_me.get_width() // 2, _me.get_height() // 2))[2] > 150, "your Pokemon its walking sprite from behind")
+    check(_an.feet_spot(g, "opponent") == _view.feet("opponent"), "the boss's spot is the view's")
+    _stage = pygame.Surface((g.width, 540)); _stage.fill((90, 150, 230))
+    _bg = _view.background(_stage)
+    _c = _bg.get_at((g.width // 2, 10))
+    check(_bg.get_width() == g.width and _c[0] > _c[1] and _c[2] > _c[1], f"the stage in the raid's red-purple light ({tuple(_c)[:3]})")
+    _scr = pygame.Surface((g.width, g.height)); _scr.fill((0, 0, 0))
+    _view.draw_clouds(_scr)
+    _avg = pygame.transform.average_color(_scr, pygame.Rect(0, 0, g.width, int(g.height * 0.5)))
+    check(_avg[2] > _avg[1] and _avg[2] > 8, f"purple clouds swirl round the boss (sky average {tuple(_avg)[:3]})")
+finally:
+    g.current_state, _an.LOOK = _was_state, _was_look
 print(f"##### {len(fails)} failures")

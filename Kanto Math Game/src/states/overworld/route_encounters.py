@@ -716,6 +716,14 @@ class RouteEncounters:
         self._raid_next = (star, random.choices(list(table), weights=list(table.values()))[0])
         return self._raid_next
 
+    def _raid_den_on_map(self):
+        """The den you're at on a walked map when battles are fought on the map (BATTLE STYLE: OVERWORLD), else None."""
+        if not (getattr(self, "_ow_on", None) and self._ow_on() and getattr(self, "run", None)):
+            return None
+        px, py = self.run.player
+        dens = [m for m in self.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("action") == "MAX_RAID"]
+        return min(dens, key=lambda m: abs(m.x - px) + abs(m.y - py), default=None)
+
     def action_max_raid(self):
         """Max Raid Battle: a Dynamax (or rare Gigantamax) boss drawn from this den's star-rank table."""
         rolled = self.roll_raid()
@@ -759,6 +767,13 @@ class RouteEncounters:
                 "initial_round_active": False
             }
             battle_state.raid_allies = allies  # (they attack the boss after you each turn)
+            den = self._raid_den_on_map()
+            if den is not None:   # (Options > BATTLE STYLE: OVERWORLD - the raid at the den in its own view: the classic screen over
+                from src.states.overworld.raid_view import RaidView   #  the den's place seen from behind you; Jordan 12-07)
+                from src.vfx import animations
+                view = RaidView(self, den, battle_state)
+                battle_state.raid_view = animations.LOOK = view
+                battle_state.background = view.background(getattr(battle_state, "background", None))   # (the area's own stage, raid-lit)
             self.game.change_state(battle_state)
 
         allies = self.raid_allies(pokemon.level)
