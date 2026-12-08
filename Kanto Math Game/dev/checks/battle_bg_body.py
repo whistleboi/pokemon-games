@@ -179,4 +179,43 @@ try:
     check(_avg[2] > _avg[1] and _avg[2] > 8, f"purple clouds swirl round the boss (sky average {tuple(_avg)[:3]})")
 finally:
     g.current_state, _an.LOOK = _was_state, _was_look
+print("a Titan (Scarlet/Violet): its own battle - the map behind your back, the Titan huge, round two's aura (Jordan 12-08)")
+from src.states.overworld import titan_view as _tv
+from src.utils import Utils
+_kl = {"name": "Klawf", "class": "POKEMON", "team": [950], "no_catch": True, "is_boss_battle": True}
+check(_tv.titan(_kl) == 1 and _tv.titan(dict(_kl, totem={"aura": {"DEF": 1}})) == 2, "Klawf alone, no Poke Balls: a Titan, round two with its aura")
+check(_tv.titan(dict(_kl, no_catch=False)) == 0 and _tv.titan(dict(_kl, team=[19])) == 0 and _tv.titan({"class": "GYM_LEADER", "team": [950]}) == 0,
+      "a catchable one, another kind, a trainer: no Titan")
+check(_tv.titan({"titan": 2, "team": [1]}) == 2, "a battle may say it is one (\"titan\")")
+class _TPlay(_Play):
+    def draw_backdrop(self, screen):
+        screen.fill((40, 160, 60))
+        if self._player_img() is not None:
+            screen.fill((255, 255, 255), (g.width // 2 - 20, g.height // 2 - 40, 40, 80))
+_was_state, _was_look = g.current_state, _an.LOOK
+try:
+    _tb = TrainerBattleState(g, [mk(19)], trainer_class="POKEMON", trainer_name="Klawf", area_name=story.current_area_key)
+    _tp = _TPlay()
+    g.current_state = _tp
+    _v1 = _tv.start(g, _tb, _kl)
+    g.current_state = _tb
+    check(_v1 is not None and _an.LOOK is _v1 and _tb.titan_view is _v1, "the battle takes the Titan view")
+    _c = _tb.background.get_at((g.width // 2, g.height // 2))
+    check(_c[1] > 120 and _c[0] < 100, f"its place the map you stood on, you off it ({tuple(_c)[:3]})")
+    _foe = _an.battle_sprite(_dm, "opponent")
+    check(abs(_foe.get_height() - g.height * _tv.TitanView.GIANT) <= 2, f"the Titan huge: {_foe.get_height()} px")
+    _v2 = _tv.TitanView(_tp, _tb, 2)
+    _an.LOOK = _v2
+    _foe2 = _an.battle_sprite(_dm, "opponent")
+    check(_foe2.get_height() > _foe.get_height(), "round two: grown on the Herba Mystica")
+    _tb.opponent_pokemon, _tb.opponent_hp = _dm, 10
+    _scr = pygame.Surface((g.width, g.height)); _scr.fill((0, 0, 0))
+    _v2.draw_field(_scr)
+    _avg = pygame.transform.average_color(_scr, pygame.Rect(0, 0, g.width, int(g.height * 0.6)))
+    check(_avg[0] > _avg[1] + 3, f"round two: its pink-red aura ({tuple(_avg)[:3]})")
+    _fx, _fy = _v2.feet("player")
+    check(_fy < Utils.get_full_dialogue_rect(g).top and _v2.YOU[0][1] * g.height < Utils.get_full_dialogue_rect(g).top,
+          "you and your Pokemon stand clear of the text box")
+finally:
+    g.current_state, _an.LOOK = _was_state, _was_look
 print(f"##### {len(fails)} failures")
