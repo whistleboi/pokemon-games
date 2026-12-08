@@ -233,6 +233,39 @@ def _room(key, out_xy, links=()):
     return m
 
 
+def _cuts(m, x, y, r=14):
+    """True when someone standing at (x, y) would split the walkable tiles around it (within r tiles): its open
+    neighbours no longer reach each other. Exits and doors count as ground to walk around, not through."""
+    rows = m["art"]
+    h, w = len(rows), len(rows[0])
+
+    def ok(a, b):
+        return 0 <= b < h and 0 <= a < w and rows[b][a] in OPEN and (a, b) != (x, y) and abs(a - x) <= r and abs(b - y) <= r
+    nb = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if ok(x + dx, y + dy)]
+    if len(nb) < 2:
+        return False
+    seen, todo = {nb[0]}, [nb[0]]
+    while todo:
+        a, b = todo.pop()
+        for t in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if t not in seen and ok(*t):
+                seen.add(t)
+                todo.append(t)
+    return any(t not in seen for t in nb[1:])
+
+
+def _walk_round(m, x, y):
+    """A door the file puts mid-trail, where the trail only touches corners: open the corner tiles beside it so the
+    ground on either side joins without stepping on the door (you walk in beside it - the Weald's gate; 12-07)."""
+    rows = m["art"]
+    for dx, dy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        if not _cuts(m, x, y):
+            return
+        a, b = x + dx, y + dy
+        if 0 <= b < len(rows) and 0 <= a < len(rows[0]) and rows[b][a] not in OPEN and                 rows[y][a] in OPEN + "N" and rows[b][x] in OPEN + "N":
+            rows[b][a] = "."
+
+
 def _folk(m, key, skip=()):
     """The file's townsfolk at their everyday spot (the last story stand before the pilot's end), each with a line."""
     used = {}
@@ -243,6 +276,8 @@ def _folk(m, key, skip=()):
         x, y = (st[-1]["x"], st[-1]["y"]) if st else (p["x"], p["y"])
         if x < 0 or y < 0:
             continue
+        if _cuts(m, x, y):   # (never in the one-tile gap a path runs through: Wedgehurst's lane to Route 2; 12-07)
+            x, y = next(t for t in sorted(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y)) if not _cuts(m, *t))
         lines = CHAT[p["look"]]
         n = used.get(p["look"], 0)
         used[p["look"]] = n + 1
@@ -378,6 +413,7 @@ for _x, _y in ((7, 23), (5, 24), (4, 25)):   # (the trail to the gate runs corne
 _wx, _wy = _door_of("POSTWICK", "SLUMBERING_WEALD")
 PW["art"][_wy][_wx] = "g"
 PW["exits"]["g"] = "SLUMBERING_WEALD"
+_walk_round(PW, _wx, _wy)
 _wg = [(x, y) for x, y in _open(PW) if x <= 4 and y >= 24] + [(_wx, _wy)]
 PW["barred"] = [{"tiles": [list(t) for t in _wg], "look": "unseen", "until": {"condition": ["gl_weald_open"]},
                  "lines": ["(A sign on the gate: SLUMBERING WEALD - KEEP OUT. The mist beyond is thick and still.)"]}]
@@ -547,6 +583,7 @@ WD["fog3d"] = {"color": [190, 202, 210], "near": 5, "far": 20}
 _ex, _ey = _door_of("SLUMBERING_WEALD", "POSTWICK")
 WD["art"][_ey][_ex] = "g"
 WD["exits"]["g"] = "POSTWICK"
+_walk_round(WD, _ex, _ey)
 WD["scenes"] = [
     {"trigger": "enter", "condition": ["gl_weald_open", "not:gl_weald_in"], "flag": "gl_weald_in",
      "cast": [_cast("gl_hop.png", (63, 108), ["Hop: Wooloo! Wooloo, where are you?",

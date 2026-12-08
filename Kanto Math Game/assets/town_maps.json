@@ -2632289,7 +2632289,7 @@
    "cccc..cccccccccccccccccccccccccccccccc",
    "cc...ccccccccccccccccccccccccccccccccc",
    "c.g.cccccccccccccccccccccccccccccccccc",
-   "...ccccccccccccccccccccccccccccccccccc",
+   "....cccccccccccccccccccccccccccccccccc",
    "c.cccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
@@ -2633891,6 +2633891,10 @@
       27
      ],
      [
+      3,
+      27
+     ],
+     [
       1,
       28
      ],
@@ -2634438,7 +2634442,7 @@
    "cccccccccccccccccccccc..cccccocccc",
    "ccccccccccccccccccc...N..ccccocccc",
    "cccccccccccccccc.N..N....ccccocc.>",
-   "cccccccccccccc...N...........N...c",
+   "cccccccccccccc...N..........N....c",
    "ccccccccccccc....N............cccc",
    "ccccccccccccGD.........ccccccccccc",
    "ccccccccccc........ccccccccccccccc",
@@ -2641806,7 +2641810,7 @@
    "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccc.gccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2645460,9 +2645464,9 @@
    "cccccccccccc....N.....................ccccc..................N.ccccccccccccccccccccccc",
    "cccccccccccc..........................ccccc..................N.ccccccccccccccccccccccc",
    "cccccccccccc.........c........N.......ccccc..........N.........ccccccccccccccccccccccc",
-   "cccccccccccc..c.cc....ccccc...ccccc...ccccc......D.............ccccccccccccccccccccccc",
+   "cccccccccccc..c.cc....ccccc...ccccc..Nccccc......D.............ccccccccccccccccccccccc",
    "cccccccccccc...N.....................N....N...............................cccccccccccc",
-   "cccccccccccc..N......................N................................NN..cccccccccccc",
+   "cccccccccccc..N.......................................................NN..cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccc",
@@ -2646289,6 +2646293,17 @@
     "action": "EVENT",
     "event": {
      "lines": [
+      "Every kid in Galar wants an endorsement for the Gym Challenge."
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
       "I'm gonna be Champion like Leon when I grow up!"
      ]
     },
@@ -2646326,17 +2646341,6 @@
      ]
     },
     "_look": "sheet:kx_schoolgirl.png",
-    "no_tag": true
-   },
-   {
-    "text": "Townsperson",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Every kid in Galar wants an endorsement for the Gym Challenge."
-     ]
-    },
-    "_look": "sheet:kx_schoolboy.png",
     "no_tag": true
    },
    {
@@ -2687277,10 +2687281,10 @@
    "cccccc.ID..cccccc..........cccccc...D.cccccccccc",
    "ccccccccc..ccccGD..........DHcccc..ccccccccccccc",
    "ccccccccc..ccccc............ccccc..ccccccccccccc",
+   "ccccccccc..cccc..............cccc..cccN.cccccccc",
    "ccccccccc..cccc..............cccc..ccc..cccccccc",
-   "ccccccccc..cccc..............cccc..ccc..cccccccc",
-   "cccc.D.....c...........NN.......c....NNDFccccccc",
-   "cccc.N..................................cccccccc",
+   "cccc.D.....c...........NN.......c....N.DFccccccc",
+   "cccc..N.................................cccccccc",
    "ccccc.................N......N.........ccccccccc",
    "ccccccc......................N.......ccccccccccc",
    "cccccccc.........N..................cccccccccccc",
@@ -2687512,6 +2687516,17 @@
     "action": "EVENT",
     "event": {
      "lines": [
+      "The Champion grew up just down the road in Postwick, you know."
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png",
+    "no_tag": true
+   },
+   {
+    "text": "Townsperson",
+    "action": "EVENT",
+    "event": {
+     "lines": [
       "I'm gonna be Champion like Leon when I grow up!"
      ]
     },
@@ -2687535,17 +2687550,6 @@
     "event": {
      "lines": [
       "Professor Magnolia lives up on Route 2. She studies Dynamax!"
-     ]
-    },
-    "_look": "sheet:kx_woman_1.png",
-    "no_tag": true
-   },
-   {
-    "text": "Townsperson",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "The Champion grew up just down the road in Postwick, you know."
      ]
     },
     "_look": "sheet:kx_woman_1.png",
