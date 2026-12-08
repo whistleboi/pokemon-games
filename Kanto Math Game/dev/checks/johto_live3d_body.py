@@ -146,6 +146,17 @@ _mid = (_rm.lo + _rm.hi) / 2
 _ri = _rm.render((160, 120), dict(_cam, eye=tuple(float(v) for v in _mid + [0, 4, 6]), target=tuple(float(v) for v in _mid)))
 check(_rm.indoor and not any(_SKY_BLUE(tuple(_ri.get_at((x, y)))[:3]) for x in range(0, 160, 4) for y in range(0, 120, 4)),
       "a room (Cherrygrove's Center) never shows the sky")
+# (12-07, Jordan: the camera "more like Kalos and Alola" - picked 18 degrees down, 6.5 tiles back outdoors (live3d.THIRD_SS),
+#  Kalos and Alola keep THIRD; rooms keep INDOOR)
+import math as _m
+_c = live3d.play_cam(16.0, _sc.ground_under(16.0, 30.0) or 0.0, 30.0, None, 0.0)
+_cj = live3d.play_cam(16.0, _sc.ground_under(16.0, 30.0) or 0.0, 30.0, _sc, 0.0)
+_pitch = lambda c: round(_m.degrees(_m.atan2(c["eye"][1] - c["target"][1], _m.hypot(c["eye"][0] - c["target"][0], c["eye"][2] - c["target"][2]))), 1)
+_dist = lambda c: round(_m.dist(c["eye"], c["target"]), 1)
+check(_sc.third == (18.0, 6.5) and (_pitch(_cj), _dist(_cj)) == (18.0, 6.5) and (_pitch(_c), _dist(_c)) == (live3d.THIRD["pitch"], live3d.THIRD["dist"]),
+      f"Johto's outdoor camera: 18 degrees down, 6.5 tiles back ({_pitch(_cj)}, {_dist(_cj)}); other regions keep THIRD ({_pitch(_c)}, {_dist(_c)})")
+_cr = live3d.play_cam(*(float(v) for v in _mid), _rm, 0.0)
+check(_rm.third is None and (_pitch(_cr), _dist(_cr)) == (live3d.INDOOR["pitch"], live3d.INDOOR["dist"]), f"...a room keeps the indoor camera ({_pitch(_cr)}, {_dist(_cr)})")
 for _key in ("NEW_BARK_TOWN", "CHERRYGROVE_CITY"):   # (in the game: at the town's south end, facing north over it)
     t = town(_key)
     _op = [(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))]
