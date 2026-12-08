@@ -79,10 +79,25 @@ PLAYER_FEET_UNDER_BOX = 10  # px of your Pokemon hidden behind the text box
 MAX_HEIGHT = {"opponent": 0.40, "player": 0.50}
 
 
+# A battle's own look while it is on screen: a Max Raid at its den with battles on the map (src/states/overworld/raid_view.py,
+# Jordan 12-07) - its sprites (walking sprites, yours from behind) and spots; None, or that battle not on screen: the classic.
+LOOK = None
+
+
+def look():
+    lk = LOOK
+    return lk if lk is not None and lk.active() else None
+
+
 def battle_sprite(pokemon, side):
     """The Pokemon's battle sprite for a side (your side: its back), BATTLE_SCALE bigger; cached."""
     if pokemon is None:
         return None
+    lk = look()
+    if lk is not None:
+        img = lk.sprite(pokemon, side)
+        if img is not None:
+            return img
     if side == "player":
         base = getattr(pokemon, "back_image", None)
         if base is None and getattr(pokemon, "image", None) is not None:
@@ -109,6 +124,9 @@ def battle_sprite(pokemon, side):
 
 def feet_spot(game, side):
     """Where a side's Pokemon's feet are, in pixels."""
+    lk = look()
+    if lk is not None:
+        return lk.feet(side)
     if side == "player":
         from src.utils import Utils
         return game.width * PLAYER_FEET_X, Utils.get_full_dialogue_rect(game).top + PLAYER_FEET_UNDER_BOX

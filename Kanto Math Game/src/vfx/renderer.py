@@ -1,6 +1,6 @@
 # [REF-0001: System Imports]
 import pygame
-from src.vfx.animations import MAX_HEIGHT, battle_sprite, sprite_rect
+from src.vfx.animations import MAX_HEIGHT, battle_sprite, sprite_rect, look
 from src.vfx.move_anim import tinted
 import math
 from src.utils import Utils
@@ -138,6 +138,9 @@ class BattleRenderer:
             screen.blit(background, (0, 0))
         else:
             screen.fill((95, 145, 185))
+        lk = look()
+        if lk is not None:   # (a raid at its den on the map: its clouds, helpers and you - src/states/overworld/raid_view.py)
+            lk.draw_field(screen)
         if move_anim:  # a move's background picture (src/vfx/move_anim.py)
             move_anim.draw_back(screen)
 
@@ -151,7 +154,7 @@ class BattleRenderer:
                 and (not anim_ctrl or anim_ctrl.hit_visible("opponent")):
             img = battle_sprite(opponent_pokemon, "opponent")
             ox, oy = 0, 0
-            if opponent_pokemon.id in self.game.loader.all_boss_ids:  # bosses: bigger, hovering
+            if opponent_pokemon.id in self.game.loader.all_boss_ids and lk is None:  # bosses: bigger, hovering
                 oy += math.sin(pygame.time.get_ticks() * opponent_pokemon.bob_speed + opponent_pokemon.bob_offset) \
                     * opponent_pokemon.bob_amount
                 room = h * MAX_HEIGHT["opponent"] * 1.1  # a little bigger than others, still on screen

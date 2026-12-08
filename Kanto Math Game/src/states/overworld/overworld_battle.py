@@ -339,7 +339,8 @@ class OverworldView:
 
     def __init__(self, play, mover):
         self.play = play
-        self.spot, self.mine = self._line_up_wild(play, mover) if mover.kind == "wild" else self._line_up(play, mover)
+        den = isinstance(mover.payload, dict) and mover.payload.get("action") == "MAX_RAID"   # (a Max Raid at its den: as a wild one)
+        self.spot, self.mine = self._line_up_wild(play, mover) if mover.kind == "wild" or den else self._line_up(play, mover)
         play.partner = play.partner_from = self.mine
         from src.states.overworld.dungeon import TILE
         a, b = (mover.x, mover.y), play.run.player
@@ -450,6 +451,10 @@ class OverworldView:
     def catch_points(self):
         """Where a thrown ball starts and lands, on the screen: (your Pokemon's tile, the foe's tile)."""
         play = self.play
+        if self._live():   # (a live 3D map: where its camera sees the two tiles)
+            a, b = self._live_rect(*self.mine), self._live_rect(*self.spot)
+            if a is not None and b is not None:
+                return a, b
         play._focus, play._backdrop = self.focus, True
         try:
             return play._tile_rect(*self.mine), play._tile_rect(*self.spot)
@@ -610,6 +615,54 @@ class OverworldView:
             return False
         return True
 
+    def raid_team_tiles(self, n):
+        """Where a Max Raid's helpers stand (Jordan 12-07: "with 3 ai NPC team mates"): in rows behind your line, on the
+        side away from the camera, each Pokemon a step in front of its trainer. [(its Pokemon's tile, its trainer's tile)]."""
+        dx, dy = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
+        d = ((dx > 0) - (dx < 0), 0) if abs(dx) >= abs(dy) else (0, (dy > 0) - (dy < 0))
+        back = (d[1], -d[0])   # (the side away from the camera - north of a battle run west to east on the flat map)
+        you = tuple(self.play.run.player)
+        out = []
+        for k in range(1, n + 1):
+            t = (you[0] + back[0] * k - d[0] * (k + 1), you[1] + back[1] * k - d[1] * (k + 1))   # (a staircase back and away)
+            out.append(((t[0] + d[0], t[1] + d[1]), t))
+        return out
+
+    def _draw_raid_team(self, screen, battle, mr, fr):
+        allies = [a for a in (getattr(battle, "raid_allies", None) or []) if len(a) > 2 and a[2] is not None]
+        if not allies:
+            return
+        from src.states.overworld.dungeon import TILE
+        play = self.play
+        face = self._face(self.mine, self.spot)
+        live = self._live()
+        if not live:
+            play._focus, play._backdrop = self.focus, True
+        try:
+            def rect(t):
+                return (self._live_rect(*t) if live else None) or play._tile_rect(*t)
+            spots = [(m, t, rect(m), rect(t)) for m, t in self.raid_team_tiles(len(allies))]
+        finally:
+            play._backdrop = False
+        drawn = []
+        for (name, sprite, mon), (mt, tt, mrc, trc) in zip(allies, spots):
+            img = play._trainer_img({"sprite": sprite}, face) if sprite else None
+            if img is not None:
+                if live:
+                    got = self._feet(*tt)
+                    if got:
+                        k = 1.5 * got[1] / max(1, img.get_bounding_rect().height or img.get_height())
+                        img = pygame.transform.scale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+                drawn.append((trc.bottom, img, img.get_rect(midbottom=(trc.centerx, trc.bottom + 4))))
+            if getattr(mon, "current_hp", 1) > 0:
+                mi = play._icon(mon, TILE + 8, flip=self.spot[0] > self.mine[0], facing=face)
+                if mi is not None and live:
+                    mi = self._live_sized(mi, mon, *mt)
+                if mi is not None:
+                    drawn.append((mrc.bottom, mi, mi.get_rect(midbottom=(mrc.centerx, mrc.bottom + 4))))
+        for _b, img, r in sorted(drawn, key=lambda e: e[0]):   # (the far ones first)
+            screen.blit(img, r)
+
     def _role(self, mon):
         """"user" / "target" in the move playing, or None."""
         if self.atk is None or mon is None:
@@ -633,8 +686,86 @@ class OverworldView:
         return rect.move(dx, dy), img
 
     def _draw_map(self, screen):
-        self.play._focus = self.focus
-        self.play.draw_backdrop(screen)
+        play = self.play
+        play._focus = self.focus
+        play._dl_last = None
+        live = False
+        try:
+            live = bool(play._dl_live())
+        except Exception:
+            pass
+        if not live:
+            return play.draw_backdrop(screen)
+        # (a live 3D map: the camera side-on to the battle, on its middle - yours on the left, the foe on the right, as
+        #  the flat map has them; behind you it looked straight down the line, everyone hiding everyone. 12-07)
+        from src.world import third_cam
+        dx, dy = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
+        d = ((dx > 0) - (dx < 0), 0) if abs(dx) >= abs(dy) else (0, (dy > 0) - (dy < 0))
+        you = play.run.player
+        keep = (getattr(play, "_cam_focus", None), getattr(play, "_tp_yaw", None))
+        back = (d[1], -d[0])   # (aimed a little toward the camera: the line sits higher, clear of the battle's boxes)
+        play._cam_focus = ((you[0] + self.spot[0]) / 2.0 - back[0] * 2.0, (you[1] + self.spot[1]) / 2.0 - back[1] * 2.0)
+        play._tp_yaw = third_cam.goal((d[1], -d[0]))
+        try:
+            play.draw_backdrop(screen)
+        finally:
+            play._cam_focus, play._tp_yaw = keep
+
+    # ---------------------------------------------------------------- on a live 3D map (12-07, Jordan's raid pictures)
+    # The flat map's tile rects don't line up with a 3D view: there each Pokemon stands where the 3D camera sees its
+    # tile, as tall as it would be beside you there (a person 1.5 tiles; a Dynamax one GIANT_H's share).
+    def _live(self):
+        return getattr(self.play, "_dl_last", None)
+
+    GIANT_LIVE = 3.6   # (a Dynamax / G-Max Pokemon's height in a live 3D view, tiles: over twice a person's 1.5)
+
+    def _feet(self, x, y):
+        """(its feet on the screen, pixels a tile tall there) on the live 3D camera, or None."""
+        live = self._live()
+        if not live:
+            return None
+        sc, cam, v = live
+        try:
+            f = self.play.run.floor
+            if not f.walkable(x, y):   # (off the walk grid - a helper on rough ground: as high as you stand)
+                x0, y0 = self.play.run.player
+                h = float(self.play._dl_height(x0, y0))
+            else:
+                h = float(self.play._dl_height(x, y))
+            z = sc.wz(x, y) + 0.55
+            p, q = sc.project(v.size, cam, (x + 0.5, h, z)), sc.project(v.size, cam, (x + 0.5, h + 1.0, z))
+        except Exception:
+            return None
+        if p is None or q is None:
+            return None
+        return (v.x + p[0], v.y + p[1]), max(4.0, abs(p[1] - q[1]))
+
+    def _live_rect(self, x, y):
+        got = self._feet(x, y)
+        if not got:
+            return None
+        (fx, fy), _k = got
+        from src.states.overworld.dungeon import TILE
+        return pygame.Rect(int(fx - TILE / 2), int(fy - TILE), TILE, TILE)
+
+    def _live_sized(self, img, mon, x, y, giant=False):
+        """The picture at its height in the 3D view at (x, y)."""
+        got = self._feet(x, y)
+        if not got or img is None:
+            return img
+        from src.states.overworld.dungeon import follower_height
+        box = img.get_bounding_rect()
+        tiles = self.GIANT_LIVE if giant else follower_height(mon, img, 1.5) * box.height / max(1, img.get_height())
+        if box.w and box.h:   # (just the Pokemon, so its feet are the picture's bottom)
+            img = img.subsurface(box)
+        hpx = min(self.play.game.height * 0.6, tiles * got[1])
+        k = hpx / max(1, img.get_height())
+        return pygame.transform.scale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+
+    def _back_tile(self):
+        """A tile further back from you than the foe's own (a giant stands there)."""
+        bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
+        return self.spot[0] + (bx > 0) - (bx < 0), self.spot[1] + (by > 0) - (by < 0)
 
     def draw(self, screen, battle):
         from src.states.overworld.dungeon import TILE
@@ -653,21 +784,31 @@ class OverworldView:
                 and (kept or not (fainting == "opponent" or foe.current_hp <= 0 and battle.opponent_hp <= 0)):
             img = play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine))
             from src.states.overworld.dungeon import is_giant, GIANT_H
-            if img is not None and is_giant(foe):   # (Dynamax / Gigantamax: giant, a tile further back from you - Jordan 12-07)
-                if img.get_height() < GIANT_H * 0.8:
-                    img = play._jumbo(img, GIANT_H)
-                bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
-                fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
+            giant = img is not None and is_giant(foe)
+            if giant:   # (Dynamax / Gigantamax: giant, a tile further back from you - Jordan 12-07)
+                if self._live():
+                    fr = self._live_rect(*self._back_tile()) or fr
+                    img = self._live_sized(img, foe, *self._back_tile(), giant=True)
+                else:
+                    if img.get_height() < GIANT_H * 0.8:
+                        img = play._jumbo(img, GIANT_H)
+                    bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
+                    fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
+            elif img is not None and self._live():
+                img = self._live_sized(img, foe, *self.spot)
             if img is not None:
                 at, img = self._moved(fr, foe, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
             self.banner(screen, foe, battle.opponent_hp, battle.opp_max_hp, False)
         if me is not None and battle.phase != "PLAYER_SUMMON" and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
+            if img is not None and self._live():
+                img = self._live_sized(img, me, *self.mine)
             if img is not None:
                 at, img = self._moved(mr, me, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
             self.banner(screen, me, battle.player_hp, battle.player_max_hp, True)
+        self._draw_raid_team(screen, battle, mr, fr)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:  # an attack: an orb of the attacker's type's colour, flying across
