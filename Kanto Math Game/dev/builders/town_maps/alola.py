@@ -1859,7 +1859,7 @@ _rooms_out(KONIKONI_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in 
 _shut(KONIKONI_CITY, _rect(0, 72, 65, 91) + _rect(58, 0, 65, 71))   # (Route 9's ground: south of the seam, east of 113)
 KONIKONI_CITY["split"] = True   # (Lighthouse Point, behind a ledge line: reached from Diglett's Tunnel's west branch)
 _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 36), _town_trainer(
-    "Office Worker Dugal", "OFFICE_WORKER", "sm_gentleman_gen7.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
+    "Office Worker Dugal", "OFFICE_WORKER", "b2_clerk_m.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
     "Dugal: My Clamperl! I should get back to the office...", "Dugal: Konikoni's market is the best on Akala, I swear."))
 _items(KONIKONI_CITY, "KONIKONI_CITY", "konikoni")
 
@@ -3234,7 +3234,7 @@ _LK_TRAINERS = {
                 ("Ace Trainer Kailee", "ACE_TRAINER", "sm_acetrainerf_gen7.png", "sheet:kx_rising_star_f.png", [756, 36], [51, 52], {}),
                 ("Veteran Alonsa", "VETERAN", "sm_veteran_gen7.png", "sheet:kx_veteran_m.png", [108, 706], [52, 52],
                  {"108": ["POWER-WHIP", "ROLLOUT", "CHIP-AWAY"], "706": ["AQUA-TAIL", "POWER-WHIP", "OUTRAGE"]}),
-                ("Worker Ovid", "WORKER", "sm_janitor_gen7.png", "sheet:kx_worker_1.png", [369], [50], {})],
+                ("Worker Ovid", "WORKER", "b2_worker.png", "sheet:kx_worker_1.png", [369], [50], {})],
     "r204": [("Black Belt Allon", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [619, 68], [51, 51], {}),
              ("Black Belt Eimar", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [760], [51], {}),
              ("Black Belt Craig", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [740], [51], {}),

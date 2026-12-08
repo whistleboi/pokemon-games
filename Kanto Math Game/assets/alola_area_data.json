@@ -1440,7 +1440,7 @@
       "night_pool_percentages": "BLUSH_MOUNTAIN_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Office Worker Shane", "class": "OFFICE_WORKER", "sprite": "sm_gentleman_gen7.png", "team": [309, 125], "levels": [32, 32], "rewards": {"balls": 2}, "movesets": {"309": ["BITE", "THUNDER-FANG", "QUICK-ATTACK"], "125": ["THUNDER-PUNCH", "QUICK-ATTACK", "LOW-KICK"]}}
+        {"name": "Office Worker Shane", "class": "OFFICE_WORKER", "sprite": "b2_clerk_m.png", "team": [309, 125], "levels": [32, 32], "rewards": {"balls": 2}, "movesets": {"309": ["BITE", "THUNDER-FANG", "QUICK-ATTACK"], "125": ["THUNDER-PUNCH", "QUICK-ATTACK", "LOW-KICK"]}}
       ],
       "route_menu": [
         {
@@ -1979,7 +1979,7 @@
       "night_pool_percentages": "PANIOLA_RANCH_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Madame Elizabeth", "class": "MADAME", "sprite": "sm_officeworkerf.png", "team": [703], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Madame Elizabeth", "class": "MADAME", "sprite": "b2_socialite.png", "team": [703], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Glenn", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [749], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Gentleman Gerald", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [302], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Rising Star Micah", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [506, 81], "levels": [15, 16], "rewards": {"balls": 2}}
@@ -2134,8 +2134,8 @@
       "wild_pool_percentages": "HAUOLI_CEMETERY_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
-        {"name": "Office Worker Jeremy", "class": "OFFICE_WORKER", "sprite": "sm_gentleman_gen7.png", "team": [731], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Office Worker Jeremy", "class": "OFFICE_WORKER", "sprite": "b2_clerk_m.png", "team": [731], "levels": [9], "rewards": {"balls": 2}},
         {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "sm_preschoolerf.png", "team": [440], "levels": [8], "rewards": {"balls": 2}}
       ],
       "route_menu": [
@@ -2599,7 +2599,7 @@
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [93, 2015], "levels": [38, 38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 5"},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [23, 757], "levels": [37, 37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 6"},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [753, 747], "levels": [37, 37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 7"},
-        {"name": "Office Worker Royce", "class": "OFFICE_WORKER", "sprite": "sm_gentleman_gen7.png", "team": [605, 375], "levels": [40, 40], "rewards": {"balls": 2}, "when_flags": ["al_guzma_shady"]},
+        {"name": "Office Worker Royce", "class": "OFFICE_WORKER", "sprite": "b2_clerk_m.png", "team": [605, 375], "levels": [40, 40], "rewards": {"balls": 2}, "when_flags": ["al_guzma_shady"]},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [624], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 9"},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [167], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 10"},
         {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "sm_skullgrunt.png", "team": [568], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 11"},
@@ -2746,7 +2746,7 @@
         {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "sm_beauty_gen7.png", "team": [742], "levels": [9], "rewards": {"balls": 2}},
         {"name": "Preschooler Dylan", "class": "PRESCHOOLER", "sprite": "sm_preschooler.png", "team": [425], "levels": [8], "rewards": {"balls": 2}},
         {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [198], "levels": [10], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
         {"name": "Lass Isabella", "class": "LASS", "sprite": "sm_lass_gen7.png", "team": [669], "levels": [9], "rewards": {"balls": 2}}
       ],
       "route_menu": [
@@ -2804,7 +2804,7 @@
       "trainer_pool": [
         {"name": "Preschooler Isa", "class": "TWINS", "sprite": "twins.png", "team": [546], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Preschooler Nico", "class": "TWINS", "sprite": "twins.png", "team": [548], "levels": [15], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_f.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
         {"name": "Rising Star Lauren", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [629], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Rising Star Justin", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [627], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Cory", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [46, 167], "levels": [16, 16], "rewards": {"balls": 2}},
@@ -3014,9 +3014,9 @@
       "region": "ALOLA",
       "version_pools": {"SUN": {"DIGLETTS_TUNNEL_DAY_PERCENTAGES": "DIGLETTS_TUNNEL_SUN_DAY_PERCENTAGES", "DIGLETTS_TUNNEL_NIGHT_PERCENTAGES": "DIGLETTS_TUNNEL_SUN_NIGHT_PERCENTAGES", "DIGLETTS_TUNNEL_PERCENTAGES": "DIGLETTS_TUNNEL_SUN_PERCENTAGES"}, "MOON": {"DIGLETTS_TUNNEL_DAY_PERCENTAGES": "DIGLETTS_TUNNEL_MOON_DAY_PERCENTAGES", "DIGLETTS_TUNNEL_NIGHT_PERCENTAGES": "DIGLETTS_TUNNEL_MOON_NIGHT_PERCENTAGES", "DIGLETTS_TUNNEL_PERCENTAGES": "DIGLETTS_TUNNEL_MOON_PERCENTAGES"}},
       "trainer_pool": [
-        {"name": "Worker Frank", "class": "WORKER", "sprite": "sm_janitor_gen7.png", "team": [410], "levels": [22], "rewards": {"balls": 2}},
-        {"name": "Worker Jeff", "class": "WORKER", "sprite": "sm_janitor_gen7.png", "team": [2008, 2008], "levels": [22, 22], "rewards": {"balls": 2}},
-        {"name": "Worker Vaclav", "class": "WORKER", "sprite": "sm_janitor_gen7.png", "team": [566], "levels": [22], "rewards": {"balls": 2}}
+        {"name": "Worker Frank", "class": "WORKER", "sprite": "b2_worker.png", "team": [410], "levels": [22], "rewards": {"balls": 2}},
+        {"name": "Worker Jeff", "class": "WORKER", "sprite": "b2_worker.png", "team": [2008, 2008], "levels": [22, 22], "rewards": {"balls": 2}},
+        {"name": "Worker Vaclav", "class": "WORKER", "sprite": "b2_worker.png", "team": [566], "levels": [22], "rewards": {"balls": 2}}
       ],
       "battle_type": "cave",
       "wild_pool_percentages": "DIGLETTS_TUNNEL_PERCENTAGES",
@@ -3040,7 +3040,7 @@
       "trainer_pool": [
         {"name": "Preschooler Liam", "class": "PRESCHOOLER", "sprite": "sm_preschooler.png", "team": [240, 166], "levels": [23, 23], "rewards": {"balls": 2}},
         {"name": "Gentleman Smith", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [135], "levels": [24], "rewards": {"balls": 2}},
-        {"name": "Madame Sayuri", "class": "MADAME", "sprite": "sm_officeworkerf.png", "team": [676, 764], "levels": [24, 24], "rewards": {"balls": 2}},
+        {"name": "Madame Sayuri", "class": "MADAME", "sprite": "b2_socialite.png", "team": [676, 764], "levels": [24, 24], "rewards": {"balls": 2}},
         {"name": "Punk Girl Melissa", "class": "PUNK_GIRL", "sprite": "sm_skullgrunt.png", "team": [168], "levels": [24], "rewards": {"balls": 2}}
       ],
       "battle_type": "grass",

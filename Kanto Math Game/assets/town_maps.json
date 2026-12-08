@@ -2485202,7 +2485202,7 @@
       "Old man: Off to honor the guardian? It's moody, but I hope you meet it."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "MAHALO_TRAIL",
      3
@@ -2485522,7 +2485522,7 @@
       "Man: The kahuna guides us all - how to live side by side with our Pokemon."
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "IKI_TOWN",
      3
@@ -2485594,7 +2485594,7 @@
       "Girl: Iki Town is watched over by Pokemon! My brother comes home as muddy as his partner."
      ]
     },
-    "_look": "sheet:kx_schoolgirl.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "IKI_TOWN",
      7
@@ -2485608,7 +2485608,7 @@
       "Boy: Tall grass is a treasure chest - you never know which Pokemon will pop out!"
      ]
     },
-    "_look": "sheet:kx_schoolboy.png",
+    "_look": "sheet:b2_c14.png",
     "_file_person": [
      "IKI_TOWN",
      13
@@ -2485622,7 +2485622,7 @@
       "Little kid: My Rockruff rubs its neck stones on me when it's happy. Kind of ouchy, though!"
      ]
     },
-    "_look": "sheet:kx_preschooler_m.png",
+    "_look": "sheet:b2_c153.png",
     "_file_person": [
      "IKI_TOWN",
      4
@@ -2485636,7 +2485636,7 @@
       "Old woman: Pokemon at your side, sharing meals and play... That's real happiness, dear."
      ]
     },
-    "_look": "sheet:kx_veteran_f.png",
+    "_look": "sheet:b2_c29.png",
     "_file_person": [
      "IKI_TOWN",
      6
@@ -2485743,7 +2485743,7 @@
         "Old man: Hala trains hard - sumo training, mind you, not just battling!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "IKI_TOWN_ROOM_40",
        3
@@ -2485757,7 +2485757,7 @@
         "Old woman: Hala's soft on Hau. One angry look once made the boy cry, and he's held back ever since."
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "IKI_TOWN_ROOM_40",
        4
@@ -2485811,7 +2485811,7 @@
         "Woman: My Slowpoke looks sleepy, but it's strong enough to wrestle Hala!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "IKI_TOWN_ROOM_41",
        5
@@ -2485907,7 +2485907,7 @@
         "Old man: Long ago, people crossed the sea with their Pokemon to settle these islands."
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "IKI_TOWN_ROOM_43",
        1
@@ -2485962,7 +2485962,7 @@
         "Girl: My Rockruff guards me everywhere - even sleeps outside my door!"
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "IKI_TOWN_ROOM_44",
        2
@@ -2486016,7 +2486016,7 @@
         "Old woman: Leave the window open and the night creeps in. Makes you drowsy, it does."
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "IKI_TOWN_ROOM_45",
        1
@@ -2486559,7 +2486559,7 @@
     {
      "text": "Youngster Kevin",
      "action": "EVENT",
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c11.png",
      "condition": [
       "received_starter_alola",
       "not:sm_tr_kevin"
@@ -2486598,7 +2486598,7 @@
        "Kevin: Inkay's Topsy-Turvy... I'll get it working next time!"
       ]
      },
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c11.png",
      "condition": [
       "received_starter_alola",
       "sm_tr_kevin"
@@ -2486609,7 +2486609,7 @@
     {
      "text": "Lass Madison",
      "action": "EVENT",
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:b2_c15.png",
      "condition": [
       "received_starter_alola",
       "not:sm_tr_madison"
@@ -2486648,7 +2486648,7 @@
        "Madison: Yungoos just loves to eat. Like me!"
       ]
      },
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:b2_c15.png",
      "condition": [
       "received_starter_alola",
       "sm_tr_madison"
@@ -2486659,7 +2486659,7 @@
     {
      "text": "Swimmer Natasha",
      "action": "EVENT",
-     "_look": "sheet:pt_swimmerw.png",
+     "_look": "sheet:b2_c41.png",
      "condition": [
       "received_starter_alola",
       "not:sm_tr_natasha"
@@ -2486713,7 +2486713,7 @@
       "Boy: All my Pokemon are Grass types. I need a Water type to beat Fire types too."
      ]
     },
-    "_look": "sheet:kx_schoolboy.png",
+    "_look": "sheet:b2_c14.png",
     "_file_person": [
      "HAUOLI_OUTSKIRTS",
      5
@@ -2487015,7 +2487015,7 @@
         "Worker: Wish these moving boxes shrank into balls the way Pokemon do..."
        ]
       },
-      "_look": "sheet:kx_worker_2.png",
+      "_look": "sheet:b2_c67.png",
       "_file_person": [
        "ALOLA_R1_ROOM_38",
        19
@@ -2487249,7 +2487249,7 @@
       {
        "text": "Youth Athlete Hiromi",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_hiromi"
@@ -2487294,7 +2487294,7 @@
          "Hiromi: The incinerator's hot - I train by it to get used to tough spots!"
         ]
        },
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "al_school_hiromi"
        ]
@@ -2487368,7 +2487368,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joseph",
@@ -2487385,7 +2487385,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joseph",
@@ -2487428,7 +2487428,7 @@
       {
        "text": "Rising Star Joseph",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "al_school_joseph",
         "not:al_school_tm"
@@ -2487453,7 +2487453,7 @@
          "Joseph: Emily's on the second floor. Good luck!"
         ]
        },
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "al_school_tm"
        ]
@@ -2487573,7 +2487573,7 @@
       {
        "text": "Youngster Joey",
        "action": "EVENT",
-       "_look": "sheet:kx_youngster.png",
+       "_look": "sheet:b2_c11.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_joey"
@@ -2487618,7 +2487618,7 @@
          "Joey: Alolan Grimer have crystals in their mouths, from the toxins they eat."
         ]
        },
-       "_look": "sheet:kx_youngster.png",
+       "_look": "sheet:b2_c11.png",
        "condition": [
         "al_school_joey"
        ]
@@ -2487686,7 +2487686,7 @@
         "Boy: That Meowth always naps right at the foot of the stairs!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "ALOLA_SCHOOL_55",
        1
@@ -2487700,7 +2487700,7 @@
         "Girl: Lots of items do nothing until a Pokemon holds them."
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_SCHOOL_55",
        4
@@ -2487714,7 +2487714,7 @@
         "Teen: The fastest Pokemon moves first - but a Quick Claw can sometimes jump the line."
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "ALOLA_SCHOOL_55",
        3
@@ -2487762,7 +2487762,7 @@
       {
        "text": "Preschooler Mia",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_f.png",
+       "_look": "sheet:b2_c154.png",
        "condition": [
         "sm_rotom_dex",
         "not:al_school_mia"
@@ -2487807,7 +2487807,7 @@
          "Mia: Metapod just hardens. But one day it'll be a Butterfree!"
         ]
        },
-       "_look": "sheet:kx_preschooler_f.png",
+       "_look": "sheet:b2_c154.png",
        "condition": [
         "al_school_mia"
        ]
@@ -2487821,7 +2487821,7 @@
         "Little kid: I can read! 'A move that matches its user's type gets extra power!'"
        ]
       },
-      "_look": "sheet:kx_preschooler_m.png",
+      "_look": "sheet:b2_c153.png",
       "_file_person": [
        "ALOLA_SCHOOL_58",
        4
@@ -2487835,7 +2487835,7 @@
         "Little kid: When I pet my Pokemon, I'm happy too!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png",
+      "_look": "sheet:b2_c154.png",
       "_file_person": [
        "ALOLA_SCHOOL_58",
        5
@@ -2487849,7 +2487849,7 @@
         "Boy: Who picks up all the balls that miss? Somebody must!"
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "ALOLA_SCHOOL_58",
        2
@@ -2487863,7 +2487863,7 @@
         "Girl: Moves have PP. When it runs out, the move's gone till a Pokemon Center tops it up."
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_SCHOOL_58",
        3
@@ -2488055,7 +2488055,7 @@
         "Boy: Abilities are special skills. Limber, for one, stops paralysis cold."
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "ALOLA_SCHOOL_59",
        1
@@ -2488069,7 +2488069,7 @@
         "Girl: A Pokemon's summary shows its Ability. Wish the textbook was easier to read..."
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_SCHOOL_59",
        5
@@ -2488083,7 +2488083,7 @@
         "Boy: My Lillipup's Ability is Pickup - it finds things even outside battle!"
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "ALOLA_SCHOOL_59",
        6
@@ -2488097,7 +2488097,7 @@
         "Boy: Even one species can have different Abilities. Pick the one that suits your style."
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "ALOLA_SCHOOL_59",
        4
@@ -2488111,7 +2488111,7 @@
         "Girl: Once you learn deeper tactics, Abilities really start to matter."
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_SCHOOL_59",
        2
@@ -2488164,7 +2488164,7 @@
         "Girl: Slowpoke's Yawn makes the foe drowsy. A sleeping foe can't fight back!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_SCHOOL_60",
        1
@@ -2488216,7 +2488216,7 @@
         "Old man: Thirty years at this school and I still haven't graduated... I won't budge from this spot!"
        ]
       },
-      "_look": "sheet:kx_veteran_m.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "ALOLA_SCHOOL_57",
        2
@@ -2488318,7 +2488318,7 @@
         "Man: You can carry six Pokemon. Catch more and they go to your PC Boxes."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "ALOLA_R1_ROOM_77",
        6
@@ -2488327,7 +2488327,7 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
@@ -2488364,7 +2488364,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2488397,7 +2488397,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2488435,7 +2488435,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2488444,7 +2488444,7 @@
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Woman",
@@ -2488454,7 +2488454,7 @@
         "Woman: Any Trainer can heal up and use the PC here, free of charge."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "ALOLA_R1_ROOM_77",
        7
@@ -2489319,7 +2489319,7 @@
       "Woman: I wanted to shop, but the mall's shut for repairs!"
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "HAUOLI_CITY",
      13
@@ -2489333,7 +2489333,7 @@
       "Clerk: Welcome to the scarf - er, the clothes shop! A Silk Scarf powers up Normal moves."
      ]
     },
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "_file_person": [
      "HAUOLI_CITY",
      9
@@ -2489347,7 +2489347,7 @@
       "Girl: A salon AND a clothes shop? I'm going to be a whole new me!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "HAUOLI_CITY",
      24
@@ -2489361,7 +2489361,7 @@
       "Woman: Walk with your Pokemon a lot and they'll grow fonder of you."
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "HAUOLI_CITY",
      8
@@ -2489375,7 +2489375,7 @@
       "Old man: Your journey is made by who travels with you. Be kind along the way, young one."
      ]
     },
-    "_look": "sheet:kx_veteran_m.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "HAUOLI_CITY",
      10
@@ -2489389,7 +2489389,7 @@
       "Ace Trainer: I Karate Chopped the wall - felt like someone was behind it! Good for critical hits, too."
      ]
     },
-    "_look": "sheet:kx_ace_m.png",
+    "_look": "sheet:b2_c30.png",
     "_file_person": [
      "HAUOLI_CITY",
      12
@@ -2489442,7 +2489442,7 @@
       "Girl: Petting a fluffy Pokemon is the best feeling there is. Fact."
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "HAUOLI_CITY",
      6
@@ -2489456,7 +2489456,7 @@
       "Man: A nice cool Pokemon in this hot Alola sun - perfect match!"
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "HAUOLI_CITY",
      7
@@ -2489470,7 +2489470,7 @@
       "Old man: Some advice: against tough foes, don't be shy about using items."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "HAUOLI_CITY",
      15
@@ -2489480,7 +2489480,7 @@
     {
      "text": "Traveller",
      "action": "EVENT",
-     "_look": "sheet:kx_backpacker.png",
+     "_look": "sheet:b2_c48.png",
      "condition": [
       "beat_alola_champion",
       "not:al_gren_start"
@@ -2489496,7 +2489496,7 @@
     {
      "text": "Traveller",
      "action": "EVENT",
-     "_look": "sheet:kx_backpacker.png",
+     "_look": "sheet:b2_c48.png",
      "condition": [
       "al_gren_calm",
       "not:al_gren_done"
@@ -2489520,7 +2489520,7 @@
        "Traveller: The shore's that way. Be careful - it's strong!"
       ]
      },
-     "_look": "sheet:kx_backpacker.png",
+     "_look": "sheet:b2_c48.png",
      "condition": [
       "al_gren_start",
       "not:al_gren_calm"
@@ -2489534,7 +2489534,7 @@
        "Traveller: Look after Greninja for me!"
       ]
      },
-     "_look": "sheet:kx_backpacker.png",
+     "_look": "sheet:b2_c48.png",
      "condition": [
       "al_gren_done"
      ]
@@ -2489762,7 +2489762,7 @@
       "Old man: Hau'oli keeps grass patches in town so Pokemon can live here too. Ilima keeps the gates neat."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "HAUOLI_CITY",
      11
@@ -2489776,7 +2489776,7 @@
       "Woman: Team Skull nearly took my Pokemon! Lucky a captain came along."
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "HAUOLI_CITY",
      1
@@ -2489790,7 +2489790,7 @@
       "Old woman: What a sweet face! I bet grannies hand you candy all the time."
      ]
     },
-    "_look": "sheet:kx_veteran_f.png",
+    "_look": "sheet:b2_c29.png",
     "_file_person": [
      "HAUOLI_CITY",
      35
@@ -2489804,7 +2489804,7 @@
       "Man: Attack is everything! An X Attack sharply boosts it mid-battle."
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "HAUOLI_CITY",
      29
@@ -2489818,7 +2489818,7 @@
       "Man: Defense is everything! An X Defense makes hits bounce right off."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "HAUOLI_CITY",
      30
@@ -2489854,7 +2489854,7 @@
       "Man: The sea looks endless, but the ferries hop you to the next island in no time."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "HAUOLI_CITY",
      34
@@ -2489977,7 +2489977,7 @@
         "Man: Ten Carat Hill... Locals only, apparently. What lives in there, I wonder?"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HAUOLI_ROOM_48",
        6
@@ -2489991,7 +2489991,7 @@
         "Man: Proud of your photos? Go ahead and show them off!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HAUOLI_ROOM_48",
        3
@@ -2490005,7 +2490005,7 @@
         "Woman: 'Melemele Meadow - home of wondrous bird Pokemon.' That's what the brochure says!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_48",
        5
@@ -2490060,7 +2490060,7 @@
         "Girl: Every clothes shop stocks different things. What will the next island sell?"
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "HAUOLI_ROOM_66",
        4
@@ -2490074,7 +2490074,7 @@
         "Boy: I'm hunting for clothes that go with my Pokemon."
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "HAUOLI_ROOM_66",
        5
@@ -2490088,7 +2490088,7 @@
         "Woman: Stuck on an outfit? Pick pieces from one color family. Can't go wrong."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_66",
        2
@@ -2490152,7 +2490152,7 @@
         "Man: They say the stylists here use the move Cut. Can that be true?"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HAUOLI_ROOM_67",
        3
@@ -2490166,7 +2490166,7 @@
         "Woman: My son got a Pikipek haircut. I had doubts, but it suits him!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_67",
        2
@@ -2490226,12 +2490226,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Woman",
@@ -2490241,7 +2490241,7 @@
         "Woman: Medicine cures poison and other troubles. Keep some handy!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_78",
        11
@@ -2490251,7 +2490251,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2490284,7 +2490284,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2490322,7 +2490322,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2490367,7 +2490367,7 @@
         "Boy: Do you know about Totem Pokemon? Take a trial and you'll find out!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "HAUOLI_ROOM_78",
        3
@@ -2490381,7 +2490381,7 @@
         "Teen: Trading Pokemon is so quick these days!"
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HAUOLI_ROOM_78",
        6
@@ -2490395,7 +2490395,7 @@
         "Man: Tip: use moves that share your Pokemon's type. They hit harder."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HAUOLI_ROOM_78",
        10
@@ -2490409,7 +2490409,7 @@
         "Boy: I really want your Psyduck! Trade with me again!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "HAUOLI_ROOM_78",
        7
@@ -2490469,7 +2490469,7 @@
         "Worker: City Hall keeps the roads in shape, with room for Ride Pokemon too."
        ]
       },
-      "_look": "sheet:kx_worker_1.png",
+      "_look": "sheet:b2_c67.png",
       "_file_person": [
        "HAUOLI_ROOM_71",
        14
@@ -2490544,7 +2490544,7 @@
         "Woman: Clean streets, help for the Pokemon Center staff... City Hall does it all."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "HAUOLI_ROOM_71",
        16
@@ -2490607,7 +2490607,7 @@
         "Man: Getting papers from City Hall is so tangled, it's like a puzzle game."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "HAUOLI_ROOM_71",
        1
@@ -2490621,7 +2490621,7 @@
         "Gentleman: I'm planning the Hau'oli of tomorrow - easy living for people and Pokemon alike."
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c44.png",
       "_file_person": [
        "HAUOLI_ROOM_71",
        13
@@ -2490676,7 +2490676,7 @@
         "Man: 'Malasada' comes from words for 'badly cooked'. Nothing bad about these!"
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "HAUOLI_ROOM_74",
        5
@@ -2490773,7 +2490773,7 @@
         "Lady: A treat, dear? It's a pastry from abroad - my Ilima's favorite."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:b2_c17.png",
       "_file_person": [
        "HAUOLI_ROOM_51",
        4
@@ -2490787,7 +2490787,7 @@
         "Gentleman: They call the young master a prince. Truly, Ilima is simply wild about battling!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c44.png",
       "_file_person": [
        "HAUOLI_ROOM_51",
        1
@@ -2490957,7 +2490957,7 @@
         "Woman: Alola at last! The place I've always dreamed of!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "HAUOLI_ROOM_68",
        4
@@ -2490971,7 +2490971,7 @@
         "Man: Alola's great - so many Pokemon let you ride on their backs!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HAUOLI_ROOM_68",
        3
@@ -2491165,7 +2491165,7 @@
         "Woman: I hear all the Ride Pokemon come here from a ranch somewhere."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_63",
        11
@@ -2491179,7 +2491179,7 @@
         "Man: More souvenirs? A Pokemon only holds one item - shouldn't we carry less too?"
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "HAUOLI_ROOM_63",
        5
@@ -2491189,7 +2491189,7 @@
       {
        "text": "Ace Trainer",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "time:day",
         "not:al_mall_rideshow"
@@ -2491209,7 +2491209,7 @@
       {
        "text": "Ace Trainer",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "time:day",
         "al_mall_rideshow",
@@ -2491236,7 +2491236,7 @@
          "Ace Trainer: The Ride Show runs every day. Come back in daylight!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "time:night"
        ]
@@ -2491249,7 +2491249,7 @@
          "Ace Trainer: Poke Rides are the best part of living in Alola!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "time:day",
         "al_mall_rideshow"
@@ -2491265,7 +2491265,7 @@
          "Janitor: Shopping's done for the day. Now it's the mess's turn... I'm off duty till nightfall."
         ]
        },
-       "_look": "sheet:kx_worker_2.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "time:day"
        ]
@@ -2491273,7 +2491273,7 @@
       {
        "text": "Janitor",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_2.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "time:night",
         "not:al_mall_round",
@@ -2491301,7 +2491301,7 @@
          "Janitor: Folks drop wrappers all over the mall at night. If you spot any, pick them up, would you?"
         ]
        },
-       "_look": "sheet:kx_worker_2.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "time:night",
         "not:al_mall_round"
@@ -2491315,7 +2491315,7 @@
          "Janitor: Thanks to you the floor's clean enough to eat malasadas off!"
         ]
        },
-       "_look": "sheet:kx_worker_2.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "time:night",
         "al_mall_round"
@@ -2491468,7 +2491468,7 @@
         "Woman: This Alola sun is so bright... I need new sunglasses."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HAUOLI_ROOM_65",
        5
@@ -2491510,7 +2491510,7 @@
         "Man: Style goes right down to your toes. Keep those shoes shiny!"
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "HAUOLI_ROOM_65",
        4
@@ -2491524,7 +2491524,7 @@
         "Girl: Is there a bag cute enough that also fits my Pokemon?"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "HAUOLI_ROOM_65",
        3
@@ -2491782,7 +2491782,7 @@
       "Man: Island challengers see their whole world get bigger!"
      ]
     },
-    "_look": "sheet:kx_man.png",
+    "_look": "sheet:b2_c27.png",
     "_file_person": [
      "ALOLA_ROUTE_2",
      20
@@ -2491869,7 +2491869,7 @@
       "Woman: Use a TM and a Pokemon learns a new move right away."
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "ALOLA_ROUTE_2",
      21
@@ -2492118,7 +2492118,7 @@
         "Old man: A journey's good for kids - but my boy ran off without a word! I tried scolding him and he beat me."
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "ALOLA_R2_ROOM_49",
        1
@@ -2492330,7 +2492330,7 @@
         "Teen: (Sigh...) Nest Balls work better the lower a Pokemon's level. Got it?"
        ]
       },
-      "_look": "sheet:kx_roller_f.png",
+      "_look": "sheet:b2_c15.png",
       "_file_person": [
        "ALOLA_R2_ROOM_73",
        2
@@ -2492344,7 +2492344,7 @@
         "Girl: My hair's finally perfect... but now my makeup doesn't match. Hmm..."
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "ALOLA_R2_ROOM_73",
        3
@@ -2492404,12 +2492404,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Man",
@@ -2492419,7 +2492419,7 @@
         "Man: Pokemon can eat a held Berry on their own in battle. Potions don't work that way."
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "ALOLA_R2_ROOM_79",
        8
@@ -2492429,7 +2492429,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2492462,7 +2492462,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2492500,7 +2492500,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2492545,7 +2492545,7 @@
         "Woman: My Oricorio always sneaks in and falls asleep on my tummy."
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "ALOLA_R2_ROOM_79",
        9
@@ -2493004,7 +2493004,7 @@
     {
      "text": "Pokemon Breeder",
      "action": "EVENT",
-     "_look": "sheet:kx_breeder_m.png",
+     "_look": "sheet:b2_c34.png",
      "condition": [
       "not:al_r3_soothe"
      ],
@@ -2493027,7 +2493027,7 @@
        "Breeder: Let your Pokemon hold the Soothe Bell. It'll warm to you all the faster."
       ]
      },
-     "_look": "sheet:kx_breeder_m.png"
+     "_look": "sheet:b2_c34.png"
     }
    ],
    [
@@ -2494290,7 +2494290,7 @@
       "Boy: I think the totem's proud that you became Alola's Champion!"
      ]
     },
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c10.png",
     "_file_person": [
      "VERDANT_CAVERN",
      4
@@ -2495982,7 +2495982,7 @@
       "Gentleman: Akala has one more hotel. Which is finer? I'll leave that to your good taste."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c44.png",
     "_file_person": [
      "HEAHEA_CITY",
      11
@@ -2495996,7 +2495996,7 @@
       "Woman: Wait... was Paniola Town down Route 4? Or...um..."
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "HEAHEA_CITY",
      24
@@ -2496010,7 +2496010,7 @@
       "Man: Stock up in Paniola before your trial. But first you need to get there by Route 4!"
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "HEAHEA_CITY",
      23
@@ -2496024,7 +2496024,7 @@
       "Man: Maybe the Pokemon brought over from Kanto have spread all over Alola?"
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "HEAHEA_CITY",
      13
@@ -2496038,7 +2496038,7 @@
       "Old man: Heahea was founded by Trainers who had traveled Kanto and Johto long ago."
      ]
     },
-    "_look": "sheet:kx_veteran_m.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "HEAHEA_CITY",
      12
@@ -2496052,7 +2496052,7 @@
       "Girl: Alola is all blue! Blue sky, blue sea, everywhere!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "HEAHEA_CITY",
      8
@@ -2496066,7 +2496066,7 @@
       "Woman: Akala has three captains: one each for Water, Fire and Grass."
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "HEAHEA_CITY",
      4
@@ -2496080,7 +2496080,7 @@
       "Man: Not sure what to give your Pokemon? A Z-Crystal works if it knows a move of that type."
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "HEAHEA_CITY",
      3
@@ -2496094,7 +2496094,7 @@
       "Hiker: I love tunnels AND resorts! Diglett's Tunnel is that way; the Hano Grand Resort is straight down this road."
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "HEAHEA_CITY",
      16
@@ -2496108,7 +2496108,7 @@
       "Clerk: I walk and exercise our hotel guests' Pokemon. Lovely work!"
      ]
     },
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "_file_person": [
      "HEAHEA_CITY",
      14
@@ -2496122,7 +2496122,7 @@
       "Man: Funny how 'Alola' is both the region's name and how folks say hello!"
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "HEAHEA_CITY",
      6
@@ -2496136,7 +2496136,7 @@
       "Old woman: Pokemon that eat a Rare Candy are so delighted they level up!"
      ]
     },
-    "_look": "sheet:kx_veteran_f.png",
+    "_look": "sheet:b2_c29.png",
     "_file_person": [
      "HEAHEA_CITY",
      5
@@ -2496211,7 +2496211,7 @@
         "Old man: Plenty of Pokemon in the sea, they say. How many in the whole world, I wonder?"
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "HEAHEA_ROOM_123",
        1
@@ -2496225,7 +2496225,7 @@
         "Woman: Grab a Fresh Water from the machine - Pokemon gulp it right down!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HEAHEA_ROOM_123",
        2
@@ -2496290,7 +2496290,7 @@
         "Man: Ocean breezes over Heahea, blue roofs as endless as the sea... A poem for you!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HEAHEA_ROOM_124",
        7
@@ -2496362,7 +2496362,7 @@
         "Teen: Next stop, the ranch! Just cut through Paniola Town!"
        ]
       },
-      "_look": "sheet:kx_roller_m.png",
+      "_look": "sheet:b2_c12.png",
       "_file_person": [
        "HEAHEA_ROOM_124",
        4
@@ -2496376,7 +2496376,7 @@
         "Man: A Trainer's Bag fits anything! I'd tuck myself in one and tag along on an adventure."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HEAHEA_ROOM_124",
        2
@@ -2496390,7 +2496390,7 @@
         "Woman: Oh, you! Trying to lower my Attack with Charm?"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HEAHEA_ROOM_124",
        8
@@ -2496435,7 +2496435,7 @@
         "Man: I'd love a lovely local to teach me all about Alola."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "HEAHEA_ROOM_124",
        9
@@ -2496512,7 +2496512,7 @@
         "Clerk: Relax to your heart's content here at the Tide Song Hotel."
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "HEAHEA_ROOM_125",
        1
@@ -2496526,7 +2496526,7 @@
         "Clerk: Our hotel Corsola gives massages with Spike Cannon. We call it Magic Hands!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "HEAHEA_ROOM_125",
        2
@@ -2496674,7 +2496674,7 @@
       {
        "text": "Gentleman",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:alola_side:has_mon:143",
         "not:al_hotel_snorlium"
@@ -2496693,7 +2496693,7 @@
       {
        "text": "Gentleman",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:alola_side:has_mon:151",
         "not:al_hotel_mewnium"
@@ -2496712,7 +2496712,7 @@
       {
        "text": "Gentleman",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "world:alola_side:has_mon:802",
         "not:al_hotel_marshadium"
@@ -2496736,7 +2496736,7 @@
          "Gentleman: I collect Z-Crystals made for one Pokemon alone. Show me a Snorlax, a Mew or a Marshadow, and I'll share the right one."
         ]
        },
-       "_look": "sheet:kx_gentleman.png"
+       "_look": "sheet:b2_c44.png"
       }
      ]
     ],
@@ -2496862,7 +2496862,7 @@
         "Man: You can't rename a traded Pokemon. My Magnemite's stuck as 'Chrome Dome'."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HEAHEA_ROOM_130",
        2
@@ -2496917,7 +2496917,7 @@
         "Clerk: To dye clothes, buy something white and take it to a dye shop."
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "HEAHEA_ROOM_152",
        3
@@ -2496931,7 +2496931,7 @@
         "Woman: Huh, this shop doesn't dye clothes?"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HEAHEA_ROOM_152",
        2
@@ -2496996,7 +2496996,7 @@
         "Teen: Should I get the Protect TM? Dodging an attack completely has so many uses."
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HEAHEA_ROOM_158",
        3
@@ -2497005,12 +2497005,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Man",
@@ -2497020,7 +2497020,7 @@
         "Man: Traded Pokemon earn extra Exp. Points. They're a joy to train!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HEAHEA_ROOM_158",
        11
@@ -2497030,7 +2497030,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2497063,7 +2497063,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2497101,7 +2497101,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2497146,7 +2497146,7 @@
         "Man: Through all of Route 4's twists you'll reach Paniola Town - Captain Kiawe lives there."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HEAHEA_ROOM_158",
        10
@@ -2497160,7 +2497160,7 @@
         "Woman: Picking Berries, a wild Pokemon sometimes jumps out. Nature's little surprise!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "HEAHEA_ROOM_158",
        9
@@ -2497251,7 +2497251,7 @@
         "Worker: Get it spotless and I win! Cleaning's a game, you know."
        ]
       },
-      "_look": "sheet:kx_worker_2.png",
+      "_look": "sheet:b2_c67.png",
       "_file_person": [
        "HEAHEA_ROOM_131",
        1
@@ -2497307,7 +2497307,7 @@
         "Man: The odds of meeting a Shiny Pokemon are about one in four thousand!"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HEAHEA_ROOM_132",
        2
@@ -2497448,7 +2497448,7 @@
         "Teen: What makes Pokemon happy? For me it's friends to eat and laugh with."
        ]
       },
-      "_look": "sheet:kx_roller_m.png",
+      "_look": "sheet:b2_c12.png",
       "_file_person": [
        "HEAHEA_ROOM_135",
        4
@@ -2497462,7 +2497462,7 @@
         "Man: Maybe we should fight Team Skull ourselves..."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HEAHEA_ROOM_135",
        2
@@ -2497476,7 +2497476,7 @@
         "Clerk: Another Fresh Water? Your HP must be full by now!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "HEAHEA_ROOM_135",
        6
@@ -2497490,7 +2497490,7 @@
         "Woman: Team Skull hurts Pokemon for fun. It's awful!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "HEAHEA_ROOM_135",
        3
@@ -2498045,7 +2498045,7 @@
       "Woman: Folks here have ridden Tauros forever. No wonder Ride Pokemon are part of daily life."
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "PANIOLA_TOWN",
      17
@@ -2498059,7 +2498059,7 @@
       "Man: Paniola Ranch is up this way. Brooklet Hill is a long way past it."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "PANIOLA_TOWN",
      18
@@ -2498073,7 +2498073,7 @@
       "Boy: Clear Kiawe's trial and you can fly on a real Charizard!"
      ]
     },
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c10.png",
     "_file_person": [
      "PANIOLA_TOWN",
      2
@@ -2498082,7 +2498082,7 @@
    {
     "text": "Old man",
     "action": "EVENT",
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "condition": [
      "world:alola_side:buyer_here"
     ],
@@ -2498141,7 +2498141,7 @@
       "Man: Grass Knot hits heavy Pokemon harder. Know how much yours weighs!"
      ]
     },
-    "_look": "sheet:kx_man.png",
+    "_look": "sheet:b2_c27.png",
     "_file_person": [
      "PANIOLA_TOWN",
      12
@@ -2498155,7 +2498155,7 @@
       "Breeder: Talk to my Miltank once a day - she'll share a bottle of Moomoo Milk!"
      ]
     },
-    "_look": "sheet:kx_breeder_m.png"
+    "_look": "sheet:b2_c34.png"
    },
    {
     "text": "Team Skull Grunt",
@@ -2498228,7 +2498228,7 @@
       "Old man: Before this town existed, herds of people and Tauros roamed the plains together."
      ]
     },
-    "_look": "sheet:kx_veteran_m.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "PANIOLA_TOWN",
      10
@@ -2498285,7 +2498285,7 @@
         "Woman: My Magmar picks Ember, Flamethrower or Fire Blast for just the right heat. So handy for cooking!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "PANIOLA_ROOM_110",
        4
@@ -2498522,18 +2498522,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2498566,7 +2498566,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2498604,7 +2498604,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2498649,7 +2498649,7 @@
         "Man: The ranch built big ramps in the fields so Pokemon grow strong legs."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "PANIOLA_ROOM_162",
        9
@@ -2498663,7 +2498663,7 @@
         "Old man: Paniola's a small town. We get by sharing the work with our Pokemon."
        ]
       },
-      "_look": "sheet:kx_veteran_m.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "PANIOLA_ROOM_162",
        8
@@ -2498677,7 +2498677,7 @@
         "Woman: Ever feel watched when you're alone? Maybe it's the guardian."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "PANIOLA_ROOM_162",
        4
@@ -2498839,7 +2498839,7 @@
       "Worker: Brooklet Hill is at the end of Route 5 - Captain Lana's trial is there."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "PANIOLA_RANCH",
      2
@@ -2498885,7 +2498885,7 @@
       "Worker: Ranch hands like us never say no to a battle!"
      ]
     },
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "PANIOLA_RANCH",
      13
@@ -2498938,7 +2498938,7 @@
       "Worker: These Sudowoodo have been down since Lana beat them - now they block the path, too scared to move!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "PANIOLA_RANCH",
      14
@@ -2498988,7 +2498988,7 @@
       {
        "text": "Nursery Lady",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:b2_c23.png",
        "condition": [
         "not:al_nursery_egg"
        ],
@@ -2499008,7 +2499008,7 @@
          "Nursery Lady: Keep that Egg with you as you walk - it'll hatch in no time!"
         ]
        },
-       "_look": "sheet:kx_breeder_f.png",
+       "_look": "sheet:b2_c23.png",
        "condition": [
         "al_nursery_egg"
        ]
@@ -2499073,7 +2499073,7 @@
         "Boy: The Rockruff I got in a trade won't listen to me. I need more kahuna stamps!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "MOOMOO_PADDOCK",
        13
@@ -2499094,7 +2499094,7 @@
       {
        "text": "Pokemon Breeder Wesley",
        "action": "EVENT",
-       "_look": "sheet:kx_breeder_m.png",
+       "_look": "sheet:b2_c34.png",
        "condition": [
         "not:al_paddock_tauros"
        ],
@@ -2499133,7 +2499133,7 @@
          "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits."
         ]
        },
-       "_look": "sheet:kx_breeder_m.png",
+       "_look": "sheet:b2_c34.png",
        "condition": [
         "al_paddock_tauros"
        ]
@@ -2499179,7 +2499179,7 @@
         "Girl: My Miltank's named Whitney - after a Gym Leader with a super-tough Miltank!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "MOOMOO_PADDOCK",
        5
@@ -2499485,7 +2499485,7 @@
       "Hiker: Up this path is a Pokemon Center, and past it the trial site, Brooklet Hill!"
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "ALOLA_ROUTE_5",
      12
@@ -2499548,12 +2499548,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Old man",
@@ -2499563,7 +2499563,7 @@
         "Old man: Totem Pokemon hit hard. Prepare well with TMs and healing items!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "ALOLA_R5_ROOM_163",
        1
@@ -2499577,7 +2499577,7 @@
         "Boy: There's a Totem Pokemon at Brooklet Hill, you know!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "ALOLA_R5_ROOM_163",
        5
@@ -2499587,7 +2499587,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2499620,7 +2499620,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2499658,7 +2499658,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2499703,7 +2499703,7 @@
         "Man: Brooklet Hill is full of Water types. Grass types and Grass moves will help!"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "ALOLA_R5_ROOM_163",
        2
@@ -2500739,7 +2500739,7 @@
       "Gentleman: That Z-Ring on your wrist! I can't help but admire it."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c44.png",
     "_file_person": [
      "ROYAL_AVENUE",
      11
@@ -2500753,7 +2500753,7 @@
       "Woman: You can tell a lot about someone from how they throw a Poke Ball."
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "ROYAL_AVENUE",
      2
@@ -2500798,7 +2500798,7 @@
       "Man: Win at the Battle Royal Dome and feel like royalty!"
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "ROYAL_AVENUE",
      1
@@ -2500812,7 +2500812,7 @@
       "Worker: Drive safe - Pokemon can leap out in front of you."
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "ROYAL_AVENUE",
      12
@@ -2500826,7 +2500826,7 @@
       "Little kid: A real Trainer! Here for a Battle Royal?!"
      ]
     },
-    "_look": "sheet:kx_preschooler_f.png",
+    "_look": "sheet:b2_c154.png",
     "_file_person": [
      "ROYAL_AVENUE",
      13
@@ -2500854,7 +2500854,7 @@
       "Man: Some Pokemon love eating what people throw away. Value depends on who's looking!"
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "ROYAL_AVENUE",
      21
@@ -2500864,7 +2500864,7 @@
     "text": "Battle Agency",
     "action": "FRONTIER",
     "facility": "agency",
-    "_look": "sheet:kx_clerk.png"
+    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Girl",
@@ -2500874,7 +2500874,7 @@
       "Girl: With Guts, a Pokemon's Attack jumps when it has a bad status. Something bad can turn good!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "ROYAL_AVENUE",
      6
@@ -2500909,7 +2500909,7 @@
       "Old man: The Battle Royal copies how the four island guardians battle to settle who's strongest."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "ROYAL_AVENUE",
      23
@@ -2500923,7 +2500923,7 @@
       "Fisherman: Got your first fishing rod? Can't wait to hit the shore, can you!"
      ]
     },
-    "_look": "sheet:kx_fisher.png",
+    "_look": "sheet:b2_c63.png",
     "_file_person": [
      "ROYAL_AVENUE",
      24
@@ -2500933,7 +2500933,7 @@
     {
      "text": "Man in the well",
      "action": "EVENT",
-     "_look": "sheet:kx_man.png",
+     "_look": "sheet:b2_c27.png",
      "condition": [
       "has_item:PROTEIN",
       "not:al_ra_well"
@@ -2500959,7 +2500959,7 @@
        "Man in the well: Hello up there! Lose anything down a well lately?"
       ]
      },
-     "_look": "sheet:kx_man.png",
+     "_look": "sheet:b2_c27.png",
      "condition": [
       "not:al_ra_well"
      ]
@@ -2500972,7 +2500972,7 @@
        "Man in the well: It's cool down here. Nice and quiet."
       ]
      },
-     "_look": "sheet:kx_man.png",
+     "_look": "sheet:b2_c27.png",
      "condition": [
       "al_ra_well"
      ]
@@ -2500982,7 +2500982,7 @@
     {
      "text": "Black Belt",
      "action": "EVENT",
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "has_item:TM014",
       "not:al_ra_tigrudo"
@@ -2501006,7 +2501006,7 @@
        "Black Belt: My Incineroar, Tigrudo, dreams of flying through the air. If only we had TM Acrobatics..."
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "not:al_ra_tigrudo"
      ]
@@ -2501019,7 +2501019,7 @@
        "Black Belt: Tigrudo and I train every day by the Battle Royal Dome!"
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_ra_tigrudo"
      ]
@@ -2501040,7 +2501040,7 @@
     {
      "text": "Youngster Kenway",
      "action": "EVENT",
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c11.png",
      "condition": [
       "al_altar_rite",
       "not:al_ra_kenway"
@@ -2501088,7 +2501088,7 @@
        "Kenway: Lycanroc and I will catch up with you someday."
       ]
      },
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c11.png",
      "condition": [
       "al_altar_rite",
       "al_ra_kenway"
@@ -2501099,7 +2501099,7 @@
     {
      "text": "Black Belt",
      "action": "EVENT",
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_ra_tigrudo",
       "has_item:COBA_BERRY",
@@ -2501128,7 +2501128,7 @@
        "Black Belt: You helped my friend with Tigrudo? Then help me too - Macho 'Mon needs a Coba Berry."
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_ra_tigrudo",
       "not:al_ra_bulkup"
@@ -2501142,7 +2501142,7 @@
        "Black Belt: Macho 'Mon and I lift weights all day. Four arms means double reps!"
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "not:al_ra_tigrudo"
      ]
@@ -2501155,7 +2501155,7 @@
        "Black Belt: Macho 'Mon's ready for any bird now. Thanks, friend!"
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_ra_bulkup"
      ]
@@ -2501169,7 +2501169,7 @@
       "Woman: The Pokemon Fan Club? More like the Pokemon Fanatic Club!"
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "ROYAL_AVENUE",
      22
@@ -2501228,12 +2501228,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Woman",
@@ -2501243,7 +2501243,7 @@
         "Woman: Love Pokemon too much to hold it in? Try the Pokemon Fan Club on Royal Avenue!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "ROYAL_CENTER",
        9
@@ -2501253,7 +2501253,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2501286,7 +2501286,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2501324,7 +2501324,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2501369,7 +2501369,7 @@
         "Man: Hit hard with a strong attacker - but have a plan for when they use Protect."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "ROYAL_CENTER",
        10
@@ -2501378,7 +2501378,7 @@
      {
       "text": "Shop  ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Teen",
@@ -2501388,7 +2501388,7 @@
         "Teen: Take good care of it! Traded Pokemon grow extra fast."
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "ROYAL_CENTER",
        3
@@ -2501455,7 +2501455,7 @@
         "Clerk: Step up to the Battle Royal Dome - who'll be left standing?"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        7
@@ -2501469,7 +2501469,7 @@
         "Man: Do wrestlers change costumes just to sell new merch?"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        10
@@ -2501483,7 +2501483,7 @@
         "Teen: The fun of a Battle Royal: you never know who's on your side."
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        15
@@ -2501525,7 +2501525,7 @@
         "Little kid: Granny, please! Buy me a Masked Royal mask!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png",
+      "_look": "sheet:b2_c154.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        11
@@ -2501559,7 +2501559,7 @@
         "Man: Some kid's been winning loads of Battle Royals lately... Gladion, I think?"
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        16
@@ -2501573,7 +2501573,7 @@
         "Man: Moves that hit every foe, like Razor Leaf, lose a bit of power when they spread."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        13
@@ -2501587,7 +2501587,7 @@
         "Woman: Everyone targets the strongest. But you can't win a Battle Royal just defending!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        14
@@ -2501601,7 +2501601,7 @@
         "Ace Trainer: If a Pokemon's already been hurt by someone else, finish it off!"
        ]
       },
-      "_look": "sheet:kx_ace_m.png",
+      "_look": "sheet:b2_c30.png",
       "_file_person": [
        "BATTLE_ROYAL_DOME",
        8
@@ -2501699,7 +2501699,7 @@
      {
       "text": "Shopkeeper",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c77.png",
       "event": {
        "lines": [
         "Shopkeeper: Free sample! One Berry a day, on the house."
@@ -2501722,7 +2501722,7 @@
      {
       "text": "Shop   ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Clerk",
@@ -2501732,7 +2501732,7 @@
         "Clerk: The first Thrifty Megamart was on another island, but it moved here."
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        7
@@ -2501741,7 +2501741,7 @@
      {
       "text": "Shop    ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Hiker",
@@ -2501751,7 +2501751,7 @@
         "Hiker: I travel cheap. A supermarket like this is a jackpot!"
        ]
       },
-      "_look": "sheet:kx_backpacker.png",
+      "_look": "sheet:b2_c64.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        13
@@ -2501765,7 +2501765,7 @@
         "Woman: My house is full of kids and Pokemon. This place saves my wallet!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        8
@@ -2501780,7 +2501780,7 @@
          "Veteran: Hmph. Come back when you're Alola's Champion, and maybe I'll have something to say."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "not:beat_alola_champion"
        ]
@@ -2501890,7 +2501890,7 @@
         "Boy: This Drifloon was getting picked on by Team Skull, out on Route 6. It lives with me now!"
        ]
       },
-      "_look": "sheet:kx_youngster.png"
+      "_look": "sheet:b2_c10.png"
      },
      [
       {
@@ -2501933,7 +2501933,7 @@
         "Boy: My Drifloon is so strong I can just drift along without a care!"
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        14
@@ -2501947,7 +2501947,7 @@
         "Woman: When there's a sale I always buy too much!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        2
@@ -2501961,7 +2501961,7 @@
         "Clerk: Folks buy snacks here for watching matches at the Battle Royal Dome."
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        6
@@ -2502010,7 +2502010,7 @@
         "Man: Did I add it up wrong? I can't pay for all this. Not even close!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "ROYAL_MEGAMART",
        3
@@ -2502019,22 +2502019,22 @@
      {
       "text": "Shop  ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop     ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      }
     ],
     "signs": []
@@ -2502193,7 +2502193,7 @@
      {
       "text": "Malasada counter",
       "action": "EVENT",
-      "_look": "sheet:kx_waitress.png",
+      "_look": "sheet:b2_c43.png",
       "event": {
        "lines": [
         "Attendant: Big Malasadas, fresh from the fryer! One heals any status problem."
@@ -2502211,7 +2502211,7 @@
         "Woman: Sour and Dry Malasadas... an acquired taste, I think."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "ROYAL_ROOM_143",
        1
@@ -2502608,7 +2502608,7 @@
     {
      "text": "Swimmer Casey",
      "action": "EVENT",
-     "_look": "sheet:pt_swimmerm.png",
+     "_look": "sheet:b2_c40.png",
      "condition": [
       "not:al_r7_casey"
      ],
@@ -2502660,7 +2502660,7 @@
       "Man: Now anyone can aim to be Champion, challenge or not. Everyone gets to dream!"
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "ALOLA_ROUTE_7",
      1
@@ -2502670,7 +2502670,7 @@
     {
      "text": "Swimmer Dakota",
      "action": "EVENT",
-     "_look": "sheet:pt_swimmerm.png",
+     "_look": "sheet:b2_c40.png",
      "condition": [
       "not:al_r7_dakota"
      ],
@@ -2502724,7 +2502724,7 @@
       "Woman: Don't miss Captain Kiawe's dancing! Go on up to the volcano!"
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "ALOLA_ROUTE_7",
      3
@@ -2502734,7 +2502734,7 @@
     {
      "text": "Swimmer Tiare",
      "action": "EVENT",
-     "_look": "sheet:pt_swimmerw.png",
+     "_look": "sheet:b2_c41.png",
      "condition": [
       "not:al_r7_tiare"
      ],
@@ -2502782,7 +2502782,7 @@
     {
      "text": "Swimmer Vanessa",
      "action": "EVENT",
-     "_look": "sheet:pt_swimmerw.png",
+     "_look": "sheet:b2_c41.png",
      "condition": [
       "not:al_r7_vanessa"
      ],
@@ -2503827,7 +2503827,7 @@
       "Black Belt: My master Greg only battles Trainers who've beaten everyone else in the tunnel."
      ]
     },
-    "_look": "sheet:kx_blackbelt.png",
+    "_look": "sheet:b2_c46.png",
     "condition": [
      "not:world:alola_side:cleared:DIGLETTS_TUNNEL"
     ]
@@ -2503836,7 +2503836,7 @@
     {
      "text": "Black Belt Greg",
      "action": "EVENT",
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_tunnel_grunts",
       "world:alola_side:cleared:DIGLETTS_TUNNEL",
@@ -2503888,7 +2503888,7 @@
        "Greg: Diglett dig these tunnels, and I train in them. Good honest work."
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_tunnel_grunts",
       "world:alola_side:cleared:DIGLETTS_TUNNEL",
@@ -2504171,7 +2504171,7 @@
       "Woman: In Konikoni, visit Kahuna Olivia's shop - she sells evolution stones!"
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "ALOLA_ROUTE_9",
      2
@@ -2504185,7 +2504185,7 @@
       "Old man: Memorial Hill was built in the shadow of Tapu Lele's ruins, so the dead rest in peace."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "ALOLA_ROUTE_9",
      1
@@ -2504255,7 +2504255,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "not:al_ditto_1"
        ],
@@ -2504278,7 +2504278,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_1",
         "not:al_ditto_1_paid"
@@ -2504298,7 +2504298,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_2",
         "not:al_ditto_2_paid"
@@ -2504318,7 +2504318,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_3",
         "not:al_ditto_3_paid"
@@ -2504338,7 +2504338,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_4",
         "not:al_ditto_4_paid"
@@ -2504358,7 +2504358,7 @@
       {
        "text": "Police Officer",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_5",
         "not:al_ditto_5_paid"
@@ -2504385,7 +2504385,7 @@
          "Officer: Something's off about my partner in the back... Hmm."
         ]
        },
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "not:al_ditto_1"
        ]
@@ -2504398,7 +2504398,7 @@
          "Officer: The Ditto Five are hiding in Konikoni City. Anyone there could be one!"
         ]
        },
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_1_paid",
         "not:al_ditto_5_paid"
@@ -2504412,7 +2504412,7 @@
          "Officer: Thanks to you, the Ditto Five are no more!"
         ]
        },
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:b2_c72.png",
        "condition": [
         "al_ditto_5_paid"
        ]
@@ -2504660,7 +2504660,7 @@
       "Man: Kahuna Olivia uses Rock types, with all their weaknesses. Impressive!"
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "KONIKONI_CITY",
      15
@@ -2504670,7 +2504670,7 @@
     {
      "text": "Herb seller",
      "action": "EVENT",
-     "_look": "sheet:kx_hiker.png",
+     "_look": "sheet:b2_c64.png",
      "condition": [
       "al_ditto_1_paid",
       "not:al_ditto_2"
@@ -2504694,7 +2504694,7 @@
     {
      "text": "Office Worker Dugal",
      "action": "EVENT",
-     "_look": "sheet:kx_tourist_m.png",
+     "_look": "sheet:b2_c52.png",
      "condition": [
       "not:al_tr_dugal"
      ],
@@ -2504706,7 +2504706,7 @@
       "battle": {
        "name": "Office Worker Dugal",
        "class": "OFFICE_WORKER",
-       "sprite": "sm_gentleman_gen7.png",
+       "sprite": "b2_clerk_m.png",
        "team": [
         366
        ],
@@ -2504732,7 +2504732,7 @@
        "Dugal: Konikoni's market is the best on Akala, I swear."
       ]
      },
-     "_look": "sheet:kx_tourist_m.png",
+     "_look": "sheet:b2_c52.png",
      "condition": [
       "al_tr_dugal"
      ]
@@ -2504746,7 +2504746,7 @@
       "Old man: Past town are Memorial Hill and the Ruins of Life. The old kings of Alola feel close there."
      ]
     },
-    "_look": "sheet:kx_veteran_m.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "KONIKONI_CITY",
      16
@@ -2504760,7 +2504760,7 @@
       "Woman: Olivia's shop is so chic! She's a kahuna, but she seems so normal."
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "KONIKONI_CITY",
      1
@@ -2504787,7 +2504787,7 @@
    {
     "text": "Hiker",
     "action": "EVENT",
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "event": {
      "lines": [
       "Hiker: Herbal medicine! Bitter, but it works. Your Pokemon might not thank you, though."
@@ -2504803,7 +2504803,7 @@
    {
     "text": "Incense stall",
     "action": "EVENT",
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "event": {
      "lines": [
       "Seller: Incense! Hold one while your Pokemon find Eggs, and something rare may hatch."
@@ -2504848,7 +2504848,7 @@
    {
     "text": "TM stall",
     "action": "EVENT",
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "event": {
      "lines": [
       "Stall keeper: Technical Machines! Teach your Pokemon a new trick."
@@ -2504870,7 +2504870,7 @@
       "Girl: Trumbeak and I fought on our trip, but now we're closer than ever!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "KONIKONI_CITY",
      10
@@ -2504929,12 +2504929,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Scientist",
@@ -2504944,7 +2504944,7 @@
         "Scientist: Is a Pokemon in a PC Box awake? Aware? Quite a puzzle..."
        ]
       },
-      "_look": "sheet:kx_scientist_f.png",
+      "_look": "sheet:b2_c74.png",
       "_file_person": [
        "KONIKONI_ROOM_161",
        3
@@ -2504954,7 +2504954,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2504987,7 +2504987,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2505025,7 +2505025,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2505070,7 +2505070,7 @@
         "Man: That cute Pokemon looks helpful, but it's really here for cafe leftovers!"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "KONIKONI_ROOM_161",
        10
@@ -2505084,7 +2505084,7 @@
         "Old man: Everything in our lives ties back to our Pokemon. So Kahuna Hala teaches."
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "KONIKONI_ROOM_161",
        11
@@ -2505139,7 +2505139,7 @@
         "Woman: Would a bluish-purple outfit set off my Pikachu's colors?"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "KONIKONI_ROOM_144",
        2
@@ -2505153,7 +2505153,7 @@
         "Old man: No old-style clothes to match my Oranguru... Maybe I'll just buy something useful."
        ]
       },
-      "_look": "sheet:kx_veteran_m.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "KONIKONI_ROOM_144",
        4
@@ -2505167,7 +2505167,7 @@
         "Girl: See an outfit you love on someone? Ask where they got it!"
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "KONIKONI_ROOM_144",
        6
@@ -2505231,7 +2505231,7 @@
         "Woman: I want my Hypno's neck fluff trimmed, but she's so clumsy she keeps putting the stylist to sleep!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "KONIKONI_ROOM_145",
        1
@@ -2505280,7 +2505280,7 @@
      {
       "text": "Fossil seller",
       "action": "EVENT",
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "event": {
        "lines": [
         "Clerk: Fossils, dug from Akala's rock! One of each per customer, I'm afraid."
@@ -2505314,7 +2505314,7 @@
         "Woman: Help me out, Meowth! Dice this with Slash!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "KONIKONI_ROOM_114",
        3
@@ -2505365,7 +2505365,7 @@
         "Old woman: Cast your line where bubbles rise over rocks, dear - rare finds bite there!"
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "KONIKONI_ROOM_114",
        1
@@ -2505374,7 +2505374,7 @@
      {
       "text": "Stone seller",
       "action": "EVENT",
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "event": {
        "lines": [
         "Clerk: Evolution stones, polished by Olivia herself! Some Pokemon evolve when they touch one."
@@ -2505395,7 +2505395,7 @@
         "Old woman: My hubby fishes up Pearls and Heart Scales, but never any Pokemon!"
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "KONIKONI_ROOM_114",
        2
@@ -2505601,7 +2505601,7 @@
       {
        "text": "Chef",
        "action": "EVENT",
-       "_look": "sheet:kx_man_2.png",
+       "_look": "sheet:b2_c66.png",
        "condition": [
         "al_ditto_2_paid",
         "not:al_ditto_3"
@@ -2505629,7 +2505629,7 @@
         "Man: I eat till I burst, then battle for exercise. Though my Pokemon do the work..."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "KONIKONI_ROOM_116",
        2
@@ -2505685,7 +2505685,7 @@
         "Man: Captain Kiawe gave me this Magmar. Its fire will make me a master chef!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "KONIKONI_ROOM_117",
        11
@@ -2505771,7 +2505771,7 @@
         "Teen: I flew all the way to Alola for the cutest photo of my Bellossom!"
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "KONIKONI_ROOM_153",
        3
@@ -2506771,7 +2506771,7 @@
       "Clerk: A bellhop is a guest's first impression - as important as a battle's first move."
      ]
     },
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "_file_person": [
      "HANO_GRAND_RESORT",
      13
@@ -2506785,7 +2506785,7 @@
       "Gentleman: I live for pleasure. Maybe I'd find new joy doing the island challenge again."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c44.png",
     "_file_person": [
      "HANO_GRAND_RESORT",
      2
@@ -2506873,7 +2506873,7 @@
     {
      "text": "Gentleman",
      "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:b2_c44.png",
      "condition": [
       "al_pikanium"
      ],
@@ -2506897,14 +2506897,14 @@
        "Gentleman: A Pikachu wedding! What a fine day."
       ]
      },
-     "_look": "sheet:kx_gentleman.png"
+     "_look": "sheet:b2_c44.png"
     }
    ],
    [
     {
      "text": "Boy",
      "action": "EVENT",
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c10.png",
      "condition": [
       "not:al_hano_incense"
      ],
@@ -2506927,7 +2506927,7 @@
        "Boy: I want a Pikachu wedding when I grow up!"
       ]
      },
-     "_look": "sheet:kx_youngster.png"
+     "_look": "sheet:b2_c10.png"
     }
    ],
    {
@@ -2506938,7 +2506938,7 @@
       "Little kid: Look, look! Pelipper's flying!"
      ]
     },
-    "_look": "sheet:kx_preschooler_m.png",
+    "_look": "sheet:b2_c153.png",
     "_file_person": [
      "HANO_GRAND_RESORT",
      16
@@ -2506952,7 +2506952,7 @@
       "Little kid: I wanna ride in Pelipper's beak too! Take me somewhere!"
      ]
     },
-    "_look": "sheet:kx_preschooler_f.png",
+    "_look": "sheet:b2_c154.png",
     "_file_person": [
      "HANO_GRAND_RESORT",
      17
@@ -2506966,7 +2506966,7 @@
       "Woman: That Pelipper... is it wild, or does it belong to the hotel?"
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "HANO_GRAND_RESORT",
      3
@@ -2507055,7 +2507055,7 @@
       {
        "text": "Veteran Kiara",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:b2_c33.png",
        "condition": [
         "not:al_hano_kiara"
        ],
@@ -2507094,7 +2507094,7 @@
          "Kiara: The resort is lovely, but I miss the road."
         ]
        },
-       "_look": "sheet:kx_veteran_f.png"
+       "_look": "sheet:b2_c33.png"
       }
      ],
      {
@@ -2507105,7 +2507105,7 @@
         "Little kid: This thing's the spitting image of an Oddish!"
        ]
       },
-      "_look": "sheet:kx_preschooler_m.png",
+      "_look": "sheet:b2_c153.png",
       "_file_person": [
        "HANO_ROOM_139",
        16
@@ -2507119,7 +2507119,7 @@
         "Man: Golf swing or battle skills - hard to improve without a teacher."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "HANO_ROOM_139",
        29
@@ -2507133,7 +2507133,7 @@
         "Woman: Miss Kahili has taught me so much about golf. She's a real pro."
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "HANO_ROOM_139",
        3
@@ -2507263,7 +2507263,7 @@
         "Man: I'm the hotel detective. Every case solved - because there's never been a case!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HANO_ROOM_139",
        27
@@ -2507277,7 +2507277,7 @@
         "Woman: The Alola breeze feels like a kind hug. Stand still and feel it."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HANO_ROOM_139",
        17
@@ -2507291,7 +2507291,7 @@
         "Man: Alola is the home I was born into. Welcome - make yourself at home too!"
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "HANO_ROOM_139",
        18
@@ -2507307,7 +2507307,7 @@
        "world": "alola_ribbons",
        "breeder": true
       },
-      "_look": "sheet:kx_breeder_m.png"
+      "_look": "sheet:b2_c34.png"
      },
      {
       "text": "Dancer Ronda",
@@ -2507352,7 +2507352,7 @@
         "Woman: 'Alola' means hello and goodbye. May sun and moon shine on you!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "HANO_ROOM_139",
        19
@@ -2507366,7 +2507366,7 @@
         "Clerk: I'm a bellhop. Ring the bell and I'll hop to it!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "HANO_ROOM_139",
        26
@@ -2507554,7 +2507554,7 @@
       "Man: Alola! You've reached Akala Island - nature everywhere you look!"
      ]
     },
-    "_look": "sheet:kx_man.png",
+    "_look": "sheet:b2_c27.png",
     "_file_person": [
      "HEAHEA_BEACH",
      8
@@ -2507808,7 +2507808,7 @@
       "Man: A Mantine saved me from drowning when I was little. Pokemon are so kind."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "HEAHEA_BEACH",
      18
@@ -2507940,7 +2507940,7 @@
       "Old man: Sandygast hardens up nicely when you give it some Fresh Water."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "HANO_BEACH",
      19
@@ -2508197,7 +2508197,7 @@
       "Scientist: We ship greens Farfetch'd love to other regions. They're getting scarce there."
      ]
     },
-    "_look": "sheet:kx_scientist_f.png",
+    "_look": "sheet:b2_c74.png",
     "_file_person": [
      "AETHER_DOCKS",
      15
@@ -2508348,7 +2508348,7 @@
       "Boy: We're here to study the foundation. It's sort of the opposite of a Safari Zone!"
      ]
     },
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c10.png",
     "_file_person": [
      "AETHER_DOCKS",
      16
@@ -2508519,7 +2508519,7 @@
       "Girl: The president is so kind - she invites trial-goers to tour the foundation."
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "AETHER_DOCKS",
      14
@@ -2508552,7 +2508552,7 @@
       "Man: A good Trainer raises their Pokemon with care. That's a kind of refuge too."
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "AETHER_DOCKS",
      13
@@ -2508566,7 +2508566,7 @@
       "Clerk: Welcome to Aether Paradise. The Pokemon sanctuary is upstairs."
      ]
     },
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "_file_person": [
      "AETHER_DOCKS",
      3
@@ -2508846,7 +2508846,7 @@
       {
        "text": "Janitor",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_rr_done",
         "not:al_rr_janitor"
@@ -2508939,7 +2508939,7 @@
          "Janitor: Back to normal at last. Mostly."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_rr_janitor"
        ]
@@ -2509597,7 +2509597,7 @@
         "Boy: My Pelipper's wings were hurt, but it can fly again! I hope it doesn't go too far."
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "AETHER_PARADISE",
        23
@@ -2509675,7 +2509675,7 @@
         "Scientist: Just making less garbage helps protect lots of Pokemon homes!"
        ]
       },
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:b2_c73.png",
       "_file_person": [
        "AETHER_PARADISE",
        12
@@ -2509689,7 +2509689,7 @@
         "Girl: I heard Team Skull catches Pokemon to sell. Lose a species and it's gone forever!"
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "AETHER_PARADISE",
        8
@@ -2509703,7 +2509703,7 @@
         "Scientist: The better we predict the waves, the more power we can make from them!"
        ]
       },
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:b2_c73.png",
       "_file_person": [
        "AETHER_PARADISE",
        4
@@ -2509722,7 +2509722,7 @@
         "Scientist: Hurt wild Pokemon hide away to heal somewhere safe."
        ]
       },
-      "_look": "sheet:kx_scientist_f.png",
+      "_look": "sheet:b2_c74.png",
       "_file_person": [
        "AETHER_PARADISE",
        3
@@ -2509736,7 +2509736,7 @@
         "Woman: If I hadn't adopted my Meowth, would Aether have taken it in?"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "AETHER_PARADISE",
        13
@@ -2509750,7 +2509750,7 @@
         "Man: The president's father was rich and loved Pokemon. He built this foundation to protect them."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "AETHER_PARADISE",
        9
@@ -2509764,7 +2509764,7 @@
         "Scientist: I want our research on ideal Pokemon homes to become something real."
        ]
       },
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:b2_c73.png",
       "_file_person": [
        "AETHER_PARADISE",
        10
@@ -2511546,7 +2511546,7 @@
       "Man: Some guy near here wants to build a theme park of Pokemon revived from Fossils!"
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "ALOLA_ROUTE_8",
      10
@@ -2511605,7 +2511605,7 @@
       "Boy: Wimpod always run before I can catch one! They even drop stuff to distract you."
      ]
     },
-    "_look": "sheet:kx_schoolboy.png",
+    "_look": "sheet:b2_c14.png",
     "_file_person": [
      "ALOLA_ROUTE_8",
      1
@@ -2511619,7 +2511619,7 @@
       "Woman: Mallow hunts the best ingredients in Lush Jungle to make Olivia finally praise her cooking."
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "ALOLA_ROUTE_8",
      11
@@ -2511629,7 +2511629,7 @@
     {
      "text": "Karate Family Samuel & Guy",
      "action": "EVENT",
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "not:al_r8_karate"
      ],
@@ -2511670,7 +2511670,7 @@
        "Samuel: Training in the surf builds strong legs!"
       ]
      },
-     "_look": "sheet:kx_blackbelt.png",
+     "_look": "sheet:b2_c46.png",
      "condition": [
       "al_r8_karate"
      ]
@@ -2512210,7 +2512210,7 @@
         "level": 15
        }
       },
-      "_look": "sheet:kx_breeder_m.png"
+      "_look": "sheet:b2_c34.png"
      }
     ],
     "signs": [],
@@ -2512275,7 +2512275,7 @@
         "Man: Lush Jungle is full of Grass types. Fire, Flying and Bug moves do well there."
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "ROUTE8_CENTER",
        12
@@ -2512284,18 +2512284,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2512328,7 +2512328,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2512366,7 +2512366,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2512411,7 +2512411,7 @@
         "Boy: Masked Royal versus Crasher Wake... who'd win?"
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "ROUTE8_CENTER",
        10
@@ -2512425,7 +2512425,7 @@
         "Woman: Lush Jungle has a Pokemon called Comfey. Clear Mallow's trial and look for it!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "ROUTE8_CENTER",
        9
@@ -2514067,7 +2514067,7 @@
     {
      "text": "Rising Star Nainoa",
      "action": "EVENT",
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:b2_c30.png",
      "condition": [
       "not:al_tr_nainoa"
      ],
@@ -2514107,7 +2514107,7 @@
        "Nainoa: The cape's breeze is the best in Malie."
       ]
      },
-     "_look": "sheet:kx_rising_star_m.png",
+     "_look": "sheet:b2_c30.png",
      "condition": [
       "al_tr_nainoa"
      ]
@@ -2514133,7 +2514133,7 @@
     {
      "text": "Janitor Shawn",
      "action": "EVENT",
-     "_look": "sheet:kx_worker_1.png",
+     "_look": "sheet:b2_c69.png",
      "condition": [
       "not:al_tr_shawn"
      ],
@@ -2514171,7 +2514171,7 @@
        "Shawn: The Grimer here eat Alola's garbage."
       ]
      },
-     "_look": "sheet:kx_worker_1.png",
+     "_look": "sheet:b2_c69.png",
      "condition": [
       "al_tr_shawn"
      ]
@@ -2514181,7 +2514181,7 @@
     {
      "text": "Ace Trainer Chase",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_m.png",
+     "_look": "sheet:b2_c30.png",
      "condition": [
       "not:al_tr_chase"
      ],
@@ -2514219,7 +2514219,7 @@
        "Chase: Thanks for the battle. Dad's proud of this plant - and so am I."
       ]
      },
-     "_look": "sheet:kx_ace_m.png",
+     "_look": "sheet:b2_c30.png",
      "condition": [
       "al_tr_chase"
      ]
@@ -2514233,7 +2514233,7 @@
       "Worker: Out of garbage, Grimer start nibbling buildings! We janitors have our hands full."
      ]
     },
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "MALIE_CITY",
      5
@@ -2514247,7 +2514247,7 @@
       "Woman: Everyone says you have to see the garden in Malie!"
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "MALIE_CITY",
      3
@@ -2514261,7 +2514261,7 @@
       "Old man: Hey, whippersnapper! You never know who you'll meet when you link up with Trainers nearby."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "MALIE_CITY",
      25
@@ -2514375,7 +2514375,7 @@
       "Man: Are Alola's bird Pokemon friendly with people... or just pushy?"
      ]
     },
-    "_look": "sheet:kx_man.png",
+    "_look": "sheet:b2_c27.png",
     "_file_person": [
      "MALIE_CITY",
      4
@@ -2514507,7 +2514507,7 @@
         "Clerk: The islands are far apart - too far for your Pokemon. Take the ferry."
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "MALIE_ROOM_223",
        2
@@ -2514521,7 +2514521,7 @@
         "Clerk: A tourist! Finally I can say it: welcome to Malie City!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "MALIE_ROOM_223",
        5
@@ -2514589,7 +2514589,7 @@
         "Woman: Somewhere here is a book about the Legendary Pokemon called Alola's moon."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "MALIE_ROOM_224",
        5
@@ -2514603,7 +2514603,7 @@
         "Man: All these books, free! I'd live here if I could."
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "MALIE_ROOM_224",
        4
@@ -2514617,7 +2514617,7 @@
         "Clerk: The Malie Library is open to all. Read as you like!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "MALIE_ROOM_224",
        3
@@ -2514694,7 +2514694,7 @@
         "Old man: Read a few awful books and you learn to spot the good ones!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "MALIE_ROOM_225",
        3
@@ -2514708,7 +2514708,7 @@
         "Girl: Starting a new book is like setting out on a new adventure."
        ]
       },
-      "_look": "sheet:kx_lass.png",
+      "_look": "sheet:b2_c16.png",
       "_file_person": [
        "MALIE_ROOM_225",
        4
@@ -2514770,7 +2514770,7 @@
         "Woman: Sun or rain, I just keep swaying to the rhythm."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "MALIE_ROOM_229",
        2
@@ -2514779,7 +2514779,7 @@
      {
       "text": "Girl",
       "action": "EVENT",
-      "_look": "sheet:hg_girl2.png",
+      "_look": "sheet:b2_c16.png",
       "event": {
        "lines": [
         "Girl: I can tell how close a Pokemon is to its Trainer. Let me see your lead Pokemon!"
@@ -2514796,7 +2514796,7 @@
         "Clerk: There's a little flea market in here most days. Have a peek!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "MALIE_ROOM_229",
        1
@@ -2514810,7 +2514810,7 @@
         "Man: A candy I loved as a kid seemed so small today. That's when I knew I'd grown up."
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "MALIE_ROOM_229",
        3
@@ -2514920,7 +2514920,7 @@
         "Hiker: A Sand Stream teammate would let my Probopass fight its hardest!"
        ]
       },
-      "_look": "sheet:kx_backpacker.png",
+      "_look": "sheet:b2_c64.png",
       "_file_person": [
        "MALIE_ROOM_230",
        3
@@ -2514975,7 +2514975,7 @@
         "Old man: Lanakila means victory. A fitting name for that peak."
        ]
       },
-      "_look": "sheet:kx_gentleman.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "MALIE_ROOM_231",
        3
@@ -2514989,7 +2514989,7 @@
         "Fisherman: I fished a Bottle Cap out of the sea off Poni Island the other day!"
        ]
       },
-      "_look": "sheet:kx_fisher.png",
+      "_look": "sheet:b2_c63.png",
       "_file_person": [
        "MALIE_ROOM_231",
        4
@@ -2515003,7 +2515003,7 @@
         "Man: An Amulet Coin would double my prize money... if only I had one."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "MALIE_ROOM_231",
        5
@@ -2515058,7 +2515058,7 @@
         "Old woman: Too plain! Wear as many colors as a Muk or you'll look old!"
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "MALIE_ROOM_226",
        5
@@ -2515072,7 +2515072,7 @@
         "Man: Less arguing if my wife just picks my clothes for me..."
        ]
       },
-      "_look": "sheet:kx_man_2.png",
+      "_look": "sheet:b2_c18.png",
       "_file_person": [
        "MALIE_ROOM_226",
        6
@@ -2515086,7 +2515086,7 @@
         "Woman: Why do the clothes I want never suit me?"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "MALIE_ROOM_226",
        1
@@ -2515100,7 +2515100,7 @@
         "Man: Jumpsuits are made to get dirty. That's why I love them!"
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "MALIE_ROOM_226",
        4
@@ -2515153,7 +2515153,7 @@
         "Woman: This place makes everyone feel like a big shot!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "MALIE_ROOM_227",
        2
@@ -2515167,7 +2515167,7 @@
         "Man: I'm starving... Which Z-Kaiseki set should I order?"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "MALIE_ROOM_227",
        3
@@ -2515219,7 +2515219,7 @@
         "Man: Full Pokemon won't touch a malasada. Me, I've always got room!"
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "MALIE_ROOM_233",
        1
@@ -2515283,7 +2515283,7 @@
         "Woman: A new hairstyle makes me feel brand new. Not that you can see it under my hat."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "MALIE_ROOM_232",
        2
@@ -2515348,7 +2515348,7 @@
         "Teen: No way! I just got a Shiny Pokemon in a random trade!"
        ]
       },
-      "_look": "sheet:kx_teenager.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "MALIE_ROOM_258",
        3
@@ -2515357,18 +2515357,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2515401,7 +2515401,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2515439,7 +2515439,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2515484,7 +2515484,7 @@
         "Boy: When Pokemon evolve, do you think they go 'Yes! Finally!'?"
        ]
       },
-      "_look": "sheet:kx_youngster.png",
+      "_look": "sheet:b2_c10.png",
       "_file_person": [
        "MALIE_ROOM_258",
        8
@@ -2515498,7 +2515498,7 @@
         "Woman: Lazing about doing nothing at all... it can be a beautiful thing."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "MALIE_ROOM_258",
        7
@@ -2515512,7 +2515512,7 @@
         "Man: Ula'ula's so big, riding Pokemon isn't enough for everyone. Lots of us take the bus."
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "MALIE_ROOM_258",
        9
@@ -2516352,7 +2516352,7 @@
       "Man: The water's so clear here. Are the Pokemon hiding in the rocks' shadows?"
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "MALIE_GARDEN",
      9
@@ -2516444,7 +2516444,7 @@
       "Girl: Come on, Slowpoke, let's take it easy. Not that you ever don't!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "MALIE_GARDEN",
      4
@@ -2516726,7 +2516726,7 @@
       "Man: Buses move lots of people at once. Still, I'd love to see a stampede of Tauros!"
      ]
     },
-    "_look": "sheet:kx_tourist_m.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "ALOLA_ROUTE_10",
      11
@@ -2516756,7 +2516756,7 @@
       "Woman: Your Pokemon look a bit tired, young challenger. Rest them at a Pokemon Center!"
      ]
     },
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:b2_c23.png",
     "_file_person": [
      "ALOLA_ROUTE_10",
      9
@@ -2516786,7 +2516786,7 @@
       "Boy: A Pokemon dropped from that tree right onto my head! Lucky? Unlucky?"
      ]
     },
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c10.png",
     "_file_person": [
      "ALOLA_ROUTE_10",
      12
@@ -2517027,7 +2517027,7 @@
       "Scientist: Mount Hokulani's peak is the second-closest spot in Alola to space!"
      ]
     },
-    "_look": "sheet:kx_scientist_f.png",
+    "_look": "sheet:b2_c74.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      3
@@ -2517041,7 +2517041,7 @@
       "Little kid: Pokemon live up in space? So cool!"
      ]
     },
-    "_look": "sheet:kx_preschooler_f.png",
+    "_look": "sheet:b2_c154.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      21
@@ -2517166,7 +2517166,7 @@
       "Hiker: Walking down? The next bus stop is a long way!"
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      22
@@ -2517196,7 +2517196,7 @@
       "Worker: With my Pokemon's help, I can patrol all the way up the mountain!"
      ]
     },
-    "_look": "sheet:kx_worker_1.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      20
@@ -2517266,7 +2517266,7 @@
       "Teen: Mountain peaks get cold, even in Alola. Good thing I brought my Magmar!"
      ]
     },
-    "_look": "sheet:kx_roller_m.png",
+    "_look": "sheet:b2_c12.png",
     "_file_person": [
      "MOUNT_HOKULANI",
      19
@@ -2517323,7 +2517323,7 @@
         "Scientist: We find stars and planets with infrared and radio waves, not just light."
        ]
       },
-      "_look": "sheet:kx_scientist_f.png",
+      "_look": "sheet:b2_c74.png",
       "_file_person": [
        "HOKULANI_ROOM_242",
        1
@@ -2517337,7 +2517337,7 @@
         "Scientist: Big telescopes are really giant cameras. We study their pictures more than we peer through them."
        ]
       },
-      "_look": "sheet:kx_scientist_f.png",
+      "_look": "sheet:b2_c74.png",
       "_file_person": [
        "HOKULANI_ROOM_242",
        11
@@ -2517395,7 +2517395,7 @@
         "Scientist: Molayne and Sophocles play games day and night. Amazing they get any work done!"
        ]
       },
-      "_look": "sheet:kx_scientist_f.png",
+      "_look": "sheet:b2_c74.png",
       "_file_person": [
        "HOKULANI_ROOM_243",
        1
@@ -2517863,12 +2517863,12 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Hiker",
@@ -2517878,7 +2517878,7 @@
         "Hiker: A cafe in the Pokemon Center! Drinks cost a fortune up on the mountain otherwise."
        ]
       },
-      "_look": "sheet:kx_backpacker.png",
+      "_look": "sheet:b2_c64.png",
       "_file_person": [
        "HOKULANI_ROOM_263",
        9
@@ -2517888,7 +2517888,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2517921,7 +2517921,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2517959,7 +2517959,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2518004,7 +2518004,7 @@
         "Woman: I relax at the cafe while my partner takes it easy. Ahh, what a life..."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "HOKULANI_ROOM_263",
        8
@@ -2518018,7 +2518018,7 @@
         "Man: Bill from Kanto made the PC storage system. Alola's is kept running by our own people."
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "HOKULANI_ROOM_263",
        7
@@ -2518133,7 +2518133,7 @@
       "Woman: Your Pokemon look a bit tired, young challenger. Rest them at a Pokemon Center!"
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "ALOLA_ROUTE_11",
      4
@@ -2518195,7 +2518195,7 @@
       "Girl: See these leaves? I hear Kalos has Pokemon that carry leaves like them in their mouths."
      ]
     },
-    "_look": "sheet:kx_schoolgirl.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "ALOLA_ROUTE_11",
      3
@@ -2518209,7 +2518209,7 @@
       "Hiker: I evolved from Swimmer to Hiker who swims! Some Pokemon gain a type when they evolve, too."
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "ALOLA_ROUTE_11",
      2
@@ -2518430,7 +2518430,7 @@
       "Hiker: This is about the roughest path there is - but a Mudsdale gallops right through."
      ]
     },
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "ALOLA_ROUTE_12",
      1
@@ -2522682,7 +2522682,7 @@
       "Girl: It looks so happy asleep! I want to curl up and nap too!"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "ALOLA_ROUTE_13",
      14
@@ -2522724,7 +2522724,7 @@
       "Hiker: Haina Desert is nature's maze. Watch the stone stacks and you'll find your way."
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "ALOLA_ROUTE_13",
      12
@@ -2522801,7 +2522801,7 @@
       "Man: Life in a desert teaches you what an oasis is worth. Same with type weaknesses."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "ALOLA_ROUTE_13",
      10
@@ -2522957,7 +2522957,7 @@
         "Old man: Team Skull grew out of a group round an old kahuna. It fell apart after they got beaten."
        ]
       },
-      "_look": "sheet:kx_veteran_m.png",
+      "_look": "sheet:b2_c28.png",
       "_file_person": [
        "ALOLA_R13_ROOM_249",
        2
@@ -2523083,7 +2523083,7 @@
         "Hiker: The desert changes daily as the winds shift the sand. The Ruins of Abundance hide in there somewhere."
        ]
       },
-      "_look": "sheet:kx_backpacker.png",
+      "_look": "sheet:b2_c64.png",
       "_file_person": [
        "ALOLA_R13_ROOM_250",
        1
@@ -2523198,7 +2523198,7 @@
       "Worker: Look, touch - but no catching! The Slowpoke on this beach are protected."
      ]
     },
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "ULAULA_BEACH",
      13
@@ -2523207,7 +2523207,7 @@
    {
     "text": "BP tent",
     "action": "EVENT",
-    "_look": "sheet:kx_clerk.png",
+    "_look": "sheet:b2_c79.png",
     "event": {
      "lines": [
       "Tent: Moves for Battle Points! Pick one."
@@ -2523234,7 +2523234,7 @@
       "Man: People drop things all along Ula'ula Beach. Search well and you'll find treasures."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "ULAULA_BEACH",
      6
@@ -2523473,7 +2523473,7 @@
       "Worker: Since the power plant opened, Electric Pokemon visit - like the Magnemite I call Henry."
      ]
     },
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "BLUSH_MOUNTAIN",
      1
@@ -2523549,7 +2523549,7 @@
         "Little kid: Our class is on a field trip - we rented a whole Exeggutor Express!"
        ]
       },
-      "_look": "sheet:kx_preschooler_m.png",
+      "_look": "sheet:b2_c153.png",
       "_file_person": [
        "BLUSH_ROOM_246",
        12
@@ -2523563,7 +2523563,7 @@
         "Woman: I'm the teacher, but all I get is that Pokemon and volcanoes are really powerful!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "BLUSH_ROOM_246",
        10
@@ -2523577,7 +2523577,7 @@
         "Boy: Did some giant Pokemon make Ula'ula's volcanoes? Then we owe it our homes!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "BLUSH_ROOM_246",
        3
@@ -2523591,7 +2523591,7 @@
         "Little kid: Lots of tech gets made with Pokemon helping out, huh?"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png",
+      "_look": "sheet:b2_c154.png",
       "_file_person": [
        "BLUSH_ROOM_246",
        11
@@ -2523663,7 +2523663,7 @@
         "Clerk: Welcome to the Geothermal Power Plant! Learning here is electrifying!"
        ]
       },
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "_file_person": [
        "BLUSH_ROOM_246",
        9
@@ -2523784,7 +2523784,7 @@
       "Old man: The tapu came here to guard Mount Lanakila, so close to sun and moon. That's how the village got its name."
      ]
     },
-    "_look": "sheet:kx_veteran_m.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "TAPU_VILLAGE",
      2
@@ -2523822,7 +2523822,7 @@
     {
      "text": "Veteran Angus",
      "action": "EVENT",
-     "_look": "sheet:kx_veteran_m.png",
+     "_look": "sheet:b2_c32.png",
      "condition": [
       "not:al_tr_angus"
      ],
@@ -2523864,7 +2523864,7 @@
        "Angus: This village was flattened by the guardian's anger."
       ]
      },
-     "_look": "sheet:kx_veteran_m.png",
+     "_look": "sheet:b2_c32.png",
      "condition": [
       "al_tr_angus"
      ]
@@ -2523878,7 +2523878,7 @@
       "Old woman: Folks blame Tapu Bulu for wrecking the old market. I say people brought it on themselves."
      ]
     },
-    "_look": "sheet:kx_veteran_f.png",
+    "_look": "sheet:b2_c29.png",
     "_file_person": [
      "TAPU_VILLAGE",
      14
@@ -2523937,18 +2523937,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2523981,7 +2523981,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2524019,7 +2524019,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2524064,7 +2524064,7 @@
         "Boy: When a move like Absorb steals HP, does it taste different from each Pokemon?"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "TAPU_ROOM_259",
        11
@@ -2524078,7 +2524078,7 @@
         "Woman: Alola has so many professors. Must be the calm weather!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "TAPU_ROOM_259",
        8
@@ -2524092,7 +2524092,7 @@
         "Man: A scientist named Colress bragged his gadgets are water-cooled to stay comfy."
        ]
       },
-      "_look": "sheet:kx_tourist_m.png",
+      "_look": "sheet:b2_c19.png",
       "_file_person": [
        "TAPU_ROOM_259",
        7
@@ -2524242,7 +2524242,7 @@
     {
      "text": "Boy",
      "action": "EVENT",
-     "_look": "sheet:kx_youngster.png",
+     "_look": "sheet:b2_c10.png",
      "condition": [
       "not:world:alola_story:version_sun",
       "not:al_r15_sandygast"
@@ -2524277,7 +2524277,7 @@
        "Boy: Building sandcastles is fun!"
       ]
      },
-     "_look": "sheet:kx_youngster.png"
+     "_look": "sheet:b2_c10.png"
     }
    ],
    {
@@ -2524304,7 +2524304,7 @@
       "Man: A flashy man in a kimono flips a coin around here. They say he was a famous Unova Trainer."
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "ALOLA_ROUTE_15",
      14
@@ -2524665,7 +2524665,7 @@
         "Little kid: Does the world go on forever? Like, infinity?"
        ]
       },
-      "_look": "sheet:kx_preschooler_m.png",
+      "_look": "sheet:b2_c153.png",
       "_file_person": [
        "AETHER_HOUSE",
        6
@@ -2524679,7 +2524679,7 @@
         "Little kid: Someday I'll do the island challenge too!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png",
+      "_look": "sheet:b2_c154.png",
       "_file_person": [
        "AETHER_HOUSE",
        5
@@ -2525130,7 +2525130,7 @@
     {
      "text": "Girl",
      "action": "EVENT",
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:b2_c16.png",
      "condition": [
       "not:al_r14_sand"
      ],
@@ -2525159,7 +2525159,7 @@
        "Girl: This sand's just right."
       ]
      },
-     "_look": "sheet:kx_lass.png"
+     "_look": "sheet:b2_c16.png"
     }
    ],
    {
@@ -2525763,7 +2525763,7 @@
       "Girl: Each meadow's nectar is different. What would Oricorio become on a new one?"
      ]
     },
-    "_look": "sheet:kx_lass.png",
+    "_look": "sheet:b2_c16.png",
     "_file_person": [
      "ALOLA_ROUTE_16",
      24
@@ -2525807,7 +2525807,7 @@
       "Woman: No spin on it: the best-spotted Spinda here is this one on the right!"
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "ALOLA_ROUTE_16",
      23
@@ -2525821,7 +2525821,7 @@
       "Man: My Spinda's spots are the best. I could stare at them all day!"
      ]
     },
-    "_look": "sheet:kx_man_2.png",
+    "_look": "sheet:b2_c18.png",
     "_file_person": [
      "ALOLA_ROUTE_16",
      22
@@ -2526083,7 +2526083,7 @@
         "Woman: With Receiver, a Pokemon takes on the Ability of an ally that fainted."
        ]
       },
-      "_look": "sheet:kx_woman_1.png",
+      "_look": "sheet:b2_c22.png",
       "_file_person": [
        "ALOLA_R16_ROOM_261",
        10
@@ -2526097,7 +2526097,7 @@
         "Old woman: Team Skull is so noisy! All for attention. Are they children?"
        ]
       },
-      "_look": "sheet:kx_veteran_f.png",
+      "_look": "sheet:b2_c29.png",
       "_file_person": [
        "ALOLA_R16_ROOM_261",
        11
@@ -2526106,7 +2526106,7 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
@@ -2526191,7 +2526191,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2526224,7 +2526224,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2526262,7 +2526262,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2526276,7 +2526276,7 @@
         "Man: Mareanie's Merciless Ability lands sure critical hits on poisoned foes. So mean!"
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "ALOLA_R16_ROOM_261",
        8
@@ -2526691,7 +2526691,7 @@
       "Hiker: That crumbling old shrine... what happened to it, I wonder?"
      ]
     },
-    "_look": "sheet:kx_hiker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "ULAULA_MEADOW",
      2
@@ -2528964,7 +2528964,7 @@
         "Worker: Alola! Our Ride Pokemon haul the heavy building materials up here."
        ]
       },
-      "_look": "sheet:kx_worker_2.png",
+      "_look": "sheet:b2_c67.png",
       "_file_person": [
        "LANAKILA_BASE",
        3
@@ -2529271,7 +2529271,7 @@
       {
        "text": "Hiker Anuhea",
        "action": "EVENT",
-       "_look": "sheet:kx_hiker.png",
+       "_look": "sheet:b2_c64.png",
        "condition": [
         "not:al_lk_anuhea"
        ],
@@ -2529304,7 +2529304,7 @@
          "Anuhea: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_hiker.png",
+       "_look": "sheet:b2_c64.png",
        "condition": [
         "al_lk_anuhea"
        ]
@@ -2529527,7 +2529527,7 @@
       {
        "text": "Ace Trainer Seth",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "not:al_lk_seth"
        ],
@@ -2529562,7 +2529562,7 @@
          "Seth: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "al_lk_seth"
        ]
@@ -2529572,7 +2529572,7 @@
       {
        "text": "Ace Trainer Kailee",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "not:al_lk_kailee"
        ],
@@ -2529607,7 +2529607,7 @@
          "Kailee: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "al_lk_kailee"
        ]
@@ -2529617,7 +2529617,7 @@
       {
        "text": "Veteran Alonsa",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "not:al_lk_alonsa"
        ],
@@ -2529664,7 +2529664,7 @@
          "Alonsa: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_lk_alonsa"
        ]
@@ -2529674,7 +2529674,7 @@
       {
        "text": "Worker Ovid",
        "action": "EVENT",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:b2_c67.png",
        "condition": [
         "not:al_lk_ovid"
        ],
@@ -2529686,7 +2529686,7 @@
         "battle": {
          "name": "Worker Ovid",
          "class": "WORKER",
-         "sprite": "sm_janitor_gen7.png",
+         "sprite": "b2_worker.png",
          "team": [
           369
          ],
@@ -2529707,7 +2529707,7 @@
          "Ovid: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:b2_c67.png",
        "condition": [
         "al_lk_ovid"
        ]
@@ -2529869,7 +2529869,7 @@
       {
        "text": "Black Belt Allon",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "not:al_lk_allon"
        ],
@@ -2529904,7 +2529904,7 @@
          "Allon: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "al_lk_allon"
        ]
@@ -2529914,7 +2529914,7 @@
       {
        "text": "Black Belt Eimar",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "not:al_lk_eimar"
        ],
@@ -2529947,7 +2529947,7 @@
          "Eimar: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "al_lk_eimar"
        ]
@@ -2529957,7 +2529957,7 @@
       {
        "text": "Black Belt Craig",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "not:al_lk_craig"
        ],
@@ -2529990,7 +2529990,7 @@
          "Craig: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "al_lk_craig"
        ]
@@ -2530000,7 +2530000,7 @@
       {
        "text": "Black Belt Jason",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "not:al_lk_jason"
        ],
@@ -2530035,7 +2530035,7 @@
          "Jason: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "al_lk_jason"
        ]
@@ -2530195,7 +2530195,7 @@
       {
        "text": "Backpacker Peren",
        "action": "EVENT",
-       "_look": "sheet:kx_backpacker.png",
+       "_look": "sheet:b2_c49.png",
        "condition": [
         "not:al_lk_peren"
        ],
@@ -2530228,7 +2530228,7 @@
          "Peren: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_backpacker.png",
+       "_look": "sheet:b2_c49.png",
        "condition": [
         "al_lk_peren"
        ]
@@ -2530238,7 +2530238,7 @@
       {
        "text": "Veteran Ella",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "not:al_lk_ella"
        ],
@@ -2530289,7 +2530289,7 @@
          "Ella: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_lk_ella"
        ]
@@ -2530299,7 +2530299,7 @@
       {
        "text": "Collector Minty",
        "action": "EVENT",
-       "_look": "sheet:kx_pokefan_m.png",
+       "_look": "sheet:b2_c24.png",
        "condition": [
         "not:al_lk_minty"
        ],
@@ -2530332,7 +2530332,7 @@
          "Minty: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_pokefan_m.png",
+       "_look": "sheet:b2_c24.png",
        "condition": [
         "al_lk_minty"
        ]
@@ -2530342,7 +2530342,7 @@
       {
        "text": "Ace Trainer Jada",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "not:al_lk_jada"
        ],
@@ -2530377,7 +2530377,7 @@
          "Jada: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_rising_star_f.png",
+       "_look": "sheet:b2_c31.png",
        "condition": [
         "al_lk_jada"
        ]
@@ -2530403,7 +2530403,7 @@
       {
        "text": "Veteran Breon",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "not:al_lk_breon"
        ],
@@ -2530459,7 +2530459,7 @@
          "Breon: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_lk_breon"
        ]
@@ -2530469,7 +2530469,7 @@
       {
        "text": "Ace Trainer Kaimana",
        "action": "EVENT",
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "not:al_lk_kaimana"
        ],
@@ -2530504,7 +2530504,7 @@
          "Kaimana: Go on. The peak's not far now."
         ]
        },
-       "_look": "sheet:kx_rising_star_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "al_lk_kaimana"
        ]
@@ -2530868,7 +2530868,7 @@
       {
        "text": "Veteran Aristo",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "beat_alola_champion",
         "not:al_aristo"
@@ -2530946,7 +2530946,7 @@
          "Aristo: Whatever the weather, you came through."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "beat_alola_champion",
         "al_aristo"
@@ -2530961,7 +2530961,7 @@
         "Ace Trainer: Professor Kukui called every trial champion here to test themselves at the League."
        ]
       },
-      "_look": "sheet:kx_ace_m.png",
+      "_look": "sheet:b2_c30.png",
       "_file_person": [
        "LANAKILA_PEAK",
        18
@@ -2531026,18 +2531026,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2531070,7 +2531070,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2531108,7 +2531108,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2531127,7 +2531127,7 @@
         "Woman: The battles ahead are fierce beyond belief. Get as ready as you can here!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "LANAKILA_CENTER",
        2
@@ -2531141,7 +2531141,7 @@
         "Ace Trainer: My Starmie taught me battle basics - and the tactics of love!"
        ]
       },
-      "_look": "sheet:kx_ace_f.png",
+      "_look": "sheet:b2_c31.png",
       "_file_person": [
        "LANAKILA_CENTER",
        7
@@ -2531155,7 +2531155,7 @@
         "Man: The Pokemon League: the ultimate place for the ultimate battles!"
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "LANAKILA_CENTER",
        1
@@ -2532336,7 +2532336,7 @@
       {
        "text": "Challenger",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "beat_alola_champion",
         "al_e4r_molayne",
@@ -2534271,7 +2534271,7 @@
       "Old man: Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "LAKE_SUNNE_1",
      1
@@ -2534782,7 +2534782,7 @@
       "Old man: Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
      ]
     },
-    "_look": "sheet:kx_gentleman.png",
+    "_look": "sheet:b2_c28.png",
     "_file_person": [
      "LAKE_MOONE_1",
      1
@@ -2535285,7 +2535285,7 @@
       "Little kid: The sea never ends! I want to swim and never stop!"
      ]
     },
-    "_look": "sheet:kx_preschooler_f.png",
+    "_look": "sheet:b2_c154.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      23
@@ -2535299,7 +2535299,7 @@
       "Teen: A village built of boats! The whole sea is their home!"
      ]
     },
-    "_look": "sheet:kx_teenager.png",
+    "_look": "sheet:b2_c19.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      6
@@ -2535366,7 +2535366,7 @@
       "Woman: I share my noodles with my sweet Steenee. So happy."
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      14
@@ -2535380,7 +2535380,7 @@
       "Boy: Poni's nature is harsh, but I have the best partner! Let's go, Slowpoke!"
      ]
     },
-    "_look": "sheet:kx_schoolboy.png",
+    "_look": "sheet:b2_c14.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      7
@@ -2535390,7 +2535390,7 @@
     {
      "text": "Veteran",
      "action": "EVENT",
-     "_look": "sheet:kx_veteran_f.png",
+     "_look": "sheet:b2_c33.png",
      "condition": [
       "not:al_seafolk_shellos"
      ],
@@ -2535420,7 +2535420,7 @@
        "Veteran: Look after my West Sea Shellos!"
       ]
      },
-     "_look": "sheet:kx_veteran_f.png",
+     "_look": "sheet:b2_c33.png",
      "condition": [
       "al_seafolk_shellos"
      ]
@@ -2535434,7 +2535434,7 @@
       "Boy: I want to catch one, they don't want to be caught. It's a serious contest!"
      ]
     },
-    "_look": "sheet:kx_youngster.png",
+    "_look": "sheet:b2_c10.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      16
@@ -2535448,7 +2535448,7 @@
       "Fisherman: The Poke Ball I threw is now being thrown about by the waves."
      ]
     },
-    "_look": "sheet:kx_fisher.png",
+    "_look": "sheet:b2_c63.png",
     "_file_person": [
      "SEAFOLK_VILLAGE",
      12
@@ -2535556,7 +2535556,7 @@
       {
        "text": "Draco Meteor tutor",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c28.png",
        "event": {
         "lines": [
          "Tutor: Draco Meteor - the ultimate Dragon move, for a Dragon-type that loves you."
@@ -2535574,18 +2535574,18 @@
      {
       "text": "Shop",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      {
       "text": "Shop ",
       "action": "SHOP",
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:b2_c79.png"
      },
      [
       {
        "text": "Dragon Ascent tutor",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:b2_c29.png",
        "event": {
         "lines": [
          "Tutor: Dragon Ascent... only Rayquaza can learn it. Have you one with you?"
@@ -2535603,7 +2535603,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2535636,7 +2535636,7 @@
       {
        "text": "Deliveryman",
        "action": "EVENT",
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_gift_rockruff"
@@ -2535674,7 +2535674,7 @@
          "Deliveryman: No more gifts for you today. Check back with us sometime!"
         ]
        },
-       "_look": "sheet:hg_delivery.png",
+       "_look": "sheet:b2_c70.png",
        "condition": [
         "al_gift_rockruff"
        ]
@@ -2535719,7 +2535719,7 @@
         "Boy: I came here to raise my Magikarp - and to stand on my own!"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png",
+      "_look": "sheet:b2_c14.png",
       "_file_person": [
        "SEAFOLK_ROOM_299",
        7
@@ -2535733,7 +2535733,7 @@
         "Woman: Two of the eight trials are on Poni - the very first and the very last!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_c23.png",
       "_file_person": [
        "SEAFOLK_ROOM_299",
        9
@@ -2535747,7 +2535747,7 @@
         "Man: I got posted here, but there's no police station... Maybe I'll set one up on my Wailord's back."
        ]
       },
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:b2_c27.png",
       "_file_person": [
        "SEAFOLK_ROOM_299",
        8
@@ -2535821,7 +2535821,7 @@
      {
       "text": "Z-Noodles",
       "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
+      "_look": "sheet:b2_c79.png",
       "event": {
        "lines": [
         "Chef: A bowl of Z-Noodles! Every bowl comes with a Heart Scale.",
@@ -2536129,7 +2536129,7 @@
       {
        "text": "Ace Trainer",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c30.png",
        "condition": [
         "not:al_seafolk_aero"
        ],
@@ -2536151,7 +2536151,7 @@
          "Ace Trainer: Aerodactyl loves the sky over Poni."
         ]
        },
-       "_look": "sheet:kx_ace_m.png"
+       "_look": "sheet:b2_c30.png"
       }
      ]
     ],
@@ -2536230,7 +2536230,7 @@
         "Man: When our daughter starts painting, she eats like a bottomless pit!"
        ]
       },
-      "_look": "sheet:kx_man_1.png",
+      "_look": "sheet:b2_c24.png",
       "_file_person": [
        "SEAFOLK_ROOM_295",
        1
@@ -2536240,7 +2536240,7 @@
       {
        "text": "Veteran",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:b2_c33.png",
        "condition": [
         "world:alola_side:has_mon:26:alolan",
         "not:al_seafolk_aloraichium"
@@ -2536264,7 +2536264,7 @@
          "Veteran: Raichu here ride their tails like surfboards. Show me one, and I've a crystal for it."
         ]
        },
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:b2_c33.png",
        "condition": [
         "not:al_seafolk_aloraichium"
        ]
@@ -2536277,7 +2536277,7 @@
          "Veteran: Stoked Sparksurfer! Ride that wave, you two."
         ]
        },
-       "_look": "sheet:kx_veteran_f.png",
+       "_look": "sheet:b2_c33.png",
        "condition": [
         "al_seafolk_aloraichium"
        ]
@@ -2536349,7 +2536349,7 @@
         "Woman: This Snubbull got our girl into art. It loved the picture she drew of it."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png",
+      "_look": "sheet:b2_c26.png",
       "_file_person": [
        "SEAFOLK_ROOM_295",
        2
@@ -2536960,7 +2536960,7 @@
       "Little kid: Berry hunting! We'll find the biggest one!"
      ]
     },
-    "_look": "sheet:kx_preschooler_m.png",
+    "_look": "sheet:b2_c153.png",
     "_file_person": [
      "PONI_WILDS",
      2
@@ -2538918,7 +2538918,7 @@
        "Rada: I'm Rada, the Tree's own Multi Battle partner. Pick me at the counter - my Barbaracle and Hawlucha are raring to go!"
       ]
      },
-     "_look": "sheet:kx_breeder_f.png",
+     "_look": "sheet:b2_c35.png",
      "condition": [
       "al_tree_met"
      ]
@@ -2543341,7 +2543341,7 @@
       "Hiker: When I got hurt out here, this Probopass carried me all the way to town!"
      ]
     },
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:b2_c64.png",
     "_file_person": [
      "PONI_MEADOW",
      1
@@ -2544635,7 +2544635,7 @@
       "Teen: More Ultra Wormholes opened... Something evil has come to Alola! I can feel it!"
      ]
     },
-    "_look": "sheet:kx_roller_f.png",
+    "_look": "sheet:b2_c15.png",
     "_file_person": [
      "CASTLE_COURT",
      5
@@ -2544649,7 +2544649,7 @@
       "Scientist: The mansion turned into that castle in an instant! What tech could do that?!"
      ]
     },
-    "_look": "sheet:kx_scientist_f.png",
+    "_look": "sheet:b2_c74.png",
     "_file_person": [
      "CASTLE_COURT",
      9
@@ -2544663,7 +2544663,7 @@
       "Woman: Ms. Wicke asked every island for help. Is that how you heard, Champion?"
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:b2_c22.png",
     "_file_person": [
      "CASTLE_COURT",
      4
@@ -2544677,7 +2544677,7 @@
       "Man: Team Rocket took over so fast - like, well, a rocket."
      ]
     },
-    "_look": "sheet:kx_man_1.png",
+    "_look": "sheet:b2_c24.png",
     "_file_person": [
      "CASTLE_COURT",
      13
@@ -2544739,7 +2544739,7 @@
       "Worker: I thought a janitor could get into the mansion, but they chased me right out!"
      ]
     },
-    "_look": "sheet:kx_worker_2.png",
+    "_look": "sheet:b2_c67.png",
     "_file_person": [
      "CASTLE_COURT",
      3
@@ -2544753,7 +2544753,7 @@
       "Scientist: At least Team Rocket isn't in the lab or the conservation area..."
      ]
     },
-    "_look": "sheet:kx_scientist_m.png",
+    "_look": "sheet:b2_c73.png",
     "_file_person": [
      "CASTLE_COURT",
      10
@@ -2544767,7 +2544767,7 @@
       "Woman: I want the first interview with Team Rocket's boss! Better train my Pokemon!"
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png",
+    "_look": "sheet:b2_c26.png",
     "_file_person": [
      "CASTLE_COURT",
      11
@@ -2544781,7 +2544781,7 @@
       "Man: My camera broke in all the chaos! I'll report every dirty secret Team Rocket has!"
      ]
     },
-    "_look": "sheet:kx_man.png",
+    "_look": "sheet:b2_c27.png",
     "_file_person": [
      "CASTLE_COURT",
      12
