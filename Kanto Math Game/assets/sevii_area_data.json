@@ -1906,7 +1906,7 @@
       "id": "sevii_m5b",
       "type": "MAIN",
       "title": "Back to Celio",
-      "description": "You have the Ruby and the Sapphire! Take them to Celio on One Island so he can finish the Network Machine.",
+      "description": "The Ruby and the Sapphire are both found. Celio on One Island is waiting for them to finish the Network Machine.",
       "condition": {
         "flag": "got_sevii_gems",
         "flag_not": "network_machine_fixed",
@@ -1994,8 +1994,8 @@
       "target": "BIRTH_ISLAND"
     },
     {"id": "sevii_m2b", "type": "MAIN", "title": "The Ruby", "region": "KANTO", "target": "MT_EMBER", "description": "Team Rocket was after a gem deep in the Ruby Path. Go in by the door the diggers were blocking, down to the room at the bottom.", "condition": {"flag": "sevii_ember_rocket", "flag_not": ["celio_has_ruby", "got_ruby_sevii"], "required_region": "KANTO"}, "reward": "Ruby", "completed_flag": "got_ruby_sevii", "steps": [{"area": "MT_EMBER", "floor": 12, "at": [7, 7], "label": "Ruby", "done": "got_ruby_sevii"}]},
-    {"id": "sevii_m2c", "type": "MAIN", "title": "Celio's Ruby", "region": "KANTO", "target": "ONE_ISLAND", "description": "You found the Ruby! Take it to Celio at One Island's Network Center.", "condition": {"item": "RUBY", "flag_not": "celio_has_ruby", "required_region": "KANTO"}, "completed_flag": "celio_has_ruby", "steps": [{"area": "ONE_ISLAND", "room": "center", "at": [15, 6], "label": "Celio", "done": "celio_has_ruby"}]},
-    {"id": "sevii_m4a", "type": "MAIN", "title": "The National Pokédex", "region": "KANTO", "target": "PALLET_TOWN", "description": "You're the Champion! Professor Oak in Pallet Town will upgrade your Pokédex to the National Pokédex once you've seen 60 kinds of Pokémon. Celio needs to see it before he'll give you the Rainbow Pass.", "condition": {"flag": ["beat_champion", "got_tri_pass"], "flag_not": "unlocked_national_dex", "required_region": "KANTO"}, "completed_flag": "unlocked_national_dex", "steps": [{"area": "PALLET_TOWN", "room": "lab", "at": [6, 3], "label": "Professor Oak", "done": "unlocked_national_dex"}]}
+    {"id": "sevii_m2c", "type": "MAIN", "title": "Celio's Ruby", "region": "KANTO", "target": "ONE_ISLAND", "description": "The Ruby is found. Celio is waiting at One Island's Network Center.", "condition": {"item": "RUBY", "flag_not": "celio_has_ruby", "required_region": "KANTO"}, "completed_flag": "celio_has_ruby", "steps": [{"area": "ONE_ISLAND", "room": "center", "at": [15, 6], "label": "Celio", "done": "celio_has_ruby"}]},
+    {"id": "sevii_m4a", "type": "MAIN", "title": "The National Pokédex", "region": "KANTO", "target": "PALLET_TOWN", "description": "You're the Champion. Professor Oak in Pallet Town will upgrade your Pokédex to the National Pokédex once you've seen 60 kinds of Pokémon, and Celio wants to see it before he hands over the Rainbow Pass.", "condition": {"flag": ["beat_champion", "got_tri_pass"], "flag_not": "unlocked_national_dex", "required_region": "KANTO"}, "completed_flag": "unlocked_national_dex", "steps": [{"area": "PALLET_TOWN", "room": "lab", "at": [6, 3], "label": "Professor Oak", "done": "unlocked_national_dex"}]}
   ],
   "SEVII_TREASURE_BEACH_PERCENTAGES": {"21": 30, "114": 30, "22": 20, "52": 10, "53": 5, "54": 3, "79": 2},
   "SEVII_KINDLE_ROAD_PERCENTAGES": {"77": 30, "21": 25, "22": 10, "52": 10, "74": 10, "53": 5, "78": 5, "54": 3, "79": 2},
