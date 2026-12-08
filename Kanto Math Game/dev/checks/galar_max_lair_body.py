@@ -406,6 +406,6 @@ check(not dura.__dict__.get("_dynamax") and not char.__dict__.get("_dynamax"), "
 story.story_flags.pop("gl_dmax_check", None)
 from src.world import battle_bg as _bbg
 _pic = str(_bbg.pick(g, ml.AREA, trainer=True) or "")
-check(_pic.endswith("a_btl75_wr03.png"), f"the Lair's battles on Shield's own den stage, btl75 ({_pic[-20:]})")
+check(_pic.endswith("a_btl75_wr03.jpg"), f"the Lair's battles on Shield's own den stage, btl75 ({_pic[-20:]})")
 story.player_team = real
 print(f"##### {len(fails)} failures")

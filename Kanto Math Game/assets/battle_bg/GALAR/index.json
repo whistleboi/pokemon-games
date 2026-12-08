@@ -1,133 +1,133 @@
 {
- "_about": "Pokemon Shield's own battle stages (bin/field/model/a_btlNN_<home>), rendered by kanto_handoff/galar_rom_tools/swbattlebg.py (12-06, Jordan: 'go ahead'), placed as Shield places them: each placement zone names its stage (12-07: swplace's zone \"battle\"; the Isle's zones by the tile you stand on - \"parts\", swbattlebg.py parts; the towers their own), Gym trainers their town's arena (Stow = Allister's, Circhester = Melony's: Shield), every Leader on the stadium pitch (vs02), Spikemuth's Piers on his stage, the Champion Cup in Wyndon's stadium (vs01). Platforms on (Jordan 12-06: the DS-style ones, as Kalos/Alola/Hisui).",
+ "_about": "Pokemon Shield's own battle stages (bin/field/model/a_btlNN_<home>), rendered (12-07: 1280x540 JPGs, the battle field's own size) by kanto_handoff/galar_rom_tools/swbattlebg.py (12-06, Jordan: 'go ahead'), placed as Shield places them: each placement zone names its stage (12-07: swplace's zone \"battle\"; the Isle's zones by the tile you stand on - \"parts\", swbattlebg.py parts; the towers their own), Gym trainers their town's arena (Stow = Allister's, Circhester = Melony's: Shield), every Leader on the stadium pitch (vs02), Spikemuth's Piers on his stage, the Champion Cup in Wyndon's stadium (vs01). Platforms on (Jordan 12-06: the DS-style ones, as Kalos/Alola/Hisui).",
  "platforms": true,
  "terrain": {
-  "grass": "a_btl02_r0101.png",
-  "cave": "a_btl05_d0201.png",
-  "water": "a_btl21_r0902.png",
-  "sand": "a_btl12_r0601.png",
-  "snow": "a_btl34_r1001.png"
+  "grass": "a_btl02_r0101.jpg",
+  "cave": "a_btl05_d0201.jpg",
+  "water": "a_btl21_r0902.jpg",
+  "sand": "a_btl12_r0601.jpg",
+  "snow": "a_btl34_r1001.jpg"
  },
  "areas": {
-  "POSTWICK": "a_btl27_t0101.png",
-  "GALAR_ROUTE_1": "a_btl02_r0101.png",
-  "GALAR_ROUTE_2": "a_btl03_r0201.png",
-  "GALAR_ROUTE_2_LAKESIDE": "a_btl29_r0202.png",
-  "SLUMBERING_WEALD": "a_btl01_d0101.png",
-  "WEALD_ALTAR": "a_btl33_d0102.png",
-  "GALAR_ROUTE_3": "a_btl04_r0301.png",
-  "GALAR_MINE": "a_btl05_d0201.png",
-  "GALAR_ROUTE_4": "a_btl06_r0401.png",
-  "MOTOSTOKE_OUTSKIRTS": "a_btl04_r0301.png",
-  "GALAR_ROUTE_5": "a_btl08_r0501.png",
-  "GALAR_ROUTE_6": "a_btl12_r0601.png",
-  "GLIMWOOD_TANGLE": "a_btl15_d0401.png",
-  "GALAR_ROUTE_7": "a_btl22_r0701.png",
-  "GALAR_ROUTE_8": "a_btl17_r0801.png",
+  "POSTWICK": "a_btl27_t0101.jpg",
+  "GALAR_ROUTE_1": "a_btl02_r0101.jpg",
+  "GALAR_ROUTE_2": "a_btl03_r0201.jpg",
+  "GALAR_ROUTE_2_LAKESIDE": "a_btl29_r0202.jpg",
+  "SLUMBERING_WEALD": "a_btl01_d0101.jpg",
+  "WEALD_ALTAR": "a_btl33_d0102.jpg",
+  "GALAR_ROUTE_3": "a_btl04_r0301.jpg",
+  "GALAR_MINE": "a_btl05_d0201.jpg",
+  "GALAR_ROUTE_4": "a_btl06_r0401.jpg",
+  "MOTOSTOKE_OUTSKIRTS": "a_btl04_r0301.jpg",
+  "GALAR_ROUTE_5": "a_btl08_r0501.jpg",
+  "GALAR_ROUTE_6": "a_btl12_r0601.jpg",
+  "GLIMWOOD_TANGLE": "a_btl15_d0401.jpg",
+  "GALAR_ROUTE_7": "a_btl22_r0701.jpg",
+  "GALAR_ROUTE_8": "a_btl17_r0801.jpg",
   "STEAMDRIFT_WAY": {
-   "wild": "a_btl18_r0901.png",
-   "water": "a_btl21_r0902.png"
+   "wild": "a_btl18_r0901.jpg",
+   "water": "a_btl21_r0902.jpg"
   },
   "GALAR_ROUTE_9": {
-   "wild": "a_btl21_r0902.png",
-   "water": "a_btl21_r0902.png"
+   "wild": "a_btl21_r0902.jpg",
+   "water": "a_btl21_r0902.jpg"
   },
-  "GALAR_ROUTE_10": "a_btl34_r1001.png",
-  "WILD_AREA": "a_btl25_wr01.png",
-  "WILD_AREA_NORTH": "a_btl25_wr01.png",
-  "MEETUP_SPOT": "a_btl25_wr01.png",
+  "GALAR_ROUTE_10": "a_btl34_r1001.jpg",
+  "WILD_AREA": "a_btl25_wr01.jpg",
+  "WILD_AREA_NORTH": "a_btl25_wr01.jpg",
+  "MEETUP_SPOT": "a_btl25_wr01.jpg",
   "ROSE_TOWER": {
-   "wild": "a_btl31_d0602.png",
-   "trainer": "a_btl31_d0602.png"
+   "wild": "a_btl31_d0602.jpg",
+   "trainer": "a_btl31_d0602.jpg"
   },
   "ISLE_OF_ARMOR": {
-   "wild": "a_btl53_wr02.png",
-   "water": "a_btl77_wr02.png"
+   "wild": "a_btl53_wr02.jpg",
+   "water": "a_btl77_wr02.jpg"
   },
   "CROWN_TUNDRA": {
-   "wild": "a_btl73_wr03.png",
-   "water": "a_btl76_wr03.png"
+   "wild": "a_btl73_wr03.jpg",
+   "water": "a_btl76_wr03.jpg"
   },
-  "CROWN_SNOWSLIDE_SLOPE": "a_btl73_wr03.png",
-  "MAX_LAIR": "a_btl75_wr03.png",
+  "CROWN_SNOWSLIDE_SLOPE": "a_btl73_wr03.jpg",
+  "MAX_LAIR": "a_btl75_wr03.jpg",
   "TURFFIELD": {
-   "gym": "a_btl07_t0301.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl06_r0401.png",
-   "trainer": "a_btl06_r0401.png"
+   "gym": "a_btl07_t0301.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl06_r0401.jpg",
+   "trainer": "a_btl06_r0401.jpg"
   },
   "HULBURY": {
-   "gym": "a_btl10_t0401.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl08_r0501.png",
-   "trainer": "a_btl08_r0501.png"
+   "gym": "a_btl10_t0401.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl08_r0501.jpg",
+   "trainer": "a_btl08_r0501.jpg"
   },
   "MOTOSTOKE": {
-   "gym": "a_btl11_c0101.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl04_r0301.png",
-   "trainer": "a_btl04_r0301.png"
+   "gym": "a_btl11_c0101.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl04_r0301.jpg",
+   "trainer": "a_btl04_r0301.jpg"
   },
   "STOW_ON_SIDE": {
-   "gym": "a_btl14_t0502.png",
-   "leader": "a_btl36_vs02.png"
+   "gym": "a_btl14_t0502.jpg",
+   "leader": "a_btl36_vs02.jpg"
   },
   "BALLONLEA": {
-   "gym": "a_btl16_t0601.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl15_d0401.png",
-   "trainer": "a_btl15_d0401.png"
+   "gym": "a_btl16_t0601.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl15_d0401.jpg",
+   "trainer": "a_btl15_d0401.jpg"
   },
   "CIRCHESTER": {
-   "gym": "a_btl20_t0702.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl18_r0901.png",
-   "trainer": "a_btl18_r0901.png"
+   "gym": "a_btl20_t0702.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl18_r0901.jpg",
+   "trainer": "a_btl18_r0901.jpg"
   },
   "SPIKEMUTH": {
-   "gym": "a_btl28_t0801.png",
-   "leader": "a_btl23_t0802.png",
-   "wild": "a_btl38_cm01.png",
-   "trainer": "a_btl38_cm01.png"
+   "gym": "a_btl28_t0801.jpg",
+   "leader": "a_btl23_t0802.jpg",
+   "wild": "a_btl38_cm01.jpg",
+   "trainer": "a_btl38_cm01.jpg"
   },
   "HAMMERLOCKE": {
-   "gym": "a_btl41_c0201.png",
-   "leader": "a_btl36_vs02.png",
-   "wild": "a_btl22_r0701.png",
-   "trainer": "a_btl22_r0701.png"
+   "gym": "a_btl41_c0201.jpg",
+   "leader": "a_btl36_vs02.jpg",
+   "wild": "a_btl22_r0701.jpg",
+   "trainer": "a_btl22_r0701.jpg"
   },
   "WYNDON": {
-   "wild": "a_btl38_cm01.png",
-   "trainer": "a_btl38_cm01.png",
-   "leader": "a_btl35_vs01.png",
+   "wild": "a_btl38_cm01.jpg",
+   "trainer": "a_btl38_cm01.jpg",
+   "leader": "a_btl35_vs01.jpg",
    "elite": [
-    "a_btl35_vs01.png"
+    "a_btl35_vs01.jpg"
    ]
   },
   "ISLE_OF_ARMOR_NORTH": {
-   "wild": "a_btl53_wr02.png",
-   "water": "a_btl77_wr02.png"
+   "wild": "a_btl53_wr02.jpg",
+   "water": "a_btl77_wr02.jpg"
   },
-  "ISLE_OF_ARMOR_NORTH/darkness_1": "a_btl51_i0201.png",
-  "ISLE_OF_ARMOR_NORTH/waters_1": "a_btl52_i0301.png",
-  "ISLE_OF_ARMOR_NORTH/darkness_2": "a_btl51_i0201.png",
-  "ISLE_OF_ARMOR_NORTH/waters_2": "a_btl52_i0301.png",
-  "ISLE_OF_ARMOR_NORTH/darkness_3": "a_btl51_i0201.png",
-  "ISLE_OF_ARMOR_NORTH/waters_3": "a_btl52_i0301.png",
-  "ISLE_OF_ARMOR_NORTH/darkness_4": "a_btl51_i0201.png",
-  "ISLE_OF_ARMOR_NORTH/waters_4": "a_btl52_i0301.png",
-  "ISLE_OF_ARMOR_NORTH/darkness_5": "a_btl51_i0201.png",
-  "ISLE_OF_ARMOR_NORTH/waters_5": "a_btl52_i0301.png",
-  "GALAR_MINE_NO_2": "a_btl40_d0301.png",
-  "OUTER_SPIKEMUTH": "a_btl22_r0701.png",
-  "WEDGEHURST": "a_btl02_r0101.png"
+  "ISLE_OF_ARMOR_NORTH/darkness_1": "a_btl51_i0201.jpg",
+  "ISLE_OF_ARMOR_NORTH/waters_1": "a_btl52_i0301.jpg",
+  "ISLE_OF_ARMOR_NORTH/darkness_2": "a_btl51_i0201.jpg",
+  "ISLE_OF_ARMOR_NORTH/waters_2": "a_btl52_i0301.jpg",
+  "ISLE_OF_ARMOR_NORTH/darkness_3": "a_btl51_i0201.jpg",
+  "ISLE_OF_ARMOR_NORTH/waters_3": "a_btl52_i0301.jpg",
+  "ISLE_OF_ARMOR_NORTH/darkness_4": "a_btl51_i0201.jpg",
+  "ISLE_OF_ARMOR_NORTH/waters_4": "a_btl52_i0301.jpg",
+  "ISLE_OF_ARMOR_NORTH/darkness_5": "a_btl51_i0201.jpg",
+  "ISLE_OF_ARMOR_NORTH/waters_5": "a_btl52_i0301.jpg",
+  "GALAR_MINE_NO_2": "a_btl40_d0301.jpg",
+  "OUTER_SPIKEMUTH": "a_btl22_r0701.jpg",
+  "WEDGEHURST": "a_btl02_r0101.jpg"
  },
  "parts": {
   "ISLE_OF_ARMOR": {
    "pics": {
-    "0": "a_btl53_wr02.png",
-    "1": "a_btl54_wr02.png",
-    "2": "a_btl56_wr02.png"
+    "0": "a_btl53_wr02.jpg",
+    "1": "a_btl54_wr02.jpg",
+    "2": "a_btl56_wr02.jpg"
    },
    "rows": [
     "00000000000000000000000000000000000000000000000000------------------------------------2222222222---2222222222222----------------------------------------------000111111------------------------------------------------------------0000000000000000000000000000000000000000000",
@@ -264,12 +264,12 @@
   },
   "ISLE_OF_ARMOR_NORTH": {
    "pics": {
-    "0": "a_btl53_wr02.png",
-    "1": "a_btl54_wr02.png",
-    "2": "a_btl55_wr02.png",
-    "3": "a_btl56_wr02.png",
-    "4": "a_btl57_wr02.png",
-    "5": "a_btl78_wr02.png"
+    "0": "a_btl53_wr02.jpg",
+    "1": "a_btl54_wr02.jpg",
+    "2": "a_btl55_wr02.jpg",
+    "3": "a_btl56_wr02.jpg",
+    "4": "a_btl57_wr02.jpg",
+    "5": "a_btl78_wr02.jpg"
    },
    "rows": [
     "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000-------------------------------------------------------------------------------------------------------------------------------------------------",
@@ -530,8 +530,8 @@
   },
   "CROWN_TUNDRA": {
    "pics": {
-    "0": "a_btl73_wr03.png",
-    "1": "a_btl75_wr03.png"
+    "0": "a_btl73_wr03.jpg",
+    "1": "a_btl75_wr03.jpg"
    },
    "rows": [
     "--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
@@ -744,10 +744,10 @@
   },
   "CROWN_TUNDRA_SOUTH": {
    "pics": {
-    "0": "a_btl73_wr03.png",
-    "1": "a_btl74_wr03.png",
-    "2": "a_btl75_wr03.png",
-    "3": "a_btl76_wr03.png"
+    "0": "a_btl73_wr03.jpg",
+    "1": "a_btl74_wr03.jpg",
+    "2": "a_btl75_wr03.jpg",
+    "3": "a_btl76_wr03.jpg"
    },
    "rows": [
     "---0000000000000000000000000000000000-------------------------------------0000000000000-------------------------------------------------------------------------------------------------------------------------------------------------------------1100000000----------------------22222222------",
@@ -1006,9 +1006,9 @@
   },
   "CROWN_TUNDRA_EAST": {
    "pics": {
-    "0": "a_btl74_wr03.png",
-    "1": "a_btl75_wr03.png",
-    "2": "a_btl76_wr03.png"
+    "0": "a_btl74_wr03.jpg",
+    "1": "a_btl75_wr03.jpg",
+    "2": "a_btl76_wr03.jpg"
    },
    "rows": [
     "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
