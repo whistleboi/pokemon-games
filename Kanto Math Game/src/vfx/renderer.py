@@ -1,6 +1,6 @@
 # [REF-0001: System Imports]
 import pygame
-from src.vfx.animations import MAX_HEIGHT, battle_sprite, sprite_rect
+from src.vfx.animations import MAX_HEIGHT, battle_sprite, giant_sprite, is_giant, sprite_rect
 from src.vfx.move_anim import tinted
 import math
 from src.utils import Utils
@@ -151,7 +151,9 @@ class BattleRenderer:
                 and (not anim_ctrl or anim_ctrl.hit_visible("opponent")):
             img = battle_sprite(opponent_pokemon, "opponent")
             ox, oy = 0, 0
-            if opponent_pokemon.id in self.game.loader.all_boss_ids:  # bosses: bigger, hovering
+            if is_giant(opponent_pokemon):   # (Dynamax / Gigantamax: far bigger, set back toward the horizon - 12-07)
+                img, (ox, oy) = giant_sprite(self.game, opponent_pokemon, img)
+            elif opponent_pokemon.id in self.game.loader.all_boss_ids:  # bosses: bigger, hovering
                 oy += math.sin(pygame.time.get_ticks() * opponent_pokemon.bob_speed + opponent_pokemon.bob_offset) \
                     * opponent_pokemon.bob_amount
                 room = h * MAX_HEIGHT["opponent"] * 1.1  # a little bigger than others, still on screen

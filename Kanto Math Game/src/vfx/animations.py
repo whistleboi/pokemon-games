@@ -140,12 +140,50 @@ def sprite_rect(game, img, side):
     return img.get_rect(midbottom=(int(fx), int(fy + pad)))
 
 
+# A Dynamax or Gigantamax foe (12-07, Jordan: "could dyna/gigantamax pokemon be bigger? it would be ok for them to slide
+# further back"): up to DYNAMAX_HEIGHT of the screen tall, moved right (DYNAMAX_BACK) and down only as far as needed to
+# keep its head on screen (at most DYNAMAX_DROP), still standing on its platform.
+DYNAMAX_HEIGHT = 0.56
+DYNAMAX_BACK = 0.05
+DYNAMAX_DROP = 0.08
+
+
+def is_giant(pokemon):
+    """A raid's Dynamax boss, or a Gigantamax one."""
+    return bool(pokemon is not None and (getattr(pokemon, "raid_stage", None) or getattr(pokemon, "form", None) == "gmax"))
+
+
+def giant_sprite(game, pokemon, img):
+    """(the foe's picture DYNAMAX_HEIGHT of the screen tall, (dx, dy) to set it back); cached."""
+    key = (id(img), game.height)
+    cache = getattr(pokemon, "_giant_cache", None)
+    if not (cache and cache[0] == key):
+        k = game.height * DYNAMAX_HEIGHT / max(1, img.get_bounding_rect().height)
+        big = pygame.transform.smoothscale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+        drop = game.height * DYNAMAX_DROP
+        top = sprite_rect(game, big, "opponent").y + big.get_bounding_rect().y
+        if top + drop < 8:   # (too tall even moved down: smaller, so its head stays in view)
+            kk = (big.get_bounding_rect().height - (8 - top - drop)) / max(1, big.get_bounding_rect().height)
+            big = pygame.transform.smoothscale(big, (max(1, int(big.get_width() * kk)), max(1, int(big.get_height() * kk))))
+            top = sprite_rect(game, big, "opponent").y + big.get_bounding_rect().y
+        dy = max(0.0, min(drop, 8 - top))
+        cache = (key, big, (game.width * DYNAMAX_BACK, dy))
+        try:
+            pokemon._giant_cache = cache
+        except AttributeError:
+            pass
+    return cache[1], cache[2]
+
+
 def battle_spot(game, pokemon, side):
     """Centre of a side's Pokemon as the battle draws it (for balls, flashes and effects)."""
     img = battle_sprite(pokemon, side)
     if img is None:
         x, y = SPOTS[side]
         return game.width * x, game.height * y
+    if side == "opponent" and is_giant(pokemon):
+        img, (dx, dy) = giant_sprite(game, pokemon, img)
+        return sprite_rect(game, img, side).move(int(dx), int(dy)).center
     return sprite_rect(game, img, side).center
 
 
