@@ -1798,20 +1798,20 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "rewards": {"FULL_HEAL": 3},
         "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
                      "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
-    "paldea_medali_santiago": {"flag": "pd_medali_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
+    "paldea_medali_santiago": {"flag": "pd_larry_hint_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
         "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
                                     "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
                      "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
-    "paldea_medali_gisela": {"flag": "pd_medali_2", "heal": True,
+    "paldea_medali_gisela": {"flag": "pd_larry_hint_2", "heal": True,
                              "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
         "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
                      "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
-    "paldea_medali_adara": {"flag": "pd_medali_3", "heal": True,
+    "paldea_medali_adara": {"flag": "pd_larry_hint_3", "heal": True,
                             "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
         "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
         "rewards": {"balls": 1},
