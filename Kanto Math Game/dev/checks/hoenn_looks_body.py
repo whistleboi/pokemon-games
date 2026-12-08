@@ -184,7 +184,7 @@ if _l3.available(_G3()):
     check(_sc.sky_pic and len(_blue) > 20 and _white and (150, 190, 235) not in _px,
           f"Hoenn's sky: Omega Ruby's own sky and clouds behind the 3D view, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
     _flat = _sc.render((96, 64), _cam, backdrop=False)
-    _cave = _l3.Scene("assets/or_3d/24_100.npz")   # (Artisan Cave: indoors, no sky)
+    _cave = _l3.Scene("assets/or_3d/24_100_or.npz")   # (Artisan Cave: indoors, no sky)
     _ci = _cave.render((96, 64), _l3.play_cam(10.5, 0.0, 10.5, _cave))
     check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 2) for y in range(0, 12, 2))
           and _cave.indoor and not [p for p in (tuple(_ci.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4))
