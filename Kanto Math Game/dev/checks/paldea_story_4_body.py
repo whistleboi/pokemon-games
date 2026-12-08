@@ -150,6 +150,31 @@ if type(cur).__name__ in BATTLES:
 no_evolve(400)
 check(flags.get("pd_bombirdier"), f"Bombirdier beaten ({type(g.current_state).__name__}) {said[-2:]}")
 shot("p20_bombirdier")
+print("27) a livestream over the map (Iono's Gym Test's overlay, tried on Artazon with a test stream)")
+import pygame as _pg
+from src.states.overworld import stream_overlay as _so
+_ST = {"while": ["st_on"], "until": "st_done", "title": "Test stream", "host": "Iono", "host_sprite": "iono.png",
+       "flags": ["st_1", "st_2"], "hints": ["first hint", "second hint"], "chat": [["a", "one"], ["b", "two"], ["c", "three"]],
+       "found_chat": [["a", "FOUND IT"]], "done": "all found"}
+t = town(AZ, (CRT[0], CRT[1] + 2)); t.town_map["stream"] = _ST; settle(10)
+check(_so.spec(t) is None, "off till its flag")
+flags["st_on"] = True
+for _ in range(_so.CHAT_EVERY * 3):
+    t.update()
+check(_so.spec(t) is not None and len(t._stream["chat"]) == 3 and _so.hint(t, _ST) == "first hint", f"on: the chat runs, the first hint ({t._stream['chat']})")
+flags["st_1"] = True; t.update()
+check(["a", "FOUND IT"] in t._stream["chat"] and t._stream["flash"] and _so.hint(t, _ST) == "second hint", f"a find: the chat cheers, the next hint ({t._stream}, {_so.hint(t, _ST)!r})")
+t.draw()
+_r = _so.rect(t, t._view())
+t.handle_events([_pg.event.Event(_pg.MOUSEBUTTONDOWN, button=1, pos=_r.center)])
+check(t._stream_small and _so.rect(t, t._view()).h < _r.h and t.walk_goal is None, "a tap folds it (and doesn't walk)")
+flags["st_2"] = True; t.update()
+check(_so.hint(t, _ST) == "all found", "all found: the done line")
+flags["st_done"] = True; t.update()
+check(_so.spec(t) is None, "off once its until flag is set")
+for _f in ("st_on", "st_1", "st_2", "st_done"):
+    flags.pop(_f, None)
+t.town_map.pop("stream", None)
 gs_write_save(4)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
