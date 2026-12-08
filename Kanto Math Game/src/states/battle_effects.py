@@ -205,6 +205,9 @@ class MoveEffects:
                 return [f"{label} is protected by the mist!"]
             if self.vol(mon).get("substitute") and not (user[0] is not None and self.ability_ignores_sub(*user)):
                 return [f"But it failed!"]
+        if by_foe and any(n < 0 for _, n in changes) and self.held_stat_guard(mon):   # (a Clear Amulet)
+            changes = [[s, n] for s, n in changes if n > 0]
+            lines = lines + [f"{label}'s Clear Amulet stops its stats from being lowered!"]
         st = self.stages(mon)
         for stat, n in changes:
             if stat not in st:
@@ -219,7 +222,7 @@ class MoveEffects:
             st[stat] = new
             lines.append(f"{label}'s {name} {(RISE if n > 0 else FALL)[min(3, abs(n))]}")
         lines += self.ability_after_drop(mon, by_foe, dropped)  # Defiant, Competitive
-        return lines + (self.held_after_stat_drop(mon) if dropped else [])  # (a White Herb)
+        return lines + (self.held_after_stat_drop(mon) + self.held_eject_pack(mon) if dropped else [])  # (a White Herb, an Eject Pack)
 
     # ------------------------------------------------------------------ before moving
     def before_move(self, mon):
@@ -271,6 +274,8 @@ class MoveEffects:
         v = self.vol(mon)
         if v.get("taunt") and not (d.get("power") or 0):
             return f"{self._label(mon)} can't use {name.replace('-', ' ')} after the taunt!"
+        if not (d.get("power") or 0) and d.get("category") == "STATUS" and self.held(mon) == "ASSAULT_VEST":
+            return f"{self._label(mon)} can't use status moves while it wears an Assault Vest!"
         foe = self._foe_of(mon)
         if foe and self.vol(foe).get("imprison") and name in (getattr(foe, "moves", None) or []):
             return f"{self._label(mon)} can't use its sealed {name.replace('-', ' ')}!"
@@ -363,7 +368,8 @@ class MoveEffects:
                 f.pop("trick_room")
                 return ["The twisted dimensions returned to normal!"]
             f["trick_room"] = 5
-            return [f"{att_label} twisted the dimensions!"]
+            return [f"{att_label} twisted the dimensions!"] + [x for side in ("player", "opponent")
+                                                               for m in self.battlers(side) for x in self.held_room_service(m)]
         if name in ("MUD-SPORT", "WATER-SPORT"):
             self.field()[name.lower().replace("-", "_")] = 5
             return ["Electricity's power was weakened!" if name == "MUD-SPORT" else "Fire's power was weakened!"]
@@ -538,7 +544,9 @@ class MoveEffects:
         if ailment == "trap":
             if fv.get("trapped"):
                 return []
-            fv["trapped"] = (7 if str(self._item_of(attacker) or "") == "GRIP_CLAW" else random.randint(4, 5), name.replace("-", " "))   # (Grip Claw: 7 turns)
+            fv["trapped"] = (7 if str(self._item_of(attacker) or "") == "GRIP_CLAW" else random.randint(4, 5), name.replace("-", " "))
+            if self.held(attacker) == "BINDING_BAND":   # (1/6 a turn, not 1/8)
+                fv["trapped_band"] = True   # (Grip Claw: 7 turns)
             return [f"{def_label} was trapped by {name.replace('-', ' ').title()}!"]
         if ailment == "leech-seed":
             if "GRASS" in (defender.types or []) or fv.get("seeded"):
@@ -681,8 +689,8 @@ class MoveEffects:
         Flying types and Levitate (not with an Iron Ball) are above Spikes, Toxic Spikes and Sticky Web; Magic Guard
         takes no damage from them; a grounded Poison type soaks up Toxic Spikes."""
         s, label, lines = self.side(mon), self._label(mon), []
-        if not mon or not any(s.get(k) for k in HAZARDS.values()) or self._hp(mon) <= 0:
-            return lines
+        if not mon or not any(s.get(k) for k in HAZARDS.values()) or self._hp(mon) <= 0 or self.held_hazard_proof(mon):
+            return lines   # (Heavy-Duty Boots step over them all)
         flying = not self.grounded(mon)
         mx = self._max_hp(mon)
         guard = self.ab(mon) == "MAGICGUARD"  # no damage from hazards (Toxic Spikes and Sticky Web still work)
@@ -742,10 +750,11 @@ class MoveEffects:
                 lines.append(f"{label}'s health is sapped by Leech Seed!")
             if v.get("trapped"):
                 turns, move = v["trapped"]
-                self._adjust_hp(mon, -max(1, mx // 8))
+                self._adjust_hp(mon, -max(1, mx // (6 if v.get("trapped_band") else 8)))
                 lines.append(f"{label} is hurt by {move.title()}!")
                 if turns <= 1:
                     v.pop("trapped")
+                    v.pop("trapped_band", None)
                     lines.append(f"{label} was freed from {move.title()}!")
                 else:
                     v["trapped"] = (turns - 1, move)

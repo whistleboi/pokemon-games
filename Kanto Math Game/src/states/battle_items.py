@@ -94,6 +94,8 @@ class HeldItemEffects:
             mult *= 1.2  # (Adamant, Lustrous, Griseous Orb)
         if item in itemlib.OGERPON_MASKS and int(getattr(attacker, "id", 0) or 0) == 1017:
             mult *= itemlib.MASK_BOOST  # (Ogerpon's masks: every move)
+        if item == "PUNCHING_GLOVE" and "punch" in self._flags(name):   # (Paldea 12-07: punches 10% harder)
+            mult *= 1.1
         if item == "METRONOME":  # the same move again and again: +20% a time, up to double
             chain = self.vol(attacker).get("metronome_chain")
             if chain and chain[0] == name:
@@ -111,6 +113,8 @@ class HeldItemEffects:
 
     def held_defense_mult(self, defender, special):
         item, mult = self.held(defender), 1.0
+        if item == "ASSAULT_VEST" and special:   # (Sp. Def up by half; no status moves: move_blocked)
+            mult *= 1.5
         if item == "EVIOLITE":  # (held by one that can still evolve: both defences up by half)
             from src.pokemon.evolution import _descendants
             if _descendants(self.game, getattr(defender, "id", 0)):
@@ -210,7 +214,7 @@ class HeldItemEffects:
         return chance
 
     # ------------------------------------------------------------------ after a hit
-    def held_after_hit(self, attacker, defender, name, damage, defender_hp):
+    def held_after_hit(self, attacker, defender, name, damage, defender_hp, eff=1.0):
         """Rocky Helmet and Shell Bell. Returns lines."""
         lines = []
         if not damage or attacker is defender:
@@ -218,11 +222,11 @@ class HeldItemEffects:
         if self.held(defender) == "AIR_BALLOON":   # (any hit pops it: gone for the battle, Gen 5)
             self.consume_held(defender)
             lines.append(f"{self._label(defender)}'s Air Balloon popped!")
-        if self.held(defender) == "ROCKY_HELMET" and "contact" in self._flags(name) and self._hp(attacker) > 0 \
+        if self.held(defender) == "ROCKY_HELMET" and self.held_makes_contact(attacker, name) and self._hp(attacker) > 0 \
                 and self.ab(attacker) != "MAGICGUARD":
             self._adjust_hp(attacker, -max(1, self._max_hp(attacker) // 6))
             lines.append(f"{self._label(attacker)} was hurt by the Rocky Helmet!")
-        if self.held(defender) == "STICKY_BARB" and "contact" in self._flags(name) and self._hp(attacker) > 0                 and not getattr(attacker, "held_item", None) and hasattr(self, "_get_item"):   # (it clings to whoever touches it;
+        if self.held(defender) == "STICKY_BARB" and self.held_makes_contact(attacker, name) and self._hp(attacker) > 0                 and not getattr(attacker, "held_item", None) and hasattr(self, "_get_item"):   # (it clings to whoever touches it;
             self._lose_item(defender)                                                         #  B2W2: Route 20's autumn Barb, 11-20)
             self._get_item(attacker, "STICKY_BARB")
             lines.append(f"The Sticky Barb stuck to {self._label(attacker)}!")
@@ -230,6 +234,12 @@ class HeldItemEffects:
         if survived and self.held(defender) == "CELL_BATTERY" and                 str(self.held_move_type(attacker, name, movelib_info(self, name)).get("type") or "").upper() == "ELECTRIC":
             self.consume_held(defender)   # (an Electric move hit it: Attack +1, used up - Gen 5)
             lines += [f"{self._label(defender)} used its Cell Battery!"] + self.change_stages(defender, [["ATTACK", 1]])
+        if survived and eff > 1 and self.held(defender) == "WEAKNESS_POLICY":   # (hit super-effectively: Attack and
+            self.consume_held(defender)                                           #  Sp. Atk +2, used up - Gen 6)
+            lines += [f"{self._label(defender)} used its Weakness Policy!"] + self.change_stages(defender, [["ATTACK", 2], ["SPATK", 2]])
+        if self.held(attacker) == "THROAT_SPRAY" and self._hp(attacker) > 0 and self._is_sound(name):   # (Sp. Atk +1, used up)
+            self.consume_held(attacker)
+            lines += [f"{self._label(attacker)} used its Throat Spray!"] + self.change_stages(attacker, [["SPATK", 1]])
         if survived and self.held(defender) == "RED_CARD" and self._hp(attacker) > 0:   # (the attacker is sent back,
             self.consume_held(defender)                                                 #  another comes in at random;
             lines.append(f"{self._label(defender)} held up its Red Card against {self._label(attacker)}!")   # a wild one flees)
@@ -262,8 +272,55 @@ class HeldItemEffects:
         return lines
 
     def held_on_entry(self, mon):
-        """Coming in: a seed whose terrain is up. Returns lines."""
-        return self.held_seed(mon)
+        """Coming in: a seed whose terrain is up; Room Service in Trick Room. Returns lines."""
+        return self.held_seed(mon) + self.held_room_service(mon)
+
+    # ------------------------------------------------------------------ Paldea's shop items (12-07)
+    def held_makes_contact(self, attacker, name):
+        """Does this move touch the foe? Not with Protective Pads, nor a punch in a Punching Glove."""
+        flags = self._flags(name)
+        if "contact" not in flags:
+            return False
+        item = self.held(attacker)
+        return not (item == "PROTECTIVE_PADS" or (item == "PUNCHING_GLOVE" and "punch" in flags))
+
+    def held_hit_count(self, mon, d, hits):
+        """Loaded Dice: a 2-5 hit move strikes 4 or 5 times."""
+        if self.held(mon) == "LOADED_DICE" and (d.get("min_hits"), d.get("max_hits")) == (2, 5):
+            return max(hits, random.choice((4, 5)))
+        return hits
+
+    def held_missed(self, mon):
+        """A Blunder Policy: its holder's move missed, so Speed +2 (used up). Returns lines."""
+        if self.held(mon) != "BLUNDER_POLICY" or self._hp(mon) <= 0 or self.stages(mon).get("SPEED", 0) >= 6:
+            return []
+        self.consume_held(mon)
+        return [f"{self._label(mon)} used its Blunder Policy!"] + self.change_stages(mon, [["SPEED", 2]])
+
+    def held_hazard_proof(self, mon):
+        return self.held(mon) == "HEAVY_DUTY_BOOTS"
+
+    def held_stat_guard(self, mon):
+        return self.held(mon) == "CLEAR_AMULET"
+
+    def held_ability_shield(self, mon):
+        return self.held(mon) == "ABILITY_SHIELD"
+
+    def held_eject_pack(self, mon):
+        """An Eject Pack: its holder's stats were lowered during a move, so it switches out (used up). Returns lines."""
+        if self.held(mon) != "EJECT_PACK" or self._hp(mon) <= 0 or not self.__dict__.get("_move_user") \
+                or not self._bench(mon) or not self._queue_switch("pivot", mon):
+            return []
+        self.consume_held(mon)
+        return [f"{self._label(mon)} is switched out by the Eject Pack!"]
+
+    def held_room_service(self, mon):
+        """Room Service: in Trick Room its holder's Speed -1 (used up). Returns lines."""
+        if mon is None or self.held(mon) != "ROOM_SERVICE" or self._hp(mon) <= 0 or not self.field().get("trick_room") \
+                or self.stages(mon).get("SPEED", 0) <= -6:
+            return []
+        self.consume_held(mon)
+        return [f"{self._label(mon)} used its Room Service!"] + self.change_stages(mon, [["SPEED", -1]])
 
     def held_intimidated(self, mon):
         """Intimidate turned on it: an Adrenaline Orb raises its Speed (used up - Gen 7). Returns lines."""

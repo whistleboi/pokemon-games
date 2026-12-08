@@ -259,9 +259,28 @@ HELD = {"MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: i
         "POWER_BELT": {"price": 3000, "text": "Held: more Defense effort points from battles, but its holder is slower."},
         "POWER_LENS": {"price": 3000, "text": "Held: more Sp. Atk effort points from battles, but its holder is slower."},
         "POWER_BAND": {"price": 3000, "text": "Held: more Sp. Def effort points from battles, but its holder is slower."},
-        "POWER_ANKLET": {"price": 3000, "text": "Held: more Speed effort points from battles, but its holder is slower."}}
+        "POWER_ANKLET": {"price": 3000, "text": "Held: more Speed effort points from battles, but its holder is slower."},
+        # (12-07: Paldea's Delibird Presents - the battle items it sells, at its prices; effects in src/states/battle_items.py)
+        "ADRENALINE_ORB": {"price": 5000, "text": "Held: if Intimidate frightens its holder, its Speed goes up once. Used up."},
+        "RED_CARD": {"price": 30000, "text": "Held: a foe that hits the holder is sent back, swapped for another. Used up."},
+        "EJECT_BUTTON": {"price": 30000, "text": "Held: hit by a move, its holder swaps out for a party member. Used up."},
+        "RAZOR_CLAW": {"price": 15000, "text": "Held: its holder lands critical hits more often."},
+        "ABILITY_SHIELD": {"price": 20000, "text": "Held: no move can change or block its holder's Ability."},
+        "ASSAULT_VEST": {"price": 50000, "text": "Held: its holder's Sp. Def is up by half, but it can only use attacking moves."},
+        "BINDING_BAND": {"price": 20000, "text": "Held: moves like Bind and Wrap that its holder uses hurt more each turn."},
+        "BLUNDER_POLICY": {"price": 30000, "text": "Held: if its holder's move misses, its Speed shoots up. Used up."},
+        "CLEAR_AMULET": {"price": 30000, "text": "Held: foes' moves and Abilities can't lower its holder's stats."},
+        "COVERT_CLOAK": {"price": 20000, "text": "Held: its holder is safe from the added effects of foes' moves."},
+        "EJECT_PACK": {"price": 30000, "text": "Held: when its holder's stats are lowered, it swaps out for a party member. Used up."},
+        "HEAVY_DUTY_BOOTS": {"price": 20000, "text": "Held: its holder steps over Spikes, Stealth Rock and other traps."},
+        "LOADED_DICE": {"price": 20000, "text": "Held: its holder's moves that strike 2-5 times strike 4 or 5 times."},
+        "PROTECTIVE_PADS": {"price": 15000, "text": "Held: its holder's moves don't touch the foe, so nothing touchy hurts it."},
+        "PUNCHING_GLOVE": {"price": 15000, "text": "Held: its holder's punches hit a little harder and don't touch the foe."},
+        "ROOM_SERVICE": {"price": 20000, "text": "Held: when Trick Room starts, its holder's Speed drops. Used up."},
+        "THROAT_SPRAY": {"price": 20000, "text": "Held: after its holder uses a sound move, its Sp. Atk goes up. Used up."},
+        "WEAKNESS_POLICY": {"price": 50000, "text": "Held: hit super-effectively, its holder's Attack and Sp. Atk shoot up. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB"}
+CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
@@ -462,6 +481,68 @@ from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Ma
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
 
+# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. Our game has no natures, so a Mint gives its
+#  holder the nature it names: that stat x1.1, the other x0.9 (src/pokemon/data.py stat_value); the Serious Mint takes it off.)
+NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"), "NAUGHTY": ("ATTACK", "SPDEF"),
+                "BRAVE": ("ATTACK", "SPEED"), "BOLD": ("DEFENSE", "ATTACK"), "IMPISH": ("DEFENSE", "SPATK"),
+                "LAX": ("DEFENSE", "SPDEF"), "RELAXED": ("DEFENSE", "SPEED"), "MODEST": ("SPATK", "ATTACK"),
+                "MILD": ("SPATK", "DEFENSE"), "RASH": ("SPATK", "SPDEF"), "QUIET": ("SPATK", "SPEED"),
+                "CALM": ("SPDEF", "ATTACK"), "GENTLE": ("SPDEF", "DEFENSE"), "CAREFUL": ("SPDEF", "SPATK"),
+                "SASSY": ("SPDEF", "SPEED"), "TIMID": ("SPEED", "ATTACK"), "HASTY": ("SPEED", "DEFENSE"),
+                "JOLLY": ("SPEED", "SPATK"), "NAIVE": ("SPEED", "SPDEF"), "SERIOUS": None}
+MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
+_STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
+                                               f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
+                                               "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
+                 for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
+              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
+              "ABILITY_CAPSULE": {"price": 100000, "text": "Swaps a Pokemon's Ability for the other one its kind can have (not a Hidden Ability)."},
+              "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
+              "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."}}
+APPLES = {"SWEET_APPLE", "TART_APPLE"}   # (evolution items: pokemon_levels.json "840>841"/"840>842", used from the Bag)
+
+
+def nature_mult(pokemon, stat):
+    """1.1, 0.9 or 1.0: a Mint's nature on this stat."""
+    pair = NATURE_STATS.get(getattr(pokemon, "mint", None) or "")
+    if not pair:
+        return 1.0
+    return 1.1 if stat == pair[0] else 0.9 if stat == pair[1] else 1.0
+
+
+def use_more(game, pokemon, item):
+    """(worked, line): a Mint, a Bottle Cap or an Ability Capsule on a Pokemon."""
+    from src.pokemon import abilities
+    who = getattr(pokemon, "display_name", "It")
+    if item in MINTS:
+        nature = None if MINTS[item] == "SERIOUS" else MINTS[item]
+        if (getattr(pokemon, "mint", None) or None) == nature:
+            return False, "It won't have any effect."
+        pokemon.mint = nature
+        return True, (f"{who} took in the scent. It now has a {nature.title()} nature!" if nature
+                      else f"{who} took in the scent. Its stats are back to normal!")
+    if item == "BOTTLE_CAP":
+        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
+        low = min(ivs, key=lambda k: ivs[k])
+        if ivs[low] >= 31:
+            return False, "It won't have any effect."
+        before = pokemon.get_max_hp()
+        ivs[low] = 31
+        pokemon.ivs = ivs
+        if low == "HP":
+            pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
+        return True, f"{who}'s {_STAT_LABEL[low]} grew as strong as it can be!"
+    if item == "ABILITY_CAPSULE":
+        normal = abilities.species(game, pokemon.id).get("abilities") or []
+        slot = getattr(pokemon, "ability_slot", 0) or 0
+        if len(normal) < 2 or normal[0] == normal[1] or slot == abilities.HIDDEN_SLOT:
+            return False, "It won't have any effect."
+        pokemon.ability_slot = 1 - int(slot) % 2
+        return True, f"{who}'s Ability became {abilities.name(game, abilities.key_for(game, pokemon.id, pokemon.ability_slot))}!"
+    return False, "It won't have any effect."
+
+
 def known(item):
     """Is this an item the game has (any table here, the PP items, berries, story items; a TM, an HM, a Z or Mega item)?"""
     return bool(item) and (bool(info(item)) or bool(describe(item)))
@@ -469,7 +550,7 @@ def known(item):
 
 def info(item):
     return (MEDICINE.get(item) or BATTLE.get(item) or FIELD.get(item) or HELD.get(item) or VITAMINS.get(item) or VALUABLES.get(item)
-            or APRICORNS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
+            or APRICORNS.get(item) or MORE_ITEMS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
             or ({"text": STORY_TEXT[item]} if item in STORY_TEXT else None) or {})
 
 
@@ -511,10 +592,7 @@ def describe(item):
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
     # (12-02, items_pp: the rest, each in our own words from its game's text)
-    "ADRENALINE_ORB": "Held, it raises Speed once if its holder is frightened by Intimidate.",
     "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",
-    "EJECT_BUTTON": "Held, its holder swaps out for a party member the moment it's hit. Used up.",
-    "RED_CARD": "Held, it sends the attacker out of battle after it hits the holder. Used up.",
     "GRASSY_SEED": "Held, it raises Defense once when Grassy Terrain is in play.",
     "MISTY_SEED": "Held, it raises Sp. Def once when Misty Terrain is in play.",
     "LIGHT_STONE": "A shining stone said to hold the spirit of the Pokemon of truth, Reshiram.",

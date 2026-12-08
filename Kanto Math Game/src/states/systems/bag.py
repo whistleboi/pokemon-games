@@ -26,7 +26,7 @@ class BagState(GameState):
         self.previous_state = previous_state
         self.context = context
         self.evo_items_map = self.game.loader.evolution_map.get("EVOLUTION_ITEMS", {})
-        self.evo_keys = sorted(list(self.evo_items_map.keys()))
+        self.evo_keys = sorted(set(self.evo_items_map) | itemlib.APPLES)   # (Applin's apples: pokemon_levels.json, Paldea 12-07)
 
         # Pockets, as in the games (Jordan). In battle only the ones you can use there.
         self.pages = list(self.BATTLE_POCKETS if context == "battle" else self.POCKETS)
@@ -144,7 +144,7 @@ class BagState(GameState):
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
-                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS
+                or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or key in itemlib.MORE_ITEMS
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
@@ -384,6 +384,11 @@ class BagState(GameState):
         if tms.is_tm(item_key):  # teach its move (the TM is kept)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_tm))
+            return
+
+        if item_key in itemlib.MORE_ITEMS and item_key not in itemlib.APPLES:   # (a Mint, Bottle Cap, Ability Capsule - Paldea 12-07)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=lambda i, k=item_key: self.on_pokemon_select_more(i, k)))
             return
 
         if item_key in itemlib.VITAMINS:  # (Protein, Calcium...: a stat a little higher, for good)
@@ -880,6 +885,8 @@ class BagState(GameState):
                     and self.game.story_manager.inventory.get(item, 0) >= zpower.SHARDS_TO_CHANGE)
         if item in itemlib.VITAMINS:
             return itemlib.use_vitamin(copy.deepcopy(p), item)[0]
+        if item in itemlib.MORE_ITEMS and item not in itemlib.APPLES:
+            return itemlib.use_more(self.game, copy.deepcopy(p), item)[0]
         if item == "RARE_CANDY" or item in itemlib.EXP_CANDY:
             return self.candy_limit(p)[1] is None
         if item in itemlib.ORIGIN_ITEMS:
@@ -903,6 +910,20 @@ class BagState(GameState):
         key = p.name.upper()
         data = self.evo_items_map.get(item, {})
         return key in data or f"{key}_{str(p.form).upper()}" in data
+
+    def on_pokemon_select_more(self, slot_index, item):
+        """A Mint, Bottle Cap or Ability Capsule on the chosen Pokemon (used up only if it works)."""
+        party = self.game.story_manager.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        story = self.game.story_manager
+        ok, line = itemlib.use_more(self.game, party[slot_index], item)
+        if ok:
+            story.inventory[item] = story.inventory.get(item, 0) - 1
+            if story.inventory[item] <= 0:
+                story.inventory.pop(item, None)
+        self.game.change_state(self)
+        self.game.show_dialogue([line])
 
     def on_pokemon_select_vitamin(self, slot_index, item):
         """A vitamin on the chosen Pokemon (used up only if it works)."""
