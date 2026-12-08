@@ -232,6 +232,8 @@ give it; a later batch never needs a place built after it. Area names are the fi
 - **Batch 9 - The three finales:** Victory Road (the Pokemon League's interview, Rika, Poppy, Larry, Hassel, Geeta; then
   Nemona's Champion battle), Path of Legends (Arven and Mabosstiff at the lighthouse), Starfall Street (Cassiopeia is
   Penny; Clavell's confession, Penny's battle).
+  **To set (12-08, the Journal):** paldea_side_01 ends on path_of_legends_complete and paldea_side_02 on
+  starfall_street_complete; no step sets either yet. Set them in the last Titan's ending and the Team Star boss's.
 - **Batch 10 - The Way Home:** Zero Gate, Area Zero's descent (Research Stations No. 1-4 with Nemona, Arven, Penny), the
   Zero Lab, the AI Professor (Sada), the second Koraidon battle, the ending.
 - **Batch 11 - Post-game:** the Academy Ace Tournament, Gym Leader rematches, the Treasures of Ruin's stakes and shrines,
