@@ -49,6 +49,59 @@ NAMED = {"Avery": "avery", "Klara": "klara", "Allister": "allister", "Melony": "
 WOMEN = {"acetrainer_f.png", "battle_girl.png", "lass.png", "swimmer_f.png", "exdy_swimmer_f.png", "pt_skier_f.png", "beauty.png",
          "school_kid_f.png", "pokefan_f.png", "exdy_fairytalegirl.png", "hex_maniac.png", "exdy_pokemonbreeder_f.png",
          "b2_dancer.png", "exdy_backpacker.png"}
+# The routes' trainers by first name where their old stand-in didn't show it (an engineer for Worker Yvonne, a girl for
+# Poke Kid Shane): Shield's own trainers.
+WOMEN_NAMES = {"Yvonne", "Georgia", "Sandra", "Jane", "Carla", "Adalyn", "Joanna", "Barbara", "Diane", "Ruth", "Chloe",
+               "Debra", "Denise", "Hannah", "Kayleigh", "Mia", "Sunny", "Gabrielle", "Scarlett", "Layla"}
+MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", "Rhys", "Bradley", "Adrian", "Marvin",
+             "Peter", "Graham", "Ronald", "Jacob", "Logan"}
+
+
+# Each battle sprite's walking sheet on the maps (assets/dungeon_sprites.json "trainers_GALAR", written by
+# dev/builders/galar_portraits.py): Jordan's Sword / Shield sheets (gl_, dev/builders/galar_people.py) where he has one, else
+# the closest older-game trainer class (Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
+# multiregional list of who still needs their own is kanto_handoff/PEOPLE_SHEETS_NEEDED.md).
+WALK = {
+    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "kx_worker_1", "leaguestafff": "kx_worker_1",
+    "pokekid-gen8": "kx_preschooler_m", "pokekidf-gen8": "kx_preschooler_f", "youngster-gen8": "kx_youngster",
+    "lass-gen8": "kx_lass", "schoolkid-gen8": "kx_schoolboy", "schoolkidf-gen8": "kx_schoolgirl", "officeworker": "hg_suit",
+    "officeworkerf": "pt_pcwoman1", "chef": "kx_butler", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",
+    "policeman-gen8": "pt_policeman", "worker-gen8": "pt_workman", "workerf-gen8": "kx_worker_2", "hiker-gen8": "kx_hiker",
+    "pokemonbreeder-gen8": "gl_breeder_m", "pokemonbreederf-gen8": "gl_breeder_f", "artist-gen8": "kx_artist_m",
+    "backpacker-gen8": "kx_backpacker", "backpackerf": "kx_backpacker", "gentleman-gen8": "gl_gentleman",
+    "madame-gen8": "gl_madame", "fisher-gen8": "kx_fisher", "blackbelt-gen8": "kx_blackbelt", "battlegirl-gen6": "kx_battle_girl",
+    "beauty-gen8": "kx_beauty", "model-gen8": "gl_model", "swimmer-gen8": "kx_swimmer_m", "swimmerf-gen8": "kx_swimmer_f",
+    "musician-gen8": "kx_rising_star_m", "dancer-gen8": "gl_dancer_f", "postman": "gl_postman", "cabbie": "kx_man_1",
+    "railstaff": "kx_worker_2", "reporter-gen8": "gl_reporter", "avery": "gl_avery", "klara": "gl_klara",
+    "allister": "gl_allister", "melony": "gl_melony",
+}
+OLDER = {"acetrainer_m.png": "kx_ace_m", "acetrainer_f.png": "kx_ace_f"}   # (the Cup's Challengers, older-game sprites)
+
+
+def pick(cls, name, old):
+    """A trainer's 2D battle sprite by class (and their own, for NAMED people); None to leave it as it is."""
+    name = str(name or "")
+    last = name.split()[-1] if name.split() else ""
+    if last in NAMED:
+        return picture(NAMED[last])
+    if cls == "HIKER" and name.startswith("Worker"):
+        cls = "WORKER"
+    if cls == "PKMN_TRAINER" and name.startswith("Police Officer"):
+        cls = "POLICE_OFFICER"
+    if cls not in CLASSES:
+        return None
+    if old in {picture(s) for s in CLASSES[cls]}:
+        return old   # (already its class's: run again, nothing moves)
+    first = name.split()[-1] if name.split() else ""
+    woman = first in WOMEN_NAMES or (first not in MEN_NAMES and old in WOMEN)
+    return picture(CLASSES[cls][1 if woman else 0])
+
+
+def walk_sheets():
+    """battle sprite file -> walking sheet file, every one this table names."""
+    out = {picture(k): v + ".png" for k, v in WALK.items()}
+    out.update({k: v + ".png" for k, v in OLDER.items()})
+    return out
 
 
 def sprites():

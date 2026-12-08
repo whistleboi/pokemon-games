@@ -49,6 +49,21 @@ PLAIN = {
     "allister": "dmu6gya-1dc5cd93-57f6-4fc1-8057-fd12069aad3a.png",
     "bede": "dmu6hb1-fc186ea9-d2b8-4b9e-8483-e3debb6fe42f.png",
     "melony": "dmyvbyz-0d0cd3f2-059a-40c5-ae36-e6885f4281e3.png",
+    # (12-07, Jordan named them: the Crown Tundra's Peony, the Isle's Mustard - day to day, in battle, as the old
+    #  Champion -, Avery, a woman doctor, Ryme)
+    "peony": "dlzje6z-4a89e610-13c2-4475-ad74-da41771e6669.png",
+    "mustard": "dn98lwd-0b61c740-15eb-411b-afa8-dc8bee6a7dc6.png",
+    "mustard_battle": "dn98mq2-01e410c1-ea07-4b3e-8263-19914548e3bb.png",
+    "mustard_champion": "dn98mu9-fbe24be4-553c-4344-b554-465234908bad.png",
+    "avery": "dn98kjw-255e6a69-5272-4499-926c-d36d0e84158f.png",
+    "doctor_f": "dmknh76-df5f53f9-f5ea-4e34-9a19-6ef049db713c.png",
+    "ryme": "dhq026k-0d7209ab-bbd2-4b17-ae67-8bc0de9c14ab.png",
+    # (the Sword / Shield trainer-class sheets Jordan saved beside them, 4 x 4 as given)
+    "cafemaster": "trCafemaster.png", "cameraman": "trCameraman.png", "dancer_f": "trDancer_F.png",
+    "doctor_f2": "trDocotrF.png", "doctor_m": "trDoctorM.png", "fisher_f": "trFisherF.png",
+    "gentleman": "trGentleman.png", "madame": "trMadame.png", "model": "trModel.png",
+    "breeder_f": "trPokemonbreederF.png", "breeder_m": "trPokemonbreederM.png", "postman": "trPostman.png",
+    "reporter": "trReporter.png",
 }
 COLUMN = {"opal": "dlrv6v5-fb5ffd57-d7e1-4daa-bcee-f6671bbf2ef4.gif"}
 

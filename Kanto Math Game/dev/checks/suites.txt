@@ -162,7 +162,7 @@ sinnoh_start           sinnoh   story,start
 unova_grottoes         unova    world
 unova_gusts            unova    world
 unova_liberty          unova    live3d
-unova_live3d           unova    live3d
+unova_live3d           unova    long,live3d
 unova_royal            unova    world
 unova_music            unova    sound
 unova_playthrough      unova    long,playthrough

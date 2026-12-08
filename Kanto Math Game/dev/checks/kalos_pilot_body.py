@@ -140,6 +140,30 @@ for _ in range(4):
 check(flags.get("xy_met_neighbors") and any("Serena" in s for s in said) and any("Shauna" in s for s in said)
       and any("Rhyhorn" in s for s in said), f"Serena and Shauna meet you at the door; Rhyhorn roars ({said[:2]})")
 shot("02_vaniville")
+# (12-07, Jordan: "sky and cloud textures" - X's own sky dome, a/0/0/9, baked to assets/xy_3d/_sky.png by
+#  kalos_map_tools/xsky.py and wrapped round the camera; X's drifting cloud shadows, _cloud_shadow.png, over the ground)
+import re as _re
+_vp = _re.search(r"xy_ground/K\d+\.png", json.dumps(json.load(open("assets/town_maps.json", encoding="utf-8"))["VANIVILLE_TOWN"]["roofs"]["_picture"]))
+_sc = _l3.scene_of(g, _vp.group(0), at=(0, 0))
+_cx = float(_sc.lo[0] + _sc.hi[0]) / 2   # (above the town's south edge, looking north and a little up: the sky over it)
+_e = (_cx, float(_sc.hi[1]) + 2.0, float(_sc.hi[2]) + 4.0)
+_cam = {"eye": _e, "target": (_cx, _e[1] + 6.0, float(_sc.lo[2])), "fov": 60.0, "sky": True, "t": 0.0}
+_img = _sc.render((96, 64), _cam)
+_px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)]
+_blue = [q for q in _px if q[2] > 180 and q[2] > q[0] + 40 and q != (150, 190, 235)]
+_white = [q for q in _px if min(q) > 200]
+check(_sc.sky_pic and len(_blue) > 30 and (150, 190, 235) not in _px,
+      f"Kalos's sky: X's own sky picture behind Vaniville, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
+_flat = _sc.render((96, 64), _cam, backdrop=False)
+check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2)),
+      "the edge tests still see the flat sky colour (backdrop=False)")
+_mz = float(_sc.lo[2] + _sc.hi[2]) / 2
+_down = {"eye": (_cx, float(_sc.hi[1]) + 12.0, _mz + 10.0), "target": (_cx, float(_sc.lo[1]), _mz), "fov": 50.0, "sky": True}
+_a = _sc.render((96, 64), dict(_down, t=0.0))
+_b = _sc.render((96, 64), dict(_down, t=20.0))
+_moved = sum(1 for x in range(0, 96, 3) for y in range(16, 64, 3) if tuple(_a.get_at((x, y)))[:3] != tuple(_b.get_at((x, y)))[:3])
+pygame.image.save(_img, f"{S}/kalos_pilot_sky.png"); pygame.image.save(_a, f"{S}/kalos_pilot_cloud_shade.png")
+check(_sc.shade_pic and _moved > 20, f"X's cloud shadows drift over the ground ({_moved} spots changed in 20 s)")
 
 print("4) Route 1 to Aquacorde: the meeting place, the starter, the Pokedex, the letter")
 t = g.current_state

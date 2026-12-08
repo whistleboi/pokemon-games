@@ -5144,6 +5144,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             own = m["floors"][self.run.index].get("theme") if m.get("floors") else None  # (a floor's own look: the seabed under a sea route)
             own_roofs = m["floors"][self.run.index].get("roofs") if m.get("floors") else None  # (a floor's own room look: its floor and wall colours, its furniture)
             _make = lambda: _art.surface(grid, m.get("buildings", {}), TILE, own_roofs or m.get("roofs"), own or m.get("theme"))
+            self._floor_theme = own or m.get("theme")
+            if self._floor_theme == "distortion":   # (12-07, sky batch: the void is see-through - Platinum's own backdrop behind it, _draw_world)
+                _make0 = _make
+                _make = lambda: _art.see_through_void(_make0())
             if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
                 self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
                 self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
@@ -5909,6 +5913,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._draw_world_live(screen, view, fonts)
         f = self.run.floor
         screen.fill((10, 14, 24), view)  # (the fog's colour: the unknown edge of the map)
+        if getattr(self, "_floor_theme", None) == "distortion":   # (12-07: Platinum's Distortion World backdrop, fixed to the frame)
+            __import__("src.dungeon.art", fromlist=["backdrop"]).backdrop(screen, view, "distortion_world")
         screen.set_clip(view)  # (the map stays in its frame)
         ox, oy = self._origin()
         c3 = getattr(self, "cam3d", None)

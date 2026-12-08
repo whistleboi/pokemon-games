@@ -200,9 +200,9 @@
       "wild_pool_percentages": "GALAR_MINE_NO_2_PERCENTAGES",
       "min_rounds": 1,
       "trainer_pool": [
-        {"name": "Worker Francis", "class": "WORKER", "sprite": "engineer.png", "team": [838], "rewards": {"balls": 3}, "levels": [21]},
-        {"name": "Worker Yvonne", "class": "WORKER", "sprite": "engineer.png", "team": [524, 532], "rewards": {"balls": 3}, "levels": [20, 21]},
-        {"name": "Rail Staff Vincent", "class": "RAIL_STAFF", "sprite": "engineer.png", "team": [529, 95], "rewards": {"balls": 3}, "levels": [22, 23]}
+        {"name": "Worker Francis", "class": "WORKER", "sprite": "sd_worker-gen8.png", "team": [838], "rewards": {"balls": 3}, "levels": [21]},
+        {"name": "Worker Yvonne", "class": "WORKER", "sprite": "sd_workerf-gen8.png", "team": [524, 532], "rewards": {"balls": 3}, "levels": [20, 21]},
+        {"name": "Rail Staff Vincent", "class": "RAIL_STAFF", "sprite": "sd_railstaff.png", "team": [529, 95], "rewards": {"balls": 3}, "levels": [22, 23]}
       ],
       "route_menu": [
         {
@@ -258,7 +258,7 @@
         {
           "name": "Madame Caroline",
           "class": "BEAUTY",
-          "sprite": "beauty.png",
+          "sprite": "sd_beauty-gen8.png",
           "team": [
             835,
             528
@@ -271,7 +271,7 @@
         {
           "name": "Police Officer Raymond",
           "class": "PKMN_TRAINER",
-          "sprite": "pt_policeman.png",
+          "sprite": "sd_policeman-gen8.png",
           "team": [
             58
           ],
@@ -433,7 +433,7 @@
         { "text": "Challenge Gym", "action": "GYM" }
       ],
       "next_area": "GLIMWOOD_TANGLE",
-      "trainer_pool": [{"name": "Artist Duncan", "class": "ARTIST", "sprite": "exdy_artistm.png", "team": [109, 185], "levels": [29, 31], "rewards": {"balls": 2}}, {"name": "Model Nicola", "class": "MODEL", "sprite": "beauty.png", "team": [451, 624], "levels": [30, 30], "rewards": {"balls": 2}}, {"name": "Backpacker Diane", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [539], "levels": [31], "rewards": {"balls": 2}}, {"name": "Medical Team Iwan and Evelyn", "class": "DOCTOR", "sprite": "b2_doctor.png", "team": [624, 176], "levels": [31, 31], "rewards": {"balls": 3}}]
+      "trainer_pool": [{"name": "Artist Duncan", "class": "ARTIST", "sprite": "sd_artist-gen8.png", "team": [109, 185], "levels": [29, 31], "rewards": {"balls": 2}}, {"name": "Model Nicola", "class": "MODEL", "sprite": "sd_model-gen8.png", "team": [451, 624], "levels": [30, 30], "rewards": {"balls": 2}}, {"name": "Backpacker Diane", "class": "BACKPACKER", "sprite": "sd_backpackerf.png", "team": [539], "levels": [31], "rewards": {"balls": 2}}, {"name": "Medical Team Iwan and Evelyn", "class": "DOCTOR", "sprite": "sd_doctor-gen8.png", "team": [624, 176], "levels": [31, 31], "rewards": {"balls": 3}}]
     },
     "BALLONLEA": {
       "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
@@ -552,7 +552,7 @@
       ],
         "can_fish": true
     },
-    "WILD_AREA_NORTH": {"version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "dungeon", "route_name": "Wild Area (North)", "zones": [{"key": "bridge_field", "name": "Bridge Field"}, {"key": "hammerlocke_hills", "name": "Hammerlocke Hills"}], "region": "GALAR", "battle_type": "field", "level": 26, "wild_pool_percentages": "GALAR_WILD_AREA_NORTH_PERCENTAGES", "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [814, 817, 811], "levels": [30, 30, 30], "rewards": {"balls": 4}, "dialogue": {"player_won": ["Chloe: Three badges already? My little ones have grown, and so have you!"], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}], "min_rounds": 2, "description": "The northern half of the Wild Area: Bridge Field, Stony Wilderness, Dusty Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap and the Lake of Outrage.", "route_menu": [
+    "WILD_AREA_NORTH": {"version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_WILD_AREA_NORTH_PERCENTAGES": "GALAR_WILD_AREA_NORTH_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "dungeon", "route_name": "Wild Area (North)", "zones": [{"key": "bridge_field", "name": "Bridge Field"}, {"key": "hammerlocke_hills", "name": "Hammerlocke Hills"}], "region": "GALAR", "battle_type": "field", "level": 26, "wild_pool_percentages": "GALAR_WILD_AREA_NORTH_PERCENTAGES", "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [814, 817, 811], "levels": [30, 30, 30], "rewards": {"balls": 4}, "dialogue": {"player_won": ["Chloe: Three badges already? My little ones have grown, and so have you!"], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}], "min_rounds": 2, "description": "The northern half of the Wild Area: Bridge Field, Stony Wilderness, Dusty Bowl, Giant's Mirror, Hammerlocke Hills, Giant's Cap and the Lake of Outrage.", "route_menu": [
       {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
       {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
       {"text": "MAX RAID BATTLE", "action": "MAX_RAID", "condition": "can_battle", "color": "PURPLE"},
@@ -570,7 +570,7 @@
       "area_type": "wild_route",
       "route_name": "Wild Area (South)",
       "region": "GALAR",
-      "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [810, 813, 816], "levels": [13, 13, 13], "rewards": {"balls": 3}, "dialogue": {"player_won": ["Chloe: Lovely battling! I'll be somewhere else in the Wild Area next time."], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}],
+      "trainer_pool": [{"name": "Pokemon Breeder Chloe", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [810, 813, 816], "levels": [13, 13, 13], "rewards": {"balls": 3}, "dialogue": {"player_won": ["Chloe: Lovely battling! I'll be somewhere else in the Wild Area next time."], "player_lost": ["Chloe: My little ones did well! Let me heal yours."]}}],
       "battle_type": "field",
       "wild_pool_percentages": "GALAR_WILD_AREA_PERCENTAGES",
       "min_rounds": 2,
@@ -881,11 +881,11 @@
       "wild_pool_percentages": "GALAR_MINE_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Worker Russell", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
-        {"name": "Worker Keith", "class": "WORKER", "sprite": "engineer.png", "team": [524], "rewards": {"balls": 2}, "levels": [14]},
-        {"name": "Worker Georgia", "class": "WORKER", "sprite": "engineer.png", "team": [532, 532, 532], "rewards": {"balls": 2}, "levels": [14, 14, 14]},
-        {"name": "Worker Sandra", "class": "WORKER", "sprite": "engineer.png", "team": [50, 529], "rewards": {"balls": 2}, "levels": [14, 15]},
-        {"name": "Worker Russel", "class": "WORKER", "sprite": "engineer.png", "team": [837], "rewards": {"balls": 2}, "levels": [15]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Worker Russell", "class": "HIKER", "sprite": "sd_worker-gen8.png", "team": [837, 838], "rewards": {"balls": 2}},
+        {"name": "Worker Keith", "class": "WORKER", "sprite": "sd_worker-gen8.png", "team": [524], "rewards": {"balls": 2}, "levels": [14]},
+        {"name": "Worker Georgia", "class": "WORKER", "sprite": "sd_workerf-gen8.png", "team": [532, 532, 532], "rewards": {"balls": 2}, "levels": [14, 14, 14]},
+        {"name": "Worker Sandra", "class": "WORKER", "sprite": "sd_workerf-gen8.png", "team": [50, 529], "rewards": {"balls": 2}, "levels": [14, 15]},
+        {"name": "Worker Russel", "class": "WORKER", "sprite": "sd_worker-gen8.png", "team": [837], "rewards": {"balls": 2}, "levels": [15]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -904,7 +904,7 @@
       "battle_type": "grass",
       "wild_pool_percentages": "GALAR_GLIMWOOD_PERCENTAGES",
       "min_rounds": 2,
-      "trainer_pool": [{"name": "Cook Derek", "class": "COOK", "sprite": "exdy_chef.png", "team": [868, 854, 756], "levels": [33, 33, 34], "rewards": {"balls": 2}}, {"name": "Madame Judy", "class": "MADAME", "sprite": "sd_madame-gen6.png", "team": [876, 876], "levels": [33, 33], "rewards": {"balls": 3}}, {"name": "Daring Couple Robert and Jacqueline", "class": "DARING_COUPLE", "sprite": "exdy_youngcouple.png", "team": [38, 281], "levels": [34, 34], "rewards": {"balls": 3}}],
+      "trainer_pool": [{"name": "Cook Derek", "class": "COOK", "sprite": "sd_chef.png", "team": [868, 854, 756], "levels": [33, 33, 34], "rewards": {"balls": 2}}, {"name": "Madame Judy", "class": "MADAME", "sprite": "sd_madame-gen8.png", "team": [876, 876], "levels": [33, 33], "rewards": {"balls": 3}}, {"name": "Daring Couple Robert and Jacqueline", "class": "DARING_COUPLE", "sprite": "exdy_youngcouple.png", "team": [38, 281], "levels": [34, 34], "rewards": {"balls": 3}}],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "SET UP CAMP", "action": "CAMP", "color": "ORANGE"}, {"text": "Follow the Jungle Call", "action": "BOSS", "color": "GOLD", "condition": ["beat_galar_champion", "boss_not_defeated"]}, {"text": "Stow-on-Side", "action": "EXIT", "target_area": "STOW_ON_SIDE", "condition": "can_exit", "color": "RED"}, {"text": "Ballonlea", "action": "EXIT", "target_area": "BALLONLEA", "condition": "can_exit", "color": "RED"}],
         "area_boss": {"id": 893, "name": "Zarude", "victory_flag": "GLIMWOOD_TANGLE_boss_defeated"}
     },
@@ -917,12 +917,12 @@
       "wild_pool_percentages": null,
       "min_rounds": 0,
       "trainer_pool": [
-        {"name": "Macro Cosmos's Elijah", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [632], "rewards": {"balls": 2}, "levels": [48]},
-        {"name": "Macro Cosmos's Jane", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [878], "rewards": {"balls": 2}, "levels": [48]},
-        {"name": "Macro Cosmos's Mateo", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [437], "rewards": {"balls": 2}, "levels": [48]},
-        {"name": "Macro Cosmos's Kevin", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [600], "rewards": {"balls": 2}, "levels": [48]},
-        {"name": "Macro Cosmos's Carla", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [303], "rewards": {"balls": 2}, "levels": [48]},
-        {"name": "Macro Cosmos's Adalyn", "class": "MACRO_COSMOSS", "sprite": "gentleman.png", "team": [208], "rewards": {"balls": 2}, "levels": [49]},
+        {"name": "Macro Cosmos's Elijah", "class": "MACRO_COSMOSS", "sprite": "sd_officeworker.png", "team": [632], "rewards": {"balls": 2}, "levels": [48]},
+        {"name": "Macro Cosmos's Jane", "class": "MACRO_COSMOSS", "sprite": "sd_officeworkerf.png", "team": [878], "rewards": {"balls": 2}, "levels": [48]},
+        {"name": "Macro Cosmos's Mateo", "class": "MACRO_COSMOSS", "sprite": "sd_officeworker.png", "team": [437], "rewards": {"balls": 2}, "levels": [48]},
+        {"name": "Macro Cosmos's Kevin", "class": "MACRO_COSMOSS", "sprite": "sd_officeworker.png", "team": [600], "rewards": {"balls": 2}, "levels": [48]},
+        {"name": "Macro Cosmos's Carla", "class": "MACRO_COSMOSS", "sprite": "sd_officeworkerf.png", "team": [303], "rewards": {"balls": 2}, "levels": [48]},
+        {"name": "Macro Cosmos's Adalyn", "class": "MACRO_COSMOSS", "sprite": "sd_officeworkerf.png", "team": [208], "rewards": {"balls": 2}, "levels": [49]},
         {"name": "Oleana", "class": "RIVAL", "sprite": "oleana.png", "is_boss_battle": true, "team": [869, 858, 879, 868], "rewards": {"balls": 10}, "victory_flag": "oleana_defeated", "dialogue": {"intro": ["Oleana: I will not let you disrupt Mr. Rose's vision."], "player_won": ["Oleana: ...I see. You truly cannot be stopped."], "player_lost": ["Oleana: Efficient. Mr. Rose will be pleased."]}},
         {"name": "Chairman Rose", "class": "RIVAL", "sprite": "rose.png", "is_boss_battle": true, "team": [589, 598, 863, 601, 879], "rewards": {"balls": 15}, "victory_flag": "rose_tower_cleared", "dialogue": {"intro": ["galar_rose_villain"], "player_won": ["Rose: ...You've stopped me. Good. Maybe the future can be different."], "player_lost": ["Rose: The energy of the future flows through me. This is inevitable."]}, "movesets": {"589": ["DRILL-RUN", "IRON-HEAD", "MEGAHORN", "SWORDS-DANCE"], "598": ["GYRO-BALL", "POWER-WHIP", "BODY-PRESS", "CURSE"], "863": ["IRON-HEAD", "SCREECH", "SHADOW-CLAW", "THROAT-CHOP"], "601": ["GEAR-GRIND", "SHIFT-GEAR", "WILD-CHARGE", "ASSURANCE"], "879": ["HEAVY-SLAM", "IRON-HEAD", "HIGH&NBSP;HORSEPOWER", "ZEN-HEADBUTT"]}},
         {"name": "Eternatus", "class": "WILD", "sprite": "eternatus.png", "is_boss_battle": true, "team": [890], "rewards": {"balls": 20}, "victory_flag": "eternatus_defeated", "dialogue": {"intro": ["galar_eternatus_encounter"], "player_won": ["The ancient threat is subdued. Galar is safe - for now."], "player_lost": ["The energy is overwhelming! Zacian and Zamazenta appear to help!"]}}
@@ -963,9 +963,9 @@
       "grass_pool_percentages": "GALAR_ROUTE_2_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Youngster Jake", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [819], "rewards": {"balls": 2}, "levels": [6]},
-        {"name": "Lass Lauren", "class": "LASS", "sprite": "lass.png", "team": [833], "rewards": {"balls": 2}, "levels": [6]},
-        {"name": "Youngster Benjamin", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [824, 827], "rewards": {"balls": 2}, "levels": [5, 7]}
+        {"name": "Youngster Jake", "class": "YOUNGSTER", "sprite": "sd_youngster-gen8.png", "team": [819], "rewards": {"balls": 2}, "levels": [6]},
+        {"name": "Lass Lauren", "class": "LASS", "sprite": "sd_lass-gen8.png", "team": [833], "rewards": {"balls": 2}, "levels": [6]},
+        {"name": "Youngster Benjamin", "class": "YOUNGSTER", "sprite": "sd_youngster-gen8.png", "team": [824, 827], "rewards": {"balls": 2}, "levels": [5, 7]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1004,13 +1004,13 @@
       "wild_pool_percentages": "GALAR_ROUTE_3_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Hiker Alastair", "class": "HIKER", "sprite": "hiker.png", "team": [837, 838], "rewards": {"balls": 2}},
-        {"name": "Lass Rei", "class": "LASS", "sprite": "lass.png", "team": [37], "rewards": {"balls": 2}, "levels": [12]},
-        {"name": "Schoolgirl Hannah", "class": "SCHOOLGIRL", "sprite": "school_kid_f.png", "team": [674], "rewards": {"balls": 2}, "levels": [13]},
-        {"name": "Schoolboy Marvin", "class": "SCHOOLBOY", "sprite": "school_kid_m.png", "team": [406, 829], "rewards": {"balls": 2}, "levels": [12, 12]},
-        {"name": "Schoolgirl Kayleigh", "class": "SCHOOLGIRL", "sprite": "school_kid_f.png", "team": [509, 819], "rewards": {"balls": 2}, "levels": [12, 13]},
-        {"name": "Postman Tad", "class": "POSTMAN", "sprite": "youngster.png", "team": [225], "rewards": {"balls": 2}, "levels": [14]},
-        {"name": "Schoolboy Peter", "class": "SCHOOLBOY", "sprite": "school_kid_m.png", "team": [850, 825], "rewards": {"balls": 2}, "levels": [13, 14]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Hiker Alastair", "class": "HIKER", "sprite": "sd_hiker-gen8.png", "team": [837, 838], "rewards": {"balls": 2}},
+        {"name": "Lass Rei", "class": "LASS", "sprite": "sd_lass-gen8.png", "team": [37], "rewards": {"balls": 2}, "levels": [12]},
+        {"name": "Schoolgirl Hannah", "class": "SCHOOLGIRL", "sprite": "sd_schoolkidf-gen8.png", "team": [674], "rewards": {"balls": 2}, "levels": [13]},
+        {"name": "Schoolboy Marvin", "class": "SCHOOLBOY", "sprite": "sd_schoolkid-gen8.png", "team": [406, 829], "rewards": {"balls": 2}, "levels": [12, 12]},
+        {"name": "Schoolgirl Kayleigh", "class": "SCHOOLGIRL", "sprite": "sd_schoolkidf-gen8.png", "team": [509, 819], "rewards": {"balls": 2}, "levels": [12, 13]},
+        {"name": "Postman Tad", "class": "POSTMAN", "sprite": "sd_postman.png", "team": [225], "rewards": {"balls": 2}, "levels": [14]},
+        {"name": "Schoolboy Peter", "class": "SCHOOLBOY", "sprite": "sd_schoolkid-gen8.png", "team": [850, 825], "rewards": {"balls": 2}, "levels": [13, 14]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1031,13 +1031,13 @@
       "wild_pool_percentages": "GALAR_ROUTE_4_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [840, 841], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
-        {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
-        {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
-        {"name": "Poke Kid Mia", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [133], "rewards": {"balls": 2}, "levels": [15]},
-        {"name": "Poke Kid Rhys", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [595, 736], "rewards": {"balls": 2}, "levels": [14, 14]},
-        {"name": "Poke Kid Sunny", "class": "POKE_KID", "sprite": "school_kid_f.png", "team": [868], "rewards": {"balls": 2}, "levels": [15]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "sd_gentleman-gen8.png", "team": [840, 841], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
+        {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "sd_pokekid-gen8.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
+        {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreeder-gen8.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
+        {"name": "Poke Kid Mia", "class": "POKE_KID", "sprite": "sd_pokekidf-gen8.png", "team": [133], "rewards": {"balls": 2}, "levels": [15]},
+        {"name": "Poke Kid Rhys", "class": "POKE_KID", "sprite": "sd_pokekid-gen8.png", "team": [595, 736], "rewards": {"balls": 2}, "levels": [14, 14]},
+        {"name": "Poke Kid Sunny", "class": "POKE_KID", "sprite": "sd_pokekidf-gen8.png", "team": [868], "rewards": {"balls": 2}, "levels": [15]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1060,12 +1060,12 @@
       "wild_pool_percentages": "GALAR_ROUTE_5_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Interviewers Gillian and Cam", "class": "REPORTER", "sprite": "pokefan_f.png", "team": [694, 599], "rewards": {"balls": 2}, "levels": [18, 18]},
-        {"name": "Pokemon Breeder Debra", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [572, 762], "rewards": {"balls": 2}, "levels": [17, 19]},
-        {"name": "Cook Stuart", "class": "COOK", "sprite": "veteran.png", "team": [840], "rewards": {"balls": 2}, "levels": [20]},
-        {"name": "Pokemon Breeder Adrian", "class": "POKEMON_BREEDER", "sprite": "pokefan_m.png", "team": [759, 742, 280], "rewards": {"balls": 2}, "levels": [17, 18, 19]},
-        {"name": "Pokemon Breeder Denise", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [420, 527], "rewards": {"balls": 2}, "levels": [18, 19]},
-        {"name": "Office Worker Gabrielle", "class": "OFFICE_WORKER", "sprite": "lass.png", "team": [453], "rewards": {"balls": 2}, "levels": [19]}
+        {"name": "Interviewers Gillian and Cam", "class": "REPORTER", "sprite": "sd_reporter-gen8.png", "team": [694, 599], "rewards": {"balls": 2}, "levels": [18, 18]},
+        {"name": "Pokemon Breeder Debra", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [572, 762], "rewards": {"balls": 2}, "levels": [17, 19]},
+        {"name": "Cook Stuart", "class": "COOK", "sprite": "sd_chef.png", "team": [840], "rewards": {"balls": 2}, "levels": [20]},
+        {"name": "Pokemon Breeder Adrian", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreeder-gen8.png", "team": [759, 742, 280], "rewards": {"balls": 2}, "levels": [17, 18, 19]},
+        {"name": "Pokemon Breeder Denise", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [420, 527], "rewards": {"balls": 2}, "levels": [18, 19]},
+        {"name": "Office Worker Gabrielle", "class": "OFFICE_WORKER", "sprite": "sd_officeworkerf.png", "team": [453], "rewards": {"balls": 2}, "levels": [19]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1089,9 +1089,9 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"when_flags": ["gl_not_in_shield"], "name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
-        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
-        {"name": "Beauty Anita", "class": "BEAUTY", "sprite": "beauty.png", "team": [35, 36], "rewards": {"balls": 2}, "levels": [29, 30]},
-        {"name": "Backpacker Ruth", "class": "BACKPACKER", "sprite": "exdy_backpacker.png", "team": [538], "rewards": {"balls": 2}, "levels": [31]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "sd_yellgrunt.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
+        {"name": "Beauty Anita", "class": "BEAUTY", "sprite": "sd_beauty-gen8.png", "team": [35, 36], "rewards": {"balls": 2}, "levels": [29, 30]},
+        {"name": "Backpacker Ruth", "class": "BACKPACKER", "sprite": "sd_backpackerf.png", "team": [538], "rewards": {"balls": 2}, "levels": [31]}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1116,9 +1116,9 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Ace Trainer Corvin", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "is_boss_battle": true, "team": [869, 858], "rewards": {"balls": 5}},
-        {"name": "Model Mila", "class": "MODEL", "sprite": "beauty.png", "team": [743, 416], "rewards": {"balls": 2}, "levels": [35, 36]},
-        {"name": "Cabbie Bruce", "class": "CABBIE", "sprite": "gentleman.png", "team": [822, 627], "rewards": {"balls": 2}, "levels": [35, 36]},
-        {"name": "Gentleman Caden", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [680, 766, 855], "rewards": {"balls": 2}, "levels": [44, 44, 44]}
+        {"name": "Model Mila", "class": "MODEL", "sprite": "sd_model-gen8.png", "team": [743, 416], "rewards": {"balls": 2}, "levels": [35, 36]},
+        {"name": "Cabbie Bruce", "class": "CABBIE", "sprite": "sd_cabbie.png", "team": [822, 627], "rewards": {"balls": 2}, "levels": [35, 36]},
+        {"name": "Gentleman Caden", "class": "GENTLEMAN", "sprite": "sd_gentleman-gen8.png", "team": [680, 766, 855], "rewards": {"balls": 2}, "levels": [44, 44, 44]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1141,11 +1141,11 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Veteran Simon", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "is_boss_battle": true, "team": [874, 875, 476], "rewards": {"balls": 5}},
-        {"name": "Doctor Joanna", "class": "DOCTOR", "sprite": "scientist.png", "team": [315, 857], "rewards": {"balls": 2}, "levels": [36, 36]},
-        {"name": "Backpacker Barbara", "class": "BACKPACKER", "sprite": "camper.png", "team": [885, 629], "rewards": {"balls": 2}, "levels": [36, 37]},
-        {"name": "Musician Charles", "class": "MUSICIAN", "sprite": "guitarist.png", "team": [777], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "Colleagues Jordan and Alison", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [530, 448, 450, 863], "rewards": {"balls": 3}, "levels": [36, 37, 36, 37]},
-        {"when_flags": ["gl_not_in_shield"], "name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}
+        {"name": "Doctor Joanna", "class": "DOCTOR", "sprite": "sd_doctorf-gen8.png", "team": [315, 857], "rewards": {"balls": 2}, "levels": [36, 36]},
+        {"name": "Backpacker Barbara", "class": "BACKPACKER", "sprite": "sd_backpackerf.png", "team": [885, 629], "rewards": {"balls": 2}, "levels": [36, 37]},
+        {"name": "Musician Charles", "class": "MUSICIAN", "sprite": "sd_musician-gen8.png", "team": [777], "rewards": {"balls": 2}, "levels": [37]},
+        {"name": "Colleagues Jordan and Alison", "class": "OFFICE_WORKER", "sprite": "sd_officeworker.png", "team": [530, 448, 450, 863], "rewards": {"balls": 3}, "levels": [36, 37, 36, 37]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "sd_policeman-gen8.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1168,17 +1168,17 @@
       "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Fisherman Stewart", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [846, 848], "rewards": {"balls": 2}},
-        {"when_flags": ["gl_not_in_shield"], "name": "Fisher Harriet", "class": "FISHER", "sprite": "fisherman.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]},
-        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Zoe", "class": "DANCER", "sprite": "beauty.png", "team": [182], "rewards": {"balls": 2}, "levels": [39]},
-        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "roughneck.png", "team": [675], "rewards": {"balls": 2}, "levels": [39]},
-        {"name": "Fisher Marina", "class": "FISHER", "sprite": "fisherman.png", "team": [211, 771], "rewards": {"balls": 2}, "levels": [39, 40]},
-        {"name": "Swimmer Jacob", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [91], "rewards": {"balls": 2}, "levels": [39]},
-        {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [746, 321], "rewards": {"balls": 2}, "levels": [40, 40]},
-        {"name": "Black Belt Carter", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [853], "rewards": {"balls": 2}, "levels": [41]},
-        {"name": "Black Belt Reece", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [539, 538], "rewards": {"balls": 2}, "levels": [41, 41]},
-        {"name": "Swimmer Scarlett", "class": "SWIMMER", "sprite": "exdy_swimmer_f.png", "team": [223, 224, 226], "rewards": {"balls": 2}, "levels": [39, 40, 40]},
-        {"name": "Swimmer Layla", "class": "SWIMMER", "sprite": "exdy_swimmer_f.png", "team": [748], "rewards": {"balls": 2}, "levels": [39]}
+        {"when_flags": ["gl_not_in_shield"], "name": "Fisherman Stewart", "class": "FISHERMAN", "sprite": "sd_fisher-gen8.png", "team": [846, 848], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Fisher Harriet", "class": "FISHER", "sprite": "sd_fisher-gen8.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Zoe", "class": "DANCER", "sprite": "sd_dancer-gen8.png", "team": [182], "rewards": {"balls": 2}, "levels": [39]},
+        {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "sd_yellgrunt.png", "team": [675], "rewards": {"balls": 2}, "levels": [39]},
+        {"name": "Fisher Marina", "class": "FISHER", "sprite": "sd_fisher-gen8.png", "team": [211, 771], "rewards": {"balls": 2}, "levels": [39, 40]},
+        {"name": "Swimmer Jacob", "class": "SWIMMER", "sprite": "sd_swimmer-gen8.png", "team": [91], "rewards": {"balls": 2}, "levels": [39]},
+        {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "sd_swimmer-gen8.png", "team": [746, 321], "rewards": {"balls": 2}, "levels": [40, 40]},
+        {"name": "Black Belt Carter", "class": "BLACK_BELT", "sprite": "sd_blackbelt-gen8.png", "team": [853], "rewards": {"balls": 2}, "levels": [41]},
+        {"name": "Black Belt Reece", "class": "BLACK_BELT", "sprite": "sd_blackbelt-gen8.png", "team": [539, 538], "rewards": {"balls": 2}, "levels": [41, 41]},
+        {"name": "Swimmer Scarlett", "class": "SWIMMER", "sprite": "sd_swimmerf-gen8.png", "team": [223, 224, 226], "rewards": {"balls": 2}, "levels": [39, 40, 40]},
+        {"name": "Swimmer Layla", "class": "SWIMMER", "sprite": "sd_swimmerf-gen8.png", "team": [748], "rewards": {"balls": 2}, "levels": [39]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1193,8 +1193,8 @@
       "next_area": "SPIKEMUTH",
       "weather": "SNOW"
     },
-    "STEAMDRIFT_WAY": {"version_pools": {"SWORD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "wild_route", "route_name": "Steamdrift Way", "region": "GALAR", "battle_type": "mountain", "can_fish": true, "wild_pool_percentages": "GALAR_ROUTE_8_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}, {"name": "Fisher Harriet", "class": "FISHER", "sprite": "fisherman.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]}, {"name": "Dancer Zoe", "class": "DANCER", "sprite": "b2_dancer.png", "team": [2034, 182], "rewards": {"balls": 2}, "levels": [39, 39]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 8", "action": "EXIT", "target_area": "GALAR_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "Circhester", "action": "EXIT", "target_area": "CIRCHESTER", "condition": "can_exit", "color": "RED"}], "next_area": "CIRCHESTER", "weather": "SNOW"},
-    "OUTER_SPIKEMUTH": {"version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "wild_route", "route_name": "Outer Spikemuth", "region": "GALAR", "battle_type": "field", "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Music Crew Owen and Andrea", "class": "MUSICIAN", "sprite": "b2_musician.png", "team": [849, 556], "rewards": {"balls": 3}, "levels": [41, 41]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 9", "action": "EXIT", "target_area": "GALAR_ROUTE_9", "condition": "can_exit", "color": "RED"}, {"text": "Spikemuth", "action": "EXIT", "target_area": "SPIKEMUTH", "condition": ["can_exit", "defeated_marnie_route9"], "color": "RED"}], "next_area": "SPIKEMUTH", "weather": "SNOW"},
+    "STEAMDRIFT_WAY": {"version_pools": {"SWORD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ROUTE_8_PERCENTAGES": "GALAR_ROUTE_8_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "wild_route", "route_name": "Steamdrift Way", "region": "GALAR", "battle_type": "mountain", "can_fish": true, "wild_pool_percentages": "GALAR_ROUTE_8_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Police Officer Bobby", "class": "POLICE_OFFICER", "sprite": "sd_policeman-gen8.png", "team": [59, 836], "rewards": {"balls": 2}, "levels": [37, 37]}, {"name": "Fisher Harriet", "class": "FISHER", "sprite": "sd_fisher-gen8.png", "team": [847, 171], "rewards": {"balls": 2}, "levels": [39, 39]}, {"name": "Dancer Zoe", "class": "DANCER", "sprite": "sd_dancer-gen8.png", "team": [2034, 182], "rewards": {"balls": 2}, "levels": [39, 39]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 8", "action": "EXIT", "target_area": "GALAR_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "Circhester", "action": "EXIT", "target_area": "CIRCHESTER", "condition": "can_exit", "color": "RED"}], "next_area": "CIRCHESTER", "weather": "SNOW"},
+    "OUTER_SPIKEMUTH": {"version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "wild_route", "route_name": "Outer Spikemuth", "region": "GALAR", "battle_type": "field", "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES", "min_rounds": 2, "trainer_pool": [{"name": "Music Crew Owen and Andrea", "class": "MUSICIAN", "sprite": "sd_musician-gen8.png", "team": [849, 556], "rewards": {"balls": 3}, "levels": [41, 41]}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 9", "action": "EXIT", "target_area": "GALAR_ROUTE_9", "condition": "can_exit", "color": "RED"}, {"text": "Spikemuth", "action": "EXIT", "target_area": "SPIKEMUTH", "condition": ["can_exit", "defeated_marnie_route9"], "color": "RED"}], "next_area": "SPIKEMUTH", "weather": "SNOW"},
     "GALAR_ROUTE_9_TUNNEL": {"version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "version_pools": {"SWORD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}}, "area_type": "wild_route", "route_name": "Route 9 Tunnel", "region": "GALAR", "battle_type": "cave", "wild_pool_percentages": "GALAR_ROUTE_9_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 7", "action": "EXIT", "target_area": "GALAR_ROUTE_7", "condition": "can_exit", "color": "RED"}, {"text": "Outer Spikemuth", "action": "EXIT", "target_area": "OUTER_SPIKEMUTH", "condition": "can_exit", "color": "RED"}], "next_area": "GALAR_ROUTE_7"},
     "GALAR_ROUTE_10": {
       "version_pools": {"SWORD": {"GALAR_ROUTE_10_PERCENTAGES": "GALAR_ROUTE_10_SWORD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SWORD_PERCENTAGES"}, "SHIELD": {"GALAR_ROUTE_10_PERCENTAGES": "GALAR_ROUTE_10_SHIELD_PERCENTAGES", "GALAR_SUPER_ROD_POOL_PERCENTAGES": "GALAR_SUPER_ROD_POOL_SHIELD_PERCENTAGES"}},
@@ -1205,14 +1205,14 @@
       "wild_pool_percentages": "GALAR_ROUTE_10_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Doctor Graham", "class": "DOCTOR", "sprite": "scientist.png", "team": [282], "rewards": {"balls": 2}, "levels": [45]},
-        {"name": "Hiker Douglas", "class": "HIKER", "sprite": "hiker.png", "team": [208, 750], "rewards": {"balls": 2}, "levels": [45, 45]},
-        {"name": "Office Worker Ronald", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [461, 344], "rewards": {"balls": 2}, "levels": [45, 45]},
-        {"name": "Cabbie Geoffrey", "class": "CABBIE", "sprite": "gentleman.png", "team": [823, 330], "rewards": {"balls": 2}, "levels": [45, 46]},
-        {"name": "Postman Harper", "class": "POSTMAN", "sprite": "youngster.png", "team": [279, 164], "rewards": {"balls": 2}, "levels": [46, 46]},
-        {"name": "Hiker Donald", "class": "HIKER", "sprite": "hiker.png", "team": [526, 112], "rewards": {"balls": 2}, "levels": [46, 46]},
-        {"name": "Gentleman Glenn", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [2035, 870, 853], "rewards": {"balls": 3}, "levels": [46, 46, 46]},
-        {"name": "Interviewers Gillian and Cam", "class": "INTERVIEWERS", "sprite": "gentleman.png", "team": [695, 715, 601, 777], "rewards": {"balls": 3}, "levels": [46, 47, 46, 47], "double": true}
+        {"name": "Doctor Graham", "class": "DOCTOR", "sprite": "sd_doctor-gen8.png", "team": [282], "rewards": {"balls": 2}, "levels": [45]},
+        {"name": "Hiker Douglas", "class": "HIKER", "sprite": "sd_hiker-gen8.png", "team": [208, 750], "rewards": {"balls": 2}, "levels": [45, 45]},
+        {"name": "Office Worker Ronald", "class": "OFFICE_WORKER", "sprite": "sd_officeworker.png", "team": [461, 344], "rewards": {"balls": 2}, "levels": [45, 45]},
+        {"name": "Cabbie Geoffrey", "class": "CABBIE", "sprite": "sd_cabbie.png", "team": [823, 330], "rewards": {"balls": 2}, "levels": [45, 46]},
+        {"name": "Postman Harper", "class": "POSTMAN", "sprite": "sd_postman.png", "team": [279, 164], "rewards": {"balls": 2}, "levels": [46, 46]},
+        {"name": "Hiker Donald", "class": "HIKER", "sprite": "sd_hiker-gen8.png", "team": [526, 112], "rewards": {"balls": 2}, "levels": [46, 46]},
+        {"name": "Gentleman Glenn", "class": "GENTLEMAN", "sprite": "sd_gentleman-gen8.png", "team": [2035, 870, 853], "rewards": {"balls": 3}, "levels": [46, 46, 46]},
+        {"name": "Interviewers Gillian and Cam", "class": "INTERVIEWERS", "sprite": "sd_reporter-gen8.png", "team": [695, 715, 601, 777], "rewards": {"balls": 3}, "levels": [46, 47, 46, 47], "double": true}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },

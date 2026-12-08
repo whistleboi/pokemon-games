@@ -316,6 +316,20 @@ for r, (room, zone) in enumerate((("gym", "C08GYM0101"), ("gym_2", "C08GYM0102")
 if _had is None:
     story.story_flags.pop("sunyshore_gym_gears", None)
 
+print("4d) the sky batch (12-07): Spear Pillar's rift shows Platinum's red-ring sky behind it (D05R0119_gap.png), a plain scene doesn't")
+_sp = live3d.scene_of(g, "pt_ground/D05R0119.png", [0, 0])
+_tw = live3d.scene_of(g, "pt_ground/T01.png", [0, 0])
+check(_sp is not None and str(_sp.gap_pic or "").endswith("D05R0119_gap.png"), f"Spear Pillar's rift: its gap picture found ({None if _sp is None else _sp.gap_pic})")
+check(_tw is not None and _tw.gap_pic is None, "Twinleaf: no gap picture - the plain dark clear, as before")
+if _sp is not None:
+    _c = (_sp.lo + _sp.hi) / 2
+    _cam = {"eye": (float(_c[0]), 40.0, 140.0), "target": (float(_c[0]), 0.0, 32.0), "fov": 50, "up": (0, 1, 0), "clip": (0.5, 500.0)}
+    _bk = []
+    for _bd in (False, True):
+        _a = pygame.surfarray.array3d(_sp.render((256, 192), _cam, backdrop=_bd))
+        _bk.append(int((_a.sum(2) == 0).sum()))
+    check(_bk[0] > 5000 and _bk[1] == 0, f"Spear Pillar's rift from afar: past the summit the red-ring sky, not black (black pixels plain {_bk[0]}, with the sky {_bk[1]})")
+
 print("5) the checks-only switch off: Twinleaf still loads and draws")
 g.live3d = False
 t = town("TWINLEAF_TOWN"); t.draw()
