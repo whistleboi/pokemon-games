@@ -132,6 +132,29 @@ t = town("LOS_PLATOS", (78, 47))
 check(talk(t, "Nemona") and flags.get("pd_lp") and story.money >= m0 + 5000, f"Nemona's 5000 {said[:2]}")
 check(talk(t, "Pokemon Center"), "the Center counter"); shot("p6_los_platos")
 lap("los platos")
+print("9) Scarlet's sky behind the 3D view")
+# (12-07, Jordan via the hub: "tell all regions to add their sky and clouds" - Scarlet's noon sky from its master light
+#  file (SkyGradationColor0-3, the cloud layer, the cumulus cards) baked by kanto_handoff/paldea_rom_tools/svsky.py into
+#  assets/sv_3d/_sky.png; live3d draws it round the camera outdoors, never in a room)
+from src.dungeon import live3d as _l3
+_p = _tm["LOS_PLATOS"]["roofs"]["_picture"]
+_sc = _l3.scene_of(g, _p["f"], _p.get("at"))
+_open = [(x, y) for y, r in enumerate(_tm["LOS_PLATOS"]["art"]) for x, c in enumerate(r) if c == "."]
+_gx, _gy = _open[len(_open) // 2]   # (the middle of the town's walked ground)
+_cam = _l3.play_cam(_gx + 0.5, _sc.ground_at(_gx, _gy), _gy + 0.5, _sc, zone=(6.0, 6.0))   # (looking out at the horizon)
+_img = _sc.render((96, 64), _cam)
+_px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)]
+_blue = [q for q in _px if q[2] > 180 and q[2] > q[0] + 60 and q != (150, 190, 235)]
+check(_sc.sky_pic and len(_blue) > 40 and (150, 190, 235) not in _px,
+      f"Los Platos: Scarlet's own sky behind the scene, not the flat colour ({len(_blue)} / {len(_px)} sky blue)")
+_flat = _sc.render((96, 64), _cam, backdrop=False)
+check((150, 190, 235) in [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)],
+      "the edge tests still see the flat sky colour (backdrop=False)")
+_rp = _tm["CABO_POCO"]["rooms"]["home"]["roofs"]["_picture"]
+_rs = _l3.scene_of(g, _rp["f"], _rp.get("at"))
+_ri = _rs.render((96, 64), _l3.play_cam(4.5, _rs.ground_at(4, 4) or 0.0, 4.5, _rs, indoor=True))
+_rb = [tuple(_ri.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4)]
+check(_rs.indoor and not [q for q in _rb if q[2] > 180 and q[2] > q[0] + 60], "your house: a room shows no sky")
 gs_write_save(1)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
