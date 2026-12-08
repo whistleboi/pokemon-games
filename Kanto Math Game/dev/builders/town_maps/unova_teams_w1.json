@@ -976,7 +976,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "team_plasma.png",
+  "sprite": "w1_ghetsis.png",
   "team": [
    563,
    626,
@@ -2413,7 +2413,7 @@
   "rewards": {
    "balls": 5
   },
-  "sprite": "cynthia.png",
+  "sprite": "b2_cynthia.png",
   "team": [
    442,
    604,

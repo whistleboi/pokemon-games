@@ -51,12 +51,11 @@ for tag, white in (("b2", False), ("w1", True)):
 
 
 # 3) Each trainer in its own game's art (12-08, kanto_handoff/standin_sprites/unova.md): every battle's picture is a file we
-# have, and every route trainer has Black 2's walking sheet (dungeon_sprites.json trainers_UNOVA), except the people still
-# to draw (that list's tables). A new battle pointed at a missing or other class's picture shows here.
+# have, and every route trainer has Black 2's walking sheet (dungeon_sprites.json trainers_UNOVA), with nothing left to draw
+# (the list's tables are empty since 12-08). A new battle pointed at a missing or other class's picture shows here.
 print("3) trainers in their own game's art")
-_TO_DRAW_PIC = {"team_plasma.png", "trainer.png", "draco.png", "susan.png", "clairdonna.png", "zillion.png", "trish.png", "miles.png"}
-_TO_DRAW_SHEET = {"swimmer_m.png", "swimmer_f.png", "pt_artist.png", "pt_cyclist_m.png", "pt_cyclist_f.png", "b2_hooligans.png",
-                  "b2_backers_m.png", "b2_backers_f.png"}
+_TO_DRAW_PIC = set()   # (12-08: none left - every class and person is in Black 2 or White's own files)
+_TO_DRAW_SHEET = set()
 
 
 def _battles(o):
