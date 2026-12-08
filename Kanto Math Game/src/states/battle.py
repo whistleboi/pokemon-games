@@ -106,6 +106,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         #  same-named trainers apart in the data and isn't shown; a capitalised one is part of the name - "Ilima (Trial Captain)")
         self.trainer_name = re.sub(r" \((?=[a-z0-9])[^()]*\)$", "", trainer_name.rstrip()) if isinstance(trainer_name, str) else trainer_name
         self.custom_dialogue = custom_dialogue
+        # (12-08: the walked room the battle began in - its music by place, music.json "battle_rooms": Galar's towers, the Cup)
+        try:
+            self.from_room = game.music.place_key()[1]   # (a town's room, or a route map's room floor; None outdoors)
+        except Exception:
+            self.from_room = None
         self.rewards = rewards if rewards else {"balls": 3}
         self.victory_flag = victory_flag
         self.badge_reward = badge_reward

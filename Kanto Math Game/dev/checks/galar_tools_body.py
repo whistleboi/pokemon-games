@@ -85,6 +85,78 @@ check(tr.replace("\\", "/").endswith("galar/or_fi_t01.ogg"), f"Postwick plays Po
 check((mm.region_track("center", "GALAR") or "").endswith("or_fc_pokecen.ogg"), "a Pokemon Center plays Shield's Center theme")
 check(MJ["areas"].get("POSTWICK") != MJ["areas"].get("WYNDON"), "towns differ (Postwick, Wyndon)")
 
+print("4b) Galar's battle themes (Shield's own battle music list, 12-08)")
+_bt = set(MJ["kinds"].values()) | set(MJ.get("trainers", {}).values()) | set(MJ.get("legends", {}).values())     | set(MJ.get("classes", {}).values()) | set(MJ.get("battle_rooms", {}).values())
+_bt = {t for t in _bt if t.startswith(("or_vs_", "ri_vs_"))}
+_noi = sorted(t for t in _bt if not os.path.exists("assets/music/galar/%s_intro.ogg" % t))
+check(len(_bt) >= 25 and all(os.path.exists("assets/music/galar/%s.ogg" % t) for t in _bt) and _noi == ["or_vs_vs19"],
+      f"every battle theme is there with its intro ({len(_bt)} themes; Eternamax's has none: {_noi})")
+_k = MJ["kinds"]
+check([_k.get(x) for x in ("wild", "trainer", "raid", "gym", "champion")] == ["or_vs_vs01", "or_vs_vs03", "or_vs_vs02", "or_vs_vs05", "or_vs_vs16"]
+      and all(os.path.exists("assets/music/galar/%s_dynamax.ogg" % t) for t in ("or_vs_vs05", "or_vs_vs11")),
+      "wild, Trainer, Max Raid, Gym Leader, Champion: Shield's own; the Gym Leader's and the Tournament's crowd versions")
+check([_k.get(x) for x in ("victory", "victory_wild", "victory_gym")] == ["or_wn_win02", "or_wn_win01", "or_wn_win03"]
+      and all(os.path.exists("assets/music/galar/%s.ogg" % _k[x]) for x in ("victory", "victory_wild", "victory_gym")),
+      "the victory fanfares: after a Trainer, a wild Pokemon, a Gym Leader or the Champion")
+
+
+class _B:   # (just enough of a battle for the music's lookups)
+    def __init__(self, name="", cls="", mons=(), room=None):
+        self.trainer_name, self.trainer_class, self.opponent_team, self.from_room = name, cls, list(mons), room
+
+
+class _M:
+    def __init__(self, pid):
+        self.id = pid
+
+
+story.starting_region = "GALAR"
+story.enter_region("GALAR")
+story.current_area_key = "SPIKEMUTH"
+_own = lambda b, w: (mm._region_own(b, w) or "")   # noqa: E731
+check(_own(_B("Hop", "PKMN_TRAINER"), "trainers") == "galar/or_vs_vs04" and _own(_B("Marnie", "PKMN_TRAINER"), "trainers") == "galar/or_vs_vs08"
+      and _own(_B("Team Yell Grunt", "TEAM_YELL"), "trainers") == "galar/or_vs_vs06" and _own(_B("Piers", "GYM_LEADER"), "trainers") == "galar/or_vs_vs07",
+      "Hop, Marnie, Team Yell and Piers each play their own")
+check(_own(_B("Chairman Rose", "MACRO_COSMOSS"), "trainers") == "galar/or_vs_vs15" and _own(_B("Macro Cosmos's Eric", "MACRO_COSMOSS"), "trainers") == "galar/or_vs_rtower"
+      and _own(_B("Eternatus - Eternamax", "BOSS"), "trainers") == "galar/or_vs_vs19", "Rose, Macro Cosmos's staff (Rose Tower) and Eternamax Eternatus")
+check(_own(_B(mons=[_M(889)]), "legends") == "galar/or_vs_vs14" and _own(_B(mons=[_M(898)]), "legends") == "galar/ri_vs_vs30",
+      "the heroes and Calyrex: their own legend themes")
+_MB = __import__("src.world.galar_story", fromlist=["mist_battle_class"]).mist_battle_class()
+check((mm._region_own(_MB.__new__(_MB), "classes") or "") == "galar/or_vs_vs20", "the Weald's fog battle: In the Fog")
+story.current_area_key = "ISLE_OF_ARMOR_NORTH"
+check(mm._battle_room(_B("Dojo Student", "DOJO_STUDENT", room="darkness_3")) == "galar/ri_vs_tower01"
+      and mm._battle_room(_B("Dojo Student", "DOJO_STUDENT", room="waters_1")) == "galar/ri_vs_tower02"
+      and mm._battle_room(_B("Dojo Student", "DOJO_STUDENT")) is None, "the Towers of Darkness and Waters play their own (by the room the battle began in)")
+story.current_area_key = "WYNDON"
+check(mm._battle_room(_B("Gym Leader Nessa", "GYM_LEADER", room="pitch")) == "galar/or_vs_vs11"
+      and mm._battle_room(_B("Milo", "GYM_LEADER", room="stadium")) == "galar/or_vs_vs11"
+      and mm._battle_room(_B("Battle Tower Trainer", "ACE_TRAINER", room="battle_tower")) == "galar/or_vs_vs22", "the Cup's pitch: Tournament; the Battle Tower its own")
+import pygame as _pg   # (an intro plays once, then the loop: music.py _load_play)
+_calls = []
+_orig = {n: getattr(_pg.mixer.music, n) for n in ("load", "play", "queue", "set_volume")}
+for _n in _orig:
+    setattr(_pg.mixer.music, _n, (lambda n: lambda *a, **k: _calls.append((n,) + tuple(str(x).replace("\\", "/").split("/")[-1] for x in a)))(_n))
+try:
+    mm._load_play(os.path.abspath("assets/music/galar/or_vs_vs01.ogg"), -1)
+finally:
+    for _n, _f in _orig.items():
+        setattr(_pg.mixer.music, _n, _f)
+check([c for c in _calls if c[0] != "set_volume"] == [("load", "or_vs_vs01_intro.ogg"), ("play", "0"), ("queue", "or_vs_vs01.ogg", "", "-1")],
+      f"a battle theme plays its intro once, then loops ({_calls})")
+_was = (mm.kind, mm.path)
+mm.kind, mm.path = "gym", os.path.abspath("assets/music/galar/or_vs_vs05.ogg")
+_played = []
+_lp = mm._load_play
+mm._load_play = lambda p, n: _played.append(os.path.basename(p))
+_ini = _pg.mixer.get_init
+_pg.mixer.get_init = lambda: True
+try:
+    mm.foe_dynamax(None)
+finally:
+    mm._load_play, _pg.mixer.get_init = _lp, _ini
+    mm.kind, mm.path = _was
+check(_played == ["or_vs_vs05_dynamax.ogg"], f"a Leader Dynamaxing their last Pokemon turns the Gym theme to its crowd version ({_played})")
+
 print("5) No menu-era buttons doubling the walked maps (the region checklist 12-07)")
 _tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data.get("STORY_PROGRESSION", {})
