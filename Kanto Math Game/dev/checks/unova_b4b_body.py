@@ -249,4 +249,11 @@ import re as _re
 check(_re.search(r"bg01(_summer|_autumn|_winter)?\.jpg$", str(_bb.pick(g, "UNOVA_ROUTE_19"))) and str(_bb.pick(g, "LOSTLORN_FOREST")).endswith("bg06.jpg"),
       f"Route 19 on Black 2's open field (its season's), Lostlorn Forest on its forest (zone values 1 and 6) ({_bb.pick(g, 'UNOVA_ROUTE_19')})")
 check(str(_bb.pick(g, "NIMBASA_CITY", trainer=True, gym=True)).endswith("bg09.jpg"), "Elesa's Gym: its room's own background")
+_sp4 = json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_nobg = sorted(k for k in _sp4 if k in tmaps and k not in _ix["areas"])
+check(_nobg == ["PAST_COLD_STORAGE", "PAST_UNOVA_ROUTE_10"],
+      f"every walked place has its own background (12-07: Black 2's zone's; the past's from its twin today); "
+      f"Cold Storage and Route 10 two years ago have no twin and keep the terrain's ({_nobg})")
+check(str(_bb.pick(g, "TWIST_MOUNTAIN")).endswith("bg04.jpg") and str(_bb.pick(g, "PAST_UNOVA_ROUTE_13")) == str(_bb.pick(g, "UNOVA_ROUTE_13")),
+      "Twist Mountain on Black 2's cave; past Route 13 on today's beach")
 print(f"##### {len(fails)} failures")
