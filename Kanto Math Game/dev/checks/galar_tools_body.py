@@ -147,5 +147,39 @@ check(not _missing, f"each picture is there ({_missing})")
 _names = {n: s for n, s in _pics}
 check(_names.get("Allister") == "sd_allister.png" and _names.get("Melony") == "sd_melony.png" and _names.get("Klara") == "sd_klara.png",
       "Allister and Melony: their own pictures, not Bea's and Gordie's; Klara hers")
+_route = [(t.get("name"), t.get("class"), t.get("sprite")) for a, v in _sp.items() if v.get("region") == "GALAR" and a in _tm
+          for t in v.get("trainer_pool") or []]
+_rwrong = [f"{n} ({s})" for n, c, s in _route if _gl.pick(c, n, s) not in (None, s)]
+check(len(_route) > 60 and not _rwrong, f"the routes' trainers too: their class's 2D sprite ({len(_route)}; {_rwrong[:4]})")
+check(g.loader.area_data["STORY_PROGRESSION"]["GALAR_ROUTE_2"]["trainer_pool"][0]["sprite"] == "sd_youngster-gen8.png"
+      and any(n == "Worker Yvonne" and s == "sd_workerf-gen8.png" for n, c, s in _route),
+      "  Route 2's Youngster Jake and Worker Yvonne (a woman, though her old stand-in was a man)")
+from src.states.overworld import dungeon as _dg
+_walk = _dg.sprite_map(g).get("trainers_GALAR") or {}
+_need = {s for _n, _c, s in _route + [(None, None, p[1]) for p in _pics] if s.startswith("sd_") or s.startswith("acetrainer_")}
+_nowalk = sorted(s for s in _need if not os.path.exists(os.path.join("assets", "dungeon", "characters", _walk.get(s, "-"))))
+check(not _nowalk, f"each trainer's walking sheet on the maps (dungeon_sprites trainers_GALAR, {len(_walk)}; none: {_nowalk})")
+_looks = {}
+
+
+def _walk_looks(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("_look"), str) and o.get("text"):
+            _looks.setdefault(str(o["text"]).split(":")[0], set()).add(o["_look"])
+        for v in o.values():
+            _walk_looks(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_looks(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_looks(_tm[a])
+check(_looks.get("Mustard", set()) <= {"sheet:gl_mustard.png", "sheet:gl_mustard_battle.png"} and _looks.get("Mustard")
+      and _looks.get("Peony") == {"sheet:gl_peony.png"} and _looks.get("Avery") == {"sheet:gl_avery.png"},
+      f"Jordan's sheets for Mustard, Peony and Avery ({_looks.get('Mustard')}, {_looks.get('Peony')}, {_looks.get('Avery')})")
+_yell = _looks.get("Team Yell Grunt", set())
+check(_yell and _yell <= {"sheet:gl_yell_m.png", "sheet:gl_yell_f.png"}, f"Team Yell in their own sheets ({_yell})")
 
 print(f"\n##### {len(fails)} failures")

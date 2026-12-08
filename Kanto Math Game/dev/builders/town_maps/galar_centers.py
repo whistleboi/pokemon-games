@@ -5,13 +5,14 @@
 #     pages (sources/galar): Motostoke's two, Hammerlocke's three, Wyndon's two; the TMs by move (assets/tms.json);
 #   Hammerlocke's middle Center's League Staff and its BP exchange (src/world/battle_points.py "swsh_hammerlocke");
 #   the townsfolk at their own spots, each a line about their town.
-# Left for their sheets (no stand-in look yet): the file's Worker, Office Lady, Rail Staff, Karate, Gentleman, Police,
-# Miniskirt, Dancer, Backpacker, bald man and Team Yell pair in the Centers (galar_looks / STAND_INS).
+# Every townsperson the file has in a Center now stands there (12-07): the last eight on Jordan's sheets or an older
+# game's class as their stand-in look (galar.py STAND_INS).
 _CENTER_ROOM = {"MOTOSTOKE_CENTER": (MO, "center"), "MOTOSTOKE_CENTER_2": (MO, "center_2"),
                 "TURFFIELD_CENTER": (TF, "center"), "HULBURY_CENTER": (HU, "center"),
                 "HAMMERLOCKE_CENTER": (HL, "center"), "HAMMERLOCKE_CENTER_2": (HL, "center_2"),
                 "HAMMERLOCKE_CENTER_3": (HL, "center_3"), "WYNDON_CENTER": (WY, "center"),
-                "WYNDON_CENTER_2": (WY, "center_2")}
+                "WYNDON_CENTER_2": (WY, "center_2"), "BALLONLEA_CENTER": (BL, "center"),
+                "SPIKEMUTH_CENTER": (SP, "center")}
 _TMS = {d.get("move"): k for k, d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
                                                                  "assets", "tms.json"), encoding="utf-8")).items()}
 
@@ -58,6 +59,15 @@ CENTER_FOLK = {   # (geo room, the file's name for them: what they say)
     ("WYNDON_CENTER", "MIDDLE_M"): "Rose Tower stands right in the middle of the city. Can't miss it!",
     ("WYNDON_CENTER", "INFANT_M"): "I'm gonna watch Leon in the big stadium!",
     ("WYNDON_CENTER_2", "WOMEN"): "Wyndon has the best boutiques in Galar. Worth every penny.",
+    # (12-07: the last eight, on the looks STAND_INS gives them now - Jordan's sheets or an older game's class)
+    ("BALLONLEA_CENTER", "BUCKPACKER"): "I hiked in through Glimwood Tangle. Mind the glowing mushrooms!",
+    ("HAMMERLOCKE_CENTER_2", "MINISKIRT"): "Raihan's last in line before the Finals. Nobody gets past him easily!",
+    ("HAMMERLOCKE_CENTER_2", "DANCER"): "I practise my routine for the stadium crowds. The Wyndon stage is next!",
+    ("HAMMERLOCKE_CENTER_3", "RAILRADMAN"): "Trains from Hammerlocke run to Wyndon, Motostoke and beyond. Busy station!",
+    ("MOTOSTOKE_CENTER_2", "WORKER_M"): "The power plant keeps this whole city running. Hot work, mind!",
+    ("SPIKEMUTH_CENTER", "YELL_M"): "Spikemuth's got no Power Spot, so no Dynamax here. We like it that way!",
+    ("WYNDON_CENTER", "GENTLEMAN"): "I've watched every Championship since Leon's first. What a run.",
+    ("WYNDON_CENTER_2", "POLICE"): "Big crowds for the Finals. Keep your Poke Balls close, Trainer!",
 }
 SHOP_CLERK = STAND_INS["tr0142_00_clerkM"]
 
