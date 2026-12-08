@@ -773,7 +773,7 @@ class RouteEncounters:
                 from src.vfx import animations
                 view = RaidView(self, den, battle_state)
                 battle_state.raid_view = animations.LOOK = view
-                battle_state.background = view.background() or battle_state.background
+                battle_state.background = view.background(getattr(battle_state, "background", None))   # (the area's own stage, raid-lit)
             self.game.change_state(battle_state)
 
         allies = self.raid_allies(pokemon.level)

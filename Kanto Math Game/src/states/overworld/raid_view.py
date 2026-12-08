@@ -99,7 +99,30 @@ class RaidView:
         return self.game.width * x, self.game.height * y
 
     # ---------------------------------------------------------------- the field
-    def background(self):
+    def background(self, stage=None):
+        """The raid's place: the area's own battle stage from the region's game (stage: the battle's picture - Shield's
+        Wild Area stage, src/world/battle_bg) in a raid's light, as Sword/Shield fight their raids (Jordan 12-07: "use raid
+        den textures from the game. the game map. not in the route map"): dimmed red-purple, the sky darkest; with no
+        stage, the drawn arena below."""
+        if stage is not None:
+            w, h = self.game.width, self.game.height
+            pic = pygame.transform.smoothscale(stage, (w, int(stage.get_height() * w / max(1, stage.get_width()))))                 if stage.get_width() != w else stage.copy()
+            pic.fill((175, 110, 190), special_flags=pygame.BLEND_RGB_MULT)
+            ph = pic.get_height()
+            sky = pygame.Surface((w, ph), pygame.SRCALPHA)
+            for y in range(0, ph, 3):
+                t = y / max(1, ph)
+                sky.fill((55, 8, 60, int(max(0.0, 1 - t / 0.55) * 200)), (0, y, w, 3))
+            pic.blit(sky, (0, 0))
+            glow = pygame.Surface((w, ph), pygame.SRCALPHA)
+            cx, cy = int(w * SPOTS["opponent"][0]), int(h * SPOTS["opponent"][1])
+            for r in range(int(w * 0.5), 0, -10):
+                pygame.draw.ellipse(glow, (255, 60, 140, int(40 * (1 - r / (w * 0.5)) ** 2)), (cx - r, cy - r * 0.3, r * 2, r * 0.6))
+            pic.blit(glow, (0, 0))
+            return pic
+        return self._arena()
+
+    def _arena(self):
         """The raid's own arena, drawn once (Jordan 12-07: "warp them to a new arena for the battle to avoid clipping map
         textures"): Sword/Shield's den inside - a dark red-purple sky over a ring of rock, a stony floor running off to it,
         lit from the den's glow; no map, so nothing of the place cuts through it, and it is the same in every region."""

@@ -27,7 +27,7 @@ alola_totem	10	2026-12-06
 ambush	26	2026-11-24
 area_changes	146	2026-11-24
 battle2	14	2026-11-24
-battle_bg	36	2026-12-07
+battle_bg	42	2026-12-07
 battle_intros	81	2026-11-24
 battle_points	62	2026-11-25
 canon_species	9	2026-11-24
@@ -69,8 +69,8 @@ galar_story_5	79	2026-12-06
 galar_story_6	55	2026-12-07
 galar_story_7	43	2026-12-07
 galar_story_8	37	2026-12-07
-galar_version	44	2026-12-06
 galar_tools	19	2026-12-07
+galar_version	44	2026-12-06
 guide_exits	12	2026-11-24
 gym_tms	10	2026-11-24
 held_more	16	2026-12-02
