@@ -1458,10 +1458,14 @@ for _p in GEO["WILD_AREA_NORTH"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(WN, _p["x"], _p["y"], _say(_WA_LOOK_NAME[_p["look"]], _WA_CHAT[_p["look"]][_n % 2],
                                     _look=STAND_INS[_p["look"]], no_tag=True))
-_add(WN, 215, 235, _say("Digger", "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
-_add(WN, 213, 235, _say("Digger", "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
+# (the Digging Duo dig for money - Watts aren't built: src/world/galar_dig.py; Jordan 12-07, so Sword's second Fossilized
+#  Drake is found as in the games)
+_add(WN, 215, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "skill", "lines": [
+    "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
+_add(WN, 213, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "stamina", "lines": [
+    "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
 _add(WN, 178, 37, _say("League staff", "League staff: Hammerlocke's up the stairs. Mind the dragon - it's only stone!",
                        _look=STAFF))
 for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Water Stone"),

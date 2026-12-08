@@ -2667757,8 +2667757,10 @@
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "stamina",
      "lines": [
-      "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!"
+      "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
@@ -2667767,8 +2667769,10 @@
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "skill",
      "lines": [
-      "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!"
+      "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
