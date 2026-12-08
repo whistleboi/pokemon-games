@@ -719,6 +719,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 self._form_msgs.extend(self.ability_on_entry(mon))  # Intimidate, Drizzle...
                 self._form_msgs.extend(self.held_on_entry(mon))  # (a terrain seed with its terrain up, 12-02)
         seen.intersection_update({id(self.player_pokemon), id(self.opponent_pokemon)})
+        self._quiz_stages()
         if self.weather_primal and self.weather_primal not in (self.player_pokemon, self.opponent_pokemon):
             self._form_msgs.append(self.WEATHER_TEXT[self.weather][2])
             self.weather, self.weather_primal, self.weather_turns = None, None, 0
@@ -730,6 +731,22 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._foe_form = form
         if mon and not form:
             self._form_msgs.extend(self.foe_tera_on_entry(mon))
+
+    def _quiz_stages(self):
+        """A quiz asked before the battle (Opal's Gym, Shield; Jordan 12-07): battle option "quiz_stages": {"flag": the quiz's
+        quiz_flag, "right": [[STAT, n], ...], "wrong": [...], "right_line", "wrong_line"}. Once the flag is set, your first
+        Pokemon out takes "right" if every answer was right, else "wrong" - once a battle."""
+        qs = self.battle_options.get("quiz_stages")
+        if not qs or not self.player_pokemon or self.__dict__.get("_quiz_applied"):
+            return
+        self._quiz_applied = True
+        flags = getattr(self.game.story_manager, "story_flags", {}) or {}
+        if not flags.get(qs.get("flag")):
+            return
+        key = "right" if flags.get(qs["flag"] + "_perfect") else "wrong"
+        if qs.get(key + "_line"):
+            self._form_msgs.append(qs[key + "_line"])
+        self._form_msgs.extend(self.change_stages(self.player_pokemon, [list(c) for c in qs.get(key) or []]))
 
     def _start_form_weather(self, mon):
         """Primal Groudon/Kyogre and Mega Rayquaza bring extreme weather. Returns its message."""
@@ -3686,6 +3703,8 @@ class WildBattleState(TrainerBattleState):
                         return
 
                     if success:
+                        if getattr(self, "catch_flag", None):   # (set on the catch only: a beaten one comes back - Galar's station Slowpoke)
+                            self.game.story_manager.story_flags[self.catch_flag] = True
                         if self.victory_flag:
                             self.game.story_manager.story_flags[self.victory_flag] = True
                             self.game.story_manager.story_flags.pop(f"legend_rematch_{self.victory_flag}", None)

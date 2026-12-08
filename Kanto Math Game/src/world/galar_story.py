@@ -11,7 +11,7 @@ is Zamazenta, Sword's Zacian (the save's version). Nothing is won or lost; the e
 {"world": "galar_story", "starter_item": {starter id: item}}: Leon's present by Motostoke's lift (batch 2) - the held
 item that powers up your first partner's type (Miracle Seed, Charcoal, Mystic Water: Bulbapedia's walkthrough, part 4).
 
-{"world": "galar_story", "boss": {"id", "level", "flag"}}: a wild Pokemon you must beat and can't catch or run from -
+{"world": "galar_story", "boss": {"id", "level", "flag", "catch"?}}: a wild Pokemon you must beat and can't catch or run from -
 Eternatus on the Energy Plant's roof, then its Eternamax form (batch 8; Bulbapedia's walkthrough, part 19: "you can't
 throw any balls"). The win sets the flag; the catch afterwards is its own event (a gift: the game's forced catch).
 """
@@ -21,7 +21,8 @@ STOW_BADGES, CIRCHESTER_BADGES = ("GHOST", "FIGHTING"), ("ICE", "ROCK")   # (Shi
 
 def condition(story, arg):
     """"world:galar_story:<arg>": version_sword / version_shield (src/world/galar_version.py); badge_stow / badge_circhester -
-    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock)."""
+    Stow-on-Side's or Circhester's badge, whichever Leader this save's version has (Ghost or Fighting, Ice or Rock); diglett_<n> -
+    the Isle of Armor's Diglett found, n or more."""
     from src.world import galar_version
     if arg in ("version_sword", "version_shield"):
         return galar_version.version(story) == arg[8:].upper()
@@ -29,6 +30,9 @@ def condition(story, arg):
         from src.world.hms import _norm
         got = {_norm(b) for b in (story.badges or {}).get("GALAR", [])}
         return bool(got & set(STOW_BADGES if arg == "badge_stow" else CIRCHESTER_BADGES))
+    if arg.startswith("diglett_"):   # (the Isle of Armor's Diglett hunt: at least this many found - gl_ioa_dig_<n>, batch 10)
+        return sum(1 for k, v in (story.story_flags or {}).items() if v and k.startswith("gl_ioa_dig_")
+                   and k[11:].isdigit()) >= int(arg[8:])
     return False
 
 
@@ -41,6 +45,8 @@ def event(state, ev, lines, show):
         return _starter_item(state, ev, lines, show)
     if ev.get("boss"):
         return _boss(state, ev, lines)
+    if ev.get("tower"):
+        return _tower(state, ev)
     show(lines or ["..."])
     return True
 
@@ -64,6 +70,7 @@ def _wild_fixed(state, ev, lines):
 
     def go():
         battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key)
+        battle.catch_flag = ev.get("catch_flag")   # (set only if you catch it: Wedgehurst station's Galarian Slowpoke)
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
@@ -155,9 +162,29 @@ def _boss(state, ev, lines):
     def go():
         battle = BossBattle(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
                             is_boss_battle=True)
-        battle.no_catch = True   # (no balls: the win goes through trigger_outro and sets the flag)
+        battle.no_catch = not b.get("catch")   # (no balls: the win goes through trigger_outro and sets the flag;
+        #  "catch": a legend you may catch - the flag on the catch, or on a win with its rematch the next day)
         battle.victory_flag = b.get("flag")
         _back(state, battle)
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+def _tower(state, ev):
+    """{"world": "galar_story", "tower": "gtower" | "gtower2"}: Wyndon's Battle Tower desk (batch 9) - the streak's next battle
+    (src/world/frontier.py's Galar facilities) from the walked town: healed first, no whiting out, BP for each win, Leon at
+    the end of the streak (as Kalos's Maison, kalos_story._maison)."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game, fac = state.game, ev["tower"]
+    able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if fac in frontier.DOUBLES and len(able) < 2:
+        return _say_then(state, ["Double Battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    frontier.heal(game)
+    info = frontier.next_trainer(game, fac)
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.frontier = fac
+    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
     return True

@@ -1,0 +1,91 @@
+{
+ "_about": "Pokemon Shield's own battle stages (bin/field/model/a_btlNN_<home>), rendered by kanto_handoff/galar_rom_tools/swbattlebg.py (12-06, Jordan: 'go ahead'), placed by each stage's home zone: routes and towns their own, Gym trainers their town's arena (Stow = Allister's, Circhester = Melony's: Shield), every Leader on the stadium pitch (vs02), Spikemuth's Piers on his stage, the Champion Cup in Wyndon's stadium (vs01). Platforms on (Jordan 12-06: the DS-style ones, as Kalos/Alola/Hisui).",
+ "platforms": true,
+ "terrain": {
+  "grass": "a_btl02_r0101.png",
+  "cave": "a_btl05_d0201.png",
+  "water": "a_btl21_r0902.png",
+  "sand": "a_btl12_r0601.png",
+  "snow": "a_btl34_r1001.png"
+ },
+ "areas": {
+  "POSTWICK": "a_btl27_t0101.png",
+  "GALAR_ROUTE_1": "a_btl02_r0101.png",
+  "GALAR_ROUTE_2": "a_btl03_r0201.png",
+  "GALAR_ROUTE_2_LAKESIDE": "a_btl29_r0202.png",
+  "SLUMBERING_WEALD": "a_btl01_d0101.png",
+  "WEALD_ALTAR": "a_btl33_d0102.png",
+  "GALAR_ROUTE_3": "a_btl04_r0301.png",
+  "GALAR_MINE": "a_btl05_d0201.png",
+  "GALAR_ROUTE_4": "a_btl06_r0401.png",
+  "MOTOSTOKE_OUTSKIRTS": "a_btl40_d0301.png",
+  "GALAR_ROUTE_5": "a_btl08_r0501.png",
+  "GALAR_ROUTE_6": "a_btl12_r0601.png",
+  "GLIMWOOD_TANGLE": "a_btl15_d0401.png",
+  "GALAR_ROUTE_7": "a_btl22_r0701.png",
+  "GALAR_ROUTE_8": "a_btl17_r0801.png",
+  "STEAMDRIFT_WAY": {
+   "wild": "a_btl18_r0901.png",
+   "water": "a_btl21_r0902.png"
+  },
+  "GALAR_ROUTE_9": {
+   "wild": "a_btl21_r0902.png",
+   "water": "a_btl21_r0902.png"
+  },
+  "GALAR_ROUTE_10": "a_btl34_r1001.png",
+  "WILD_AREA": "a_btl25_wr01.png",
+  "WILD_AREA_NORTH": "a_btl25_wr01.png",
+  "MEETUP_SPOT": "a_btl25_wr01.png",
+  "ROSE_TOWER": {
+   "wild": "a_btl31_d0602.png",
+   "trainer": "a_btl31_d0602.png"
+  },
+  "ISLE_OF_ARMOR": {
+   "wild": "a_btl26_wr02.png",
+   "water": "a_btl77_wr02.png"
+  },
+  "CROWN_TUNDRA": {"wild": "a_btl73_wr03.png", "water": "a_btl76_wr03.png"},
+  "CROWN_SNOWSLIDE_SLOPE": "a_btl73_wr03.png",
+  "MAX_LAIR": "a_btl72_d0901.png",
+  "TURFFIELD": {
+   "gym": "a_btl07_t0301.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "HULBURY": {
+   "gym": "a_btl10_t0401.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "MOTOSTOKE": {
+   "gym": "a_btl11_c0101.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "STOW_ON_SIDE": {
+   "gym": "a_btl14_t0502.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "BALLONLEA": {
+   "gym": "a_btl16_t0601.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "CIRCHESTER": {
+   "gym": "a_btl20_t0702.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "SPIKEMUTH": {
+   "gym": "a_btl28_t0801.png",
+   "leader": "a_btl23_t0802.png"
+  },
+  "HAMMERLOCKE": {
+   "gym": "a_btl41_c0201.png",
+   "leader": "a_btl36_vs02.png"
+  },
+  "WYNDON": {
+   "wild": "a_btl24_c0301.png",
+   "trainer": "a_btl24_c0301.png",
+   "leader": "a_btl35_vs01.png",
+   "elite": [
+    "a_btl35_vs01.png"
+   ]
+  }
+ }
+}

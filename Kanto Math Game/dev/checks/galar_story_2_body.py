@@ -199,19 +199,49 @@ print("25) Ballonlea: Opal's Gym (three rooms, the pitch); Opal's ride to Hammer
 t = town("BALLONLEA", (13, 12), room="stadium")
 ok = talk(t, "Gym Trainer"); settle(300)
 check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Opal's Gym ({said[-1:]})")
-for _rm, _nm in (("gym", "Gym Trainer Annette"), ("gym_2", "Gym Trainer Teresa"), ("gym_3", "Gym Trainer Theodora")):
+
+
+def quiz(picks):   # (Opal's questions, 12-07: answer each menu with picks' values, then on to the battle)
+    asked = 0
+    for v in picks:
+        cur = until(BATTLES + ("PickListState",), 900)
+        if type(cur).__name__ == "PickListState":
+            cur.pick(v); asked += 1; settle(5)
+    return asked
+
+
+def speed_stage(cur):   # (the battle itself, out of its intro; your first Pokemon's Speed stage once it's out)
+    from src.states.battle import TrainerIntroState
+    b = cur
+    if isinstance(b, TrainerIntroState) and getattr(b, "next_state", None) is not None:
+        b = b.next_state; g.change_state(b)
+    for _ in range(900):
+        if getattr(b, "_quiz_applied", False) and getattr(b, "phase", None) == "MENU":
+            break
+        settle(1)
+    return b, (b.stages(b.player_pokemon).get("SPEED") if getattr(b, "player_pokemon", None) else None)
+
+
+for _rm, _nm, _pick, _want in (("gym", "Gym Trainer Annette", 0, 1), ("gym_2", "Gym Trainer Teresa", 0, -1),
+                               ("gym_3", "Gym Trainer Theodora", 2, 1)):
     if getattr(g.current_state, "room", None) != _rm:
         town("BALLONLEA", (20, 22), room=_rm); settle(100)
     t = g.current_state
     ok = talk(t, _nm)
+    _asked = quiz([_pick])
     cur = until(BATTLES, 900)
-    check(ok and type(cur).__name__ in BATTLES, f"{_rm}: {_nm} ({team_of(cur)})")
+    check(ok and _asked == 1 and type(cur).__name__ in BATTLES, f"{_rm}: Opal's question, then {_nm} ({team_of(cur)})")
     if type(cur).__name__ in BATTLES:
+        cur, _sp = speed_stage(cur)
+        check(_sp == _want, f"{_rm}: {'right' if _want > 0 else 'wrong'} answer - your Pokemon's Speed {_want:+d} ({_sp})")
         win(cur)
     settle(400)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
-check(talk(t, "Gym"), "Opal waits at the centre circle")
+check(talk(t, "Opal") and quiz([1, 1, 2]) == 3, "Opal's three questions first, all right")
+settle(200)
+check(flags.get("gl_bl_quiz_opal") and flags.get("gl_bl_quiz_opal_perfect"), "Opal's quiz answered")
+check(talk(g.current_state, "Gym"), "Opal waits at the centre circle")
 settle(200)
 if hasattr(g.current_state, "on_done"):
     g.current_state.on_done(True)

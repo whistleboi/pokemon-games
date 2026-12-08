@@ -121,6 +121,14 @@ from src.world import galar_story as _gs
 t = walked("SLUMBERING_WEALD", (64, 108)); settle(300)
 check(flags.get("gl_weald_in"), f"in through the gate after the Wooloo ({said[:1]})")
 shot("p6_weald")
+from src.world import levels as _lv, version_pools as _vpw   # (12-07, Jordan: the first visit low, as Shield's Lv 2-3)
+_wd = g.loader.area_data["STORY_PROGRESSION"]["SLUMBERING_WEALD"]
+_early = (_lv.canon_area_level(g, "SLUMBERING_WEALD"), _vpw.pool_name(story, _wd, _wd["wild_pool_percentages"]))
+flags["beat_galar_champion"] = True
+_late = (_lv.canon_area_level(g, "SLUMBERING_WEALD"), _vpw.pool_name(story, _wd, _wd["wild_pool_percentages"]))
+flags.pop("beat_galar_champion")
+check(_early == (3, "GALAR_SLUMBERING_WEALD_EARLY_PERCENTAGES") and _late == (47, "GALAR_SLUMBERING_WEALD_PERCENTAGES"),
+      f"the Weald's wild Pokemon: Lv 3 and the early pool now, Lv 47 after the title ({_early}, {_late})")
 for n, (xy, want) in enumerate((((56, 113), (819, 3)), ((41, 124), (821, 4)), ((31, 127), (819, 4))), 1):
     t = walked("SLUMBERING_WEALD", xy); settle(200)
     b = until(("WildBattleState",), 600)

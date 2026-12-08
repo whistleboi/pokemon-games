@@ -28,10 +28,22 @@ def side(story):
     return None
 
 
+def early(story, area_data):
+    """The area's "early" visit while its flag isn't set yet, else None: {"until": flag, "level": n, "pools": {pool name:
+    the early pool}} - Shield's Slumbering Weald is Lv 2-3 in the fog and Lv 45-47 after the title (Jordan 12-07)."""
+    e = (area_data or {}).get("early")
+    if not e or story is None or (getattr(story, "story_flags", None) or {}).get(e.get("until")):
+        return None
+    return e
+
+
 def pool_name(story, area_data, name):
-    """name, or the area's pool for this side in its place."""
+    """name, or the area's pool for this side in its place (or for an early visit: early)."""
     if not name:
         return name
+    _e = early(story, area_data)
+    if _e and name in (_e.get("pools") or {}):
+        return _e["pools"][name]
     vp = (area_data or {}).get("version_pools")
     if not vp:
         return name
