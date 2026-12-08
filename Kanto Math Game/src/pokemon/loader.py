@@ -466,7 +466,8 @@ class PokemonLoader:
                 and not form.startswith("mega")
                 and form != "gmax"
             ):
-                form_upper = form.upper()
+                form_upper = form.replace("_", " ").upper()   # (as the two paths above: "ice_rider" -> ICE RIDER, so Calyrex,
+                                                         #  Ice Rider is not "ICE_RIDER CALYREX - ICE RIDER"; 12-08)
                 display_name = f"{form_upper} {base_name}" if form_upper not in base_name.upper() else base_name
             else:
                 display_name = base_name

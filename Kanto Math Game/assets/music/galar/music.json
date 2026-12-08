@@ -1,5 +1,5 @@
 {
- "_about": "Galar's soundtrack: Pokemon Shield's own place music (each map's and room's zone event, its field-music piece), converted by kanto_handoff/galar_rom_tools/swmusic.py; dev/builders/galar_music.py (src/core/music.py region_track reads this).",
+ "_about": "Galar's soundtrack: Pokemon Shield's own place music (each map's and room's zone event, its field-music piece), converted by kanto_handoff/galar_rom_tools/swmusic.py; dev/builders/galar_music.py (src/core/music.py region_track reads this). Battle themes (12-08): Shield's battle music list (eraberu_bgm), each an intro played once then its loop (swmusic.py battle_ogg); kinds, trainers by name, legends, classes and the rooms battles begin in.",
  "areas": {
   "BALLONLEA": "or_fi_t06",
   "CIRCHESTER": "or_fi_t07",
@@ -139,7 +139,62 @@
  },
  "kinds": {
   "center": "or_fc_pokecen",
+  "champion": "or_vs_vs16",
+  "final": "or_vs_vs16",
+  "gym": "or_vs_vs05",
   "gym_lobby": "or_fc_stadium_front",
-  "lab": "or_fc_labo"
+  "lab": "or_fc_labo",
+  "raid": "or_vs_vs02",
+  "rival": "or_vs_vs04",
+  "trainer": "or_vs_vs03",
+  "victory": "or_wn_win02",
+  "victory_gym": "or_wn_win03",
+  "victory_wild": "or_wn_win01",
+  "wild": "or_vs_vs01"
+ },
+ "trainers": {
+  "Avery": "ri_vs_vs28",
+  "Bede": "or_vs_vs09",
+  "Calyrex - Ice Rider": "ri_vs_vs32",
+  "Calyrex - Shadow Rider": "ri_vs_vs32",
+  "Chairman Rose": "or_vs_vs15",
+  "Champion Leon": "or_vs_vs16",
+  "Eternatus": "or_vs_vs17",
+  "Eternatus - Eternamax": "or_vs_vs19",
+  "Hop": "or_vs_vs04",
+  "Klara": "ri_vs_vs27",
+  "Leon": "or_vs_vs16",
+  "Macro Cosmos's Adalyn": "or_vs_rtower",
+  "Macro Cosmos's Carla": "or_vs_rtower",
+  "Macro Cosmos's Elijah": "or_vs_rtower",
+  "Macro Cosmos's Eric": "or_vs_rtower",
+  "Macro Cosmos's Jane": "or_vs_rtower",
+  "Macro Cosmos's Justin": "or_vs_rtower",
+  "Macro Cosmos's Kevin": "or_vs_rtower",
+  "Macro Cosmos's Mateo": "or_vs_rtower",
+  "Marnie": "or_vs_vs08",
+  "Mustard": "ri_vs_vs25",
+  "Oleana": "or_vs_vs13",
+  "Peony": "ri_vs_vs35",
+  "Piers": "or_vs_vs07",
+  "Team Yell Grunt": "or_vs_vs06"
+ },
+ "legends": {
+  "888": "or_vs_vs14",
+  "889": "or_vs_vs14",
+  "890": "or_vs_vs17",
+  "896": "ri_vs_vs31",
+  "897": "ri_vs_vs31",
+  "898": "ri_vs_vs30"
+ },
+ "classes": {
+  "MistBattle": "or_vs_vs20"
+ },
+ "battle_rooms": {
+  "ISLE_OF_ARMOR_NORTH:darkness": "ri_vs_tower01",
+  "ISLE_OF_ARMOR_NORTH:waters": "ri_vs_tower02",
+  "WYNDON:battle_tower": "or_vs_vs22",
+  "WYNDON:pitch": "or_vs_vs11",
+  "WYNDON:stadium": "or_vs_vs11"
  }
 }

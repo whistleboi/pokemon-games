@@ -268,6 +268,8 @@ class GimmickEffects:
         if side == "player":
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "dynamax")   # (Galar's Feats: Dynamax / Gigantamax used, 12-07)
+        elif getattr(self.game, "music", None) is not None:
+            self.game.music.foe_dynamax(self)   # (the Leader's last Pokemon grows: the Gym theme's crowd version, Shield 12-08)
         mon._dmax_images = {k: getattr(mon, k, None) for k in ("image", "back_image", "sidebar_image")}
         self._dmax_look(mon, g)
         self._dmax()[side] = {"mon": mon, "start": getattr(self, "turn_count", 0)}
