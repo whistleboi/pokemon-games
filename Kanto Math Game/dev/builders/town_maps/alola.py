@@ -1320,7 +1320,7 @@ _PADDOCK = {
              condition=["al_ride_stoutland"])],
     1: [{"text": "Pokemon Breeder Wesley", "action": "EVENT", "_look": "sheet:kx_breeder_m.png", "condition": ["not:al_paddock_tauros"],
          "event": {"lines": ["Wesley: My Tauros wants a fight - and so do I! Let's go!"], "flag": "al_paddock_tauros",
-                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "pt_breeder_m.png", [128], [15], None,
+                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "b2_breeder.png", [128], [15], None,
                                          "Wesley: Whoa! You tamed that charge! Take this Scope Lens."),
                                   rewards={"balls": 2, "SCOPE_LENS": 1})}},
         _say("Pokemon Breeder Wesley", "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits.",
@@ -4522,8 +4522,8 @@ _add_person(_bed, *_open_near("CASTLE_339", 7, 9), [{"text": "Lillie", "action":
 _add_person(_bed, *_open_near("CASTLE_339", 9, 6), _rr_sided(
     "al_rr_ghetsis", "sheet:b2_c301.png",   # (Black 2's own Ghetsis, as at Unova's Giant Chasm)
     ["Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"],
-    _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
-    _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
+    _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
+    _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
     "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open.",
     cond=["al_rr_cyrus", "al_rr_lysandre"]))
 _mir = _open_near("CASTLE_339", 9, 3)

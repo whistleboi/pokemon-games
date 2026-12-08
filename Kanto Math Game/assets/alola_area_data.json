@@ -1913,7 +1913,7 @@
       "trainer_pool": [
         {"name": "Office Worker Jen", "class": "OFFICE_WORKER", "sprite": "sm_officeworkerf.png", "team": [39], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Preschooler Fumiko", "class": "PRESCHOOLER", "sprite": "sm_preschoolerf.png", "team": [174], "levels": [16], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder William", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [761, 179], "levels": [17, 17], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder William", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [761, 179], "levels": [17, 17], "rewards": {"balls": 2}},
         {"name": "Beauty Brittney", "class": "BEAUTY", "sprite": "sm_beauty_gen7.png", "team": [104], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Dancer Maika", "class": "DANCER", "sprite": "sm_dancer_gen7.png", "team": [741], "levels": [17], "rewards": {"balls": 2}}
       ],
@@ -1980,7 +1980,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Madame Elizabeth", "class": "MADAME", "sprite": "b2_socialite.png", "team": [703], "levels": [15], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Glenn", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [749], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Glenn", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [749], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Gentleman Gerald", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [302], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Rising Star Micah", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [506, 81], "levels": [15, 16], "rewards": {"balls": 2}}
       ],
@@ -2134,7 +2134,7 @@
       "wild_pool_percentages": "HAUOLI_CEMETERY_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "b2_breeder_f.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
         {"name": "Office Worker Jeremy", "class": "OFFICE_WORKER", "sprite": "b2_clerk_m.png", "team": [731], "levels": [9], "rewards": {"balls": 2}},
         {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "sm_preschoolerf.png", "team": [440], "levels": [8], "rewards": {"balls": 2}}
       ],
@@ -2746,7 +2746,7 @@
         {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "sm_beauty_gen7.png", "team": [742], "levels": [9], "rewards": {"balls": 2}},
         {"name": "Preschooler Dylan", "class": "PRESCHOOLER", "sprite": "sm_preschooler.png", "team": [425], "levels": [8], "rewards": {"balls": 2}},
         {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "sm_gentleman_gen7.png", "team": [198], "levels": [10], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "b2_breeder_f.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
         {"name": "Lass Isabella", "class": "LASS", "sprite": "sm_lass_gen7.png", "team": [669], "levels": [9], "rewards": {"balls": 2}}
       ],
       "route_menu": [
@@ -2804,10 +2804,10 @@
       "trainer_pool": [
         {"name": "Preschooler Isa", "class": "TWINS", "sprite": "twins.png", "team": [546], "levels": [15], "rewards": {"balls": 2}},
         {"name": "Preschooler Nico", "class": "TWINS", "sprite": "twins.png", "team": [548], "levels": [15], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "b2_breeder_f.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
         {"name": "Rising Star Lauren", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [629], "levels": [17], "rewards": {"balls": 2}},
         {"name": "Rising Star Justin", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [627], "levels": [17], "rewards": {"balls": 2}},
-        {"name": "Pokemon Breeder Cory", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [46, 167], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Cory", "class": "POKEMON_BREEDER", "sprite": "b2_breeder.png", "team": [46, 167], "levels": [16, 16], "rewards": {"balls": 2}},
         {"name": "Trial Guide Bronson", "class": "TRIAL_GUIDE", "sprite": "sm_acetrainer_gen7.png", "team": [79, 122], "levels": [24, 24], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "122": ["PSYWAVE", "DOUBLE-SLAP", "LIGHT-SCREEN", "REFLECT"]}}
       ],
       "route_menu": [

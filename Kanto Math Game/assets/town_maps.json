@@ -2485202,7 +2485202,7 @@
       "Old man: Off to honor the guardian? It's moody, but I hope you meet it."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "MAHALO_TRAIL",
      3
@@ -2485743,7 +2485743,7 @@
         "Old man: Hala trains hard - sumo training, mind you, not just battling!"
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "IKI_TOWN_ROOM_40",
        3
@@ -2485907,7 +2485907,7 @@
         "Old man: Long ago, people crossed the sea with their Pokemon to settle these islands."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "IKI_TOWN_ROOM_43",
        1
@@ -2488216,7 +2488216,7 @@
         "Old man: Thirty years at this school and I still haven't graduated... I won't budge from this spot!"
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "ALOLA_SCHOOL_57",
        2
@@ -2489375,7 +2489375,7 @@
       "Old man: Your journey is made by who travels with you. Be kind along the way, young one."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "HAUOLI_CITY",
      10
@@ -2489470,7 +2489470,7 @@
       "Old man: Some advice: against tough foes, don't be shy about using items."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "HAUOLI_CITY",
      15
@@ -2489762,7 +2489762,7 @@
       "Old man: Hau'oli keeps grass patches in town so Pokemon can live here too. Ilima keeps the gates neat."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "HAUOLI_CITY",
      11
@@ -2492118,7 +2492118,7 @@
         "Old man: A journey's good for kids - but my boy ran off without a word! I tried scolding him and he beat me."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "ALOLA_R2_ROOM_49",
        1
@@ -2496038,7 +2496038,7 @@
       "Old man: Heahea was founded by Trainers who had traveled Kanto and Johto long ago."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "HEAHEA_CITY",
      12
@@ -2496211,7 +2496211,7 @@
         "Old man: Plenty of Pokemon in the sea, they say. How many in the whole world, I wonder?"
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "HEAHEA_ROOM_123",
        1
@@ -2498082,7 +2498082,7 @@
    {
     "text": "Old man",
     "action": "EVENT",
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "condition": [
      "world:alola_side:buyer_here"
     ],
@@ -2498228,7 +2498228,7 @@
       "Old man: Before this town existed, herds of people and Tauros roamed the plains together."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "PANIOLA_TOWN",
      10
@@ -2498663,7 +2498663,7 @@
         "Old man: Paniola's a small town. We get by sharing the work with our Pokemon."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "PANIOLA_ROOM_162",
        8
@@ -2499106,7 +2499106,7 @@
         "battle": {
          "name": "Pokemon Breeder Wesley",
          "class": "POKEMON_BREEDER",
-         "sprite": "pt_breeder_m.png",
+         "sprite": "b2_breeder.png",
          "team": [
           128
          ],
@@ -2499563,7 +2499563,7 @@
         "Old man: Totem Pokemon hit hard. Prepare well with TMs and healing items!"
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "ALOLA_R5_ROOM_163",
        1
@@ -2500909,7 +2500909,7 @@
       "Old man: The Battle Royal copies how the four island guardians battle to settle who's strongest."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "ROYAL_AVENUE",
      23
@@ -2504185,7 +2504185,7 @@
       "Old man: Memorial Hill was built in the shadow of Tapu Lele's ruins, so the dead rest in peace."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "ALOLA_ROUTE_9",
      1
@@ -2504746,7 +2504746,7 @@
       "Old man: Past town are Memorial Hill and the Ruins of Life. The old kings of Alola feel close there."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "KONIKONI_CITY",
      16
@@ -2505084,7 +2505084,7 @@
         "Old man: Everything in our lives ties back to our Pokemon. So Kahuna Hala teaches."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "KONIKONI_ROOM_161",
        11
@@ -2505153,7 +2505153,7 @@
         "Old man: No old-style clothes to match my Oranguru... Maybe I'll just buy something useful."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "KONIKONI_ROOM_144",
        4
@@ -2507940,7 +2507940,7 @@
       "Old man: Sandygast hardens up nicely when you give it some Fresh Water."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "HANO_BEACH",
      19
@@ -2514261,7 +2514261,7 @@
       "Old man: Hey, whippersnapper! You never know who you'll meet when you link up with Trainers nearby."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "MALIE_CITY",
      25
@@ -2514694,7 +2514694,7 @@
         "Old man: Read a few awful books and you learn to spot the good ones!"
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "MALIE_ROOM_225",
        3
@@ -2514975,7 +2514975,7 @@
         "Old man: Lanakila means victory. A fitting name for that peak."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "MALIE_ROOM_231",
        3
@@ -2522957,7 +2522957,7 @@
         "Old man: Team Skull grew out of a group round an old kahuna. It fell apart after they got beaten."
        ]
       },
-      "_look": "sheet:b2_c28.png",
+      "_look": "sheet:b2_c25.png",
       "_file_person": [
        "ALOLA_R13_ROOM_249",
        2
@@ -2523784,7 +2523784,7 @@
       "Old man: The tapu came here to guard Mount Lanakila, so close to sun and moon. That's how the village got its name."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "TAPU_VILLAGE",
      2
@@ -2534271,7 +2534271,7 @@
       "Old man: Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "LAKE_SUNNE_1",
      1
@@ -2534782,7 +2534782,7 @@
       "Old man: Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
      ]
     },
-    "_look": "sheet:b2_c28.png",
+    "_look": "sheet:b2_c25.png",
     "_file_person": [
      "LAKE_MOONE_1",
      1
@@ -2535556,7 +2535556,7 @@
       {
        "text": "Draco Meteor tutor",
        "action": "EVENT",
-       "_look": "sheet:b2_c28.png",
+       "_look": "sheet:b2_c25.png",
        "event": {
         "lines": [
          "Tutor: Draco Meteor - the ultimate Dragon move, for a Dragon-type that loves you."
@@ -2545112,7 +2545112,7 @@
         "battle": {
          "name": "Team Plasma Ghetsis",
          "class": "PLASMA_BOSS",
-         "sprite": "ghetsis.png",
+         "sprite": "b2_ghetsis.png",
          "team": [
           563,
           626,
@@ -2545185,7 +2545185,7 @@
         "battle": {
          "name": "Team Plasma Ghetsis",
          "class": "PLASMA_BOSS",
-         "sprite": "ghetsis.png",
+         "sprite": "b2_ghetsis.png",
          "team": [
           563,
           626,
