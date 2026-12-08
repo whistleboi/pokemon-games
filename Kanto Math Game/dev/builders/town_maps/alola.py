@@ -1320,7 +1320,7 @@ _PADDOCK = {
              condition=["al_ride_stoutland"])],
     1: [{"text": "Pokemon Breeder Wesley", "action": "EVENT", "_look": "sheet:kx_breeder_m.png", "condition": ["not:al_paddock_tauros"],
          "event": {"lines": ["Wesley: My Tauros wants a fight - and so do I! Let's go!"], "flag": "al_paddock_tauros",
-                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "pt_breeder_m.png", [128], [15], None,
+                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "b2_breeder.png", [128], [15], None,
                                          "Wesley: Whoa! You tamed that charge! Take this Scope Lens."),
                                   rewards={"balls": 2, "SCOPE_LENS": 1})}},
         _say("Pokemon Breeder Wesley", "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits.",

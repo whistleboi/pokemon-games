@@ -2499106,7 +2499106,7 @@
         "battle": {
          "name": "Pokemon Breeder Wesley",
          "class": "POKEMON_BREEDER",
-         "sprite": "pt_breeder_m.png",
+         "sprite": "b2_breeder.png",
          "team": [
           128
          ],
