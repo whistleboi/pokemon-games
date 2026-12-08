@@ -17,6 +17,7 @@ Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes an
 import math
 
 TURN = 0.16   # (how far the camera swings toward behind you each frame)
+FREE_TURN = 0.3   # (free movement's smooth turning: the camera keeps up closer behind the way you head - free_move, 12-07)
 
 
 def fixed(game, area_key, indoor=False):
@@ -55,9 +56,12 @@ def goal(face):
 
 def yaw(state, face, snap=False):
     """The camera's yaw now, swung a step from where it was toward behind face (kept on state._tp_yaw)."""
-    g = goal(face)
+    fh = getattr(state, "_fh", None)   # (free movement on a route: the way you head, any angle - src/world/free_move.py;
+    if fh is not None and tuple(face or ()) != getattr(state, "_fh_face", None):   #  turned since by a tile step: that way)
+        fh = None
+    g = fh if fh is not None else goal(face)
     cur = getattr(state, "_tp_yaw", None)
-    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * TURN
+    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * (FREE_TURN if fh is not None else TURN)
     state._tp_yaw = cur
     return cur
 

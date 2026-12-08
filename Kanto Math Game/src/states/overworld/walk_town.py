@@ -1132,6 +1132,51 @@ class WalkTownState(TownWalkUps, CityState):
         self._key_face = None
         return self._step_tile(dx, dy)
 
+    # ---------------------------------------------------------------- free movement (src/world/free_move.py, 12-07: Kalos first)
+    def _fm_here(self):
+        return tuple(self.player)
+
+    def _fm_fixed(self):
+        return self._tp_fixed()
+
+    def _fm_fast(self):
+        return self._may_run() or self._may_skate()
+
+    def _fm_keys(self):
+        return KEYS
+
+    def _fm_step_frames(self):
+        return STEP
+
+    def _fm_step(self, dx, dy):
+        if self._busy():
+            return
+        self._key_face = None
+        return self._step_tile(dx, dy)
+
+    def _fm_plain(self, dx, dy):
+        """The neighbouring tile (dx, dy) is plain open ground, walked over freely: no door, way out, sign, person, bar, warp
+        pad, bridge, ledge, ice, cracked rock, counter, pit or level edge (as _diag_ok's tiles)."""
+        x, y = self.player
+        here, q = (x, y), (x + dx, y + dy)
+        if getattr(self, "turnstiles", None) or getattr(self, "cocoons", None) or getattr(self, "_slide", None) or getattr(self, "gusts", None):
+            return False
+        spans = getattr(self, "bridge", None) or {}
+        if here in spans or q in spans:
+            return False
+        if not (0 <= q[0] < self.w and 0 <= q[1] < self.h) or not self._open(q):
+            return False
+        if q in self.exits or q in self.doors or q in self.signs or q in self._people() or q in getattr(self, "barred", {}) \
+                or q in getattr(self, "links", {}):
+            return False
+        grid = getattr(self, "grid", None)
+        if grid and q[1] < len(grid) and q[0] < len(grid[q[1]]):
+            from src.dungeon import art as _art
+            ch = grid[q[1]][q[0]]
+            if ch in "%0279$/m3456" or ch in _art.LEDGES or ch in ((getattr(self, "pits", None) or {}).get("chars", "") if getattr(self, "pits", None) else ""):
+                return False
+        return not self._level_edge(here, q)
+
     def _tp_fixed(self):
         """True here if the live camera stays looking north (a room, a town - third_cam.fixed, 12-06)."""
         from src.world import third_cam
@@ -2020,6 +2065,8 @@ class WalkTownState(TownWalkUps, CityState):
                 if e.key in KEYS:
                     self.walk_goal = None
                     self._tp_hold = None   # (a new press: its way from where you face now)
+                    if __import__("src.world.free_move", fromlist=["on"]).on(self):
+                        continue   # (free movement: the held arrows walk you each frame - update)
                     from src.world import third_cam as _tc   # (two arrows held: the diagonal, 12-06)
                     self.step(*(_tc.screen_way(KEYS, KEYS[e.key]) if self._live() else KEYS[e.key]), by_key=True)
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
@@ -2116,12 +2163,20 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import gusts as _gusts
             if _gusts.tick(self):
                 return
+        from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
+        _free = _fm.on(self)
+        if not _free:
+            _fm.off(self)
         if self.anim > 0:
             self.anim = max(0, self.anim - (2 if self._may_run() or self._may_skate() else 1))   # (Shift held: running, Jordan 11-14;
             #  Kalos's Roller Skates: always, 11-29)
-            return
+            if not (_free and _fm.gliding(self)):   # (walked onto freely: the step's frames are only your legs and your Pokemon)
+                return
         if getattr(self, "_slide", None) and not self._busy():   # (on ice: on you slide, the keys can't stop you)
             return self._slide_on()
+        if _free and not self._busy() and _fm.tick(self):
+            self.walk_goal = None
+            return
         if not self._busy():  # held down: keep walking (a key), or keep heading for the finger
             way = held_way(KEYS)
             if way and self._live():   # (two arrows held: the diagonal, 12-06)
@@ -2881,7 +2936,8 @@ class WalkTownState(TownWalkUps, CityState):
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         fx, fy = self.anim_from
         tx, ty = self.player
-        return fx + (tx - fx) * k, fy + (ty - fy) * k
+        from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
+        return _fm.feet(self, fx + (tx - fx) * k, fy + (ty - fy) * k, self.player, self.anim, self.anim_from, STEP)
 
     def _live_cam(self):
         """Black 2's camera for this place, following you: [pitch, distance, fov, look offset x y z, (centre x, z)]."""
