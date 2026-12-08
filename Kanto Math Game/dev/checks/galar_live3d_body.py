@@ -6,6 +6,7 @@
 # towns (third_cam.fixed, main 88de14f92). Screenshots: dev/checks/out/galar_<place>_<n|e|s|w>.png (towns: _n only). Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_live3d
 import json
+import os
 import math
 import numpy as _np
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
@@ -56,8 +57,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("ROUTE_1", "route1"), ("WEDGEHURST"
     _bad = []
     for _wn, _f in (_WAYS.items() if _key not in _TOWNS else [("n", (0, -1))]):
         _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, _t3.goal(_f), zone=_l3.zone_cam(_cams.get(_key), _x + 0.5, _y + 0.5))
-        _pic = _sc.render((640, 360), _cam)
-        pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")
+        _pic = _sc.render((640, 360), _cam, backdrop=False)   # (12-07: the flat sky colour, so the count below still sees
+        pygame.image.save(_pic, f"dev/checks/out/galar_{_nm}_{_wn}.png")   #  sky through a gap - the sky picture would hide it)
         _a = pygame.surfarray.array3d(_pic)[:, 360 * 45 // 100:].reshape(-1, 3)   # (the ground round you; sky past the horizon is meant)
         _sky = float(((_np.abs(_a - _np.array([150, 190, 235])).sum(1) < 30) | (_np.abs(_a - _np.array(_l3.GAP)).sum(1) < 12)).mean())
         if _sky > _SKY_MAX.get(_key, 0.1):
@@ -270,5 +271,29 @@ for _key, _nm in (("POSTWICK", "postwick"), ("HULBURY", "hulbury"), ("ROUTE_1", 
     pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0, zone=_z)), f"dev/checks/out/galar_cam_{_nm}.png")
     pygame.image.save(_sc.render((640, 360), _l3.play_cam(_x + 0.5, _py, _y + 0.5, _sc, 0.0)), f"dev/checks/out/galar_cam_{_nm}_old.png")
     print(f"   ({_key} at {(_x, _y)}: {_z})")
+
+# (12-07, World Brain's sky batch: Shield's own field sky behind the 3D view - its sky dome's cloud ring (skybox.gfpak) on the
+#  day colours most field areas share (lightpreset.gfpak), baked to assets/sw_3d/_sky.png by galar_rom_tools/swsky.py)
+_skyp = os.path.join("assets", "sw_3d", "_sky.png")
+_skyi = pygame.image.load(_skyp) if os.path.exists(_skyp) else None
+_top = [tuple(_skyi.get_at((x, 8)))[:3] for x in range(0, 2048, 64)] if _skyi else []
+_hz = [tuple(_skyi.get_at((x, 470)))[:3] for x in range(0, 2048, 64)] if _skyi else []
+check(_skyi is not None and _skyi.get_size() == (2048, 512) and all(p[2] > 200 and p[2] > p[0] + 150 for p in _top)
+      and all(min(p) > 150 for p in _hz),
+      f"Galar's sky picture: Shield's blue crown over a pale haze below the horizon ({_top[:1]}, {_hz[:1]})")
+_ring = [tuple(_skyi.get_at((x, y)))[:3] for x in range(0, 2048, 8) for y in range(280, 420, 6)] if _skyi else []
+_cl = [p for p in _ring if max(p) - min(p) < 40 and min(p) > 120]
+check(len(_cl) > len(_ring) // 10, f"its cloud ring round the horizon (the game's cloud01, 7 times round): {len(_cl)} / {len(_ring)} cloud")
+for _key, _nm in (("WILD_AREA_SOUTH", "wild_south"), ("POSTWICK", "postwick")):
+    _gm = _geo[_key]; _sc = _scene(_gm)
+    _open_t = [(x, y) for y, r in enumerate(_gm["rows"]) for x, c in enumerate(r) if c == "."]
+    _x, _y = min(_open_t, key=lambda p: (p[0] - _gm["w"] / 2) ** 2 + (p[1] - _gm["h"] / 2) ** 2)
+    _cam = _l3.play_cam(_x + 0.5, float(_sc.bdhc[_y, _x, 0]), _y + 0.5, _sc, 0.0, zone=_l3.zone_cam(_cams.get(_key), _x + 0.5, _y + 0.5))
+    _pic = _sc.render((640, 360), _cam)
+    pygame.image.save(_pic, f"dev/checks/out/galar_sky_{_nm}.png")
+    _px = [tuple(_pic.get_at((x, y)))[:3] for x in range(0, 640, 8) for y in range(0, 60, 4)]
+    _flatpx = [tuple(_sc.render((96, 64), _cam, backdrop=False).get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 10, 2)]
+    check(bool(_sc.sky_pic) and (150, 190, 235) not in _px and (150, 190, 235) in _flatpx,
+          f"{_key}: the sky picture behind the scene, the flat colour only with backdrop=False (edge tests)")
 
 print(f"\n##### {len(fails)} failures")
