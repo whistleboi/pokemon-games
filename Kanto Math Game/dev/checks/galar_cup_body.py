@@ -45,6 +45,9 @@ sw = dict(cup.roster(g))
 check("Bea" in sw and "Allister" not in sw and cup.entry(g, "Hop")["team"][-1]["id"] == 889,
       "Sword: Bea instead of Allister, Hop's Zamazenta")
 F.pop("galar_version")
+pics = [cup.entry(g, n)["sprite"] for n, s in cup.roster(g) if not s]
+check(len(set(pics)) == 15 and all(p.startswith("gc_") and os.path.exists(os.path.join(g.assets.assets_dir, "sprites", "trainers", p))
+                                   for p in pics), "the 15 Challengers: each one's own picture (Shield's battle models)")
 
 print("2) the desk")
 said = []
@@ -199,6 +202,17 @@ check(won >= 50000, f"prize money: ${won:,} (the receptionist's $50,000-100,000,
 check(story.inventory.get("WISHING_PIECE", 0) == inv0.get("WISHING_PIECE", 0) + 1, "the day's first win: the Ball Guy's Wishing Piece")
 
 print("5) a lost run")
+F["gl_cup_run"] = {"round": 1, "opponents": ["Yue", "Kent", "Leon"]}
+cup.start_battle(g, F["gl_cup_run"])
+intro = g.current_state
+for _ in range(45):   # (the opening: the Challenger's picture comes in)
+    intro.update()
+intro.draw()
+pygame.image.save(g.screen, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "galar_cup_yue.png"))
+b = _to_battle()
+check(b is not None and b.trainer_name == "Yue", "  (a Challenger's battle opening: dev/checks/out/galar_cup_yue.png)")
+F.pop("gl_cup_run", None)   # (left there: on to the lost run)
+home = CityState(g); g.states["city"] = home; g.change_state(home)
 cup.begin(g)
 b = _to_battle()
 mew.current_hp = 1   # (the heal after it shows)
