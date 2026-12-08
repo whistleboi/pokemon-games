@@ -327,7 +327,11 @@ class Pokemon:
     def stat_value(self, stat_name, level=None):
         """The actual stat at a level, as in the games: floor((2 x Base + IV + EV/4) x Lv / 100) + 5."""
         lv = self.level if level is None else level
-        return int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
+        value = int((2 * self.get_stat(stat_name) + self.iv(stat_name) + self.ev(stat_name) // 4) * lv / 100) + 5
+        if getattr(self, "mint", None):   # (a Mint's nature, Paldea 12-07: items.NATURE_STATS)
+            from src.pokemon import items as _items
+            value = int(value * _items.nature_mult(self, self.IV_ALIASES.get(stat_name.upper(), stat_name.upper())))
+        return value
 
     def cure_status(self):
         """Clear burn/paralysis/poison/sleep/freeze (Pokemon Center, whiteout, Full Heal)."""

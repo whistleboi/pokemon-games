@@ -1736,7 +1736,7 @@ class StoryManager:
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "evs": dict(getattr(p, "evs", None) or {}),
-            "ability_slot": getattr(p, "ability_slot", 0), "gender": getattr(p, "gender", "?"),
+            "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None), "gender": getattr(p, "gender", "?"),
             "is_egg": bool(getattr(p, "is_egg", False)), "egg_steps": getattr(p, "egg_steps", 0),
             "tera_type": getattr(p, "tera_type", None), "held_item": getattr(p, "held_item", None),
             "pp": dict(getattr(p, "pp", None) or {}), "pp_ups": dict(getattr(p, "pp_ups", None) or {}),
@@ -1772,6 +1772,8 @@ class StoryManager:
         if p_data.get("size") is not None:   # (an older save's Pokemon: the size rolled as it loads, then kept)
             pokemon.size = int(p_data["size"])
         pokemon.alpha = bool(p_data.get("alpha", False))
+        if p_data.get("mint"):   # (a Mint's nature: items.NATURE_STATS)
+            pokemon.mint = p_data["mint"]
         if "ability_slot" in p_data:  # (older saves: the slot rolled when it loads, then kept)
             pokemon.ability_slot = p_data["ability_slot"]
         if p_data.get("gender", "?") != "?":

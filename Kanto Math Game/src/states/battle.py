@@ -1902,7 +1902,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 and random.uniform(0, 100) >= acc * self.acc_mult(attacker, defender) \
                 * self.ability_acc_mult(attacker, defender, d) * self.held_acc_mult(attacker, defender) \
                 * self.mv_acc_mult(attacker, defender, name, d):
-            return 0, lines + [f"{att_label}'s attack missed!"] + self.mv_missed(attacker, defender, name, d, att_label), False
+            return 0, lines + [f"{att_label}'s attack missed!"] + self.mv_missed(attacker, defender, name, d, att_label) \
+                + self.held_missed(attacker), False   # (a Blunder Policy)
         if (defender is self.player_pokemon and attacker is not defender and name not in movelib.WEATHER_MOVES
                 and affection.evades(defender)):
             return 0, lines + [affection.EVADE_TEXT.format(n=def_label)], False
@@ -2005,7 +2006,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if powers:
             hits = len(powers)
         else:
-            hits = d["max_hits"] if d.get("max_hits") and self.ab(attacker) == "SKILLLINK" else self._hit_count(d)
+            hits = d["max_hits"] if d.get("max_hits") and self.ab(attacker) == "SKILLLINK" \
+                else self.held_hit_count(attacker, d, self._hit_count(d))   # (Loaded Dice)
         damage, crit_any, landed = 0, False, 0
         berry_half, berry_lines = self.held_resist_berry(attacker, defender, d, eff)  # (Occa, Passho, Wacan...)
         lines += berry_lines
@@ -2019,7 +2021,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     and random.uniform(0, 100) >= acc * self.acc_mult(attacker, defender) \
                     * self.ability_acc_mult(attacker, defender, d) * self.held_acc_mult(attacker, defender):
                 self._cur_move = None
-                return 0, lines + [f"{att_label}'s attack missed!"], False
+                return 0, lines + [f"{att_label}'s attack missed!"] + self.held_missed(attacker), False
             power = powers[i] if powers else d["power"]
             dmg = self._calculate_damage(attacker, defender, power, eff, weather_mult,
                                          category=d.get("category") or "PHYSICAL", move_type=d["type"],
@@ -2076,7 +2078,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._adjust_hp(attacker, amount if drain > 0 else -amount)
             lines.append(f"{def_label} had its energy drained!" if drain > 0
                          else f"{att_label} is damaged by recoil!")
-        lines += self.held_after_hit(attacker, defender, name, damage, defender_hp)  # (Rocky Helmet, Shell Bell)
+        lines += self.held_after_hit(attacker, defender, name, damage, defender_hp, eff)  # (Rocky Helmet, Shell Bell, Weakness Policy)
         if weather_mult == 0:
             lines.append(self.FIZZLE_TEXT.get(self.weather, "But it failed!"))
         else:

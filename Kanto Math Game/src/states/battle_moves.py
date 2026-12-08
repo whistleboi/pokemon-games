@@ -706,7 +706,7 @@ class MoveMechanics:
                 lines.append(f"It broke through {def_label}'s protection!")
             return False, lines
         lines.append(f"{def_label} protected itself!")
-        contact = "contact" in self._flags(name) and self.ab(attacker) != "LONGREACH"
+        contact = self.held_makes_contact(attacker, name) and self.ab(attacker) != "LONGREACH"
         shield = kind if isinstance(kind, str) else "PROTECT"
         if contact and d.get("category") != "STATUS" or (contact and shield == "SPIKY-SHIELD"):
             if shield == "KINGS-SHIELD" and d.get("category") != "STATUS":
@@ -891,7 +891,7 @@ class MoveMechanics:
             gone = "FIRE" if name == "BURN-UP" else "ELECTRIC"
             self._set_types(attacker, [x for x in attacker.types if x != gone] or ["???"])
             lines.append(f"{att_label} burned itself out!" if name == "BURN-UP" else f"{att_label} used up all its electricity!")
-        if name == "CORE-ENFORCER" and survives and self._moved(defender):
+        if name == "CORE-ENFORCER" and survives and self._moved(defender) and not self.held_ability_shield(defender):
             fv["ability"] = "NONE"
             lines.append(f"{def_label}'s Ability was suppressed!")
         if name == "THROAT-CHOP" and survives:
@@ -1697,6 +1697,9 @@ class MoveMechanics:
                  "ASONESPECTRIER", "GULPMISSILE", "ZENMODE"}
         a, b = self.ab(attacker), self.ab(defender)
         v, fv = self.vol(attacker), self.vol(defender)
+        if (name in ("SKILL-SWAP", "ENTRAINMENT", "SIMPLE-BEAM", "WORRY-SEED", "GASTRO-ACID") and self.held_ability_shield(defender)) \
+                or (name in ("SKILL-SWAP", "ROLE-PLAY", "DOODLE") and self.held_ability_shield(attacker)):
+            return [f"The Ability Shield protects its holder's Ability!"]
         if name == "SKILL-SWAP":
             if not a or not b or a in fixed or b in fixed or a in ("WONDERGUARD",) or b in ("WONDERGUARD",):
                 return [FAIL]

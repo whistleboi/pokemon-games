@@ -2493296,19 +2493296,19 @@
    "Ace Trainer Makana"
   ],
   "moves": {
-   "37,46": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "14,30": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "28,40": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "37,46": {
+    "m": "face",
+    "d": "l",
     "s": 3
    },
    "38,58": {
@@ -2497856,7 +2497856,7 @@
    "ccccc....cccc...c\"\"\"cccccc....cccc....cccccccc",
    "cccc....ccc....c\"\"\"ccccccc...\"\"\".......ccccccc",
    "cccc....cc....c\"\"\"\"cccccccc\"\"\"\"\"\".............",
-   "cccc....X...c..\"\"\"cccccccc\"\"\"\"\"\"....X.....X...",
+   "cccc.X......c..\"\"\"cccccccc\"\"\"\"\"\"....X.....X...",
    "ccccc.....cc....cccccccccc\"\"\"\"\"\"\".............",
    "ccccc.....ccc..N.ccccccccc.\"\"\"\"\"\".............",
    "ccccc...cccccccccccccccccc..\"\"\"ccc\"\"\"\"...ccccc",
@@ -2498009,14 +2498009,9 @@
    "Collector Bryan"
   ],
   "moves": {
-   "18,20": {
+   "5,6": {
     "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "25,26": {
-    "m": "face",
-    "d": "l",
+    "d": "r",
     "s": 3
    },
    "36,6": {
@@ -2498029,9 +2498024,14 @@
     "d": "l",
     "s": 3
    },
-   "8,6": {
+   "18,20": {
     "m": "face",
-    "d": "r",
+    "d": "l",
+    "s": 3
+   },
+   "25,26": {
+    "m": "face",
+    "d": "l",
     "s": 3
    }
   },
@@ -2499294,24 +2499294,24 @@
    "Gentleman Gerald"
   ],
   "moves": {
-   "12,27": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
    "20,25": {
     "m": "face",
     "d": "l",
     "s": 3
    },
-   "45,36": {
+   "12,27": {
     "m": "face",
-    "d": "u",
+    "d": "d",
     "s": 3
    },
    "38,27": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "45,36": {
+    "m": "face",
+    "d": "u",
     "s": 3
    }
   },
@@ -2499340,9 +2499340,9 @@
    "ccccccccccccccccccccccc.ccccccccccccccccccccc\"\"\"\"........ccccccccccccccccccccccccc",
    "ccccc......ccccccccccc...ADAcccccccccccccccc\"\"\"\"\"........cccccc.cccccccccccccccccc",
    "ccccc........................ccccccccccccccc\"\"\"\"cc......cccc.......ccccccccccccccc",
-   "cccccc......X.................ccccccccccccc\"\"\"\"cccc.....cccc...........ccccccccccc",
-   "cccccccc....X....f................cccccccc\"\"\"cccccc.....cc....c.Xc.......ccccccccc",
-   "ccccccccccc.........................ccccc..\"\"cccccc............cXcN.c...cccccccccc",
+   "cccccc........................ccccccccccccc\"\"\"\"cccc.....cccc...XX......ccccccccccc",
+   "cccccccc.......X.f................cccccccc\"\"\"cccccc.....cc....c..c.......ccccccccc",
+   "ccccccccccc....X....................ccccc..\"\"cccccc............c.cN.c...cccccccccc",
    "cccccccccccccccccccc.....cc................\"ccccccc.......c.c...\".cccc......cccccc",
    "cccccccccccccccccccc..cccccccc..............ccccccc....ccccccc..\"\"\"cc........ccccc",
    "ccccccccccccccccccc...cccccccccc............ccccccc...Xcccccccc\"\"\"\"\"c...X.....cccc",
@@ -2499806,23 +2499806,38 @@
    }
   ],
   "trainer_spots": [
+   "Rising Star Justin",
+   "Rising Star Lauren",
    "Preschooler Isa",
    "Preschooler Nico",
-   "Rising Star Lauren",
-   "Rising Star Justin",
    "Pokemon Breeder Yuka",
    "Pokemon Breeder Cory",
    "Trial Guide Bronson"
   ],
   "moves": {
-   "12,15": {
+   "75,30": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "15,16": {
     "m": "face",
     "d": "r",
     "s": 3
    },
-   "12,16": {
+   "15,17": {
     "m": "face",
     "d": "r",
+    "s": 3
+   },
+   "64,15": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "63,15": {
+    "m": "face",
+    "d": "d",
     "s": 3
    },
    "54,20": {
@@ -2499830,24 +2499845,9 @@
     "d": "d",
     "s": 3
    },
-   "64,16": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "64,17": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "72,20": {
     "m": "face",
     "d": "l",
-    "s": 3
-   },
-   "75,30": {
-    "m": "face",
-    "d": "u",
     "s": 3
    }
   },
@@ -2500672,12 +2500672,7 @@
   "moves": {
    "48,21": {
     "m": "face",
-    "d": "r",
-    "s": 3
-   },
-   "52,28": {
-    "m": "face",
-    "d": "l",
+    "d": "d",
     "s": 3
    },
    "40,39": {
@@ -2500693,6 +2500688,11 @@
    "37,99": {
     "m": "face",
     "d": "u",
+    "s": 3
+   },
+   "52,28": {
+    "m": "face",
+    "d": "l",
     "s": 3
    }
   },
@@ -2503721,11 +2503721,6 @@
    "Sightseer Mariah"
   ],
   "moves": {
-   "40,63": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "72,18": {
     "m": "face",
     "d": "d",
@@ -2503734,6 +2503729,11 @@
    "70,30": {
     "m": "face",
     "d": "u",
+    "s": 3
+   },
+   "40,63": {
+    "m": "face",
+    "d": "l",
     "s": 3
    }
   },
@@ -2503775,9 +2503775,9 @@
    "cccccccccccccccc...ccccccccccccccccccccc...ccccccc......................cc.....ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc...ccccccccccccccccccccc...ccccccc...................cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc...ccccccccccccccccccccc...ccccccc..cc.....c.cccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc....cccccccccccccc...ccc...ccccccc..cc...cccccccccccccccccccccc..c...cccccXccccccccccccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccc...ccc...ccccccc..cc...cccccccccccccccccccccc..c...ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc....cccccccccccc..c........ccccccc..cccccccccccccccccccccccccccc.cc...ccc.Nccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc.............X............ccccccccccccccccccccccccccccccccccccc..cc....c..ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.............X............ccccccccccccccccccccccccccccccccccccc..cc....cX.ccccccccccccccccccccccccccccc",
    "ccccccccccccccccc.....N.N..................ccccccccccccccccccccccccccccccccccccc..ccc...c..ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccc.ccc...cc.ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.......cccc....ccccccccccccccccccccccccccccccccccccc..cc...c..ccccccccccccccccccccccccccccc",
@@ -2504123,16 +2504123,11 @@
    }
   ],
   "trainer_spots": [
-   "Worker Frank",
    "Worker Vaclav",
+   "Worker Frank",
    "Worker Jeff"
   ],
   "moves": {
-   "90,32": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "55,45": {
     "m": "face",
     "d": "r",
@@ -2504141,6 +2504136,11 @@
    "30,34": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "89,34": {
+    "m": "face",
+    "d": "u",
     "s": 3
    }
   }
@@ -2504531,14 +2504531,14 @@
    "Fisherman Mike"
   ],
   "moves": {
-   "36,36": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
    "25,52": {
     "m": "face",
     "d": "r",
+    "s": 3
+   },
+   "36,36": {
+    "m": "face",
+    "d": "d",
     "s": 3
    }
   }
@@ -2505932,8 +2505932,8 @@
    "cccccccccc.....c.cc.......cc.c.....ccccccc.>",
    "ccccccccc......c...........N.c.............>",
    "ccccccccc......cccc..ccccccccc.....N..N....>",
-   "....cccc.......c.cc..cc....................>",
-   "...............c.........X.................>",
+   "....cccc.......c.cc..cc..X.................>",
+   "...............c...........................>",
    ".....e................cccccccccc..cc.......>",
    "...............ccccccccccccccccccccccccccccc",
    "c..............ccccccccccccccccccccccccccccc",
@@ -2506126,11 +2506126,6 @@
    "Punk Girl Melissa"
   ],
   "moves": {
-   "10,18": {
-    "m": "face",
-    "d": "r",
-    "s": 3
-   },
    "20,10": {
     "m": "face",
     "d": "d",
@@ -2506141,9 +2506136,14 @@
     "d": "l",
     "s": 3
    },
-   "25,23": {
+   "10,18": {
     "m": "face",
-    "d": "u",
+    "d": "r",
+    "s": 3
+   },
+   "25,22": {
+    "m": "face",
+    "d": "d",
     "s": 3
    }
   },
@@ -2506360,7 +2506360,7 @@
    },
    "20,24": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 3
    }
   },
@@ -2511442,14 +2511442,14 @@
    "cccccccccccccccccccccccccccccccccc\"\"c...........c.........c..Nc....\"\"\"\"\"..........ccc\"\"\"\"\"ccccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c......ccc.....c..c\"\"..ccccc.....ccccc\"\"\"\".cccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c...............cc.....ccccc.....ccccc\"\"\"\"..ccccccccccccccc...ccccccc",
-   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc.......................................\"\"\"....cccccc.ccccccc..ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc.......................................\"\"\"....ccccccXccccccc..ccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\".....X........................................................AD....ccccc...cccccc",
    "ccccccccccccccccccccccccccccccc.\"\"......................................................................cccc...cccccc",
    "ccccccccccccccccccccccccccccccccc.....................................X........................................cccccc",
    "cccccccccccccccccccccccccccccccccc.........................................................N...................cccccc",
    "ccccccccccccccccccccccccccccccccc...................X...........................................................ccccc",
    "cccccccccccccccccccccccccccccccc..............................................................................c..cccc",
-   "ccccccccccccccccccccccccccccccc.........................\"....\"......................................X............cccc",
+   "ccccccccccccccccccccccccccccccc.........................\"....\"...................................................cccc",
    "cccccccccccccccccccccccccccccc...................cccccc.\"\"\"\"\"\"..cccccccccccccccccccccccc..........................ccc",
    "cccccccccccccccccccccccccccccc...........ccccccccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc.cc....................ccc",
    "ccccccccccccccccccccccccccccc..........ccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc.................ccc",
@@ -2512520,16 +2512520,21 @@
   ],
   "split": true,
   "trainer_spots": [
+   "Scientist Tyrone",
    "Rising Star Nicki",
    "Backpacker Kiana",
    "Rising Star Mikey",
-   "Scientist Tyrone",
    "Ace Trainer Eileen",
    "Preschooler Kaleb",
    "Golfer Maile",
    "Golfer Alan"
   ],
   "moves": {
+   "40,10": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
    "70,12": {
     "m": "face",
     "d": "l",
@@ -2512540,14 +2512545,14 @@
     "d": "d",
     "s": 3
    },
-   "40,10": {
+   "100,9": {
     "m": "face",
-    "d": "r",
+    "d": "d",
     "s": 3
    },
-   "100,16": {
+   "108,24": {
     "m": "face",
-    "d": "l",
+    "d": "u",
     "s": 3
    },
    "24,30": {
@@ -2512563,11 +2512568,6 @@
    "36,62": {
     "m": "face",
     "d": "l",
-    "s": 3
-   },
-   "108,24": {
-    "m": "face",
-    "d": "u",
     "s": 3
    }
   },
@@ -2516314,9 +2516314,9 @@
    "cccccc\"\"\"\"\"\"\"\"\".....ccccccccccccccc.....................cccccccccccccc\"\"\"\"cccccc",
    "cccccc\"\"\"\"\"\"\"\"......cccccccccccccccc....................cccccccccccccc\"\"\"\"cccccc",
    "cccccc\"\"\"\"\"\"\"\".c....ccccccccccccccc.......................cccccccccccc\"\"\"\"cccccc",
-   "ccccc\"\"\"\"\"\"\"\"\"......ccccccccccccccc.........................cccccccccc\"\"\"\"cccccc",
-   "ccccc\"\"\"\"\"\"\"\".......cccccccccccccc................X........ccccccccccc\"\"\"ccccccc",
-   "ccccc...\"\"..........ccccccccccccc..............cccccX.....cccccccccccc\"\"\"ccccccc",
+   "ccccc\"\"\"\"\"\"\"\"\"......ccccccccccccccc...............X.........cccccccccc\"\"\"\"cccccc",
+   "ccccc\"\"\"\"\"\"\"\".......cccccccccccccc.........................ccccccccccc\"\"\"ccccccc",
+   "ccccc...\"\"..........ccccccccccccc..............ccccc..X...cccccccccccc\"\"\"ccccccc",
    "ccccc..............cccccccccc.X...............ccccccc.....cccccccccccc\"\"\"\"cccccc",
    "cccccc............cccc.cccc..ss..............cccccccc..c.cccccccccccc.\"\"\"\"cccccc",
    "cccccc..............ssss.....ss.............ccccccccccccccccccccccccc.....cccccc",
@@ -2516585,7 +2516585,7 @@
    "Sightseer Mitch"
   ],
   "moves": {
-   "30,50": {
+   "16,30": {
     "m": "face",
     "d": "r",
     "s": 3
@@ -2516595,19 +2516595,19 @@
     "d": "d",
     "s": 3
    },
-   "16,30": {
+   "50,47": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "54,49": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "30,50": {
     "m": "face",
     "d": "r",
-    "s": 3
-   },
-   "50,48": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "52,49": {
-    "m": "face",
-    "d": "l",
     "s": 3
    }
   },
@@ -2516889,14 +2516889,14 @@
    "Police Officer Mitchell"
   ],
   "moves": {
-   "40,52": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "25,40": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "40,52": {
+    "m": "face",
+    "d": "l",
     "s": 3
    },
    "55,55": {
@@ -2516971,8 +2516971,8 @@
    "ccccccccccccccccccccccccccccccccccccccc...................\"\"\"\"\"\"\"\"cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.............c...\"\"\"\"\"\"\"\"\"cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.............c\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc............cc\"\"\"\"\"\"\"\"\"\"\"\"\".ccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccX...........cccccc\"\"\"\"....c..cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc..X.........cc\"\"\"\"\"\"\"\"\"\"\"\"\".ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc............cccccc\"\"\"\"....c..cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.............cccc\"\"\"\"....c...ccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.............cccc\"\"\".......Nccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.............ccc\"\"\".......ccccccccc",
@@ -2518110,14 +2518110,19 @@
    "Collector Todd"
   ],
   "moves": {
-   "41,57": {
+   "60,50": {
     "m": "face",
-    "d": "l",
+    "d": "d",
+    "s": 3
+   },
+   "43,56": {
+    "m": "face",
+    "d": "d",
     "s": 3
    },
    "38,86": {
     "m": "face",
-    "d": "u",
+    "d": "d",
     "s": 3
    },
    "45,94": {
@@ -2518128,11 +2518133,6 @@
    "55,107": {
     "m": "face",
     "d": "l",
-    "s": 3
-   },
-   "60,50": {
-    "m": "face",
-    "d": "d",
     "s": 3
    }
   },
@@ -2518153,10 +2518153,10 @@
    "ccccccccc\"\"\"\"\"\"....\"\"\"\"\"\"\"\"........ccccccccc...............................cccccc",
    "cccccccccc\"\"\"\"\"....\"\"\"\"\"\"\".........cccc..N.cc...............................ccccc",
    "cccccccccc\"\"\"\"\".....\"\"\"\".....ccc\"\".........cccc...................ccc..........cc",
-   "cccccccccc\"N\"\"\"c............ccc\"\"\"\"\"....ccccc.c................\"\"cccc...........c",
+   "cccccccccc\"N\"\"\"c............ccc\"\"\"\"\"....ccccc.c................\"Xcccc...........c",
    "ccccccccccc\"\"\"\".............cc\"\"\"\"\"\"ccccccc.N..................\"\"\"ccc\"..........c",
    "cccccccccccc\"\"...............c\"\"\"\"\"\"\"\"\"................cccccccc.\"\"\"\"\"\"\"\".........",
-   "ccccccccccccc...N..............\"\"\"\"\"\"\"\"...............cccccccccccX\"\"\"\"\"\"\"\".......",
+   "ccccccccccccc...N..............\"\"\"\"\"\"\"\"...............ccccccccccc\"\"\"\"\"\"\"\"\".......",
    "ccccccccccccccc..c................................X.ccccccccccccccc\"\"\"N\"\"\".....f.",
    "cccccccccccccccccc........c.....................cccccccccccccccccccc\"\"\"\"\"\".......",
    "ccccccccccccccccccccccccccccc.X..............cccccccccccccccccccccccccc\"\"\"....c..",
@@ -2518309,9 +2518309,9 @@
    "Preschooler Hayden"
   ],
   "moves": {
-   "30,15": {
+   "64,9": {
     "m": "face",
-    "d": "r",
+    "d": "d",
     "s": 3
    },
    "50,13": {
@@ -2518319,9 +2518319,9 @@
     "d": "l",
     "s": 3
    },
-   "65,12": {
+   "30,15": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 3
    }
   },
@@ -2518581,6 +2518581,16 @@
    "Swimmer Sara"
   ],
   "moves": {
+   "80,70": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "56,103": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
    "30,18": {
     "m": "face",
     "d": "l",
@@ -2518596,19 +2518606,9 @@
     "d": "l",
     "s": 3
    },
-   "80,70": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "51,90": {
     "m": "face",
     "d": "r",
-    "s": 3
-   },
-   "56,103": {
-    "m": "face",
-    "d": "u",
     "s": 3
    }
   },
@@ -2525049,19 +2525049,19 @@
     "d": "r",
     "s": 3
    },
-   "101,74": {
+   "75,30": {
     "m": "face",
-    "d": "l",
+    "d": "u",
     "s": 3
    },
    "95,66": {
     "m": "face",
-    "d": "d",
+    "d": "u",
     "s": 3
    },
-   "75,30": {
+   "101,74": {
     "m": "face",
-    "d": "u",
+    "d": "l",
     "s": 3
    }
   },
@@ -2525294,7 +2525294,12 @@
   "moves": {
    "70,20": {
     "m": "face",
-    "d": "r",
+    "d": "d",
+    "s": 3
+   },
+   "65,24": {
+    "m": "face",
+    "d": "d",
     "s": 3
    },
    "80,21": {
@@ -2525303,11 +2525308,6 @@
     "s": 3
    },
    "88,26": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "65,24": {
     "m": "face",
     "d": "u",
     "s": 3
@@ -2526694,8 +2526694,8 @@
    "ccccccccccccccccccccccccccccccc......\"\"\"Nc.....ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...ccccccc....ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccX.ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..X.........ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2526891,6 +2526891,11 @@
    "Golfer Dean"
   ],
   "moves": {
+   "34,15": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
    "22,26": {
     "m": "face",
     "d": "d",
@@ -2526901,14 +2526906,9 @@
     "d": "l",
     "s": 3
    },
-   "34,15": {
+   "33,43": {
     "m": "face",
-    "d": "d",
-    "s": 3
-   },
-   "31,44": {
-    "m": "face",
-    "d": "u",
+    "d": "l",
     "s": 3
    }
   },
@@ -2536823,7 +2536823,7 @@
    "ccccsooooocooo......ccccccc\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"cccccc\"\"\"\".........cccccc",
    "ccccsooooooooo......cccccc\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\".cccc\"\"\"\"\".........cccccc",
    "ccccsooooooooo......ccccc\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"......\"\"\"\"c.........cccccc",
-   "cccccsooooooooc......ccc\"\"\".\"\"\"cccc\"\"\"\"\"X\"X.......\"\"cc........cccccc",
+   "cccccsooooooooc......ccc\"\"\".\"\"\"cccc\"\"\"\"\"\"\"........\"\"cc........cccccc",
    "cccccsooooooooc......cc.\"\"..\"\"\"ccccc\"\"\"\"cccc.......ccc........cccccc",
    "cccccsooooooooo...........cc....cccc\"\"\"ccccccc.....cccc..c...ccccccc",
    "cccccsooooooooocc........cccc....c....\"cccccccc\"\"\"\"cccccc......ccccc",
@@ -2536831,9 +2536831,9 @@
    "ccccsoooooooooo.......ccccccccc.......\"\"\"\"ccccc\"\"\"\"\".c..c......ccccc",
    "ccccsooocooooooc...\"\"ccccccccccc.....\"\"\"\"\"\"cccc\"\"\"\"\"........X..ccccc",
    "ccccsooocooooooc.\"\"\"\"\"cccccccccc......\"\"\"\"\"c.N..\"\"\"\"...........ccccc",
-   "cccccsoooooooooc.\"\"\"\"\"\"\"\".....N............c.....\"\"\"...........ccccc",
+   "cccccsoooooooooc.\"\"\"\"\"\"\"\".....N...X.....XX.c.....\"\"\"...........ccccc",
    "ccccccssooooooss.\"\"\"\"\"\"\"...................c......\".............cccc",
-   "ccccccccsssssccccc\"\"\"\"\"............X.....................\"\"\"\"...cccc",
+   "ccccccccsssssccccc\"\"\"\"\"..................................\"\"\"\"...cccc",
    "ccccccccccccccccccc\"\"..............ccccccccccccc........\"\"\"\"\"\"..cccc",
    "ccccccccccccccccccccc...........ccccccccccccccccccccccc.\"\"\"\"\"\"\".cccc",
    "ccccccccccccccccccccccccc....ccccccccccccccccccccccccccc\"\"\"\"\"\"\"..ccc",
@@ -2537104,28 +2537104,33 @@
    "Dancer Julia",
    "Ace Trainer Elwood",
    "Ace Trainer Lindsey",
-   "Black Belt Douglas",
-   "Dancer Cara",
    "Ace Trainer Kekoa",
-   "Cook Fil"
+   "Cook Fil",
+   "Black Belt Douglas",
+   "Dancer Cara"
   ],
   "moves": {
+   "22,14": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
    "30,30": {
     "m": "face",
     "d": "d",
     "s": 3
    },
-   "40,44": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "42,44": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "55,40": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "40,52": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "41,52": {
     "m": "face",
     "d": "d",
     "s": 3
@@ -2537135,12 +2537140,7 @@
     "d": "l",
     "s": 3
    },
-   "35,54": {
-    "m": "face",
-    "d": "u",
-    "s": 3
-   },
-   "22,14": {
+   "34,52": {
     "m": "face",
     "d": "d",
     "s": 3
@@ -2537844,14 +2537844,14 @@
    "Sightseer Jamie"
   ],
   "moves": {
-   "20,25": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
    "10,15": {
     "m": "face",
     "d": "r",
+    "s": 3
+   },
+   "20,25": {
+    "m": "face",
+    "d": "l",
     "s": 3
    }
   },
@@ -2540798,7 +2540798,7 @@
      "cccccccccccc................ccccc........ccccccccccccccccccc",
      "ccccccccccc..............................ccccccccccccccccccc",
      "ccccccccccc.........................cc...ccccccccccccccccccc",
-     "cccccccccc..v.....ccccccc...........cc....cXcccccccccccccccc",
+     "cccccccccc..v.....ccccccc...........cc..X.cccccccccccccccccc",
      "ccccccccc....cccccccccccccccccc...cccc....cccccccccccccccccc",
      "cccccccccc..ccccccccccccccccccc..0ccc.c....cccc...cccccccccc",
      "ccccccccccccccccccccccccccccccc...cX.......cccccN.cccccccccc",
@@ -2540950,14 +2540950,14 @@
       "d": "d",
       "s": 3
      },
-     "35,28": {
+     "40,25": {
       "m": "face",
       "d": "l",
       "s": 3
      },
-     "43,25": {
+     "35,28": {
       "m": "face",
-      "d": "d",
+      "d": "r",
       "s": 3
      }
     },
@@ -2541230,6 +2541230,11 @@
      "Veteran Lynn"
     ],
     "moves": {
+     "42,35": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
      "55,60": {
       "m": "face",
       "d": "u",
@@ -2541238,11 +2541243,6 @@
      "59,82": {
       "m": "face",
       "d": "l",
-      "s": 3
-     },
-     "42,35": {
-      "m": "face",
-      "d": "d",
       "s": 3
      }
     }
@@ -2541612,17 +2541612,17 @@
      "Surfer Joshah"
     ],
     "moves": {
+     "15,46": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
      "30,34": {
       "m": "face",
       "d": "d",
       "s": 3
      },
      "28,45": {
-      "m": "face",
-      "d": "r",
-      "s": 3
-     },
-     "15,46": {
       "m": "face",
       "d": "r",
       "s": 3
@@ -2542106,7 +2542106,27 @@
    "Punk Girl Anna"
   ],
   "moves": {
-   "71,40": {
+   "96,22": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "88,12": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "69,20": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "88,20": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "30,33": {
     "m": "face",
     "d": "l",
     "s": 3
@@ -2542116,27 +2542136,7 @@
     "d": "r",
     "s": 3
    },
-   "88,20": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
-   "96,22": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "30,33": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
-   "88,12": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
-   "69,20": {
+   "71,40": {
     "m": "face",
     "d": "r",
     "s": 3
@@ -2542758,7 +2542758,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccc.\"\"\"\"\"\"\"\"\"\"......\"\"\"\"\"c....cccc....cccccccccccccccccccccc",
-   "ccccc.\"\"\"..c\"\"\".cc....\"\"\"X\"c..N.cccc....cccccccccccccccccccccc",
+   "ccccc.\"\"\"..c\"\"\".cc....\"\"\"\"\"cX.N.cccc....cccccccccccccccccccccc",
    "cccc..cccccccc.ccccc...\"\"\"\"c...N.cccc....ccccccccccccccccccccc",
    "ccccccccccccccccccc....\"\"\"\"c.....cccc.f..ccccccccccccccccccccc",
    "ccccccccccccccccccccccc.\"\"c......ccccc...ccccccccccccccccccccc",
@@ -2542892,7 +2542892,7 @@
    "Firefighter Aiden"
   ],
   "moves": {
-   "25,17": {
+   "28,17": {
     "m": "face",
     "d": "d",
     "s": 3
@@ -2542956,10 +2542956,10 @@
    "cccccc............cccccccccccccc\"\"\"\".......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccc.f...........ccccccccccccc\"\"\"\"cc.........ccccccccccccccccccccccccccccccccccccccccc",
    "cccccc..............ccccccccccc\"\"\"cccccc........cccccccccccccccccccccccccccccccccccccccc",
-   "cccccc.....X..........ccccccccc\"\"\"ccccccc.......cccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....X........X.ccccccccc\"\"\"ccccccc.......cccccccccccccccccccccccccccccccccccccccc",
    "ccccccc..c...............cccc.\"\"\"\"ccccccccc.......cccccccccccccccccccccccccccccccccccccc",
    "cccccccc....c..............c..\"\"\"\"cccccccc.........ccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc..ccX..............ccccccccc........cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc..cc...............ccccccccc........cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc..............ccccccccc........ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc............cccccccc........ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccN.............cccccc......cccccccccccccccccccccccccccccccccccc",
@@ -2542967,12 +2542967,12 @@
    "ccccccccccccccccccccccccccccc...ccc.......ccccc.......c....cccc...Nccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc.......ccccc...........ccc.....cccc....ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc........cccccc.....XN..cc......ccc.......ccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc.........cccccccc......ccc........c..........cccccccc",
-   "ccccccccccccccccccccccccccccccccccccc.......cccccccc.....ccc.....................ccccccc",
-   "cccccccccccccccccccccccccccccccccccccc..X...cccccccc....cccc......................cccccc",
+   "ccccccccccccccccccccccccccccccccccc.....X...cccccccc......ccc........c..........cccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...X...cccccccc.....ccc.....................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccc......cccccccc....cccc......................cccccc",
    "cccccccccccccccccccccccccccccccccccccc.......ccccccc...cccccccc.ccc................ccccc",
    "ccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc......cccc......cccc",
-   "ccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccc\"\"X\".ccccccc.....cccc",
+   "ccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccc\"\"\"\".ccccccc.....cccc",
    "ccccccccccccccccccccccccccccccccccccccc........cc.\"cccccccccccccccc\"\"\"\".ccccccc..e...ccc",
    "cccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"cc\"\"\"\"\".cccc\"\"\"\"\"\"cccccccc...ccccc",
    "cccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\"\"...c\"\"\"\"X\"\"cccccccc...ccccc",
@@ -2543110,8 +2543110,8 @@
    "Backpacker Yuho",
    "Punk Guy Troy",
    "Punk Girl Marie",
-   "Veteran Tsunekazu",
    "Veteran Nobuko",
+   "Veteran Tsunekazu",
    "Black Belt Tracy"
   ],
   "moves": {
@@ -2543125,14 +2543125,14 @@
     "d": "d",
     "s": 3
    },
-   "20,30": {
+   "20,27": {
     "m": "face",
     "d": "d",
     "s": 3
    },
    "26,34": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 3
    },
    "55,37": {
@@ -2543140,14 +2543140,14 @@
     "d": "d",
     "s": 3
    },
-   "40,40": {
+   "40,39": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
-   "69,43": {
+   "40,38": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "69,46": {
@@ -2543426,7 +2543426,7 @@
   "moves": {
    "30,58": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 3
    }
   }
@@ -2552422,7 +2552422,7 @@
    },
    "78,14": {
     "m": "face",
-    "d": "r",
+    "d": "u",
     "s": 3
    },
    "111,10": {
@@ -2552432,7 +2552432,7 @@
    },
    "130,30": {
     "m": "face",
-    "d": "l",
+    "d": "u",
     "s": 3
    },
    "120,42": {
@@ -2552442,7 +2552442,7 @@
    },
    "70,41": {
     "m": "face",
-    "d": "u",
+    "d": "d",
     "s": 3
    }
   },
@@ -2648567,11 +2648567,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc........N..Ncccc",
-     "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.N.....N..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648616,6 +2648616,25 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: This counter's got Motostoke's specials. Handy for a new Challenger!"
+       ],
+       "stock": [
+        "HEAL_BALL$300",
+        "NET_BALL$1000",
+        "NEST_BALL$1000",
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000"
+       ]
+      }
+     },
+     {
       "text": "Sonia",
       "action": "EVENT",
       "event": {
@@ -2648638,6 +2648657,39 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "These cafe seats are always full on match days."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Poke Jobs pay well if you've got Pokemon to spare. Check the computer!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I came for the opening ceremony and stayed for the curry!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2648749,11 +2648801,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648796,6 +2648848,36 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Moves for the battles ahead - every one a TM."
+       ],
+       "stock": [
+        "TM057$10000",
+        "TM256$10000",
+        "TM075$10000",
+        "TM074$10000",
+        "TM236$10000",
+        "TM007$10000",
+        "TM130$10000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kabu trains in the stadium every morning. Hot stuff!"
+       ]
+      },
+      "_look": "sheet:kx_blackbelt.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2658566,8 +2658648,8 @@
      "ccc.N...........ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
-     "cccc..cN...cc..cccc",
+     "ccccc......N...cccc",
+     "cccc.NcN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2658610,6 +2658692,28 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Have you seen the giant drawing on the hillside? Nobody knows who made it!"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The farmers here say the Wooloo know Milo better than his own family."
+       ]
+      },
+      "_look": "sheet:kx_breeder_m.png",
+      "no_tag": true
      },
      {
       "text": "Breeder",
@@ -2663411,7 +2663515,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc..........cccc",
-     "cccc..c....ccN.cccc",
+     "cccc..cN...ccN.cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2663454,6 +2663558,17 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Fresh fish from the harbour every morning. The seafood restaurant's the best!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      },
      [
       {
@@ -2669986,7 +2670101,7 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc......N...cccc",
@@ -2670033,6 +2670148,28 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Our east counter's TMs. Strong moves for the road to Wyndon."
+       ],
+       "stock": [
+        "TM231$10000",
+        "TM232$40000",
+        "TM009$30000",
+        "TM010$30000",
+        "TM008$30000",
+        "TM193$30000",
+        "TM137$20000",
+        "TM139$20000",
+        "TM136$20000",
+        "TM138$20000"
+       ]
+      }
      },
      {
       "text": "Businessman",
@@ -2670123,11 +2670260,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc...........Ncccc",
      "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2670172,6 +2670309,26 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Weather and more! Hammerlocke's west counter sells these TMs."
+       ],
+       "stock": [
+        "TM056$10000",
+        "TM024$10000",
+        "TM246$10000",
+        "TM018$10000",
+        "TM051$10000",
+        "TM050$10000",
+        "TM049$10000",
+        "TM241$10000"
+       ]
+      }
+     },
+     {
       "text": "Hiker",
       "action": "EVENT",
       "event": {
@@ -2670180,6 +2670337,17 @@
        ]
       },
       "_look": "sheet:kx_hiker.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The vault under the stadium holds Galar's oldest treasures, they say."
+       ]
+      },
+      "_look": "sheet:kx_man.png",
       "no_tag": true
      }
     ],
@@ -2670757,8 +2670925,8 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
-     "ccc...........c.ccc",
+     "ccc.N.........N.ccc",
+     "ccc...........cNccc",
      "ccc............cccc",
      "ccccc......N...cccc",
      "cccc..c....cc..cccc",
@@ -2670804,6 +2670972,31 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Special Poke Balls and battle items - a city this old has seen every kind."
+       ],
+       "stock": [
+        "DIVE_BALL$1000",
+        "DUSK_BALL$1000",
+        "TIMER_BALL$1000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "GUARD_SPEC$1500",
+        "DIRE_HIT$1000"
+       ]
+      }
+     },
+     {
+      "text": "BP exchange",
+      "action": "BP_SHOP",
+      "shop": "swsh_hammerlocke",
+      "_look": "sheet:kx_worker_1.png"
      },
      {
       "text": "Young man",
@@ -2701515,11 +2701708,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.......N.Ncccc",
+     "cccc..c....cc.Ncccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2701564,6 +2701757,27 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The best of the best, for Trainers who've come all the way to Wyndon."
+       ],
+       "stock": [
+        "LUXURY_BALL$3000",
+        "QUICK_BALL$1000",
+        "REPEAT_BALL$1000",
+        "HP_UP$10000",
+        "PROTEIN$10000",
+        "IRON$10000",
+        "CALCIUM$10000",
+        "ZINC$10000",
+        "CARBOS$10000"
+       ]
+      }
+     },
+     {
       "text": "Fan",
       "action": "EVENT",
       "event": {
@@ -2701572,6 +2701786,28 @@
        ]
       },
       "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Rose Tower stands right in the middle of the city. Can't miss it!"
+       ]
+      },
+      "_look": "sheet:kx_man.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm gonna watch Leon in the big stadium!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_m.png",
       "no_tag": true
      }
     ],
@@ -2701652,10 +2701888,10 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc.......N..cccc",
+     "ccccc......NN..cccc",
      "cccc..c....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
@@ -2701699,6 +2701935,39 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The strongest TMs in Galar. Priced to match!"
+       ],
+       "stock": [
+        "TM067$50000",
+        "TM069$50000",
+        "TM068$50000",
+        "TM073$50000",
+        "TM190$50000",
+        "TM163$50000",
+        "TM152$50000",
+        "TM249$30000",
+        "TM250$30000",
+        "TM251$30000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Wyndon has the best boutiques in Galar. Worth every penny."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png",
+      "no_tag": true
      },
      {
       "text": "Woman",
