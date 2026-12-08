@@ -27,7 +27,7 @@ check(_tm["WEDGEHURST"]["exits"].get(">") == "GALAR_ROUTE_2" and _tm["GALAR_ROUT
       and _tm["POSTWICK"]["exits"].get("g") == "SLUMBERING_WEALD" and _tm["SLUMBERING_WEALD"]["exits"].get("g") == "POSTWICK"
       and set(_tm["GALAR_ROUTE_2"].get("rooms", {})) == {"magnolia", "magnolia_2"},
       "batch 1's joins: Wedgehurst - Route 2 (its lakeside), Postwick - the Weald; Magnolia's house and back room")
-check(_tm["WILD_AREA"]["exits"].get("m") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["exits"].get("m") == "WILD_AREA"
+check(_tm["WILD_AREA"]["exits"].get("m") == "MOTOSTOKE" and _tm["MOTOSTOKE"]["exits"].get("q") == "WILD_AREA"
       and set(_tm["MOTOSTOKE"].get("rooms", {})) >= {"center", "center_2", "stadium", "inn", "inn_hall", "pitch", "station"}
       and set(_tm["WILD_AREA"].get("rooms", {})) == {"station"},
       "batch 2's joins: the Wild Area (its station) - Motostoke (Centers, stadium, pitch, inn and its rooms, station...)")

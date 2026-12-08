@@ -707,6 +707,10 @@ class RouteEncounters:
         if getattr(self, "_raid_next", None):
             return self._raid_next
         den = self.area_data.get("max_raid_den", {})
+        _vd = (self.area_data.get("version_dens") or {})   # (a side's own star tables: Shield's Stonjourner, Jordan 12-07)
+        if _vd:
+            from src.world import version_pools as _vp
+            den = dict(den, **(_vd.get(_vp.side(self.game.story_manager) or "") or {}))
         star = self._roll_raid_star()
         while star > 1 and not den.get(str(star)):
             star -= 1

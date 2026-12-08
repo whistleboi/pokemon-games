@@ -2645415,7 +2645415,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...m...cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...q...cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
@@ -2645428,7 +2645428,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc"
   ],
   "exits": {
-   "m": "WILD_AREA",
+   "q": "WILD_AREA",
    ">": "MOTOSTOKE_OUTSKIRTS",
    "<": "GALAR_ROUTE_3"
   },
@@ -2651454,6 +2651454,11 @@
     "theme": "room",
     "moves": {},
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_MOTOSTOKE",
+      "cast": []
+     },
      {
       "trigger": {
        "zone": [
@@ -2659251,6 +2659256,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_TURFFIELD",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Samuel",
       "trigger": "sight",
       "approach": true,
@@ -2665827,6 +2665837,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_HULBURY",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Julia",
       "trigger": "sight",
       "approach": true,
@@ -2667691,8 +2667706,10 @@
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "stamina",
      "lines": [
-      "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!"
+      "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
@@ -2667701,8 +2667718,10 @@
     "text": "Digger",
     "action": "EVENT",
     "event": {
+     "world": "galar_dig",
+     "brother": "skill",
      "lines": [
-      "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!"
+      "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"
      ]
     },
     "_look": "sheet:kx_hiker.png"
@@ -2668014,7 +2668033,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......cNN............D....cccccccc",
    ".......cccccccc..cccccND.cccccc...D.Ncccccccc...NN........Nccccccccccccccccccccccccccccccccccccccccccccccccccc..c..NN.............................cc",
    ".........N..............................................N..ccccccccccccccccccccccccccccccccccccccccccccccccccc..cNNN....N.....N...................cc",
-   ".......w..................................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................r.....cc",
+   ".......w..................................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
    ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..c.....N............N..............cc",
    "ccccccccccccccc...ccc.........ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccc.N...N.cccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
@@ -2668050,7 +2668069,7 @@
   "exits": {
    "h": "WILD_AREA_NORTH",
    "w": "GALAR_ROUTE_6",
-   "r": "GALAR_ROUTE_7"
+   "y": "GALAR_ROUTE_7"
   },
   "buildings": {
    "A": "center",
@@ -2672297,6 +2672316,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_HAMMERLOCKE",
+      "cast": []
+     },
      {
       "trigger": {
        "zone": [
@@ -2679124,6 +2679148,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_STOW_ON_SIDE",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Clive",
       "trigger": "sight",
       "approach": true,
@@ -2680187,6 +2680216,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_STOW_ON_SIDE",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Ian",
       "trigger": "sight",
@@ -2682653,6 +2682687,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_BALLONLEA",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Annette",
       "trigger": "sight",
@@ -2692148,6 +2692187,11 @@
     },
     "scenes": [
      {
+      "trigger": "enter",
+      "flag": "gl_signed_CIRCHESTER",
+      "cast": []
+     },
+     {
       "who": "Gym Trainer Lewis",
       "trigger": "sight",
       "approach": true,
@@ -2693484,6 +2693528,11 @@
      }
     },
     "scenes": [
+     {
+      "trigger": "enter",
+      "flag": "gl_signed_CIRCHESTER",
+      "cast": []
+     },
      {
       "who": "Gym Trainer Abigail",
       "trigger": "sight",
@@ -2695969,9 +2696018,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N.cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc.....N......cccccc",
    "cccccc..ccN.D..cccc............c...cccc....cc...ccccccc...c.............c...ccc...cccc.........c............cccccc",
-   "cccccc.s......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
+   "cccccc.i......NcNN.........N............N............N..........N..................cc......N...............Ncccccc",
    "cccccc................................................N............................cc......................ccccccc",
-   "ccccccccccccb.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
+   "ccccccccccccj.cccc...ccccc...cccccc...ccccccccc.ccccc..ccccc...cc....ccccccccccccccccc.cccc..cc...........cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2695982,8 +2696031,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "s": "OUTER_SPIKEMUTH",
-   "b": "OUTER_SPIKEMUTH"
+   "i": "OUTER_SPIKEMUTH",
+   "j": "OUTER_SPIKEMUTH"
   },
   "buildings": {
    "A": "center"
@@ -2704868,7 +2704917,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:defeated_marnie_semis"
+      ],
+      "flag": "gl_wy_locker_semis",
+      "cast": []
+     }
+    ]
    },
    "pitch": {
     "art": [
@@ -2705892,7 +2705951,34 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:defeated_marnie_semis"
+      ],
+      "flag": "gl_wy_pitch_semis",
+      "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "gl_wy_finals",
+       "not:defeated_bede_finals"
+      ],
+      "flag": "gl_wy_pitch_finals",
+      "cast": []
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "gl_wy_champ_day"
+      ],
+      "flag": "gl_wy_pitch_final",
+      "cast": []
+     }
+    ]
    },
    "plaza": {
     "art": [
@@ -2706134,7 +2706220,17 @@
     },
     "arrive_as": {
      "ROOM:battle_tower": "ROOM:rose_lobby"
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_plaza_in",
+      "cast": []
+     }
+    ]
    },
    "rose_lobby": {
     "art": [
@@ -2706749,7 +2706845,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_office_in",
+      "cast": []
+     }
+    ]
    },
    "rose_top": {
     "art": [
@@ -2707167,7 +2707273,17 @@
       }
      ]
     },
-    "theme": "room"
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:gl_rt_done"
+      ],
+      "flag": "gl_rt_top_in",
+      "cast": []
+     }
+    ]
    },
    "battle_tower": {
     "art": [

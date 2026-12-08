@@ -891,8 +891,8 @@ _wx, _wy = _door_of("WILD_AREA_SOUTH", "MOTOSTOKE")
 WA["art"][_wy][_wx] = "m"
 WA["exits"]["m"] = "MOTOSTOKE"
 _mx, _my = _mdoors["WILD_AREA_SOUTH"]
-MO["art"][_my][_mx] = "m"
-MO["exits"]["m"] = "WILD_AREA"
+MO["art"][_my][_mx] = "q"   # (a town's ways out take the exit letters only: "m" there is a counter - the run found no way
+MO["exits"]["q"] = "WILD_AREA"   #  out to the Wild Area, 12-07; the Wild Area's own side, a route map, keeps "m")
 
 # ============================================================================================================== Route 3
 # Batch 3 (Bulbapedia's walkthrough, parts 5-6): west out of Motostoke, past the factories and down into the dip, six
@@ -1495,10 +1495,14 @@ for _p in GEO["WILD_AREA_NORTH"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(WN, _p["x"], _p["y"], _say(_WA_LOOK_NAME[_p["look"]], _WA_CHAT[_p["look"]][_n % 2],
                                     _look=STAND_INS[_p["look"]], no_tag=True))
-_add(WN, 215, 235, _say("Digger", "Digger: My brother and I dig for treasure all over the Wild Area. Watts? Later, mate!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
-_add(WN, 213, 235, _say("Digger", "Digger: Fossils, stones, all sorts under this ground. We'll find 'em!",
-                        _look=STAND_INS["tr0049_00_wondervogel"]))
+# (the Digging Duo dig for money - Watts aren't built: src/world/galar_dig.py; Jordan 12-07, so Sword's second Fossilized
+#  Drake is found as in the games)
+_add(WN, 215, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "skill", "lines": [
+    "Skill brother: My brother digs steady. Me? Some days one find, some days a mountain of 'em!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
+_add(WN, 213, 235, {"text": "Digger", "action": "EVENT", "event": {"world": "galar_dig", "brother": "stamina", "lines": [
+    "Stamina brother: Fossils, stones, all sorts under this ground. I dig steady - two or three finds a go!"]},
+    "_look": STAND_INS["tr0049_00_wondervogel"]})
 _add(WN, 178, 37, _say("League staff", "League staff: Hammerlocke's up the stairs. Mind the dragon - it's only stone!",
                        _look=STAFF))
 for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Water Stone"),
@@ -2175,7 +2179,7 @@ R7["scenes"] = [
                                             " it.", "Hop: Battle me! I want to see how far I've come."],
                     then="event:galar_hop_r7")]},
 ]
-_warp(R7, "ROUTE_7", "h", HL, "HAMMERLOCKE", "r")
+_warp(R7, "ROUTE_7", "h", HL, "HAMMERLOCKE", "y")   # (Hammerlocke a town: an exit letter, not "r"; 12-07)
 HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look": "unseen",
                      "until": {"condition": ["gl_hl_opal"]},
                      "lines": ["(League staff: Route 7 is for Challengers with five badges. Come back after Ballonlea!)"]})
@@ -2615,8 +2619,8 @@ _add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. 
                       " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
 _ball(SP, 54, 12, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")
 _ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
-_warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "s", at_a=(24, 14), at_b=(7, 11))
-_warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "b", at_a=(29, 18), at_b=(12, 13))
+_warp(OS, "OUTER_SPIKEMUTH", "s", SP, "SPIKEMUTH", "i", at_a=(24, 14), at_b=(7, 11))   # (Spikemuth a town: exit letters,
+_warp(OS, "OUTER_SPIKEMUTH", "b", SP, "SPIKEMUTH", "j", at_a=(29, 18), at_b=(12, 13))   #  not "s" (ground) / "b"; 12-07)
 
 # ======================================================================================================= Route 9 Tunnel
 # Under the hills from Route 7's east half to Outer Spikemuth: shut till the Dark Badge (Leon's scene in it is batch 8).
@@ -3294,6 +3298,23 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
         "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
         "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
+# Into each Gym, a flag (12-07, the playthrough): gl_signed_<TOWN> set as you first walk in, however you came (the desk's
+# Receptionist, the Gym Trainer at the front) - the Journal's "Sign up" step done, so inside the marker leads on, not out.
+for _town in ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE"):
+    for _gn in ("gym", "gym_sw"):   # (Stow-on-Side's and Circhester's Sword halls too)
+        _gr = (MAPS[_town].get("rooms") or {}).get(_gn)
+        if _gr is not None:
+            _gr.setdefault("scenes", []).insert(0, {"trigger": "enter", "flag": "gl_signed_" + _town, "cast": []})
+# Wyndon Stadium the same: the desk -> the locker room -> the pitch, a flag for each trip in (the semifinals, the finals,
+# Champion day), the Journal's steps by them; and Rose Tower's rides up.
+for _rn, _cond, _fl in (("locker", ["not:defeated_marnie_semis"], "gl_wy_locker_semis"),
+                        ("pitch", ["not:defeated_marnie_semis"], "gl_wy_pitch_semis"),
+                        ("pitch", ["gl_wy_finals", "not:defeated_bede_finals"], "gl_wy_pitch_finals"),
+                        ("pitch", ["gl_wy_champ_day"], "gl_wy_pitch_final"),
+                        ("plaza", ["not:gl_rt_done"], "gl_rt_plaza_in"),   # (Rose Tower: the monorail, the lobby's lift,
+                        ("rose_office", ["not:gl_rt_done"], "gl_rt_office_in"),   #  the office's lift - each a ride the
+                        ("rose_top", ["not:gl_rt_done"], "gl_rt_top_in")):   #  Journal's next step waits on)
+    WY["rooms"][_rn].setdefault("scenes", []).append({"trigger": "enter", "condition": _cond, "flag": _fl, "cast": []})
 # Hidden items (12-07, galar_canon): Shield's own on every map - galar_hidden.json (kanto_handoff/galar_rom_tools
 # swcanon.py hidden: each the likeliest of its table, at the file's tile; two on one tile, the second beside it). A
 # hand-placed one is kept only where the file has nothing like it within a tile (Wedgehurst's second Revive).
