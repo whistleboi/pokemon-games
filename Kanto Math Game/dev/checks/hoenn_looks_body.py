@@ -190,6 +190,34 @@ if _l3.available(_G3()):
           and _cave.indoor and not [p for p in (tuple(_ci.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4))
                                     if p[2] > 180 and p[2] > p[0] + 60],
           "the edge tests still see the flat sky colour (backdrop=False), and the caves draw no sky")
+    # (12-08, Jordan: "Do Abandoned ship" - step 4 of the ORAS remake: the ship in Sea Mauville's look, every floor a live
+    #  or_3d scene built by kanto_handoff/oras_map_tools/ship_pilot.py on Emerald's own walk grid: the deck outdoors under
+    #  the sky with the sea round it, the rooms indoors)
+    import json as _js
+    import numpy as np
+    _ship = _js.load(open("assets/town_maps.json", encoding="utf-8"))["HOENN_ABANDONED_SHIP"]["floors"]
+    _bad = []
+    for _n, _f in enumerate(_ship):
+        _nm = os.path.splitext(os.path.basename(_f["roofs"]["_picture"]["f"]))[0]
+        _p = "assets/or_3d/%s.npz" % _nm
+        if not os.path.isfile(_p):
+            _bad.append(_nm + " missing")
+            continue
+        _z = np.load(_p)
+        _open = np.array([[ch != "c" for ch in r] for r in _f["art"]])
+        if _z["bdhc"].shape[:2] != _open.shape or not (np.isfinite(_z["bdhc"][..., 0]) == _open).all():
+            _bad.append(_nm + " walk heights off the grid")
+        if int(_z["indoor"]) != (1 if _n else 0):
+            _bad.append(_nm + " indoor %d" % int(_z["indoor"]))
+    check(not _bad, f"the Abandoned Ship: all {len(_ship)} floors live in Sea Mauville's look, heights on Emerald's walk grid, the deck outdoors and the rooms in ({_bad})")
+    _dk = _l3.Scene("assets/or_3d/24_54.npz")   # (the deck at the top of the gangway, looking south over the sea)
+    _di = _dk.render((96, 64), _l3.play_cam(13.5, 0.0, 12.5, _dk, yaw=180.0))
+    _sea = [p for p in (tuple(_di.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(14, 40, 2)) if p[2] > 150 and p[2] > p[0] + 50]
+    _rm = _l3.Scene("assets/or_3d/24_56.npz")   # (1F cabins: indoors, black past the walls, no sky)
+    _ri = _rm.render((96, 64), _l3.play_cam(4.5, 0.0, 5.5, _rm))
+    _rpx = [tuple(_ri.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4)]
+    check(_dk.sky_pic and len(_sea) > 40 and not [p for p in _rpx if p[2] > 180 and p[2] > p[0] + 60] and (0, 0, 0) in _rpx,
+          f"the Abandoned Ship's deck shows the sea and the sky past its rails ({len(_sea)} sea blue); its rooms are walled in, black past them")
 else:
     check(False, "Hoenn's sky: no OpenGL 3.3 here to draw the 3D view")
 
