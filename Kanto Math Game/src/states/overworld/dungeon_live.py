@@ -41,8 +41,8 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
-              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
+              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
             from src.dungeon import live3d

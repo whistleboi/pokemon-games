@@ -1,0 +1,217 @@
+# Paldea: skipped or stood in, to verify at the end of the region
+
+Jordan (12-07): "Note anything skipped for the end of the region to verify. Nothing is fully signed off as skipped until the final pass."
+Each line says what was skipped, where, and why. paldea-2 adds lines with every report.
+
+## Batch 1 content (31e19f30f)
+- Bottle Cap item ball, Mesagoza Plaza 50,33: there is no Bottle Cap item in our game.
+- Gimmighoul Coin x15 item ball, Mesagoza East 94,184: there are no Gimmighoul Coins in our game.
+- Hidden spots with no Area One draw table (riverside, town, lake):
+  - Area One North 31,0; 58,3; 87,0; 145,6; 86,8.
+  - Area One Road 2,61; 83,87; 108,87.
+- Hidden spot at Cabo Poco 184,27 (area 24 ocean): it has no draw table. The pilot's maps got no hidden items in 31e19f30f; this is checked again in step A3.
+- Hidden items are found once. In Scarlet each spot re-rolls every day.
+- Trainer prize money uses the engine's class rate. The file's own rates (8-23) are kept in paldea_content.json; using them needs an engine change.
+- Trainer sight: none, as in Scarlet, where you talk to a trainer to battle. The file's popup line at 4.5 m isn't shown.
+- Stand-in art:
+  - Trainer walking sheets: kx_youngster, kx_schoolgirl, kx_school_girl_t, kx_worker_1, kx_hiker, hg_delivery.
+  - Battle sprites: exdy_youngster, exdy_schoolgirl, preschooler_f, janitor, hiker, exdy_worker. There is no courier sprite.
+  - The League Rep uses kx_clerk.
+- Team Star grunt battle portraits (star_grunt_f/m.png): none. Scarlet has no 2D portraits. Getting them needs a source OK (Showdown Gen 9 download, or a render of the 3D model).
+- Stand-in walking sheets (Jordan 12-07: keep): grunts kx_punk_f/m, Jacq kx_scientist_m.
+- Oinkologne: the female form isn't separate in our game, so both forms' weights are on 916.
+- Poco Path lighthouse music: Scarlet plays none there (SOUTH_NO_BGM), but ours falls back to the path's track.
+- The Academy's lively track resolves to the same stems as Mesagoza's c01.
+- Area One's east field: not cut (a later batch). SOUTH_PROVINCE_AREA_1, the menu-era key, is left alone.
+
+## Pilot close-out (A)
+- Nemona's house: four floor tiles by the side walls (1,2 / 2,2 / 3,2 / 28,2) are shut. The scene has no floor under them, and that made the whole house draw flat.
+- Lighthouse ladder middle: still the stand-in, which repeats the lighthouse model's own textured ladder run. The template now reads. Its model (objects_un_temporary_ladder_500_01) is an untextured white 5 m piece, placed only at the foot and the top. Scarlet's file has nothing between them, because the climb is a camera scene there.
+- Inlet Grotto wild: the file has no spawn area of its own for the grotto (it's part of Area One). Its pool is the area-1 species of biomes 12/13 (Houndour 60, Pawmi 5). Reading 12/13 as the cave's biomes is my guess: the file's biome numbers have no names.
+- Poco Path wild: the whole Area One table. Scarlet spawns by the biome under you, and Poco Path's own biome mix isn't read.
+- The menu-era pools PALDEA_ROUTE_1_PERCENTAGES and INLET_GROTTO_PERCENTAGES are left in the file, unused by the walked maps.
+- Cabo Poco's pilot balls stand on Scarlet's event_hidden_item spots. In Scarlet those 32 spots (Cabo Poco 19, Poco Path 11, Inlet Grotto 2) are respawning draws. Only the pilot's 4 story balls are placed on them.
+
+## Batch 2 block-out (B, proposal only)
+- Cuts redrawn 12-07 (Jordan: every walkable tile assigned; one map per file area). Area Three's south-east corner is now in AREA_THREE, and Area One's east field is AREA_ONE_EAST (Batch 2). Notes: paldea2/batch2/BATCH2_CUTS_V2.md and coverage_south.png. To check at the end:
+  - 18 stray 4 m cells at outline seams have no map (about 290 m²).
+  - a_d02, a small unnamed area in a_w05, is given to Batch 3 unless it turns out to be a den.
+  - The coverage's "walkable" is terrain only (land, slope at most 0.9). Models (buildings, rocks) aren't counted.
+  - The built maps grow by their own outline leftovers (a_w01 / a_w02 strips) when Batch 2 exports. Until then those strips are unowned in the game.
+- Whole-area map sizes, measured off-game only (scene load, frames, covers and walk_heights): AREA_TWO enters in about 6.8 s against Mesagoza Plaza's 2.0 s. Still to measure:
+  - the real walk in the game, after the OK;
+  - the game's 512x512 grid setup;
+  - a slow PC (Mesa).
+- The olive-roll course: Jordan 12-07 chose a walkable push puzzle (engine card by region-paldea). The course is in tiles in the notes (paldea2/batch2/OLIVE_COURSE.md). Guesses to check:
+  - The block walls open when their trainer is beaten.
+  - The north basket is decoration.
+  - The two extra olive spots (28,44 / 57,48) have no known use.
+  - Whether the lone Smoliv and Tarountula stand or wander.
+  - The outer low net (net01) is left out; the invisible walls stand in for it.
+- Cortondo insides (Jordan 12-07): Katy's Gym lobby, plus the four houses on one shared inside, each with its own people. The sandwich shop is an outdoor counter, because there are no picnics.
+- a_w23_i01 (inside of the Mesagoza gates): not planned. Still to check whether the story needs it.
+- Hidden items, areas 4 and 8 (read 12-07): tables exist only for area 4 prairie (1006) and riverside (1007), and area 8 rocky_area (1017). Only 77 of the 167 spots in the cuts get a draw. These have no table and are skipped:
+  - area 4 olive groves (45) and town (23);
+  - area 4 rocky_area;
+  - area 8 prairie;
+  - edge spots from areas 1, 7 and 15.
+  - Area 1 flower_field (1002) has a table but it is empty.
+- Wild: the old "version 12/20" read was a layout offset, not a version. The real flags say Pikachu and Growlithe are in both games. Gulpin in area 8 is Violet-only, so it is left out of a Scarlet-based pool.
+- Mario (area15 Businessman, Lv 23-24): placed where the file stands him, Stony Cliff tile 133,32, facing south.
+
+## Batch 2 build (paldea-2, 12-07)
+- Coverage not grown into (each would move a built map's origin, and with it story spots, checks and Journal markers):
+  - The a_w01 west strip (2148-2332 / 1068-1484) has no map. It is proposed for Batch 3's Area Four.
+  - Mesagoza's north edge (2332-2452 / 1996-2024) is kept off on purpose, as in Batch 1 (the cliff behind the Academy).
+  - The a_w01 sliver west of Cabo Poco's box is still unowned.
+- Mesagoza's west and east gates: the city collision shut the last 3-6 tiles of each archway. The builder opens them where the scene has ground (paldea.py _gate_gap: 57 tiles west, 156 east). Walk both gates in the game to check them.
+- Area One East touches Cabo Poco (24 seam tiles), as the file's ground does. There's no story gate there, the same as Cabo Poco to Poco Path. Check this doesn't open a way round the opening story.
+- Pockets: some seam tiles open onto ground reached only from the other map, as in Scarlet (for example, an Area One Road ball reached from Area Three). These maps are marked "split" for the reach check: Cabo Poco, Poco Path, Area One Road, Area One North, Mesagoza East, Area Three and Area One East.
+- Cortondo has no town music of its own inside AREA_TWO: the whole map plays the South Province field theme. Scarlet switches to the town theme (south_town) in town. The houses play south_town and the Gym lobby gym_front_in_south.
+- Cortondo's four house doors are made up. The file has no doors, because the houses are shut in Scarlet; the door spots come from each house model's door part. The houses' people are ours too (one each, our own words).
+- Katy stands on her court and only talks. Her battle and the Gym test wait for the olive-course engine card.
+- Olive course, pushed one tile at a time (region-paldea's crates). Scarlet rolls the olive with physics, so these are guesses to check:
+  - The boards and the goal ramp (up to 4.5 m) are pushed up like flat tiles.
+  - The hurdles (1 m) are read as walls, but the olive may roll over them in Scarlet.
+  - Diagonal and long rolls become straight one-tile steps.
+  - 131 course tiles are shut in AREA_TWO's walk grid now (hurdles, board edges). They need opening when the puzzle is wired (paldea2/batch2/olive_course_spots_area_two.json).
+- League Reps for Areas Two and Three: none placed. Which trainers count, and the TM, are unknown.
+- Trainer sprites for the Batch 2 classes (worker, chef, businessman, musician, artist, model, karate and the student types) are the nearest existing ones, as in Batch 1.
+- Mario (area15_trainer_businessman_1) stands on AREA_THREE at the nearest open tile to his file spot (3267.6, 1995.5). That spot is in a_w15 (Stony Cliff), just outside AREA_THREE's own ground.
+- Ball items "not in our game" are skipped: Tera Shards, mints, Bottle Cap, Cracked Pot, Gimmighoul Coins and Moon Stone. Check Moon Stone: it should exist.
+- Wild levels: AREA_TWO 10, AREA_THREE 12 (the file's median minimum is 10 for both, and trainers go up to Lv 17), AREA_ONE_EAST 7. Check these against canon levels.
+- The whole-area maps have no flat preview in dev/builders/out/maps. They are over 300 tiles a side, and live 3D draws them.
+- Load and frame times, measured in the game (headless, real GPU, 12-07), first entry / later entry / frames:
+  - AREA_TWO: 3.2 s / 0.6 s, 65-73 fps.
+  - AREA_THREE: 4.8 s / 0.9 s, 58-69 fps.
+  - AREA_ONE_EAST: 0.85 s, about 170 fps.
+  - Mesagoza: 1.6 s, about 150 fps.
+  - Still to measure: the real window, and a slow PC (Mesa).
+- The Journal guide in AREA_THREE: while the tracked mission points off the map, finding its way searches about 75,000 tiles and takes about 350 ms. On maps over 300 tiles a side it now runs every 6 tiles or 5 s instead of every step and second. That still leaves a short hitch every 6 tiles. A proper fix belongs to the Journal lane: a distance field worked out once from the goals.
+- Olive course for the crate engine: the olive picture is assets/tiles/paldea/olive.png (Scarlet's model at the live camera's 24 degree pitch). Its spots in AREA_TWO tiles are in paldea2/batch2/olive_course_spots_area_two.json: start 110,270, the goal basket's 24 tiles, staff 113,276, the trainers and the walkable outline.
+
+## Katy's Gym Test (region-paldea, cacda4c2a)
+- The olive moves one tile per push, like the other regions' crates. In Scarlet it rolls freely and gathers speed. Solved in 27 pushes from the start.
+- Scarlet's invisible walls around the course are a shut ring of tiles. You get on and off by two Gym Staff pads (lift warps), not by walking in.
+- The trainers' block walls stay shut, and the Smoliv pens behind them can't be reached. The Smoliv and Tarountula on the course don't move or block the olive.
+- Gym Trainers Esmeralda (Kricketune Lv13) and Antonio (Venonat Lv13): names and teams from earlier reading, not yet checked against the file. Sprites are stand-ins: acetrainer_f/m, sheets kx_ace_f/m. They are optional; Katy only needs the olive in.
+- The Gym lobby has a receptionist at (8,8) (stand-in sheet kx_clerk) for the sign-up. The staff's sheet is kx_gym_guide.
+- Katy fights on her court with Nymble 14, Tarountula 14 and Teddiursa 15 (Tera Bug), taken from the menu-era Gym data. Prize: 5 Poke Balls and TM021. Her lines are our own.
+- The second basket full of olives is shut scenery.
+
+## Batch 2 story (region-paldea)
+- Klawf: two battles at Scarlet's nushi_iwa spots (Lv16, then Lv16 with a +1 Attack/Defense aura after the Herba Mystica). Its moves are its level-up moves, not checked against the file's Titan set.
+- After Klawf, your ride doesn't learn Dash: the engine has no ride speed in Paldea yet. Arven's sandwich is only lines.
+- Nemona on Katy's court talks only; there's no battle. Her lines are ours, not the file's champ events.
+
+## Batch 3 build (paldea-2, 12-07)
+- Brassius's Gym lobby (a_t04_g01): in this copy of Scarlet the room is a single vertex-coloured placeholder model (plan_vc) with no textures and no collision file. Its walk grid comes from that model's own faces, so it's drawn plain beige. To check: find the lobby the game really draws (perhaps another room's scene), or use a stand-in.
+- Artazon's music: SET_STATE_EAST_T04 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays the Los Platos town track (south_town) for now; the houses and the sandwich shop do too.
+- The Segin base plays West Province Area One's field track (west_mountain). The file's area table gives the base no music of its own; the base's event music (Star Barrage, VS_AJITO) is region-paldea's.
+- The Segin base: its outline runs through open ground (barricades only by the gates). Every seam tile more than 12 tiles from the file's two gate exits is shut on both sides, so the base is walled by an unseen line on its outline (410 tiles). Check this against Scarlet's own fence.
+- The sandwich shop is a talk-only counter. Sandwich making is not built.
+- The Artazon houses (a_t04_i01-03) are shut in Scarlet. Ours use the file's a_t04_i01 inside (a_com_house_a02) for all three, with our own people.
+- The cafe, bakery, canned-food shop and restaurants' doors in Artazon: not opened (no rooms, no door menus yet).
+- 12 of the 30 Sunflora and 6 of the 7 Sunflora pots sit on shut tiles (roofs, hedges, the pots' own models). batch3_spots_tiles.json gives each one's nearest open tile.
+- West Province Area One's split line follows cliff bands (west_one_split.json: 5 walkable 4 m cells cross it, against 204 on a straight line at north 2200). The two halves meet on 26-29 seam tiles, all around x 614-698.
+- Area Four's Center and West One's south-west Center sit on an outline: their shop counters fell in the next map. Each has one nurse, with the clerk standing on the other nurse spot.
+- One Area Three ball (itemball_area15_19, old flag pd_area_three_129) is now in Artazon under a new flag. The other Area Three balls keep their flags: paldea_content now reuses a ball's flag.
+- Items we don't have (Tera Shards, Mints, evolution stones, Cracked Pot): skipped balls in paldea_content.json "skipped".
+- Hidden spots with no draw table in the file: Area Five mountain / ocean; Area Three prairie / riverside (area 8 has a rocky_area table only); West One rocky_area / beach / ruins / ocean (area 9 has mountain and riverside only). Listed in paldea_content.json "skipped".
+- New trainer classes' stand-in art: researcher (exdy_scientist_m, kx_scientist_m), dragon tamer (dragon_tamer, kx_ace_m), taxi driver (sd_cabbie, kx_man_2), school children (school_kid_m/f, kx_school_boy_t / kx_school_girl_t), senior student f (exdy_schoolgirl, kx_schoolgirl).
+- Wild pools: Scarlet's area tables 5, 7 and 9 (version S), at the levels' median (16, 18, 16). As in Batch 2, the file's biomes and time of day are not used.
+- The Open Sky den: fought outdoors at the file's spot, as Klawf was. The file's a_w09_nushi room is not built.
+
+## Batch 3 story (region-paldea, 12-07)
+- The Sunflora hunt uses 10 of the file's 30 Sunflora spots (every third), so the test is ten to find, as Scarlet's. Which ten Scarlet places on a visit isn't read from the file.
+- The Sunflora go home when you report to the Gym staff by the door; in Scarlet you hand them over in the Gym. Their lines are ours.
+- Brassius: Petilil 16, Smoliv 16, Sudowoodo 17 (Tera Grass), from the menu-era Gym data; prize 5 Poke Balls and TM020. Moves are level-up moves, not the file's.
+- Star Barrage: the file's first-visit numbers (30 Pokemon, Lv10-15, from the Dark crew's species weighted by their slots, drawn once in a fixed order). The ten minutes is Scarlet's; the file's lpCoefficient (League Points) isn't used. The grunts' rush at the gate and the boss's stage scene are lines only.
+- Giacomo: Pawniard Lv21, then the Starmobile as Revavroom Lv20 (Tera Dark, its normal sprite: there's no Starmobile form). TM062 Foul Play as his prize is from memory, not from the file; check it.
+- Giacomo and the grunts use the kx_punk_m walking sheet (no Giacomo overworld sprite yet). Cassiopeia's call after is one line, then talking to Giacomo again gives her 5,000 (Mela 6,000, Atticus 7,000) as money: our game has no League Points. The TM machine's upgrade isn't built.
+- Bombirdier: two battles at the file's nushi_hiko spots (Lv20, then Lv20 with a +1 Sp. Atk/Speed aura); its aura stats and moves aren't checked against the file. The rock drops on the climb aren't built.
+- After Bombirdier, your ride doesn't learn to swim: the engine has no ride swimming in Paldea yet. Arven's sandwich is only lines.
+
+## Batch 4 build (paldea-2, 12-07)
+- Levincia's Gym lobby (a_c03_g01) uses Artazon's lobby model (a_t04_g01): the same untextured placeholder with no collision file. Its grid comes from the model's own faces.
+- Levincia's music: SET_STATE_EAST_C03 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic). It plays Zapapico's town track (east_town) for now.
+- The Schedar base plays East Province's field track (east_normal), as the file's area table gives it. The base's event music is region-paldea's.
+- The Schedar base: as with the Segin base, every seam tile more than 12 tiles from its two gates (both onto East One) is shut on both sides, and its edges with Artazon and Area Three are shut whole: 250 tiles. 53 seam tiles stay at the gates. Check this against Scarlet's own fence.
+- Levincia's two inner districts (town_c03_02 / _03 streaming scenes) and Zapapico's small props are missing from the field pack the placement index reads. svscene.EXTRA_SCENES reads them from their copies in the resident_gym_koori_course packs. Mesagoza's town_c01_01 and parts of Cortondo's are missing too and are left out, so the built towns don't change. To check whether the built towns lack people or doors because of it.
+- Levincia's shops, restaurants and stands: not opened. They wait on Jordan's shop rule (paldea2/batch4/SHOP_LIST.md). Cosmetic shops (hair salon, boutiques, eyewear, phone shops, picnic goods) stay shut under that rule.
+- The towns' own sandwich rooms (a_c01_sandwich01-06, a_t03/t04/t07_sandwich01, a_c03_sandwich01/02) and Levincia's hair salon (a_c03_hairsalon01) have no model or collision in this copy of Scarlet.
+- Hidden spots with no draw table in the file: in East Province Areas One to Three (rocky_area, town, ocean and others; listed in paldea_content.json "skipped").
+- New trainer class: waiter (exdy_waiter, hg_waiter).
+- Wild pools: Scarlet's area tables 15, 16 and 14 (version S) for East Province Areas One, Two and Three, at levels 20, 23 and 26 (the middle of each area's trainer levels). As before, the file's biomes and time of day are not used.
+- The Orthworm den: fought outdoors at the file's spots. The file's a_w14_nushi room has no model in this copy.
+- East Province Area One is the biggest map so far (828 x 674). Its in-game entry is measured in the build notes (paldea2/batch4/BATCH4_BUILD.md).
+- Levincia walks on the city's own collision (svcity, like Mesagoza). Land with no city model on it is walked on the terrain, over the bay's 18.9 m sheet. Check in game: the north-west hills behind the city (under trees and hedges, left shut), the west beach patch (not joined to the streets), and the court's walk height (43.9 m against the event spot's 45.2). Looked 12-08 (play camera, paldea2/looks_12-08/lv_walk.png): the streets, court and bridge look right; the north edge (52,5) shows sand and hill pieces with white past them (the edge of the cut, sent to paldea-2); no west-beach tile is open.
+- Zapapico's terrace walls and cliffs and the Schedar base's ledges stand 3-7 m over the walk floor (1,279 and 678 tiles). Flagged to region-paldea, not changed. Verify in game whether any are terraces to walk on top of. Looked 12-08 (region-paldea, rendered in game from 4 sides, notes paldea2/looks_12-08): Zapapico's are the quarry yard's walls and earth mounds, none a walk-on top. Schedar's (sc_under.png) are cliff overhangs and the stage's scaffolding, none a walk-on top.
+
+## Shops (paldea-2, 12-07: Jordan's rule via region-paldea)
+- Opened: 64 doors and 13 outdoor counters across Mesagoza, Cortondo, Artazon, Levincia and Zapapico (dev/builders/town_maps/paldea_shops.json). Each door leads into its kind's one shared room from the file:
+  - sandwich shops, cafes and bakeries: a_com_sandwich01 (Artazon's sandwich room);
+  - restaurants: a_t06_g10 (Medali's Treasure Eatery, which is also Larry's Gym later);
+  - Sure Cans, Aquiesta Supermarket, Chansey Supply and Delibird Presents: a_sch_shop01 (the Academy store).
+  - Verify that one room per kind reads right in every town, and the clerk spots behind each counter.
+- Names are from Serebii's Paldea pages, so the '?' marks are cleared: Chansey Supply, Delibird Presents, Sure Cans, Aquiesta Supermarket, Artisan Bakery, Every Wich Way, Seabreeze Cafe, Go-For-Broke Grill, Seafood Fresco, Sushi High Roller, Jade Palace Garden, Gastronome En Famille, Barato's, Smoochurro, Kanto Crepes, Sugar-N-Ice. Two file kinds are still ours: deli = Deli Cioso, patisserie = 'Patisserie'; both are only building fronts, so shut.
+- Menus are not in yet: meal clerks say 'not ready' (region-paldea's meal engine reads each clerk's "meal"). The store clerks use the plain SHOP stock with a "shop" tag (ingredients, medicine, items); their own Serebii stock is to verify.
+- Shop doors have no building letter (23 letters can't cover Mesagoza's fronts): a D in the picture's own wall.
+- Shut, cosmetic: hair salons (2), bag/hat/shoe/sock boutiques (8), eyewear (2), ride gear (1), phone carriers (3), phone cases (5), Picnic Knacks (2).
+- Shut, building fronts the file gives no door: banks (2), post offices (2), bookshops (2), variety stores (5), and food or item fronts with no door: in Mesagoza 1 Chansey Supply, 1 Sure Cans, 1 bakery, 1 cafe, 1 deli, 1 Spanish bar, 1 family restaurant, 1 seafood and 1 sandwich shop; in Artazon 1 bakery, 1 cafe and 1 deli; in Cortondo a deli and a patisserie; in Levincia 1 deli, 1 seafood and 1 sushi.
+- Three Mesagoza doors lie outside every built Mesagoza map (east end, about 2536-2562, 1748-1778): Barato's, Go-For-Broke Grill and Every Wich Way. Not opened.
+- Chic Kebab (on Serebii) has no stand placed in the file's five towns: not built.
+
+## Batch 4 story (region-paldea, 12-07)
+- Iono's Gym Test: you walk up to Mr. Walksabout and talk to him in each round's crowd. In Scarlet you point a cursor at a camera feed. There's no Give Up and no wrong-pick count. The stream window's chat lines and hints are ours (the file's pop-up texts are empty in this copy).
+- Mr. Walksabout uses the kx_gentleman walking sheet (no sprite for Clavell's disguise). In round 3 he stands on the quay below the bridge, because the file's boat isn't built.
+- The crowd Pokemon have no species in the file: ours are Pichu, Mareep, Shinx, Wattrel, Tadbulb and Pawmi. Crowd looks are mapped from the file's townsfolk kinds to our sheets.
+- The file has four fan trainers, but the test has two fan battles. We use gym_denki_02 (Tynamo, Flaaffy) after round 1 and gym_denki_04 (Magnemite, Dedenne) after round 2. Luxio's and Pincurchin's fans aren't used.
+- Iono: Wattrel, Bellibolt and Luxio 23, Mismagius 24 (Tera Electric), with 5 Poke Balls and TM048 Volt Switch. Moves are level-up moves. Her mid-battle chat and the three-way intro choice are lines only.
+- Mela: Torkoal Lv27, then the Starmobile as Revavroom Lv27 (Tera Fire). Her levels and TM038 Flame Charge are from memory, not the file; check them. She and the grunts use the kx_punk_f walking sheet.
+- The Schedar Star Barrage: the file's first-visit numbers (30 Pokemon, Lv15-20, weighted by the Fire crew's slots, drawn once in a fixed order), with ten minutes as before.
+- Orthworm: two battles at the file's nushi_hagane spots (Lv29, then Lv29 with a +1 Defense/Sp. Def aura). The level and aura aren't checked against the file. The chase as it tunnels and the den's wall aren't built.
+- Shops (Jordan 12-07): every food and shop door opens into a shared room of its kind (a_com_sandwich01, a_t06_g10, a_sch_shop01), being built by paldea-2. Meals give a short Meal Power (src/world/meals.py, 12-07): Encounter (a type), Catching or Exp., for 500 steps. The dishes, prices, step count and x1.5 strengths are ours, not Scarlet's; its Sparkling, Humungo, Item and Raid powers and its levels 1-3 are not built. Fronts with no door in the file stay shut.
+- Item stores (12-07): Delibird Presents and Chansey Supply sell Bulbapedia's stock at its prices and badge tiers. Levincia has Levincia's battle items; Mesagoza has Mesagoza's (Cascarrafa's come with that city). "Postgame" items unlock once Paldea's League is beaten. Every item on both shelves is now in the game (12-07, Jordan: "Yes, add them"; check paldea_shop_items). Stand-ins to check at the end: our game has no natures, so a Mint gives the nature it names (that stat x1.1, the other x0.9; the Serious Mint clears it); a Bottle Cap raises the weakest IV to 31 (the games let you pick the stat); Throat Spray works after damaging sound moves only (not Growl or Sing); Heavy-Duty Boots also stop Toxic Spikes and Sticky Web from working, and a booted Poison type doesn't soak up Toxic Spikes; Ability Shield stops the Ability-changing moves but not Mold Breaker; an Eject Pack works only for drops during a move (not Intimidate). The Rotom Phone cases are cosmetic, so they stay off too.
+- Sure Cans and Aquiesta Supermarket sell only sandwich ingredients. With no sandwich making, their clerks only talk.
+
+## Batch 5 build (paldea-2, 12-07)
+- Maps: Cascarrafa, Porto Marinada, the Navi base, the Asado Desert, West Province Area Two and Tagtree Thicket, all whole (paldea2/batch5/BATCH5_BLOCKOUT.md). West One North is re-cut at Cascarrafa's outline (the city's south Center now in Cascarrafa), East Three at the Navi base's, and Dalizapa Passage (subarea_d0811, Batch 6) is taken out of East Three, Zapapico and Tagtree (Jordan 12-07, after the whole-region check paldea2/PLACES.md). No ball changed its flag.
+- Porto Marinada takes West Two's ground round the town (x 376-660, north 2912-3175): the road up to its own Center on the terrace and the lighthouse's foot, which the file's outline leaves out. Check the seam with West Two on the terrace.
+- The Navi base: as with Schedar, every seam tile more than 12 tiles from its one gate (event_pos_ajito_doku_010_exit, onto Tagtree) is shut, and its edge with East Three is shut whole. Check against Scarlet's own fence.
+- Kofu's Gym lobby (a_c02_g01) uses Artazon's lobby model (a_t04_g01), as Levincia's does: an untextured placeholder with no collision file. Its door (objects_un_gym_door01_003) comes from town_c02_field_streaming_m, which the field pack lacks (svscene.EXTRA_SCENES reads its copy in the gym_koori_course packs). The scene also adds Cascarrafa's townsfolk and shop doors.
+- Cascarrafa's music: SET_STATE_WEST_C02 doesn't resolve to a stream through PLAY_BGM_FIELD (svmusic), and there is no PLAY_BGM_C02. It plays Porto Marinada's town track (west_t05) for now. The Navi base and Tagtree play East Province's forest track (east_forest), as the file's area table gives it; the desert west_desert, West Two west_mountain.
+- Cascarrafa walks on the terrain collision (no svcity config): the deck probe found its streets drawn on the walk floor. Check in game that no street is walked under a terrace, and the waterfall's top. Looked 12-08: the walk-under spots are the foot of terrace walls and trees; no street under a terrace. The waterfall's top was not clearly seen from walk tiles (ca_fall.png shows terraces and rock); look again at the final pass.
+- Walk-under, not changed: West Two's ruins by the desert edge (plan_ruin01 arch and walls, about 5,070 tiles under a surface 2-25 m up) and Tagtree's quarry scaffolding (t07scaffolding01/03). Check in game whether either has a top to walk on. Looked 12-08 (in game, 4 sides): West Two's walk-under spots are cliff overhangs, none with a top to walk on. Tagtree has rock masses up to 34 m over about 2,000 walk tiles (camera inside the rock): they are cliff models with a walk floor on top (svgrid had skipped every ground_ model); paldea-2 lifts the ground onto them in Batch 6's Tagtree re-export. Maps cut before that fix (West Two and older) were built the same way: walk each at the final pass.
+- Shops: Cascarrafa's 11 doors open (Sure Cans, two Delibird Presents, Chansey Supply, a Spanish bar, a French restaurant, two Chinese restaurants, a bakery, a cafe, a sandwich shop). Shut: its deli and variety store (fronts with no door), and its cosmetic shops (two phone-case shops, picnic goods, eyewear, hats, bags, shoes, socks, ride gear, the hair salon). Porto Marinada has no shop doors (an outdoor market). Cascarrafa's Delibird Presents sells Mesagoza's battle items until region-paldea adds Cascarrafa's shelf.
+- Mesagoza: the shop block now looks in the ACADEMY map too, so three doors in the Academy's part of the city open (Seabreeze Cafe 2417,1767; Barato's 2316,1771; Artisan Bakery 2306,1771). The three east-end doors stay shut.
+- Wild pools: Scarlet's area tables 10, 11 and 13 (version S) for the desert, West Two and Tagtree, at levels 21, 24 and 28. Every built area now also takes the file's biome-wide rows (no area list; Jordan 12-07 "Yes, region-wide"): all 12 pools, Area One to Tagtree. An area's biomes are the file's hiddenItemBiomeTable for its area plus the biomes our hidden spots record on its maps; a row joins when its level range overlaps the area's wild band (level -2 to +1). The desert's Batch 5 rows were redone this way, so its out-of-band rows dropped (22 -> 13 species). To verify: the biome numbers' names (1 prairie, 2 forest, 4 desert, 5 mountain, 7 swamp, 8 riverside, 12 rocky, 14 beach, 15 flower field, 19 mine) are matched from the species, not read from the file. Later batches add theirs as they are built. Per-area lists: paldea2/region/biome_wide_pools.json in the notes.
+- Hidden spots skipped: 36 with no draw table in the file (desert rocky/ruins, West Two ocean/town/rocky, Tagtree riverside/lake), and 84 on West Two whose table (1022, area 11 prairie) holds no item we have. Listed in paldea_content.json "skipped".
+- Great Tusk's den: the file's nushi_jimen spots are all outdoors in the Asado Desert (the a_w10_nushi room isn't used), as with Orthworm. Story is region-paldea's.
+
+## Batch 5 story (region-paldea, 12-07)
+- Kofu's Gym Test: the lobby gives you his wallet as a flag, not a Bag item. At the market he battles you through his Gym Trainer Hugo (Floatzel, Clauncher Lv28), then the auction. In Scarlet you bid with the menu; ours is a three-round sum (beat each bid, stay within his $50,000), and you keep the change. The bidders' numbers and lines are ours.
+- Not built: gym_mizu_020_other (761, 3111), the file's second spot for Kofu on West Two's road; the crowd round Kofu's court (gym_mizu_040). Kofu leaves Porto Marinada once you've talked to him after the auction, and waits on the court.
+- Kofu: Veluza and Wugtrio Lv29, Crabominable Lv30 (Tera Water), 5 Poke Balls and TM022 Chilling Water, from Bulbapedia's page. Moves are level-up moves.
+- The Navi base: Youssef (Gulpin 30, Shroodle 31) battles you at the gate once Cassiopeia's called; a grunt by the crew's start spot starts the Star Barrage (the file's first visit: 30 Pokemon, Lv20-30, from the Poison crew's slots, drawn once in a fixed order; ten minutes). Atticus: Skuntank and Muk 32, Revavroom 33, then the Starmobile (Revavroom Lv32, Tera Poison), TM102 Gunk Shot. TM102 is from memory; check it. Clive's healing and the ten drink machines aren't built. After Atticus, talking to him again plays Youssef's thanks and Cassiopeia's call (7,000 as money) and Penny's visit in lines; Penny's materials and the TM machine upgrade aren't built. Youssef uses the kx_schoolboy sheet, Atticus kx_punk_m. The file's barrage Wooper is Paldean Wooper (form 1); the pool takes national numbers only, so it comes as plain Wooper.
+- The Quaking Earth Titan: Great Tusk in Scarlet, Iron Treads in Violet (by the side picked), Lv45 at the battle spot, then Lv45 again at the den with a +1 Attack/Defense aura. The level and aura aren't checked against the file. The rock wall it breaks (Jimen_wall) and the chase aren't built; the second fight starts when you reach the den spot.
+- Cascarrafa's Delibird Presents shelf (Bulbapedia). Six items added: Absorb Bulb, Luminous Moss and Snowball (hit by Water / Water / Ice: Sp. Atk / Sp. Def / Attack +1, used up), Utility Umbrella (rain and sun leave its holder's moves and the moves at it as they are; it does not stop Hydration-type abilities or Solar Beam's charge), Mirror Herb (copies a foe's rises once; the copy counts any rise asked for, even one at +6 already), and the Psychic Seed's words. The Cell Battery is now holdable too.
+
+## Batch 6 build (paldea-2, 12-08)
+- Maps: Medali, Montenevera, Dalizapa Passage, West Province Area Three and Glaseado Mountain, all whole (paldea2/batch6/BATCH6_BLOCKOUT.md, Jordan 12-08). Tagtree re-exported with its box to north 3624 (the 797-cell gap Batch 5 left); no ball changed its flag.
+- Glaseado is a_w17 plus a_w19's ground east of x 2440 and south of north 4170, cut on straight lines, not yet moved onto a ridge or cliff top. The Batch 8 Gym (door 2842,3746) is inside it and shut until Batch 8.
+- Dalizapa Passage is a new kind of map, a tunnel under Glaseado's ground (the cave-floor mode: svgrid.cave_floor, svexport3d cave=, paldea_import CAVES). Its walked floor is the cave models' floors more than 2 m under the height map, carried on over ground at the height map's own height only in a pit 30 m or more under the ground within 16 m: the Center's cavern, and the two mouths' ends. Over the tunnel, its 3D view drops the terrain, every face more than 8 m over the walked floor, and every downward face (the ceilings). To check in game: the walls are tall enough, nothing hangs over the view, the Center's cavern looks right, and the cavern is a cave in Scarlet and not open to the sky. Looked 12-08 (dz_tunnel.png): the tunnel shows white sky through gaps and missing rock faces; sent to paldea-2. Glaseado keeps the surface over the tunnel, except the cavern.
+- Dalizapa joins other maps only from its two mouths, and only where the two grounds are within 3 m (paldea.py CAVE_MAPS). Check both mouths in game.
+- Music: Medali's town state (SET_STATE_WEST_T06) and the cave's (SET_STATE_CAVE_M_IN) don't resolve to a stream (svmusic). Medali plays Porto Marinada's town track (west_t05) and Dalizapa Glaseado's (north_normal) for now. Montenevera plays north_town, Glaseado north_normal, West Three west_mountain. Montenevera's Gym lobby plays gym_front_in_north and Medali's gym_front_in_west.
+- Larry's and Ryme's Gym lobbies (a_t06_g01, a_t08_g01) use Artazon's lobby model (a_t04_g01), as Levincia's and Cascarrafa's do. Medali's small scene (town_t06_field_streaming_s: shop doors, carts, props) is missing from the field pack. svscene.EXTRA_SCENES reads its copy in the gym_koori_course packs.
+- Shops: Medali's 15 doors open by kind, plus the Treasure Eatery's door into the shared eatery room (named "Treasure Eatery", for the Gym test). Montenevera's 3 open (Chansey Supply, Sushi High Roller, Every Wich Way). Medali's ice cream and crepe carts and its churros stand are counters, as in Batch 4: they are placed in the small scene. Shut and listed: the Chic Kebab carts (Medali 1977.9,3168.2; Montenevera 2711.9,4063.5), Deli Cioso (Medali and Montenevera, fronts with no door), Medali's post office and real-estate office (fronts).
+- Wild pools: Scarlet's area tables plus the biome-wide rows, at levels from area_levels.json. West Three is area 12 at Lv 27 (forest, prairie, riverside). Glaseado is areas 17 and 19 at Lv 37 (cave, mountain, rocky, snowfield). Dalizapa is the cave-biome rows of areas 12, 17 and 19 plus the biome-wide cave rows, at Lv 37: the file has no table of its own for the passage. Check the species against Scarlet.
+- Hidden spots: Glaseado's snowfield spots draw from area 19's snowfield table (1037, Jordan 12-08). The others with no table are skipped and listed in paldea_content.json "skipped".
+- Cliff shells (12-08, region-paldea's Tagtree look): svgrid skipped every "ground_" model as flat decor, so the walk floor ran on the height map inside Scarlet's cliff and rock models (each has its own _col.trcol). Now, where the height map is inside a ground_ shell, the ground is the shell's top, and steep walls shut. TAGTREE, WEST_THREE, GLASEADO, DALIZAPA and MONTENEVERA were re-imported with it (open tiles 5-11% fewer; Grusha's court stands on its cliff top). Verify: cliff tops that join nothing are walkable islands; built maps before Batch 6 (West Two etc.) still use the old rule and are not re-cut.
+## Batch 6 story (region-paldea, 12-08)
+- Larry's Gym Test: the receptionist signs you up; the four clues are ours in short words (the Sugar-N-Ice cart's board, the Squawkabilly, the scratching behind the grate by the amphitheater - the file has no grate object, so it's an unseen spot at the plaza - and a regular at the eatery's counter). The three students (Santiago, Gisela, Adara) battle you for hints at the file's hint-people spots; the taxi driver and cleaner hint people aren't built. The waiter's four questions and their choices are the game's; every question is asked and only a full right order passes (Scarlet's own wrong-answer flow not checked). Larry sits at a table in the shared restaurant room (the file's spot, room-local -1.2, 22.4, isn't mapped to our room).
+- Larry, Nemona and Geeta: Nemona's battle after the fifth Gym is outside the eatery (Scarlet's scene place not checked), Geeta stands beside her and gives TM171 Tera Blast win or lose (one: our TMs unlock the move for good; Scarlet gives five). Nemona's battle at the third Gym is in Levincia's Gym lobby (Floragato/Crocalor/Quaxwell line, Lv21-22), before Iono's sign-up (12-08). Her seventh-Gym battle isn't built (her battles here don't follow the order you take the Gyms).
+- Jacq's Lucky Egg: Jacq stands in Montenevera's Gym lobby (in Scarlet it's given before the sixth Gym, wherever that is). Stand-in sheet kx_scientist_m as before.
+- Ryme's Gym Test: MC Sledge runs the three Double Battles, one talk each (healed between; Scarlet runs them back to back). Gym Trainer sheets are stand-ins (b2_musician, b2_guitarist, rocker portraits; kx_punk_m walking). Ryme's battle is a Double Battle with the crowd (12-08, battle_options crowd): three right answers in a row and the crowd cheers you (+1 to the better attack stat of each Pokemon of yours out), two wrong in a row and it cheers Ryme's side. Scarlet's crowd works on its own clock, not on answers.
+- Story trainers can Terastallize by your starter ("tera_choice", common._story_team): Nemona's own starter.
+- Montenevera's other lobby and stage people, and the Ryme concert scene, aren't built.
