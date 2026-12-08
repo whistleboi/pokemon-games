@@ -973,6 +973,16 @@ def follower_height(mon, img, live_sprite):
     return tall * img.get_height() / max(1, box.height)
 
 
+# A Dynamax or Gigantamax Pokemon on the map - a Max Raid den's, a G-Max one, a raid boss fought on the map - stands this
+# tall (Jordan 12-07: "i meant for dynamax pokemon to be bigger when walking or battling in the overworld"; was JUMBO).
+GIANT_H = TILE * 3 + 40
+
+
+def is_giant(pokemon):
+    """A Dynamax raid boss or a Gigantamax Pokemon."""
+    return bool(pokemon is not None and (getattr(pokemon, "raid_stage", None) or str(getattr(pokemon, "form", "") or "").lower() == "gmax"))
+
+
 def same_kind(new, old):
     """new (a pose's scaled copy of old, say) counts as a person when old does. Returns new."""
     if old is not None and new is not None and old in PERSON_FRAMES:
@@ -5196,8 +5206,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img, cw, ch, box, set_k = data
             box = box or pygame.Rect(0, 0, cw, ch)
             cell = img.subsurface((frame * cw + box.x, row * ch + box.y, box.w, box.h))
-            if form_key == "gmax":  # Gigantamax: jumbo, over 2 x 2 tiles (Jordan, 11-06)
-                return self._jumbo(cell)
+            if form_key == "gmax":  # Gigantamax: giant (Jordan, 11-06; 12-07 bigger, GIANT_H)
+                return self._jumbo(cell, GIANT_H)
             # (Jordan 11-29: a region's own sheet - 5.7's, Black 2's - is drawn at the scale its own people are, so a Squirtle
             #  stands beside you as that game draws them side by side; at the follower sheets' scale it was half that size)
             k = set_k or self._trainer_scale()
@@ -5539,14 +5549,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if img is None:
             from src.minigames.base import icon
             img = icon(self.game, pid, TILE * 2)
-        return self._jumbo(img)
+        return self._jumbo(img, GIANT_H)
 
-    def _jumbo(self, img):
-        """A sprite grown (or shrunk) to the jumbo height, its pixels kept square where they can be."""
+    def _jumbo(self, img, height=None):
+        """A sprite grown (or shrunk) to the jumbo height (or `height`), its pixels kept square where they can be."""
+        height = height or self.JUMBO
         def make():  # (a whole number of times, so its pixels stay square; at least 2 tiles tall)
-            k = max(1, round(self.JUMBO / max(1, img.get_height())))
+            k = max(1, round(height / max(1, img.get_height())))
             return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
-        return self._sprite(("jumbo", id(img)), make)  # (the frames it's made from are kept: their ids hold)
+        return self._sprite(("jumbo", id(img), height), make)  # (the frames it's made from are kept: their ids hold)
 
     def _fit_jumbo(self, m):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""

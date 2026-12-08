@@ -652,6 +652,12 @@ class OverworldView:
         if foe is not None and not summoning_foe and not getattr(battle, "_ow_hide", False) \
                 and (kept or not (fainting == "opponent" or foe.current_hp <= 0 and battle.opponent_hp <= 0)):
             img = play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine))
+            from src.states.overworld.dungeon import is_giant, GIANT_H
+            if img is not None and is_giant(foe):   # (Dynamax / Gigantamax: giant, a tile further back from you - Jordan 12-07)
+                if img.get_height() < GIANT_H * 0.8:
+                    img = play._jumbo(img, GIANT_H)
+                bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
+                fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
             if img is not None:
                 at, img = self._moved(fr, foe, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
