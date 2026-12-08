@@ -96,4 +96,56 @@ check(not _left, f"every story button on a walked Galar map is one of its people
 _nur = _tm["GALAR_ROUTE_5"]["rooms"]["nursery"]["people"]
 check(any(isinstance(p, dict) and p.get("action") == "DAYCARE" for p in _nur), "Route 5's Nursery: the lady inside runs it")
 
+print("6) Trainer class portraits, 2D Gen 8 sprites (the region checklist 12-07, Jordan: dev/builders/galar_portraits.py)")
+import sys as _sys
+_sys.path.insert(0, "dev/builders/town_maps")
+import galar_looks as _gl
+_own = {"leon.png", "hop.png", "bede.png", "marnie.png", "milo.png", "nessa.png", "kabu.png", "bea_fighting_allister_ghost.png",
+        "opal.png", "gordie_rock_melony_ice.png", "piers.png", "raihan.png", "mustard.png", "peony.png", "sordward.png",
+        "shielbert.png", "rose.png", "oleana.png", "eternatus.png", "{rival_character}"}   # (the named cast's own pictures)
+_pics = []
+
+
+def _walk_pics(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("sprite"), str) and ("team" in o or "levels" in o):
+            _pics.append((o.get("name"), o["sprite"]))
+        for v in o.values():
+            _walk_pics(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_pics(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_pics(_tm[a])
+_wrong = []
+
+
+def _walk_cls(o):
+    if isinstance(o, dict):
+        c = o.get("class")
+        if c in _gl.CLASSES and isinstance(o.get("sprite"), str) and ("team" in o or "levels" in o) \
+                and str(o.get("name", "")).split()[-1:] not in [[n] for n in _gl.NAMED]:
+            if o["sprite"] not in {_gl.picture(x) for x in _gl.CLASSES[c]} | {_gl.picture(x) for x in _gl.CLASSES["WORKER"]}:
+                _wrong.append("%s (%s)" % (o.get("name"), o["sprite"]))
+        for v in o.values():
+            _walk_cls(v)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_cls(v)
+
+
+for a, v in _sp.items():
+    if v.get("region") == "GALAR" and a in _tm:
+        _walk_cls(_tm[a])
+_borrowed = sorted(set(_wrong))
+_missing = sorted({p[1] for p in _pics if p[1] != "{rival_character}" and not os.path.exists(os.path.join("assets", "sprites", "trainers", p[1]))})
+check(len(_pics) > 150 and not _borrowed, f"every class trainer on a walked Galar map wears their class's 2D Gen 8 sprite ({len(_pics)} trainers; {_borrowed[:4]})")
+check(not _missing, f"each picture is there ({_missing})")
+_names = {n: s for n, s in _pics}
+check(_names.get("Allister") == "sd_allister.png" and _names.get("Melony") == "sd_melony.png" and _names.get("Klara") == "sd_klara.png",
+      "Allister and Melony: their own pictures, not Bea's and Gordie's; Klara hers")
+
 print(f"\n##### {len(fails)} failures")

@@ -3279,6 +3279,42 @@ def _canon_hidden(key, m):
 
 for _k, _m in MAPS.items():
     _canon_hidden(_k, _m)
+
+
+# Trainer class portraits (12-07, Jordan: 2D Gen 8 sprites): every trainer of a class gets its class's picture, Showdown's
+# (galar_looks.py: which; dev/builders/galar_portraits.py fetches them). A borrowed woman's picture keeps the trainer a woman;
+# Avery, Klara, Allister and Melony get their own; Gym Trainers keep their Gyms' older-game picks (no Gen 8 sprite).
+import importlib.util as _ilu   # noqa: E402 (galar_looks.py beside this file, however this one's loaded)
+_spec = _ilu.spec_from_file_location("galar_looks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_looks.py"))
+_looks = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_looks)
+
+
+def _class_portraits(o, area, room=""):
+    if isinstance(o, dict):
+        cls, spr = o.get("class"), o.get("sprite")
+        if isinstance(cls, str) and isinstance(spr, str) and ("team" in o or "levels" in o):
+            woman = spr in _looks.WOMEN
+            first = str(o.get("name") or "").split(" and ")[-1].split()[-1:] or [""]
+            if first[0] in _looks.NAMED:
+                o["sprite"] = _looks.picture(_looks.NAMED[first[0]])
+            elif cls == "TEAM_YELL" or (cls in _looks.CLASSES and spr not in ("{rival_character}",)):
+                if cls == "HIKER" and str(o.get("name", "")).startswith("Worker"):
+                    cls = "WORKER"
+                o["sprite"] = _looks.picture(_looks.CLASSES[cls][woman])
+        for k, v in o.items():
+            if k == "rooms" and isinstance(v, dict):
+                for rn, r in v.items():
+                    _class_portraits(r, area, rn)
+            else:
+                _class_portraits(v, area, room)
+    elif isinstance(o, list):
+        for v in o:
+            _class_portraits(v, area, room)
+
+
+for _k, _m in MAPS.items():
+    _class_portraits(_m, _k)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
