@@ -349,6 +349,7 @@ class Pokemon:
         """Real HP: floor((2 x Base + IV) x Lv / 100) + Lv + 10."""
         lv = self.level if level is None else level
         hp = int((2 * self.get_stat("HP") + self.iv("HP") + self.ev("HP") // 4) * lv / 100) + int(lv) + 10
+        hp *= self.__dict__.get("_hp_mult", 1)   # (a Titan's round two: twice its HP - src/states/overworld/titan_view.py)
         return hp * 2 if self.__dict__.get("_dynamax") else hp   # (Dynamaxed in battle: double HP - src/pokemon/dynamax.py)
 
     def get_stat(self, stat_name):
