@@ -147,3 +147,17 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - East Province Area One is the biggest map so far (828 x 674). Its in-game entry is measured in the build notes (paldea2/batch4/BATCH4_BUILD.md).
 - Levincia walks on the city's own collision (svcity, like Mesagoza). Land with no city model on it is walked on the terrain, over the bay's 18.9 m sheet. Check in game: the north-west hills behind the city (under trees and hedges, left shut), the west beach patch (not joined to the streets), and the court's walk height (43.9 m against the event spot's 45.2).
 - Zapapico's terrace walls and cliffs and the Schedar base's ledges stand 3-7 m over the walk floor (1,279 and 678 tiles). Flagged to region-paldea, not changed. Verify in game whether any are terraces to walk on top of.
+
+## Shops (paldea-2, 12-07: Jordan's rule via region-paldea)
+- Opened: 64 doors and 13 outdoor counters across Mesagoza, Cortondo, Artazon, Levincia and Zapapico (dev/builders/town_maps/paldea_shops.json). Each door leads into its kind's one shared room from the file:
+  - sandwich shops, cafes and bakeries: a_com_sandwich01 (Artazon's sandwich room);
+  - restaurants: a_t06_g10 (Medali's Treasure Eatery, which is also Larry's Gym later);
+  - Sure Cans, Aquiesta Supermarket, Chansey Supply and Delibird Presents: a_sch_shop01 (the Academy store).
+  - Verify that one room per kind reads right in every town, and the clerk spots behind each counter.
+- Names are from Serebii's Paldea pages, so the '?' marks are cleared: Chansey Supply, Delibird Presents, Sure Cans, Aquiesta Supermarket, Artisan Bakery, Every Wich Way, Seabreeze Cafe, Go-For-Broke Grill, Seafood Fresco, Sushi High Roller, Jade Palace Garden, Gastronome En Famille, Barato's, Smoochurro, Kanto Crepes, Sugar-N-Ice. Two file kinds are still ours: deli = Deli Cioso, patisserie = 'Patisserie'; both are only building fronts, so shut.
+- Menus are not in yet: meal clerks say 'not ready' (region-paldea's meal engine reads each clerk's "meal"). The store clerks use the plain SHOP stock with a "shop" tag (ingredients, medicine, items); their own Serebii stock is to verify.
+- Shop doors have no building letter (23 letters can't cover Mesagoza's fronts): a D in the picture's own wall.
+- Shut, cosmetic: hair salons (2), bag/hat/shoe/sock boutiques (8), eyewear (2), ride gear (1), phone carriers (3), phone cases (5), Picnic Knacks (2).
+- Shut, building fronts the file gives no door: banks (2), post offices (2), bookshops (2), variety stores (5), and food or item fronts with no door: in Mesagoza 1 Chansey Supply, 1 Sure Cans, 1 bakery, 1 cafe, 1 deli, 1 Spanish bar, 1 family restaurant, 1 seafood and 1 sandwich shop; in Artazon 1 bakery, 1 cafe and 1 deli; in Cortondo a deli and a patisserie; in Levincia 1 deli, 1 seafood and 1 sushi.
+- Three Mesagoza doors lie outside every built Mesagoza map (east end, about 2536-2562, 1748-1778): Barato's, Go-For-Broke Grill and Every Wich Way. Not opened.
+- Chic Kebab (on Serebii) has no stand placed in the file's five towns: not built.

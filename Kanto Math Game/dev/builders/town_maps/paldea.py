@@ -1237,6 +1237,107 @@ for _h in _CONTENT["hidden"]:
     _m = _BY_GEO[_h["map"]]
     _m.setdefault("hidden", {})["%d,%d" % _spot(_m, _h["x"], _h["y"])] = _h["item"]
 
+# ---- Shops (paldea-2 12-07; Jordan's rule via region-paldea): cosmetic shops shut; restaurants, cafes, bakeries and the
+# item shops open, each door into its kind's one shared room from the file - sandwich shops, cafes and bakeries into
+# a_com_sandwich01 (Artazon's), restaurants into a_t06_g10 (Medali's Treasure Eatery), Sure Cans, Aquiesta, Chansey
+# Supply and Delibird Presents into a_sch_shop01 (the Academy store) - each with its own name and clerk (the room's
+# "shop": name, kind; the clerk's "meal": the kind, for region-paldea's meals). Churros stands, crepe and ice-cream carts:
+# counters outdoors. Doors the file doesn't place stay shut (dev/paldea/SKIPPED_TO_VERIFY.md). Data: paldea_shops.json.
+_SHOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_shops.json"), encoding="utf-8"))
+_TOWN_MAPS = {"MESAGOZA": ("MESAGOZA_PLAZA", "MESAGOZA_WEST", "MESAGOZA_EAST"), "CORTONDO": ("AREA_TWO",),
+              "ARTAZON": ("ARTAZON",), "LEVINCIA": ("LEVINCIA",), "ZAPAPICO": ("ZAPAPICO",)}
+_CLERK_AT = {"sandwich": (11, 3), "eatery": (12, 30), "store": (8, 2)}   # (behind each room's counter)
+_SHOP_LINES = {"sandwich": "Clerk: Welcome to {name}! Take a seat - what can I get you?",
+               "eatery": "Waiter: Welcome to {name}! A table for one? Right this way.",
+               "store": "Clerk: Welcome to {name}! Have a look around."}
+
+
+def _tile_at(key, x, n):
+    ox, on = GEO[key]["origin"]
+    return int((x - ox) / 2), int((on - n) / 2)
+
+
+def _shop_map(town, x, n, r=3):
+    """The town's map whose own open tiles lie nearest the spot (Mesagoza is three maps)."""
+    best = None
+    for key in _TOWN_MAPS[town]:
+        tx, ty = _tile_at(key, x, n)
+        rows = GEO[key]["rows"]
+        near = sum(1 for yy in range(ty - r, ty + r + 1) for xx in range(tx - r, tx + r + 1)
+                   if 0 <= yy < len(rows) and 0 <= xx < len(rows[0]) and rows[yy][xx] in OPEN)
+        if near and (best is None or near > best[0]):
+            best = (near, key, tx, ty)
+    return best[1:] if best else None
+
+
+def _door_tile(m, tx, ty, r=3):
+    """A shut tile by the spot with open ground beside it (the shop's front), nearest first; or None."""
+    art = m["art"]
+    H, W = len(art), len(art[0])
+    got = []
+    for yy in range(ty - r, ty + r + 1):
+        for xx in range(tx - r, tx + r + 1):
+            if 0 < yy < H - 1 and 0 < xx < W - 1 and art[yy][xx] == "c" and \
+                    any(art[yy + b][xx + a] in OPEN for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0))):
+                got.append(((xx - tx) ** 2 + (yy - ty) ** 2, xx, yy))
+    return min(got)[1:] if got else None
+
+
+def _shop_room(kind, out_xy):
+    g = _SHOPS["rooms"][kind]
+    rm = _base(g, room=True)
+    art = rm["art"]
+    ex, ey = GEO[g].get("entry") or (GEO[g]["doors"][0]["x"], GEO[g]["doors"][0]["y"])
+    vx, vy = max(((x, y) for y in range(len(art)) for x in range(len(art[0])) if art[y][x] in OPEN and abs(x - ex) <= 1),
+                 key=lambda t: (t[1], -abs(t[0] - ex)))   # (the way out: the lowest open tile at the entrance)
+    art[vy][vx] = "v"
+    rm["exits"]["v"] = "OUT:%d,%d" % out_xy
+    return rm
+
+
+SHOPS_OPENED, SHOPS_SKIPPED = [], []
+_used = {}
+for _s in _SHOPS["doors"]:
+    _hit = _shop_map(_s["town"], *_s["at"]) or _shop_map(_s["town"], *_s["at"], r=6)   # (a front set back off the street)
+    if not _hit:
+        SHOPS_SKIPPED.append((_s["name"], _s["at"], "no map tile"))
+        continue
+    _key, _tx, _ty = _hit
+    _m = _BY_GEO[_key]
+    if any(abs(d["x"] - _tx) <= 2 and abs(d["y"] - _ty) <= 2 for d in GEO[_key]["doors"]) or \
+            any(abs(a - _tx) <= 2 and abs(b - _ty) <= 2 for a, b in _used.get(_key, [])):   # (a door built already: Artazon's
+        SHOPS_SKIPPED.append((_s["name"], _s["at"], "a door there already"))           #  sandwich shop, Mesagoza's doubles)
+        continue
+    _dt = _door_tile(_m, _tx, _ty) or _door_tile(_m, _tx, _ty, r=6)
+    if not _dt:
+        SHOPS_SKIPPED.append((_s["name"], _s["at"], "no shut tile by open ground"))
+        continue
+    _x, _y = _dt   # (a door in the picture's own wall: no building letter - 23 letters can't cover Mesagoza's fronts)
+    _m["art"][_y][_x] = "D"
+    _n = sum(1 for k in (_m.get("rooms") or {}) if k.startswith("shop_")) + 1
+    _rk = "shop_%d" % _n
+    _m.setdefault("inside", {})["%d,%d" % (_x, _y)] = _rk
+    _rm = _shop_room(_s["room"], (_x, _y))
+    _rm["shop"] = {"name": _s["name"], "kind": _s["kind"], "room": _s["room"]}
+    _line = _SHOP_LINES[_s["room"]].format(name=_s["name"])
+    if _s["kind"].startswith("shop:"):
+        _opt = {"text": _s["name"], "action": "SHOP", "shop": _s["kind"][5:], "_look": CLERK}
+    else:
+        _opt = _say(_s["name"], _line, "(The menu isn't ready yet - come back soon!)", _look=CLERK, meal=_s["kind"])
+    _add(_rm, *_spot(_rm, *_CLERK_AT[_s["room"]]), _opt)
+    _m.setdefault("rooms", {})[_rk] = _rm
+    _used.setdefault(_key, []).append((_tx, _ty))
+    SHOPS_OPENED.append((_key, _rk, _s["name"]))
+for _c in _SHOPS["counters"]:
+    _hit = _shop_map(_c["town"], *_c["at"])
+    if not _hit:
+        SHOPS_SKIPPED.append((_c["name"], _c["at"], "no map tile"))
+        continue
+    _key, _tx, _ty = _hit
+    _add(_BY_GEO[_key], _tx, _ty, _say(_c["name"], "Vendor: Fresh %s! Get them while they're hot - or cold!" % _c["kind"],
+                                       "(The menu isn't ready yet - come back soon!)", _look=CLERK, meal=_c["kind"]))
+    SHOPS_OPENED.append((_key, "counter", _c["name"]))
+
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
