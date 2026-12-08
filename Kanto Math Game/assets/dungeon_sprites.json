@@ -23123,6 +23123,9 @@
     "orre_matron.png": "orre_trainer_old_lady.png"
   },
   "trainers_HOENN": {
+    "b2_backpacker_m.png": "b2_c48.png",
+    "b2_roughneck.png": "b2_c372.png",
+    "b2_biker.png": "b2_c62.png",
     "em_tp_82.png": "em_70.png",
     "em_tp_83.png": "em_71.png",
     "em_tp_84.png": "em_73.png",

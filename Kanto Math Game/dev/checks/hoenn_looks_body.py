@@ -156,6 +156,7 @@ _hd = json.load(open("assets/hoenn_area_data.json", encoding="utf-8"))
 _walk_tr({k: v for k, v in _hd["STORY_PROGRESSION"].items() if isinstance(v, dict) and v.get("region") == "HOENN"})
 _walk_tr(json.load(open("assets/hoenn_oras.json", encoding="utf-8")).get("AREAS", {}))
 _kept = {"steven.png", "zinnia.png", "courtney.png", "tate_liza.png", "ranger_m.png", "biker.png", "school_kid_f.png", "{rival_character}"}
+_kept |= {"b2_backpacker_m.png", "b2_roughneck.png", "b2_biker.png"}   # (Jordan 12-08: ORAS-only classes Emerald has no art for borrow Black 2's own class)
 _other = {k: v for k, v in _bp.items() if not k.startswith("em_tp_") and k not in _kept}
 _gone = [k for k in _bp if "{" not in k and not os.path.isfile(os.path.join(g.assets.assets_dir, "sprites", "trainers", k))]
 check(not _other and not _gone, f"every Hoenn trainer battles with Emerald's picture ({sum(v for k, v in _bp.items() if k.startswith('em_tp_'))} do; others {_other}; missing files {_gone})")
