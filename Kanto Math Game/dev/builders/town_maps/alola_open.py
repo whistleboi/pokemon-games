@@ -815,9 +815,9 @@ B2_SHEET = {   # stand-in sheet -> Black 2 sheet (by the person's own class or l
     "hg_delivery.png": "b2_c70.png", "pt_swimmerm.png": "b2_c40.png", "pt_swimmerw.png": "b2_c41.png",
 }
 B2_BY_NAME = [   # (name starts, stand-in sheet) -> Black 2 sheet: where one stand-in sheet covers several looks
-    ("Old man", "kx_gentleman.png", "b2_c28.png"), ("Old man", "kx_veteran_m.png", "b2_c28.png"),
+    ("Old man", "kx_gentleman.png", "b2_c25.png"), ("Old man", "kx_veteran_m.png", "b2_c25.png"),
     ("Old woman", "kx_veteran_f.png", "b2_c29.png"), ("Dragon Ascent", "kx_veteran_f.png", "b2_c29.png"),
-    ("Draco Meteor", "kx_veteran_m.png", "b2_c28.png"),
+    ("Draco Meteor", "kx_veteran_m.png", "b2_c25.png"),
     ("Boy", "kx_youngster.png", "b2_c10.png"), ("Girl", "kx_lass.png", "b2_c16.png"), ("Lass", "kx_lass.png", "b2_c15.png"),
     ("Hiker", "kx_backpacker.png", "b2_c64.png"), ("Herb seller", "kx_hiker.png", "b2_c64.png"), ("Backpacker", "kx_backpacker.png", "b2_c49.png"),
     ("Janitor", "kx_worker_1.png", "b2_c69.png"), ("Janitor", "kx_worker_2.png", "b2_c69.png"),
