@@ -1,7 +1,9 @@
 """Hisui's battle backgrounds (12-02, Jordan's pick: "a shot of the place"). Legends: Arceus battles where you stand, so
 each walked Hisui map's own live 3D scene (assets/la_3d, kanto_handoff/hisui_rom_tools/plaexport3d.py) is rendered once
 from a battle camera - low, behind where the battle is (the map's boss spot, else its middle), looking north - into
-assets/battle_bg/HISUI/<MAP>.png, in 256 colours. (Dusk / night tints beside them - <MAP>_eve / _night, which the battle
+assets/battle_bg/HISUI/<MAP>.jpg (12-07, Jordan: "do the same HD backgrounds for Alola, Hisui, Kalos and Unova",
+after Galar's: 1280 x 540, the game's own battle area - it was 960 x 448 in 256 colours, stretched - drawn at twice the
+size and shrunk, JPG). (Dusk / night tints beside them - <MAP>_eve / _night, which the battle
 picks by the clock - tripled the set to 40 MB: left out. TINTS / _tint stay for a later try.) index.json names each map's picture, and the terrain fallbacks.
 
     python dev/builders/hisui_battle_bg.py [MAP ...]
@@ -23,7 +25,11 @@ pygame.display.set_mode((1, 1))
 from src.dungeon import live3d  # noqa: E402
 
 OUT = os.path.join(GAME, "assets", "battle_bg", "HISUI")
-SIZE = (960, 448)
+SIZE = (1280, 540)
+SS = 2   # (drawn at twice the size, then shrunk: smooth edges)
+EXT, QUALITY = ".jpg", 90
+PEEK = (960, 448)   # (the four ways are compared at the old pictures' size and shape, so each map keeps the way it had)
+BIG = (SIZE[0] * SS, SIZE[1] * SS)
 SKY = (150, 190, 235)
 CAM = dict(pitch=10.0, dist=7.0, fov=55.0)
 TINTS = {"eve": (1.0, 0.78, 0.62), "night": (0.42, 0.48, 0.72)}
@@ -58,7 +64,7 @@ def _gap(surf):
 def _open(surf):
     """How much of the picture's top 40% is sky (the gap the scene leaves where nothing is)."""
     m = _gap(surf)
-    return float(m[:, : int(SIZE[1] * 0.4)].mean())
+    return float(m[:, : int(m.shape[1] * 0.4)].mean())
 
 
 def _sky(surf, cave=False):
@@ -83,11 +89,12 @@ def _tint(surf, k):
     return surf
 
 
-def _shrink(path):
-    """256 colours (a background: no one sees the difference), so the set stays small (Alola's is 24 MB)."""
+def _save(surf, path):
+    """Shrunk to SIZE (smooth) and saved as a JPG."""
     from PIL import Image
-    im = Image.open(path).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
-    im.save(path, optimize=True)
+    w, h = surf.get_size()
+    im = Image.frombytes("RGB", (w, h), pygame.image.tobytes(surf, "RGB"))
+    im.resize(SIZE, Image.LANCZOS).save(path, quality=QUALITY)
 
 
 def render(key, m):
@@ -98,6 +105,8 @@ def render(key, m):
     if sc is None:
         return None
     cave = m.get("theme") == "cave" or getattr(sc, "indoor", False)
+    sc.gap = True   # (12-07: the scene leaves the dark gap colour where nothing is, which _open counts and _sky paints - since
+    #  12-06 only SoulSilver's and Platinum's scenes do it by themselves, and every way scored no sky)
     x0, y0 = _spot(dict(m, boss_spot=None) if cave else m)   # (a cave: its middle - a boss waits at its far edge)
     a = m["art"]
     tiles = sorted(((abs(xx - x0) + abs(yy - y0), xx, yy) for yy, r in enumerate(a) for xx, c in enumerate(r) if c in OPEN))
@@ -113,20 +122,18 @@ def render(key, m):
     gy = 0.0 if gy is None else float(gy)
     if cave:   # (a cave or room: as you see it walking - the play camera; from inside, its models are open-backed)
         cam = live3d.follow(x + 0.5, gy, y + 0.5, *live3d.PLAY_CAM[:2], 0.0, live3d.PLAY_CAM[2])
-        surf = _sky(sc.render(SIZE, cam, sky=(0, 0, 0)), cave=True)
+        surf = _sky(sc.render(BIG, cam, sky=(0, 0, 0)), cave=True)
     else:   # (the way with the most open view: the most sky in the top of the picture, up to about half)
         best = None
         for yaw in (0.0, 90.0, 180.0, 270.0):
             cam = live3d.follow(x + 0.5, gy + 1.2, y + 0.5, CAM["pitch"], CAM["dist"], yaw, CAM["fov"])
-            raw = sc.render(SIZE, cam, sky=SKY)
-            score = min(_open(raw), 0.45)
+            score = min(_open(sc.render(PEEK, cam, sky=SKY)), 0.45)
             if best is None or score > best[0] + 0.02:
-                best = (score, raw)
-        surf = _sky(best[1])
+                best = (score, cam)
+        surf = _sky(sc.render(BIG, best[1], sky=SKY))
     os.makedirs(OUT, exist_ok=True)
-    pygame.image.save(surf, os.path.join(OUT, key + ".png"))
-    _shrink(os.path.join(OUT, key + ".png"))
-    return key + ".png"
+    _save(surf, os.path.join(OUT, key + EXT))
+    return key + EXT
 
 
 def main(only=()):
@@ -148,9 +155,9 @@ def main(only=()):
                      " battle camera at its boss spot (else its middle), the way with the most open view; caves and rooms"
                      " as seen walking (the play camera)"
                      " (dev/builders/hisui_battle_bg.py; Jordan 12-02: a shot of the place).")
-    idx["terrain"] = {"grass": "HORSESHOE_PLAINS.png", "cave": "OREBURROW_TUNNEL.png", "water": "GINKGO_LANDING.png",
-                      "sand": "SANDS_REACH.png", "snow": "BONECHILL_WASTES.png", "swamp": "GAPEJAW_BOG.png",
-                      "inside": "HISUI_JUBILIFE.png"}
+    idx["terrain"] = {k: v + EXT for k, v in (("grass", "HORSESHOE_PLAINS"), ("cave", "OREBURROW_TUNNEL"),
+                      ("water", "GINKGO_LANDING"), ("sand", "SANDS_REACH"), ("snow", "BONECHILL_WASTES"),
+                      ("swamp", "GAPEJAW_BOG"), ("inside", "HISUI_JUBILIFE"))}
     json.dump(idx, open(idx_path, "w", encoding="utf-8", newline="\n"), indent=1)
     print(len(idx["areas"]), "areas")
 
