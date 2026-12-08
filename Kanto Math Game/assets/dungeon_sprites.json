@@ -76,6 +76,12 @@
     ]
   },
   "figures": {
+    "OLIVINE_CITY:Gym": {
+      "sheet": "hg_gsleader6.png"
+    },
+    "AZALEA_TOWN:Gym": {
+      "sheet": "hg_gsleader2.png"
+    },
     "CABO_POCO:Director Clavell": {"sheet": "pd_clavell_violet.png"},
     "CABO_POCO:Item ball": {"sheet": "b2_item_ball.png"},
     "CABO_POCO:Mum": {"sheet": "pm_mom.png"},
@@ -15218,10 +15224,10 @@
       "sheet": "hg_middlewoman1.png"
     },
     "GOLDENROD_CITY:Big man ": {
-      "sheet": "hg_pcwoman2.png"
+      "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:Little girl ": {
-      "sheet": "hg_gsdsboy.png"
+      "sheet": "hg_gsbabygirl1.png"
     },
     "GOLDENROD_CITY:Gentleman": {
       "sheet": "hg_gsgentleman.png"
@@ -15230,7 +15236,7 @@
       "sheet": "hg_middlewoman1.png"
     },
     "GOLDENROD_CITY:Camper": {
-      "sheet": "hg_shopm1.png"
+      "sheet": "hg_campboy.png"
     },
     "GOLDENROD_CITY:Gentleman ": {
       "sheet": "hg_gsgentleman.png"
@@ -15242,13 +15248,13 @@
       "sheet": "hg_gsman2.png"
     },
     "GOLDENROD_CITY:Tough guy": {
-      "sheet": "hg_gsdsboy.png"
-    },
-    "GOLDENROD_CITY:Kid": {
       "sheet": "hg_gsman2.png"
     },
+    "GOLDENROD_CITY:Kid": {
+      "sheet": "hg_gsdsboy.png"
+    },
     "GOLDENROD_CITY:Man ": {
-      "sheet": "hg_shopm1.png"
+      "sheet": "hg_gsmiddleman1.png"
     },
     "GOLDENROD_CITY:Girl ": {
       "sheet": "hg_gsgirl3.png"
@@ -15257,16 +15263,16 @@
       "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:TM lady": {
-      "sheet": "hg_gsmiddleman1.png"
+      "sheet": "hg_gswoman1.png"
     },
     "GOLDENROD_CITY:Man  ": {
       "sheet": "hg_gsman1.png"
     },
     "GOLDENROD_CITY:Girl  ": {
-      "sheet": "hg_gsleader3.png"
+      "sheet": "hg_gsgirl2.png"
     },
     "GOLDENROD_CITY:Whitney": {
-      "sheet": "hg_gsgirl2.png"
+      "sheet": "hg_gsleader3.png"
     },
     "GOLDENROD_CITY:Bill's mother": {
       "sheet": "hg_masaki.png"
@@ -15278,16 +15284,16 @@
       "sheet": "hg_gswoman1.png"
     },
     "GOLDENROD_CITY:Little girl": {
-      "sheet": "hg_gsmiddleman1.png"
-    },
-    "GOLDENROD_CITY:Man   ": {
       "sheet": "hg_gsbabygirl1.png"
     },
+    "GOLDENROD_CITY:Man   ": {
+      "sheet": "hg_gsmiddleman1.png"
+    },
     "GOLDENROD_CITY:Big man": {
-      "sheet": "hg_gsgirl1.png"
+      "sheet": "hg_gsbigman.png"
     },
     "GOLDENROD_CITY:Girl   ": {
-      "sheet": "hg_gsbigman.png"
+      "sheet": "hg_gsgirl1.png"
     },
     "GOLDENROD_CITY:Name Rater": {
       "sheet": "hg_gsoldman1.png"
@@ -23220,9 +23226,12 @@
     "fr_leader_giovanni.png": "fr_87.png"
   },
   "trainers_JOHTO": {
+    "ss_skier.png": "hg_skierw.png",
+    "ss_boarder.png": "hg_boarder.png",
+    "ss_medium.png": "hg_itako.png",
     "ss_ace_trainer_f.png": "hg_gswoman3.png",
     "ss_ace_trainer_m.png": "hg_gsman3.png",
-    "ss_archer.png": "trchar030.png",
+    "ss_archer.png": "hg_rkanbum.png",
     "ss_ariana.png": "hg_rkanbuw.png",
     "ss_beauty.png": "hg_gswoman2.png",
     "ss_bird_keeper.png": "hg_gsman2.png",
@@ -23239,25 +23248,25 @@
     "ss_hiker.png": "hg_mount.png",
     "ss_juggler.png": "hg_juggrer.png",
     "ss_kimono_girl.png": "hg_dancer.png",
-    "ss_lass.png": "hg_picnicgirl.png",
+    "ss_lass.png": "hg_gsgirl1.png",
     "ss_petrel.png": "hg_rkanbum.png",
     "ss_picnicker.png": "hg_picnicgirl.png",
     "ss_poke_maniac.png": "hg_mania.png",
     "ss_pokefan_f.png": "hg_middlewoman1.png",
     "ss_pokefan_m.png": "hg_gsmiddleman1.png",
     "ss_policeman.png": "hg_policeman.png",
-    "ss_proton.png": "trchar027.png",
+    "ss_proton.png": "hg_rkanbum.png",
     "ss_psychic.png": "hg_mystery.png",
     "ss_red.png": "hg_red.png",
-    "ss_rocket_grunt_f.png": "trchar025.png",
+    "ss_rocket_grunt_f.png": "hg_rocketw.png",
     "ss_rocket_grunt_m.png": "hg_rocketm.png",
     "ss_sage.png": "hg_bozu.png",
     "ss_sailor.png": "hg_seaman.png",
     "ss_school_kid.png": "hg_gsboy1.png",
     "ss_scientist.png": "hg_assistantm.png",
-    "ss_super_nerd.png": "hg_mania.png",
+    "ss_super_nerd.png": "hg_gsassistantm.png",
     "ss_swimmer_f.png": "hg_gsswimmerw.png",
-    "ss_swimmer_m.png": "hg_gsswimmerw.png",
+    "ss_swimmer_m.png": "hg_gsswimmerm.png",
     "ss_teacher.png": "hg_middlewoman1.png",
     "ss_twins.png": "hg_gsbabygirl1.png",
     "ss_youngster.png": "hg_gsboy2.png",
@@ -23286,7 +23295,7 @@
     "gentleman.png": "hg_gsgentleman.png",
     "hiker.png": "hg_mount.png",
     "juggler.png": "hg_juggrer.png",
-    "lass.png": "hg_picnicgirl.png",
+    "lass.png": "hg_gsgirl1.png",
     "officer.png": "hg_policeman.png",
     "picknicker.png": "hg_picnicgirl.png",
     "picnicker.png": "hg_picnicgirl.png",
