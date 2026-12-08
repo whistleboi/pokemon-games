@@ -563,7 +563,7 @@
       {"text": "ZONE", "action": "ZONE", "color": "CYAN"},
       {"text": "Wild Area (South)", "action": "EXIT", "target_area": "WILD_AREA", "condition": "can_exit", "color": "RED"},
       {"text": "Hammerlocke", "action": "EXIT", "target_area": "HAMMERLOCKE", "condition": "can_exit", "color": "RED"}
-    ], "max_raid_den": {"1": {"827": 35, "833": 35, "835": 15, "824": 10, "133-gmax": 5}, "2": {"822": 35, "836": 35, "830": 15, "854": 10, "834-gmax": 5}, "3": {"823": 35, "851": 35, "844": 15, "839": 10, "823-gmax": 5}, "4": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}, "5": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}}, "weather": "RANDOM",
+    ], "max_raid_den": {"1": {"827": 35, "833": 35, "835": 15, "824": 10, "133-gmax": 5}, "2": {"822": 35, "836": 35, "830": 15, "854": 10, "834-gmax": 5}, "3": {"823": 35, "851": 35, "844": 15, "839": 10, "823-gmax": 5}, "4": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}, "5": {"887": 35, "884": 35, "858": 15, "861": 10, "884-gmax": 5}}, "version_dens": {"_comment": "a side's own star tables in place of max_raid_den's (src/states/overworld/route_encounters.py roll_raid): Shield's Stonjourner, Sword-only in the games (Jordan 12-07)", "SHIELD": {"4": {"887": 30, "884": 30, "858": 15, "861": 10, "874": 10, "884-gmax": 5}, "5": {"887": 30, "884": 30, "858": 15, "861": 10, "874": 10, "884-gmax": 5}}}, "weather": "RANDOM",
         "can_fish": true
     },
     "WILD_AREA": {
