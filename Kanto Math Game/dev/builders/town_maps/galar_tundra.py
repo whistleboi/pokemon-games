@@ -580,8 +580,8 @@ GST_PARTNER = {"hop": _gst_tr("Hop", "PKMN_TRAINER", "hop.png", [832, 823]),
 GST_R1 = (_gst_tr("Milo", "GYM_LEADER", "milo.png", [830, 841]), _gst_tr("Nessa", "GYM_LEADER", "nessa.png", [834, 847]))
 GST_R2 = {SWORD: (_gst_tr("Bea", "GYM_LEADER", "bea_fighting_allister_ghost.png", [870, 865]),
                   _gst_tr("Gordie", "GYM_LEADER", "gordie_rock_melony_ice.png", [839, 874])),
-          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "bea_fighting_allister_ghost.png", [94, 864]),
-                   _gst_tr("Melony", "GYM_LEADER", "gordie_rock_melony_ice.png", [875, 873]))}
+          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "sd_allister.png", [94, 864]),
+                   _gst_tr("Melony", "GYM_LEADER", "sd_melony.png", [875, 873]))}
 GST_FINAL = {"hop": (_gst_tr("Leon", "CHAMPION", "leon.png", [6, 887]), _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330])),
              "marnie": (_gst_tr("Piers", "GYM_LEADER", "piers.png", [862, 849]),
                         _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330]))}

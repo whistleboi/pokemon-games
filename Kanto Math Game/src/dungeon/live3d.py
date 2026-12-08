@@ -51,6 +51,17 @@ def _uset(prog, name, value):
 
 
 SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/smsky.py LOW)
+_SKY_IDX = {}
+
+
+def _sky_index(path):
+    """A scene folder's _sky.json (scene file stem -> sky picture), read once."""
+    if path not in _SKY_IDX:
+        import json
+        _SKY_IDX[path] = json.load(open(path, encoding="utf-8"))
+    return _SKY_IDX[path]
+
+
 VERT = """
 #version 330
 uniform mat4 mvp;
@@ -228,6 +239,10 @@ class Scene:
         #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
         #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
         _sp = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.png")
+        _sj = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.json")   # (a folder whose scenes have different skies:
+        if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's la_3d, a sky per Legends: Arceus area, 12-07)
+            _pick = _sky_index(_sj).get(os.path.splitext(os.path.basename(path))[0])
+            _sp = os.path.join(os.path.dirname(_sj), _pick) if _pick else _sp
         self.sky_pic = _sp if os.path.exists(_sp) else None   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
         self.parts = []
@@ -835,7 +850,9 @@ class Scene:
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
         prog["glowcol"].value = 0
-        if backdrop and self.sky_pic and sky == (150, 190, 235):   # (outdoors, no fog, not a DS gap scene)
+        if backdrop and self.sky_pic and (sky == (150, 190, 235) or (self.gap and sky == GAP)):   # (outdoors, no fog. A DS
+            # gap scene too when its folder has a sky picture (12-07, Johto: jsky.py bakes SoulSilver's sky above the horizon
+            # and the gap colour below it, so past the blocks' edge and their seams still read as the dark gap)
             prog["fog_on"].value = 0
             _uset(prog, "cut_on", 0)
             self._draw_sky(ctx, prog, cam, mvp)

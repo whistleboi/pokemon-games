@@ -164,6 +164,35 @@ _vs = [v[k] if isinstance(v[k], str) else v[k][1] for v in _hn.VERSIONS.values()
 check(all(os.path.isfile(os.path.join(g.assets.assets_dir, "sprites", "trainers", f)) for f in _vs) and sum(f.startswith("em_tp_") for f in _vs) == 7,
       f"the villains' pictures by version: Emerald's (Courtney, ORAS's own, keeps hers) {_vs}")
 
+# (12-07, Jordan: "tell all regions to add their sky and clouds" - Omega Ruby's own sky, c109_sora, baked to
+#  assets/or_3d/_sky.png by kanto_handoff/oras_map_tools/orsky.py and drawn round the camera by live3d's shared dome, as
+#  Alola's: behind every outdoor or_3d scene, never in the caves; the edge tests still see the flat colour)
+from src.dungeon import live3d as _l3
+
+
+class _G3:
+    live3d_headless = True
+
+
+if _l3.available(_G3()):
+    _sc = _l3.Scene("assets/or_3d/26_104_maison.npz")   # (the Battle Resort round the Maison, outdoors)
+    _cam = _l3.play_cam(63.5, 0.0, 35.5, _sc)
+    _img = _sc.render((96, 64), _cam)
+    _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 12, 2)]
+    _blue = [p for p in _px if p[2] > 180 and p[2] > p[0] + 60 and p != (150, 190, 235)]
+    _white = [p for p in _px if min(p) > 170]
+    check(_sc.sky_pic and len(_blue) > 20 and _white and (150, 190, 235) not in _px,
+          f"Hoenn's sky: Omega Ruby's own sky and clouds behind the 3D view, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
+    _flat = _sc.render((96, 64), _cam, backdrop=False)
+    _cave = _l3.Scene("assets/or_3d/24_100.npz")   # (Artisan Cave: indoors, no sky)
+    _ci = _cave.render((96, 64), _l3.play_cam(10.5, 0.0, 10.5, _cave))
+    check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 2) for y in range(0, 12, 2))
+          and _cave.indoor and not [p for p in (tuple(_ci.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4))
+                                    if p[2] > 180 and p[2] > p[0] + 60],
+          "the edge tests still see the flat sky colour (backdrop=False), and the caves draw no sky")
+else:
+    check(False, "Hoenn's sky: no OpenGL 3.3 here to draw the 3D view")
+
 print(f"##### {len(fails)} failures")
 for m in fails:
     print("   FAIL " + m)

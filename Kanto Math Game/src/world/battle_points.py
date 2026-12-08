@@ -121,3 +121,8 @@ SHOPS["swsh_tower"] = ("Battle Tower: items", [
     ("CHOICE_BAND", 25), ("CHOICE_SPECS", 25), ("CHOICE_SCARF", 25), ("LIFE_ORB", 25), ("RED_CARD", 20), ("EJECT_BUTTON", 20),
     ("FOCUS_SASH", 15), ("AIR_BALLOON", 15), ("WHITE_HERB", 15), ("MENTAL_HERB", 15), ("POWER_HERB", 15), ("LIGHT_CLAY", 15),
     ("ADRENALINE_ORB", 10), ("CELL_BATTERY", 10)])
+SHOPS["swsh_hammerlocke"] = ("Hammerlocke: BP exchange", [   # (Shield's, in Hammerlocke's middle Pokemon Center, 12-07)
+    ("RARE_CANDY", 20), ("PP_UP", 10), ("POWER_BRACER", 10), ("POWER_BELT", 10), ("POWER_LENS", 10), ("POWER_BAND", 10),
+    ("POWER_ANKLET", 10), ("POWER_WEIGHT", 10), ("MACHO_BRACE", 10), ("DESTINY_KNOT", 10), ("RAZOR_CLAW", 10),
+    ("PROTECTOR", 10), ("REAPER_CLOTH", 10), ("WHIPPED_DREAM", 10), ("SACHET", 10), ("HP_UP", 2), ("PROTEIN", 2),
+    ("IRON", 2), ("CALCIUM", 2), ("ZINC", 2), ("CARBOS", 2)])

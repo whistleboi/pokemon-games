@@ -2648567,11 +2648567,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc........N..Ncccc",
-     "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.N.....N..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648616,6 +2648616,25 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: This counter's got Motostoke's specials. Handy for a new Challenger!"
+       ],
+       "stock": [
+        "HEAL_BALL$300",
+        "NET_BALL$1000",
+        "NEST_BALL$1000",
+        "X_ATTACK$1000",
+        "X_DEFENSE$2000",
+        "X_SP_ATK$1000",
+        "X_SP_DEF$2000"
+       ]
+      }
+     },
+     {
       "text": "Sonia",
       "action": "EVENT",
       "event": {
@@ -2648638,6 +2648657,39 @@
        ]
       },
       "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "These cafe seats are always full on match days."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Poke Jobs pay well if you've got Pokemon to spare. Check the computer!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I came for the opening ceremony and stayed for the curry!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2648749,11 +2648801,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "cccc.Nc....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2648796,6 +2648848,36 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Moves for the battles ahead - every one a TM."
+       ],
+       "stock": [
+        "TM057$10000",
+        "TM256$10000",
+        "TM075$10000",
+        "TM074$10000",
+        "TM236$10000",
+        "TM007$10000",
+        "TM130$10000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kabu trains in the stadium every morning. Hot stuff!"
+       ]
+      },
+      "_look": "sheet:kx_blackbelt.png",
+      "no_tag": true
      }
     ],
     "edge_to": {},
@@ -2658566,8 +2658648,8 @@
      "ccc.N...........ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc..........cccc",
-     "cccc..cN...cc..cccc",
+     "ccccc......N...cccc",
+     "cccc.NcN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2658610,6 +2658692,28 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Have you seen the giant drawing on the hillside? Nobody knows who made it!"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The farmers here say the Wooloo know Milo better than his own family."
+       ]
+      },
+      "_look": "sheet:kx_breeder_m.png",
+      "no_tag": true
      },
      {
       "text": "Breeder",
@@ -2663411,7 +2663515,7 @@
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc..........cccc",
-     "cccc..c....ccN.cccc",
+     "cccc..cN...ccN.cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2663454,6 +2663558,17 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Fresh fish from the harbour every morning. The seafood restaurant's the best!"
+       ]
+      },
+      "_look": "sheet:kx_man_1.png",
+      "no_tag": true
      },
      [
       {
@@ -2669986,7 +2670101,7 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
      "ccccc......N...cccc",
@@ -2670033,6 +2670148,28 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Our east counter's TMs. Strong moves for the road to Wyndon."
+       ],
+       "stock": [
+        "TM231$10000",
+        "TM232$40000",
+        "TM009$30000",
+        "TM010$30000",
+        "TM008$30000",
+        "TM193$30000",
+        "TM137$20000",
+        "TM139$20000",
+        "TM136$20000",
+        "TM138$20000"
+       ]
+      }
      },
      {
       "text": "Businessman",
@@ -2670123,11 +2670260,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc...........Ncccc",
      "ccccc..........cccc",
-     "cccc..c....cc..cccc",
+     "cccc..cN...cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2670172,6 +2670309,26 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Weather and more! Hammerlocke's west counter sells these TMs."
+       ],
+       "stock": [
+        "TM056$10000",
+        "TM024$10000",
+        "TM246$10000",
+        "TM018$10000",
+        "TM051$10000",
+        "TM050$10000",
+        "TM049$10000",
+        "TM241$10000"
+       ]
+      }
+     },
+     {
       "text": "Hiker",
       "action": "EVENT",
       "event": {
@@ -2670180,6 +2670337,17 @@
        ]
       },
       "_look": "sheet:kx_hiker.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The vault under the stadium holds Galar's oldest treasures, they say."
+       ]
+      },
+      "_look": "sheet:kx_man.png",
       "no_tag": true
      }
     ],
@@ -2670757,8 +2670925,8 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
-     "ccc...........c.ccc",
+     "ccc.N.........N.ccc",
+     "ccc...........cNccc",
      "ccc............cccc",
      "ccccc......N...cccc",
      "cccc..c....cc..cccc",
@@ -2670804,6 +2670972,31 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: Special Poke Balls and battle items - a city this old has seen every kind."
+       ],
+       "stock": [
+        "DIVE_BALL$1000",
+        "DUSK_BALL$1000",
+        "TIMER_BALL$1000",
+        "X_SPEED$1000",
+        "X_ACCURACY$1000",
+        "GUARD_SPEC$1500",
+        "DIRE_HIT$1000"
+       ]
+      }
+     },
+     {
+      "text": "BP exchange",
+      "action": "BP_SHOP",
+      "shop": "swsh_hammerlocke",
+      "_look": "sheet:kx_worker_1.png"
      },
      {
       "text": "Young man",
@@ -2671376,7 +2671569,7 @@
         "battle": {
          "name": "Black Belt Brian",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "team": [
           546
          ],
@@ -2672481,7 +2672674,7 @@
         "battle": {
          "name": "Chairman Rose",
          "class": "MACRO_COSMOSS",
-         "sprite": "rose.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           589,
@@ -2682149,7 +2682342,7 @@
         "battle": {
          "name": "Pokemon Breeder Elena",
          "class": "BREEDER",
-         "sprite": "exdy_pokemonbreeder_f.png",
+         "sprite": "sd_pokemonbreederf-gen8.png",
          "team": [
           825
          ],
@@ -2695988,7 +2696181,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        2033
       ],
@@ -2696021,7 +2696214,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        828
       ],
@@ -2696054,7 +2696247,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        560
       ],
@@ -2696087,7 +2696280,7 @@
      "battle": {
       "name": "Team Yell Grunt",
       "class": "TEAM_YELL",
-      "sprite": "roughneck.png",
+      "sprite": "sd_yellgrunt.png",
       "team": [
        461
       ],
@@ -2698108,7 +2698301,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        2019,
        632
@@ -2698230,7 +2698423,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        597,
        208
@@ -2698289,7 +2698482,7 @@
      "battle": {
       "name": "Macro Cosmos's Eric",
       "class": "MACRO_COSMOSS",
-      "sprite": "gentleman.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        303,
        530
@@ -2701515,11 +2701708,11 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc.......N..cccc",
-     "cccc..c....cc..cccc",
+     "ccccc.......N.Ncccc",
+     "cccc..c....cc.Ncccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc"
@@ -2701564,6 +2701757,27 @@
       "_look": "sheet:kx_butler.png"
      },
      {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The best of the best, for Trainers who've come all the way to Wyndon."
+       ],
+       "stock": [
+        "LUXURY_BALL$3000",
+        "QUICK_BALL$1000",
+        "REPEAT_BALL$1000",
+        "HP_UP$10000",
+        "PROTEIN$10000",
+        "IRON$10000",
+        "CALCIUM$10000",
+        "ZINC$10000",
+        "CARBOS$10000"
+       ]
+      }
+     },
+     {
       "text": "Fan",
       "action": "EVENT",
       "event": {
@@ -2701572,6 +2701786,28 @@
        ]
       },
       "_look": "sheet:kx_man_1.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Rose Tower stands right in the middle of the city. Can't miss it!"
+       ]
+      },
+      "_look": "sheet:kx_man.png",
+      "no_tag": true
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm gonna watch Leon in the big stadium!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_m.png",
       "no_tag": true
      }
     ],
@@ -2701652,10 +2701888,10 @@
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
      "ccc....ccccc.N..ccc",
-     "ccc.N...........ccc",
+     "ccc.N.........N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
-     "ccccc.......N..cccc",
+     "ccccc......NN..cccc",
      "cccc..c....cc..cccc",
      "ccccccc..vccccccccc",
      "ccccccccccccccccccc",
@@ -2701699,6 +2701935,39 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Clerk: The strongest TMs in Galar. Priced to match!"
+       ],
+       "stock": [
+        "TM067$50000",
+        "TM069$50000",
+        "TM068$50000",
+        "TM073$50000",
+        "TM190$50000",
+        "TM163$50000",
+        "TM152$50000",
+        "TM249$30000",
+        "TM250$30000",
+        "TM251$30000"
+       ]
+      }
+     },
+     {
+      "text": "Townsperson",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Wyndon has the best boutiques in Galar. Worth every penny."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png",
+      "no_tag": true
      },
      {
       "text": "Woman",
@@ -2702625,7 +2702894,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702659,7 +2702928,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2702942,7 +2703211,7 @@
         "battle": {
          "name": "Allister",
          "class": "GYM_LEADER",
-         "sprite": "bea_fighting_allister_ghost.png",
+         "sprite": "sd_allister.png",
          "team": [
           94,
           864
@@ -2702976,7 +2703245,7 @@
           "second_trainer": {
            "name": "Melony",
            "class": "GYM_LEADER",
-           "sprite": "gordie_rock_melony_ice.png",
+           "sprite": "sd_melony.png",
            "team": [
             875,
             873
@@ -2704246,7 +2704515,7 @@
         "battle": {
          "name": "League Staff Isaac",
          "class": "LEAGUE_STAFF",
-         "sprite": "worker.png",
+         "sprite": "sd_leaguestaff.png",
          "team": [
           479,
           479,
@@ -2705221,7 +2705490,7 @@
         "battle": {
          "name": "Gym Leader Allister",
          "class": "GYM_LEADER",
-         "sprite": "allister.png",
+         "sprite": "sd_allister.png",
          "is_boss_battle": true,
          "team": [
           477,
@@ -2705904,7 +2706173,7 @@
         "battle": {
          "name": "Macro Cosmos's Elijah",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           632
          ],
@@ -2706126,7 +2706395,7 @@
         "battle": {
          "name": "Macro Cosmos's Adalyn",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           208
          ],
@@ -2706173,7 +2706442,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Justin",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             2038
            ],
@@ -2706222,7 +2706491,7 @@
         "battle": {
          "name": "Macro Cosmos's Kevin",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           600
          ],
@@ -2706269,7 +2706538,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Carla",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             303
            ],
@@ -2706317,7 +2706586,7 @@
         "battle": {
          "name": "Macro Cosmos's Jane",
          "class": "MACRO_COSMOSS",
-         "sprite": "gentleman.png",
+         "sprite": "sd_officeworker.png",
          "team": [
           878
          ],
@@ -2706364,7 +2706633,7 @@
           "second_trainer": {
            "name": "Macro Cosmos's Mateo",
            "class": "MACRO_COSMOSS",
-           "sprite": "gentleman.png",
+           "sprite": "sd_officeworker.png",
            "team": [
             437
            ],
@@ -2706745,7 +2707014,7 @@
         "battle": {
          "name": "Oleana",
          "class": "MACRO_COSMOSS",
-         "sprite": "oleana.png",
+         "sprite": "sd_officeworker.png",
          "is_boss_battle": true,
          "team": [
           478,
@@ -2707695,7 +2707964,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707747,7 +2708016,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         543,
@@ -2707799,7 +2708068,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2707851,7 +2708120,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         63,
@@ -2709065,7 +2709334,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709132,7 +2709401,7 @@
         "battle": {
          "name": "Klara",
          "class": "DOJO_STUDENT",
-         "sprite": "lass.png",
+         "sprite": "sd_klara.png",
          "is_boss_battle": true,
          "team": [
           451,
@@ -2709199,7 +2709468,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709266,7 +2709535,7 @@
         "battle": {
          "name": "Avery",
          "class": "DOJO_STUDENT",
-         "sprite": "psychic_m.png",
+         "sprite": "sd_avery.png",
          "is_boss_battle": true,
          "team": [
           2020,
@@ -2709676,7 +2709945,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709761,7 +2710030,7 @@
          "battle": {
           "name": "Klara",
           "class": "DOJO_STUDENT",
-          "sprite": "lass.png",
+          "sprite": "sd_klara.png",
           "is_boss_battle": true,
           "team": [
            451,
@@ -2709846,7 +2710115,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2709931,7 +2710200,7 @@
          "battle": {
           "name": "Avery",
           "class": "DOJO_STUDENT",
-          "sprite": "psychic_m.png",
+          "sprite": "sd_avery.png",
           "is_boss_battle": true,
           "team": [
            2020,
@@ -2710023,7 +2710292,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710093,7 +2710362,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          543,
@@ -2710163,7 +2710432,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710233,7 +2710502,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          63,
@@ -2710927,7 +2711196,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2710986,7 +2711255,7 @@
       "battle": {
        "name": "Klara",
        "class": "DOJO_STUDENT",
-       "sprite": "lass.png",
+       "sprite": "sd_klara.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711045,7 +2711314,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711104,7 +2711373,7 @@
       "battle": {
        "name": "Avery",
        "class": "DOJO_STUDENT",
-       "sprite": "psychic_m.png",
+       "sprite": "sd_avery.png",
        "is_boss_battle": true,
        "team": [
         2022,
@@ -2711934,7 +2712203,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2711974,7 +2712243,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           54
@@ -2712153,7 +2712422,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712193,7 +2712462,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           98
@@ -2712341,7 +2712610,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712381,7 +2712650,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           183
@@ -2712529,7 +2712798,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2712569,7 +2712838,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           61
@@ -2713005,7 +2713274,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713045,7 +2713314,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           570
@@ -2713224,7 +2713493,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713264,7 +2713533,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           559
@@ -2713412,7 +2713681,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713452,7 +2713721,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "blackbelt.png",
+         "sprite": "sd_blackbelt-gen8.png",
          "is_boss_battle": true,
          "team": [
           686
@@ -2713600,7 +2713869,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2713640,7 +2713909,7 @@
         "battle": {
          "name": "Dojo Student",
          "class": "DOJO_STUDENT",
-         "sprite": "battle_girl.png",
+         "sprite": "sd_battlegirl-gen6.png",
          "is_boss_battle": true,
          "team": [
           552
@@ -2714065,7 +2714334,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714145,7 +2714414,7 @@
        "battle": {
         "name": "Klara",
         "class": "DOJO_STUDENT",
-        "sprite": "lass.png",
+        "sprite": "sd_klara.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714225,7 +2714494,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,
@@ -2714305,7 +2714574,7 @@
        "battle": {
         "name": "Avery",
         "class": "DOJO_STUDENT",
-        "sprite": "psychic_m.png",
+        "sprite": "sd_avery.png",
         "is_boss_battle": true,
         "team": [
          2022,

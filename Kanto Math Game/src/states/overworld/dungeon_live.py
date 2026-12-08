@@ -224,6 +224,7 @@ class RouteLive:
         from src.dungeon import core
         sc, _cam = self._dl_live()
         cam = self._dl_cam()
+        self._dl_last = (sc, cam, view)   # (an OVERWORLD-style battle places its Pokemon on this same camera, 12-07)
         size = view.size
         f = self.run.floor
         h = self._dl_height
@@ -286,7 +287,14 @@ class RouteLive:
                 _lm = getattr(_esc.leader_of(m), "motion", None)
                 img = _esc.image(self, m, _lm.frame() if _lm is not None else 0)
             elif m.kind == "figure":
+                self._fit_jumbo(m)   # (a Max Raid den's figure: on open ground, as on the flat map - 12-07)
                 img = self._figure_img(m.payload, _tf(mo.facing), mo.frame()) if mo is not None else self._figure_img(m.payload)
+                if getattr(m, "size", 1) > 1:   # (stood in the middle of its 2 x 2, as tall as a giant in an
+                    fx, fy = fx + 0.5, fy + 0.5                  #  OVERWORLD-style battle: 3.6 tiles of picture)
+                    if img is not None:
+                        _bb = img.get_bounding_rect()
+                        put(img, fx, fy, tall=3.6 * img.get_height() / max(1, _bb.height))
+                        continue
             else:
                 img = self._trainer_img(m.payload[1], _tf(m.facing), mo.frame() if mo is not None else 0)
             put(img, fx, fy)
