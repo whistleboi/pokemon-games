@@ -4218,3 +4218,5 @@ from . import oras_extras as _EXTRAS  # noqa: E402  (ORAS's small places: 123 Go
 _EXTRAS.apply(MAPS)
 from . import hoenn_canon as _CANON  # noqa: E402  (11-23, re-audit H4: canon fixes - Mega Stones placed, the Museum grunt, Mom's stones)
 _CANON.apply(MAPS)
+from . import oras_remake as _REMAKE  # noqa: E402  (12-07: the Emerald-only places opened up for their Omega Ruby remakes, last)
+_REMAKE.apply(MAPS)
