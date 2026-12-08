@@ -106,6 +106,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         #  same-named trainers apart in the data and isn't shown; a capitalised one is part of the name - "Ilima (Trial Captain)")
         self.trainer_name = re.sub(r" \((?=[a-z0-9])[^()]*\)$", "", trainer_name.rstrip()) if isinstance(trainer_name, str) else trainer_name
         self.custom_dialogue = custom_dialogue
+        # (12-08: the walked room the battle began in - its music by place, music.json "battle_rooms": Galar's towers, the Cup)
+        try:
+            self.from_room = game.music.place_key()[1]   # (a town's room, or a route map's room floor; None outdoors)
+        except Exception:
+            self.from_room = None
         self.rewards = rewards if rewards else {"balls": 3}
         self.victory_flag = victory_flag
         self.badge_reward = badge_reward
@@ -878,9 +883,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return {"WATER": 1.5, "FIRE": 0.0}.get(attack_type, 1.0)
         return 1.0
 
-    def _weather_mult(self, attack_type, defender):
+    def _weather_mult(self, attack_type, defender, attacker=None):
         if not self.weather:
             return 1.0
+        if self.weather in ("RAIN", "SUN", "HARSH_SUN", "HEAVY_RAIN") and any(   # (a Utility Umbrella: rain and sun leave its
+                m is not None and (getattr(self, "held", None) and self.held(m)) == "UTILITY_UMBRELLA" for m in (attacker, defender)):
+            return 1.0                                                         #  holder's moves, and moves at it, as they are)
         mult = self._weather_type_mult(attack_type)
         defender_types = defender.types if defender else []
         if (self.weather == "STRONG_WINDS" and "FLYING" in defender_types
@@ -1147,12 +1155,38 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def _tick_answer_feedback(self):
         fb = getattr(self.math_ui, "feedback", None)
         if not fb:
-            self.resolve_turn(getattr(self, "_answer_correct", False))
+            self._crowd_then_turn(getattr(self, "_answer_correct", False))
             return
         fb["frames"] -= 1
         if fb["frames"] <= 0:
             self.math_ui.feedback = None
-            self.resolve_turn(fb["correct"])
+            self._crowd_then_turn(fb["correct"])
+
+    CROWD_RIGHT, CROWD_WRONG = 3, 2   # (answers in a row that get the crowd cheering: yours right, or wrong for the foe)
+
+    def _crowd_then_turn(self, correct):
+        """A watching crowd (battle_options "crowd": Ryme's concert stage, Paldea 12-08): our take on Scarlet's cheers - a
+        run of right answers and they cheer you on (your Pokemon out raise their better attack), a run of wrong ones and
+        they cheer the foe's instead. Then the turn as ever."""
+        lines = []
+        if self.battle_options.get("crowd"):
+            run = self.__dict__.setdefault("_crowd_run", {"right": 0, "wrong": 0})
+            run["right"], run["wrong"] = (run["right"] + 1, 0) if correct else (0, run["wrong"] + 1)
+            side = None
+            if run["right"] >= self.CROWD_RIGHT:
+                run["right"], side = 0, "player"
+            elif run["wrong"] >= self.CROWD_WRONG:
+                run["wrong"], side = 0, "foe"
+            if side:
+                mons = (getattr(self, "p_slots", None) or [self.player_pokemon]) if side == "player" else                     (getattr(self, "o_slots", None) or [self.opponent_pokemon])
+                lines.append("The crowd goes wild for you!" if side == "player" else "The crowd cheers for your opponent!")
+                for mon in [m for m in mons if m is not None and m.current_hp > 0]:
+                    stat = "ATTACK" if mon.get_stat("ATTACK") >= mon.get_stat("SPATK") else "SPATK"
+                    lines.extend(self.change_stages(mon, [[stat, 1]]))
+        if lines:
+            self.show_message(lines, callback=lambda: self.resolve_turn(correct))
+        else:
+            self.resolve_turn(correct)
 
     def setup_action_menu(self):
         form = self.player_form_option()
@@ -1998,7 +2032,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if self.ability_wonder_guard(attacker, defender, eff):
             return 0, lines + [f"{def_label}'s Wonder Guard!", f"It doesn't affect {def_label}...",
                                "Only super-effective moves can hit it!"], False
-        weather_mult = self.mv_weather_mult(name, self._weather_mult(d["type"], defender))
+        weather_mult = self.mv_weather_mult(name, self._weather_mult(d["type"], defender, attacker))
         if self.ab(attacker) == "MEGASOL" and self.move_weather(attacker) == "SUN":   # (Mega Sol: always as in harsh sunlight)
             weather_mult = self.mv_weather_mult(name, {"FIRE": 1.5, "WATER": 0.5}.get(d["type"], 1.0))
         lines += self.mv_before_hit(attacker, defender, name, d, att_label, def_label)  # (Brick Break's screens...)
@@ -3824,6 +3858,11 @@ class WildBattleState(TrainerBattleState):
                         caught = self.opponent_pokemon
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
+                            from src.world import feats as _feats
+                            _feats.note(self.game.story_manager, "raids")   # (Galar's Feats: Max Raid catches, 12-07)
+                        if getattr(caught, "gmax_factor", False):
+                            from src.world import feats as _feats
+                            _feats.note(self.game.story_manager, "gmax_caught")   # (and Pokemon that can Gigantamax)
 
                         self.player_won = True
                         self.catch_phase = "CAUGHT"

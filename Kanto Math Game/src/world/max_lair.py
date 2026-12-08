@@ -399,6 +399,8 @@ def rewards(game, run):
         lines.append(f"{who} received {ore} Dynite Ore!")
     flags[ADVENTURE1] = True
     flags["max_lair_runs"] = int(flags.get("max_lair_runs") or 0) + 1
+    from src.world import feats as _feats
+    _feats.note(story, "lair_runs")   # (Galar's Feats: Dynamax Adventures finished, 12-07)
     kept = run.get("kept")
     if kept is not None and int((getattr(kept, "max_lair_spec", None) or {}).get("id") or 0) == NECROZMA \
             and flags.get(CLUE3) and not flags.get(CLUE4):

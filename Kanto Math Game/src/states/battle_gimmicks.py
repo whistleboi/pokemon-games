@@ -170,8 +170,15 @@ class GimmickEffects:
         self.show_message(lines, callback=self.return_to_menu)
 
     def foe_tera_on_entry(self, foe):
-        """Paldea's Leaders, Elite Four and Champion: their last Pokemon in their Gym's type."""
-        if self.game.story_manager.get_current_region() != "PALDEA" or self.trainer_class not in LEADERS:
+        """Paldea's Leaders, Elite Four and Champion: their last Pokemon in their Gym's type. A story trainer's own
+        (its team's "tera", common._story_team): that Pokemon in its own Tera Type as it comes out (Nemona's Pawmi)."""
+        if self.game.story_manager.get_current_region() != "PALDEA":
+            return []
+        if getattr(foe, "_story_tera", False):
+            if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
+                return []
+            return self.terastallize(foe)
+        if self.trainer_class not in LEADERS:
             return []
         if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
             return []
@@ -258,6 +265,11 @@ class GimmickEffects:
         share = self._hp(mon) / max(1, self._max_hp(mon))
         g = dynamax.gmax_entry(mon)
         mon._dynamax = "gmax" if g else "dmax"
+        if side == "player":
+            from src.world import feats as _feats
+            _feats.note(self.game.story_manager, "dynamax")   # (Galar's Feats: Dynamax / Gigantamax used, 12-07)
+        elif getattr(self.game, "music", None) is not None:
+            self.game.music.foe_dynamax(self)   # (the Leader's last Pokemon grows: the Gym theme's crowd version, Shield 12-08)
         mon._dmax_images = {k: getattr(mon, k, None) for k in ("image", "back_image", "sidebar_image")}
         self._dmax_look(mon, g)
         self._dmax()[side] = {"mon": mon, "start": getattr(self, "turn_count", 0)}

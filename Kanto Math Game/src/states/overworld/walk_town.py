@@ -1355,7 +1355,8 @@ class WalkTownState(TownWalkUps, CityState):
                                "7": "A steep, muddy slope. A BICYCLE could ride up it!"}[grid[to[1]][to[0]]], 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not self._has("HM_ROCK_CLIMB"):
             self.walk_goal = None  # (a rock wall in town, on a map with "rock_climb": Acuity Lakefront's lumpy rocks)
-            return self.flash("A steep, lumpy rock wall. ROCK CLIMB could scale it!", 110)
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_CLIMB")   # (Hisui: Sneasler; Paldea: Koraidon)
+            return self.flash(" ".join(_rw) if _rw else "A steep, lumpy rock wall. ROCK CLIMB could scale it!", 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "$" and not self._has_waterfall():
             self.walk_goal = None  # (a waterfall in town: Ever Grande's, below the League)
             return self.flash("The water pours down too hard. WATERFALL could climb it!", 110)
@@ -2772,7 +2773,8 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_live_key", None) == key:
             return self._live_got
         self._live_key, self._live_got = key, None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "em_ground/")):   # (em: an Emerald place with an Omega Ruby scene, 12-06 Hoenn pilot; pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
+              # (em: an Emerald place with an Omega Ruby scene, 12-06 Hoenn pilot; pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
             return None
         try:   # (any trouble with the card or its libraries: the baked picture, never a crash)
             from src.dungeon import live3d

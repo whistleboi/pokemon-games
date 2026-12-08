@@ -143,7 +143,7 @@ _add(WH["rooms"]["station"], 9, 2, [
 # ============================================================================== 11b: Peony, Freezington, Calyrex (12-07)
 # Bulbapedia, The Crown Tundra parts 1-2. Every battle has two level sets, as the Isle's: A while you're on the Gym
 # Challenge (the tundra opens at the sign-up - Jordan "Like the Isle"), B once you're Champion (the game's own).
-PEONY, PEONIA = "sheet:kx_wulfric.png", "sheet:kx_punk_f.png"           # (stand-ins till their sheets)
+PEONY, PEONIA = "sheet:gl_peony.png", "sheet:kx_punk_f.png"            # (Peony: Jordan's sheet 12-07; Peonia a stand-in)
 MAYOR, LAIR_SCI = "sheet:kx_ramos.png", "sheet:kx_scientist_f.png"
 OLD_M, OLD_F = "sheet:kx_gentleman.png", "sheet:kx_lady.png"
 CALYREX, GLASTRIER, SPECTRIER, ICE_RIDER, SHADOW_RIDER = 898, 896, 897, 8006, 8007
@@ -580,8 +580,8 @@ GST_PARTNER = {"hop": _gst_tr("Hop", "PKMN_TRAINER", "hop.png", [832, 823]),
 GST_R1 = (_gst_tr("Milo", "GYM_LEADER", "milo.png", [830, 841]), _gst_tr("Nessa", "GYM_LEADER", "nessa.png", [834, 847]))
 GST_R2 = {SWORD: (_gst_tr("Bea", "GYM_LEADER", "bea_fighting_allister_ghost.png", [870, 865]),
                   _gst_tr("Gordie", "GYM_LEADER", "gordie_rock_melony_ice.png", [839, 874])),
-          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "bea_fighting_allister_ghost.png", [94, 864]),
-                   _gst_tr("Melony", "GYM_LEADER", "gordie_rock_melony_ice.png", [875, 873]))}
+          SHIELD: (_gst_tr("Allister", "GYM_LEADER", "sd_allister.png", [94, 864]),
+                   _gst_tr("Melony", "GYM_LEADER", "sd_melony.png", [875, 873]))}
 GST_FINAL = {"hop": (_gst_tr("Leon", "CHAMPION", "leon.png", [6, 887]), _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330])),
              "marnie": (_gst_tr("Piers", "GYM_LEADER", "piers.png", [862, 849]),
                         _gst_tr("Raihan", "GYM_LEADER", "raihan.png", [884, 330]))}

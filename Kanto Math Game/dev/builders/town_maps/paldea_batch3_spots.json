@@ -1,0 +1,669 @@
+{
+ "_about": "paldea-2 12-07, Batch 3: tiles in the built maps (assets/town_maps.json, x right, y down from each map's origin). 'stand' = the nearest open tile (the spot itself when it is open).",
+ "ARTAZON": {
+  "sunflora": [
+   {
+    "tile": [
+     74,
+     111
+    ],
+    "on_open": true,
+    "stand": [
+     74,
+     111
+    ]
+   },
+   {
+    "tile": [
+     76,
+     106
+    ],
+    "on_open": true,
+    "stand": [
+     76,
+     106
+    ]
+   },
+   {
+    "tile": [
+     73,
+     108
+    ],
+    "on_open": true,
+    "stand": [
+     73,
+     108
+    ]
+   },
+   {
+    "tile": [
+     59,
+     99
+    ],
+    "on_open": true,
+    "stand": [
+     59,
+     99
+    ]
+   },
+   {
+    "tile": [
+     22,
+     81
+    ],
+    "on_open": true,
+    "stand": [
+     22,
+     81
+    ]
+   },
+   {
+    "tile": [
+     62,
+     84
+    ],
+    "on_open": true,
+    "stand": [
+     62,
+     84
+    ]
+   },
+   {
+    "tile": [
+     56,
+     61
+    ],
+    "on_open": true,
+    "stand": [
+     56,
+     61
+    ]
+   },
+   {
+    "tile": [
+     39,
+     43
+    ],
+    "on_open": false,
+    "stand": [
+     38,
+     43
+    ]
+   },
+   {
+    "tile": [
+     71,
+     83
+    ],
+    "on_open": true,
+    "stand": [
+     71,
+     83
+    ]
+   },
+   {
+    "tile": [
+     41,
+     116
+    ],
+    "on_open": true,
+    "stand": [
+     41,
+     116
+    ]
+   },
+   {
+    "tile": [
+     49,
+     122
+    ],
+    "on_open": true,
+    "stand": [
+     49,
+     122
+    ]
+   },
+   {
+    "tile": [
+     69,
+     130
+    ],
+    "on_open": true,
+    "stand": [
+     69,
+     130
+    ]
+   },
+   {
+    "tile": [
+     62,
+     123
+    ],
+    "on_open": false,
+    "stand": [
+     61,
+     123
+    ]
+   },
+   {
+    "tile": [
+     52,
+     117
+    ],
+    "on_open": true,
+    "stand": [
+     52,
+     117
+    ]
+   },
+   {
+    "tile": [
+     36,
+     78
+    ],
+    "on_open": false,
+    "stand": [
+     36,
+     79
+    ]
+   },
+   {
+    "tile": [
+     16,
+     94
+    ],
+    "on_open": false,
+    "stand": [
+     15,
+     94
+    ]
+   },
+   {
+    "tile": [
+     19,
+     103
+    ],
+    "on_open": false,
+    "stand": [
+     17,
+     103
+    ]
+   },
+   {
+    "tile": [
+     21,
+     72
+    ],
+    "on_open": false,
+    "stand": [
+     21,
+     73
+    ]
+   },
+   {
+    "tile": [
+     102,
+     76
+    ],
+    "on_open": true,
+    "stand": [
+     102,
+     76
+    ]
+   },
+   {
+    "tile": [
+     92,
+     75
+    ],
+    "on_open": false,
+    "stand": [
+     93,
+     75
+    ]
+   },
+   {
+    "tile": [
+     101,
+     101
+    ],
+    "on_open": true,
+    "stand": [
+     101,
+     101
+    ]
+   },
+   {
+    "tile": [
+     96,
+     61
+    ],
+    "on_open": true,
+    "stand": [
+     96,
+     61
+    ]
+   },
+   {
+    "tile": [
+     27,
+     57
+    ],
+    "on_open": true,
+    "stand": [
+     27,
+     57
+    ]
+   },
+   {
+    "tile": [
+     76,
+     63
+    ],
+    "on_open": true,
+    "stand": [
+     76,
+     63
+    ]
+   },
+   {
+    "tile": [
+     102,
+     115
+    ],
+    "on_open": false,
+    "stand": [
+     102,
+     113
+    ]
+   },
+   {
+    "tile": [
+     77,
+     55
+    ],
+    "on_open": true,
+    "stand": [
+     77,
+     55
+    ]
+   },
+   {
+    "tile": [
+     63,
+     53
+    ],
+    "on_open": false,
+    "stand": [
+     62,
+     53
+    ]
+   },
+   {
+    "tile": [
+     55,
+     34
+    ],
+    "on_open": false,
+    "stand": [
+     55,
+     33
+    ]
+   },
+   {
+    "tile": [
+     68,
+     33
+    ],
+    "on_open": false,
+    "stand": [
+     67,
+     32
+    ]
+   },
+   {
+    "tile": [
+     62,
+     41
+    ],
+    "on_open": false,
+    "stand": [
+     64,
+     41
+    ]
+   }
+  ],
+  "pots": [
+   {
+    "name": "objects_un_t04sunflorapot02",
+    "tile": [
+     62,
+     123
+    ],
+    "on_open": false,
+    "stand": [
+     61,
+     123
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02",
+    "tile": [
+     21,
+     72
+    ],
+    "on_open": false,
+    "stand": [
+     21,
+     73
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02",
+    "tile": [
+     92,
+     75
+    ],
+    "on_open": false,
+    "stand": [
+     93,
+     75
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02",
+    "tile": [
+     27,
+     57
+    ],
+    "on_open": true,
+    "stand": [
+     27,
+     57
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02_3",
+    "tile": [
+     55,
+     34
+    ],
+    "on_open": false,
+    "stand": [
+     55,
+     33
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02_2",
+    "tile": [
+     68,
+     33
+    ],
+    "on_open": false,
+    "stand": [
+     67,
+     32
+    ]
+   },
+   {
+    "name": "objects_un_t04sunflorapot02_1",
+    "tile": [
+     62,
+     41
+    ],
+    "on_open": false,
+    "stand": [
+     64,
+     41
+    ]
+   }
+  ],
+  "court": [
+   62,
+   84
+  ],
+  "gym_door": [
+   62,
+   115
+  ],
+  "gym_staff": [
+   78,
+   110
+  ]
+ },
+ "SEGIN_BASE": {
+  "stage_and_boss": {
+   "giacomo_030": [
+    107,
+    53
+   ],
+   "giacomo_and_bosses_040": [
+    106,
+    52
+   ],
+   "player_030_040": [
+    106,
+    52
+   ],
+   "boss_battle_point": [
+    89,
+    73
+   ],
+   "keep_out": [
+    110,
+    63
+   ],
+   "boss_at_keep_out": [
+    111,
+    63
+   ]
+  },
+  "gates": {
+   "east": {
+    "start": [
+     62,
+     19
+    ],
+    "player": [
+     65,
+     21
+    ],
+    "grunts": [
+     [
+      66,
+      21
+     ],
+     [
+      66,
+      22
+     ]
+    ],
+    "court": [
+     62,
+     18
+    ]
+   },
+   "west": {
+    "start": [
+     16,
+     76
+    ],
+    "player": [
+     18,
+     76
+    ],
+    "grunts": [
+     [
+      20,
+      77
+     ],
+     [
+      19,
+      78
+     ]
+    ],
+    "court": [
+     18,
+     75
+    ]
+   }
+  },
+  "barrage_court_inside": [
+   106,
+   65
+  ]
+ },
+ "WEST_ONE_NORTH": {
+  "HikoNushiFirstBattleEventManager": {
+   "tile": [
+    163,
+    406
+   ],
+   "stand": [
+    163,
+    406
+   ]
+  },
+  "battle_nushi_start_point": {
+   "tile": [
+    163,
+    420
+   ],
+   "stand": [
+    162,
+    420
+   ]
+  },
+  "battle_nushi_point": {
+   "tile": [
+    161,
+    415
+   ],
+   "stand": [
+    161,
+    415
+   ]
+  },
+  "HikoNushiEscapePerformance": {
+   "tile": [
+    156,
+    408
+   ],
+   "stand": [
+    156,
+    408
+   ]
+  },
+  "HikoNushiEscapeObj": {
+   "tile": [
+    159,
+    417
+   ],
+   "stand": [
+    159,
+    417
+   ]
+  },
+  "nushi_hiko_trigger_in": {
+   "tile": [
+    191,
+    454
+   ],
+   "stand": [
+    191,
+    454
+   ]
+  },
+  "nushi_hiko_trigger_out": {
+   "tile": [
+    191,
+    454
+   ],
+   "stand": [
+    191,
+    454
+   ]
+  },
+  "pos_event_nushi_hikou_020": {
+   "tile": [
+    154,
+    405
+   ],
+   "stand": [
+    154,
+    405
+   ]
+  },
+  "nushi_hikou_020_dammy": {
+   "tile": [
+    154,
+    407
+   ],
+   "stand": [
+    153,
+    407
+   ]
+  },
+  "nushi_hiko_fp_1063_010": {
+   "tile": [
+    159,
+    417
+   ],
+   "stand": [
+    159,
+    417
+   ]
+  },
+  "pos_event_nushi_hikou_030": {
+   "tile": [
+    154,
+    408
+   ],
+   "stand": [
+    154,
+    408
+   ]
+  },
+  "RollingRockIncetancePoint": {
+   "tile": [
+    159,
+    419
+   ],
+   "stand": [
+    159,
+    419
+   ]
+  },
+  "npc_event_nushi_hikou_030_friend": {
+   "tile": [
+    153,
+    407
+   ],
+   "stand": [
+    153,
+    407
+   ]
+  },
+  "nushi_hiko_fp_1063_020": {
+   "tile": [
+    154,
+    407
+   ],
+   "stand": [
+    153,
+    407
+   ]
+  },
+  "ground_un_nushi_entrance01": {
+   "tile": [
+    152,
+    400
+   ],
+   "stand": [
+    152,
+    400
+   ]
+  }
+ }
+}

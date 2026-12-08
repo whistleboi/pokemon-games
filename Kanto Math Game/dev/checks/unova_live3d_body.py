@@ -298,33 +298,107 @@ def place(area, room=None, at=None):
 
 
 _all = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+import time as _time
+
+
+def _frame_s(t):
+    """A place's frame time: one warm-up draw, then one round of three (Checks 12-07: was three rounds of five; a place
+    over 40 ms is timed again by _slow_again, best of three, so a spike of load still can't fail a fast place)."""
+    t.draw()
+    _t0 = _time.perf_counter()
+    for _ in range(3):
+        t.draw()
+    return (_time.perf_counter() - _t0) / 3
+
+
+def _slow_again(slow, rebuild):
+    """(Checks 11-29) a place over 40 ms is timed twice more a moment later: it fails only if slow all three times, with
+    its best time shown (a busy evening's spike failed a different fast place each run, even run alone). A place that is
+    really slow is slow every time."""
+    out = []
+    for key in slow:
+        t = rebuild(key)
+        ms = [_frame_s(t) for _ in range(2)]
+        if min(ms) > 0.04:
+            out.append((key, round(min(ms) * 1000)))
+    return out
+
+
+_N = ((0, 1), (0, -1), (1, 0), (-1, 0))
+
+
+def _reach(t, block):
+    seen, todo = set(), []
+    for e in list(t.exits) + list(t.doors):
+        for dx, dy in _N:
+            q = (e[0] + dx, e[1] + dy)
+            if t._open(q) and q not in t.exits:
+                seen.add(q); todo.append(q)
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in _N:
+            q = (x + dx, y + dy)
+            if q in seen or not t._open(q) or q in t.exits or q in t.doors or (block and t._level_edge((x, y), q)):
+                continue
+            seen.add(q); todo.append(q)
+    return seen
+
+
+# (Checks 12-07: one walk over every live place, each built once - it was built three times, once per loop: 676 of the
+#  suite's ~750 s. The same checks, made after it where they were.)
+_render0 = live3d.Scene.render
 _flatp, _holed, _skyp = [], [], []
+_high, _slow = [], []
+_lost = []
 for _area, _m in _all.items():
     if not isinstance(_m, dict):
         continue
     for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
         _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
-        if not _f.startswith("b2_ground/") or not _os.path.splitext(_os.path.basename(_f))[0].isdigit() or int(_os.path.splitext(_os.path.basename(_f))[0]) < 427:   # (a painted stand-in, 121_gym: no live 3D)
+        if not _f.startswith("b2_ground/"):
             continue
+        _stem = _os.path.splitext(_os.path.basename(_f))[0]
+        _early = _stem.isdigit() and int(_stem) >= 427   # (11-21: every Unova place built before Castelia; a painted stand-in, 121_gym: no live 3D)
         t = place(_area, _rn)
         _name = _area + ("/" + _rn if _rn else "")
         if not t._live():
-            _flatp.append(_name)
+            if _early:
+                _flatp.append(_name)
+            continue
+        # nobody up on an awning, a roof or a counter: level with the ground beside them
+        for _p in t.people:
+            _nb = [t._live_height(*q) for q in ((_p[0] + 1, _p[1]), (_p[0] - 1, _p[1]), (_p[0], _p[1] + 1), (_p[0], _p[1] - 1)) if t._open(q)]
+            if _nb and t._live_height(*_p) - max(_nb) > 1.5:
+                _high.append((_area, _rn, _p, round(t._live_height(*_p), 1)))
+        # blocking the drops cuts nobody and no way out off
+        _b, _a = _reach(t, False), _reach(t, True)
+        _near = lambda T, S: any((T[0] + dx, T[1] + dy) in S for dx, dy in _N)
+        _lost += [(_area, _rn, k, e) for k, es in (("exit", t.exits), ("door", t.doors), ("person", t.people)) for e in es if _near(e, _b) and not _near(e, _a)]
+        # its frame time, as it opens (the sky picture drawn, as in play)
+        if _frame_s(t) > 0.04:
+            _slow.append((_area, _rn))
+        if not _early:
             continue
         _sc = t._live()[0]
         _op = [(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))]
         if not _sc.covers(_op):
             _holed.append(_name)
         if not _sc.indoor and _rn is None:   # (outdoors: from each corner, the land round it, not the sky)
-            for _c in (min(_op, key=lambda p: p[0] + p[1]), max(_op, key=lambda p: p[0] + p[1]),
-                       min(_op, key=lambda p: p[0] - p[1]), max(_op, key=lambda p: p[0] - p[1])):
-                t.player = t.anim_from = t.partner = t.partner_from = _c; t._remember(); t._live_yaw = None
-                t.facing = _inward(_c, _op); t._tp_yaw = None; settle(6)   # (12-06, the camera behind you: facing into the place)
-                t.draw()
-                _px = pygame.surfarray.array3d(pygame.display.get_surface().subsurface((298, 86, 826, 624))).astype(int)[:, 280:]   # (the ground round you)
-                _sky = float((_np.abs(_px - _np.array([150, 190, 235])).sum(2) < 12).mean())
-                if _sky > 0.2:
-                    _skyp.append((_name, _c, round(_sky, 2)))
+            # (12-07: Black 2's sky picture now fills past the scene (b2sky.py); this looks for the flat sky colour there,
+            #  so it draws without it - Scene.render(backdrop=False), as Scene._uncovered does)
+            live3d.Scene.render = lambda self, *a, **k: _render0(self, *a, **dict(k, backdrop=False))
+            try:
+                for _c in (min(_op, key=lambda p: p[0] + p[1]), max(_op, key=lambda p: p[0] + p[1]),
+                           min(_op, key=lambda p: p[0] - p[1]), max(_op, key=lambda p: p[0] - p[1])):
+                    t.player = t.anim_from = t.partner = t.partner_from = _c; t._remember(); t._live_yaw = None
+                    t.facing = _inward(_c, _op); t._tp_yaw = None; settle(6)   # (12-06, the camera behind you: facing into the place)
+                    t.draw()
+                    _px = pygame.surfarray.array3d(pygame.display.get_surface().subsurface((298, 86, 826, 624))).astype(int)[:, 280:]   # (the ground round you)
+                    _sky = float((_np.abs(_px - _np.array([150, 190, 235])).sum(2) < 12).mean())
+                    if _sky > 0.2:
+                        _skyp.append((_name, _c, round(_sky, 2)))
+            finally:
+                live3d.Scene.render = _render0
 check(not _flatp, f"every Unova place built before Castelia opens in the live 3D view ({_flatp})")
 check(not _holed, f"...with ground under every tile you walk on ({_holed})")
 check(not _skyp, f"...and from an outdoor place's corners, the land round it, not the sky (its world-map neighbours) ({_skyp[:4]})")
@@ -342,49 +416,6 @@ _op = [(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))]
 check(t._live() and all(t._live()[0].surfaces(*p) for p in _op), "Virbank's nursery: its model lined up with its walk grid (it sat 10 tiles off)")
 
 # 11-21 (Jordan: "Run the remaining castelia checks for the 45 earlier places, and remember those going forward")
-_high, _slow = [], []
-import time as _time
-
-
-def _frame_s(t):
-    """A place's frame time: one warm-up draw, then the best of three rounds of five (a spike of load on the machine
-    doesn't fail a place that is fast; a slow one is slow every round). Unova 11-24."""
-    t.draw()
-    best = None
-    for _ in range(3):
-        _t0 = _time.perf_counter()
-        for _ in range(5):
-            t.draw()
-        k = (_time.perf_counter() - _t0) / 5
-        best = k if best is None else min(best, k)
-    return best
-def _slow_again(slow, rebuild):
-    """(Checks 11-29) a place over 40 ms is timed twice more a moment later, still the best of three rounds each: it
-    fails only if slow all three times, with its best time shown (a busy evening's spike failed a different fast place
-    each run, even run alone). A place that is really slow is slow every time."""
-    out = []
-    for key in slow:
-        t = rebuild(key)
-        ms = [_frame_s(t) for _ in range(2)]
-        if min(ms) > 0.04:
-            out.append((key, round(min(ms) * 1000)))
-    return out
-for _area, _m in _all.items():
-    if not isinstance(_m, dict):
-        continue
-    for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
-        _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
-        if not _f.startswith("b2_ground/"):
-            continue
-        t = place(_area, _rn)
-        if not t._live():
-            continue
-        for _p in t.people:   # (nobody up on an awning, a roof or a counter: level with the ground beside them)
-            _nb = [t._live_height(*q) for q in ((_p[0] + 1, _p[1]), (_p[0] - 1, _p[1]), (_p[0], _p[1] + 1), (_p[0], _p[1] - 1)) if t._open(q)]
-            if _nb and t._live_height(*_p) - max(_nb) > 1.5:
-                _high.append((_area, _rn, _p, round(t._live_height(*_p), 1)))
-        if _frame_s(t) > 0.04:
-            _slow.append((_area, _rn))
 check(not _high, f"nobody in Unova stands up on an awning, a roof or a counter ({_high[:4]})")
 _slow = _slow_again(_slow, lambda k: place(*k))
 check(not _slow, f"every live place draws a frame in under 40 ms ({_slow[:4]})")
@@ -401,37 +432,6 @@ t = g.current_state
 _pp = t._path((14, 19))
 check((t._level_edge((15, 19), (14, 19)) or not t._open((14, 19))) and (not _pp or _pp[0] != (14, 19)),   # (11-23: the canal there is water now, from the file)
       f"...and a tapped path won't drop straight off either (it goes the long way round, under the bridge: {len(_pp)} steps)")
-_lost = []
-for _area, _m in _all.items():
-    if not isinstance(_m, dict):
-        continue
-    for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
-        _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
-        if not _f.startswith("b2_ground/"):
-            continue
-        t = place(_area, _rn)
-        if not t._live():
-            continue
-        _N = ((0, 1), (0, -1), (1, 0), (-1, 0))
-
-        def _reach(block):
-            seen, todo = set(), []
-            for e in list(t.exits) + list(t.doors):
-                for dx, dy in _N:
-                    q = (e[0] + dx, e[1] + dy)
-                    if t._open(q) and q not in t.exits:
-                        seen.add(q); todo.append(q)
-            while todo:
-                x, y = todo.pop()
-                for dx, dy in _N:
-                    q = (x + dx, y + dy)
-                    if q in seen or not t._open(q) or q in t.exits or q in t.doors or (block and t._level_edge((x, y), q)):
-                        continue
-                    seen.add(q); todo.append(q)
-            return seen
-        _b, _a = _reach(False), _reach(True)
-        _near = lambda T, S: any((T[0] + dx, T[1] + dy) in S for dx, dy in _N)
-        _lost += [(_area, _rn, k, e) for k, es in (("exit", t.exits), ("door", t.doors), ("person", t.people)) for e in es if _near(e, _b) and not _near(e, _a)]
 check(not _lost, f"blocking the drops cuts nobody and no way out off ({_lost[:4]})")
 t = place("MARVELOUS_BRIDGE")
 if t._live():   # (11-24: the towers' steel over the deck read as drops and cut the middle span off; each end still reached its own way out)
@@ -451,6 +451,7 @@ check(any(t._open(q) for q in ((4, 6),)) and not t._level_edge((10, 21), (11, 21
 # (dungeon.DungeonState + dungeon_live.RouteLive) as the game itself hands them out, not opened as towns
 from src.states.overworld import PlayState as _PS
 _rflat, _rcut, _rsky, _rslow = [], [], [], []
+live3d.Scene.render = lambda self, *a, **k: _render0(self, *a, **dict(k, backdrop=False))   # (the flat sky colour, as above)
 _N4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANCH", "FLOCCESY_RANCH_OUTSIDE", "CASTELIA_SEWERS",
               "VIRBANK_COMPLEX", "VIRBANK_COMPLEX_OUTSIDE", "CASTELIA_EMPTY_LOT", "LIBERTY_GARDEN", "ROYAL_UNOVA",
@@ -483,7 +484,10 @@ for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANC
         return seen
     _b0, _b1 = _rreach(False), _rreach(True)
     _nr = lambda T, S: T in S or any((T[0] + dx, T[1] + dy) in S for dx, dy in _N4)
-    _rcut += [(_area, m.kind, (m.x, m.y)) for m in _f.movers if _nr((m.x, m.y), _b0) and not _nr((m.x, m.y), _b1)]
+    _rcut += [(_area, m.kind, (m.x, m.y)) for m in _f.movers if m.kind != "wild" and _nr((m.x, m.y), _b0) and not _nr((m.x, m.y), _b1)]
+    #  (12-07: not the wild ones - they start on a random walkable tile, so one landing in a pocket below a drop failed
+    #   the run by chance (Castelia Sewers (22, 57), once the earlier loops used the dice differently); trainers, items
+    #   and the ways out are what must stay reachable)
     _rcut += [(_area, "exit", e) for e in _f.exits if _nr(e, _b0) and not _nr(e, _b1)]
     _op = sorted(_W)
     for _c in (min(_op, key=lambda p: p[0] + p[1]), max(_op, key=lambda p: p[0] + p[1]),
@@ -498,6 +502,7 @@ for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANC
             _rskyp = (_area, _c, round(_sky, 2)); _rsky.append(_rskyp)
     if _frame_s(t) > 0.04:
         _rslow.append(_area)
+live3d.Scene.render = _render0
 check(not _rflat, f"every Unova route-type place is walked in the live 3D view by the route walker, as in play ({_rflat})")
 check(not _rcut, f"...no drop blocked there cuts off a person or a way out ({_rcut[:4]})")
 check(not _rsky, f"...no sky from their corners (Floccesy Ranch, its own small map, gets its ground laid past its edges) ({_rsky[:4]})")
@@ -532,5 +537,30 @@ t.facing = (0, -1); t.step(0, -1)
 for _ in range(10):
     t.update(); t.draw()
 check(t._live() and _silk and all(_silk), f"the cocoon ride's silk is drawn in the live view, round the cocoon ({len(_silk)})")
+
+# (12-07, Jordan via the hub: "add their sky and clouds" - Black 2's own sky behind the live view: its open-field battle
+#  dome's batt_sky01 by the dome's own rings, and its towns' cloud pieces (Castelia's, Black City's...) in a ring, baked to
+#  assets/b2_3d/_sky.png by kanto_handoff/unova_map_tools/b2sky.py; the past (assets/w1_3d) gets Pokemon White's own)
+import os as _oss
+_skys = {}
+for _kind, _z in (("b2", 427), ("w1", 389)):   # (Aspertia City; the past's Nuvema Town)
+    _s = live3d.scene(g, _z, kind=_kind)
+    _cam = live3d.play_cam(20.0, float(_s.ground_under(20.0, 20.0) or 0.0) if hasattr(_s, "ground_under") else 0.0, 20.0, _s)
+    _img = _s.render((96, 64), _cam)
+    _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
+    _blue = [q for q in _px if q[2] > 180 and q[2] > q[0] + 50]
+    _flat = _s.render((96, 64), _cam, backdrop=False)
+    _fl = [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
+    _skys[_kind] = _s.sky_pic
+    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == _kind + "_3d" and len(_blue) > 20
+          and (150, 190, 235) not in _px and (150, 190, 235) in _fl,
+          f"{_kind}: the game's own sky picture behind the live view ({len(_blue)} / {len(_px)} sky blue), the flat colour with backdrop=False")
+from PIL import Image as _PI
+_a = _PI.open(_skys["b2"]).convert("RGB")
+_b = _PI.open(_skys["w1"]).convert("RGB")
+_q = np.asarray(_a.resize((256, 64)), int).reshape(-1, 3)
+_wh = int(((_q.min(1) > 225) & (_q[:, 2] - _q[:, 0] < 30)).sum())
+check(_a.size == (2048, 512) and _a.tobytes() != _b.tobytes() and _wh > 40,
+      f"Black 2's sky and the past's (Pokemon White's) are each their own picture, with clouds ({_a.size}, {_wh} white)")
 
 print(f"##### {len(fails)} failures")

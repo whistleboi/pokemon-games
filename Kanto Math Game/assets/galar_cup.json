@@ -2134,7 +2134,7 @@
   {
    "name": "Allister",
    "class": "GYM_LEADER",
-   "sprite": "bea_fighting_allister_ghost.png",
+   "sprite": "sd_allister.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2205,7 +2205,7 @@
   {
    "name": "Allister",
    "class": "GYM_LEADER",
-   "sprite": "bea_fighting_allister_ghost.png",
+   "sprite": "sd_allister.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2418,7 +2418,7 @@
   {
    "name": "Melony",
    "class": "GYM_LEADER",
-   "sprite": "gordie_rock_melony_ice.png",
+   "sprite": "sd_melony.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2489,7 +2489,7 @@
   {
    "name": "Melony",
    "class": "GYM_LEADER",
-   "sprite": "gordie_rock_melony_ice.png",
+   "sprite": "sd_melony.png",
    "special": true,
    "version": "SHIELD",
    "starter": null,
@@ -2986,7 +2986,7 @@
   {
    "name": "Yue",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_yue.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3057,7 +3057,7 @@
   {
    "name": "Yue",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_yue.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3128,7 +3128,7 @@
   {
    "name": "Polaire",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_polaire.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3199,7 +3199,7 @@
   {
    "name": "Polaire",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_polaire.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3270,7 +3270,7 @@
   {
    "name": "Kent",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_kent.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3341,7 +3341,7 @@
   {
    "name": "Kent",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_kent.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3412,7 +3412,7 @@
   {
    "name": "Vega",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_vega.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3483,7 +3483,7 @@
   {
    "name": "Vega",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_vega.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3554,7 +3554,7 @@
   {
    "name": "Cher",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_cher.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3625,7 +3625,7 @@
   {
    "name": "Cher",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_cher.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3696,7 +3696,7 @@
   {
    "name": "Deneb",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_deneb.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3767,7 +3767,7 @@
   {
    "name": "Deneb",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_deneb.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3838,7 +3838,7 @@
   {
    "name": "Icla",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_icla.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3909,7 +3909,7 @@
   {
    "name": "Icla",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_icla.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -3980,7 +3980,7 @@
   {
    "name": "Wei",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_wei.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4051,7 +4051,7 @@
   {
    "name": "Wei",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_wei.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4122,7 +4122,7 @@
   {
    "name": "Izar",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_izar.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4193,7 +4193,7 @@
   {
    "name": "Izar",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_izar.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4264,7 +4264,7 @@
   {
    "name": "Dunne",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_dunne.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4334,7 +4334,7 @@
   {
    "name": "Dunne",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_dunne.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4404,7 +4404,7 @@
   {
    "name": "Pia",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_pia.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4475,7 +4475,7 @@
   {
    "name": "Pia",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_pia.png",
+   "sprite": "acetrainer_f.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4546,7 +4546,7 @@
   {
    "name": "Corvin",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_corvin.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4617,7 +4617,7 @@
   {
    "name": "Corvin",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_corvin.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4688,7 +4688,7 @@
   {
    "name": "Terry",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_terry.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4759,7 +4759,7 @@
   {
    "name": "Terry",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_terry.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4830,7 +4830,7 @@
   {
    "name": "Theemin",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_theemin.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4901,7 +4901,7 @@
   {
    "name": "Theemin",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_theemin.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -4972,7 +4972,7 @@
   {
    "name": "Phoebus",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_phoebus.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,
@@ -5043,7 +5043,7 @@
   {
    "name": "Phoebus",
    "class": "GYM_CHALLENGER",
-   "sprite": "gc_phoebus.png",
+   "sprite": "acetrainer_m.png",
    "special": false,
    "version": null,
    "starter": null,

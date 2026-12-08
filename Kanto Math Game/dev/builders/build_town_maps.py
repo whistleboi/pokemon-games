@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # (the game folder: src.dungeon.art, for whose door is whose)
 
 # One file a region (dev/builders/town_maps/<region>.py), in story order.
-REGIONS = ["kanto", "johto", "hoenn", "sinnoh", "sevii", "orre", "orange", "unova", "kalos", "alola", "hisui", "galar", "made"]   # (galar: Pokemon Shield's own floor collision, 12-06; alola: Ultra Moon's own walk area, 11-30; unova: B2W2 via RMXP, 11-19; made: the map maker's, from its Export; orange: 5.7, 11-17; kalos: Pokemon X's own grids, 11-29)
+REGIONS = ["kanto", "johto", "hoenn", "sinnoh", "sevii", "orre", "orange", "unova", "kalos", "alola", "hisui", "galar", "paldea", "made"]   # (galar: Pokemon Shield's own floor collision, 12-06; alola: Ultra Moon's own walk area, 11-30; unova: B2W2 via RMXP, 11-19; made: the map maker's, from its Export; orange: 5.7, 11-17; kalos: Pokemon X's own grids, 11-29)
 
 
 ONLY = next((a.split("=", 1)[1].split(",") for a in sys.argv[1:] if a.startswith("--only=")), None)
@@ -174,6 +174,8 @@ def preview(key, m):
     if not pygame.display.get_init():
         pygame.display.init()
         pygame.display.set_mode((1, 1))
+    if max(len(m["art"]), len(m["art"][0])) > 300:   # (12-07: Paldea's whole-area maps, 512 tiles a side - at 56 px a
+        return                                          #  picture of gigabytes; drawn live in 3D, no flat look to check)
     surf = art.surface(m["art"], m.get("buildings", {}), 56, m.get("roofs"), m.get("theme"))
     art.draw_overheads(surf, m, 56)
     surf = pygame.transform.smoothscale(surf, (surf.get_width() // 2, surf.get_height() // 2))

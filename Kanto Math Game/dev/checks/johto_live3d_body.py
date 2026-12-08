@@ -118,6 +118,56 @@ for key, rooms in PILOT.items():
         settle(2)
         pygame.image.save(pygame.display.get_surface(), f"{S}/johto_live3d_{key}_{room}.png")
 
+print("2b) SoulSilver's own sky past the horizon (12-07, Jordan: \"tell all regions to add their sky and clouds\")")
+# (kanto_handoff/johto_map_tools/jsky.py: Bellchime Trail's sky_up1 - the one blue sky with clouds SoulSilver draws -
+#  baked to assets/ss_3d/_sky.png; the gap colour below the horizon, so the seams between the game's blocks stay dark)
+_SKY_BLUE = lambda p: p[0] < 40 and 130 <= p[1] <= 175 and p[2] >= 225   # (sky_up1's blues: (0, 139, 238) .. (0, 164, 246))
+_sc = live3d.Scene(os.path.join("assets", "ss_3d", "T20.npz"))
+_pic = pygame.image.load(os.path.join("assets", "ss_3d", "_sky.png"))
+_pw, _ph = _pic.get_size()
+_hz = int(90.0 / (90.0 - live3d.SKY_LOW) * _ph)   # (the horizon's row)
+check(_sc.sky_pic and _sc.gap and (_pw, _ph) == (2048, 512)
+      and all(_SKY_BLUE(tuple(_pic.get_at((x, _hz - 3)))[:3]) or min(tuple(_pic.get_at((x, _hz - 3)))[:3]) > 150 for x in range(0, _pw, 64))
+      and all(tuple(_pic.get_at((x, _ph - 1)))[:3] == live3d.GAP for x in range(0, _pw, 64)),
+      "New Bark's scene has SoulSilver's sky picture: sky blue (or cloud) at the horizon, the gap colour at its foot")
+_cam = live3d.follow(16.0, _sc.ground_under(16.0, 30.0) or 0.0, 30.0, 8.0, 8.5, 0.0, 55.0)   # (low, looking north over the town to its tree line)
+_cam["sky"] = True
+_img = _sc.render((160, 120), _cam)
+_top = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 160, 4) for y in range(0, 24, 2)]
+check(sum(map(_SKY_BLUE, _top)) > len(_top) // 2 and live3d.GAP not in _top,
+      f"low over New Bark: the top of the view is SoulSilver's sky, not the flat gap ({sum(map(_SKY_BLUE, _top))} / {len(_top)} sky blue)")
+_flat = _sc.render((160, 120), _cam, backdrop=False)
+check(live3d.GAP in [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 160, 4) for y in range(0, 24, 2)],
+      "...the edge tests still see the flat gap colour there (backdrop=False)")
+_low = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 160, 4) for y in range(60, 120, 4)]
+check(not any(map(_SKY_BLUE, _low)), "...and none of it below the tree line, on the town")
+_rm = live3d.Scene(os.path.join("assets", "ss_3d", "T21PC0101.npz"))
+_mid = (_rm.lo + _rm.hi) / 2
+_ri = _rm.render((160, 120), dict(_cam, eye=tuple(float(v) for v in _mid + [0, 4, 6]), target=tuple(float(v) for v in _mid)))
+check(_rm.indoor and not any(_SKY_BLUE(tuple(_ri.get_at((x, y)))[:3]) for x in range(0, 160, 4) for y in range(0, 120, 4)),
+      "a room (Cherrygrove's Center) never shows the sky")
+# (12-07, Jordan: the camera "more like Kalos and Alola" - picked 18 degrees down, 6.5 tiles back outdoors (live3d.THIRD_SS),
+#  Kalos and Alola keep THIRD; rooms keep INDOOR)
+import math as _m
+_c = live3d.play_cam(16.0, _sc.ground_under(16.0, 30.0) or 0.0, 30.0, None, 0.0)
+_cj = live3d.play_cam(16.0, _sc.ground_under(16.0, 30.0) or 0.0, 30.0, _sc, 0.0)
+_pitch = lambda c: round(_m.degrees(_m.atan2(c["eye"][1] - c["target"][1], _m.hypot(c["eye"][0] - c["target"][0], c["eye"][2] - c["target"][2]))), 1)
+_dist = lambda c: round(_m.dist(c["eye"], c["target"]), 1)
+check(_sc.third == (18.0, 6.5) and (_pitch(_cj), _dist(_cj)) == (18.0, 6.5) and (_pitch(_c), _dist(_c)) == (live3d.THIRD["pitch"], live3d.THIRD["dist"]),
+      f"Johto's outdoor camera: 18 degrees down, 6.5 tiles back ({_pitch(_cj)}, {_dist(_cj)}); other regions keep THIRD ({_pitch(_c)}, {_dist(_c)})")
+_cr = live3d.play_cam(*(float(v) for v in _mid), _rm, 0.0)
+check(_rm.third is None and (_pitch(_cr), _dist(_cr)) == (live3d.INDOOR["pitch"], live3d.INDOOR["dist"]), f"...a room keeps the indoor camera ({_pitch(_cr)}, {_dist(_cr)})")
+for _key in ("NEW_BARK_TOWN", "CHERRYGROVE_CITY"):   # (in the game: at the town's south end, facing north over it)
+    t = town(_key)
+    _op = [(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))]
+    t.player = t.anim_from = t.partner = t.partner_from = max(_op, key=lambda q: (q[1], -abs(q[0] - t.w // 2)))
+    t.facing = (0, -1); t._tp_yaw = None; settle(4)
+    img = pygame.display.get_surface(); v = t._view()
+    pygame.image.save(img, f"{S}/johto_live3d_sky_{_key}.png")
+    _top = [tuple(img.get_at((px, py)))[:3] for px in range(v.x + 4, v.right - 4, 8) for py in range(v.y + 2, v.y + v.h // 12, 3)]
+    check(sum(map(_SKY_BLUE, _top)) > len(_top) // 4 and live3d.GAP not in _top,
+          f"{_key}: walking, the sky over the far side is SoulSilver's ({sum(map(_SKY_BLUE, _top))} / {len(_top)} sky blue, no gap colour)")
+
 print("3) Cherrygrove's Center: its two levels")
 t = town("CHERRYGROVE_CITY", "center")
 if t._live():

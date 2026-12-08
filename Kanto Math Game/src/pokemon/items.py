@@ -281,9 +281,16 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "PUNCHING_GLOVE": {"price": 15000, "text": "Held: its holder's punches hit a little harder and don't touch the foe."},
         "ROOM_SERVICE": {"price": 20000, "text": "Held: when Trick Room starts, its holder's Speed drops. Used up."},
         "THROAT_SPRAY": {"price": 20000, "text": "Held: after its holder uses a sound move, its Sp. Atk goes up. Used up."},
-        "WEAKNESS_POLICY": {"price": 50000, "text": "Held: hit super-effectively, its holder's Attack and Sp. Atk shoot up. Used up."}}
+        "WEAKNESS_POLICY": {"price": 50000, "text": "Held: hit super-effectively, its holder's Attack and Sp. Atk shoot up. Used up."},
+        # (12-07, Paldea: Cascarrafa's Delibird Presents shelf; the Cell Battery, a BP prize, couldn't be held till now)
+        "CELL_BATTERY": {"price": 5000, "text": "Held: hit by an Electric-type move, its holder's Attack rises. Used up."},
+        "ABSORB_BULB": {"price": 5000, "text": "Held: hit by a Water-type move, its holder's Sp. Atk rises. Used up."},
+        "LUMINOUS_MOSS": {"price": 5000, "text": "Held: hit by a Water-type move, its holder's Sp. Def rises. Used up."},
+        "SNOWBALL": {"price": 5000, "text": "Held: hit by an Ice-type move, its holder's Attack rises. Used up."},
+        "UTILITY_UMBRELLA": {"price": 15000, "text": "Held: rain and sun don't change its holder's moves, or the moves that hit it."},
+        "MIRROR_HERB": {"price": 30000, "text": "Held: when a foe's stats rise, its holder copies them once. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY"}
+CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
@@ -668,7 +675,8 @@ OTHER_TEXT = {
     "ELECTRIC_SEED": "Held, it raises its holder's Defense once on Electric Terrain. Used up.",
     "TERRAIN_EXTENDER": "Held, it makes the terrain its holder sets up last 8 turns instead of 5.",
     # (12-02, items_pp: the rest, each in our own words from its game's text)
-    "CELL_BATTERY": "Held, it raises Attack once when its holder is hit by an Electric-type move.",
+    # (12-07, Paldea: Cascarrafa's Delibird Presents shelf, each in our own words)
+    "PSYCHIC_SEED": "Held, it raises Sp. Def once when Psychic Terrain is in play. Used up.",
     "GRASSY_SEED": "Held, it raises Defense once when Grassy Terrain is in play.",
     "MISTY_SEED": "Held, it raises Sp. Def once when Misty Terrain is in play.",
     "LIGHT_STONE": "A shining stone said to hold the spirit of the Pokemon of truth, Reshiram.",

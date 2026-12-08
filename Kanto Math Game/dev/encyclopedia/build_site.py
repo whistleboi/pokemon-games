@@ -33,6 +33,7 @@ if F.ALOLA_READY:   # (Alola joins once its file is on the branch: region/alola,
     REGIONS.append(("alola", "Alola", "Ultra Sun and Ultra Moon's story on Ultra Moon's own maps, with Sun and Moon's Aether story"))
 REGIONS.append(("hisui", "Hisui", "Legends: Arceus, on maps walked from its own world"))
 REGIONS.append(("galar", "Galar", "Sword and Shield, on maps walked from Shield's own world (the story, the post-game, the Isle of Armor and the Crown Tundra)"))
+REGIONS.append(("paldea", "Paldea", "Scarlet and Violet, on maps walked from Scarlet's own world (so far: the first seven Gyms, all five Team Star bases and four Titans)"))
 LATER = []
 IMPORTANT = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL", "ROCKET_LEADER")
 
@@ -151,7 +152,8 @@ NAV = {"kanto": [("Kanto", "KANTO", "kanto", "Settlements", ["Sevii Islands", "J
        "kalos": [("Kalos", "KALOS", [43, 47, 44, 45, 46, 48, 49, 50], "Settlements", [])],
        "alola": [("Alola", "ALOLA", None, "Settlements", [])],
        "hisui": [("Hisui", "HISUI", None, "Settlements", [])],
-       "galar": [("Galar", "GALAR", [51, 52, 53, 54, 56, 57, 59, 60], "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
+       "galar": [("Galar", "GALAR", [51, 52, 53, 54, 56, 57, 59, 60], "Settlements", [])],
+       "paldea": [("Paldea", "PALDEA", None, "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
 
 
 def starter_place(region):
@@ -428,7 +430,7 @@ def main(out):
     for name, obj in (("pokedex.json", pd), ("movedex.json", md)):
         with open(os.path.join(out, "data", name), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(obj, fh, ensure_ascii=False, separators=(",", ":"))
-    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS", "ALOLA", "HISUI", "GALAR"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
+    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS", "ALOLA", "HISUI", "GALAR", "PALDEA"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
     rmaps = {r: v for r, v in M.region_maps(slug).items() if r in keep and v["pts"]}
     with open(os.path.join(out, "data", "regionmaps.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(rmaps, fh, ensure_ascii=False, separators=(",", ":"))

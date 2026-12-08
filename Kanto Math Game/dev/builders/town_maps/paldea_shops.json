@@ -1,0 +1,1278 @@
+{
+ "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md); Alfornada added for Batch 7 (paldea2/batch7/BATCH7_BLOCKOUT.md).",
+ "rooms": {
+  "sandwich": "ARTAZON_SANDWICH",
+  "eatery": "SHOP_EATERY",
+  "store": "ACADEMY_SHOP"
+ },
+ "doors": [
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2262.9,
+    1695.4
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_006"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2517.9,
+    1664.9
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_005"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2219.0,
+    1671.2
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_010"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2278.7,
+    1666.6
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_008"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2305.9,
+    1770.9
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_009"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2296.6,
+    1605.7
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_006"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2320.9,
+    1682.7
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_004"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2323.2,
+    1574.2
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_001"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2354.0,
+    1668.0
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_002"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2358.8,
+    1661.3
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_003"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2367.2,
+    1758.3
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_016"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2417.0,
+    1766.6
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_017"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2430.6,
+    1677.1
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_005"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2474.8,
+    1631.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_018"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2282.5,
+    1627.8
+   ],
+   "room": "eatery",
+   "name": "Barato's",
+   "kind": "family",
+   "file": "objects_un_restaurantfamily_door_004"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2315.8,
+    1770.8
+   ],
+   "room": "eatery",
+   "name": "Barato's",
+   "kind": "family",
+   "file": "objects_un_restaurantfamily_door_005"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2536.2,
+    1767.2
+   ],
+   "room": "eatery",
+   "name": "Barato's",
+   "kind": "family",
+   "file": "objects_un_restaurantfamily_door_003"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2285.7,
+    1621.0
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_006"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2354.2,
+    1637.3
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_007"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2354.2,
+    1648.2
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_008"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2354.2,
+    1626.5
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_009"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2247.2,
+    1674.9
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_014"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2254.9,
+    1624.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_008"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2281.9,
+    1653.4
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_013"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2430.6,
+    1639.2
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_009"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2430.6,
+    1650.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_012"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2450.2,
+    1674.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_011"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2539.2,
+    1778.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_010"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2278.6,
+    1809.5
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_001"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2303.8,
+    1597.5
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_003"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2477.5,
+    1667.3
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_006"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2497.7,
+    1635.6
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_005"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2561.9,
+    1748.6
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_002"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2416.8,
+    1661.6
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_005"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2508.6,
+    1695.1
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_004"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2425.3,
+    1661.3
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door01_003"
+  },
+  {
+   "town": "CORTONDO",
+   "at": [
+    1494.6,
+    1658.7
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_007"
+  },
+  {
+   "town": "CORTONDO",
+   "at": [
+    1352.4,
+    1704.2
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_014"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3673.0,
+    1794.3
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_002"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3677.0,
+    1765.3
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_002"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3804.1,
+    1758.0
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_003"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3647.4,
+    1752.3
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_014"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3790.0,
+    1793.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_015"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3815.1,
+    1804.7
+   ],
+   "room": "eatery",
+   "name": "Barato's",
+   "kind": "family",
+   "file": "objects_un_restaurantfamily_door_001"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3818.5,
+    1751.4
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_005"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3789.7,
+    1764.7
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_011"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4129.1,
+    2797.1
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_003"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4068.4,
+    2460.7
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_006"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4068.9,
+    2472.3
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_009"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4142.4,
+    2734.4
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_004"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4063.7,
+    2515.1
+   ],
+   "room": "eatery",
+   "name": "Barato's",
+   "kind": "family",
+   "file": "objects_un_restaurantfamily_door_002"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4142.2,
+    2529.4
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_005"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4099.6,
+    2490.7
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_005"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4129.5,
+    2736.0
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_003"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4170.4,
+    2717.1
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_004"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4152.9,
+    2491.7
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_007"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4187.7,
+    2793.7
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_006"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4070.7,
+    2494.3
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_005"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4172.1,
+    2795.0
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_003"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4178.9,
+    2715.5
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_004"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4132.2,
+    2758.8
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_009"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4154.1,
+    2477.9
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_010"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4184.4,
+    2771.7
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_003"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4144.2,
+    2542.1
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door02_002"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4168.2,
+    2730.1
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door01_002"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4101.9,
+    2718.1
+   ],
+   "room": "store",
+   "name": "Aquiesta Supermarket",
+   "kind": "shop:ingredients",
+   "file": "objects_un_shoppingsupermarket_door_001"
+  },
+  {
+   "town": "ZAPAPICO",
+   "at": [
+    3223.1,
+    2794.1
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_007"
+  },
+  {
+   "town": "ZAPAPICO",
+   "at": [
+    3202.8,
+    2807.4
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_007"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1393.0,
+    2867.6
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1407.2,
+    2823.1
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1417.1,
+    2838.5
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1440.0,
+    2764.9
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1464.6,
+    2769.3
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door02_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1508.3,
+    2962.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_008"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1529.7,
+    2965.1
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1539.2,
+    2951.2
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_001"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1548.3,
+    2872.9
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_c02restaurantchinese_door01"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1574.3,
+    2821.2
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_008"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1584.0,
+    2858.4
+   ],
+   "room": "store",
+   "name": "Delibird Presents",
+   "kind": "shop:items",
+   "file": "objects_un_shoppingselect_door01_001"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1970.7,
+    3153.0
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1940.4,
+    3171.5
+   ],
+   "room": "eatery",
+   "name": "Jade Palace Garden",
+   "kind": "Chinese",
+   "file": "objects_un_restaurantchinese_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1996.2,
+    3206.2
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_010"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2000.2,
+    3178.7
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_011"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1927.6,
+    3177.5
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_012"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2012.5,
+    3194.3
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_015"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2006.5,
+    3157.8
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_005"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1988.8,
+    3143.8
+   ],
+   "room": "store",
+   "name": "Sure Cans",
+   "kind": "shop:ingredients",
+   "file": "objects_un_c01cannedshop_door01_004"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1955.2,
+    3173.5
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1962.8,
+    3142.3
+   ],
+   "room": "eatery",
+   "name": "Go-For-Broke Grill",
+   "kind": "Spanish bar",
+   "file": "objects_un_restaurantspanishybar_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1949.8,
+    3179.9
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_001"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2026.9,
+    3174.9
+   ],
+   "room": "eatery",
+   "name": "Seafood Fresco",
+   "kind": "seafood",
+   "file": "objects_un_restaurantseafood_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1962.8,
+    3163.5
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1968.6,
+    3134.9
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_003"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1946.8,
+    3163.1
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_002"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2047.0,
+    3201.5
+   ],
+   "room": "eatery",
+   "name": "Treasure Eatery",
+   "kind": "Treasure Eatery",
+   "file": "objects_un_t06restaurant_door001_001"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2694.5,
+    4120.7
+   ],
+   "room": "eatery",
+   "name": "Sushi High Roller",
+   "kind": "sushi",
+   "file": "objects_un_restaurantsushi_door_001"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2694.5,
+    4078.3
+   ],
+   "room": "store",
+   "name": "Chansey Supply",
+   "kind": "shop:medicine",
+   "file": "objects_un_shoppingdrugstore_door_002"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2731.1,
+    4078.9
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_013"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    814.6,
+    1083.8
+   ],
+   "room": "sandwich",
+   "name": "Every Wich Way",
+   "kind": "sandwich",
+   "file": "objects_un_sandwichshop01_door01_012"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    834.5,
+    1084.7
+   ],
+   "room": "sandwich",
+   "name": "Artisan Bakery",
+   "kind": "bakery",
+   "file": "objects_un_restaurantbakery_door01_004"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    824.9,
+    1066.9
+   ],
+   "room": "sandwich",
+   "name": "Seabreeze Cafe",
+   "kind": "cafe",
+   "file": "objects_un_restaurantcafe01_door01_013"
+  },
+  {
+   "town": "ALFORNADA",
+   "at": [
+    836.8,
+    1067.4
+   ],
+   "room": "eatery",
+   "name": "Gastronome En Famille",
+   "kind": "French",
+   "file": "objects_un_restaurantfrench_door_004"
+  }
+ ],
+ "counters": [
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2620.6,
+    1648.1
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
+  },
+  {
+   "town": "ARTAZON",
+   "at": [
+    3723.1,
+    1682.7
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4072.1,
+    2477.4
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4125.9,
+    2783.3
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2392.6,
+    1659.4
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4224.7,
+    2653.4
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4226.5,
+    2656.7
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4126.8,
+    2802.8
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4188.0,
+    2774.5
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4103.8,
+    2557.1
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4085.5,
+    2485.8
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "ZAPAPICO",
+   "at": [
+    3088.3,
+    2808.9
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "ZAPAPICO",
+   "at": [
+    3117.7,
+    2772.7
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2010.9,
+    3229.4
+   ],
+   "name": "Sugar-N-Ice",
+   "kind": "ice cream"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    2006.7,
+    3226.1
+   ],
+   "name": "Kanto Crepes",
+   "kind": "crepes"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1940.6,
+    3193.8
+   ],
+   "name": "Smoochurro",
+   "kind": "churros"
+  }
+ ]
+}

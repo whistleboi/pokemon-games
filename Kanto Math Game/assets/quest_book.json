@@ -935,5 +935,41 @@
       {"mission": "galar_m46", "title": "The Legends Return", "say": "Shielbert in the plant, Zacian maddened on the roof, and Zamazenta crowned."},
       {"mission": "galar_m47", "title": "Rivals Forever", "say": "Hop's last battle as your rival, and the dream he finds instead."}
     ]}
+  ],
+  "PALDEA": [
+    {"title": "A New Home", "chapters": [
+      {"mission": "paldea_m1", "title": "Cabo Poco", "say": "Cabo Poco, the academy's Director at the door, a partner from Nemona's gate, and her first battle."},
+      {"mission": "paldea_m2", "title": "Poco Path", "say": "Poke Balls from Nemona on Poco Path, a Lechonk to catch, and a strange cry by the broken fence."},
+      {"mission": "paldea_m3", "title": "The Dragon on the Beach", "say": "A weak dragon on the beach, a Houndoom in Inlet Grotto, a ride up the cliff, and Arven at the lighthouse."},
+      {"mission": "paldea_m4", "title": "Los Platos", "say": "Los Platos, the first town, with its Pokemon Center and shop."}
+    ]},
+    {"title": "The Academy", "chapters": [
+      {"mission": "paldea_m5", "title": "The Road to Mesagoza", "say": "Nemona's second battle, and her Pawmi shining like a jewel, then the gates of Mesagoza."},
+      {"mission": "paldea_m6", "title": "Trouble on the Stairs", "say": "Team Star at the top of the stairs, a Tera Orb from Nemona, and Penny, who'd rather not be noticed."},
+      {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
+      {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
+    ]},
+    {"title": "Victory Road", "chapters": [
+      {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
+      {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."},
+      {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."},
+      {"mission": "paldea_m17", "title": "Cascarrafa Gym", "say": "Kofu's lost wallet, an auction in Porto Marinada, and his Water-type team."},
+      {"mission": "paldea_m20", "title": "Medali Gym", "say": "Four clues to a secret menu, Larry's Normal-type team, and Nemona with the League's chair watching."},
+      {"mission": "paldea_m21", "title": "Montenevera Gym", "say": "A Lucky Egg from Mr. Jacq, three Double Battles on stage, and Ryme's Ghost-type team."},
+      {"mission": "paldea_m22", "title": "Alfornada Gym", "say": "Nemona before the seventh Gym, an Emotional Spectrum Practice, and Tulip's Psychic-type team."}
+    ]},
+    {"title": "Path of Legends", "chapters": [
+      {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
+      {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
+      {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."},
+      {"mission": "paldea_m18", "title": "The Quaking Earth Titan", "say": "A Titan charging across the desert, its den, and a fourth Herba Mystica."}
+    ]},
+    {"title": "Starfall Street", "chapters": [
+      {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
+      {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
+      {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
+      {"mission": "paldea_m23", "title": "The Fairy Crew's Base", "say": "Team Star's Fairy Crew, and Ortega on his Starmobile."},
+      {"mission": "paldea_m24", "title": "The Fighting Crew's Base", "say": "Team Star's Fighting Crew, and Eri on her Starmobile."}
+    ]}
   ]
 }
