@@ -2865,6 +2865,9 @@ _add(_wh, 31, 23, _say("Madame", "The Chairman owns this hotel too, you know. An
                        _look="sheet:kx_lady.png", no_tag=True))
 # The stadium: the lobby (the desk, Ball Guy), the locker room, the pitch.
 _wsl = _wr["stadium"]
+# The Flame Orb and Toxic Orb the menu-era stadium gave ("left behind in the changing room"), kept on the walked lobby
+# so Galar still has both (moves_all; 12-07): Shield's own spots for them not looked up yet.
+_ball(_wsl, 4, 4, "wyndon_stadium_orbs", {"FLAME_ORB": 1, "TOXIC_ORB": 1}, "a Flame Orb and a Toxic Orb")
 _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),

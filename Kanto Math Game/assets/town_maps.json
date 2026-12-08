@@ -2643641,7 +2643641,9 @@
            "{rival_name}: ...I get it now. I don't want to be Champion. I want to help people and Pokemon - like a Professor!",
            "Sonia: Then be my assistant!",
            "{rival_name}: Really?! Yes! ...We'll always be rivals, though. Shake on it!",
-           "Leon: Hop... I'm proud of you."
+           "Leon: Hop... I'm proud of you.",
+           "{rival_name}: Oh - and here! My rare League Card. Champion's rival edition!",
+           "{player_name} received {rival_name}'s rare League Card!"
           ],
           "player_lost": [
            "{rival_name}: Zamazenta and me - unstoppable!"
@@ -2643721,7 +2643723,9 @@
            "{rival_name}: ...I get it now. I don't want to be Champion. I want to help people and Pokemon - like a Professor!",
            "Sonia: Then be my assistant!",
            "{rival_name}: Really?! Yes! ...We'll always be rivals, though. Shake on it!",
-           "Leon: Hop... I'm proud of you."
+           "Leon: Hop... I'm proud of you.",
+           "{rival_name}: Oh - and here! My rare League Card. Champion's rival edition!",
+           "{player_name} received {rival_name}'s rare League Card!"
           ],
           "player_lost": [
            "{rival_name}: Zacian and me - unstoppable!"
@@ -2648976,7 +2648980,12 @@
         "boss": {
          "id": 324,
          "level": 62,
-         "flag": "gl_pg_motostoke"
+         "flag": "gl_pg_motostoke",
+         "win_lines": [
+          "(The Dynamax Torkoal shrank back to its normal size.)",
+          "Kabu: Thank you! Here - my rare League Card.",
+          "{player_name} received Kabu's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2658436,7 +2658445,12 @@
         "boss": {
          "id": 763,
          "level": 62,
-         "flag": "gl_pg_turffield"
+         "flag": "gl_pg_turffield",
+         "win_lines": [
+          "(The Dynamax Tsareena shrank back to its normal size.)",
+          "Milo: Thank you! Here - my rare League Card.",
+          "{player_name} received Milo's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2663681,7 +2663695,12 @@
         "boss": {
          "id": 130,
          "level": 62,
-         "flag": "gl_pg_hulbury"
+         "flag": "gl_pg_hulbury",
+         "win_lines": [
+          "(The Dynamax Gyarados shrank back to its normal size.)",
+          "Nessa: Thank you! Here - my rare League Card.",
+          "{player_name} received Nessa's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2671049,7 +2671068,12 @@
         "boss": {
          "id": 612,
          "level": 62,
-         "flag": "gl_pg_hammerlocke"
+         "flag": "gl_pg_hammerlocke",
+         "win_lines": [
+          "(The Dynamax Haxorus shrank back to its normal size.)",
+          "Raihan: Thank you! Here - my rare League Card.",
+          "{player_name} received Raihan's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2673142,6 +2673166,8 @@
        "lines": [
         "Sordward: We... were wrong. Those were true heroes.",
         "Piers: Right. You two are coming with me to the police.",
+        "Piers: Cheers for today. My rare League Card - keep it.",
+        "{player_name} received Piers's rare League Card!",
         "(Your phone rings: Hop. \"Come to the Weald - quick!\")"
        ],
        "flag": "gl_pg_piers"
@@ -2678270,7 +2678296,12 @@
         "boss": {
          "id": 477,
          "level": 62,
-         "flag": "gl_pg_stow"
+         "flag": "gl_pg_stow",
+         "win_lines": [
+          "(The Dynamax Dusknoir shrank back to its normal size.)",
+          "Allister: Thank you! Here - my rare League Card.",
+          "{player_name} received Allister's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2679337,7 +2679368,12 @@
         "boss": {
          "id": 534,
          "level": 62,
-         "flag": "gl_pg_stow"
+         "flag": "gl_pg_stow",
+         "win_lines": [
+          "(The Dynamax Conkeldurr shrank back to its normal size.)",
+          "Bea: Thank you! Here - my rare League Card.",
+          "{player_name} received Bea's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2681744,7 +2681780,9 @@
            "Bede: The Dynamax Pokemon? I dealt with them myself. What I want is a battle with you!"
           ],
           "player_won": [
-           "Bede: ...Fine. Opal would say I've a lot left to learn."
+           "Bede: ...Fine. Opal would say I've a lot left to learn.",
+           "Bede: Take my rare League Card. Don't make me regret it.",
+           "{player_name} received Bede's rare League Card!"
           ],
           "player_lost": [
            "Bede: Ha! A Champion, beaten by a Gym Leader!"
@@ -2689047,7 +2689085,12 @@
         "boss": {
          "id": 478,
          "level": 62,
-         "flag": "gl_pg_circhester"
+         "flag": "gl_pg_circhester",
+         "win_lines": [
+          "(The Dynamax Froslass shrank back to its normal size.)",
+          "Melony: Thank you! Here - my rare League Card.",
+          "{player_name} received Melony's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2692335,7 +2692378,12 @@
         "boss": {
          "id": 526,
          "level": 62,
-         "flag": "gl_pg_circhester"
+         "flag": "gl_pg_circhester",
+         "win_lines": [
+          "(The Dynamax Gigalith shrank back to its normal size.)",
+          "Gordie: Thank you! Here - my rare League Card.",
+          "{player_name} received Gordie's rare League Card!"
+         ]
         }
        },
        "condition": [
@@ -2695819,7 +2695867,9 @@
          "Marnie: I'm Spikemuth's Gym Leader now. Fancy an exhibition match, Champion?"
         ],
         "player_won": [
-         "Marnie: Still the Champion. Come back an' spar any time."
+         "Marnie: Still the Champion. Come back an' spar any time.",
+         "Marnie: Here - my rare League Card.",
+         "{player_name} received Marnie's rare League Card!"
         ],
         "player_lost": [
          "Marnie: Spikemuth's tougher than it looks."
@@ -2702200,7 +2702250,7 @@
      "ccccccccccccccccccccccccccccccc",
      "cc........ccccccccccc........cc",
      "ccc.......ccccccccccc.......ccc",
-     "ccc........ccccccccc..........c",
+     "ccc.N......ccccccccc..........c",
      "ccc............N........N.....c",
      "ccc.........................c.c",
      "cc...........................cc",
@@ -2702233,6 +2702283,23 @@
     },
     "signs": [],
     "people": [
+     {
+      "text": "Item ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "flag_condition": "not wyndon_stadium_orbs",
+      "event": {
+       "lines": [
+        "You found a Flame Orb and a Toxic Orb!"
+       ],
+       "gift_item": {
+        "FLAME_ORB": 1,
+        "TOXIC_ORB": 1
+       },
+       "flag": "wyndon_stadium_orbs"
+      }
+     },
      [
       {
        "text": "Receptionist",
