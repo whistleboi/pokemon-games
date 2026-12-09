@@ -280,7 +280,13 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Area Zero's levels and West Three are routes (walked as DungeonState, rooms as floors): the landing's way up leads to West Three, arriving at the lift room's way out (its route-menu exit "Area Zero"). West Three and Area Zero (Upper) also carry travel options for the town-style walker the checks use. Not yet seen in the game: arriving in the lift room, and the drop and climb spots as the route walker draws them.
 - The route walker shows one sign per way out, at the middle tile of all its tiles. With drop and climb spots scattered round a level, the "Area Zero (Lower Field)" and "(Depths)" signs sit wherever that middle falls (p45 shot). The way up is signed with West Three's name, not "Zero Gate". Look at it in the game.
 - Menu-era AREA_ZERO (postgame Paradox bosses, its own pool) is left as it was, for region-paldea to fold into the walked levels.
-- The AI Professor's team and Koraidon's level are from IGN; check against Bulbapedia's pages. Roaring Moon Lv67 is the ace.
+- 12-09 (the encyclopedia's Batches 8-10 list): each side now has its own Area Zero, from Bulbapedia's Area Zero and Zero Lab pages.
+  - Scarlet: Scream Tail and Great Tusk at the stations; Great Tusk, Brute Bonnet and Flutter Mane at the lab door; AI Sada (Slither Wing, Scream Tail, Brute Bonnet, Flutter Mane, Sandy Shocks Lv66, Roaring Moon Lv67); Koraidon Lv72.
+  - Violet: Iron Bundle and Iron Treads; Iron Treads, Iron Hands and Iron Jugulis; AI Turo (Iron Moth, Iron Bundle, Iron Hands, Iron Jugulis, Iron Thorns Lv66, Iron Valiant Lv67); Miraidon Lv72; the Violet Book.
+  - Stand-in: AI Turo's battle picture is Black 2's male Scientist (b2_scientist_m). There is no Turo battle picture in the game's files; Showdown's trainer set has one if Jordan wants it fetched. His walking sheet is pd_turo.
+  - Both sides' Station 1 is Glimmora (Lv62, from IGN).
+- The level cap: Paldea's REGION_START "ace_steps" lifts the story ace to 67 at pd_zero_gate, so the cap is 69 (levels.story_ace). The legend at Lv72 is above it, as Scarlet's is.
+- Nemona's Champion battle (Lv65, her starter Lv66) also comes before any lift: the cap is still Geeta's 64 there. Not changed; for the region's final pass.
 
 ## The Encyclopedia's findings (12-08, main f78940dd8; notes encyclopedia-paldea-oddities.md)
 - Fixed 12-08 (region-paldea):

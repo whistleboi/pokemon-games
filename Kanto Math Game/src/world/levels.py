@@ -358,7 +358,11 @@ def story_ace(story):
     aces = gym_aces(region)
     if badges < len(aces):
         return max(aces[:badges + 1])
-    return CHAMPION_ACE.get(region, 60)  # every Gym badge, no title yet: the Champion's ace
+    ace = CHAMPION_ACE.get(region, 60)  # every Gym badge, no title yet: the Champion's ace
+    # (a story that runs on past the Champion before the title - Paldea's Area Zero, 12-09: REGION_START "ace_steps"
+    #  [[flag, ace], ...]; each step whose flag is set lifts the ace to the next boss's - the AI Professor's 67)
+    flags = story.story_flags or {}
+    return max([ace] + [int(a) for f, a in story.get_region_start(region).get("ace_steps") or [] if flags.get(f)])
 
 
 def story_level_cap(story):

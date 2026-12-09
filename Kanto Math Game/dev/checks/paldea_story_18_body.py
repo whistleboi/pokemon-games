@@ -22,6 +22,14 @@ def lap(name):
 
 
 _t0_b10 = [_clock_b10.time()]
+VIOLET = flags.get("paldea_version") == "VIOLET"   # (the save's side: each check expects that side's own Paradox Pokemon)
+SIDE = {False: {"st2": ("paldea_zero_screamtail", 985, "Scream Tail"), "st3": ("paldea_zero_greattusk", 984, "Great Tusk"),
+                "book": "scarlet book", "door": ("paldea_zero_lab_door", [984, 986, 987]),
+                "ai": ("paldea_ai_sada", [988, 985, 986, 987, 989, 1005]), "legend": ("paldea_zero_koraidon", 1007)},
+        True: {"st2": ("paldea_zero_ironbundle", 991, "Iron Bundle"), "st3": ("paldea_zero_irontreads", 990, "Iron Treads"),
+               "book": "violet book", "door": ("paldea_zero_lab_door_v", [990, 992, 993]),
+               "ai": ("paldea_ai_turo", [994, 991, 992, 993, 995, 1006]), "legend": ("paldea_zero_miraidon", 1008)}}
+MINE, OTHER = SIDE[VIOLET], SIDE[not VIOLET]
 W3, ZU, ZL, ZD, LAB, AC = ("PALDEA_WEST_THREE", "PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER", "PALDEA_AREA_ZERO_DEPTHS",
                            "PALDEA_ZERO_LAB", "PALDEA_ACADEMY")
 LEVELS = (ZU, ZL, ZD)
@@ -102,6 +110,9 @@ lift = tiles_of(W3, "^", room="zero_gate")
 check(getattr(st, "room", None) == "zero_gate" and lift and all(t in st.barred for t in lift), f"the lobby loads, its lift shut {lift}")
 k = talk_event(W3, "paldea_zero_gate", room="zero_gate", at=(20, 20))
 check(flags.get("pd_zero_gate") and "zero gate" in heard().lower(), f"Arven ({k}) {said[:1]}")
+from src.world import levels as _lv
+check(not _lv.is_postgame(story) and _lv.story_ace(story) == 67 and _lv.story_level_cap(story) == 69,
+      f"Area Zero lifts the story cap past Geeta's: the AI Professor's ace 67, cap {_lv.story_level_cap(story)}")
 st = town(W3, (20, 20), room="zero_gate"); settle(40)
 check(not any(t in st.barred for t in lift), "the lift opens")
 check(left_to(st, "ROOM:zero_lift")[1] == "zero_lift", f"down in the lift ({getattr(g.current_state, 'room', None)})")
@@ -137,8 +148,8 @@ print("60) Research Station No. 1 (Upper Field): Glimmora, the first lock")
 station(1, ZU, "paldea_zero_glimmora", 970, 62, "Glimmora")
 lap("Station 1")
 print("61) Research Stations No. 2 and 3 (Lower Field): Scream Tail and the Scarlet Book; Great Tusk")
-check("scarlet book" in station(2, ZL, "paldea_zero_screamtail", 985, 62, "Scream Tail"), "Arven finds the Scarlet Book")
-station(3, ZL, "paldea_zero_greattusk", 984, 62, "Great Tusk")
+check(MINE["book"] in station(2, ZL, MINE["st2"][0], MINE["st2"][1], 62, MINE["st2"][2]), f"Arven finds the {MINE['book'].title()}")
+station(3, ZL, MINE["st3"][0], MINE["st3"][1], 62, MINE["st3"][2])
 lap("Stations 2 and 3")
 print("62) Research Station No. 4 (the Depths): the last lock")
 station(4, ZD, None, 0, 0, "")
@@ -148,8 +159,8 @@ print("63) the Zero Lab's door: the Paradox Pokemon; into the lab")
 heal()
 st = town(ZD, beside(town(ZD, open_tile(ZD)), lab_door[0]))
 check(lab_door[0] in st.barred, "the lab's door sealed")
-k = talk_event(ZD, "paldea_zero_lab_door")
-fight([(984, 64), (986, 64), (987, 64)], "the Paradox Pokemon")
+k = talk_event(ZD, MINE["door"][0])
+fight([(p, 64) for p in MINE["door"][1]], "the Paradox Pokemon")
 check(flags.get("pd_zero_lab_open"), f"the lab's door opens ({k}) {said[-2:]}")
 st = town(ZD, beside(town(ZD, open_tile(ZD)), lab_door[0]))
 check(lab_door[0] not in st.barred, "the lab's door open (its way in, the Depths' route exit, checked in 58)")
@@ -170,13 +181,14 @@ st = town(LAB, _lab_at)
 check(not any(t in st.barred for t in down) and left_to(st, "ROOM:deep")[1] == "deep", "down the lift to the time machine room")
 shot("p46_zero_lab")
 heal()
-k = talk_event(LAB, "paldea_ai_sada", room="deep", at=(50, 30))
-fight([(988, 66), (989, 66), (985, 66), (987, 66), (986, 66), (1005, 67)], "the AI Professor")
+k = talk_event(LAB, MINE["ai"][0], room="deep", at=(50, 30))
+fight([(p, 66) for p in MINE["ai"][1][:5]] + [(MINE["ai"][1][5], 67)], "the AI Professor")
 check(flags.get("pd_ai_sada"), f"the AI Professor beaten {said[-1:]}")
 heal()
-k = talk_event(LAB, "paldea_zero_koraidon", room="deep", at=(50, 30))
-fight([(1007, 66)], "the other Koraidon")
-check(flags.get("pd_zero_koraidon") and "second koraidon" in " ".join(said).lower(), f"the other Koraidon beaten {said[:1]}")
+k = talk_event(LAB, MINE["legend"][0], room="deep", at=(50, 30))
+fight([(MINE["legend"][1], 72)], "the other legend")
+check(flags.get("pd_zero_koraidon") and ("second miraidon" if VIOLET else "second koraidon") in " ".join(said).lower(),
+      f"the other legend beaten {said[:1]}")
 st = town(LAB, (50, 30), room="deep")
 said.clear(); st._talk(spot_of(st, "Arven")); settle(400)
 check(flags.get("pd_zero_home") and getattr(g.current_state, "area_key", None) == AC and getattr(g.current_state, "room", None) == "director",
@@ -187,6 +199,39 @@ check(flags.get("beat_paldea_champion") and story.inventory.get("MASTER_BALL", 0
       f"the Master Ball; Paldea done ({k}) {said[-2:]}")
 shot("p47_way_home")
 lap("the Zero Lab")
+print("65) the other side (12-09, the encyclopedia): its own Paradox Pokemon, book, AI Professor and legend - each shown on its map")
+_keep = {f: flags.get(f) for f in ("paldea_version", "beat_paldea_champion", "pd_zero_st2_mon", "pd_zero_lock2", "pd_zero_st3_mon",
+                                    "pd_zero_lab_open", "pd_zero_lab_talk", "pd_ai_sada", "pd_zero_koraidon")}
+flags["paldea_version"] = "SCARLET" if VIOLET else "VIOLET"
+for _f in list(_keep)[1:]:
+    flags[_f] = False
+
+
+def _shows(area, key, room=None, at=None):
+    st = town(area, at or open_tile(area), room=room); settle(20)
+    if not hasattr(st, "people"):
+        return False
+    k = by_event(st, key)
+    return k is not None and st._shown(next(c for c in _opts(st.people[k]) if c.get("_from_event") == key))
+
+
+check(_shows(ZL, OTHER["st2"][0]) and not _shows(ZL, MINE["st2"][0]), f"Station 2: {OTHER['st2'][2]}")
+flags["pd_zero_st2_mon"] = True
+_l2 = "paldea_zero_lock2" if VIOLET else "paldea_zero_lock2_v"
+check(_shows(ZL, _l2, room="station2", at=(14, 18)), f"Station 2's lock: the {OTHER['book'].title()}")
+flags["pd_zero_lock2"] = True
+check(_shows(ZL, OTHER["st3"][0]), f"Station 3: {OTHER['st3'][2]}")
+check(_shows(ZD, OTHER["door"][0]) and not _shows(ZD, MINE["door"][0]), "the lab's door: that side's Paradox Pokemon")
+flags.update(pd_zero_st3_mon=True, pd_zero_lab_open=True, pd_zero_lab_talk=True)
+check(_shows(LAB, OTHER["ai"][0], room="deep", at=(50, 30)) and not _shows(LAB, MINE["ai"][0], room="deep", at=(50, 30)),
+      f"{OTHER['ai'][0]}, not {MINE['ai'][0]}")
+flags["pd_ai_sada"] = True
+check(_shows(LAB, OTHER["legend"][0], room="deep", at=(50, 30)), f"the other side's legend ({OTHER['legend'][0]})")
+_EV = __import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS
+check(all(_EV[SIDE[v]["ai"][0]]["battle"]["team"] == SIDE[v]["ai"][1] and _EV[SIDE[v]["legend"][0]]["battle"]["levels"] == [72]
+          for v in (False, True)), "both AI Professors' teams and the legends' Lv72 (Bulbapedia's Zero Lab)")
+flags.update(_keep)
+lap("the other side")
 gs_write_save(18)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

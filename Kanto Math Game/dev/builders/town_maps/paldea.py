@@ -2352,7 +2352,7 @@ _NEM_LG = next((p["x"], p["y"]) for p in GEO["LEAGUE"]["people"] if p["name"] ==
 _GEETA_LG = next((p["x"], p["y"]) for p in GEO["LEAGUE"]["people"] if p["name"] == "event_npc_champ_0160_chairman")
 _add(LG, *_GEETA_LG, [
     _say("Geeta", "Geeta: Welcome to the Pokemon League. Your Champion Assessment starts with an interview inside.",
-         _look=GEETA, condition=["pd_grusha", "not:pd_interview"])])
+         _look=GEETA, condition=["pd_grusha_league", "not:pd_interview"])])   # (as Nemona and m27, 12-09)
 _add(LG, *_NEM_LG, [
     _say("Nemona", "Nemona: This is it - the Pokemon League! Go get 'em! I'll be right here!", _look=NEMONA,
          condition=["pd_grusha_league", "not:pd_champion"]),
@@ -2371,11 +2371,11 @@ _add(MZ, *_NEM_MZ, [
     _say("Nemona", "Nemona: Best. Battle. Ever. We're doing that again - soon!", _look=NEMONA, condition=["pd_nemona_champ"])])
 # Path of Legends: Arven's lighthouse lab, once all five Herba Mystica are found
 _add(PP["rooms"]["lighthouse"], 7, 4, [
-    _ev("Arven", ARVEN, "paldea_arven_lab", ["pd_dondozo", "not:path_of_legends_complete"]),
+    _ev("Arven", ARVEN, "paldea_arven_lab", ["pd_ride_climb", "not:path_of_legends_complete"]),   # (as m29, 12-09)
     _say("Arven", "Arven: Come by anytime. I'll have a sandwich ready.", _look=ARVEN, condition=["path_of_legends_complete"])])
 # Starfall Street: all five Team Star squads beaten
 _STARS = ["pd_giacomo", "pd_mela", "pd_atticus", "pd_ortega", "pd_eri"]
-_add(AC, 47, 60, [_ev("Clive", "sheet:" + sh, "paldea_clavell", _STARS + ["not:pd_clive", c]) for sh, c in CLAVELL] +
+_add(AC, 47, 60, [_ev("Director Clavell", "sheet:" + sh, "paldea_clavell", _STARS + ["not:pd_clive", c]) for sh, c in CLAVELL] +
      [_say("Director Clavell", "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!", _look="sheet:" + sh,
            condition=["pd_clive", "not:pd_penny", c]) for sh, c in CLAVELL])
 YARD = AC["rooms"]["schoolyard"]
@@ -2405,6 +2405,8 @@ OUTSIDE += tuple(B10_KEYS)
 ZU, ZL, ZD = _base("AREA_ZERO_UPPER"), _base("AREA_ZERO_LOWER"), _base("AREA_ZERO_DEPTHS")
 ZD["fog3d"] = dict(CAVE_FOG)
 SADA = "sheet:pd_sada.png"
+TURO = "sheet:pd_turo.png"   # (Violet's AI Professor, 12-09; the battle picture a stand-in - skip list)
+PROF = [(SADA, "world:paldea_story:scarlet"), (TURO, "world:paldea_story:violet")]
 THREE = ["pd_nemona_champ", "path_of_legends_complete", "starfall_street_complete"]   # (The Way Home opens)
 
 
@@ -2463,12 +2465,18 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_need]}, "look": "unseen",
                                         "lines": ["(Something's prowling round the station. Deal with it first!)" if _n < 4
                                                   else "(The station's shut. Open the other three locks first.)"]})
-    _add(_r, 14, 6, _ev("Terminal", "unseen", "paldea_zero_lock%d" % _n, [_need, "not:pd_zero_lock%d" % _n], no_tag=True))
+    _add(_r, 14, 6, [_ev("Terminal", "unseen", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
+                         no_tag=True) for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"]))
+                                                       if _n == 2 else (("", []),))])
     _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "unseen", "no_tag": True})
 # Research Stations No. 2 and 3 (Lower Field): Scream Tail, Great Tusk
 _pk = sorted(((p["x"], p["y"]) for p in GEO["AREA_ZERO_LOWER"]["points"] if p["name"] == "npc_poke_base"), key=lambda t: t[0])
-_add(ZL, *_pk[0], _ev("Scream Tail", "mon:985", "paldea_zero_screamtail", ["pd_zero_lock1", "not:pd_zero_st2_mon"], no_tag=True))
-_add(ZL, *_pk[-1], _ev("Great Tusk", "mon:984", "paldea_zero_greattusk", ["pd_zero_lock2", "not:pd_zero_st3_mon"], no_tag=True))
+_add(ZL, *_pk[0], [_ev(_nm, _lk, _key, ["pd_zero_lock1", "not:pd_zero_st2_mon", _c], no_tag=True)   # (Violet: Iron Bundle)
+                   for _nm, _lk, _key, _c in (("Scream Tail", "mon:985", "paldea_zero_screamtail", "world:paldea_story:scarlet"),
+                                              ("Iron Bundle", "mon:991", "paldea_zero_ironbundle", "world:paldea_story:violet"))])
+_add(ZL, *_pk[-1], [_ev(_nm, _lk, _key, ["pd_zero_lock2", "not:pd_zero_st3_mon", _c], no_tag=True)   # (Violet: Iron Treads)
+                    for _nm, _lk, _key, _c in (("Great Tusk", "mon:984", "paldea_zero_greattusk", "world:paldea_story:scarlet"),
+                                               ("Iron Treads", "mon:990", "paldea_zero_irontreads", "world:paldea_story:violet"))])
 # the Zero Lab's door (Depths): the Paradox Pokemon swarm, your friends hold them off; the lab its own map
 LOCKS = ["pd_zero_lock1", "pd_zero_lock2", "pd_zero_lock3", "pd_zero_lock4"]
 LAB_DOOR = _door_of("AREA_ZERO_DEPTHS", "ZERO_LAB")
@@ -2479,7 +2487,8 @@ ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condit
 _sw = next((p["x"], p["y"]) for p in GEO["AREA_ZERO_DEPTHS"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -630)
 _add(ZD, *_sw, [_say("Paradox Pokemon", "(Strange Pokemon circle the lab's door. Open all four locks first.)", _look="mon:986",
                      no_tag=True, condition=["not:pd_zero_lock4"]),
-                _ev("Paradox Pokemon", "mon:986", "paldea_zero_lab_door", LOCKS + ["not:pd_zero_lab_open"], no_tag=True)])
+                _ev("Paradox Pokemon", "mon:986", "paldea_zero_lab_door", LOCKS + ["not:pd_zero_lab_open", "world:paldea_story:scarlet"], no_tag=True),
+                _ev("Paradox Pokemon", "mon:992", "paldea_zero_lab_door_v", LOCKS + ["not:pd_zero_lab_open", "world:paldea_story:violet"], no_tag=True)])
 for (_x, _y), (_who, _look) in zip(sorted(_people("AREA_ZERO_DEPTHS", "event_npc_common_1140_")),
                                    (("Penny", PENNY), ("Arven", ARVEN), ("Nemona", NEMONA))):
     _add(ZD, _x, _y, _say(_who, "%s: We've got this out here. Go!" % _who, _look=_look,
@@ -2499,13 +2508,15 @@ DEEP["art"][_dl[1]][_dl[0]] = "v"
 DEEP["exits"] = {"v": "ROOM:MAIN"}
 LAB["rooms"] = {"deep": DEEP}
 LAB["labels"] = {}
-_add(LAB, 16, 12, [   # (in the hall, clear of the corridor from the door)
-    _ev("Professor", SADA, "paldea_ai_sada_talk", ["pd_zero_lab_open", "not:pd_zero_lab_talk"]),
-    _say("Professor", "Professor: Take the lift down. I'll be waiting by the machine.", _look=SADA,
-         condition=["pd_zero_lab_talk", "not:pd_ai_sada"])])
+_add(LAB, 16, 12, [   # (in the hall, clear of the corridor from the door; Sada or Turo by your side)
+    *[_ev("Professor", _lk, "paldea_ai_sada_talk", ["pd_zero_lab_open", "not:pd_zero_lab_talk", _c]) for _lk, _c in PROF],
+    *[_say("Professor", "Professor: Take the lift down. I'll be waiting by the machine.", _look=_lk,
+           condition=["pd_zero_lab_talk", "not:pd_ai_sada", _c]) for _lk, _c in PROF]])
 _add(DEEP, 50, 40, [
-    _ev("Professor", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada"]),
-    _ev("Koraidon", "mon:1007", "paldea_zero_koraidon", ["pd_ai_sada", "not:pd_zero_koraidon"])])
+    _ev("Professor", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:scarlet"]),
+    _ev("Professor", TURO, "paldea_ai_turo", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:violet"]),
+    _ev("Koraidon", "mon:1007", "paldea_zero_koraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:scarlet"]),
+    _ev("Miraidon", "mon:1008", "paldea_zero_miraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:violet"])])
 _add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
                     "event": {"lines": ["Arven: ...It's over. Let's go home. The long way - together."], "flag": "pd_zero_home",
                               "travel": "PALDEA_ACADEMY", "land": ["director", 7, 14]}})
