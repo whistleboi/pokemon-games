@@ -239,7 +239,7 @@ _t1 = [row[:] for row in _a1.run.floor.tiles]
 _a2 = kanto("SILPH_CITY", came="SAFFRON_CITY")
 check(_a2.run.floor.tiles == _t1, "Silph Co.: the same floor on every visit")
 check(len(_a2.run.floor.seen) == _a2.run.floor.w * _a2.run.floor.h and _a2.run.visible(1, 1), "...and no fog: the whole floor shows")
-_r1 = kanto("GALAR_ROUTE_2", came="GALAR_ROUTE_1")  # (a made-up route map: our own ones are open; Route 48 was the example till it got its SoulSilver map)
+_r1 = kanto("SINNOH_ROUTE_210", came="SOLACEON_TOWN")  # (a route map that keeps its fog: Route 210's, Platinum's fog. 12-09: no route is made-up any more - Galar Route 2 was the example till Shield's own open map; Route 48 before it, till its SoulSilver map)
 check(_r1.run.fog and len(_r1.run.floor.seen) < _r1.run.floor.w * _r1.run.floor.h, "a route keeps its fog")
 story.inventory["COIN_CASE"] = 1
 story.story_flags["game_corner_poster"] = True  # (the switch behind the poster pushed: the stairs are open; the guard and the switch: frlg_body)
