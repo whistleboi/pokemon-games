@@ -328,3 +328,10 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - No stake counter (Scarlet's "N stakes left") and no shrine lighting up; only the cry when the last stake comes out.
   - Stakes can be pulled before the League, as in Scarlet; only the side quest waits for the Champion.
   - The legends' moves and Tera types are not set (level-up moves, no Tera).
+- Area Zero folded into the walk (Jordan's pick):
+  - The menu-only Area Zero, Zero Lab, Great Crater and Ruinous Shrines (and their four shrines) are gone from the area data, map points, levels and route recipes. Their old wild pools are left in the file, unused.
+  - The DLC's Area Zero Underdepths entry stays for build_dlc.py, but nothing leads to it now (its way back points at the walked Zero Lab). Terapagos waits in the lab's machine room behind the old Blueberry gates. The Underdepths' own wild Pokemon are not walked.
+  - Each level's wild Pokemon come from Bulbapedia's Area Zero tables. The Small Cave, Station No. 3 Cave, Waterfall Cave and Grassy Cave tables count as the Lower Field. Bulbapedia's bold after-the-ending level ranges are not used: levels follow our usual rule.
+  - Your own Koraidon / Miraidon after the ending: Lv72, in the Zero Lab's machine room. Serebii lists it as caught in Area Zero; the exact spot and level are unverified (Bulbapedia refused the fetch).
+  - Walking Wake (Scarlet) and Iron Leaves (Violet) after the ending, Lv75, by the lab's door. In Scarlet they came from events and The Indigo Disk; the old menu offered them after the Champion, so they stay. The Blueberry four, also Lv75, keep the old menu's bb_league_champion gate. Each version gets its own, as in the DLC.
+  - version_pools.pool_name (shared file): a version's swap now also applies to an early pool. Galar's Slumbering Weald is unchanged (its early pool has no version swap).

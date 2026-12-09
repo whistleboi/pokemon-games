@@ -2849,6 +2849,42 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
         _say("Shrine", "(The %s is quiet. Its door stands open.)" % _shrine, _look="unseen", no_tag=True,
              condition=[_vf, "not:legend_back:" + _vf])])
     _m.setdefault("rooms", {})[_rk] = _rm
+# ---- Batch 11 part C (paldea-2 12-09, Jordan's "fold into the walk"): the menu-only Area Zero goes (its entries left
+# paldea_area_data.json); what it held comes onto the walked levels and the Zero Lab, open after the ending. Each level's
+# own wild Pokemon (Bulbapedia's Area Zero tables, by version; the Paradox Pokemon only after the ending: area data
+# "early" + "version_pools"). The legends: a wild battle you can catch it in, back the next day till caught - your own
+# Koraidon / Miraidon in the lab's machine room (Serebii: Scarlet's is caught in Area Zero), the Paradox legends the old
+# menu offered by the lab's door in the Depths (the DLC four and Terapagos keep the old menu's Blueberry gates).
+def _zero_legend(name, pid, flag, level, cond, line):
+    return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
+            "condition": list(cond) + [{"any": ["not:" + flag, "legend_back:" + flag]}],
+            "event": {"world": "kalos_story", "lines": [line],
+                      "legend": {"id": pid, "name": name, "level": level, "victory_flag": flag}}}
+
+
+_SC, _VI = "world:paldea_story:scarlet", "world:paldea_story:violet"
+_add(DEEP, 46, 40, [
+    _zero_legend("Koraidon", 1007, "caught_koraidon", 72, ["beat_paldea_champion", _SC],
+                 "(Koraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"),
+    _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["beat_paldea_champion", _VI],
+                 "(Miraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)")])
+_add(DEEP, 54, 40, _zero_legend("Terapagos", 1024, "AREA_ZERO_UNDERDEPTHS_boss_defeated", 85,
+                                ["bb_league_champion", "briar_expedition"],
+                                "(Deep under the machine, something crystal stirs... Terapagos awakens!)"))
+_zx = sorted(t for t in ((x, y) for y, r in enumerate(ZD["art"]) for x, c in enumerate(r))
+             if ZD["exits"].get(ZD["art"][t[1]][t[0]]) == "PALDEA_ZERO_LAB")
+_zx = _zx[len(_zx) // 2]   # (the Zero Lab's door in the Depths: the legends stand round it)
+for _i, (_nm, _pid, _fl, _cond) in enumerate((
+        ("Walking Wake", 1009, "paradox_walking_wake_caught", ["beat_paldea_champion", _SC]),
+        ("Iron Leaves", 1010, "paradox_iron_leaves_caught", ["beat_paldea_champion", _VI]),
+        ("Gouging Fire", 1020, "paradox_gouging_fire_caught", ["bb_league_champion", _SC]),
+        ("Raging Bolt", 1021, "paradox_raging_bolt_caught", ["bb_league_champion", _SC]),
+        ("Iron Boulder", 1022, "paradox_iron_boulder_caught", ["bb_league_champion", _VI]),
+        ("Iron Crown", 1023, "paradox_iron_crown_caught", ["bb_league_champion", _VI]))):
+    _dx, _dy = ((-8, 6), (8, 6), (-14, 10), (14, 10), (-14, 10), (14, 10))[_i]
+    _add(ZD, _zx[0] + _dx, _zx[1] + _dy, _zero_legend(_nm, _pid, _fl, 75, _cond,
+                                                      "(A Paradox Pokemon prowls near the Zero Lab... %s attacks!)" % _nm))
+
 for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's "The Ruin Legendaries" done)
     _rm = _BY_KEY[RUIN_AT[_sk]]["rooms"]["shrine_" + _sk]
     _rm.setdefault("scenes", []).append({
