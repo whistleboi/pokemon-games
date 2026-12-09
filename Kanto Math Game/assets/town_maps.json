@@ -2725971,7 +2725971,7 @@
        },
        "_from_event": "paldea_arven_lab",
        "condition": [
-        "pd_dondozo",
+        "pd_ride_climb",
         "not:path_of_legends_complete"
        ]
       },
@@ -2738915,7 +2738915,7 @@
    },
    [
     {
-     "text": "Clive",
+     "text": "Director Clavell",
      "action": "EVENT",
      "_look": "sheet:pd_clavell_scarlet.png",
      "event": {
@@ -2739000,7 +2739000,7 @@
      ]
     },
     {
-     "text": "Clive",
+     "text": "Director Clavell",
      "action": "EVENT",
      "_look": "sheet:pd_clavell_violet.png",
      "event": {
@@ -2739831,7 +2739831,7 @@
          "Clavell: Welcome back - all of you. I've heard everything. You did something remarkable.",
          "Clavell: Please take this. A Master Ball - for the one who saved Paldea.",
          "Nemona: And now that that's over... let's have a battle tournament! Students AND teachers!",
-         "Geeta: An excellent idea. And Champion - inspect the Gyms for me again, would you?"
+         "Clavell: An excellent idea. And Geeta would like you to inspect the Gyms again, Champion."
         ],
         "gift_item": {
          "MASTER_BALL": 1
@@ -2739854,7 +2739854,7 @@
          "Clavell: Welcome back - all of you. I've heard everything. You did something remarkable.",
          "Clavell: Please take this. A Master Ball - for the one who saved Paldea.",
          "Nemona: And now that that's over... let's have a battle tournament! Students AND teachers!",
-         "Geeta: An excellent idea. And Champion - inspect the Gyms for me again, would you?"
+         "Clavell: An excellent idea. And Geeta would like you to inspect the Gyms again, Champion."
         ],
         "gift_item": {
          "MASTER_BALL": 1
@@ -2882719,7 +2882719,7 @@
      },
      "_look": "sheet:pd_geeta.png",
      "condition": [
-      "pd_grusha",
+      "pd_grusha_league",
       "not:pd_interview"
      ]
     }
@@ -2883635,9 +2883635,9 @@
          {
           "q": "Which school do you attend?",
           "options": [
-           "Naranja Academy",
-           "Uva Academy",
-           "Mesagoza Prep"
+           "{academy}",
+           "Mesagoza Prep",
+           "Levincia Tech"
           ],
           "right": 0
          },
@@ -2885576,24 +2885576,26 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Terminal",
-      "action": "EVENT",
-      "_look": "unseen",
-      "event": {
-       "flag": "pd_zero_lock1",
-       "lines": [
-        "You pressed the button on the terminal. A lock somewhere far below clicked open.",
-        "Professor: One down. Station No. 2 is to the west, further down. There's a bed here - rest if you need it."
-       ]
-      },
-      "_from_event": "paldea_zero_lock1",
-      "condition": [
-       "pd_zero_st1_mon",
-       "not:pd_zero_lock1"
-      ],
-      "no_tag": true
-     },
+     [
+      {
+       "text": "Terminal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "event": {
+        "flag": "pd_zero_lock1",
+        "lines": [
+         "You pressed the button on the terminal. A lock somewhere far below clicked open.",
+         "Professor: One down. Station No. 2 is to the west, further down. There's a bed here - rest if you need it."
+        ]
+       },
+       "_from_event": "paldea_zero_lock1",
+       "condition": [
+        "pd_zero_st1_mon",
+        "not:pd_zero_lock1"
+       ],
+       "no_tag": true
+      }
+     ],
      {
       "text": "Bed",
       "action": "HEAL",
@@ -2885981,86 +2885983,174 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "Scream Tail",
-    "action": "EVENT",
-    "_look": "mon:985",
-    "event": {
-     "flag": "pd_zero_st2_mon",
-     "heal": true,
-     "battle": {
-      "name": "Scream Tail",
-      "class": "POKEMON",
-      "sprite": "mon:985",
-      "team": [
-       985
-      ],
-      "levels": [
-       62
-      ],
-      "rewards": {
-       "balls": 2
-      },
-      "is_boss_battle": true,
-      "no_catch": true,
-      "dialogue": {
-       "player_won": [
-        "The Scream Tail bounded away into the grass.",
-        "Penny: That... wasn't any Jigglypuff I've ever seen."
+   [
+    {
+     "text": "Scream Tail",
+     "action": "EVENT",
+     "_look": "mon:985",
+     "event": {
+      "flag": "pd_zero_st2_mon",
+      "heal": true,
+      "battle": {
+       "name": "Scream Tail",
+       "class": "POKEMON",
+       "sprite": "mon:985",
+       "team": [
+        985
        ],
-       "player_lost": [
-        "Penny: Let's back off and heal. Then try again."
-       ]
-      }
-     }
-    },
-    "_from_event": "paldea_zero_screamtail",
-    "condition": [
-     "pd_zero_lock1",
-     "not:pd_zero_st2_mon"
-    ],
-    "no_tag": true
-   },
-   {
-    "text": "Great Tusk",
-    "action": "EVENT",
-    "_look": "mon:984",
-    "event": {
-     "flag": "pd_zero_st3_mon",
-     "heal": true,
-     "battle": {
-      "name": "Great Tusk",
-      "class": "POKEMON",
-      "sprite": "mon:984",
-      "team": [
-       984
-      ],
-      "levels": [
-       62
-      ],
-      "rewards": {
-       "balls": 2
-      },
-      "is_boss_battle": true,
-      "no_catch": true,
-      "dialogue": {
-       "player_won": [
-        "The Great Tusk thundered off past the station!",
-        "Nemona: Phew! That one hit hard!"
+       "levels": [
+        62
        ],
-       "player_lost": [
-        "Nemona: Ow... let's heal up and go again!"
-       ]
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Scream Tail bounded away into the grass.",
+         "Penny: That... wasn't any Jigglypuff I've ever seen."
+        ],
+        "player_lost": [
+         "Penny: Let's back off and heal. Then try again."
+        ]
+       }
       }
-     }
+     },
+     "_from_event": "paldea_zero_screamtail",
+     "condition": [
+      "pd_zero_lock1",
+      "not:pd_zero_st2_mon",
+      "world:paldea_story:scarlet"
+     ],
+     "no_tag": true
     },
-    "_from_event": "paldea_zero_greattusk",
-    "condition": [
-     "pd_zero_lock2",
-     "not:pd_zero_st3_mon"
-    ],
-    "no_tag": true
-   }
+    {
+     "text": "Iron Bundle",
+     "action": "EVENT",
+     "_look": "mon:991",
+     "event": {
+      "flag": "pd_zero_st2_mon",
+      "heal": true,
+      "battle": {
+       "name": "Iron Bundle",
+       "class": "POKEMON",
+       "sprite": "mon:991",
+       "team": [
+        991
+       ],
+       "levels": [
+        62
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Iron Bundle skidded away across the grass.",
+         "Penny: That... wasn't any Delibird I've ever seen."
+        ],
+        "player_lost": [
+         "Penny: Let's back off and heal. Then try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_ironbundle",
+     "condition": [
+      "pd_zero_lock1",
+      "not:pd_zero_st2_mon",
+      "world:paldea_story:violet"
+     ],
+     "no_tag": true
+    }
+   ],
+   [
+    {
+     "text": "Great Tusk",
+     "action": "EVENT",
+     "_look": "mon:984",
+     "event": {
+      "flag": "pd_zero_st3_mon",
+      "heal": true,
+      "battle": {
+       "name": "Great Tusk",
+       "class": "POKEMON",
+       "sprite": "mon:984",
+       "team": [
+        984
+       ],
+       "levels": [
+        62
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Great Tusk thundered off past the station!",
+         "Nemona: Phew! That one hit hard!"
+        ],
+        "player_lost": [
+         "Nemona: Ow... let's heal up and go again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_greattusk",
+     "condition": [
+      "pd_zero_lock2",
+      "not:pd_zero_st3_mon",
+      "world:paldea_story:scarlet"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Iron Treads",
+     "action": "EVENT",
+     "_look": "mon:990",
+     "event": {
+      "flag": "pd_zero_st3_mon",
+      "heal": true,
+      "battle": {
+       "name": "Iron Treads",
+       "class": "POKEMON",
+       "sprite": "mon:990",
+       "team": [
+        990
+       ],
+       "levels": [
+        62
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Iron Treads rolled off past the station!",
+         "Nemona: Phew! That one hit hard!"
+        ],
+        "player_lost": [
+         "Nemona: Ow... let's heal up and go again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_irontreads",
+     "condition": [
+      "pd_zero_lock2",
+      "not:pd_zero_st3_mon",
+      "world:paldea_story:violet"
+     ],
+     "no_tag": true
+    }
+   ]
   ],
   "edge_to": {
    "220,34": [
@@ -2886431,26 +2886521,50 @@
       "_look": "unseen",
       "no_tag": true
      },
-     {
-      "text": "Terminal",
-      "action": "EVENT",
-      "_look": "unseen",
-      "event": {
-       "flag": "pd_zero_lock2",
-       "lines": [
-        "You pressed the button. The second lock opened.",
-        "Arven: ...This is the Scarlet Book. The one from my childhood. The Professor's notes are in it.",
-        "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
-        "Professor: Station No. 3 is to the east, near the cloud layer."
-       ]
+     [
+      {
+       "text": "Terminal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "event": {
+        "flag": "pd_zero_lock2",
+        "lines": [
+         "You pressed the button. The second lock opened.",
+         "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
+         "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
+         "Professor: Station No. 3 is to the east, near the cloud layer."
+        ]
+       },
+       "_from_event": "paldea_zero_lock2",
+       "condition": [
+        "pd_zero_st2_mon",
+        "not:pd_zero_lock2",
+        "world:paldea_story:scarlet"
+       ],
+       "no_tag": true
       },
-      "_from_event": "paldea_zero_lock2",
-      "condition": [
-       "pd_zero_st2_mon",
-       "not:pd_zero_lock2"
-      ],
-      "no_tag": true
-     }
+      {
+       "text": "Terminal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "event": {
+        "flag": "pd_zero_lock2",
+        "lines": [
+         "You pressed the button. The second lock opened.",
+         "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
+         "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
+         "Professor: Station No. 3 is to the east, near the cloud layer."
+        ]
+       },
+       "_from_event": "paldea_zero_lock2_v",
+       "condition": [
+        "pd_zero_st2_mon",
+        "not:pd_zero_lock2",
+        "world:paldea_story:violet"
+       ],
+       "no_tag": true
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room",
@@ -2886518,24 +2886632,26 @@
       "_look": "unseen",
       "no_tag": true
      },
-     {
-      "text": "Terminal",
-      "action": "EVENT",
-      "_look": "unseen",
-      "event": {
-       "flag": "pd_zero_lock3",
-       "lines": [
-        "You pressed the button. The third lock opened.",
-        "Professor: The last station is below the clouds, in the caves. Go down through the cloud layer."
-       ]
-      },
-      "_from_event": "paldea_zero_lock3",
-      "condition": [
-       "pd_zero_st3_mon",
-       "not:pd_zero_lock3"
-      ],
-      "no_tag": true
-     }
+     [
+      {
+       "text": "Terminal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "event": {
+        "flag": "pd_zero_lock3",
+        "lines": [
+         "You pressed the button. The third lock opened.",
+         "Professor: The last station is below the clouds, in the caves. Go down through the cloud layer."
+        ]
+       },
+       "_from_event": "paldea_zero_lock3",
+       "condition": [
+        "pd_zero_st3_mon",
+        "not:pd_zero_lock3"
+       ],
+       "no_tag": true
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room",
@@ -2886941,7 +2887057,57 @@
       "pd_zero_lock2",
       "pd_zero_lock3",
       "pd_zero_lock4",
-      "not:pd_zero_lab_open"
+      "not:pd_zero_lab_open",
+      "world:paldea_story:scarlet"
+     ],
+     "no_tag": true
+    },
+    {
+     "text": "Paradox Pokemon",
+     "action": "EVENT",
+     "_look": "mon:992",
+     "event": {
+      "flag": "pd_zero_lab_open",
+      "heal": true,
+      "battle": {
+       "name": "Paradox Pokemon",
+       "class": "POKEMON",
+       "sprite": "mon:990",
+       "team": [
+        990,
+        992,
+        993
+       ],
+       "levels": [
+        64,
+        64,
+        64
+       ],
+       "rewards": {
+        "balls": 5
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Paradox Pokemon fell back - but more are coming!",
+         "Nemona: Go on, get inside! We'll hold them off out here!",
+         "Arven: Go! The Professor's waiting!"
+        ],
+        "player_lost": [
+         "Penny: There's too many! Heal up - we'll go again together."
+        ]
+       }
+      }
+     },
+     "_from_event": "paldea_zero_lab_door_v",
+     "condition": [
+      "pd_zero_lock1",
+      "pd_zero_lock2",
+      "pd_zero_lock3",
+      "pd_zero_lock4",
+      "not:pd_zero_lab_open",
+      "world:paldea_story:violet"
      ],
      "no_tag": true
     }
@@ -2887362,24 +2887528,26 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Terminal",
-      "action": "EVENT",
-      "_look": "unseen",
-      "event": {
-       "flag": "pd_zero_lock4",
-       "lines": [
-        "You pressed the button. The fourth lock opened with a heavy clang.",
-        "Professor: That's all four. The Zero Lab is open. Come down to the bottom of the crater."
-       ]
-      },
-      "_from_event": "paldea_zero_lock4",
-      "condition": [
-       "pd_zero_lock3",
-       "not:pd_zero_lock4"
-      ],
-      "no_tag": true
-     },
+     [
+      {
+       "text": "Terminal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "event": {
+        "flag": "pd_zero_lock4",
+        "lines": [
+         "You pressed the button. The fourth lock opened with a heavy clang.",
+         "Professor: That's all four. The Zero Lab is open. Come down to the bottom of the crater."
+        ]
+       },
+       "_from_event": "paldea_zero_lock4",
+       "condition": [
+        "pd_zero_lock3",
+        "not:pd_zero_lock4"
+       ],
+       "no_tag": true
+      }
+     ],
      {
       "text": "Bed",
       "action": "HEAL",
@@ -2887513,15 +2887681,36 @@
       "flag": "pd_zero_lab_talk",
       "lines": [
        "Professor: You came. Thank you. ...I owe you the truth.",
-       "Professor: I am not the Professor. I'm an AI - a robot the Professor built. The real Professor is gone.",
+       "Professor: I am not {professor}. I'm an AI - a robot {professor} built. The real one is gone.",
        "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
-       "Professor: Bring the Scarlet Book. Take the lift down - I'll meet you there."
+       "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."
       ]
      },
      "_from_event": "paldea_ai_sada_talk",
      "condition": [
       "pd_zero_lab_open",
-      "not:pd_zero_lab_talk"
+      "not:pd_zero_lab_talk",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "_look": "sheet:pd_turo.png",
+     "event": {
+      "flag": "pd_zero_lab_talk",
+      "lines": [
+       "Professor: You came. Thank you. ...I owe you the truth.",
+       "Professor: I am not {professor}. I'm an AI - a robot {professor} built. The real one is gone.",
+       "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
+       "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."
+      ]
+     },
+     "_from_event": "paldea_ai_sada_talk",
+     "condition": [
+      "pd_zero_lab_open",
+      "not:pd_zero_lab_talk",
+      "world:paldea_story:violet"
      ]
     },
     {
@@ -2887535,7 +2887724,23 @@
      "_look": "sheet:pd_sada.png",
      "condition": [
       "pd_zero_lab_talk",
-      "not:pd_ai_sada"
+      "not:pd_ai_sada",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor: Take the lift down. I'll be waiting by the machine."
+      ]
+     },
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_zero_lab_talk",
+      "not:pd_ai_sada",
+      "world:paldea_story:violet"
      ]
     }
    ]
@@ -2887709,10 +2887914,10 @@
          "sprite": "sada.png",
          "team": [
           988,
-          989,
           985,
-          987,
           986,
+          987,
+          989,
           1005
          ],
          "levels": [
@@ -2887741,7 +2887946,62 @@
        "_from_event": "paldea_ai_sada",
        "condition": [
         "pd_zero_lab_talk",
-        "not:pd_ai_sada"
+        "not:pd_ai_sada",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Professor",
+       "action": "EVENT",
+       "_look": "sheet:pd_turo.png",
+       "event": {
+        "flag": "pd_ai_sada",
+        "heal": true,
+        "lines": [
+         "You placed the Violet Book on the pedestal. The machine began to shut down -",
+         "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
+         "Professor: Please - defeat me."
+        ],
+        "battle": {
+         "name": "AI Professor Turo",
+         "class": "BOSS",
+         "sprite": "b2_scientist_m.png",
+         "team": [
+          994,
+          991,
+          992,
+          993,
+          995,
+          1006
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          67
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "Professor: ...Thank you. Now - wait. Something's wrong.",
+           "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."
+          ],
+          "player_lost": [
+           "Professor: Please... try again. You have to stop me."
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_ai_turo",
+       "condition": [
+        "pd_zero_lab_talk",
+        "not:pd_ai_sada",
+        "world:paldea_story:violet"
        ]
       },
       {
@@ -2887752,8 +2888012,8 @@
         "flag": "pd_zero_koraidon",
         "heal": true,
         "lines": [
-         "A second Koraidon roared down from the machine - the one that hurt the Professor long ago.",
-         "Your Koraidon stepped forward. Its Tera Orb began to glow..."
+         "A second {legend} roared down from the machine - the one from long ago.",
+         "Your {legend} stepped forward. Its Tera Orb began to glow..."
         ],
         "battle": {
          "name": "Koraidon",
@@ -2887763,10 +2888023,7 @@
           1007
          ],
          "levels": [
-          66
-         ],
-         "tera": [
-          "FIGHTING"
+          72
          ],
          "rewards": {
           "balls": 10
@@ -2887775,9 +2888032,9 @@
          "no_catch": true,
          "dialogue": {
           "player_won": [
-           "The other Koraidon fell. The Paradise Protection Protocol shut off.",
-           "Professor: The machine can't stop while I'm part of it. So I'll go - to the past, with it.",
-           "Professor: Take care of each other. And of Koraidon. ...Goodbye.",
+           "The other {legend} fell. The Paradise Protection Protocol shut off.",
+           "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+           "Professor: Take care of each other. And of {legend}. ...Goodbye.",
            "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
            "...You all took the long way home, to Mesagoza."
           ],
@@ -2887790,7 +2888047,55 @@
        "_from_event": "paldea_zero_koraidon",
        "condition": [
         "pd_ai_sada",
-        "not:pd_zero_koraidon"
+        "not:pd_zero_koraidon",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Miraidon",
+       "action": "EVENT",
+       "_look": "mon:1008",
+       "event": {
+        "flag": "pd_zero_koraidon",
+        "heal": true,
+        "lines": [
+         "A second {legend} roared down from the machine - the one from long ago.",
+         "Your {legend} stepped forward. Its Tera Orb began to glow..."
+        ],
+        "battle": {
+         "name": "Miraidon",
+         "class": "POKEMON",
+         "sprite": "mon:1008",
+         "team": [
+          1008
+         ],
+         "levels": [
+          72
+         ],
+         "rewards": {
+          "balls": 10
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "The other {legend} fell. The Paradise Protection Protocol shut off.",
+           "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+           "Professor: Take care of each other. And of {legend}. ...Goodbye.",
+           "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
+           "...You all took the long way home, to Mesagoza."
+          ],
+          "player_lost": [
+           "Arven: Not yet! Get back up - we can still do this!"
+          ]
+         }
+        }
+       },
+       "_from_event": "paldea_zero_miraidon",
+       "condition": [
+        "pd_ai_sada",
+        "not:pd_zero_koraidon",
+        "world:paldea_story:violet"
        ]
       }
      ]
