@@ -2237,3 +2237,36 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_insp_grusha": {"flag": "pd_insp_grusha", "heal": True, "lines": ["Grusha: ...An inspection. I'll make it cold enough to count."], "battle": {"name": "Grusha", "class": "GYM_LEADER", "sprite": "grusha.png", "team": [873, 614, 975, 461, 334], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "ICE"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Grusha: ...You're the real thing. I'll tell Geeta my Gym passed - barely."], "player_lost": ["Grusha: Not this time, Champion. Rest up and come back!"]}}},
     "paldea_ace_done": {"flag": "pd_ace_told", "lines": ["Nemona: Every Gym inspected? Then it's time! The Academy Ace Tournament - students AND teachers!", "Nemona: Come to the Academy's front steps when you're ready. I'll be waiting!"]},
 })
+EVENTS.update({   # (D1, paldea-2 12-09: The Teal Mask's arrival - the school trip to Kitakami. Carmine's and Kieran's teams
+    # from Bulbapedia's Mossui Town page: before / after The Way Home (beat_paldea_champion), as Scarlet's two copies.)
+    "kitakami_carmine_1": {"flag": "pd_kt_carmine1", "heal": True, "battle": {
+        "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [261, 37, 1012], "levels": [12, 12, 13],
+        "is_boss_battle": True, "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["Carmine: Hmph! Lucky shot. ...You're not bad, I guess. For an outsider."],
+                     "player_lost": ["Carmine: Ha! Is that all Paldea's got? Go rest up, then."]}}},
+    "kitakami_carmine_1_strong": {"flag": "pd_kt_carmine1", "heal": True, "battle": {
+        "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [261, 37, 1012], "levels": [60, 60, 60],
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Carmine: Hmph! Lucky shot. ...You're not bad, I guess. For an outsider."],
+                     "player_lost": ["Carmine: Ha! Is that all Paldea's got? Go rest up, then."]}}},
+    "kitakami_kieran_1": {"flag": "pd_kt_kieran1", "heal": True, "battle": {
+        "name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [161, 193], "levels": [12, 12],
+        "is_boss_battle": True, "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["Kieran: I lost... You're really strong. I want to get stronger too."],
+                     "player_lost": ["Kieran: I... won? I actually won!"]}}},
+    "kitakami_kieran_1_strong": {"flag": "pd_kt_kieran1", "heal": True, "battle": {
+        "name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [161, 193], "levels": [59, 60],
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Kieran: I lost... You're really strong. I want to get stronger too."],
+                     "player_lost": ["Kieran: I... won? I actually won!"]}}},
+    "kitakami_carmine_2": {"flag": "pd_kt_carmine2", "heal": True, "lines": ["Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"], "battle": {
+        "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [877, 541, 262, 1012], "levels": [16, 16, 18, 19],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"],
+                     "player_lost": ["Carmine: See? That's how we do it in Kitakami!"]}}},
+    "kitakami_carmine_2_strong": {"flag": "pd_kt_carmine2", "heal": True, "lines": ["Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"], "battle": {
+        "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [877, 541, 262, 1013], "levels": [62, 63, 63, 64],
+        "is_boss_battle": True, "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"],
+                     "player_lost": ["Carmine: See? That's how we do it in Kitakami!"]}}},
+})

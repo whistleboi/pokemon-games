@@ -925,8 +925,8 @@ _add(LP, 78, 46, [
 # Bulbapedia's walkthrough parts 2-3 in our words; people where the file stands them for that event (paldea_geo.json:
 # Area One North's battle court by the South Center = Nemona's second battle; the Academy's 0225 Penny and Team Star on
 # the landing of the great stairs, 0300 the opening of the Treasure Hunt before the doors, 0305 Nemona at the stairs' top).
-# Stand-in sheets till Jordan's: Team Star Grunts kx_punk_f / kx_punk_m, Jacq kx_scientist_m.
-GRUNT_F, GRUNT_M, JACQ = "sheet:kx_punk_f.png", "sheet:kx_punk_m.png", "sheet:kx_scientist_m.png"
+# Team Star Grunts and Jacq walk on drawn Gen 5 sheets (12-09, g5_star_grunt_f / _m, g5_jacq; dev/builders/paldea_sv_sheets.py).
+GRUNT_F, GRUNT_M, JACQ = "sheet:g5_star_grunt_f.png", "sheet:g5_star_grunt_m.png", "sheet:g5_jacq.png"
 PENNY, GEETA = "sheet:pd_penny.png", "sheet:pd_geeta.png"
 CLAVELL = [("pd_clavell_%s.png" % s, c) for s, c in SIDES]
 
@@ -1381,14 +1381,14 @@ _SEGIN = _B3["SEGIN_BASE"]
 for _g in ("east", "west"):
     _gt = _SEGIN["gates"][_g]
     _add(SB, *_gt["grunts"][0], [
-        _say("Team Star Grunt", "Grunt: This is the Segin Squad's base. Team Star business - beat it!", _look="sheet:kx_punk_m.png",
+        _say("Team Star Grunt", "Grunt: This is the Segin Squad's base. Team Star business - beat it!", _look="sheet:g5_star_grunt_m.png",
              condition=["not:pd_cassiopeia_1"]),
-        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
          "condition": ["pd_cassiopeia_1", "not:pd_segin_barrage"], "event": {
              "lines": ["Grunt: You wanna raid our base? Then it's a Star Barrage!",
                        "Grunt: Your team versus 30 of ours - you've got ten minutes. Go!"],
              "barrage": SEGIN_BARRAGE}},
-        _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:kx_punk_m.png",
+        _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:g5_star_grunt_m.png",
              condition=["pd_segin_barrage"])])
     _pl = tuple(_gt["player"])
     SB.setdefault("scenes", []).extend([
@@ -1526,14 +1526,14 @@ MELA_SPOT = _SCH["event_npc_ajito_honoo_030_honoo_boss"]
 for _g, (_gr, _pl) in enumerate(((_SCH["event_npc_ajito_honoo_010_sitappa_d"], _SCH["event_pos_ajito_honoo_010_player"]),
                                  (_SCH["event_npc_ajito_honoo_010_sitappa_d2"], _SCH["event_pos_ajito_honoo_010_player2"]))):
     _add(SC, *_gr, [
-        _say("Team Star Grunt", "Grunt: This is the Schedar Squad's base. Get lost before you get burned!", _look="sheet:kx_punk_f.png",
+        _say("Team Star Grunt", "Grunt: This is the Schedar Squad's base. Get lost before you get burned!", _look="sheet:g5_star_grunt_f.png",
              condition=["not:pd_cassiopeia_1"]),
-        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_f.png",
          "condition": ["pd_cassiopeia_1", "not:pd_schedar_barrage"], "event": {
              "lines": ["Grunt: You're here to raid us? Then it's a Star Barrage!",
                        "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
              "barrage": SCHEDAR_BARRAGE}},
-        _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:kx_punk_f.png", condition=["pd_schedar_barrage"])])
+        _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:g5_star_grunt_f.png", condition=["pd_schedar_barrage"])])
 _MP = _SCH["event_pos_ajito_honoo_030_player"]
 SC.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_schedar_barrage", "not:pd_mela_1"], "flag": "pd_mela_1_on",
@@ -1647,13 +1647,13 @@ _add(NB, *NAVI_GATE, [
     _ev("Youssef", "sheet:kx_schoolboy.png", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
     _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:kx_schoolboy.png", condition=["pd_youssef"])])
 _add(NB, *NAVI_GRUNT, [
-    _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:kx_punk_m.png", condition=["not:pd_youssef"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+    _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:g5_star_grunt_m.png", condition=["not:pd_youssef"]),
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
      "condition": ["pd_youssef", "not:pd_navi_barrage"], "event": {
          "lines": ["Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": NAVI_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:kx_punk_m.png", condition=["pd_navi_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:g5_star_grunt_m.png", condition=["pd_navi_barrage"])])
 NB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_navi_barrage", "not:pd_atticus_1"],
      "flag": "pd_atticus_1_on",
@@ -1949,7 +1949,7 @@ def _w6(key, x, n):
     return int((x - ox) / 2), int((on - n) / 2)
 
 
-LARRY, RYME, GEETA, JACQ = "sheet:pd_larry.png", "sheet:pd_ryme.png", "sheet:pd_geeta.png", "sheet:kx_scientist_m.png"
+LARRY, RYME, GEETA, JACQ = "sheet:pd_larry.png", "sheet:pd_ryme.png", "sheet:pd_geeta.png", "sheet:g5_jacq.png"
 _EAT = next(k for k, r in MD["rooms"].items() if (r.get("shop") or {}).get("name") == "Treasure Eatery")
 EATERY = MD["rooms"][_EAT]
 EATERY_DOOR = next(tuple(map(int, k.split(","))) for k, v in MD["inside"].items() if v == _EAT)
@@ -2060,7 +2060,7 @@ def _w7(key, x, n):
     return int((x - ox) / 2), int((on - n) / 2)
 
 
-TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:kx_ace_f.png", "sheet:kx_psychic.png"
+TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:g5_dendra.png", "sheet:kx_psychic.png"
 _EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 
@@ -2152,14 +2152,14 @@ RUCHBAH_GRUNT = _w7("RUCHBAH_BASE", 2286, 4631)
 ORTEGA_SPOT = _w7("RUCHBAH_BASE", 2227, 4800)
 _ORTEGA_IN = _w7("RUCHBAH_BASE", 2247, 4787)
 _add(RB, *RUCHBAH_GRUNT, [
-    _say("Team Star Grunt", "Grunt: This is the Ruchbah Squad's base. Scram!", _look="sheet:kx_punk_m.png",
+    _say("Team Star Grunt", "Grunt: This is the Ruchbah Squad's base. Scram!", _look="sheet:g5_star_grunt_m.png",
          condition=["not:pd_cassiopeia_1"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
      "condition": ["pd_cassiopeia_1", "not:pd_ruchbah_barrage"], "event": {
          "lines": ["Grunt: You're raiding the Fairy crew? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": RUCHBAH_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:kx_punk_m.png", condition=["pd_ruchbah_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:g5_star_grunt_m.png", condition=["pd_ruchbah_barrage"])])
 RB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ruchbah_barrage", "not:pd_ortega_1"],
      "flag": "pd_ortega_1_on",
@@ -2187,14 +2187,14 @@ CAPH_GRUNT = _w7("CAPH_BASE", 4183, 3733)
 ERI_SPOT = _w7("CAPH_BASE", 4472, 3630)
 _ERI_IN = _w7("CAPH_BASE", 4466, 3630)
 _add(CB, *CAPH_GRUNT, [
-    _say("Team Star Grunt", "Grunt: This is the Caph Squad's base. Turn around!", _look="sheet:kx_punk_f.png",
+    _say("Team Star Grunt", "Grunt: This is the Caph Squad's base. Turn around!", _look="sheet:g5_star_grunt_f.png",
          condition=["not:pd_cassiopeia_1"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_f.png",
      "condition": ["pd_cassiopeia_1", "not:pd_caph_barrage"], "event": {
          "lines": ["Grunt: You're taking on the Fighting crew? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": CAPH_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:kx_punk_f.png", condition=["pd_caph_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:g5_star_grunt_f.png", condition=["pd_caph_barrage"])])
 CB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_caph_barrage", "not:pd_eri_1"],
      "flag": "pd_eri_1_on",
@@ -2926,6 +2926,126 @@ for _key in RAID_AREAS:
     for _x, _y in _crystal_spots(_m, _k):
         _add(_m, _x, _y, {"text": "Tera Raid Crystal", "action": "MAX_RAID", "no_tag": True, "condition": ["pd_tera_orb"]})
         RAID_CRYSTALS[_key].append((_x, _y))
+
+# ---- D1 part A (paldea-2 12-09, The Teal Mask; Jordan's cut paldea2/d1/D1A_BLOCKOUT.md: 12 maps, one per file area, the
+# towns first; Crystal Pool in Infernal Pass, Loyalty Plaza in Apple Hills, Timeless Woods in Kitakami Wilds). Kitakami's
+# arrival side, walked: Mossui Town (its Community Center a_t10_i01 a room), Kitakami Road, Apple Hills, Kitakami Hall,
+# Reveler's Road - Scarlet's own ground and models in Kitakami's own frame (paldea_rom_tools/kitakami_import.py,
+# SV_WORLD=su1). The walked maps take the menu-era keys; where one meets a Kitakami place not walked yet (D1-B's), its
+# edge leads into that place's old menu area. The trip (Jordan: the school-trip bus, early, as in Scarlet): Briar in the
+# Entrance Hall once the Treasure Hunt's on -> the bus stop on Kitakami Road -> Carmine at Mossui -> the night in the
+# Community Center -> Kieran, then Carmine -> the first signpost (Loyalty Plaza). Kitakami's trainers:
+# kitakami_content.json, each with Scarlet's two teams (before / after The Way Home = beat_paldea_champion).
+K1_KEYS = {"MOSSUI_TOWN": "MOSSUI_TOWN", "KITAKAMI_HALL": "KITAKAMI_HALL", "KITAKAMI_ROAD": "KITAKAMI",
+           "APPLE_HILLS": "APPLE_HILLS", "REVELERS_ROAD": "KITAKAMI_REVELERS_ROAD"}
+K_LATER = {"INFERNAL_PASS": "INFERNAL_PASS", "ONI_MOUNTAIN": "ONI_MOUNTAIN", "WISTFUL_FIELDS": "WISTFUL_FIELDS",
+           "MOSSFELL_CONFLUENCE": "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE": "FELLHORN_GORGE",
+           "PARADISE_BARRENS": "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_WILDS": "KITAKAMI_TIMELESS_WOODS"}   # (D1-B: their menu areas till then)
+KEYS.update(K1_KEYS)
+OUTSIDE += tuple(K1_KEYS)
+NEW_MAPS += tuple(K1_KEYS)
+K1 = {k: _base(k) for k in K1_KEYS}
+K1_SEAMS = _seams({**K1, **{k: _base(k) for k in K_LATER}})
+for _m in K1.values():
+    for _ch, _to in list(_m["exits"].items()):
+        if _to in K_LATER:
+            _m["exits"][_ch] = K_LATER[_to]
+_pocket_seams(K1)
+MT, KR, AH, KH, RR = (K1[k] for k in ("MOSSUI_TOWN", "KITAKAMI_ROAD", "APPLE_HILLS", "KITAKAMI_HALL", "REVELERS_ROAD"))
+_kl = iter(LETTERS)
+_door(MT, *_door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER"), "house", "center", _kl)
+MT["rooms"] = {"center": _room("MOSSUI_COMMUNITY_CENTER")}
+MT["labels"] = {"center": "COMMUNITY CENTER"}
+KC = MT["rooms"]["center"]
+_kpts = {p["name"]: (p["x"], p["y"]) for p in GEO["MOSSUI_TOWN"]["points"] if p["kind"] == "counter"}
+_add(MT, *_kpts["pos_talk_kaifuku"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})   # (the tent's counter)
+_add(MT, *_kpts["pos_talk_waza_1"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
+CARMINE, KIERAN, BRIAR = "sheet:b2_c15.png", "sheet:b2_c13.png", "sheet:b2_c17.png"   # (stand-ins: standin_sprites/paldea.md)
+_OLD, _NEW = "not:beat_paldea_champion", "beat_paldea_champion"
+BUS_STOP = _spot(KR, 221, 132)   # (Kitakami Road: the open tile nearest the file's fly spot at the bus stop, (1011.7, 338.8) m)
+K_HALL_SPOT = (52, 50)   # (the Entrance Hall, by the front doors: Briar)
+_add(HALL, *K_HALL_SPOT, [
+    {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condition": ["pd_treasure_hunt", "not:pd_kt_trip"], "event": {
+        "lines": ["Briar: Oh! You must be the student signed up for the school trip. I'm Briar - a teacher at Blueberry Academy.",
+                  "Briar: Every year we team up with another school for a trip, and this year it's the land of Kitakami!",
+                  "Briar: Here, I'll add Kitakami's Pokedex to your phone... done. The bus is waiting outside!",
+                  "(You board the bus. Mountains, rice fields... a long ride later, the bus pulls up in Kitakami.)"],
+        "flag": "pd_kt_trip", "travel": "KITAKAMI", "land": [None, *BUS_STOP]}},
+    {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condition": ["pd_kt_trip"], "event": {
+        "lines": ["Briar: Heading back to Kitakami? The bus is right outside - hop on!"],
+        "travel": "KITAKAMI", "land": [None, *BUS_STOP]}}])
+_add(KR, BUS_STOP[0] + 2, BUS_STOP[1], {"text": "Bus Driver", "action": "EVENT", "_look": "sheet:b2_c68.png",
+                                       "condition": ["pd_kt_carmine2"], "event": {
+    "lines": ["Bus Driver: Back to the Academy in Paldea? All aboard!"], "travel": "PALDEA_ACADEMY", "land": ["entrance", 47, 50]}})
+KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_trip", "not:pd_kt_arrived"], "flag": "pd_kt_arrived", "cast": [],
+                                    "call": ["(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
+                                             "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"]})
+# Carmine at Mossui: as you come into town she runs up from the Community Center and battles you
+_KC_DOOR = _door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER")
+_CARMINE_AT = (_KC_DOOR[0], _KC_DOOR[1] + 2)
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    MT.setdefault("scenes", []).append({
+        "trigger": "enter", "condition": ["pd_kt_arrived", "not:pd_kt_carmine1_on", _c], "flag": "pd_kt_carmine1_on",
+        "cast": [_cast(MT, CARMINE, _CARMINE_AT, ["Carmine: Hey! You there - you're the Paldean exchange student, right?",
+                                                   "Carmine: Everybody's talking about you. So let's see what you've got!"],
+                       stay=True, then="event:kitakami_carmine_1" + _sfx)]})
+_add(MT, *_CARMINE_AT, [_ev("Carmine", CARMINE, "kitakami_carmine_1", ["pd_kt_carmine1_on", "not:pd_kt_carmine1", _OLD]),
+                        _ev("Carmine", CARMINE, "kitakami_carmine_1_strong", ["pd_kt_carmine1_on", "not:pd_kt_carmine1", _NEW]),
+                        _say("Carmine", "Carmine: The Community Center's right there. Go on in - we'll talk tomorrow.",
+                             _look=CARMINE, condition=["pd_kt_carmine1", "not:pd_kt_night"])])
+# the Community Center: the receptionist; the double doors north to bed; the morning - Kieran, then Carmine
+_add(KC, 16, 8, _say("Receptionist", "Receptionist: Welcome to the Kitakami Community Center! Your room's through the double doors.",
+                     _look="sheet:b2_c79.png"))
+K_BED = (12, 2)
+_add(KC, *K_BED, {"text": "Double doors", "action": "EVENT", "no_tag": True, "_look": "none",
+                  "condition": ["pd_kt_carmine1", "not:pd_kt_night"], "event": {
+    "lines": ["(You turn in for the night...)", "(...The next morning. Voices in the hall - Carmine, and a quiet boy beside her.)"],
+    "flag": "pd_kt_night", "heal": True}})
+_K_MORN = (8, 8)
+KC.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(KC, *K_BED, 3)}, "condition": ["pd_kt_night", "not:pd_kt_kieran1_on"], "flag": "pd_kt_kieran1_on",
+    "cast": [_cast(KC, CARMINE, _K_MORN, ["Carmine: Morning! This is my little brother, Kieran. You two are partners for the field work.",
+                                          "Carmine: The assignment: take a photo at three signposts round Kitakami. Here - a Roto-Stick for selfies!"], stay=True),
+             _cast(KC, KIERAN, (_K_MORN[0] + 2, _K_MORN[1]), ["Kieran: H-hi. ...Before we go - will you battle me?"], stay=True)]})
+_add(KC, _K_MORN[0] + 2, _K_MORN[1], [_ev("Kieran", KIERAN, "kitakami_kieran_1", ["pd_kt_kieran1_on", "not:pd_kt_kieran1", _OLD]),
+                                      _ev("Kieran", KIERAN, "kitakami_kieran_1_strong", ["pd_kt_kieran1_on", "not:pd_kt_kieran1", _NEW]),
+                                      _say("Kieran", "Kieran: The first signpost's at Loyalty Plaza - through Apple Hills, west of town.",
+                                           _look=KIERAN, condition=["pd_kt_kieran1"])])
+_add(KC, *_K_MORN, [_ev("Carmine", CARMINE, "kitakami_carmine_2", ["pd_kt_kieran1", "not:pd_kt_carmine2", _OLD]),
+                    _ev("Carmine", CARMINE, "kitakami_carmine_2_strong", ["pd_kt_kieran1", "not:pd_kt_carmine2", _NEW]),
+                    _say("Carmine", "Carmine: Loyalty Plaza first - through Apple Hills. Don't get lost!", _look=CARMINE,
+                         condition=["pd_kt_carmine2"])])
+# the first signpost: Loyalty Plaza (Apple Hills), the file's su1_world_slsignboard at (859.4, 609.9) m
+K_SIGN_1 = (92, 35)
+_sx, _sy = K_SIGN_1   # (the board stands on the plaza's open paving: its own tile, as the Schoolyard's map board)
+AH["art"][_sy][_sx] = "!"
+K_SIGN_1 = (_sx, _sy)
+AH["signs"] = [["LOYALTY PLAZA", "The first of Kitakami's signposts."]]
+AH["sign_events"] = {"%d,%d" % K_SIGN_1: {"text": "Signpost", "action": "EVENT", "event": {
+    "requires": ["pd_kt_carmine2"], "fail": ["(LOYALTY PLAZA. The tale of the Loyal Three, who drove the ogre out of Kitakami.)"],
+    "lines": ["(LOYALTY PLAZA. Long ago an ogre came to Kitakami and stole the villagers' treasures...)",
+              "(...three Pokemon - Okidogi, Munkidori and Fezandipiti - drove it away, and the village honours them as the Loyal Three.)",
+              "Kieran: Got the photo! The next signpost's on the far side of Mossui Town - at Kitakami Hall."],
+    "flag": "pd_kt_sign1", "done": ["(LOYALTY PLAZA. The statues of the Loyal Three stand watch over the plaza.)"]}}}
+# Kitakami's trainers (talk-to battles, as Scarlet's): the file's team, or its _strong twin after The Way Home
+_KCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitakami_content.json"), encoding="utf-8"))
+for _t in _KCON["trainers"]:
+    if _t["map"] not in K1:
+        continue   # (D1-B's maps)
+    _m = K1[_t["map"]]
+    _x, _y = _spot(_m, _t["x"], _t["y"])
+    _l = _t["lines"]
+    _opts = []
+    for _tm, _lv, _c in ((_t["team"], _t["levels"], _OLD), (_t["strong_team"] or _t["team"], _t["strong_levels"] or _t["levels"], _NEW)):
+        _opts.append({"text": _t["name"], "action": "EVENT", "_look": "sheet:%s.png" % _t["sheet"], "condition": [_c],
+                      "event": {"lines": ["%s: %s" % (_t["name"], _l["start"])], "flag": "pd_tr_" + _t["id"], "battle": {
+                          "name": _t["name"], "class": _t["class"], "sprite": _t["sprite"] + ".png", "team": _tm,
+                          "levels": _lv, "rewards": {"balls": 1},
+                          "dialogue": {"player_won": ["%s: %s" % (_t["name"], _l["lose"])]}},
+                          "done": ["%s: %s" % (_t["name"], _l["after"])]}})
+    _add(_m, _x, _y, _opts)
+    _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
+MAPS.update({K1_KEYS[_k]: _v for _k, _v in K1.items()})   # (D1-A)
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
