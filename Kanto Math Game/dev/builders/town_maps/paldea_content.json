@@ -255,6 +255,60 @@
    }
   },
   {
+   "map": "LEAGUE",
+   "x": 145,
+   "y": 153,
+   "id": "area03_trainer_sch_boy",
+   "name": "Jaxon",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_schoolboy",
+   "team": [
+    52
+   ],
+   "levels": [
+    14
+   ],
+   "money": 11,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0630_syouthm/tr0630_syouthm.ccdatam",
+   "lines": {
+    "start": "I'm makin' my way to the Pokemon League! Let's battle to mark the occasion!",
+    "lose": "Well, losing's one way to mark an occasion!",
+    "after": "I don't have any Gym Badges yet, but maybe I'll sit for the interview and see if I pass anyway..."
+   }
+  },
+  {
+   "map": "LEAGUE",
+   "x": 112,
+   "y": 110,
+   "id": "area03_trainer_taxidriver",
+   "name": "Paco",
+   "class": "DRIVER",
+   "sprite": "sd_cabbie",
+   "sheet": "kx_man_2",
+   "team": [
+    553,
+    437,
+    937
+   ],
+   "levels": [
+    56,
+    56,
+    56
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0500_taxidriver/tr0500_taxidriver.ccdatam",
+   "lines": {
+    "start": "You look like you've got promise, kid. Let's give you a challenge to grow on!",
+    "lose": "Hahaha! Did you get some growth out of that?",
+    "after": "If battling me helps you grow stronger and you become a Champion one day, that means I'm a part of what made you a Champion! Right?"
+   }
+  },
+  {
    "map": "AREA_TWO",
    "x": 433,
    "y": 345,
@@ -31377,6 +31431,17 @@
    "src": "itemball_rare_area02_9"
   },
   {
+   "map": "LEAGUE",
+   "x": 37,
+   "y": 37,
+   "flag": "pd_league_1",
+   "item": "TM132",
+   "num": 1,
+   "name": "TM132",
+   "rare": true,
+   "src": "itemball_rare_area03_01"
+  },
+  {
    "map": "AREA_TWO",
    "x": 325,
    "y": 340,
@@ -37022,6 +37087,13 @@
    "y": 60,
    "item": "POTION",
    "biome": "forest"
+  },
+  {
+   "map": "LEAGUE",
+   "x": 85,
+   "y": 24,
+   "item": "ORAN_BERRY",
+   "biome": "prairie"
   },
   {
    "map": "AREA_TWO",
@@ -56701,6 +56773,13 @@
   "hidden AREA_ONE_NORTH 145,6: area 1 riverside has no draw table",
   "hidden AREA_ONE_NORTH 86,8: area 1 riverside has no draw table",
   "hidden AREA_ONE_EAST 197,152: area 1 ruins has no draw table",
+  "hidden LEAGUE 138,102: area 3 town has no draw table",
+  "hidden LEAGUE 20,36: area 3 rocky_area has no draw table",
+  "hidden LEAGUE 101,55: area 3 town has no draw table",
+  "hidden LEAGUE 140,142: area 3 town has no draw table",
+  "hidden LEAGUE 114,119: area 3 town has no draw table",
+  "hidden LEAGUE 76,119: area 3 rocky_area has no draw table",
+  "hidden LEAGUE 7,38: area 3 rocky_area has no draw table",
   "hidden AREA_TWO 213,278: area 4 olive has no draw table",
   "hidden AREA_TWO 119,290: area 4 town has no draw table",
   "hidden AREA_TWO 139,264: area 4 town has no draw table",
@@ -57581,6 +57660,7 @@
   "hidden NORTH_TWO 538,255: area 22 ocean has no draw table",
   "hidden NORTH_TWO 543,550: area 22 ocean has no draw table",
   "hidden NORTH_TWO 538,408: area 22 ocean has no draw table",
+  "hidden LEAGUE 176,123: area 23 rocky_area has no draw table",
   "hidden CABO_POCO 184,27: area 24 ocean has no draw table"
  ]
 }

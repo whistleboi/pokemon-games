@@ -245,6 +245,14 @@ give it; a later batch never needs a place built after it. Area names are the fi
   Penny; Clavell's confession, Penny's battle).
   **To set (12-08, the Journal):** paldea_side_01 ends on path_of_legends_complete and paldea_side_02 on
   starfall_street_complete; no step sets either yet. Set them in the last Titan's ending and the Team Star boss's.
+  **Built 12-08 (paldea-2, region/paldea-ahead):** the League's hill (a_w03 whole, from Area Two, its Center), Rika's
+  interview room, the Elite Test hall and the roof as a map of its own (Jordan 12-08). Rika's five-question pick-list
+  interview (wrong = start again), the Elite Four in turn, Geeta on the roof (pd_champion; beat_paldea_champion, the region-finished flag, waits for Batch 10's ending), Nemona's challenge
+  at the front and her battle in Mesagoza's plaza. Arven at the lighthouse sets path_of_legends_complete; Clive/Clavell
+  at the Academy, Penny in the schoolyard, the office, TM169 on the stairs set starfall_street_complete. Checks:
+  paldea_story_17 (maps, interview), _18 (Elite Four, Geeta, Nemona), _19 (Arven, Starfall Street).
+  **Places (Batch 9):** PALDEA_LEAGUE (rooms lobby, elite), PALDEA_LEAGUE_ROOF. **Left out:** night time, flashbacks,
+  the dorm return, Arven's lab message; SKIPPED_TO_VERIFY "Batch 9" sections.
 - **Batch 10 - The Way Home:** Zero Gate, Area Zero's descent (Research Stations No. 1-4 with Nemona, Arven, Penny), the
   Zero Lab, the AI Professor (Sada), the second Koraidon battle, the ending.
 - **Batch 11 - Post-game:** the Academy Ace Tournament, Gym Leader rematches, the Treasures of Ruin's stakes and shrines,
