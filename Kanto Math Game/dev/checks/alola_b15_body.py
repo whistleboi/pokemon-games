@@ -155,7 +155,9 @@ def _fold_a2_castle():
           "the Northwest Wing's spin tiles")
     check(all(len(rc[k].get("scenes") or []) == 2 and len(rc[k].get("moves") or {}) == 2 for k in ("d1", "d2", "d3", "d4")),
           "the Northeast Wing's Meowth statues: two a room, each with its gaze")
-    check(FIG.get("ROCKET_CASTLE:Team Plasma Ghetsis", {}).get("sheet") == "b2_c301.png", "Ghetsis wears Black 2's own sheet")
+    _rr = {w: FIG.get("ROCKET_CASTLE:" + w, {}).get("sheet") for w in ("Team Plasma Ghetsis", "Team Rainbow Rocket Giovanni", "Team Aqua Archie",
+                                                                        "Team Magma Maxie", "Team Galactic Cyrus", "Team Flare Lysandre")}
+    check(all(str(v).startswith("g5_rr_") for v in _rr.values()), f"Rainbow Rocket's bosses walk as Jordan's Gemini sheets (12-09) {_rr}")
 
     ent = T["AETHER_PARADISE"]["rooms"]["entrance"]
     jan = next((o for o in opts(ent) if o.get("text") == "Janitor" and (o.get("event") or {}).get("janitor_items")), None)
