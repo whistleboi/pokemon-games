@@ -925,8 +925,8 @@ _add(LP, 78, 46, [
 # Bulbapedia's walkthrough parts 2-3 in our words; people where the file stands them for that event (paldea_geo.json:
 # Area One North's battle court by the South Center = Nemona's second battle; the Academy's 0225 Penny and Team Star on
 # the landing of the great stairs, 0300 the opening of the Treasure Hunt before the doors, 0305 Nemona at the stairs' top).
-# Stand-in sheets till Jordan's: Team Star Grunts kx_punk_f / kx_punk_m, Jacq kx_scientist_m.
-GRUNT_F, GRUNT_M, JACQ = "sheet:kx_punk_f.png", "sheet:kx_punk_m.png", "sheet:kx_scientist_m.png"
+# Team Star Grunts and Jacq walk on drawn Gen 5 sheets (12-09, g5_star_grunt_f / _m, g5_jacq; dev/builders/paldea_sv_sheets.py).
+GRUNT_F, GRUNT_M, JACQ = "sheet:g5_star_grunt_f.png", "sheet:g5_star_grunt_m.png", "sheet:g5_jacq.png"
 PENNY, GEETA = "sheet:pd_penny.png", "sheet:pd_geeta.png"
 CLAVELL = [("pd_clavell_%s.png" % s, c) for s, c in SIDES]
 
@@ -1381,14 +1381,14 @@ _SEGIN = _B3["SEGIN_BASE"]
 for _g in ("east", "west"):
     _gt = _SEGIN["gates"][_g]
     _add(SB, *_gt["grunts"][0], [
-        _say("Team Star Grunt", "Grunt: This is the Segin Squad's base. Team Star business - beat it!", _look="sheet:kx_punk_m.png",
+        _say("Team Star Grunt", "Grunt: This is the Segin Squad's base. Team Star business - beat it!", _look="sheet:g5_star_grunt_m.png",
              condition=["not:pd_cassiopeia_1"]),
-        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
          "condition": ["pd_cassiopeia_1", "not:pd_segin_barrage"], "event": {
              "lines": ["Grunt: You wanna raid our base? Then it's a Star Barrage!",
                        "Grunt: Your team versus 30 of ours - you've got ten minutes. Go!"],
              "barrage": SEGIN_BARRAGE}},
-        _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:kx_punk_m.png",
+        _say("Team Star Grunt", "Grunt: Our boss... he's really calling it quits?", _look="sheet:g5_star_grunt_m.png",
              condition=["pd_segin_barrage"])])
     _pl = tuple(_gt["player"])
     SB.setdefault("scenes", []).extend([
@@ -1526,14 +1526,14 @@ MELA_SPOT = _SCH["event_npc_ajito_honoo_030_honoo_boss"]
 for _g, (_gr, _pl) in enumerate(((_SCH["event_npc_ajito_honoo_010_sitappa_d"], _SCH["event_pos_ajito_honoo_010_player"]),
                                  (_SCH["event_npc_ajito_honoo_010_sitappa_d2"], _SCH["event_pos_ajito_honoo_010_player2"]))):
     _add(SC, *_gr, [
-        _say("Team Star Grunt", "Grunt: This is the Schedar Squad's base. Get lost before you get burned!", _look="sheet:kx_punk_f.png",
+        _say("Team Star Grunt", "Grunt: This is the Schedar Squad's base. Get lost before you get burned!", _look="sheet:g5_star_grunt_f.png",
              condition=["not:pd_cassiopeia_1"]),
-        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+        {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_f.png",
          "condition": ["pd_cassiopeia_1", "not:pd_schedar_barrage"], "event": {
              "lines": ["Grunt: You're here to raid us? Then it's a Star Barrage!",
                        "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
              "barrage": SCHEDAR_BARRAGE}},
-        _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:kx_punk_f.png", condition=["pd_schedar_barrage"])])
+        _say("Team Star Grunt", "Grunt: Boss Mela lost? ...Wow.", _look="sheet:g5_star_grunt_f.png", condition=["pd_schedar_barrage"])])
 _MP = _SCH["event_pos_ajito_honoo_030_player"]
 SC.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_schedar_barrage", "not:pd_mela_1"], "flag": "pd_mela_1_on",
@@ -1647,13 +1647,13 @@ _add(NB, *NAVI_GATE, [
     _ev("Youssef", "sheet:kx_schoolboy.png", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
     _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:kx_schoolboy.png", condition=["pd_youssef"])])
 _add(NB, *NAVI_GRUNT, [
-    _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:kx_punk_m.png", condition=["not:pd_youssef"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+    _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:g5_star_grunt_m.png", condition=["not:pd_youssef"]),
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
      "condition": ["pd_youssef", "not:pd_navi_barrage"], "event": {
          "lines": ["Grunt: So you want to raid the Navi Squad? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": NAVI_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:kx_punk_m.png", condition=["pd_navi_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Atticus lost? ...No way.", _look="sheet:g5_star_grunt_m.png", condition=["pd_navi_barrage"])])
 NB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_navi_barrage", "not:pd_atticus_1"],
      "flag": "pd_atticus_1_on",
@@ -1949,7 +1949,7 @@ def _w6(key, x, n):
     return int((x - ox) / 2), int((on - n) / 2)
 
 
-LARRY, RYME, GEETA, JACQ = "sheet:pd_larry.png", "sheet:pd_ryme.png", "sheet:pd_geeta.png", "sheet:kx_scientist_m.png"
+LARRY, RYME, GEETA, JACQ = "sheet:pd_larry.png", "sheet:pd_ryme.png", "sheet:pd_geeta.png", "sheet:g5_jacq.png"
 _EAT = next(k for k, r in MD["rooms"].items() if (r.get("shop") or {}).get("name") == "Treasure Eatery")
 EATERY = MD["rooms"][_EAT]
 EATERY_DOOR = next(tuple(map(int, k.split(","))) for k, v in MD["inside"].items() if v == _EAT)
@@ -2060,7 +2060,7 @@ def _w7(key, x, n):
     return int((x - ox) / 2), int((on - n) / 2)
 
 
-TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:kx_ace_f.png", "sheet:kx_psychic.png"
+TULIP, DENDRA, PSYCHIC = "sheet:pd_tulip.png", "sheet:g5_dendra.png", "sheet:kx_psychic.png"
 _EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 
@@ -2152,14 +2152,14 @@ RUCHBAH_GRUNT = _w7("RUCHBAH_BASE", 2286, 4631)
 ORTEGA_SPOT = _w7("RUCHBAH_BASE", 2227, 4800)
 _ORTEGA_IN = _w7("RUCHBAH_BASE", 2247, 4787)
 _add(RB, *RUCHBAH_GRUNT, [
-    _say("Team Star Grunt", "Grunt: This is the Ruchbah Squad's base. Scram!", _look="sheet:kx_punk_m.png",
+    _say("Team Star Grunt", "Grunt: This is the Ruchbah Squad's base. Scram!", _look="sheet:g5_star_grunt_m.png",
          condition=["not:pd_cassiopeia_1"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_m.png",
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
      "condition": ["pd_cassiopeia_1", "not:pd_ruchbah_barrage"], "event": {
          "lines": ["Grunt: You're raiding the Fairy crew? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": RUCHBAH_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:kx_punk_m.png", condition=["pd_ruchbah_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Ortega lost? ...Seriously?", _look="sheet:g5_star_grunt_m.png", condition=["pd_ruchbah_barrage"])])
 RB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ruchbah_barrage", "not:pd_ortega_1"],
      "flag": "pd_ortega_1_on",
@@ -2187,14 +2187,14 @@ CAPH_GRUNT = _w7("CAPH_BASE", 4183, 3733)
 ERI_SPOT = _w7("CAPH_BASE", 4472, 3630)
 _ERI_IN = _w7("CAPH_BASE", 4466, 3630)
 _add(CB, *CAPH_GRUNT, [
-    _say("Team Star Grunt", "Grunt: This is the Caph Squad's base. Turn around!", _look="sheet:kx_punk_f.png",
+    _say("Team Star Grunt", "Grunt: This is the Caph Squad's base. Turn around!", _look="sheet:g5_star_grunt_f.png",
          condition=["not:pd_cassiopeia_1"]),
-    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:kx_punk_f.png",
+    {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_f.png",
      "condition": ["pd_cassiopeia_1", "not:pd_caph_barrage"], "event": {
          "lines": ["Grunt: You're taking on the Fighting crew? Then it's a Star Barrage!",
                    "Grunt: Your team versus 30 of ours - ten minutes on the clock. Go!"],
          "barrage": CAPH_BARRAGE}},
-    _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:kx_punk_f.png", condition=["pd_caph_barrage"])])
+    _say("Team Star Grunt", "Grunt: Boss Eri lost? ...I can't believe it.", _look="sheet:g5_star_grunt_f.png", condition=["pd_caph_barrage"])])
 CB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_caph_barrage", "not:pd_eri_1"],
      "flag": "pd_eri_1_on",
