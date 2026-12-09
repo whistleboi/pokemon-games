@@ -523,6 +523,13 @@ def _shut_holes(key, m):
 
 _shut_holes("ALFORNADA_CAVERN", AV)
 
+# (12-08 looks, Jordan's round 2: a cave map's 3D scene keeps only what is under the ground, so past its walls - where
+#  the game's cave has rock the scene left out - the sky showed through, white. A dark cave fog: what is past the walls
+#  clears to the cave's dark, and the far end of a long tunnel fades into it, as in Scarlet's caves.)
+CAVE_FOG = {"color": [22, 20, 26], "near": 22, "far": 48}
+for _cm in (DZ, AV):
+    _cm["fog3d"] = dict(CAVE_FOG)
+
 NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", "AREA_FOUR", "AREA_FIVE", "WEST_ONE_NORTH",
             "WEST_ONE_SOUTH", "LEVINCIA", "ZAPAPICO", "SCHEDAR_BASE", "EAST_ONE", "EAST_TWO", "EAST_THREE",
             "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
@@ -1113,9 +1120,9 @@ _add(AT["rooms"]["gym"], 8, 8, [
          condition=["pd_katy_signup"])])
 # The course's two Gym Trainers (Scarlet's gym01 trainers: talk to battle, as everywhere in Paldea). Teams as Scarlet's.
 for _nm, _sp, _sh, (_x, _y), _tm, _lv, _won in (
-        ("Gym Trainer Esmeralda", "acetrainer_f.png", "kx_ace_f.png", (135, 265), [402], [13],
+        ("Gym Trainer Esmeralda", "b2_ace_trainer_f.png", "kx_ace_f.png", (135, 265), [402], [13],
          "Kricketune and I got rolled right over!"),
-        ("Gym Trainer Antonio", "acetrainer_m.png", "kx_ace_m.png", (127, 251), [48], [13],
+        ("Gym Trainer Antonio", "b2_ace_trainer_m.png", "kx_ace_m.png", (127, 251), [48], [13],
          "Bugs, olives... I lost on both counts!")):
     _fl = "pd_katy_" + _nm.split()[-1].lower()
     _add(AT, _x, _y, {"text": _nm, "action": "EVENT", "_look": "sheet:" + _sh, "event": {
@@ -1981,7 +1988,8 @@ _EMOS = ["Joy", "Anger", "Surprise", "Excitement"]
 
 def _emo_menu(flag, poses, right):
     return {"flag": flag, "asks": [[p, list(_EMOS), a] for p, a in poses], "right": right,
-            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"]}
+            "wrong": ["Dendra: Not quite! Watch closely and copy my feelings exactly.", "Dendra: Let's take it from the top!"],
+            "ask": "", "title": "FEELING", "wait": ["Dendra: Take your time - copy me when you're ready."]}
 
 
 TULIP_PRACTICE_1 = _emo_menu("pd_tulip_1", [
@@ -2143,6 +2151,60 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
         "PALDEA_WEST_TWO": W2, "PALDEA_TAGTREE": TT,
         "PALDEA_MEDALI": MD, "PALDEA_MONTENEVERA": MV, "PALDEA_DALIZAPA": DZ, "PALDEA_WEST_THREE": W3, "PALDEA_GLASEADO": GL}
 MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
+# Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
+# Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
+# borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
+# theirs till Jordan's own are made (standin_sprites/paldea.md).
+_B2_CLASS = {   # class: (walking sheet, battle picture)
+    "BLACK BELT": ("b2_c46", "b2_black_belt"), "HIKER": ("b2_c64", "b2_hiker"), "COURIER": ("b2_c68", "b2_depot_agent"),
+    "BACKPACKER": ("b2_c48", "b2_backpacker_m"), "DRAGON TAMER": ("b2_c31", "b2_ace_trainer_f"),
+    "YOUNGSTER": ("b2_c11", "b2_youngster"), "POKEMANIAC": ("b2_c24", "b2_pokefan_m"),
+    "MUSICIAN": ("b2_c297", "b2_guitarist"), "WORKER": ("b2_c67", "b2_worker"), "SCIENTIST": ("b2_c73", "b2_scientist_m"),
+    "BUSINESSMAN": ("b2_c52", "b2_clerk_m"), "OFFICE_LADY": ("b2_c53", "b2_clerk_f"), "ARTIST": ("b2_c17", "b2_lady"),
+    "WAITRESS": ("b2_c43", "b2_waitress"), "WAITER": ("b2_c42", "b2_waiter"), "CHEF": ("b2_c66", "b2_baker"),
+    "MODEL": ("b2_c45", "b2_socialite"), "JANITOR": ("b2_c69", "b2_janitor"), "DRIVER": ("b2_c68", "b2_depot_agent")}
+_B2_SHEET = {   # everyone else on a borrowed class sheet (Center, shops, Gym staff, townsfolk)
+    "kx_nurse": "b2_c78", "kx_clerk": "b2_c79", "kx_gym_guide": "b2_c187", "kx_ace_m": "b2_c30", "kx_ace_f": "b2_c31",
+    "kx_artist_f": "b2_c17", "kx_beauty": "b2_c22", "kx_gardener": "b2_c25", "kx_gentleman": "b2_c44",
+    "kx_lady": "b2_c17", "kx_lass": "b2_c15", "kx_man": "b2_c19", "kx_man_1": "b2_c19", "kx_man_2": "b2_c18",
+    "kx_preschooler_f": "b2_c154", "kx_scientist_m": "b2_c73", "kx_teenager": "b2_c10", "kx_woman": "b2_c20",
+    "kx_woman_1": "b2_c21", "kx_waitress": "b2_c43", "hg_waiter": "b2_c42", "hg_delivery": "b2_c68",
+    "kx_worker_1": "b2_c69", "kx_worker_2": "b2_c67", "kx_youngster": "b2_c11", "kx_hiker": "b2_c64",
+    "kx_blackbelt": "b2_c46", "kx_backpacker": "b2_c48", "kx_rising_star_m": "b2_c297"}
+_B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jordan's Gemini list)
+_B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
+
+
+def _b2_sheet(val, who):
+    pre = "sheet:" if val.startswith("sheet:") else ""
+    base = val[len(pre):]
+    stem = base[:-4] if base.endswith(".png") else base
+    if who in _B2_KEEP or who.startswith("Mr. Jacq") or (who == "Passerby" and val == WALKSABOUT):   # (Mr. Walksabout: Clavell)
+        return val
+    new = _B2_BY_NAME.get(who) if stem in ("kx_psychic", "kx_man_1", "kx_punk_m") else None
+    new = new or _B2_SHEET.get(stem)
+    return pre + new + base[len(stem):] if new else val
+
+
+def _b2_pass(o, who=""):
+    if isinstance(o, dict):
+        who = o.get("text") or o.get("name") or who
+        bt = (o.get("event") or {}).get("battle") if isinstance(o.get("event"), dict) else None
+        if isinstance(bt, dict) and bt.get("class") in _B2_CLASS and isinstance(o.get("_look"), str):
+            o["_look"] = "sheet:%s.png" % _B2_CLASS[bt["class"]][0]
+            bt["sprite"] = _B2_CLASS[bt["class"]][1] + ".png"
+        for k in ("_look", "sheet"):
+            if isinstance(o.get(k), str) and not (isinstance(bt, dict) and bt.get("class") == "STUDENT"):
+                o[k] = _b2_sheet(o[k], str(who).strip())
+        for v in o.values():
+            _b2_pass(v, who)
+    elif isinstance(o, list):
+        for v in o:
+            _b2_pass(v, who)
+
+
+for _m in MAPS.values():
+    _b2_pass(_m)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

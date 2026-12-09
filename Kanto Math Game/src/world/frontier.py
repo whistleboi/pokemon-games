@@ -15,27 +15,29 @@ import random
 FIRST, AGAIN = 5, 10
 MAISONS = {"maison"}   # (the Battle Maisons: a Chatelaine, no Symbol - Hoenn's, and Kalos's two below)
 
+# (Hoenn's Brains: Emerald's own pictures em_tp_82-88, hoenn_rom_tools/em_trainer_pics.py; Nita: sd_nita.png, as Kalos's Maison - 12-08)
 # facility: (its Brain's title and name, sprite, Silver team, Gold team (Emerald's), the Symbol's name)
 # The Factory's Head Noland battles with rental Pokemon in Emerald: here his team is three random strong ones.
 BRAINS = {
-    "tower": ("Salon Maiden Anabel", "acetrainer_f.png", [65, 244, 143], [243, 381, 143], "Ability"),
-    "dome": ("Dome Ace Tucker", "acetrainer_m.png", [260, 373, 6], [373, 376, 380], "Tactics"),
-    "palace": ("Palace Maven Spenser", "acetrainer_m.png", [169, 289, 131], [245, 94, 289], "Spirits"),
-    "arena": ("Arena Tycoon Greta", "acetrainer_f.png", [214, 197, 292], [197, 94, 286], "Guts"),
-    "factory": ("Factory Head Noland", "acetrainer_m.png", None, None, "Knowledge"),
-    "pike": ("Pike Queen Lucy", "acetrainer_f.png", [336, 350, 213], [130, 208, 350], "Luck"),
-    "pyramid": ("Pyramid King Brandon", "acetrainer_m.png", [377, 378, 379], [243, 244, 245], "Brave"),
+    "tower": ("Salon Maiden Anabel", "em_tp_82.png", [65, 244, 143], [243, 381, 143], "Ability"),
+    "dome": ("Dome Ace Tucker", "em_tp_83.png", [260, 373, 6], [373, 376, 380], "Tactics"),
+    "palace": ("Palace Maven Spenser", "em_tp_84.png", [169, 289, 131], [245, 94, 289], "Spirits"),
+    "arena": ("Arena Tycoon Greta", "em_tp_85.png", [214, 197, 292], [197, 94, 286], "Guts"),
+    "factory": ("Factory Head Noland", "em_tp_86.png", None, None, "Knowledge"),
+    "pike": ("Pike Queen Lucy", "em_tp_87.png", [336, 350, 213], [130, 208, 350], "Luck"),
+    "pyramid": ("Pyramid King Brandon", "em_tp_88.png", [377, 378, 379], [243, 244, 245], "Brave"),
     # the Battle Maison (Omega Ruby / Alpha Sapphire's, from the Battle Resort: Jordan 11-14, in Emerald's Battle Tent):
     # its singles Chatelaine, Nita; her teams kept to Hoenn's Gen 1-3 Pokemon (Jordan: Gen 3 or earlier for Hoenn)
-    "maison": ("Chatelaine Nita", "lady.png", [36, 282, 350], [282, 376, 373], "Maison"),
+    "maison": ("Chatelaine Nita", "sd_nita.png", [36, 282, 350], [282, 376, 373], "Maison"),
     # Johto's Battle Frontier (HeartGold / SoulSilver; Jordan 11-16: "real streaks per facility"). The Brains' teams and moves are the
     # game file's own (a/2/0/2 trainers, a/2/0/3 sets; first print = Silver, second = Gold). Thorton (rentals) and Argenta (the Hall's
     # pool) have no fixed team in the game: a random strong one here, as for Emerald's Noland. Prints, not Symbols.
-    "jtower": ("Tower Tycoon Palmer", "master.png", [464, 350, 149], [485, 488, 486], "Tower"),
-    "jfactory": ("Factory Head Thorton", "master.png", None, None, "Factory"),
-    "jhall": ("Hall Matron Argenta", "master.png", None, None, "Hall"),
-    "jcastle": ("Castle Valet Darach", "master.png", [395, 398, 229], [395, 475, 244], "Castle"),
-    "jarcade": ("Arcade Star Dahlia", "master.png", [308, 272, 477], [257, 468, 145], "Arcade"),
+    # (12-08: each Brain's own picture, Platinum's - the same five Brains as HGSS's Frontier; were master.png)
+    "jtower": ("Tower Tycoon Palmer", "palmer.png", [464, 350, 149], [485, 488, 486], "Tower"),
+    "jfactory": ("Factory Head Thorton", "thorton.png", None, None, "Factory"),
+    "jhall": ("Hall Matron Argenta", "argenta.png", None, None, "Hall"),
+    "jcastle": ("Castle Valet Darach", "darach.png", [395, 398, 229], [395, 475, 244], "Castle"),
+    "jarcade": ("Arcade Star Dahlia", "dahlia.png", [308, 272, 477], [257, 468, 145], "Arcade"),
 }
 # The Johto Brains' own moves (HGSS, by species; Darach's first of his two sets for each).
 BRAIN_MOVES = {
@@ -69,6 +71,8 @@ for _j, _s in zip(JOHTO_FIVE, SINNOH_FIVE):
         BRAIN_MOVES[_s] = BRAIN_MOVES[_j]
     if _j in BRAIN_HELD:
         BRAIN_HELD[_s] = BRAIN_HELD[_j]
+for _s, _pic in zip(SINNOH_FIVE, ("palmer.png", "thorton.png", "argenta.png", "darach.png", "dahlia.png")):   # (12-08: Platinum's
+    BRAINS[_s] = (BRAINS[_s][0], _pic) + tuple(BRAINS[_s][2:])                                              #  own portraits, trfgra 97, 99-102)
 GEN4 = set(JOHTO_FIVE) | set(SINNOH_FIVE)   # (Gen IV's facilities: its own trainers, Prints not Symbols)
 FRONTIER_SEVEN = [f for f in BRAINS if f != "maison" and f not in GEN4]   # (the Symbols: the Maison gives none of its own)
 NAMES = {"tower": "Battle Tower", "dome": "Battle Dome", "palace": "Battle Palace", "arena": "Battle Arena",
@@ -247,6 +251,25 @@ def _groups(game, fac):
     return [2, 3] if w < 5 else [3]
 
 
+# Emerald's picture number for each of its Frontier classes (frontier_gen3.json "class"; em_trainer_pics.json)
+EM_PIC = {"Triathlete♂": 56, "Triathlete♀": 57, "Bug Maniac": 31, "Ruin Maniac": 16, "Collector": 5, "Youngster": 53,
+          "Lass": 77, "Fisherman": 55, "Guitarist": 27, "Bird Keeper": 4, "Sailor": 68, "Hiker": 0, "Kindler": 28, "Gentleman": 35,
+          "Cooltrainer♂": 3, "Cooltrainer♀": 20, "Dragon Tamer": 62, "Pokéfan♂": 51, "Pokéfan♀": 52,
+          "PKMN Breeder♂": 32, "PKMN Breeder♀": 2, "Parasol Lady": 65, "Beauty": 22, "Aroma Lady": 15, "Black Belt": 11,
+          "Battle Girl": 64, "Expert♂": 9, "Expert♀": 24, "Psychic♂": 33, "Psychic♀": 34, "Hex Maniac": 14,
+          "PokéManiac": 25, "PKMN Ranger♂": 74, "PKMN Ranger♀": 75, "School Kid♂": 48, "School Kid♀": 49,
+          "Rich Boy": 23, "Lady": 21, "Camper": 29, "Picnicker": 30, "Tuber♂": 19, "Tuber♀": 18, "Swimmer♂": 7,
+          "Swimmer♀": 66, "Bug Catcher": 73, "Ninja Boy": 63}
+EMERALD_FACS = {"tower", "dome", "palace", "arena", "factory", "pike", "pyramid", "tower_double", "tower_multi", "maison"}
+
+
+def _pic(t, fac):
+    """A Frontier trainer's battle picture. Hoenn's facilities show Emerald's own picture of the class (em_tp_<n>.png,
+    hoenn_rom_tools/em_trainer_pics.py; 12-08, the game's own art first); everywhere else the shared one in frontier_gen3.json."""
+    n = EM_PIC.get(t["class"]) if fac in EMERALD_FACS else None
+    return f"em_tp_{n}.png" if n is not None else t["sprite"]
+
+
 def next_trainer(game, fac):
     """The next opponent's trainer info (as a trainer_pool entry): a random Frontier trainer, or the Brain."""
     if fac in ENDLESS:   # (Orre's Battle Tower: Emerald's trainers; the Little Cup's from its own pool)
@@ -256,7 +279,7 @@ def next_trainer(game, fac):
         w = wins(game, fac)
         team = random.sample(lc_pool(game), n) if fac == "olc" else _team(game, [2, 3] if w < 10 else [3], n)
         info = {"name": f"{cls} {t['name']}", "class": cls.upper().replace(" ", "_").replace("É", "E").replace("é", "E"),
-                "sprite": t["sprite"], "team": team}
+                "sprite": _pic(t, fac), "team": team}
         if lvl:
             info["levels"] = [lvl] * len(team)
         if double:
@@ -266,7 +289,7 @@ def next_trainer(game, fac):
             c2 = t2["class"].rstrip("♂♀")
             from src.world import hoenn_frontier
             info["battle_options"] = {"double": True, "partner": hoenn_frontier.partner_info(game),
-                                      "second_trainer": {"name": f"{c2} {t2['name']}", "sprite": t2["sprite"], "team": _team(game, [2, 3] if w < 10 else [3], n),
+                                      "second_trainer": {"name": f"{c2} {t2['name']}", "sprite": _pic(t2, fac), "team": _team(game, [2, 3] if w < 10 else [3], n),
                                                          "class": c2.upper().replace(" ", "_").replace("É", "E").replace("é", "E")}}
         return info
     if brain_next(game, fac):
@@ -288,7 +311,7 @@ def next_trainer(game, fac):
     t = random.choice(trainers)
     cls = t["class"].rstrip("♂♀")
     info = {"name": f"{cls} {t['name']}", "class": cls.upper().replace(" ", "_").replace("É", "E").replace("é", "E"),
-            "sprite": t["sprite"], "team": _team(game, _groups(game, fac), n=4 if fac in DOUBLES else 3, fac=fac)}
+            "sprite": _pic(t, fac), "team": _team(game, _groups(game, fac), n=4 if fac in DOUBLES else 3, fac=fac)}
     if fac in DOUBLES:
         info["double"] = True
     return info

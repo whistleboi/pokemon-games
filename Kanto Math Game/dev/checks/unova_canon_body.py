@@ -7,6 +7,7 @@
 import contextlib as _cl
 import importlib.util as _u
 import io as _io
+import json
 
 fails = []
 
@@ -47,6 +48,44 @@ for tag, white in (("b2", False), ("w1", True)):
         print("     " + ln)
     tail = [ln for ln in out.getvalue().splitlines() if ln.startswith("#####")]
     check(n == 0, f"every item ball, hidden item and trainer where the file has it ({tail[-1][6:] if tail else n})")
+
+
+# 3) Each trainer in its own game's art (12-08, kanto_handoff/standin_sprites/unova.md): every battle's picture is a file we
+# have, and every route trainer has Black 2's walking sheet (dungeon_sprites.json trainers_UNOVA), with nothing left to draw
+# (the list's tables are empty since 12-08). A new battle pointed at a missing or other class's picture shows here.
+print("3) trainers in their own game's art")
+_TO_DRAW_PIC = set()   # (12-08: none left - every class and person is in Black 2 or White's own files)
+_TO_DRAW_SHEET = set()
+
+
+def _battles(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("sprite"), str) and isinstance(o.get("team"), list):
+            yield o
+        for v in o.values():
+            yield from _battles(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _battles(v)
+
+
+with open(os.path.join("assets", "unova_area_data.json"), encoding="utf-8") as f_:
+    _sp = json.load(f_)["STORY_PROGRESSION"]
+with open(os.path.join("assets", "town_maps.json"), encoding="utf-8") as f_:
+    _tm = json.load(f_)
+with open(os.path.join("assets", "dungeon_sprites.json"), encoding="utf-8") as f_:
+    _own = json.load(f_)["trainers_UNOVA"]
+_unova = [k for k in _sp]
+_all = list(_battles([_sp[k] for k in _unova])) + list(_battles([_tm[k] for k in _tm if k.split("__")[0] in _sp]))
+_gone = sorted({b["sprite"] for b in _all if b["sprite"] not in _TO_DRAW_PIC
+                and not os.path.isfile(os.path.join("assets", "sprites", "trainers", b["sprite"]))})
+check(len(_all) > 800 and not _gone, f"every battle's picture is a file we have ({len(_all)} battles; missing: {_gone[:8]})")
+_pool = [t for v in _sp.values() for t in v.get("trainer_pool") or []]
+_shrunk = sorted({t["sprite"] for t in _pool if t["sprite"] not in _own and "name:" + t["name"] not in _own
+                  and t["sprite"] not in _TO_DRAW_SHEET})
+check(len(_pool) > 500 and not _shrunk, f"every route trainer walks as Black 2 draws them ({len(_pool)} trainers; shrunk portraits: {_shrunk[:8]})")
+_sheets = sorted({v for v in _own.values() if not os.path.isfile(os.path.join("assets", "dungeon", "characters", v))})
+check(not _sheets, f"every trainers_UNOVA sheet is a file we have (missing: {_sheets[:8]})")
 
 for f_ in fails:
     print("  -", f_)

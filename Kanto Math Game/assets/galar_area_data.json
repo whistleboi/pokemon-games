@@ -257,8 +257,8 @@
       "trainer_pool": [
         {
           "name": "Madame Caroline",
-          "class": "BEAUTY",
-          "sprite": "sd_beauty-gen8.png",
+          "class": "MADAME",
+          "sprite": "sd_madame-gen8.png",
           "team": [
             835,
             528
@@ -1034,7 +1034,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_4_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Mathis", "class": "GENTLEMAN", "sprite": "sd_gentleman-gen8.png", "team": [840, 841], "rewards": {"balls": 2}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Dancer Mathis", "class": "DANCER", "sprite": "b2_dancer.png", "team": [840, 841], "rewards": {"balls": 2}},
         {"name": "Pokemon Breeder Jaime", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreederf-gen8.png", "team": [2019, 273, 12], "rewards": {"balls": 2}, "levels": [14, 14, 15]},
         {"name": "Poke Kid Shane", "class": "POKE_KID", "sprite": "sd_pokekid-gen8.png", "team": [25], "rewards": {"balls": 2}, "levels": [15]},
         {"name": "Pokemon Breeder Bradley", "class": "POKEMON_BREEDER", "sprite": "sd_pokemonbreeder-gen8.png", "team": [309, 270], "rewards": {"balls": 2}, "levels": [15, 15]},
@@ -1091,7 +1091,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_6_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"when_flags": ["gl_not_in_shield"], "name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
+        {"when_flags": ["gl_not_in_shield"], "name": "Ace Trainer Priscilla", "class": "ACE_TRAINER", "sprite": "b2_ace_trainer_f.png", "team": [838, 840], "rewards": {"balls": 3}},
         {"when_flags": ["gl_not_in_shield"], "name": "Team Yell Grunt", "class": "TEAM_YELL", "sprite": "sd_yellgrunt.png", "team": [434], "rewards": {"balls": 2}, "levels": [29]},
         {"name": "Beauty Anita", "class": "BEAUTY", "sprite": "sd_beauty-gen8.png", "team": [35, 36], "rewards": {"balls": 2}, "levels": [29, 30]},
         {"name": "Backpacker Ruth", "class": "BACKPACKER", "sprite": "sd_backpackerf.png", "team": [538], "rewards": {"balls": 2}, "levels": [31]}
@@ -1118,7 +1118,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_7_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Corvin", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "is_boss_battle": true, "team": [869, 858], "rewards": {"balls": 5}},
+        {"name": "Ace Trainer Corvin", "class": "ACE_TRAINER", "sprite": "b2_ace_trainer_m.png", "is_boss_battle": true, "team": [869, 858], "rewards": {"balls": 5}},
         {"name": "Model Mila", "class": "MODEL", "sprite": "sd_model-gen8.png", "team": [743, 416], "rewards": {"balls": 2}, "levels": [35, 36]},
         {"name": "Cabbie Bruce", "class": "CABBIE", "sprite": "sd_cabbie.png", "team": [822, 627], "rewards": {"balls": 2}, "levels": [35, 36]},
         {"name": "Gentleman Caden", "class": "GENTLEMAN", "sprite": "sd_gentleman-gen8.png", "team": [680, 766, 855], "rewards": {"balls": 2}, "levels": [44, 44, 44]}
@@ -1143,7 +1143,7 @@
       "wild_pool_percentages": "GALAR_ROUTE_8_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Veteran Simon", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "is_boss_battle": true, "team": [874, 875, 476], "rewards": {"balls": 5}},
+        {"name": "Veteran Simon", "class": "ACE_TRAINER", "sprite": "b2_veteran_m.png", "is_boss_battle": true, "team": [874, 875, 476], "rewards": {"balls": 5}},
         {"name": "Doctor Joanna", "class": "DOCTOR", "sprite": "sd_doctorf-gen8.png", "team": [315, 857], "rewards": {"balls": 2}, "levels": [36, 36]},
         {"name": "Backpacker Barbara", "class": "BACKPACKER", "sprite": "sd_backpackerf.png", "team": [885, 629], "rewards": {"balls": 2}, "levels": [36, 37]},
         {"name": "Musician Charles", "class": "MUSICIAN", "sprite": "sd_musician-gen8.png", "team": [777], "rewards": {"balls": 2}, "levels": [37]},

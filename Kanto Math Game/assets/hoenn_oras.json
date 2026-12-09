@@ -628,7 +628,7 @@
     {
      "name": "Backpacker Darnell",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       352
      ],
@@ -1521,7 +1521,7 @@
     {
      "name": "Backpacker Graeme",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       287
      ],
@@ -1645,7 +1645,7 @@
     {
      "name": "Street Thug Blair",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       261,
       318
@@ -1712,7 +1712,7 @@
     {
      "name": "Tuber Carmen",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_18.png",
      "team": [
       184
      ],
@@ -1727,7 +1727,7 @@
     {
      "name": "Ace Trainer Portia",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       352,
       219
@@ -2174,7 +2174,7 @@
     {
      "name": "Backpacker Emory",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       276
      ],
@@ -2206,7 +2206,7 @@
     {
      "name": "Backpacker Deon",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       264
      ],
@@ -2519,7 +2519,7 @@
     {
      "name": "Street Thug Jaylin",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       262
      ],
@@ -2845,7 +2845,7 @@
     {
      "name": "Teammates Tyra & Ivy",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       315,
       184
@@ -3036,7 +3036,7 @@
     {
      "name": "Collector HectorOR",
      "class": "POKEMANIAC",
-     "sprite": "em_tp_33.png",
+     "sprite": "em_tp_5.png",
      "team": [
       336
      ],
@@ -3051,7 +3051,7 @@
     {
      "name": "Collector HectorAS",
      "class": "POKEMANIAC",
-     "sprite": "em_tp_33.png",
+     "sprite": "em_tp_5.png",
      "team": [
       335
      ],
@@ -4283,7 +4283,7 @@
     {
      "name": "Street Thug Gomez",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       332
      ],
@@ -4347,7 +4347,7 @@
     {
      "name": "Pokémon Ranger Carlos",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_20.png",
+     "sprite": "em_tp_74.png",
      "team": [
       274,
       310
@@ -4635,7 +4635,7 @@
     {
      "name": "Teammates Kate & Joy",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       327,
       289
@@ -4904,7 +4904,7 @@
     {
      "name": "Street Thug Hannibal",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       342
      ],
@@ -5293,7 +5293,7 @@
     {
      "name": "Sis & Bro Rita & Sam",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_80.png",
      "team": [
       279,
       340
@@ -5475,7 +5475,7 @@
     {
      "name": "Teammates Kim & Iris",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       334,
       323
@@ -5628,7 +5628,7 @@
     {
      "name": "Ace Trainer Harriet",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       169
      ],
@@ -5817,7 +5817,7 @@
     {
      "name": "Ace Trainer Claudia",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       361,
       284,
@@ -6011,7 +6011,7 @@
     {
      "name": "Tuber Delmar",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_19.png",
      "team": [
       370
      ],
@@ -6026,7 +6026,7 @@
     {
      "name": "Tuber Marlene",
      "class": "YOUNGSTER",
-     "sprite": "em_tp_53.png",
+     "sprite": "em_tp_18.png",
      "team": [
       370
      ],
@@ -6104,7 +6104,7 @@
     {
      "name": "Ace Trainer Honor",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       324,
       308
@@ -6329,7 +6329,7 @@
     {
      "name": "Sis & Bro Rell & Ian",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_80.png",
      "team": [
       184,
       364
@@ -6436,7 +6436,7 @@
     {
      "name": "Backpacker Grayson",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       203
      ],
@@ -6651,7 +6651,7 @@
     {
      "name": "Ace Trainer Elaine",
      "class": "COOLTRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       305,
       357
@@ -7568,7 +7568,7 @@
     {
      "name": "Expert Bryn",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_9.png",
      "team": [
       237,
       538
@@ -7600,7 +7600,7 @@
     {
      "name": "Street Thug Regan",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       229,
       275
@@ -7637,7 +7637,7 @@
     {
      "name": "Expert Theodore",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_9.png",
      "team": [
       539
      ],
@@ -7652,7 +7652,7 @@
     {
      "name": "Dragon Tamer Egon",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_62.png",
      "team": [
       230
      ],

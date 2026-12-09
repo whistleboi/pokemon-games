@@ -86,12 +86,24 @@ TEAMS = [207, 208, 209, 153,                     # Elesa's Beauties, Elesa
          5, 6, 782, 783, 784, 785, 494, 495, 496, 687, 688, 689, 813]   # (13c: Colress on the frigate at the P2 Lab, after the story)   # (batch 12b) the Shadow Triad in Icirrus: single, triple, rotation (played as doubles);   # (batch 12a) Chili, Cress, Cilan: the Striaton Restaurant's daily Multi Battle;   # (batch 11c) N: Zekrom (Black 2) / Reshiram (White 2); his seasonal rematches. (11a) Hugh in Undella and once a day after; Cynthia   # Black 2's Grunts and Doctor; White 2's password Grunts, the card's
 # Battle pictures where the class slug isn't the file's name (a/0/7/1 slots matched by eye, 11-23; a class without its own
 # Black 2 picture keeps the same class from Platinum, never another class's look)
-BY_CLASS = {0: "b2_nate.png", 1: "b2_rosa.png", 90: "pt_cyclist_m.png", 91: "pt_cyclist_f.png", 33: "pt_artist.png",
+BY_CLASS = {0: "b2_nate.png", 1: "b2_rosa.png", 90: "w1_cyclist_m.png", 91: "w1_cyclist_f.png", 33: "w1_artist.png",
             # (11-24: classes the file names without a gender sign; the class number says which: Black 2's own pictures)
             27: "b2_backpacker_m.png", 28: "b2_backpacker_f.png", 52: "b2_scientist_m.png", 46: "b2_scientist_f.png",
             35: "b2_psychic_m.png", 36: "b2_psychic_f.png",
-            187: "b2_plasma_grunt_m.png", 188: "b2_plasma_grunt_f.png"}
-BY_NAME = {"Elesa": "b2_elesa.png", "Clay": "b2_clay.png", "Skyla": "b2_skyla.png", "Emmet": "b2_emmet.png", "Ingo": "b2_ingo.png", "Hugh": "hugh.png"}
+            187: "b2_plasma_grunt_m.png", 188: "b2_plasma_grunt_f.png",
+            # (12-08: the pairs the file names alike in both games - which number is which read from the trainers' names;
+            #  before this they fell to ace_trainer.png etc., files we never had, and showed the rival)
+            4: "b2_school_kid_m.png", 5: "b2_school_kid_f.png", 15: "b2_preschooler_m.png", 14: "b2_preschooler_f.png",
+            17: "b2_breeder.png", 18: "b2_breeder_f.png", 24: "b2_ranger_m.png", 25: "b2_ranger_f.png",
+            50: "b2_ace_trainer_m.png", 49: "b2_ace_trainer_f.png", 59: "b2_pokefan_m.png", 60: "b2_pokefan_f.png",
+            68: "b2_backers_m.png", 69: "b2_backers_f.png", 70: "b2_veteran_m.png", 71: "b2_veteran_f.png",
+            # (12-08: the rest from the game files - Black 2's a/0/7/1 slot 83/84 Swimmers, 16 Twins, 141 Beauty (classes past 178
+            #  sit 38 slots lower); the Cyclists and Artist White's a/0/7/2 89/90, 33 (Black 2's are animated pieces)
+            84: "b2_swimmer_m.png", 85: "b2_swimmer_f.png", 16: "b2_twins.png", 179: "b2_beauty.png"}
+BY_NAME = {"Elesa": "b2_elesa.png", "Clay": "b2_clay.png", "Skyla": "b2_skyla.png", "Emmet": "b2_emmet.png", "Ingo": "b2_ingo.png", "Hugh": "hugh.png",
+           "N": "n.png", "Cynthia": "b2_cynthia.png", "Iris": "iris.png", "Shauntal": "shauntal.png", "Grimsley": "grimsley.png",
+           "Caitlin": "caitlin.png", "Marshal": "marshal.png", "Shadow": "b2_shadow.png", "Rood": "b2_rood.png",
+           "Ghetsis": "b2_ghetsis.png", "Zinzolin": "b2_zinzolin.png", "Colress": "b2_colress.png"}
 TEAMS_OUT = os.path.join(HERE, "town_maps", "unova_teams.json")
 
 
@@ -112,6 +124,10 @@ def entry(r, tid, when=None):
     slug = _slug(cls).replace("pokemon_", "")
     pic = "b2_%s.png" % slug
     pic = BY_CLASS.get(t["class_id"]) or BY_NAME.get(name) or (pic if os.path.isfile(os.path.join(SPRITES, pic)) else f"{slug}.png")
+    if name == "Ghetsis" and __import__("nds5").GAME == "W1":   # (White's Ghetsis in his Sage's robe: a/0/7/2 slot 81)
+        pic = "w1_ghetsis.png"
+    if name == "Grunt" and not os.path.isfile(os.path.join(SPRITES, pic)):   # (White's Grunts: their class numbers differ from Black 2's)
+        pic = "plasma_grunt.png"
     e = {"name": f"{cls} {name}", "class": slug.upper(), "sprite": pic,
          "team": [m["id"] for m in t["mons"]], "levels": [m["level"] for m in t["mons"]],
          "rewards": {"balls": max(1, min(5, len(t["mons"]) + 1))}, "b2_id": tid}

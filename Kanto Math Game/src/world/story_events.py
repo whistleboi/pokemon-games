@@ -1116,7 +1116,7 @@ EVENTS = {
                                                    "390": [446, 78, 214, 407, 398, 395],
                                                    "393": [446, 78, 214, 419, 398, 389]},
                                    "levels": [40, 40, 42, 40, 42, 44]},
-                       "second_trainer": {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "galactic_grunt.png",
+                       "second_trainer": {"name": "Commander Jupiter", "class": "COMMANDER", "sprite": "jupiter.png",
                                           "team": [436, 42, 435], "levels": [44, 44, 46], "rewards": {"balls": 3},
                                           "movesets": {"436": ["GYRO-BALL", "EXTRASENSORY", "ROCK-SLIDE", "REFLECT"], "42": ["SLUDGE-BOMB", "AIR-CUTTER", "GIGA-DRAIN", "MEAN-LOOK"], "435": ["NIGHT-SLASH", "POISON-JAB", "FLAMETHROWER", "SMOKESCREEN"]}}},   # (Platinum's trainer 407)
                    "dialogue": {"player_won": ["Mars: Ugh... Go, then. Cyrus will finish you himself.",
@@ -1712,14 +1712,14 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                           "lines": ["Mr. Walksabout: Oh! You spotted me already?", "Iono: Found him! Chat's going wild!",
                                     "Iono: Before the next round - one of my fans wants a battle. Ready?",
                                     "Fan: The Iono fan club is here! Watch me, Iono!"], "battle": {
-        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [602, 180], "levels": [22, 22],
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "b2_pokefan_m.png", "team": [602, 180], "levels": [22, 22],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Fan: Aw... I lost in front of Iono!", "Iono: Scene change! Next stop: the Pokemon Center up north!"],
                      "player_lost": ["Iono: Ouch! Heal up and find Mr. Walksabout again - he's still out there."]}}},
     "paldea_iono_fan_2": {"flag": "pd_walksabout_2", "heal": True,   # (round 2 found, by the Pokemon Center: the second fan)
                           "lines": ["Mr. Walksabout: Ah! And I thought I blended right in.", "Iono: Two for two! The viewers love it!",
                                     "Fan: I'm not losing in front of Iono. Battle me!"], "battle": {
-        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "pokemaniac.png", "team": [81, 702], "levels": [22, 22],
+        "name": "Iono Fan", "class": "PKMN_TRAINER", "sprite": "b2_pokefan_m.png", "team": [81, 702], "levels": [22, 22],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Fan: Iono, I'm sorry...!", "Iono: Last stage - the battle court on the bridge! Can you spot him in the crowd?"],
                      "player_lost": ["Iono: So close! Heal up and find Mr. Walksabout again - he's still by the Center."]}}},
@@ -1855,7 +1855,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                      "player_lost": ["Lani: Off-key! Come back and try again."]}}},
     "paldea_ryme_sledge": {"flag": "pd_ryme_3", "heal": True,
                            "lines": ["MC Sledge: And last, it's me - MC Sledge! Show me your flow!"], "battle": {
-        "name": "Gym Trainer MC Sledge", "class": "PKMN_TRAINER", "sprite": "rocker.png", "team": [302, 426], "levels": [40, 40],
+        "name": "Gym Trainer MC Sledge", "class": "PKMN_TRAINER", "sprite": "b2_musician.png", "team": [302, 426], "levels": [40, 40],
         "rewards": {"balls": 1}, "battle_options": {"double": True},
         "dialogue": {"player_won": ["MC Sledge: That's a pass! Ryme's coming out - make some noise!"],
                      "player_lost": ["MC Sledge: The crowd's not feeling it. Heal up and try again!"]}}},
@@ -1921,13 +1921,13 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
                                      "Nemona: Rest up and go show Tulip what you've got!"]}}},
     "paldea_tulip_emily": {"flag": "pd_tulip_2", "heal": True,   # (after the practice's first half)
                            "lines": ["Dendra: First half done! Now show those feelings in battle - Gym Trainer Emily!"], "battle": {
-        "name": "Gym Trainer Emily", "class": "PKMN_TRAINER", "sprite": "psychic_f.png", "team": [575, 281], "levels": [43, 43],
+        "name": "Gym Trainer Emily", "class": "PKMN_TRAINER", "sprite": "b2_psychic_f.png", "team": [575, 281], "levels": [43, 43],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Emily: Such a lovely range of feelings! On to the second half."],
                      "player_lost": ["Emily: Your heart wasn't in it. Take a breath and try again."]}}},
     "paldea_tulip_rafael": {"flag": "pd_tulip_4", "heal": True,   # (after the second half)
                             "lines": ["Dendra: All the way through! Last one - Gym Trainer Rafael!"], "battle": {
-        "name": "Gym Trainer Rafael", "class": "PKMN_TRAINER", "sprite": "psychic_m.png", "team": [326, 876, 308], "levels": [43, 43, 43],
+        "name": "Gym Trainer Rafael", "class": "PKMN_TRAINER", "sprite": "b2_psychic_m.png", "team": [326, 876, 308], "levels": [43, 43, 43],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Rafael: Wonderful! You've passed the Gym Test. Tulip's waiting at the observatory."],
                      "player_lost": ["Rafael: Not quite. Stretch it out and come back."]}}},

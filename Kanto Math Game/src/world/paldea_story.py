@@ -157,10 +157,10 @@ def _secret_menu(state, menu, lines, at=0, right=True):
 
     def picked(c):
         if c is None:
-            _say_then(state, ["Waiter: Take your time. Call me when you're ready to order."], lambda: None)
+            _say_then(state, list(menu.get("wait") or ["Waiter: Take your time. Call me when you're ready to order."]), lambda: None)
             return
         _secret_menu(state, menu, [], at + 1, right and c == answer)
 
-    _say_then(state, list(lines or []) + ["Waiter: " + question],
-              lambda: game.change_state(PickListState(game, state, "ORDER", [(c, c) for c in choices], picked)))
+    _say_then(state, list(lines or []) + [menu.get("ask", "Waiter: ") + question],   # (a quiz's own words: Dendra's practice, 12-08)
+              lambda: game.change_state(PickListState(game, state, menu.get("title", "ORDER"), [(c, c) for c in choices], picked)))
     return True

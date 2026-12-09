@@ -47,10 +47,10 @@ KEYS = {"ROUTE_1": "GALAR_ROUTE_1", "ROUTE_2": "GALAR_ROUTE_2", "ROUTE_2_LAKESID
 
 # The cast's sheets (gl_*.png: dev/builders/galar_people.py).
 HOP, LEON, SONIA = "sheet:gl_hop.png", "sheet:gl_leon.png", "sheet:gl_sonia.png"
-MAGNOLIA = "sheet:kx_lady.png"   # (stand-in till her sheet: PEOPLE_LOOKS.md)
+MAGNOLIA = "sheet:gl_magnolia.png"   # (Jordan's Gemini sheet 12-08)
 ROSE = "sheet:gl_rose.png"
-# Stand-ins till their sheets (PEOPLE_LOOKS.md): League staff, the railway, Ball Guy.
-BEDE, YELL, STAFF = "sheet:gl_bede.png", "sheet:gl_yell_m.png", "sheet:kx_worker_1.png"   # (Bede, Team Yell: Jordan's sheets 12-06)
+# League staff: Jordan's Gemini sheet (12-08); stand-ins till their sheets (PEOPLE_LOOKS.md): the railway, Ball Guy.
+BEDE, YELL, STAFF = "sheet:gl_bede.png", "sheet:gl_yell_m.png", "sheet:gl_league_staff.png"   # (Bede, Team Yell: Jordan's sheets 12-06)
 RAILMAN, BALL_GUY = "sheet:kx_worker_2.png", "sheet:kx_preschooler_m.png"
 BALL = "sheet:b2_item_ball.png"
 # Stand-ins till Jordan's sheets (the file's model -> our look); kx_ = Kalos's fan townsfolk.
@@ -65,7 +65,7 @@ STAND_INS = {
     "tr0138_00_pc": "sheet:kx_nurse.png", "tr0142_00_clerkM": "sheet:kx_clerk.png",
     "tr0035_00_waiter": "sheet:kx_butler.png", "tr0051_00_women": "sheet:kx_stylist.png",
     "tr0048_00_angler": "sheet:kx_fisher.png", "tr0049_00_wondervogel": "sheet:kx_hiker.png",
-    "tr0043_00_breederF": "sheet:gl_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:kx_worker_1.png",
+    "tr0043_00_breederF": "sheet:gl_breeder_f.png", "tr0024_00_leagueStaffM": "sheet:gl_league_staff.png",
     "tr0050_00_backpacker": "sheet:kx_backpacker.png",
     # (12-07, the Centers' last eight: Jordan's Sword / Shield sheets where he has one, else an older game's class - Jordan:
     #  "suitable stand-in overworld trainer classes from older gens")
@@ -2534,7 +2534,7 @@ SW["exits"]["w"], BY["exits"]["u"] = "GALAR_ROUTE_9", "STEAMDRIFT_WAY"
 OS = _base("OUTER_SPIKEMUTH")
 _trainers(OS, [(11, 13, "Music Crew Owen and Andrea", "r")])
 _add(OS, 9, 14, _say("Andrea", "Andrea: We're the Music Crew! Spikemuth's the home of Galar's punk scene!",
-                     _look="sheet:kx_roller_f.png"))
+                     _look="sheet:pt_idol.png"))   # (12-08: Music Crew woman, no Galar/Black 2 sheet -> Gen 4 Idol)
 _ball(OS, 13, 9, "gl_os_scope", {"SCOPE_LENS": 1}, "a Scope Lens")
 OS["hidden"] = {"19,9": "DIRE_HIT", "22,17": "GUARD_SPEC"}
 _add(OS, 22, 13, _say("Police officer", "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot.",
@@ -3085,7 +3085,7 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
 # Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
 # one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
-SHIELBERT, SORDWARD = "sheet:kx_gentleman.png", "sheet:kx_gentleman.png"   # (stand-ins till their sheets)
+SHIELBERT, SORDWARD = "sheet:gl_shielbert.png", "sheet:gl_sordward.png"   # (Jordan's Gemini sheets 12-08)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"
 _mid = lambda m: (len(m["art"][0]) // 2, len(m["art"]) // 2)
@@ -3421,6 +3421,83 @@ def _town_looks(o):
 
 for _m in MAPS.values():
     _town_looks(_m)
+
+
+# 12-08 (Jordan, kanto_handoff/standin_sprites/README.md): a basic class with no Galar art (gl_ walking sheet, sd_ Gen 8
+# portrait) takes Black 2's own class sprite, not a Kalos or older stand-in; Gemini only draws the named people. Walking
+# sheets: kx_ look -> Black 2 overworld sheet (b2_c<n>), a man's / woman's sheet by the first name where it splits; a few
+# by the person's words (Station staff, Chef, Cafe waiter...). Left as they are: the named (they wait for Gemini sheets),
+# and the classes Black 2 has no overworld sheet for (roller-skater) or Galar keeps for one person.
+_B2_NAMED = ("Ball Guy", "Mum", "Honey", "Hop's", "Cara Liss", "Peonia")   # (12-08: the Mayor, the TM seller and Andrea walk on Gen 4 sheets, pt_gentleman / pt_bfsw1 / pt_idol)
+_B2_WALK = {"kx_blackbelt": "c46", "kx_battle_girl": "c47", "kx_woman_1": "c22", "kx_woman": "c26",
+            "kx_preschooler_m": "c153", "kx_preschooler_f": "c154", "kx_gentleman": "c25", "kx_lady": "c29",
+            "kx_man": "c24", "kx_man_1": "c19", "kx_schoolgirl": "c16", "kx_schoolboy": "c12", "kx_hiker": "c64",
+            "kx_clerk": "c75", "kx_butler": "c42", "kx_fisher": "c63", "kx_nurse": "c51", "kx_worker_2": "c71",
+            "kx_stylist": "c96", "kx_backpacker": ("c48", "c49"), "kx_ace_f": "c31", "kx_ace_m": ("c30", "c31"),
+            "kx_hex_maniac": ("c183", "c184"), "kx_fairy_tale_girl": "c84", "kx_ranger_f": "c37", "kx_ranger_m": "c36",
+            "kx_scientist_f": "c74", "kx_scientist_m": "c73", "kx_rising_star_m": "c132", "pt_workman": "c67",
+            "kx_lass": "c15", "kx_beauty": "c17", "pt_policeman": "c72",
+            "kx_swimmer_f": "c39", "kx_swimmer_m": "c38",
+            "kx_artist_m": "c28"}   # (c28: Black 2's Artist - Unova 12-08; old men take c25)   # (Black 2's in-water Swimmers, as Kalos's sea Swimmers)
+_B2_BY_TEXT = (("Station staff", "b2_c71"), ("Chef", "b2_c66"), ("Cafe waiter", "gl_cafemaster"), ("Worker", "b2_c67"),
+               ("Receptionist", "b2_c42"), ("Butler", "b2_c42"), ("Doctor", "gl_doctor_m"), ("Raihan", "gl_raihan"))
+_GYM_WOMEN = {"Leah", "Abigail", "Claire", "Chaka", "Elle", "Camilla", "Aria", "Lynn", "Heather", "Julia", "Lynne",
+              "Annette", "Teresa", "Theodora", "Micah", "Liana", "Wendy", "Kiera", "Priscilla"}
+
+
+def _b2_woman(txt):
+    first = txt.replace("Gym Trainer", "").replace("Ace Trainer", "").strip().split(" ")[0] if txt else ""
+    return first in _GYM_WOMEN or first in _looks.WOMEN_NAMES
+
+
+def _b2_walk(sheet, txt):
+    for word, to in _B2_BY_TEXT:
+        if txt.startswith(word):
+            return to
+    to = _B2_WALK.get(sheet)
+    if isinstance(to, tuple):
+        to = to[1] if _b2_woman(txt) else to[0]
+    return "b2_" + to if to else None
+
+
+# Portraits: the same rule - Galar's own Gen 8 picture where one exists, else Black 2's class (gender by first name).
+_B2_PIC = {"firebreather.png": ("b2_ace_trainer_m.png", "b2_ace_trainer_f.png"), "swimmer_f.png": "sd_swimmerf-gen8.png",
+           "hex_maniac.png": ("b2_psychic_m.png", "b2_psychic_f.png"), "exdy_fairytalegirl.png": "b2_parasol_lady.png",
+           "youngster.png": "sd_youngster-gen8.png", "acetrainer_f.png": "b2_ace_trainer_f.png",
+           "acetrainer_m.png": ("b2_ace_trainer_m.png", "b2_ace_trainer_f.png"), "blackbelt.png": "sd_blackbelt-gen8.png",
+           "battle_girl.png": "b2_battle_girl.png", "sd_battlegirl-gen6.png": "b2_battle_girl.png",
+           "pt_skier_f.png": "b2_ace_trainer_f.png", "pt_skier_m.png": "b2_ace_trainer_m.png",
+           "exdy_backpacker.png": "sd_backpackerf.png", "hiker.png": "sd_hiker-gen8.png", "lass.png": "sd_lass-gen8.png",
+           "roughneck.png": "b2_roughneck.png"}
+_B2_PIC_BY_NAME = {"Chairman Rose": "rose.png", "Oleana": "oleana.png"}
+
+
+def _b2_pass(o):
+    if isinstance(o, dict):
+        lk, txt = o.get("_look"), str(o.get("text") or "")
+        if isinstance(lk, str) and lk.startswith("sheet:") and not txt.startswith(_B2_NAMED):
+            to = _b2_walk(lk[6:-4], txt)
+            if to:
+                o["_look"] = "sheet:%s.png" % to
+        sh = o.get("sheet")
+        if sh in ("kx_man_1.png", "kx_battle_girl.png", "kx_worker_2.png"):   # (scene casts: a young man, a Student, Staff)
+            o["sheet"] = "%s.png" % _b2_walk(sh[:-4], "")
+        spr, name = o.get("sprite"), str(o.get("name") or "")
+        if isinstance(spr, str) and name and ("team" in o or "levels" in o or "class" in o):
+            if name in _B2_PIC_BY_NAME:
+                o["sprite"] = _B2_PIC_BY_NAME[name]
+            elif spr in _B2_PIC:
+                to = _B2_PIC[spr]
+                o["sprite"] = (to[1] if _b2_woman(name.split(" ")[-1]) else to[0]) if isinstance(to, tuple) else to
+        for v in o.values():
+            _b2_pass(v)
+    elif isinstance(o, list):
+        for v in o:
+            _b2_pass(v)
+
+
+for _m in MAPS.values():
+    _b2_pass(_m)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

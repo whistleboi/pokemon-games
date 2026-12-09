@@ -94,6 +94,53 @@ for who, spr in (("Viola", "viola.png"), ("Lass", "exdy_lass.png")):
     img = g.assets.get_trainer_image(spr)
     check(img is not None and img.get_height() == int(g.assets.height * 0.6), f"{who}: the portrait loads at the battle's size")
 
+print("3) every area trainer walks on its own Kalos sheet (hub 12-08: kanto_handoff/standin_sprites/kalos.md)")
+# (the route walker draws a trainer from dungeon_sprites.json trainers_KALOS - by "name:", else by its battle sprite;
+#  without one it stands as its shrunken battle portrait. Jordan 12-08: a basic class Kalos has no sheet for wears Black 2's
+#  (b2_c*: the sea Swimmers, Tourist, Chef, Owner, Rich Boy, Garcon); only named people wait for their own on kalos.md.)
+from src.states.overworld.dungeon import sprite_map as _spm
+_own = _spm(g).get("trainers_KALOS") or {}
+NO_SHEET_YET = set()   # (12-08: Frost Cavern's Hiker Alain is a Hiker - he wore Alain's portrait by his first name)
+_bare, _n, _miss = [], 0, []
+for _k, _a in A.items():
+    if not (isinstance(_a, dict) and _a.get("region") == "KALOS"):
+        continue
+    for _b in battles(_a):
+        _n += 1
+        _sh = _own.get("name:%s" % _b.get("name")) or _own.get(_b["sprite"])
+        if _sh and not os.path.isfile(os.path.join("assets", "dungeon", "characters", _sh)):
+            _miss.append(_sh)
+        if not _sh and _b["sprite"] not in NO_SHEET_YET:
+            _bare.append((_k, _b.get("name"), _b["sprite"]))
+check(_n > 200 and not _bare, f"Kalos: every area trainer has its Kalos walking sheet ({_n}; bare: {len(_bare)} {_bare[:5]})")
+check(not _miss, f"Kalos: every walking sheet named is in assets/dungeon/characters {sorted(set(_miss))[:5]}")
+_sw = [b.get("name") for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a)
+       if b["sprite"].startswith("exdy_swimmer") and not str(_own.get("name:%s" % b.get("name"), "")).startswith("kx_swimmer")]
+check(_sw and [_own.get(s) for s in ("exdy_swimmer_m.png", "exdy_swimmer_f.png")] == ["b2_c38.png", "b2_c39.png"],
+      f"Kalos: the sea Swimmers ({len(_sw)}) swim as Black 2's Swimmers, not X's beach walker")
+_ppl = [(p.get("text"), p.get("_look"), (p.get("event") or {}).get("battle") or {}) for _k, _m in T.items()
+        if isinstance(A.get(_k), dict) and A[_k].get("region") == "KALOS"
+        for _mm in [_m] + list((_m.get("rooms") or {}).values()) for _o in (_mm.get("people") or [])
+        for p in (_o if isinstance(_o, list) else [_o]) if isinstance(p, dict) and isinstance(p.get("event"), dict)]
+_gm = [(lk, b.get("sprite")) for tx, lk, b in _ppl if b.get("class") == "GOURMET"]
+check(len(_gm) == 18 and all(lk == "sheet:b2_c44.png" and s in ("b2_gentleman.png", "b2_socialite.png") for lk, s in _gm),
+      f"Le Nah's Gourmets: Black 2's Gentleman / Socialite, walking and in battle ({len(_gm)})")
+_want = {"Bird Keeper": "sheet:b2_c71.png", "Driver Zach": "sheet:b2_c68.png", "Office Worker Yvon": "sheet:b2_c52.png",
+         "Safety Group Rep": "sheet:b2_c52.png"}
+_got = {tx: lk for tx, lk, b in _ppl if tx in _want}
+check(_got == _want, f"Bird Keeper, Driver, Office Workers walk as Black 2's Pilot, Depot Agent, Clerk {_got}")
+check(all(b.get("sprite") != "b2_lass.png" for tx, lk, b in _ppl), "the Rust Syndicate Grunt fights as X's Punk Guy, not Black 2's Lass")
+# (12-08: Jordan's own Gemini sheets, cut to Gen 5 size by dev/builders/gemini_gen5.py - kanto_handoff/standin_sprites/kalos.md)
+_g5 = {"Rust Syndicate Grunt": "g5_rust_grunt_m.png", "Waiter Rintaro": "g5_rintaro.png"}
+_fig = _spm(g).get("figures") or {}
+check({tx: lk for tx, lk, b in _ppl if tx in _g5} == {k: "sheet:" + v for k, v in _g5.items()}
+      and all(_fig.get("LUMIOSE_CITY:" + k, {}).get("sheet") == v for k, v in _g5.items())
+      and all(os.path.isfile(os.path.join("assets", "dungeon", "characters", v)) for v in _g5.values()),
+      "the Rust Syndicate Grunt and Waiter Rintaro walk on Jordan's Gemini sheets (g5_), in the town table too")
+_ha = [b for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a) if b.get("name") == "Hiker Alain"]
+check(_ha and all(b["sprite"] == "exdy_hiker.png" for b in _ha) and _own.get("exdy_hiker.png") == "kx_hiker.png",
+      "Frost Cavern's Hiker Alain fights and walks as a Hiker, not as Alain")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

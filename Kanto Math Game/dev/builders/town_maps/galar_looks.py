@@ -35,15 +35,16 @@ CLASSES = {
     "MODEL": ("model-gen8", "model-gen8"),
     "SWIMMER": ("swimmer-gen8", "swimmerf-gen8"),
     "MUSICIAN": ("musician-gen8", "musician-gen8"),
-    "DANCER": ("dancer-gen8", "dancer-gen8"),
+    "DANCER": ("b2_dancer.png", "dancer-gen8"),   # (12-08: no Gen 8 man Dancer: Black 2's)
     "POSTMAN": ("postman", "postman"),
     "CABBIE": ("cabbie", "cabbie"),
     "RAIL_STAFF": ("railstaff", "railstaff"),
     "REPORTER": ("reporter-gen8", "reporter-gen8"),
     "INTERVIEWERS": ("reporter-gen8", "reporter-gen8"),
-    "DOJO_STUDENT": ("blackbelt-gen8", "battlegirl-gen6"),
+    "DOJO_STUDENT": ("blackbelt-gen8", "b2_battle_girl.png"),   # (12-08: Black 2's, not X / Y's)
 }
-NAMED = {"Avery": "avery", "Klara": "klara", "Allister": "allister", "Melony": "melony"}   # (Allister and Melony wore
+NAMED = {"Avery": "avery", "Klara": "klara", "Allister": "allister", "Melony": "melony", "Rose": "rose.png",
+         "Oleana": "oleana.png"}   # (Allister and Melony wore
 #  Bea's and Gordie's pictures before: theirs were never there)
 # The borrowed pictures that were women (the stand-ins' own), to keep each trainer's sex when they move to their class's.
 WOMEN = {"acetrainer_f.png", "battle_girl.png", "lass.png", "swimmer_f.png", "exdy_swimmer_f.png", "pt_skier_f.png", "beauty.png",
@@ -54,28 +55,33 @@ WOMEN = {"acetrainer_f.png", "battle_girl.png", "lass.png", "swimmer_f.png", "ex
 WOMEN_NAMES = {"Yvonne", "Georgia", "Sandra", "Jane", "Carla", "Adalyn", "Joanna", "Barbara", "Diane", "Ruth", "Chloe",
                "Debra", "Denise", "Hannah", "Kayleigh", "Mia", "Sunny", "Gabrielle", "Scarlett", "Layla"}
 MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", "Rhys", "Bradley", "Adrian", "Marvin",
-             "Peter", "Graham", "Ronald", "Jacob", "Logan"}
+             "Peter", "Graham", "Ronald", "Jacob", "Logan", "Mathis"}
 
 
 # Each battle sprite's walking sheet on the maps (assets/dungeon_sprites.json "trainers_GALAR", written by
 # dev/builders/galar_portraits.py): Jordan's Sword / Shield sheets (gl_, dev/builders/galar_people.py) where he has one, else
-# the closest older-game trainer class (Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
+# Black 2's own class (Jordan 12-08: Gen 5 for every basic class Galar has no art for; before, the closest older-game
+# trainer class, Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
 # multiregional list of who still needs their own is kanto_handoff/PEOPLE_SHEETS_NEEDED.md).
 WALK = {
-    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "kx_worker_1", "leaguestafff": "kx_worker_1",
-    "pokekid-gen8": "kx_preschooler_m", "pokekidf-gen8": "kx_preschooler_f", "youngster-gen8": "kx_youngster",
-    "lass-gen8": "kx_lass", "schoolkid-gen8": "kx_schoolboy", "schoolkidf-gen8": "kx_schoolgirl", "officeworker": "hg_suit",
-    "officeworkerf": "pt_pcwoman1", "chef": "kx_butler", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",
-    "policeman-gen8": "pt_policeman", "worker-gen8": "pt_workman", "workerf-gen8": "kx_worker_2", "hiker-gen8": "kx_hiker",
-    "pokemonbreeder-gen8": "gl_breeder_m", "pokemonbreederf-gen8": "gl_breeder_f", "artist-gen8": "kx_artist_m",
-    "backpacker-gen8": "kx_backpacker", "backpackerf": "kx_backpacker", "gentleman-gen8": "gl_gentleman",
-    "madame-gen8": "gl_madame", "fisher-gen8": "kx_fisher", "blackbelt-gen8": "kx_blackbelt", "battlegirl-gen6": "kx_battle_girl",
-    "beauty-gen8": "kx_beauty", "model-gen8": "gl_model", "swimmer-gen8": "kx_swimmer_m", "swimmerf-gen8": "kx_swimmer_f",
-    "musician-gen8": "kx_rising_star_m", "dancer-gen8": "gl_dancer_f", "postman": "gl_postman", "cabbie": "kx_man_1",
-    "railstaff": "kx_worker_2", "reporter-gen8": "gl_reporter", "avery": "gl_avery", "klara": "gl_klara",
+    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "gl_league_staff", "leaguestafff": "pt_bfsw1",
+    "pokekid-gen8": "b2_c153", "pokekidf-gen8": "b2_c154", "youngster-gen8": "b2_c11",
+    "lass-gen8": "b2_c15", "schoolkid-gen8": "b2_c12", "schoolkidf-gen8": "b2_c16", "officeworker": "b2_c52",
+    "officeworkerf": "b2_c53", "chef": "b2_c66", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",
+    "policeman-gen8": "b2_c72", "worker-gen8": "b2_c67", "workerf-gen8": "b2_c67", "hiker-gen8": "b2_c64",
+    "pokemonbreeder-gen8": "gl_breeder_m", "pokemonbreederf-gen8": "gl_breeder_f", "artist-gen8": "b2_c28",
+    "backpacker-gen8": "b2_c48", "backpackerf": "b2_c49", "gentleman-gen8": "gl_gentleman",
+    "madame-gen8": "gl_madame", "fisher-gen8": "b2_c63", "blackbelt-gen8": "b2_c46", "battlegirl-gen6": "b2_c47",
+    "beauty-gen8": "b2_c17", "model-gen8": "gl_model", "swimmer-gen8": "b2_c38", "swimmerf-gen8": "b2_c39",
+    "musician-gen8": "b2_c132", "dancer-gen8": "gl_dancer_f", "postman": "gl_postman", "cabbie": "b2_c19",
+    "railstaff": "b2_c71", "reporter-gen8": "gl_reporter", "avery": "gl_avery", "klara": "gl_klara",
     "allister": "gl_allister", "melony": "gl_melony",
 }
-OLDER = {"acetrainer_m.png": "kx_ace_m", "acetrainer_f.png": "kx_ace_f"}   # (the Cup's Challengers, older-game sprites)
+OLDER = {"acetrainer_m.png": "b2_c30", "acetrainer_f.png": "b2_c31",
+         # (12-08: Black 2's own class pictures, galar.py _b2_pass / galar_area_data, walk in Black 2's own sheets)
+         "b2_ace_trainer_m.png": "b2_c30", "b2_ace_trainer_f.png": "b2_c31", "b2_veteran_m.png": "b2_c32",
+         "b2_dancer.png": "b2_c55", "b2_psychic_m.png": "b2_c183", "b2_psychic_f.png": "b2_c184",
+         "b2_parasol_lady.png": "b2_c84", "b2_battle_girl.png": "b2_c47", "b2_roughneck.png": "b2_c372"}   # (the Cup's Challengers, older-game sprites)
 
 
 def pick(cls, name, old):
@@ -109,4 +115,4 @@ def sprites():
 
 
 def picture(name):
-    return "sd_%s.png" % name
+    return name if name.endswith(".png") else "sd_%s.png" % name
