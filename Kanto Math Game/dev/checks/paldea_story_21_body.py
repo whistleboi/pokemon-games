@@ -61,9 +61,9 @@ st = g.current_state
 check(talk(st, "Kieran"), "Kieran asks for a battle")
 fight([(161, 59), (193, 60)], "Kieran (Lv 59-60 after The Way Home)")
 st = town("MOSSUI_TOWN", (8, 10), room="center")
-check(talk(st, "Carmine"), "then Carmine")
-fight([(877, 62), (541, 63), (262, 63), (1013, 64)], "Carmine (Lv 62-64, Sinistcha after The Way Home)")
-check(flags.get("pd_kt_kieran1") and flags.get("pd_kt_carmine2"), "both beaten: you and Kieran are partners")
+check(talk(st, "Carmine"), "then Carmine: the assignment (her second battle is the shack's, before the festival - part 23)")
+settle(100)
+check(flags.get("pd_kt_kieran1") and flags.get("pd_kt_carmine2"), "Kieran beaten: you and Kieran are partners")
 
 print("75) The first signpost: Loyalty Plaza, through Apple Hills; Kitakami's trainers; the bus back")
 _sg = tiles_of("APPLE_HILLS", "!")

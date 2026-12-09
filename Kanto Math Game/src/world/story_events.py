@@ -12,7 +12,7 @@ Each entry is keyed by the button's "target". Fields (all optional):
   gift_item {item: qty} given straight away ("balls" adds Poke Balls)
   gift_pokemon  species id, or {starter id: species id}; a list gives each (Birch's two unpicked starters)
   gift_level    the gift's level (default: the area's wild level)
-  gift_egg  a species: its Egg joins your party (requires room: "party_room")
+  gift_egg  a species (a list: one at random - Jacq's Sinnoh Egg): its Egg joins your party (requires room: "party_room")
   trade     {"want": species, "give": species, "item": held}: your first Pokemon they want, for theirs (same level)
   daily_gift  {"key", "items", "order", "wait"}: one of these a day (in turn, or at random)
   swap      {item: item}: trade the first of these you have for its pair (the Treasure Hunter's Shards), any number of times
@@ -2259,14 +2259,26 @@ EVENTS.update({   # (D1, paldea-2 12-09: The Teal Mask's arrival - the school tr
         "is_boss_battle": True, "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Kieran: I lost... You're really strong. I want to get stronger too."],
                      "player_lost": ["Kieran: I... won? I actually won!"]}}},
-    "kitakami_carmine_2": {"flag": "pd_kt_carmine2", "heal": True, "lines": ["Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"], "battle": {
+    # (D1-C: Kieran at the Dreaded Den - Bulbapedia's Dreaded Den, first visit; Carmine's second battle is the shack's, for
+    #  the festival masks - Mossui Town's page - not the Community Center morning's as D1-A had it)
+    "kitakami_kieran_2": {"flag": "pd_kt_kieran2", "heal": True, "battle": {
+        "name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [60, 193, 162], "levels": [15, 16, 16],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Kieran: ...Still not enough. You're so strong. How do you do it?"],
+                     "player_lost": ["Kieran: I won...! I'm getting stronger!"]}}},
+    "kitakami_kieran_2_strong": {"flag": "pd_kt_kieran2", "heal": True, "battle": {
+        "name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [162, 193, 61], "levels": [62, 62, 66],
+        "is_boss_battle": True, "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Kieran: ...Still not enough. You're so strong. How do you do it?"],
+                     "player_lost": ["Kieran: I won...! I'm getting stronger!"]}}},
+    "kitakami_carmine_3": {"flag": "pd_kt_carmine3", "heal": True, "lines": ["Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"], "battle": {
         "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [877, 541, 262, 1012], "levels": [16, 16, 18, 19],
         "is_boss_battle": True, "rewards": {"balls": 4},
-        "dialogue": {"player_won": ["Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"],
-                     "player_lost": ["Carmine: See? That's how we do it in Kitakami!"]}}},
-    "kitakami_carmine_2_strong": {"flag": "pd_kt_carmine2", "heal": True, "lines": ["Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"], "battle": {
+        "dialogue": {"player_won": ["Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"],
+                     "player_lost": ["Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."]}}},
+    "kitakami_carmine_3_strong": {"flag": "pd_kt_carmine3", "heal": True, "lines": ["Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"], "battle": {
         "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [877, 541, 262, 1013], "levels": [62, 63, 63, 64],
         "is_boss_battle": True, "rewards": {"balls": 6},
-        "dialogue": {"player_won": ["Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"],
-                     "player_lost": ["Carmine: See? That's how we do it in Kitakami!"]}}},
+        "dialogue": {"player_won": ["Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"],
+                     "player_lost": ["Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."]}}},
 })
