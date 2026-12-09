@@ -5651,8 +5651,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sprite("terminal_figure", terminal_figure)
         if item.get("action") == "ARRIVAL":
             return self._trainer_img(item["event"].get("trainer") or {}, facing, frame)
-        if item.get("action") == "MAX_RAID":  # the den's next raid Pokemon, jumbo (Jordan, 11-06)
-            img = self._raid_img()
+        if item.get("action") == "MAX_RAID" and hasattr(self, "roll_raid"):  # the den's next raid Pokemon, jumbo (Jordan, 11-06;
+            img = self._raid_img(item)                                          #  a walker without raids draws it plainly)
             if img is not None:
                 return img
         pid = spec.get("pokemon")
@@ -5680,8 +5680,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     JUMBO = TILE * 2 + 34  # a jumbo Pokemon's height on the map (2 x 2 tiles, standing a little over)
 
-    def _raid_img(self):
-        rolled = self.roll_raid()
+    def _raid_img(self, item=None):
+        rolled = self.roll_raid(item)
         if not rolled:
             return None
         star, pick = rolled

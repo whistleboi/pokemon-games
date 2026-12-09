@@ -569,7 +569,7 @@ class RouteMenu:
         if action == "FRONTIER":  # a Battle Frontier facility's attendant: its streak (src/world/frontier.py)
             return lambda it=item: self.action_frontier(it)
         if action == "MAX_RAID":
-            return self.action_max_raid
+            return lambda it=item: self.action_max_raid(it)   # (the den's own roll: Paldea's crystals, 12-09)
         if action == "SNAG":
             return lambda: self.action_snag_shadow(repeat=bool(item.get("repeat")))
         if action == "BERRY":

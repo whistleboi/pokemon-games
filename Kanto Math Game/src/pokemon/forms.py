@@ -168,7 +168,8 @@ DYNAMAX_HP_MULT = 2
 
 def is_dynamax(pokemon):
     """A Dynamax raid boss, or a Pokemon Dynamaxed in battle (src/pokemon/dynamax.py)."""
-    return bool(getattr(pokemon, "raid_stage", None) or getattr(pokemon, "_dynamax", None))
+    return bool((getattr(pokemon, "raid_stage", None) and getattr(pokemon, "raid_kind", "max") != "tera")   # (Paldea's
+                or getattr(pokemon, "_dynamax", None))   # Tera Raid boss: big, but not Dynamaxed - 12-09)
 
 
 
