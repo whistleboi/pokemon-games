@@ -65,7 +65,7 @@ check(flags.get("pd_kt_festival") and getattr(cur, "area_key", None) == MT and g
 talk_to(MT, "Kieran's house")
 check(flags.get("pd_kt_truth") and "Ogerpon" in heard(), f"Grandpa: the Loyal Three were the villains; the ogre is Ogerpon {said[-3:]}")
 st = town(MT, open_tile(MT))
-check(spot_of(st, "Kieran") is not None, "Kieran by the shop: the last signpost, Paradise Barrens (D2)")
+check(spot_of(st, "Kieran") is not None, "Kieran by the shop: the last signpost, Paradise Barrens (D1-D)")
 gs_write_save(23)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
