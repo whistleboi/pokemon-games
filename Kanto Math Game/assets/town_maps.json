@@ -2695283,7 +2695283,7 @@
       "Andrea: We're the Music Crew! Spikemuth's the home of Galar's punk scene!"
      ]
     },
-    "_look": "sheet:kx_roller_f.png"
+    "_look": "sheet:pt_idol.png"
    },
    {
     "text": "Marnie",
@@ -2707821,7 +2707821,7 @@
       {
        "text": "Battle Tower: TMs",
        "action": "SHOP",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:pt_bfsw1.png",
        "stock": [
         "TM111$100000",
         "TM260$100000",
@@ -2716548,7 +2716548,7 @@
     {
      "text": "Mayor",
      "action": "EVENT",
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "event": {
       "lines": [
        "Mayor: The King's a fairy tale! Real legends don't hide behind statues."
@@ -2716568,7 +2716568,7 @@
        "Mayor: Welcome to Freezington, the coldest village in Galar!"
       ]
      },
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "condition": [
       {
        "any": [
@@ -2717521,7 +2717521,7 @@
          "Mayor: The steed loved a certain vegetable, the old tales say... I can't for the life of me remember which. Try the bookshelf - the fourth book."
         ]
        },
-       "_look": "sheet:kx_ramos.png",
+       "_look": "sheet:pt_gentleman.png",
        "condition": [
         "gl_ct_mayor_bed",
         "not:gl_ct_book"
@@ -2717535,7 +2717535,7 @@
          "Mayor: Good luck with your carrots!"
         ]
        },
-       "_look": "sheet:kx_ramos.png",
+       "_look": "sheet:pt_gentleman.png",
        "condition": [
         "gl_ct_book",
         "not:gl_ct_steed_beat"
@@ -2718557,7 +2718557,7 @@
     "flag": "gl_ct_town",
     "cast": [
      {
-      "sheet": "kx_ramos.png",
+      "sheet": "pt_gentleman.png",
       "from": [
        66,
        182
@@ -2719038,7 +2719038,7 @@
     {
      "text": "Mayor",
      "action": "EVENT",
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "event": {
       "lines": [
        "Mayor: These fields used to feed the whole village... now nothing'll grow. Eh? The King's steed?",
