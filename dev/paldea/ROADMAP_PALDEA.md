@@ -254,7 +254,19 @@ give it; a later batch never needs a place built after it. Area names are the fi
   **Places (Batch 9):** PALDEA_LEAGUE (rooms lobby, elite), PALDEA_LEAGUE_ROOF. **Left out:** night time, flashbacks,
   the dorm return, Arven's lab message; SKIPPED_TO_VERIFY "Batch 9" sections.
 - **Batch 10 - The Way Home:** Zero Gate, Area Zero's descent (Research Stations No. 1-4 with Nemona, Arven, Penny), the
-  Zero Lab, the AI Professor (Sada), the second Koraidon battle, the ending.
+  Zero Lab, the AI Professor (Sada), the second Koraidon battle, the ending. **Built 12-08 (paldea-2, batch10 notes):**
+  Area Zero cut from its own room (a_w23_field) by its collision (paldea_rom_tools/svzero.py, svgrid.field_grid) into
+  three level maps (Jordan 12-08), Bulbapedia's names: the Upper Field (landing, Station 1), the Lower Field (Stations 2
+  and 3, down to the cloud layer) and the Depths (Station 4, the Zero Lab's door). Drop spots (one way down off a
+  ledge) and climb spots (back up, on the ride) join them; paldea.py's _zero_reach walks the three as one from the
+  landing and shuts what it can't reach. The Zero Gate's observatory added to West Three's rim (its lobby, Arven; the
+  lift room; out to the landing). The Zero Lab its own map (the hall; the time machine room by its lift). Story:
+  pd_zero_gate, pd_zero_landing, the three Paradox Pokemon outside Stations 1-3 (pd_zero_st1-3_mon), a lock in each
+  station (pd_zero_lock1-4; the beds heal), the lab door's Paradox Pokemon (pd_zero_lab_open), the AI Professor's talk
+  (pd_zero_lab_talk) and battle (pd_ai_sada), the other Koraidon (pd_zero_koraidon), Arven takes you home to the
+  Director's office (pd_zero_home), Clavell's Master Ball sets beat_paldea_champion: Paldea done. Checks:
+  paldea_story_18. **Places (Batch 10):** PALDEA_AREA_ZERO_UPPER, _LOWER, _DEPTHS (rooms station1-4), PALDEA_ZERO_LAB
+  (room deep); West Three's rooms zero_gate, zero_lift. **Left out:** SKIPPED_TO_VERIFY "Batch 10".
 - **Batch 11 - Post-game:** the Academy Ace Tournament, Gym Leader rematches, the Treasures of Ruin's stakes and shrines,
   the four seas and their islands, Area Zero's Paradox Pokemon open, remaining Tera Raids.
 - **DLC batches** (the update holds them; questions 6): **D1-D2 The Teal Mask** (Kitakami: Mossui Town, Kitakami Road,
