@@ -12,6 +12,7 @@ Every sheet made here is named g5_<who>.png (dungeon.SET_ADULT draws a g5_ adult
   g5_rust_grunt_m.png, g5_rust_grunt_f.png, g5_rintaro.png, g5_alain.png
                                - Kalos's Rust Syndicate grunts (man, woman), Waiter Rintaro and Alain, Jordan's own
                                  Gemini sheets (sources/kalos/gemini/gemini_batch1_1..4)
+  g5_marina.png                - Orange's Marina (Route 57), Jordan's own Gemini sheet (sources/orange_gemini/gemini_marina.png)
 """
 import os
 import sys
@@ -28,7 +29,8 @@ SHEETS = {"g5_james.png": ("kanto_gemini", "gemini_james.png"),
           "g5_rust_grunt_m.png": ("kalos/gemini", "gemini_batch1_1_rust_grunt_m.png"),
           "g5_rust_grunt_f.png": ("kalos/gemini", "gemini_batch1_2_rust_grunt_f.png"),
           "g5_rintaro.png": ("kalos/gemini", "gemini_batch1_3_rintaro.png"),
-          "g5_alain.png": ("kalos/gemini", "gemini_batch1_4_alain.png")}
+          "g5_alain.png": ("kalos/gemini", "gemini_batch1_4_alain.png"),
+          "g5_marina.png": ("orange_gemini", "gemini_marina.png")}
 
 
 def _mask(cell, dark=95, gap=3):
