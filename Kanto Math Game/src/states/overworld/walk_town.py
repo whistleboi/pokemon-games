@@ -2816,8 +2816,9 @@ class WalkTownState(TownWalkUps, CityState):
             if (id(sc), getattr(self, "room", None)) not in memo:   # (per room: the Gym's three floors share one scene)
                 near = lambda a, b: float(lift[b][a]) / k + float(cam.get("base") or 0.0) if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
                 _ts = [(a, b) for b in range(self.h) for a in range(self.w) if self.rows[b][a] != "#" or (a, b) in self.people]
+                _sea = "o~x" + "".join(((getattr(self, "town_map", None) or {}).get("surf_exits") or ()) if isinstance(getattr(self, "town_map", None), dict) else ())
                 memo[(id(sc), getattr(self, "room", None))] = sc.walk_heights(_ts, near, high=[t for t in _ts if self._art_char(t) in "|;"],
-                                                                                  low=[t for t in _ts if self._art_char(t) in "o~x"])   # (a bridge's deck, the water: 11-22)
+                                                                                  low=[t for t in _ts if self._art_char(t) in _sea])   # (a bridge's deck, the water: 11-22; 12-09 a map's sea ways out are water too - Paldea's coast, else its baked heights didn't match and were worked out again, minutes on Casseroya)
                 _tm0 = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
                 _wh = (((_tm0.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm0) or {}).get("walk_h")
                 if _wh:   # (a map's "walk_h" {"x,y": height}: tiles walked at their own height - a stage on stilts and its

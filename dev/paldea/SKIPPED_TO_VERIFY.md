@@ -306,3 +306,16 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Empty rooms: the Academy's School Store and Schoolyard, and Nemona's house. Sign-up lines point at a front desk with no one at it.
   - Old menu-era exits remain in STORY_PROGRESSION route menus: West Three, Glaseado and Dalizapa list Asado Desert and Porto Marinada, and Los Platos's TRAVEL row points at SOUTH_PROVINCE_AREA_3.
   - Route 1's old on_enter Arven battle needs met_nemona, which nothing sets: menu-era, unused on the walked map.
+
+## Batch 11 (paldea-2, 12-09): the post-game
+- The seas (Jordan's coastal ring, 300 m out from the coast and the islands, in twelve 30-degree pieces):
+  - Three specks of sea beyond the band are left off.
+  - Porto Marinada's 9 tiles of harbour mouth stay shut. West Sea 1 meets the port on land and over West Two's water beside it.
+  - Sea levels come from each sea's biggest coastal neighbour. The file's own sea levels were not read.
+  - The seas have no trainers or hidden items yet, and none of the DLC people (Kitakami and the Terarium share coordinates).
+- Gym Inspections and the Academy Ace Tournament (as in Scarlet):
+  - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
+  - The ace's Tera type is from Bulbapedia for the Leaders, Nemona, Clavell, Geeta, Hassel, Arven and Penny. The teachers' aces use their own first type.
+  - Post-game levels follow the player's cap (levels.postgame_trainers), not the file's Lv65-80.
+  - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
+  - The front desk's receptionist uses the Gym clerk's look.

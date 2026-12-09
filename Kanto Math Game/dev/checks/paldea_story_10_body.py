@@ -64,6 +64,8 @@ for area in B7:
         if t not in seen:
             seen |= walk_from(st, t)
     for ch, tiles in ex.items():
+        if ch in (_tm[area].get("surf_exits") or ()):   # (12-09, Batch 11: a way out to the sea is swum - paldea_story_19)
+            continue
         hit = any((x + dx, y + dy) in seen for (x, y) in tiles for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
         check(hit, f"{area}: from '{first}' ({_tm[area]['exits'][first]}) you walk to '{ch}' ({_tm[area]['exits'][ch]})")
     shot("p32_" + area.lower())
