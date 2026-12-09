@@ -341,14 +341,26 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The raids open once you have the Tera Orb (pd_tera_orb). The star odds are Scarlet's own five rows, but the story points I tied them to are unverified: start, 3 badges, 7 badges, the Champion, and the Ace Tournament (with 10% 6-star added there).
   - Forms: Paldean Tauros as 2055 Combat / 2056 Blaze / 2057 Aqua (assumed order) and Paldean Wooper as 2058. Other forms (Lycanroc, Indeedee, Oinkologne, Toxtricity, Tatsugiri, Shellos/Gastrodon, Maushold) use their base species.
   - Not made: the raid's shields, the cheers, the time limit, Tera Shards and reward items, and the boss's set moves. A raid boss has double HP like a Max Raid. It is not Dynamaxed (forms.is_dynamax skips raid_kind 'tera'), but it still gets the Max Raid's three computer teammates.
-- walk_paldea.py was rewritten for the walked maps (Checks' ask). Kitakami's five walked maps are in it from D1-A, reached by the bus. Kitakami's D1-B maps and the Terarium are left out until they are built; check both at the end.
+- walk_paldea.py was rewritten for the walked maps (Checks' ask). All 16 of Kitakami's walked maps are in it (D1-A and D1-B), reached by the bus. The Terarium is left out until it is built; check it at the end.
 - D1 part A (The Teal Mask's arrival; Jordan's 12-map cut, paldea2/d1/D1A_BLOCKOUT.md):
-  - Not walked yet (D1-B): Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods. The walked maps' edges lead into their old menu areas until then.
+  - (Done in D1-B: Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods are walked.)
   - Moved off the menu until D1-C / D2: the menu Ogerpon boss (Kitakami Road), the Okidogi boss (Reveler's Road), the Loyalty Plaza menu area (no way in now; its plaza is on Apple Hills), Perrin (Mossui) and O'Nare (Apple Hills).
   - The Kitakami trainers' "Ogre Clan" spots (sp_trainer_01..07) are left out until D1-C's story.
   - Not riding during the arrival (Scarlet takes your ride away till the night) is not done.
-  - Wild levels: one level per route, with no after-ending band. Reveler's Road uses the whole-Kitakami pool for now; per-version pools come with D1-B.
-  - Balls and hidden items wait for D1-B.
+  - Wild levels: one level per route, with no after-ending band. (D1-B: Reveler's Road has its own pool now, and every area's pool is per version.)
+  - (D1-B: balls and hidden items placed.)
   - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
   - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
   - The bus back stands on Kitakami Road after Carmine's second battle, and Briar offers the trip again in the Entrance Hall. Scarlet uses its own map's fly points; check that this matches.
+- D1 part B (all of Kitakami walked: Jordan's 12 maps + the four caves):
+  - Kitakami's mountain is models standing on the ground, with its caves inside them. svgrid.cave_floor (Kitakami only) now takes a cave's floor from its own cave models (ground_un_dlc1_areaNN_cave*, common_cave*, *_inside*), wherever it lies against the height map. Check the four caves in game: Dreaded Den has only 19 walkable tiles, and Chilling Waterhead's pools are floor, not water.
+  - Oni's Maw: 621 of its floor tiles were also Oni Mountain's open-air maw. They stay on Oni Mountain; the cave keeps the rest and its pockets no mouth reaches are shut. Check its 6 mouths and the walk between the maw and the cave.
+  - Oni Mountain's cave comes in two pieces: a 30-tile chamber by Infernal Pass (its 3 mouths) and the main 677-tile floor (to Oni's Maw and Oni Mountain). The climb between them may be missing from the walk grid. Floor scraps under 10 tiles were shut along with their mouths (Oni's Maw had 1-3-tile scraps). Check against Scarlet.
+  - Cave mouths were found from the geometry (a cave tile and an outdoor tile at most 4 m apart and within 2 m of height), not from the file's cave-entrance triggers. Check each against Scarlet.
+  - Water: the export found no water on any Kitakami map (water 0), so rivers, lakes and the Crystal Pool are walked as ground. No surfing and no water Pokemon split. Check against Scarlet.
+  - Kitakami Wilds: 20,861 tiles had no ground in the 3D scene (the Timeless Woods' canopy?). They are shut by _shut_holes. Check the woods in game.
+  - Wild Pokemon: from the saved Bulbapedia pages, all biomes summed per species and version. Forms use their base species (Oricorio Sensu, Lycanroc Midnight). The Timeless Woods page has no wild table, so Kitakami Wilds uses its own page. Oni Mountain's cave uses the Oni Mountain page's Cave rows.
+  - Levels: one level per area, from the before-ending band (Kitakami Wilds 34; its "50-53" rows left out). No after-ending band yet.
+  - The 25 small caves are not walk-in hollows of their own; their Pokemon are in their area's pool (as Area Zero's caves were). Check that this is what Jordan meant by "walk-in hollows".
+  - Items: 631 of the file's 661 balls are placed. Skipped: evolution stones, Tera Shards and the teacups (not in our game, as in Paldea's batches), plus a few balls no walked map holds. 1,863 hidden items are placed; some spots' (area, biome) has no table. The su1 hidden table pairing was read off the file by hand (cache/hidden_biome_su1.json, shifted by one row: first row area 1 prairie).
+  - The menu story taken off these areas waits for D1-C: Carmine on Oni Mountain, Kieran at Dreaded Den and Paradise Barrens, the Munkidori and Fezandipiti bosses, and the Ogre Clan menu trainers. The old entries are saved in paldea2/d1/menu_entries_before_d1b.json. KITAKAMI_LOYALTY_PLAZA's menu entry is still there, unreachable (Pecharunt, D2).

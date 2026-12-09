@@ -2937,20 +2937,106 @@ for _key in RAID_AREAS:
 # Community Center -> Kieran, then Carmine -> the first signpost (Loyalty Plaza). Kitakami's trainers:
 # kitakami_content.json, each with Scarlet's two teams (before / after The Way Home = beat_paldea_champion).
 K1_KEYS = {"MOSSUI_TOWN": "MOSSUI_TOWN", "KITAKAMI_HALL": "KITAKAMI_HALL", "KITAKAMI_ROAD": "KITAKAMI",
-           "APPLE_HILLS": "APPLE_HILLS", "REVELERS_ROAD": "KITAKAMI_REVELERS_ROAD"}
-K_LATER = {"INFERNAL_PASS": "INFERNAL_PASS", "ONI_MOUNTAIN": "ONI_MOUNTAIN", "WISTFUL_FIELDS": "WISTFUL_FIELDS",
+           "APPLE_HILLS": "APPLE_HILLS", "REVELERS_ROAD": "KITAKAMI_REVELERS_ROAD",
+           # D1 part B (12-09): the rest of Kitakami walked - Infernal Pass (with Crystal Pool), Oni Mountain, Wistful
+           # Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, Kitakami Wilds (with Timeless Woods) - each
+           # under its menu-era key; and the four caves as drawn, Paldea's cave maps (CAVE_MAPS: joined only at their mouths)
+           "INFERNAL_PASS": "INFERNAL_PASS", "ONI_MOUNTAIN": "ONI_MOUNTAIN", "WISTFUL_FIELDS": "WISTFUL_FIELDS",
            "MOSSFELL_CONFLUENCE": "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE": "FELLHORN_GORGE",
-           "PARADISE_BARRENS": "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_WILDS": "KITAKAMI_TIMELESS_WOODS"}   # (D1-B: their menu areas till then)
+           "PARADISE_BARRENS": "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_WILDS": "KITAKAMI_TIMELESS_WOODS",
+           "ONI_MOUNTAIN_CAVE": "ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD": "CHILLING_WATERHEAD", "ONIS_MAW": "ONIS_MAW",
+           "DREADED_DEN": "DREADED_DEN"}
+K_CAVES = ("ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
+CAVE_MAPS += K_CAVES
 KEYS.update(K1_KEYS)
 OUTSIDE += tuple(K1_KEYS)
 NEW_MAPS += tuple(K1_KEYS)
 K1 = {k: _base(k) for k in K1_KEYS}
-K1_SEAMS = _seams({**K1, **{k: _base(k) for k in K_LATER}})
-for _m in K1.values():
-    for _ch, _to in list(_m["exits"].items()):
-        if _to in K_LATER:
-            _m["exits"][_ch] = K_LATER[_to]
+for _k, _m in K1.items():   # (D1-B: every walked tile the live scene covers - Kitakami Wilds' export left 20,861 bare)
+    _shut_holes(_k, _m)
+for _k in K_CAVES:   # (a cave's dark: what is past its walls clears to the cave's dark, as Paldea's caves)
+    K1[_k]["fog3d"] = dict(CAVE_FOG)
+    K1[_k]["theme"] = "cave"
+K1_SEAMS = _seams(K1)
 _pocket_seams(K1)
+
+
+def _cave_mouths(caves, outs, most=6):
+    """D1-B: Kitakami's caves are walked inside the mountain's models (paldea_rom_tools svgrid.cave_floor, su1), all
+    tunnel, so _seams joins none. Where a cave's floor is also an outdoor map's (Oni's Maw's open-air maw, 621 tiles):
+    the outdoor map keeps it, the cave's tile shut. Then a mouth (_mouth) wherever a cave tile and an outdoor tile at
+    most 4 m apart lie within 2 m of height - the best one per 20 m patch, `most` a cave."""
+    out = {}
+    for k in outs:
+        h = _walk_h(k)
+        for y, r in enumerate(K1[k]["art"]):
+            for x, c in enumerate(r):
+                if c in OPEN:
+                    cx, cz = _cell(k, x, y)
+                    out.setdefault((cx, cz), []).append((k, x, y, float(h[y, x])))
+    made = {}
+    for cv in caves:
+        m, h = K1[cv], _walk_h(cv)
+        dup = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r)
+               if c in OPEN and any(abs(oh - float(h[y, x])) <= 1.0 for _k, _x, _y, oh in out.get(_cell(cv, x, y), ()))]
+        if len(dup) > 50:   # (a few shared tiles are a mouth itself - Chilling Waterhead's 7: kept, the mouth made there)
+            for x, y in dup:
+                m["art"][y][x] = "c"
+        best = {}
+        for y, r in enumerate(m["art"]):
+            for x, c in enumerate(r):
+                if c not in OPEN:
+                    continue
+                cx, cz = _cell(cv, x, y)
+                for dx in range(-2, 3):
+                    for dz in range(-2, 3):
+                        for k, ox, oy, oh in out.get((cx + dx, cz + dz), ()):
+                            dh = abs(oh - float(h[y, x]))
+                            if dh <= 1.0 and K1[k]["art"][oy][ox] in OPEN:
+                                pk = (k, (cx + dx) // 10, (cz + dz) // 10)
+                                sc = abs(dx) + abs(dz) + dh
+                                if pk not in best or sc < best[pk][0]:
+                                    best[pk] = (sc, k, (ox, oy), (x, y))
+        made[cv] = []
+        used = set()
+        for sc, k, at_o, at_c in sorted(best.values()):
+            if len(made[cv]) >= most or at_c in used or any(abs(at_c[0] - u[0]) + abs(at_c[1] - u[1]) < 6 for u in used):
+                continue
+            if K1[k]["art"][at_o[1]][at_o[0]] not in OPEN or m["art"][at_c[1]][at_c[0]] not in OPEN:
+                continue
+            _mouth(k, K1[k], at_o, cv, m, at_c)
+            used.add(at_c)
+            made[cv].append((k, at_o, at_c))
+    return made
+
+
+K_MOUTHS = _cave_mouths(K_CAVES, [k for k in K1 if k not in K_CAVES])
+for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cut off by the maw it gave the mountain - and
+    _m = K1[_k]      #  any scrap under 10 tiles, its mouth with it: shut, so its balls stand on floor you can walk to)
+    _art = _m["art"]
+    _piece = {}
+    for _y0, _r0 in enumerate(_art):
+        for _x0, _c0 in enumerate(_r0):
+            if (_x0, _y0) in _piece or not (_c0 in OPEN or _c0 in _m["exits"]):
+                continue
+            _got, _todo = [(_x0, _y0)], [(_x0, _y0)]
+            _piece[(_x0, _y0)] = 1
+            while _todo:
+                _x, _y = _todo.pop()
+                for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    _n = (_x + _dx, _y + _dy)
+                    if (_n not in _piece and 0 <= _n[1] < len(_art) and 0 <= _n[0] < len(_art[0])
+                            and (_art[_n[1]][_n[0]] in OPEN or _art[_n[1]][_n[0]] in _m["exits"])):
+                        _piece[_n] = 1
+                        _got.append(_n)
+                        _todo.append(_n)
+            if len(_got) < 10 or not any(_art[_y][_x] in _m["exits"] for _x, _y in _got):
+                for _x, _y in _got:
+                    _art[_y][_x] = "c"
+                    _m["edge_to"].pop("%d,%d" % (_x, _y), None)
+    _left = {c for r in _art for c in r}
+    for _ch in [c for c in _m["exits"] if c not in _left]:
+        del _m["exits"][_ch]
 MT, KR, AH, KH, RR = (K1[k] for k in ("MOSSUI_TOWN", "KITAKAMI_ROAD", "APPLE_HILLS", "KITAKAMI_HALL", "REVELERS_ROAD"))
 _kl = iter(LETTERS)
 _door(MT, *_door_of("MOSSUI_TOWN", "MOSSUI_COMMUNITY_CENTER"), "house", "center", _kl)
@@ -3045,7 +3131,16 @@ for _t in _KCON["trainers"]:
                           "done": ["%s: %s" % (_t["name"], _l["after"])]}})
     _add(_m, _x, _y, _opts)
     _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
-MAPS.update({K1_KEYS[_k]: _v for _k, _v in K1.items()})   # (D1-A)
+# D1-B: Kitakami's item balls and hidden items, from the file (kitakami_content.json: the item scene, the su1 hidden stream)
+for _b in _KCON.get("balls", []):
+    _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
+    _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
+    _bm = K1[_b["map"]]
+    _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
+for _h in _KCON.get("hidden", []):
+    _hm = K1[_h["map"]]
+    _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
+MAPS.update({K1_KEYS[_k]: _v for _k, _v in K1.items()})   # (D1-A, D1-B)
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
