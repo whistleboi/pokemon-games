@@ -1320,7 +1320,7 @@ _PADDOCK = {
              condition=["al_ride_stoutland"])],
     1: [{"text": "Pokemon Breeder Wesley", "action": "EVENT", "_look": "sheet:kx_breeder_m.png", "condition": ["not:al_paddock_tauros"],
          "event": {"lines": ["Wesley: My Tauros wants a fight - and so do I! Let's go!"], "flag": "al_paddock_tauros",
-                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "pt_breeder_m.png", [128], [15], None,
+                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "b2_breeder.png", [128], [15], None,
                                          "Wesley: Whoa! You tamed that charge! Take this Scope Lens."),
                                   rewards={"balls": 2, "SCOPE_LENS": 1})}},
         _say("Pokemon Breeder Wesley", "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits.",
@@ -1859,7 +1859,7 @@ _rooms_out(KONIKONI_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in 
 _shut(KONIKONI_CITY, _rect(0, 72, 65, 91) + _rect(58, 0, 65, 71))   # (Route 9's ground: south of the seam, east of 113)
 KONIKONI_CITY["split"] = True   # (Lighthouse Point, behind a ledge line: reached from Diglett's Tunnel's west branch)
 _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 36), _town_trainer(
-    "Office Worker Dugal", "OFFICE_WORKER", "sm_gentleman_gen7.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
+    "Office Worker Dugal", "OFFICE_WORKER", "b2_clerk_m.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
     "Dugal: My Clamperl! I should get back to the office...", "Dugal: Konikoni's market is the best on Akala, I swear."))
 _items(KONIKONI_CITY, "KONIKONI_CITY", "konikoni")
 
@@ -3234,7 +3234,7 @@ _LK_TRAINERS = {
                 ("Ace Trainer Kailee", "ACE_TRAINER", "sm_acetrainerf_gen7.png", "sheet:kx_rising_star_f.png", [756, 36], [51, 52], {}),
                 ("Veteran Alonsa", "VETERAN", "sm_veteran_gen7.png", "sheet:kx_veteran_m.png", [108, 706], [52, 52],
                  {"108": ["POWER-WHIP", "ROLLOUT", "CHIP-AWAY"], "706": ["AQUA-TAIL", "POWER-WHIP", "OUTRAGE"]}),
-                ("Worker Ovid", "WORKER", "sm_janitor_gen7.png", "sheet:kx_worker_1.png", [369], [50], {})],
+                ("Worker Ovid", "WORKER", "b2_worker.png", "sheet:kx_worker_1.png", [369], [50], {})],
     "r204": [("Black Belt Allon", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [619, 68], [51, 51], {}),
              ("Black Belt Eimar", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [760], [51], {}),
              ("Black Belt Craig", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [740], [51], {}),
@@ -4522,8 +4522,8 @@ _add_person(_bed, *_open_near("CASTLE_339", 7, 9), [{"text": "Lillie", "action":
 _add_person(_bed, *_open_near("CASTLE_339", 9, 6), _rr_sided(
     "al_rr_ghetsis", "sheet:b2_c301.png",   # (Black 2's own Ghetsis, as at Unova's Giant Chasm)
     ["Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"],
-    _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
-    _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
+    _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
+    _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
     "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open.",
     cond=["al_rr_cyrus", "al_rr_lysandre"]))
 _mir = _open_near("CASTLE_339", 9, 3)

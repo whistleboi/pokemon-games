@@ -628,7 +628,7 @@
     {
      "name": "Backpacker Darnell",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       352
      ],
@@ -1521,7 +1521,7 @@
     {
      "name": "Backpacker Graeme",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       287
      ],
@@ -1645,7 +1645,7 @@
     {
      "name": "Street Thug Blair",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       261,
       318
@@ -2174,7 +2174,7 @@
     {
      "name": "Backpacker Emory",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       276
      ],
@@ -2206,7 +2206,7 @@
     {
      "name": "Backpacker Deon",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       264
      ],
@@ -2519,7 +2519,7 @@
     {
      "name": "Street Thug Jaylin",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       262
      ],
@@ -2845,7 +2845,7 @@
     {
      "name": "Teammates Tyra & Ivy",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       315,
       184
@@ -4283,7 +4283,7 @@
     {
      "name": "Street Thug Gomez",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       332
      ],
@@ -4635,7 +4635,7 @@
     {
      "name": "Teammates Kate & Joy",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       327,
       289
@@ -4904,7 +4904,7 @@
     {
      "name": "Street Thug Hannibal",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       342
      ],
@@ -5475,7 +5475,7 @@
     {
      "name": "Teammates Kim & Iris",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "em_tp_20.png",
      "team": [
       334,
       323
@@ -6436,7 +6436,7 @@
     {
      "name": "Backpacker Grayson",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_backpacker_m.png",
      "team": [
       203
      ],
@@ -7600,7 +7600,7 @@
     {
      "name": "Street Thug Regan",
      "class": "PKMN_TRAINER",
-     "sprite": "em_tp_3.png",
+     "sprite": "b2_roughneck.png",
      "team": [
       229,
       275

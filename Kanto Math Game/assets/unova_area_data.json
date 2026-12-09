@@ -2448,7 +2448,7 @@
         {
           "name": "Artist Gough",
           "class": "ARTIST",
-          "sprite": "pt_artist.png",
+          "sprite": "w1_artist.png",
           "team": [
             192
           ],
@@ -4242,7 +4242,7 @@
         {
           "name": "Swimmer F Arissa",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             594
           ],
@@ -4257,7 +4257,7 @@
         {
           "name": "Swimmer M Matt",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             458
           ],
@@ -4272,7 +4272,7 @@
         {
           "name": "Swimmer M Bart",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             550
           ],
@@ -4287,7 +4287,7 @@
         {
           "name": "Swimmer F Mitzi",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             363,
             320
@@ -4304,7 +4304,7 @@
         {
           "name": "Swimmer M Tim",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             364
           ],
@@ -5326,7 +5326,7 @@
         {
           "name": "Cyclist Jeremiah",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_m.png",
+          "sprite": "w1_cyclist_m.png",
           "team": [
             523
           ],
@@ -5341,7 +5341,7 @@
         {
           "name": "Cyclist Adelaide",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_f.png",
+          "sprite": "w1_cyclist_f.png",
           "team": [
             521
           ],
@@ -9651,7 +9651,7 @@
           },
           "name": "Twins Lia & Lily",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             191,
             191
@@ -14284,7 +14284,7 @@
         {
           "name": "Artist Horton",
           "class": "ARTIST",
-          "sprite": "pt_artist.png",
+          "sprite": "w1_artist.png",
           "team": [
             561
           ],
@@ -29268,7 +29268,7 @@
         {
           "name": "Pokemon Breeder Ethel",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             353,
             300,
@@ -29647,7 +29647,7 @@
         {
           "name": "Twins Emy & Lin",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             311,
             312
@@ -29701,7 +29701,7 @@
         {
           "name": "Artist Zach",
           "class": "ARTIST",
-          "sprite": "pt_artist.png",
+          "sprite": "w1_artist.png",
           "team": [
             323
           ],
@@ -30409,7 +30409,7 @@
         {
           "name": "Swimmer F Rebecca",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             90,
             170,
@@ -30428,7 +30428,7 @@
         {
           "name": "Swimmer M Matt",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             320,
             320
@@ -30445,7 +30445,7 @@
         {
           "name": "Swimmer F Tyra",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             86,
             594
@@ -30462,7 +30462,7 @@
         {
           "name": "Swimmer M Bart",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             120,
             278,
@@ -30481,7 +30481,7 @@
         {
           "name": "Swimmer F Larissa",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             222
           ],
@@ -30496,7 +30496,7 @@
         {
           "name": "Swimmer M Tim",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             195,
             55
@@ -32623,7 +32623,7 @@
         {
           "name": "Cyclist Hector",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_m.png",
+          "sprite": "w1_cyclist_m.png",
           "team": [
             544,
             544
@@ -32640,7 +32640,7 @@
         {
           "name": "Cyclist Krissa",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_f.png",
+          "sprite": "w1_cyclist_f.png",
           "team": [
             580,
             510
@@ -33382,7 +33382,7 @@
         {
           "name": "Swimmer M Wright",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             550,
             550,
@@ -33420,7 +33420,7 @@
         {
           "name": "Swimmer M Berke",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             592,
             516
@@ -33437,7 +33437,7 @@
         {
           "name": "Swimmer F Joyce",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             594
           ],
@@ -33452,7 +33452,7 @@
         {
           "name": "Swimmer F Caroline",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             580,
             592
@@ -45749,7 +45749,7 @@
         {
           "name": "Twins Mayo & May",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             540,
             540
@@ -46339,7 +46339,7 @@
         {
           "name": "Twins Ally & Amy",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             311,
             312
@@ -54209,7 +54209,7 @@
         {
           "name": "Twins Rae & Ula",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             333,
             333
@@ -61270,7 +61270,7 @@
         {
           "name": "Pokemon Breeder Adelaide",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             504,
             506,
@@ -62502,7 +62502,7 @@
         {
           "name": "Pokemon Breeder Irene",
           "class": "POKEMON_BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             529,
             183
@@ -62755,7 +62755,7 @@
           },
           "name": "Twins Tara & Val",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             546,
             548
@@ -63368,7 +63368,7 @@
         {
           "name": "Artist Horton",
           "class": "ARTIST",
-          "sprite": "pt_artist.png",
+          "sprite": "w1_artist.png",
           "team": [
             561
           ],
@@ -63967,7 +63967,7 @@
         {
           "name": "Pokemon Breeder April",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             572,
             585
@@ -66282,7 +66282,7 @@
         {
           "name": "Twins Sola & Ana",
           "class": "TWINS",
-          "sprite": "twins.png",
+          "sprite": "b2_twins.png",
           "team": [
             335,
             336
@@ -68945,7 +68945,7 @@
         {
           "name": "Pokemon Breeder Magnolia",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             587,
             334
@@ -71589,7 +71589,7 @@
         {
           "name": "Cyclist Krissa",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_f.png",
+          "sprite": "w1_cyclist_f.png",
           "team": [
             544
           ],
@@ -71604,7 +71604,7 @@
         {
           "name": "Cyclist Hector",
           "class": "CYCLIST",
-          "sprite": "pt_cyclist_m.png",
+          "sprite": "w1_cyclist_m.png",
           "team": [
             520
           ],
@@ -72094,7 +72094,7 @@
         {
           "name": "Swimmer F Ruth",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             366,
             90
@@ -72111,7 +72111,7 @@
         {
           "name": "Swimmer M Wright",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             318,
             319
@@ -72128,7 +72128,7 @@
         {
           "name": "Swimmer M Jeffery",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             72,
             367
@@ -72145,7 +72145,7 @@
         {
           "name": "Swimmer F Dara",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             170,
             368
@@ -73061,7 +73061,7 @@
         {
           "name": "Swimmer F Kaoru",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             223,
             223
@@ -73078,7 +73078,7 @@
         {
           "name": "Swimmer M Kyle",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             278,
             278
@@ -73095,7 +73095,7 @@
         {
           "name": "Swimmer M Harold",
           "class": "SWIMMER_M",
-          "sprite": "swimmer_m.png",
+          "sprite": "b2_swimmer_m.png",
           "team": [
             224
           ],
@@ -73110,7 +73110,7 @@
         {
           "name": "Swimmer F Desiree",
           "class": "SWIMMER_F",
-          "sprite": "swimmer_f.png",
+          "sprite": "b2_swimmer_f.png",
           "team": [
             321
           ],

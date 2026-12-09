@@ -1695,4 +1695,13 @@ _mon_wrong, _ = ls_mons(BUILT, _tm, rule="none_beside")
 check(_seen_tr > 100 and not _wrong, f"Orange: every Swimmer is in the water and every other trainer on land ({_seen_tr} looked at) {_wrong[:6]}")
 check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out on the sea {_mon_wrong[:6]}")
 
+# ---------------------------------------------------------------- 34. classes 5.7 never draws walk as Black 2's own (12-08, Jordan)
+# Rule in kanto_handoff/standin_sprites/README.md: a basic class with no sheet of the region's own uses Black 2's
+# class sheet. Ace Trainer M/F, Scientist, Beauty; PokeManiac, the woman grunt and Gamer have no Black 2 class.
+_dsp = json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
+_b2 = {"fr_cooltrainer_m.png": "b2_c30.png", "fr_cooltrainer_f.png": "b2_c31.png", "fr_scientist.png": "b2_c73.png",
+       "fr_beauty.png": "b2_c303.png"}
+check(all(_dsp.get(_k) == _v and os.path.exists(os.path.join("assets", "dungeon", "characters", _v)) for _k, _v in _b2.items()),
+      f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets ({ {_k: _dsp.get(_k) for _k in _b2} })")
+
 print(f"##### {len(fails)} failures")
