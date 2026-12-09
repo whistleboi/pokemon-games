@@ -63,7 +63,8 @@ def map_reach(start):
     return seen
 
 
-ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY")}   # (the ending's way home: the lab's lift up to the Academy)
+ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY"), ("KITAKAMI_HALL", "MOSSUI_TOWN")}   # (the ending's way home: the lab's lift up to the Academy;
+#  D1-C: home to bed after the Mask Festival, with Kieran)
 _got = map_reach(S)
 _kt = [k for k in KITAKAMI if k in WALKED]
 print("   OK" if len(_kt) == len(KITAKAMI) and set(_kt) <= _got else "   FAIL", f"Kitakami's {len(KITAKAMI)} walked maps, by the bus ({len(_kt)}, {sorted(set(_kt) - _got)})")

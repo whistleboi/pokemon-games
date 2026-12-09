@@ -670,7 +670,11 @@ def _run_story_event(state, key, check, show):
             ev = dict(ev, gift_egg=_sp)
     if ev.get("gift_egg"):  # an Egg to hatch on your travels (Lavaridge's old woman: Wynaut, as in the games)
         from src.pokemon import breeding
-        breeding.gift_egg(game, ev["gift_egg"])
+        _sp = ev["gift_egg"]
+        if isinstance(_sp, list):   # (one of these at random: Jacq's Egg in Kitakami, a Sinnoh first partner)
+            import random as _rnd
+            _sp = _rnd.choice(_sp)
+        breeding.gift_egg(game, _sp)
         lines.append(f"{game.player_name} received an Egg!")
     gift = story_events.gift_for_starter(ev.get("gift_pokemon"), _region_starter_id(game))
     if gift:
