@@ -156,6 +156,7 @@ def _plane(cell):
 def gemini(path, out, dark=95, gap=3):
     import numpy as np
     from PIL import Image
+    from gemini_gen5 import snap, palette
     a = np.asarray(Image.open(path).convert("RGB")).astype(float)
     assert a.shape[:2] == (1024, 1024), (path, a.shape)
     frames = {}
@@ -177,7 +178,7 @@ def gemini(path, out, dark=95, gap=3):
                 size = np.bincount(lab.ravel())[1:]
                 fg = np.isin(lab, [i + 1 for i, s in enumerate(size) if s >= size.max() * 0.03])
             alpha = fg.reshape(64, 4, 64, 4).mean(axis=(1, 3)) >= 0.5
-            col = np.asarray(Image.fromarray(cell.astype(np.uint8)).resize((64, 64), Image.BOX))
+            col = snap(cell, fg, 64, 64).astype(np.uint8)   # (12-09: each pixel its block's middle, not a blend - gemini_gen5.snap)
             frames[r, c] = (col, alpha)
     sheet = np.zeros((256, 256, 4), np.uint8)
     for r in range(4):
@@ -191,7 +192,7 @@ def gemini(path, out, dark=95, gap=3):
             blk = np.dstack([col, al * 255]).astype(np.uint8)
             blk = np.roll(blk, 62 - np.nonzero(al.any(1))[0].max(), axis=0)
             sheet[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64] = blk
-    Image.fromarray(sheet).save(out)
+    Image.fromarray(palette(sheet)).save(out)   # (near shades merged, a dark rim: gemini_gen5.palette)
 
 
 def plain(src, out):

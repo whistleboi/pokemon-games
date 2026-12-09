@@ -1,0 +1,10 @@
+{
+ "_about": "Team Star's bosses Giacomo, Mela, Atticus, Ortega, Eri: Jordan's Gemini sets, split into 4x4 sheets by paldea_gemini.cut_sources (which then calls gen5 itself)",
+ "sheets": {
+  "g5_giacomo.png": "paldea/gemini/gemini_giacomo.png",
+  "g5_mela.png": "paldea/gemini/gemini_mela.png",
+  "g5_atticus.png": "paldea/gemini/gemini_atticus.png",
+  "g5_ortega.png": "paldea/gemini/gemini_ortega.png",
+  "g5_eri.png": "paldea/gemini/gemini_eri.png"
+ }
+}
