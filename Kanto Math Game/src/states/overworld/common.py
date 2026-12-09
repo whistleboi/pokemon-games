@@ -1509,7 +1509,8 @@ def _run_quiz(state, ev, lines, show, done=None):
                 return
             right.append(v == q["right"])
             ask(i + 1)
-        game.change_state(PickListState(game, state, q["q"], [(o, k) for k, o in enumerate(q["options"])], chose))
+        game.change_state(PickListState(game, state, _fill_names(game, q["q"]),   # (names filled: Paldea's {academy}, 12-09)
+                                        [(_fill_names(game, o), k) for k, o in enumerate(q["options"])], chose))
 
     say = getattr(state, "show_message", None) or getattr(state, "show_dialogue", None)
     if lines and say:

@@ -2000,7 +2000,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_rika_interview": {"quiz_flag": "pd_interview", "must_be_right": True,
                               "lines": ["Rika: Welcome to the Pokemon League. I'm Rika - I'll be running your interview today.",
                                         "Rika: Just a few questions about your journey. Relax!"],
-                              "quiz": [{"q": "Which school do you attend?", "options": ["Naranja Academy", "Uva Academy", "Mesagoza Prep"], "right": 0},
+                              "quiz": [{"q": "Which school do you attend?", "options": ["{academy}", "Mesagoza Prep", "Levincia Tech"], "right": 0},   # (your side's: Naranja / Uva)
                                        {"q": "Whose Gym is in Cascarrafa?", "options": ["Katy's", "Kofu's", "Iono's"], "right": 1},
                                        {"q": "What was the test at Medali's Gym?", "options": ["Order the secret menu", "Roll a giant olive", "Ride down a snow slope"], "right": 0},
                                        {"q": "Which Gym Leader uses Ice-type Pokemon?", "options": ["Tulip", "Larry", "Grusha"], "right": 2},
@@ -2100,8 +2100,10 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                   "Penny: If you ever need a hand - with anything - just ask. I owe you."],
                         "gift_item": {"TM169": 1}},
     # ---- Batch 10 (paldea-2 12-08): The Way Home - the Zero Gate, Area Zero's four Research Stations, the Zero Lab, the
-    # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero page, IGN's The Way Home). The Paradox
-    # Pokemon fights are single battles (Scarlet: multi battles beside Nemona / Penny / Arven - skip list).
+    # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero and Zero Lab pages, IGN's The Way Home). The
+    # Paradox Pokemon fights are single battles (Scarlet: multi battles beside Nemona / Penny / Arven - skip list). Each
+    # side its own (12-09, the encyclopedia: Jordan 12-06, both versions' stories): Scarlet's ancient Paradox Pokemon, Sada
+    # and Koraidon; Violet's (the "_v" events, same flags) future ones, Turo and Miraidon.
     "paldea_zero_gate": {"flag": "pd_zero_gate",   # (the Zero Gate's lobby: Arven, once all three paths are done)
                          "lines": ["Arven: You made it. This is the Zero Gate - the only way down into Area Zero.",
                                    "Arven: The Professor sent a message. They need help, at the very bottom of the crater.",
@@ -2126,15 +2128,31 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "dialogue": {"player_won": ["The Scream Tail bounded away into the grass.",
                                     "Penny: That... wasn't any Jigglypuff I've ever seen."],
                      "player_lost": ["Penny: Let's back off and heal. Then try again."]}}},
+    "paldea_zero_ironbundle": {"flag": "pd_zero_st2_mon", "heal": True, "battle": {   # (Violet: outside Station No. 2)
+        "name": "Iron Bundle", "class": "POKEMON", "sprite": "mon:991", "team": [991], "levels": [62], "rewards": {"balls": 2},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["The Iron Bundle skidded away across the grass.",
+                                    "Penny: That... wasn't any Delibird I've ever seen."],
+                     "player_lost": ["Penny: Let's back off and heal. Then try again."]}}},
     "paldea_zero_lock2": {"flag": "pd_zero_lock2",   # (inside Station No. 2: the second lock; the Scarlet Book)
                           "lines": ["You pressed the button. The second lock opened.",
-                                    "Arven: ...This is the Scarlet Book. The one from my childhood. The Professor's notes are in it.",
+                                    "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
                                     "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
                                     "Professor: Station No. 3 is to the east, near the cloud layer."]},
+    "paldea_zero_lock2_v": {"flag": "pd_zero_lock2",   # (Violet: the Violet Book)
+                            "lines": ["You pressed the button. The second lock opened.",
+                                      "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
+                                      "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
+                                      "Professor: Station No. 3 is to the east, near the cloud layer."]},
     "paldea_zero_greattusk": {"flag": "pd_zero_st3_mon", "heal": True, "battle": {   # (outside Research Station No. 3)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [62], "rewards": {"balls": 2},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["The Great Tusk thundered off past the station!", "Nemona: Phew! That one hit hard!"],
+                     "player_lost": ["Nemona: Ow... let's heal up and go again!"]}}},
+    "paldea_zero_irontreads": {"flag": "pd_zero_st3_mon", "heal": True, "battle": {   # (Violet: outside Station No. 3)
+        "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [62], "rewards": {"balls": 2},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["The Iron Treads rolled off past the station!", "Nemona: Phew! That one hit hard!"],
                      "player_lost": ["Nemona: Ow... let's heal up and go again!"]}}},
     "paldea_zero_lock3": {"flag": "pd_zero_lock3",   # (inside Station No. 3)
                           "lines": ["You pressed the button. The third lock opened.",
@@ -2149,28 +2167,55 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                     "Nemona: Go on, get inside! We'll hold them off out here!",
                                     "Arven: Go! The Professor's waiting!"],
                      "player_lost": ["Penny: There's too many! Heal up - we'll go again together."]}}},
+    "paldea_zero_lab_door_v": {"flag": "pd_zero_lab_open", "heal": True, "battle": {   # (Violet: Iron Treads, Iron Hands, Iron Jugulis)
+        "name": "Paradox Pokemon", "class": "POKEMON", "sprite": "mon:990", "team": [990, 992, 993], "levels": [64, 64, 64],
+        "rewards": {"balls": 5}, "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["The Paradox Pokemon fell back - but more are coming!",
+                                    "Nemona: Go on, get inside! We'll hold them off out here!",
+                                    "Arven: Go! The Professor's waiting!"],
+                     "player_lost": ["Penny: There's too many! Heal up - we'll go again together."]}}},
     "paldea_ai_sada_talk": {"flag": "pd_zero_lab_talk",   # (the Zero Lab's hall: the Professor - an AI)
                             "lines": ["Professor: You came. Thank you. ...I owe you the truth.",
-                                      "Professor: I am not the Professor. I'm an AI - a robot the Professor built. The real Professor is gone.",
+                                      "Professor: I am not {professor}. I'm an AI - a robot {professor} built. The real one is gone.",
                                       "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
-                                      "Professor: Bring the Scarlet Book. Take the lift down - I'll meet you there."]},
+                                      "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."]},
     "paldea_ai_sada": {"flag": "pd_ai_sada", "heal": True,   # (the time machine room: the book on the pedestal, then the battle)
                        "lines": ["You placed the Scarlet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
-        "name": "AI Professor Sada", "class": "BOSS", "sprite": "sada.png", "team": [988, 989, 985, 987, 986, 1005],
+        "name": "AI Professor Sada", "class": "BOSS", "sprite": "sada.png", "team": [988, 985, 986, 987, 989, 1005],
         "levels": [66, 66, 66, 66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Professor: ...Thank you. Now - wait. Something's wrong.",
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
-    "paldea_zero_koraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (the other Koraidon - your own fights it)
-                             "lines": ["A second Koraidon roared down from the machine - the one that hurt the Professor long ago.",
-                                       "Your Koraidon stepped forward. Its Tera Orb began to glow..."], "battle": {
-        "name": "Koraidon", "class": "POKEMON", "sprite": "mon:1007", "team": [1007], "levels": [66], "tera": ["FIGHTING"],
+    "paldea_ai_turo": {"flag": "pd_ai_sada", "heal": True,   # (Violet: AI Turo, the future Paradox team - Bulbapedia's Zero Lab)
+                       "lines": ["You placed the Violet Book on the pedestal. The machine began to shut down -",
+                                 "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
+                                 "Professor: Please - defeat me."], "battle": {
+        "name": "AI Professor Turo", "class": "BOSS", "sprite": "b2_scientist_m.png", "team": [994, 991, 992, 993, 995, 1006],
+        "levels": [66, 66, 66, 66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 10},
+        "dialogue": {"player_won": ["Professor: ...Thank you. Now - wait. Something's wrong.",
+                                    "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
+                     "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
+    "paldea_zero_koraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (the other {legend} - your own fights it; Lv 72,
+                             "lines": ["A second {legend} roared down from the machine - the one from long ago.",   # Bulbapedia's
+                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {   # Zero Lab)
+        "name": "Koraidon", "class": "POKEMON", "sprite": "mon:1007", "team": [1007], "levels": [72],
         "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
-        "dialogue": {"player_won": ["The other Koraidon fell. The Paradise Protection Protocol shut off.",
-                                    "Professor: The machine can't stop while I'm part of it. So I'll go - to the past, with it.",
-                                    "Professor: Take care of each other. And of Koraidon. ...Goodbye.",
+        "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
+                                    "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+                                    "Professor: Take care of each other. And of {legend}. ...Goodbye.",
+                                    "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
+                                    "...You all took the long way home, to Mesagoza."],
+                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
+    "paldea_zero_miraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (Violet: the other Miraidon)
+                             "lines": ["A second {legend} roared down from the machine - the one from long ago.",
+                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {
+        "name": "Miraidon", "class": "POKEMON", "sprite": "mon:1008", "team": [1008], "levels": [72],
+        "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
+                                    "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
+                                    "Professor: Take care of each other. And of {legend}. ...Goodbye.",
                                     "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
                                     "...You all took the long way home, to Mesagoza."],
                      "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
@@ -2178,6 +2223,6 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                             "lines": ["Clavell: Welcome back - all of you. I've heard everything. You did something remarkable.",
                                       "Clavell: Please take this. A Master Ball - for the one who saved Paldea.",
                                       "Nemona: And now that that's over... let's have a battle tournament! Students AND teachers!",
-                                      "Geeta: An excellent idea. And Champion - inspect the Gyms for me again, would you?"],
+                                      "Clavell: An excellent idea. And Geeta would like you to inspect the Gyms again, Champion."],
                             "gift_item": {"MASTER_BALL": 1}},
 })
