@@ -2397608,7 +2397608,7 @@
      {
       "text": "Waiter Rintaro",
       "action": "EVENT",
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:g5_rintaro.png",
       "condition": [
        "world:kalos_story:za_mode",
        "za_lida"
@@ -2399056,7 +2399056,7 @@
      {
       "text": "Rust Syndicate Grunt",
       "action": "EVENT",
-      "_look": "sheet:kx_punk_m.png",
+      "_look": "sheet:g5_rust_grunt_m.png",
       "condition": [
        "world:kalos_story:za_mode",
        "za_mm19"
