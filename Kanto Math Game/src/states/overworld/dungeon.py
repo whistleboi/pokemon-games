@@ -47,6 +47,7 @@ Headless (the check suites) the old route screen stays, unless game.dungeon_rout
 import json
 import math
 import os
+from src.core.sprite_paths import char_sheet, in_chars  # (a sheet found in characters/ or a folder under it)
 import random
 import weakref
 
@@ -195,7 +196,7 @@ def region_sheet_paths(game, names, shiny=False):
     form only one region drew (a Shadow form, an island variant) keeps that look wherever it follows you - and only then
     the next, plainer name."""
     assets = getattr(game.assets, "assets_dir", None) or "assets"
-    base, chars = os.path.join(assets, "dungeon", "followers"), os.path.join(assets, "dungeon", "characters")
+    base = os.path.join(assets, "dungeon", "followers")
     own = {r: d for r, d in (sprite_map(game).get("region_followers") or {}).items() if isinstance(d, dict)}
     try:
         here = str(game.story_manager.get_current_region() or "").upper()
@@ -206,9 +207,9 @@ def region_sheet_paths(game, names, shiny=False):
         if shiny:
             out.append(os.path.join(base, "shiny", f"{n}.png"))
         if (own.get(here) or {}).get(n):
-            out.append(os.path.join(chars, own[here][n]))
+            out.append(char_sheet(assets, own[here][n]))
         out.append(os.path.join(base, f"{n}.png"))
-        out += [os.path.join(chars, d[n]) for r, d in sorted(own.items()) if r != here and d.get(n)]
+        out += [char_sheet(assets, d[n]) for r, d in sorted(own.items()) if r != here and d.get(n)]
     return list(dict.fromkeys(out))
 
 
@@ -5296,7 +5297,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 players = sprite_map(self.game).get("players") or {}
                 sheet = players.get("male") or next(iter(v for v in players.values() if isinstance(v, str)), None)
                 if sheet:
-                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", sheet))
+                    img = pygame.image.load(char_sheet(self.game, sheet))
                     cell = img.subsurface((0, 0, img.get_width() // 4, img.get_height() // 4))
                     h = cell.get_bounding_rect().h or cell.get_height()
                     self._t_scale = max(1, round((TILE + 22) / max(1, h)))
@@ -5335,7 +5336,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                             b = img.subsurface((c * cw, r * ch, cw, ch)).get_bounding_rect()
                             if b.w and b.h:
                                 box = b if box is None else box.union(b)
-                    own = os.path.dirname(os.path.abspath(path)) == os.path.abspath(os.path.join(getattr(self.game.assets, "assets_dir", None) or "assets", "dungeon", "characters"))
+                    own = in_chars(self.game, path)
                     ref = next((r for pre, r in SET_ADULT if os.path.basename(path).startswith(pre)), None) if own else None
                     return img, cw, ch, box, (PERSON_H / ref if ref else None)
             return None
@@ -5389,7 +5390,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sprite(("sheet_pair", sheet, facing, col, frame, height, scale), make_pair)
 
         def make():
-            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", sheet)).convert_alpha()
+            img = pygame.image.load(char_sheet(self.game, sheet)).convert_alpha()
             cw, ch = img.get_width() // 4, img.get_height() // 4
             cell = img.subsurface(((frame if col is None else col) * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
             box = cell.get_bounding_rect()
@@ -5438,9 +5439,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """The Surfing Pikachu's board (Jordan's sheet, pikachu_surf.png) and Pikachu alone (pikachu_surf_top.png), cut
         and scaled the same way so the two lie exactly on each other."""
         def make():
-            d = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
-            full = pygame.image.load(os.path.join(d, "pikachu_surf.png")).convert_alpha()
-            top = pygame.image.load(os.path.join(d, "pikachu_surf_top.png")).convert_alpha()
+            full = pygame.image.load(char_sheet(self.game, "pikachu_surf.png")).convert_alpha()
+            top = pygame.image.load(char_sheet(self.game, "pikachu_surf_top.png")).convert_alpha()
             cw, ch = full.get_width() // 4, full.get_height() // 4
             cell = pygame.Rect(col * cw, FACING_ROW.get(self.facing, 0) * ch, cw, ch)
             box = full.subsurface(cell).get_bounding_rect().move(cell.topleft)
@@ -5498,7 +5498,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if char not in ("brendan", "may"):
             return None
         name = f"em_acro_{char}.png"
-        return name if os.path.exists(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", name)) else None
+        return name if os.path.exists(char_sheet(self.game, name)) else None
 
     def _player_extra(self, kind):
         """Your trainer's own sheet of a kind (dungeon_sprites.json "player_extra": bike, surf, fish, field, dive, run;
@@ -5517,14 +5517,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         big = 1 if isinstance(ent, str) else int(ent.get("scale", 1))   # (a sheet drawn at half the walking sheet's pixel size: FireRed's frames beside Journeys' Red)
 
         def make():
-            d = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
-            img = pygame.image.load(os.path.join(d, name)).convert_alpha()
+            img = pygame.image.load(char_sheet(self.game, name)).convert_alpha()
             players = sprite_map(self.game).get("players") or {}
             char = str(getattr(self.game, "player_character", "") or "red").lower()
             walk = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
             k = 2
             if walk:   # (the walking sheet's scale, as _sheet_frame works it out: the same size of pixel)
-                w_img = pygame.image.load(os.path.join(d, walk))
+                w_img = pygame.image.load(char_sheet(self.game, walk))
                 w_box = w_img.subsurface((0, 0, w_img.get_width() // 4, w_img.get_height() // 4)).get_bounding_rect()
                 k = person_scale(walk, w_img.get_width() // 4, w_img.get_height() // 4) or max(1, round((TILE + 22) / max(1, w_box.h)))   # (as the
                 # walking frames are scaled: a known set's people at PERSON_H, 11-23)
