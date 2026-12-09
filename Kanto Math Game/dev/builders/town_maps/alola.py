@@ -195,7 +195,7 @@ def _edge(m, side, area):
 # three Pokemon chase it off; Kukui lets you pick one; Hau battles you at Iki Town's stairs; the kahuna is away, so up
 # Mahalo Trail: Lillie, Nebby and the Spearow on Plank Bridge, the fall, Tapu Koko, the Sparkling Stone; back in Iki
 # Town Hala comes home, Kukui gives the Pokedex; home to Mom. Flags sm_*; story events src/world/story_events.py.
-MOM, KUKUI, HAU, HALA, LILLIE = "pm_mom.png", "al_kukui.png", "al_hau.png", "al_hala.png", "al_lillie.png"
+MOM, KUKUI, HAU, HALA, LILLIE = "b2_mom.png", "al_kukui.png", "al_hau.png", "al_hala.png", "al_lillie.png"
 STARTED = "received_starter_alola"
 HOME_MOM = [
     _say("Mom", "Alola! Our very first morning in our new home. Go on out and explore, sweetie!",
