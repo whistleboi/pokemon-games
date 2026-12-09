@@ -3,6 +3,7 @@
 #   bash dev/checks/run.sh rides
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 import os as _os
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from src.states.overworld import PlayState as _PS
 from src.states.overworld import dungeon as _dn
 from src.world import rides as _rides
@@ -10,7 +11,7 @@ from src.world import rides as _rides
 print("1) the ride sheets, and you on each one, every way")
 _bad = [n for n in _rides.SEATS if not _os.path.isfile("assets/dungeon/rides/%s.png" % n)]
 check(not _bad, f"a walking sheet for every ride ({len(_rides.SEATS)}; missing {_bad})")
-_pl = pygame.image.load("assets/dungeon/characters/pt_hero.png").convert_alpha()
+_pl = pygame.image.load(char_sheet("assets", "pt_hero.png")).convert_alpha()
 _hidden = []
 import numpy as _np
 for n in _rides.SEATS:

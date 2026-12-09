@@ -13,6 +13,8 @@ import json
 import os
 import struct
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -104,7 +106,7 @@ def main():
                     continue
                 key = UT._slug(UT._clean(t["class"])).replace("pokemon_", "").upper()
                 f = "b2_c%d.png" % p.get("sprite", 0)
-                if key not in looks and os.path.isfile(os.path.join(sheets, f)):
+                if key not in looks and os.path.isfile(char_at(sheets, f)):
                     looks[key] = "sheet:" + f
     out["looks"] = looks
     json.dump(out, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

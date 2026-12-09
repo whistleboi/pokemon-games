@@ -7,15 +7,17 @@ as clean domes over the head, each garment on one shade ramp. Writes assets/dung
 import os
 import subprocess
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from PIL import Image
 
 NAMES = {'grunt_m': 'g5_star_grunt_m', 'grunt_f': 'g5_star_grunt_f', 'jacq': 'g5_jacq', 'dendra': 'g5_dendra'}
 if len(sys.argv) < 2:
     for _w, _f in NAMES.items():
-        subprocess.check_call([sys.executable, __file__, _w, os.path.join('assets', 'dungeon', 'characters', _f + '.png')])
+        subprocess.check_call([sys.executable, __file__, _w, char_at(os.path.join('assets', 'dungeon', 'characters'), _f + '.png')])
     sys.exit()
 WHO, OUT = sys.argv[1], sys.argv[2]
-BASE = 'assets/dungeon/characters/b2_%s.png'
+BASE = os.path.join('assets', 'dungeon', 'characters')   # (read through char_at: a b2_ sheet wherever it is under characters/)
 
 
 def hx(s):
@@ -163,7 +165,7 @@ def put(im, pts):
 
 
 if WHO == 'grunt_m':
-    im = Image.open(BASE % 'c73').convert('RGBA')
+    im = Image.open(char_at(BASE, 'b2_c73.png')).convert('RGBA')
     skin = {'ffd5bd': 'f0c4a0', 'eebd9c': 'd8a47c', 'd59c73': 'b47c54', '7b4a31': '6e3e22'}
     hair = {'182031': '1e1612', '39414a': '3a2c24', '5a6a7b': '574236', '626a7b': '1e1612'}
     shirt = {'d5d5e6': 'd6e4f4', '9c94bd': '9cb2d0', '626a7b': '62789a', 'ffffff': 'f2f8ff',
@@ -184,7 +186,7 @@ if WHO == 'grunt_m':
     im.save(OUT)
 
 elif WHO == 'grunt_f':
-    im = Image.open(BASE % 'c26').convert('RGBA')
+    im = Image.open(char_at(BASE, 'b2_c26.png')).convert('RGBA')
     skin = {'ffd5bd': 'f4ccac', 'd59c73': 'c8946c', '7b4a31': '7a4428'}
     hair = {'834a52': '3a2a22', '523939': '1e1612', 'b4626a': '5a4434', '392010': '1e1612'}
     shirt = {'ac7394': 'ececf2', '7b415a': 'b4b4c4', '392010': '8a8a9c',
@@ -202,7 +204,7 @@ elif WHO == 'grunt_f':
     im.save(OUT)
 
 elif WHO == 'jacq':
-    im = Image.open(BASE % 'c73').convert('RGBA')
+    im = Image.open(char_at(BASE, 'b2_c73.png')).convert('RGBA')
     skin = {'ffd5bd': 'd9a070', 'eebd9c': 'c08454', 'd59c73': 'a46a40', '7b4a31': '6a3a20'}
     hair = {'182031': '2c1c50', '39414a': '573c94', '5a6a7b': 'b8a0e6', '626a7b': '000000'}
     coat = {'d5d5e6': 'e0ecf2', '9c94bd': 'a6bccb', '626a7b': '6c8296', 'ffffff': 'f6fafc'}
@@ -234,7 +236,7 @@ elif WHO == 'jacq':
     im.save(OUT)
 
 elif WHO == 'dendra':
-    im = Image.open(BASE % 'c47').convert('RGBA')
+    im = Image.open(char_at(BASE, 'b2_c47.png')).convert('RGBA')
     hair = {'313131': '262848', '181818': '14142a', '525252': '3c3e6a', '7b7b7b': '5a5c90'}
     suit = {'7b2031': '232328', 'ee4a6a': '55555e', 'b4314a': '3a3a42', 'ffffff': 'f0c020',
             'acbdd5': 'b08c18', '9c6a29': 'f0c020', 'ac8320': 'ffe060'}

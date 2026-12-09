@@ -13,6 +13,9 @@ colour of the background keeps its pixels).
 """
 import os
 from collections import Counter
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -158,7 +161,7 @@ def main():
     bad = []
     for name, f in ZENDER.items():
         try:
-            zender(os.path.join(src, f), os.path.join(out, "al_%s.png" % name))
+            zender(os.path.join(src, f), char_at(out, "al_%s.png" % name))
         except ValueError as e:
             bad.append(str(e))
     print("wrote %d sheets%s" % (len(ZENDER) - len(bad), ("; failed: " + "; ".join(bad)) if bad else ""))

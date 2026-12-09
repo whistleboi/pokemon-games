@@ -13,6 +13,9 @@ import colorsys
 import os
 
 from PIL import Image
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -140,8 +143,8 @@ def make(name):
     base_n, donor_n, hair = WARDENS[name][:3]
     coat = WARDENS[name][3] if len(WARDENS[name]) > 3 else None
     chin = WARDENS[name][4] if len(WARDENS[name]) > 4 else CHIN   # (a child's hair reaches lower: Sabi's own line)
-    base = Image.open(os.path.join(CH, "hi_%s.png" % base_n)).convert("RGBA")
-    donor = Image.open(os.path.join(CH, "hi_%s.png" % donor_n)).convert("RGBA") if donor_n else None
+    base = Image.open(char_at(CH, "hi_%s.png" % base_n)).convert("RGBA")
+    donor = Image.open(char_at(CH, "hi_%s.png" % donor_n)).convert("RGBA") if donor_n else None
     out = base.copy()
     for row in range(4):
         for col in range(4):
@@ -201,7 +204,7 @@ def make(name):
                             out.putpixel((cx + x, cy + y), (int(r * 255), int(g * 255), int(b * 255), p[3]))
     if name in PIGTAILS:
         _pigtails(out, name)
-    out.save(os.path.join(CH, "hi_%s.png" % name))
+    out.save(char_at(CH, "hi_%s.png" % name))
 
 
 def main():

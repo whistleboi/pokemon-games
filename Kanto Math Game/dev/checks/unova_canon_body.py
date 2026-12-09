@@ -5,6 +5,7 @@
 # It only reads the game's data. Glue after harness_head.py:
 #   bash dev/checks/run.sh unova_canon
 import contextlib as _cl
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 import importlib.util as _u
 import io as _io
 import json
@@ -84,7 +85,7 @@ _pool = [t for v in _sp.values() for t in v.get("trainer_pool") or []]
 _shrunk = sorted({t["sprite"] for t in _pool if t["sprite"] not in _own and "name:" + t["name"] not in _own
                   and t["sprite"] not in _TO_DRAW_SHEET})
 check(len(_pool) > 500 and not _shrunk, f"every route trainer walks as Black 2 draws them ({len(_pool)} trainers; shrunk portraits: {_shrunk[:8]})")
-_sheets = sorted({v for v in _own.values() if not os.path.isfile(os.path.join("assets", "dungeon", "characters", v))})
+_sheets = sorted({v for v in _own.values() if not os.path.isfile(char_sheet("assets", v))})
 check(not _sheets, f"every trainers_UNOVA sheet is a file we have (missing: {_sheets[:8]})")
 
 for f_ in fails:

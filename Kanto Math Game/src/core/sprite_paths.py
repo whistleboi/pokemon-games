@@ -55,3 +55,13 @@ def in_chars(where, path):
     """True if `path` is a sheet in the characters folder or a folder under it."""
     root = os.path.abspath(char_dir(where))
     return os.path.abspath(path).startswith(root + os.sep)
+
+
+def char_at(folder, name):
+    """os.path.join(folder, name), except when `folder` is a characters folder: then the sheet wherever it is under it
+    (char_sheet). For the dev builders and checks, which kept a characters-folder variable: reading or rewriting a sheet
+    finds it where it is; a new sheet is written straight in characters/ (Sprites branch, 12-09)."""
+    full = os.path.abspath(folder)
+    if os.path.normcase(full).endswith(os.path.normcase(os.path.join("dungeon", "characters"))):
+        return char_sheet(os.path.dirname(os.path.dirname(full)), name)
+    return os.path.join(folder, name)
