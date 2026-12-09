@@ -1,0 +1,16 @@
+{
+ "_about": "Alola's Team Rainbow Rocket (grunts and the six bosses), Professor Burnet, Ryuki, Reporter Rita: Jordan's own Gemini sheets (12-09)",
+ "sheets": {
+  "g5_rr_grunt_m.png": "alola/gemini/gemini_rr_grunt_m.png",
+  "g5_rr_grunt_f.png": "alola/gemini/gemini_rr_grunt_f.png",
+  "g5_rr_giovanni.png": "alola/gemini/gemini_rr_giovanni.png",
+  "g5_rr_maxie.png": "alola/gemini/gemini_rr_maxie.png",
+  "g5_rr_archie.png": "alola/gemini/gemini_rr_archie.png",
+  "g5_rr_cyrus.png": "alola/gemini/gemini_rr_cyrus.png",
+  "g5_rr_lysandre.png": "alola/gemini/gemini_rr_lysandre.png",
+  "g5_rr_ghetsis.png": "alola/gemini/gemini_rr_ghetsis.png",
+  "g5_burnet.png": "alola/gemini/gemini_burnet.png",
+  "g5_ryuki.png": "alola/gemini/gemini_ryuki.png",
+  "g5_rita.png": "alola/gemini/gemini_rita.png"
+ }
+}

@@ -1907,7 +1907,7 @@ _items(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", "outskirts_akala")
 RUINS_OF_LIFE = route("RUINS_OF_LIFE", {}, exits={301: ("e", "AKALA_OUTSKIRTS")})
 _people(RUINS_OF_LIFE, "RUINS_OF_LIFE", {
     1: _say("Professor Burnet", "Burnet: Lillie got a little lost looking for these ruins - I brought her along. Good luck "
-            "with the grand trial!", _look="sheet:hg_middlewoman1.png"),
+            "with the grand trial!", _look="sheet:g5_burnet.png"),
     3: [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}],
     4: [{"text": "Kahuna Olivia", "action": "EVENT", "_look": _OLIVIA, "condition": ["al_plumeria", "not:" + AKALA_DONE],
          "event": {"lines": ["Olivia: Sorry about the change of plans - Tapu Lele called me here to tidy up the ruins.",
@@ -4374,7 +4374,7 @@ _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", 24, 68), [
 _RR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_rr_teams.json"), encoding="utf-8"))
 RR_START, RR_DONE = "al_rr_start", "al_rr_done"
 _SUN15 = "world:alola_story:version_sun"
-_ROCKET_M, _ROCKET_F = "sheet:hg_rocketm.png", "sheet:hg_rocketw.png"
+_ROCKET_M, _ROCKET_F = "sheet:g5_rr_grunt_m.png", "sheet:g5_rr_grunt_f.png"   # (Jordan's Gemini sheets, 12-09: dev/builders/gemini_gen5.py)
 
 
 def _rr(tid, name, cls, sprite, **kw):
@@ -4476,17 +4476,17 @@ for _w, _zs in _CHAINS.items():
 
 # ---- the leaders
 _LEAD = {
-    "a": ("al_rr_archie", "sheet:orre_trainer_teamaqua_boss.png",
+    "a": ("al_rr_archie", "sheet:g5_rr_archie.png",
           ["Archie: In my world I flooded everything with Kyogre's power - the perfect world for Pokemon of the sea! Shall I show you?"],
           _rr(541, "Team Aqua Archie", "AQUA_LEADER", "archie.png", is_boss_battle=True), None, "Archie: Bwahaha... another world, another loss."),
-    "b": ("al_rr_maxie", "sheet:orre_trainer_team_mahma_boss.png",
+    "b": ("al_rr_maxie", "sheet:g5_rr_maxie.png",
           ["Maxie: With Groudon I expanded the land of my world. An ideal world... and still, here I am. Come."],
           _rr(580, "Team Magma Maxie", "MAGMA_LEADER", "maxie.png", is_boss_battle=True), None, "Maxie: Fuhahaha... remarkable."),
-    "c": ("al_rr_cyrus", "sheet:pt_gingaboss.png",
+    "c": ("al_rr_cyrus", "sheet:g5_rr_cyrus.png",
           ["Cyrus: I erased spirit from my world with the power of time and space. You will be erased the same way."],
           _rr(542, "Team Galactic Cyrus", "GALACTIC_BOSS", "cyrus.png", is_boss_battle=True),
           _rr(543, "Team Galactic Cyrus", "GALACTIC_BOSS", "cyrus.png", is_boss_battle=True), "Cyrus: ...Take the Galactic Key. It means nothing to me now."),
-    "d": ("al_rr_lysandre", "sheet:kx_lysandre.png",
+    "d": ("al_rr_lysandre", "sheet:g5_rr_lysandre.png",
           ["Lysandre: Two buttons. One fires the ultimate weapon. Choose - it changes nothing. The weapon wakes either way!"],
           _rr(572, "Team Flare Lysandre", "FLARE_BOSS", "lysandre.png", is_boss_battle=True),
           _rr(573, "Team Flare Lysandre", "FLARE_BOSS", "lysandre.png", is_boss_battle=True), "Lysandre: ...Press the other button. Stop it."),
@@ -4520,7 +4520,7 @@ _bar(_hall, [_hall_d[305], _hall_d[306]], ["al_rr_archie", "al_rr_maxie"],
 _bed = _RRR["bedroom"]
 _add_person(_bed, *_open_near("CASTLE_339", 7, 9), [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}])
 _add_person(_bed, *_open_near("CASTLE_339", 9, 6), _rr_sided(
-    "al_rr_ghetsis", "sheet:b2_c301.png",   # (Black 2's own Ghetsis, as at Unova's Giant Chasm)
+    "al_rr_ghetsis", "sheet:g5_rr_ghetsis.png",   # (Jordan's Gemini sheet in Ultra Moon's robe, 12-09; Unova keeps Black 2's own)
     ["Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"],
     _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
     _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "b2_ghetsis.png", is_boss_battle=True),
@@ -4531,7 +4531,7 @@ _gx, _gy = _open_near("CASTLE_379", 23, 26)
 _pad15(_bed, _mir, "giovanni", (_gx, _gy))
 _bar(_bed, [_mir], ["al_rr_ghetsis"], ["(The mirror's warp panel won't light.)"])
 _pad15(_RRR["giovanni"], _open_near("CASTLE_379", 23, 28), "bedroom", _open_near("CASTLE_339", 9, 5))
-_gv = _rr_sided(RR_DONE, "sheet:orre_trainer_rocketboss.png",
+_gv = _rr_sided(RR_DONE, "sheet:g5_rr_giovanni.png",
                 ["Giovanni: Team Rainbow Rocket will take Aether's science and command an army of Ultra Beasts across every world.",
                  "Giovanni: The woman will serve me - once I'm done with you."],
                 _rr(562, "Team Rainbow Rocket Giovanni", "ROCKET_BOSS", "leader_giovanni.png", is_boss_battle=True, rewards={"balls": 10}),
@@ -4655,13 +4655,13 @@ _add_person(_KG, *_art_near(_KG, *_kgp[7]), [
                "battle": _k16(556, "Kantonian Gym Leader", "KANTONIAN_GYM", "sm_blackbelt_gen7.png", is_boss_battle=True)}},
     _say("Kantonian Gym Leader", "Leader: Beat my four Trainers first!", _look="sheet:kx_blackbelt.png")])
 _add_person(_KG, *_art_near(_KG, *_kgp[4]), [
-    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:g5_ryuki.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
      "event": {"lines": ["Ryuki: The dragon rocker Ryuki's in the house! You beat the Leader? Rock with me!"], "flag": "al_ryuki1",
                "battle": _k16(630, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
-    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": [ALOLA_CHAMP, "al_kg2_leader", "not:al_ryuki2"],
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:g5_ryuki.png", "condition": [ALOLA_CHAMP, "al_kg2_leader", "not:al_ryuki2"],
      "event": {"lines": ["Ryuki: The Champion at my Gym? This'll be the loudest battle ever!"], "flag": "al_ryuki2",
                "battle": _k16(583, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
-    _say("Ryuki", "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next.", _look="sheet:kx_punk_m.png")])
+    _say("Ryuki", "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next.", _look="sheet:g5_ryuki.png")])
 MALIE_CITY["rooms"]["kantonian_gym"] = _KG
 _kgd = next(d for d in GEO["MALIE_CITY"]["doors"] if d["id"] == 306)
 MALIE_CITY["art"][_kgd["y"]] = MALIE_CITY["art"][_kgd["y"]][:_kgd["x"]] + "D" + MALIE_CITY["art"][_kgd["y"]][_kgd["x"] + 1:]
@@ -5197,12 +5197,12 @@ for _sx, _sy in ((22, 30), (26, 33)):
 # admires a well-grown Pokemon, and Dancer Ronda's Z-Move showdown (once a day, five Full Heals).
 _HN, _HL = HANO_GRAND_RESORT, HANO_GRAND_RESORT["rooms"]["lobby"]
 _add_person(_HN, *_open_near("HANO_GRAND_RESORT", 24, 26), [
-    {"text": "Reporter Rita", "action": "EVENT", "_look": "sheet:hg_reporter.png", "condition": ["not:al_hano_rita"],
+    {"text": "Reporter Rita", "action": "EVENT", "_look": "sheet:g5_rita.png", "condition": ["not:al_hano_rita"],
      "event": {"lines": ["Rita: A Trainer at Chuuster's wedding? Then give our viewers a battle to remember!"],
                "flag": "al_hano_rita",
                "battle": _fight("Reporter Rita", "REPORTER", "pt_reporter.png", [241], [26], None,
                                 "Rita: What a scoop! Chuuster, I think you've found a new fan.", balls=2)}},
-    _say("Reporter Rita", "Rita: Chuuster's wedding is the story of the year!", _look="sheet:hg_reporter.png")])
+    _say("Reporter Rita", "Rita: Chuuster's wedding is the story of the year!", _look="sheet:g5_rita.png")])
 _add_person(_HN, *_open_near("HANO_GRAND_RESORT", 26, 24), [
     {"text": "Chuuster", "action": "EVENT", "_look": "mon:25", "no_tag": True, "condition": ["al_hano_rita", "not:al_pikanium"],
      "event": {"lines": ["Chuuster: Pika pika! (It hands you a sparkling crystal.)", "{player_name} received a Pikanium Z!"],
