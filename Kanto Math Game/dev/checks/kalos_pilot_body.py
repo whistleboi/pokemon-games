@@ -87,7 +87,7 @@ check(set(v.get("rooms", {})) >= {"home", "bedroom", "neighbors", "neighbors_2f"
       f"Vaniville's rooms ({sorted(v.get('rooms', {}))})")
 check(g.story_manager.get_region_start("KALOS").get("start_room", [None])[0] == "bedroom", "a new Kalos game wakes you in your bedroom")
 _mom = [o for o in json.loads(json.dumps(v["rooms"]["home"]["people"])) for o in (o if isinstance(o, list) else [o]) if str(o.get("text", "")).startswith("Mom")]
-check(_mom and all(o.get("_look") == "sheet:pm_mom.png" for o in _mom), "Mom is the player's Mom of every region (pm_mom.png, Jordan 11-29)")
+check(_mom and all(o.get("_look") == "sheet:b2_mom.png" for o in _mom), "Mom walks as Black 2's Mom (b2_mom.png, Jordan 12-08)")
 
 print("2) the opening, from the title screen's new game")
 flags.pop("kalos_version", None)

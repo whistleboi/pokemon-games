@@ -2389386,7 +2389386,7 @@
        "condition": [
         "not:xy_letter"
        ],
-       "_look": "sheet:pm_mom.png"
+       "_look": "sheet:b2_mom.png"
       },
       {
        "text": "Mom ",
@@ -2389399,7 +2389399,7 @@
        "condition": [
         "xy_letter"
        ],
-       "_look": "sheet:pm_mom.png"
+       "_look": "sheet:b2_mom.png"
       }
      ]
     ],
