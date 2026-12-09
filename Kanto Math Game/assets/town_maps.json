@@ -351369,7 +351369,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_chaser_m.png",
+        "sheet": "pt_middleman2.png",
         "from": [
          3,
          3
@@ -351400,7 +351400,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "pt_middleman2.png",
         "from": [
          3,
          3
@@ -353830,7 +353830,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_chaser_m.png",
+        "sheet": "hg_gang.png",
         "from": [
          5,
          3
@@ -362757,7 +362757,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_pokemonranger_f.png",
+        "sheet": "b2_c37.png",
         "from": [
          13,
          1
@@ -362819,7 +362819,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_sailor.png",
+        "sheet": "hg_captain.png",
         "from": [
          13,
          1
@@ -375923,7 +375923,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_fun_old_man.png",
+        "sheet": "pt_oldman2.png",
         "from": [
          5,
          3
