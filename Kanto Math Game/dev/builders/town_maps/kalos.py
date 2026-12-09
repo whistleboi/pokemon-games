@@ -5355,7 +5355,7 @@ _add_person(HOTEL_Z_2F, *_near_open(HOTEL_Z_2F, 14, 10), _za_fight(
     _za_battle("Lida", "PKMN_TRAINER", "sd_lida.png", [692, 582, 120], [22, 22, 23], "Lida: Hm. You're the real thing."),
     ["za_mm07"], done=["Lida: Rintaro at Restaurant Le Nah is next. His monkeys all know Protect."]))
 _add_person(LUMIOSE_SOUTH["rooms"]["le_nah"], *_near_open(LUMIOSE_SOUTH["rooms"]["le_nah"], 8, 8), _za_fight(
-    "Waiter Rintaro", "kx_man.png", ["Rintaro: Your table is ready - and so is my trio. Rank V, served!"], "za_mm08",
+    "Waiter Rintaro", "g5_rintaro.png", ["Rintaro: Your table is ready - and so is my trio. Rank V, served!"], "za_mm08",
     _za_battle("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 516, 514], [24, 24, 24], "Rintaro: Compliments to the Trainer.",
                movesets={"512": ["PROTECT", "SEED-BOMB", "BITE", "FURY-SWIPES"], "516": ["PROTECT", "SCALD", "BITE", "FURY-SWIPES"],
                          "514": ["PROTECT", "FLAME-BURST", "BITE", "FURY-SWIPES"]}),   # (Lida: "his monkeys all know Protect")
@@ -5543,7 +5543,7 @@ _add_person(DOJO, 10, 6, _za_fight(
 
 # -------------------------------------------------------- MM20-23: the Rust Syndicate's debt, three Rogue Megas
 _add_person(RUST, 6, 6, _za_fight(
-    "Rust Syndicate Grunt", "kx_punk_m.png", ["Grunt: Team MZ? Your partner owes the Rust Syndicate. Come in - after this."], "za_mm20_grunt",
+    "Rust Syndicate Grunt", "g5_rust_grunt_m.png", ["Grunt: Team MZ? Your partner owes the Rust Syndicate. Come in - after this."], "za_mm20_grunt",
     _za_battle("Rust Syndicate Grunt", "PUNK", "exdy_punktrainer_m.png", [569, 305], [44, 44], "Grunt: Philippe'll see you."),
     ["za_mm19"], done=["Grunt: Philippe does the talking here."]))
 _add_person(RUST, 10, 6, _za_fight(
@@ -6547,10 +6547,17 @@ def _plain_name(n):
     return " ".join(str(n or "").replace("é", "e").replace("É", "E").split()).lower()
 
 
+# (a class trainer who only shares a named person's first name: Frost Cavern's Hiker Alain is a Hiker, not Alain - he
+#  fights as X's Hiker and walks on kx_hiker, 12-08)
+_NOT_THE_PERSON = {"hiker alain"}
+
+
 def _portrait(d):
     if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
         return None
     for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own sprites first)
+        if _plain_name(d.get("name")) in _NOT_THE_PERSON:
+            break
         if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
             return spr
     k = None
