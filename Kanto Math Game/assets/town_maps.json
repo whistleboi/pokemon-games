@@ -2544482,7 +2544482,7 @@
     {
      "text": "Team Rainbow Rocket Grunt",
      "action": "EVENT",
-     "_look": "sheet:hg_rocketw.png",
+     "_look": "sheet:g5_rr_grunt_f.png",
      "condition": [
       "al_rr_start",
       "not:al_rr_court3"
@@ -2544524,7 +2544524,7 @@
        "Grunt: The castle's the boss's - you'll never get in."
       ]
      },
-     "_look": "sheet:hg_rocketw.png",
+     "_look": "sheet:g5_rr_grunt_f.png",
      "condition": [
       "al_rr_start",
       "al_rr_court3"
@@ -2544535,7 +2544535,7 @@
     {
      "text": "Team Rainbow Rocket Grunt",
      "action": "EVENT",
-     "_look": "sheet:hg_rocketm.png",
+     "_look": "sheet:g5_rr_grunt_m.png",
      "condition": [
       "al_rr_start",
       "not:al_rr_court2"
@@ -2544572,7 +2544572,7 @@
        "Grunt: The castle's the boss's - you'll never get in."
       ]
      },
-     "_look": "sheet:hg_rocketm.png",
+     "_look": "sheet:g5_rr_grunt_m.png",
      "condition": [
       "al_rr_start",
       "al_rr_court2"
@@ -2544583,7 +2544583,7 @@
     {
      "text": "Team Rainbow Rocket Grunt",
      "action": "EVENT",
-     "_look": "sheet:hg_rocketw.png",
+     "_look": "sheet:g5_rr_grunt_f.png",
      "condition": [
       "al_rr_start",
       "not:al_rr_court1"
@@ -2544620,7 +2544620,7 @@
        "Grunt: The castle's the boss's - you'll never get in."
       ]
      },
-     "_look": "sheet:hg_rocketw.png",
+     "_look": "sheet:g5_rr_grunt_f.png",
      "condition": [
       "al_rr_start",
       "al_rr_court1"
@@ -2544687,7 +2544687,7 @@
     {
      "text": "Team Rainbow Rocket Grunt",
      "action": "EVENT",
-     "_look": "sheet:hg_rocketm.png",
+     "_look": "sheet:g5_rr_grunt_m.png",
      "condition": [
       "al_rr_start",
       "not:al_rr_court0"
@@ -2544724,7 +2544724,7 @@
        "Grunt: The castle's the boss's - you'll never get in."
       ]
      },
-     "_look": "sheet:hg_rocketm.png",
+     "_look": "sheet:g5_rr_grunt_m.png",
      "condition": [
       "al_rr_start",
       "al_rr_court0"
@@ -2544864,7 +2544864,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_guzma"
@@ -2544974,7 +2544974,7 @@
          "Guzma: Go on. I'll keep anyone else off your back."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_guzma"
@@ -2545096,7 +2545096,7 @@
       {
        "text": "Team Plasma Ghetsis",
        "action": "EVENT",
-       "_look": "sheet:b2_c301.png",
+       "_look": "sheet:g5_rr_ghetsis.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
@@ -2545169,7 +2545169,7 @@
       {
        "text": "Team Plasma Ghetsis",
        "action": "EVENT",
-       "_look": "sheet:b2_c301.png",
+       "_look": "sheet:g5_rr_ghetsis.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
@@ -2545247,7 +2545247,7 @@
          "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open."
         ]
        },
-       "_look": "sheet:b2_c301.png",
+       "_look": "sheet:g5_rr_ghetsis.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
@@ -2545358,7 +2545358,7 @@
       {
        "text": "Team Rainbow Rocket Giovanni",
        "action": "EVENT",
-       "_look": "sheet:orre_trainer_rocketboss.png",
+       "_look": "sheet:g5_rr_giovanni.png",
        "condition": [
         "al_rr_start",
         "world:alola_story:version_sun",
@@ -2545440,7 +2545440,7 @@
       {
        "text": "Team Rainbow Rocket Giovanni",
        "action": "EVENT",
-       "_look": "sheet:orre_trainer_rocketboss.png",
+       "_look": "sheet:g5_rr_giovanni.png",
        "condition": [
         "al_rr_start",
         "not:world:alola_story:version_sun",
@@ -2545530,7 +2545530,7 @@
          "BIG_NUGGET": 55
         }
        },
-       "_look": "sheet:orre_trainer_rocketboss.png",
+       "_look": "sheet:g5_rr_giovanni.png",
        "condition": [
         "al_rr_start",
         "al_rr_done"
@@ -2545706,7 +2545706,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g589"
@@ -2545748,7 +2545748,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g589"
@@ -2545834,7 +2545834,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g588"
@@ -2545882,7 +2545882,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g588"
@@ -2545989,7 +2545989,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g591"
@@ -2546034,7 +2546034,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g591"
@@ -2546120,7 +2546120,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g590"
@@ -2546161,7 +2546161,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g590"
@@ -2546284,7 +2546284,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g593"
@@ -2546321,7 +2546321,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g593"
@@ -2546407,7 +2546407,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g592"
@@ -2546446,7 +2546446,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g592"
@@ -2546553,7 +2546553,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g594"
@@ -2546590,7 +2546590,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g594"
@@ -2546648,7 +2546648,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g595"
@@ -2546685,7 +2546685,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g595"
@@ -2546881,7 +2546881,7 @@
       {
        "text": "Team Aqua Archie",
        "action": "EVENT",
-       "_look": "sheet:orre_trainer_teamaqua_boss.png",
+       "_look": "sheet:g5_rr_archie.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_archie"
@@ -2546956,7 +2546956,7 @@
          "Archie: Bwahaha... another world, another loss."
         ]
        },
-       "_look": "sheet:orre_trainer_teamaqua_boss.png",
+       "_look": "sheet:g5_rr_archie.png",
        "condition": [
         "al_rr_start",
         "al_rr_archie"
@@ -2547131,7 +2547131,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g597"
@@ -2547170,7 +2547170,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g597"
@@ -2547181,7 +2547181,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g596"
@@ -2547220,7 +2547220,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g596"
@@ -2547318,7 +2547318,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g599"
@@ -2547358,7 +2547358,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g599"
@@ -2547369,7 +2547369,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g598"
@@ -2547408,7 +2547408,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g598"
@@ -2547501,7 +2547501,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g601"
@@ -2547548,7 +2547548,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g601"
@@ -2547559,7 +2547559,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g600"
@@ -2547598,7 +2547598,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g600"
@@ -2547783,7 +2547783,7 @@
       {
        "text": "Team Magma Maxie",
        "action": "EVENT",
-       "_look": "sheet:orre_trainer_team_mahma_boss.png",
+       "_look": "sheet:g5_rr_maxie.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_maxie"
@@ -2547858,7 +2547858,7 @@
          "Maxie: Fuhahaha... remarkable."
         ]
        },
-       "_look": "sheet:orre_trainer_team_mahma_boss.png",
+       "_look": "sheet:g5_rr_maxie.png",
        "condition": [
         "al_rr_start",
         "al_rr_maxie"
@@ -2548033,7 +2548033,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g603"
@@ -2548074,7 +2548074,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g603"
@@ -2548101,7 +2548101,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g602"
@@ -2548141,7 +2548141,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g602"
@@ -2548283,7 +2548283,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g605"
@@ -2548323,7 +2548323,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g605"
@@ -2548334,7 +2548334,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g604"
@@ -2548373,7 +2548373,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g604"
@@ -2548515,7 +2548515,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g607"
@@ -2548557,7 +2548557,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g607"
@@ -2548568,7 +2548568,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g606"
@@ -2548608,7 +2548608,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g606"
@@ -2548864,7 +2548864,7 @@
       {
        "text": "Team Galactic Cyrus",
        "action": "EVENT",
-       "_look": "sheet:pt_gingaboss.png",
+       "_look": "sheet:g5_rr_cyrus.png",
        "condition": [
         "al_rr_start",
         "world:alola_story:version_sun",
@@ -2548938,7 +2548938,7 @@
       {
        "text": "Team Galactic Cyrus",
        "action": "EVENT",
-       "_look": "sheet:pt_gingaboss.png",
+       "_look": "sheet:g5_rr_cyrus.png",
        "condition": [
         "al_rr_start",
         "not:world:alola_story:version_sun",
@@ -2549020,7 +2549020,7 @@
          "GALACTIC_KEY": 1
         }
        },
-       "_look": "sheet:pt_gingaboss.png",
+       "_look": "sheet:g5_rr_cyrus.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus"
@@ -2549195,7 +2549195,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g609"
@@ -2549239,7 +2549239,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g609"
@@ -2549292,7 +2549292,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g608"
@@ -2549334,7 +2549334,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g608"
@@ -2549476,7 +2549476,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g635"
@@ -2549515,7 +2549515,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g635"
@@ -2549568,7 +2549568,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g634"
@@ -2549610,7 +2549610,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g634"
@@ -2549768,7 +2549768,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g637"
@@ -2549809,7 +2549809,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketw.png",
+       "_look": "sheet:g5_rr_grunt_f.png",
        "condition": [
         "al_rr_start",
         "al_rr_g637"
@@ -2549846,7 +2549846,7 @@
       {
        "text": "Team Rainbow Rocket Grunt",
        "action": "EVENT",
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "not:al_rr_g636"
@@ -2549885,7 +2549885,7 @@
          "Grunt: ...The boss's guests from other worlds will finish you."
         ]
        },
-       "_look": "sheet:hg_rocketm.png",
+       "_look": "sheet:g5_rr_grunt_m.png",
        "condition": [
         "al_rr_start",
         "al_rr_g636"
@@ -2550199,7 +2550199,7 @@
       {
        "text": "Team Flare Lysandre",
        "action": "EVENT",
-       "_look": "sheet:kx_lysandre.png",
+       "_look": "sheet:g5_rr_lysandre.png",
        "condition": [
         "al_rr_start",
         "world:alola_story:version_sun",
@@ -2550277,7 +2550277,7 @@
       {
        "text": "Team Flare Lysandre",
        "action": "EVENT",
-       "_look": "sheet:kx_lysandre.png",
+       "_look": "sheet:g5_rr_lysandre.png",
        "condition": [
         "al_rr_start",
         "not:world:alola_story:version_sun",
@@ -2550360,7 +2550360,7 @@
          "Lysandre: ...Press the other button. Stop it."
         ]
        },
-       "_look": "sheet:kx_lysandre.png",
+       "_look": "sheet:g5_rr_lysandre.png",
        "condition": [
         "al_rr_start",
         "al_rr_lysandre"
