@@ -640,6 +640,8 @@
     "PALDEA_ZAPAPICO:Seabreeze Cafe": {"sheet": "b2_c79.png"},
     "PALDEA_ZAPAPICO:Shop": {"sheet": "b2_c79.png"},
     "PALDEA_ZAPAPICO:Sugar-N-Ice": {"sheet": "b2_c79.png"},
+    "PALDEA_ZERO_LAB:AI Professor Sada": {"sheet": "pd_sada.png"},
+    "PALDEA_ZERO_LAB:AI Professor Turo": {"sheet": "pd_turo.png"},
     "PALDEA_ZERO_LAB:Arven": {"sheet": "pd_arven.png"},
     "PALDEA_ZERO_LAB:Koraidon": {"pokemon": 1007},
     "PALDEA_ZERO_LAB:Miraidon": {"pokemon": 1008},

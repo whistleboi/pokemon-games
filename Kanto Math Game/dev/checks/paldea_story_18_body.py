@@ -111,6 +111,9 @@ check(getattr(st, "room", None) == "zero_gate" and lift and all(t in st.barred f
 k = talk_event(W3, "paldea_zero_gate", room="zero_gate", at=(20, 20))
 check(flags.get("pd_zero_gate") and "zero gate" in heard().lower(), f"Arven ({k}) {said[:1]}")
 from src.world import levels as _lv
+flags["pd_zero_gate"] = False   # (12-09: between Geeta and the Zero Gate, Nemona's Lv 66 ace is in the cap)
+check(_lv.story_ace(story) == 66 and _lv.story_level_cap(story) == 68, f"after Geeta the cap fits Nemona's champion battle (ace 66): cap {_lv.story_level_cap(story)}")
+flags["pd_zero_gate"] = True
 check(not _lv.is_postgame(story) and _lv.story_ace(story) == 67 and _lv.story_level_cap(story) == 69,
       f"Area Zero lifts the story cap past Geeta's: the AI Professor's ace 67, cap {_lv.story_level_cap(story)}")
 st = town(W3, (20, 20), room="zero_gate"); settle(40)

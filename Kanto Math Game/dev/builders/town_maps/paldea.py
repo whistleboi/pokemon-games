@@ -2513,8 +2513,8 @@ _add(LAB, 16, 12, [   # (in the hall, clear of the corridor from the door; Sada 
     *[_say("Professor", "Professor: Take the lift down. I'll be waiting by the machine.", _look=_lk,
            condition=["pd_zero_lab_talk", "not:pd_ai_sada", _c]) for _lk, _c in PROF]])
 _add(DEEP, 50, 40, [
-    _ev("Professor", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:scarlet"]),
-    _ev("Professor", TURO, "paldea_ai_turo", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:violet"]),
+    _ev("AI Professor Sada", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:scarlet"]),
+    _ev("AI Professor Turo", TURO, "paldea_ai_turo", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:violet"]),
     _ev("Koraidon", "mon:1007", "paldea_zero_koraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:scarlet"]),
     _ev("Miraidon", "mon:1008", "paldea_zero_miraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:violet"])])
 _add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
