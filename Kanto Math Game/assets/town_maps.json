@@ -2502083,7 +2502083,7 @@
          "Chairman: Welcome to the Pokemon Fan Club! Your lead Pokemon adores you - it shows! (Photo Club backgrounds aren't kept in this game.)"
         ]
        },
-       "_look": "sheet:kx_pokefan_m.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "lead_friend:255"
        ]
@@ -2502096,7 +2502096,7 @@
          "Chairman: Welcome to the Pokemon Fan Club! Spend more time with your lead Pokemon - when it loves you with all its heart, come and show me!"
         ]
        },
-       "_look": "sheet:kx_pokefan_m.png",
+       "_look": "sheet:b2_c44.png",
        "condition": [
         "not:lead_friend:255"
        ]

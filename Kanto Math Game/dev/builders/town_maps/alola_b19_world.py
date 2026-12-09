@@ -131,9 +131,9 @@ _add_person(_mala, *_art_near(_mala, 10, 4), {
 _fan = ROYAL_AVENUE["rooms"]["house_155"]
 _add_person(_fan, *_art_near(_fan, 8, 3), [
     _say("Fan Club Chairman", "Chairman: Welcome to the Pokemon Fan Club! Your lead Pokemon adores you - it shows! "
-         "(Photo Club backgrounds aren't kept in this game.)", _look="sheet:kx_pokefan_m.png", condition=["lead_friend:255"]),
+         "(Photo Club backgrounds aren't kept in this game.)", _look="sheet:b2_c44.png", condition=["lead_friend:255"]),
     _say("Fan Club Chairman", "Chairman: Welcome to the Pokemon Fan Club! Spend more time with your lead Pokemon - when it "
-         "loves you with all its heart, come and show me!", _look="sheet:kx_pokefan_m.png", condition=["not:lead_friend:255"])])
+         "loves you with all its heart, come and show me!", _look="sheet:b2_c44.png", condition=["not:lead_friend:255"])])
 
 # Outside: Youngster Kenway (after the trip to Ultra Megalopolis: Lycanroc Lv. 48, a Dawn Stone); the man down the well
 # in front of the Malasada Shop (an Iron, if you own up to a Protein); the Black Belt with Tigrudo the Incineroar (a
