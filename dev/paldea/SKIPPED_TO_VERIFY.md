@@ -352,6 +352,15 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
   - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
   - The bus back stands on Kitakami Road after Carmine's second battle, and Briar offers the trip again in the Entrance Hall. Scarlet uses its own map's fly points; check that this matches.
+- D1 part C (The Teal Mask to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D2):
+  - Carmine's second battle moved from the Community Center morning (where D1-A put it) to the shack before the festival, as in Scarlet (Bulbapedia's Mossui Town page). The morning Carmine now only gives the assignment.
+  - Kieran and Carmine's house has no room in the file (Mossui's only inside area is the Community Center). Its scenes (the festival clothes; Grandpa) are at the door of the building north-west of the Community Center, (27,23). The shack is a spot beside it, (31,24). Check the house's place against Scarlet.
+  - The Teal Style Card, the festival clothes and the masks are told in lines only; there are no outfits or mask items yet.
+  - Ogre Oustin' (the festival minigame) is told, not played; its prize, the EXP Charm, is not in our game.
+  - The masked child is drawn with Ogerpon's own look ("mon:1017"), not a person sheet; the follow-it-twice chase is told in lines. The Teal Mask isn't an item yet (D2: Ogerpon).
+  - Grandpa's two talks are one; Grandma isn't drawn. Jacq's picnic is told in lines. His Egg is Turtwig, Chimchar or Piplup at random, which needs room in the party.
+  - Kitakami Hall's festival stalls, lanterns and crowd are not drawn; the festival is a scene on entering.
+  - Story placements chosen by hand (the file has no story anchors): Jacq 6 tiles into Reveler's Road from Mossui; Kieran 3 tiles east of the Dreaded Den's mouth; the festival's Kieran and the masked child north-east of the signpost.
 - D1 part B (all of Kitakami walked: Jordan's 12 maps + the four caves):
   - Kitakami's mountain is models standing on the ground, with its caves inside them. svgrid.cave_floor (Kitakami only) now takes a cave's floor from its own cave models (ground_un_dlc1_areaNN_cave*, common_cave*, *_inside*), wherever it lies against the height map. Check the four caves in game: Dreaded Den has only 19 walkable tiles, and Chilling Waterhead's pools are floor, not water.
   - Oni's Maw: 621 of its floor tiles were also Oni Mountain's open-air maw. They stay on Oni Mountain; the cave keeps the rest and its pockets no mouth reaches are shut. Check its 6 mouths and the walk between the maw and the cave.
