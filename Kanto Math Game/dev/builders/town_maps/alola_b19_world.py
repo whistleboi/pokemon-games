@@ -215,7 +215,10 @@ _EEVEE = [("Vaporeon User Polly", "f", 134, 55, ["HAZE", "MUDDY-WATER", "LAST-RE
           ("Sylveon User Kira", "f", 700, 54, ["LIGHT-SCREEN", "MOONBLAST", "LAST-RESORT", "PSYCH-UP"], "kira",
            "Seafolk Village's Steelix boat")]
 _EEVEE_FLAGS = ["al_eevee_" + e[5] for e in _EEVEE]
-_KAGE = "sheet:kx_veteran_m.png"
+_KAGE = "sheet:b2_c32.png"   # (Jordan 12-09: the Eevee Users wear their own trainer classes - Kagetora a Veteran, Black 2's)
+_EEVEE_LOOK = {"polly": "b2_c45", "rea": "b2_c45", "jane": "b2_c45",   # (Madames: Black 2's Socialite, the same class)
+               "linnea": "pt_swimmerw",   # (a Swimmer: Platinum's, in the sea off the beach - alola_open.py)
+               "kira": "b2_c154", "braiden": "b2_c44", "chad": "b2_c69", "ishaan": "b2_c69"}   # (Preschooler, Gentleman, Janitors)
 _add_person(_mm, *_art_near(_mm, 5, 10), [
     _say("Veteran", "Veteran: Hmph. Come back when you're Alola's Champion, and maybe I'll have something to say.",
          _look=_KAGE, condition=["not:" + ALOLA_CHAMP]),
@@ -240,7 +243,7 @@ _add_person(_mm, *_art_near(_mm, 5, 10), [
 _EEVEE_AT = [HAUOLI_OUTSKIRTS["rooms"]["school"], HEAHEA_CITY["rooms"]["hotel"], MALIE_CITY["rooms"]["community"],
              BLUSH_MOUNTAIN["rooms"]["plant"], HAUOLI_CEMETERY, IKI_TOWN, HANO_BEACH, SEAFOLK_VILLAGE["rooms"]["steelix"]]
 for (_nm, _sx, _sid, _lv, _mv, _key, _where), _em in zip(_EEVEE, _EEVEE_AT):   # (not _place: alola.py's helper)
-    _look = "sheet:kx_ace_%s.png" % _sx
+    _look = "sheet:%s.png" % _EEVEE_LOOK[_key]
     _add_person(_em, *_roomy(_em, *_mid(_em)), _fighter(
         _nm, _look, "al_eevee_" + _key, ["al_eevee_met"],
         ["%s: Kagetora sent you? Ha! Then show me what an Eevee User's rival is made of!" % _nm.split()[-1]],
