@@ -3,6 +3,7 @@ is, hears where they are, and draws them on the host's map. The guest's own scre
 import base64
 import json
 import os
+from src.core.sprite_paths import char_sheet  # (a sheet found in characters/ or a folder under it)
 import types
 import zlib
 
@@ -297,7 +298,7 @@ def person_img(game, char, facing, height=TILE + 22, frame=0):
         img = None
         try:
             sheet = sheet_for(game, char)
-            big = pygame.image.load(os.path.join(game.assets.assets_dir, "dungeon", "characters", sheet)).convert_alpha()
+            big = pygame.image.load(char_sheet(game, sheet)).convert_alpha()
             cw, ch = big.get_width() // 4, big.get_height() // 4
             cell = big.subsurface((frame * cw, FACING_ROW.get(tuple(facing), 0) * ch, cw, ch))
             cell = cell.subsurface(cell.get_bounding_rect())
