@@ -17459,7 +17459,7 @@
       "sheet": "oi_81.png"
     },
     "ORANGE_ROUTE_57:Marina": {
-      "sheet": "oi_110.png"
+      "sheet": "g5_marina.png"
     },
     "FUKUHARA_ISLAND:Rhydon": {
       "sheet": "oi_164.png"
@@ -23593,7 +23593,7 @@
     "fr_beauty.png": "b2_c303.png",
     "fr_pokemaniac.png": "fr_52.png",
     "fr_scientist.png": "b2_c73.png",
-    "fr_gamer.png": "pt_dsboy.png",
+    "fr_gamer.png": "fr_32.png",
     "fr_youngster.png": "oi_18.png",
     "fr_bug_catcher.png": "oi_20.png",
     "fr_lass.png": "oi_22.png",
@@ -23625,7 +23625,7 @@
     "oi_butch.png": "oi_79.png",
     "oi_cassidy.png": "oi_78.png",
     "oi_misty.png": "oi_81.png",
-    "oi_marina.png": "oi_44.png",
+    "oi_marina.png": "g5_marina.png",
     "bug_catcher.png": "oi_20.png",
     "youngster.png": "oi_18.png",
     "lass.png": "oi_22.png",
