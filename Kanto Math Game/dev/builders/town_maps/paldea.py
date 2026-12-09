@@ -617,9 +617,9 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
 # Scarlet / Violet's opening in our words (Bulbapedia's walkthrough parts 1-2; ROADMAP_PALDEA, Pilot plan). People stand
 # where the file stands them for that story event (paldea_geo.json "people", event numbers in brackets). Flags pd_*;
 # events src/world/story_events.py (paldea_*); Paldea's own pieces src/world/paldea_story.py. Sheets: pd_*.png
-# (dev/builders/paldea_people.py, Jordan's sheets named by him 12-06). Mum is every region's Mom (pm_mom.png).
+# (dev/builders/paldea_people.py, Jordan's sheets named by him 12-06). Mum walks as Black 2's Mom (b2_mom.png), as in every region.
 STARTED = "received_starter_paldea"
-MUM = "sheet:pm_mom.png"
+MUM = "sheet:b2_mom.png"   # (Jordan 12-08: every region's Mom walks as Black 2's Mom)
 NEMONA, ARVEN = "sheet:pd_nemona.png", "sheet:pd_arven.png"
 NURSE, CLERK = "sheet:kx_nurse.png", "sheet:kx_clerk.png"
 BALL = "sheet:b2_item_ball.png"
@@ -2294,7 +2294,9 @@ _B2_SHEET = {   # everyone else on a borrowed class sheet (Center, shops, Gym st
     "kx_preschooler_f": "b2_c154", "kx_scientist_m": "b2_c73", "kx_teenager": "b2_c10", "kx_woman": "b2_c20",
     "kx_woman_1": "b2_c21", "kx_waitress": "b2_c43", "hg_waiter": "b2_c42", "hg_delivery": "b2_c68",
     "kx_worker_1": "b2_c69", "kx_worker_2": "b2_c67", "kx_youngster": "b2_c11", "kx_hiker": "b2_c64",
-    "kx_blackbelt": "b2_c46", "kx_backpacker": "b2_c48", "kx_rising_star_m": "b2_c297"}
+    "kx_blackbelt": "b2_c46", "kx_backpacker": "b2_c48", "kx_rising_star_m": "b2_c297",
+    # Academy Students (Jordan 12-08: classes walk on Black 2's own sheet before any Gemini one): School Kid boy/girl
+    "kx_schoolboy": "b2_c13", "kx_school_boy_t": "b2_c13", "kx_schoolgirl": "b2_c15", "kx_school_girl_t": "b2_c15"}
 _B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jordan's Gemini list)
 _B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
 
@@ -2318,7 +2320,9 @@ def _b2_pass(o, who=""):
             o["_look"] = "sheet:%s.png" % _B2_CLASS[bt["class"]][0]
             bt["sprite"] = _B2_CLASS[bt["class"]][1] + ".png"
         for k in ("_look", "sheet"):
-            if isinstance(o.get(k), str) and not (isinstance(bt, dict) and bt.get("class") == "STUDENT"):
+            if isinstance(o.get(k), str):
+                if isinstance(bt, dict) and bt.get("class") == "STUDENT" and "kx_teenager" in o[k]:
+                    o[k] = o[k].replace("kx_teenager", "b2_c13")   # (a Student, not a teenager: School Kid boy)
                 o[k] = _b2_sheet(o[k], str(who).strip())
         for v in o.values():
             _b2_pass(v, who)
