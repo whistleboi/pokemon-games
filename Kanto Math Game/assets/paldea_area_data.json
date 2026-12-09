@@ -701,133 +701,9 @@
       ],
       "next_area": "MOSSUI_TOWN"
     },
-    "APPLE_HILLS": {
-      "area_type": "wild_route",
-      "route_name": "Apple Hills",
-      "region": "PALDEA",
-      "battle_type": "grass",
-      "wild_pool_percentages": "APPLE_HILLS_PERCENTAGES",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Festival Boy Tatsurou",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            69
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Festival Boy Kousei",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [
-            401,
-            401,
-            753
-          ],
-          "rewards": {
-            "balls": 5
-          }
-        },
-        {
-          "name": "Festival Girl Minami",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            840,
-            840
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Delinquent Kaya",
-          "class": "ROCKER",
-          "sprite": "rocker.png",
-          "team": [
-            261,
-            273
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Delinquent Kaname",
-          "class": "ROCKER",
-          "sprite": "rocker.png",
-          "team": [
-            167,
-            744
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        }
-      ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Glitterati O'Nare", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_onare", "event": {"lines": ["O'Nare: Billy and I came all this way for treasure! Battle us for it!"], "flag": "defeated_onare", "battle": {"name": "Glitterati O'Nare", "class": "PKMN_TRAINER", "sprite": "gentleman.png", "is_boss_battle": true, "team": [930, 53], "levels": [65, 69], "rewards": {"balls": 6}, "dialogue": {"intro": ["O'Nare: Billy and I came all this way for treasure! Battle us for it!"], "player_won": ["O'Nare: Our gold!"]}}}, "condition": "beat_paldea_champion"},
-        {"text": "Mossui Town", "action": "EXIT", "target_area": "MOSSUI_TOWN", "condition": "can_exit", "color": "RED"},
-        {"text": "Reveler's Road", "action": "EXIT", "target_area": "KITAKAMI_REVELERS_ROAD", "condition": "can_exit", "color": "RED"}
-      ],
-      "next_area": "MOSSUI_TOWN"
-    },
-    "KITAKAMI_HALL": {
-      "area_type": "town",
-      "route_name": "Kitakami Hall",
-      "region": "PALDEA",
-      "has_gym": false,
-      "travel_options": [
-        {
-          "text": "Mossui Town",
-          "target_area": "MOSSUI_TOWN"
-        }
-      ],
-      "explore_options": [],
-      "next_area": "MOSSUI_TOWN"
-    },
-    "MOSSUI_TOWN": {
-      "area_type": "town",
-      "route_name": "Mossui Town",
-      "region": "PALDEA",
-      "has_gym": false,
-      "travel_options": [
-        {
-          "text": "Kitakami",
-          "target_area": "KITAKAMI"
-        },
-        {
-          "text": "Apple Hills",
-          "target_area": "APPLE_HILLS"
-        },
-        {
-          "text": "Kitakami Hall",
-          "target_area": "KITAKAMI_HALL"
-        },
-        {
-          "text": "Mossfell Confluence",
-          "target_area": "MOSSFELL_CONFLUENCE"
-        }
-      ],
-      "explore_options": [
-        {"text": "Pokémon Center", "action": "HEAL"},
-        {"text": "Shop", "action": "SHOP"},
-        {"text": "Photographer Perrin", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_perrin", "event": {"lines": ["Perrin: I'm hunting a legend with my camera. Show me your best shot!"], "flag": "defeated_perrin", "battle": {"name": "Photographer Perrin", "class": "PKMN_TRAINER", "sprite": "perrin.png", "is_boss_battle": true, "team": [164, 470], "levels": [68, 70], "rewards": {"balls": 6}, "dialogue": {"intro": ["Perrin: I'm hunting a legend with my camera. Show me your best shot!"], "player_won": ["Perrin: What a picture!"]}}}, "condition": "KITAKAMI_boss_defeated"}
-      ],
-      "next_area": "KITAKAMI",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "Carmine", "class": "KITAKAMI_TRAINER", "sprite": "carmine.png", "is_boss_battle": true, "team": [261, 37, 1012], "levels": [12, 12, 13], "rewards": {"balls": 6}, "victory_flag": "defeated_carmine_mossui", "dialogue": {"intro": ["Carmine: So you're the transfer student everyone's talking about? Let's see what you've got!"], "player_won": ["Carmine: ...Fine. You win."]}}, "flag_check": "defeated_carmine_mossui", "condition": "beat_paldea_champion"},
-          {"type": "trainer_battle", "trainer": {"name": "Kieran", "class": "KITAKAMI_TRAINER", "sprite": "kieran.png", "is_boss_battle": true, "team": [161, 193], "levels": [12, 12], "rewards": {"balls": 6}, "victory_flag": "defeated_kieran_mossui", "dialogue": {"intro": ["Kieran: Um... would you battle me? I want to see how strong someone from Paldea is."], "player_won": ["Kieran: ...Fine. You win."]}}, "flag_check": "defeated_kieran_mossui", "condition": "defeated_carmine_mossui"}
-        ]
-    },
+    "APPLE_HILLS": {"area_type": "wild_route", "route_name": "Apple Hills", "region": "PALDEA", "battle_type": "grass", "description": "Apple orchards west of Mossui Town, up to Loyalty Plaza and the first signpost (walked: D1-A).", "wild_pool_percentages": "APPLE_HILLS_PERCENTAGES", "grass_pool_percentages": "APPLE_HILLS_PERCENTAGES", "level": 12, "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Mossui Town", "action": "EXIT", "target_area": "MOSSUI_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Kitakami Road", "action": "EXIT", "target_area": "KITAKAMI", "condition": "can_exit", "color": "RED"}, {"text": "Wistful Fields", "action": "EXIT", "target_area": "WISTFUL_FIELDS", "condition": "can_exit", "color": "RED"}], "next_area": "MOSSUI_TOWN"},
+    "KITAKAMI_HALL": {"area_type": "town", "route_name": "Kitakami Hall", "region": "PALDEA", "description": "The festival grounds at the foot of Oni Mountain (walked: D1-A).", "has_gym": false, "travel_options": [], "explore_options": [], "next_area": "KITAKAMI_REVELERS_ROAD"},
+    "MOSSUI_TOWN": {"area_type": "town", "route_name": "Mossui Town", "region": "PALDEA", "description": "A village of rice fields and old houses: the Community Center where the school trip stays (walked: D1-A).", "has_gym": false, "travel_options": [], "explore_options": [], "next_area": "KITAKAMI_REVELERS_ROAD"},
     "NORTH_PALDEAN_SEA": {
       "area_type": "wild_route",
       "route_name": "North Paldean Sea",
@@ -2438,62 +2314,8 @@
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Awaken Terapagos", "action": "BOSS", "condition": ["boss_not_defeated", "bb_league_champion", "briar_expedition"], "color": "GOLD"}, {"text": "Zero Lab", "action": "EXIT", "target_area": "PALDEA_ZERO_LAB", "condition": "can_exit", "color": "RED"}],
       "next_area": "PALDEA_ZERO_LAB"
     },
-    "KITAKAMI": {
-      "area_type": "dungeon",
-      "route_name": "Kitakami",
-      "region": "PALDEA",
-      "battle_type": "grass",
-      "backgrounds": { "main": "kitakami.png" },
-      "min_rounds": 1,
-      "trainer_pool": [
-        {"name": "Festival Boy Kazuaki", "class": "FESTIVAL_BOY", "sprite": "school_kid_m.png", "team": [74, 74], "rewards": {"balls": 2}, "levels": [10, 10]},
-        {"name": "Festival Boy Makoto", "class": "FESTIVAL_BOY", "sprite": "school_kid_m.png", "team": [60, 313], "rewards": {"balls": 2}, "levels": [11, 11]},
-        {"name": "Festival Girl Mayu", "class": "FESTIVAL_GIRL", "sprite": "school_kid_f.png", "team": [283, 433], "rewards": {"balls": 2}, "levels": [10, 12]},
-        {"name": "Ruffian Shinsaku", "class": "RUFFIAN", "sprite": "roughneck.png", "team": [194, 23], "rewards": {"balls": 2}, "levels": [12, 12]}
-      ],
-      "wild_pool_percentages": "PALDEA_KITAKAMI_PERCENTAGES",
-      "area_boss": { "id": 1017, "name": "Ogerpon", "victory_flag": "KITAKAMI_boss_defeated" },
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "MEET CARMINE AND KIERAN", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Carmine: You're the exchange student from Paldea? I'm Carmine. This is my little brother Kieran.", "Kieran: Have you heard about the Loyal Three? They saved Kitakami from an ogre!", "Kieran: ...I like the ogre better, though."], "flag": "met_kitakami_rivals"}, "flag_condition": "not met_kitakami_rivals"},
-        {"text": "BATTLE CARMINE", "action": "EVENT", "color": "GOLD", "event": {"requires": ["met_kitakami_rivals"], "lines": ["Carmine: Outsiders don't get to just wander around Kitakami. Battle me!"], "battle": {"name": "Carmine", "class": "KITAKAMI_TRAINER", "sprite": "carmine.png", "team": [1013, 1011, 166, 291], "levels": [66, 66, 67, 68], "rewards": {"balls": 10}, "dialogue": {"player_won": ["Carmine: Hmph. Fine, you're not bad."]}}, "flag": "beat_carmine_kitakami"}, "condition": "met_kitakami_rivals", "flag_condition": "not beat_carmine_kitakami"},
-        {"text": "BATTLE KIERAN", "action": "EVENT", "color": "GOLD", "event": {"requires": ["KITAKAMI_REVELERS_ROAD_boss_defeated", "KITAKAMI_PARADISE_BARRENS_boss_defeated", "KITAKAMI_TIMELESS_WOODS_boss_defeated"], "fail": ["Kieran: I want to find the ogre... but first, the Loyal Three. Find all of them!"], "lines": ["Kieran: You found the Loyal Three... and you met the ogre too, didn't you?", "Kieran: I'll battle you for it!"], "battle": {"name": "Kieran", "class": "KITAKAMI_TRAINER", "sprite": "kieran.png", "team": [1011, 1012, 1015, 1017], "levels": [67, 67, 68, 70], "rewards": {"balls": 10}, "dialogue": {"player_won": ["Kieran: ...I lost again. I'll get stronger. Just watch."]}}, "flag": "beat_kieran_kitakami"}, "condition": "met_kitakami_rivals", "flag_condition": "not beat_kieran_kitakami"},
-        {"text": "Meet the Masked Ogre", "action": "BOSS", "condition": ["boss_not_defeated", "KITAKAMI_REVELERS_ROAD_boss_defeated", "KITAKAMI_PARADISE_BARRENS_boss_defeated", "KITAKAMI_TIMELESS_WOODS_boss_defeated"], "color": "GOLD"},
-        {"text": "OGERPON'S MASKS", "action": "EVENT", "color": "GOLD", "condition": "KITAKAMI_boss_defeated", "flag_condition": "not kitakami_ogerpon_masks", "event": {"lines": ["The three masks the Loyal Three took from Ogerpon long ago are found at last.", "Give one to Ogerpon to hold and it wears it in battle!"], "gift_item": {"WELLSPRING_MASK": 1, "HEARTHFLAME_MASK": 1, "CORNERSTONE_MASK": 1}, "flag": "kitakami_ogerpon_masks"}},
-        {"text": "REVELER'S ROAD", "action": "EXIT", "target_area": "KITAKAMI_REVELERS_ROAD", "condition": "can_exit", "color": "RED"},
-        {"text": "PARADISE BARRENS", "action": "EXIT", "target_area": "KITAKAMI_PARADISE_BARRENS", "condition": "can_exit", "color": "RED"},
-        {"text": "TIMELESS WOODS", "action": "EXIT", "target_area": "KITAKAMI_TIMELESS_WOODS", "condition": "can_exit", "color": "RED"},
-        {"text": "LOYALTY PLAZA AT NIGHT", "action": "EXIT", "target_area": "KITAKAMI_LOYALTY_PLAZA", "condition": "can_exit", "color": "RED"},
-        {"text": "Mesagoza (Bus)", "action": "EXIT", "target_area": "MESAGOZA", "condition": "can_exit", "color": "RED"},
-        {"text": "Mossui Town", "action": "EXIT", "target_area": "MOSSUI_TOWN", "condition": "can_exit", "color": "RED"}
-      ],
-      "next_area": "MESAGOZA"
-    },
-    "KITAKAMI_REVELERS_ROAD": {
-      "area_type": "dungeon",
-      "route_name": "Reveler's Road",
-      "region": "PALDEA",
-      "battle_type": "grass",
-      "backgrounds": { "main": "kitakami_revelers_road.png" },
-      "min_rounds": 0,
-      "trainer_pool": [
-        {"name": "Courier Tomo", "class": "COURIER", "sprite": "biker.png", "team": [931, 931, 397], "rewards": {"balls": 2}, "levels": [13, 13, 15]},
-        {"name": "Festival Boy Kensaku", "class": "FESTIVAL_BOY", "sprite": "school_kid_m.png", "team": [27], "rewards": {"balls": 2}, "levels": [15]},
-        {"name": "Festival Girl Shizune", "class": "FESTIVAL_GIRL", "sprite": "school_kid_f.png", "team": [37], "rewards": {"balls": 2}, "levels": [16]},
-        {"name": "Delinquent Rio", "class": "DELINQUENT", "sprite": "roughneck.png", "team": [220], "rewards": {"balls": 2}, "levels": [17]},
-        {"name": "Ruffian Kento", "class": "RUFFIAN", "sprite": "roughneck.png", "team": [228, 624], "rewards": {"balls": 2}, "levels": [14, 14]}
-      ],
-      "area_boss": { "id": 1014, "name": "Okidogi", "victory_flag": "KITAKAMI_REVELERS_ROAD_boss_defeated" },
-      "route_menu": [
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Face Okidogi", "action": "BOSS", "condition": ["boss_not_defeated"], "color": "GOLD"},
-        {"text": "Kitakami", "action": "EXIT", "target_area": "KITAKAMI", "condition": "can_exit", "color": "RED"},
-        {"text": "Apple Hills", "action": "EXIT", "target_area": "APPLE_HILLS", "condition": "can_exit", "color": "RED"}
-      ],
-      "next_area": "KITAKAMI"
-    },
+    "KITAKAMI": {"area_type": "wild_route", "route_name": "Kitakami Road", "region": "PALDEA", "battle_type": "grass", "description": "The road in from the bus stop, through the rice fields to Mossui Town (The Teal Mask, walked: D1-A).", "wild_pool_percentages": "PALDEA_KITAKAMI_PERCENTAGES", "grass_pool_percentages": "PALDEA_KITAKAMI_PERCENTAGES", "level": 10, "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Mossui Town", "action": "EXIT", "target_area": "MOSSUI_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Apple Hills", "action": "EXIT", "target_area": "APPLE_HILLS", "condition": "can_exit", "color": "RED"}, {"text": "Reveler's Road", "action": "EXIT", "target_area": "KITAKAMI_REVELERS_ROAD", "condition": "can_exit", "color": "RED"}, {"text": "Wistful Fields", "action": "EXIT", "target_area": "WISTFUL_FIELDS", "condition": "can_exit", "color": "RED"}], "next_area": "MOSSUI_TOWN"},
+    "KITAKAMI_REVELERS_ROAD": {"area_type": "wild_route", "route_name": "Reveler's Road", "region": "PALDEA", "battle_type": "grass", "description": "The festival road from Mossui Town up to Kitakami Hall (walked: D1-A).", "wild_pool_percentages": "PALDEA_KITAKAMI_PERCENTAGES", "grass_pool_percentages": "PALDEA_KITAKAMI_PERCENTAGES", "level": 14, "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Mossui Town", "action": "EXIT", "target_area": "MOSSUI_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Kitakami Hall", "action": "EXIT", "target_area": "KITAKAMI_HALL", "condition": "can_exit", "color": "RED"}, {"text": "Kitakami Road", "action": "EXIT", "target_area": "KITAKAMI", "condition": "can_exit", "color": "RED"}, {"text": "Mossfell Confluence", "action": "EXIT", "target_area": "MOSSFELL_CONFLUENCE", "condition": "can_exit", "color": "RED"}], "next_area": "KITAKAMI_HALL"},
     "KITAKAMI_PARADISE_BARRENS": {
       "area_type": "dungeon",
       "route_name": "Paradise Barrens",
@@ -2632,6 +2454,7 @@
     {"id": "paldea_m25", "type": "MAIN", "title": "Glaseado Gym", "description": "Glaseado's Gym Leader was a snowboarder once. His Gym Test is a run down the snow slope against the clock.", "condition": {"required_region": "PALDEA", "flag": "pd_tulip", "flag_not": "pd_grusha_league"}, "completed_flag": "pd_grusha_league", "target": "PALDEA_GLASEADO", "steps": [{"area": "PALDEA_GLASEADO", "room": "gym", "at": [15, 8], "label": "Glaseado Gym", "done": "pd_slope_signup"}, {"area": "PALDEA_GLASEADO", "at": [204, 201], "label": "The Snow Slope Run", "done": "pd_slope"}, {"area": "PALDEA_GLASEADO", "at": [206, 201], "label": "The course staff", "done": "pd_slope_prize"}, {"area": "PALDEA_GLASEADO", "at": [381, 160], "label": "Grusha", "done": "pd_grusha"}, {"area": "PALDEA_GLASEADO", "room": "gym", "at": [12, 14], "label": "Nemona", "done": "pd_grusha_league"}], "reward": "Ice Badge"},
     {"id": "paldea_m27", "type": "MAIN", "title": "The Pokemon League", "description": "Eight badges. The League's interview comes first, then the Elite Four, and the Top Champion waits on the roof.", "condition": {"required_region": "PALDEA", "flag": "pd_grusha_league", "flag_not": "pd_champion"}, "completed_flag": "pd_champion", "target": "PALDEA_LEAGUE", "steps": [{"area": "PALDEA_LEAGUE", "room": "lobby", "at": [7, 4], "label": "Rika's interview", "done": "pd_interview"}, {"area": "PALDEA_LEAGUE", "room": "elite", "at": [12, 33], "label": "Rika", "done": "pd_rika"}, {"area": "PALDEA_LEAGUE", "room": "elite", "at": [19, 33], "label": "Poppy", "done": "pd_poppy"}, {"area": "PALDEA_LEAGUE", "room": "elite", "at": [28, 33], "label": "Larry", "done": "pd_larry_e4"}, {"area": "PALDEA_LEAGUE", "room": "elite", "at": [35, 33], "label": "Hassel", "done": "pd_hassel"}, {"area": "PALDEA_LEAGUE_ROOF", "at": [30, 30], "label": "Geeta", "done": "pd_geeta_champ"}, {"area": "PALDEA_LEAGUE_ROOF", "at": [30, 30], "label": "Geeta", "done": "pd_champion"}], "reward": "Champion Rank"},
     {"id": "paldea_m28", "type": "MAIN", "title": "Nemona", "description": "Nemona has waited for this since the day you met. She wants a battle, Champion to Champion.", "condition": {"required_region": "PALDEA", "flag": "pd_champion", "flag_not": "pd_nemona_champ"}, "completed_flag": "pd_nemona_champ", "target": "PALDEA_MESAGOZA", "steps": [{"area": "PALDEA_LEAGUE", "at": [94, 87], "label": "Nemona", "done": "pd_nemona_ask"}, {"area": "PALDEA_MESAGOZA", "at": [30, 36], "label": "Nemona", "done": "pd_nemona_champ"}]},
+    {"id": "kitakami_m1", "type": "SIDE", "title": "The Teal Mask: A School Trip", "description": "Briar of Blueberry Academy is taking students on a school trip to the land of Kitakami. Meet the locals, and start the signpost assignment with Kieran.", "condition": {"required_region": "PALDEA", "flag": "pd_treasure_hunt", "flag_not": "pd_kt_sign1"}, "completed_flag": "pd_kt_sign1", "target": "KITAKAMI", "reward": "The first signpost", "steps": [{"area": "PALDEA_ACADEMY", "room": "entrance", "at": [52, 50], "label": "Briar", "done": "pd_kt_trip"}, {"area": "KITAKAMI", "at": [221, 133], "label": "The bus stop", "done": "pd_kt_arrived"}, {"area": "MOSSUI_TOWN", "at": [38, 49], "label": "Mossui Town", "done": "pd_kt_carmine1"}, {"area": "MOSSUI_TOWN", "room": "center", "at": [12, 3], "label": "The Community Center", "done": "pd_kt_night"}, {"area": "MOSSUI_TOWN", "room": "center", "at": [9, 8], "label": "Kieran", "done": "pd_kt_kieran1"}, {"area": "MOSSUI_TOWN", "room": "center", "at": [8, 8], "label": "Carmine", "done": "pd_kt_carmine2"}, {"area": "APPLE_HILLS", "at": [92, 35], "label": "The Loyalty Plaza signpost", "done": "pd_kt_sign1"}]},
     {"id": "paldea_side_01", "title": "Path of Legends — Help Arven", "description": "Help Arven find the five Herba Mystica guarded by Titan Pokémon scattered across Paldea: Stony Cliff, Open Sky, Lurking Steel, Quaking Earth, and False Dragon.", "type": "side", "reward": "Titan Herba Mystica", "condition": {"flag": "pd_arven_met", "flag_not": "path_of_legends_complete"}},
     {"id": "paldea_side_02", "title": "Starfall Street — Dismantle Team Star", "description": "Team Star have five bases across Paldea: Fire (Mela), Poison (Atticus), Fairy (Ortega), Fighting (Eri) and Dark (Giacomo). And who is Cassiopeia?", "type": "side", "reward": "TM rewards and the truth about Team Star", "condition": {"flag": "pd_star_done", "flag_not": "starfall_street_complete"}},
     {"id": "paldea_side_03", "title": "The Ruin Legendaries", "description": "Seek out the four Treasures of Ruin sealed across Paldea: Wo-Chien (Grass), Chien-Pao (Ice), Ting-Lu (Dark/Ground), and Chi-Yu (Fire/Dark).", "type": "side", "reward": "Four Ruin Legendary Pokémon", "condition": {"flag": "beat_paldea_champion", "flag_not": "pd_ruin_legends_caught"}}

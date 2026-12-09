@@ -1,0 +1,889 @@
+{
+ "trainers": [
+  {
+   "map": "KITAKAMI_ROAD",
+   "x": 135,
+   "y": 143,
+   "id": "area01_dlc1_trainer_j_child_m",
+   "name": "Kazuaki",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    74,
+    74
+   ],
+   "levels": [
+    10,
+    10
+   ],
+   "strong_team": [
+    74,
+    74
+   ],
+   "strong_levels": [
+    55,
+    55
+   ],
+   "face": "l",
+   "lines": {
+    "start": "Go, go, go, Geodude! My favorite little round buddies—easy to pick up and carry with me!",
+    "lose": "Oh no! It's easy to hit their weaknesses too!",
+    "after": "I heard that people in some regions throw Geodude at each other like a snowball fight! Do you think anybody would actually do that?"
+   }
+  },
+  {
+   "map": "KITAKAMI_ROAD",
+   "x": 378,
+   "y": 127,
+   "id": "area01_dlc1_trainer_j_infant_m",
+   "name": "Makoto",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    60,
+    313
+   ],
+   "levels": [
+    11,
+    11
+   ],
+   "strong_team": [
+    60,
+    313
+   ],
+   "strong_levels": [
+    56,
+    56
+   ],
+   "face": "l",
+   "lines": {
+    "start": "You must be that outsider Carmine was talkin' about!",
+    "lose": "Well, no wonder people don't like outsiders!",
+    "after": "I don't actually know what an outsider is...but if you're strong in battle, I like you!"
+   }
+  },
+  {
+   "map": "KITAKAMI_ROAD",
+   "x": 297,
+   "y": 121,
+   "id": "area01_dlc1_trainer_j_youth_f",
+   "name": "Mayu",
+   "class": "FESTIVAL GIRL",
+   "sprite": "b2_lass",
+   "sheet": "b2_c15",
+   "team": [
+    283,
+    433
+   ],
+   "levels": [
+    10,
+    12
+   ],
+   "strong_team": [
+    283,
+    433
+   ],
+   "strong_levels": [
+    54,
+    54
+   ],
+   "face": "d",
+   "lines": {
+    "start": "Eek! You're one of those people from Paldea, aren't you?!",
+    "lose": "So this is the Paldean style of battle, huh?",
+    "after": "That was so exciting for me! It was like a real cosmopolitan kinda battle!"
+   }
+  },
+  {
+   "map": "KITAKAMI_ROAD",
+   "x": 311,
+   "y": 92,
+   "id": "area01_dlc1_trainer_scary_m",
+   "name": "Shinsaku",
+   "class": "RUFFIAN",
+   "sprite": "b2_roughneck",
+   "sheet": "b2_c372",
+   "team": [
+    194,
+    23
+   ],
+   "levels": [
+    12,
+    12
+   ],
+   "strong_team": [
+    194,
+    23
+   ],
+   "strong_levels": [
+    55,
+    58
+   ],
+   "face": "d",
+   "lines": {
+    "start": "Wooper's so blue and cute—it's totally adorable! Don't you think so too?!",
+    "lose": "Whoops... Now I'M the one who's blue?!",
+    "after": "Wait, you're telling me that in the region you're from, Wooper aren't blue—they're BROWN?! That's actually...pretty adorable too."
+   }
+  },
+  {
+   "map": "APPLE_HILLS",
+   "x": 160,
+   "y": 100,
+   "id": "area02_dlc1_trainer_j_child_m",
+   "name": "Tatsurou",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    69
+   ],
+   "levels": [
+    11
+   ],
+   "strong_team": [
+    69
+   ],
+   "strong_levels": [
+    59
+   ],
+   "face": "r",
+   "lines": {
+    "start": "You've got to greet a person properly if you want to have a pleasant battle. Now let's go!",
+    "lose": "There's nothing like the warm glow of good sportsmanship!",
+    "after": "Here in Kitakami, we expect Trainers to call out to one another before getting into a battle. It's probably the same where you're from, right?"
+   }
+  },
+  {
+   "map": "APPLE_HILLS",
+   "x": 141,
+   "y": 86,
+   "id": "area02_dlc1_trainer_j_infant_m",
+   "name": "Kousei",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    401,
+    401,
+    753
+   ],
+   "levels": [
+    9,
+    9,
+    12
+   ],
+   "strong_team": [
+    401,
+    401,
+    753
+   ],
+   "strong_levels": [
+    54,
+    54,
+    55
+   ],
+   "face": "u",
+   "lines": {
+    "start": "If you're naughty, the scary ogre will come and eat you up!",
+    "lose": "Scary ogre, please eat up this naughty Trainer!",
+    "after": "There's a horrible, scary-looking ogre that lives up on Oni Mountain!"
+   }
+  },
+  {
+   "map": "APPLE_HILLS",
+   "x": 70,
+   "y": 67,
+   "id": "area02_dlc1_trainer_scary_f",
+   "name": "Kaya",
+   "class": "DELINQUENT",
+   "sprite": "exdy_punktrainer_f",
+   "sheet": "kx_punk_f",
+   "team": [
+    261,
+    273
+   ],
+   "levels": [
+    12,
+    13
+   ],
+   "strong_team": [
+    261,
+    273
+   ],
+   "strong_levels": [
+    58,
+    59
+   ],
+   "face": "d",
+   "lines": {
+    "start": "Up this way, you'll find Loyalty Plaza! But we should have a battle before you head in!",
+    "lose": "Now you're ready to head in!",
+    "after": "I've gotta tell you, though... Loyalty Plaza's not all it's cracked up to be. It's just a big empty lot that happens to have the Loyal Three Monument."
+   }
+  },
+  {
+   "map": "APPLE_HILLS",
+   "x": 121,
+   "y": 119,
+   "id": "area02_dlc1_trainer_j_youth_f",
+   "name": "Minami",
+   "class": "FESTIVAL GIRL",
+   "sprite": "b2_lass",
+   "sheet": "b2_c15",
+   "team": [
+    840,
+    840
+   ],
+   "levels": [
+    8,
+    9
+   ],
+   "strong_team": [
+    840,
+    840
+   ],
+   "strong_levels": [
+    55,
+    55
+   ],
+   "face": "r",
+   "lines": {
+    "start": "I love 'em raw, I love 'em cooked—I even love 'em in battle!",
+    "lose": "Oh, my darlin' Applin...",
+    "after": "Y'know, there's a place in Kitakami where they just leave out Syrupy Apples for folks to buy!"
+   }
+  },
+  {
+   "map": "APPLE_HILLS",
+   "x": 47,
+   "y": 114,
+   "id": "area02_dlc1_trainer_scary_f_1",
+   "name": "Kaname",
+   "class": "DELINQUENT",
+   "sprite": "exdy_punktrainer_f",
+   "sheet": "kx_punk_f",
+   "team": [
+    167,
+    744
+   ],
+   "levels": [
+    12,
+    15
+   ],
+   "strong_team": [
+    167,
+    744
+   ],
+   "strong_levels": [
+    58,
+    59
+   ],
+   "face": "l",
+   "lines": {
+    "start": "The Pokemon in the Wistful Fields are strong. I'll check whether you're ready to go there.",
+    "lose": "You're more than ready!",
+    "after": "Lots of people accidentally end up in the Wistful Fields when they meant to go to Loyalty Plaza."
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 124,
+   "y": 168,
+   "id": "area03_dlc1_trainer_j_child_m",
+   "name": "Kensaku",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    27
+   ],
+   "levels": [
+    15
+   ],
+   "strong_team": [
+    27
+   ],
+   "strong_levels": [
+    59
+   ],
+   "face": "d",
+   "lines": {
+    "start": "I'm looking for Pokemon that drop flaps!",
+    "lose": "What a flop...",
+    "after": "Toedscool sometimes show up around here, but I can't ever seem to find any..."
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 221,
+   "y": 198,
+   "id": "area03_dlc1_trainer_j_infant_m",
+   "name": "Minato",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    341
+   ],
+   "levels": [
+    15
+   ],
+   "strong_team": [
+    341
+   ],
+   "strong_levels": [
+    59
+   ],
+   "face": "r",
+   "lines": {
+    "start": "Have you been to the festival yet? It's a special party held every year at Kitakami Hall!",
+    "lose": "I think it's time for a pity party over here!",
+    "after": "Hope you have fun at the festival. Wish I could still go..."
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 92,
+   "y": 235,
+   "id": "area03_dlc1_trainer_scary_f",
+   "name": "Rio",
+   "class": "DELINQUENT",
+   "sprite": "exdy_punktrainer_f",
+   "sheet": "kx_punk_f",
+   "team": [
+    220
+   ],
+   "levels": [
+    17
+   ],
+   "strong_team": [
+    220
+   ],
+   "strong_levels": [
+    58
+   ],
+   "face": "u",
+   "lines": {
+    "start": "You're a new face around here. How about you and me battle?",
+    "lose": "Never seen your kind of strength before.",
+    "after": "Oh, you came here on a school trip? Guess that's why you seem so excited. Sounds nice."
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 199,
+   "y": 152,
+   "id": "area03_dlc1_trainer_j_youth_f",
+   "name": "Shizune",
+   "class": "FESTIVAL GIRL",
+   "sprite": "b2_lass",
+   "sheet": "b2_c15",
+   "team": [
+    37
+   ],
+   "levels": [
+    16
+   ],
+   "strong_team": [
+    37
+   ],
+   "strong_levels": [
+    59
+   ],
+   "face": "l",
+   "lines": {
+    "start": "Kitakami Hall is bursting full of fun things to check out!",
+    "lose": "The Festival of Masks is at Kitakami Hall too!",
+    "after": "Have you met the caretaker at the community center? He's actually my dad."
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 82,
+   "y": 180,
+   "id": "area03_dlc1_trainer_scary_m",
+   "name": "Kento",
+   "class": "RUFFIAN",
+   "sprite": "b2_roughneck",
+   "sheet": "b2_c372",
+   "team": [
+    228,
+    624
+   ],
+   "levels": [
+    14,
+    14
+   ],
+   "strong_team": [
+    228,
+    624
+   ],
+   "strong_levels": [
+    58,
+    58
+   ],
+   "face": "l",
+   "lines": {
+    "start": "I bet a soft little city kid like you can't even climb this mighty hill, ehhh?!",
+    "lose": "I take it all back! Forgive me!",
+    "after": "Didn't expect you to be so slick at climbing hills. You been training on a big stairway or something?"
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 169,
+   "y": 131,
+   "id": "area03_dlc1_trainer_deliverer",
+   "name": "Tomo",
+   "class": "COURIER",
+   "sprite": "b2_depot_agent",
+   "sheet": "b2_c68",
+   "team": [
+    931,
+    931,
+    397
+   ],
+   "levels": [
+    13,
+    13,
+    15
+   ],
+   "strong_team": [
+    931,
+    931,
+    397
+   ],
+   "strong_levels": [
+    57,
+    57,
+    58
+   ],
+   "face": "r",
+   "lines": {
+    "start": "I'm on my way to Kitakami Hall to make a delivery. How 'bout you join me—for a battle?!",
+    "lose": "You're a tough one, all right!",
+    "after": "The land of Kitakami is super hilly, so it's a great challenge for any courier worth their Nacli salt!"
+   }
+  },
+  {
+   "map": "REVELERS_ROAD",
+   "x": 243,
+   "y": 184,
+   "id": "area03_dlc1_trainer_backpacker",
+   "name": "Kosuke",
+   "class": "BACKPACKER",
+   "sprite": "b2_backpacker_m",
+   "sheet": "b2_c48",
+   "team": [
+    736,
+    74
+   ],
+   "levels": [
+    16,
+    16
+   ],
+   "strong_team": [
+    736,
+    74
+   ],
+   "strong_levels": [
+    57,
+    59
+   ],
+   "face": "l",
+   "lines": {
+    "start": "The name's Kosuke. I'm a backpacker—and I'm lost!",
+    "lose": "Now I feel more lost than ever—lost and alone and defeated!",
+    "after": "When mountain climbing, it's easier to get lost on the way down than on the way up!"
+   }
+  },
+  {
+   "map": "ONI_MOUNTAIN",
+   "x": 400,
+   "y": 324,
+   "id": "area04_dlc1_trainer_mountain",
+   "name": "Miyu",
+   "class": "HIKER",
+   "sprite": "b2_hiker",
+   "sheet": "b2_c64",
+   "team": [
+    27,
+    37
+   ],
+   "levels": [
+    16,
+    17
+   ],
+   "strong_team": [
+    27,
+    37
+   ],
+   "strong_levels": [
+    59,
+    61
+   ],
+   "face": "r",
+   "lines": {
+    "start": "When you come to the mountains, you can only do two things!",
+    "lose": "When you come to the mountains, you can only mountain climb and mountain battle!",
+    "after": "I hear the people of Kitakami consider mountains like this one to be sacred land."
+   }
+  },
+  {
+   "map": "ONI_MOUNTAIN",
+   "x": 396,
+   "y": 185,
+   "id": "area07_dlc1_trainer_j_youth_f",
+   "name": "Yoshino",
+   "class": "FESTIVAL GIRL",
+   "sprite": "b2_lass",
+   "sheet": "b2_c15",
+   "team": [
+    704
+   ],
+   "levels": [
+    28
+   ],
+   "strong_team": [
+    704
+   ],
+   "strong_levels": [
+    63
+   ],
+   "face": "l",
+   "lines": {
+    "start": "My precious little Goo loves dark places!",
+    "lose": "No, Goo! Don't go into the light!",
+    "after": "Goomy love it when things are dark and gloomy and humid—so much that they can only evolve all the way to Goodra in the right weather!"
+   }
+  },
+  {
+   "map": "WISTFUL_FIELDS",
+   "x": 310,
+   "y": 396,
+   "id": "area07_dlc1_trainer_j_child_m",
+   "name": "Yoshiaki",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    273,
+    270,
+    185
+   ],
+   "levels": [
+    20,
+    20,
+    21
+   ],
+   "strong_team": [
+    273,
+    270,
+    185
+   ],
+   "strong_levels": [
+    60,
+    60,
+    61
+   ],
+   "face": "r",
+   "lines": {
+    "start": "You should spend some time in the Wistful Fields! If I have to battle you to convince you, I will!",
+    "lose": "Well? Did I convince you?",
+    "after": "The flowers that bloom in the Wistful Fields simply wash away any cares you might have!"
+   }
+  },
+  {
+   "map": "WISTFUL_FIELDS",
+   "x": 300,
+   "y": 466,
+   "id": "area07_dlc1_trainer_j_infant_m",
+   "name": "Kazuki",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    56
+   ],
+   "levels": [
+    22
+   ],
+   "strong_team": [
+    56
+   ],
+   "strong_levels": [
+    62
+   ],
+   "face": "r",
+   "lines": {
+    "start": "I'm not supposed to talk to strangers!",
+    "lose": "But now that we battled, I guess maybe that makes us sorta friends...?",
+    "after": "Let's battle again sometime, sorta-friend!"
+   }
+  },
+  {
+   "map": "WISTFUL_FIELDS",
+   "x": 197,
+   "y": 206,
+   "id": "area07_dlc1_trainer_scary_f",
+   "name": "Mutsumi",
+   "class": "DELINQUENT",
+   "sprite": "exdy_punktrainer_f",
+   "sheet": "kx_punk_f",
+   "team": [
+    262,
+    207
+   ],
+   "levels": [
+    21,
+    21
+   ],
+   "strong_team": [
+    262,
+    207
+   ],
+   "strong_levels": [
+    60,
+    63
+   ],
+   "face": "r",
+   "lines": {
+    "start": "Let's throw off all our suffering! This is no place for any of that stuff!",
+    "lose": "Oh. Apparently this IS the place for suffering...for me, anyway...",
+    "after": "I hope you enjoy the lovely Paradise Barrens that lie up ahead..."
+   }
+  },
+  {
+   "map": "ONI_MOUNTAIN",
+   "x": 23,
+   "y": 235,
+   "id": "area07_dlc1_trainer_scary_m",
+   "name": "Mikiya",
+   "class": "RUFFIAN",
+   "sprite": "b2_roughneck",
+   "sheet": "b2_c372",
+   "team": [
+    109,
+    218
+   ],
+   "levels": [
+    20,
+    20
+   ],
+   "strong_team": [
+    109,
+    218
+   ],
+   "strong_levels": [
+    60,
+    62
+   ],
+   "face": "d",
+   "lines": {
+    "start": "You talkin' to me, kid? You know what'll happen if you come at me like this, don'tcha?",
+    "lose": "We were SUPPOSED to battle like that, right? That's how it works?",
+    "after": "That was my first battle with another Trainer! Phew...I was super nervous!"
+   }
+  },
+  {
+   "map": "WISTFUL_FIELDS",
+   "x": 252,
+   "y": 300,
+   "id": "area07_dlc1_trainer_mania",
+   "name": "Yoshiyuki",
+   "class": "POKEMANIAC",
+   "sprite": "b2_pokefan_m",
+   "sheet": "b2_c24",
+   "team": [
+    128,
+    980
+   ],
+   "levels": [
+    20,
+    21
+   ],
+   "strong_team": [
+    128,
+    980
+   ],
+   "strong_levels": [
+    63,
+    63
+   ],
+   "face": "u",
+   "lines": {
+    "start": "The Pokemon here in Kitakami are all different from the ones back in my region!",
+    "lose": "Hold up—are we from the same region?!",
+    "after": "I'm trying to find some real monstrous Pokemon, like something out of a movie! Where are they?!"
+   }
+  },
+  {
+   "map": "MOSSFELL_CONFLUENCE",
+   "x": 89,
+   "y": 217,
+   "id": "area08_dlc1_trainer_businessman",
+   "name": "Kazuhiro",
+   "class": "BUSINESSMAN",
+   "sprite": "b2_clerk_m",
+   "sheet": "b2_c52",
+   "team": [
+    876,
+    820
+   ],
+   "levels": [
+    24,
+    25
+   ],
+   "strong_team": [
+    876,
+    820
+   ],
+   "strong_levels": [
+    65,
+    68
+   ],
+   "face": "r",
+   "lines": {
+    "start": "That little hut is so weird—no one's ever there!",
+    "lose": "At least there's nobody around to see me lose!",
+    "after": "That little hut... No one's ever there, yet you can still buy apples from it all the same!"
+   }
+  },
+  {
+   "map": "FELLHORN_GORGE",
+   "x": 152,
+   "y": 172,
+   "id": "area09_dlc1_trainer_dragontamer",
+   "name": "Airi",
+   "class": "DRAGON TAMER",
+   "sprite": "b2_ace_trainer_f",
+   "sheet": "b2_c31",
+   "team": [
+    147,
+    782
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "strong_team": [
+    147,
+    782
+   ],
+   "strong_levels": [
+    65,
+    70
+   ],
+   "face": "u",
+   "lines": {
+    "start": "Victory is 99 percent skill and one percent luck—and knowing that is the key to victory!",
+    "lose": "W-wait...",
+    "after": "Maybe luck is more of a factor than I thought..."
+   }
+  },
+  {
+   "map": "PARADISE_BARRENS",
+   "x": 224,
+   "y": 332,
+   "id": "area10_dlc1_trainer_j_child_m",
+   "name": "Satoru",
+   "class": "FESTIVAL BOY",
+   "sprite": "b2_school_kid_m",
+   "sheet": "b2_c13",
+   "team": [
+    299,
+    274
+   ],
+   "levels": [
+    24,
+    24
+   ],
+   "strong_team": [
+    299,
+    274
+   ],
+   "strong_levels": [
+    64,
+    65
+   ],
+   "face": "u",
+   "lines": {
+    "start": "I'm going through a growth spurt, which means I'm super-duper strong right now!",
+    "lose": "Oh, I gotta help my Pokemon grow too, huh...",
+    "after": "I'm going through a growth spurt! I grew a whole inch overnight!"
+   }
+  },
+  {
+   "map": "PARADISE_BARRENS",
+   "x": 250,
+   "y": 287,
+   "id": "area10_dlc1_trainer_j_youth_f",
+   "name": "Nanami",
+   "class": "FESTIVAL GIRL",
+   "sprite": "b2_lass",
+   "sheet": "b2_c15",
+   "team": [
+    629
+   ],
+   "levels": [
+    25
+   ],
+   "strong_team": [
+    629
+   ],
+   "strong_levels": [
+    66
+   ],
+   "face": "r",
+   "lines": {
+    "start": "\"If you love me, let me go!\" That's what I told my parents—and now I'm here on my own journey!",
+    "lose": "Every journey has its ups and downs!",
+    "after": "It's only when you leave home that you really start to appreciate your family... Ironic, huh?"
+   }
+  },
+  {
+   "map": "PARADISE_BARRENS",
+   "x": 277,
+   "y": 194,
+   "id": "area10_dlc1_trainer_karate",
+   "name": "Hokuto",
+   "class": "BLACK BELT",
+   "sprite": "b2_black_belt",
+   "sheet": "b2_c46",
+   "team": [
+    532,
+    533
+   ],
+   "levels": [
+    23,
+    25
+   ],
+   "strong_team": [
+    532,
+    533
+   ],
+   "strong_levels": [
+    62,
+    66
+   ],
+   "face": "d",
+   "lines": {
+    "start": "How could I have messed up this bad?! This is a karate gi—but I only know judo!",
+    "lose": "Oh, this whole thing threw me for a loop!",
+    "after": "A judo gi is made of thicker material than a karate gi, so it can stand up to all the tussling!"
+   }
+  }
+ ],
+ "skipped": [
+  "sp_trainer_01 at 1553,694: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_02 at 1590,1017: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_03 at 1143,703: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_04 at 531,1187: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_05 at 609,1573: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_06 at 1200,1148: an Ogre Clan spot (post-story, D2)",
+  "sp_trainer_07 at 1000,985: an Ogre Clan spot (post-story, D2)"
+ ]
+}

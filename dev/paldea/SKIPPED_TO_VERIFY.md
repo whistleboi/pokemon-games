@@ -341,4 +341,14 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The raids open once you have the Tera Orb (pd_tera_orb). The star odds are Scarlet's own five rows, but the story points I tied them to are unverified: start, 3 badges, 7 badges, the Champion, and the Ace Tournament (with 10% 6-star added there).
   - Forms: Paldean Tauros as 2055 Combat / 2056 Blaze / 2057 Aqua (assumed order) and Paldean Wooper as 2058. Other forms (Lycanroc, Indeedee, Oinkologne, Toxtricity, Tatsugiri, Shellos/Gastrodon, Maushold) use their base species.
   - Not made: the raid's shields, the cheers, the time limit, Tera Shards and reward items, and the boss's set moves. A raid boss has double HP like a Max Raid. It is not Dynamaxed (forms.is_dynamax skips raid_kind 'tera'), but it still gets the Max Raid's three computer teammates.
-- walk_paldea.py was rewritten for the walked maps (Checks' ask). Kitakami and the Terarium are left out until their batches are built; check both at the end.
+- walk_paldea.py was rewritten for the walked maps (Checks' ask). Kitakami's five walked maps are in it from D1-A, reached by the bus. Kitakami's D1-B maps and the Terarium are left out until they are built; check both at the end.
+- D1 part A (The Teal Mask's arrival; Jordan's 12-map cut, paldea2/d1/D1A_BLOCKOUT.md):
+  - Not walked yet (D1-B): Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods. The walked maps' edges lead into their old menu areas until then.
+  - Moved off the menu until D1-C / D2: the menu Ogerpon boss (Kitakami Road), the Okidogi boss (Reveler's Road), the Loyalty Plaza menu area (no way in now; its plaza is on Apple Hills), Perrin (Mossui) and O'Nare (Apple Hills).
+  - The Kitakami trainers' "Ogre Clan" spots (sp_trainer_01..07) are left out until D1-C's story.
+  - Not riding during the arrival (Scarlet takes your ride away till the night) is not done.
+  - Wild levels: one level per route, with no after-ending band. Reveler's Road uses the whole-Kitakami pool for now; per-version pools come with D1-B.
+  - Balls and hidden items wait for D1-B.
+  - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
+  - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
+  - The bus back stands on Kitakami Road after Carmine's second battle, and Briar offers the trip again in the Entrance Hall. Scarlet uses its own map's fly points; check that this matches.
