@@ -29,8 +29,12 @@ LEVELS = (ZU, ZL, ZD)
 
 def zero_reach():
     """Area Zero walked as one place from the landing: on foot (and over "/" walls on the ride) on each level, down its
-    drop spots and up its climb spots to their partners. -> {level: tiles walked}."""
-    st = {k: town(k, open_tile(k)) for k in LEVELS}
+    drop spots and up its climb spots to their partners. Each level's map loaded once (12-09, Checks: ~90 s a part).
+    -> {level: tiles walked}."""
+    st = {}
+    for k in LEVELS:
+        town(k, open_tile(k)); settle(10)
+        st[k] = g.current_state
     land = tiles_of(ZU, next(c for c, v in _tm[ZU]["exits"].items() if v == W3))[0]
     seen = {k: set() for k in LEVELS}
     todo = [(ZU, beside(st[ZU], land))]
@@ -38,17 +42,13 @@ def zero_reach():
         k, at = todo.pop()
         if at in seen[k]:
             continue
-        s = st[k] if getattr(g.current_state, "area_key", None) == k else town(k, at)
-        st[k] = s
-        got = walk_from(s, at)
+        got = walk_from(st[k], at)
         seen[k] |= got
         for t, to in (_tm[k].get("edge_to") or {}).items():
             x, y = map(int, t.split(","))
             k2 = _tm[k]["exits"].get(_tm[k]["art"][y][x])
-            if k2 in LEVELS and any((x + dx, y + dy) in got for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                s2 = town(k2, tuple(to))
-                st[k2] = s2
-                nb = beside(s2, tuple(to))
+            if k2 in LEVELS and near(got, (x, y)):
+                nb = beside(st[k2], tuple(to))
                 if nb not in seen[k2]:
                     todo.append((k2, nb))
     return seen
