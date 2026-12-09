@@ -12,6 +12,9 @@ Every sheet made here is named g5_<who>.png (dungeon.SET_ADULT draws a g5_ adult
   g5_rust_grunt_m.png, g5_rust_grunt_f.png, g5_rintaro.png, g5_alain.png
                                - Kalos's Rust Syndicate grunts (man, woman), Waiter Rintaro and Alain, Jordan's own
                                  Gemini sheets (sources/kalos/gemini/gemini_batch1_1..4)
+  g5_honey.png, g5_hops_mum.png, g5_hops_grandad.png, g5_ball_guy.png
+                               - Galar's Honey, Hop's mum and grandad, the Ball Guy, Jordan's own Gemini sheets
+                                 (sources/galar/gemini_<who>.png, 12-08)
 """
 import os
 import sys
@@ -28,7 +31,11 @@ SHEETS = {"g5_james.png": ("kanto_gemini", "gemini_james.png"),
           "g5_rust_grunt_m.png": ("kalos/gemini", "gemini_batch1_1_rust_grunt_m.png"),
           "g5_rust_grunt_f.png": ("kalos/gemini", "gemini_batch1_2_rust_grunt_f.png"),
           "g5_rintaro.png": ("kalos/gemini", "gemini_batch1_3_rintaro.png"),
-          "g5_alain.png": ("kalos/gemini", "gemini_batch1_4_alain.png")}
+          "g5_alain.png": ("kalos/gemini", "gemini_batch1_4_alain.png"),
+          "g5_honey.png": ("galar", "gemini_honey.png"),
+          "g5_hops_mum.png": ("galar", "gemini_hops_mum.png"),
+          "g5_hops_grandad.png": ("galar", "gemini_hops_grandad.png"),
+          "g5_ball_guy.png": ("galar", "gemini_ball_guy.png")}
 
 
 def _mask(cell, dark=95, gap=3):
