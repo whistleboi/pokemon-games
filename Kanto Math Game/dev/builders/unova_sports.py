@@ -16,6 +16,8 @@ import json
 import os
 import struct
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -143,7 +145,7 @@ def main():
     pics = sorted({e["sprite"] for a in athletes.values() for e in a["tiers"].values()} | {v["battle"]["sprite"] for v in visitors})
     print("battle pictures missing:", [p for p in pics if not os.path.isfile(os.path.join(ut.SPRITES, p))])
     chars = os.path.join(ut.GAME, "assets", "dungeon", "characters")
-    print("walking sheets missing:", sorted({v["walk"] for v in visitors if v["walk"] and not os.path.isfile(os.path.join(chars, v["walk"]))}))
+    print("walking sheets missing:", sorted({v["walk"] for v in visitors if v["walk"] and not os.path.isfile(char_at(chars, v["walk"]))}))
 
 
 if __name__ == "__main__":

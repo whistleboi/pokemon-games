@@ -14,6 +14,8 @@ import os
 import sys
 
 from PIL import Image, ImageSequence
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -42,18 +44,18 @@ def main():
         im = Image.open(os.path.join(src, files[key]))
         if getattr(im, "n_frames", 1) > 1:
             for v, fr in zip(VERSIONS, ImageSequence.Iterator(im)):
-                fr.convert("RGBA").crop((0, 0, 256, 256)).save(os.path.join(out, "pd_%s_%s.png" % (name, v)))
+                fr.convert("RGBA").crop((0, 0, 256, 256)).save(char_at(out, "pd_%s_%s.png" % (name, v)))
                 wrote.append("%s_%s" % (name, v))
             continue
         im = im.convert("RGBA")
         if isinstance(name, tuple):   # (two sheets, one above the other)
             for i, n in enumerate(name):
                 im.crop((0, im.height - 256, 256, im.height) if i else (0, 0, 256, 256)).save(
-                    os.path.join(out, "pd_%s.png" % n))
+                    char_at(out, "pd_%s.png" % n))
                 wrote.append(n)
             continue
         assert im.size == (256, 256), (key, im.size)
-        im.save(os.path.join(out, "pd_%s.png" % name))
+        im.save(char_at(out, "pd_%s.png" % name))
         wrote.append(name)
     print("wrote %d pd_ sheets: %s" % (len(wrote), ", ".join(wrote)))
 

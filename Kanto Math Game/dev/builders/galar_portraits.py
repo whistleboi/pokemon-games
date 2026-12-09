@@ -7,6 +7,8 @@ assets/sprites/trainers/sd_<name>.png. Only the missing ones are fetched (--forc
 import os
 import sys
 import urllib.request
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -78,7 +80,7 @@ def walk_sheets():
     d = json.loads(raw)
     table = L.walk_sheets()
     chars = os.path.join(GAME, "assets", "dungeon", "characters")
-    lost = [v for v in table.values() if not os.path.exists(os.path.join(chars, v))]
+    lost = [v for v in table.values() if not os.path.exists(char_at(chars, v))]
     assert not lost, lost
     if d.get("trainers_GALAR") == table:
         return len(table)

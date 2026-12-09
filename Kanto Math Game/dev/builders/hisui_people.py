@@ -14,6 +14,8 @@ Sources (credited in CREDITS.md; catalogue kanto_handoff/hisui_check/APOTHEOSIS_
 import os
 import shutil
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -123,7 +125,7 @@ def main():
     bad = []
     for name, f in ZENDER.items():
         try:
-            zender(os.path.join(src, f), os.path.join(out, "hi_%s.png" % name))
+            zender(os.path.join(src, f), char_at(out, "hi_%s.png" % name))
         except ValueError as e:
             bad.append(str(e))
     for name, pre in JORDAN.items():
@@ -131,11 +133,11 @@ def main():
         if len(hits) != 1:
             bad.append("%s: %d files start %s" % (name, len(hits), pre))
             continue
-        shutil.copyfile(os.path.join(src, hits[0]), os.path.join(out, "hi_%s.png" % name))
+        shutil.copyfile(os.path.join(src, hits[0]), char_at(out, "hi_%s.png" % name))
     for name, f in APOTHEOSIS.items():
-        shutil.copyfile(os.path.join(src, PACK, "Characters", f), os.path.join(out, "hi_%s.png" % name))
+        shutil.copyfile(os.path.join(src, PACK, "Characters", f), char_at(out, "hi_%s.png" % name))
     import hisui_zisu   # (Zisu: sheet 16 with red hair and a big ponytail, Jordan 12-01)
-    hisui_zisu.zisu(os.path.join(out, "hi_zisu.png"))
+    hisui_zisu.zisu(char_at(out, "hi_zisu.png"))
     import hisui_recolour   # (Kamado: Jordan's template, colours swapped, 12-01)
     hisui_recolour.main(out)
     import hisui_wardens   # (the ten wardens from the clan bases 7 / 8, Jordan 12-01)

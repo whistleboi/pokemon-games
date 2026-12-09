@@ -9,6 +9,9 @@ each 64 px cell), so a colour shared by hair and clothes can differ."""
 import os
 
 from PIL import Image
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -52,7 +55,7 @@ def recolour(name, out):
 def main(out_dir=None):
     out_dir = out_dir or os.path.join(GAME, "assets", "dungeon", "characters")
     for name in SWAPS:
-        recolour(name, os.path.join(out_dir, "hi_%s.png" % name))
+        recolour(name, char_at(out_dir, "hi_%s.png" % name))
     return list(SWAPS)
 
 

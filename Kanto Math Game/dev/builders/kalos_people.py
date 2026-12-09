@@ -10,6 +10,9 @@ wergan's DeviantArt "Kalos" gallery (sources/kalos/wergan), Zender1752's Deviant
 """
 import os
 import shutil
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -213,10 +216,10 @@ def _za_cast(src, out):
     figs = {}
     for name, (r, c) in ZA_CAST.items():
         figs[name] = _za_fig(im, (int(c * cw), int(r * ch), int((c + 1) * cw), int((r + 1) * ch)))
-        _za_sheet(figs[name], os.path.join(out, "kx_%s.png" % name))
-    _za_sheet(_josee(figs["taunie"], figs["ivor"]), os.path.join(out, "kx_josee.png"))
+        _za_sheet(figs[name], char_at(out, "kx_%s.png" % name))
+    _za_sheet(_josee(figs["taunie"], figs["ivor"]), char_at(out, "kx_josee.png"))
     m = Image.open(os.path.join(src, MABLE_SHEET)).convert("RGBA")
-    _za_sheet(_za_fig(m, (192, 192, 256, 256)), os.path.join(out, "kx_mable_za.png"))
+    _za_sheet(_za_fig(m, (192, 192, 256, 256)), char_at(out, "kx_mable_za.png"))
     import pygame
     im = pygame.image.load(os.path.join(src, "ZA CORBEAU.png"))
     w, h = im.get_size()
@@ -236,7 +239,7 @@ def _za_cast(src, out):
                 k = 44.0 / bb.h
                 fig = pygame.transform.scale(cell.subsurface(bb), (max(1, round(bb.w * k)), 44))
                 sheet.blit(fig, (cc * 64 + (64 - fig.get_width()) // 2, rr * 64 + 56 - 44))
-    pygame.image.save(sheet, os.path.join(out, "kx_corbeau.png"))
+    pygame.image.save(sheet, char_at(out, "kx_corbeau.png"))
 
 # Alexa (Jordan 11-30, through the hub: "draw Alexa from sources/kalos/Reporter_OD.png with a palette swap to Alexa's colours"):
 # Reporter_OD.png is one front frame of Diamond / Pearl's Reporter; her whole walking sheet is the game's own pt_reporter.png
@@ -251,7 +254,7 @@ ALEXA_COLOURS = {(65, 123, 106): (166, 136, 100), (82, 172, 148): (210, 186, 142
 
 def _alexa(out):
     import pygame
-    src = pygame.image.load(os.path.join(out, "pt_reporter.png"))
+    src = pygame.image.load(char_at(out, "pt_reporter.png"))
     sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
     for r in range(4):
         for c in range(4):
@@ -266,7 +269,7 @@ def _alexa(out):
             if bb.h:
                 fig = big.subsurface(bb)
                 sheet.blit(fig, (c * 64 + (64 - fig.get_width()) // 2, r * 64 + 60 - fig.get_height()))
-    pygame.image.save(sheet, os.path.join(out, "kx_alexa.png"))
+    pygame.image.save(sheet, char_at(out, "kx_alexa.png"))
 
 # Legends Z-A's cast, full walking sheets (Jordan 12-01: saved in sources/kalos, named by him) -> kxz_<name>.png. Drawn
 # bigger than the kx_ townsfolk (an adult about 58 px; AZ 100 and Ivor 72 on taller cells, as the artist drew them), so
@@ -343,15 +346,15 @@ def _chatelaines(out):
         colours = dict(zip(_LADY_CLOTH, cloth))
         colours[(127, 110, 119)] = cloth[2]
         colours.update(zip(_LADY_HAIR, hair))
-        _recolour(os.path.join(out, "kx_lady.png"), colours, os.path.join(out, "kx_chatelaine_%s.png" % name))
+        _recolour(char_at(out, "kx_lady.png"), colours, char_at(out, "kx_chatelaine_%s.png" % name))
 
 
 def _za_hd(src, out):
     for name, f in ZA_HD.items():
         path = next(os.path.join(src, n) for n in os.listdir(src) if n.startswith(f + "-"))
-        shutil.copyfile(path, os.path.join(out, "kxz_%s.png" % name))
-    _recolour(os.path.join(out, "kxz_ivor.png"), JOSEE_FROM_IVOR, os.path.join(out, "kxz_josee.png"))
-    _recolour(os.path.join(src, "use for asami.png"), ASAMI_COLOURS, os.path.join(out, "kxz_asami.png"),
+        shutil.copyfile(path, char_at(out, "kxz_%s.png" % name))
+    _recolour(char_at(out, "kxz_ivor.png"), JOSEE_FROM_IVOR, char_at(out, "kxz_josee.png"))
+    _recolour(os.path.join(src, "use for asami.png"), ASAMI_COLOURS, char_at(out, "kxz_asami.png"),
               face=({(232, 232, 248), (238, 238, 247), (248, 248, 248)}, (248, 120, 88), (238, 196, 178), (198, 118, 118)))
 
 
@@ -359,16 +362,16 @@ def main():
     src = _sources()
     out = os.path.join(GAME, "assets", "dungeon", "characters")
     for name, (folder, f) in SHEETS.items():
-        shutil.copyfile(os.path.join(src, folder, f), os.path.join(out, "kx_%s.png" % name))
+        shutil.copyfile(os.path.join(src, folder, f), char_at(out, "kx_%s.png" % name))
     for name, f in ZENDER.items():
-        _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
+        _zender(os.path.join(src, f), char_at(out, "kx_%s.png" % name))
     _za_cast(src, out)
     _alexa(out)
     _za_hd(src, out)
     _chatelaines(out)
-    _recolour(os.path.join(src, "use for gurkinn, blonde eyebrows.png"), {}, os.path.join(out, "kx_gurkinn.png"), brows=True)
+    _recolour(os.path.join(src, "use for gurkinn, blonde eyebrows.png"), {}, char_at(out, "kx_gurkinn.png"), brows=True)
     for name, (_who, stand_in) in MISSING.items():
-        shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
+        shutil.copyfile(char_at(out, "kx_%s.png" % stand_in), char_at(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))
 
 

@@ -10,6 +10,8 @@ trainers by their battle sprite's name, the story figures by area and button, Po
 import os
 import shutil
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 JOURNEYS = os.path.join("..", "..", "Pokemon Journeys V18")
 OUT = os.path.join("assets", "dungeon", "characters")
@@ -25,7 +27,7 @@ def main(argv):
     n = 0
     for f in sorted(os.listdir(src)):
         if f.startswith(WANT) and f.lower().endswith(".png"):
-            shutil.copyfile(os.path.join(src, f), os.path.join(OUT, f))
+            shutil.copyfile(os.path.join(src, f), char_at(OUT, f))
             n += 1
     print(f"{n} sheets -> {OUT}")
 

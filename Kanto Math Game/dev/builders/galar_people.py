@@ -13,6 +13,8 @@ kanto_handoff/galar_check/PEOPLE_LOOKS.md (Jordan gathers; stand-ins until close
 """
 import os
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -203,9 +205,9 @@ def plain(src, out):
     for name, f in PLAIN.items():
         im = pygame.image.load(os.path.join(src, f)).convert_alpha()
         assert im.get_size() == (256, 256), (name, im.get_size())
-        pygame.image.save(im, os.path.join(out, "gl_%s.png" % name))
+        pygame.image.save(im, char_at(out, "gl_%s.png" % name))
     for name, f in COLUMN.items():
-        pygame.image.save(_keyed_column(os.path.join(src, f)), os.path.join(out, "gl_%s.png" % name))
+        pygame.image.save(_keyed_column(os.path.join(src, f)), char_at(out, "gl_%s.png" % name))
     return len(PLAIN) + len(COLUMN)
 
 
@@ -215,13 +217,13 @@ def main():
     bad = []
     for name, f in ZENDER.items():
         try:
-            hp.zender(os.path.join(src, f), os.path.join(out, "gl_%s.png" % name))
+            hp.zender(os.path.join(src, f), char_at(out, "gl_%s.png" % name))
         except (ValueError, FileNotFoundError) as e:
             bad.append("%s: %s" % (name, e))
     print("wrote %d gl_ sheets%s" % (len(ZENDER) - len(bad), ("; failed: " + "; ".join(bad)) if bad else ""))
     print("and %d sheets as given" % plain(src, out))
     for name, f in GEMINI.items():
-        gemini(os.path.join(src, f), os.path.join(out, "gl_%s.png" % name))
+        gemini(os.path.join(src, f), char_at(out, "gl_%s.png" % name))
     print("and %d Gemini sheets" % len(GEMINI))
 
 

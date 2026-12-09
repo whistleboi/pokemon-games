@@ -23,6 +23,9 @@ Sources (credited in CREDITS.md; downloaded with Jordan's OK 12-01 into pokemon-
     python dev/builders/alola_fan_sheets.py
 """
 import os
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
@@ -164,20 +167,20 @@ def main():
     pygame.display.set_mode((1, 1))
     nanu = pygame.image.load(os.path.join(SRC, "purplezaffre_nanu.png")).convert_alpha()
     assert nanu.get_size() == (CELL * 4, CELL * 4)
-    pygame.image.save(nanu, os.path.join(OUT, "al_nanu.png"))
-    pygame.image.save(framed_grid(os.path.join(SRC, "bigboykrow_faba.png")), os.path.join(OUT, "al_faba.png"))
+    pygame.image.save(nanu, char_at(OUT, "al_nanu.png"))
+    pygame.image.save(framed_grid(os.path.join(SRC, "bigboykrow_faba.png")), char_at(OUT, "al_faba.png"))
     ss = pygame.image.load(os.path.join(SRC, "shiningstar5022_sm_overworlds_v2.png")).convert_alpha()
     for name, boxes in DS_ROWS.items():
-        pygame.image.save(ds_row(ss, boxes), os.path.join(OUT, name + ".png"))
+        pygame.image.save(ds_row(ss, boxes), char_at(OUT, name + ".png"))
     looker = pygame.image.load(os.path.join(SRC, "maicerochico_looker_platinum.png")).convert_alpha()
     assert looker.get_size() == (CELL * 4, CELL * 4)
-    pygame.image.save(looker, os.path.join(OUT, "al_looker.png"))
+    pygame.image.save(looker, char_at(OUT, "al_looker.png"))
     urs = pygame.image.load(os.path.join(SRC, "mid117_ultra_recon_squad.png")).convert_alpha()
     for name, cols in URS_BLOCKS.items():
-        pygame.image.save(block_grid(urs, cols), os.path.join(OUT, name + ".png"))
+        pygame.image.save(block_grid(urs, cols), char_at(OUT, name + ".png"))
     from PIL import Image   # (the sheet came as WebP: read through Pillow)
     g = Image.open(os.path.join(SRC, "01wjmf74.webp")).convert("RGBA")
-    pygame.image.save(grimsley(pygame.image.fromstring(g.tobytes(), g.size, "RGBA").convert_alpha()), os.path.join(OUT, "al_grimsley.png"))
+    pygame.image.save(grimsley(pygame.image.fromstring(g.tobytes(), g.size, "RGBA").convert_alpha()), char_at(OUT, "al_grimsley.png"))
     print("al_nanu.png, al_faba.png, " + ", ".join(list(DS_ROWS) + ["al_looker"] + list(URS_BLOCKS) + ["al_grimsley"]))
 
 

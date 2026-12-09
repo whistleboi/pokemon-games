@@ -2,6 +2,7 @@
 # the Unown search, and the rest from the game file's own text.
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_b9
 import json
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 
 fails = []
@@ -308,7 +309,7 @@ k35, c35 = asks[35]
 b35 = next(o for o in opts(_tm[k35]) if (o.get("event") or {}).get("flag") == "hi_rq35_won")["event"]["battle"]
 intro = _start_event_battle(g, "HISUI_JUBILIFE", dict(b35, _intro_lines=["..."]), None)
 check(getattr(intro, "next_state", None) is not None, "a request battle with the Security Corps portrait starts")
-check(_os.path.exists("assets/dungeon/characters/hi_cogita.png") and "sheet:hi_cogita.png" in json.dumps(_tm["ANCIENT_RETREAT"]["people"]),
+check(_os.path.exists(char_sheet("assets", "hi_cogita.png")) and "sheet:hi_cogita.png" in json.dumps(_tm["ANCIENT_RETREAT"]["people"]),
       "Cogita walks in her own colours (no longer the elder stand-in)")
 print("9) Jordan's 12-02 engine picks: size, where caught, alphas, Exp. Candy, Origin items, target practice")
 from src.pokemon import data as _pd, items as _it

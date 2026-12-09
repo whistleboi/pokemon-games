@@ -2,6 +2,7 @@
 # fallback, and a form only one region drew keeps that region's look wherever it follows you (Jordan 11-23).
 #   bash dev/checks/run.sh region_followers
 import os
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from src.states.overworld import dungeon as _dg
 
 fails = []
@@ -32,7 +33,7 @@ for reg, d in own.items():
     if not isinstance(d, dict):
         continue
     for n, f in d.items():
-        p = os.path.join("assets", "dungeon", "characters", f)
+        p = char_sheet("assets", f)
         if not os.path.isfile(p):
             bad.append((reg, n, f, "missing"))
             continue

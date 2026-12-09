@@ -2,6 +2,7 @@
 #   cat dev/checks/harness_head.py dev/checks/orre_maps_body.py > dev/checks/out/check_orre_maps.py
 #   python dev/checks/out/check_orre_maps.py <scratch dir>
 import json as _json
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from collections import deque as _dq
 from src.states.overworld import CityState as _CS
 from src.states.overworld.walk_town import WalkTownState as _WTS
@@ -132,7 +133,7 @@ t = town("PHENAC_CITY", "ORRE_DESERT")
 _texts = [(o.get("text") if "any" not in o else "/".join(x.get("text") for x in o["any"])) for o in t.people.values()]
 _missing = [k for k in _texts if not any((_sp["figures"].get(f"PHENAC_CITY:{k}") or {}).get(w) for w in ("sheet", "pic", "item"))]   # (the sack: a picture; an item ball)
 _files = [v["sheet"] for k, v in _sp["figures"].items() if k.startswith("PHENAC_CITY:") and "sheet" in v]   # (the sack is a picture: "pic")
-check(not _missing and all(os.path.exists(f"assets/dungeon/characters/{f}") for f in _files),
+check(not _missing and all(os.path.exists(char_sheet("assets", f)) for f in _files),
       f"every person in Phenac and its rooms has the fan game's own sheet ({len(_files)} sheets; without one: {_missing})")
 check("Shady Guy Folly" in [o.get("text") for o in t._people().values()] and "A big sack" not in [o.get("text") for o in t._people().values()],
       "Folly stands by the bike with the sack still shut (Colosseum's opening; orre_pilot plays it)")

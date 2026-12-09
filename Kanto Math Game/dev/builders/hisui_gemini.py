@@ -17,6 +17,9 @@ so these win.
 import os
 
 from PIL import Image
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -58,7 +61,7 @@ def main(out_dir=None):
     out_dir = out_dir or CH
     src = _sources()
     for name, f in SHEETS.items():
-        sheet(os.path.join(src, f)).save(os.path.join(out_dir, "hi_%s.png" % name))
+        sheet(os.path.join(src, f)).save(char_at(out_dir, "hi_%s.png" % name))
     return list(SHEETS)
 
 

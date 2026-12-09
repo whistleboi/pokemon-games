@@ -20,6 +20,8 @@ the sheet's own colours so the count holds.
 """
 import os
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -202,10 +204,10 @@ def main():
     out = os.path.join(GAME, "assets", "dungeon", "characters")
     for region, l in lists(only).items():
         for name, path in (l.get("sheets") or {}).items():
-            k = gen5(os.path.join(src, *path.split("/")), os.path.join(out, name))
+            k = gen5(os.path.join(src, *path.split("/")), char_at(out, name))
             print("%s: %s from %s (shrunk x%.3f)" % (region, name, path, k))
         for name in l.get("palette_only") or ():
-            palette_only(os.path.join(out, name))
+            palette_only(char_at(out, name))
             print("%s: %s held to %d colours" % (region, name, COLOURS))
 
 
