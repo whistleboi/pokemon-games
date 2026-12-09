@@ -43,7 +43,7 @@ def pool_name(story, area_data, name):
         return name
     _e = early(story, area_data)
     if _e and name in (_e.get("pools") or {}):
-        return _e["pools"][name]
+        name = _e["pools"][name]   # (12-09 Paldea: an early pool may have its own per-side pools too - Area Zero before the ending)
     vp = (area_data or {}).get("version_pools")
     if not vp:
         return name

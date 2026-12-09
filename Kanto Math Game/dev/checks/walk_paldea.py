@@ -12,9 +12,8 @@ story.story_flags.update({"met_team_star": True, "has_paldea_starter": True})
 PALDEA_NEW = BASES + ["SOCARRAT_TRAIL", "DALIZAPA_PASSAGE", "SOUTH_PROVINCE_AREA_4", "SOUTH_PROVINCE_AREA_6", "ALFORNADA_CAVERN",
               "INLET_GROTTO", "PORTO_MARINADA", "SOUTH_PALDEAN_SEA", "WEST_PALDEAN_SEA", "EAST_PALDEAN_SEA", "NORTH_PALDEAN_SEA"]
 expansion_check("paldea expansion", PALDEA_NEW, S)
-gate_check("great crater", ["GREAT_CRATER_OF_PALDEA"], S, "beat_paldea_champion")
+# (12-09 Batch 11: the menu-only Area Zero, its Great Crater and the Ruinous Shrines are folded into the walked maps - paldea_story_19)
 story.story_flags.update({"beat_paldea_champion": True, "path_of_legends_complete": True, "starfall_street_complete": True})
-expansion_check("paldea post-game expansion", ["GREAT_CRATER_OF_PALDEA"], S)
 
 # ---- Kitakami expansion (areas_10_kitakami.patch)
 KITA_NEW = ["MOSSUI_TOWN", "KITAKAMI_HALL", "APPLE_HILLS", "MOSSFELL_CONFLUENCE", "ONI_MOUNTAIN", "INFERNAL_PASS",

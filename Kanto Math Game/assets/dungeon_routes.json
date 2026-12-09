@@ -1511,10 +1511,6 @@
     "floors": 3,
     "style": "building"
   },
-  "ZERO_LAB": {
-    "floors": 2,
-    "descend": true
-  },
   "AREA_ZERO_UNDERDEPTHS": {
     "floors": 2,
     "descend": true
