@@ -1265,8 +1265,9 @@
     "AZALEA_TOWN:Gym": {
       "sheet": "hg_gsleader2.png"
     },
-    "PETALBURG_CITY:Battle Courtney": {"sheet": "em_120.png"},
-    "MOSSDEEP_CITY:Battle Courtney": {"sheet": "em_120.png"},
+    "HOENN_GRANITE_CAVE:BATTLE ZINNIA": {"sheet": "g5_zinnia.png"},
+    "PETALBURG_CITY:Battle Courtney": {"sheet": "g5_courtney.png"},
+    "MOSSDEEP_CITY:Battle Courtney": {"sheet": "g5_courtney.png"},
     "PETALBURG_CITY:Battle Matt": {"sheet": "em_117.png"},
     "MOSSDEEP_CITY:Battle Matt": {"sheet": "em_117.png"},
     "HOENN_ROUTE_131:BATTLE WALLACE": {"sheet": "em_133.png"},
@@ -23504,7 +23505,8 @@
     "aqua_grunt.png": "em_117.png",
     "magma_grunt.png": "em_119.png",
     "matt.png": "em_117.png",
-    "courtney.png": "em_120.png",
+    "courtney.png": "g5_courtney.png",
+    "zinnia.png": "g5_zinnia.png",
     "roxanne.png": "em_125.png",
     "brawly.png": "em_126.png",
     "wattson.png": "em_127.png",
