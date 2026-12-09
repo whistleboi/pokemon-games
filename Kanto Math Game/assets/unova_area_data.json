@@ -29268,7 +29268,7 @@
         {
           "name": "Pokemon Breeder Ethel",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             353,
             300,
@@ -61270,7 +61270,7 @@
         {
           "name": "Pokemon Breeder Adelaide",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             504,
             506,
@@ -62502,7 +62502,7 @@
         {
           "name": "Pokemon Breeder Irene",
           "class": "POKEMON_BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             529,
             183
@@ -63967,7 +63967,7 @@
         {
           "name": "Pokemon Breeder April",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             572,
             585
@@ -68945,7 +68945,7 @@
         {
           "name": "Pokemon Breeder Magnolia",
           "class": "BREEDER",
-          "sprite": "b2_breeder.png",
+          "sprite": "b2_breeder_f.png",
           "team": [
             587,
             334
