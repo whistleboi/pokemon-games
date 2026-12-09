@@ -797,7 +797,7 @@
       "trainer_pool": [
         {"name": "Artist Salvador", "class": "ARTIST", "sprite": "exdy_artistm.png", "team": [235], "levels": [44], "movesets": {"235": ["AIR-SLASH", "POWER-GEM", "DAZZLING-GLEAM", "FLASH-CANNON"]}, "rewards": {"balls": 2}},
         {"name": "Hiker Ross", "class": "HIKER", "sprite": "exdy_hiker.png", "team": [329], "levels": [44], "rewards": {"balls": 2}},
-        {"name": "Hiker Alain", "class": "HIKER", "sprite": "exdy_pokemontrainer_alain.png", "team": [75, 75, 703], "levels": [40, 41, 42], "rewards": {"balls": 2}},
+        {"name": "Hiker Alain", "class": "HIKER", "sprite": "exdy_hiker.png", "team": [75, 75, 703], "levels": [40, 41, 42], "rewards": {"balls": 2}},
         {"name": "Ace Trainer Neil", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [26, 55, 105], "levels": [42, 42, 43], "rewards": {"balls": 2}},
         {"name": "Ace Trainer Cordelia", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [680], "levels": [46], "rewards": {"balls": 2}},
         {"name": "Battle Girl Kinsey", "class": "BATTLE_GIRL", "sprite": "exdy_battlegirl.png", "team": [539, 620], "levels": [43, 44], "movesets": {"539": ["COUNTER", "LOW-SWEEP", "PAYBACK", "POISON-JAB"], "620": ["DRAIN-PUNCH", "ROCK-SLIDE", "FAKE-OUT", "RETALIATE"]}, "rewards": {"balls": 2}},

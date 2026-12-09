@@ -94,7 +94,7 @@ BY_CLASS = {0: "b2_nate.png", 1: "b2_rosa.png", 90: "w1_cyclist_m.png", 91: "w1_
             # (12-08: the pairs the file names alike in both games - which number is which read from the trainers' names;
             #  before this they fell to ace_trainer.png etc., files we never had, and showed the rival)
             4: "b2_school_kid_m.png", 5: "b2_school_kid_f.png", 15: "b2_preschooler_m.png", 14: "b2_preschooler_f.png",
-            17: "b2_breeder.png", 18: "b2_breeder.png", 24: "b2_ranger_m.png", 25: "b2_ranger_f.png",
+            17: "b2_breeder.png", 18: "b2_breeder_f.png", 24: "b2_ranger_m.png", 25: "b2_ranger_f.png",
             50: "b2_ace_trainer_m.png", 49: "b2_ace_trainer_f.png", 59: "b2_pokefan_m.png", 60: "b2_pokefan_f.png",
             68: "b2_backers_m.png", 69: "b2_backers_f.png", 70: "b2_veteran_m.png", 71: "b2_veteran_f.png",
             # (12-08: the rest from the game files - Black 2's a/0/7/1 slot 83/84 Swimmers, 16 Twins, 141 Beauty (classes past 178

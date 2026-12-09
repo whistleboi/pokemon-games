@@ -100,7 +100,7 @@ print("3) every area trainer walks on its own Kalos sheet (hub 12-08: kanto_hand
 #  (b2_c*: the sea Swimmers, Tourist, Chef, Owner, Rich Boy, Garcon); only named people wait for their own on kalos.md.)
 from src.states.overworld.dungeon import sprite_map as _spm
 _own = _spm(g).get("trainers_KALOS") or {}
-NO_SHEET_YET = {"exdy_pokemontrainer_alain.png"}   # (Alain: a named person, on kalos.md)
+NO_SHEET_YET = set()   # (12-08: Frost Cavern's Hiker Alain is a Hiker - he wore Alain's portrait by his first name)
 _bare, _n, _miss = [], 0, []
 for _k, _a in A.items():
     if not (isinstance(_a, dict) and _a.get("region") == "KALOS"):
@@ -130,6 +130,16 @@ _want = {"Bird Keeper": "sheet:b2_c71.png", "Driver Zach": "sheet:b2_c68.png", "
 _got = {tx: lk for tx, lk, b in _ppl if tx in _want}
 check(_got == _want, f"Bird Keeper, Driver, Office Workers walk as Black 2's Pilot, Depot Agent, Clerk {_got}")
 check(all(b.get("sprite") != "b2_lass.png" for tx, lk, b in _ppl), "the Rust Syndicate Grunt fights as X's Punk Guy, not Black 2's Lass")
+# (12-08: Jordan's own Gemini sheets, cut to Gen 5 size by dev/builders/gemini_gen5.py - kanto_handoff/standin_sprites/kalos.md)
+_g5 = {"Rust Syndicate Grunt": "g5_rust_grunt_m.png", "Waiter Rintaro": "g5_rintaro.png"}
+_fig = _spm(g).get("figures") or {}
+check({tx: lk for tx, lk, b in _ppl if tx in _g5} == {k: "sheet:" + v for k, v in _g5.items()}
+      and all(_fig.get("LUMIOSE_CITY:" + k, {}).get("sheet") == v for k, v in _g5.items())
+      and all(os.path.isfile(os.path.join("assets", "dungeon", "characters", v)) for v in _g5.values()),
+      "the Rust Syndicate Grunt and Waiter Rintaro walk on Jordan's Gemini sheets (g5_), in the town table too")
+_ha = [b for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a) if b.get("name") == "Hiker Alain"]
+check(_ha and all(b["sprite"] == "exdy_hiker.png" for b in _ha) and _own.get("exdy_hiker.png") == "kx_hiker.png",
+      "Frost Cavern's Hiker Alain fights and walks as a Hiker, not as Alain")
 
 for f_ in fails:
     print("  -", f_)
