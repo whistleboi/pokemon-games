@@ -8641,13 +8641,13 @@
       "sheet": "orre_trainer_bodybuilder.png"
     },
     "REALGAM_TOWER:Hunter Aline": {
-      "sheet": "orre_trainer_pokemonranger_f.png"
+      "sheet": "b2_c37.png"
     },
     "REALGAM_TOWER:St.Performer Luper": {
       "sheet": "orre_trainer_street_performer.png"
     },
     "REALGAM_TOWER:Bandana Guy Klest": {
-      "sheet": "orre_trainer_chaser_m.png"
+      "sheet": "hg_gang.png"
     },
     "XD_CIPHER_KEY_LAIR:CRATE PANEL": {
       "sheet": "orre_door_lift.png"
@@ -8725,7 +8725,7 @@
       "sheet": "orre_trainer_ace_trainer.png"
     },
     "PHENAC_CITY:Matron Kalus": {
-      "sheet": "orre_trainer_old_lady.png"
+      "sheet": "pt_oldwoman1.png"
     },
     "PHENAC_CITY:Gate lady": {
       "sheet": "orre_npc_04.png"
@@ -8746,7 +8746,7 @@
       "item": "BATTLE_CD_15"
     },
     "OUTSKIRT_STAND:Researcher Hordel": {
-      "sheet": "orre_trainer_scientist.png"
+      "sheet": "b2_c73.png"
     },
     "OUTSKIRT_STAND:Wanderer Miror B.": {
       "sheet": "orre_trainer_miror_b.png"
@@ -8950,7 +8950,7 @@
       "sheet": "orre_npc_24.png"
     },
     "GATEON_PORT:Navigator Berk": {
-      "sheet": "orre_trainer_sailor.png"
+      "sheet": "hg_captain.png"
     },
     "GATEON_PORT:Sailor Bost": {
       "sheet": "orre_trainer_sailor.png"
@@ -8959,7 +8959,7 @@
       "sheet": "orre_trainer_chaser_m.png"
     },
     "GATEON_PORT:Casual Guy Cyle": {
-      "sheet": "orre_trainer_chaser_m.png"
+      "sheet": "pt_man5.png"
     },
     "GATEON_PORT:Bodybuilder Kilen": {
       "sheet": "orre_trainer_bodybuilder.png"
@@ -9246,14 +9246,77 @@
     "PYRITE_TOWN:Rider Leba": {
       "sheet": "orre_trainer_rider.png"
     },
-    "PYRITE_TOWN:Bandana Guy Divel": {
+    "PYRITE_TOWN:Chaser Labet": {
+      "sheet": "orre_trainer_chaser_f.png"
+    },
+    "PYRITE_TOWN:Bodybuilder Doby": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "PYRITE_TOWN:Hunter Raling": {
+      "sheet": "b2_c37.png"
+    },
+    "PYRITE_TOWN:Worker Dobit": {
+      "sheet": "b2_c67.png"
+    },
+    "PYRITE_TOWN:Chaser Finol": {
+      "sheet": "orre_trainer_chaser_f.png"
+    },
+    "PYRITE_TOWN:Rider Dert": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "AGATE_VILLAGE:Cooltrainer Cida": {
+      "sheet": "orre_trainer_cooltrainer_f.png"
+    },
+    "AGATE_VILLAGE:Matron Belish": {
+      "sheet": "pt_oldwoman1.png"
+    },
+    "AGATE_VILLAGE:Rider Hebon": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "AGATE_VILLAGE:Fun Old Man Clerr": {
+      "sheet": "orre_trainer_fun_old_man.png"
+    },
+    "AGATE_VILLAGE:Bodybuilder Dosk": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Niver": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Fuston": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Hunter Frena": {
+      "sheet": "orre_trainer_hunter_m.png"
+    },
+    "SNAGEM_HIDEOUT:Chaser Liaks": {
       "sheet": "orre_trainer_chaser_m.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Rions": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Colas": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Bodybuilder Lonia": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Crudo": {
+      "sheet": "hg_gang.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Driton": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Rider Nelis": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "PYRITE_TOWN:Bandana Guy Divel": {
+      "sheet": "hg_gang.png"
     },
     "PYRITE_TOWN:Rider Vant": {
       "sheet": "orre_trainer_rider.png"
     },
     "PYRITE_TOWN:Roller Boy Lon": {
-      "sheet": "orre_trainer_youngster.png"
+      "sheet": "pt_boy1.png"
     },
     "PYRITE_TOWN:Thug": {
       "sheet": "orre_trainer_burglar.png"
@@ -9762,7 +9825,7 @@
       "sheet": "orre_trainer_fun_old_man.png"
     },
     "PHENAC_CITY:Roller Boy Kaib": {
-      "sheet": "orre_trainer_youngster.png"
+      "sheet": "pt_boy1.png"
     },
     "PHENAC_CITY:Mystery Troop Verde": {
       "sheet": "orre_trainer_cipher_greesix.png"
@@ -23161,7 +23224,7 @@
     "name:Cipher Admin Dakim": "orre_z_dakim.png",
     "name:Snagem Head Gonzap": "orre_z_gonzap.png",
     "name:Cipher Nascour": "orre_z_nascour.png", "orre_xd_naps.png": "orre_m_naps.png", "orre_cipher_gorigan.png": "orre_m_gorigan.png", "name:Mt. Battle Master Vander": "orre_m_vander.png", "name:Elite Four Vander": "orre_m_vander.png", "name:Area Leader Vander": "orre_m_vander.png",
-    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "orre_trainer_chaser_m.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "orre_trainer_chaser_m.png", "orre_xd_casual_guy.png": "orre_trainer_chaser_m.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "orre_trainer_fun_old_man.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "orre_trainer_sailor.png", "orre_xd_researcher.png": "orre_trainer_scientist.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "orre_trainer_cooltrainer_m.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "orre_trainer_engineer.png", "orre_xd_newscaster.png": "hg_reporter.png",
+    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -23184,11 +23247,11 @@
     "orre_cool_trainer_m.png": "orre_trainer_cooltrainer_m.png",
     "orre_engineer.png": "orre_trainer_engineer.png",
     "orre_fun_old_man.png": "orre_trainer_fun_old_man.png",
-    "orre_hunter_f.png": "orre_trainer_pokemonranger_f.png",
+    "orre_hunter_f.png": "b2_c37.png",
     "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_mt_battle_master.png": "orre_c_battlus.png", "orre_justy.png": "orre_c_justy.png",
     "orre_aqua_grunt_f.png": "orre_trainer_team_aqua_grunt_f.png", "orre_aqua_grunt_m.png": "orre_trainer_team_aqua_grunt_m.png", "orre_archie.png": "orre_trainer_teamaqua_boss.png", "orre_maxie.png": "orre_trainer_team_mahma_boss.png", "orre_magma_grunt_f.png": "orre_trainer_team_magma_grunt_f.png", "orre_magma_grunt_m.png": "orre_trainer_team_magma_grunt_m.png", "orre_giovanni.png": "orre_trainer_rocketboss.png", "orre_jessie_james.png": "orre_trainer_jessie.png", "orre_leader_evice.png": "orre_trainer_leader_evice.png", "orre_venus.png": "orre_trainer_cipher_venus.png", "orre_trainer_miror_b.png": "orre_trainer_miror_b.png", "orre_rich_boy.png": "orre_trainer_rich_boy.png", "orre_lady_gwin.png": "orre_trainer_lady.png",
     "orre_rider.png": "orre_trainer_rider.png",
-    "orre_roller_boy_kaib.png": "orre_trainer_youngster.png",
+    "orre_roller_boy_kaib.png": "pt_boy1.png",
     "orre_sailor.png": "orre_trainer_sailor.png",
     "orre_scientist.png": "orre_trainer_scientist.png",
     "orre_snagem_grunt.png": "orre_trainer_burglar.png",
@@ -23196,7 +23259,8 @@
     "roughneck.png": "orre_trainer_biker.png",
     "orre_beauty.png": "orre_trainer_beauty_2.png",
     "orre_athlete.png": "orre_trainer_athlete_2.png",
-    "orre_matron.png": "orre_trainer_old_lady.png"
+    "name:Teacher Glais": "pt_middleman2.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "pt_middleman2.png",
+    "orre_matron.png": "pt_oldwoman1.png"
   },
   "trainers_HOENN": {
     "b2_backpacker_m.png": "b2_c48.png",
