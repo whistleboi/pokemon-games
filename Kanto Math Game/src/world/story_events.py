@@ -2209,7 +2209,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                     "...You all took the long way home, to Mesagoza."],
                      "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
     "paldea_zero_miraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (Violet: the other Miraidon)
-                             "lines": ["A second {legend} roared down from the machine - the one from long ago.",
+                             "lines": ["A second {legend} roared down from the machine - the one from the far future.",
                                        "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {
         "name": "Miraidon", "class": "POKEMON", "sprite": "mon:1008", "team": [1008], "levels": [72],
         "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,

@@ -2837,7 +2837,7 @@
       "starter_in_town": true,
       "start_room": ["home", 12, 13],
       "starter_level": 5,
-      "ace_steps": [["pd_zero_gate", 67]], "starters": [906, 909, 912],
+      "ace_steps": [["pd_champion", 66], ["pd_zero_gate", 67]], "starters": [906, 909, 912],
       "professor": "Director Clavell",
       "intro_text": "paldea_clavell_intro",
       "starter_text": "paldea_clavell_starter",

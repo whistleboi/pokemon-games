@@ -286,7 +286,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Stand-in: AI Turo's battle picture is Black 2's male Scientist (b2_scientist_m). There is no Turo battle picture in the game's files; Showdown's trainer set has one if Jordan wants it fetched. His walking sheet is pd_turo.
   - Both sides' Station 1 is Glimmora (Lv62, from IGN).
 - The level cap: Paldea's REGION_START "ace_steps" lifts the story ace to 67 at pd_zero_gate, so the cap is 69 (levels.story_ace). The legend at Lv72 is above it, as Scarlet's is.
-- Nemona's Champion battle (Lv65, her starter Lv66) also comes before any lift: the cap is still Geeta's 64 there. Not changed; for the region's final pass.
+- ~~Nemona's Champion battle over Geeta's cap of 64~~ FIXED 12-09 (5df222712): ace_steps pd_champion 66 lifts the cap to 68 after Geeta.
 
 ## The Encyclopedia's findings (12-08, main f78940dd8; notes encyclopedia-paldea-oddities.md)
 - Fixed 12-08 (region-paldea):

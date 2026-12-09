@@ -2887897,7 +2887897,7 @@
      },
      [
       {
-       "text": "Professor",
+       "text": "AI Professor Sada",
        "action": "EVENT",
        "_look": "sheet:pd_sada.png",
        "event": {
@@ -2887951,7 +2887951,7 @@
        ]
       },
       {
-       "text": "Professor",
+       "text": "AI Professor Turo",
        "action": "EVENT",
        "_look": "sheet:pd_turo.png",
        "event": {
@@ -2888059,7 +2888059,7 @@
         "flag": "pd_zero_koraidon",
         "heal": true,
         "lines": [
-         "A second {legend} roared down from the machine - the one from long ago.",
+         "A second {legend} roared down from the machine - the one from the far future.",
          "Your {legend} stepped forward. Its Tera Orb began to glow..."
         ],
         "battle": {
