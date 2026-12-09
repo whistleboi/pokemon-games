@@ -2390,6 +2390,247 @@ _add(AC, 45, 100, [
 for _sc in AC["rooms"]["schoolyard"].get("scenes") or []:
     _sc.setdefault("cast", [])
 
+# ---- Batch 10 (paldea-2 12-08, paldea2/batch10): The Way Home. Jordan 12-08: Area Zero in three levels (Bulbapedia's
+# names: the Upper Field, the Lower Field down to the cloud layer, the Depths under it - each its own map, walked on the
+# room's own collision, paldea_rom_tools/svzero.py), joined by drop spots (one way down, off a ledge's edge) and climb
+# spots (back up, on the ride); the Zero Gate in West Province Area Three's new rim (the observatory's door -> its lobby ->
+# the lift room -> the landing); the Zero Lab its own map (its hall; the time machine room by the hall's lift).
+# Not built (skip list): the multi battles beside your friends (single battles here); the Booster Energy; Station 4's
+# underground approach as its own cave; the lab rooms' later states (a_w23_i21_2, i22, i22_2); Poke Balls locked for
+# the Koraidon battle; the credits; Area Zero's own per-level wild tables (one pool for all three).
+B10_KEYS = {"AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PALDEA_AREA_ZERO_LOWER",
+            "AREA_ZERO_DEPTHS": "PALDEA_AREA_ZERO_DEPTHS"}
+KEYS.update(B10_KEYS)
+OUTSIDE += tuple(B10_KEYS)
+ZU, ZL, ZD = _base("AREA_ZERO_UPPER"), _base("AREA_ZERO_LOWER"), _base("AREA_ZERO_DEPTHS")
+ZD["fog3d"] = dict(CAVE_FOG)
+SADA = "sheet:pd_sada.png"
+THREE = ["pd_nemona_champ", "path_of_legends_complete", "starfall_street_complete"]   # (The Way Home opens)
+
+
+def _people(key, prefix):
+    return [(p["x"], p["y"]) for p in GEO[key]["people"] if p["name"].startswith(prefix)]
+
+
+# the Zero Gate: West Three's rim -> the observatory's lobby (Arven) -> its lift -> the lift room -> the landing
+ZERO_GATE_DOOR = _door_of("WEST_THREE", "ZERO_GATE")
+_door(W3, *ZERO_GATE_DOOR, "zero_gate", "zero_gate", iter(LETTERS))
+W3.setdefault("labels", {})["zero_gate"] = "ZERO GATE"   # (back up from the landing: out at this door - the area data's
+                                                         #  "door": "zero_gate" on Area Zero's way to West Three)
+ZGATE = _room("ZERO_GATE")
+ZLIFT = _base("ZERO_GATE_LIFT", room=True)
+_gl = _spot(ZGATE, 29, 12)   # (the lobby's lift: event_elevator_point, room (9.3, -5.4))
+ZGATE["art"][_gl[1]][_gl[0]] = "^"
+ZGATE["exits"]["^"] = "ROOM:zero_lift"
+ZGATE.setdefault("barred", []).append({"tiles": [list(_gl)], "until": {"condition": ["pd_zero_gate"]}, "look": "unseen",
+                                       "lines": ["(The lift down into Area Zero is locked.)"]})
+_ll = _spot(ZLIFT, 28, 27)   # (the lift room's own lift, back up)
+ZLIFT["art"][_ll[1]][_ll[0]] = "v"
+_lz = _spot(ZLIFT, 19, 1)    # (the room's far end: out onto the landing - event_pos_event_base, room (0.2, -30.7))
+ZLIFT["art"][_lz[1]][_lz[0]] = "^"
+ZLIFT["exits"] = {"v": "ROOM:zero_gate", "^": "PALDEA_AREA_ZERO_UPPER"}
+W3.setdefault("rooms", {}).update({"zero_gate": ZGATE, "zero_lift": ZLIFT})
+_add(ZGATE, 20, 8, [
+    *[_say("Arven", "Arven: ...Not yet. %s first." % _left, _look=ARVEN, condition=THREE[:_i] + ["not:" + THREE[_i]])
+      for _i, _left in enumerate(("Become Champion and battle Nemona", "Find all five Herba Mystica",
+                                  "Deal with Team Star"))],
+    _ev("Arven", ARVEN, "paldea_zero_gate", THREE + ["not:pd_zero_gate"]),
+    _say("Arven", "Arven: The lift's open. Let's go.", _look=ARVEN, condition=["pd_zero_gate", "not:pd_zero_landing"])])
+# the landing (Upper Field): the lift's foot - a way back up, and your friends
+LANDING = _spot(ZU, 185, 61)
+ZU["art"][LANDING[1]][LANDING[0]] = "^"
+ZU["exits"]["^"] = "PALDEA_WEST_THREE"
+_tr = _people("AREA_ZERO_UPPER", "event_npc_common_1050_")
+for (_x, _y), (_who, _look) in zip(sorted(_tr), (("Penny", PENNY), ("Nemona", NEMONA), ("Arven", ARVEN))):
+    _add(ZU, _x, _y, [
+        _ev(_who, _look, "paldea_zero_landing", ["pd_zero_gate", "not:pd_zero_landing"]),
+        _say(_who, "%s: Station No. 1 first - east of here, down the slope." % _who, _look=_look,
+             condition=["pd_zero_landing", "not:pd_zero_lock1"])])
+# Research Station No. 1 (Upper Field): Glimmora outside, the lock inside
+_mon = next(p for p in GEO["AREA_ZERO_UPPER"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -90)
+_add(ZU, _mon["x"], _mon["y"], _ev("Glimmora", "mon:970", "paldea_zero_glimmora", ["pd_zero_landing", "not:pd_zero_st1_mon"], no_tag=True))
+ZS = {}
+_ZLET = {id(ZU): iter(LETTERS), id(ZL): iter(LETTERS), id(ZD): iter(LETTERS)}   # (one run of building letters per level)
+for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "ZERO_STATION_3", ZL), (4, "ZERO_STATION_4", ZD)):
+    _d = _door_of(_key.replace("ZERO_STATION_%d" % _n, {1: "AREA_ZERO_UPPER", 2: "AREA_ZERO_LOWER", 3: "AREA_ZERO_LOWER",
+                                                           4: "AREA_ZERO_DEPTHS"}[_n]), _key)
+    _door(_m, *_d, "station", "station%d" % _n, _ZLET[id(_m)])
+    _m.setdefault("labels", {})["station"] = "RESEARCH STATION"
+    _r = _room(_key)
+    _m.setdefault("rooms", {})["station%d" % _n] = _r
+    ZS[_n] = (_m, _d, _r)
+    _need = {1: "pd_zero_st1_mon", 2: "pd_zero_st2_mon", 3: "pd_zero_st3_mon", 4: "pd_zero_lock3"}[_n]
+    _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_need]}, "look": "unseen",
+                                        "lines": ["(Something's prowling round the station. Deal with it first!)" if _n < 4
+                                                  else "(The station's shut. Open the other three locks first.)"]})
+    _add(_r, 14, 6, _ev("Terminal", "unseen", "paldea_zero_lock%d" % _n, [_need, "not:pd_zero_lock%d" % _n], no_tag=True))
+    _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "unseen", "no_tag": True})
+# Research Stations No. 2 and 3 (Lower Field): Scream Tail, Great Tusk
+_pk = sorted(((p["x"], p["y"]) for p in GEO["AREA_ZERO_LOWER"]["points"] if p["name"] == "npc_poke_base"), key=lambda t: t[0])
+_add(ZL, *_pk[0], _ev("Scream Tail", "mon:985", "paldea_zero_screamtail", ["pd_zero_lock1", "not:pd_zero_st2_mon"], no_tag=True))
+_add(ZL, *_pk[-1], _ev("Great Tusk", "mon:984", "paldea_zero_greattusk", ["pd_zero_lock2", "not:pd_zero_st3_mon"], no_tag=True))
+# the Zero Lab's door (Depths): the Paradox Pokemon swarm, your friends hold them off; the lab its own map
+LOCKS = ["pd_zero_lock1", "pd_zero_lock2", "pd_zero_lock3", "pd_zero_lock4"]
+LAB_DOOR = _door_of("AREA_ZERO_DEPTHS", "ZERO_LAB")
+ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
+ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
+ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": ["pd_zero_lab_open"]}, "look": "unseen",
+                                    "lines": ["(The Zero Lab's door is sealed.)"]})
+_sw = next((p["x"], p["y"]) for p in GEO["AREA_ZERO_DEPTHS"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -630)
+_add(ZD, *_sw, [_say("Paradox Pokemon", "(Strange Pokemon circle the lab's door. Open all four locks first.)", _look="mon:986",
+                     no_tag=True, condition=["not:pd_zero_lock4"]),
+                _ev("Paradox Pokemon", "mon:986", "paldea_zero_lab_door", LOCKS + ["not:pd_zero_lab_open"], no_tag=True)])
+for (_x, _y), (_who, _look) in zip(sorted(_people("AREA_ZERO_DEPTHS", "event_npc_common_1140_")),
+                                   (("Penny", PENNY), ("Arven", ARVEN), ("Nemona", NEMONA))):
+    _add(ZD, _x, _y, _say(_who, "%s: We've got this out here. Go!" % _who, _look=_look,
+                          condition=["pd_zero_lab_open", "not:pd_zero_koraidon"]))
+LAB = _base("ZERO_LAB", room=False)
+LAB_IN = tuple(GEO["ZERO_LAB"]["entry"])
+LAB["art"][LAB_IN[1]][LAB_IN[0]] = "v"
+LAB["exits"]["v"] = "PALDEA_AREA_ZERO_DEPTHS"
+_ld = _spot(LAB, 5, 9)   # (the hall's lift: event_elevator_point, room (-10.5, -5.8))
+LAB["art"][_ld[1]][_ld[0]] = "^"
+LAB["exits"]["^"] = "ROOM:deep"
+LAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition": ["pd_zero_lab_talk"]}, "look": "unseen",
+                                     "lines": ["(The lift won't move. Someone is waiting in the hall.)"]})
+DEEP = _base("ZERO_LAB_DEEP", room=True)
+_dl = _spot(DEEP, 50, 2)   # (the time machine room's lift, back up)
+DEEP["art"][_dl[1]][_dl[0]] = "v"
+DEEP["exits"] = {"v": "ROOM:MAIN"}
+LAB["rooms"] = {"deep": DEEP}
+LAB["labels"] = {}
+_add(LAB, 16, 12, [   # (in the hall, clear of the corridor from the door)
+    _ev("Professor", SADA, "paldea_ai_sada_talk", ["pd_zero_lab_open", "not:pd_zero_lab_talk"]),
+    _say("Professor", "Professor: Take the lift down. I'll be waiting by the machine.", _look=SADA,
+         condition=["pd_zero_lab_talk", "not:pd_ai_sada"])])
+_add(DEEP, 50, 40, [
+    _ev("Professor", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada"]),
+    _ev("Koraidon", "mon:1007", "paldea_zero_koraidon", ["pd_ai_sada", "not:pd_zero_koraidon"])])
+_add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
+                    "event": {"lines": ["Arven: ...It's over. Let's go home. The long way - together."], "flag": "pd_zero_home",
+                              "travel": "PALDEA_ACADEMY", "land": ["director", 7, 14]}})
+# the ending: the Director's office after the credits - the region done (beat_paldea_champion: Mum's call, a new region)
+_add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_way_home_end", ["pd_zero_home", "not:beat_paldea_champion", c])
+                    for sh, c in CLAVELL])
+
+
+def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
+    """Drop spots from A (higher) to B and climb spots back: where an open tile of A has a neighbour cell that A has no
+    open tile at, and B an open tile there at least `drop` m lower - A's tile drops you onto B's, B's climbs you to A's.
+    Kept `every` tiles apart (chessboard) so the edges aren't all exits. -> (drops, climbs)."""
+    ha, hb = _walk_h(ka), _walk_h(kb)
+    bw = {}
+    for y, r in enumerate(GEO[kb]["rows"]):
+        for x, c in enumerate(r):
+            if c in OPEN:
+                bw[_cell(kb, x, y)] = (x, y)
+    aw = {_cell(ka, x, y) for y, r in enumerate(GEO[ka]["rows"]) for x, c in enumerate(r) if c in OPEN}
+    cand = []
+    for y, r in enumerate(GEO[ka]["rows"]):
+        for x, c in enumerate(r):
+            if c not in OPEN or A["art"][y][x] not in OPEN:
+                continue
+            cx, cz = _cell(ka, x, y)
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (cx + dx, cz + dz)
+                if n in aw or n not in bw:
+                    continue
+                x2, y2 = bw[n]
+                if B["art"][y2][x2] in OPEN and (ha[y, x] - hb[y2, x2]) * 2.0 >= drop:
+                    cand.append((x, y, x2, y2))
+                    break
+    kept = []
+    for x, y, x2, y2 in cand:
+        if all(max(abs(x - a), abs(y - b)) >= every for a, b, _c, _d in kept):
+            kept.append((x, y, x2, y2))
+    for x, y, x2, y2 in kept:
+        A["art"][y][x] = ch_down
+        A["edge_to"]["%d,%d" % (x, y)] = [x2, y2]
+        B["art"][y2][x2] = ch_up
+        B["edge_to"]["%d,%d" % (x2, y2)] = [x, y]
+    A["exits"][ch_down] = KEYS[kb]
+    B["exits"][ch_up] = KEYS[ka]
+    return len(kept)
+
+
+ZERO_LINKS = {"upper-lower": _level_links("AREA_ZERO_UPPER", ZU, "AREA_ZERO_LOWER", ZL, "v", "<"),
+              "lower-depths": _level_links("AREA_ZERO_LOWER", ZL, "AREA_ZERO_DEPTHS", ZD, "v", "<"),
+              "upper-depths": _level_links("AREA_ZERO_UPPER", ZU, "AREA_ZERO_DEPTHS", ZD, "g", "h")}
+for _m in (ZU, ZL, ZD):
+    _m["rock_climb"] = True
+    _m.setdefault("labels", {}).update({"v": "DROP DOWN", "<": "CLIMB UP"})
+B10 = {"AREA_ZERO_UPPER": ZU, "AREA_ZERO_LOWER": ZL, "AREA_ZERO_DEPTHS": ZD}
+
+
+def _zero_reach():
+    """Area Zero as one place: its levels' pockets (on foot, or over a "/" wall on the ride) joined by the drop and climb
+    spots, from the landing. A pocket none of them reach is shut (the bowl's far ledges the game's own paths never touch);
+    every door and story spot must be in a reached one. Each level's own map check then starts from every way in
+    ("parts"). -> {level: tiles shut}."""
+    walk = OPEN + "/"
+    lab, owner = {}, {}
+    for k, m in B10.items():
+        art = m["art"]
+        H, W = len(art), len(art[0])
+        L = [[0] * W for _ in range(H)]
+        n = 0
+        for y in range(H):
+            for x in range(W):
+                if (art[y][x] in walk or art[y][x] in m["exits"] or art[y][x] == "D") and not L[y][x]:
+                    n += 1
+                    L[y][x] = n
+                    st = [(x, y)]
+                    while st:
+                        a, c = st.pop()
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            u, v = a + dx, c + dy
+                            if 0 <= u < W and 0 <= v < H and not L[v][u] and (art[v][u] in walk or art[v][u] in m["exits"]
+                                                                                  or art[v][u] == "D"):
+                                L[v][u] = n
+                                st.append((u, v))
+        lab[k] = L
+    inv = {v: k for k, v in B10_KEYS.items()}
+    seen = {("AREA_ZERO_UPPER", lab["AREA_ZERO_UPPER"][LANDING[1]][LANDING[0]])}
+    todo = list(seen)
+    while todo:
+        k, p = todo.pop()
+        m = B10[k]
+        for t, to in m["edge_to"].items():
+            x, y = map(int, t.split(","))
+            if lab[k][y][x] != p:
+                continue
+            k2 = inv.get(m["exits"].get(m["art"][y][x]))
+            if k2:
+                q = (k2, lab[k2][to[1]][to[0]])
+                if q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+    shut = {}
+    for k, m in B10.items():
+        n = 0
+        for y, r in enumerate(m["art"]):
+            for x, c in enumerate(r):
+                if lab[k][y][x] and (k, lab[k][y][x]) not in seen:
+                    if c in m["exits"] or c == "D":
+                        raise AssertionError("%s: way out at %d,%d out of reach" % (k, x, y))
+                    r[x] = "c"
+                    n += 1
+        for t in list(m["edge_to"]):
+            x, y = map(int, t.split(","))
+            if m["art"][y][x] not in m["exits"]:
+                del m["edge_to"][t]
+        for y, r in enumerate(m["art"]):   # (everyone - your friends, the Paradox Pokemon - beside a reached tile)
+            for x, c in enumerate(r):
+                if c == "N":
+                    assert any((k, lab[k][y + dy][x + dx]) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                               if 0 <= y + dy < len(lab[k]) and 0 <= x + dx < len(r)), "%s: someone out of reach at %d,%d" % (k, x, y)
+        m["parts"] = True
+        shut[k] = n
+    return shut
+
+
+ZERO_SHUT = _zero_reach()
+
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()) + tuple(B9.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
@@ -2405,6 +2646,8 @@ MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
 MAPS.update({B8_KEYS[_k]: _v for _k, _v in B8.items()})   # (Batch 8)
 MAPS.update({B9_KEYS[_k]: _v for _k, _v in B9.items()})   # (Batch 9)
 MAPS["PALDEA_LEAGUE_ROOF"] = RF   # (Batch 9: the roof, its own map)
+MAPS.update({B10_KEYS[_k]: _v for _k, _v in B10.items()})   # (Batch 10)
+MAPS["PALDEA_ZERO_LAB"] = LAB   # (Batch 10: the Zero Lab, its own map)
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
