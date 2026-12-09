@@ -1,8 +1,8 @@
 # ---- Paldea's walked world (12-09, Batch 11; rewritten as walk_galar.py was on 566ac9b9c): the old menu areas are gone
 # (the squad bases, the Paldean seas, the Great Crater...), so this walks the PALDEA_* maps from Cabo Poco through the
 # walked story's own gates - each map's "gated_exits" flags (assets/town_maps.json), then the post-game - and checks every
-# walked Paldea map is reached, the seas among them, with no dangling ways out. Kitakami's walked maps (D1-A on) are in
-# too, reached by the school-trip bus (Briar in the Academy, the driver back): the people's rides count as ways out. The
+# walked Paldea map is reached, the seas among them, with no dangling ways out. Kitakami's walked maps (all 16 from D1-B) are
+# in too, reached by the school-trip bus (Briar in the Academy, the driver back): the people's rides count as ways out. The
 # Terarium is left out till its batch is built (dev/paldea/SKIPPED_TO_VERIFY.md).
 import json as _json
 
@@ -12,7 +12,10 @@ story.story_flags = {"visited_CABO_POCO": True}
 story.defeated_trainers = {}
 story.starting_region = "PALDEA"
 R, S = "PALDEA", "CABO_POCO"
-KITAKAMI = ("KITAKAMI", "MOSSUI_TOWN", "APPLE_HILLS", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD")   # (D1-A, 12-09)
+KITAKAMI = ("KITAKAMI", "MOSSUI_TOWN", "APPLE_HILLS", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD",   # (D1-A, 12-09)
+            "INFERNAL_PASS", "ONI_MOUNTAIN", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE",   # (D1-B: all of it,
+            "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS",                                       #  and its four caves)
+            "ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
 _TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
 _TM = _TM.get("maps", _TM)
 WALKED = sorted(k for k in _TM if k in PROG and str(PROG[k].get("region", "")).upper() == R
@@ -63,7 +66,7 @@ def map_reach(start):
 ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY")}   # (the ending's way home: the lab's lift up to the Academy)
 _got = map_reach(S)
 _kt = [k for k in KITAKAMI if k in WALKED]
-print("   OK" if len(_kt) == 5 and set(_kt) <= _got else "   FAIL", f"Kitakami's five walked maps, by the bus ({len(_kt)}, {sorted(set(_kt) - _got)})")
+print("   OK" if len(_kt) == len(KITAKAMI) and set(_kt) <= _got else "   FAIL", f"Kitakami's {len(KITAKAMI)} walked maps, by the bus ({len(_kt)}, {sorted(set(_kt) - _got)})")
 SEAS = [k for k in WALKED if "_SEA_" in k]
 print("   OK" if len(SEAS) == 12 else "   FAIL", f"the twelve seas are walked maps ({len(SEAS)})")
 for k in WALKED:
