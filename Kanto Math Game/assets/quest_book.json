@@ -957,21 +957,25 @@
       {"mission": "paldea_m20", "title": "Medali Gym", "say": "Four clues to a secret menu, Larry's Normal-type team, and Nemona with the League's chair watching."},
       {"mission": "paldea_m21", "title": "Montenevera Gym", "say": "A Lucky Egg from Mr. Jacq, three Double Battles on stage, and Ryme's Ghost-type team."},
       {"mission": "paldea_m22", "title": "Alfornada Gym", "say": "Nemona before the seventh Gym, an Emotional Spectrum Practice, and Tulip's Psychic-type team."},
-      {"mission": "paldea_m25", "title": "Glaseado Gym", "say": "A race down the snow slope, Grusha's Ice-type team, and the eighth badge."}
+      {"mission": "paldea_m25", "title": "Glaseado Gym", "say": "A race down the snow slope, Grusha's Ice-type team, and the eighth badge."},
+      {"mission": "paldea_m27", "title": "The Pokemon League", "say": "Rika's interview, the Elite Four in the hall, and Geeta on the roof."},
+      {"mission": "paldea_m28", "title": "Nemona", "say": "Nemona, at last, in the plaza by the Pokemon Center."}
     ]},
     {"title": "Path of Legends", "chapters": [
       {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
       {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
       {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."},
       {"mission": "paldea_m18", "title": "The Quaking Earth Titan", "say": "A Titan charging across the desert, its den, and a fourth Herba Mystica."},
-      {"mission": "paldea_m26", "title": "The False Dragon Titan", "say": "A Titan by the lake that isn't what it seems, and the last Herba Mystica."}
+      {"mission": "paldea_m26", "title": "The False Dragon Titan", "say": "A Titan by the lake that isn't what it seems, and the last Herba Mystica."},
+      {"mission": "paldea_m29", "title": "The Lighthouse", "say": "Back to the lighthouse where it started, and Arven's partner."}
     ]},
     {"title": "Starfall Street", "chapters": [
       {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
       {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
       {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
       {"mission": "paldea_m23", "title": "The Fairy Crew's Base", "say": "Team Star's Fairy Crew, and Ortega on his Starmobile."},
-      {"mission": "paldea_m24", "title": "The Fighting Crew's Base", "say": "Team Star's Fighting Crew, and Eri on her Starmobile."}
+      {"mission": "paldea_m24", "title": "The Fighting Crew's Base", "say": "Team Star's Fighting Crew, and Eri on her Starmobile."},
+      {"mission": "paldea_m30", "title": "Cassiopeia", "say": "The Director at the doors, Penny in the schoolyard, and the truth about Cassiopeia."}
     ]}
   ]
 }
