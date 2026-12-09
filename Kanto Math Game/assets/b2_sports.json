@@ -2781,7 +2781,7 @@
    "battle": {
     "name": "Artist Pierre",
     "class": "ARTIST",
-    "sprite": "pt_artist.png",
+    "sprite": "w1_artist.png",
     "team": [
      235
     ],

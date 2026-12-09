@@ -5516,7 +5516,7 @@
 "name": "Artist Chestin",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 133,
@@ -5563,7 +5563,7 @@
 "name": "Artist Persim",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 133,
@@ -5610,7 +5610,7 @@
 "name": "Artist Peachum",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 133,
@@ -5986,7 +5986,7 @@
 "name": "Cyclist Emil",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 133,
@@ -6033,7 +6033,7 @@
 "name": "Cyclist Kegan",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 133,
@@ -6080,7 +6080,7 @@
 "name": "Cyclist Way",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 133,
@@ -6127,7 +6127,7 @@
 "name": "Cyclist Min",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 133,
@@ -7020,7 +7020,7 @@
 "name": "Pokemon Breeder Roanne",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 171,
@@ -7067,7 +7067,7 @@
 "name": "Pokemon Breeder Quyen",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 171,
@@ -11232,7 +11232,7 @@
 "name": "Artist Dali",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 408,
@@ -11253,7 +11253,7 @@
 "name": "Artist Iron",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 408,
@@ -11274,7 +11274,7 @@
 "name": "Artist Bogey",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 408,
@@ -11483,7 +11483,7 @@
 "name": "Cyclist Hamid",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 384,
@@ -11580,7 +11580,7 @@
 "name": "Cyclist Amhed",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 384,
@@ -11677,7 +11677,7 @@
 "name": "Cyclist Oren",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 384,
@@ -11774,7 +11774,7 @@
 "name": "Cyclist Minnow",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 384,
@@ -13473,7 +13473,7 @@
 "name": "Pokemon Breeder Sue",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 647,
@@ -13569,7 +13569,7 @@
 "name": "Pokemon Breeder Kathy",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 647,
@@ -18677,7 +18677,7 @@
 "name": "Artist Hacikan",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 233,
@@ -18734,7 +18734,7 @@
 "name": "Artist Rikkyu",
 "class": "ARTIST",
 "class_id": 33,
-"sprite": "pt_artist.png",
+"sprite": "w1_artist.png",
 "walk": "b2_c28.png",
 "pool": [
 233,
@@ -19017,7 +19017,7 @@
 "name": "Cyclist Marion",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 559,
@@ -19114,7 +19114,7 @@
 "name": "Cyclist Dante",
 "class": "CYCLIST",
 "class_id": 90,
-"sprite": "pt_cyclist_m.png",
+"sprite": "w1_cyclist_m.png",
 "walk": "b2_c38.png",
 "pool": [
 559,
@@ -19211,7 +19211,7 @@
 "name": "Cyclist Birgit",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 559,
@@ -19308,7 +19308,7 @@
 "name": "Cyclist Margit",
 "class": "CYCLIST",
 "class_id": 91,
-"sprite": "pt_cyclist_f.png",
+"sprite": "w1_cyclist_f.png",
 "walk": "b2_c39.png",
 "pool": [
 559,
@@ -20723,7 +20723,7 @@
 "name": "Pokemon Breeder Shawna",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 822,
@@ -20819,7 +20819,7 @@
 "name": "Pokemon Breeder Janet",
 "class": "BREEDER",
 "class_id": 18,
-"sprite": "b2_breeder.png",
+"sprite": "b2_breeder_f.png",
 "walk": "b2_c35.png",
 "pool": [
 822,
