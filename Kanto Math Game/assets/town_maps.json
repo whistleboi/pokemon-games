@@ -46334,13 +46334,13 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
-     "cccccccccNccccccccc",
-     "ccccccccc.ccccccccc",
-     "cccccccc...cccccccc",
+     "cccccccc.N.cccccccc",
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
-     "ccccccc.....ccccccc",
-     "ccccccc.....ccccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "ccccc.........ccccc",
      "ccccc.....1...ccccc",
      "ccccc.........ccccc",
      "ccccc.........ccccc",
@@ -46929,7 +46929,7 @@
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~ccc~~~~~~~~~~~~~",
-   "~~~~~~~~~~~~~ccccc~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~cc.cc~~~~~~~~~~~~",
    "~~~~~~~~~~~~cc...cc~~~~~~~~~~~",
    "~~~~~~~~~~~c.......c~~~~~~~~~~",
    "~~~~~~~~~~c.........c~~~~~~~~~",
@@ -351369,7 +351369,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_chaser_m.png",
+        "sheet": "pt_middleman2.png",
         "from": [
          3,
          3
@@ -351400,7 +351400,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "pt_middleman2.png",
         "from": [
          3,
          3
@@ -353830,7 +353830,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_chaser_m.png",
+        "sheet": "hg_gang.png",
         "from": [
          5,
          3
@@ -362757,7 +362757,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_pokemonranger_f.png",
+        "sheet": "b2_c37.png",
         "from": [
          13,
          1
@@ -362819,7 +362819,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_sailor.png",
+        "sheet": "hg_captain.png",
         "from": [
          13,
          1
@@ -375923,7 +375923,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_fun_old_man.png",
+        "sheet": "pt_oldman2.png",
         "from": [
          5,
          3
@@ -2632321,7 +2632321,7 @@
       "Hop's mum: Two Trainers from Postwick! Galar had better watch out."
      ]
     },
-    "_look": "sheet:kx_woman_1.png",
+    "_look": "sheet:g5_hops_mum.png",
     "condition": [
      "gl_leon_arrived"
     ]
@@ -2633295,7 +2633295,7 @@
          "Hop's mum: Leon's home at last! Hop's been bouncing off the walls all week."
         ]
        },
-       "_look": "sheet:kx_woman_1.png",
+       "_look": "sheet:g5_hops_mum.png",
        "condition": [
         "not:received_starter_galar"
        ]
@@ -2633308,7 +2633308,7 @@
          "Hop's mum: Both of you with your own Pokemon now! Look after each other out there."
         ]
        },
-       "_look": "sheet:kx_woman_1.png",
+       "_look": "sheet:g5_hops_mum.png",
        "condition": [
         "received_starter_galar"
        ]
@@ -2633322,7 +2633322,7 @@
         "Grandad: Leon's trophies take up half the house. Mind you don't knock any over!"
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:g5_hops_grandad.png"
      }
     ],
     "edge_to": {},
@@ -2645600,7 +2645600,7 @@
    {
     "text": "Ball Guy",
     "action": "EVENT",
-    "_look": "sheet:kx_preschooler_m.png",
+    "_look": "sheet:g5_ball_guy.png",
     "condition": [
      "not:gl_ball_guy"
     ],
@@ -2656812,7 +2656812,7 @@
     {
      "text": "Ball Guy",
      "action": "EVENT",
-     "_look": "sheet:kx_preschooler_m.png",
+     "_look": "sheet:g5_ball_guy.png",
      "condition": [
       "not:gl_tf_ball_guy"
      ],
@@ -2656834,7 +2656834,7 @@
        "Ball Guy: Good luck with Milo! Ball Guy believes in you!"
       ]
      },
-     "_look": "sheet:kx_preschooler_m.png",
+     "_look": "sheet:g5_ball_guy.png",
      "condition": [
       "gl_tf_ball_guy"
      ]
@@ -2663870,7 +2663870,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_hu_ball_guy"
        ],
@@ -2663892,7 +2663892,7 @@
          "Ball Guy: Nessa's tough! Ball Guy believes in you!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_hu_ball_guy"
        ]
@@ -2671329,7 +2671329,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_hl_ball_guy"
        ],
@@ -2671351,7 +2671351,7 @@
          "Ball Guy: Raihan's Gym is the last before the finals! Ball Guy will be cheering!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_hl_ball_guy"
        ]
@@ -2678719,7 +2678719,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_st_ball_guy"
        ],
@@ -2678741,7 +2678741,7 @@
          "Ball Guy: Allister's Gym is spooky! Ball Guy is not scared. ...Much."
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_st_ball_guy"
        ]
@@ -2679803,7 +2679803,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_st_ball_guy"
        ],
@@ -2679825,7 +2679825,7 @@
          "Ball Guy: Bea trains from dawn till dusk! Ball Guy gets tired just watching."
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_st_ball_guy"
        ]
@@ -2682241,7 +2682241,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_bl_ball_guy"
        ],
@@ -2682263,7 +2682263,7 @@
          "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_bl_ball_guy"
        ]
@@ -2689582,7 +2689582,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_ci_ball_guy"
        ],
@@ -2689604,7 +2689604,7 @@
          "Ball Guy: Six badges! Ball Guy's toes are frozen, but his heart is warm!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_ci_ball_guy"
        ]
@@ -2692887,7 +2692887,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_ci_ball_guy"
        ],
@@ -2692909,7 +2692909,7 @@
          "Ball Guy: Six badges! Ball Guy's toes are frozen, but his heart is warm!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_ci_ball_guy"
        ]
@@ -2703891,7 +2703891,7 @@
       {
        "text": "Ball Guy",
        "action": "EVENT",
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "not:gl_wy_ball_guy"
        ],
@@ -2703913,7 +2703913,7 @@
          "Ball Guy: The final! Ball Guy can hardly look!"
         ]
        },
-       "_look": "sheet:kx_preschooler_m.png",
+       "_look": "sheet:g5_ball_guy.png",
        "condition": [
         "gl_wy_ball_guy"
        ]
@@ -2709559,7 +2709559,7 @@
          "Honey: Mustard's ever so pleased you're here, dear. Don't let him work you too hard!"
         ]
        },
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:g5_honey.png",
        "condition": [
         "not:gl_ioa_trial1"
        ]
@@ -2709572,7 +2709572,7 @@
          "Honey: There's a kitchen through there, and a room to rest. Make yourself at home!"
         ]
        },
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:g5_honey.png",
        "condition": [
         "gl_ioa_trial1"
        ]
@@ -2710170,7 +2710170,7 @@
         "Honey: A battle on the Court! Oh, I do love watching these."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:g5_honey.png",
       "condition": [
        "gl_ioa_trial2"
       ]
@@ -2711140,7 +2711140,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_lady.png",
+      "sheet": "g5_honey.png",
       "from": [
        181,
        18
@@ -2711183,7 +2711183,7 @@
       "stay": true
      },
      {
-      "sheet": "kx_lady.png",
+      "sheet": "g5_honey.png",
       "from": [
        181,
        18
@@ -2713693,7 +2713693,7 @@
         "Honey: Up all those stairs at my age! Worth it, though."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:g5_honey.png",
       "condition": [
        "gl_ioa_friends"
       ]
@@ -2714763,7 +2714763,7 @@
         "Honey: Up all those stairs at my age! Worth it, though."
        ]
       },
-      "_look": "sheet:kx_lady.png",
+      "_look": "sheet:g5_honey.png",
       "condition": [
        "gl_ioa_friends"
       ]
