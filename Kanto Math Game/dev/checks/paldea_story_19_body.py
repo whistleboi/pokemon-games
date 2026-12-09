@@ -155,6 +155,116 @@ check(all(len(r) == 4 and len(set(r)) == 4 and set(r[:3]) <= set(PG["early"]) an
 check(all(_ace.entry(g, w)["team"] for w in PG["trainers"]) and
       _ace.entry(g, "nemona")["team"][-1] in (908, 911, 914), f"every entrant's team; Nemona's by your partner ({_ace.entry(g, 'nemona')['team'][-1]})")
 lap("the tournament")
+
+import os as _os
+print("68) the Ruin stakes and shrines: eight stakes of a colour round each shrine; all out, its chains fall; inside, a Treasure of Ruin at Lv60")
+RUIN = (("se", "PALDEA_AREA_ONE_EAST", "Wo-Chien", 1001, "purple"), ("sw", "PALDEA_WEST_ONE_NORTH", "Chien-Pao", 1002, "yellow"),
+        ("nw", "PALDEA_SOCARRAT_TRAIL", "Ting-Lu", 1003, "green"), ("ne", "PALDEA_NORTH_TWO", "Chi-Yu", 1004, "blue"))
+VF = {sk: "pd_ruin_" + nm.lower().replace("-", "") for sk, _a, nm, _p, _c in RUIN}
+
+
+def stakes_of(sk):
+    """{flag: (map, picture)} - the stakes of one shrine, on whatever maps they stand."""
+    out = {}
+    for a, m in _tm.items():
+        if not a.startswith("PALDEA_"):
+            continue
+        for o in m.get("people") or []:
+            for c in _opts([o]) if not isinstance(o, list) else o:
+                if isinstance(c, dict) and c.get("text") == "Stake" and str(c.get("flag_condition", "")).startswith("not pd_stake_" + sk):
+                    out[c["flag_condition"][4:]] = (a, c.get("_look"))
+    return out
+
+
+def shown_opt(st, pred):
+    """(spot, option) of the first option on the map that pred likes - and whether it's shown now."""
+    for k, o in st.people.items():
+        for c in _opts([o]) if "any" not in o else o["any"]:
+            if isinstance(c, dict) and pred(c):
+                return k, c, st._shown(c)
+    return None, None, False
+
+
+SHRINE_AT = {sk: next((a for a, m in _tm.items() if a.startswith("PALDEA_") and "shrine_" + sk in (m.get("rooms") or {})), None)
+             for sk, *_r in RUIN}
+check(all(SHRINE_AT.values()), f"the four shrines' maps: {SHRINE_AT}")
+RUIN = tuple((sk, SHRINE_AT[sk] or a, nm, pid, col) for sk, a, nm, pid, col in RUIN)
+for sk, area, nm, pid, col in RUIN:
+    STK = stakes_of(sk)
+    check(len(STK) == 8 and all(lk == "img:tiles/paldea/stake_%s.png" % col for _a, lk in STK.values())
+          and _os.path.exists("assets/tiles/paldea/stake_%s.png" % col),
+          f"{nm}: eight {col} stakes on {sorted({a[7:] for a, _l in STK.values()})}")
+    rk = "shrine_" + sk
+    rm = (_tm[area].get("rooms") or {}).get(rk)
+    door = next((tuple(map(int, t.split(","))) for t, r in (_tm[area].get("inside") or {}).items() if r == rk), None)
+    bar = next((b for b in _tm[area].get("barred") or [] if door and [door[0], door[1]] in b.get("tiles", [])), None)
+    leg = [c for o in (rm or {}).get("people", []) for c in (o if isinstance(o, list) else [o])
+           if isinstance(c, dict) and (c.get("event") or {}).get("legend")]
+    check(rm and door and bar and sorted(bar["until"]["condition"]) == sorted(STK) and rm.get("theme") == "cave"
+          and leg and leg[0]["event"]["legend"] == {"id": pid, "name": nm, "level": 60, "victory_flag": VF[sk]},
+          f"{nm}: the shrine's door ({door}) shut till its stakes are out; inside, {nm} Lv60 ({rm and rm.get('title')})")
+
+# Grasswither (Wo-Chien) played through: every stake pulled, the cry, the door, the battle - beaten, back next day, caught
+sk, area, nm, pid, col = RUIN[0]
+STK = stakes_of(sk)
+st = town(area, open_tile(area)); settle(20)
+_d = next(tuple(map(int, t.split(","))) for t, r in _tm[area]["inside"].items() if r == "shrine_se")
+check(_d in st.barred, "Grasswither's door: shut at first")
+st.player = beside(st, _d); settle(10); shot("p19_grasswither_door")
+said.clear(); st._go_to_door = None
+_pulled = 0
+for f, (a, _lk) in sorted(STK.items(), key=lambda kv: kv[1][0]):
+    if getattr(g.current_state, "area_key", None) != a:
+        town(a, open_tile(a)); settle(10)
+    st = g.current_state
+    k, c, on = shown_opt(st, lambda c, f=f: c.get("flag_condition") == "not " + f)
+    if k is None or not on:
+        continue
+    st.player = beside(st, k); st._talk(k); settle(30)
+    _pulled += bool(flags.get(f))
+    settle(30)
+check(_pulled == 8 and all(flags.get(f) for f in STK), f"all eight purple stakes pulled ({_pulled}) {said[-1:]}")
+for _ in range(3):
+    if flags.get("pd_ruin_open_se"):
+        break
+    go(0, 1); go(0, -1); settle(60)
+check(flags.get("pd_ruin_open_se") and "cry" in heard(), f"a cry from far off: the chains fall {said[-2:]}")
+st = town(area, beside(town(area, open_tile(area)), _d)); settle(20)
+check(_d not in st.barred, "Grasswither's door opens")
+st = town(area, (5, 7), room="shrine_se"); settle(20)
+k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
+check(on, f"Wo-Chien waits in the shrine ({type(st).__name__} {getattr(st, 'room', None)})")
+shot("p19_grasswither_shrine")
+if k is not None:
+    st.player = beside(st, k); said.clear(); st._talk(k)
+    cur = until(BATTLES + ("WildBattleState",), 600)
+    b = getattr(cur, "next_state", None) or cur
+    _o = getattr(b, "opponent_pokemon", None)
+    check(type(b).__name__ == "WildBattleState" and _o is not None and int(_o.id) == pid and int(_o.level) == 60
+          and b.victory_flag == VF[sk], f"a wild battle with Wo-Chien Lv60 ({type(b).__name__} {_o and (_o.id, _o.level)})")
+    if type(b).__name__ == "WildBattleState":
+        b._record_boss_win()   # (beaten, not caught)
+        b.player_won = True; b.exit_battle(); settle(300)
+    check(flags.get(VF[sk]) and flags.get("legend_rematch_" + VF[sk]), "beaten, not caught: it's back another day")
+    st = town(area, (5, 7), room="shrine_se"); settle(20)
+    k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
+    _q = shown_opt(st, lambda c: c.get("text") == "Shrine")
+    check(not on and _q[2], "today the shrine is quiet")
+    flags["legend_rematch_" + VF[sk]] = flags["legend_rematch_" + VF[sk]] - 1   # (the next day)
+    st = town(area, (5, 7), room="shrine_se"); settle(20)
+    k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
+    check(on, "the next day, Wo-Chien is back")
+    flags.pop("legend_rematch_" + VF[sk], None)   # (caught: the battle's catch takes its rematch away - battle.py)
+for f in VF.values():   # (the other three caught as well)
+    flags[f] = True
+    flags.pop("legend_rematch_" + f, None)
+st = town(area, (5, 7), room="shrine_se"); settle(20)
+for _ in range(3):
+    if flags.get("pd_ruin_legends_caught"):
+        break
+    go(0, -1); go(0, 1); settle(60)
+check(flags.get("pd_ruin_legends_caught"), f"all four caught: The Ruin Legendaries done (pd_ruin_legends_caught) {said[-1:]}")
+lap("the stakes and shrines")
 gs_write_save(19)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

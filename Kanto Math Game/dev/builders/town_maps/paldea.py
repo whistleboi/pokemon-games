@@ -2749,6 +2749,113 @@ MAPS.update({B11_KEYS[_k]: _v for _k, _v in B11.items()})   # (Batch 11: the sea
 MAPS["PALDEA_LEAGUE_ROOF"] = RF   # (Batch 9: the roof, its own map)
 MAPS.update({B10_KEYS[_k]: _v for _k, _v in B10.items()})   # (Batch 10)
 MAPS["PALDEA_ZERO_LAB"] = LAB   # (Batch 10: the Zero Lab, its own map)
+
+# ---- Batch 11 part B (paldea-2 12-09): the Ruin stakes and shrines, as in Scarlet (Bulbapedia's four shrine pages). Eight
+# stakes of a colour round each shrine (the file's placements, world x / north m); pull all eight and the shrine's chains
+# fall. Jordan 12-09: each shrine a cave room - its door in the cliff by Scarlet's shrine object, shut till its stakes are
+# out; the Treasure of Ruin inside at Lv60, a wild battle you can catch it in, back the next day till caught (legend_back).
+RUIN = (   # (shrine key, shrine's map key, the legend, dex no., colour, its stake picture, shrine at (x, n))
+    ("se", "AREA_ONE_EAST", "Grasswither Shrine", "Wo-Chien", 1001, "purple", (3112.6, 902.9)),
+    ("sw", "WEST_ONE_NORTH", "Icerend Shrine", "Chien-Pao", 1002, "yellow", (389.9, 2275.1)),
+    ("nw", "SOCARRAT_TRAIL", "Groundblight Shrine", "Ting-Lu", 1003, "green", (1140.0, 4518.0)),
+    ("ne", "NORTH_TWO", "Firescourge Shrine", "Chi-Yu", 1004, "light-blue", (4096.5, 3543.6)))
+STAKES = {   # (paldea_rom_tools placements: the stakes, world x / north m)
+    "se": [(2381.8, 1029.2), (3122.0, 929.8), (2827.6, 1292.7), (3627.3, 1715.3), (2735.1, 1521.9), (2859.1, 1717.6),
+           (2542.2, 1208.1), (3222.9, 2029.9)],
+    "sw": [(986.9, 1405.9), (980.9, 1522.4), (1414.1, 1106.0), (614.7, 2061.9), (1316.6, 2386.0), (929.3, 1856.0),
+           (1658.5, 2313.9), (1567.4, 2759.0)],
+    "nw": [(560.2, 4351.3), (628.9, 3617.7), (1303.4, 3365.5), (1467.1, 4572.8), (1438.6, 4018.9), (1396.0, 3806.4),
+           (1210.5, 3261.9), (2337.8, 3708.3)],
+    "ne": [(4086.9, 3565.9), (4138.4, 3828.2), (3456.7, 3541.6), (3656.6, 4036.2), (4416.8, 3359.8), (4305.9, 2844.6),
+           (3383.6, 4572.9), (2900.3, 3302.6)]}
+_BY_KEY = {k: v for k, v in MAPS.items()}   # (map key -> map: the walked outdoor maps)
+_BY_KEY.update({k[7:]: v for k, v in MAPS.items() if k.startswith("PALDEA_")})
+
+
+def _stake_spot(x, n):
+    """The outdoor map with open ground nearest a stake, and the tile: (key, map, tx, ty)."""
+    best = None
+    for key, g in GEO.items():
+        if not g.get("outdoor") or key not in _BY_KEY or key in SEA_KEYS:
+            continue
+        tx, ty = _tile_at(key, x, n)
+        rows = g["rows"]
+        if not (0 <= ty < len(rows) and 0 <= tx < len(rows[0])) or rows[ty][tx] == " ":
+            continue
+        try:
+            sx, sy = _spot(_BY_KEY[key], tx, ty)
+        except ValueError:
+            continue
+        d = abs(sx - tx) + abs(sy - ty)
+        if best is None or d < best[0]:
+            best = (d, key, sx, sy)
+    return best[1], _BY_KEY[best[1]], best[2], best[3]
+
+
+RUIN_FLAGS = {}   # (shrine key -> its eight stake flags)
+RUIN_AT = {}   # (shrine key -> the map its door is on)
+RUIN_CAUGHT = []
+for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
+    _pic = "img:tiles/paldea/stake_%s.png" % _col.replace("light-", "")
+    _flags = ["pd_stake_%s%d" % (_sk, i) for i in range(8)]
+    RUIN_FLAGS[_sk] = _flags
+    _open = "pd_ruin_open_" + _sk
+    _vf = "pd_ruin_" + _leg.lower().replace("-", "")
+    RUIN_CAUGHT.append(_vf)
+    _on = set()
+    for _i, (_x, _n) in enumerate(STAKES[_sk]):
+        _k, _m, _tx, _ty = _stake_spot(_x, _n)
+        _on.add(_k)
+        _add(_m, _tx, _ty, {"text": "Stake", "action": "EVENT", "no_tag": True, "_look": _pic,
+                            "flag_condition": "not " + _flags[_i],
+                            "event": {"lines": ["(A %s stake is driven deep into the ground. You pulled it out!)" % _col],
+                                      "flag": _flags[_i]}})
+    for _k in sorted(_on):   # (the last stake out: a cry from far off, on whichever map it was)
+        _m = _BY_KEY[_k]
+        _m.setdefault("scenes", []).append({
+            "trigger": {"zone": [0, 0, len(_m["art"][0]) - 1, len(_m["art"]) - 1]}, "condition": _flags + ["not:" + _open],
+            "flag": _open, "cast": [],
+            "call": ["(Somewhere far off, something let out a terrible cry...)",
+                     "(All eight %s stakes are out. The %s's chains have fallen away!)" % (_col, _shrine)]})
+    # the shrine: a door in the cliff by Scarlet's shrine object, onto its cave room
+    _best = None   # (the map whose cliff face lies nearest Scarlet's shrine object: the shrines stand on map seams)
+    for _k2, _g2 in GEO.items():
+        if not _g2.get("outdoor") or _k2 not in _BY_KEY or _k2 in SEA_KEYS:
+            continue
+        _tx, _ty = _tile_at(_k2, _sx, _sn)
+        if not (0 <= _ty < _g2["h"] and 0 <= _tx < _g2["w"]):
+            continue
+        _d2 = _door_tile(_BY_KEY[_k2], _tx, _ty, r=8)
+        if _d2 and (_best is None or (_d2[0] - _tx) ** 2 + (_d2[1] - _ty) ** 2 < _best[0]):
+            _best = ((_d2[0] - _tx) ** 2 + (_d2[1] - _ty) ** 2, _k2, _d2)
+    assert _best, (_mk, _sx, _sn)
+    _mk, _d = _best[1], _best[2]
+    _m = _BY_KEY[_mk]
+    RUIN_AT[_sk] = _mk
+    _rk = "shrine_" + _sk
+    _door(_m, *_d, "shrine", _rk, iter(c for c in LETTERS if c not in (_m.get("buildings") or {})))
+    _m.setdefault("labels", {})["shrine"] = _shrine.upper()
+    _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": _flags}, "look": "unseen",
+                                        "lines": ["(A door sealed with four heavy chains. Eight %s stakes nearby hold them fast.)" % _col]})
+    _rm = {"art": [list(r) for r in ("ccccccccccc", "ccccccccccc", "cccc.N.cccc", "ccc.....ccc", "cc.......cc", "cc.......cc",
+                                     "cc.......cc", "ccc.....ccc", "cccc...cccc", "cccccvccccc")],
+           "exits": {"v": "OUT:%d,%d" % _d}, "buildings": {}, "people": [], "theme": "cave", "title": _shrine}
+    _rm["people"].append([
+        {"text": _leg, "action": "EVENT", "color": "RED", "_look": "mon:%d" % _pid,
+         "condition": [{"any": ["not:" + _vf, "legend_back:" + _vf]}],
+         "event": {"world": "kalos_story",
+                   "lines": ["(The sealed door creaks open... %s comes out, its eyes burning!)" % _leg],
+                   "legend": {"id": _pid, "name": _leg, "level": 60, "victory_flag": _vf}}},
+        _say("Shrine", "(The %s is quiet. Its door stands open.)" % _shrine, _look="unseen", no_tag=True,
+             condition=[_vf, "not:legend_back:" + _vf])])
+    _m.setdefault("rooms", {})[_rk] = _rm
+for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's "The Ruin Legendaries" done)
+    _rm = _BY_KEY[RUIN_AT[_sk]]["rooms"]["shrine_" + _sk]
+    _rm.setdefault("scenes", []).append({
+        "trigger": {"zone": [0, 0, 10, 9]}, "condition": RUIN_CAUGHT + ["not:legend_rematch_" + f for f in RUIN_CAUGHT]
+        + ["not:pd_ruin_legends_caught"], "flag": "pd_ruin_legends_caught", "cast": [],
+        "call": ["(Wo-Chien, Chien-Pao, Ting-Lu and Chi-Yu: all four Treasures of Ruin are with you now.)"]})
+
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
