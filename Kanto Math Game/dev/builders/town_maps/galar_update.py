@@ -70,7 +70,7 @@ for _x, _y, _o in (
     _join(WY["rooms"]["stadium"], _x, _y, _o)
 
 # The tower's TM seller at the file's spot (League Staff, a woman: the Kalos stand-in till her sheet).
-_join(WY["rooms"]["battle_tower"], 35, 15, {"text": "Battle Tower: TMs", "action": "SHOP", "_look": "sheet:kx_worker_1.png",
+_join(WY["rooms"]["battle_tower"], 35, 15, {"text": "Battle Tower: TMs", "action": "SHOP", "_look": "sheet:pt_bfsw1.png",
                                             "stock": ["TM111$100000", "TM260$100000", "TM258$100000", "TM245$100000",
                                                       "TM043$100000", "TM237$100000", "TM092$100000", "TM161$50000",
                                                       "TM253$50000", "TM254$50000"]})

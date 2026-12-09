@@ -2534,7 +2534,7 @@ SW["exits"]["w"], BY["exits"]["u"] = "GALAR_ROUTE_9", "STEAMDRIFT_WAY"
 OS = _base("OUTER_SPIKEMUTH")
 _trainers(OS, [(11, 13, "Music Crew Owen and Andrea", "r")])
 _add(OS, 9, 14, _say("Andrea", "Andrea: We're the Music Crew! Spikemuth's the home of Galar's punk scene!",
-                     _look="sheet:kx_roller_f.png"))
+                     _look="sheet:pt_idol.png"))   # (12-08: Music Crew woman, no Galar/Black 2 sheet -> Gen 4 Idol)
 _ball(OS, 13, 9, "gl_os_scope", {"SCOPE_LENS": 1}, "a Scope Lens")
 OS["hidden"] = {"19,9": "DIRE_HIT", "22,17": "GUARD_SPEC"}
 _add(OS, 22, 13, _say("Police officer", "Officer: Team Yell's shut the shutters. Nobody in, nobody out. Daft lot.",
@@ -3428,7 +3428,7 @@ for _m in MAPS.values():
 # sheets: kx_ look -> Black 2 overworld sheet (b2_c<n>), a man's / woman's sheet by the first name where it splits; a few
 # by the person's words (Station staff, Chef, Cafe waiter...). Left as they are: the named (they wait for Gemini sheets),
 # and the classes Black 2 has no overworld sheet for (roller-skater) or Galar keeps for one person.
-_B2_NAMED = ("Ball Guy", "Mum", "Honey", "Hop's", "Cara Liss", "Peonia", "Mayor", "Battle Tower: TMs")
+_B2_NAMED = ("Ball Guy", "Mum", "Honey", "Hop's", "Cara Liss", "Peonia")   # (12-08: the Mayor, the TM seller and Andrea walk on Gen 4 sheets, pt_gentleman / pt_bfsw1 / pt_idol)
 _B2_WALK = {"kx_blackbelt": "c46", "kx_battle_girl": "c47", "kx_woman_1": "c22", "kx_woman": "c26",
             "kx_preschooler_m": "c153", "kx_preschooler_f": "c154", "kx_gentleman": "c25", "kx_lady": "c29",
             "kx_man": "c24", "kx_man_1": "c19", "kx_schoolgirl": "c16", "kx_schoolboy": "c12", "kx_hiker": "c64",

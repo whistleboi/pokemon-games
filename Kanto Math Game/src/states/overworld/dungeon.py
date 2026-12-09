@@ -5615,7 +5615,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         (its overworld sprite, else its party icon), or a townsperson; facing its way, at that step (src/dungeon/npc.py)."""
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
-        _mom = sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
+        _own = str(item.get("_look") or "")   # (no entry in the table: the person's own map look - Galar's people, many to one name, 12-08)
+        if not spec and _own.startswith(("sheet:", "mon:", "pokemon:")):
+            spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
+        _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])
         if spec.get("item"):
