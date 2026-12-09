@@ -1907,7 +1907,7 @@ _items(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", "outskirts_akala")
 RUINS_OF_LIFE = route("RUINS_OF_LIFE", {}, exits={301: ("e", "AKALA_OUTSKIRTS")})
 _people(RUINS_OF_LIFE, "RUINS_OF_LIFE", {
     1: _say("Professor Burnet", "Burnet: Lillie got a little lost looking for these ruins - I brought her along. Good luck "
-            "with the grand trial!", _look="sheet:hg_middlewoman1.png"),
+            "with the grand trial!", _look="sheet:g5_burnet.png"),
     3: [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}],
     4: [{"text": "Kahuna Olivia", "action": "EVENT", "_look": _OLIVIA, "condition": ["al_plumeria", "not:" + AKALA_DONE],
          "event": {"lines": ["Olivia: Sorry about the change of plans - Tapu Lele called me here to tidy up the ruins.",
@@ -4655,13 +4655,13 @@ _add_person(_KG, *_art_near(_KG, *_kgp[7]), [
                "battle": _k16(556, "Kantonian Gym Leader", "KANTONIAN_GYM", "sm_blackbelt_gen7.png", is_boss_battle=True)}},
     _say("Kantonian Gym Leader", "Leader: Beat my four Trainers first!", _look="sheet:kx_blackbelt.png")])
 _add_person(_KG, *_art_near(_KG, *_kgp[4]), [
-    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:g5_ryuki.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
      "event": {"lines": ["Ryuki: The dragon rocker Ryuki's in the house! You beat the Leader? Rock with me!"], "flag": "al_ryuki1",
                "battle": _k16(630, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
-    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": [ALOLA_CHAMP, "al_kg2_leader", "not:al_ryuki2"],
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:g5_ryuki.png", "condition": [ALOLA_CHAMP, "al_kg2_leader", "not:al_ryuki2"],
      "event": {"lines": ["Ryuki: The Champion at my Gym? This'll be the loudest battle ever!"], "flag": "al_ryuki2",
                "battle": _k16(583, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
-    _say("Ryuki", "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next.", _look="sheet:kx_punk_m.png")])
+    _say("Ryuki", "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next.", _look="sheet:g5_ryuki.png")])
 MALIE_CITY["rooms"]["kantonian_gym"] = _KG
 _kgd = next(d for d in GEO["MALIE_CITY"]["doors"] if d["id"] == 306)
 MALIE_CITY["art"][_kgd["y"]] = MALIE_CITY["art"][_kgd["y"]][:_kgd["x"]] + "D" + MALIE_CITY["art"][_kgd["y"]][_kgd["x"] + 1:]
@@ -5197,12 +5197,12 @@ for _sx, _sy in ((22, 30), (26, 33)):
 # admires a well-grown Pokemon, and Dancer Ronda's Z-Move showdown (once a day, five Full Heals).
 _HN, _HL = HANO_GRAND_RESORT, HANO_GRAND_RESORT["rooms"]["lobby"]
 _add_person(_HN, *_open_near("HANO_GRAND_RESORT", 24, 26), [
-    {"text": "Reporter Rita", "action": "EVENT", "_look": "sheet:hg_reporter.png", "condition": ["not:al_hano_rita"],
+    {"text": "Reporter Rita", "action": "EVENT", "_look": "sheet:g5_rita.png", "condition": ["not:al_hano_rita"],
      "event": {"lines": ["Rita: A Trainer at Chuuster's wedding? Then give our viewers a battle to remember!"],
                "flag": "al_hano_rita",
                "battle": _fight("Reporter Rita", "REPORTER", "pt_reporter.png", [241], [26], None,
                                 "Rita: What a scoop! Chuuster, I think you've found a new fan.", balls=2)}},
-    _say("Reporter Rita", "Rita: Chuuster's wedding is the story of the year!", _look="sheet:hg_reporter.png")])
+    _say("Reporter Rita", "Rita: Chuuster's wedding is the story of the year!", _look="sheet:g5_rita.png")])
 _add_person(_HN, *_open_near("HANO_GRAND_RESORT", 26, 24), [
     {"text": "Chuuster", "action": "EVENT", "_look": "mon:25", "no_tag": True, "condition": ["al_hano_rita", "not:al_pikanium"],
      "event": {"lines": ["Chuuster: Pika pika! (It hands you a sparkling crystal.)", "{player_name} received a Pikanium Z!"],

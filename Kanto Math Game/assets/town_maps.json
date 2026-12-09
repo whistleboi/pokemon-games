@@ -2506469,7 +2506469,7 @@
       "Burnet: Lillie got a little lost looking for these ruins - I brought her along. Good luck with the grand trial!"
      ]
     },
-    "_look": "sheet:hg_middlewoman1.png"
+    "_look": "sheet:g5_burnet.png"
    },
    [
     {
@@ -2506828,7 +2506828,7 @@
     {
      "text": "Reporter Rita",
      "action": "EVENT",
-     "_look": "sheet:hg_reporter.png",
+     "_look": "sheet:g5_rita.png",
      "condition": [
       "not:al_hano_rita"
      ],
@@ -2506866,7 +2506866,7 @@
        "Rita: Chuuster's wedding is the story of the year!"
       ]
      },
-     "_look": "sheet:hg_reporter.png"
+     "_look": "sheet:g5_rita.png"
     }
    ],
    [
@@ -2515833,7 +2515833,7 @@
       {
        "text": "Ryuki",
        "action": "EVENT",
-       "_look": "sheet:kx_punk_m.png",
+       "_look": "sheet:g5_ryuki.png",
        "condition": [
         "al_kg_leader",
         "not:al_ryuki1"
@@ -2515884,7 +2515884,7 @@
       {
        "text": "Ryuki",
        "action": "EVENT",
-       "_look": "sheet:kx_punk_m.png",
+       "_look": "sheet:g5_ryuki.png",
        "condition": [
         "beat_alola_champion",
         "al_kg2_leader",
@@ -2515960,7 +2515960,7 @@
          "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next."
         ]
        },
-       "_look": "sheet:kx_punk_m.png"
+       "_look": "sheet:g5_ryuki.png"
       }
      ],
      [
