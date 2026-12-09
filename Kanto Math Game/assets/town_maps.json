@@ -2486775,7 +2486775,7 @@
          "Professor Kukui said the island kahuna lives in Iki Town, up the hill to the north. Say hello for us!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "not:received_starter_alola"
        ]
@@ -2486788,7 +2486788,7 @@
          "You've got a Pokemon! Aren't you two the cutest pair. Meowth, come and say hello!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "received_starter_alola",
         "not:sm_hala_met"
@@ -2486802,7 +2486802,7 @@
          "What a day! You both look worn out. Get some rest - tomorrow's the festival in Iki Town!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "sm_hala_met"
        ]

@@ -323,7 +323,7 @@
     "HAUOLI_OUTSKIRTS:Lillie": {"sheet": "al_lillie.png"},
     "HAUOLI_OUTSKIRTS:Little kid": {"sheet": "b2_c154.png"},
     "HAUOLI_OUTSKIRTS:Man": {"sheet": "b2_c18.png"},
-    "HAUOLI_OUTSKIRTS:Mom": {"sheet": "pm_mom.png"},
+    "HAUOLI_OUTSKIRTS:Mom": {"sheet": "b2_mom.png"},
     "HAUOLI_OUTSKIRTS:Nurse": {"sheet": "al_nurse.png"},
     "HAUOLI_OUTSKIRTS:Old man": {"sheet": "b2_c25.png"},
     "HAUOLI_OUTSKIRTS:Poke Ball": {"sheet": "b2_item_ball.png"},
