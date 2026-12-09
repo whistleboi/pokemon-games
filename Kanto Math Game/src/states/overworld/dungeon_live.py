@@ -83,7 +83,9 @@ class RouteLive:
             _g = getattr(self, "_live_grid", None) or []
             _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
             _ts = [(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) or (x, y) in f.exits]
-            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in "o~x"])   # (a bridge's deck, the water: 11-22)
+            from src.states.overworld.dungeon import recipe_for as _rf
+            _sea = "o~x" + "".join(((_rf(self.game, self.area_key).get("art") or {}).get("surf_exits")) or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
+            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea])   # (a bridge's deck, the water: 11-22)
         G = memo[mk]
         x, y = int(round(fx)), int(round(fy))
         own = G.get((x, y))

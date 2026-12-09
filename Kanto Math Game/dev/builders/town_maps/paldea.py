@@ -51,6 +51,14 @@ OUTSIDE += tuple(B8_KEYS)
 B9_KEYS = {"LEAGUE": "PALDEA_LEAGUE"}
 KEYS.update(B9_KEYS)
 OUTSIDE += tuple(B9_KEYS)
+# Batch 11 (paldea-2 12-09, Jordan's "coastal ring"): the seas - every unowned water tile within 300 m of the coast and the
+# islands, in twelve 30-degree pieces (paldea_rom_tools/paldea_import.py RING); joined to each other and to the coast's
+# maps by sea (_sea_joins: surf ways out) and on land where a beach runs on (_seams)
+SEA_KEYS = ("EAST_SEA_1", "EAST_SEA_2", "NORTH_SEA_1", "NORTH_SEA_2", "NORTH_SEA_3", "NORTH_SEA_4", "WEST_SEA_1",
+            "WEST_SEA_2", "SOUTH_SEA_1", "SOUTH_SEA_2", "SOUTH_SEA_3", "SOUTH_SEA_4")
+B11_KEYS = {k: "PALDEA_" + k for k in SEA_KEYS}
+KEYS.update(B11_KEYS)
+OUTSIDE += tuple(B11_KEYS)
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -410,6 +418,7 @@ B8 = {"SOCARRAT_TRAIL": SO, "CASSEROYA": CS, "NORTH_ONE": N1}
 # ---- Batch 9 (paldea-2 12-08, paldea2/batch9): the Pokemon League's hill, a_w03 whole
 LG = _base("LEAGUE")
 B9 = {"LEAGUE": LG}
+B11 = {k: _base(k) for k in SEA_KEYS}   # (Batch 11: the coastal ring)
 
 
 
@@ -456,7 +465,55 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                 "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
                 "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
                 "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7, **B8, **B9})
+               **B7, **B8, **B9, **B11})
+
+SEA_LETTERS = "wuapedfmnr"   # (Batch 11: a map's own surf ways out - dungeon.py art_recipe's "surf_exits", Hisui's way)
+SEA_TOWNS = ("PORTO_MARINADA",)   # (a walked town's ways out are its EXIT_CHARS only: the port's 9 tiles of harbour mouth
+#  stay shut - West Sea 1 meets it on land and over West Two's water beside it; SKIPPED_TO_VERIFY)
+
+
+def _sea_joins(maps):
+    """Where water runs on from a sea map into another map's water: a surf way out each side, a letter of its own per
+    neighbour in the map's "surf_exits" (you swim across it). Only pairs with a sea map in them; the coast's own maps
+    met nothing by water before Batch 11."""
+    wet = {}
+    for key in maps:
+        for y, r in enumerate(GEO[key]["rows"]):
+            for x, c in enumerate(r):
+                if c == "o":
+                    wet[_cell(key, x, y)] = (key, x, y)
+    count = {}
+    for a in SEA_KEYS:
+        A = maps[a]
+        for y, r in enumerate(GEO[a]["rows"]):
+            for x, c in enumerate(r):
+                if c != "o" or A["art"][y][x] != "o":
+                    continue
+                cx, cz = _cell(a, x, y)
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    o = wet.get((cx + dx, cz + dz))
+                    if not o or o[0] == a or o[0] in SEA_TOWNS:
+                        continue
+                    b, x2, y2 = o
+                    B = maps[b]
+                    if B["art"][y2][x2] != "o" or (b in SEA_KEYS and b < a):   # (each sea-sea pair once: from its first key)
+                        continue
+                    for m, k_to, (px, py), (qx, qy) in ((A, b, (x, y), (x2, y2)), (B, a, (x2, y2), (x, y))):
+                        tgt = KEYS.get(k_to, k_to)
+                        ch = next(c_ for c_ in SEA_LETTERS if m["exits"].get(c_) in (None, tgt))
+                        m["exits"][ch] = tgt
+                        m["art"][py][px] = ch
+                        m["edge_to"]["%d,%d" % (px, py)] = [qx, qy]
+                        if ch not in m.setdefault("surf_exits", []):
+                            m["surf_exits"].append(ch)
+                    count[(a, b)] = count.get((a, b), 0) + 1
+                    break
+    return count
+
+
+SEA_JOINS = _sea_joins({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "AREA_FOUR": A4, "AREA_FIVE": A5,
+                        "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
+                        "PORTO_MARINADA": PM, "ASADO_DESERT": AD, "WEST_TWO": W2, **B7, **B8, **B11})
 
 
 
@@ -555,6 +612,7 @@ NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", 
 NEW_MAPS += tuple(B7)   # (Batch 7)
 NEW_MAPS += tuple(B8)   # (Batch 8)
 NEW_MAPS += tuple(B9)   # (Batch 9)
+NEW_MAPS += tuple(B11)   # (Batch 11)
 
 
 def _pocket_seams(maps):
@@ -618,7 +676,7 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
                "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7, **B8, **B9})
+               **B7, **B8, **B9, **B11})
 
 
 # ================================================================================================================ story
@@ -1659,7 +1717,7 @@ _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": C
            "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
            "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
            "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-           **B7, **B8, **B9}
+           **B7, **B8, **B9, **B11}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -2524,6 +2582,37 @@ _add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "conditi
 _add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_way_home_end", ["pd_zero_home", "not:beat_paldea_champion", c])
                     for sh, c in CLAVELL])
 
+# ---- Batch 11 (paldea-2 12-09, paldea2/batch11): the post-game, as in Scarlet (Jordan 12-09). Geeta's Gym Inspections:
+# each Leader on their own court again once Paldea's done (story events "paldea_insp_*", Scarlet's gym_<type>_leader_02
+# teams); then Nemona on the Academy's front steps starts the first Academy Ace Tournament (src/world/paldea_ace.py:
+# Arven, Jacq, Dendra, Geeta), and the Entrance Hall's front desk enters you again after that.
+INSPECT = (("Katy", "paldea_katy"), ("Brassius", "paldea_brassius"), ("Iono", "paldea_iono"), ("Kofu", "paldea_kofu"),
+           ("Larry", "paldea_larry"), ("Ryme", "paldea_ryme"), ("Tulip", "paldea_tulip"), ("Grusha", "paldea_grusha"))
+for _who, _key in INSPECT:
+    _hit = [(m, o, i) for m in (AT, AZ, LV, CA, EATERY, MV, AF, GL) for o in m["people"] if isinstance(o, list)
+            for i, c in enumerate(o) if isinstance(c, dict) and c.get("_from_event") == _key]
+    assert len(_hit) == 1, (_key, len(_hit))
+    _m, _o, _i = _hit[0]
+    _ins = "paldea_insp_" + _who.lower()
+    _o.insert(_i + 1, _ev(_who, _o[_i]["_look"], _ins, ["beat_paldea_champion", "not:pd_insp_" + _who.lower()]))
+    for _c in _o[_i + 2:]:   # (their after-the-badge words wait while the inspection's open: two shown would be a pick list)
+        if isinstance(_c, dict) and not _c.get("_from_event"):
+            _c["condition"] = list(_c.get("condition") or []) + [{"any": ["not:beat_paldea_champion", "pd_insp_" + _who.lower()]}]
+INSPECTED = ["pd_insp_" + w.lower() for w, _k in INSPECT]
+_add(OFFICE, 7, 5, [_say("Director Clavell", "Clavell: Geeta's Gym inspections - battle each of the eight Leaders again, at "
+                         "their own Gyms. Nemona's planning something for when you're done!", _look="sheet:" + sh,
+                         condition=["beat_paldea_champion", {"any": ["not:" + f for f in INSPECTED]}, c]) for sh, c in CLAVELL])
+_add(AC, 50, 100, [
+    _ev("Nemona", "sheet:pd_nemona.png", "paldea_ace_done", INSPECTED + ["not:pd_ace_told"]),
+    {"text": "Nemona", "action": "EVENT", "_look": "sheet:pd_nemona.png", "condition": INSPECTED + ["pd_ace_told", "not:pd_ace_won"],
+     "event": {"lines": ["Nemona: The Academy Ace Tournament starts right here, right now! Arven, Jacq, Dendra - and the"
+                         " Top Champion herself. Ready?"], "world": "paldea_ace", "first": True}},
+    _say("Nemona", "Nemona: That tournament was the best! Sign up at the front desk for another - I'll be there!",
+         _look="sheet:pd_nemona.png", condition=["pd_ace_won"])])
+_add(HALL, 45, 38, [   # (the front desk: under the hall's north counter)
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["beat_paldea_champion"],
+     "event": {"lines": [], "world": "paldea_ace", "desk": True}}])
+
 
 def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
     """Drop spots from A (higher) to B and climb spots back: where an open tile of A has a neighbour cell that A has no
@@ -2642,7 +2731,7 @@ def _zero_reach():
 
 ZERO_SHUT = _zero_reach()
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()) + tuple(B9.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()) + tuple(B9.values()) + tuple(B11.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
@@ -2656,6 +2745,7 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
 MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
 MAPS.update({B8_KEYS[_k]: _v for _k, _v in B8.items()})   # (Batch 8)
 MAPS.update({B9_KEYS[_k]: _v for _k, _v in B9.items()})   # (Batch 9)
+MAPS.update({B11_KEYS[_k]: _v for _k, _v in B11.items()})   # (Batch 11: the seas)
 MAPS["PALDEA_LEAGUE_ROOF"] = RF   # (Batch 9: the roof, its own map)
 MAPS.update({B10_KEYS[_k]: _v for _k, _v in B10.items()})   # (Batch 10)
 MAPS["PALDEA_ZERO_LAB"] = LAB   # (Batch 10: the Zero Lab, its own map)

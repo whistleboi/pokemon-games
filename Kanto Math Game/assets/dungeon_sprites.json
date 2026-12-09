@@ -98,6 +98,7 @@
     "PALDEA_ACADEMY:Mr. Jacq": {"sheet": "kx_scientist_m.png"},
     "PALDEA_ACADEMY:Nemona": {"sheet": "pd_nemona.png"},
     "PALDEA_ACADEMY:Penny": {"sheet": "pd_penny.png"},
+    "PALDEA_ACADEMY:Receptionist": {"sheet": "b2_c79.png"},
     "PALDEA_ACADEMY:Team Star Grunt": {"sheet": "kx_punk_m.png"},
     "PALDEA_ALFORNADA:Artisan Bakery": {"sheet": "b2_c79.png"},
     "PALDEA_ALFORNADA:Dendra": {"sheet": "kx_ace_f.png"},
