@@ -23843,8 +23843,8 @@
     }
   },
   "player_mom": {
-    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img)",
-    "sheet": "pm_mom.png",
+    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img); 12-08 Jordan: Black 2's own Mom sheet, b2_mom.png, in every region (was pm_mom.png)",
+    "sheet": "b2_mom.png",
     "who": ["PALLET_TOWN:Talk to Mom", "VALENCIA_ISLAND:Talk to Mom", "NEW_BARK_TOWN:Visit Mom", "LITTLEROOT_TOWN:Talk to Mom", "LITTLEROOT_TOWN:Mom ", "TWINLEAF_TOWN:Visit Mom", "ASPERTIA_CITY:Mom", "ASPERTIA_CITY:Mom "]
   },
   "trainers_GALAR": {
