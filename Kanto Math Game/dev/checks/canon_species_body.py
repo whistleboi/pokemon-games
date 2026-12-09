@@ -65,8 +65,8 @@ _L = _lead()
 _E = [m for m in _mm.run.floor.movers if m.kind == "escort"]
 _near = all(abs(e.x - _L.x) + abs(e.y - _L.y) <= 2 and _mm.run.floor.walkable(e.x, e.y) for e in _E)
 check(_L is not None and sorted(e.payload["name"] for e in _E) == ["Jessie", "Meowth"] and _near
-      and {e.payload["sheet"] for e in _E} == {"oi_75.png", "mon:52"},
-      f"Mt. Moon: James (Orange 5.7's sprite) with Jessie and Meowth each on an open tile beside him ({[(e.payload['name'], e.x, e.y) for e in _E]})")
+      and {e.payload["sheet"] for e in _E} == {"g5_jessie.png", "mon:52"},
+      f"Mt. Moon: James (Jordan's Gemini sheet, 12-08) with Jessie (hers) and Meowth each on an open tile beside him ({[(e.payload['name'], e.x, e.y) for e in _E]})")
 _was = (_L.x, _L.y)
 _L.y += 1
 _esc.sync(_mm)
