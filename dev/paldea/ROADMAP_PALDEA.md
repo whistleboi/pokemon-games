@@ -229,6 +229,17 @@ give it; a later batch never needs a place built after it. Area names are the fi
   the bosses' flashbacks; the finale gathering; SKIPPED_TO_VERIFY "Batch 7" sections.
 - **Batch 8 - Glaseado Gym (Grusha, Ice), False Dragon Titan (Dondozo + Tatsugiri):** the ski-slope test, Casseroya
   Lake and Socarrat Trail, North Province Area One.
+  **Built 12-08 (paldea-2, region/paldea-ahead):** three maps, one per file area, all whole: Casseroya Lake (the rest of
+  a_w18, the lake now real water, Surf between the islands), Socarrat Trail, North Province Area One (with its Center);
+  Grusha's Gym lobby; trainers, balls, hidden items, wild pools (Casseroya's own Surf table) and music. Grusha's Snow
+  Slope Run as a 90-second clock from the staff to the goal (Never-Melt Ice the first time), Grusha on his court (Ice
+  Badge, TM124); Nemona has no eighth-Gym battle in Scarlet, so she watches, then she and Geeta send you to the League.
+  The False Dragon: Dondozo, Dondozo with the Titan's aura and Arven, the Tatsugiri; the Spicy Herba Mystica opens
+  climbing (pd_ride_climb); the ride swims after Bombirdier (pd_bombirdier). Checks: paldea_story_13 (maps), _14 (the
+  slope run), _15 (Grusha) and _16 (the False Dragon).
+  **Places (Batch 8):** PALDEA_SOCARRAT_TRAIL, PALDEA_CASSEROYA, PALDEA_NORTH_ONE. Gym: Grusha. Titan: Dondozo and
+  Tatsugiri. **Left out:** the slope's flag gates, preview and post-game courses; Arven's lake call and the chase between
+  the islands; SKIPPED_TO_VERIFY "Batch 8" sections.
 - **Batch 9 - The three finales:** Victory Road (the Pokemon League's interview, Rika, Poppy, Larry, Hassel, Geeta; then
   Nemona's Champion battle), Path of Legends (Arven and Mabosstiff at the lighthouse), Starfall Street (Cassiopeia is
   Penny; Clavell's confession, Penny's battle).

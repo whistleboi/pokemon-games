@@ -43,6 +43,10 @@ OUTSIDE = ("CABO_POCO", "POCO_PATH", "INLET_GROTTO", "LOS_PLATOS", "AREA_ONE_ROA
 B7_KEYS = {"ALFORNADA": "PALDEA_ALFORNADA", "RUCHBAH_BASE": "PALDEA_RUCHBAH_BASE", "CAPH_BASE": "PALDEA_CAPH_BASE", "ALFORNADA_CAVERN": "PALDEA_ALFORNADA_CAVERN", "SOUTH_SIX": "PALDEA_SOUTH_SIX", "NORTH_THREE": "PALDEA_NORTH_THREE", "NORTH_TWO": "PALDEA_NORTH_TWO", "GLASEADO_NORTH": "PALDEA_GLASEADO_NORTH"}
 KEYS.update(B7_KEYS)
 OUTSIDE += tuple(B7_KEYS)
+# Batch 8 (paldea-2 12-08): its maps' keys and the outdoor list
+B8_KEYS = {"SOCARRAT_TRAIL": "PALDEA_SOCARRAT_TRAIL", "CASSEROYA": "PALDEA_CASSEROYA", "NORTH_ONE": "PALDEA_NORTH_ONE"}
+KEYS.update(B8_KEYS)
+OUTSIDE += tuple(B8_KEYS)
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -393,6 +397,12 @@ _door(AF, *ALFORNADA_GYM_DOOR, "gym", "gym", _letters)
 AF["rooms"] = {"gym": _room("ALFORNADA_GYM")}
 AF["labels"] = {"gym": "ALFORNADA GYM"}
 B7 = {"ALFORNADA": AF, "RUCHBAH_BASE": RB, "CAPH_BASE": CB, "ALFORNADA_CAVERN": AV, "SOUTH_SIX": S6, "NORTH_THREE": N3, "NORTH_TWO": N2, "GLASEADO_NORTH": GN}
+# ---- Batch 8 bases (paldea-2 12-08, paldea2/batch8): one map per file area, all whole - Socarrat Trail, Casseroya
+# Lake (the rest of a_w18: the lake and its islands), North Province Area One (a_w21)
+SO = _base("SOCARRAT_TRAIL")
+CS = _base("CASSEROYA")
+N1 = _base("NORTH_ONE")
+B8 = {"SOCARRAT_TRAIL": SO, "CASSEROYA": CS, "NORTH_ONE": N1}
 
 
 
@@ -439,7 +449,7 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                 "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
                 "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
                 "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7})
+               **B7, **B8})
 
 
 
@@ -522,6 +532,7 @@ def _shut_holes(key, m):
 
 
 _shut_holes("ALFORNADA_CAVERN", AV)
+_shut_holes("NORTH_ONE", N1)   # (Batch 8: one water tile at a lake edge with no floor in the scene - drew it flat)
 
 # (12-08 looks, Jordan's round 2: a cave map's 3D scene keeps only what is under the ground, so past its walls - where
 #  the game's cave has rock the scene left out - the sky showed through, white. A dark cave fog: what is past the walls
@@ -535,6 +546,7 @@ NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", 
             "CASCARRAFA", "PORTO_MARINADA", "NAVI_BASE", "ASADO_DESERT", "WEST_TWO", "TAGTREE",
             "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
 NEW_MAPS += tuple(B7)   # (Batch 7)
+NEW_MAPS += tuple(B8)   # (Batch 8)
 
 
 def _pocket_seams(maps):
@@ -598,16 +610,16 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
                "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7})
+               **B7, **B8})
 
 
 # ================================================================================================================ story
 # Scarlet / Violet's opening in our words (Bulbapedia's walkthrough parts 1-2; ROADMAP_PALDEA, Pilot plan). People stand
 # where the file stands them for that story event (paldea_geo.json "people", event numbers in brackets). Flags pd_*;
 # events src/world/story_events.py (paldea_*); Paldea's own pieces src/world/paldea_story.py. Sheets: pd_*.png
-# (dev/builders/paldea_people.py, Jordan's sheets named by him 12-06). Mum is every region's Mom (pm_mom.png).
+# (dev/builders/paldea_people.py, Jordan's sheets named by him 12-06). Mum walks as Black 2's Mom (b2_mom.png), as in every region.
 STARTED = "received_starter_paldea"
-MUM = "sheet:pm_mom.png"
+MUM = "sheet:b2_mom.png"   # (Jordan 12-08: every region's Mom walks as Black 2's Mom)
 NEMONA, ARVEN = "sheet:pd_nemona.png", "sheet:pd_arven.png"
 NURSE, CLERK = "sheet:kx_nurse.png", "sheet:kx_clerk.png"
 BALL = "sheet:b2_item_ball.png"
@@ -1050,7 +1062,7 @@ for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA
                (WN, "WEST_ONE_NORTH"), (WS, "WEST_ONE_SOUTH"), (LV, "LEVINCIA"), (ZP, "ZAPAPICO"), (E1, "EAST_ONE"),
                (E2, "EAST_TWO"), (E3, "EAST_THREE"), (CA, "CASCARRAFA"), (PM, "PORTO_MARINADA"), (AD, "ASADO_DESERT"),
                (W2, "WEST_TWO"), (TT, "TAGTREE"), (MD, "MEDALI"), (MV, "MONTENEVERA"), (DZ, "DALIZAPA"), (W3, "WEST_THREE"), (GL, "GLASEADO")) \
-               + tuple((_v, _k) for _k, _v in B7.items()):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
+               + tuple((_v, _k) for _k, _v in B7.items()) + tuple((_v, _k) for _k, _v in B8.items()):   # (Batch 3: Artazon's, Areas Four / Five, West One's four; Batch 4's)
     _pts = [p for p in GEO[_g]["points"] if p["kind"] == "counter"]
     _heals = [p for p in _pts if p["name"].startswith("pos_talk_kaifuku")]
     for _h in _heals:
@@ -1639,7 +1651,7 @@ _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": C
            "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
            "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
            "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-           **B7}
+           **B7, **B8}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -2139,7 +2151,118 @@ _add(CB, *ERI_SPOT, [
          condition=["pd_caph_lp"])])
 
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+# ---- Batch 8 story (12-08): the Glaseado Gym (the eighth) and the False Dragon Titan. Spots: Scarlet's file (paldea2/
+# batch8/BATCH8_TIP.md). Grusha's Gym Test is the Snow Slope Run: the Gym staff by the Center starts the clock
+# (gym_koori_course_test's start), the goal is at the foot of the course (its gym_koori_goal) - 90 seconds, Scarlet's
+# limit (src/world/paldea_story.py "slope"). Nemona waits in the lobby but doesn't battle (Scarlet's Nemona battles before
+# the third, fifth and seventh Gyms only); after the Ice Badge she and Geeta send you on to the League. The False Dragon
+# Titan (Casseroya Lake; Scarlet's nushi_dragon spots): a Tatsugiri on the east island calls Dondozo, which flees to its den
+# on the west island, eats the Spicy Herba Mystica and fights again with Arven; then the Tatsugiri itself, the real Titan.
+# The herb lets the ride climb (pd_ride_climb, hms.RIDE_FLAGS PALDEA).
+# Not built (skip list): the course's flag gates (+5 s each missed), the course preview and the harder courses; Arven's
+# phone call at the lake; the Titans' chase scenes.
+GRUSHA, GEETA8 = "sheet:pd_grusha.png", "sheet:pd_geeta.png"
+GYM_STAFF8 = "sheet:kx_gym_guide.png"
+SLOPE_STAFF = _w7("GLASEADO", 2864, 3764)
+SLOPE_GOAL = _w7("GLASEADO", 2575, 3768)
+GRUSHA_COURT = _w7("GLASEADO", 2928, 3850)
+_letters = iter(LETTERS)
+GLASEADO_GYM_DOOR = _door_of("GLASEADO", "GLASEADO_GYM")
+_door(GL, *GLASEADO_GYM_DOOR, "gym", "gym", _letters)
+GL["rooms"] = {"gym": _room("GLASEADO_GYM")}
+GL["labels"] = {"gym": "GLASEADO GYM"}
+_add(GL["rooms"]["gym"], 15, 8, [
+    _say("Receptionist", "Receptionist: Welcome to the Glaseado Gym! Come back once you've seven Badges.", _look=CLERK,
+         condition=["not:pd_tulip"]),
+    {"text": "Receptionist", "action": "EVENT", "_look": CLERK, "condition": ["pd_tulip", "not:pd_slope_signup"], "event": {
+        "lines": ["Receptionist: Grusha's Gym Test is the Snow Slope Run.",
+                  "Receptionist: Ride down the course to the goal in 90 seconds. It starts west of the Pokemon Center - talk to our staff there!"],
+        "flag": "pd_slope_signup"}},
+    _say("Receptionist", "Receptionist: The Snow Slope Run starts west of the Pokemon Center. Good luck!", _look=CLERK,
+         condition=["pd_slope_signup", "not:pd_slope"]),
+    _say("Receptionist", "Receptionist: You passed the run! Grusha's waiting on the court up above the Gym.", _look=CLERK,
+         condition=["pd_slope", "not:pd_grusha"]),
+    _say("Receptionist", "Receptionist: Congratulations on the Ice Badge - all eight!", _look=CLERK, condition=["pd_grusha"])])
+_add(GL["rooms"]["gym"], 12, 14, [
+    _say("Nemona", "Nemona: Your last Gym! No battle this time - I just want to watch you win it!", _look=NEMONA,
+         condition=["pd_tulip", "not:pd_grusha"]),
+    {"text": "Nemona", "action": "EVENT", "_look": NEMONA, "condition": ["pd_grusha", "not:pd_grusha_league"], "event": {
+        "lines": ["Nemona: Eight Badges! You did it!",
+                  "Geeta: Well done. With all eight, you may take the Pokemon League's Champion Assessment.",
+                  "Geeta: The League stands northwest of Mesagoza. I look forward to it.",
+                  "Nemona: The Champion Assessment! I'll be waiting for you there!"],
+        "flag": "pd_grusha_league"}},
+    _say("Nemona", "Nemona: See you at the Pokemon League - northwest of Mesagoza!", _look=NEMONA, condition=["pd_grusha_league"])])
+_add(GL["rooms"]["gym"], 14, 14, [
+    _say("Geeta", "Geeta: Eight Badges. The League awaits you, northwest of Mesagoza.", _look=GEETA8, condition=["pd_grusha"])])
+_add(GL, *SLOPE_STAFF, [
+    _say("Gym Staff", "Gym Staff: This is the Snow Slope Run course. Sign up at the Gym first!", _look=GYM_STAFF8,
+         condition=["not:pd_slope_signup"]),
+    {"text": "Gym Staff", "action": "EVENT", "_look": GYM_STAFF8, "condition": ["pd_slope_signup", "not:pd_slope"],
+     "event": {"world": "paldea_story", "slope": {"start": True},
+               "lines": ["Gym Staff: Ready? Head down the course to the goal at the bottom.",
+                         "Gym Staff: You've got 90 seconds. Three, two, one - go!"]}},
+    _say("Gym Staff", "Gym Staff: Great run! Grusha's waiting on the court above the Gym.", _look=GYM_STAFF8,
+         condition=["pd_slope", "not:pd_grusha"]),
+    _say("Gym Staff", "Gym Staff: Come ride the slope anytime!", _look=GYM_STAFF8, condition=["pd_grusha"])])
+GL.setdefault("scenes", []).append(
+    {"trigger": {"zone": _zone(GL, *_spot(GL, *SLOPE_GOAL), 3)}, "condition": ["pd_slope_on"], "flag": "pd_slope_goal_seen",
+     "every": True, "cast": [],
+     "event": {"world": "paldea_story", "slope": {
+         "limit": 90, "flag": "pd_slope",
+         "won": ["Gym Staff: You made it in time! You've passed Grusha's Gym Test!",
+                 "Gym Staff: Grusha's waiting on the court above the Gym."],
+         "late": ["Gym Staff: Too slow, sorry! Head back up to the top and try again."]}}})
+_add(GL, SLOPE_GOAL[0] + 2, SLOPE_GOAL[1], [
+    _say("Course Staff", "Course Staff: This is the goal of the Snow Slope Run. Start from the top, by the Pokemon Center!",
+         _look=GYM_STAFF8, condition=["not:pd_slope"]),
+    {"text": "Course Staff", "action": "EVENT", "_look": GYM_STAFF8, "condition": ["pd_slope", "not:pd_slope_prize"], "event": {
+        "lines": ["Course Staff: A first clear of the Powder Snow Course! Here's your prize."],
+        "gift_item": {"NEVER_MELT_ICE": 1}, "flag": "pd_slope_prize"}},
+    _say("Course Staff", "Course Staff: Nice carving out there!", _look=GYM_STAFF8, condition=["pd_slope_prize"])])
+_add(GL, *GRUSHA_COURT, [
+    _say("Grusha", "Grusha: ...Clear the Snow Slope Run first. Then we'll talk.", _look=GRUSHA, condition=["not:pd_slope"]),
+    _ev("Grusha", GRUSHA, "paldea_grusha", ["pd_slope", "not:pd_grusha"]),
+    _say("Grusha", "Grusha: Stay warm out there. The League won't go easy on you either.", _look=GRUSHA, condition=["pd_grusha"])])
+# The False Dragon Titan (Casseroya Lake): the "Taitaaan!" Tatsugiri on the east island, Dondozo's den on the west one.
+DONDOZO_CALL = _w7("CASSEROYA", 1627, 3993)
+DONDOZO_DEN = _w7("CASSEROYA", 1374, 4073)
+ARVEN_DEN = _w7("CASSEROYA", 1390, 4060)
+TATSU_DEN = _w7("CASSEROYA", 1377, 4090)
+_add(CS, *DONDOZO_CALL, [
+    _say("Tatsugiri", "Tatsugiri: Tatsu! Tatsu!", _look="mon:978", no_tag=True, condition=["not:pd_tusk"]),
+    _ev("Tatsugiri", "mon:978", "paldea_dondozo_1", ["pd_tusk", "not:pd_dondozo_1"], no_tag=True)])
+CS.setdefault("scenes", []).extend([
+    {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_DEN), 4)}, "condition": ["pd_dondozo_1", "not:pd_dondozo_2"],
+     "flag": "pd_dondozo_2_on",
+     "cast": [_cast(CS, "pd_arven.png", ARVEN_DEN,
+                    ["Arven: There you are! Dondozo's den is right here - and look, the Spicy Herba Mystica!",
+                     "Arven: Oh no, it's eating it! It's glowing - here it comes, stronger! I've got your back this time!"],
+                    stay=True, then="event:paldea_dondozo_2")]},
+    {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_DEN), 4)}, "condition": ["pd_dondozo_2", "not:pd_dondozo"],
+     "flag": "pd_tatsugiri_on",
+     "cast": [_cast(CS, "pd_arven.png", ARVEN_DEN,
+                    ["Tatsugiri: Taitaaan!", "Arven: That little Tatsugiri - it's glowing too! It was riding the Titan all along!",
+                     "Arven: Here it comes!"],
+                    stay=True, then="event:paldea_tatsugiri")]},
+    {"trigger": {"zone": _zone(CS, *_spot(CS, *DONDOZO_DEN), 4)}, "condition": ["pd_dondozo", "not:pd_ride_climb"],
+     "flag": "pd_ride_climb_on",
+     "cast": [_cast(CS, "pd_arven.png", ARVEN_DEN,
+                    ["Arven: The last Herba Mystica... Mabosstiff, this one's for you.",
+                     "Arven: Look at him go - he's all better! Thank you. Really."],
+                    stay=True)],
+     "event": {"lines": ["Arven: Your ride gets a bite too. Spicy!",
+                         "Your ride's claws grew strong - now it can climb up steep rock faces!"],
+               "flag": "pd_ride_climb"}}])
+_add(CS, *ARVEN_DEN, [
+    _ev("Arven", ARVEN, "paldea_dondozo_2", ["pd_dondozo_1", "not:pd_dondozo_2"]),
+    _ev("Arven", ARVEN, "paldea_tatsugiri", ["pd_dondozo_2", "not:pd_dondozo"]),
+    _say("Arven", "Arven: All five Herba Mystica. Mabosstiff's back to his old self - I owe you one.", _look=ARVEN,
+         condition=["pd_dondozo"])])
+_add(CS, *TATSU_DEN, [
+    _say("Tatsugiri", "Tatsugiri: Tatsu...", _look="mon:978", no_tag=True, condition=["pd_dondozo"])])
+
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
@@ -2151,6 +2274,7 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
         "PALDEA_WEST_TWO": W2, "PALDEA_TAGTREE": TT,
         "PALDEA_MEDALI": MD, "PALDEA_MONTENEVERA": MV, "PALDEA_DALIZAPA": DZ, "PALDEA_WEST_THREE": W3, "PALDEA_GLASEADO": GL}
 MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
+MAPS.update({B8_KEYS[_k]: _v for _k, _v in B8.items()})   # (Batch 8)
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
@@ -2170,7 +2294,9 @@ _B2_SHEET = {   # everyone else on a borrowed class sheet (Center, shops, Gym st
     "kx_preschooler_f": "b2_c154", "kx_scientist_m": "b2_c73", "kx_teenager": "b2_c10", "kx_woman": "b2_c20",
     "kx_woman_1": "b2_c21", "kx_waitress": "b2_c43", "hg_waiter": "b2_c42", "hg_delivery": "b2_c68",
     "kx_worker_1": "b2_c69", "kx_worker_2": "b2_c67", "kx_youngster": "b2_c11", "kx_hiker": "b2_c64",
-    "kx_blackbelt": "b2_c46", "kx_backpacker": "b2_c48", "kx_rising_star_m": "b2_c297"}
+    "kx_blackbelt": "b2_c46", "kx_backpacker": "b2_c48", "kx_rising_star_m": "b2_c297",
+    # Academy Students (Jordan 12-08: classes walk on Black 2's own sheet before any Gemini one): School Kid boy/girl
+    "kx_schoolboy": "b2_c13", "kx_school_boy_t": "b2_c13", "kx_schoolgirl": "b2_c15", "kx_school_girl_t": "b2_c15"}
 _B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jordan's Gemini list)
 _B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
 
@@ -2194,7 +2320,9 @@ def _b2_pass(o, who=""):
             o["_look"] = "sheet:%s.png" % _B2_CLASS[bt["class"]][0]
             bt["sprite"] = _B2_CLASS[bt["class"]][1] + ".png"
         for k in ("_look", "sheet"):
-            if isinstance(o.get(k), str) and not (isinstance(bt, dict) and bt.get("class") == "STUDENT"):
+            if isinstance(o.get(k), str):
+                if isinstance(bt, dict) and bt.get("class") == "STUDENT" and "kx_teenager" in o[k]:
+                    o[k] = o[k].replace("kx_teenager", "b2_c13")   # (a Student, not a teenager: School Kid boy)
                 o[k] = _b2_sheet(o[k], str(who).strip())
         for v in o.values():
             _b2_pass(v, who)

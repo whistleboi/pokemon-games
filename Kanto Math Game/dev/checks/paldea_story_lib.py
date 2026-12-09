@@ -6,7 +6,8 @@
 # A new part: its body, its name below, its suites.txt line with after=.
 SP_PARTS = ["paldea_story", "paldea_story_2", "paldea_story_3", "paldea_story_4", "paldea_story_5",
             "paldea_story_6", "paldea_story_7", "paldea_story_8", "paldea_story_9",
-            "paldea_story_10", "paldea_story_11", "paldea_story_12"]
+            "paldea_story_10", "paldea_story_11", "paldea_story_12", "paldea_story_13", "paldea_story_14",
+            "paldea_story_15", "paldea_story_16"]
 SP_LIB = "dev/checks/paldea_story_lib.py"
 SP_CODE = ["src/world/paldea_story.py", "src/world/paldea_version.py"]
 SP_RIVAL = ("Nemona", "nemona")
