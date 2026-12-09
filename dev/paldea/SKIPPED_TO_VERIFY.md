@@ -319,3 +319,12 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Post-game levels follow the player's cap (levels.postgame_trainers), not the file's Lv65-80.
   - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
+- The Ruin stakes and shrines (Jordan's cave rooms):
+  - Each shrine's inside is a small cave room drawn by hand (theme cave, no 3D scene). Scarlet's shrine is a cliff alcove in the open world (ground_un_slshrine_cliff01 and objects_un_slshrine01), with no room behind the door.
+  - Each shrine's door is put in the cliff tile nearest Scarlet's shrine object, on whichever map has it. Check each in game.
+  - In live 3D the shrine door is a plain cliff tile with no marker (12-09 shot, Grasswither from Area Five). Check whether Scarlet's shrine door model shows in the scene. Grasswither's door landed on Area Five (Bulbapedia: South Province Area One), the map that holds the cliff.
+  - Each stake is on the open tile nearest the file's stake, on whichever map is nearest. Bulbapedia's per-area list was compared by eye only.
+  - The stakes are hand-drawn pictures (assets/tiles/paldea/stake_*.png), not Scarlet's stake model.
+  - No stake counter (Scarlet's "N stakes left") and no shrine lighting up; only the cry when the last stake comes out.
+  - Stakes can be pulled before the League, as in Scarlet; only the side quest waits for the Champion.
+  - The legends' moves and Tera types are not set (level-up moves, no Tera).
