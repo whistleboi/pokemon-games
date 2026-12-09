@@ -20,6 +20,29 @@ def _reach_of(f, start):
             f.tiles[y][x] = v
 
 
+def _through_rooms(run, f, reach):
+    """In by one door of another floor and out by its other door back onto this one (Lush Jungle's honey cave: in at
+    (37,29), out into the walled clearing at (43,39); Alola 12-09): that door's spot is reached too."""
+    def _w(v):
+        w = str(v).split(":")
+        return (int(w[1]), (int(w[2]), int(w[3]))) if w[0] == "WARP" and len(w) >= 4 else None
+    grew = True
+    while grew:
+        grew = False
+        for t, v in list(f.exits.items()):
+            to = _w(v)
+            if t not in reach or not to or to[0] == run.index or to[0] >= run.n_floors:
+                continue
+            o = run.made(to[0])
+            there = {**_reach_of(o, to[1]), to[1]: 0}
+            for u, b in list(o.exits.items()):
+                back = _w(b)
+                if u in there and back and back[0] == run.index and back[1] not in reach:
+                    reach = {**reach, **_reach_of(f, back[1]), back[1]: 0}
+                    grew = True
+    return reach
+
+
 def _by_warps(f, reach, art):
     """A walked map's own ways across one floor (art "warps": Po Town's hedge holes, Wela Volcano Park's tunnels and
     slides; Alola 12-08), and its "back_doors" (out of a building into its back yard: Po Town's Shady House): followed."""
@@ -71,6 +94,7 @@ for _a in _kanto:
                     _reach = {**_reach, **_reach_of(_f, _t)}
             for _t in (_art_floors[_i].get("landings") or [] if _i < len(_art_floors) else []):  # (where you land, falling through a hole above: Mt. Pyre)
                 _reach = {**_reach, **_reach_of(_f, tuple(_t))}
+            _reach = _through_rooms(_p.run, _f, _reach)
             _reach = _by_warps(_f, _reach, {"back_doors": (_dg.recipe_for(g, _a).get("art") or {}).get("back_doors") if _p.run.index == 0 else None, **_p._here_art()})
             _things = list(_f.exits) + list(_f.items) + list(_f.tm_spots) + ([] if _dg.recipe_for(g, _a).get("layout") else [(m.x, m.y) for m in _f.movers])
             if any(t not in _reach for t in _things):
@@ -122,6 +146,7 @@ for _a in _all:
                 if _t in _reach and _w[0] == "WARP" and len(_w) == 4 and int(_w[1]) == _p.run.index and (int(_w[2]), int(_w[3])) not in _reach:
                     _reach = {**_reach, **_reach_of(_f, (int(_w[2]), int(_w[3])))}
                     _grew = True
+        _reach = _through_rooms(_p.run, _f, _reach)
         _reach = _by_warps(_f, _reach, {"back_doors": (_dg.recipe_for(g, _a).get("art") or {}).get("back_doors") if _p.run.index == 0 else None, **_p._here_art()})
         _drawn = bool(_dg.recipe_for(g, _a).get("layout"))  # (a drawn place's clerk stands behind its counter)
         if any(t not in _reach for t in list(_f.exits) + ([] if _drawn else [(m.x, m.y) for m in _f.movers])):
