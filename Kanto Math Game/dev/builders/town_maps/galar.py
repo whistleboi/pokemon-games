@@ -51,12 +51,12 @@ MAGNOLIA = "sheet:gl_magnolia.png"   # (Jordan's Gemini sheet 12-08)
 ROSE = "sheet:gl_rose.png"
 # League staff: Jordan's Gemini sheet (12-08); stand-ins till their sheets (PEOPLE_LOOKS.md): the railway, Ball Guy.
 BEDE, YELL, STAFF = "sheet:gl_bede.png", "sheet:gl_yell_m.png", "sheet:gl_league_staff.png"   # (Bede, Team Yell: Jordan's sheets 12-06)
-RAILMAN, BALL_GUY = "sheet:kx_worker_2.png", "sheet:kx_preschooler_m.png"
+RAILMAN, BALL_GUY = "sheet:kx_worker_2.png", "sheet:g5_ball_guy.png"   # (Ball Guy: Jordan's Gemini sheet, Gen 5 cut, 12-08)
 BALL = "sheet:b2_item_ball.png"
 # Stand-ins till Jordan's sheets (the file's model -> our look); kx_ = Kalos's fan townsfolk.
 STAND_INS = {
     "tr0000_00_mother": "sheet:b2_mom.png",   # (12-08 Jordan: the player's Mum walks on Black 2's Mom in every region)
-    "tr0006_00_rivalMother": "sheet:kx_woman_1.png",
+    "tr0006_00_rivalMother": "sheet:g5_hops_mum.png",   # (Hop's mum: Jordan's Gemini sheet, 12-08)
     "tr0145_00_infantM": "sheet:kx_preschooler_m.png", "tr0146_00_infantF": "sheet:kx_preschooler_f.png",
     "tr0147_00_childrenM": "sheet:kx_schoolboy.png", "tr0148_00_childrenF": "sheet:kx_schoolgirl.png",
     "tr0149_00_youngM": "sheet:kx_man_1.png", "tr0150_00_youngF": "sheet:kx_woman_1.png",
@@ -347,7 +347,7 @@ _add(_r["hop_house"], 3, 4, [
          condition=[STARTED]),
 ])
 _add(_r["hop_house"], 20, 4, _say("Hop's grandad", "Grandad: Leon's trophies take up half the house. Mind you don't knock any over!",
-                                 _look=STAND_INS["tr0153_00_oldM"]))
+                                 _look="sheet:g5_hops_grandad.png"))   # (Jordan's Gemini sheet, 12-08)
 _add(_r["hop_2f"], 12, 4, _say("Hop's gran", "Gran: Hop dreams of beating his brother one day. He's got a long way to go!",
                               _look=STAND_INS["tr0154_00_oldF"]))
 _r["home"]["scenes"] = [
