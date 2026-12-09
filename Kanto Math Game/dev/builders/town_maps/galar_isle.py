@@ -105,7 +105,7 @@ _add(_wst, 7, 2, [
 # walkthrough's two level sets, Lv.A/B: A while you're on the Gym Challenge, B once you're Champion (the Isle's wild
 # Pokemon are Lv 60+ after the title: part 6) - two copies of each battle, one per set.
 KLARA, AVERY = "sheet:gl_klara.png", "sheet:gl_avery.png"           # (Avery: Jordan's sheet 12-07)
-MUSTARD, HONEY = "sheet:gl_mustard.png", "sheet:kx_lady.png"         # (Mustard: Jordan's sheet 12-07; Honey a stand-in)
+MUSTARD, HONEY = "sheet:gl_mustard.png", "sheet:g5_honey.png"         # (Mustard: Jordan's sheet 12-07; Honey: Jordan's Gemini sheet, Gen 5 cut, 12-08)
 MUSTARD_FIGHT = "sheet:gl_mustard_battle.png"   # (Mustard as he battles you: Jordan's "called battle" sheet)
 STUDENT_M, STUDENT_F = "sheet:kx_blackbelt.png", "sheet:kx_battle_girl.png"
 LOW, HIGH = "not:beat_galar_champion", "beat_galar_champion"

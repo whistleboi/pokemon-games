@@ -101,7 +101,7 @@ johto_looks	5	2026-11-24
 johto_played	28	2026-11-24
 journal_parts	31	2026-11-29
 journal_regions	49	2026-11-24
-journal_rules	246	2026-12-08
+journal_rules	278	2026-12-08
 kalos_b1	47	2026-11-29
 kalos_b10	22	2026-11-30
 kalos_b11	33	2026-11-30
@@ -191,11 +191,17 @@ paldea_story_9	34	2026-12-08
 paldea_story_10	34	2026-12-08
 paldea_story_11	19	2026-12-08
 paldea_story_12	16	2026-12-08
+paldea_story_13	16	2026-12-08
+paldea_story_14	8	2026-12-08
+paldea_story_15	6	2026-12-08
+paldea_story_16	9	2026-12-08
+paldea_story_17	49	2026-12-08
 paldea_tools	7	2026-12-08
 paldea_meals	23	2026-12-08
 paldea_shop_items	44	2026-12-08
+paldea_flat_draw	3	2026-12-09
 partners	17	2026-11-25
-quest_book	140	2026-11-24
+quest_book	156	2026-12-08
 quest_book_hoenn	54	2026-11-24
 quest_book_johto	122	2026-11-24
 quest_book_orange	113	2026-11-24
