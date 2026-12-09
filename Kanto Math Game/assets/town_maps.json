@@ -2632293,7 +2632293,7 @@
        "Mum: Leon's home! Go on, love - he's got a surprise for you both."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_mom.png",
      "condition": [
       "gl_leon_arrived",
       "not:received_starter_galar"
@@ -2632307,7 +2632307,7 @@
        "Mum: Your very own Pokemon! I'm so proud. Come home whenever you need a rest."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_mom.png",
      "condition": [
       "received_starter_galar"
      ]
@@ -2632973,7 +2632973,7 @@
          "Mum: His brother Leon's coming home today. The Champion himself! Off you go and meet him with Hop."
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "not:gl_hop_met"
        ]
@@ -2632986,7 +2632986,7 @@
          "Mum: Leon's train gets into Wedgehurst soon. Route 1 is just north of the village!"
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "gl_hop_met",
         "not:received_starter_galar"
@@ -2633001,7 +2633001,7 @@
          "Mum: He's waiting for you at the research lab in Wedgehurst. Go on - and stay out of that forest!"
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "gl_weald_done",
         "not:gl_pokedex"
@@ -2633010,7 +2633010,7 @@
       {
        "text": "Mum",
        "action": "HEAL",
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "received_starter_galar"
        ]
@@ -2633755,7 +2633755,7 @@
     "flag": "gl_pw_sonia_s",
     "cast": [
      {
-      "sheet": "kx_woman.png",
+      "sheet": "b2_mom.png",
       "from": [
        3,
        18
@@ -2636887,7 +2636887,7 @@
         "Mum: Eat properly, look after your Pokemon, and ring me from Motostoke!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_mom.png",
       "condition": [
        "gl_dynamax_band"
       ]

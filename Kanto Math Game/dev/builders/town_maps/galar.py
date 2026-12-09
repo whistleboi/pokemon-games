@@ -55,7 +55,8 @@ RAILMAN, BALL_GUY = "sheet:kx_worker_2.png", "sheet:kx_preschooler_m.png"
 BALL = "sheet:b2_item_ball.png"
 # Stand-ins till Jordan's sheets (the file's model -> our look); kx_ = Kalos's fan townsfolk.
 STAND_INS = {
-    "tr0000_00_mother": "sheet:kx_woman.png", "tr0006_00_rivalMother": "sheet:kx_woman_1.png",
+    "tr0000_00_mother": "sheet:b2_mom.png",   # (12-08 Jordan: the player's Mum walks on Black 2's Mom in every region)
+    "tr0006_00_rivalMother": "sheet:kx_woman_1.png",
     "tr0145_00_infantM": "sheet:kx_preschooler_m.png", "tr0146_00_infantF": "sheet:kx_preschooler_f.png",
     "tr0147_00_childrenM": "sheet:kx_schoolboy.png", "tr0148_00_childrenF": "sheet:kx_schoolgirl.png",
     "tr0149_00_youngM": "sheet:kx_man_1.png", "tr0150_00_youngF": "sheet:kx_woman_1.png",
