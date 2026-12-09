@@ -2930882,8 +2930882,8 @@
    "ccccc^...cccccc..........cccccccc.......cccc...c.......cc....cccccc.ccccccccccccccccccccccc",
    "ccccc^..ccccccc..........cccccccc........cccc.ccccc..........cc..c./.cccccccccccccccccccccc",
    "ccccc^..cccccccc.........ccccc............cccccc.ccc..cc..........c.ccc...ccccccccccccccccc",
-   "ccccc^..ccccccc.............c.............ccccccNcccc.c...........c.....ccccccccccccccccccc",
-   "ccccc^...cccccc.............................ccc...ccc...................ccccccccccccccccccc",
+   "ccccc^..ccccccc............Nc..N..........ccccccNcccc.c...........c.....ccccccccccccccccccc",
+   "ccccc^...cccccc...............NN............ccc...ccc...................ccccccccccccccccccc",
    "cccc^....ccc.c.cc.............................cc...cc.c.................ccccccccccccccccccc",
    "cccc^..........cc.............................cc/cccccc..................cccccccccccccccccc",
    "cccc^.........................................../ccccc..............ccc.....ccccccccccccccc",
@@ -2930909,7 +2930909,7 @@
    "c^...................cccc.............DAcccN...c.........................ccc..cc../c.c...cc",
    "c^...................cccc..............ccc..Nc............................c.....cc..ccc..cc",
    "c^.........c...........cc.............N..................................cccN........ccc/cc",
-   "c^.........cc.............................................................ccc.cc..c...c...c",
+   "c^.........cc................................N............................ccc.cc..c...c...c",
    "c^..........c.............................................................cc.ccc..c...c..cc",
    "c^........................................................................cc......c...c..cc",
    "c^........................................................................//.............vc",
@@ -2930969,6 +2930969,136 @@
      "flag": "pd_kt_mossui_town_2"
     }
    },
+   [
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_den",
+      "not:pd_kt_garb"
+     ],
+     "event": {
+      "lines": [
+       "(Kieran and Carmine's house. Their grandma dresses you in Kitakami's festival clothes - and hands you the Teal Style Card.)",
+       "Carmine: Lookin' good! Now - masks. They're in the shack out back. Come on!"
+      ],
+      "flag": "pd_kt_garb"
+     }
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_festival",
+      "not:pd_kt_truth"
+     ],
+     "event": {
+      "lines": [
+       "Grandpa: Ah, our guest. Sit down - there's something about the Loyal Three you ought to hear.",
+       "Grandpa: The ogre never stole anything. It was the Loyal Three who stole its mask - the Teal Mask's partners -",
+       "Grandpa: ...and the ogre's friend, a man of the mountain, was struck down by them. The ogre fought only to save him.",
+       "Grandpa: The ogre was Ogerpon. The story we tell at the festival is backwards - the Loyal Three were the villains.",
+       "Grandpa: ...That child you met last night, with the mask? Perhaps you've met the 'ogre' already.",
+       "(Kieran's waiting by the shop. The last signpost is at Paradise Barrens.)"
+      ],
+      "flag": "pd_kt_truth"
+     }
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Kieran and Carmine's house.)"
+      ]
+     },
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "not:pd_kt_den"
+     ]
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Kieran and Carmine's house.)"
+      ]
+     },
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_garb",
+      "not:pd_kt_festival"
+     ]
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Kieran and Carmine's house.)"
+      ]
+     },
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_truth"
+     ]
+    }
+   ],
+   {
+    "text": "Carmine",
+    "action": "EVENT",
+    "_look": "sheet:b2_c15.png",
+    "event": {
+     "flag": "pd_kt_carmine3",
+     "heal": true,
+     "lines": [
+      "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
+     ],
+     "battle": {
+      "name": "Carmine",
+      "class": "PKMN_TRAINER",
+      "sprite": "carmine.png",
+      "team": [
+       877,
+       541,
+       262,
+       1013
+      ],
+      "levels": [
+       62,
+       63,
+       63,
+       64
+      ],
+      "is_boss_battle": true,
+      "rewards": {
+       "balls": 6
+      },
+      "dialogue": {
+       "player_won": [
+        "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
+       ],
+       "player_lost": [
+        "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
+       ]
+      }
+     }
+    },
+    "_from_event": "kitakami_carmine_3_strong",
+    "condition": [
+     "pd_kt_garb",
+     "not:pd_kt_carmine3",
+     "beat_paldea_champion"
+    ]
+   },
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2930984,6 +2931114,67 @@
      },
      "flag": "pd_kt_mossui_town_5"
     }
+   },
+   {
+    "text": "Carmine",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!"
+     ]
+    },
+    "_look": "sheet:b2_c15.png",
+    "condition": [
+     "pd_kt_carmine3",
+     "not:pd_kt_festival"
+    ]
+   },
+   {
+    "text": "Carmine",
+    "action": "EVENT",
+    "_look": "sheet:b2_c15.png",
+    "event": {
+     "flag": "pd_kt_carmine3",
+     "heal": true,
+     "lines": [
+      "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
+     ],
+     "battle": {
+      "name": "Carmine",
+      "class": "PKMN_TRAINER",
+      "sprite": "carmine.png",
+      "team": [
+       877,
+       541,
+       262,
+       1012
+      ],
+      "levels": [
+       16,
+       16,
+       18,
+       19
+      ],
+      "is_boss_battle": true,
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
+       ],
+       "player_lost": [
+        "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
+       ]
+      }
+     }
+    },
+    "_from_event": "kitakami_carmine_3",
+    "condition": [
+     "pd_kt_garb",
+     "not:pd_kt_carmine3",
+     "not:beat_paldea_champion"
+    ]
    },
    {
     "text": "Item ball",
@@ -2931222,6 +2931413,19 @@
      },
      "flag": "pd_kt_mossui_town_3"
     }
+   },
+   {
+    "text": "Kieran",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kieran: The last signpost's at Paradise Barrens - past Wistful Fields, south-west of Loyalty Plaza."
+     ]
+    },
+    "_look": "sheet:b2_c13.png",
+    "condition": [
+     "pd_kt_truth"
+    ]
    },
    {
     "text": "Item ball",
@@ -2931982,95 +2932186,17 @@
        "text": "Carmine",
        "action": "EVENT",
        "_look": "sheet:b2_c15.png",
-       "event": {
-        "flag": "pd_kt_carmine2",
-        "heal": true,
-        "lines": [
-         "Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"
-        ],
-        "battle": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          877,
-          541,
-          262,
-          1012
-         ],
-         "levels": [
-          16,
-          16,
-          18,
-          19
-         ],
-         "is_boss_battle": true,
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"
-          ],
-          "player_lost": [
-           "Carmine: See? That's how we do it in Kitakami!"
-          ]
-         }
-        }
-       },
-       "_from_event": "kitakami_carmine_2",
        "condition": [
         "pd_kt_kieran1",
-        "not:pd_kt_carmine2",
-        "not:beat_paldea_champion"
-       ]
-      },
-      {
-       "text": "Carmine",
-       "action": "EVENT",
-       "_look": "sheet:b2_c15.png",
+        "not:pd_kt_carmine2"
+       ],
        "event": {
-        "flag": "pd_kt_carmine2",
-        "heal": true,
         "lines": [
-         "Carmine: My turn! Don't think I'll go easy just because you beat Kieran!"
+         "Carmine: Not bad! Looks like you two'll get along fine.",
+         "Carmine: Right - partners. Three signposts, one photo at each. Loyalty Plaza first, through Apple Hills."
         ],
-        "battle": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          877,
-          541,
-          262,
-          1013
-         ],
-         "levels": [
-          62,
-          63,
-          63,
-          64
-         ],
-         "is_boss_battle": true,
-         "rewards": {
-          "balls": 6
-         },
-         "dialogue": {
-          "player_won": [
-           "Carmine: Ugh! Fine - you two are partners for the assignment. Go find those signposts!"
-          ],
-          "player_lost": [
-           "Carmine: See? That's how we do it in Kitakami!"
-          ]
-         }
-        }
-       },
-       "_from_event": "kitakami_carmine_2_strong",
-       "condition": [
-        "pd_kt_kieran1",
-        "not:pd_kt_carmine2",
-        "beat_paldea_champion"
-       ]
+        "flag": "pd_kt_carmine2"
+       }
       },
       {
        "text": "Carmine",
@@ -2932331,17 +2932457,17 @@
    "cccc.....................cc.............................................................c..cccccc",
    "cccc......................c.............................................................c..cccccc",
    "ccc...N.......................................................cc..ccc/..................c..cccccc",
-   "cc...............................................................cc../..................c...ccccc",
+   "cc............................................N..................cc../..................c...ccccc",
    "cc......................cc......................................cc..c/..................c...ccccc",
    "c....cc/c......ccc.....ccc....................................cc...cc..................c....ccccc",
    "ccccccc/ccccc/cc.c...........................................c..cccc.....c...cc........c...cccccc",
    "ccccccc....c..cc.c...........................................c..///..........cc.......c....cccccc",
    "cccccccc......c..c..........................................c...cNc........................cccccc",
-   "ccccccccccc...c..c........................................cc....ccc.......................ccccccc",
+   "ccccccccccc...c..c......................N.................cc....ccc.......................ccccccc",
    "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
    "cccccccccccccc...c.......................................cc....cccc..........cc......c..ccccccccc",
    "cccccccccccccc...c..........cccc........................c.....ccccc..........c.......c..ccccccccc",
-   "cccccccccccccc...c..........cccc..................c.cc..c....cccccc.................c...ccccccccc",
+   "cccccccccccccc...c..........cccc..!...............c.cc..c....cccccc.................c...ccccccccc",
    "ccccccccccccccc..c..........cccc.....N.........ccc.......ccccccccc.............N....c...ccccccccc",
    "ccccccccccccccc<./..........cccc...........cc.c.........ccccccccccc.................c...ccccccccc",
    "cccccccccccccccc<.c.......................cc.........cccccccccccccc....................cccccccccc",
@@ -2932395,7 +2932521,12 @@
    "_signs_in_picture": true,
    "_shadows": true
   },
-  "signs": [],
+  "signs": [
+   [
+    "KITAKAMI HALL",
+    "The second of Kitakami's signposts."
+   ]
+  ],
   "people": [
    {
     "text": "Item ball",
@@ -2932462,6 +2932593,24 @@
     }
    },
    {
+    "text": "Masked child",
+    "action": "EVENT",
+    "_look": "mon:1017",
+    "condition": [
+     "pd_kt_oustin",
+     "not:pd_kt_mask"
+    ],
+    "event": {
+     "lines": [
+      "(A small figure in a teal mask watches the festival from the shadows...)",
+      "(It runs! You follow - it darts away again...)",
+      "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",
+      "Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"
+     ],
+     "flag": "pd_kt_mask"
+    }
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2932477,6 +2932626,63 @@
      "flag": "pd_kt_kitakami_hall_1"
     }
    },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "condition": [
+      "pd_kt_fest_on",
+      "not:pd_kt_oustin"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: You came! Here - candy apples. And look, they're running Ogre Oustin'!",
+       "(You and Kieran play Ogre Oustin' - gathering the bags onto the stands with the matching masks...)",
+       "Kieran: That was fun! ...Huh? Who's that over there, in the big mask?"
+      ],
+      "flag": "pd_kt_oustin"
+     }
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "condition": [
+      "pd_kt_mask",
+      "not:pd_kt_festival"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: What a night. ...I'm beat. Let's head back to the Community Center.",
+       "(You turn in for the night...)",
+       "(...The next morning. Kieran says his grandpa wants to talk to you.)"
+      ],
+      "flag": "pd_kt_festival",
+      "heal": true,
+      "travel": "MOSSUI_TOWN",
+      "land": [
+       "center",
+       12,
+       4
+      ]
+     }
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kieran: That child... who was it?"
+      ]
+     },
+     "_look": "sheet:b2_c13.png",
+     "condition": [
+      "pd_kt_oustin",
+      "not:pd_kt_mask"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2932664,7 +2932870,45 @@
     78
    ]
   },
-  "split": true
+  "split": true,
+  "sign_events": {
+   "34,47": {
+    "text": "Signpost",
+    "action": "EVENT",
+    "event": {
+     "requires": [
+      "pd_kt_sign1"
+     ],
+     "fail": [
+      "(KITAKAMI HALL. A tale of the Loyal Three is painted on the board.)"
+     ],
+     "lines": [
+      "(KITAKAMI HALL. The villagers made masks of the ogre and held a festival, to thank the Loyal Three...)",
+      "(...and the ogre was never seen again. They say it lived in the Dreaded Den, high on Oni Mountain.)",
+      "Kieran: Got the second photo! ...Hey. Do you want to see the ogre's den? It's up the mountain - through the arch."
+     ],
+     "flag": "pd_kt_sign2",
+     "done": [
+      "(KITAKAMI HALL. The masks of the festival hang under the eaves.)"
+     ]
+    }
+   }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_kt_carmine3",
+     "not:pd_kt_fest_on"
+    ],
+    "flag": "pd_kt_fest_on",
+    "cast": [],
+    "call": [
+     "(Lanterns over Kitakami Hall, drums, and stalls everywhere - the Mask Festival!)",
+     "(Kieran waves from the apple stall.)"
+    ]
+   }
+  ]
  },
  "KITAKAMI": {
   "art": [
@@ -2937852,7 +2938096,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc.....................................................................................................................................................N..................vccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc<..........................................................................................................................................................................................vcccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................................................................................................................N..................................................vccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccc<.........................................................................................................................................................................................vcccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc<.....N...................................................................................................................................................................................vcccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc<.........................................................................................................................................................................................vcccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc<........................................................................................................................................................................................vccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc/................................................................................................................N......................................................................vcccccccccccccccc",
@@ -2939159,6 +2939403,49 @@
      "flag": "pd_kt_revelers_road_42"
     }
    },
+   [
+    {
+     "text": "Jacq",
+     "action": "EVENT",
+     "_look": "sheet:kx_scientist_m.png",
+     "condition": [
+      "pd_kt_sign1",
+      "not:pd_kt_egg"
+     ],
+     "event": {
+      "lines": [
+       "Jacq: Well, if it isn't my favourite student! I'm here with the school trip too - fancy a picnic under this tree?",
+       "(...)",
+       "Jacq: Huh? What's this? An Egg, right here by the basket! ...You hang on to it - I've a feeling it's meant for you."
+      ],
+      "gift_egg": [
+       387,
+       390,
+       393
+      ],
+      "requires": [
+       "party_room"
+      ],
+      "fail": [
+       "Jacq: Your party's full! Make some room and come back for this Egg."
+      ],
+      "flag": "pd_kt_egg"
+     }
+    },
+    {
+     "text": "Jacq",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners."
+      ]
+     },
+     "_look": "sheet:kx_scientist_m.png",
+     "condition": [
+      "pd_kt_egg"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2943447,7 +2943734,7 @@
    "ccccccccccccc.......ccccccccc..................ccccccccccccccccc.....c.....ccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc..................ccccccccccccccccccccccccccccccccccccccccc.cccc.............c......ccc.ccccccccccccccccccccccccccc..cccc....ccc.............c........ccccccccccccccccccccccccccccccccccccc....cccccccccccccccccc.....c.......c....ccc.....c...cc.cc......................cccccc.......ccccc",
    "ccccccccccccc........ccccccc....................cccccccccccccccc.....c.......cccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc.................ccccccccccccccccccccccccccccccccccccccc...ccc.............cc......cccccccccccccccccccccccccccccccccccccccc...cc............cc.......cccccccccccccccccccccccccccc..........cc.ccccccccccccccc.....................cc.....//....c..cc........................cccc.....cccccc",
    "cccccccccccccc........ccccccc...................ccccccccccccccccc....c.......cccc................c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.................cccccccccccccccccccccccccccccccccccccc..........cccccc...cc........cccccccccccccccccccccccccccccccccccccccck....c.........ccc.......ccccccccccccccccccccccccccc.......ccc..cccccccccccccccccc.....c.......ccc...cc.....c.....ccc..cc.........................ccc....cccccc",
-   "cccccccccccccc........cccccccc..................ccccccccccccccccc....c.......cccc...N..........ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................c...cccccccccccccccccccccccccccccccccc..c......ccccccccccc..........cccccccccccccccccccccccccccccccccccccccc.....cc.......cccc......ccccccccccccc...ccccccc..........cc......cccccccccccccccccc.........ccccc..cc.....cc...cccccc..c....ccc..................cccc..ccccccc",
+   "cccccccccccccc........cccccccc..................ccccccccccccccccc....c.......cccc...N..........ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................c...cccccccccccccccccccccccccccccccccc..c......ccccccccccc..........cccccccccccccccccccccccccccccccccccccccc..N..cc.......cccc......ccccccccccccc...ccccccc..........cc......cccccccccccccccccc.........ccccc..cc.....cc...cccccc..c....ccc..................cccc..ccccccc",
    "cccccccccccccc.........cccccccc................cccccccccccccccccccc..c.......cccc............ccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cc........cc...ccccccccccccccccccccccccccccccccc..........ccccc...cc...........cccccccccccccccccccccccccccccccccccccccc..c...cc....cccccc.......cccccccccccc......cc.........ccc...cc..Nccccccccccccccccccc......c.c.cccccc.....cc....ccccccc.cccccccccccc..............ccccccccccccc",
    "cccccccccccccc.........cccccccc................ccccccccccccccccccccc.c.c.....cccc............cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccc....c....cccccccccccccc...cccccccccccccccc.........cccccc.................ccccccccccccccccccccccccccccccccccccccccc..ccccc.ccccccccc......cccccccccccc.........c.....cccccc......cccccccccccccccccccc...........cccc......c....ccccccccccccccccccccccc............ccccccccccccc",
    "cccccccccccccc.........ccccccccc....N..........ccccccccccccccccccccc.ccc.....cccccc..........ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccc........cccccccccccc.....ccccccccccccc...........ccccc...................ccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccc.....cccccccccccc..........cc..ccccccc.......ccccccccccccccccccc............cccc......c...ccccccccccccccccccccccccc.....N......cccccccccccc",
@@ -2944057,6 +2944344,106 @@
      "flag": "pd_kt_oni_mountain_59"
     }
    },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran2",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        60,
+        193,
+        162
+       ],
+       "levels": [
+        15,
+        16,
+        16
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Still not enough. You're so strong. How do you do it?"
+        ],
+        "player_lost": [
+         "Kieran: I won...! I'm getting stronger!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_2",
+     "condition": [
+      "pd_kt_kieran2_on",
+      "not:pd_kt_kieran2",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran2",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        162,
+        193,
+        61
+       ],
+       "levels": [
+        62,
+        62,
+        66
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Still not enough. You're so strong. How do you do it?"
+        ],
+        "player_lost": [
+         "Kieran: I won...! I'm getting stronger!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_2_strong",
+     "condition": [
+      "pd_kt_kieran2_on",
+      "not:pd_kt_kieran2",
+      "beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kieran: The den's just in there. Let's take a look."
+      ]
+     },
+     "_look": "sheet:b2_c13.png",
+     "condition": [
+      "pd_kt_kieran2",
+      "not:pd_kt_den"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2945647,6 +2946034,72 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_sign2",
+     "not:pd_kt_kieran2_on",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran2_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       363,
+       271
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: This is it - the Dreaded Den. ...Before we go in, battle me again.",
+       "Kieran: I've been training. I want to see if I've caught up to you."
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_2"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_sign2",
+     "not:pd_kt_kieran2_on",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran2_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       363,
+       271
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: This is it - the Dreaded Den. ...Before we go in, battle me again.",
+       "Kieran: I've been training. I want to see if I've caught up to you."
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_2_strong"
+     }
+    ]
+   }
+  ],
   "moves": {
    "400,324": {
     "m": "face",
@@ -2963748,6 +2964201,22 @@
    "near": 22,
    "far": 48
   },
-  "theme": "cave"
+  "theme": "cave",
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_kt_kieran2",
+     "not:pd_kt_den"
+    ],
+    "flag": "pd_kt_den",
+    "cast": [],
+    "call": [
+     "(The Dreaded Den. It's tiny - hardly room for anything to live in here.)",
+     "Kieran: This is where the ogre lived? ...It's so small. It must have been lonely.",
+     "(Outside, the sun is going down. The Mask Festival's about to start - back to Mossui, to Kieran's house!)"
+    ]
+   }
+  ]
  }
 }
