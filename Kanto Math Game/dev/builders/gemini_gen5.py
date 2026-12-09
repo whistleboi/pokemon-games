@@ -20,6 +20,9 @@ Every sheet made here is named g5_<who>.png (dungeon.SET_ADULT draws a g5_ adult
   g5_rr_lysandre.png, g5_rr_ghetsis.png
                                - Alola's Team Rainbow Rocket (Ultra Moon): the grunts (man, woman) and the six bosses,
                                  Jordan's own Gemini sheets (sources/alola/gemini/gemini_rr_<who>.png, 12-09)
+  g5_burnet.png, g5_ryuki.png, g5_rita.png
+                               - Alola's Professor Burnet, Ryuki and Reporter Rita, Jordan's own Gemini sheets
+                                 (sources/alola/gemini/gemini_<who>.png, 12-09)
 """
 import os
 import sys
@@ -43,7 +46,8 @@ SHEETS = {"g5_james.png": ("kanto_gemini", "gemini_james.png"),
           "g5_hops_grandad.png": ("galar", "gemini_hops_grandad.png"),
           "g5_ball_guy.png": ("galar", "gemini_ball_guy.png"),
           **{"g5_rr_%s.png" % w: ("alola/gemini", "gemini_rr_%s.png" % w)
-             for w in ("grunt_m", "grunt_f", "giovanni", "maxie", "archie", "cyrus", "lysandre", "ghetsis")}}
+             for w in ("grunt_m", "grunt_f", "giovanni", "maxie", "archie", "cyrus", "lysandre", "ghetsis")},
+          **{"g5_%s.png" % w: ("alola/gemini", "gemini_%s.png" % w) for w in ("burnet", "ryuki", "rita")}}
 
 
 def _mask(cell, dark=95, gap=3):
