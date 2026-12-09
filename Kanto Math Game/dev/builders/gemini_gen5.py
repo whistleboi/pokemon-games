@@ -82,13 +82,13 @@ def gen5(path, out, height=HEIGHT):
     rgba = np.asarray(im.convert("RGBA"))
     a = rgba[..., :3].astype(float)
     cut = rgba[..., 3] < 128
-    cut = cut.mean() > 0.2 and cut   # (the backdrop already lifted, as Jordan's Kanto pair come: its own outline)
+    cut = cut if cut.mean() > 0.2 else None   # (the backdrop already lifted, as Jordan's Kanto pair come: its own outline; None: an opaque sheet, 12-09)
     ch, cw = a.shape[0] // 4, a.shape[1] // 4
     cells = {}
     for r in range(4):
         for c in range(4):
             cell = a[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw]
-            m = ~cut[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] if cut is not False else _mask(cell)
+            m = ~cut[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] if cut is not None else _mask(cell)
             ys, xs = np.nonzero(m)
             cells[r, c] = (cell, m, ys.min(), ys.max(), xs.min(), xs.max())
     k = height / max(y1 - y0 + 1 for (_, _, y0, y1, _, _) in cells.values())   # one factor, the whole sheet
