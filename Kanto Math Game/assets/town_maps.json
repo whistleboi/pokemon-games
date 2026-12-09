@@ -2485532,7 +2485532,7 @@
     {
      "text": "Glaceon User Rea",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:b2_c45.png",
      "condition": [
       "al_eevee_met",
       "not:al_eevee_rea"
@@ -2485579,7 +2485579,7 @@
        "Rea: Go on - Kagetora's waiting at the Thrifty Megamart."
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:b2_c45.png",
      "condition": [
       "al_eevee_met",
       "al_eevee_rea"
@@ -2487463,7 +2487463,7 @@
       {
        "text": "Vaporeon User Polly",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c45.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_polly"
@@ -2487510,7 +2487510,7 @@
          "Polly: Go on - Kagetora's waiting at the Thrifty Megamart."
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c45.png",
        "condition": [
         "al_eevee_met",
         "al_eevee_polly"
@@ -2493705,7 +2493705,7 @@
     {
      "text": "Umbreon User Braiden",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_m.png",
+     "_look": "sheet:b2_c44.png",
      "condition": [
       "al_eevee_met",
       "not:al_eevee_braiden"
@@ -2493752,7 +2493752,7 @@
        "Braiden: Go on - Kagetora's waiting at the Thrifty Megamart."
       ]
      },
-     "_look": "sheet:kx_ace_m.png",
+     "_look": "sheet:b2_c44.png",
      "condition": [
       "al_eevee_met",
       "al_eevee_braiden"
@@ -2496300,7 +2496300,7 @@
       {
        "text": "Flareon User Chad",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_chad"
@@ -2496347,7 +2496347,7 @@
          "Chad: Go on - Kagetora's waiting at the Thrifty Megamart."
         ]
        },
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_eevee_met",
         "al_eevee_chad"
@@ -2501788,7 +2501788,7 @@
       {
        "text": "Kagetora",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "beat_alola_champion",
         "not:al_eevee_met"
@@ -2501805,7 +2501805,7 @@
       {
        "text": "Kagetora",
        "action": "EVENT",
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_kagetora",
@@ -2501862,7 +2501862,7 @@
          "Kagetora: Some Eevee Users are still out there - the Trainers' School, the Tide Song Hotel, Malie's Community Center, the power plant, the cemetery, Iki Town, Hano Beach, Seafolk's Steelix boat."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_kagetora"
@@ -2501876,7 +2501876,7 @@
          "Kagetora: Eevee and I can rest easy now. Thank you, Champion."
         ]
        },
-       "_look": "sheet:kx_veteran_m.png",
+       "_look": "sheet:b2_c32.png",
        "condition": [
         "al_eevee_kagetora"
        ]
@@ -2507888,7 +2507888,7 @@
    "cccccccccccccccccccccccccccccc..c.....sssssssssssssccooooooooooo",
    "ccccccccccccccccccccccccccccc.........ssssssssssssooocoooooooooo",
    "cccccccccccccccccccccccccccc.........sssssssssssscoooooooooooooo",
-   "ccccc<ccccccccccccccccccccss......N.ssssssssssssooccoooocooooooo",
+   "ccccc<ccccccccccccccccccccss........ssssssssssssNoccoooocooooooo",
    "ccccc<scccssccccccccccccssccc......sssssssssssssooooocoooooooooo",
    "ccccc<sscsssssssscccsssssscccss..ssssssssssssssooooooooooooooooo",
    "ccccc<sssssssssccssssccsssccsssssssssssssssssssooooooooooooooooo",
@@ -2507950,7 +2507950,7 @@
     {
      "text": "Leafeon User Linnea",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:b2_c41.png",
      "condition": [
       "al_eevee_met",
       "not:al_eevee_linnea"
@@ -2507997,7 +2507997,7 @@
        "Linnea: Go on - Kagetora's waiting at the Thrifty Megamart."
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:b2_c41.png",
      "condition": [
       "al_eevee_met",
       "al_eevee_linnea"
@@ -2514820,7 +2514820,7 @@
       {
        "text": "Jolteon User Jane",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c45.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_jane"
@@ -2514867,7 +2514867,7 @@
          "Jane: Go on - Kagetora's waiting at the Thrifty Megamart."
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c45.png",
        "condition": [
         "al_eevee_met",
         "al_eevee_jane"
@@ -2523601,7 +2523601,7 @@
       {
        "text": "Espeon User Ishaan",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_ishaan"
@@ -2523648,7 +2523648,7 @@
          "Ishaan: Go on - Kagetora's waiting at the Thrifty Megamart."
         ]
        },
-       "_look": "sheet:kx_ace_m.png",
+       "_look": "sheet:b2_c69.png",
        "condition": [
         "al_eevee_met",
         "al_eevee_ishaan"
@@ -2536287,7 +2536287,7 @@
       {
        "text": "Sylveon User Kira",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c154.png",
        "condition": [
         "al_eevee_met",
         "not:al_eevee_kira"
@@ -2536334,7 +2536334,7 @@
          "Kira: Go on - Kagetora's waiting at the Thrifty Megamart."
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c154.png",
        "condition": [
         "al_eevee_met",
         "al_eevee_kira"
