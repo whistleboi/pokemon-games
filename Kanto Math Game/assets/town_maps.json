@@ -2764646,7 +2764646,7 @@
     {
      "text": "Giacomo",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_giacomo.png",
      "event": {
       "flag": "pd_giacomo_1",
       "heal": true,
@@ -2764684,7 +2764684,7 @@
     {
      "text": "Giacomo",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_giacomo.png",
      "event": {
       "flag": "pd_giacomo",
       "battle": {
@@ -2764728,7 +2764728,7 @@
     {
      "text": "Giacomo",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_giacomo.png",
      "condition": [
       "pd_giacomo",
       "not:pd_segin_lp"
@@ -2764752,7 +2764752,7 @@
        "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound."
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_giacomo.png",
      "condition": [
       "pd_segin_lp"
      ]
@@ -2765120,7 +2765120,7 @@
     "flag": "pd_giacomo_1_on_east",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_giacomo.png",
       "from": [
        69,
        23
@@ -2765151,7 +2765151,7 @@
     "flag": "pd_giacomo_2_on_east",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_giacomo.png",
       "from": [
        69,
        23
@@ -2765181,7 +2765181,7 @@
     "flag": "pd_giacomo_1_on_west",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_giacomo.png",
       "from": [
        22,
        78
@@ -2765212,7 +2765212,7 @@
     "flag": "pd_giacomo_2_on_west",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_giacomo.png",
       "from": [
        22,
        78
@@ -2797862,7 +2797862,7 @@
     {
      "text": "Mela",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_mela.png",
      "event": {
       "flag": "pd_mela_1",
       "heal": true,
@@ -2797900,7 +2797900,7 @@
     {
      "text": "Mela",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_mela.png",
      "event": {
       "flag": "pd_mela",
       "battle": {
@@ -2797944,7 +2797944,7 @@
     {
      "text": "Mela",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_mela.png",
      "condition": [
       "pd_mela",
       "not:pd_schedar_lp"
@@ -2797968,7 +2797968,7 @@
        "Mela: The Schedar Squad's finished. I'll... figure out what's next."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_mela.png",
      "condition": [
       "pd_schedar_lp"
      ]
@@ -2798255,7 +2798255,7 @@
     "flag": "pd_mela_1_on",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "g5_mela.png",
       "from": [
        50,
        91
@@ -2798286,7 +2798286,7 @@
     "flag": "pd_mela_2_on",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "g5_mela.png",
       "from": [
        50,
        91
@@ -2827489,7 +2827489,7 @@
     {
      "text": "Atticus",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_atticus.png",
      "event": {
       "flag": "pd_atticus_1",
       "heal": true,
@@ -2827531,7 +2827531,7 @@
     {
      "text": "Atticus",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_atticus.png",
      "event": {
       "flag": "pd_atticus",
       "battle": {
@@ -2827575,7 +2827575,7 @@
     {
      "text": "Atticus",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_atticus.png",
      "condition": [
       "pd_atticus",
       "not:pd_navi_lp"
@@ -2827603,7 +2827603,7 @@
        "Atticus: The Navi Squad's verse is done. Yet a new one may begin."
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_atticus.png",
      "condition": [
       "pd_navi_lp"
      ]
@@ -2827817,7 +2827817,7 @@
     "flag": "pd_atticus_1_on",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_atticus.png",
       "from": [
        79,
        55
@@ -2827848,7 +2827848,7 @@
     "flag": "pd_atticus_2_on",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_atticus.png",
       "from": [
        79,
        55
@@ -2863562,7 +2863562,7 @@
     {
      "text": "Ortega",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_ortega.png",
      "event": {
       "flag": "pd_ortega_1",
       "heal": true,
@@ -2863604,7 +2863604,7 @@
     {
      "text": "Ortega",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_ortega.png",
      "event": {
       "flag": "pd_ortega",
       "battle": {
@@ -2863647,7 +2863647,7 @@
     {
      "text": "Ortega",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_ortega.png",
      "condition": [
       "pd_ortega",
       "not:pd_ruchbah_lp"
@@ -2863671,7 +2863671,7 @@
        "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_ortega.png",
      "condition": [
       "pd_ruchbah_lp"
      ]
@@ -2864023,7 +2864023,7 @@
     "flag": "pd_ortega_1_on",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_ortega.png",
       "from": [
        71,
        56
@@ -2864054,7 +2864054,7 @@
     "flag": "pd_ortega_2_on",
     "cast": [
      {
-      "sheet": "kx_punk_m.png",
+      "sheet": "g5_ortega.png",
       "from": [
        71,
        56
@@ -2864790,7 +2864790,7 @@
     {
      "text": "Eri",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_eri.png",
      "event": {
       "flag": "pd_eri_1",
       "heal": true,
@@ -2864834,7 +2864834,7 @@
     {
      "text": "Eri",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_eri.png",
      "event": {
       "flag": "pd_eri",
       "battle": {
@@ -2864877,7 +2864877,7 @@
     {
      "text": "Eri",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_eri.png",
      "condition": [
       "pd_eri",
       "not:pd_caph_lp"
@@ -2864901,7 +2864901,7 @@
        "Eri: The Caph Squad's finished. ...Thank you for not holding back."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_eri.png",
      "condition": [
       "pd_caph_lp"
      ]
@@ -2865102,7 +2865102,7 @@
     "flag": "pd_eri_1_on",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "g5_eri.png",
       "from": [
        165,
        82
@@ -2865133,7 +2865133,7 @@
     "flag": "pd_eri_2_on",
     "cast": [
      {
-      "sheet": "kx_punk_f.png",
+      "sheet": "g5_eri.png",
       "from": [
        165,
        82

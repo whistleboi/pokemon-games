@@ -1393,21 +1393,21 @@ for _g in ("east", "west"):
     _pl = tuple(_gt["player"])
     SB.setdefault("scenes", []).extend([
         {"trigger": {"zone": _zone(SB, *_pl, 6)}, "condition": ["pd_segin_barrage", "not:pd_giacomo_1"], "flag": "pd_giacomo_1_on_" + _g,
-         "cast": [_cast(SB, "kx_punk_m.png", (_pl[0] + 4, _pl[1] + 2),
+         "cast": [_cast(SB, "g5_giacomo.png", (_pl[0] + 4, _pl[1] + 2),
                         ["Giacomo: So you're the one who knocked out my whole crew.",
                          "Giacomo: I'm Giacomo, boss of the Segin Squad. Let's see if you can keep up with the beat."],
                         stay=True, then="event:paldea_giacomo")]},
         {"trigger": {"zone": _zone(SB, *_pl, 6)}, "condition": ["pd_giacomo_1", "not:pd_giacomo"], "flag": "pd_giacomo_2_on_" + _g,
-         "cast": [_cast(SB, "kx_punk_m.png", (_pl[0] + 4, _pl[1] + 2),
+         "cast": [_cast(SB, "g5_giacomo.png", (_pl[0] + 4, _pl[1] + 2),
                         ["Giacomo: The Starmobile's revving up. Final track!"], stay=True, then="event:paldea_starmobile")]}])
 _add(SB, *_SEGIN["stage_and_boss"]["giacomo_030"], [
-    _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_giacomo", ["pd_segin_barrage", "not:pd_giacomo_1"]),
-    _ev("Giacomo", "sheet:kx_punk_m.png", "paldea_starmobile", ["pd_giacomo_1", "not:pd_giacomo"]),
-    {"text": "Giacomo", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_giacomo", "not:pd_segin_lp"], "event": {
+    _ev("Giacomo", "sheet:g5_giacomo.png", "paldea_giacomo", ["pd_segin_barrage", "not:pd_giacomo_1"]),
+    _ev("Giacomo", "sheet:g5_giacomo.png", "paldea_starmobile", ["pd_giacomo_1", "not:pd_giacomo"]),
+    {"text": "Giacomo", "action": "EVENT", "_look": "sheet:g5_giacomo.png", "condition": ["pd_giacomo", "not:pd_segin_lp"], "event": {
         "lines": ["Giacomo: Hey. You did good in there. Go on - someone's calling you.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 5,000 LP for your trouble."],
         "gift_item": {"money": 5000}, "flag": "pd_segin_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
-    _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:kx_punk_m.png",
+    _say("Giacomo", "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound.", _look="sheet:g5_giacomo.png",
          condition=["pd_segin_lp"])])
 # The Open Sky Titan: Bombirdier, with Arven (West Province Area One, north; Scarlet's nushi_hiko spots). It fights at the
 # cliff, flies up to its nest, eats the Herba Mystica there and fights again stronger. Its rock drops are on the skip list.
@@ -1537,21 +1537,21 @@ for _g, (_gr, _pl) in enumerate(((_SCH["event_npc_ajito_honoo_010_sitappa_d"], _
 _MP = _SCH["event_pos_ajito_honoo_030_player"]
 SC.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_schedar_barrage", "not:pd_mela_1"], "flag": "pd_mela_1_on",
-     "cast": [_cast(SC, "kx_punk_f.png", MELA_SPOT,
+     "cast": [_cast(SC, "g5_mela.png", MELA_SPOT,
                     ["Mela: So you're the one who torched my whole crew.",
                      "Mela: I'm Mela, boss of the Schedar Squad. Let's see if you can handle real fire!"],
                     stay=True, then="event:paldea_mela")]},
     {"trigger": {"zone": _zone(SC, *_MP, 6)}, "condition": ["pd_mela_1", "not:pd_mela"], "flag": "pd_mela_2_on",
-     "cast": [_cast(SC, "kx_punk_f.png", MELA_SPOT, ["Mela: Starmobile, full throttle!"], stay=True,
+     "cast": [_cast(SC, "g5_mela.png", MELA_SPOT, ["Mela: Starmobile, full throttle!"], stay=True,
                     then="event:paldea_schedar_starmobile")]}])
 _add(SC, *MELA_SPOT, [
-    _ev("Mela", "sheet:kx_punk_f.png", "paldea_mela", ["pd_schedar_barrage", "not:pd_mela_1"]),
-    _ev("Mela", "sheet:kx_punk_f.png", "paldea_schedar_starmobile", ["pd_mela_1", "not:pd_mela"]),
-    {"text": "Mela", "action": "EVENT", "_look": "sheet:kx_punk_f.png", "condition": ["pd_mela", "not:pd_schedar_lp"], "event": {
+    _ev("Mela", "sheet:g5_mela.png", "paldea_mela", ["pd_schedar_barrage", "not:pd_mela_1"]),
+    _ev("Mela", "sheet:g5_mela.png", "paldea_schedar_starmobile", ["pd_mela_1", "not:pd_mela"]),
+    {"text": "Mela", "action": "EVENT", "_look": "sheet:g5_mela.png", "condition": ["pd_mela", "not:pd_schedar_lp"], "event": {
         "lines": ["Mela: Your phone's going off. Better answer it.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 6,000 LP for your trouble."],
         "gift_item": {"money": 6000}, "flag": "pd_schedar_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
-    _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:kx_punk_f.png",
+    _say("Mela", "Mela: The Schedar Squad's finished. I'll... figure out what's next.", _look="sheet:g5_mela.png",
          condition=["pd_schedar_lp"])])
 # The Lurking Steel Titan: Orthworm, with Arven (East Province Area Three; Scarlet's nushi_hagane spots). It fights in the
 # valley, tunnels off to its den, eats the Herba Mystica there and fights again stronger.
@@ -1657,18 +1657,18 @@ _add(NB, *NAVI_GRUNT, [
 NB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_navi_barrage", "not:pd_atticus_1"],
      "flag": "pd_atticus_1_on",
-     "cast": [_cast(NB, "kx_punk_m.png", ATTICUS_SPOT,
+     "cast": [_cast(NB, "g5_atticus.png", ATTICUS_SPOT,
                     ["Atticus: So, the one who scattered my crew like petals in the wind.",
                      "Atticus: I am Atticus, boss of the Navi Squad. Let our battle be a poem!"],
                     stay=True, then="event:paldea_atticus")]},
     {"trigger": {"zone": _zone(NB, *_spot(NB, *ATTICUS_SPOT), 6)}, "condition": ["pd_atticus_1", "not:pd_atticus"],
      "flag": "pd_atticus_2_on",
-     "cast": [_cast(NB, "kx_punk_m.png", ATTICUS_SPOT, ["Atticus: Starmobile, sing your poison song!"], stay=True,
+     "cast": [_cast(NB, "g5_atticus.png", ATTICUS_SPOT, ["Atticus: Starmobile, sing your poison song!"], stay=True,
                     then="event:paldea_navi_starmobile")]}])
 _add(NB, *ATTICUS_SPOT, [
-    _ev("Atticus", "sheet:kx_punk_m.png", "paldea_atticus", ["pd_navi_barrage", "not:pd_atticus_1"]),
-    _ev("Atticus", "sheet:kx_punk_m.png", "paldea_navi_starmobile", ["pd_atticus_1", "not:pd_atticus"]),
-    {"text": "Atticus", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_atticus", "not:pd_navi_lp"], "event": {
+    _ev("Atticus", "sheet:g5_atticus.png", "paldea_atticus", ["pd_navi_barrage", "not:pd_atticus_1"]),
+    _ev("Atticus", "sheet:g5_atticus.png", "paldea_navi_starmobile", ["pd_atticus_1", "not:pd_atticus"]),
+    {"text": "Atticus", "action": "EVENT", "_look": "sheet:g5_atticus.png", "condition": ["pd_atticus", "not:pd_navi_lp"], "event": {
         "lines": ["Youssef: Atticus... thank you. Team Star drove the bullies out. You helped us when no one else would.",
                   "Atticus: Our boss, who formed Team Star, has vanished. We guard the bases till they return - though none of us has met them.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 7,000 LP for your trouble.",
@@ -1676,7 +1676,7 @@ _add(NB, *ATTICUS_SPOT, [
                   "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
                   "Penny: Taking down the boss matters to me too. ...Bye."],
         "gift_item": {"money": 7000}, "flag": "pd_navi_lp"}},   # (Cassiopeia's LP after the base, as in Scarlet: 12-08)
-    _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:kx_punk_m.png",
+    _say("Atticus", "Atticus: The Navi Squad's verse is done. Yet a new one may begin.", _look="sheet:g5_atticus.png",
          condition=["pd_navi_lp"])])
 # The Quaking Earth Titan (Asado Desert; Scarlet's nushi_jimen spots): Great Tusk in Scarlet, Iron Treads in Violet, by
 # the side you picked. It fights by the trigger, breaks through the rock wall to its den, eats the Herba Mystica there and
@@ -2163,22 +2163,22 @@ _add(RB, *RUCHBAH_GRUNT, [
 RB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ruchbah_barrage", "not:pd_ortega_1"],
      "flag": "pd_ortega_1_on",
-     "cast": [_cast(RB, "kx_punk_m.png", ORTEGA_SPOT,
+     "cast": [_cast(RB, "g5_ortega.png", ORTEGA_SPOT,
                     ["Ortega: So you're the one who wrecked my whole crew? Not cool!",
                      "Ortega: I'm Ortega, boss of the Ruchbah Squad. You're going down!"],
                     stay=True, then="event:paldea_ortega")]},
     {"trigger": {"zone": _zone(RB, *_spot(RB, *_ORTEGA_IN), 6)}, "condition": ["pd_ortega_1", "not:pd_ortega"],
      "flag": "pd_ortega_2_on",
-     "cast": [_cast(RB, "kx_punk_m.png", ORTEGA_SPOT, ["Ortega: Starmobile, make it sparkle!"], stay=True,
+     "cast": [_cast(RB, "g5_ortega.png", ORTEGA_SPOT, ["Ortega: Starmobile, make it sparkle!"], stay=True,
                     then="event:paldea_ruchbah_starmobile")]}])
 _add(RB, *ORTEGA_SPOT, [
-    _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ortega", ["pd_ruchbah_barrage", "not:pd_ortega_1"]),
-    _ev("Ortega", "sheet:kx_punk_m.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
-    {"text": "Ortega", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
+    _ev("Ortega", "sheet:g5_ortega.png", "paldea_ortega", ["pd_ruchbah_barrage", "not:pd_ortega_1"]),
+    _ev("Ortega", "sheet:g5_ortega.png", "paldea_ruchbah_starmobile", ["pd_ortega_1", "not:pd_ortega"]),
+    {"text": "Ortega", "action": "EVENT", "_look": "sheet:g5_ortega.png", "condition": ["pd_ortega", "not:pd_ruchbah_lp"], "event": {
         "lines": ["Ortega: Ugh, your phone. Just answer it already.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 8,000 LP for your trouble."],
         "gift_item": {"money": 8000}, "flag": "pd_ruchbah_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
-    _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:kx_punk_m.png",
+    _say("Ortega", "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?", _look="sheet:g5_ortega.png",
          condition=["pd_ruchbah_lp"])])
 # The Caph base (Team Star's Fighting crew, North Province Area Two; its one gate onto North Two): the same, the Barrage's
 # 30 Pokemon Lv40-50, then Eri on the hilltop - four Pokemon - and her Starmobile (Tera Fighting) for TM167 Close Combat.
@@ -2198,22 +2198,22 @@ _add(CB, *CAPH_GRUNT, [
 CB.setdefault("scenes", []).extend([
     {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_caph_barrage", "not:pd_eri_1"],
      "flag": "pd_eri_1_on",
-     "cast": [_cast(CB, "kx_punk_f.png", ERI_SPOT,
+     "cast": [_cast(CB, "g5_eri.png", ERI_SPOT,
                     ["Eri: You're the one who beat down my whole crew.",
                      "Eri: I'm Eri, boss of the Caph Squad. I'll protect them - with everything I've got!"],
                     stay=True, then="event:paldea_eri")]},
     {"trigger": {"zone": _zone(CB, *_spot(CB, *_ERI_IN), 6)}, "condition": ["pd_eri_1", "not:pd_eri"],
      "flag": "pd_eri_2_on",
-     "cast": [_cast(CB, "kx_punk_f.png", ERI_SPOT, ["Eri: Starmobile - full power!"], stay=True,
+     "cast": [_cast(CB, "g5_eri.png", ERI_SPOT, ["Eri: Starmobile - full power!"], stay=True,
                     then="event:paldea_caph_starmobile")]}])
 _add(CB, *ERI_SPOT, [
-    _ev("Eri", "sheet:kx_punk_f.png", "paldea_eri", ["pd_caph_barrage", "not:pd_eri_1"]),
-    _ev("Eri", "sheet:kx_punk_f.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
-    {"text": "Eri", "action": "EVENT", "_look": "sheet:kx_punk_f.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
+    _ev("Eri", "sheet:g5_eri.png", "paldea_eri", ["pd_caph_barrage", "not:pd_eri_1"]),
+    _ev("Eri", "sheet:g5_eri.png", "paldea_caph_starmobile", ["pd_eri_1", "not:pd_eri"]),
+    {"text": "Eri", "action": "EVENT", "_look": "sheet:g5_eri.png", "condition": ["pd_eri", "not:pd_caph_lp"], "event": {
         "lines": ["Eri: Someone's calling you. Go on.",
                   "(Your phone buzzes.) Cassiopeia: Well done. Here's 9,000 LP for your trouble."],
         "gift_item": {"money": 9000}, "flag": "pd_caph_lp"}},   # (Cassiopeia's LP after the base, as region-paldea's cleanup 12-08)
-    _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:kx_punk_f.png",
+    _say("Eri", "Eri: The Caph Squad's finished. ...Thank you for not holding back.", _look="sheet:g5_eri.png",
          condition=["pd_caph_lp"])])
 
 
