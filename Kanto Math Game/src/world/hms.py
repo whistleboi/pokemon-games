@@ -61,14 +61,16 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               "GALAR": {"HM_SURF": "gl_bike_water"},
               # (Paldea, 12-06: Scarlet / Violet have no HMs - Koraidon / Miraidon learns to climb the steep slopes once
               #  Arven's False Dragon Titan at Casseroya Lake is beaten (Jordan: "the ridable pokemon is able to climb
-              #  those later on"); the walk grids mark those slopes "/" on maps with "rock_climb")
-              "PALDEA": {"HM_ROCK_CLIMB": "pd_ride_climb"}}
+              #  those later on"); the walk grids mark those slopes "/" on maps with "rock_climb". 12-08, Batch 8: it swims
+              #  once the Open Sky Titan (Bombirdier) is beaten, as in the games - Casseroya Lake's islands need it)
+              "PALDEA": {"HM_ROCK_CLIMB": "pd_ride_climb", "HM_SURF": "pd_bombirdier"}}
 RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
                         "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")},
               "HISUI": {"HM_SURF": ("The water is deep here.", "Basculegion could carry you across!"),
                         "HM_ROCK_CLIMB": ("A sheer rock face.", "Sneasler could climb it!")},
               "GALAR": {"HM_SURF": ("The water is deep here.", "The Rotom Bike's water mode could cross it!")},
-              "PALDEA": {"HM_ROCK_CLIMB": ("A steep slope.", "{legend} could climb it!")}}
+              "PALDEA": {"HM_ROCK_CLIMB": ("A steep slope.", "{legend} could climb it!"),
+                         "HM_SURF": ("The water is deep here.", "{legend} could swim across!")}}
 
 
 def ride_words(story, item):

@@ -5583,6 +5583,428 @@
    }
   },
   {
+   "map": "CASSEROYA",
+   "x": 807,
+   "y": 448,
+   "id": "area12_trainer_businessman",
+   "name": "Ivan",
+   "class": "BUSINESSMAN",
+   "sprite": "sd_officeworker",
+   "sheet": "kx_man_1",
+   "team": [
+    419
+   ],
+   "levels": [
+    53
+   ],
+   "money": 23,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0390_businessman/tr0390_businessman.ccdatam",
+   "lines": {
+    "start": "We've got to synergize across all metrics! Let's pivot and take this offline.",
+    "lose": "We need to circle back on this...",
+    "after": "You really leveraged your core competencies. I need to drill down on improving..."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 597,
+   "y": 563,
+   "id": "area12_trainer_sch_senior_m",
+   "name": "Vicente",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_teenager",
+   "team": [
+    94,
+    847,
+    628
+   ],
+   "levels": [
+    56,
+    56,
+    56
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0650_soldm/tr0650_soldm.ccdatam",
+   "lines": {
+    "start": "The ice cream vendor at Medali was selling something mighty strange.",
+    "lose": "That wasn't very sweet of you!",
+    "after": "I didn't know modern ice cream vendors had such salty-sweet ice cream!"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 658,
+   "y": 600,
+   "id": "area12_trainer_sch_senior_f",
+   "name": "Maria",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    217,
+    181
+   ],
+   "levels": [
+    53,
+    53
+   ],
+   "money": 18,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0692_soldf/tr0692_soldf.ccdatam",
+   "lines": {
+    "start": "A battle is unavoidable when two Trainers meet!",
+    "lose": "Where there's a victor, there's also a loser.",
+    "after": "Battling you reminded me of how I used to be— picking fights with everyone I came across."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 418,
+   "y": 649,
+   "id": "area11_trainer_sch_young_m_1",
+   "name": "Leandro",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    429
+   ],
+   "levels": [
+    53
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "Have you heard of the superpopular streamer named Iono?",
+    "lose": "Ah! I was going to buy merch with that money!",
+    "after": "Iono's a streamer and a Gym Leader, too! She's also super cute! You should watch her stuff."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 113,
+   "y": 429,
+   "id": "area18_trainer_sch_young_m",
+   "name": "Aimar",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    212,
+    199
+   ],
+   "levels": [
+    53,
+    53
+   ],
+   "money": 13,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "I don't know how to describe it, but it's...like... man, that Pokemon I saw! It looked delicious!",
+    "lose": "I don't know how to put this, but...like...thanks for the battle!",
+    "after": "So this really tasty-looking Pokemon, right? It was just going along, then this other huge Pokemon went and, like, gulped it right down! I guess that's what happens when you look so darn tasty. You get eaten, that's what."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 96,
+   "y": 233,
+   "id": "area18_trainer_dragontamer",
+   "name": "Leticia",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    714,
+    612
+   ],
+   "levels": [
+    53,
+    53
+   ],
+   "money": 30,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "I've heard the rumors of a Pokemon in these lands—one known as the False Dragon Titan!",
+    "lose": "But what is this False Dragon?! What is real?! What is false?!",
+    "after": "Could it be that the False Dragon Titan isn't a real dragon at all? But...but... What's even the point if it's not a real dragon?"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 650,
+   "y": 240,
+   "id": "area18_trainer_mountain",
+   "name": "Luna",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    934
+   ],
+   "levels": [
+    53
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "I'm about to beat you. It'd be great if you could take a commemorative photo for me when I do!",
+    "lose": "I don't need a photo to commemorate losing!",
+    "after": "Um, sorry if I was a bit over the top just then... All this wide-open space really gives the ol' emotions room to run wild!"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 791,
+   "y": 368,
+   "id": "area18_trainer_sch_senior_m",
+   "name": "Jose",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_teenager",
+   "team": [
+    918,
+    430
+   ],
+   "levels": [
+    53,
+    53
+   ],
+   "money": 18,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0650_soldm/tr0650_soldm.ccdatam",
+   "lines": {
+    "start": "Hoooh! Haaah! Hoooh! Haaah! Yes, the air out here truly is fine! Breathe deep!",
+    "lose": "Why, I detect a hint of a salt on the breeze!",
+    "after": "The air out here is the best of any I've had. I'd happily live on it all my remaining days!"
+   }
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 84,
+   "y": 104,
+   "id": "area18_trainer_sch_middle_f",
+   "name": "Natalia",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    927
+   ],
+   "levels": [
+    54
+   ],
+   "money": 15,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0691_smiddlef/tr0691_smiddlef.ccdatam",
+   "lines": {
+    "start": "I spent too long crouched down sneaking through the tall grass—now my back is killing me!",
+    "lose": "I wonder if I could've won if my back wasn't acting up like this...",
+    "after": "You can get close to wild Pokemon without them noticing you if you crouch down nice and low. But your back might regret it..."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 636,
+   "y": 362,
+   "id": "area18_trainer_taxidriver",
+   "name": "Oscar",
+   "class": "DRIVER",
+   "sprite": "sd_cabbie",
+   "sheet": "kx_man_2",
+   "team": [
+    879
+   ],
+   "levels": [
+    54
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0500_taxidriver/tr0500_taxidriver.ccdatam",
+   "lines": {
+    "start": "You've sure put in some effort, coming all the way out here on your own little legs.",
+    "lose": "Those little legs hold up some real great skills!",
+    "after": "There aren't any towns or Pokemon Centers or anything around these parts. If you get tired, don't try to tough it out! Give a Flying Taxi a call!"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 116,
+   "y": 347,
+   "id": "area18_trainer_model",
+   "name": "Yaiza",
+   "class": "MODEL",
+   "sprite": "exdy_beauty",
+   "sheet": "kx_beauty",
+   "team": [
+    615,
+    91,
+    873
+   ],
+   "levels": [
+    53,
+    53,
+    53
+   ],
+   "money": 23,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0490_model/tr0490_model.ccdatam",
+   "lines": {
+    "start": "I'm actually a singer, see. I came out here to scout a location for my next music video.",
+    "lose": "I got beat by some...some NOBODY?!",
+    "after": "That's it! We're definitely not filming here! I can't even stand here without remembering that I lost a battle to someone like you!"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 517,
+   "y": 213,
+   "id": "area18_trainer_sch_senior_f",
+   "name": "Dolores",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    113
+   ],
+   "levels": [
+    53
+   ],
+   "money": 18,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0692_soldf/tr0692_soldf.ccdatam",
+   "lines": {
+    "start": "I'm traveling the expanse of Paldea in search of the greatest view of all.",
+    "lose": "I wonder how the world looks in your eyes?",
+    "after": "I thought I might have finally found the greatest view of all here, but it seems I was wrong... I think there are still greater sights to aspire to!"
+   }
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 258,
+   "y": 72,
+   "id": "area18_trainer_chef",
+   "name": "Irma",
+   "class": "CHEF",
+   "sprite": "exdy_chef",
+   "sheet": "hg_waiter",
+   "team": [
+    286,
+    591,
+    949
+   ],
+   "levels": [
+    56,
+    56,
+    56
+   ],
+   "money": 40,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0430_chef/tr0430_chef.ccdatam",
+   "lines": {
+    "start": "Mushroom! Mushroom? MushROOOOOOM!",
+    "lose": "Oh! My word! Please forgive me! I was quite caught up in my own world there for a moment...",
+    "after": "I was playing with the adorable little mushroom Pokemon and lost all track of where I was!"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 246,
+   "y": 675,
+   "id": "area11_trainer_waiter",
+   "name": "Jan",
+   "class": "WAITER",
+   "sprite": "exdy_waiter",
+   "sheet": "hg_waiter",
+   "team": [
+    26
+   ],
+   "levels": [
+    53
+   ],
+   "money": 23,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0450_waiter/tr0450_waiter.ccdatam",
+   "lines": {
+    "start": "Let's have a battle here with a refreshing ocean view!",
+    "lose": "What? This isn't the ocean? It's a lake?!",
+    "after": "My map app says this body of water is a lake... Aren't lakes basically just tiny oceans?"
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 485,
+   "y": 676,
+   "id": "area11_trainer_chef",
+   "name": "Valentina",
+   "class": "CHEF",
+   "sprite": "exdy_chef",
+   "sheet": "hg_waiter",
+   "team": [
+    930
+   ],
+   "levels": [
+    53
+   ],
+   "money": 25,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0430_chef/tr0430_chef.ccdatam",
+   "lines": {
+    "start": "There's a town to the west! But there's an opponent right in front of you!",
+    "lose": "You're strong regardless of what direction you're headed, huh?!",
+    "after": "The market town of Porto Marinada lies to the west! By the way, west is the direction marked in yellow on the map app."
+   }
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 555,
+   "y": 617,
+   "id": "area11_trainer_sch_young_m",
+   "name": "Ricardo",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_m",
+   "sheet": "kx_school_boy_t",
+   "team": [
+    763,
+    671
+   ],
+   "levels": [
+    53,
+    53
+   ],
+   "money": 13,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0640_sadultm/tr0640_sadultm.ccdatam",
+   "lines": {
+    "start": "Hey! Do you know... Do you know how strong I am?!",
+    "lose": "I was just a big fish in a small pond...but you showed me what the ocean is like!",
+    "after": "There are people more talented than me all over this great big world of ours, huh?"
+   }
+  },
+  {
    "map": "GLASEADO_NORTH",
    "x": 381,
    "y": 431,
@@ -6031,6 +6453,264 @@
     "start": "I came here to join Team Star!",
     "lose": "If I can't even defeat a regular old student, will I even make the cut for Team Star...?",
     "after": "I don't yet have the strength for Team Star! Guess I'll have to train up and try again... Whoof..."
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 303,
+   "y": 408,
+   "id": "area21_trainer_mountain",
+   "name": "Yanira",
+   "class": "HIKER",
+   "sprite": "hiker",
+   "sheet": "kx_hiker",
+   "team": [
+    553
+   ],
+   "levels": [
+    47
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0420_mountain/tr0420_mountain.ccdatam",
+   "lines": {
+    "start": "I was...climbing this rock face...so I'm...outta breath...but my team's...fine!",
+    "lose": "Phew... Hah!",
+    "after": "If only I could...ride a Pokemon and let it do the climbing..."
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 304,
+   "y": 522,
+   "id": "area21_trainer_backpacker",
+   "name": "Julio",
+   "class": "BACKPACKER",
+   "sprite": "exdy_backpacker",
+   "sheet": "kx_backpacker",
+   "team": [
+    136
+   ],
+   "levels": [
+    48
+   ],
+   "money": 15,
+   "face": "u",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0440_backpacker/tr0440_backpacker.ccdatam",
+   "lines": {
+    "start": "Lend me a Pokemon that can take me across the sea!",
+    "lose": "Looks like I'm sunk!",
+    "after": "If only there was some Pokemon I could ride over the sea, I could be sitting and sipping something on a sandy beach right now!"
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 342,
+   "y": 635,
+   "id": "area21_trainer_sch_boy",
+   "name": "Aleix",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_schoolboy",
+   "team": [
+    920,
+    663
+   ],
+   "levels": [
+    49,
+    49
+   ],
+   "money": 11,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0630_syouthm/tr0630_syouthm.ccdatam",
+   "lines": {
+    "start": "One of Team Star's bases is off to the east of here. So scary!",
+    "lose": "I guess if I was as strong as you, I wouldn't need to be scared, even of Team Star!",
+    "after": "Team Star's Fighting crew has a base off to the east of here, and their boss is super scary... Th-that grim look she's always got—brrr!"
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 364,
+   "y": 647,
+   "id": "area21_trainer_sch_senior_m",
+   "name": "Pedro",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolboy",
+   "sheet": "kx_teenager",
+   "team": [
+    765,
+    362
+   ],
+   "levels": [
+    49,
+    49
+   ],
+   "money": 18,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0650_soldm/tr0650_soldm.ccdatam",
+   "lines": {
+    "start": "You've come a good long way since setting out from the academy, haven't you?",
+    "lose": "Yes, I could feel precisely how much experience you've gained on your travels.",
+    "after": "You and I have both walked the same distance, and yet I still lost to you. I suppose that the paths you've chosen must have been richer in what they offered."
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 229,
+   "y": 635,
+   "id": "area21_trainer_sch_girl",
+   "name": "Naia",
+   "class": "STUDENT",
+   "sprite": "exdy_schoolgirl",
+   "sheet": "kx_schoolgirl",
+   "team": [
+    754
+   ],
+   "levels": [
+    50
+   ],
+   "money": 11,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0680_syouthf/tr0680_syouthf.ccdatam",
+   "lines": {
+    "start": "So ridiculous! I was doing the Snow Slope Run on Glaseado Mountain and ended up...here! Where the heck is \"here\" anyway?!",
+    "lose": "Whoa! Your Pokemon are ridiculously strong!",
+    "after": "I wasn't actually planning to come here, but this ended up pretty fun, too! Huh!"
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 398,
+   "y": 420,
+   "id": "area21_trainer_mania",
+   "name": "Guillermo",
+   "class": "POKEMANIAC",
+   "sprite": "pokemaniac",
+   "sheet": "kx_man_2",
+   "team": [
+    247,
+    80,
+    604
+   ],
+   "levels": [
+    50,
+    50,
+    50
+   ],
+   "money": 15,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0410_mania/tr0410_mania.ccdatam",
+   "lines": {
+    "start": "Hey! Hey, you there! You're mine! Once I defeat you, you'll be another \"feather in my cap\"! But what does that even mean?!",
+    "lose": "Looks like we may never know!",
+    "after": "Sure, if you just looked up the phrase, you could find out in a sec what it means...but it's fun making people stop and wonder!"
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 463,
+   "y": 361,
+   "id": "area21_trainer_sch_young_f",
+   "name": "Victoria",
+   "class": "STUDENT",
+   "sprite": "b2_school_kid_f",
+   "sheet": "kx_school_girl_t",
+   "team": [
+    763
+   ],
+   "levels": [
+    51
+   ],
+   "money": 13,
+   "face": "l",
+   "sight": 3,
+   "model": "chara/savm_vr/tr0690_sadultf/tr0690_sadultf.ccdatam",
+   "lines": {
+    "start": "Apparently this one earl thought up sandwiches because he wanted to be able to eat while keeping a hand free to play games!",
+    "lose": "I guess Pokemon battling isn't really a game... Seems I can't pull it off one-handed!",
+    "after": "I love learning the history of things. I always ace all my history tests, too."
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 522,
+   "y": 373,
+   "id": "area21_trainer_dragontamer",
+   "name": "Paloma",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    715
+   ],
+   "levels": [
+    56
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "I am the eldest of three sisters, the one who's claimed the dragon's wings! I'll blast you away!",
+    "lose": "It seems I failed to take flight...",
+    "after": "Dragons may be slow to grow, but if you put the time into raising one, they're fearsomely strong!"
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 542,
+   "y": 389,
+   "id": "area21_trainer_dragontamer_1",
+   "name": "Gema",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    691
+   ],
+   "levels": [
+    56
+   ],
+   "money": 40,
+   "face": "r",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "I am the second of three sisters, the one who's claimed the dragon's breath! I'll blow you away!",
+    "lose": "You left me no time to catch my breath...",
+    "after": "Dragons are weak to Ice-type moves, and they have a hard time taking on cute little fairies, too."
+   }
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 511,
+   "y": 404,
+   "id": "area21_trainer_dragontamer_2",
+   "name": "Diana",
+   "class": "DRAGON TAMER",
+   "sprite": "dragon_tamer",
+   "sheet": "kx_ace_m",
+   "team": [
+    706
+   ],
+   "levels": [
+    56
+   ],
+   "money": 40,
+   "face": "d",
+   "sight": 3,
+   "model": "chara/savm_tr/tr0480_dragontamer/tr0480_dragontamer.ccdatam",
+   "lines": {
+    "start": "I am the youngest of three sisters, the one who's claimed the dragon's tail! And I'll send you flying!",
+    "lose": "I might have to turn tail and run!",
+    "after": "It was my big sister who thought up this whole thing about us being different parts of a dragon... Honestly, I find it all a bit embarrassing."
    }
   },
   {
@@ -16408,6 +17088,17 @@
    "src": "itemball_area11_1"
   },
   {
+   "map": "CASSEROYA",
+   "x": 140,
+   "y": 636,
+   "flag": "pd_casseroya_1",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area11_10"
+  },
+  {
    "map": "ASADO_DESERT",
    "x": 549,
    "y": 55,
@@ -16692,6 +17383,94 @@
    "name": "Impish Mint",
    "rare": false,
    "src": "itemball_area11_3"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 436,
+   "y": 680,
+   "flag": "pd_casseroya_2",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area11_30"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 359,
+   "y": 650,
+   "flag": "pd_casseroya_3",
+   "item": "LEMONADE",
+   "num": 1,
+   "name": "Lemonade",
+   "rare": false,
+   "src": "itemball_area11_31"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 339,
+   "y": 639,
+   "flag": "pd_casseroya_4",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area11_32"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 318,
+   "y": 672,
+   "flag": "pd_casseroya_5",
+   "item": "GREAT_BALL",
+   "num": 1,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area11_33"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 426,
+   "y": 660,
+   "flag": "pd_casseroya_6",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area11_34"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 270,
+   "y": 664,
+   "flag": "pd_casseroya_7",
+   "item": "LUXURY_BALL",
+   "num": 1,
+   "name": "Luxury Ball",
+   "rare": false,
+   "src": "itemball_area11_35"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 127,
+   "y": 559,
+   "flag": "pd_casseroya_8",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area11_36"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 110,
+   "y": 589,
+   "flag": "pd_casseroya_9",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area11_37"
   },
   {
    "map": "WEST_TWO",
@@ -17002,6 +17781,50 @@
    "src": "itemball_area11_65"
   },
   {
+   "map": "CASSEROYA",
+   "x": 488,
+   "y": 598,
+   "flag": "pd_casseroya_10",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area11_66"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 531,
+   "y": 661,
+   "flag": "pd_casseroya_11",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area11_67"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 561,
+   "y": 597,
+   "flag": "pd_casseroya_12",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area11_68"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 566,
+   "y": 652,
+   "flag": "pd_casseroya_13",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area11_69"
+  },
+  {
    "map": "WEST_TWO",
    "x": 570,
    "y": 103,
@@ -17011,6 +17834,17 @@
    "name": "Ultra Ball",
    "rare": false,
    "src": "itemball_area11_7"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 477,
+   "y": 684,
+   "flag": "pd_casseroya_14",
+   "item": "QUICK_BALL",
+   "num": 2,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area11_70"
   },
   {
    "map": "WEST_TWO",
@@ -17739,6 +18573,215 @@
    "src": "itemball_area12_130"
   },
   {
+   "map": "CASSEROYA",
+   "x": 584,
+   "y": 580,
+   "flag": "pd_casseroya_15",
+   "item": "ETHER",
+   "num": 2,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area12_132"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 645,
+   "y": 593,
+   "flag": "pd_casseroya_16",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area12_133"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 654,
+   "y": 549,
+   "flag": "pd_casseroya_17",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area12_134"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 685,
+   "y": 553,
+   "flag": "pd_casseroya_18",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area12_135"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 707,
+   "y": 554,
+   "flag": "pd_casseroya_19",
+   "item": "EXP_CANDY_XS",
+   "num": 2,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area12_136"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 696,
+   "y": 539,
+   "flag": "pd_casseroya_20",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area12_137"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 673,
+   "y": 531,
+   "flag": "pd_casseroya_21",
+   "item": "HEAL_POWDER",
+   "num": 1,
+   "name": "Heal Powder",
+   "rare": false,
+   "src": "itemball_area12_138"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 737,
+   "y": 519,
+   "flag": "pd_casseroya_22",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area12_139"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 773,
+   "y": 540,
+   "flag": "pd_casseroya_23",
+   "item": "HYPER_POTION",
+   "num": 2,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area12_14"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 753,
+   "y": 545,
+   "flag": "pd_casseroya_24",
+   "item": "REVIVE",
+   "num": 2,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area12_140"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 737,
+   "y": 570,
+   "flag": "pd_casseroya_25",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area12_141"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 754,
+   "y": 587,
+   "flag": "pd_casseroya_26",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area12_142"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 798,
+   "y": 588,
+   "flag": "pd_casseroya_27",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area12_143"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 792,
+   "y": 538,
+   "flag": "pd_casseroya_28",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area12_144"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 793,
+   "y": 563,
+   "flag": "pd_casseroya_29",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area12_145"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 811,
+   "y": 544,
+   "flag": "pd_casseroya_30",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area12_146"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 795,
+   "y": 489,
+   "flag": "pd_casseroya_31",
+   "item": "LEMONADE",
+   "num": 1,
+   "name": "Lemonade",
+   "rare": false,
+   "src": "itemball_area12_147"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 713,
+   "y": 506,
+   "flag": "pd_casseroya_32",
+   "item": "FRESH_WATER",
+   "num": 3,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area12_148"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 811,
+   "y": 560,
+   "flag": "pd_casseroya_33",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area12_15"
+  },
+  {
    "map": "WEST_THREE",
    "x": 90,
    "y": 270,
@@ -18256,6 +19299,17 @@
    "src": "itemball_area12_59"
   },
   {
+   "map": "CASSEROYA",
+   "x": 633,
+   "y": 587,
+   "flag": "pd_casseroya_34",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area12_6"
+  },
+  {
    "map": "WEST_THREE",
    "x": 366,
    "y": 299,
@@ -18498,6 +19552,17 @@
    "src": "itemball_area12_80"
   },
   {
+   "map": "CASSEROYA",
+   "x": 690,
+   "y": 598,
+   "flag": "pd_casseroya_35",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area12_81"
+  },
+  {
    "map": "WEST_THREE",
    "x": 229,
    "y": 250,
@@ -18628,6 +19693,61 @@
    "name": "Protein",
    "rare": false,
    "src": "itemball_area12_92"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 841,
+   "y": 480,
+   "flag": "pd_casseroya_36",
+   "item": "SODA_POP",
+   "num": 1,
+   "name": "Soda Pop",
+   "rare": false,
+   "src": "itemball_area12_94"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 843,
+   "y": 454,
+   "flag": "pd_casseroya_37",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area12_95"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 814,
+   "y": 449,
+   "flag": "pd_casseroya_38",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area12_96"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 801,
+   "y": 468,
+   "flag": "pd_casseroya_39",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area12_97"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 785,
+   "y": 414,
+   "flag": "pd_casseroya_40",
+   "item": "AWAKENING",
+   "num": 1,
+   "name": "Awakening",
+   "rare": false,
+   "src": "itemball_area12_98"
   },
   {
    "map": "WEST_THREE",
@@ -18870,6 +19990,17 @@
    "name": "Dire Hit",
    "rare": false,
    "src": "itemball_area13_29"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 209,
+   "y": 622,
+   "flag": "pd_north_one_1",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area13_3"
   },
   {
    "map": "NAVI_BASE",
@@ -24691,6 +25822,1348 @@
    "src": "itemball_area17_99"
   },
   {
+   "map": "CASSEROYA",
+   "x": 801,
+   "y": 420,
+   "flag": "pd_casseroya_41",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_1"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 109,
+   "y": 465,
+   "flag": "pd_casseroya_42",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area18_10"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 85,
+   "y": 203,
+   "flag": "pd_socarrat_trail_1",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area18_100"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 128,
+   "y": 164,
+   "flag": "pd_socarrat_trail_2",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area18_101"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 115,
+   "y": 156,
+   "flag": "pd_socarrat_trail_3",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_102"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 132,
+   "y": 95,
+   "flag": "pd_socarrat_trail_4",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area18_103"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 185,
+   "y": 90,
+   "flag": "pd_socarrat_trail_5",
+   "item": "FRESH_WATER",
+   "num": 3,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area18_104"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 172,
+   "y": 47,
+   "flag": "pd_socarrat_trail_6",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area18_105"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 224,
+   "y": 55,
+   "flag": "pd_socarrat_trail_7",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area18_106"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 206,
+   "y": 17,
+   "flag": "pd_socarrat_trail_8",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_107"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 311,
+   "y": 144,
+   "flag": "pd_socarrat_trail_9",
+   "item": "EXP_CANDY_XS",
+   "num": 2,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area18_108"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 263,
+   "y": 39,
+   "flag": "pd_socarrat_trail_10",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area18_109"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 230,
+   "y": 399,
+   "flag": "pd_casseroya_43",
+   "item": "LIFE_ORB",
+   "num": 1,
+   "name": "Life Orb",
+   "rare": false,
+   "src": "itemball_area18_11"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 269,
+   "y": 81,
+   "flag": "pd_socarrat_trail_11",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_110"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 299,
+   "y": 60,
+   "flag": "pd_socarrat_trail_12",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area18_111"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 315,
+   "y": 94,
+   "flag": "pd_socarrat_trail_13",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area18_112"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 336,
+   "y": 110,
+   "flag": "pd_socarrat_trail_14",
+   "item": "IRON",
+   "num": 1,
+   "name": "Iron",
+   "rare": false,
+   "src": "itemball_area18_114"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 342,
+   "y": 145,
+   "flag": "pd_socarrat_trail_15",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_115"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 324,
+   "y": 193,
+   "flag": "pd_socarrat_trail_16",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_116"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 265,
+   "y": 164,
+   "flag": "pd_socarrat_trail_17",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_118"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 199,
+   "y": 201,
+   "flag": "pd_socarrat_trail_18",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area18_119"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 198,
+   "y": 202,
+   "flag": "pd_socarrat_trail_19",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area18_12"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 186,
+   "y": 171,
+   "flag": "pd_socarrat_trail_20",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_120"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 202,
+   "y": 160,
+   "flag": "pd_socarrat_trail_21",
+   "item": "EXP_CANDY_M",
+   "num": 1,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area18_121"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 140,
+   "y": 172,
+   "flag": "pd_socarrat_trail_22",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_122"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 401,
+   "y": 341,
+   "flag": "pd_casseroya_44",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area18_123"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 182,
+   "y": 582,
+   "flag": "pd_casseroya_45",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area18_124"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 340,
+   "y": 297,
+   "flag": "pd_casseroya_46",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_125"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 414,
+   "y": 366,
+   "flag": "pd_casseroya_47",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_126"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 448,
+   "y": 345,
+   "flag": "pd_casseroya_48",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_127"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 478,
+   "y": 388,
+   "flag": "pd_casseroya_49",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area18_128"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 286,
+   "y": 138,
+   "flag": "pd_socarrat_trail_23",
+   "item": "EXP_CANDY_M",
+   "num": 1,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area18_14"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 236,
+   "y": 21,
+   "flag": "pd_socarrat_trail_24",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area18_15"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 250,
+   "y": 33,
+   "flag": "pd_socarrat_trail_25",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_16"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 831,
+   "y": 417,
+   "flag": "pd_casseroya_50",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_17"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 809,
+   "y": 386,
+   "flag": "pd_casseroya_51",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area18_18"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 825,
+   "y": 368,
+   "flag": "pd_casseroya_52",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area18_19"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 804,
+   "y": 373,
+   "flag": "pd_casseroya_53",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area18_2"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 797,
+   "y": 365,
+   "flag": "pd_casseroya_54",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_20"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 771,
+   "y": 376,
+   "flag": "pd_casseroya_55",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area18_21"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 778,
+   "y": 359,
+   "flag": "pd_casseroya_56",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_22"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 763,
+   "y": 334,
+   "flag": "pd_casseroya_57",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_23"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 669,
+   "y": 279,
+   "flag": "pd_casseroya_58",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_24"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 625,
+   "y": 265,
+   "flag": "pd_casseroya_59",
+   "item": "X_ATTACK",
+   "num": 1,
+   "name": "X Attack",
+   "rare": false,
+   "src": "itemball_area18_25"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 592,
+   "y": 229,
+   "flag": "pd_casseroya_60",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area18_26"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 636,
+   "y": 237,
+   "flag": "pd_casseroya_61",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area18_27"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 617,
+   "y": 213,
+   "flag": "pd_casseroya_62",
+   "item": "RASH_MINT",
+   "num": 1,
+   "name": "Rash Mint",
+   "rare": false,
+   "src": "itemball_area18_28"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 585,
+   "y": 185,
+   "flag": "pd_casseroya_63",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_29"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 687,
+   "y": 277,
+   "flag": "pd_casseroya_64",
+   "item": "HYPER_POTION",
+   "num": 2,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_3"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 556,
+   "y": 198,
+   "flag": "pd_casseroya_65",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area18_30"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 556,
+   "y": 205,
+   "flag": "pd_casseroya_66",
+   "item": "NET_BALL",
+   "num": 1,
+   "name": "Net Ball",
+   "rare": false,
+   "src": "itemball_area18_31"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 528,
+   "y": 215,
+   "flag": "pd_casseroya_67",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area18_33"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 479,
+   "y": 229,
+   "flag": "pd_casseroya_68",
+   "item": "SODA_POP",
+   "num": 1,
+   "name": "Soda Pop",
+   "rare": false,
+   "src": "itemball_area18_34"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 540,
+   "y": 185,
+   "flag": "pd_casseroya_69",
+   "item": "EXP_CANDY_XS",
+   "num": 3,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area18_35"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 809,
+   "y": 327,
+   "flag": "pd_casseroya_70",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area18_36"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 836,
+   "y": 340,
+   "flag": "pd_casseroya_71",
+   "item": "BURN_HEAL",
+   "num": 1,
+   "name": "Burn Heal",
+   "rare": false,
+   "src": "itemball_area18_37"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 536,
+   "y": 122,
+   "flag": "pd_casseroya_72",
+   "item": "ICE_HEAL",
+   "num": 2,
+   "name": "Ice Heal",
+   "rare": false,
+   "src": "itemball_area18_38"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 364,
+   "y": 67,
+   "flag": "pd_socarrat_trail_26",
+   "item": "REPEAT_BALL",
+   "num": 1,
+   "name": "Repeat Ball",
+   "rare": false,
+   "src": "itemball_area18_39"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 619,
+   "y": 377,
+   "flag": "pd_casseroya_73",
+   "item": "FRESH_WATER",
+   "num": 3,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area18_4"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 834,
+   "y": 379,
+   "flag": "pd_casseroya_74",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area18_40"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 779,
+   "y": 323,
+   "flag": "pd_casseroya_75",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_41"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 149,
+   "y": 494,
+   "flag": "pd_casseroya_76",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area18_42"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 166,
+   "y": 439,
+   "flag": "pd_casseroya_77",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area18_43"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 131,
+   "y": 448,
+   "flag": "pd_casseroya_78",
+   "item": "LEMONADE",
+   "num": 1,
+   "name": "Lemonade",
+   "rare": false,
+   "src": "itemball_area18_44"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 95,
+   "y": 453,
+   "flag": "pd_casseroya_79",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_45"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 90,
+   "y": 418,
+   "flag": "pd_casseroya_80",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area18_46"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 75,
+   "y": 443,
+   "flag": "pd_casseroya_81",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_47"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 81,
+   "y": 505,
+   "flag": "pd_casseroya_82",
+   "item": "GREAT_BALL",
+   "num": 3,
+   "name": "Great Ball",
+   "rare": false,
+   "src": "itemball_area18_48"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 85,
+   "y": 495,
+   "flag": "pd_casseroya_83",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area18_49"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 97,
+   "y": 532,
+   "flag": "pd_casseroya_84",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area18_50"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 127,
+   "y": 500,
+   "flag": "pd_casseroya_85",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area18_51"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 95,
+   "y": 464,
+   "flag": "pd_casseroya_86",
+   "item": "DIVE_BALL",
+   "num": 2,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area18_52"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 120,
+   "y": 474,
+   "flag": "pd_casseroya_87",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area18_53"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 114,
+   "y": 461,
+   "flag": "pd_casseroya_88",
+   "item": "NEST_BALL",
+   "num": 1,
+   "name": "Nest Ball",
+   "rare": false,
+   "src": "itemball_area18_54"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 100,
+   "y": 482,
+   "flag": "pd_casseroya_89",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_55"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 115,
+   "y": 499,
+   "flag": "pd_casseroya_90",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_56"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 155,
+   "y": 381,
+   "flag": "pd_casseroya_91",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area18_57"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 160,
+   "y": 350,
+   "flag": "pd_casseroya_92",
+   "item": "ICE_HEAL",
+   "num": 1,
+   "name": "Ice Heal",
+   "rare": false,
+   "src": "itemball_area18_58"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 126,
+   "y": 378,
+   "flag": "pd_casseroya_93",
+   "item": "ENERGY_POWDER",
+   "num": 1,
+   "name": "Energy Powder",
+   "rare": false,
+   "src": "itemball_area18_59"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 475,
+   "y": 542,
+   "flag": "pd_casseroya_94",
+   "item": "JOLLY_MINT",
+   "num": 1,
+   "name": "Jolly Mint",
+   "rare": false,
+   "src": "itemball_area18_6"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 135,
+   "y": 348,
+   "flag": "pd_casseroya_95",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_60"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 107,
+   "y": 367,
+   "flag": "pd_casseroya_96",
+   "item": "ANTIDOTE",
+   "num": 1,
+   "name": "Antidote",
+   "rare": false,
+   "src": "itemball_area18_61"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 69,
+   "y": 339,
+   "flag": "pd_casseroya_97",
+   "item": "POTION",
+   "num": 3,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area18_62"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 76,
+   "y": 289,
+   "flag": "pd_casseroya_98",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area18_63"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 57,
+   "y": 264,
+   "flag": "pd_casseroya_99",
+   "item": "FRESH_WATER",
+   "num": 1,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area18_64"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 54,
+   "y": 242,
+   "flag": "pd_casseroya_100",
+   "item": "EXP_CANDY_S",
+   "num": 2,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area18_65"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 49,
+   "y": 243,
+   "flag": "pd_casseroya_101",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area18_66"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 47,
+   "y": 258,
+   "flag": "pd_casseroya_102",
+   "item": "EXP_CANDY_XS",
+   "num": 2,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area18_67"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 102,
+   "y": 273,
+   "flag": "pd_casseroya_103",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area18_68"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 108,
+   "y": 292,
+   "flag": "pd_casseroya_104",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area18_69"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 71,
+   "y": 176,
+   "flag": "pd_socarrat_trail_27",
+   "item": "SODA_POP",
+   "num": 1,
+   "name": "Soda Pop",
+   "rare": false,
+   "src": "itemball_area18_7"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 182,
+   "y": 320,
+   "flag": "pd_casseroya_105",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area18_70"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 123,
+   "y": 314,
+   "flag": "pd_casseroya_106",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_71"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 92,
+   "y": 297,
+   "flag": "pd_casseroya_107",
+   "item": "QUICK_BALL",
+   "num": 1,
+   "name": "Quick Ball",
+   "rare": false,
+   "src": "itemball_area18_72"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 203,
+   "y": 259,
+   "flag": "pd_casseroya_108",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area18_73"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 130,
+   "y": 340,
+   "flag": "pd_casseroya_109",
+   "item": "HYPER_POTION",
+   "num": 2,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area18_74"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 152,
+   "y": 322,
+   "flag": "pd_casseroya_110",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area18_76"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 215,
+   "y": 274,
+   "flag": "pd_casseroya_111",
+   "item": "PARALYZE_HEAL",
+   "num": 1,
+   "name": "Paralyze Heal",
+   "rare": false,
+   "src": "itemball_area18_77"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 167,
+   "y": 258,
+   "flag": "pd_casseroya_112",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_78"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 131,
+   "y": 271,
+   "flag": "pd_casseroya_113",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area18_79"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 78,
+   "y": 204,
+   "flag": "pd_casseroya_114",
+   "item": "TIMER_BALL",
+   "num": 2,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area18_8"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 100,
+   "y": 217,
+   "flag": "pd_casseroya_115",
+   "item": "SUPER_POTION",
+   "num": 2,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area18_80"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 98,
+   "y": 241,
+   "flag": "pd_casseroya_116",
+   "item": "SODA_POP",
+   "num": 1,
+   "name": "Soda Pop",
+   "rare": false,
+   "src": "itemball_area18_81"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 96,
+   "y": 228,
+   "flag": "pd_casseroya_117",
+   "item": "BIG_NUGGET",
+   "num": 1,
+   "name": "Big Nugget",
+   "rare": false,
+   "src": "itemball_area18_82"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 110,
+   "y": 196,
+   "flag": "pd_casseroya_118",
+   "item": "EXP_CANDY_S",
+   "num": 1,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area18_83"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 83,
+   "y": 194,
+   "flag": "pd_casseroya_119",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_84"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 81,
+   "y": 216,
+   "flag": "pd_casseroya_120",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area18_85"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 86,
+   "y": 202,
+   "flag": "pd_casseroya_121",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area18_86"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 119,
+   "y": 173,
+   "flag": "pd_casseroya_122",
+   "item": "DIVE_BALL",
+   "num": 1,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area18_87"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 44,
+   "y": 138,
+   "flag": "pd_socarrat_trail_28",
+   "item": "PEARL_STRING",
+   "num": 1,
+   "name": "Pearl String",
+   "rare": false,
+   "src": "itemball_area18_88"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 206,
+   "y": 235,
+   "flag": "pd_casseroya_123",
+   "item": "POTION",
+   "num": 2,
+   "name": "Potion",
+   "rare": false,
+   "src": "itemball_area18_89"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 48,
+   "y": 471,
+   "flag": "pd_casseroya_124",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area18_9"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 230,
+   "y": 255,
+   "flag": "pd_casseroya_125",
+   "item": "GUARD_SPEC",
+   "num": 1,
+   "name": "Guard Spec.",
+   "rare": false,
+   "src": "itemball_area18_90"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 160,
+   "y": 225,
+   "flag": "pd_casseroya_126",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area18_91"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 134,
+   "y": 221,
+   "flag": "pd_casseroya_127",
+   "item": "TIMER_BALL",
+   "num": 1,
+   "name": "Timer Ball",
+   "rare": false,
+   "src": "itemball_area18_92"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 2,
+   "y": 166,
+   "flag": "pd_socarrat_trail_29",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area18_93"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 104,
+   "y": 107,
+   "flag": "pd_socarrat_trail_30",
+   "item": "FRESH_WATER",
+   "num": 3,
+   "name": "Fresh Water",
+   "rare": false,
+   "src": "itemball_area18_94"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 43,
+   "y": 150,
+   "flag": "pd_socarrat_trail_31",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area18_95"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 14,
+   "y": 170,
+   "flag": "pd_socarrat_trail_32",
+   "item": "ETHER",
+   "num": 2,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area18_96"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 67,
+   "y": 135,
+   "flag": "pd_socarrat_trail_33",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area18_97"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 89,
+   "y": 138,
+   "flag": "pd_socarrat_trail_34",
+   "item": "NEST_BALL",
+   "num": 1,
+   "name": "Nest Ball",
+   "rare": false,
+   "src": "itemball_area18_98"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 103,
+   "y": 77,
+   "flag": "pd_socarrat_trail_35",
+   "item": "HEAL_POWDER",
+   "num": 1,
+   "name": "Heal Powder",
+   "rare": false,
+   "src": "itemball_area18_99"
+  },
+  {
    "map": "GLASEADO",
    "x": 205,
    "y": 213,
@@ -26176,6 +28649,468 @@
    "src": "itemball_area20_9"
   },
   {
+   "map": "NORTH_ONE",
+   "x": 259,
+   "y": 504,
+   "flag": "pd_north_one_2",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_10"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 550,
+   "y": 447,
+   "flag": "pd_north_one_3",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_100"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 561,
+   "y": 447,
+   "flag": "pd_north_one_4",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area21_101"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 431,
+   "y": 466,
+   "flag": "pd_north_one_5",
+   "item": "EXP_CANDY_S",
+   "num": 3,
+   "name": "Exp. Candy S",
+   "rare": false,
+   "src": "itemball_area21_102"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 441,
+   "y": 488,
+   "flag": "pd_north_one_6",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_103"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 425,
+   "y": 483,
+   "flag": "pd_north_one_7",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_104"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 396,
+   "y": 524,
+   "flag": "pd_north_one_8",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area21_105"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 388,
+   "y": 535,
+   "flag": "pd_north_one_9",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area21_106"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 425,
+   "y": 493,
+   "flag": "pd_north_one_10",
+   "item": "NUGGET",
+   "num": 1,
+   "name": "Nugget",
+   "rare": false,
+   "src": "itemball_area21_107"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 241,
+   "y": 566,
+   "flag": "pd_north_one_11",
+   "item": "RELAXED_MINT",
+   "num": 1,
+   "name": "Relaxed Mint",
+   "rare": false,
+   "src": "itemball_area21_11"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 330,
+   "y": 565,
+   "flag": "pd_north_one_12",
+   "item": "BIG_NUGGET",
+   "num": 1,
+   "name": "Big Nugget",
+   "rare": false,
+   "src": "itemball_area21_12"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 296,
+   "y": 615,
+   "flag": "pd_north_one_13",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area21_13"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 347,
+   "y": 615,
+   "flag": "pd_north_one_14",
+   "item": "ELIXIR",
+   "num": 3,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area21_14"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 373,
+   "y": 532,
+   "flag": "pd_north_one_15",
+   "item": "MAX_POTION",
+   "num": 3,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_15"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 519,
+   "y": 463,
+   "flag": "pd_north_one_16",
+   "item": "EXP_CANDY_M",
+   "num": 3,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_16"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 181,
+   "y": 273,
+   "flag": "pd_north_one_17",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_17"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 19,
+   "y": 134,
+   "flag": "pd_north_one_18",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area21_18"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 39,
+   "y": 151,
+   "flag": "pd_north_one_19",
+   "item": "GUARD_SPEC",
+   "num": 1,
+   "name": "Guard Spec.",
+   "rare": false,
+   "src": "itemball_area21_19"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 175,
+   "y": 42,
+   "flag": "pd_north_one_20",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area21_2"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 41,
+   "y": 118,
+   "flag": "pd_north_one_21",
+   "item": "SUPER_POTION",
+   "num": 3,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area21_20"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 73,
+   "y": 78,
+   "flag": "pd_north_one_22",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area21_21"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 51,
+   "y": 64,
+   "flag": "pd_north_one_23",
+   "item": "HP_UP",
+   "num": 1,
+   "name": "HP Up",
+   "rare": false,
+   "src": "itemball_area21_22"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 83,
+   "y": 44,
+   "flag": "pd_north_one_24",
+   "item": "COMET_SHARD",
+   "num": 1,
+   "name": "Comet Shard",
+   "rare": false,
+   "src": "itemball_area21_23"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 128,
+   "y": 30,
+   "flag": "pd_north_one_25",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area21_24"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 103,
+   "y": 71,
+   "flag": "pd_north_one_26",
+   "item": "FULL_RESTORE",
+   "num": 2,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_25"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 109,
+   "y": 138,
+   "flag": "pd_north_one_27",
+   "item": "ICE_HEAL",
+   "num": 3,
+   "name": "Ice Heal",
+   "rare": false,
+   "src": "itemball_area21_26"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 150,
+   "y": 181,
+   "flag": "pd_north_one_28",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area21_27"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 178,
+   "y": 188,
+   "flag": "pd_north_one_29",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_28"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 83,
+   "y": 125,
+   "flag": "pd_north_one_30",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_29"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 90,
+   "y": 181,
+   "flag": "pd_north_one_31",
+   "item": "ZINC",
+   "num": 1,
+   "name": "Zinc",
+   "rare": false,
+   "src": "itemball_area21_3"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 137,
+   "y": 113,
+   "flag": "pd_north_one_32",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area21_30"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 120,
+   "y": 77,
+   "flag": "pd_north_one_33",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area21_31"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 145,
+   "y": 68,
+   "flag": "pd_north_one_34",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area21_32"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 169,
+   "y": 64,
+   "flag": "pd_north_one_35",
+   "item": "ETHER",
+   "num": 2,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area21_33"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 207,
+   "y": 157,
+   "flag": "pd_north_one_36",
+   "item": "EXP_CANDY_XS",
+   "num": 3,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area21_35"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 176,
+   "y": 135,
+   "flag": "pd_north_one_37",
+   "item": "ENERGY_ROOT",
+   "num": 2,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area21_37"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 223,
+   "y": 216,
+   "flag": "pd_north_one_38",
+   "item": "DIRE_HIT",
+   "num": 1,
+   "name": "Dire Hit",
+   "rare": false,
+   "src": "itemball_area21_39"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 142,
+   "y": 216,
+   "flag": "pd_north_one_39",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_4"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 248,
+   "y": 257,
+   "flag": "pd_north_one_40",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_40"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 288,
+   "y": 290,
+   "flag": "pd_north_one_41",
+   "item": "EXP_CANDY_M",
+   "num": 3,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_41"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 290,
+   "y": 298,
+   "flag": "pd_north_one_42",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_42"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 296,
+   "y": 309,
+   "flag": "pd_north_one_43",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_43"
+  },
+  {
    "map": "GLASEADO",
    "x": 605,
    "y": 83,
@@ -26185,6 +29120,655 @@
    "name": "Hyper Potion",
    "rare": false,
    "src": "itemball_area21_44"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 242,
+   "y": 350,
+   "flag": "pd_north_one_44",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area21_45"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 262,
+   "y": 373,
+   "flag": "pd_north_one_45",
+   "item": "X_ATTACK",
+   "num": 1,
+   "name": "X Attack",
+   "rare": false,
+   "src": "itemball_area21_46"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 289,
+   "y": 396,
+   "flag": "pd_north_one_46",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_47"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 279,
+   "y": 420,
+   "flag": "pd_north_one_47",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_48"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 297,
+   "y": 458,
+   "flag": "pd_north_one_48",
+   "item": "EXP_CANDY_XS",
+   "num": 3,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area21_49"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 291,
+   "y": 310,
+   "flag": "pd_north_one_49",
+   "item": "CALCIUM",
+   "num": 1,
+   "name": "Calcium",
+   "rare": false,
+   "src": "itemball_area21_5"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 308,
+   "y": 495,
+   "flag": "pd_north_one_50",
+   "item": "HYPER_POTION",
+   "num": 1,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area21_50"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 324,
+   "y": 529,
+   "flag": "pd_north_one_51",
+   "item": "ETHER",
+   "num": 2,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area21_51"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 301,
+   "y": 585,
+   "flag": "pd_north_one_52",
+   "item": "ETHER",
+   "num": 1,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area21_52"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 332,
+   "y": 608,
+   "flag": "pd_north_one_53",
+   "item": "X_SPEED",
+   "num": 1,
+   "name": "X Speed",
+   "rare": false,
+   "src": "itemball_area21_53"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 334,
+   "y": 642,
+   "flag": "pd_north_one_54",
+   "item": "HYPER_POTION",
+   "num": 2,
+   "name": "Hyper Potion",
+   "rare": false,
+   "src": "itemball_area21_54"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 359,
+   "y": 652,
+   "flag": "pd_north_one_55",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_55"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 356,
+   "y": 600,
+   "flag": "pd_north_one_56",
+   "item": "PROTEIN",
+   "num": 1,
+   "name": "Protein",
+   "rare": false,
+   "src": "itemball_area21_56"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 296,
+   "y": 551,
+   "flag": "pd_north_one_57",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area21_57"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 280,
+   "y": 575,
+   "flag": "pd_north_one_58",
+   "item": "HEAL_BALL",
+   "num": 3,
+   "name": "Heal Ball",
+   "rare": false,
+   "src": "itemball_area21_58"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 324,
+   "y": 504,
+   "flag": "pd_north_one_59",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_59"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 519,
+   "y": 400,
+   "flag": "pd_north_one_60",
+   "item": "X_DEFENSE",
+   "num": 1,
+   "name": "X Defense",
+   "rare": false,
+   "src": "itemball_area21_6"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 278,
+   "y": 525,
+   "flag": "pd_north_one_61",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area21_60"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 237,
+   "y": 454,
+   "flag": "pd_north_one_62",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_61"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 259,
+   "y": 454,
+   "flag": "pd_north_one_63",
+   "item": "ELIXIR",
+   "num": 1,
+   "name": "Elixir",
+   "rare": false,
+   "src": "itemball_area21_62"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 240,
+   "y": 534,
+   "flag": "pd_north_one_64",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area21_63"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 254,
+   "y": 477,
+   "flag": "pd_north_one_65",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_64"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 260,
+   "y": 579,
+   "flag": "pd_north_one_66",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_65"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 249,
+   "y": 567,
+   "flag": "pd_north_one_67",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_66"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 324,
+   "y": 471,
+   "flag": "pd_north_one_68",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_67"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 342,
+   "y": 420,
+   "flag": "pd_north_one_69",
+   "item": "ETHER",
+   "num": 3,
+   "name": "Ether",
+   "rare": false,
+   "src": "itemball_area21_68"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 341,
+   "y": 455,
+   "flag": "pd_north_one_70",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_69"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 524,
+   "y": 375,
+   "flag": "pd_north_one_71",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_7"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 362,
+   "y": 449,
+   "flag": "pd_north_one_72",
+   "item": "IRON",
+   "num": 1,
+   "name": "Iron",
+   "rare": false,
+   "src": "itemball_area21_70"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 392,
+   "y": 434,
+   "flag": "pd_north_one_73",
+   "item": "EXP_CANDY_XS",
+   "num": 2,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area21_71"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 370,
+   "y": 420,
+   "flag": "pd_north_one_74",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area21_72"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 355,
+   "y": 338,
+   "flag": "pd_north_one_75",
+   "item": "X_ACCURACY",
+   "num": 1,
+   "name": "X Accuracy",
+   "rare": false,
+   "src": "itemball_area21_73"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 329,
+   "y": 354,
+   "flag": "pd_north_one_76",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_74"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 365,
+   "y": 378,
+   "flag": "pd_north_one_77",
+   "item": "ULTRA_BALL",
+   "num": 3,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_75"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 419,
+   "y": 349,
+   "flag": "pd_north_one_78",
+   "item": "REPEAT_BALL",
+   "num": 3,
+   "name": "Repeat Ball",
+   "rare": false,
+   "src": "itemball_area21_76"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 424,
+   "y": 425,
+   "flag": "pd_north_one_79",
+   "item": "SUPER_POTION",
+   "num": 3,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area21_77"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 444,
+   "y": 350,
+   "flag": "pd_north_one_80",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "itemball_area21_78"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 472,
+   "y": 381,
+   "flag": "pd_north_one_81",
+   "item": "ENERGY_ROOT",
+   "num": 1,
+   "name": "Energy Root",
+   "rare": false,
+   "src": "itemball_area21_79"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 413,
+   "y": 438,
+   "flag": "pd_north_one_82",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area21_8"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 454,
+   "y": 398,
+   "flag": "pd_north_one_83",
+   "item": "ULTRA_BALL",
+   "num": 1,
+   "name": "Ultra Ball",
+   "rare": false,
+   "src": "itemball_area21_80"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 498,
+   "y": 412,
+   "flag": "pd_north_one_84",
+   "item": "SUPER_POTION",
+   "num": 3,
+   "name": "Super Potion",
+   "rare": false,
+   "src": "itemball_area21_81"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 481,
+   "y": 430,
+   "flag": "pd_north_one_85",
+   "item": "MAX_ETHER",
+   "num": 1,
+   "name": "Max Ether",
+   "rare": false,
+   "src": "itemball_area21_82"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 497,
+   "y": 434,
+   "flag": "pd_north_one_86",
+   "item": "X_SP_ATK",
+   "num": 1,
+   "name": "X Sp. Atk",
+   "rare": false,
+   "src": "itemball_area21_83"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 524,
+   "y": 404,
+   "flag": "pd_north_one_87",
+   "item": "RARE_BONE",
+   "num": 1,
+   "name": "Rare Bone",
+   "rare": false,
+   "src": "itemball_area21_84"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 536,
+   "y": 426,
+   "flag": "pd_north_one_88",
+   "item": "EXP_CANDY_M",
+   "num": 2,
+   "name": "Exp. Candy M",
+   "rare": false,
+   "src": "itemball_area21_85"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 551,
+   "y": 430,
+   "flag": "pd_north_one_89",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "itemball_area21_86"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 557,
+   "y": 387,
+   "flag": "pd_north_one_90",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area21_87"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 557,
+   "y": 403,
+   "flag": "pd_north_one_91",
+   "item": "FULL_RESTORE",
+   "num": 1,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "itemball_area21_88"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 573,
+   "y": 392,
+   "flag": "pd_north_one_92",
+   "item": "MAX_ELIXIR",
+   "num": 1,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "itemball_area21_89"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 364,
+   "y": 513,
+   "flag": "pd_north_one_93",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area21_9"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 593,
+   "y": 397,
+   "flag": "pd_north_one_94",
+   "item": "X_SP_DEF",
+   "num": 1,
+   "name": "X Sp. Def",
+   "rare": false,
+   "src": "itemball_area21_90"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 491,
+   "y": 342,
+   "flag": "pd_north_one_95",
+   "item": "X_SP_DEF",
+   "num": 1,
+   "name": "X Sp. Def",
+   "rare": false,
+   "src": "itemball_area21_92"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 505,
+   "y": 352,
+   "flag": "pd_north_one_96",
+   "item": "EXP_CANDY_XS",
+   "num": 3,
+   "name": "Exp. Candy XS",
+   "rare": false,
+   "src": "itemball_area21_93"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 502,
+   "y": 366,
+   "flag": "pd_north_one_97",
+   "item": "DIVE_BALL",
+   "num": 3,
+   "name": "Dive Ball",
+   "rare": false,
+   "src": "itemball_area21_94"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 558,
+   "y": 370,
+   "flag": "pd_north_one_98",
+   "item": "REVIVE",
+   "num": 1,
+   "name": "Revive",
+   "rare": false,
+   "src": "itemball_area21_95"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 447,
+   "y": 434,
+   "flag": "pd_north_one_99",
+   "item": "POKE_DOLL",
+   "num": 1,
+   "name": "Poké Doll",
+   "rare": false,
+   "src": "itemball_area21_96"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 469,
+   "y": 458,
+   "flag": "pd_north_one_100",
+   "item": "FULL_HEAL",
+   "num": 1,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "itemball_area21_97"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 485,
+   "y": 457,
+   "flag": "pd_north_one_101",
+   "item": "CARBOS",
+   "num": 1,
+   "name": "Carbos",
+   "rare": false,
+   "src": "itemball_area21_98"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 562,
+   "y": 422,
+   "flag": "pd_north_one_102",
+   "item": "EXP_CANDY_L",
+   "num": 1,
+   "name": "Exp. Candy L",
+   "rare": false,
+   "src": "itemball_area21_99"
   },
   {
    "map": "NORTH_TWO",
@@ -27428,6 +31012,28 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "itemball_area24_3"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 252,
+   "y": 126,
+   "flag": "pd_north_one_103",
+   "item": "PP_UP",
+   "num": 1,
+   "name": "PP Up",
+   "rare": false,
+   "src": "itemball_area27_1"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 604,
+   "y": 384,
+   "flag": "pd_north_one_104",
+   "item": "RARE_CANDY",
+   "num": 1,
+   "name": "Rare Candy",
+   "rare": false,
+   "src": "itemball_area27_12"
   },
   {
    "map": "CABO_POCO",
@@ -29817,6 +33423,28 @@
    "src": "itemball_rare_area11_02"
   },
   {
+   "map": "CASSEROYA",
+   "x": 469,
+   "y": 676,
+   "flag": "pd_casseroya_128",
+   "item": "TM160",
+   "num": 1,
+   "name": "TM160",
+   "rare": true,
+   "src": "itemball_rare_area11_03"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 79,
+   "y": 600,
+   "flag": "pd_casseroya_129",
+   "item": "TM134",
+   "num": 1,
+   "name": "TM134",
+   "rare": true,
+   "src": "itemball_rare_area11_04"
+  },
+  {
    "map": "WEST_TWO",
    "x": 201,
    "y": 140,
@@ -29859,6 +33487,28 @@
    "name": "TM118",
    "rare": true,
    "src": "itemball_rare_area11_08"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 456,
+   "y": 666,
+   "flag": "pd_casseroya_130",
+   "item": "TM060",
+   "num": 1,
+   "name": "TM060",
+   "rare": true,
+   "src": "itemball_rare_area11_09"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 117,
+   "y": 652,
+   "flag": "pd_casseroya_131",
+   "item": "TM168",
+   "num": 1,
+   "name": "TM168",
+   "rare": true,
+   "src": "itemball_rare_area11_10"
   },
   {
    "map": "WEST_TWO",
@@ -30026,6 +33676,28 @@
    "src": "itemball_rare_area12_14"
   },
   {
+   "map": "CASSEROYA",
+   "x": 861,
+   "y": 462,
+   "flag": "pd_casseroya_132",
+   "item": "TM147",
+   "num": 1,
+   "name": "TM147",
+   "rare": true,
+   "src": "itemball_rare_area12_15"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 764,
+   "y": 389,
+   "flag": "pd_casseroya_133",
+   "item": "TM088",
+   "num": 1,
+   "name": "TM088",
+   "rare": true,
+   "src": "itemball_rare_area12_16"
+  },
+  {
    "map": "WEST_THREE",
    "x": 366,
    "y": 37,
@@ -30068,6 +33740,39 @@
    "name": "TM055",
    "rare": true,
    "src": "itemball_rare_area12_2"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 633,
+   "y": 540,
+   "flag": "pd_casseroya_134",
+   "item": "TM087",
+   "num": 1,
+   "name": "TM087",
+   "rare": true,
+   "src": "itemball_rare_area12_20"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 806,
+   "y": 529,
+   "flag": "pd_casseroya_135",
+   "item": "TM054",
+   "num": 1,
+   "name": "TM054",
+   "rare": true,
+   "src": "itemball_rare_area12_21"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 683,
+   "y": 506,
+   "flag": "pd_casseroya_136",
+   "item": "TM164",
+   "num": 1,
+   "name": "TM164",
+   "rare": true,
+   "src": "itemball_rare_area12_3"
   },
   {
    "map": "WEST_THREE",
@@ -31687,6 +35392,292 @@
    "src": "itemball_rare_area17_9"
   },
   {
+   "map": "CASSEROYA",
+   "x": 776,
+   "y": 359,
+   "flag": "pd_casseroya_137",
+   "item": "TM141",
+   "num": 1,
+   "name": "TM141",
+   "rare": true,
+   "src": "itemball_rare_area18_1"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 522,
+   "y": 188,
+   "flag": "pd_casseroya_138",
+   "item": "TM070",
+   "num": 1,
+   "name": "TM070",
+   "rare": true,
+   "src": "itemball_rare_area18_10"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 315,
+   "y": 169,
+   "flag": "pd_socarrat_trail_36",
+   "item": "TM105",
+   "num": 1,
+   "name": "TM105",
+   "rare": true,
+   "src": "itemball_rare_area18_11"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 756,
+   "y": 317,
+   "flag": "pd_casseroya_139",
+   "item": "TM014",
+   "num": 1,
+   "name": "TM014",
+   "rare": true,
+   "src": "itemball_rare_area18_12"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 64,
+   "y": 468,
+   "flag": "pd_casseroya_140",
+   "item": "TM111",
+   "num": 1,
+   "name": "TM111",
+   "rare": true,
+   "src": "itemball_rare_area18_13"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 80,
+   "y": 543,
+   "flag": "pd_casseroya_141",
+   "item": "TM041",
+   "num": 1,
+   "name": "TM041",
+   "rare": true,
+   "src": "itemball_rare_area18_14"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 110,
+   "y": 489,
+   "flag": "pd_casseroya_142",
+   "item": "TM056",
+   "num": 1,
+   "name": "TM056",
+   "rare": true,
+   "src": "itemball_rare_area18_15"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 121,
+   "y": 366,
+   "flag": "pd_casseroya_143",
+   "item": "TM058",
+   "num": 1,
+   "name": "TM058",
+   "rare": true,
+   "src": "itemball_rare_area18_16"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 220,
+   "y": 270,
+   "flag": "pd_casseroya_144",
+   "item": "TM076",
+   "num": 1,
+   "name": "TM076",
+   "rare": true,
+   "src": "itemball_rare_area18_17"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 127,
+   "y": 212,
+   "flag": "pd_casseroya_145",
+   "item": "TM141",
+   "num": 1,
+   "name": "TM141",
+   "rare": true,
+   "src": "itemball_rare_area18_18"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 96,
+   "y": 203,
+   "flag": "pd_casseroya_146",
+   "item": "TM098",
+   "num": 1,
+   "name": "TM098",
+   "rare": true,
+   "src": "itemball_rare_area18_19"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 556,
+   "y": 164,
+   "flag": "pd_casseroya_147",
+   "item": "TM099",
+   "num": 1,
+   "name": "TM099",
+   "rare": true,
+   "src": "itemball_rare_area18_2"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 124,
+   "y": 180,
+   "flag": "pd_casseroya_148",
+   "item": "TM164",
+   "num": 1,
+   "name": "TM164",
+   "rare": true,
+   "src": "itemball_rare_area18_20"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 221,
+   "y": 254,
+   "flag": "pd_casseroya_149",
+   "item": "TM002",
+   "num": 1,
+   "name": "TM002",
+   "rare": true,
+   "src": "itemball_rare_area18_21"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 85,
+   "y": 155,
+   "flag": "pd_socarrat_trail_37",
+   "item": "TM071",
+   "num": 1,
+   "name": "TM071",
+   "rare": true,
+   "src": "itemball_rare_area18_22"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 215,
+   "y": 131,
+   "flag": "pd_socarrat_trail_38",
+   "item": "TM028",
+   "num": 1,
+   "name": "TM028",
+   "rare": true,
+   "src": "itemball_rare_area18_23"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 227,
+   "y": 27,
+   "flag": "pd_socarrat_trail_39",
+   "item": "TM087",
+   "num": 1,
+   "name": "TM087",
+   "rare": true,
+   "src": "itemball_rare_area18_24"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 241,
+   "y": 73,
+   "flag": "pd_socarrat_trail_40",
+   "item": "TM011",
+   "num": 1,
+   "name": "TM011",
+   "rare": true,
+   "src": "itemball_rare_area18_25"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 214,
+   "y": 102,
+   "flag": "pd_socarrat_trail_41",
+   "item": "TM134",
+   "num": 1,
+   "name": "TM134",
+   "rare": true,
+   "src": "itemball_rare_area18_26"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 520,
+   "y": 378,
+   "flag": "pd_casseroya_150",
+   "item": "TM168",
+   "num": 1,
+   "name": "TM168",
+   "rare": true,
+   "src": "itemball_rare_area18_27"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 439,
+   "y": 370,
+   "flag": "pd_casseroya_151",
+   "item": "TM078",
+   "num": 1,
+   "name": "TM078",
+   "rare": true,
+   "src": "itemball_rare_area18_3"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 181,
+   "y": 334,
+   "flag": "pd_casseroya_152",
+   "item": "TM160",
+   "num": 1,
+   "name": "TM160",
+   "rare": true,
+   "src": "itemball_rare_area18_4"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 722,
+   "y": 322,
+   "flag": "pd_casseroya_153",
+   "item": "TM122",
+   "num": 1,
+   "name": "TM122",
+   "rare": true,
+   "src": "itemball_rare_area18_6"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 691,
+   "y": 302,
+   "flag": "pd_casseroya_154",
+   "item": "TM166",
+   "num": 1,
+   "name": "TM166",
+   "rare": true,
+   "src": "itemball_rare_area18_7"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 610,
+   "y": 240,
+   "flag": "pd_casseroya_155",
+   "item": "TM077",
+   "num": 1,
+   "name": "TM077",
+   "rare": true,
+   "src": "itemball_rare_area18_8"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 540,
+   "y": 173,
+   "flag": "pd_casseroya_156",
+   "item": "TM034",
+   "num": 1,
+   "name": "TM034",
+   "rare": true,
+   "src": "itemball_rare_area18_9"
+  },
+  {
    "map": "GLASEADO",
    "x": 248,
    "y": 162,
@@ -32039,6 +36030,83 @@
    "src": "itemball_rare_area20_5"
   },
   {
+   "map": "NORTH_ONE",
+   "x": 161,
+   "y": 178,
+   "flag": "pd_north_one_105",
+   "item": "TM153",
+   "num": 1,
+   "name": "TM153",
+   "rare": true,
+   "src": "itemball_rare_area21_1"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 89,
+   "y": 70,
+   "flag": "pd_north_one_106",
+   "item": "TM053",
+   "num": 1,
+   "name": "TM053",
+   "rare": true,
+   "src": "itemball_rare_area21_10"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 188,
+   "y": 210,
+   "flag": "pd_north_one_107",
+   "item": "TM063",
+   "num": 1,
+   "name": "TM063",
+   "rare": true,
+   "src": "itemball_rare_area21_11"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 201,
+   "y": 89,
+   "flag": "pd_north_one_108",
+   "item": "TM110",
+   "num": 1,
+   "name": "TM110",
+   "rare": true,
+   "src": "itemball_rare_area21_12"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 208,
+   "y": 119,
+   "flag": "pd_north_one_109",
+   "item": "TM047",
+   "num": 1,
+   "name": "TM047",
+   "rare": true,
+   "src": "itemball_rare_area21_13"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 142,
+   "y": 31,
+   "flag": "pd_north_one_110",
+   "item": "TM044",
+   "num": 1,
+   "name": "TM044",
+   "rare": true,
+   "src": "itemball_rare_area21_14"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 94,
+   "y": 185,
+   "flag": "pd_north_one_111",
+   "item": "TM133",
+   "num": 1,
+   "name": "TM133",
+   "rare": true,
+   "src": "itemball_rare_area21_15"
+  },
+  {
    "map": "GLASEADO",
    "x": 573,
    "y": 23,
@@ -32048,6 +36116,226 @@
    "name": "TM060",
    "rare": true,
    "src": "itemball_rare_area21_17"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 257,
+   "y": 330,
+   "flag": "pd_north_one_112",
+   "item": "TM071",
+   "num": 1,
+   "name": "TM071",
+   "rare": true,
+   "src": "itemball_rare_area21_18"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 265,
+   "y": 588,
+   "flag": "pd_north_one_113",
+   "item": "TM125",
+   "num": 1,
+   "name": "TM125",
+   "rare": true,
+   "src": "itemball_rare_area21_19"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 159,
+   "y": 185,
+   "flag": "pd_north_one_114",
+   "item": "TM155",
+   "num": 1,
+   "name": "TM155",
+   "rare": true,
+   "src": "itemball_rare_area21_2"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 337,
+   "y": 580,
+   "flag": "pd_north_one_115",
+   "item": "TM131",
+   "num": 1,
+   "name": "TM131",
+   "rare": true,
+   "src": "itemball_rare_area21_20"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 254,
+   "y": 490,
+   "flag": "pd_north_one_116",
+   "item": "TM043",
+   "num": 1,
+   "name": "TM043",
+   "rare": true,
+   "src": "itemball_rare_area21_21"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 379,
+   "y": 446,
+   "flag": "pd_north_one_117",
+   "item": "TM119",
+   "num": 1,
+   "name": "TM119",
+   "rare": true,
+   "src": "itemball_rare_area21_22"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 315,
+   "y": 328,
+   "flag": "pd_north_one_118",
+   "item": "TM088",
+   "num": 1,
+   "name": "TM088",
+   "rare": true,
+   "src": "itemball_rare_area21_23"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 427,
+   "y": 397,
+   "flag": "pd_north_one_119",
+   "item": "TM100",
+   "num": 1,
+   "name": "TM100",
+   "rare": true,
+   "src": "itemball_rare_area21_24"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 486,
+   "y": 399,
+   "flag": "pd_north_one_120",
+   "item": "TM160",
+   "num": 1,
+   "name": "TM160",
+   "rare": true,
+   "src": "itemball_rare_area21_25"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 531,
+   "y": 417,
+   "flag": "pd_north_one_121",
+   "item": "TM013",
+   "num": 1,
+   "name": "TM013",
+   "rare": true,
+   "src": "itemball_rare_area21_26"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 471,
+   "y": 469,
+   "flag": "pd_north_one_122",
+   "item": "TM045",
+   "num": 1,
+   "name": "TM045",
+   "rare": true,
+   "src": "itemball_rare_area21_27"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 570,
+   "y": 414,
+   "flag": "pd_north_one_123",
+   "item": "TM164",
+   "num": 1,
+   "name": "TM164",
+   "rare": true,
+   "src": "itemball_rare_area21_28"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 443,
+   "y": 519,
+   "flag": "pd_north_one_124",
+   "item": "TM061",
+   "num": 1,
+   "name": "TM061",
+   "rare": true,
+   "src": "itemball_rare_area21_29"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 168,
+   "y": 174,
+   "flag": "pd_north_one_125",
+   "item": "TM154",
+   "num": 1,
+   "name": "TM154",
+   "rare": true,
+   "src": "itemball_rare_area21_3"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 543,
+   "y": 391,
+   "flag": "pd_north_one_126",
+   "item": "TM115",
+   "num": 1,
+   "name": "TM115",
+   "rare": true,
+   "src": "itemball_rare_area21_4"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 620,
+   "y": 395,
+   "flag": "pd_north_one_127",
+   "item": "TM083",
+   "num": 1,
+   "name": "TM083",
+   "rare": true,
+   "src": "itemball_rare_area21_5"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 359,
+   "y": 538,
+   "flag": "pd_north_one_128",
+   "item": "TM168",
+   "num": 1,
+   "name": "TM168",
+   "rare": true,
+   "src": "itemball_rare_area21_6"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 479,
+   "y": 489,
+   "flag": "pd_north_one_129",
+   "item": "TM095",
+   "num": 1,
+   "name": "TM095",
+   "rare": true,
+   "src": "itemball_rare_area21_7"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 65,
+   "y": 170,
+   "flag": "pd_north_one_130",
+   "item": "TM073",
+   "num": 1,
+   "name": "TM073",
+   "rare": true,
+   "src": "itemball_rare_area21_8"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 97,
+   "y": 40,
+   "flag": "pd_north_one_131",
+   "item": "TM104",
+   "num": 1,
+   "name": "TM104",
+   "rare": true,
+   "src": "itemball_rare_area21_9"
   },
   {
    "map": "NORTH_TWO",
@@ -32367,6 +36655,28 @@
    "name": "TM141",
    "rare": true,
    "src": "itemball_rare_area22_9"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 241,
+   "y": 140,
+   "flag": "pd_north_one_132",
+   "item": "TM135",
+   "num": 1,
+   "name": "TM135",
+   "rare": true,
+   "src": "itemball_rare_area27_1"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 613,
+   "y": 390,
+   "flag": "pd_north_one_133",
+   "item": "TM129",
+   "num": 1,
+   "name": "TM129",
+   "rare": true,
+   "src": "itemball_rare_area27_5"
   }
  ],
  "hidden": [
@@ -45272,6 +49582,4542 @@
    "biome": "mountain"
   },
   {
+   "map": "CASSEROYA",
+   "x": 464,
+   "y": 554,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 342,
+   "y": 252,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 578,
+   "y": 411,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 332,
+   "y": 169,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 712,
+   "y": 459,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 516,
+   "y": 301,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 507,
+   "y": 213,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 257,
+   "y": 448,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 410,
+   "y": 546,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 91,
+   "y": 266,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 165,
+   "y": 303,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 466,
+   "y": 291,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 180,
+   "y": 489,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 206,
+   "y": 419,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 571,
+   "y": 610,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 147,
+   "y": 365,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 343,
+   "y": 324,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 264,
+   "y": 249,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 206,
+   "y": 277,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 428,
+   "y": 224,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 247,
+   "y": 616,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 674,
+   "y": 448,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 231,
+   "y": 596,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 118,
+   "y": 590,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 231,
+   "y": 668,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 92,
+   "y": 268,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 569,
+   "y": 280,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 147,
+   "y": 431,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 472,
+   "y": 308,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 198,
+   "y": 450,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 755,
+   "y": 334,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 172,
+   "y": 587,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 357,
+   "y": 593,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 508,
+   "y": 480,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 306,
+   "y": 453,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 251,
+   "y": 374,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 405,
+   "y": 626,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 122,
+   "y": 92,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 138,
+   "y": 490,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 576,
+   "y": 261,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 810,
+   "y": 583,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 209,
+   "y": 473,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 195,
+   "y": 350,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 167,
+   "y": 275,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 380,
+   "y": 339,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 186,
+   "y": 324,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 403,
+   "y": 511,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 390,
+   "y": 488,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 217,
+   "y": 640,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 159,
+   "y": 371,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 406,
+   "y": 592,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 384,
+   "y": 344,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 452,
+   "y": 232,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 664,
+   "y": 383,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 547,
+   "y": 436,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 282,
+   "y": 137,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 515,
+   "y": 284,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 578,
+   "y": 527,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 677,
+   "y": 329,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 154,
+   "y": 313,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 322,
+   "y": 514,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 192,
+   "y": 486,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 488,
+   "y": 401,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 159,
+   "y": 278,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 593,
+   "y": 258,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 628,
+   "y": 505,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 542,
+   "y": 305,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 127,
+   "y": 490,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 245,
+   "y": 277,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 535,
+   "y": 516,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 531,
+   "y": 454,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 695,
+   "y": 538,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 134,
+   "y": 68,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 615,
+   "y": 531,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 651,
+   "y": 352,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 485,
+   "y": 327,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 308,
+   "y": 395,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 171,
+   "y": 280,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 385,
+   "y": 335,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 720,
+   "y": 466,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 197,
+   "y": 503,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 308,
+   "y": 251,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 490,
+   "y": 302,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 588,
+   "y": 254,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 292,
+   "y": 555,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 343,
+   "y": 411,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 351,
+   "y": 591,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 177,
+   "y": 648,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 671,
+   "y": 472,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 738,
+   "y": 322,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 282,
+   "y": 299,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 298,
+   "y": 396,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 275,
+   "y": 371,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 151,
+   "y": 448,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 624,
+   "y": 426,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 315,
+   "y": 550,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 577,
+   "y": 400,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 225,
+   "y": 571,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 543,
+   "y": 617,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 190,
+   "y": 292,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 238,
+   "y": 152,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 125,
+   "y": 617,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 372,
+   "y": 232,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 197,
+   "y": 633,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 274,
+   "y": 320,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 86,
+   "y": 105,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 445,
+   "y": 331,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 782,
+   "y": 579,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 637,
+   "y": 494,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 334,
+   "y": 493,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 363,
+   "y": 474,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 380,
+   "y": 281,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 364,
+   "y": 673,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 556,
+   "y": 605,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 710,
+   "y": 387,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 572,
+   "y": 375,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 523,
+   "y": 508,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 504,
+   "y": 654,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 648,
+   "y": 452,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 110,
+   "y": 163,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 624,
+   "y": 232,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 290,
+   "y": 607,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 253,
+   "y": 356,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 128,
+   "y": 240,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 504,
+   "y": 472,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 93,
+   "y": 119,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 314,
+   "y": 604,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 505,
+   "y": 308,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 658,
+   "y": 471,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 257,
+   "y": 577,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 229,
+   "y": 282,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 447,
+   "y": 292,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 300,
+   "y": 551,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 527,
+   "y": 430,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 193,
+   "y": 40,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 263,
+   "y": 484,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 198,
+   "y": 674,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 246,
+   "y": 632,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 694,
+   "y": 411,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 823,
+   "y": 411,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 620,
+   "y": 462,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 589,
+   "y": 571,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 336,
+   "y": 612,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 667,
+   "y": 452,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 313,
+   "y": 273,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 415,
+   "y": 219,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 566,
+   "y": 650,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 253,
+   "y": 632,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 597,
+   "y": 417,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 360,
+   "y": 253,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 760,
+   "y": 435,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 152,
+   "y": 572,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 324,
+   "y": 431,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 230,
+   "y": 172,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 657,
+   "y": 497,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 580,
+   "y": 321,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 321,
+   "y": 457,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 454,
+   "y": 522,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 682,
+   "y": 497,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 612,
+   "y": 443,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 570,
+   "y": 540,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 291,
+   "y": 67,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 737,
+   "y": 552,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 370,
+   "y": 513,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 104,
+   "y": 291,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 417,
+   "y": 542,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 761,
+   "y": 458,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 799,
+   "y": 341,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 249,
+   "y": 448,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 620,
+   "y": 342,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 529,
+   "y": 276,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 366,
+   "y": 455,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 519,
+   "y": 464,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 327,
+   "y": 501,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 122,
+   "y": 140,
+   "item": "CHARTI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 719,
+   "y": 459,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 194,
+   "y": 554,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 115,
+   "y": 190,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 130,
+   "y": 186,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 451,
+   "y": 428,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 626,
+   "y": 293,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 817,
+   "y": 568,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 258,
+   "y": 651,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 700,
+   "y": 434,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 338,
+   "y": 496,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 736,
+   "y": 585,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 377,
+   "y": 226,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 316,
+   "y": 670,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 692,
+   "y": 585,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 716,
+   "y": 463,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 486,
+   "y": 433,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 563,
+   "y": 399,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 346,
+   "y": 666,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 723,
+   "y": 510,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 531,
+   "y": 368,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 407,
+   "y": 400,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 674,
+   "y": 405,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 333,
+   "y": 579,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 70,
+   "y": 166,
+   "item": "YACHE_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 330,
+   "y": 596,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 455,
+   "y": 645,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 517,
+   "y": 604,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 753,
+   "y": 389,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 657,
+   "y": 574,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 372,
+   "y": 654,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 305,
+   "y": 415,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 589,
+   "y": 584,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 557,
+   "y": 366,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 194,
+   "y": 143,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 155,
+   "y": 361,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 652,
+   "y": 362,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 208,
+   "y": 638,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 295,
+   "y": 338,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 670,
+   "y": 387,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 267,
+   "y": 296,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 639,
+   "y": 410,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 173,
+   "y": 552,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 325,
+   "y": 649,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 560,
+   "y": 535,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 452,
+   "y": 569,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 424,
+   "y": 675,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 534,
+   "y": 503,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 743,
+   "y": 416,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 642,
+   "y": 280,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 236,
+   "y": 171,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 570,
+   "y": 406,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 393,
+   "y": 648,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 621,
+   "y": 468,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 693,
+   "y": 566,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 490,
+   "y": 336,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 592,
+   "y": 260,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 499,
+   "y": 322,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 492,
+   "y": 355,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 332,
+   "y": 507,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 16,
+   "y": 166,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 465,
+   "y": 449,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 383,
+   "y": 592,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 55,
+   "y": 168,
+   "item": "YACHE_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 440,
+   "y": 465,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 428,
+   "y": 625,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 408,
+   "y": 386,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 562,
+   "y": 393,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 751,
+   "y": 549,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 713,
+   "y": 496,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 468,
+   "y": 253,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 307,
+   "y": 371,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 474,
+   "y": 313,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 534,
+   "y": 370,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 345,
+   "y": 578,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 565,
+   "y": 389,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 552,
+   "y": 664,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 520,
+   "y": 285,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 583,
+   "y": 193,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 616,
+   "y": 354,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 482,
+   "y": 557,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 774,
+   "y": 562,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 237,
+   "y": 132,
+   "item": "WACAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 651,
+   "y": 345,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 108,
+   "y": 464,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 567,
+   "y": 551,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 394,
+   "y": 392,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 298,
+   "y": 506,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 662,
+   "y": 389,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 526,
+   "y": 639,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 300,
+   "y": 610,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 697,
+   "y": 443,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 625,
+   "y": 390,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 334,
+   "y": 138,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 707,
+   "y": 594,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 458,
+   "y": 634,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 172,
+   "y": 190,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 411,
+   "y": 554,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 302,
+   "y": 345,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 547,
+   "y": 282,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 336,
+   "y": 119,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 196,
+   "y": 333,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 706,
+   "y": 515,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 786,
+   "y": 344,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 602,
+   "y": 571,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 325,
+   "y": 397,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 625,
+   "y": 407,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 741,
+   "y": 363,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 575,
+   "y": 432,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 239,
+   "y": 374,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 451,
+   "y": 494,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 648,
+   "y": 321,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 840,
+   "y": 490,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 515,
+   "y": 406,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 435,
+   "y": 474,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 764,
+   "y": 418,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 760,
+   "y": 389,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 673,
+   "y": 362,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 364,
+   "y": 53,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 207,
+   "y": 594,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 765,
+   "y": 527,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 721,
+   "y": 542,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 553,
+   "y": 637,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 671,
+   "y": 584,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 373,
+   "y": 653,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 630,
+   "y": 345,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 712,
+   "y": 519,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 389,
+   "y": 373,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 567,
+   "y": 373,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 771,
+   "y": 490,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 558,
+   "y": 512,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 519,
+   "y": 448,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 225,
+   "y": 433,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 412,
+   "y": 404,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 582,
+   "y": 267,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 600,
+   "y": 295,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 771,
+   "y": 596,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 599,
+   "y": 443,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 244,
+   "y": 591,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 515,
+   "y": 315,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 402,
+   "y": 604,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 541,
+   "y": 566,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 717,
+   "y": 403,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 636,
+   "y": 372,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 206,
+   "y": 53,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 307,
+   "y": 588,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 467,
+   "y": 420,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 562,
+   "y": 327,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 361,
+   "y": 591,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 709,
+   "y": 354,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 711,
+   "y": 488,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 546,
+   "y": 277,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 693,
+   "y": 570,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 589,
+   "y": 310,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 400,
+   "y": 535,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 605,
+   "y": 408,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 536,
+   "y": 484,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 408,
+   "y": 559,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 702,
+   "y": 544,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 383,
+   "y": 311,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 838,
+   "y": 481,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 754,
+   "y": 510,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 315,
+   "y": 632,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 445,
+   "y": 359,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 350,
+   "y": 294,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 637,
+   "y": 365,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 345,
+   "y": 96,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 684,
+   "y": 463,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 783,
+   "y": 461,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 541,
+   "y": 663,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 654,
+   "y": 556,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 475,
+   "y": 302,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 440,
+   "y": 245,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 663,
+   "y": 306,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 598,
+   "y": 558,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 714,
+   "y": 451,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 303,
+   "y": 505,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 247,
+   "y": 391,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 508,
+   "y": 459,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 570,
+   "y": 463,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 506,
+   "y": 629,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 482,
+   "y": 309,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 329,
+   "y": 138,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 576,
+   "y": 598,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 275,
+   "y": 380,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 691,
+   "y": 405,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 608,
+   "y": 363,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 434,
+   "y": 486,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 424,
+   "y": 261,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 499,
+   "y": 224,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 675,
+   "y": 398,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 439,
+   "y": 507,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 463,
+   "y": 362,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 436,
+   "y": 604,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 482,
+   "y": 343,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 304,
+   "y": 413,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 329,
+   "y": 345,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 700,
+   "y": 579,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 400,
+   "y": 523,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 169,
+   "y": 611,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 631,
+   "y": 565,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 474,
+   "y": 578,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 648,
+   "y": 371,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 333,
+   "y": 575,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 279,
+   "y": 622,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 288,
+   "y": 140,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 304,
+   "y": 294,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 575,
+   "y": 273,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 269,
+   "y": 252,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 310,
+   "y": 425,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 379,
+   "y": 345,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 608,
+   "y": 314,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 403,
+   "y": 596,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 209,
+   "y": 36,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 407,
+   "y": 589,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 384,
+   "y": 479,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 582,
+   "y": 586,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 662,
+   "y": 580,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 694,
+   "y": 503,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 467,
+   "y": 331,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 701,
+   "y": 449,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 383,
+   "y": 225,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 493,
+   "y": 309,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 566,
+   "y": 445,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 362,
+   "y": 480,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 210,
+   "y": 104,
+   "item": "WACAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 554,
+   "y": 383,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 485,
+   "y": 487,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 629,
+   "y": 440,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 352,
+   "y": 606,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 608,
+   "y": 289,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 216,
+   "y": 365,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 503,
+   "y": 429,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 542,
+   "y": 516,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 434,
+   "y": 477,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 224,
+   "y": 190,
+   "item": "PASSHO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 219,
+   "y": 427,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 480,
+   "y": 571,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 444,
+   "y": 304,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 478,
+   "y": 589,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 365,
+   "y": 597,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 338,
+   "y": 504,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 238,
+   "y": 385,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 789,
+   "y": 430,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 105,
+   "y": 82,
+   "item": "PASSHO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 282,
+   "y": 612,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 499,
+   "y": 455,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 596,
+   "y": 215,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 493,
+   "y": 588,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 485,
+   "y": 328,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 545,
+   "y": 360,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 241,
+   "y": 502,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 231,
+   "y": 462,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 574,
+   "y": 297,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 101,
+   "y": 176,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 453,
+   "y": 469,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 520,
+   "y": 496,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 570,
+   "y": 168,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 548,
+   "y": 312,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 332,
+   "y": 449,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 584,
+   "y": 566,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 395,
+   "y": 665,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 555,
+   "y": 552,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 194,
+   "y": 389,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 441,
+   "y": 393,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 233,
+   "y": 29,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 506,
+   "y": 325,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 205,
+   "y": 355,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 402,
+   "y": 470,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 260,
+   "y": 457,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 388,
+   "y": 294,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 515,
+   "y": 294,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 446,
+   "y": 266,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 117,
+   "y": 537,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 174,
+   "y": 289,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 404,
+   "y": 531,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 240,
+   "y": 561,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 72,
+   "y": 439,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 534,
+   "y": 650,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 534,
+   "y": 214,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 560,
+   "y": 389,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 474,
+   "y": 296,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 196,
+   "y": 470,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 534,
+   "y": 518,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 319,
+   "y": 155,
+   "item": "CHARTI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 260,
+   "y": 74,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 77,
+   "y": 255,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 435,
+   "y": 577,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 289,
+   "y": 290,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 246,
+   "y": 304,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 494,
+   "y": 290,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 737,
+   "y": 390,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 235,
+   "y": 319,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 458,
+   "y": 587,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 255,
+   "y": 173,
+   "item": "YACHE_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 324,
+   "y": 324,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 255,
+   "y": 305,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 693,
+   "y": 303,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 423,
+   "y": 369,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 459,
+   "y": 267,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 335,
+   "y": 276,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 172,
+   "y": 668,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 362,
+   "y": 587,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 750,
+   "y": 522,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 181,
+   "y": 655,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 165,
+   "y": 552,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 134,
+   "y": 490,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 387,
+   "y": 267,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 305,
+   "y": 543,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 451,
+   "y": 484,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 290,
+   "y": 409,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 205,
+   "y": 11,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 326,
+   "y": 412,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 228,
+   "y": 347,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 223,
+   "y": 505,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 159,
+   "y": 606,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 294,
+   "y": 485,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 330,
+   "y": 372,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 374,
+   "y": 312,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 512,
+   "y": 574,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 456,
+   "y": 403,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 379,
+   "y": 470,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 463,
+   "y": 342,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 360,
+   "y": 470,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 452,
+   "y": 289,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 124,
+   "y": 441,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 75,
+   "y": 93,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 311,
+   "y": 630,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 434,
+   "y": 459,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 317,
+   "y": 377,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 368,
+   "y": 412,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 377,
+   "y": 409,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 331,
+   "y": 394,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 275,
+   "y": 259,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 176,
+   "y": 367,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 38,
+   "y": 187,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 307,
+   "y": 605,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 225,
+   "y": 119,
+   "item": "WACAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 176,
+   "y": 55,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 260,
+   "y": 36,
+   "item": "YACHE_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 301,
+   "y": 561,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 334,
+   "y": 546,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 119,
+   "y": 115,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 65,
+   "y": 201,
+   "item": "CHARTI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 410,
+   "y": 549,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 378,
+   "y": 466,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 433,
+   "y": 547,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 268,
+   "y": 594,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 182,
+   "y": 260,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 333,
+   "y": 497,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 266,
+   "y": 465,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 133,
+   "y": 517,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 398,
+   "y": 401,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 53,
+   "y": 145,
+   "item": "WACAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 233,
+   "y": 294,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 383,
+   "y": 477,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 383,
+   "y": 645,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 310,
+   "y": 245,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 319,
+   "y": 302,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 284,
+   "y": 440,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 259,
+   "y": 643,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 417,
+   "y": 551,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 376,
+   "y": 681,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 173,
+   "y": 669,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 180,
+   "y": 88,
+   "item": "HABAN_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 257,
+   "y": 649,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 137,
+   "y": 485,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 226,
+   "y": 415,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 298,
+   "y": 497,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 207,
+   "y": 509,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 222,
+   "y": 634,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 373,
+   "y": 413,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 325,
+   "y": 504,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 187,
+   "y": 237,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 456,
+   "y": 515,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 740,
+   "y": 518,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 36,
+   "y": 174,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 229,
+   "y": 407,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 225,
+   "y": 364,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 324,
+   "y": 427,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 348,
+   "y": 320,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 300,
+   "y": 250,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 213,
+   "y": 420,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 213,
+   "y": 587,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 223,
+   "y": 549,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 178,
+   "y": 155,
+   "item": "CHARTI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 287,
+   "y": 409,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 189,
+   "y": 552,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 320,
+   "y": 560,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 301,
+   "y": 250,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 153,
+   "y": 437,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 314,
+   "y": 608,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 242,
+   "y": 264,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 257,
+   "y": 539,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 302,
+   "y": 319,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 252,
+   "y": 320,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 250,
+   "y": 386,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 254,
+   "y": 521,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 150,
+   "y": 105,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 133,
+   "y": 160,
+   "item": "YACHE_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 190,
+   "y": 243,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 293,
+   "y": 593,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 285,
+   "y": 675,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 326,
+   "y": 374,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 269,
+   "y": 373,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 220,
+   "y": 410,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 221,
+   "y": 448,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 284,
+   "y": 281,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 141,
+   "y": 379,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 258,
+   "y": 662,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 181,
+   "y": 182,
+   "item": "KEBIA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 141,
+   "y": 297,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 304,
+   "y": 554,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 243,
+   "y": 261,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 94,
+   "y": 514,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 253,
+   "y": 609,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 308,
+   "y": 486,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 126,
+   "y": 573,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 172,
+   "y": 357,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 106,
+   "y": 203,
+   "item": "OCCA_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 177,
+   "y": 621,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 264,
+   "y": 443,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 155,
+   "y": 599,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 191,
+   "y": 450,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 242,
+   "y": 479,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 79,
+   "y": 326,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 72,
+   "y": 494,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 213,
+   "y": 493,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 126,
+   "y": 390,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 150,
+   "y": 658,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 148,
+   "y": 253,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 79,
+   "y": 175,
+   "item": "BABIRI_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 135,
+   "y": 668,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 220,
+   "y": 522,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 193,
+   "y": 497,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 214,
+   "y": 390,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 168,
+   "y": 646,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 149,
+   "y": 568,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 191,
+   "y": 555,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 198,
+   "y": 521,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 70,
+   "y": 137,
+   "item": "RINDO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 125,
+   "y": 454,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 67,
+   "y": 337,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 193,
+   "y": 453,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 104,
+   "y": 381,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 147,
+   "y": 229,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 171,
+   "y": 560,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 203,
+   "y": 533,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 573,
+   "y": 606,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 90,
+   "y": 262,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "SOCARRAT_TRAIL",
+   "x": 37,
+   "y": 176,
+   "item": "PASSHO_BERRY",
+   "biome": "forest"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 163,
+   "y": 498,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 136,
+   "y": 630,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 172,
+   "y": 441,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 93,
+   "y": 344,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 100,
+   "y": 488,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 477,
+   "y": 383,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 101,
+   "y": 301,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 154,
+   "y": 446,
+   "item": "PRETTY_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 139,
+   "y": 655,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 132,
+   "y": 539,
+   "item": "SWIFT_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 80,
+   "y": 280,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 345,
+   "y": 440,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 73,
+   "y": 299,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 115,
+   "y": 412,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 240,
+   "y": 526,
+   "item": "HEALTH_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 136,
+   "y": 279,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 94,
+   "y": 593,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 86,
+   "y": 648,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 93,
+   "y": 370,
+   "item": "RESIST_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 124,
+   "y": 477,
+   "item": "GENIUS_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 109,
+   "y": 625,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 62,
+   "y": 289,
+   "item": "CLEVER_WING",
+   "biome": "lake"
+  },
+  {
+   "map": "CASSEROYA",
+   "x": 97,
+   "y": 212,
+   "item": "MUSCLE_WING",
+   "biome": "lake"
+  },
+  {
    "map": "GLASEADO_NORTH",
    "x": 365,
    "y": 289,
@@ -46812,6 +55658,559 @@
    "biome": "beach"
   },
   {
+   "map": "NORTH_ONE",
+   "x": 502,
+   "y": 483,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 282,
+   "y": 537,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 332,
+   "y": 632,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 330,
+   "y": 422,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 421,
+   "y": 423,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 382,
+   "y": 422,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 333,
+   "y": 334,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 448,
+   "y": 372,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 188,
+   "y": 134,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 226,
+   "y": 633,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 252,
+   "y": 270,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 324,
+   "y": 521,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 326,
+   "y": 458,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 304,
+   "y": 448,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 393,
+   "y": 398,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 200,
+   "y": 145,
+   "item": "GREAT_BALL",
+   "biome": "beach"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 255,
+   "y": 532,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 342,
+   "y": 382,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 143,
+   "y": 57,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 414,
+   "y": 370,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 282,
+   "y": 491,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 448,
+   "y": 374,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 369,
+   "y": 342,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 282,
+   "y": 408,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 292,
+   "y": 555,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 302,
+   "y": 459,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 477,
+   "y": 366,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 204,
+   "y": 624,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 439,
+   "y": 379,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 491,
+   "y": 428,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 255,
+   "y": 436,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 428,
+   "y": 340,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 156,
+   "y": 72,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 255,
+   "y": 424,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 414,
+   "y": 366,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 297,
+   "y": 369,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 239,
+   "y": 236,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 315,
+   "y": 341,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 311,
+   "y": 497,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 299,
+   "y": 321,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 442,
+   "y": 485,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 255,
+   "y": 365,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 321,
+   "y": 370,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 403,
+   "y": 367,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 318,
+   "y": 442,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 359,
+   "y": 658,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 453,
+   "y": 356,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 251,
+   "y": 589,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 190,
+   "y": 88,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 198,
+   "y": 90,
+   "item": "PEARL_STRING",
+   "biome": "beach"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 213,
+   "y": 217,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 296,
+   "y": 412,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 277,
+   "y": 437,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 298,
+   "y": 614,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 248,
+   "y": 243,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 254,
+   "y": 609,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 419,
+   "y": 432,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 262,
+   "y": 378,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 438,
+   "y": 375,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 296,
+   "y": 509,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 455,
+   "y": 441,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 448,
+   "y": 410,
+   "item": "PAYAPA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 314,
+   "y": 408,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 367,
+   "y": 333,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 360,
+   "y": 353,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 438,
+   "y": 375,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 454,
+   "y": 418,
+   "item": "TANGA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 430,
+   "y": 377,
+   "item": "COLBUR_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 427,
+   "y": 415,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 555,
+   "y": 458,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 425,
+   "y": 370,
+   "item": "KEBIA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 417,
+   "y": 371,
+   "item": "SHUCA_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 555,
+   "y": 417,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 422,
+   "y": 368,
+   "item": "KASIB_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 538,
+   "y": 445,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 407,
+   "y": 501,
+   "item": "ROSELI_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 431,
+   "y": 366,
+   "item": "CHILAN_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 481,
+   "y": 338,
+   "item": "CHOPLE_BERRY",
+   "biome": "mountain"
+  },
+  {
+   "map": "NORTH_ONE",
+   "x": 582,
+   "y": 398,
+   "item": "COBA_BERRY",
+   "biome": "mountain"
+  },
+  {
    "map": "NORTH_TWO",
    "x": 337,
    "y": 332,
@@ -47208,6 +56607,7 @@
   "ball CASCARRAFA 82,138: Water Stone x1 (not in our game)",
   "ball CASCARRAFA 54,6: Water Tera Shard x3 (not in our game)",
   "ball ASADO_DESERT 264,310: Ground Tera Shard x3 (not in our game)",
+  "ball CASSEROYA 500,602: Oval Stone x1 (not in our game)",
   "ball PORTO_MARINADA 23,12: Moon Stone x1 (not in our game)",
   "ball PORTO_MARINADA 114,76: Chipped Pot x1 (not in our game)",
   "ball WEST_TWO 498,72: Fighting Tera Shard x3 (not in our game)",
@@ -47234,12 +56634,20 @@
   "ball DALIZAPA 247,114: Meditite Sweat x1 (not in our game)",
   "ball GLASEADO 295,569: Ghost Tera Shard x3 (not in our game)",
   "ball DALIZAPA 308,48: Fire Tera Shard x3 (not in our game)",
+  "ball SOCARRAT_TRAIL 331,47: Shiny Stone x1 (not in our game)",
+  "ball CASSEROYA 414,385: Electric Tera Shard x3 (not in our game)",
+  "ball SOCARRAT_TRAIL 189,145: Cracked Pot x1 (not in our game)",
+  "ball CASSEROYA 567,235: Ice Tera Shard x3 (not in our game)",
+  "ball CASSEROYA 487,488: Dragon Tera Shard x3 (not in our game)",
+  "ball CASSEROYA 157,335: Thunder Stone x1 (not in our game)",
   "ball MONTENEVERA 67,63: Dusk Stone x1 (not in our game)",
   "ball GLASEADO 290,94: Ghost Tera Shard x3 (not in our game)",
   "ball GLASEADO_NORTH 524,234: Psychic Tera Shard x3 (not in our game)",
   "ball GLASEADO_NORTH 272,452: Ice Stone x1 (not in our game)",
   "ball NORTH_THREE 87,121: Poison Tera Shard x3 (not in our game)",
   "ball RUCHBAH_BASE 74,5: Fairy Tera Shard x1 (not in our game)",
+  "ball NORTH_ONE 187,199: Rock Tera Shard x3 (not in our game)",
+  "ball NORTH_ONE 518,377: Bug Tera Shard x3 (not in our game)",
   "ball NORTH_TWO 86,309: Oval Stone x1 (not in our game)",
   "ball NORTH_TWO 275,326: Leaf Stone x1 (not in our game)",
   "ball CAPH_BASE 186,79: Fighting Tera Shard x3 (not in our game)",
@@ -47920,6 +57328,57 @@
   "hidden EAST_TWO 594,65: area 16 ocean has no draw table",
   "hidden GLASEADO 359,346: area 17 ruins has no draw table",
   "hidden GLASEADO 488,342: area 17 riverside has no draw table",
+  "hidden CASSEROYA 34,448: area 18 ocean has no draw table",
+  "hidden CASSEROYA 54,249: area 18 ocean has no draw table",
+  "hidden CASSEROYA 192,675: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 63,516: area 18 ocean has no draw table",
+  "hidden CASSEROYA 716,603: area 18 riverside has no draw table",
+  "hidden CASSEROYA 571,113: area 18 snowfield has no draw table",
+  "hidden CASSEROYA 173,152: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 799,477: area 18 riverside has no draw table",
+  "hidden CASSEROYA 71,242: area 18 ocean has no draw table",
+  "hidden CASSEROYA 156,139: area 18 ocean has no draw table",
+  "hidden CASSEROYA 135,148: area 18 ocean has no draw table",
+  "hidden CASSEROYA 132,602: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 122,165: area 18 ocean has no draw table",
+  "hidden CASSEROYA 758,593: area 18 flower has no draw table",
+  "hidden CASSEROYA 557,128: area 18 snowfield has no draw table",
+  "hidden CASSEROYA 338,17: area 18 ocean has no draw table",
+  "hidden CASSEROYA 555,107: area 18 snowfield has no draw table",
+  "hidden CASSEROYA 647,587: area 18 ruins has no draw table",
+  "hidden CASSEROYA 770,477: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 309,43: area 18 ocean has no draw table",
+  "hidden CASSEROYA 418,11: area 18 ocean has no draw table",
+  "hidden CASSEROYA 164,112: area 18 ocean has no draw table",
+  "hidden CASSEROYA 188,137: area 18 ocean has no draw table",
+  "hidden CASSEROYA 102,229: area 18 ruins has no draw table",
+  "hidden CASSEROYA 69,181: area 18 ocean has no draw table",
+  "hidden CASSEROYA 196,99: area 18 ocean has no draw table",
+  "hidden CASSEROYA 107,224: area 18 ruins has no draw table",
+  "hidden CASSEROYA 59,495: area 18 ocean has no draw table",
+  "hidden CASSEROYA 54,340: area 18 ocean has no draw table",
+  "hidden CASSEROYA 181,162: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 105,147: area 18 ocean has no draw table",
+  "hidden CASSEROYA 68,561: area 18 ocean has no draw table",
+  "hidden CASSEROYA 56,229: area 18 ocean has no draw table",
+  "hidden CASSEROYA 74,583: area 18 ocean has no draw table",
+  "hidden CASSEROYA 86,573: area 18 ocean has no draw table",
+  "hidden CASSEROYA 94,391: area 18 ocean has no draw table",
+  "hidden CASSEROYA 97,170: area 18 ocean has no draw table",
+  "hidden CASSEROYA 76,410: area 18 ocean has no draw table",
+  "hidden CASSEROYA 67,368: area 18 ocean has no draw table",
+  "hidden CASSEROYA 72,428: area 18 ocean has no draw table",
+  "hidden CASSEROYA 76,607: area 18 ocean has no draw table",
+  "hidden CASSEROYA 37,359: area 18 ocean has no draw table",
+  "hidden CASSEROYA 45,667: area 18 ocean has no draw table",
+  "hidden CASSEROYA 59,577: area 18 ocean has no draw table",
+  "hidden CASSEROYA 55,635: area 18 ocean has no draw table",
+  "hidden CASSEROYA 57,285: area 18 rocky_area has no draw table",
+  "hidden CASSEROYA 56,532: area 18 ocean has no draw table",
+  "hidden CASSEROYA 56,485: area 18 ocean has no draw table",
+  "hidden CASSEROYA 41,280: area 18 ocean has no draw table",
+  "hidden CASSEROYA 15,260: area 18 ocean has no draw table",
+  "hidden CASSEROYA 20,307: area 18 ocean has no draw table",
   "hidden GLASEADO_NORTH 716,45: area 19 ocean has no draw table",
   "hidden GLASEADO_NORTH 229,270: area 19 riverside has no draw table",
   "hidden GLASEADO_NORTH 543,28: area 19 ocean has no draw table",
@@ -47999,6 +57458,91 @@
   "hidden NORTH_THREE 294,154: area 20 flower has no draw table",
   "hidden NORTH_THREE 365,71: area 20 ocean has no draw table",
   "hidden NORTH_THREE 247,191: area 20 flower has no draw table",
+  "hidden NORTH_ONE 189,185: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 198,272: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 202,286: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 171,26: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 80,120: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 197,234: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 257,566: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 72,203: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 214,251: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 234,193: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 543,385: area 21 lake has no draw table",
+  "hidden NORTH_ONE 223,189: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 586,374: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 208,92: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 269,306: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 364,480: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 107,33: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 238,157: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 101,194: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 270,174: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 66,71: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 513,387: area 21 lake has no draw table",
+  "hidden NORTH_ONE 13,130: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 160,57: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 35,147: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 433,433: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 95,87: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 104,145: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 131,207: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 67,165: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 160,89: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 239,342: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 13,178: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 55,104: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 51,195: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 259,211: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 38,166: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 147,249: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 166,267: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 78,170: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 144,206: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 66,213: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 63,136: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 131,254: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 241,128: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 143,259: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 83,100: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 182,304: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 58,16: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 143,222: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 243,552: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 28,191: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 122,8: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 181,240: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 89,229: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 144,96: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 141,15: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 136,259: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 293,211: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 106,10: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 271,116: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 216,467: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 205,89: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 159,27: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 218,567: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 174,171: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 276,209: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 313,251: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 270,144: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 229,273: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 136,90: area 21 riverside has no draw table",
+  "hidden NORTH_ONE 351,561: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 545,368: area 21 lake has no draw table",
+  "hidden NORTH_ONE 338,305: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 325,382: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 445,517: area 21 bamboo_forest has no draw table",
+  "hidden NORTH_ONE 502,377: area 21 lake has no draw table",
+  "hidden NORTH_ONE 509,368: area 21 lake has no draw table",
+  "hidden NORTH_ONE 538,424: area 21 lake has no draw table",
+  "hidden NORTH_ONE 454,452: area 21 rocky_area has no draw table",
+  "hidden NORTH_ONE 518,390: area 21 lake has no draw table",
+  "hidden NORTH_ONE 524,330: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 564,347: area 21 ocean has no draw table",
+  "hidden NORTH_ONE 155,259: area 21 snowfield has no draw table",
+  "hidden NORTH_ONE 105,171: area 21 snowfield has no draw table",
   "hidden NORTH_TWO 363,179: area 22 ocean has no draw table",
   "hidden NORTH_TWO 441,602: area 22 flower has no draw table",
   "hidden NORTH_TWO 209,297: table 1041 has no item we have",

@@ -44,7 +44,10 @@
   "PALDEA_SOUTH_SIX": "south_normal",
   "PALDEA_NORTH_THREE": "north_normal",
   "PALDEA_NORTH_TWO": "north_w22",
-  "PALDEA_GLASEADO_NORTH": "north_normal"
+  "PALDEA_GLASEADO_NORTH": "north_normal",
+  "PALDEA_CASSEROYA": "north_lake",
+  "PALDEA_SOCARRAT_TRAIL": "north_lake",
+  "PALDEA_NORTH_ONE": "north_normal"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -70,7 +73,8 @@
   "PALDEA_CASCARRAFA:gym": "gym_front_in_west",
   "PALDEA_MEDALI:gym": "gym_front_in_west",
   "PALDEA_MONTENEVERA:gym": "gym_front_in_north",
-  "PALDEA_ALFORNADA:gym": "gym_front_in_south"
+  "PALDEA_ALFORNADA:gym": "gym_front_in_south",
+  "PALDEA_GLASEADO:gym": "gym_front_in_north"
  },
  "kinds": {}
 }

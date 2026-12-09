@@ -1962,3 +1962,33 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
                                     "Eri: Take Close Combat. You've earned it."],
                      "player_lost": ["Eri: Stand up again when you're stronger. I'll be here."]}}},
 })
+EVENTS.update({   # (Paldea Batch 8, 12-08: Grusha after the Snow Slope Run; the False Dragon Titan - Dondozo twice, then
+    #  Tatsugiri - and the Spicy Herba Mystica (the ride climbs). Teams: Bulbapedia's Glaseado Gym and Casseroya Lake pages,
+    #  IGN's False Dragon Titan guide; the Titans' levels one over IGN's recommended 55, as every Titan before)
+    "paldea_grusha": {"flag": "pd_grusha", "heal": True,   # (Glaseado's Gym Leader on the court above the Gym, after the run)
+                      "lines": ["Grusha: So you cleared the Snow Slope Run. Not bad.",
+                                "Grusha: I'm Grusha. Let's see if your team can keep its cool."], "battle": {
+        "name": "Grusha", "class": "GYM_LEADER", "sprite": "grusha.png", "team": [873, 614, 975, 334], "levels": [47, 47, 47, 48],
+        "tera": [None, None, None, "ICE"], "badge_reward": "ICE", "is_boss_battle": True, "rewards": {"balls": 5, "TM124": 1},
+        "dialogue": {"player_won": ["Grusha: ...You melted right through my ice. That's the real deal.",
+                                    "Grusha: The Ice Badge is yours - and my TM, Ice Spinner. That's all eight, isn't it?"],
+                     "player_lost": ["Grusha: Too cold for you? Warm up and come back."]}}},
+    "paldea_dondozo_1": {"flag": "pd_dondozo_1",
+                         "lines": ["Tatsugiri: Taitaaan! Taitaaan!", "(The water churns - something huge is rising out of the lake!)",
+                                   "(Your phone buzzes.) Arven: Is that it? The False Dragon Titan! Go for it - I'm on my way!"], "battle": {   # (the False Dragon Titan, first round: the Tatsugiri called it)
+        "name": "Dondozo", "class": "POKEMON", "sprite": "mon:977", "team": [977], "levels": [56], "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["Dondozo dove into the lake and swam off!", "Arven: (on the phone) It's heading for the far island - I'll meet you there!"],
+                     "player_lost": ["Arven: (on the phone) You okay? That thing's enormous. Heal up and try again."]}}},
+    "paldea_dondozo_2": {"flag": "pd_dondozo_2", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+        "name": "Dondozo", "class": "POKEMON", "sprite": "mon:977", "team": [977], "levels": [56], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
+        "dialogue": {"player_won": ["Dondozo flopped over and lay still.", "Arven: We did it! That's the last Titan - wait, what's that little guy doing?"],
+                     "player_lost": ["Arven: The herb made it even tougher. Rest up and we'll go again."]}}},
+    "paldea_tatsugiri": {"flag": "pd_dondozo", "heal": True, "battle": {   # (round three: the Tatsugiri was the real Titan all along)
+        "name": "Tatsugiri", "class": "POKEMON", "sprite": "mon:978", "team": [978], "levels": [57], "rewards": {"balls": 3},
+        "is_boss_battle": True, "no_catch": True, "titan": 2,
+        "dialogue": {"player_won": ["Tatsugiri shrank back down and darted into the water.",
+                                    "Arven: The Tatsugiri was the Titan the whole time - a false dragon! That's all five Herba Mystica!"],
+                     "player_lost": ["Arven: Tiny, but tough! Let's heal up and try again."]}}},
+})

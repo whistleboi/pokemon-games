@@ -14,7 +14,12 @@ Events ({"world": "paldea_story", ...}):
         Marinada's market (12-07, Batch 5): each round another bidder calls a price and you pick yours - it must beat
         theirs and stay within the purse Kofu gave you. A wrong pick is told why and asked again; you can walk away (ask
         again later). Win: the flag, and you keep what's left of the purse (Scarlet: "keep the change").
+    "slope": {"start": True} / {"limit", "flag", "won", "late"} - Grusha's Snow Slope Run (Glaseado, Batch 8): the staff
+        at the top starts the clock (flag pd_slope_on); stepping into the goal at the foot of the course stops it. Inside
+        the limit (90 s, Scarlet's): the flag. Too slow, or the clock lost (a reload): try again from the top.
 """
+import time
+
 from src.world import paldea_version as pv
 
 HOUNDOOM_TURNS = 2
@@ -34,6 +39,8 @@ def event(state, ev, lines, show):
         return _auction(state, ev["auction"], lines)
     if ev.get("menu"):
         return _secret_menu(state, ev["menu"], lines)
+    if ev.get("slope"):
+        return _slope(state, ev["slope"], lines, show)
     if ev.get("legend"):
         story = state.game.story_manager
         story.story_flags["pd_legend"] = True
@@ -163,4 +170,25 @@ def _secret_menu(state, menu, lines, at=0, right=True):
 
     _say_then(state, list(lines or []) + [menu.get("ask", "Waiter: ") + question],   # (a quiz's own words: Dendra's practice, 12-08)
               lambda: game.change_state(PickListState(game, state, menu.get("title", "ORDER"), [(c, c) for c in choices], picked)))
+    return True
+
+
+def _slope(state, sl, lines, show):
+    """Grusha's Snow Slope Run: see the module's notes."""
+    game = state.game
+    flags = game.story_manager.story_flags
+    if sl.get("start"):
+        flags["pd_slope_on"] = True
+        game._pd_slope_t0 = time.monotonic()
+        show(list(lines or []))
+        return True
+    t0 = getattr(game, "_pd_slope_t0", None)
+    flags.pop("pd_slope_on", None)
+    game._pd_slope_t0 = None
+    secs = time.monotonic() - t0 if t0 else None
+    if secs is not None and secs <= float(sl.get("limit", 90)):
+        flags[sl["flag"]] = True
+        show(["Goal! Your time: {:.1f} seconds.".format(secs)] + list(sl.get("won") or []))
+    else:
+        show((["Goal... but your time was {:.1f} seconds.".format(secs)] if secs is not None else []) + list(sl.get("late") or []))
     return True
