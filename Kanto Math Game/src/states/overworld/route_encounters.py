@@ -649,7 +649,7 @@ class RouteEncounters:
         self.game.change_state(battle_state)
 
     # Raid star rank -> battle stage (1★ easy, 4-5★ fully powered).
-    RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3}
+    RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3}   # (6: Paldea's black crystals)
 
     def _roll_raid_star(self):
         """Star rank from the region's MAX_RAID star table, keyed by badges earned (champion counts as 9)."""
@@ -659,9 +659,12 @@ class RouteEncounters:
         progress = len(story.badges.get(region, []))
         if story.story_flags.get(f"beat_{region.lower()}_champion"):
             progress = 9
+        for flag, at in (cfg.get("progress_flags") or {}).items():   # (a later story point's own row: Paldea's Ace
+            if story.story_flags.get(flag):                           #  Tournament, 6 stars; Paldea 12-09)
+                progress = max(progress, at)
         rows = [r for r in cfg.get("star_odds_by_badges", [[0, [100, 0, 0, 0, 0]]]) if r[0] <= progress]
         odds = rows[-1][1]
-        return random.choices(range(1, 6), weights=odds)[0]
+        return random.choices(range(1, len(odds) + 1), weights=odds)[0]
 
     # Raid teammates (Jordan, 11-06): three trainers of random classes, each with one fully evolved,
     # non-legendary Pokemon from the region's own Pokedex, at the raid's level.
@@ -701,13 +704,18 @@ class RouteEncounters:
             out.append((f"{cls} {name}", sprite, mon))
         return out
 
-    def roll_raid(self):
+    def roll_raid(self, item=None):
         """(star, pick) for this den's next raid ("94-gmax", "130"), or None: rolled once and kept until it's
-        fought, so the walked map can show the den's Pokemon before you go in (Jordan, 11-06)."""
-        if getattr(self, "_raid_next", None):
+        fought, so the walked map can show the den's Pokemon before you go in (Jordan, 11-06). `item`: the den's own
+        figure on a walked map - each keeps its own (Paldea's few crystals on one map, 12-09)."""
+        rolls = self.__dict__.setdefault("_raid_rolls", {}) if item is not None else None
+        if rolls is not None and rolls.get(id(item)):
+            return rolls[id(item)]
+        if rolls is None and getattr(self, "_raid_next", None):
             return self._raid_next
-        den = self.area_data.get("max_raid_den", {})
-        _vd = (self.area_data.get("version_dens") or {})   # (a side's own star tables: Shield's Stonjourner, Jordan 12-07)
+        cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
+        den = self.area_data.get("max_raid_den") or cfg.get("dens") or {}   # (Paldea: the region's own tables, every crystal)
+        _vd = (self.area_data.get("version_dens") or cfg.get("version_dens") or {})   # (a side's own star tables: Shield's Stonjourner, Jordan 12-07)
         if _vd:
             from src.world import version_pools as _vp
             den = dict(den, **(_vd.get(_vp.side(self.game.story_manager) or "") or {}))
@@ -717,8 +725,12 @@ class RouteEncounters:
         table = den.get(str(star))
         if not table:
             return None
-        self._raid_next = (star, random.choices(list(table), weights=list(table.values()))[0])
-        return self._raid_next
+        got = (star, random.choices(list(table), weights=list(table.values()))[0])
+        if rolls is not None:
+            rolls[id(item)] = got
+        else:
+            self._raid_next = got
+        return got
 
     def _raid_den_on_map(self):
         """The den you're at on a walked map when battles are fought on the map (BATTLE STYLE: OVERWORLD), else None."""
@@ -728,14 +740,20 @@ class RouteEncounters:
         dens = [m for m in self.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("action") == "MAX_RAID"]
         return min(dens, key=lambda m: abs(m.x - px) + abs(m.y - py), default=None)
 
-    def action_max_raid(self):
-        """Max Raid Battle: a Dynamax (or rare Gigantamax) boss drawn from this den's star-rank table."""
-        rolled = self.roll_raid()
+    def action_max_raid(self, item=None):
+        """Max Raid Battle: a Dynamax (or rare Gigantamax) boss drawn from this den's star-rank table. Paldea's Tera Raid
+        (the region's MAX_RAID "tera"): the boss Terastallized, the region's own raid levels (12-09)."""
+        rolled = self.roll_raid(item)
         if not rolled:
             self.show_progression_menu()
             return
         star, pick = rolled
-        self._raid_next = None  # (the next one rolls fresh)
+        if item is not None:
+            self.__dict__.get("_raid_rolls", {}).pop(id(item), None)
+        else:
+            self._raid_next = None  # (the next one rolls fresh)
+        cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
+        tera = cfg.get("tera") if "tera" in cfg else None   # ({} = every boss in one of its own types)
 
         self.is_progression_paused = True
         self.hide_menu_buttons()
@@ -745,16 +763,21 @@ class RouteEncounters:
         pid = int(pick.split("-")[0])
         raw = self.game.loader.fetch_specific(pid, form="gmax" if gmax else "normal")
         base_name = raw.get("display_name") or raw["name"]
-        raw["display_name"] = f"{'G-MAX' if gmax else 'DYNAMAX'} {base_name}"
+        if tera is None:
+            raw["display_name"] = f"{'G-MAX' if gmax else 'DYNAMAX'} {base_name}"
         pokemon = Pokemon(raw, self.game.assets, size_mult=2.0)
         pokemon.raid_stage = self.RAID_STAR_STAGE[star]
         pokemon.raid_star = star
-        pokemon.level = levels.RAID_LEVELS[star]
+        pokemon.level = int((cfg.get("levels") or {}).get(str(star)) or levels.RAID_LEVELS[star])
         pokemon.current_hp = pokemon.get_max_hp()
         pokemon.raid_base_name = base_name
 
         intro = [f"A {star}★ Max Raid Battle!",
                  f"{'A Gigantamax' if gmax else 'A Dynamax'} {base_name} burst out of the den!"]
+        if tera is not None:   # (its Tera Type from the game's table, else one of its own types; it Terastallizes as it comes out)
+            tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
+            pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"
+            intro = [f"A {star}★ Tera Raid Battle!", f"A Tera {tt.title()} {base_name} burst out of the crystal!"]
 
         def start_battle():
             from src.states.battle import WildBattleState
