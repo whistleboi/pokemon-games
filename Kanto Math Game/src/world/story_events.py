@@ -1992,3 +1992,111 @@ EVENTS.update({   # (Paldea Batch 8, 12-08: Grusha after the Snow Slope Run; the
                                     "Arven: The Tatsugiri was the Titan the whole time - a false dragon! That's all five Herba Mystica!"],
                      "player_lost": ["Arven: Tiny, but tough! Let's heal up and try again."]}}},
 })
+EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Rika's interview (a pick-list quiz: a wrong
+    #  answer and you try again, Jordan 12-08), the Elite Four, Geeta on the League's roof, Nemona in Mesagoza's plaza;
+    #  Path of Legends - Arven at the lighthouse; Starfall Street - Clavell at the Academy's doors, Penny in the schoolyard,
+    #  her TM on the school stairs. Teams: Bulbapedia's Pokemon League (Paldea) page, IGN's Nemona / Arven / Cassiopeia
+    #  guides; Nemona's and Clavell's last Pokemon by your starter, as every battle of theirs before)
+    "paldea_rika_interview": {"quiz_flag": "pd_interview", "must_be_right": True,
+                              "lines": ["Rika: Welcome to the Pokemon League. I'm Rika - I'll be running your interview today.",
+                                        "Rika: Just a few questions about your journey. Relax!"],
+                              "quiz": [{"q": "Which school do you attend?", "options": ["Naranja Academy", "Uva Academy", "Mesagoza Prep"], "right": 0},
+                                       {"q": "Whose Gym is in Cascarrafa?", "options": ["Katy's", "Kofu's", "Iono's"], "right": 1},
+                                       {"q": "What was the test at Medali's Gym?", "options": ["Order the secret menu", "Roll a giant olive", "Ride down a snow slope"], "right": 0},
+                                       {"q": "Which Gym Leader uses Ice-type Pokemon?", "options": ["Tulip", "Larry", "Grusha"], "right": 2},
+                                       {"q": "How many Gym Badges have you earned?", "options": ["Six", "Seven", "Eight"], "right": 2}],
+                              "after": ["Rika: Perfect! You've passed the interview.",
+                                        "Rika: The Elite Test is through the door behind me. ...And I'll see you in there."],
+                              "wrong": ["Rika: Hmm, not quite. Take a breath and we'll start again from the top."]},
+    "paldea_rika": {"flag": "pd_rika", "heal": True,   # (the Elite Four, one after another in the Elite Test hall: healed between)
+                    "lines": ["Rika: Surprise! Interviewer, and Elite Four. I'm Rika, and I use Ground types.",
+                              "Rika: Let's dig in!"], "battle": {
+        "name": "Elite Four Rika", "class": "ELITE_FOUR", "sprite": "rika.png", "team": [340, 323, 232, 51, 980],
+        "levels": [57, 57, 57, 57, 58], "tera": [None, None, None, None, "GROUND"], "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Rika: Ha! You kept your footing. Poppy's up next."],
+                     "player_lost": ["Rika: Buried! Come back and dig yourself out."]}}},
+    "paldea_poppy": {"flag": "pd_poppy", "heal": True,
+                     "lines": ["Poppy: Hi hi! I'm Poppy, and I'm in the Elite Four! My Pokemon are Steel types!",
+                               "Poppy: Don't go easy on me just 'cause I'm little!"], "battle": {
+        "name": "Elite Four Poppy", "class": "ELITE_FOUR", "sprite": "poppy.png", "team": [879, 462, 437, 823, 959],
+        "levels": [58, 58, 58, 58, 59], "tera": [None, None, None, None, "STEEL"], "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Poppy: Aww... you're super strong. Larry's next!"],
+                     "player_lost": ["Poppy: Yay, I won! Try again, okay?"]}}},
+    "paldea_larry_e4": {"flag": "pd_larry_e4", "heal": True,
+                        "lines": ["Larry: ...Us again. Yes, I'm Elite Four too. Flying types, this time.",
+                                  "Larry: Overtime's still time. Let's get it done."], "battle": {
+        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 741, 334, 398, 973],
+        "levels": [59, 59, 59, 59, 60], "tera": [None, None, None, None, "FLYING"], "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Larry: Clocking out. Hassel's the last of us."],
+                     "player_lost": ["Larry: Back to work. Come try again."]}}},
+    "paldea_hassel": {"flag": "pd_hassel", "heal": True,
+                      "lines": ["Hassel: I am Hassel - art teacher at the Academy, and last of the Elite Four.",
+                                "Hassel: My Dragon types and I will paint this battle in bold strokes!"], "battle": {
+        "name": "Elite Four Hassel", "class": "ELITE_FOUR", "sprite": "hassel.png", "team": [715, 612, 691, 841, 998],
+        "levels": [60, 60, 60, 60, 61], "tera": [None, None, None, None, "DRAGON"], "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Hassel: A masterpiece... and not mine. You've passed the Elite Test!",
+                                    "Hassel: The Top Champion waits on the roof. Up the north stairs!"],
+                     "player_lost": ["Hassel: An unfinished canvas. Come back and complete it."]}}},
+    "paldea_geeta_champ": {"flag": "pd_geeta_champ", "heal": True,   # (the League's roof court: the Champion Assessment's last battle)
+                           "lines": ["Geeta: So you've come this far. I'm Geeta, chairwoman of the League and Top Champion.",
+                                     "Geeta: This is the final test of your Champion Assessment. Show me everything."], "battle": {
+        "name": "Top Champion Geeta", "class": "CHAMPION", "sprite": "geeta.png", "team": [956, 673, 976, 713, 983, 970],
+        "levels": [61, 61, 61, 61, 61, 62], "tera": [None, None, None, None, None, "ROCK"], "is_boss_battle": True,
+        "rewards": {"balls": 10},
+        "dialogue": {"player_won": ["Geeta: ...Splendid. You've passed your Champion Assessment.",
+                                    "Geeta: From today, you're a Champion of Paldea. Congratulations."],
+                     "player_lost": ["Geeta: Not today. Train well, and come back to the roof."]}}},
+    "paldea_champion": {"lines": ["Geeta: Your name goes on the League's register as a Champion-ranked trainer.",
+                                  "Geeta: Now - someone has been pacing outside the whole time. Let's go down."],
+                        "flag": "pd_champion", "travel": "PALDEA_LEAGUE"},
+    "paldea_nemona_8": {"flag": "pd_nemona_champ", "heal": True,   # (Mesagoza's central plaza by the Center: champion to champion)
+                        "lines": ["Nemona: You came! Champion versus Champion - I've waited for this since the day we met!",
+                                  "Nemona: No holding back. Let's go!"], "battle": {
+        "name": "Champion Nemona", "class": "CHAMPION", "sprite": "nemona.png", "team": [745, 706, 982, 968, 923, 914],
+        "levels": [65, 65, 65, 65, 65, 66],
+        "team_choice": {"906": [745, 706, 982, 968, 923, 914], "909": [745, 706, 982, 968, 923, 908], "912": [745, 706, 982, 968, 923, 911]},
+        "tera_choice": {"906": [None, None, None, None, None, "WATER"], "909": [None, None, None, None, None, "GRASS"], "912": [None, None, None, None, None, "FIRE"]},
+        "is_boss_battle": True, "rewards": {"balls": 10},
+        "dialogue": {"player_won": ["Nemona: That was... the best battle of my whole life. You're amazing!",
+                                    "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"],
+                     "player_lost": ["Nemona: Ha! But that was close. Rematch - right now? Heal up first!"]}}},
+    "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
+                         "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little.",
+                                   "Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."], "battle": {
+        "name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [820, 949, 934, 952, 91, 943],
+        "levels": [58, 61, 62, 60, 59, 63], "tera": [None, None, None, None, None, "DARK"], "is_boss_battle": True,
+        "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Arven: Ha... we lost, buddy. But we fought like ourselves again.",
+                                    "Arven: Here - one of my special sandwiches. You've earned it. Thanks, for real."],
+                     "player_lost": ["Arven: We did it, Mabosstiff! ...Come back anytime for another round."]}}},
+    "paldea_clavell": {"flag": "pd_clive", "heal": True,   # (Clive at the Academy's doors: Clavell, saying he's Cassiopeia)
+                       "lines": ["Clive: Hold it right there! ...Ahem. The game is up.",
+                                 "(He pulls off the wig and glasses - it's Director Clavell!)",
+                                 "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
+                                 "Clavell: If you want the truth, you'll have to beat it out of me."], "battle": {
+        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 130, 855, 591, 911],
+        "levels": [60, 60, 60, 60, 60, 61],
+        "team_choice": {"906": [765, 460, 130, 855, 591, 911], "909": [765, 460, 130, 855, 591, 914], "912": [765, 460, 130, 855, 591, 908]},
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
+                                    "Clavell: The real one wants to meet you - in the schoolyard, tonight."],
+                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_penny": {"flag": "pd_penny", "heal": True,   # (the schoolyard at night: Cassiopeia is Penny)
+                     "lines": ["Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
+                               "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
+                               "Penny: So let's finish it. My Eevee family and me - full power."], "battle": {
+        "name": "Penny", "class": "BOSS", "sprite": "penny.png", "team": [197, 136, 134, 135, 470, 700],
+        "levels": [62, 62, 62, 62, 62, 63], "tera": [None, None, None, None, None, "FAIRY"], "is_boss_battle": True,
+        "rewards": {"balls": 10},
+        "dialogue": {"player_won": ["Penny: ...Yeah. You win. Operation Starfall's over.",
+                                    "Clavell: Then let's talk it all through in my office - all of Team Star together."],
+                     "player_lost": ["Penny: Not good enough. Come back and finish it."]}}},
+    "paldea_star_office": {"flag": "pd_star_office",   # (the Director's office: the squad bosses back together, Penny forgiven)
+                           "lines": ["Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
+                                     "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
+                                     "Clavell: And you - thank you. Operation Starfall is complete."]},
+    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs: Penny pays you back)
+                        "lines": ["Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
+                                  "Penny: If you ever need a hand - with anything - just ask. I owe you."],
+                        "gift_item": {"TM169": 1}},
+})

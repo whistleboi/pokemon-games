@@ -47,6 +47,10 @@ OUTSIDE += tuple(B7_KEYS)
 B8_KEYS = {"SOCARRAT_TRAIL": "PALDEA_SOCARRAT_TRAIL", "CASSEROYA": "PALDEA_CASSEROYA", "NORTH_ONE": "PALDEA_NORTH_ONE"}
 KEYS.update(B8_KEYS)
 OUTSIDE += tuple(B8_KEYS)
+# Batch 9 (paldea-2 12-08): the League's hill (its roof a map of its own, met by the Elite Test hall's stairs only)
+B9_KEYS = {"LEAGUE": "PALDEA_LEAGUE"}
+KEYS.update(B9_KEYS)
+OUTSIDE += tuple(B9_KEYS)
 EXIT_CHARS = "^v<>ghijklqtyz"   # (one per neighbouring map, in the order _seams meets them; the lowercase ones walk_town.MORE_EXIT_CHARS, Batch 2)
 
 
@@ -403,6 +407,9 @@ SO = _base("SOCARRAT_TRAIL")
 CS = _base("CASSEROYA")
 N1 = _base("NORTH_ONE")
 B8 = {"SOCARRAT_TRAIL": SO, "CASSEROYA": CS, "NORTH_ONE": N1}
+# ---- Batch 9 (paldea-2 12-08, paldea2/batch9): the Pokemon League's hill, a_w03 whole
+LG = _base("LEAGUE")
+B9 = {"LEAGUE": LG}
 
 
 
@@ -449,7 +456,7 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                 "ARTAZON": AZ, "SEGIN_BASE": SB, "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS,
                 "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
                 "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7, **B8})
+               **B7, **B8, **B9})
 
 
 
@@ -547,6 +554,7 @@ NEW_MAPS = ("AREA_TWO", "AREA_THREE", "AREA_ONE_EAST", "ARTAZON", "SEGIN_BASE", 
             "MEDALI", "MONTENEVERA", "DALIZAPA", "WEST_THREE", "GLASEADO")
 NEW_MAPS += tuple(B7)   # (Batch 7)
 NEW_MAPS += tuple(B8)   # (Batch 8)
+NEW_MAPS += tuple(B9)   # (Batch 9)
 
 
 def _pocket_seams(maps):
@@ -610,7 +618,7 @@ _pocket_seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO
                "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP,
                "SCHEDAR_BASE": SC, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA,
                "PORTO_MARINADA": PM, "NAVI_BASE": NB, "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-               **B7, **B8})
+               **B7, **B8, **B9})
 
 
 # ================================================================================================================ story
@@ -1651,7 +1659,7 @@ _BY_GEO = {"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": C
            "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
            "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
            "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "DALIZAPA": DZ, "WEST_THREE": W3, "GLASEADO": GL,
-           **B7, **B8}
+           **B7, **B8, **B9}
 for _t in _CONTENT["trainers"]:
     _m = _BY_GEO[_t["map"]]
     _x, _y = _spot(_m, _t["x"], _t["y"])
@@ -2257,12 +2265,132 @@ CS.setdefault("scenes", []).extend([
 _add(CS, *ARVEN_DEN, [
     _ev("Arven", ARVEN, "paldea_dondozo_2", ["pd_dondozo_1", "not:pd_dondozo_2"]),
     _ev("Arven", ARVEN, "paldea_tatsugiri", ["pd_dondozo_2", "not:pd_dondozo"]),
-    _say("Arven", "Arven: All five Herba Mystica. Mabosstiff's back to his old self - I owe you one.", _look=ARVEN,
+    _say("Arven", "Arven: All five Herba Mystica. Mabosstiff's back to his old self - I owe you one.",
+         "Arven: Come find me at the lighthouse on Poco Path sometime. There's something I want to show you.", _look=ARVEN,
          condition=["pd_dondozo"])])
 _add(CS, *TATSU_DEN, [
     _say("Tatsugiri", "Tatsugiri: Tatsu...", _look="mon:978", no_tag=True, condition=["pd_dondozo"])])
 
-for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
+# ---- Batch 9 (paldea-2 12-08, paldea2/batch9/BATCH9_TIP.md): the three finales.
+# Victory Road: the League's hill (a_w03 whole, its Center and Mart), the League's door on the porch -> Rika's interview
+# room (a_pl02: a pick-list quiz, a wrong answer and you start again - Jordan 12-08) -> the Elite Test hall (a_pl11: Rika,
+# Poppy, Larry and Hassel in turn, healed between) -> its north stairs -> the roof (its own small map, cut from the
+# building's top - Jordan 12-08): Geeta. Then down to the front, where Nemona asks for a battle in Mesagoza's plaza.
+# Path of Legends: Arven at the lighthouse lab. Starfall Street: Clive (Clavell) at the Academy's doors, Penny in the
+# schoolyard, the Director's office, Penny's TM169 on the school stairs.
+# Not built (skip list): the night-time schoolyard; the flashbacks; Arven's parent's message in the lab; the dorm-room
+# return after Nemona; Larry's Oricorio is the Baile form, not Pom-Pom.
+RIKA, POPPY, HASSEL = "sheet:pd_rika.png", "sheet:pd_poppy.png", "sheet:pd_hassel.png"
+
+
+def _se_ev(key):
+    from src.world import story_events as _se
+    return json.loads(json.dumps(_se.EVENTS[key]))
+
+
+_letters = iter(LETTERS)
+LEAGUE_DOOR = _door_of("LEAGUE", "LEAGUE_LOBBY")
+_door(LG, *LEAGUE_DOOR, "league", "lobby", _letters)
+LG["labels"] = {"league": "POKEMON LEAGUE"}
+LOBBY = _room("LEAGUE_LOBBY")
+_shut_holes("LEAGUE_LOBBY", LOBBY)   # (three tiles of the back walkway with no floor in the room's scene)
+LOBBY["art"][1][6] = "^"   # (the way to the Elite Test hall: the back walkway, behind Rika's desk)
+LOBBY["exits"]["^"] = "ROOM:elite"
+LOBBY.setdefault("barred", []).append({"tiles": [[6, 1]], "until": {"condition": ["pd_interview"]}, "look": "unseen",
+                                       "lines": ["(The way to the Elite Test is shut. Talk to the interviewer at the desk first.)"]})
+ELITE = _base("LEAGUE_ELITE", room=True)
+_ROOF_STAIRS = []
+for _x in range(len(ELITE["art"][0])):
+    if ELITE["art"][96][_x] in OPEN:   # (the hall's south end: back to the interview room)
+        ELITE["art"][96][_x] = "v"
+    if ELITE["art"][1][_x] in OPEN:    # (its north landing: the stairs up to the roof)
+        ELITE["art"][1][_x] = "^"
+        _ROOF_STAIRS.append([_x, 1])
+ELITE["exits"] = {"v": "ROOM:lobby", "^": "PALDEA_LEAGUE_ROOF"}
+ELITE.setdefault("barred", []).append({"tiles": _ROOF_STAIRS, "until": {"condition": ["pd_hassel"]}, "look": "unseen",
+                                       "lines": ["(The stairs to the roof are shut. Pass the whole Elite Test first!)"]})
+LG["rooms"] = {"lobby": LOBBY, "elite": ELITE}
+_add(LOBBY, 7, 4, [
+    _say("Rika", "Rika: Welcome to the Pokemon League! Come back for your interview once you've all eight Badges.",
+         _look=RIKA, condition=["not:pd_grusha"]),
+    _ev("Rika", RIKA, "paldea_rika_interview", ["pd_grusha", "not:pd_interview"]),
+    _say("Rika", "Rika: The Elite Test's through the back. Go on in!", _look=RIKA, condition=["pd_interview", "not:pd_rika"]),
+    _say("Rika", "Rika: Good luck with the rest of the Elite Test!", _look=RIKA, condition=["pd_rika"])])
+_add(ELITE, 12, 33, [
+    _ev("Rika", RIKA, "paldea_rika", ["not:pd_rika"]),
+    _say("Rika", "Rika: Ground types can't hold you. Poppy's next!", _look=RIKA, condition=["pd_rika"])])
+_add(ELITE, 19, 33, [
+    _say("Poppy", "Poppy: Rika goes first! Then it's my turn!", _look=POPPY, condition=["not:pd_rika"]),
+    _ev("Poppy", POPPY, "paldea_poppy", ["pd_rika", "not:pd_poppy"]),
+    _say("Poppy", "Poppy: You're super duper strong!", _look=POPPY, condition=["pd_poppy"])])
+_add(ELITE, 28, 33, [
+    _say("Larry", "Larry: ...Wait your turn. Poppy's before me.", _look=LARRY, condition=["not:pd_poppy"]),
+    _ev("Larry", LARRY, "paldea_larry_e4", ["pd_poppy", "not:pd_larry_e4"]),
+    _say("Larry", "Larry: That's my shift done.", _look=LARRY, condition=["pd_larry_e4"])])
+_add(ELITE, 35, 33, [
+    _say("Hassel", "Hassel: Patience! I am the final stroke of the Elite Test.", _look=HASSEL, condition=["not:pd_larry_e4"]),
+    _ev("Hassel", HASSEL, "paldea_hassel", ["pd_larry_e4", "not:pd_hassel"]),
+    _say("Hassel", "Hassel: The roof awaits - up the north stairs!", _look=HASSEL, condition=["pd_hassel"])])
+RF = _base("LEAGUE_ROOF")   # (the roof: Geeta's battle court, the Elite Four watching from its edge)
+_RF_OPEN = [(x, y) for y, r in enumerate(RF["art"]) for x, c in enumerate(r) if c in OPEN]
+LEAGUE_ROOF_DOWN = max(_RF_OPEN, key=lambda t: (t[1], -t[0]))   # (the stairs down: the court's south-west tip)
+RF["art"][LEAGUE_ROOF_DOWN[1]][LEAGUE_ROOF_DOWN[0]] = "v"
+RF["exits"]["v"] = "PALDEA_LEAGUE"
+GEETA_ROOF = next((p["x"], p["y"]) for p in GEO["LEAGUE_ROOF"]["people"] if p["name"].endswith("0260_chairman"))
+_add(RF, *GEETA_ROOF, [
+    _ev("Geeta", GEETA, "paldea_geeta_champ", ["pd_hassel", "not:pd_geeta_champ"]),
+    dict(_ev("Geeta", GEETA, "paldea_champion", ["pd_geeta_champ", "not:pd_champion"]),   # (down to the front:
+         event=dict(_se_ev("paldea_champion"), land=[None, LEAGUE_DOOR[0], LEAGUE_DOOR[1] + 1])),   #  below the League's door)
+    _say("Geeta", "Geeta: Congratulations again, Champion.", _look=GEETA, condition=["pd_champion"])])
+for _end, _who, _look, _line in (("ground", "Rika", RIKA, "Rika: Show her what got you past all four of us!"),
+                                 ("steel", "Poppy", POPPY, "Poppy: Go go go! You can do it!"),
+                                 ("fly", "Larry", LARRY, "Larry: ...The Top Champion. Good luck."),
+                                 ("dragon", "Hassel", HASSEL, "Hassel: Paint us a masterpiece!")):
+    _p = next(p for p in GEO["LEAGUE_ROOF"]["people"] if p["name"].endswith("0260_" + _end))
+    _add(RF, _p["x"], _p["y"], _say(_who, _line, _look=_look, condition=["pd_hassel"]))
+_NEM_LG = next((p["x"], p["y"]) for p in GEO["LEAGUE"]["people"] if p["name"] == "event_npc_champ_0270_rival")
+_GEETA_LG = next((p["x"], p["y"]) for p in GEO["LEAGUE"]["people"] if p["name"] == "event_npc_champ_0160_chairman")
+_add(LG, *_GEETA_LG, [
+    _say("Geeta", "Geeta: Welcome to the Pokemon League. Your Champion Assessment starts with an interview inside.",
+         _look=GEETA, condition=["pd_grusha", "not:pd_interview"])])
+_add(LG, *_NEM_LG, [
+    _say("Nemona", "Nemona: This is it - the Pokemon League! Go get 'em! I'll be right here!", _look=NEMONA,
+         condition=["pd_grusha_league", "not:pd_champion"]),
+    {"text": "Nemona", "action": "EVENT", "_look": NEMONA, "condition": ["pd_champion", "not:pd_nemona_ask"], "event": {
+        "lines": ["Nemona: You're a Champion!! I knew it!",
+                  "Nemona: So... now we're both Champions. You know what that means. Our battle - for real this time!",
+                  "Nemona: Meet me in Mesagoza's central plaza, by the Pokemon Center. Don't keep me waiting!"],
+        "flag": "pd_nemona_ask"}},
+    _say("Nemona", "Nemona: Mesagoza's plaza, by the Center! Hurry!", _look=NEMONA, condition=["pd_nemona_ask", "not:pd_nemona_champ"])])
+for _h in [p for p in GEO["LEAGUE"]["points"] if p["kind"] == "counter" and p["name"] in ("pos_talk_kaifuku", "pos_talk_shop")]:
+    _add(LG, _h["x"], _h["y"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE} if "kaifuku" in _h["name"]
+         else {"text": "Shop", "action": "SHOP", "_look": CLERK})
+_NEM_MZ = next((p["x"], p["y"]) for p in GEO["MESAGOZA_PLAZA"]["people"] if p["name"] == "event_npc_champ_0280_rival")
+_add(MZ, *_NEM_MZ, [
+    _ev("Nemona", NEMONA, "paldea_nemona_8", ["pd_nemona_ask", "not:pd_nemona_champ"]),
+    _say("Nemona", "Nemona: Best. Battle. Ever. We're doing that again - soon!", _look=NEMONA, condition=["pd_nemona_champ"])])
+# Path of Legends: Arven's lighthouse lab, once all five Herba Mystica are found
+_add(PP["rooms"]["lighthouse"], 7, 4, [
+    _ev("Arven", ARVEN, "paldea_arven_lab", ["pd_dondozo", "not:path_of_legends_complete"]),
+    _say("Arven", "Arven: Come by anytime. I'll have a sandwich ready.", _look=ARVEN, condition=["path_of_legends_complete"])])
+# Starfall Street: all five Team Star squads beaten
+_STARS = ["pd_giacomo", "pd_mela", "pd_atticus", "pd_ortega", "pd_eri"]
+_add(AC, 47, 60, [_ev("Clive", "sheet:" + sh, "paldea_clavell", _STARS + ["not:pd_clive", c]) for sh, c in CLAVELL] +
+     [_say("Director Clavell", "Clavell: The real Cassiopeia is waiting in the schoolyard. Go!", _look="sheet:" + sh,
+           condition=["pd_clive", "not:pd_penny", c]) for sh, c in CLAVELL])
+YARD = AC["rooms"]["schoolyard"]
+_add(YARD, 59, 54, [
+    _ev("Penny", PENNY, "paldea_penny", ["pd_clive", "not:pd_penny"]),
+    _say("Penny", "Penny: The Director wants all of us in his office.", _look=PENNY, condition=["pd_penny", "not:pd_star_office"])])
+_add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_star_office", ["pd_penny", "not:pd_star_office", c])
+                    for sh, c in CLAVELL])
+_add(AC, 45, 100, [
+    _ev("Penny", PENNY, "paldea_penny_tm", ["pd_star_office", "not:starfall_street_complete"]),
+    _say("Penny", "Penny: See you around, okay?", _look=PENNY, condition=["starfall_street_complete"])])
+for _sc in AC["rooms"]["schoolyard"].get("scenes") or []:
+    _sc.setdefault("cast", [])
+
+for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()) + tuple(B9.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
 MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
         "PALDEA_AREA_ONE_NORTH": AN, "PALDEA_MESAGOZA": MZ, "PALDEA_MESAGOZA_WEST": MW, "PALDEA_MESAGOZA_EAST": ME,
@@ -2275,6 +2403,8 @@ MAPS = {"CABO_POCO": CP, "PALDEA_ROUTE_1": PP, "INLET_GROTTO": IG, "PALDEA_AREA_
         "PALDEA_MEDALI": MD, "PALDEA_MONTENEVERA": MV, "PALDEA_DALIZAPA": DZ, "PALDEA_WEST_THREE": W3, "PALDEA_GLASEADO": GL}
 MAPS.update({B7_KEYS[_k]: _v for _k, _v in B7.items()})   # (Batch 7)
 MAPS.update({B8_KEYS[_k]: _v for _k, _v in B8.items()})   # (Batch 8)
+MAPS.update({B9_KEYS[_k]: _v for _k, _v in B9.items()})   # (Batch 9)
+MAPS["PALDEA_LEAGUE_ROOF"] = RF   # (Batch 9: the roof, its own map)
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
