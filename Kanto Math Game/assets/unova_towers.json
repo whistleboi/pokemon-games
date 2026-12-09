@@ -1262,7 +1262,7 @@
    "boss": {
     "name": "Boss Trainer Abed",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_breeder.png",
     "team": [
      521,
      525,
@@ -3671,7 +3671,7 @@
    "boss": {
     "name": "Boss Trainer Bess",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_breeder_f.png",
     "team": [
      505,
      528,
@@ -5730,7 +5730,7 @@
    "boss": {
     "name": "Boss Trainer Carlen",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ranger_m.png",
     "team": [
      626,
      581,
@@ -7497,7 +7497,7 @@
    "boss": {
     "name": "Boss Trainer Danelle",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ranger_f.png",
     "team": [
      526,
      336,
@@ -9264,7 +9264,7 @@
    "boss": {
     "name": "Boss Trainer Ellas",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_m.png",
     "team": [
      437,
      141,
@@ -11053,7 +11053,7 @@
    "boss": {
     "name": "Boss Trainer Freira",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ace_trainer_f.png",
     "team": [
      474,
      286,
@@ -12999,7 +12999,7 @@
    "boss": {
     "name": "Boss Trainer Gaius",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ace_trainer_m.png",
     "team": [
      130,
      477,
@@ -15499,7 +15499,7 @@
    "boss": {
     "name": "Boss Trainer Harmony",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_f.png",
     "team": [
      392,
      567,
@@ -17900,7 +17900,7 @@
    "boss": {
     "name": "Boss Trainer Ira",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_m.png",
     "team": [
      635,
      144,
@@ -20301,7 +20301,7 @@
    "boss": {
     "name": "Boss Trainer Benga",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_benga.png",
     "team": [
      380,
      149,
@@ -21742,7 +21742,7 @@
    "boss_later": {
     "name": "Boss Trainer Janna",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_f.png",
     "team": [
      245,
      485,
@@ -23079,7 +23079,7 @@
    "boss": {
     "name": "Boss Trainer Abigail",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_breeder_f.png",
     "team": [
      505,
      544,
@@ -25598,7 +25598,7 @@
    "boss": {
     "name": "Boss Trainer Brent",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_breeder.png",
     "team": [
      521,
      603,
@@ -27767,7 +27767,7 @@
    "boss": {
     "name": "Boss Trainer Carleigh",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ranger_f.png",
     "team": [
      508,
      587,
@@ -29638,7 +29638,7 @@
    "boss": {
     "name": "Boss Trainer Daneil",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ranger_m.png",
     "team": [
      560,
      335,
@@ -31509,7 +31509,7 @@
    "boss": {
     "name": "Boss Trainer Elie",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_f.png",
     "team": [
      344,
      139,
@@ -33408,7 +33408,7 @@
    "boss": {
     "name": "Boss Trainer Frederick",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ace_trainer_m.png",
     "team": [
      468,
      214,
@@ -35340,7 +35340,7 @@
    "boss": {
     "name": "Boss Trainer Gail",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_ace_trainer_f.png",
     "team": [
      350,
      473,
@@ -37854,7 +37854,7 @@
    "boss": {
     "name": "Boss Trainer Harmon",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_m.png",
     "team": [
      389,
      59,
@@ -40368,7 +40368,7 @@
    "boss": {
     "name": "Boss Trainer Iria",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_f.png",
     "team": [
      373,
      146,
@@ -42877,7 +42877,7 @@
    "boss": {
     "name": "Boss Trainer Benga",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_benga.png",
     "team": [
      381,
      445,
@@ -44396,7 +44396,7 @@
    "boss_later": {
     "name": "Boss Trainer Jariel",
     "class": "BOSS_TRAINER",
-    "sprite": "boss_trainer.png",
+    "sprite": "b2_veteran_m.png",
     "team": [
      145,
      488,
