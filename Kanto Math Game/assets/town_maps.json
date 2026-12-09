@@ -2633571,7 +2633571,7 @@
         "Gran: Hop dreams of beating his brother one day. He's got a long way to go!"
        ]
       },
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:g5_hops_gran.png"
      }
     ],
     "edge_to": {},
@@ -2674930,7 +2674930,7 @@
     "text": "Cara Liss",
     "action": "NPC",
     "target": "fossil_lab",
-    "_look": "sheet:kx_scientist_f.png"
+    "_look": "sheet:g5_cara_liss.png"
    },
    {
     "text": "Backpacker",
@@ -2717099,7 +2717099,7 @@
      {
       "text": "Peonia",
       "action": "EVENT",
-      "_look": "sheet:kx_punk_f.png",
+      "_look": "sheet:g5_peonia.png",
       "event": {
        "lines": [],
        "world": "max_lair",
@@ -2717218,7 +2717218,7 @@
       "flag": "gl_ct_peonia",
       "cast": [
        {
-        "sheet": "kx_punk_f.png",
+        "sheet": "g5_peonia.png",
         "from": [
          4,
          13
