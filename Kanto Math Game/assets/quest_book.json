@@ -981,6 +981,10 @@
       {"mission": "paldea_m31", "title": "The Way Home", "say": "Arven at the Zero Gate, and a long lift down into the crater."},
       {"mission": "paldea_m32", "title": "Area Zero", "say": "Four research stations, strange Pokemon at each, and an old book."},
       {"mission": "paldea_m33", "title": "The Zero Lab", "say": "The Zero Lab, the Professor, the other dragon, and the way back home."}
+    ]},
+    {"title": "The Academy Ace Tournament", "chapters": [
+      {"mission": "paldea_m34", "title": "Gym Inspections", "say": "Eight Gym Leaders on their own courts, all over again, and Nemona with news on the front steps."},
+      {"mission": "paldea_m35", "title": "The Academy Ace Tournament", "say": "Four of Paldea's best, back to back, for the title of Academy Ace."}
     ]}
   ]
 }
