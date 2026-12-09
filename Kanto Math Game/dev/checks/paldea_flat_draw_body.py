@@ -1,7 +1,7 @@
 # Paldea's whole-area maps drawn flat (12-09, the hub: dungeon_kanto's every-region loop segfaulted on PALDEA_AREA_TWO -
 # its whole flat picture, 514 x 512 tiles at 56 px, is 3 GB). With no live 3D (the checks, a card without it) a map past
-# DungeonState.BIG_MAP draws a window of its picture around the view, never the whole. Lean: open, draw, walk the
-# camera far, draw again; every Paldea map past BIG_MAP. Glue after harness_head.py:
+# DungeonState.BIG_MAP draws a window of its picture around the view, never the whole. Lean: every map past BIG_MAP
+# counted, three drawn (one code path; Checks 12-09): open, draw, walk the camera far, draw again. Glue after harness_head.py:
 #   bash dev/checks/run.sh paldea_flat_draw
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 g.dungeon_routes = True
@@ -18,7 +18,9 @@ for _k in _prog:
         _big.append(_k)
 check(len(_big) >= 20 and "PALDEA_AREA_TWO" in _big, f"Paldea's whole-area maps past BIG_MAP found ({len(_big)})")
 _bad = []
-for _a in _big:
+_draw = [a for a in ("PALDEA_AREA_TWO", "PALDEA_GLASEADO_NORTH", "PALDEA_EAST_ONE") if a in _big]
+check(len(_draw) == 3, "Area Two, Glaseado's north (the widest) and East One among them")
+for _a in _draw:
     try:
         story.badges.setdefault("PALDEA", [])
         _p = kanto(_a, came=None)
