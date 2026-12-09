@@ -77,6 +77,62 @@ _d4 = [shown_opt(st, lambda c, i=i: ((c.get("event") or {}).get("legend") or {})
 check(on and all(x[1] is not None and not x[2] for x in _d4),
       f"{_pl[0]} prowls by the Zero Lab's door; the four Blueberry Paradox legends stay away")
 lap("Area Zero")
+
+print("71) Tera Raids: Galar's dens with Scarlet's own tables - a few crystals on each wild area, each its own raid; stars by progress, 6 after the Ace Tournament; the boss Terastallized")
+_MR = g.loader.area_data.get("MAX_RAID") or {}
+check(sorted(_MR.get("dens") or {}) == list("123456") and (_MR.get("levels") or {}) == {"1": 12, "2": 20, "3": 35, "4": 45, "5": 75, "6": 90}
+      and set(_MR["version_dens"]["SCARLET"]["6"]) != set(_MR["version_dens"]["VIOLET"]["6"]),
+      "Scarlet's raid tables: 1-6 stars, its levels (12-90), each version its own")
+RK = "PALDEA_AREA_TWO"
+from src.states.overworld.route import PlayState as _PS
+
+
+def route(area, came="PALDEA_MESAGOZA"):   # (a wild area as play opens it: the route walker, where the raids are)
+    story.current_area_key, story.last_area_key = area, came
+    g.change_state(_PS(g)); settle(40)
+    return g.current_state
+
+
+st = route(RK)
+_movers = (getattr(getattr(st, "run", None), "floor", None) and st.run.floor.movers) or []
+_cr = [m.payload for m in _movers if isinstance(m.payload, dict) and m.payload.get("action") == "MAX_RAID"]
+check(len(_cr) >= 2, f"a few Tera Raid crystals stand on Area Two ({len(_cr)}, {type(st).__name__})")
+if len(_cr) >= 2:
+    _ra, _rb = st.roll_raid(_cr[0]), st.roll_raid(_cr[1])
+    check(_ra and _rb and st.roll_raid(_cr[0]) is _ra and st.roll_raid(_cr[1]) is _rb, f"each crystal keeps its own raid till it's fought ({_ra}, {_rb})")
+_badges = story.badges.get("PALDEA", [])
+_keep = {f: flags.get(f) for f in ("pd_ace_won", "beat_paldea_champion")}
+_stars = {}
+for _lab, _set, _bd in (("new", {"pd_ace_won": False, "beat_paldea_champion": False}, []),
+                        ("champion", {"pd_ace_won": False, "beat_paldea_champion": True}, _badges),
+                        ("ace", {"pd_ace_won": True, "beat_paldea_champion": True}, _badges)):
+    flags.update(_set); story.badges["PALDEA"] = list(_bd)
+    _stars[_lab] = {st._roll_raid_star() for _ in range(400)}
+flags.update(_keep); story.badges["PALDEA"] = _badges
+check(_stars["new"] <= {1, 2} and _stars["champion"] == {3, 4, 5} and 6 in _stars["ace"],
+      f"stars by progress: 1-2 at the start, 3-5 after the Champion, 6 after the Ace Tournament {_stars}")
+if _cr:
+    _m0 = next(m for m in _movers if m.payload is _cr[0])
+    _f = st.run.floor
+    st.run.player = next(((_m0.x + dx, _m0.y + dy) for dy in (3, 4, 2, -3) for dx in (0, 1, -1) if _f.walkable(_m0.x + dx, _m0.y + dy)),
+                         st.run.player); settle(20)
+    shot("p20_tera_crystals")
+    said.clear(); st.action_max_raid(_cr[0])
+    cur = until(("WildBattleState",), 600)
+    b = getattr(cur, "next_state", None) or cur
+    _o = getattr(b, "opponent_pokemon", None)
+    _lv = _o is not None and int(_o.level) == int(_MR["levels"][str(_o.raid_star)])
+    from src.pokemon import forms as _forms
+    check(type(b).__name__ == "WildBattleState" and _o is not None and _lv and getattr(_o, "tera_type", None)
+          and getattr(_o, "_story_tera", False) and not _forms.is_dynamax(_o) and len(getattr(b, "raid_allies", None) or []) == 3,
+          f"a Tera Raid: {_o and (_o.id, getattr(_o, 'raid_star', None), _o.level, getattr(_o, 'tera_type', None))}, three trainers join, not Dynamaxed {said[-2:]}")
+    if type(b).__name__ == "WildBattleState":
+        settle(90)
+        check(getattr(_o, "_tera_types", None) is not None, f"it Terastallizes as it comes out ({_o.types})")
+        shot("p20_tera_raid")
+        b.player_won = True; b.exit_battle(); settle(300)
+    check(st.roll_raid(_cr[0]) is not None, "the crystal raises a new raid after")
+lap("Tera Raids")
 gs_write_save(20)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

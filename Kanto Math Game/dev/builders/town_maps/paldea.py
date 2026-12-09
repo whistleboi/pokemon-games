@@ -2892,6 +2892,41 @@ for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's
         + ["not:pd_ruin_legends_caught"], "flag": "pd_ruin_legends_caught", "cast": [],
         "call": ["(Wo-Chien, Chien-Pao, Ting-Lu and Chi-Yu: all four Treasures of Ruin are with you now.)"]})
 
+# ---- Batch 11 part D (paldea-2 12-09, Jordan's "reuse Galar's dens"): Tera Raid crystals. Galar's Max Raid den (action
+# MAX_RAID: its next raid Pokemon stands on the map, jumbo; route_encounters.roll_raid / action_max_raid) with Paldea's
+# own tables in the area data's MAX_RAID (Scarlet's raid tables, its star odds by progress, 6 stars after the Ace
+# Tournament; the boss Terastallized; caught after the win). The game sets its crystals down at run time, so a few
+# stand spread over each wild area (by its size), from the Tera Orb on (pd_tera_orb). No crystals in towns, bases,
+# caves, the seas or Area Zero.
+RAID_AREAS = ("POCO_PATH", "AREA_ONE_ROAD", "AREA_ONE_NORTH", "AREA_ONE_EAST", "AREA_TWO", "AREA_THREE", "AREA_FOUR",
+              "AREA_FIVE", "SOUTH_SIX", "WEST_ONE_NORTH", "WEST_ONE_SOUTH", "WEST_TWO", "WEST_THREE", "EAST_ONE",
+              "EAST_TWO", "EAST_THREE", "TAGTREE", "ASADO_DESERT", "GLASEADO", "GLASEADO_NORTH", "NORTH_ONE",
+              "NORTH_TWO", "NORTH_THREE", "SOCARRAT_TRAIL", "CASSEROYA")
+RAID_CRYSTALS = {}   # (map key -> its crystals' tiles)
+
+
+def _crystal_spots(m, k):
+    """k open tiles spread as far apart as they go (farthest point first, from the open ground's middle)."""
+    art = m["art"]
+    cand = [(x, y) for y in range(2, len(art) - 2, 3) for x in range(2, len(art[0]) - 2, 3) if art[y][x] in OPEN]
+    if not cand:
+        return []
+    cx, cy = sum(x for x, _ in cand) / len(cand), sum(y for _, y in cand) / len(cand)
+    got = [min(cand, key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)]
+    while len(got) < k:
+        got.append(max(cand, key=lambda t: min(abs(t[0] - a) + abs(t[1] - b) for a, b in got)))
+    return got
+
+
+for _key in RAID_AREAS:
+    _m = MAPS[KEYS[_key]]   # (geo key -> its map: POCO_PATH is PALDEA_ROUTE_1)
+    _n = sum(r.count(".") for r in _m["art"])
+    _k = 2 if _n < 6000 else 3 if _n < 20000 else 4
+    RAID_CRYSTALS[_key] = []
+    for _x, _y in _crystal_spots(_m, _k):
+        _add(_m, _x, _y, {"text": "Tera Raid Crystal", "action": "MAX_RAID", "no_tag": True, "condition": ["pd_tera_orb"]})
+        RAID_CRYSTALS[_key].append((_x, _y))
+
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
