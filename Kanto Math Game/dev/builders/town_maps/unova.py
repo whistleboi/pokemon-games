@@ -13302,7 +13302,7 @@ _PBC_CENTER = room(1, {4: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"te
                        3: _say("Clerk  ", "The counter on the left sells everyday items."),
                        7: _say("Woman by the PC", "People come to Black City from all over. Some get rich. Some just leave."),
                        9: _say("Man by the bench", "I came to Black City with nothing. Now I've got a little less than nothing!"),
-                       8: _say("Girl by the bench", "My Pokemon and I are saving up for something from the Market!")},
+                       8: _say("Harlequin by the bench", "My Pokemon and I are saving up for something from the Market!")},
                    {}, (42, 37), extra_people=[(2, 13, PAST_HOME)])   # (two years ago: no Medal Rally; the C-Gear trainer home)
 _PBC_CENTER["title"] = "Pokémon Center"
 _PBC_HOUSE = room(2, {0: _say("Man", "Making money's fine! Just make it the honest way."),
