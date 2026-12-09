@@ -16,6 +16,9 @@ Every sheet made here is named g5_<who>.png (dungeon.SET_ADULT draws a g5_ adult
   g5_honey.png, g5_hops_mum.png, g5_hops_grandad.png, g5_ball_guy.png
                                - Galar's Honey, Hop's mum and grandad, the Ball Guy, Jordan's own Gemini sheets
                                  (sources/galar/gemini_<who>.png, 12-08)
+  g5_hops_gran.png, g5_cara_liss.png, g5_peonia.png
+                               - Galar's Hop's gran, Cara Liss and Peonia, Jordan's own Gemini sheets
+                                 (sources/galar/gemini_<who>.png, 12-09)
 """
 import os
 import sys
@@ -37,7 +40,10 @@ SHEETS = {"g5_james.png": ("kanto_gemini", "gemini_james.png"),
           "g5_honey.png": ("galar", "gemini_honey.png"),
           "g5_hops_mum.png": ("galar", "gemini_hops_mum.png"),
           "g5_hops_grandad.png": ("galar", "gemini_hops_grandad.png"),
-          "g5_ball_guy.png": ("galar", "gemini_ball_guy.png")}
+          "g5_ball_guy.png": ("galar", "gemini_ball_guy.png"),
+          "g5_hops_gran.png": ("galar", "gemini_hops_gran.png"),
+          "g5_cara_liss.png": ("galar", "gemini_cara_liss.png"),
+          "g5_peonia.png": ("galar", "gemini_peonia.png")}
 
 
 def _mask(cell, dark=95, gap=3):
