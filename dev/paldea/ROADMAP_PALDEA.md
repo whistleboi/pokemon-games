@@ -250,7 +250,7 @@ give it; a later batch never needs a place built after it. Area names are the fi
   interview (wrong = start again), the Elite Four in turn, Geeta on the roof (pd_champion; beat_paldea_champion, the region-finished flag, waits for Batch 10's ending), Nemona's challenge
   at the front and her battle in Mesagoza's plaza. Arven at the lighthouse sets path_of_legends_complete; Clive/Clavell
   at the Academy, Penny in the schoolyard, the office, TM169 on the stairs set starfall_street_complete. Checks:
-  paldea_story_17 (maps, interview), _18 (Elite Four, Geeta, Nemona), _19 (Arven, Starfall Street).
+  paldea_story_17 (all of it, one part: region-checks 12-08).
   **Places (Batch 9):** PALDEA_LEAGUE (rooms lobby, elite), PALDEA_LEAGUE_ROOF. **Left out:** night time, flashbacks,
   the dorm return, Arven's lab message; SKIPPED_TO_VERIFY "Batch 9" sections.
 - **Batch 10 - The Way Home:** Zero Gate, Area Zero's descent (Research Stations No. 1-4 with Nemona, Arven, Penny), the
