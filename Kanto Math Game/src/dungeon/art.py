@@ -2338,7 +2338,7 @@ def under_bridge(spans, frm, to, deck):
     return (d != spans[ft]) if d != (0, 0) else not deck
 
 
-def bridge_over(screen, spans, rects, origin, tile, base=None):
+def bridge_over(screen, spans, rects, origin, tile, base=None, base_at=(0, 0)):
     """Passing under a bridge (11-18): draw the bridge again over every bridge tile these figures overlap. Only the tile
     at your feet was redrawn, so under a wide bridge (Sinnoh's Cycling Road) your head, in the tile above, and your
     Pokemon behind you showed on top of the deck. rects: the figures' image rects; origin: the map's (x, y) on screen;
@@ -2352,7 +2352,7 @@ def bridge_over(screen, spans, rects, origin, tile, base=None):
                 if t in spans and t not in done:
                     done.add(t)
                     if base is not None:
-                        screen.blit(base, (ox + tx * tile, oy + ty * tile), pygame.Rect(tx * tile, ty * tile, tile, tile))
+                        screen.blit(base, (ox + tx * tile, oy + ty * tile), pygame.Rect((tx - base_at[0]) * tile, (ty - base_at[1]) * tile, tile, tile))   # (base_at: base's top-left tile, a window of a big map)
                     else:
                         bridge(screen, pygame.Rect(ox + tx * tile, oy + ty * tile, tile, tile), "|" if spans[t] == (0, 1) else ";")
 

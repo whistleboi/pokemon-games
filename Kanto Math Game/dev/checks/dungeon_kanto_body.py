@@ -91,7 +91,8 @@ for _a in _all:
         _af = ((_dg.recipe_for(g, _a).get("art") or {}).get("floors") or [])
         if (_af and _af[_p.run.index].get("parts")) or (_dg.recipe_for(g, _a).get("art") or {}).get("parts") or (_dg.recipe_for(g, _a).get("art") or {}).get("split"):  # (in parts, Rock Tunnel's 1F: each from its own ladder; Route 42: each from its own way out)
             for _t in list(_f.exits):
-                _reach = {**_reach, **_reach_of(_f, _t)}
+                if _t not in _reach:   # (12-09: a way out already reached adds nothing - Paldea's whole-area maps, 300k tiles and dozens of ways out, timed the suite out)
+                    _reach = {**_reach, **_reach_of(_f, _t)}
         for _t in getattr(_f, "deep", ()):  # (deep sea: come up into it from the seabed by Dive: Route 124's rocky northern waters)
             if _t not in _reach:
                 _reach = {**_reach, **_reach_of(_f, _t)}

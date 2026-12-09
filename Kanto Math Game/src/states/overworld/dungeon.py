@@ -5151,8 +5151,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
                 self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
                 self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
+                _r0 = own_roofs or m.get("roofs") or {}
+                def _win(x0, y0, w, h, _g=grid, _b=m.get("buildings", {}), _r0=_r0, _t=own or m.get("theme")):   # (12-09: the flat view draws such a map a window at a time -
+                    r = dict(_r0)                                                                                    #  its whole picture, 3 GB, crashed pygame: dungeon_kanto, PALDEA_AREA_TWO)
+                    if isinstance(r.get("_picture"), dict):
+                        pc = dict(r["_picture"]); a0 = pc.get("at") or [0, 0]
+                        pc["at"] = [a0[0] + x0, a0[1] + y0]; r["_picture"] = pc
+                    return _art.surface([row[x0:x0 + w] for row in _g[y0:y0 + h]], _b, TILE, r or None, _t)
+                self.__dict__["_floor_win"], self.__dict__["_floor_chunk"] = _win, None
             else:
                 self._floor_surf = _make()
+                self.__dict__.pop("_floor_win", None)
             self._floor_index = self.run.index
             _roofs = own_roofs or m.get("roofs") or {}
             self._live_roofs, self._live_grid, self._live_map = _roofs, grid, m   # (the live 3D camera's: dungeon_live.py)
@@ -5250,13 +5259,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self._floor_stale():
             self._render_floor()
         W, top = self.game.width, Utils.get_full_dialogue_rect(self.game).top
-        mw, mh = self._floor_surf.get_size()
+        mw, mh = self.run.floor.w * TILE, self.run.floor.h * TILE
         cx, cy = self.run.player[0] * TILE + TILE / 2, self.run.player[1] * TILE + TILE / 2
         cx = mw / 2 if mw <= W else min(max(cx, W / 2), mw - W / 2)
         cy = mh / 2 if mh <= top else min(max(cy, top / 2), mh - top / 2)
         out = pygame.Surface((W, top))
         out.fill((10, 14, 24))
-        out.blit(self._floor_surf, (int(W / 2 - cx), int(top / 2 - cy)))
+        self._floor_blit(out, int(W / 2 - cx), int(top / 2 - cy), out.get_rect())
         return out
 
     def _sprite(self, key, make):
@@ -5792,6 +5801,31 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     BIG_MAP = 300   # (tiles a side past which a map's flat picture waits until it is drawn: _floor_surf)
 
+    def _floor_part(self, need):
+        """(picture, its top-left tile) covering need (a Rect of map px): the whole floor, or for a map past BIG_MAP drawn
+        flat (no live 3D: the checks, a card without it) a window of it around need, redrawn when need leaves it (12-09)."""
+        win = self.__dict__.get("_floor_win")
+        if win is None or self.__dict__.get("_floor_surf") is not None:
+            return self._floor_surf, (0, 0)
+        f, pad = self.run.floor, 12
+        tx0, ty0 = max(0, need.left // TILE), max(0, need.top // TILE)
+        tx1, ty1 = min(f.w, need.right // TILE + 1), min(f.h, need.bottom // TILE + 1)
+        ch = self.__dict__.get("_floor_chunk")
+        if ch and ch[1] == self.run.index and ch[2][0] <= tx0 and ch[2][1] <= ty0 and tx1 <= ch[2][2] and ty1 <= ch[2][3]:
+            return ch[0], ch[2][:2]
+        x0, y0 = max(0, tx0 - pad), max(0, ty0 - pad)
+        x1, y1 = min(f.w, max(tx1, tx0 + 1) + pad), min(f.h, max(ty1, ty0 + 1) + pad)
+        img = win(x0, y0, x1 - x0, y1 - y0)
+        self.__dict__["_floor_chunk"] = (img, self.run.index, (x0, y0, x1, y1))
+        return img, (x0, y0)
+
+    def _floor_blit(self, target, ox, oy, area):
+        """The floor's picture onto target, the map's top-left at (ox, oy), as much as area (a Rect of target) shows."""
+        img, (bx, by) = self._floor_part(pygame.Rect(area.x - ox, area.y - oy, area.w, area.h))
+        if img is not None:
+            target.blit(img, (ox + bx * TILE, oy + by * TILE))
+
+
     @property
     def _floor_surf(self):
         img = self.__dict__.get("_floor_surf")
@@ -5928,7 +5962,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if c3:
             c3.draw_ground(screen, ox, oy)
         else:
-            screen.blit(self._floor_surf, (ox, oy))
+            self._floor_blit(screen, ox, oy, view)
         x0, y0 = max(0, (view.x - ox) // TILE - 1), max(0, (view.y - oy) // TILE - 1)
         x1, y1 = min(f.w, (view.right - ox) // TILE + 2), min(f.h, (view.bottom - oy) // TILE + 2)
         if c3:   # (raised ground is drawn higher: tiles further down the map can show at the top of the frame)
@@ -6383,7 +6417,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         _under.append(_rect)
                 elif _art.under_bridge(spans, _ft[0], _ft[1], self.run.deck):
                     _under.append(_rect)
-            _art.bridge_over(screen, spans, _under, (ox, oy), TILE, getattr(self, "_floor_surf", None))
+            _fb, _fat = self._floor_part(pygame.Rect(view.x - ox, view.y - oy, view.w, view.h))
+            _art.bridge_over(screen, spans, _under, (ox, oy), TILE, _fb, _fat)
         for img, (bx, by) in self._overheads():  # (what passes over your head: you walk under it, out of view)
             screen.blit(img, (ox + bx, oy + by))
         if self._here_art().get("platforms"):   # (Citadark's platforms over the lava: above the map's top layer, you over them)
