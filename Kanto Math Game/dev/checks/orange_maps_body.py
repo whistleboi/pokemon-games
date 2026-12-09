@@ -1697,11 +1697,12 @@ check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out o
 
 # ---------------------------------------------------------------- 34. classes 5.7 never draws walk as Black 2's own (12-08, Jordan)
 # Rule in kanto_handoff/standin_sprites/README.md: a basic class with no sheet of the region's own uses Black 2's
-# class sheet. Ace Trainer M/F, Scientist, Beauty; PokeManiac, the woman grunt and Gamer have no Black 2 class.
+# class sheet; then Gen 4 (12-08 later): the woman grunt walks as HGSS's hg_rocketw, the PokeManiac as FireRed's own fr_52
+# (5.7 is a FireRed hack, so FireRed's sheet comes first).
 _dsp = json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
 _b2 = {"fr_cooltrainer_m.png": "b2_c30.png", "fr_cooltrainer_f.png": "b2_c31.png", "fr_scientist.png": "b2_c73.png",
-       "fr_beauty.png": "b2_c303.png"}
+       "fr_beauty.png": "b2_c303.png", "fr_team_rocket_f.png": "hg_rocketw.png", "fr_pokemaniac.png": "fr_52.png"}
 check(all(_dsp.get(_k) == _v and os.path.exists(os.path.join("assets", "dungeon", "characters", _v)) for _k, _v in _b2.items()),
-      f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets ({ {_k: _dsp.get(_k) for _k in _b2} })")
+      f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets, the woman grunt with HGSS's, the PokeManiac with FireRed's ({ {_k: _dsp.get(_k) for _k in _b2} })")
 
 print(f"##### {len(fails)} failures")
