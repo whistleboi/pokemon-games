@@ -2739462,7 +2739462,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "event": {
       "flag": "pd_star_1",
       "battle": {
@@ -2739502,7 +2739502,7 @@
        "Grunt: Ugh. Whatever."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_star_1",
       "not:pd_star_2"
@@ -2739518,7 +2739518,7 @@
        "Grunt: Oi! Back off, new kid - this is Team Star business!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "not:pd_tera_orb"
      ]
@@ -2739526,7 +2739526,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "event": {
       "flag": "pd_star_2",
       "battle": {
@@ -2739965,7 +2739965,7 @@
         "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like."
        ]
       },
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:g5_jacq.png",
       "condition": [
        "pd_homeroom"
       ]
@@ -2740042,7 +2740042,7 @@
       "flag": "pd_homeroom",
       "cast": [
        {
-        "sheet": "b2_c73.png",
+        "sheet": "g5_jacq.png",
         "from": [
          14,
          6
@@ -2764502,7 +2764502,7 @@
        "Grunt: This is the Segin Squad's base. Team Star business - beat it!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2764510,7 +2764510,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_segin_barrage"
@@ -2764665,7 +2764665,7 @@
        "Grunt: Our boss... he's really calling it quits?"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_segin_barrage"
      ]
@@ -2764812,7 +2764812,7 @@
        "Grunt: This is the Segin Squad's base. Team Star business - beat it!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2764820,7 +2764820,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_segin_barrage"
@@ -2764975,7 +2764975,7 @@
        "Grunt: Our boss... he's really calling it quits?"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_segin_barrage"
      ]
@@ -2797540,7 +2797540,7 @@
        "Grunt: This is the Schedar Squad's base. Get lost before you get burned!"
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2797548,7 +2797548,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_schedar_barrage"
@@ -2797703,7 +2797703,7 @@
        "Grunt: Boss Mela lost? ...Wow."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_schedar_barrage"
      ]
@@ -2797734,7 +2797734,7 @@
        "Grunt: This is the Schedar Squad's base. Get lost before you get burned!"
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2797742,7 +2797742,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_schedar_barrage"
@@ -2797897,7 +2797897,7 @@
        "Grunt: Boss Mela lost? ...Wow."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_schedar_barrage"
      ]
@@ -2827259,7 +2827259,7 @@
        "Grunt: Get past Youssef first, if you can!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "not:pd_youssef"
      ]
@@ -2827267,7 +2827267,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_youssef",
       "not:pd_navi_barrage"
@@ -2827422,7 +2827422,7 @@
        "Grunt: Boss Atticus lost? ...No way."
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_navi_barrage"
      ]
@@ -2844844,7 +2844844,7 @@
       {
        "text": "Mr. Jacq",
        "action": "EVENT",
-       "_look": "sheet:kx_scientist_m.png",
+       "_look": "sheet:g5_jacq.png",
        "event": {
         "flag": "pd_jacq_egg",
         "lines": [
@@ -2844869,7 +2844869,7 @@
          "Mr. Jacq: Give that Lucky Egg to a Pokemon you want to train up!"
         ]
        },
-       "_look": "sheet:kx_scientist_m.png",
+       "_look": "sheet:g5_jacq.png",
        "condition": [
         "pd_jacq_egg",
         "not:pd_ryme"
@@ -2861389,7 +2861389,7 @@
        "Dendra: Hi! I run Tulip's Emotional Spectrum Practice. Sign up at the Gym first!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "not:pd_tulip_signup"
      ]
@@ -2861397,7 +2861397,7 @@
     {
      "text": "Dendra",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip_signup",
       "not:pd_tulip_1"
@@ -2861474,7 +2861474,7 @@
        "Dendra: Gym Trainer Emily's waiting just beside me!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip_1",
       "not:pd_tulip_2"
@@ -2861483,7 +2861483,7 @@
     {
      "text": "Dendra",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip_2",
       "not:pd_tulip_3"
@@ -2861570,7 +2861570,7 @@
        "Dendra: Gym Trainer Rafael's next!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip_3",
       "not:pd_tulip_4"
@@ -2861584,7 +2861584,7 @@
        "Dendra: You passed! Tulip's at the observatory, west of the Gym."
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip_4",
       "not:pd_tulip"
@@ -2861598,7 +2861598,7 @@
        "Dendra: Your feelings were so bright today!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:g5_dendra.png",
      "condition": [
       "pd_tulip"
      ]
@@ -2863811,7 +2863811,7 @@
        "Grunt: This is the Ruchbah Squad's base. Scram!"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2863819,7 +2863819,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_ruchbah_barrage"
@@ -2863974,7 +2863974,7 @@
        "Grunt: Boss Ortega lost? ...Seriously?"
       ]
      },
-     "_look": "sheet:kx_punk_m.png",
+     "_look": "sheet:g5_star_grunt_m.png",
      "condition": [
       "pd_ruchbah_barrage"
      ]
@@ -2864358,7 +2864358,7 @@
        "Grunt: This is the Caph Squad's base. Turn around!"
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2864366,7 +2864366,7 @@
     {
      "text": "Team Star Grunt",
      "action": "EVENT",
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_cassiopeia_1",
       "not:pd_caph_barrage"
@@ -2864521,7 +2864521,7 @@
        "Grunt: Boss Eri lost? ...I can't believe it."
       ]
      },
-     "_look": "sheet:kx_punk_f.png",
+     "_look": "sheet:g5_star_grunt_f.png",
      "condition": [
       "pd_caph_barrage"
      ]
