@@ -1,7 +1,7 @@
 """Zisu's walking sheet (12-01, Jordan: "give 16 red hair and a large ponytail for zisu"): sheet 16 of his DeviantArt
 saves in sources/hisui (dm1uv51-302f..., a young woman in orange) with her hair turned red and a big ponytail drawn on
 - behind her head when she faces left or right, down her back when she faces away (hidden when she faces you). Writes
-assets/dungeon/characters/hi_zisu.png (the 64 px cells kept). Run by dev/builders/hisui_people.py.
+assets/dungeon/characters/hisui/hi_zisu.png (the 64 px cells kept). Run by dev/builders/hisui_people.py.
 
     python dev/builders/hisui_zisu.py
 """
