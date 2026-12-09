@@ -175,5 +175,21 @@ for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json")
             _gone.add((_n, _sh))
 check(not _none, f"every Orre trainer walks in a sheet, none a flat battle picture {sorted(_none)[:6]}")
 check(not _gone, f"and every Orre trainer's sheet is there {sorted(_gone)[:6]}")
+# (12-08: a trainer standing in a walked town is drawn by its figure ("AREA:Name"), else as a plain townsperson - the
+# 21 met in Pyrite, Agate and the Snagem Hideout had none; and the basic classes on Gen 5/Gen 4 sheets, Jordan 12-08,
+# kanto_handoff/standin_sprites/orre.md)
+_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_plain = []
+for _a in orre:
+    _m = _tm.get(_a) or {}
+    for _fl in [_m] + [r for r in (_m.get("rooms") or {}).values() if isinstance(r, dict)] + [r for r in (_m.get("floors") or []) if isinstance(r, dict)]:
+        for _pp in _fl.get("people") or []:
+            if isinstance(_pp, dict) and any(isinstance(s, dict) and s.get("battle") for s in ((_pp.get("event") or {}).get("stages") or [])):
+                if not ((_ds.get("figures") or {}).get(f"{_a}:{_pp.get('text')}") or {}).get("sheet"):
+                    _plain.append(f"{_a}:{_pp.get('text')}")
+check(not _plain, f"every trainer standing in a walked Orre town has their own sheet, not a townsperson's {_plain[:4]}")
+check(_tor.get("orre_xd_researcher.png") == "b2_c73.png" and _tor.get("orre_xd_worker.png") == "b2_c67.png"
+      and _tor.get("orre_matron.png") == "pt_oldwoman1.png" and _tor.get("orre_roller_boy_kaib.png") == "pt_boy1.png",
+      "basic classes with no Orre sheet walk on Black 2's or Gen 4's (Researcher, Worker, Matron, Roller Boy...)")
 
 print(f"##### {fails} failures")

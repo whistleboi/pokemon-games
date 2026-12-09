@@ -9,6 +9,10 @@ people stand (b2_c10.png).
 Every sheet made here is named g5_<who>.png (dungeon.SET_ADULT draws a g5_ adult PERSON_H tall). Sheets made here (python dev/builders/gemini_gen5.py writes them all):
   g5_james.png, g5_jessie.png  - Kanto / Sevii's Jessie and James, Jordan's own Gemini sheets
                                  (sources/kanto_gemini/gemini_james.png, gemini_jessie.png)
+  g5_rust_grunt_m.png, g5_rust_grunt_f.png, g5_rintaro.png, g5_alain.png
+                               - Kalos's Rust Syndicate grunts (man, woman), Waiter Rintaro and Alain, Jordan's own
+                                 Gemini sheets (sources/kalos/gemini/gemini_batch1_1..4)
+  g5_marina.png                - Orange's Marina (Route 57), Jordan's own Gemini sheet (sources/orange_gemini/gemini_marina.png)
 """
 import os
 import sys
@@ -21,7 +25,12 @@ import galar_people as gp   # noqa: E402  (the backdrop lifter's helpers)
 FW, FH, FEET, HEIGHT = 32, 48, 46, 28   # (28: Black 2's adult, as dungeon.SET_ADULT sizes g5_ sheets)
 
 SHEETS = {"g5_james.png": ("kanto_gemini", "gemini_james.png"),
-          "g5_jessie.png": ("kanto_gemini", "gemini_jessie.png")}
+          "g5_jessie.png": ("kanto_gemini", "gemini_jessie.png"),
+          "g5_rust_grunt_m.png": ("kalos/gemini", "gemini_batch1_1_rust_grunt_m.png"),
+          "g5_rust_grunt_f.png": ("kalos/gemini", "gemini_batch1_2_rust_grunt_f.png"),
+          "g5_rintaro.png": ("kalos/gemini", "gemini_batch1_3_rintaro.png"),
+          "g5_alain.png": ("kalos/gemini", "gemini_batch1_4_alain.png"),
+          "g5_marina.png": ("orange_gemini", "gemini_marina.png")}
 
 
 def _mask(cell, dark=95, gap=3):

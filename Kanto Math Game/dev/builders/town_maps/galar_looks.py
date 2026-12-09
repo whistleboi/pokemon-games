@@ -64,7 +64,7 @@ MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", 
 # trainer class, Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
 # multiregional list of who still needs their own is kanto_handoff/PEOPLE_SHEETS_NEEDED.md).
 WALK = {
-    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "gl_league_staff", "leaguestafff": "kx_worker_1",
+    "yellgrunt": "gl_yell_m", "yellgruntf": "gl_yell_f", "leaguestaff": "gl_league_staff", "leaguestafff": "pt_bfsw1",
     "pokekid-gen8": "b2_c153", "pokekidf-gen8": "b2_c154", "youngster-gen8": "b2_c11",
     "lass-gen8": "b2_c15", "schoolkid-gen8": "b2_c12", "schoolkidf-gen8": "b2_c16", "officeworker": "b2_c52",
     "officeworkerf": "b2_c53", "chef": "b2_c66", "doctor-gen8": "gl_doctor_m", "doctorf-gen8": "gl_doctor_f",

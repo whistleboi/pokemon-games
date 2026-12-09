@@ -857,3 +857,32 @@ for _k, _m in MAPS.items():
                         _o["_look"] = "sheet:" + _new
                         _b2n += 1
 print("  (people in Black 2's class sheets: %d)" % _b2n)
+
+# Jordan 12-08 (README "remaining basic trainer classes walk on Gen 4 sheets"): a class Black 2's sheets didn't cover
+# walks on the nearest sheet in order Ultra Moon -> Black 2 -> Platinum pt_* / HGSS hg_*; Gemini only for named people,
+# per-Eeveelution looks and Rainbow Rocket. The Kantonian Gym is Black 2's Battle Girl / Black Belt. No Gen 4 sheet is
+# a Swimmer on the sand (theirs are heads in the water) or a Punk Girl, so those stay for Gemini.
+LATE_SHEET = [   # (name starts, stand-in sheet or None for any) -> sheet
+    ("Kantonian Gym Leader", None, "b2_c46.png"), ("Kantonian Gym", None, "b2_c47.png"),
+    ("Mantine Surf", None, "pt_girl4.png"), ("Surf Spot", None, "pt_sportsman.png"),
+    ("Trial Guide", "kx_ace_f.png", "hg_picnicgirl.png"), ("Trial Guide", "kx_ace_m.png", "pt_campboy.png"),
+    ("Dancer", None, "hg_dancer.png"), ("Masseuse", None, "hg_assistantw.png"),
+    ("Golf Buddies", None, "pt_girl4.png"), ("Ferry", None, "pt_seaman.png"), ("Sailor", None, "pt_seaman.png"),
+]
+_g4n = 0
+for _k, _m in MAPS.items():
+    _places = [_m] + list((_m.get("rooms") or {}).values())
+    for _sm in _m.get("story_maps") or []:
+        if isinstance(_sm.get("map"), dict):
+            _places += [_sm["map"]] + list((_sm["map"].get("rooms") or {}).values())
+    for _pl in _places:
+        for _p in _pl.get("people", []):
+            for _o in (_p if isinstance(_p, list) else [_p]):
+                if isinstance(_o, dict) and str(_o.get("_look", "")).startswith("sheet:"):
+                    _t = str(_o.get("text", ""))
+                    for _start, _was, _now in LATE_SHEET:
+                        if _t.startswith(_start) and (_was is None or _o["_look"][6:] == _was):
+                            _o["_look"] = "sheet:" + _now
+                            _g4n += 1
+                            break
+print("  (classes on Black 2 / Gen 4 sheets after the Black 2 pass: %d)" % _g4n)

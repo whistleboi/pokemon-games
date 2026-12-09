@@ -114498,7 +114498,7 @@
     "flag": "hoenn_mom_sendoff",
     "cast": [
      {
-      "sheet": "em_215.png",
+      "sheet": "b2_mom.png",
       "from": [
        5,
        9
@@ -2387852,7 +2387852,7 @@
       "_look": "sheet:b2_c34.png"
      },
      {
-      "text": "Girl by the bench",
+      "text": "Harlequin by the bench",
       "action": "EVENT",
       "event": {
        "lines": [
@@ -2389386,7 +2389386,7 @@
        "condition": [
         "not:xy_letter"
        ],
-       "_look": "sheet:pm_mom.png"
+       "_look": "sheet:b2_mom.png"
       },
       {
        "text": "Mom ",
@@ -2389399,7 +2389399,7 @@
        "condition": [
         "xy_letter"
        ],
-       "_look": "sheet:pm_mom.png"
+       "_look": "sheet:b2_mom.png"
       }
      ]
     ],
@@ -2397608,7 +2397608,7 @@
      {
       "text": "Waiter Rintaro",
       "action": "EVENT",
-      "_look": "sheet:kx_man.png",
+      "_look": "sheet:g5_rintaro.png",
       "condition": [
        "world:kalos_story:za_mode",
        "za_lida"
@@ -2399056,7 +2399056,7 @@
      {
       "text": "Rust Syndicate Grunt",
       "action": "EVENT",
-      "_look": "sheet:kx_punk_m.png",
+      "_look": "sheet:g5_rust_grunt_m.png",
       "condition": [
        "world:kalos_story:za_mode",
        "za_mm19"
@@ -2486775,7 +2486775,7 @@
          "Professor Kukui said the island kahuna lives in Iki Town, up the hill to the north. Say hello for us!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "not:received_starter_alola"
        ]
@@ -2486788,7 +2486788,7 @@
          "You've got a Pokemon! Aren't you two the cutest pair. Meowth, come and say hello!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "received_starter_alola",
         "not:sm_hala_met"
@@ -2486802,7 +2486802,7 @@
          "What a day! You both look worn out. Get some rest - tomorrow's the festival in Iki Town!"
         ]
        },
-       "_look": "sheet:pm_mom.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "sm_hala_met"
        ]
@@ -2490924,7 +2490924,7 @@
          "Sailor: The ferry to Akala Island runs for trial-goers - clear Melemele's grand trial first!"
         ]
        },
-       "_look": "sheet:orre_trainer_sailor.png",
+       "_look": "sheet:pt_seaman.png",
        "condition": [
         "not:al_grand_trial"
        ]
@@ -2490932,7 +2490932,7 @@
       {
        "text": "Ferry",
        "action": "EVENT",
-       "_look": "sheet:orre_trainer_sailor.png",
+       "_look": "sheet:pt_seaman.png",
        "condition": [
         "al_grand_trial"
        ],
@@ -2496190,7 +2496190,7 @@
      {
       "text": "Ferry",
       "action": "EVENT",
-      "_look": "sheet:orre_trainer_sailor.png",
+      "_look": "sheet:pt_seaman.png",
       "event": {
        "lines": [
         "Sailor: The ferry to Hau'oli City? All aboard!"
@@ -2504825,7 +2504825,7 @@
     {
      "text": "Masseuse",
      "action": "EVENT",
-     "_look": "sheet:hg_dancer.png",
+     "_look": "sheet:hg_assistantw.png",
      "condition": [
       "al_ditto_3_paid",
       "not:al_ditto_4"
@@ -2507143,7 +2507143,7 @@
       {
        "text": "Golf Buddies Tara & Tina",
        "action": "EVENT",
-       "_look": "sheet:hg_dancer.png",
+       "_look": "sheet:pt_girl4.png",
        "condition": [
         "not:al_hano_golf"
        ],
@@ -2507184,7 +2507184,7 @@
          "Tara: Golf by day, dancing by night!"
         ]
        },
-       "_look": "sheet:hg_dancer.png"
+       "_look": "sheet:pt_girl4.png"
       }
      ],
      [
@@ -2507506,7 +2507506,7 @@
        "Attendant: The course to Ula'ula Island opens after Akala's grand trial!"
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_girl4.png",
      "condition": [
       "not:al_olivia_trial"
      ]
@@ -2507514,7 +2507514,7 @@
     {
      "text": "Mantine Surf attendant",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_girl4.png",
      "condition": [
       "al_olivia_trial"
      ],
@@ -2507532,7 +2507532,7 @@
     {
      "text": "Mantine Surf attendant",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_girl4.png",
      "condition": [
       "al_grand_trial"
      ],
@@ -2515589,7 +2515589,7 @@
       {
        "text": "Kantonian Gym Leader",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "al_kg_adrian",
         "al_kg_blair",
@@ -2515625,7 +2515625,7 @@
       {
        "text": "Kantonian Gym Leader",
        "action": "EVENT",
-       "_look": "sheet:kx_blackbelt.png",
+       "_look": "sheet:b2_c46.png",
        "condition": [
         "beat_alola_champion",
         "al_kg_leader",
@@ -2515668,14 +2515668,14 @@
          "Leader: Beat my four Trainers first!"
         ]
        },
-       "_look": "sheet:kx_blackbelt.png"
+       "_look": "sheet:b2_c46.png"
       }
      ],
      [
       {
        "text": "Kantonian Gym Lee",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "not:al_kg_lee"
        ],
@@ -2515706,7 +2515706,7 @@
       {
        "text": "Kantonian Gym Lee",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "beat_alola_champion",
         "al_kg_lee",
@@ -2515744,7 +2515744,7 @@
          "Lee: The Leader's at the back. Good luck!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "al_kg_lee"
        ]
@@ -2515754,7 +2515754,7 @@
       {
        "text": "Kantonian Gym Adrian",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "not:al_kg_adrian"
        ],
@@ -2515785,7 +2515785,7 @@
       {
        "text": "Kantonian Gym Adrian",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "beat_alola_champion",
         "al_kg_adrian",
@@ -2515823,7 +2515823,7 @@
          "Adrian: The Leader's at the back. Good luck!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "al_kg_adrian"
        ]
@@ -2515967,7 +2515967,7 @@
       {
        "text": "Kantonian Gym Dallas",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "not:al_kg_dallas"
        ],
@@ -2515998,7 +2515998,7 @@
       {
        "text": "Kantonian Gym Dallas",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "beat_alola_champion",
         "al_kg_dallas",
@@ -2516036,7 +2516036,7 @@
          "Dallas: The Leader's at the back. Good luck!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "al_kg_dallas"
        ]
@@ -2516046,7 +2516046,7 @@
       {
        "text": "Kantonian Gym Blair",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "not:al_kg_blair"
        ],
@@ -2516077,7 +2516077,7 @@
       {
        "text": "Kantonian Gym Blair",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "beat_alola_champion",
         "al_kg_blair",
@@ -2516115,7 +2516115,7 @@
          "Blair: The Leader's at the back. Good luck!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:b2_c47.png",
        "condition": [
         "al_kg_blair"
        ]
@@ -2523244,7 +2523244,7 @@
     {
      "text": "Surf Spot",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_m.png",
+     "_look": "sheet:pt_sportsman.png",
      "condition": [
       "world:alola_side:surf_top",
       "not:al_surf_comet"
@@ -2523268,7 +2523268,7 @@
        "Surf Spot: Score 3,000 on any course to top the board - the prize is a Comet Shard!"
       ]
      },
-     "_look": "sheet:kx_swimmer_m.png"
+     "_look": "sheet:pt_sportsman.png"
     }
    ],
    {
@@ -2523291,7 +2523291,7 @@
     {
      "text": "Mantine Surf attendant",
      "action": "EVENT",
-     "_look": "sheet:kx_swimmer_f.png",
+     "_look": "sheet:pt_girl4.png",
      "condition": [
       "al_darkinium"
      ],
@@ -2523312,7 +2523312,7 @@
        "Attendant: The course to Poni opens after Ula'ula's grand trial!"
       ]
      },
-     "_look": "sheet:kx_swimmer_f.png"
+     "_look": "sheet:pt_girl4.png"
     }
    ]
   ],
@@ -2536985,7 +2536985,7 @@
    {
     "text": "Mantine Surf attendant",
     "action": "EVENT",
-    "_look": "sheet:kx_swimmer_f.png",
+    "_look": "sheet:pt_girl4.png",
     "event": {
      "lines": [
       "Attendant: The course back to Big Wave Beach on Melemele - the longest one!"
@@ -2551786,13 +2551786,13 @@
       "Guide: Every time someone opens the trailer, Pikachu pour out! I've counted over 900 of them."
      ]
     },
-    "_look": "sheet:kx_ace_m.png"
+    "_look": "sheet:pt_campboy.png"
    },
    [
     {
      "text": "Trial Guide",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:hg_picnicgirl.png",
      "condition": [
       "not:al_pikachu_quiz"
      ],
@@ -2551839,7 +2551839,7 @@
     {
      "text": "Trial Guide",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:hg_picnicgirl.png",
      "condition": [
       "al_pikachu_quiz",
       "not:al_pikachu_cap"
@@ -2551866,7 +2551866,7 @@
        "Guide: Show the Pikachu over there your capped Pikachu - she has something for you."
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:hg_picnicgirl.png",
      "condition": [
       "al_pikachu_cap"
      ]
@@ -2632293,7 +2632293,7 @@
        "Mum: Leon's home! Go on, love - he's got a surprise for you both."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_mom.png",
      "condition": [
       "gl_leon_arrived",
       "not:received_starter_galar"
@@ -2632307,7 +2632307,7 @@
        "Mum: Your very own Pokemon! I'm so proud. Come home whenever you need a rest."
       ]
      },
-     "_look": "sheet:kx_woman.png",
+     "_look": "sheet:b2_mom.png",
      "condition": [
       "received_starter_galar"
      ]
@@ -2632973,7 +2632973,7 @@
          "Mum: His brother Leon's coming home today. The Champion himself! Off you go and meet him with Hop."
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "not:gl_hop_met"
        ]
@@ -2632986,7 +2632986,7 @@
          "Mum: Leon's train gets into Wedgehurst soon. Route 1 is just north of the village!"
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "gl_hop_met",
         "not:received_starter_galar"
@@ -2633001,7 +2633001,7 @@
          "Mum: He's waiting for you at the research lab in Wedgehurst. Go on - and stay out of that forest!"
         ]
        },
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "gl_weald_done",
         "not:gl_pokedex"
@@ -2633010,7 +2633010,7 @@
       {
        "text": "Mum",
        "action": "HEAL",
-       "_look": "sheet:kx_woman.png",
+       "_look": "sheet:b2_mom.png",
        "condition": [
         "received_starter_galar"
        ]
@@ -2633755,7 +2633755,7 @@
     "flag": "gl_pw_sonia_s",
     "cast": [
      {
-      "sheet": "kx_woman.png",
+      "sheet": "b2_mom.png",
       "from": [
        3,
        18
@@ -2636887,7 +2636887,7 @@
         "Mum: Eat properly, look after your Pokemon, and ring me from Motostoke!"
        ]
       },
-      "_look": "sheet:kx_woman.png",
+      "_look": "sheet:b2_mom.png",
       "condition": [
        "gl_dynamax_band"
       ]
@@ -2695283,7 +2695283,7 @@
       "Andrea: We're the Music Crew! Spikemuth's the home of Galar's punk scene!"
      ]
     },
-    "_look": "sheet:kx_roller_f.png"
+    "_look": "sheet:pt_idol.png"
    },
    {
     "text": "Marnie",
@@ -2707821,7 +2707821,7 @@
       {
        "text": "Battle Tower: TMs",
        "action": "SHOP",
-       "_look": "sheet:kx_worker_1.png",
+       "_look": "sheet:pt_bfsw1.png",
        "stock": [
         "TM111$100000",
         "TM260$100000",
@@ -2716548,7 +2716548,7 @@
     {
      "text": "Mayor",
      "action": "EVENT",
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "event": {
       "lines": [
        "Mayor: The King's a fairy tale! Real legends don't hide behind statues."
@@ -2716568,7 +2716568,7 @@
        "Mayor: Welcome to Freezington, the coldest village in Galar!"
       ]
      },
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "condition": [
       {
        "any": [
@@ -2717521,7 +2717521,7 @@
          "Mayor: The steed loved a certain vegetable, the old tales say... I can't for the life of me remember which. Try the bookshelf - the fourth book."
         ]
        },
-       "_look": "sheet:kx_ramos.png",
+       "_look": "sheet:pt_gentleman.png",
        "condition": [
         "gl_ct_mayor_bed",
         "not:gl_ct_book"
@@ -2717535,7 +2717535,7 @@
          "Mayor: Good luck with your carrots!"
         ]
        },
-       "_look": "sheet:kx_ramos.png",
+       "_look": "sheet:pt_gentleman.png",
        "condition": [
         "gl_ct_book",
         "not:gl_ct_steed_beat"
@@ -2718557,7 +2718557,7 @@
     "flag": "gl_ct_town",
     "cast": [
      {
-      "sheet": "kx_ramos.png",
+      "sheet": "pt_gentleman.png",
       "from": [
        66,
        182
@@ -2719038,7 +2719038,7 @@
     {
      "text": "Mayor",
      "action": "EVENT",
-     "_look": "sheet:kx_ramos.png",
+     "_look": "sheet:pt_gentleman.png",
      "event": {
       "lines": [
        "Mayor: These fields used to feed the whole village... now nothing'll grow. Eh? The King's steed?",

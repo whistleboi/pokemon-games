@@ -809,7 +809,7 @@
     "HANO_GRAND_RESORT:Clerk": {"sheet": "b2_c79.png"},
     "HANO_GRAND_RESORT:Dancer Ronda": {"sheet": "hg_dancer.png"},
     "HANO_GRAND_RESORT:Gentleman": {"sheet": "b2_c44.png"},
-    "HANO_GRAND_RESORT:Golf Buddies Tara & Tina": {"sheet": "hg_dancer.png"},
+    "HANO_GRAND_RESORT:Golf Buddies Tara & Tina": {"sheet": "pt_girl4.png"},
     "HANO_GRAND_RESORT:Little kid": {"sheet": "b2_c153.png"},
     "HANO_GRAND_RESORT:Machamp costume": {"pokemon": 68},
     "HANO_GRAND_RESORT:Man": {"sheet": "b2_c18.png"},
@@ -827,7 +827,7 @@
     "HAUOLI_CITY:Clerk": {"sheet": "b2_c79.png"},
     "HAUOLI_CITY:Delibird": {"pokemon": 225},
     "HAUOLI_CITY:Deliveryman": {"sheet": "b2_c70.png"},
-    "HAUOLI_CITY:Ferry": {"sheet": "orre_trainer_sailor.png"},
+    "HAUOLI_CITY:Ferry": {"sheet": "pt_seaman.png"},
     "HAUOLI_CITY:Gentleman": {"sheet": "b2_c44.png"},
     "HAUOLI_CITY:Girl": {"sheet": "b2_c16.png"},
     "HAUOLI_CITY:Greninja": {"pokemon": 658},
@@ -840,7 +840,7 @@
     "HAUOLI_CITY:Old woman": {"sheet": "b2_c29.png"},
     "HAUOLI_CITY:Poke Ball": {"sheet": "b2_item_ball.png"},
     "HAUOLI_CITY:Poke Finder spot": {"pokemon": 479},
-    "HAUOLI_CITY:Sailor": {"sheet": "orre_trainer_sailor.png"},
+    "HAUOLI_CITY:Sailor": {"sheet": "pt_seaman.png"},
     "HAUOLI_CITY:Shop": {"sheet": "b2_c79.png"},
     "HAUOLI_CITY:Shop ": {"sheet": "b2_c79.png"},
     "HAUOLI_CITY:Team Skull Grunt": {"sheet": "al_skull_m.png"},
@@ -856,7 +856,7 @@
     "HAUOLI_OUTSKIRTS:Lillie": {"sheet": "al_lillie.png"},
     "HAUOLI_OUTSKIRTS:Little kid": {"sheet": "b2_c154.png"},
     "HAUOLI_OUTSKIRTS:Man": {"sheet": "b2_c18.png"},
-    "HAUOLI_OUTSKIRTS:Mom": {"sheet": "pm_mom.png"},
+    "HAUOLI_OUTSKIRTS:Mom": {"sheet": "b2_mom.png"},
     "HAUOLI_OUTSKIRTS:Nurse": {"sheet": "al_nurse.png"},
     "HAUOLI_OUTSKIRTS:Old man": {"sheet": "b2_c25.png"},
     "HAUOLI_OUTSKIRTS:Poke Ball": {"sheet": "b2_item_ball.png"},
@@ -875,14 +875,14 @@
     "HAUOLI_OUTSKIRTS:Youngster Kevin": {"sheet": "b2_c11.png"},
     "HAUOLI_OUTSKIRTS:Youth Athlete Hiromi": {"sheet": "b2_c31.png"},
     "HEAHEA_BEACH:Man": {"sheet": "b2_c18.png"},
-    "HEAHEA_BEACH:Mantine Surf attendant": {"sheet": "kx_swimmer_f.png"},
+    "HEAHEA_BEACH:Mantine Surf attendant": {"sheet": "pt_girl4.png"},
     "HEAHEA_BEACH:Poke Ball": {"sheet": "b2_item_ball.png"},
     "HEAHEA_BEACH:Pyukumuku": {"pokemon": 771},
     "HEAHEA_BEACH:Samson Oak": {"sheet": "al_kukui.png"},
     "HEAHEA_BEACH:Swimmer": {"sheet": "kx_swimmer_f.png"},
     "HEAHEA_CITY:Clerk": {"sheet": "b2_c79.png"},
     "HEAHEA_CITY:Deliveryman": {"sheet": "b2_c70.png"},
-    "HEAHEA_CITY:Ferry": {"sheet": "orre_trainer_sailor.png"},
+    "HEAHEA_CITY:Ferry": {"sheet": "pt_seaman.png"},
     "HEAHEA_CITY:Flareon User Chad": {"sheet": "kx_ace_m.png"},
     "HEAHEA_CITY:Gentleman": {"sheet": "b2_c44.png"},
     "HEAHEA_CITY:Girl": {"sheet": "b2_c16.png"},
@@ -917,7 +917,7 @@
     "KONIKONI_CITY:Hiker": {"sheet": "b2_c64.png"},
     "KONIKONI_CITY:Incense stall": {"sheet": "b2_c23.png"},
     "KONIKONI_CITY:Man": {"sheet": "b2_c19.png"},
-    "KONIKONI_CITY:Masseuse": {"sheet": "hg_dancer.png"},
+    "KONIKONI_CITY:Masseuse": {"sheet": "hg_assistantw.png"},
     "KONIKONI_CITY:Nurse": {"sheet": "al_nurse.png"},
     "KONIKONI_CITY:Office Worker Dugal": {"sheet": "b2_c52.png"},
     "KONIKONI_CITY:Old man": {"sheet": "b2_c25.png"},
@@ -953,11 +953,11 @@
     "MALIE_CITY:Janitor Shawn": {"sheet": "b2_c69.png"},
     "MALIE_CITY:Jolteon User Jane": {"sheet": "kx_ace_f.png"},
     "MALIE_CITY:Kahuna Nanu": {"sheet": "al_nanu.png"},
-    "MALIE_CITY:Kantonian Gym Adrian": {"sheet": "kx_ace_f.png"},
-    "MALIE_CITY:Kantonian Gym Blair": {"sheet": "kx_ace_f.png"},
-    "MALIE_CITY:Kantonian Gym Dallas": {"sheet": "kx_ace_f.png"},
-    "MALIE_CITY:Kantonian Gym Leader": {"sheet": "kx_blackbelt.png"},
-    "MALIE_CITY:Kantonian Gym Lee": {"sheet": "kx_ace_f.png"},
+    "MALIE_CITY:Kantonian Gym Adrian": {"sheet": "b2_c47.png"},
+    "MALIE_CITY:Kantonian Gym Blair": {"sheet": "b2_c47.png"},
+    "MALIE_CITY:Kantonian Gym Dallas": {"sheet": "b2_c47.png"},
+    "MALIE_CITY:Kantonian Gym Leader": {"sheet": "b2_c46.png"},
+    "MALIE_CITY:Kantonian Gym Lee": {"sheet": "b2_c47.png"},
     "MALIE_CITY:Man": {"sheet": "b2_c24.png"},
     "MALIE_CITY:Nurse": {"sheet": "al_nurse.png"},
     "MALIE_CITY:Old man": {"sheet": "b2_c25.png"},
@@ -1053,7 +1053,7 @@
     "PIKACHU_VALLEY:Poke Ball": {"sheet": "b2_item_ball.png"},
     "PIKACHU_VALLEY:Poke Finder spot": {"pokemon": 479},
     "PIKACHU_VALLEY:Trailer": {"sheet": "obj_trash_can.png"},
-    "PIKACHU_VALLEY:Trial Guide": {"sheet": "kx_ace_f.png"},
+    "PIKACHU_VALLEY:Trial Guide": {"sheet": "hg_picnicgirl.png"},
     "PONI_BREAKER_COAST:Poke Ball": {"sheet": "b2_item_ball.png"},
     "PONI_COAST:Poke Ball": {"sheet": "b2_item_ball.png"},
     "PONI_COAST:Poke Finder spot": {"pokemon": 479},
@@ -1066,7 +1066,7 @@
     "PONI_PLAINS:Poke Ball": {"sheet": "b2_item_ball.png"},
     "PONI_PLAINS:Pokemon Trainer Dexio": {"sheet": "kx_dexio.png"},
     "PONI_WILDS:Little kid": {"sheet": "b2_c153.png"},
-    "PONI_WILDS:Mantine Surf attendant": {"sheet": "kx_swimmer_f.png"},
+    "PONI_WILDS:Mantine Surf attendant": {"sheet": "pt_girl4.png"},
     "PONI_WILDS:Poke Ball": {"sheet": "b2_item_ball.png"},
     "PO_TOWN:Grunt at the counter": {"sheet": "al_skull_m.png"},
     "PO_TOWN:Guzma": {"sheet": "al_guzma.png"},
@@ -1185,9 +1185,9 @@
     "THRIFTY_MEGAMART:Totem's den": {"pokemon": 778},
     "ULAULA_BEACH:BP tent": {"sheet": "b2_c79.png"},
     "ULAULA_BEACH:Man": {"sheet": "b2_c18.png"},
-    "ULAULA_BEACH:Mantine Surf attendant": {"sheet": "kx_swimmer_f.png"},
+    "ULAULA_BEACH:Mantine Surf attendant": {"sheet": "pt_girl4.png"},
     "ULAULA_BEACH:Poke Ball": {"sheet": "b2_item_ball.png"},
-    "ULAULA_BEACH:Surf Spot": {"sheet": "kx_swimmer_m.png"},
+    "ULAULA_BEACH:Surf Spot": {"sheet": "pt_sportsman.png"},
     "ULAULA_BEACH:Worker": {"sheet": "b2_c67.png"},
     "ULAULA_MEADOW:Faba": {"sheet": "al_faba.png"},
     "ULAULA_MEADOW:Hiker": {"sheet": "b2_c64.png"},
@@ -2401,7 +2401,7 @@
     "LUMIOSE_CENTRICO:Rising Star Nelly": {"sheet": "kx_rising_star_f.png"},
     "LUMIOSE_CENTRICO:Rogue Mega Altaria": {"pokemon": 3042},
     "LUMIOSE_CENTRICO:Royale desk": {"sheet": "kx_clerk.png"},
-    "LUMIOSE_CENTRICO:Safety Group Rep": {"sheet": "kx_man_2.png"},
+    "LUMIOSE_CENTRICO:Safety Group Rep": {"sheet": "b2_c52.png"},
     "LUMIOSE_CENTRICO:Schoolboy Arno": {"sheet": "kx_schoolboy.png"},
     "LUMIOSE_CENTRICO:Schoolboy Finnian": {"sheet": "kx_schoolboy.png"},
     "LUMIOSE_CENTRICO:Schoolboy Sherlock": {"sheet": "kx_schoolboy.png"},
@@ -2419,11 +2419,11 @@
     "LUMIOSE_CITY:Clerk": {"sheet": "kx_clerk.png"},
     "LUMIOSE_CITY:Corbeau": {"sheet": "kxz_corbeau.png"},
     "LUMIOSE_CITY:Dexio": {"sheet": "kx_dexio.png"},
-    "LUMIOSE_CITY:Driver Zach": {"sheet": "kx_man_1.png"},
+    "LUMIOSE_CITY:Driver Zach": {"sheet": "b2_c68.png"},
     "LUMIOSE_CITY:Emma": {"sheet": "kx_emma.png"},
-    "LUMIOSE_CITY:Full Course *": {"sheet": "kx_man.png"},
-    "LUMIOSE_CITY:Full Course **": {"sheet": "kx_man.png"},
-    "LUMIOSE_CITY:Full Course ***": {"sheet": "kx_man.png"},
+    "LUMIOSE_CITY:Full Course *": {"sheet": "b2_c44.png"},
+    "LUMIOSE_CITY:Full Course **": {"sheet": "b2_c44.png"},
+    "LUMIOSE_CITY:Full Course ***": {"sheet": "b2_c44.png"},
     "LUMIOSE_CITY:Gardener by the set": {"sheet": "kx_hiker.png"},
     "LUMIOSE_CITY:Gentleman at the table": {"sheet": "kx_gentleman.png"},
     "LUMIOSE_CITY:Girl by the window": {"sheet": "kx_school_girl_t.png"},
@@ -2450,7 +2450,7 @@
     "LUMIOSE_CITY:Researcher": {"sheet": "kx_scientist_f.png"},
     "LUMIOSE_CITY:Researcher by the desk": {"sheet": "kx_scientist_m.png"},
     "LUMIOSE_CITY:Rogue Mega Banette": {"pokemon": 3043},
-    "LUMIOSE_CITY:Rust Syndicate Grunt": {"sheet": "kx_punk_m.png"},
+    "LUMIOSE_CITY:Rust Syndicate Grunt": {"sheet": "g5_rust_grunt_m.png"},
     "LUMIOSE_CITY:Schoolboy Macon": {"sheet": "kx_school_boy_t.png"},
     "LUMIOSE_CITY:Schoolgirl Callie": {"sheet": "kx_school_girl_t.png"},
     "LUMIOSE_CITY:Scientist by the desk": {"sheet": "kx_scientist_m.png"},
@@ -2465,7 +2465,7 @@
     "LUMIOSE_CITY:Sycamore ": {"sheet": "kx_sycamore.png"},
     "LUMIOSE_CITY:Tourist": {"sheet": "kx_tourist_m.png"},
     "LUMIOSE_CITY:Waiter": {"sheet": "kx_butler.png"},
-    "LUMIOSE_CITY:Waiter Rintaro": {"sheet": "kx_man.png"},
+    "LUMIOSE_CITY:Waiter Rintaro": {"sheet": "g5_rintaro.png"},
     "LUMIOSE_CITY:Woman at the table": {"sheet": "kx_woman.png"},
     "LUMIOSE_CITY:Woman by the door": {"sheet": "kx_woman.png"},
     "LUMIOSE_CITY:Woman by the map": {"sheet": "kx_woman_1.png"},
@@ -2492,7 +2492,7 @@
     "LUMIOSE_NORTH:Battle Girl": {"sheet": "kx_battle_girl.png"},
     "LUMIOSE_NORTH:Battle Girl by the door": {"sheet": "kx_battle_girl.png"},
     "LUMIOSE_NORTH:Beauty": {"sheet": "kx_beauty_t.png"},
-    "LUMIOSE_NORTH:Bird Keeper": {"sheet": "orre_trainer_birdkeeper.png"},
+    "LUMIOSE_NORTH:Bird Keeper": {"sheet": "b2_c71.png"},
     "LUMIOSE_NORTH:Cafe owner": {"sheet": "kx_gentleman.png"},
     "LUMIOSE_NORTH:Dancer": {"sheet": "kx_stylist_1.png"},
     "LUMIOSE_NORTH:Dedenne": {"pokemon": 702},
@@ -2847,7 +2847,7 @@
     "LUMIOSE_PLAZAS_SOUTH:Laid-back Trainer": {"sheet": "kx_punk_m.png"},
     "LUMIOSE_PLAZAS_SOUTH:Lord Baird III": {"sheet": "kx_artist_m.png"},
     "LUMIOSE_PLAZAS_SOUTH:Natural fan": {"sheet": "kx_woman.png"},
-    "LUMIOSE_PLAZAS_SOUTH:Office Worker Yvon": {"sheet": "kx_man_2.png"},
+    "LUMIOSE_PLAZAS_SOUTH:Office Worker Yvon": {"sheet": "b2_c52.png"},
     "LUMIOSE_PLAZAS_SOUTH:Owner": {"sheet": "kx_stylist_1.png"},
     "LUMIOSE_PLAZAS_SOUTH:Pharaoh fan": {"sheet": "kx_pokefan_f.png"},
     "LUMIOSE_PLAZAS_SOUTH:Poetry fan": {"sheet": "kx_waitress.png"},
@@ -3123,8 +3123,8 @@
     "VANIVILLE_TOWN:Dad": {"sheet": "kx_man.png"},
     "VANIVILLE_TOWN:Fletchling": {"pokemon": 661},
     "VANIVILLE_TOWN:Girl by the fountain": {"sheet": "kx_schoolgirl.png"},
-    "VANIVILLE_TOWN:Mom": {"sheet": "pm_mom.png"},
-    "VANIVILLE_TOWN:Mom ": {"sheet": "pm_mom.png"},
+    "VANIVILLE_TOWN:Mom": {"sheet": "b2_mom.png"},
+    "VANIVILLE_TOWN:Mom ": {"sheet": "b2_mom.png"},
     "VANIVILLE_TOWN:Mother upstairs": {"sheet": "kx_woman.png"},
     "VANIVILLE_TOWN:Neighbour": {"sheet": "kx_woman.png"},
     "VANIVILLE_TOWN:Neighbour ": {"sheet": "kx_woman.png"},
@@ -8680,13 +8680,13 @@
       "sheet": "orre_trainer_bodybuilder.png"
     },
     "REALGAM_TOWER:Hunter Aline": {
-      "sheet": "orre_trainer_pokemonranger_f.png"
+      "sheet": "b2_c37.png"
     },
     "REALGAM_TOWER:St.Performer Luper": {
       "sheet": "orre_trainer_street_performer.png"
     },
     "REALGAM_TOWER:Bandana Guy Klest": {
-      "sheet": "orre_trainer_chaser_m.png"
+      "sheet": "hg_gang.png"
     },
     "XD_CIPHER_KEY_LAIR:CRATE PANEL": {
       "sheet": "orre_door_lift.png"
@@ -8764,7 +8764,7 @@
       "sheet": "orre_trainer_ace_trainer.png"
     },
     "PHENAC_CITY:Matron Kalus": {
-      "sheet": "orre_trainer_old_lady.png"
+      "sheet": "pt_oldwoman1.png"
     },
     "PHENAC_CITY:Gate lady": {
       "sheet": "orre_npc_04.png"
@@ -8785,7 +8785,7 @@
       "item": "BATTLE_CD_15"
     },
     "OUTSKIRT_STAND:Researcher Hordel": {
-      "sheet": "orre_trainer_scientist.png"
+      "sheet": "b2_c73.png"
     },
     "OUTSKIRT_STAND:Wanderer Miror B.": {
       "sheet": "orre_trainer_miror_b.png"
@@ -8989,7 +8989,7 @@
       "sheet": "orre_npc_24.png"
     },
     "GATEON_PORT:Navigator Berk": {
-      "sheet": "orre_trainer_sailor.png"
+      "sheet": "hg_captain.png"
     },
     "GATEON_PORT:Sailor Bost": {
       "sheet": "orre_trainer_sailor.png"
@@ -8998,7 +8998,7 @@
       "sheet": "orre_trainer_chaser_m.png"
     },
     "GATEON_PORT:Casual Guy Cyle": {
-      "sheet": "orre_trainer_chaser_m.png"
+      "sheet": "pt_man5.png"
     },
     "GATEON_PORT:Bodybuilder Kilen": {
       "sheet": "orre_trainer_bodybuilder.png"
@@ -9285,14 +9285,77 @@
     "PYRITE_TOWN:Rider Leba": {
       "sheet": "orre_trainer_rider.png"
     },
-    "PYRITE_TOWN:Bandana Guy Divel": {
+    "PYRITE_TOWN:Chaser Labet": {
+      "sheet": "orre_trainer_chaser_f.png"
+    },
+    "PYRITE_TOWN:Bodybuilder Doby": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "PYRITE_TOWN:Hunter Raling": {
+      "sheet": "b2_c37.png"
+    },
+    "PYRITE_TOWN:Worker Dobit": {
+      "sheet": "b2_c67.png"
+    },
+    "PYRITE_TOWN:Chaser Finol": {
+      "sheet": "orre_trainer_chaser_f.png"
+    },
+    "PYRITE_TOWN:Rider Dert": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "AGATE_VILLAGE:Cooltrainer Cida": {
+      "sheet": "orre_trainer_cooltrainer_f.png"
+    },
+    "AGATE_VILLAGE:Matron Belish": {
+      "sheet": "pt_oldwoman1.png"
+    },
+    "AGATE_VILLAGE:Rider Hebon": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "AGATE_VILLAGE:Fun Old Man Clerr": {
+      "sheet": "orre_trainer_fun_old_man.png"
+    },
+    "AGATE_VILLAGE:Bodybuilder Dosk": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Niver": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Fuston": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Hunter Frena": {
+      "sheet": "orre_trainer_hunter_m.png"
+    },
+    "SNAGEM_HIDEOUT:Chaser Liaks": {
       "sheet": "orre_trainer_chaser_m.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Rions": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Colas": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Bodybuilder Lonia": {
+      "sheet": "orre_trainer_bodybuilder.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Crudo": {
+      "sheet": "hg_gang.png"
+    },
+    "SNAGEM_HIDEOUT:Team Snagem Driton": {
+      "sheet": "orre_trainer_burglar.png"
+    },
+    "SNAGEM_HIDEOUT:Rider Nelis": {
+      "sheet": "orre_trainer_rider.png"
+    },
+    "PYRITE_TOWN:Bandana Guy Divel": {
+      "sheet": "hg_gang.png"
     },
     "PYRITE_TOWN:Rider Vant": {
       "sheet": "orre_trainer_rider.png"
     },
     "PYRITE_TOWN:Roller Boy Lon": {
-      "sheet": "orre_trainer_youngster.png"
+      "sheet": "pt_boy1.png"
     },
     "PYRITE_TOWN:Thug": {
       "sheet": "orre_trainer_burglar.png"
@@ -9801,7 +9864,7 @@
       "sheet": "orre_trainer_fun_old_man.png"
     },
     "PHENAC_CITY:Roller Boy Kaib": {
-      "sheet": "orre_trainer_youngster.png"
+      "sheet": "pt_boy1.png"
     },
     "PHENAC_CITY:Mystery Troop Verde": {
       "sheet": "orre_trainer_cipher_greesix.png"
@@ -17435,7 +17498,7 @@
       "sheet": "oi_81.png"
     },
     "ORANGE_ROUTE_57:Marina": {
-      "sheet": "oi_110.png"
+      "sheet": "g5_marina.png"
     },
     "FUKUHARA_ISLAND:Rhydon": {
       "sheet": "oi_164.png"
@@ -23200,7 +23263,7 @@
     "name:Cipher Admin Dakim": "orre_z_dakim.png",
     "name:Snagem Head Gonzap": "orre_z_gonzap.png",
     "name:Cipher Nascour": "orre_z_nascour.png", "orre_xd_naps.png": "orre_m_naps.png", "orre_cipher_gorigan.png": "orre_m_gorigan.png", "name:Mt. Battle Master Vander": "orre_m_vander.png", "name:Elite Four Vander": "orre_m_vander.png", "name:Area Leader Vander": "orre_m_vander.png",
-    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "orre_trainer_chaser_m.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "orre_trainer_chaser_m.png", "orre_xd_casual_guy.png": "orre_trainer_chaser_m.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "orre_trainer_fun_old_man.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "orre_trainer_sailor.png", "orre_xd_researcher.png": "orre_trainer_scientist.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "orre_trainer_cooltrainer_m.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "orre_trainer_engineer.png", "orre_xd_newscaster.png": "hg_reporter.png",
+    "orre_xd_agnol.png": "orre_trainer_chaser_m.png", "orre_xd_ardos.png": "orre_m_ardos.png", "orre_xd_area_leader.png": "orre_trainer_cooltrainer_m.png", "orre_xd_bandana_guy.png": "hg_gang.png", "orre_xd_cail.png": "orre_trainer_burglar.png", "orre_xd_casual_dude.png": "pt_man1.png", "orre_xd_casual_guy.png": "pt_man5.png", "orre_xd_chobin.png": "orre_trainer_chaser_m.png", "orre_xd_cipher_rd.png": "orre_trainer_scientist.png", "orre_xd_curmudgeon.png": "pt_oldman2.png", "orre_xd_dakim.png": "orre_trainer_cipher_grunt.png", "orre_xd_ein.png": "orre_trainer_cipher_grunt.png", "orre_xd_eldes.png": "orre_m_eldes.png", "orre_xd_greevil.png": "orre_m_greevil.png", "orre_xd_lovrina.png": "orre_m_lovrina.png", "orre_xd_nascour.png": "orre_trainer_chaser_m.png", "orre_xd_navigator.png": "hg_captain.png", "orre_xd_researcher.png": "b2_c73.png", "orre_xd_snattle.png": "orre_m_snattle.png", "orre_xd_supertrainer.png": "b2_c30.png", "orre_xd_zook.png": "orre_trainer_chaser_m.png", "orre_xd_worker.png": "b2_c67.png", "orre_xd_newscaster.png": "hg_reporter.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -23223,11 +23286,11 @@
     "orre_cool_trainer_m.png": "orre_trainer_cooltrainer_m.png",
     "orre_engineer.png": "orre_trainer_engineer.png",
     "orre_fun_old_man.png": "orre_trainer_fun_old_man.png",
-    "orre_hunter_f.png": "orre_trainer_pokemonranger_f.png",
+    "orre_hunter_f.png": "b2_c37.png",
     "orre_hunter_m.png": "orre_trainer_hunter_m.png", "orre_mt_battle_master.png": "orre_c_battlus.png", "orre_justy.png": "orre_c_justy.png",
     "orre_aqua_grunt_f.png": "orre_trainer_team_aqua_grunt_f.png", "orre_aqua_grunt_m.png": "orre_trainer_team_aqua_grunt_m.png", "orre_archie.png": "orre_trainer_teamaqua_boss.png", "orre_maxie.png": "orre_trainer_team_mahma_boss.png", "orre_magma_grunt_f.png": "orre_trainer_team_magma_grunt_f.png", "orre_magma_grunt_m.png": "orre_trainer_team_magma_grunt_m.png", "orre_giovanni.png": "orre_trainer_rocketboss.png", "orre_jessie_james.png": "orre_trainer_jessie.png", "orre_leader_evice.png": "orre_trainer_leader_evice.png", "orre_venus.png": "orre_trainer_cipher_venus.png", "orre_trainer_miror_b.png": "orre_trainer_miror_b.png", "orre_rich_boy.png": "orre_trainer_rich_boy.png", "orre_lady_gwin.png": "orre_trainer_lady.png",
     "orre_rider.png": "orre_trainer_rider.png",
-    "orre_roller_boy_kaib.png": "orre_trainer_youngster.png",
+    "orre_roller_boy_kaib.png": "pt_boy1.png",
     "orre_sailor.png": "orre_trainer_sailor.png",
     "orre_scientist.png": "orre_trainer_scientist.png",
     "orre_snagem_grunt.png": "orre_trainer_burglar.png",
@@ -23235,9 +23298,41 @@
     "roughneck.png": "orre_trainer_biker.png",
     "orre_beauty.png": "orre_trainer_beauty_2.png",
     "orre_athlete.png": "orre_trainer_athlete_2.png",
-    "orre_matron.png": "orre_trainer_old_lady.png"
+    "name:Teacher Glais": "pt_middleman2.png", "name:Navigator Lestor": "hg_captain.png", "name:Curmudgeon Nistil": "pt_oldman2.png", "name:Teacher Holen": "pt_middleman2.png",
+    "orre_matron.png": "pt_oldwoman1.png"
   },
   "trainers_HOENN": {
+    "name:Scuba Diver Colten": "pt_swimmerm.png",
+    "name:Scuba Diver Dmitry": "pt_swimmerm.png",
+    "name:Scuba Diver Jason": "pt_swimmerm.png",
+    "name:Scuba Diver Javier": "pt_swimmerm.png",
+    "name:Scuba Diver Keaton": "pt_swimmerm.png",
+    "name:Scuba Diver Kylan": "pt_swimmerm.png",
+    "name:Scuba Diver Silas": "pt_swimmerm.png",
+    "name:Scuba Diver Tristan": "pt_swimmerm.png",
+    "name:Scuba Diver Yutaka": "pt_swimmerm.png",
+    "name:Free Diver Aileen": "pt_swimmerw.png",
+    "name:Free Diver Arzu": "pt_swimmerw.png",
+    "name:Free Diver Coral": "pt_swimmerw.png",
+    "name:Free Diver Cordura": "pt_swimmerw.png",
+    "name:Free Diver Hollie": "pt_swimmerw.png",
+    "name:Free Diver Jillian": "pt_swimmerw.png",
+    "name:Free Diver Kailyn": "pt_swimmerw.png",
+    "name:Free Diver Mayu": "pt_swimmerw.png",
+    "name:Free Diver Rischel": "pt_swimmerw.png",
+    "name:Fairy Tale Girl Cece": "pt_princess.png",
+    "name:Fairy Tale Girl Franny": "pt_princess.png",
+    "name:Fairy Tale Girl Josephine": "pt_princess.png",
+    "name:Fairy Tale Girl Momo": "pt_princess.png",
+    "name:Fairy Tale Girl Nellie": "pt_princess.png",
+    "name:Delinquent Destinee": "pt_woman2.png",
+    "name:Delinquent Kylie": "pt_woman2.png",
+    "name:Delinquent Miley": "pt_woman2.png",
+    "name:Delinquent Sharlene": "pt_woman2.png",
+    "name:Mysterious Sisters Elle & Aya": "em_40.png",
+    "name:Brains & Brawn Aden & Finn": "em_44.png",
+    "name:Brains & Brawn Jael & Kael": "em_44.png",
+    "name:Ace Duo Jude & Rory": "em_33.png",
     "b2_backpacker_m.png": "b2_c48.png",
     "b2_roughneck.png": "b2_c372.png",
     "b2_biker.png": "b2_c62.png",
@@ -23535,9 +23630,9 @@
     "fr_cooltrainer_f.png": "b2_c31.png",
     "fr_cooltrainer_m.png": "b2_c30.png",
     "fr_beauty.png": "b2_c303.png",
-    "fr_pokemaniac.png": "trchar022.png",
+    "fr_pokemaniac.png": "fr_52.png",
     "fr_scientist.png": "b2_c73.png",
-    "fr_gamer.png": "oi_18.png",
+    "fr_gamer.png": "fr_32.png",
     "fr_youngster.png": "oi_18.png",
     "fr_bug_catcher.png": "oi_20.png",
     "fr_lass.png": "oi_22.png",
@@ -23564,12 +23659,12 @@
     "fr_gentleman.png": "oi_61.png",
     "fr_sailor.png": "oi_62.png",
     "fr_team_rocket.png": "oi_49.png",
-    "fr_team_rocket_f.png": "oi_49.png",
+    "fr_team_rocket_f.png": "hg_rocketw.png",
     "oi_rocket_trio.png": "oi_74.png",
     "oi_butch.png": "oi_79.png",
     "oi_cassidy.png": "oi_78.png",
     "oi_misty.png": "oi_81.png",
-    "oi_marina.png": "oi_44.png",
+    "oi_marina.png": "g5_marina.png",
     "bug_catcher.png": "oi_20.png",
     "youngster.png": "oi_18.png",
     "lass.png": "oi_22.png",
@@ -23682,7 +23777,7 @@
     "name:Swimmer Lawrence": "b2_c40.png",
     "name:Swimmer Roddy": "b2_c40.png",
     "name:Swimmer Shelby": "b2_c40.png",
-    "name:Swimmer Yasu": "b2_c40.png","sm_acetrainerf_gen7.png": "b2_c31.png", "sm_acetrainer_gen7.png": "b2_c30.png", "sm_backpackerf.png": "b2_c49.png", "sm_backpacker.png": "b2_c48.png", "sm_dancer_gen7.png": "kx_beauty.png", "sm_policeman_gen7.png": "b2_c72.png", "sm_janitor_gen7.png": "b2_c69.png", "sm_beauty_gen7.png": "b2_c303.png", "sm_blackbelt_gen7.png": "b2_c46.png", "sm_fisherman_gen7.png": "b2_c63.png", "sm_gentleman_gen7.png": "b2_c44.png", "sm_hiker_gen7.png": "b2_c64.png", "sm_officeworkerf.png": "b2_c53.png", "sm_lass_gen7.png": "b2_c15.png", "pokefan_f.png": "b2_c26.png", "pokefan.png": "b2_c24.png", "pokemaniac.png": "b2_c24.png", "sm_preschoolerf.png": "b2_c154.png", "sm_preschooler.png": "b2_c153.png", "pt_breeder_f.png": "b2_c35.png", "pt_breeder_m.png": "b2_c34.png", "sm_collector_gen7.png": "b2_c24.png", "school_kid_m.png": "b2_c12.png", "sm_skullgrunt.png": "al_skull_m.png", "sm_swimmerf_gen7.png": "kx_swimmer_f.png", "sm_swimmer_gen7.png": "kx_swimmer_m.png", "twins.png": "b2_c9.png", "sm_veteran_gen7.png": "b2_c32.png", "sm_youngster_gen7.png": "b2_c11.png", "sm_scientist_gen7.png": "b2_c73.png", "sm_guzma.png": "al_guzma.png", "sm_gladion.png": "al_gladion.png", "sm_plumeria.png": "al_plumeria.png", "sm_hau.png": "al_hau.png", "b2_clerk_m.png": "b2_c52.png", "b2_worker.png": "b2_c67.png", "b2_breeder.png": "b2_c34.png", "b2_breeder_f.png": "b2_c35.png", "b2_socialite.png": "b2_c45.png", "name:Punk Girl Melissa": "kx_punk_f.png"},
+    "name:Swimmer Yasu": "b2_c40.png","sm_acetrainerf_gen7.png": "b2_c31.png", "sm_acetrainer_gen7.png": "b2_c30.png", "sm_backpackerf.png": "b2_c49.png", "sm_backpacker.png": "b2_c48.png", "sm_dancer_gen7.png": "hg_dancer.png", "sm_policeman_gen7.png": "b2_c72.png", "sm_janitor_gen7.png": "b2_c69.png", "sm_beauty_gen7.png": "b2_c303.png", "sm_blackbelt_gen7.png": "b2_c46.png", "sm_fisherman_gen7.png": "b2_c63.png", "sm_gentleman_gen7.png": "b2_c44.png", "sm_hiker_gen7.png": "b2_c64.png", "sm_officeworkerf.png": "b2_c53.png", "sm_lass_gen7.png": "b2_c15.png", "pokefan_f.png": "b2_c26.png", "pokefan.png": "b2_c24.png", "pokemaniac.png": "b2_c24.png", "sm_preschoolerf.png": "b2_c154.png", "sm_preschooler.png": "b2_c153.png", "pt_breeder_f.png": "b2_c35.png", "pt_breeder_m.png": "b2_c34.png", "sm_collector_gen7.png": "b2_c24.png", "school_kid_m.png": "b2_c12.png", "sm_skullgrunt.png": "al_skull_m.png", "sm_swimmerf_gen7.png": "kx_swimmer_f.png", "sm_swimmer_gen7.png": "kx_swimmer_m.png", "twins.png": "b2_c9.png", "sm_veteran_gen7.png": "b2_c32.png", "sm_youngster_gen7.png": "b2_c11.png", "sm_scientist_gen7.png": "b2_c73.png", "sm_guzma.png": "al_guzma.png", "sm_gladion.png": "al_gladion.png", "sm_plumeria.png": "al_plumeria.png", "sm_hau.png": "al_hau.png", "b2_clerk_m.png": "b2_c52.png", "b2_worker.png": "b2_c67.png", "b2_breeder.png": "b2_c34.png", "b2_breeder_f.png": "b2_c35.png", "b2_socialite.png": "b2_c45.png", "name:Punk Girl Melissa": "kx_punk_f.png"},
   "escorts": {
     "oi_rocket_trio.png": {
       "names": [
@@ -23787,8 +23882,8 @@
     }
   },
   "player_mom": {
-    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img)",
-    "sheet": "pm_mom.png",
+    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img); 12-08 Jordan: Black 2's own Mom sheet, b2_mom.png, in every region (was pm_mom.png)",
+    "sheet": "b2_mom.png",
     "who": ["PALLET_TOWN:Talk to Mom", "VALENCIA_ISLAND:Talk to Mom", "NEW_BARK_TOWN:Visit Mom", "LITTLEROOT_TOWN:Talk to Mom", "LITTLEROOT_TOWN:Mom ", "TWINLEAF_TOWN:Visit Mom", "ASPERTIA_CITY:Mom", "ASPERTIA_CITY:Mom "]
   },
   "trainers_GALAR": {
@@ -23822,7 +23917,7 @@
     "sd_klara.png": "gl_klara.png",
     "sd_lass-gen8.png": "b2_c15.png",
     "sd_leaguestaff.png": "gl_league_staff.png",
-    "sd_leaguestafff.png": "kx_worker_1.png",
+    "sd_leaguestafff.png": "pt_bfsw1.png",
     "sd_madame-gen8.png": "gl_madame.png",
     "sd_melony.png": "gl_melony.png",
     "sd_model-gen8.png": "gl_model.png",
