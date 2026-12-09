@@ -5,7 +5,7 @@ its hair recoloured to the warden's own (looks: Serebii's warden page + Bulbaped
     Diamond: Mai (black bun, a red ornament), Arezu (red), Iscan (dark blue, big), Sabi (a child: green), Melli (Jordan's 6)
     Pearl:   Lian (a wide hat), Calaba (an elder: grey), Palina (a bandana), Ingo (grey), Gaeric (bright blue, long)
 Head swap: the donor's rows above its chin (28 px over its feet) over the base's, lined up by feet and middle.
-Writes assets/dungeon/characters/hi_<warden>.png; run by dev/builders/hisui_people.py (after the bases exist).
+Writes assets/dungeon/characters/hisui/hi_<warden>.png; run by dev/builders/hisui_people.py (after the bases exist).
 
     python dev/builders/hisui_wardens.py
 """
