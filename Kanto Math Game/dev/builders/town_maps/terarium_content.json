@@ -1660,7 +1660,6 @@
   }
  ],
  "skipped": [
-  "ball CANYON_BIOME 402,202: Electirizer (not in our game)",
   "ball CHARGESTONE_CAVERN 158,164: Metal Alloy (not in our game)",
   "ball SAVANNA_BIOME 299,302: Bug Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 396,52: Psychic Tera Shard (not in our game)",
@@ -1678,7 +1677,6 @@
   "ball SAVANNA_BIOME 160,389: Steel Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 137,365: Berry Sweet (not in our game)",
   "ball SAVANNA_BIOME 71,402: Normal Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 85,414: Protector (not in our game)",
   "ball SAVANNA_BIOME 12,412: Rock Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 276,309: Fighting Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 74,315: Fire Tera Shard (not in our game)",
@@ -1696,7 +1694,6 @@
   "ball SAVANNA_BIOME 225,200: Dark Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 20,123: Rock Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 74,82: Steel Tera Shard (not in our game)",
-  "ball SAVANNA_BIOME 68,55: Magmarizer (not in our game)",
   "ball SAVANNA_BIOME 77,64: Ice Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 70,46: Ground Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 27,72: Normal Tera Shard (not in our game)",
@@ -1743,7 +1740,6 @@
   "ball COASTAL_BIOME 358,337: Fighting Tera Shard (not in our game)",
   "ball COASTAL_BIOME 323,323: Dragon Tera Shard (not in our game)",
   "ball COASTAL_BIOME 354,300: Grass Tera Shard (not in our game)",
-  "ball COASTAL_BIOME 281,308: Dragon Scale (not in our game)",
   "ball COASTAL_BIOME 224,262: Bug Tera Shard (not in our game)",
   "ball CANYON_BIOME 493,397: Dragon Tera Shard (not in our game)",
   "ball CANYON_BIOME 84,34: Rock Tera Shard (not in our game)",
@@ -1802,7 +1798,6 @@
   "ball POLAR_BIOME 487,422: Water Tera Shard (not in our game)",
   "ball POLAR_BIOME 131,406: Psychic Tera Shard (not in our game)",
   "ball POLAR_BIOME 109,419: Electric Tera Shard (not in our game)",
-  "ball POLAR_BIOME 162,357: Dubious Disc (not in our game)",
   "ball POLAR_BIOME 157,337: Grass Tera Shard (not in our game)",
   "ball POLAR_BIOME 451,423: Ghost Tera Shard (not in our game)",
   "ball POLAR_BIOME 195,227: Dragon Tera Shard (not in our game)",
@@ -2628,6 +2623,17 @@
    "src": "dun_su2_area03_event_item_ball_4"
   },
   {
+   "map": "CANYON_BIOME",
+   "x": 402,
+   "y": 202,
+   "flag": "pd_tr_canyon_biome_105",
+   "item": "ELECTIRIZER",
+   "num": 1,
+   "name": "Electirizer",
+   "rare": false,
+   "src": "dun_su2_area03_event_item_ball_5"
+  },
+  {
    "map": "CHARGESTONE_CAVERN",
    "x": 65,
    "y": 203,
@@ -3311,6 +3317,17 @@
   },
   {
    "map": "SAVANNA_BIOME",
+   "x": 85,
+   "y": 414,
+   "flag": "pd_tr_savanna_biome_93",
+   "item": "PROTECTOR",
+   "num": 1,
+   "name": "Protector",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_34"
+  },
+  {
+   "map": "SAVANNA_BIOME",
    "x": 61,
    "y": 383,
    "flag": "pd_tr_savanna_biome_34",
@@ -3627,6 +3644,17 @@
    "name": "Ether",
    "rare": false,
    "src": "su2_area01_event_item_ball_75"
+  },
+  {
+   "map": "SAVANNA_BIOME",
+   "x": 68,
+   "y": 55,
+   "flag": "pd_tr_savanna_biome_94",
+   "item": "MAGMARIZER",
+   "num": 1,
+   "name": "Magmarizer",
+   "rare": false,
+   "src": "su2_area01_event_item_ball_77"
   },
   {
    "map": "SAVANNA_BIOME",
@@ -4848,6 +4876,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "su2_area02_event_item_ball_94"
+  },
+  {
+   "map": "COASTAL_BIOME",
+   "x": 281,
+   "y": 308,
+   "flag": "pd_tr_coastal_biome_107",
+   "item": "DRAGON_SCALE",
+   "num": 1,
+   "name": "Dragon Scale",
+   "rare": false,
+   "src": "su2_area02_event_item_ball_95"
   },
   {
    "map": "COASTAL_BIOME",
@@ -6520,6 +6559,17 @@
    "name": "Premier Ball",
    "rare": false,
    "src": "su2_area04_event_item_ball_41"
+  },
+  {
+   "map": "POLAR_BIOME",
+   "x": 162,
+   "y": 357,
+   "flag": "pd_tr_polar_biome_101",
+   "item": "DUBIOUS_DISC",
+   "num": 1,
+   "name": "Dubious Disc",
+   "rare": false,
+   "src": "su2_area04_event_item_ball_43"
   },
   {
    "map": "POLAR_BIOME",
