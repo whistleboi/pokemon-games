@@ -3046,7 +3046,7 @@ KC = MT["rooms"]["center"]
 _kpts = {p["name"]: (p["x"], p["y"]) for p in GEO["MOSSUI_TOWN"]["points"] if p["kind"] == "counter"}
 _add(MT, *_kpts["pos_talk_kaifuku"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})   # (the tent's counter)
 _add(MT, *_kpts["pos_talk_waza_1"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
-CARMINE, KIERAN, BRIAR = "sheet:b2_c15.png", "sheet:b2_c13.png", "sheet:b2_c17.png"   # (stand-ins: standin_sprites/paldea.md)
+CARMINE, KIERAN, BRIAR = "sheet:g5_carmine.png", "sheet:g5_kieran.png", "sheet:g5_briar.png"   # (12-09: their own Gen 5 sheets, Black 2's repainted - sources/paldea/drawn)
 _OLD, _NEW = "not:beat_paldea_champion", "beat_paldea_champion"
 BUS_STOP = _spot(KR, 221, 132)   # (Kitakami Road: the open tile nearest the file's fly spot at the bus stop, (1011.7, 338.8) m)
 K_HALL_SPOT = (52, 50)   # (the Entrance Hall, by the front doors: Briar)

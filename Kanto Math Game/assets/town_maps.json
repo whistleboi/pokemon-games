@@ -2739693,7 +2739693,7 @@
       {
        "text": "Briar",
        "action": "EVENT",
-       "_look": "sheet:b2_c17.png",
+       "_look": "sheet:g5_briar.png",
        "condition": [
         "pd_treasure_hunt",
         "not:pd_kt_trip"
@@ -2739717,7 +2739717,7 @@
       {
        "text": "Briar",
        "action": "EVENT",
-       "_look": "sheet:b2_c17.png",
+       "_look": "sheet:g5_briar.png",
        "condition": [
         "pd_kt_trip"
        ],
@@ -2931084,7 +2931084,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine3",
       "heal": true,
@@ -2931131,7 +2931131,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine3",
       "heal": true,
@@ -2931183,7 +2931183,7 @@
        "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!"
       ]
      },
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "condition": [
       "pd_kt_carmine3",
       "not:pd_kt_festival"
@@ -2931470,7 +2931470,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine1",
       "heal": true,
@@ -2931512,7 +2931512,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine1",
       "heal": true,
@@ -2931559,7 +2931559,7 @@
        "Carmine: The Community Center's right there. Go on in - we'll talk tomorrow."
       ]
      },
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "condition": [
       "pd_kt_carmine1",
       "not:pd_kt_night"
@@ -2931590,7 +2931590,7 @@
       "Kieran: The last signpost's at Paradise Barrens - past Wistful Fields, south-west of Loyalty Plaza."
      ]
     },
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:g5_kieran.png",
     "condition": [
      "pd_kt_truth",
      "not:pd_kt_sign3"
@@ -2932404,7 +2932404,7 @@
       {
        "text": "Carmine",
        "action": "EVENT",
-       "_look": "sheet:b2_c15.png",
+       "_look": "sheet:g5_carmine.png",
        "condition": [
         "pd_kt_kieran1",
         "not:pd_kt_carmine2"
@@ -2932425,7 +2932425,7 @@
          "Carmine: Loyalty Plaza first - through Apple Hills. Don't get lost!"
         ]
        },
-       "_look": "sheet:b2_c15.png",
+       "_look": "sheet:g5_carmine.png",
        "condition": [
         "pd_kt_carmine2"
        ]
@@ -2932435,7 +2932435,7 @@
       {
        "text": "Kieran",
        "action": "EVENT",
-       "_look": "sheet:b2_c13.png",
+       "_look": "sheet:g5_kieran.png",
        "event": {
         "flag": "pd_kt_kieran1",
         "heal": true,
@@ -2932475,7 +2932475,7 @@
       {
        "text": "Kieran",
        "action": "EVENT",
-       "_look": "sheet:b2_c13.png",
+       "_look": "sheet:g5_kieran.png",
        "event": {
         "flag": "pd_kt_kieran1",
         "heal": true,
@@ -2932520,7 +2932520,7 @@
          "Kieran: The first signpost's at Loyalty Plaza - through Apple Hills, west of town."
         ]
        },
-       "_look": "sheet:b2_c13.png",
+       "_look": "sheet:g5_kieran.png",
        "condition": [
         "pd_kt_kieran1"
        ]
@@ -2932552,7 +2932552,7 @@
       "flag": "pd_kt_kieran1_on",
       "cast": [
        {
-        "sheet": "sheet:b2_c15.png",
+        "sheet": "sheet:g5_carmine.png",
         "from": [
          8,
          8
@@ -2932565,7 +2932565,7 @@
         "stay": true
        },
        {
-        "sheet": "sheet:b2_c13.png",
+        "sheet": "sheet:g5_kieran.png",
         "from": [
          9,
          8
@@ -2932595,7 +2932595,7 @@
     "flag": "pd_kt_carmine1_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c15.png",
+      "sheet": "sheet:g5_carmine.png",
       "from": [
        38,
        49
@@ -2932620,7 +2932620,7 @@
     "flag": "pd_kt_carmine1_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c15.png",
+      "sheet": "sheet:g5_carmine.png",
       "from": [
        38,
        49
@@ -2932925,7 +2932925,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "condition": [
       "pd_kt_fest_on",
       "not:pd_kt_oustin"
@@ -2932942,7 +2932942,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "condition": [
       "pd_kt_mask",
       "not:pd_kt_festival"
@@ -2932971,7 +2932971,7 @@
        "Kieran: That child... who was it?"
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "condition": [
       "pd_kt_oustin",
       "not:pd_kt_mask"
@@ -2936735,7 +2936735,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran4",
       "heal": true,
@@ -2936783,7 +2936783,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran4",
       "heal": true,
@@ -2936849,7 +2936849,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine4",
       "heal": true,
@@ -2936897,7 +2936897,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_carmine4",
       "heal": true,
@@ -2936950,7 +2936950,7 @@
        "Carmine: Bring Ogerpon along - I want to battle the both of you!"
       ]
      },
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "condition": [
       "pd_kt_masks",
       "not:party_has:1017",
@@ -2938482,7 +2938482,7 @@
     "flag": "pd_kt_kieran4_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        92,
        29
@@ -2938514,7 +2938514,7 @@
     "flag": "pd_kt_kieran4_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        92,
        29
@@ -2943510,7 +2943510,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_milotic",
       "heal": true,
@@ -2943550,7 +2943550,7 @@
     {
      "text": "Carmine",
      "action": "EVENT",
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "event": {
       "flag": "pd_kt_milotic",
       "heal": true,
@@ -2943595,7 +2943595,7 @@
        "Carmine: Got the Crystal Cluster! Back to the house - the mask's as good as fixed."
       ]
      },
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:g5_carmine.png",
      "condition": [
       "pd_kt_milotic",
       "not:pd_kt_stolen"
@@ -2945356,7 +2945356,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran2",
       "heal": true,
@@ -2945398,7 +2945398,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran2",
       "heal": true,
@@ -2945445,7 +2945445,7 @@
        "Kieran: The den's just in there. Let's take a look."
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "condition": [
       "pd_kt_kieran2",
       "not:pd_kt_den"
@@ -2945454,7 +2945454,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran5",
       "heal": true,
@@ -2945502,7 +2945502,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran5",
       "heal": true,
@@ -2947302,7 +2947302,7 @@
     "flag": "pd_kt_kieran2_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        363,
        271
@@ -2947334,7 +2947334,7 @@
     "flag": "pd_kt_kieran2_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        363,
        271
@@ -2947428,7 +2947428,7 @@
     "flag": "pd_kt_kieran5_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        363,
        270
@@ -2947460,7 +2947460,7 @@
     "flag": "pd_kt_kieran5_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        363,
        270
@@ -2958008,7 +2958008,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran3",
       "heal": true,
@@ -2958052,7 +2958052,7 @@
     {
      "text": "Kieran",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:g5_kieran.png",
      "event": {
       "flag": "pd_kt_kieran3",
       "heal": true,
@@ -2959930,7 +2959930,7 @@
     "flag": "pd_kt_kieran3_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        223,
        263
@@ -2959962,7 +2959962,7 @@
     "flag": "pd_kt_kieran3_on",
     "cast": [
      {
-      "sheet": "sheet:b2_c13.png",
+      "sheet": "sheet:g5_kieran.png",
       "from": [
        223,
        263
