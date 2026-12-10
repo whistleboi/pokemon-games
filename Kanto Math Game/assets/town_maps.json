@@ -2728761,7 +2728761,8 @@
       3
      ],
      "flag": "pd_lechonk"
-    }
+    },
+    "_from_event": "paldea_lechonk"
    },
    {
     "text": "Tera Raid Crystal",
@@ -2848146,7 +2848147,8 @@
            "Tas: The crowd wants a better show. Try again!"
           ]
          }
-        }
+        },
+        "_from_event": "paldea_ryme_tas"
        },
        {
         "flag": "pd_ryme_2",
@@ -2848180,7 +2848182,8 @@
            "Lani: Off-key! Come back and try again."
           ]
          }
-        }
+        },
+        "_from_event": "paldea_ryme_lani"
        },
        {
         "flag": "pd_ryme_3",
@@ -2848214,7 +2848217,8 @@
            "MC Sledge: The crowd's not feeling it. Heal up and try again!"
           ]
          }
-        }
+        },
+        "_from_event": "paldea_ryme_sledge"
        }
       ]
      }

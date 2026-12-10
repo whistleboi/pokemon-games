@@ -849,7 +849,8 @@ _add(PP, 75, 86, [
 ])
 _add(PP, 77, 81, {"text": "Lechonk", "action": "EVENT", "_look": "mon:915", "no_tag": True,
                   "condition": ["pd_balls", "not:pd_lechonk"],
-                  "event": json.loads(json.dumps(__import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS["paldea_lechonk"]))})
+                  "event": json.loads(json.dumps(__import__("src.world.story_events", fromlist=["EVENTS"]).EVENTS["paldea_lechonk"])),
+                  "_from_event": "paldea_lechonk"})   # (the key kept for the events check, as Galar's _ev does)
 _add(PP, 114, 68, _say("Nemona", "Nemona: The lighthouse is just past here. Did you hear that? Something cried out "
                        "by the cliffs...", _look=NEMONA, condition=["pd_more_balls", "not:pd_fell"]))
 
@@ -2037,7 +2038,7 @@ _add(MV["rooms"]["gym"], 12, 14, [
          condition=["pd_jacq_egg", "not:pd_ryme"])])
 RYME_STAGE = (48, 78)
 _SLEDGE = _spot(MV, RYME_STAGE[0] - 2, RYME_STAGE[1] + 3)
-_RYME_STAGES = [dict(json.loads(json.dumps(__import__('src.world.story_events', fromlist=['EVENTS']).EVENTS[k])), flag=f)
+_RYME_STAGES = [dict(json.loads(json.dumps(__import__('src.world.story_events', fromlist=['EVENTS']).EVENTS[k])), flag=f, _from_event=k)   # (_from_event: the key, for the events check)
                 for k, f in (("paldea_ryme_tas", "pd_ryme_1"), ("paldea_ryme_lani", "pd_ryme_2"), ("paldea_ryme_sledge", "pd_ryme_3"))]
 _add(MV, *_SLEDGE, [
     _say("MC Sledge", "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!",
