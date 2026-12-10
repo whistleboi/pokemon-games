@@ -58,7 +58,7 @@ TURN = 150.0                # (degrees a second: turning, behind-you view)
 SEA = set("o[]{}:")
 
 
-FIELDS_DIR = "ogre_oustin"   # (assets/graphics/ogre_oustin: the six fields baked from Scarlet's scenes - fields.json, <slug>.jpg)
+FIELDS_DIR = "graphics/ogre_oustin"   # (assets/graphics/ogre_oustin: the six fields baked from Scarlet's scenes - fields.json, <slug>.jpg)
 _BAKED = {}
 
 

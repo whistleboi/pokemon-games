@@ -62,6 +62,6 @@ def char_at(folder, name):
     (char_sheet). For the dev builders and checks, which kept a characters-folder variable: reading or rewriting a sheet
     finds it where it is; a new sheet is written straight in characters/ (Sprites branch, 12-09)."""
     full = os.path.abspath(folder)
-    if os.path.normcase(full).endswith(os.path.normcase(os.path.join("dungeon", "characters"))):
-        return char_sheet(os.path.dirname(os.path.dirname(full)), name)
+    if os.path.normcase(full).endswith(os.path.normcase(os.path.join("graphics", "dungeon", "characters"))):
+        return char_sheet(os.path.dirname(os.path.dirname(os.path.dirname(full))), name)   # (assets/graphics/dungeon/characters)
     return os.path.join(folder, name)
