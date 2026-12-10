@@ -3718,7 +3718,7 @@ for _t in _TCON["trainers"]:
     _add(_m, _x, _y, {"text": _t["name"], "action": "EVENT", "_look": "sheet:%s.png" % _bb_sheet(_t["name"], _base_id),
                       "event": {"lines": ["%s: %s" % (_t["name"], _l["start"])], "flag": "pd_tr_" + _t["id"], "battle": {
                           "name": _t["name"], "class": _t["class"], "sprite": _t["sprite"] + ".png", "team": _t["team"],
-                          "levels": _t["levels"], "rewards": {"balls": 1},
+                          "levels": _t["levels"], "rewards": {"balls": 1}, **({"double": True} if len(_t["team"]) > 1 else {}),
                           "dialogue": {"player_won": ["%s: %s" % (_t["name"], _l["lose"])]}},
                           "done": ["%s: %s" % (_t["name"], _l["after"])]}})
     _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
@@ -3731,6 +3731,217 @@ for _h in _TCON.get("hidden", []):
     _hm = T3[_h["map"]]
     _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
 MAPS.update({T3_KEYS[_k]: _v for _k, _v in T3.items()})   # (D3-B)
+
+# ---- D3 part C (paldea-2 12-10, The Indigo Disk's arrival; Jordan's picks: a flight scene after The Teal Mask takes you
+# from the Academy to Blueberry, a desk at each academy flies you back and forth after; BB battles are doubles). IGN's
+# "Welcome to Blueberry Academy" and "Clubbing with Old Friends" (sources/paldea), in our words: Director Cyrano in the
+# Academy's Entrance Hall once The Teal Mask and The Way Home are done -> the flight (src/states/blueberry_flight.py) ->
+# Lacey's welcome double in Blueberry's Entrance Hall -> the Terarium -> Lacey's class in the Coastal Biome (catch an Alolan
+# form and show it) -> Carmine's double at the Central Plaza -> Drayton and the League Club Room (BP; the Catching Charm)
+# -> Carmine in your dorm room -> the Elite Four and Kieran in the Cafeteria -> sign up at the front desk. Teams: the file's
+# trdata (paldea_rom_tools/blueberry_teams.py -> blueberry_teams.json; moves and Tera Types where saved). Flags pd_bb_*.
+BBT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blueberry_teams.json"), encoding="utf-8"))["trainers"]
+LACEY, DRAYTON, CYRANO = ("sheet:g5_student_blueberry_f3.png", "sheet:g5_student_blueberry_m4.png",   # (stand-ins till their
+                          "sheet:b2_c52.png")                                                         #  own sheets: final pass)
+BB_START = ["pd_kt_done", "beat_paldea_champion"]
+
+
+def _bb_battle(tid, cls, sprite, won, lost=None, balls=6, double=True, boss=True):
+    """A battle from the file's team (blueberry_teams.json): its levels, held items, moves and Tera Type by slot."""
+    t = BBT[tid]
+    b = {"name": t["name"], "class": cls, "sprite": sprite, "team": list(t["team"]), "levels": list(t["levels"]),
+         "rewards": {"balls": balls}, "dialogue": {"player_won": list(won)}}
+    if boss:
+        b["is_boss_battle"] = True
+    if lost:
+        b["dialogue"]["player_lost"] = list(lost)
+    if any(t["moves"]):
+        b["team_moves"] = [m or [] for m in t["moves"]]
+    if any(t["held"]):
+        b["held"] = list(t["held"])
+    if any(t["tera"]):
+        b["tera"] = list(t["tera"])
+    if double and len(t["team"]) > 1:
+        b["double"] = True
+    return b
+
+
+# The Academy in Paldea: Director Cyrano by the front doors, and the exchange desk after
+BB_CYRANO_AT = _spot(HALL, K_HALL_SPOT[0] - 8, K_HALL_SPOT[1])
+_add(HALL, *BB_CYRANO_AT, [{"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
+                            "condition": BB_START + ["not:pd_bb_flown"], "event": {
+    "world": "blueberry_story", "fly": "BLUEBERRY", "land": ["entrance", BB_HALL_LOBBY[0], BB_HALL_LOBBY[1] + 3], "flag": "pd_bb_flown",
+    "lines": ["Cyrano: Ah, you must be the student Director Clavell told me about! I'm Cyrano, director of Blueberry Academy.",
+              "Cyrano: You've been chosen as our exchange student, yeah? Blueberry's out in the sea off Unova - a school that loves battling!",
+              "Cyrano: My plane's waiting. Shall we go?"]}}])
+BB_DESK_PALDEA = _spot(HALL, K_HALL_SPOT[0] + 8, K_HALL_SPOT[1])
+_add(HALL, *BB_DESK_PALDEA, {"text": "Exchange Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_flown"], "event": {
+    "world": "blueberry_story", "fly": "BLUEBERRY", "land": ["entrance", BB_HALL_LOBBY[0], BB_HALL_LOBBY[1] + 3],
+    "lines": ["Clerk: Off to Blueberry Academy? The exchange plane's ready when you are."]}})
+# Blueberry's Entrance Hall: Lacey's welcome (a double, as every Blueberry battle), Cyrano's word, the front desk
+BB_LACEY_1 = _bb_battle("fairy4_02_01", "BB_ELITE_FOUR", "lacey.png",
+                        ["Lacey: Full marks! You really are as good as they say.",
+                         "Lacey: Two Pokemon each, all at once - that's how we battle at Blueberry. You'll get used to it!"],
+                        ["Lacey: A fail this time! Doubles take practice - try again!"])
+_LANDED = (BB_HALL_LOBBY[0], BB_HALL_LOBBY[1] + 3)
+BB_HALL.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_bb_flown", "not:pd_bb_lacey1_on"], "flag": "pd_bb_lacey1_on",
+    "cast": [_cast(BB_HALL, CYRANO, (_LANDED[0] - 2, _LANDED[1] + 1),
+                   ["Cyrano: Welcome to Blueberry Academy! Most of it's under the sea - you'll see.",
+                    "Cyrano: Lacey! You're one of our Elite Four. Show our new student around, yeah?"], stay=True),
+             _cast(BB_HALL, LACEY, (_LANDED[0] + 3, _LANDED[1] + 4),
+                   ["Lacey: Me? ...Fine. I'm Lacey, second year. Rules are rules: a new student gets a welcome battle!",
+                    "Lacey: At Blueberry we battle in doubles. Ready? Let's play fair!"], stay=True,
+                   event={"flag": "pd_bb_lacey1", "heal": True, "battle": BB_LACEY_1})]})
+_add(BB_HALL, _LANDED[0] + 3, _LANDED[1] + 4, [
+    {"text": "Lacey", "action": "EVENT", "_look": LACEY, "condition": ["pd_bb_lacey1_on", "not:pd_bb_lacey1"],
+     "event": {"lines": ["Lacey: Ready for your welcome battle? Two Pokemon each!"], "flag": "pd_bb_lacey1", "heal": True, "battle": BB_LACEY_1}},
+    _say("Lacey", "Lacey: The Terarium's down the escalators at the end of the hall. Our class is in the Coastal Biome - don't be late!",
+         _look=LACEY, condition=["pd_bb_lacey1", "not:pd_bb_class1"])])
+_add(BB_HALL, _LANDED[0] - 2, _LANDED[1] + 1, [
+    _say("Director Cyrano", "Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?",
+         _look=CYRANO, condition=["pd_bb_lacey1", "not:pd_bb_terarium"])])
+BB_DESK = _spot(BB_HALL, BB_HALL_LOBBY[0] - 8, BB_HALL_LOBBY[1] + 1)
+_add(BB_HALL, *BB_DESK, [
+    {"text": "Front Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_cafe", "not:pd_bb_registered"], "event": {
+        "lines": ["Clerk: Signing up for the League Club? Name, class... there. You're on the BB League's rankings!",
+                  "Kieran: ...So you came all the way out here.",
+                  "Kieran: I'm the Champion now. Beat the Elite Four if you want to battle me. I'll be waiting.",
+                  "Drayton: Heh. Each of the Elite Four sets a trial first - you pay BP at their biome's plaza to take it.",
+                  "Drayton: No BP? Blueberry Quests earn it. Off you go, Champ-to-be."],
+        "flag": "pd_bb_registered"}},
+    _say("Front Desk", "Clerk: You're signed up for the League Club. The BB League's rankings are on the boards.", _look=CLERK,
+         condition=["pd_bb_registered"])])
+BB_DESK_FLY = _spot(BB_HALL, BB_HALL_LOBBY[0] + 8, BB_HALL_LOBBY[1] + 1)
+_add(BB_HALL, *BB_DESK_FLY, {"text": "Exchange Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_lacey1"], "event": {
+    "world": "blueberry_story", "fly": "PALDEA", "land": ["entrance", 47, 50],
+    "lines": ["Clerk: Heading back to Paldea? The exchange plane's ready."]}})
+# The Terarium: the first look (Cyrano's tour, in a few lines)
+TP.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_bb_lacey1", "not:pd_bb_terarium"], "flag": "pd_bb_terarium", "cast": [],
+    "call": ["(The escalators come down into a huge dome under the sea: the Terarium.)",
+             "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
+             "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
+             "(Your first class is in the Coastal Biome, to the northeast.)"]})
+# Lacey's class at the Coastal Plaza: catch an Alolan form and show it to the instructor
+BB_COASTAL_PLAZA = (101, 194)   # (the file's subarea_su2bigfourfairy, its middle; the other biomes' plazas the same way)
+BB_PLAZAS = {"SAVANNA_BIOME": (74, 315), "COASTAL_BIOME": BB_COASTAL_PLAZA, "CANYON_BIOME": (241, 235), "POLAR_BIOME": (189, 259)}
+_CO = T3["COASTAL_BIOME"]
+_add(_CO, BB_COASTAL_PLAZA[0] - 2, BB_COASTAL_PLAZA[1] + 1, [
+    {"text": "Instructor", "action": "EVENT", "_look": "sheet:b2_c52.png", "condition": ["pd_bb_terarium", "not:pd_bb_class1", "world:blueberry_story:alolan"], "event": {
+        "lines": ["Instructor: An Alolan form! Same Pokemon, but Alola's sun and sea changed how it looks. Full marks!",
+                  "Lacey: Nice work. Class dismissed! Oh - Blueberry Quests: little jobs that earn you Blueberry Points. BP pays for most things here.",
+                  "Lacey: And someone's waiting for you at the Central Plaza. Go on!"],
+        "flag": "pd_bb_class1"}},
+    _say("Instructor", "Instructor: Today's assignment: catch an Alolan form and show it to me. Alolan Grimer and Muk live right here in the Coastal Biome!",
+         "Instructor: (Bring it with you in your party.)", _look="sheet:b2_c52.png",
+         condition=["pd_bb_terarium", "not:pd_bb_class1", "not:world:blueberry_story:alolan"])])
+_add(_CO, BB_COASTAL_PLAZA[0] + 2, BB_COASTAL_PLAZA[1] + 1, [
+    _say("Lacey", "Lacey: Welcome to class! Today's lesson is regional forms. Listen to the instructor!", _look=LACEY,
+         condition=["pd_bb_terarium", "not:pd_bb_class1"])])
+# Carmine at the Central Plaza's battle court (a double; her Sinistcha Terastallizes), then Drayton
+BB_COURT = _spot(TP, 83, 74)
+_add(TP, BB_COURT[0], BB_COURT[1] - 2, [
+    {"text": "Carmine", "action": "EVENT", "_look": CARMINE, "color": "RED", "condition": ["pd_bb_class1", "not:pd_bb_carmine1"], "event": {
+        "lines": ["Carmine: There you are! Somebody said a Paldean exchange student showed up - I knew it'd be you.",
+                  "Carmine: So, you've learned how we battle here? Two at once. Let's see it!"],
+        "flag": "pd_bb_carmine1", "heal": True,
+        "battle": _bb_battle("sister_02_01", "PKMN_TRAINER", "carmine.png",
+                             ["Carmine: Ugh! You're even better than in Kitakami.", "Drayton: Whoa, nice. Hey, new kid - you got a sec?"])}},
+    _say("Carmine", "Carmine: Drayton's... a lot. But go see what he wants.", _look=CARMINE, condition=["pd_bb_carmine1", "not:pd_bb_club"])])
+_CLUB_AT = _bb_entry("BB_CLUB_ROOM")
+_add(TP, BB_COURT[0] + 2, BB_COURT[1] - 2, [
+    {"text": "Drayton", "action": "EVENT", "_look": DRAYTON, "condition": ["pd_bb_carmine1", "not:pd_bb_club"], "event": {
+        "lines": ["Drayton: Name's Drayton. That battle was something else. You're joining the League Club - I already put your name down.",
+                  "Drayton: Clubhouse is this way. Come on."],
+        "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["club", _CLUB_AT[0], _CLUB_AT[1]]}}])
+# The League Club Room: BP, the club's computer, the Catching Charm; then off to your dorm room, where Carmine waits
+_DORM_AT = _bb_entry("BB_DORM_1")
+BB_CLUB.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_bb_carmine1", "not:pd_bb_club"], "flag": "pd_bb_club",
+    "cast": [_here(BB_CLUB, DRAYTON, (_CLUB_AT[0] + 1, _CLUB_AT[1] - 2),
+                   ["Drayton: Welcome to the League Club Room. We run the BB League from here.",
+                    "Drayton: At Blueberry it's all BP - Blueberry Points. You earn them, then spend them or send them to other clubs on that computer.",
+                    "Drayton: Here's a coupon to get you started. I sent most of it to the Baseball Club for you... what's left is yours.",
+                    "Drayton: And take this. A Catching Charm - for, uh, catching. Later!"],
+                   event={"world": "blueberry_story", "bp": 50, "gift_item": {"CATCHING_CHARM": 1}})],
+    "room": ["dorm_1", _DORM_AT[0], _DORM_AT[1]]})
+_D1 = TP["rooms"]["dorm_1"]
+_D1.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_bb_club", "not:pd_bb_dorm"], "flag": "pd_bb_dorm",
+    "cast": [_cast(_D1, CARMINE, (_DORM_AT[0], _DORM_AT[1] + 1),
+                   ["Carmine: Knock knock! ...So this is your room. Nice.",
+                    "Carmine: Listen. Drayton's up to something, and Kieran... Kieran's not like he was in Kitakami. He doesn't even talk to me.",
+                    "Carmine: Drayton wants you in the Cafeteria. I'll come too."])]})
+# The Cafeteria: the Elite Four and the Champion - Kieran - vote on the exchange student
+BB_CAFE_TABLE = _spot(BB_CAFE, 6, 9)
+_add(BB_CAFE, *BB_CAFE_TABLE, [
+    {"text": "Drayton", "action": "EVENT", "_look": DRAYTON, "condition": ["pd_bb_dorm", "not:pd_bb_cafe"], "event": {
+        "lines": ["Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me.",
+                  "Crispin: Fire it up! A new challenger!", "Amarys: ...Hello.",
+                  "Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word.",
+                  "Kieran: ...", "Carmine: Kieran?! You're the Champion?",
+                  "Kieran: Let them join. Then I'll beat them in front of everyone.",
+                  "Drayton: That's a yes! Go sign up at the front desk."],
+        "flag": "pd_bb_cafe", "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["entrance", BB_DESK[0] + 1, BB_DESK[1] + 1]}},
+    _say("Drayton", "Drayton: Front desk, in the Entrance Hall. Go on.", _look=DRAYTON, condition=["pd_bb_cafe", "not:pd_bb_registered"])])
+
+# ---- D3 parts D and E (paldea-2 12-10; Jordan's cards via the hub): Blueberry Quests on a board (the Entrance Hall's quest
+# desk, the Club Room's board) pay BP; the Club Room's computer invites special coaches (200 BP each: src/world/
+# blueberry_club.py COACHES, their su2_bukatu_* teams from Scarlet's file, doubles), Director Cyrano once ten have come; a
+# TM seller for The Indigo Disk's TMs (battle_points.SHOPS "sv_blueberry_tms"). The biome upgrades are 3,000 BP (Scarlet's).
+from src.world import blueberry_club as _bbc   # noqa: E402
+_FIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "dungeon_sprites.json"),
+                      encoding="utf-8"))["figures"]
+
+
+def _walker(name):
+    """The sheet someone walks on elsewhere in Paldea (dungeon_sprites.json figures)."""
+    return next(("sheet:" + v["sheet"] for k, v in sorted(_FIG.items()) if k.startswith("PALDEA") and k.split(":", 1)[1] == name
+                 and isinstance(v, dict) and v.get("sheet")), None)
+
+
+_BBQ_EV = {"world": "blueberry_club", "bbq": True}
+_add(BB_HALL, *_spot(BB_HALL, BB_HALL_LOBBY[0] - 4, BB_HALL_LOBBY[1] + 1), {"text": "Quest Desk", "action": "EVENT", "_look": CLERK,
+     "condition": ["pd_bb_class1"], "event": dict(_BBQ_EV, lines=["Clerk: Blueberry Quests! Finish one and come back for your BP."])})
+BB_CLUB["art"][1][9] = "!"
+BB_CLUB["signs"].append(["BLUEBERRY QUESTS", "The quest board: three quests at a time."])
+BB_CLUB["sign_events"]["9,1"] = {"text": "Quest board", "action": "EVENT", "event": dict(_BBQ_EV)}
+_add(BB_CLUB, 33, 6, {"text": "TM Seller", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_club"],
+                      "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry_tms",
+                                "lines": ["Club member: The League Club's TMs - Draco Meteor, Steel Beam and the rest. BP only!"]}})
+_COACH_AT = [(x, y) for y in (5, 8, 11, 14) for x in (2, 4, 6, 8, 10, 12, 14)]
+
+
+def _coach_battle(key, name, tid, sprite):
+    first = tid if isinstance(tid, str) else next(iter(tid.values()))
+    b = _bb_battle(first, "PKMN_TRAINER", sprite, ["%s: What a battle! You've got Blueberry's spirit, all right." % name])
+    if not isinstance(tid, str):   # (Nemona's and Clavell's teams go by your starter, as in Scarlet)
+        b["team_choice"] = {s: list(BBT[t]["team"]) for s, t in tid.items()}
+    b["name"] = name
+    return b
+
+
+for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
+    _cx, _cy = _spot(BB_CLUB, *_at)
+    _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
+              else [(_walker(_cn) or ("sheet:g5_jacq.png" if _ck == "jacq" else NURSE), [])])
+    _add(BB_CLUB, _cx, _cy, [
+        {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
+         "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}}
+        for _lk, _lc in _looks] + [
+        _say(_cn, "%s: Coaching at Blueberry's fun! Come battle again some time." % _cn, _look=_lk,
+             condition=["pd_bb_cbeat_" + _ck] + _lc) for _lk, _lc in _looks])
+    BB_CLUB.setdefault("moves", {})["%d,%d" % (_cx, _cy)] = {"m": "face", "d": "r"}
+_add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
+    {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
+     "condition": ["world:blueberry_club:coaches10", "not:pd_bb_cyrano"], "event": {
+         "lines": ["Cyrano: Ten special coaches in the Club Room? You've been busy, yeah?",
+                   "Cyrano: I was a Trainer before I was a director, you know. Let's have a battle - just for fun!"],
+         "flag": "pd_bb_cyrano", "heal": True,
+         "battle": _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."])}},
+    _say("Director Cyrano", "Cyrano: Good battle, that. Come round the Club Room any time, yeah?", _look=CYRANO, condition=["pd_bb_cyrano"])])
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
