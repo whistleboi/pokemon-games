@@ -2935173,6 +2935173,22 @@
      "_from_event": "kitakami_perrin",
      "condition": [
       "pd_kt_done",
+      "world:paldea_dex:kitakami:150",
+      "not:pd_kt_perrin"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: A Trainer who knows Kitakami's Pokemon - fill 150 pages of your Kitakami Pokedex, then talk to me."
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_done",
+      "not:world:paldea_dex:kitakami:150",
       "not:pd_kt_perrin"
      ]
     },
