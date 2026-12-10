@@ -3098,7 +3098,12 @@ class WalkTownState(TownWalkUps, CityState):
             if _look == "unseen" or _look.startswith("img:"):
                 continue
             _img = self._stand_in_img(_look, _bar) if _look.startswith(("sheet:", "ow:", "mon:", "ribbon:")) else None
-            if _img is not None:
+            if _img is not None and _bar.get("see_through"):   # (12-09, Galar: Hulbury Gym's falling water - blended, its own height in
+                from src.dungeon import live3d as _l3w             #  tiles ("tall"), on its tile plus "nudge"; no shadow)
+                _nx, _ny = _bar.get("nudge") or (0, 0)
+                sprites.append((_l3w.see_through(_img), (_t[0] + _nx + 0.5, h(*_t), sc.wz(_t[0] + _nx, _t[1] + _ny) + 0.55),
+                                float(_bar.get("tall") or 1.5)))
+            elif _img is not None:
                 _nx, _ny = _bar.get("nudge") or (0, 0)   # (off its tile, as on the flat map: a bag sliding)
                 put(_img, _t[0] + _nx, _t[1] + _ny)
             elif not _look.startswith("ribbon:"):

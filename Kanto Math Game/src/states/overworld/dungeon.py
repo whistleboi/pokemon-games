@@ -1633,6 +1633,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return icon(self.game, int(p.id), TILE + 6)
         fc = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(bar.get("face", "d"), (0, 1))
         fr = (1, 0, 3, 0)[(pygame.time.get_ticks() // 120) % 4] if bar.get("march") else 0
+        if bar.get("flow"):   # (its four frames in turn, never back: water pouring - Hulbury Gym's pipes, Galar 12-09)
+            fr = (pygame.time.get_ticks() // 110) % 4
         if look.startswith("mon:"):
             from src.minigames.base import icon
             _pid, _form = mon_look(look)

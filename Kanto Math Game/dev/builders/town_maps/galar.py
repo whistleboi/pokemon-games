@@ -1245,20 +1245,49 @@ _add(_hr["stadium"], 20, 16, [
                "gift_item": {"LURE_BALL": 1}, "flag": "gl_hu_ball_guy"}},
     _say("Ball Guy", "Ball Guy: Nessa's tough! Ball Guy believes in you!", _look=BALL_GUY, condition=["gl_hu_ball_guy"]),
 ])
-# The Gym's mission (Shield's g0102): in from the south, by the referee; the pipes' water shuts the middle channel (the
-# coloured switches left out, like Turffield's herding), so round by the Gym Trainers to the north end and the pitch.
+# The Gym's mission (Shield's g0102): in from the south, by the referee; the pipes and their coloured switches (12-09,
+# "Gym puzzles next"; the rules in src/world/galar_gyms.py): every water wall and switch where the file has them, a switch
+# turning every pipe of its colour the other way. Which run at the start: galar_gyms.HU_START, picked by a search over
+# the file's 20 walls (all three colours needed - seven presses at best - the Gym Trainers on the way, and no way to trap
+# yourself: every one of its 45 reachable states still reaches the goal). Then the north end and the pitch.
 _hr["gym"] = _room("HULBURY_GYM", _HSTAD)
 _hg = _hr["gym"]
 _hg["art"][85][24] = "v"
 _hg["exits"]["v"] = "OUT:%d,%d" % _HSTAD
-_add(_hg, 26, 77, _say("Referee", "Referee: The water in the pipes blocks the middle way. Find your way round to the far"
-                       " end!", _look=STAFF))
-_hg["barred"] = [{"tiles": [[x, 61] for x in (23, 24, 25)], "look": "unseen", "until": {"condition": ["has_water_badge"]},
-                  "lines": ["(Water rushes out of the pipes here. There must be another way round.)"]}]
+_add(_hg, 26, 77, _say("Referee", "Referee: Water from the pipes blocks the way. Press the coloured switches to change"
+                       " the flow, and find your way to the far end!", _look=STAFF))
+_HU_WALLS = {   # (wall: its tiles - the 3-wide way it crosses; in the halls, the crossing it stands on)
+    "water_red_0": [[34,59],[35,59],[36,59]], "water_red_1": [[42,62],[42,63],[42,64]],
+    "water_yellow_0": [[45,56],[46,56],[47,56]], "water_red_2": [[42,37],[42,38],[42,39]],
+    "water_red_3": [[38,29],[38,30],[38,31],[38,32]], "water_red_4": [[13,38],[13,39],[13,40],[13,41]],
+    "water_red_5": [[5,56],[6,56],[7,56]], "water_yellow_1": [[35,44],[35,45],[35,46]],
+    "water_yellow_2": [[45,37],[45,38],[45,39],[46,37],[46,38],[46,39],[47,37],[47,38],[47,39]], "water_yellow_3": [[31,29],[31,30],[31,31],[31,32]],
+    "water_yellow_4": [[17,29],[17,30],[17,31],[17,32]], "water_yellow_5": [[23,34],[24,34],[25,34]],
+    "water_yellow_6": [[12,56],[13,56],[14,56]], "water_green_0": [[23,60],[24,60],[25,60]],
+    "water_green_1": [[1,41],[2,41],[3,41]], "water_green_2": [[10,29],[10,30],[10,31],[10,32]],
+    "water_green_3": [[19,23],[20,23],[21,23]], "water_green_4": [[22,23],[23,23],[24,23],[25,23]],
+    "water_green_5": [[26,23],[27,23],[28,23],[29,23]], "water_green_6": [[31,65],[31,66],[31,67],[31,68]],
+}
+_HU_SWITCHES = [("red", 38, 62), ("red", 43, 44), ("red", 3, 37), ("yellow", 36, 55), ("yellow", 30, 33), ("yellow", 18, 58), ("green", 18, 38)]
+_hg["barred"] = []
+for _w, _t in _HU_WALLS.items():   # (one column of Shield's own falling water per grill, on its middle tile, six tiles tall:
+    _xs, _ys = [q[0] for q in _t], [q[1] for q in _t]   #  galar_fx/hulbury_water.py; the grill's other tiles barred unseen)
+    _mx, _my = (min(_xs) + max(_xs)) / 2.0, (min(_ys) + max(_ys)) / 2.0
+    _mid = [int(_mx), int(_my)]
+    _across = max(_xs) - min(_xs) + 1
+    _when = {"condition": ["world:galar_gyms:hu_off:" + _w]}
+    _say_w = ["(Water pours down from the pipe above. A switch somewhere must change its flow.)"]
+    _hg["barred"].append({"tiles": [q for q in _t if list(q) != _mid], "look": "unseen", "until": _when, "lines": _say_w})
+    _hg["barred"].append({"tiles": [_mid], "look": "sheet:gl_hu_water%d.png" % (min(4, _across) if _across > 1 else 2),
+                          "flow": True, "see_through": True, "tall": 6, "nudge": [_mx - _mid[0], _my - _mid[1]],
+                          "until": _when, "lines": _say_w})
+for _c, _x, _y in _HU_SWITCHES:
+    _add(_hg, _x, _y, {"text": "Switch", "action": "EVENT", "no_tag": True, "_look": "sheet:gl_switch_%s.png" % _c,
+                       "event": {"lines": [], "world": "galar_gyms", "hu_press": _c}})
 _hg["moves"], _hg["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate((
         (33, 64, "Gym Trainer Julia", "d", [535], [21], "Gym Trainer Julia: Ready to get soaked? Nessa's Gym makes a splash!",
-         "Gym Trainer Julia: Washed out...", "Gym Trainer Julia: Round to the right - follow the dry floor."),
+         "Gym Trainer Julia: Washed out...", "Gym Trainer Julia: Each switch turns all the pipes of its colour. Think before you press!"),
         (8, 46, "Gym Trainer Heather", "d", [98, 341], [20, 20], "Gym Trainer Heather: Pinch, pinch! My crabs won't let go!",
          "Gym Trainer Heather: Shell-shocked!", "Gym Trainer Heather: Nessa's waiting at the end. Good luck!"),
         (32, 35, "Gym Trainer Lynn", "r", [223, 833], [20, 21], "Gym Trainer Lynn: Last stop before Nessa! Dive in!",
