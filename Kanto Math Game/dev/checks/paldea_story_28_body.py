@@ -11,6 +11,8 @@ if not GS_MAKING:
     print("== " + _gs_from, flush=True)
 exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 exec(open("dev/checks/paldea_b9_lib.py", encoding="utf-8").read())
+import json
+import os
 from collections import deque
 _SP = g.loader.area_data["STORY_PROGRESSION"]
 PLAZA = "TERARIUM_CENTRAL_PLAZA"
@@ -128,5 +130,31 @@ check(_stk.get("RARE_CANDY") == 100 and sum(1 for k in _stk if "TM" in k.upper()
       f"the School Store: Scarlet's BP prices, its TMs ({len(_stk)} things)")
 check(any(isinstance(c, dict) and (c.get("event") or {}).get("bp_shop") == "sv_blueberry" for o in _rm["shop"]["people"] for c in _opts(o)),
       "the School Store's clerk sells for BP")
+check(all(_stk.get(k) == 250 for k in ("DRAGON_SCALE", "UPGRADE", "PROTECTOR", "ELECTIRIZER", "MAGMARIZER", "DUBIOUS_DISC")),
+      "the School Store's evolution items, 250 BP each")
+check(_stk.get("METAL_ALLOY") == 300, "Metal Alloy, 300 BP")
+_tcj = json.load(open(os.path.join("dev", "builders", "town_maps", "terarium_content.json"), encoding="utf-8"))
+check({"DRAGON_SCALE", "PROTECTOR", "ELECTIRIZER", "MAGMARIZER", "DUBIOUS_DISC", "METAL_ALLOY"} <= {b["item"] for b in _tcj["balls"]},
+      "the Terarium's item balls hold the evolution items too")
+
+print("98) the Terarium's water: each biome's swimmers, the plaza's, Chargestone's cave water")
+_ad = g.loader.area_data
+_sp = _ad["STORY_PROGRESSION"]
+for k in BIOMES + ("CHARGESTONE_CAVERN",):
+    _surf = _ad.get(_sp[k].get("surf_pool_percentages") or "", {})
+    _land = set(_ad.get(_sp[k]["wild_pool_percentages"], {}))
+    check(_surf and set(_surf) <= _land, f"{k}: its Surf table, all from its own land pool {sorted(_surf)}")
+check(sum(_ad[_sp["TERARIUM_CENTRAL_PLAZA"]["surf_pool_percentages"]].values()) == 100 and
+      {"72", "170", "86", "751"} <= set(_ad[_sp["TERARIUM_CENTRAL_PLAZA"]["surf_pool_percentages"]]),
+      "the plaza's water has all four biomes' swimmers")
+check(not set(_ad[_sp["SAVANNA_BIOME"]["surf_pool_percentages"]]) & {"7", "158", "258", "393", "501", "656", "728"},
+      "the water starters stay with the Club Room's upgrades, not Surf")
+st = town("COASTAL_BIOME", open_tile("COASTAL_BIOME"))
+_pl, _lk = st._surf_table()
+check(_lk == "COASTAL_BIOME" and "72" in _pl and "456" in _pl, f"surfing the Coastal Biome meets Tentacool and Finneon ({_lk})")
+st = town("TORCHLIT_LABYRINTH", open_tile("TORCHLIT_LABYRINTH"))
+_pl, _lk = st._surf_table()
+check(_lk == "TORCHLIT_LABYRINTH" and set(_pl) == set(_ad["CANYON_BIOME_SURF_PERCENTAGES"]),
+      f"Torchlit Labyrinth's pools: the Canyon's swimmers ({_lk})")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
