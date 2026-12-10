@@ -302,7 +302,8 @@ class TownMenu:
                 return lambda: self.show_npc_text(random.choice(keys), opt_data)
 
         if action == "EVENT":
-            return lambda e=opt_data.get("event") or {}: self.story_event(e)
+            from src.states.overworld.common import live_event
+            return lambda e=live_event(opt_data): self.story_event(e)
         if action == "DONUT":  # Hyperspace Lumiose's Donut Shop (Jordan, 11-06)
             from src.states.donut import DonutShopState
             return lambda: (self.clear_hover_menu(), self.game.change_state(DonutShopState(self.game, self)))
