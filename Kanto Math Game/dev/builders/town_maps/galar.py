@@ -3640,6 +3640,28 @@ def _b2_pass(o):
             _b2_pass(v)
 
 
+# ---- World Cap Pikachu (Alola's note 12-09, Jordan: its art was in our sources, PIKACHU_15): Sword / Shield gave Ash's
+# Pikachu in its caps by Mystery Gift (serial codes, Oct. - Nov. 2020: Lv. 25, Hardy, Static, a Poke Ball, Thunderbolt /
+# Quick Attack / Iron Tail / Electroweb - Serebii's Pikachu event page); the World Cap came with the same patch as the
+# Isle of Armor (Bulbapedia). Here: the deliveryman in every Galar Center, once (form 8008; no Pikashunium Z - USUM's).
+_GL_WCAP = "gl_gift_world_cap"
+_wcap = [{"text": "Deliveryman", "action": "EVENT", "_look": "sheet:hg_delivery.png", "condition": ["not:" + _GL_WCAP],
+          "event": {"lines": ["Deliveryman: A Mystery Gift for you! It's Pikachu - wearing a World Cap!",
+                              "Deliveryman: Its cap is from Ash's journey around the world. Take good care of it!"],
+                    "gift_pokemon": 8008, "gift_level": 25,
+                    "gift_moves": {"moves": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"],
+                                   "else": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"]}, "flag": _GL_WCAP}},
+         _say("Deliveryman", "Deliveryman: No more gifts for you today. Check back with us sometime!",
+              _look="sheet:hg_delivery.png", condition=[_GL_WCAP])]
+_wcap_n = 0
+for _m in MAPS.values():
+    for _r in [_m] + list((_m.get("rooms") or {}).values()):
+        if any(isinstance(c, dict) and c.get("action") == "HEAL" and c.get("text") == "Nurse"
+               for o in _r.get("people") or [] for c in (o if isinstance(o, list) else [o])):
+            _add(_r, 12, 7, json.loads(json.dumps(_wcap)))
+            _wcap_n += 1
+assert _wcap_n >= 10, "World Cap Pikachu: Galar's Centers not found (%d)" % _wcap_n
+
 for _m in MAPS.values():
     _b2_pass(_m)
 for _m in MAPS.values():

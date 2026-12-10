@@ -11,7 +11,8 @@
     "8004": { "id": 892, "form": "single", "name": "Urshifu - Single Strike Style" },
     "8005": { "id": 892, "form": "rapid", "name": "Urshifu - Rapid Strike Style" },
     "8006": { "id": 898, "form": "ice_rider", "name": "Calyrex - Ice Rider" },
-    "8007": { "id": 898, "form": "shadow_rider", "name": "Calyrex - Shadow Rider" }
+    "8007": { "id": 898, "form": "shadow_rider", "name": "Calyrex - Shadow Rider" },
+    "8008": { "id": 25, "form": "world_cap", "name": "Pikachu - World Cap" }
   },
   "GAME_TEXT": {
     "galar_departure_from_alola": [
