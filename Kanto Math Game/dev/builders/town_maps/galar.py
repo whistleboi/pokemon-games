@@ -2161,7 +2161,7 @@ _add(_bs, 15, 21, [
     {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_bl_ball_guy"],
      "event": {"lines": ["Ball Guy: Ball Guy in the glowing woods! A Love Ball - for Pokemon in love!"],
                "gift_item": {"LOVE_BALL": 1}, "flag": "gl_bl_ball_guy"}},
-    _say("Ball Guy", "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!", _look=BALL_GUY,
+    _say("Ball Guy", "Ball Guy: Opal quizzes you mid-battle! Ball Guy guessed pink. Ball Guy was wrong!", _look=BALL_GUY,
          condition=["gl_bl_ball_guy"]),
 ])
 _add(_bs, 4, 12, [
@@ -2174,13 +2174,17 @@ _add(_bs, 4, 12, [
          condition=["gl_bl_trade"]),
 ])
 # Opal's Gym: three rooms the same shape (Shield's g0102-g0104), a Gym Trainer in each; the first room's door leads on.
-# Opal's quiz (Jordan 12-07: build it): each Gym Trainer's battle opens with Opal's question; a right answer raises your
-# first Pokemon's Speed, a wrong one lowers it (Shield: a boost or a drop). Opal asks three on the pitch (Sp. Atk + Sp. Def).
-_BQ_RIGHT, _BQ_WRONG = [["SPEED", 1]], [["SPEED", -1]]
+# Opal's quiz as Shield asks it (Bulbapedia, Ballonlea Stadium; Jordan 12-10, "do Ballonlea gym next"): at the end of
+# each Gym Trainer battle's first turn Opal's voice puts a question with two answers (src/states/battle.py, battle option
+# "turn_quiz"); right raises your Pokemon's stats, wrong lowers the same ones. Both answers to the first are right.
+def _bq(q, options, right, stats, n=1):
+    return {"turn": 1, "q": q, "options": options, "right": right,
+            "right_stages": [[st, n] for st in stats], "wrong_stages": [[st, -n] for st in stats],
+            "right_line": "Opal: Correct, dearie!", "wrong_line": "Opal: Wrong! Tsk."}
 _BQUIZ = [
-    {"q": "Opal: Which type hits a Fairy type hard?", "options": ["Poison", "Fighting", "Dragon"], "right": 0},
-    {"q": "Opal: Which of these is a Fairy-type move?", "options": ["Crunch", "Dazzling Gleam", "Thunderbolt"], "right": 1},
-    {"q": "Opal: Which type's moves can't touch a Fairy type at all?", "options": ["Steel", "Ghost", "Dragon"], "right": 2}]
+    _bq("Opal: Fairy types are weak to...?", ["Poison", "Steel"], [0, 1], ["ATTACK", "SPATK"]),
+    _bq("Opal: The last Trainer's name?", ["Annetta", "Annette"], [1], ["SPEED"]),
+    _bq("Opal: My breakfast every morning?", ["Curry", "Omelets"], [1], ["DEFENSE", "SPDEF"])]
 _br["gym"] = _room("BALLONLEA_GYM_1", _BSTAD, links=[("BALLONLEA_GYM_2", "gym_2")])
 _br["gym_2"] = _room("BALLONLEA_GYM_2", _BSTAD, links=[("BALLONLEA_GYM_1", "gym")])
 _br["gym_3"] = _room("BALLONLEA_GYM_3", _BSTAD)
@@ -2196,18 +2200,14 @@ for _i, (_rn, _nm, _team, _lv, _intro, _won, _done) in enumerate((
     _g["exits"]["v"] = "OUT:%d,%d" % _BSTAD
     _fl = "gym_trainer_BALLONLEA_%d" % _i
     _add(_g, 26, 22, {"text": _nm, "action": "EVENT", "_look": "sheet:kx_fairy_tale_girl.png",
-                      "event": {"lines": [_intro, "(Opal's voice rings out over the speakers...)"], "flag": _fl,
-                                "quiz": [_BQUIZ[_i]], "quiz_flag": "gl_bl_quiz_%d" % _i,
-                                "after_right": ["Opal: Correct, dearie! Your Pokemon's Speed rises."],
-                                "after_wrong": ["Opal: Wrong! Your Pokemon's Speed drops."], "battle": {
+                      "event": {"lines": [_intro], "flag": _fl, "battle": {
                           "name": _nm, "class": "GYM_TRAINER", "sprite": "exdy_fairytalegirl.png", "team": _team,
                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]},
-                          "battle_options": {"quiz_stages": {"flag": "gl_bl_quiz_%d" % _i, "right": _BQ_RIGHT,
-                                                             "wrong": _BQ_WRONG}}}, "done": [_done]}})
+                          "battle_options": {"turn_quiz": [_BQUIZ[_i]]}}, "done": [_done]}})
     _g["moves"] = {"26,22": {"m": "face", "d": "l", "s": 4}}
     _g["scenes"] = [{"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                      "flag": _fl + "_spotted", "flag_condition": "not " + _fl}]
-_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions.",
+_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - I'll be asking questions as you go.",
                              _look=OPAL))
 _add(_br["gym"], 6, 21, _say("Referee", "Referee: Beat the Gym Trainer in each room to move on!", _look=STAFF))
 _br["gym"]["barred"] = [{"tiles": [[11, 21]], "look": "unseen", "until": {"condition": ["gym_trainer_BALLONLEA_0"]},
@@ -2227,18 +2227,8 @@ _bpp = _br["gym_pitch"]
 _py = next(y for y in range(len(_bpp["art"]) - 1, 0, -1) if _bpp["art"][y][103] in OPEN)
 _bpp["art"][_py][103] = "v"
 _bpp["exits"]["v"] = "OUT:%d,%d" % _BSTAD
-_add(_bpp, 104, 74, [
-    {"text": "Opal", "action": "EVENT", "_look": OPAL, "condition": ["not:has_fairy_badge", "not:gl_bl_quiz_opal"],
-     "event": {"lines": ["Opal: Before we battle, dearie - a little quiz. Answer well, and your Pokemon will thank you."],
-               "quiz": [{"q": "Opal: What's my favourite colour?", "options": ["Purple", "Pink", "White"], "right": 1},
-                        {"q": "Opal: How old do you think I am?", "options": ["Eighty-eight", "Sixteen", "Sixty"],
-                         "right": 1},
-                        {"q": "Opal: And what do people call me?", "options": ["The Witch", "The Fairy Queen", "The Wizard"],
-                         "right": 2}],
-               "quiz_flag": "gl_bl_quiz_opal",
-               "after_right": ["Opal: Every one right! Your Pokemon will shine in our battle. Talk to me when you're ready."],
-               "after_wrong": ["Opal: Tsk. Not quite. Your Pokemon will be a step slow. Talk to me when you're ready."]}},
-    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge", "gl_bl_quiz_opal"]},
+_add(_bpp, 104, 74, [   # (Opal's three questions come in the battle itself: galar_area_data.json, "turn_quiz")
+    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge"]},
     _say("Opal", "Opal: Pink! You've a little pink in you after all, dearie.", _look=OPAL, condition=["has_fairy_badge"]),
 ])
 # Ballonlea itself.

@@ -257,46 +257,47 @@ ok = talk(t, "Gym Trainer"); settle(300)
 check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into Opal's Gym ({said[-1:]})")
 
 
-def quiz(picks):   # (Opal's questions, 12-07: answer each menu with picks' values, then on to the battle)
-    asked = 0
-    for v in picks:
-        cur = until(BATTLES + ("PickListState",), 900)
-        if type(cur).__name__ == "PickListState":
-            cur.pick(v); asked += 1; settle(5)
-    return asked
-
-
-def speed_stage(cur):   # (the battle itself, out of its intro; your first Pokemon's Speed stage once it's out)
-    from src.states.battle import TrainerIntroState
+def turn_quiz(cur, pick, stat):   # (Opal's question at a turn's end, as in Shield, 12-10: play turns till it's up, answer
+    from src.states.battle import TrainerIntroState   #  with button pick; returns the battle and your Pokemon's stat stage)
     b = cur
     if isinstance(b, TrainerIntroState) and getattr(b, "next_state", None) is not None:
         b = b.next_state; g.change_state(b)
-    for _ in range(900):
-        if getattr(b, "_quiz_applied", False) and getattr(b, "phase", None) == "MENU":
+    for _turn in range(6):
+        for _ in range(1500):
+            if getattr(b, "phase", None) == "QUIZ_PROMPT" or g.current_state is not b or                     getattr(b, "phase", None) == "MENU" and getattr(b, "player_pokemon", None) and b.player_hp > 0 and _ > 5:
+                break
+            settle(1)
+        if getattr(b, "phase", None) == "QUIZ_PROMPT" or g.current_state is not b:
             break
-        settle(1)
-    return b, (b.stages(b.player_pokemon).get("SPEED") if getattr(b, "player_pokemon", None) else None)
+        if not getattr(b, "player_pokemon", None) or b.player_hp <= 0:
+            settle(1); continue
+        b.chosen_move = b._battle_moves(b.player_pokemon)[0]
+        b._ai_choose = lambda *a: "SPLASH"   # (the save's team is far weaker than Opal's: the foe holds back while we ask)
+        b._ai_switch_choice = lambda *a: None
+        b.resolve_turn(True)
+    if getattr(b, "phase", None) != "QUIZ_PROMPT":
+        return b, None, None
+    q = b.dialogue_box.text if hasattr(b.dialogue_box, "text") else None
+    (b.btn_yes, b.btn_no)[pick].callback(); settle(5)
+    return b, q, b.stages(b.player_pokemon).get(stat)
 
 
-for _rm, _nm, _pick, _want in (("gym", "Gym Trainer Annette", 0, 1), ("gym_2", "Gym Trainer Teresa", 0, -1),
-                               ("gym_3", "Gym Trainer Theodora", 2, 1)):
+for _rm, _nm, _pick, _stat, _want in (("gym", "Gym Trainer Annette", 0, "ATTACK", 1),
+                                      ("gym_2", "Gym Trainer Teresa", 0, "SPEED", -1),
+                                      ("gym_3", "Gym Trainer Theodora", 1, "DEFENSE", 1)):
     if getattr(g.current_state, "room", None) != _rm:
         town("BALLONLEA", (20, 22), room=_rm); settle(100)
     t = g.current_state
     ok = talk(t, _nm)
-    _asked = quiz([_pick])
     cur = until(BATTLES, 900)
-    check(ok and _asked == 1 and type(cur).__name__ in BATTLES, f"{_rm}: Opal's question, then {_nm} ({team_of(cur)})")
+    check(ok and type(cur).__name__ in BATTLES, f"{_rm}: {_nm} ({team_of(cur)})")
     if type(cur).__name__ in BATTLES:
-        cur, _sp = speed_stage(cur)
-        check(_sp == _want, f"{_rm}: {'right' if _want > 0 else 'wrong'} answer - your Pokemon's Speed {_want:+d} ({_sp})")
+        cur, _q, _st = turn_quiz(cur, _pick, _stat)
+        check(_st == _want, f"{_rm}: Opal's question at the turn's end; {'right' if _want > 0 else 'wrong'} - {_stat} {_want:+d} ({_st})")
         win(cur)
     settle(400)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
-check(talk(t, "Opal") and quiz([1, 1, 2]) == 3, "Opal's three questions first, all right")
-settle(200)
-check(flags.get("gl_bl_quiz_opal") and flags.get("gl_bl_quiz_opal_perfect"), "Opal's quiz answered")
 check(talk(g.current_state, "Gym"), "Opal waits at the centre circle")
 settle(200)
 if hasattr(g.current_state, "on_done"):
@@ -304,6 +305,8 @@ if hasattr(g.current_state, "on_done"):
 cur = until(BATTLES, 900)
 check(team_of(cur) == [(2025, 36), (303, 36), (468, 37), (869, 38)], f"Opal: G.Weezing, Mawile, Togekiss, Alcremie ({team_of(cur)})")
 if type(cur).__name__ in BATTLES:
+    cur, _q, _st = turn_quiz(cur, 1, "SPEED")
+    check(_st == 2, f"Opal asks mid-battle: 'The wizard' is right - Speed +2 ({_st})")
     win(cur)
 check("FAIRY" in story.badges.get("GALAR", []), f"the Fairy Badge ({story.badges.get('GALAR')})")
 settle(200)
