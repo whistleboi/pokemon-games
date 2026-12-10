@@ -2704884,7 +2704884,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!"
+         "Ball Guy: Opal quizzes you mid-battle! Ball Guy guessed pink. Ball Guy was wrong!"
         ]
        },
        "_look": "sheet:g5_ball_guy.png",
@@ -2705300,7 +2705300,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions."
+        "Opal: Welcome, dearie. Battle my Trainers - I'll be asking questions as you go."
        ]
       },
       "_look": "sheet:gl_opal.png"
@@ -2705311,28 +2705311,9 @@
       "_look": "sheet:b2_c84.png",
       "event": {
        "lines": [
-        "Gym Trainer Annette: Opal's watching! Let's be fabulous!",
-        "(Opal's voice rings out over the speakers...)"
+        "Gym Trainer Annette: Opal's watching! Let's be fabulous!"
        ],
        "flag": "gym_trainer_BALLONLEA_0",
-       "quiz": [
-        {
-         "q": "Opal: Which type hits a Fairy type hard?",
-         "options": [
-          "Poison",
-          "Fighting",
-          "Dragon"
-         ],
-         "right": 0
-        }
-       ],
-       "quiz_flag": "gl_bl_quiz_0",
-       "after_right": [
-        "Opal: Correct, dearie! Your Pokemon's Speed rises."
-       ],
-       "after_wrong": [
-        "Opal: Wrong! Your Pokemon's Speed drops."
-       ],
        "battle": {
         "name": "Gym Trainer Annette",
         "class": "GYM_TRAINER",
@@ -2705354,21 +2705335,42 @@
          ]
         },
         "battle_options": {
-         "quiz_stages": {
-          "flag": "gl_bl_quiz_0",
-          "right": [
-           [
-            "SPEED",
+         "turn_quiz": [
+          {
+           "turn": 1,
+           "q": "Opal: Fairy types are weak to...?",
+           "options": [
+            "Poison",
+            "Steel"
+           ],
+           "right": [
+            0,
             1
-           ]
-          ],
-          "wrong": [
-           [
-            "SPEED",
-            -1
-           ]
-          ]
-         }
+           ],
+           "right_stages": [
+            [
+             "ATTACK",
+             1
+            ],
+            [
+             "SPATK",
+             1
+            ]
+           ],
+           "wrong_stages": [
+            [
+             "ATTACK",
+             -1
+            ],
+            [
+             "SPATK",
+             -1
+            ]
+           ],
+           "right_line": "Opal: Correct, dearie!",
+           "wrong_line": "Opal: Wrong! Tsk."
+          }
+         ]
         }
        },
        "done": [
@@ -2705581,28 +2705583,9 @@
       "_look": "sheet:b2_c84.png",
       "event": {
        "lines": [
-        "Gym Trainer Teresa: Sweet and fragrant - and fierce!",
-        "(Opal's voice rings out over the speakers...)"
+        "Gym Trainer Teresa: Sweet and fragrant - and fierce!"
        ],
        "flag": "gym_trainer_BALLONLEA_1",
-       "quiz": [
-        {
-         "q": "Opal: Which of these is a Fairy-type move?",
-         "options": [
-          "Crunch",
-          "Dazzling Gleam",
-          "Thunderbolt"
-         ],
-         "right": 1
-        }
-       ],
-       "quiz_flag": "gl_bl_quiz_1",
-       "after_right": [
-        "Opal: Correct, dearie! Your Pokemon's Speed rises."
-       ],
-       "after_wrong": [
-        "Opal: Wrong! Your Pokemon's Speed drops."
-       ],
        "battle": {
         "name": "Gym Trainer Teresa",
         "class": "GYM_TRAINER",
@@ -2705624,21 +2705607,33 @@
          ]
         },
         "battle_options": {
-         "quiz_stages": {
-          "flag": "gl_bl_quiz_1",
-          "right": [
-           [
-            "SPEED",
+         "turn_quiz": [
+          {
+           "turn": 1,
+           "q": "Opal: The last Trainer's name?",
+           "options": [
+            "Annetta",
+            "Annette"
+           ],
+           "right": [
             1
-           ]
-          ],
-          "wrong": [
-           [
-            "SPEED",
-            -1
-           ]
-          ]
-         }
+           ],
+           "right_stages": [
+            [
+             "SPEED",
+             1
+            ]
+           ],
+           "wrong_stages": [
+            [
+             "SPEED",
+             -1
+            ]
+           ],
+           "right_line": "Opal: Correct, dearie!",
+           "wrong_line": "Opal: Wrong! Tsk."
+          }
+         ]
         }
        },
        "done": [
@@ -2705766,28 +2705761,9 @@
       "_look": "sheet:b2_c84.png",
       "event": {
        "lines": [
-        "Gym Trainer Theodora: Last test before Madam Opal!",
-        "(Opal's voice rings out over the speakers...)"
+        "Gym Trainer Theodora: Last test before Madam Opal!"
        ],
        "flag": "gym_trainer_BALLONLEA_2",
-       "quiz": [
-        {
-         "q": "Opal: Which type's moves can't touch a Fairy type at all?",
-         "options": [
-          "Steel",
-          "Ghost",
-          "Dragon"
-         ],
-         "right": 2
-        }
-       ],
-       "quiz_flag": "gl_bl_quiz_2",
-       "after_right": [
-        "Opal: Correct, dearie! Your Pokemon's Speed rises."
-       ],
-       "after_wrong": [
-        "Opal: Wrong! Your Pokemon's Speed drops."
-       ],
        "battle": {
         "name": "Gym Trainer Theodora",
         "class": "GYM_TRAINER",
@@ -2705809,21 +2705785,41 @@
          ]
         },
         "battle_options": {
-         "quiz_stages": {
-          "flag": "gl_bl_quiz_2",
-          "right": [
-           [
-            "SPEED",
+         "turn_quiz": [
+          {
+           "turn": 1,
+           "q": "Opal: My breakfast every morning?",
+           "options": [
+            "Curry",
+            "Omelets"
+           ],
+           "right": [
             1
-           ]
-          ],
-          "wrong": [
-           [
-            "SPEED",
-            -1
-           ]
-          ]
-         }
+           ],
+           "right_stages": [
+            [
+             "DEFENSE",
+             1
+            ],
+            [
+             "SPDEF",
+             1
+            ]
+           ],
+           "wrong_stages": [
+            [
+             "DEFENSE",
+             -1
+            ],
+            [
+             "SPDEF",
+             -1
+            ]
+           ],
+           "right_line": "Opal: Correct, dearie!",
+           "wrong_line": "Opal: Wrong! Tsk."
+          }
+         ]
         }
        },
        "done": [
@@ -2706053,62 +2706049,11 @@
     "people": [
      [
       {
-       "text": "Opal",
-       "action": "EVENT",
-       "_look": "sheet:gl_opal.png",
-       "condition": [
-        "not:has_fairy_badge",
-        "not:gl_bl_quiz_opal"
-       ],
-       "event": {
-        "lines": [
-         "Opal: Before we battle, dearie - a little quiz. Answer well, and your Pokemon will thank you."
-        ],
-        "quiz": [
-         {
-          "q": "Opal: What's my favourite colour?",
-          "options": [
-           "Purple",
-           "Pink",
-           "White"
-          ],
-          "right": 1
-         },
-         {
-          "q": "Opal: How old do you think I am?",
-          "options": [
-           "Eighty-eight",
-           "Sixteen",
-           "Sixty"
-          ],
-          "right": 1
-         },
-         {
-          "q": "Opal: And what do people call me?",
-          "options": [
-           "The Witch",
-           "The Fairy Queen",
-           "The Wizard"
-          ],
-          "right": 2
-         }
-        ],
-        "quiz_flag": "gl_bl_quiz_opal",
-        "after_right": [
-         "Opal: Every one right! Your Pokemon will shine in our battle. Talk to me when you're ready."
-        ],
-        "after_wrong": [
-         "Opal: Tsk. Not quite. Your Pokemon will be a step slow. Talk to me when you're ready."
-        ]
-       }
-      },
-      {
        "text": "Gym",
        "action": "GYM",
        "_look": "sheet:gl_opal.png",
        "condition": [
-        "not:has_fairy_badge",
-        "gl_bl_quiz_opal"
+        "not:has_fairy_badge"
        ]
       },
       {
