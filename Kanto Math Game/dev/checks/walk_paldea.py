@@ -63,7 +63,8 @@ def map_reach(start):
     return seen
 
 
-ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY"), ("KITAKAMI_HALL", "MOSSUI_TOWN")}   # (the ending's way home: the lab's lift up to the Academy;
+ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY"), ("KITAKAMI_HALL", "MOSSUI_TOWN"),
+           ("PALDEA_MESAGOZA", "KITAKAMI")}   # (D5-A: Arven's bus from the south gate; the way back is the usual Kitakami bus)   # (the ending's way home: the lab's lift up to the Academy;
 #  D1-C: home to bed after the Mask Festival, with Kieran)
 _got = map_reach(S)
 _kt = [k for k in KITAKAMI if k in WALKED]
