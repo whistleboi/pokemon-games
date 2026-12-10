@@ -109,7 +109,8 @@ check(flags.get("pd_mochi_v_chiyo"), "Chiyo beaten")
 lap("the villagers")
 
 print("136) the Journal: Mochi Mayhem, D5-A and D5-B's steps")
-check(all(flags.get(s["done"]) for s in _JM["indigo_m3"]["steps"]) and len(_JM["indigo_m3"]["steps"]) == 9,
-      f"nine steps, all done ({[s['done'] for s in _JM['indigo_m3']['steps'] if not flags.get(s['done'])]})")
+_ab = _JM["indigo_m3"]["steps"][:9]   # (D5-A's six and D5-B's three; D5-C adds the rest)
+check([s["done"] for s in _ab][6:] == ["pd_mochi_workers", "pd_mochi_grand", "pd_mochi_friends"] and all(flags.get(s["done"]) for s in _ab),
+      f"the first nine steps, all done ({[s['done'] for s in _ab if not flags.get(s['done'])]})")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

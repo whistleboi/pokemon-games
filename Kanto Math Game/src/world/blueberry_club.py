@@ -62,6 +62,15 @@ QUESTS = ([("caught", "Catch %d Pokemon", n, bp) for n, bp in ((3, 250), (6, 450
 ACTIVE = 3
 
 
+AFTER_MOCHI = {"nemona", "arven", "penny"}   # (Scarlet: your Paldea friends join the club only after the epilogue, Mochi Mayhem -
+                                            #  pd_mochi_done, paldea.py D5-C)
+
+
+def ready(story, key):
+    """Can this coach be invited yet?"""
+    return key not in AFTER_MOCHI or bool(story.story_flags.get("pd_mochi_done"))
+
+
 def coach_flag(key):
     return "pd_bb_coach_" + key
 
@@ -108,6 +117,8 @@ def invite(story, key):
     name = next(n for k, n, *_ in COACHES if k == key)
     if story.story_flags.get(coach_flag(key)):
         return f"{name} is a coach at the club already."
+    if not ready(story, key):
+        return f"{name} is busy back in Paldea for now."
     if bpl.bp(story) < COACH_BP:
         return f"Inviting {name} needs {COACH_BP} BP. You have {bpl.bp(story)}."
     was = len(invited(story))
@@ -157,7 +168,7 @@ def _coaches(state, show):
     from src.states.systems.pick_list import PickListState
     game = state.game
     story = game.story_manager
-    rows = [(f"{name}: {'coaching' if story.story_flags.get(coach_flag(k)) else str(COACH_BP) + ' BP'}", k)
+    rows = [(f"{name}: {'coaching' if story.story_flags.get(coach_flag(k)) else (str(COACH_BP) + ' BP' if ready(story, k) else 'not yet')}", k)
             for k, name, *_ in COACHES]
 
     def chose(k):
