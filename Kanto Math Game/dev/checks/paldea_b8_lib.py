@@ -61,17 +61,19 @@ def zone_tile(area, cond):
         st = town(area, edge); settle(40)
     z = next(sc["trigger"]["zone"] for sc in _tm[area]["scenes"] if cond in str(sc.get("condition")))
     zc = ((z[0] + z[2]) // 2, (z[1] + z[3]) // 2)
-    return min(((x, y) for y in range(z[1], z[3] + 1) for x in range(z[0], z[2] + 1) if st._open((x, y))),
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
+    return min(((x, y) for y in range(z[1], z[3] + 1) for x in range(z[0], z[2] + 1) if st._open((x, y), ppl)),
                key=lambda p: abs(p[0] - zc[0]) + abs(p[1] - zc[1]))
 
 
 def walk_from(st, start):
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and st._open(n):
+            if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
     return seen
