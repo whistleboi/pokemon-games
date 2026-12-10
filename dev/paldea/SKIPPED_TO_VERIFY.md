@@ -512,3 +512,27 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Nemona vs Kieran happens off-screen, as in Scarlet. Carmine's chicken dance is a line.
 - The night is the flag pd_mochi_night, set in the Community Center that night. The tint itself comes from region/systems' hook, not built here. D5-C clears it in the morning.
 - The remote is in the plant at the far right of the Community Center's room, at our spot. The friends' "sections of the room" are where they stand.
+
+## Mochi Mayhem, D5-B (paldea-2, 12-10; IGN's epilogue walkthrough; teams from Scarlet's trdata s2_side_*, pepper_02_01, botan_02_01)
+- The three doubles are tag battles: you and Kieran (his epilogue team s2_side_brother, Lv 85-87) against two trainers each:
+  - Aya and Shige, the orchard workers;
+  - Hideko and Yukito, the grandparents;
+  - Arven and Penny.
+- Teams and held items come from the file. Moves are our level-up sets, because Bulbapedia's moves for these teams aren't saved.
+- Kieran's partner moves are also our level-up sets, not Scarlet's.
+- Portraits and walking sheets are stand-ins:
+  - Aya: exdy_gardener and b2_c23;
+  - Shige: b2_worker and b2_c69;
+  - Grandma: sd_madame-gen8 and b2_c29;
+  - Grandpa: oldman and b2_c25.
+- The spots are ours: the workers south-west of Kieran's spot by the Community Center; the grandparents in front of Kitakami Hall; Arven and Penny by Peachy's.
+- Heals:
+  - after the workers: Kieran, a person with a heal (Scarlet has a heal spot to the left);
+  - after Arven and Penny: Peachy, beside her stand.
+- Pecharunt's appearance and its mochi shower are lines, with Pecharunt standing over the stand. It isn't seen flying off.
+- Ours, per Jordan 12-10, all optional: possessed villagers out around Mossui from the night until the morning. Each is beaten once, and their positions are ours:
+  - Farmer Masao: Vileplume and Dipplin, Lv 77;
+  - Villager Chiyo: Arbok, Mightyena and Ninetales, Lv 76-77;
+  - Villager Genta: Swalot and Poliwrath, Lv 78;
+  - Villager Hana: Bellossom, Leavanny and Ariados, Lv 76-77;
+  - Villager Tetsu: Weezing and Toedscruel, Lv 79-80.
