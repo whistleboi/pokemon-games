@@ -2666442,7 +2666442,7 @@
    "cccccccccccccccccccccccccccccccccc...cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc....X.Nccccc.ccc",
-   "cccccccccccccccccccccccccccccccccccc......cccc...cc",
+   "cccccccccccccccccccccccccccccccccccc......ccccN..cc",
    "cccccccccccccccccccccccccccccccccccc......cccc...cc",
    "ccccccccccccccccccccccccccccccccccccoooo..ccccooocc",
    "ccccccccccccccccccccccccccccccccccccoooo...cccooooc",
@@ -2666519,6 +2666519,22 @@
       "DUSK_BALL": 3
      },
      "flag": "gl_m2_dusk"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_m2_tm53",
+    "event": {
+     "lines": [
+      "You found TM035 (Mud Shot)!"
+     ],
+     "gift_item": {
+      "TM035": 1
+     },
+     "flag": "gl_m2_tm53"
     }
    },
    {
@@ -2667240,7 +2667256,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccc.................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc.................................................cccccccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccc..................................................cccccccccccccccccccccccccccccccccccccccccccccccccc.................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccc..................................................cccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........Ncccc..................................................cccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc...........ccc....................................................ccccccccccccccccccccccccccccccccc.....cccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc........................................................c..cccc..c..cc.....cc.....c.........c.cc.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccco................cccc.................................................................N.........cc..........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2667255,7 +2667271,7 @@
    "ccccccccccccccccccccccccccccccccccccccccc...c..................ccccccoooooooooooooooooo..........ccccc...............................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc..........................ccccccoooooooooooooooooooo.......ccccc................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.ccc..............................cccccoooooooooooooooooooooo......cccc..................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc..................................ccccccoooooooooooooooooooooooo...cccc....................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..............................N...ccccccoooooooooooooooooooooooo...cccc....................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc..................................ccccccooooooooooooooooooooooooo.ccccc......................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc...................................ccccccoooooooooooooooooooooooooccccc........................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc...................................cccccooooooooooooooooooooooooooocccc..........................................................................................................................................................cccccccccccccccccccccccccccccccccccccccc",
@@ -2667277,7 +2667293,7 @@
    "cccccccccccccccc................................................cccoooooooooooooooooooooooc...................................ccccccccc............ooo.cccccccccc..................................ccccccccccccccccccccccccccccccccc...................................................ccccccccccccc",
    "cccccccccccccccc...............................................ccccooooooooooooooooooooooc...................................cccccccccc...........ooooocccccccccc.................................cccccccccccccccccccccccccccccccc.....................................................ccccccccccccc",
    "ccccccccccccccccc............................................cccccccooooooooooooooooooooc....................................cccccccccc..........ooooooocccccccccc..............................ccccccccccccccccccccccccccccccc........................................................ccccccccccccc",
-   "ccccccccccccccccc..........................................cccccccccooooooooooooooooooooc....................................cccccccccc.........oooooooo.cccccccccc.N.........................ccccccccccccccccccccccccccccccc...................N.....................................cccccccccccccc",
+   "ccccccccccccccccc..........................................cccccccccooooooooooooooooooooc....................................cccccccccc..N......oooooooo.cccccccccc.N.........................ccccccccccccccccccccccccccccccc...................N.....................................cccccccccccccc",
    "ccccccccccccccccc.........................................ccccccccccoooooooooooooooooooo....................................cccccccccc..........oooooooo..ccccccccccc......................ccccccccccccccccccccccc....cc..............................................................cccccccccccccc",
    "cccccccccccccccccc......................................ccccccccccccooooooooooooooooooo.....................................ccccccccc..........oooooooo....ccccccccccccc................ccccccccccccccccccc.....................c.....................................................cccccccccccccc",
    "ccccccccccccccccc.....................................ccccccccccccccooooooooooooooooooo.....................................cccccccc..........ooooooooo.....cccccccccccccccc.......ccccccccccccccccccccccc....N........................................................................ccccccccccccc",
@@ -2667298,7 +2667314,7 @@
    "cccccccccccccccccccccccccc................ooooooooooooooooooooooooooooooooooooooooooo.....................................ccccc....oooooooooooo........................................................................................................................................ccccccccccccc",
    "cccccccccccccccccccccccccc...............ooooooooooooooooooooooooooooooooooooooooooo......................................ccccc......ooooooooo..........................................................................................................................................cccccccccccc",
    "ccccccccccccccccccccccccccc.............oooooooooooooooooooooooooooooooooooooooooooo.....................................cccccc...........o...................c........................................................................................................................ccccccccccccc",
-   "ccccccccccccccccccccccccccc............ooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccc.....................c..........N........................................................................................................................cccccccccccc",
+   "ccccccccccccccccccccccccccc.N..........ooooooooooooooooooooooooooooooooooooooooooooo.....................................cccccc.....................c..........N........................................................................................................................cccccccccccc",
    "ccccccccccccccccccccccccccc...........ooooooooooooooooooooooooooooooooooooooooooooo......................................ccccc..........................................................................................................................................................cccccccccccc",
    "ccccccccccccccccccccccccccc..........oooooooooooooooooooooooooooooooooooooooooooooo......................................ccccc..........................................................................................................................................................cccccccccccc",
    "cccccccccccccccccccccccccccc.cc......ooooooooooooooooooooooooooooooooooooooooooooo.......................................ccccc.........................................................................................................................cN..............................ccccccccccccc",
@@ -2667478,7 +2667494,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................oooooooooooooooo.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................oooooooooooooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................oooooooooooooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................ooooooooooooooo.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................ooooooooooooooo......Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................ooooooooooooooo.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ooooooooooooooo......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................ooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2667508,6 +2667524,22 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_wn_tm65",
+    "event": {
+     "lines": [
+      "You found TM061 (Shadow Claw)!"
+     ],
+     "gift_item": {
+      "TM061": 1
+     },
+     "flag": "gl_wn_tm65"
+    }
+   },
    {
     "text": "Hiker",
     "action": "EVENT",
@@ -2667563,6 +2667595,22 @@
     "no_tag": true
    },
    {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_wn_vest",
+    "event": {
+     "lines": [
+      "You found an Assault Vest!"
+     ],
+     "gift_item": {
+      "ASSAULT_VEST": 1
+     },
+     "flag": "gl_wn_vest"
+    }
+   },
+   {
     "text": "Hiker",
     "action": "EVENT",
     "event": {
@@ -2667572,6 +2667620,22 @@
     },
     "_look": "sheet:b2_c64.png",
     "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_wn_tm73",
+    "event": {
+     "lines": [
+      "You found TM255 (Cross Poison)!"
+     ],
+     "gift_item": {
+      "TM255": 1
+     },
+     "flag": "gl_wn_tm73"
+    }
    },
    {
     "text": "Pokemon Breeder",
@@ -2667621,6 +2667685,22 @@
     },
     "_look": "sheet:b2_c63.png",
     "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_wn_sash",
+    "event": {
+     "lines": [
+      "You found a Focus Sash!"
+     ],
+     "gift_item": {
+      "FOCUS_SASH": 1
+     },
+     "flag": "gl_wn_sash"
+    }
    },
    {
     "text": "Hiker",
@@ -2667918,6 +2667998,22 @@
     },
     "_look": "sheet:b2_c64.png",
     "no_tag": true
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_wn_tm75",
+    "event": {
+     "lines": [
+      "You found TM039 (Low Sweep)!"
+     ],
+     "gift_item": {
+      "TM039": 1
+     },
+     "flag": "gl_wn_tm75"
+    }
    }
   ],
   "edge_to": {

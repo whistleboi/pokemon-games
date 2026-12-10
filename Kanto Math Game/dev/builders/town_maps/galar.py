@@ -1331,12 +1331,13 @@ HU["hidden"] = {"27,46": "X_SP_DEF", "13,10": "X_SPEED", "21,19": "FULL_HEAL", "
 # ===================================================================================================== Galar Mine No. 2
 # Shield's a_d0302, drawn as a cave: in from Hulbury's harbour, with Hop. Bede on the way; three trainers; Team Yell
 # block the way - a battle side by side with Hop; at the far end more grunts, and Kabu sends them off. The way out to the
-# Motostoke Outskirts (4,50): batch 5. The TM53 ball (46,12) is over the water (the bike's upgrade): left out.
+# Motostoke Outskirts (4,50): batch 5. The TM53 ball (46,12), beyond two ponds, by the bike's water mode (12-09).
 M2 = _base("GALAR_MINE_2")
 _trainers(M2, [(39, 11, "Worker Francis", "d"), (36, 22, "Worker Yvonne", "d"), (31, 39, "Rail Staff Vincent", "d")])
 for _x, _y, _f, _g, _nm in ((42, 11, "gl_m2_dusk", {"DUSK_BALL": 3}, "3 Dusk Balls"),
                             (35, 23, "gl_m2_grip", {"GRIP_CLAW": 1}, "a Grip Claw"),
-                            (36, 40, "gl_m2_tm49", {"TM176": 1}, "TM176 (Sand Tomb)")):
+                            (36, 40, "gl_m2_tm49", {"TM176": 1}, "TM176 (Sand Tomb)"),
+                            (46, 12, "gl_m2_tm53", {"TM035": 1}, "TM035 (Mud Shot)")):
     _ball(M2, _x, _y, _f, _g, _nm)
 M2["hidden"] = {"22,39": "SOFT_SAND", "26,32": "STAR_PIECE"}
 _add(M2, 33, 30, _say("Hop", "Hop: Kabu's Gym is next - Motostoke! Let's get out of this mine, mate.", _look=HOP,
@@ -1480,8 +1481,8 @@ _link("MOTOSTOKE", MO, "MOTOSTOKE_OUTSKIRTS", MOO)
 # Over the bridge across North Lake Miloch with three badges (Bulbapedia, part 9): Bridge Field (the Nursery, the Digging
 # Duo), Stony Wilderness, Dusty Bowl, Giant's Mirror, Giant's Cap, Hammerlocke Hills, the Lake of Outrage (galar-2's map:
 # Shield's a_wr0101 north half; each zone its own wild Pokemon). Breeder Chloe again; Bede at the dragon-head stairs up to
-# Hammerlocke. Cut off by water (the bike's water mode, later): the Lake of Outrage's shore - its evolution stones, the
-# Assault Vest and Focus Sash - and the TMs on Bridge Field's island and across Dusty Bowl's pond.
+# Hammerlocke. Out over the water (the bike's water mode): the Lake of Outrage's balls and the TMs on Bridge Field's and
+# Dusty Bowl's islands - placed below.
 WN = _base("WILD_AREA_NORTH")
 _WN_CUT = ("z_wr0136_WR_LEAGUESTAFFF_NPC", "z_wr0136_WR_ANGLER_NPC")
 _used = {}
@@ -1510,6 +1511,16 @@ for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Wate
                             (206, 69, "gl_wn_moon", {"MOON_STONE": 1}, "a Moon Stone"),
                             (171, 100, "gl_wn_sun", {"SUN_STONE": 1}, "a Sun Stone"),
                             (76, 130, "gl_wn_dawn", {"DAWN_STONE": 1}, "a Dawn Stone")):
+    _ball(WN, _x, _y, _f, _g, _nm)
+# 12-09 (Jordan: "Lake of Outrage next"): the balls out over the water, reached by the bike's water mode (gl_bike_water),
+# from Bulbapedia's area pages: the Lake of Outrage's three (TM65 on the north shelf; the Focus Sash and Assault Vest on
+# the northwest island), Bridge Field's island between the bridges and Dusty Bowl's northwest island (its evolution
+# stones are hidden items: _canon_hidden). Shield's TMs as the TM of their move here.
+for _x, _y, _f, _g, _nm in ((99, 29, "gl_wn_tm65", {"TM061": 1}, "TM061 (Shadow Claw)"),
+                            (28, 87, "gl_wn_sash", {"FOCUS_SASH": 1}, "a Focus Sash"),
+                            (58, 44, "gl_wn_vest", {"ASSAULT_VEST": 1}, "an Assault Vest"),
+                            (177, 267, "gl_wn_tm75", {"TM039": 1}, "TM039 (Low Sweep)"),
+                            (137, 66, "gl_wn_tm73", {"TM255": 1}, "TM255 (Cross Poison)")):
     _ball(WN, _x, _y, _f, _g, _nm)
 _trainers(WN, [(230, 215, "Pokemon Breeder Chloe", "l")])
 WN["scenes"] = [
