@@ -195,6 +195,7 @@ class LairState(_MenuState):
             pts = ml.path_to(den, was, ml.node(self.run, rc).get("spot"))
             if pts:
                 self.walk = {"pts": pts, "t0": pygame.time.get_ticks()}
+        ml.node(self.run, rc)["extra"] = ml.extra(self.run, rc)   # (what waits on the path there, before the group moves)
         self.run["at"] = list(rc)
         n = ml.node(self.run, rc)
         if n.get("extra") == "scientist":
@@ -363,6 +364,28 @@ class LairState(_MenuState):
         spot = ml.node(self.run, self.run["at"]).get("spot") if self.run.get("at") else 0
         return tuple(den["spots"][str(spot)]["at"]), (0, -1), False
 
+    def _draw_events(self, screen, den, at):
+        """The run's layout's events on the paths' bends ahead (Shield's: Berries, a backpacker, a scientist), each a
+        coloured marker with its letter; gone once the group has passed the spot that path leads to."""
+        run, f = self.run, self.game.assets.fonts
+        sp = den["spots"]
+        row_of = {n.get("spot"): (r, n) for r, row in enumerate(run["rows"]) for n in row}
+        here = run["at"][0] if run.get("at") else -1
+
+        def lead(k):   # (the spot a bend's path ends at)
+            while sp[str(k)]["kind"] in ml.WALKED and sp[str(k)]["next"]:
+                k = sp[str(k)]["next"][0]
+            return k
+        for k, kind in (run.get("events") or {}).items():
+            r, n = row_of.get(lead(int(k)), (None, None))
+            if n is None or n["done"] or r <= here or kind not in EXTRA_COLOR:
+                continue
+            x, y = at(k)
+            pygame.draw.circle(screen, (30, 10, 30), (x, y), 17)
+            pygame.draw.circle(screen, EXTRA_COLOR[kind], (x, y), 14)
+            pygame.draw.circle(screen, WHITE, (x, y), 14, 2)
+            Utils.draw_text_outline(screen, EXTRA_LABEL[kind][0], f["caption"], WHITE, x, y, thickness=2)
+
     def _draw_den(self, screen, den):
         run, f = self.run, self.game.assets.fonts
         view = pygame.Rect(340, 0, self.game.width - 340, self.box_rect.top)
@@ -382,6 +405,7 @@ class LairState(_MenuState):
 
         opts = set(ml.options(run)) if self.mode == "map" else set()
         pulse = (pygame.time.get_ticks() // 300) % 2
+        self._draw_events(screen, den, at)
         for r, row in enumerate(run["rows"]):
             for c, n in enumerate(row):
                 if n.get("spot") is None:
@@ -407,7 +431,7 @@ class LairState(_MenuState):
                     tx += 84
                 if (r, c) in opts:
                     pygame.draw.circle(screen, GOLD, (x, y), (84 if big else 64) + pulse * 3, 3)
-                extra = n.get("extra")
+                extra = n.get("extra") if not run.get("events") else None   # (a den's events sit on its paths)
                 if extra:
                     b = pygame.Rect(0, 0, 26, 26)
                     b.center = (x + 58, y - 40)
