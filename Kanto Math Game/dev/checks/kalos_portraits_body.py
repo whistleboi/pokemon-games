@@ -6,6 +6,7 @@
 # Screenshots: dev/checks/out/kalos_portrait_*.png
 #   bash dev/checks/run.sh kalos_portraits
 import json
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 import os
 import pygame
 from src.states.battle import TrainerBattleState
@@ -108,7 +109,7 @@ for _k, _a in A.items():
     for _b in battles(_a):
         _n += 1
         _sh = _own.get("name:%s" % _b.get("name")) or _own.get(_b["sprite"])
-        if _sh and not os.path.isfile(os.path.join("assets", "dungeon", "characters", _sh)):
+        if _sh and not os.path.isfile(char_sheet("assets", _sh)):
             _miss.append(_sh)
         if not _sh and _b["sprite"] not in NO_SHEET_YET:
             _bare.append((_k, _b.get("name"), _b["sprite"]))
@@ -135,7 +136,7 @@ _g5 = {"Rust Syndicate Grunt": "g5_rust_grunt_m.png", "Waiter Rintaro": "g5_rint
 _fig = _spm(g).get("figures") or {}
 check({tx: lk for tx, lk, b in _ppl if tx in _g5} == {k: "sheet:" + v for k, v in _g5.items()}
       and all(_fig.get("LUMIOSE_CITY:" + k, {}).get("sheet") == v for k, v in _g5.items())
-      and all(os.path.isfile(os.path.join("assets", "dungeon", "characters", v)) for v in _g5.values()),
+      and all(os.path.isfile(char_sheet("assets", v)) for v in _g5.values()),
       "the Rust Syndicate Grunt and Waiter Rintaro walk on Jordan's Gemini sheets (g5_), in the town table too")
 _ha = [b for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a) if b.get("name") == "Hiker Alain"]
 check(_ha and all(b["sprite"] == "exdy_hiker.png" for b in _ha) and _own.get("exdy_hiker.png") == "kx_hiker.png",

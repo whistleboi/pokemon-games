@@ -7,6 +7,7 @@ then it hangs up and you're back on the map. No calling out. Played by a story e
 (src/states/overworld/common.py)."""
 import math
 import os
+from src.core.sprite_paths import char_sheet  # (a sheet found in characters/ or a folder under it)
 
 import pygame
 
@@ -45,7 +46,7 @@ class XtransceiverCallState(GameState):
             key = str(self.pic_key or "")
             try:
                 if key.startswith("sheet:"):
-                    p = os.path.join(self.game.assets.assets_dir, "dungeon", "characters", key[6:])
+                    p = char_sheet(self.game, key[6:])
                     sheet = pygame.image.load(p).convert_alpha()
                     cw, ch = sheet.get_width() // 4, sheet.get_height() // 4
                     img = sheet.subsurface((0, 0, cw, ch)).copy()   # (facing you)

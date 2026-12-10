@@ -3,6 +3,7 @@
 #   cat dev/checks/harness_head.py dev/checks/hoenn_maps_body.py > dev/checks/out/check_hoenn_maps.py
 #   python dev/checks/out/check_hoenn_maps.py <scratch folder>
 import json
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from collections import deque
 from src.states.overworld import PlayState, CityState
 from src.states.overworld.walk_town import WalkTownState as _WTS
@@ -1551,7 +1552,7 @@ st.run.player, st.anim = (10, 43), 0
 st.step(1, 0)
 said = _play(st, 2000)
 check(str(_sleep).startswith("barrier:") and {b.get("look") for b in _sf[9].get("barred", [])} == {"sheet:em_206.png", "sheet:em_205.png"}
-      and os.path.exists(os.path.join("assets", "dungeon", "characters", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said),
+      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said),
       f"Seafloor Cavern: the legend sleeps in the deepest room (Emerald's greyed sleeping sprite); after the leader's battle it awakens and bursts out ({said[:1]})")
 st = open_map("HOENN_ROUTE_128", "HOENN_ROUTE_127")
 _calm(st)
@@ -1621,7 +1622,7 @@ story.story_flags["hoenn_version"] = "ALPHA_SAPPHIRE"
 _kp2 = _ss(g, "@legend_primal")
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
 check(_k16 == "em_197.png" and _ss(g, "@legend") == "em_198.png" and _kp == "primal_groudon.png" and _kp2 == "primal_kyogre.png"
-      and os.path.exists(os.path.join("assets", "dungeon", "characters", "primal_kyogre.png")),
+      and os.path.exists(char_sheet("assets", "primal_kyogre.png")),
       "Cave of Origin: Primal Groudon in Omega Ruby, Primal Kyogre in Alpha Sapphire (Jordan's overworld sprites)")
 from src.pokemon import forms as _fm16
 _pg = Pokemon(g.loader.fetch_specific(383), g.assets); _pg.primal_ready = True

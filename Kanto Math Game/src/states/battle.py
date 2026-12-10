@@ -739,6 +739,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         form = forms.opponent_form(self.game.assets, mon, self.mega_used["opponent"]) if mon else None
         self._foe_form = form
         if mon and not form:
+            self._form_msgs.extend(self._phase_open(mon))   # (a fight in phases: its first one - Ogerpon's first mask)
             self._form_msgs.extend(self.foe_tera_on_entry(mon))
             self._form_msgs.extend(self.foe_dynamax_on_entry(mon))   # (Galar's Leaders: battle_gimmicks.py)
 
@@ -1285,6 +1286,71 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         mon = self.opponent_team[0]
         changes = [[self.TOTEM_STATS.get(str(k).upper(), str(k).upper()), int(n)] for k, n in (t.get("aura") or {}).items()]
         return [f"{self._label(mon)} is cloaked in a mysterious power!"] + (self.change_stages(mon, changes) if changes else [])
+
+    # A fight in phases (Jordan 12-09: "Ogerpon as one continuous fight, which needs new battle code"): battle.phases, a list
+    # of {"mask": a held mask or None, "tera": a Tera Type, "embody": a stat, "lines": [...]}. The foe opens in the first;
+    # each time it is knocked out with a phase left it doesn't faint - it is straight back, full HP, its stat changes and
+    # condition gone, in the next phase (The Teal Mask: Ogerpon's four masks, one battle; your side stays as it is, no heal
+    # between). The last knockout is the battle's end as any other (the catch window); battle.phases_done(battle), if
+    # given, is called once then. Embody Aspect: a Terastallized Ogerpon's stat up by one.
+    EMBODY = {"ATK": "ATTACK", "DEF": "DEFENSE", "SPA": "SPATK", "SPD": "SPDEF", "SPE": "SPEED"}
+
+    def _phase_open(self, mon):
+        """The first phase, as the foe comes out (once)."""
+        ph = self.__dict__.get("phases")
+        if not ph or self.__dict__.get("_phase_i") is not None or mon is not self.opponent_pokemon:
+            return []
+        self._phase_i = 0
+        return self._phase_apply(mon, ph[0], first=True)
+
+    def _phase_next(self, messages):
+        """The foe is knocked out: with a phase left it is back in the next (True; its lines added to messages)."""
+        ph = self.__dict__.get("phases")
+        foe = self.opponent_pokemon
+        if not ph or foe is None or self.opponent_hp > 0:
+            return False
+        i = self.__dict__.get("_phase_i") or 0
+        if i + 1 >= len(ph) or (self.player_hp <= 0 and not self._bench_left()):
+            if i + 1 >= len(ph) and not self.__dict__.get("_phases_done"):
+                self._phases_done = True
+                done = getattr(self, "phases_done", None)
+                if callable(done):
+                    done(self)
+            return False
+        self._phase_i = i + 1
+        self.turn_actions.clear()   # (its queued move is gone with the old mask)
+        messages.extend(self._phase_apply(foe, ph[i + 1]))
+        return True
+
+    def _phase_apply(self, foe, p, first=False):
+        """foe in phase p: its mask (form, types, Ability, picture), its Tera Type, Embody Aspect; full HP unless first."""
+        lines = [] if first else list(p.get("lines") or [])
+        if not first:
+            st = self.stages(foe)
+            for k in st:
+                st[k] = 0
+            self._fx()["vol"].pop(id(foe), None)
+            foe.status = None
+            art = self._mv().get("mask_art", {}).pop(id(foe), None)
+            if art:
+                foe.image, foe.sidebar_image = art[1], art[2]
+            if getattr(foe, "_tera_types", None):
+                foe.types = list(foe._tera_types)
+            foe._tera_types = None
+            self._restore_types(foe)
+        foe.held_item = p.get("mask")
+        lines += self.mv_mask_form(foe)
+        if p.get("tera"):
+            foe.tera_type = str(p["tera"]).upper()
+            self._gimmicks()["tera_used"]["opponent"] = False
+            lines += self.terastallize(foe)
+        stat = self.EMBODY.get(str(p.get("embody") or "").upper(), p.get("embody"))
+        if stat:
+            lines.append(f"{self._label(foe)}'s Embody Aspect!")
+            lines += self.change_stages(foe, [[stat, 1]])
+        if not first:
+            foe.current_hp = self.opponent_hp = foe.get_max_hp()
+        return lines
 
     def _totem_ally(self, info):
         from src.pokemon.data import Pokemon
@@ -2201,6 +2267,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 mon.counters["crits"] = mon.counters.get("crits", 0) + 1
         lunge = "player" if not self._start_move_anim(mon, name, "player", messages) and damage else None
 
+        if self._phase_next(messages):   # (a fight in phases: back in its next one, no faint)
+            self._end_if_fled(messages)
+            self._show_move_text(messages, lunge)
+            self.feedback_timer = 30
+            return
         if self.opponent_hp <= 0 and (self.player_hp > 0 or self._bench_left()) and self.catch_offer_ready():  # the catch window, once the HP bar is empty
             # (not if your Pokemon went down with it: Explosion, recoil - it faints too, then the battle goes on or ends)
             self._xp_owed = True  # (paid at the very end: caught, or let go)
@@ -2482,6 +2553,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def _start_pending_faint(self):
         """A Pokemon knocked out by recoil, burn, poison or sandstorm (not by an attack, which
         starts its own faint) faints now. Returns True if a faint started."""
+        _ph = []
+        if self._phase_next(_ph):   # (a fight in phases: knocked out by poison, recoil... back in its next one)
+            self.dialogue_box.reset(_ph)
+            self.dialogue_box.set_visibility(True)
+            self.feedback_timer = 30
+            return True
         if self.opponent_hp <= 0 and self.opponent_pokemon and (self.player_hp > 0 or self._bench_left())                 and self.catch_offer_ready():
             self.turn_actions.clear()  # (straight to the catch window: it stays in view, the XP comes last)
             self._xp_owed = True

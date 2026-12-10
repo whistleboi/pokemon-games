@@ -19,6 +19,8 @@ import json
 import os
 import struct
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -86,7 +88,7 @@ def main():
     out = {"_about": "Black 2's Battle Subway (a/2/1/1 sets, a/2/1/2 Trainers, overlay 12 looks): dev/builders/unova_subway.py",
            "level": 50, "ranges": RANGES, "bosses": BOSSES, "partners": PARTNERS, "trainers": trainers, "sets": sets}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    need = sorted({t["walk"] for t in trainers.values() if t["walk"] and not os.path.isfile(os.path.join(CHARS, t["walk"]))})
+    need = sorted({t["walk"] for t in trainers.values() if t["walk"] and not os.path.isfile(char_at(CHARS, t["walk"]))})
     print(len(trainers), "Trainers,", len(sets), "sets ->", OUT)
     print("walking sheets still to make:", need)
     print("battle pictures missing:", sorted({t["sprite"] for t in trainers.values()

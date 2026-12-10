@@ -8,6 +8,7 @@
 #   - every sheet named must exist in assets/dungeon/characters.
 #        bash dev/checks/run.sh johto_looks
 import json, os, collections
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from src.states.overworld import dungeon as dn
 
 fails = []
@@ -43,7 +44,7 @@ def has_follower(pid):
 
 
 def sheet_ok(name):
-    return bool(name) and os.path.isfile(os.path.join(CH, name))
+    return bool(name) and os.path.isfile(char_at(CH, name))
 
 
 portrait, stock, icons, missing = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)

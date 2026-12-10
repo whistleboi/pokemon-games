@@ -3046,7 +3046,7 @@ KC = MT["rooms"]["center"]
 _kpts = {p["name"]: (p["x"], p["y"]) for p in GEO["MOSSUI_TOWN"]["points"] if p["kind"] == "counter"}
 _add(MT, *_kpts["pos_talk_kaifuku"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})   # (the tent's counter)
 _add(MT, *_kpts["pos_talk_waza_1"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
-CARMINE, KIERAN, BRIAR = "sheet:b2_c15.png", "sheet:b2_c13.png", "sheet:b2_c17.png"   # (stand-ins: standin_sprites/paldea.md)
+CARMINE, KIERAN, BRIAR = "sheet:g5_carmine.png", "sheet:g5_kieran.png", "sheet:g5_briar.png"   # (12-09: their own Gen 5 sheets, Black 2's repainted - sources/paldea/drawn)
 _OLD, _NEW = "not:beat_paldea_champion", "beat_paldea_champion"
 BUS_STOP = _spot(KR, 221, 132)   # (Kitakami Road: the open tile nearest the file's fly spot at the bus stop, (1011.7, 338.8) m)
 K_HALL_SPOT = (52, 50)   # (the Entrance Hall, by the front doors: Briar)
@@ -3494,10 +3494,30 @@ _B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jord
 _B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
 
 
-def _b2_sheet(val, who):
+# Jordan 12-09: the Academy's students walk on our own student sheets (dev/paldea/drawn_sheets/make_students.py; sources
+# in sources/paldea/students): four boys and four girls, each drawn in Naranja's orange and Uva's purple - the game picks
+# by Scarlet or Violet ("@student_m1" etc., src/states/overworld/dungeon.py scene_sheet). Each student keeps one look,
+# picked from their name; the teens twice as often as the little ones and the older students. (Kitakami's people are
+# not the Academy's: they stay as they are. Blueberry's own sheets, g5_student_blueberry_*, wait for the Indigo Disk.)
+_STUDENT_PICK = ("1", "2", "1", "2", "3", "4")
+_SCHOOL_STEMS = {"kx_schoolboy": "m", "kx_school_boy_t": "m", "kx_schoolgirl": "f", "kx_school_girl_t": "f"}
+_ACADEMY_ON = [True]
+
+
+def _student_look(who, g):
+    import zlib
+    return "@student_%s%s" % (g, _STUDENT_PICK[zlib.crc32(str(who).encode("utf-8")) % len(_STUDENT_PICK)])
+
+
+def _b2_sheet(val, who, student=False):
     pre = "sheet:" if val.startswith("sheet:") else ""
     base = val[len(pre):]
     stem = base[:-4] if base.endswith(".png") else base
+    if who in ("Gisela", "Adara"):   # (Medali's two students, in Academy uniform)
+        return pre + _student_look(who, "f")
+    if _ACADEMY_ON[0] and (stem in _SCHOOL_STEMS or student):   # (a Student trainer on any sheet: a boy's or a girl's)
+        girl = any(t in stem for t in ("girl", "lass", "_f", "woman", "lady", "beauty", "b2_c15"))
+        return pre + _student_look(who, _SCHOOL_STEMS.get(stem) or ("f" if girl else "m"))
     if who in _B2_KEEP or who.startswith("Mr. Jacq") or (who == "Passerby" and val == WALKSABOUT):   # (Mr. Walksabout: Clavell)
         return val
     new = _B2_BY_NAME.get(who) if stem in ("kx_psychic", "kx_man_1", "kx_punk_m") else None
@@ -3514,9 +3534,7 @@ def _b2_pass(o, who=""):
             bt["sprite"] = _B2_CLASS[bt["class"]][1] + ".png"
         for k in ("_look", "sheet"):
             if isinstance(o.get(k), str):
-                if isinstance(bt, dict) and bt.get("class") == "STUDENT" and "kx_teenager" in o[k]:
-                    o[k] = o[k].replace("kx_teenager", "b2_c13")   # (a Student, not a teenager: School Kid boy)
-                o[k] = _b2_sheet(o[k], str(who).strip())
+                o[k] = _b2_sheet(o[k], str(who).strip(), isinstance(bt, dict) and bt.get("class") == "STUDENT")
         for v in o.values():
             _b2_pass(v, who)
     elif isinstance(o, list):
@@ -3524,8 +3542,11 @@ def _b2_pass(o, who=""):
             _b2_pass(v, who)
 
 
-for _m in MAPS.values():
+_KITAKAMI = set(K1_KEYS.values())
+for _k, _m in MAPS.items():
+    _ACADEMY_ON[0] = _k not in _KITAKAMI
     _b2_pass(_m)
+_ACADEMY_ON[0] = True
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():

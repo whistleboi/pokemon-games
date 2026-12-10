@@ -9,6 +9,7 @@
 #   - battle portraits: Emerald's own (assets/sprites/trainers/em_tp_*.png, hoenn_rom_tools/em_trainer_pics.py, h_portraits.py).
 #        bash dev/checks/run.sh hoenn_looks
 import json, os, collections
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 _ev = lambda o: o.get("event") if isinstance(o.get("event"), dict) else {}   # (Hoenn names some events by a string: story_events.py)
 from src.states.overworld import dungeon as dn
 
@@ -45,7 +46,7 @@ def has_follower(pid):
 
 
 def sheet_ok(name):
-    return bool(name) and os.path.isfile(os.path.join(CH, name))
+    return bool(name) and os.path.isfile(char_at(CH, name))
 
 
 portrait, stock, icons, missing = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)

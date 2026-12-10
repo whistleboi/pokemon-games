@@ -2,6 +2,7 @@
 import pygame
 import random
 import os
+from src.core.sprite_paths import char_sheet  # (a sheet found in characters/ or a folder under it)
 import math
 import threading
 import sys
@@ -816,11 +817,10 @@ class StarterSelectionState(GameState):
         the table (a walking sheet's first frame), cropped round the table ("crop": x, y, w, h in the picture's pixels)
         and blown up to the screen in whole pixels; the Poke Balls' places ("balls": centres, picture pixels)."""
         tiles = os.path.join(self.game.assets.assets_dir, "tiles")
-        chars = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
         pic = pygame.image.load(os.path.join(tiles, *room["ground"].split("/"))).convert_alpha()
         host = room.get("host")
         if host:
-            sh = pygame.image.load(os.path.join(chars, host["sheet"])).convert_alpha()
+            sh = pygame.image.load(char_sheet(self.game, host["sheet"])).convert_alpha()
             fr = sh.subsurface((0, 0, sh.get_width() // 4, sh.get_height() // 4))
             pic.blit(fr, fr.get_rect(midbottom=tuple(host["at"])))
         if room.get("top"):
@@ -829,7 +829,7 @@ class StarterSelectionState(GameState):
         k = self.game.width / cw
         self.room_k, self.room_xy = k, (cx, cy)
         self.background = pygame.transform.scale(pic.subsurface((cx, cy, cw, ch)), (self.game.width, int(ch * k)))
-        bs = pygame.image.load(os.path.join(chars, room.get("ball", "oi_92.png"))).convert_alpha()
+        bs = pygame.image.load(char_sheet(self.game, room.get("ball", "oi_92.png"))).convert_alpha()
         cell = bs.subsurface((0, 0, bs.get_width() // 4, bs.get_height() // 4))
         self.ball_img = pygame.transform.scale(cell, (int(cell.get_width() * k), int(cell.get_height() * k)))
         self.ball_rects = [self.ball_img.get_rect(center=(int((x - cx) * k), int((y - cy) * k))) for x, y in room["balls"]]

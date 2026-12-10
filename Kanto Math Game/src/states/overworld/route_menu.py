@@ -580,7 +580,8 @@ class RouteMenu:
         if action == "WEATHER_DIRECTOR":
             return self.visit_weather_director
         if action == "EVENT":
-            return lambda e=item.get("event") or {}: self.story_event(e)
+            from src.states.overworld.common import live_event
+            return lambda e=live_event(item): self.story_event(e)
         if action == "CAMP":
             return self.open_camp
         if action == "ZONE":

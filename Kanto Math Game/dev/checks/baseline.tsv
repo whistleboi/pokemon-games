@@ -27,7 +27,7 @@ alola_totem	10	2026-12-06
 ambush	26	2026-11-24
 area_changes	146	2026-11-24
 battle2	14	2026-11-24
-battle_bg	57	2026-12-08
+battle_bg	61	2026-12-09
 battle_intros	81	2026-11-24
 battle_points	62	2026-11-25
 canon_species	9	2026-11-24
@@ -54,14 +54,14 @@ exp_mode	8	2026-11-24
 faces	8	2026-11-24
 flyrule	10	2026-11-24
 fog3d	10	2026-12-06
-followers	524	2026-11-24
+followers	582	2026-12-09
 galar_canon	4	2026-12-07
 galar_centers	27	2026-12-07
 galar_cup	37	2026-12-07
 galar_gates	160	2026-12-08
 galar_leaders	62	2026-12-07
 galar_live3d	218	2026-12-07
-galar_max_lair	101	2026-12-07
+galar_max_lair	104	2026-12-09
 galar_old_saves	8	2026-12-07
 galar_story	77	2026-12-07
 galar_story_2	62	2026-12-07
@@ -140,6 +140,7 @@ kanto_played	41	2026-11-24
 kanto_rowdy_pikachu	26	2026-11-24
 kanto_start	43	2026-11-24
 kanto_yellow	30	2026-11-24
+kitakami_games	41	2026-12-09
 level_cap	9	2026-11-24
 loops	20	2026-11-24
 map_attacks	59	2026-11-29
@@ -271,7 +272,7 @@ unova_b8b	19	2026-11-24
 unova_b9a	27	2026-11-24
 unova_b9b	14	2026-11-24
 unova_b9c	35	2026-11-25
-unova_canon	6	2026-12-08
+unova_canon	7	2026-12-09
 unova_grottoes	22	2026-11-24
 unova_gusts	10	2026-11-24
 unova_liberty	11	2026-11-24

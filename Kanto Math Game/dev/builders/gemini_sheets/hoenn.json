@@ -1,7 +1,6 @@
 {
- "_about": "Courtney and Zinnia are fan-made pixel sheets already at Black 2's size (kanto_handoff/hoenn_rom_tools/fan_sheets): not shrunk, only held to the 16-colour palette",
+ "_about": "Courtney and Zinnia are fan-made pixel sheets already at Black 2's size (kanto_handoff/hoenn_rom_tools/fan_sheets): not shrunk, only held to the 16-colour palette. g5_zinnia is left as Hoenn cut it (28 colours, from a JPEG): held to 16 she lost her red scarf and eyes (Hoenn 12-09), so she is not listed",
  "palette_only": [
-  "g5_courtney.png",
-  "g5_zinnia.png"
+  "g5_courtney.png"
  ]
 }

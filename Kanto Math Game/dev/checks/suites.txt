@@ -58,6 +58,7 @@ za_megas               main     battle,items
 ambush                 systems  world,wild
 area_changes           systems  world
 battle_bg              systems  battle,look
+kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
 ds3d                   systems  world,live3d
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
