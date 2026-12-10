@@ -111,7 +111,9 @@ lap("the night")
 
 print("131) the Journal: Mochi Mayhem")
 _m = _JM["indigo_m3"]
-check(_m["condition"]["flag"] == "pd_mochi_berry" and all(flags.get(s["done"]) for s in _m["steps"]),
-      f"every step so far done ({[s['done'] for s in _m['steps'] if not flags.get(s['done'])]})")
+_a = _m["steps"][:6]   # (D5-A's six; D5-B and D5-C add the rest)
+check(_m["condition"]["flag"] == "pd_mochi_berry" and [s["done"] for s in _a] == ["pd_mochi_start", "pd_mochi_party", "pd_mochi_trip",
+      "pd_mochi_meet", "pd_mochi_carmine", "pd_mochi_remote"] and all(flags.get(s["done"]) for s in _a),
+      f"D5-A's six steps, all done ({[s['done'] for s in _a if not flags.get(s['done'])]})")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

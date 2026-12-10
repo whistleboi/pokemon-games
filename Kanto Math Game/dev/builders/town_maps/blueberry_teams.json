@@ -2192,6 +2192,326 @@
     null,
     null
    ]
+  },
+  "s2_side_brother": {
+   "name": "Kieran",
+   "team": [
+    62,
+    149,
+    861,
+    474,
+    727,
+    1019
+   ],
+   "levels": [
+    85,
+    85,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    "WACAN_BERRY",
+    "EXPERT_BELT",
+    "FOCUS_SASH",
+    "LIFE_ORB",
+    "SITRUS_BERRY",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "s2_side_villager01": {
+   "name": "Shige",
+   "team": [
+    168,
+    164
+   ],
+   "levels": [
+    79,
+    79
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "s2_side_villager02": {
+   "name": "Aya",
+   "team": [
+    758,
+    71
+   ],
+   "levels": [
+    79,
+    79
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "s2_side_grandfather": {
+   "name": "Yukito",
+   "team": [
+    24,
+    110
+   ],
+   "levels": [
+    80,
+    80
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "s2_side_grandmother": {
+   "name": "Hideko",
+   "team": [
+    609,
+    473
+   ],
+   "levels": [
+    82,
+    82
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "pepper_02_01": {
+   "name": "Arven",
+   "team": [
+    820,
+    91,
+    943
+   ],
+   "levels": [
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null
+   ]
+  },
+  "botan_02_01": {
+   "name": "Penny",
+   "team": [
+    197,
+    470,
+    700
+   ],
+   "levels": [
+    84,
+    84,
+    85
+   ],
+   "held": [
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null
+   ]
+  },
+  "rival_02_01hono": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    706,
+    350,
+    923,
+    908
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "rival_02_01kusa": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    706,
+    743,
+    923,
+    914
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "rival_02_01mizu": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    706,
+    477,
+    923,
+    911
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   }
  },
  "skipped": []
