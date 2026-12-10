@@ -3028,7 +3028,36 @@ def _cave_mouths(caves, outs, most=6):
     return made
 
 
+_DDh = _walk_h("DREADED_DEN")   # (12-09: the den's floor model is flat, 165-167 m - its two "/" tiles are a 1 m lip the grid read
+for _y, _r in enumerate(K1["DREADED_DEN"]["art"]):   #  as a climbing wall, cutting the den in two: walked)
+    for _x, _c in enumerate(_r):
+        if _c == "/" and abs(float(_DDh[_y, _x]) - 166.0) <= 2.0:
+            _r[_x] = "."
 K_MOUTHS = _cave_mouths(K_CAVES, [k for k in K1 if k not in K_CAVES])
+for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mouth reached within 4 m - the Dreaded Den,
+    _h, _best = _walk_h(_cv), None                       #  its floor 166 m and the stone bridge by its arch 10-12 m off:
+    for _ok in [k for k in K1 if k not in K_CAVES]:      #  joined at the nearest ground within 12 m and 1 m of its height)
+        _oh = _walk_h(_ok)
+        _near = {}
+        for _y, _r in enumerate(K1[_ok]["art"]):
+            for _x, _c in enumerate(_r):
+                if _c in OPEN:
+                    _near.setdefault(_cell(_ok, _x, _y), []).append((_x, _y))
+        for _y, _r in enumerate(K1[_cv]["art"]):
+            for _x, _c in enumerate(_r):
+                if _c not in OPEN:
+                    continue
+                _cx, _cz = _cell(_cv, _x, _y)
+                for _dx in range(-6, 7):
+                    for _dz in range(-6, 7):
+                        for _ox, _oy in _near.get((_cx + _dx, _cz + _dz), ()):
+                            _dh = abs(float(_oh[_oy, _ox]) - float(_h[_y, _x]))
+                            _sc = abs(_dx) + abs(_dz) + _dh
+                            if _dh <= 1.0 and (_best is None or _sc < _best[0]):
+                                _best = (_sc, _ok, (_ox, _oy), (_x, _y))
+    if _best:
+        _mouth(_best[1], K1[_best[1]], _best[2], _cv, K1[_cv], _best[3])
+        K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
 for _k in K_CAVES:   # (a cave's floor no mouth reaches - Oni's Maw's pockets cut off by the maw it gave the mountain - and
     _m = K1[_k]      #  any scrap under 10 tiles, its mouth with it: shut, so its balls stand on floor you can walk to)
     _art = _m["art"]

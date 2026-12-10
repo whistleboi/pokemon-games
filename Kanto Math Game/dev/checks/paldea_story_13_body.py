@@ -34,12 +34,13 @@ def walk_from(st, start):
     """Every tile you can walk to from start; an item ball is picked up, so its tile opens (12-08: North One has two in
     one-tile passes)."""
     balls = {t for t, o in st._people().items() if o.get("text") == "Item ball"}
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and (st._open(n) or n in balls):
+            if n not in seen and (st._open(n, ppl) or n in balls):
                 seen.add(n)
                 q.append(n)
     return seen
