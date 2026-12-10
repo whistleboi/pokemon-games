@@ -4,7 +4,7 @@ battle. Look at how the game does them and mimic as closely as possible while ke
 How Scarlet and Violet stage one (Bulbapedia, "Titan Pokemon"): no battle screen of its own - the fight is right where the
 Titan stands on the map, the camera low behind you; the Titan towers over everyone, far bigger than its kind. Each is
 fought twice: alone first, then, once it has eaten its Herba Mystica (a pillar of pink-red light), powered up and glowing,
-with Arven beside you.
+with Arven beside you (Carmine, against The Teal Mask's Loyal Three).
 
 So this view (the raid view's sprites and hooks, src/states/overworld/raid_view.py) puts the classic battle screen
 (src/vfx/renderer.py, its animations and boxes) over the map you were just walking - the live 3D place as the camera
@@ -38,6 +38,23 @@ ARVEN_TEAMS = {
     977: (820, 55, ["BODY-SLAM", "BULLET-SEED", "TAIL-WHIP", "TAKE-DOWN"]),          # (Dondozo: Greedent)
     978: (820, 55, ["BODY-SLAM", "BULLET-SEED", "TAIL-WHIP", "TAKE-DOWN"]),          # (Tatsugiri: Greedent)
 }
+# The Teal Mask's Titanic Loyal Three: Carmine battles beside you instead (Jordan 12-09: "add Carmine as the partner for
+# the Loyal Three") - her whole team, from Bulbapedia's Paradise Barrens / Wistful Fields pages (the same team at both;
+# Chilling Waterhead's page gives none, so Fezandipiti's is taken as the same): before The Way Home, and after it (Lv.70+)
+CARMINE_LOOK = "sheet:b2_c15.png"   # (her walking stand-in, as on Kitakami's maps: standin_sprites/paldea.md)
+CARMINE_TEAMS = {
+    "story": ([877, 541, 262, 1012], 28, {
+        "877": ["THUNDER-SHOCK", "POWER-TRIP", "BITE", "LEER"],                  # (Morpeko)
+        "541": ["STRUGGLE-BUG", "STICKY-WEB", "RAZOR-LEAF", "TRAILBLAZE"],      # (Swadloon)
+        "262": ["BITE", "TAKE-DOWN", "HOWL", "FIRE-FANG"],                       # (Mightyena)
+        "1012": ["MEGA-DRAIN", "ASTONISH", "WITHDRAW", "STUN-SPORE"]}),         # (Poltchageist)
+    "after": ([877, 541, 262, 1013], 70, {
+        "877": ["AURA-WHEEL", "LASH-OUT", "THUNDER-WAVE", "SEED-BOMB"],
+        "541": ["BUG-BUZZ", "STICKY-WEB", "ENERGY-BALL", "TRAILBLAZE"],
+        "262": ["CRUNCH", "HOWL", "TAKE-DOWN", "FIRE-FANG"],
+        "1013": ["MATCHA-GOTCHA", "SHADOW-BALL", "FOUL-PLAY", "STUN-SPORE"]}),  # (Sinistcha)
+}
+LOYAL_THREE = {1014, 1015, 1016}
 TITAN_HP = 2   # (round two: twice the HP)
 AURA = (255, 70, 120)   # (the Herba Mystica's light: Scarlet's pink-red)
 
@@ -67,13 +84,35 @@ def prepare(info):
     opts = dict(info.get("battle_options") or {})
     if opts.get("partner") or ("titan_partner" in info and not info["titan_partner"]):
         return info
-    try:
-        pid, lv, moves = ARVEN_TEAMS[int((info.get("team") or [0])[0])]
-    except (KeyError, TypeError, ValueError):
+    partner = partner_for(info)
+    if partner is None:
         return info
-    opts.update(double=True, partner={"name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [pid],
-                                      "levels": [lv], "movesets": {str(pid): moves}})
-    return dict(info, battle_options=opts)
+    opts.update(double=True, partner=partner)
+    out = dict(info, battle_options=opts)
+    if partner["name"] == "Carmine" and "titan_partner" not in info:
+        out["titan_partner"] = CARMINE_LOOK   # (she stands with you on the map)
+    return out
+
+
+def partner_for(info):
+    """Who battles beside you in a Titan's round two: Carmine against the Loyal Three, Arven against the rest."""
+    try:
+        species = int((info.get("team") or [0])[0])
+    except (TypeError, ValueError):
+        return None
+    if species in LOYAL_THREE:
+        try:
+            lv = int((info.get("levels") or [0])[0])
+        except (TypeError, ValueError):
+            lv = 0
+        team, plv, moves = CARMINE_TEAMS["after" if lv >= 70 else "story"]
+        return {"name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": list(team),
+                "levels": [plv] * len(team), "movesets": dict(moves)}
+    if species not in ARVEN_TEAMS:
+        return None
+    pid, lv, moves = ARVEN_TEAMS[species]
+    return {"name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [pid], "levels": [lv],
+            "movesets": {str(pid): moves}}
 
 
 def prepare_team(team, info):
