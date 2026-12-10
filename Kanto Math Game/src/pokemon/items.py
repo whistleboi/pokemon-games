@@ -954,6 +954,7 @@ STORY_TEXT = {
     "SUBWAY_KEY": "The key that starts The Under's old subway train.",
     "MAINGATE_KEY": "The key to the Shadow Pokemon Lab's main gate.",
     "LAB_CARD_KEY": "A card key that works the Shadow Pokemon Lab's lift.",
+    "MYTHICAL_PECHA_BERRY": "A peach-pink berry that glows faintly, sent from Kitakami. It smells like Peachy's mochi.",   # (Scarlet's epilogue, Mochi Mayhem: Paldea D5-A)
     "DOWN_ST_KEY": "The key to the Shadow Pokemon Lab's lift down to its lowest floor.",
     "DATA_ROM": "Ein's Data ROM. Someone like Nett could read what's on it.",
     "MACHINE_PART": "The last part Professor Krane's Purify Chamber needs. From Gateon's Parts Shop.",
