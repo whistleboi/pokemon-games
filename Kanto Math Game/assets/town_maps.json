@@ -2665083,18 +2665083,18 @@
      "ccccccccc...............................ccccccccc",
      "ccccccccc...............................ccccccccc",
      "ccccccccc...............................ccccccccc",
-     "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
+     "ccccccccc...ccccccccccc...ccccN..ccccc..ccccccccc",
      "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
      "ccccccccc...ccccccccccc...cccc..Nccccc..ccccccccc",
      "ccccccccc...ccccccccccc...cccc...ccccc..ccccccccc",
-     "c...ccccc...ccccccccccc...cccc..................c",
-     "c...ccccc..........cccc...cccc..................c",
+     "c..Nccccc...ccccccccccc...cccc..................c",
+     "c...ccccc.........Ncccc...cccc..................c",
      "c...ccccc..........cccc...cccc..................c",
      "c...ccccc..........cccc...cccc...cccccccccccc...c",
      "c...ccccc..........cccc...cccc...cccccccccccc...c",
      "c...ccccc...ccccccccccc...cccc...cccccccccccc...c",
      "c...ccccc...ccccccccccc...cccc...cccccccccccc...c",
-     "c.........................cccc..................c",
+     "c.........................cccc.............N....c",
      "c.........................cccc..................c",
      "c.......N..........cccc...cccc..................c",
      "ccccccccc..cccccccccccc...ccccccccccccccc...ccccc",
@@ -2665105,14 +2665105,14 @@
      "ccccc..........cccccccc...ccccccccccccccc.......c",
      "ccccc..........cccccccc...ccccccccccccccc.......c",
      "ccccc...cccc...cccccccc...ccccccccccccccccccc...c",
+     "ccccc...cccc...cccccccc...cccccccc..Ncccccccc...c",
      "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
      "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
-     "ccccc...cccc...cccccccc...cccccccc...cccccccc...c",
-     "ccccc..............cccc...cccccccc...cccccccc...c",
+     "ccccc.............Ncccc...cccccccc...cccccccc...c",
      "ccccc..............cccc...cccccccc...cccccccc...c",
      "ccccc..............cccc...cccccccc...cccccccc...c",
      "ccccccccccccccccccccccc...cccccccc...cccccccc...c",
-     "ccccccccccccccccccccccc...cccccccc..............c",
+     "ccccccccccccccccccccccc...cccccccc....N.........c",
      "ccccccccccccccccccccccc...cccccccc..............c",
      "ccccccccccccccccccccccc...ccccccccN.............c",
      "cccccccccccccccccccc..c...c.............ccccccccc",
@@ -2665159,6 +2665159,17 @@
     "signs": [],
     "people": [
      {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_yellow.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "yellow"
+      }
+     },
+     {
       "text": "Gym Trainer Lynn",
       "action": "EVENT",
       "_look": "sheet:b2_c39.png",
@@ -2665191,6 +2665202,39 @@
        "done": [
         "Gym Trainer Lynn: The pitch is straight up from here."
        ]
+      }
+     },
+     {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_red.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "red"
+      }
+     },
+     {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_green.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "green"
+      }
+     },
+     {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_red.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "red"
       }
      },
      {
@@ -2665229,6 +2665273,39 @@
       }
      },
      {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_yellow.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "yellow"
+      }
+     },
+     {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_yellow.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "yellow"
+      }
+     },
+     {
+      "text": "Switch",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:gl_switch_red.png",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "hu_press": "red"
+      }
+     },
+     {
       "text": "Gym Trainer Julia",
       "action": "EVENT",
       "_look": "sheet:b2_c39.png",
@@ -2665257,7 +2665334,7 @@
         }
        },
        "done": [
-        "Gym Trainer Julia: Round to the right - follow the dry floor."
+        "Gym Trainer Julia: Each switch turns all the pipes of its colour. Think before you press!"
        ]
       }
      },
@@ -2665266,7 +2665343,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: The water in the pipes blocks the middle way. Find your way round to the far end!"
+        "Referee: Water from the pipes blocks the way. Press the coloured switches to change the flow, and find your way to the far end!"
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2665932,26 +2666009,957 @@
      {
       "tiles": [
        [
-        23,
-        61
+        34,
+        59
        ],
        [
-        24,
-        61
-       ],
-       [
-        25,
-        61
+        36,
+        59
        ]
       ],
       "look": "unseen",
       "until": {
        "condition": [
-        "has_water_badge"
+        "world:galar_gyms:hu_off:water_red_0"
        ]
       },
       "lines": [
-       "(Water rushes out of the pipes here. There must be another way round.)"
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        35,
+        59
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_0"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        62
+       ],
+       [
+        42,
+        64
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        63
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        45,
+        56
+       ],
+       [
+        47,
+        56
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_0"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        46,
+        56
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_0"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        37
+       ],
+       [
+        42,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        38
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        38,
+        29
+       ],
+       [
+        38,
+        31
+       ],
+       [
+        38,
+        32
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        38,
+        30
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        13,
+        38
+       ],
+       [
+        13,
+        40
+       ],
+       [
+        13,
+        41
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        13,
+        39
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        5,
+        56
+       ],
+       [
+        7,
+        56
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        6,
+        56
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_red_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        35,
+        44
+       ],
+       [
+        35,
+        46
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        35,
+        45
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        45,
+        37
+       ],
+       [
+        45,
+        38
+       ],
+       [
+        45,
+        39
+       ],
+       [
+        46,
+        37
+       ],
+       [
+        46,
+        39
+       ],
+       [
+        47,
+        37
+       ],
+       [
+        47,
+        38
+       ],
+       [
+        47,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        46,
+        38
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        31,
+        29
+       ],
+       [
+        31,
+        31
+       ],
+       [
+        31,
+        32
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        31,
+        30
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        29
+       ],
+       [
+        17,
+        31
+       ],
+       [
+        17,
+        32
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        30
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        23,
+        34
+       ],
+       [
+        25,
+        34
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        24,
+        34
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        12,
+        56
+       ],
+       [
+        14,
+        56
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_6"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        13,
+        56
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_yellow_6"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        23,
+        60
+       ],
+       [
+        25,
+        60
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_0"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        24,
+        60
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_0"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        1,
+        41
+       ],
+       [
+        3,
+        41
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        2,
+        41
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_1"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        10,
+        29
+       ],
+       [
+        10,
+        31
+       ],
+       [
+        10,
+        32
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        10,
+        30
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_2"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        19,
+        23
+       ],
+       [
+        21,
+        23
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        20,
+        23
+       ]
+      ],
+      "look": "sheet:gl_hu_water3.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_3"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        22,
+        23
+       ],
+       [
+        24,
+        23
+       ],
+       [
+        25,
+        23
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        23,
+        23
+       ]
+      ],
+      "look": "sheet:gl_hu_water4.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.5,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_4"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        26,
+        23
+       ],
+       [
+        28,
+        23
+       ],
+       [
+        29,
+        23
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        27,
+        23
+       ]
+      ],
+      "look": "sheet:gl_hu_water4.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.5,
+       0.0
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_5"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        31,
+        65
+       ],
+       [
+        31,
+        67
+       ],
+       [
+        31,
+        68
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_6"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        31,
+        66
+       ]
+      ],
+      "look": "sheet:gl_hu_water2.png",
+      "flow": true,
+      "see_through": true,
+      "tall": 6,
+      "nudge": [
+       0.0,
+       0.5
+      ],
+      "until": {
+       "condition": [
+        "world:galar_gyms:hu_off:water_green_6"
+       ]
+      },
+      "lines": [
+       "(Water pours down from the pipe above. A switch somewhere must change its flow.)"
       ]
      }
     ],
