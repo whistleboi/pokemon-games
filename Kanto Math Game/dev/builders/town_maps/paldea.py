@@ -1842,7 +1842,7 @@ def _meal_clerk(name, kind, line):
 # "@post" after the League (mart.py). Delibird Presents: the same balls and goods at every branch, battle items by city;
 # Chansey Supply the same everywhere. Items our game doesn't have, and the phone cases, are left off (STOCK_LEFT_OFF; skip
 # list). Sure Cans and Aquiesta sell only sandwich ingredients - no sandwich making yet, so their clerks only talk.
-def _k(n):
+def _item_key(n):   # (not _k: later loops at the top of this file use _k as their key, and _stock runs after)
     import re as _re
     return _re.sub(r"[^A-Z0-9]+", "_", n.upper().replace("'", "").replace(".", "").replace("É", "E")).strip("_")
 
@@ -1890,7 +1890,7 @@ def _stock(shelf):
     from src.pokemon import items as _it
     out = []
     for name, need in shelf:
-        key = _RENAME.get(_k(name), _k(name))
+        key = _RENAME.get(_item_key(name), _item_key(name))
         if not _it.known(key) and _it.price(key) is None:   # (the evolution stones: priced, in the stone case)
             STOCK_LEFT_OFF.add(name)
             continue
@@ -3210,15 +3210,18 @@ KH.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_car
                                                          "(Kieran waves from the apple stall.)"]})
 _add(KH, *K_FEST, [
     {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_kt_fest_on", "not:pd_kt_oustin"], "event": {
-        "lines": ["Kieran: You came! Here - candy apples. And look, they're running Ogre Oustin'!",
-                  "(You and Kieran play Ogre Oustin' - gathering the bags onto the stands with the matching masks...)",
-                  "Kieran: That was fun! ...Huh? Who's that over there, in the big mask?"],
+        "world": "ogre_oustin", "story": True,   # (the festival's round with Kieran: Easy, the Exp. Charm after - src/world/ogre_oustin.py)
+        "lines": ["Kieran: You came! Here - candy apples. And look, they're running Ogre Oustin'! Let's play - I'll guard!"],
+        "after": ["Kieran: That was fun! ...Huh? Who's that over there, in the big mask?"],
         "flag": "pd_kt_oustin"}},
     {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_kt_mask", "not:pd_kt_festival"], "event": {
         "lines": ["Kieran: What a night. ...I'm beat. Let's head back to the Community Center.",
                   "(You turn in for the night...)", "(...The next morning. Kieran says his grandpa wants to talk to you.)"],
         "flag": "pd_kt_festival", "heal": True, "travel": "MOSSUI_TOWN", "land": ["center", K_BED[0], K_BED[1] + 2]}},
     _say("Kieran", "Kieran: That child... who was it?", _look=KIERAN, condition=["pd_kt_oustin", "not:pd_kt_mask"])])
+# Ogre Oustin's stall, any time after the festival's round: Easy, then Normal and Hard as you clear them (Bulbapedia)
+_add(KH, K_FEST[0] + 3, K_FEST[1], {"text": "Ogre Oustin' stall", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_oustin"],
+                                    "event": {"world": "ogre_oustin", "lines": ["Stall keeper: Ogre Oustin'! Gather the Berries, mind the ogre. Fancy a round?"]}})
 _add(KH, *K_CHILD, {"text": "Masked child", "action": "EVENT", "_look": "mon:1017", "condition": ["pd_kt_oustin", "not:pd_kt_mask"], "event": {
     "lines": ["(A small figure in a teal mask watches the festival from the shadows...)", "(It runs! You follow - it darts away again...)",
               "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",

@@ -325,6 +325,8 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - 8. The four menu-era seas (NORTH/EAST/WEST/SOUTH_PALDEAN_SEA) stay. Their _PERCENTAGES pools are what the twelve walked sea maps use, and the old menu web still links them. To verify at the end: remove them once the pools are renamed.
   - 11. Chi-Yu's stakes are light-blue in Bulbapedia (Firescourge Shrine), so the text keeps "light-blue". The check's "blue" is the picture's colour key.
   - 14. "Maushold Family Of Four", "Kommo O" and "Basculegion Male" come from how the shared species names are title-cased. Kitakami's route trainers are listed twice because each has a before-ending and an after-ending team. Both are for the encyclopedia's reader, not the data.
+  - Loyal Three Titan auras (Systems, 12-09, from Bulbapedia): Okidogi +2 Defense, Munkidori +2 Sp. Def (was +1 Sp. Atk). Fezandipiti's stays +1 Speed: to verify against Bulbapedia at the end.
+  - Ogre Oustin' (Systems' game, 12-09): Kieran's festival round is the real game (Easy, the Exp. Charm after); a stall beside the apple stall at Kitakami Hall plays it again, Normal and Hard as you clear them. The stall keeper uses the old man's look (b2_c79).
   - The other forms in Scarlet's post-game table (Ryme's Low Key Toxtricity, Larry's female Oinkologne, Miriam's Sawsbuck season, Nemona's Three-Segment Dudunsparce) have no form ids here; they keep the species.
 
 ## Batch 11 (paldea-2, 12-09): the post-game
