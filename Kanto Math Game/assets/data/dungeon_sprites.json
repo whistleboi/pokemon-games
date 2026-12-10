@@ -184,6 +184,7 @@
     "LOS_PLATOS:Nemona": {"sheet": "pd_nemona.png"},
     "LOS_PLATOS:Pokemon Center": {"sheet": "b2_c78.png"},
     "LOS_PLATOS:Shop": {"sheet": "b2_c79.png"},
+    "MOSSFELL_CONFLUENCE:Apple stall": {"sheet": "b2_c66.png"},
     "MOSSFELL_CONFLUENCE:Item ball": {"sheet": "b2_item_ball.png"},
     "MOSSFELL_CONFLUENCE:Kazuhiro": {"sheet": "b2_c52.png"},
     "MOSSFELL_CONFLUENCE:Masamune": {"sheet": "b2_c372.png"},

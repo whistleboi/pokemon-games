@@ -85,7 +85,10 @@ app = _mon(840)
 _vr = story.visited_regions
 story.visited_regions = lambda: set(_vr()) | {"GALAR", "PALDEA"}   # (Applin's line: open once Paldea is reached)
 hit_s, hit_t = evolution.item_evolution(g, app, "SWEET_APPLE"), evolution.item_evolution(g, app, "TART_APPLE")
+hit_y, hit_m = evolution.item_evolution(g, app, "SYRUPY_APPLE"), evolution.item_evolution(g, _mon(884), "METAL_ALLOY")
 story.visited_regions = _vr
+check(hit_y and hit_y[1] == 1011 and hit_m and hit_m[1] == 1018 and itemlib.MORE_ITEMS["SYRUPY_APPLE"]["price"] == 500,
+      f"12-10: Syrupy Apple -> Dipplin ($500), Metal Alloy: Duraludon -> Archaludon ({hit_y}, {hit_m})")
 check(hit_s and hit_s[1] == 842 and hit_t and hit_t[1] == 841, f"Applin: Sweet Apple -> Appletun, Tart Apple -> Flapple ({hit_s}, {hit_t})")
 from src.states.systems.bag import BagState
 bag = BagState(g, g.current_state if hasattr(g, "current_state") else None)
