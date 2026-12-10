@@ -1214,7 +1214,9 @@ def _run_story_event(state, key, check, show):
                 story.inventory[v] = story.inventory.get(v, 0) + 1
                 got = [f"{getattr(game, 'player_name', 'You')} found the {forms.item_label(v).upper()}!"]
             elif ch.get("pokemon"):   # (the pick is a Pokemon: Professor Birch's bag on Route 101, ORAS's other starters; 11-19)
-                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), None)]
+                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), ch.get("held"), no_shiny=bool(ch.get("no_shiny")))]
+                for _it, _q in (ch.get("items") or {}).items():   # (and items with it: Pikachu Valley's cap Pikachu + the Pikachu Cap)
+                    story.inventory[_it] = story.inventory.get(_it, 0) + int(_q)
             elif ch.get("egg"):   # (the pick is an Egg to hatch: the rooftop seller's babies)
                 from src.pokemon import breeding
                 from src.pokemon.data import Pokemon

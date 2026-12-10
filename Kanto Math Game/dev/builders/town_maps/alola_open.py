@@ -897,3 +897,16 @@ for _k, _m in MAPS.items():
                             break
 print("  (classes on Black 2 / Gen 4 sheets after the Black 2 pass: %d)" % _g4n)
 
+
+# ---------------------------------------------------------------- Sharpedo Jet's sea rocks (12-09, Jordan: "do the small extras as one batch")
+# Ultra Moon's own placed models 0x0d / 0x0e on Route 15 (kanto_handoff/alola_rom_tools/ride_obstacles.py --all: twelve,
+# all at the sea's level): the rocks in the water Sharpedo Jet smashes ("smash through rocks in the water", Bulbapedia's
+# Poke Ride page). Each is barred till Grimsley registers Sharpedo Jet, drawn as its own model (smexport3d.py --only:
+# assets/3d/unova/prop_sm_r15_rock_<x>_<y>.npz) - the scene was re-exported without them (--skip=0x0d,0x0e), so a smashed
+# rock is gone. The four on the walk grid's rock ("c") near the south islands open a channel once smashed.
+SEA_ROCKS = [(59, 32), (76, 87), (23, 45), (29, 61), (25, 38), (78, 77), (46, 80), (79, 86), (81, 85), (35, 35), (27, 77), (33, 83)]
+_r15 = MAPS["ALOLA_ROUTE_15"]
+_rows_set(_r15, [(x, y) for x, y in SEA_ROCKS if _r15["art"][y][x] == "c"], "o")
+for _x, _y in SEA_ROCKS:
+    _bar(_r15, [(_x, _y)], ["al_ride_sharpedo"], ["(A rock juts out of the sea.)", "(Sharpedo Jet could smash it!)"],
+         look="prop:sm_r15_rock_%d_%d" % (_x, _y))

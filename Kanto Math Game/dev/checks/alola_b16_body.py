@@ -50,10 +50,42 @@ PV = _tm["PIKACHU_VALLEY"]
 check(PV["exits"].get("e") == "ALOLA_ROUTE_4" and _tm["ALOLA_ROUTE_4"]["exits"].get("g") == "PIKACHU_VALLEY",
       "Pikachu Valley, in from Route 4's north edge (Ultra Moon's zone 157)")
 _q = _find(PV["people"], lambda c: (c.get("event") or {}).get("quiz"))
-_g = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_pokemon") == 25)
+_g = _find(PV["people"], lambda c: ((c.get("event") or {}).get("choose") or {}).get("pokemon"))
 _z = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_item") == {"PIKASHUNIUM_Z": 1})
 check(_q and len(_q[0]["event"]["quiz"]) == 3 and _g and _g[0]["condition"][0] == "al_pikachu_quiz" and _z,
       "the Trial Guide's Pikachu quiz, the capped Pikachu, the Pikashunium Z")
+# (12-09) USUM's seven cap Pikachu: pick one from the Guide, never shiny, holding a Pretty Wing, with the Pikachu Cap;
+# its own battle sprite and walking sheet; only a cap Pikachu takes the Pikashunium Z, and it never evolves
+from src.states.systems.pick_list import PickListState as _PL16
+from src.pokemon import zpower as _zp16, evolution as _ev16
+_caps = [c["value"] for c in _g[0]["event"]["choose"]["choices"]] if _g else []
+check(_caps == list(range(7045, 7052)) and all(os.path.exists(f"assets/graphics/sprites/pokemon/altform/{n}") and os.path.exists(f"assets/graphics/sprites/pokemon/altform/back/{n}")
+      and os.path.exists(f"assets/graphics/dungeon/followers/{n}") for n in (g.loader.FORM_ART.get(i) for i in _caps)),
+      "seven caps to pick (7045-7051), each with its battle sprites and walking sheet")
+_saved16 = dict(story.story_flags)
+story.story_flags["al_pikachu_quiz"] = True; story.story_flags.pop("al_pikachu_cap", None)
+_n16 = len(story.player_team); _inv16 = story.inventory.get("PIKACHU_CAP", 0)
+st = town("PIKACHU_VALLEY", (24, 35))
+_sp16 = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict)
+              and ((c.get("event") or {}).get("choose") or {}).get("pokemon") and st._shown(c)), None)   # (the quiz Guide, not the trailer one)
+said.clear(); st._talk(_sp16) if _sp16 is not None else None; settle(80)
+_pk = until(("PickListState",), 300)
+check(isinstance(_pk, _PL16) and "CAP" in _pk.title and len(_pk.rows) == 7, f"the Guide asks which cap ({getattr(_pk, 'title', type(_pk).__name__)})")
+if isinstance(_pk, _PL16):
+    _pk.pick(7050); settle(80)
+_mon = story.player_team[-1] if len(story.player_team) > _n16 else None
+check(_mon is not None and int(_mon.id) == 7050 and str(_mon.form) == "alola_cap" and _mon.level == 21
+      and _mon.held_item == "PRETTY_WING" and not getattr(_mon, "shiny", False) and story.inventory.get("PIKACHU_CAP", 0) == _inv16 + 1
+      and story.story_flags.get("al_pikachu_cap"), f"an Alola Cap Pikachu, Lv. 21 with a Pretty Wing, and the Pikachu Cap "
+      f"({getattr(_mon, 'id', None)}, {getattr(_mon, 'form', None)}, {getattr(_mon, 'held_item', None)})")
+if _mon is not None:
+    _mon.held_item = "PIKASHUNIUM_Z"
+    _plain = type("P", (), {"id": 25, "form": "normal", "held_item": "PIKASHUNIUM_Z"})()
+    check(_zp16.species_z(_mon, "THUNDERBOLT") and not _zp16.species_z(_plain, "THUNDERBOLT") and not _ev16.evolution_options(g, _mon),
+          "the Pikashunium Z works for the cap Pikachu only; a cap Pikachu doesn't evolve")
+    story.player_team.remove(_mon)
+story.inventory["PIKACHU_CAP"] = _inv16
+story.story_flags.clear(); story.story_flags.update(_saved16)
 KG = _tm["MALIE_CITY"]["rooms"].get("kantonian_gym") or {}
 check("kantonian_gym" in _tm["MALIE_CITY"]["inside"].values(), "Malie City's door 306: the Kantonian Gym")
 _kg = {(c["event"]["flag"]): c["event"]["battle"] for c in _opts_of(KG.get("people") or []) if (c.get("event") or {}).get("battle")}

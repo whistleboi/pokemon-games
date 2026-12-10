@@ -12,7 +12,7 @@ Which ride, by what you're doing (active()):
 - Hisui: on the water Basculegion (hi_ride_basculegion); in the wild areas the land ride the Celestica Flute picked
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
-  while you run (al_ride_tauros).
+  while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
 """
 import os
@@ -113,6 +113,13 @@ def active(state):
             if _running() and _flag(story, "al_ride_sharpedo"):
                 return "sharpedo"
             return "lapras" if story.inventory.get("LAPRAS_PADDLE", 0) > 0 else None
+        _rg = getattr(state, "_ride_tiles", None)
+        _rg = _rg if isinstance(_rg, dict) else {}   # (rough ground: on Mudsdale while you cross it, as USUM's
+        _here = {tuple(getattr(state, "player", (0, 0)))}  # Mudsdale Gallop; the step onto / off it too - 12-09)
+        if getattr(state, "anim", 0) > 0 and getattr(state, "anim_from", None):
+            _here.add(tuple(state.anim_from))
+        if _here & _rg.get("mudsdale", set()) and _flag(story, "al_ride_mudsdale"):
+            return "mudsdale"
         return "tauros" if wild and _running() and _flag(story, "al_ride_tauros") else None
     return None
 

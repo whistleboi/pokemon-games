@@ -67,8 +67,13 @@ tmp = tempfile.mkdtemp(dir=S)
 for rel in ("assets/data/moves.json", "assets/data/tm_learners.json", "assets/data/tm_legacy.json", "assets/graphics/sprites/items/hm-cut.png"):
     os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
     shutil.copyfile(rel, os.path.join(tmp, rel))
+_csv = os.path.abspath("dev/builders/out/pokeapi_csv")   # (12-09: the PokeAPI tables are a download, kept in the main
+if not os.path.isdir(_csv):                              #  checkout only - a worktree uses that one; Sprites' run failed on it)
+    _common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True).stdout.strip()
+    _csv = os.path.join(os.path.dirname(_common), "Kanto Math Game", "dev", "builders", "out", "pokeapi_csv") if _common else _csv
+check(os.path.isdir(_csv), f"the PokeAPI tables are there ({_csv})")
 out = subprocess.run([sys.executable, os.path.abspath("dev/builders/build_tms.py"),
-                      os.path.abspath("dev/builders/out/pokeapi_csv"), os.path.join(tmp, "no_icons")],
+                      _csv, os.path.join(tmp, "no_icons")],
                      cwd=tmp, capture_output=True, text=True)
 check(out.returncode == 0, f"build_tms.py runs ({out.stdout.splitlines()[0] if out.stdout else out.stderr[-300:]})")
 check(json.load(open(os.path.join(tmp, "assets/data/tms.json"), encoding="utf-8")) == T, "...tms.json rebuilt = the installed one")

@@ -393,7 +393,8 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
-galar_live3d           galar    live3d
+galar_live3d           galar    long,live3d   # (12-09 Jordan: the Unova route - 117-123 s with the Isle of Armor; runs when named, galar_live3d_quick in the region set)
+galar_live3d_quick     galar    live3d   # (12-09: one map per camera kind - Route 1, Wild Area south, a sea, Isle of Armor North's balls, a room - and the Isle's data; ~26 s with the game start)
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
 galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
@@ -442,7 +443,7 @@ paldea_story_23        paldea   story,after=paldea_story_22   # (12-09: part 23,
 paldea_story_24        paldea   story,after=paldea_story_23   # (12-09: part 24, D1-D first half: the Paradise Barrens signpost and Kieran, the Crystal Pool's Milotic, Kieran at Loyalty Plaza and the Loyal Three's waking, the caretaker, Munkidori at the Dreaded Den; from part 23's save)
 paldea_story_25        paldea   story,after=paldea_story_24   # (12-09: part 25, D1-D second half: the villagers' hints, the Loyal Three as Titans and their masks, the village hails Ogerpon, Kieran's last battle, Ogerpon's four masks and its catch, Carmine at Loyalty Plaza, the end of The Teal Mask; from part 24's save)
 paldea_story_26        paldea   story,after=paldea_story_25   # (12-09: part 26, D2 first half: the Loyal Three back to catch at Lv 70, the seven Kitakami Ogre Clan battles and Muramasa at Kitakami Hall; from part 25's save)
-paldea_story_27        paldea   story,after=paldea_story_26   # (12-09: part 27, D2 second half: Perrin and the Bloodmoon Beast in the Timeless Woods, her Choice Scarf and Hisuian Growlithe, O'Nare of the Glitterati; from part 26's save)
+paldea_story_27        paldea   story,after=paldea_story_26   # (12-09: part 27, D2 second half: Perrin and the Bloodmoon Beast in the Timeless Woods, her Choice Scarf and Hisuian Growlithe, the Glitterati's seven meetings; from part 26's save)
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
 paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)
 paldea_flat_draw       paldea   maps    # (12-09: every Paldea map past BIG_MAP drawn flat a window at a time, never its whole 3 GB picture - dungeon_kanto's crash on PALDEA_AREA_TWO)

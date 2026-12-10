@@ -606,7 +606,7 @@ def _sky(state, ev, show):
 
 
 def _legend(state, ev, lines):
-    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?}}: a legendary met on a walked Lumiose map
+    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?, "rematch"?}}: a legendary met on a walked Lumiose map
     (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
     gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
     from src.pokemon.data import Pokemon
@@ -624,6 +624,9 @@ def _legend(state, ev, lines):
                                  is_boss_battle=True)
         battle.victory_flag = b["victory_flag"]
         battle.back_to_town = True
+        if b.get("rematch"):   # (not a legendary, but back the next day if beaten and not caught, as one is: Kitakami's
+            import datetime    #  Bloodmoon Ursaluna, 12-09 - a catch takes the flag away again, battle.py)
+            game.story_manager.story_flags[f"legend_rematch_{b['victory_flag']}"] = datetime.date.today().toordinal()
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
     return True

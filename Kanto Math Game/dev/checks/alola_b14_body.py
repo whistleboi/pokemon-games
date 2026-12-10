@@ -324,4 +324,17 @@ def _fold_a4_lakes_plaza():
 
 _fold_a4_lakes_plaza()
 
+# The Lakes' reverse world (12-09): your own side's lake, reached through the wormhole, runs on the other side's clock
+from src.world import game_clock as _gc
+_gc.bind(story)
+_sh = {}
+for _side in ("SUN", "MOON"):
+    story.story_flags["alola_version"] = _side
+    for _area in ("LAKE_OF_THE_SUNNE_MOONE", "LAKE_OF_THE_MOONE", "IKI_TOWN"):
+        story.current_area_key = _area
+        _sh[_side, _area] = _gc.shift_hours()
+check(_sh == {("SUN", "LAKE_OF_THE_SUNNE_MOONE"): 12, ("SUN", "LAKE_OF_THE_MOONE"): 0, ("SUN", "IKI_TOWN"): 0,
+              ("MOON", "LAKE_OF_THE_MOONE"): 0, ("MOON", "LAKE_OF_THE_SUNNE_MOONE"): 12, ("MOON", "IKI_TOWN"): 12},
+      "the Lakes' reverse world keeps the other side's clock (%s)" % _sh)
+
 print(f"\n##### {len(fails)} failures")

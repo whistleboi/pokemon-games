@@ -42,6 +42,16 @@ FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they
 GLASS = (118, 146, 176, 190)   # (a tower's window pane: Black 2 leaves it open, an inner model behind; 11-21)
 ALLOW_HOLES = False    # (the checks: draw a scene with holes anyway, to try its camera)
 
+
+SEE_THROUGH = set()   # (sprite pictures (cached ones) drawn see-through, after the solid ones: Hulbury Gym's water, Galar 12-09)
+
+
+def see_through(surf):
+    """Mark a sprite picture as see-through (its own alpha blended, not cut at half); returns it."""
+    if surf is not None:
+        SEE_THROUGH.add(surf)
+    return surf
+
 def _uset(prog, name, value):
     """A shader uniform, if the compiled program kept it."""
     try:
@@ -1000,8 +1010,9 @@ class Scene:
             prog["mvp"].write(mvp.T.astype("f4").tobytes())
         if shadows:
             self._draw_shadows(ctx, prog, shadows)
+        see = [t for t in sprites if t[0] is not None and t[0] in SEE_THROUGH]   # (see-through pictures: drawn last)
         if sprites:
-            self._draw_sprites(ctx, prog, cam, sprites)
+            self._draw_sprites(ctx, prog, cam, [t for t in sprites if not (t[0] is not None and t[0] in SEE_THROUGH)])
         if getattr(self, "_glass", None):   # (window panes after the solid and the people: they tint what's behind)
             ctx.depth_mask = False
             prog["glass"].value = 1
@@ -1019,6 +1030,11 @@ class Scene:
             ctx.depth_func = "<"
             prog["alpha"].value = 1.0
             ctx.depth_mask = True
+        if see:   # (12-09, Galar: water pouring from Hulbury Gym's pipes - its picture's own see-through level, blended over
+            ctx.depth_mask = False   #  everything solid and everyone, as the window panes are; mark one with see_through(surface))
+            prog["alpha"].value = 1.0
+            self._draw_sprites(ctx, prog, cam, see, kind=3)
+            ctx.depth_mask = True
         if light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
@@ -1033,12 +1049,12 @@ class Scene:
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
-    def _draw_sprites(self, ctx, prog, cam, sprites):
+    def _draw_sprites(self, ctx, prog, cam, sprites, kind=1):
         eye, target = np.array(cam["eye"], "f4"), np.array(cam["target"], "f4")
         fwd = target - eye
         right = np.cross(fwd, np.array([0, 1, 0], "f4"))
         right /= max(1e-6, np.linalg.norm(right))
-        prog["kind"].value = 1
+        prog["kind"].value = kind
         rows = []
         for surf, (x, y, z), h in sprites:
             if surf is None:
@@ -1331,7 +1347,8 @@ THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and A
 def zone_cam(cam, x, z):
     """A map's own camera where you stand (12-06, Jordan: Galar takes Shield's angles - kanto_handoff/galar_rom_tools/
     swcams.py): cam = the map's "cam" {"zones": [{"pri", "pitch": [one, or two to blend], "tris": [[[x, z, w] x3]]}],
-    "pitch": the map's own fallback, "dist": tiles back (none: as now)}. (x, z) in map tiles. Of the zones you stand in,
+    "pitch": the map's own fallback, "dist": tiles back (none: as now); a zone's own "dist" wins where you stand in it -
+    Stow-on-Side Gym's cup courses, 12-09}. (x, z) in map tiles. Of the zones you stand in,
     the highest priority; a blend zone's pitch goes from its first to its second by w across the triangle. Returns
     (pitch, dist) - either may be None - or None without a cam."""
     if not cam:
@@ -1351,9 +1368,9 @@ def zone_cam(cam, x, z):
             ps = zn.get("pitch") or []
             w = u * aw + v * bw + (1 - u - v) * cw
             p = ps[0] + (ps[-1] - ps[0]) * max(0.0, min(1.0, w)) if ps else None
-            best = (zn.get("pri", 0), p)
+            best = (zn.get("pri", 0), p, zn.get("dist"))
             break
-    return ((best[1] if best else None) or cam.get("pitch"), cam.get("dist"))
+    return ((best[1] if best else None) or cam.get("pitch"), (best[2] if best else None) or cam.get("dist"))
 
 
 def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):
