@@ -3530,6 +3530,11 @@ for _b in _KCON.get("balls", []):
 for _h in _KCON.get("hidden", []):
     _hm = K1[_h["map"]]
     _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
+# (12-10) Mossfell Confluence's Syrupy Apple stall: $500 an apple, Applin -> Dipplin (Bulbapedia's page). Its spot in
+#  Scarlet is not read from the file yet: open ground by the Ogre Clan's spot (SKIPPED_TO_VERIFY).
+_add(K1["MOSSFELL_CONFLUENCE"], 45, 70, {"text": "Apple stall", "action": "EVENT", "_look": "sheet:b2_c66.png",
+                                         "event": {"lines": ["Fresh Syrupy Apples! Applin love them."],
+                                                   "stock": ["SYRUPY_APPLE"]}})
 MAPS.update({K1_KEYS[_k]: _v for _k, _v in K1.items()})   # (D1-A, D1-B)
 
 

@@ -584,8 +584,13 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
               "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
-              "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."}}
-APPLES = {"SWEET_APPLE", "TART_APPLE"}   # (evolution items: pokemon_levels.json "840>841"/"840>842", used from the Bag)
+              "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."},
+              # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
+              #  the alloy for 300 BP - its money price is for any Mart that stocks it)
+              "SYRUPY_APPLE": {"price": 500, "text": "A very syrupy apple. Give it to Applin and it evolves into Dipplin."},
+              "METAL_ALLOY": {"price": 6000, "text": "A strange metal. Give it to Duraludon and it evolves into Archaludon."}}
+APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolution items used from the Bag:
+#  pokemon_levels.json "840>841"/"840>842"/"840>1011"/"884>1018")
 
 
 def nature_mult(pokemon, stat):
