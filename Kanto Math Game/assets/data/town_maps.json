@@ -2960260,12 +2960260,12 @@
    "cccc^..........cc.............................cc/cccccc..........oooooo..oooc...ccccccccccc",
    "cccc^..............................N............/ccccc...........ooooooo......c.ccccccccccc",
    "ccc^............cc................................cccc/...........oooooooo..oo...cccccccccc",
-   "cc^.....ccc....ccc.................................cc...cco..c....oooooooooooo.c..ccccccccc",
-   "cc^....cccc.....c...........cc........................ccccccooc.ooocooooooooocooc.ccccccccc",
+   "cc^.....ccc....ccc.................................cc...cco..c...Noooooooooooo.c..ccccccccc",
+   "cc^....cccc.....c...N.......cc........................ccccccooc.ooocooooooooocooc.ccccccccc",
    "cc^....cccc.................ccc........................cccccccc.cooo.oooooooooooo..cccccccc",
    "cc^....ccccc................ccN........................cccccccc..ooc..ooooooooooo..cccccccc",
    "cc^....cccccc..........................................cccccccc/c......oooooooo....cccccccc",
-   "cc^.....cccc.............................................cccc../ccc.....oooooooo....ccccccc",
+   "cc^.....cccc............................N................cccc../ccc.....oooooooo....ccccccc",
    "cc^.....cccc..........................c.cNc......................ccc...oooooooooocc..cccccc",
    "cc^.....cccc...cc.....................ccccc.......................cccN.coooooooo......ccccc",
    "cc^......cc.....c.....................ccccc......N.................cc/..cooooooooco..vccccc",
@@ -2960275,16 +2960275,16 @@
    "c^.............c...................ccccccccccccc......................cccccoooooooo....cccc",
    "c^...................c.............ccccccccccccc................N..c...c.ccoooooooo....cccc",
    "c^.................................cccccccccccccN.................ccc..///.cooooooo.....ccc",
-   "c^......................c..........ccccccccccccc...................c....cccco.oooooo....ccc",
+   "c^......................c..........ccccccccccccc..........N........c....cccco.oooooo....ccc",
    "c^........................c........ccccccccccccc...................cc...ccc...oooooo....ccc",
    "c^...................ccc...........ccccccccccccc.........................cc...oooooo.....cc",
-   "c^...................cccc.............DAcccN...c.........................ccc..oooooooc...cc",
+   "c^...................cccc.............DAcccNN..c.........................ccc..oooooooc...cc",
    "c^...................cccc...........N..cccN.Nc............................c....oooooocc..cc",
    "c^.........c...........cc.............N..................................///N...oooooo./ccc",
-   "c^.........cc................................N............................ccc.ccoocoooc...c",
-   "c^..........c.............................................................cc.occoocoooc..cc",
-   "c^.............................................N..........................cc.ooooocoooco.cc",
-   "c^........................................................................cc.ooooooooooo.vc",
+   "c^.........cc............................N.N.N............................ccc.ccoocoooc...c",
+   "c^..........c.....................N.......................................cc.occoocoooc..cc",
+   "c^............................N................N..........................cc.ooooocoooco.cc",
+   "c^..........................NN............................................cc.ooooooooooo.vc",
    "c^..................c...........................................................ooooooo..cc",
    "^...............ccc.ccc.........................................................oooooo..vcc",
    "^........ccc....cccccc.............................................cc....../....oooooo..vcc",
@@ -2960691,6 +2960691,116 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Villager Hana",
+     "action": "EVENT",
+     "_look": "sheet:b2_c16.png",
+     "condition": [
+      "pd_mochi_remote",
+      "not:pd_mochi_done",
+      "not:pd_mochi_v_hana"
+     ],
+     "event": {
+      "lines": [
+       "Hana: Mochi... give me... mochi...",
+       "(Purple eyes. They've eaten it too!)"
+      ],
+      "flag": "pd_mochi_v_hana",
+      "battle": {
+       "name": "Villager Hana",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "kimono_girl.png",
+       "team": [
+        182,
+        542,
+        168
+       ],
+       "levels": [
+        76,
+        76,
+        77
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Hana: Mochi... ...zzz..."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Villager Hana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hana: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c16.png",
+     "condition": [
+      "pd_mochi_v_hana",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Farmer Masao",
+     "action": "EVENT",
+     "_look": "sheet:b2_c69.png",
+     "condition": [
+      "pd_mochi_remote",
+      "not:pd_mochi_done",
+      "not:pd_mochi_v_masao"
+     ],
+     "event": {
+      "lines": [
+       "Masao: Mochi... give me... mochi...",
+       "(Purple eyes. They've eaten it too!)"
+      ],
+      "flag": "pd_mochi_v_masao",
+      "battle": {
+       "name": "Farmer Masao",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "exdy_gardener.png",
+       "team": [
+        45,
+        1011
+       ],
+       "levels": [
+        77,
+        77
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Masao: Mochi... ...zzz..."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Farmer Masao",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Masao: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c69.png",
+     "condition": [
+      "pd_mochi_v_masao",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2960707,6 +2960817,62 @@
      "flag": "pd_kt_mossui_town_10"
     }
    },
+   [
+    {
+     "text": "Villager Chiyo",
+     "action": "EVENT",
+     "_look": "sheet:b2_c29.png",
+     "condition": [
+      "pd_mochi_remote",
+      "not:pd_mochi_done",
+      "not:pd_mochi_v_chiyo"
+     ],
+     "event": {
+      "lines": [
+       "Chiyo: Mochi... give me... mochi...",
+       "(Purple eyes. They've eaten it too!)"
+      ],
+      "flag": "pd_mochi_v_chiyo",
+      "battle": {
+       "name": "Villager Chiyo",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "sd_madame-gen8.png",
+       "team": [
+        24,
+        262,
+        38
+       ],
+       "levels": [
+        76,
+        76,
+        77
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Chiyo: Mochi... ...zzz..."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Villager Chiyo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Chiyo: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c29.png",
+     "condition": [
+      "pd_mochi_v_chiyo",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Woman",
@@ -2960863,10 +2961029,79 @@
      "flag": "pd_kt_mossui_town_7"
     }
    },
+   [
+    {
+     "text": "Villager Genta",
+     "action": "EVENT",
+     "_look": "sheet:b2_c49.png",
+     "condition": [
+      "pd_mochi_remote",
+      "not:pd_mochi_done",
+      "not:pd_mochi_v_genta"
+     ],
+     "event": {
+      "lines": [
+       "Genta: Mochi... give me... mochi...",
+       "(Purple eyes. They've eaten it too!)"
+      ],
+      "flag": "pd_mochi_v_genta",
+      "battle": {
+       "name": "Villager Genta",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "b2_fisherman.png",
+       "team": [
+        317,
+        62
+       ],
+       "levels": [
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Genta: Mochi... ...zzz..."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Villager Genta",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Genta: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c49.png",
+     "condition": [
+      "pd_mochi_v_genta",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
    {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Peachy",
+    "action": "EVENT",
+    "_look": "sheet:b2_c66.png",
+    "condition": [
+     "pd_mochi_friends",
+     "not:pd_mochi_done"
+    ],
+    "event": {
+     "lines": [
+      "Peachy: My mochi did that?! ...Here, rest your team a moment. Then go and stop it!"
+     ],
+     "heal": true
+    }
    },
    [
     {
@@ -2961060,6 +2961295,129 @@
      "flag": "pd_kt_mossui_town_3"
     }
    },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_mochi_peach",
+      "not:pd_mochi_friends"
+     ],
+     "event": {
+      "lines": [
+       "Arven: Mochi... more... mochi...",
+       "Penny: ...Battle... for mochi...",
+       "Kieran: Not them too! Champ - we've got to snap them out of it!"
+      ],
+      "flag": "pd_mochi_friends",
+      "battle": {
+       "name": "Arven",
+       "class": "PKMN_TRAINER",
+       "sprite": "arven.png",
+       "team": [
+        820,
+        91,
+        943
+       ],
+       "levels": [
+        82,
+        82,
+        83
+       ],
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Arven: ...Mochi... ...zzz...",
+         "Kieran: They're asleep. ...That Pokemon. It went towards Loyalty Plaza - I'm going after it!",
+         "(Kieran runs off into the night. Loyalty Plaza is through Apple Hills, west of town.)"
+        ]
+       },
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Kieran",
+         "class": "PKMN_TRAINER",
+         "sprite": "kieran.png",
+         "team": [
+          62,
+          149,
+          861,
+          474,
+          727,
+          1019
+         ],
+         "levels": [
+          85,
+          85,
+          86,
+          86,
+          86,
+          87
+         ],
+         "held": [
+          "WACAN_BERRY",
+          "EXPERT_BELT",
+          "FOCUS_SASH",
+          "LIFE_ORB",
+          "SITRUS_BERRY",
+          "ASSAULT_VEST"
+         ]
+        },
+        "second_trainer": {
+         "name": "Penny",
+         "class": "PKMN_TRAINER",
+         "sprite": "penny.png",
+         "team": [
+          197,
+          470,
+          700
+         ],
+         "levels": [
+          84,
+          84,
+          85
+         ],
+         "rewards": {
+          "balls": 8
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: ...Zzz... sandwich..."
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_mochi_friends",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
+   {
+    "text": "Penny",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Penny: ...Zzz..."
+     ]
+    },
+    "_look": "sheet:pd_penny.png",
+    "condition": [
+     "pd_mochi_peach",
+     "not:pd_mochi_done"
+    ]
+   },
    {
     "text": "Kieran",
     "action": "EVENT",
@@ -2961074,6 +2961432,75 @@
      "not:pd_kt_sign3"
     ]
    },
+   {
+    "text": "Kieran",
+    "action": "EVENT",
+    "_look": "sheet:g5_kieran.png",
+    "condition": [
+     "pd_mochi_workers",
+     "not:pd_mochi_grand_on"
+    ],
+    "event": {
+     "lines": [
+      "Kieran: Your team's all patched up. Kitakami Hall - up Reveler's Road. Let's go!"
+     ],
+     "heal": true
+    }
+   },
+   [
+    {
+     "text": "Villager Tetsu",
+     "action": "EVENT",
+     "_look": "sheet:b2_c25.png",
+     "condition": [
+      "pd_mochi_remote",
+      "not:pd_mochi_done",
+      "not:pd_mochi_v_tetsu"
+     ],
+     "event": {
+      "lines": [
+       "Tetsu: Mochi... give me... mochi...",
+       "(Purple eyes. They've eaten it too!)"
+      ],
+      "flag": "pd_mochi_v_tetsu",
+      "battle": {
+       "name": "Villager Tetsu",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "oldman.png",
+       "team": [
+        110,
+        949
+       ],
+       "levels": [
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Tetsu: Mochi... ...zzz..."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Villager Tetsu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Tetsu: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c25.png",
+     "condition": [
+      "pd_mochi_v_tetsu",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Boy",
@@ -2961101,6 +2961528,143 @@
      "_look": "sheet:b2_c1.png",
      "condition": [
       "pd_kt_hint_oki"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aya",
+     "action": "EVENT",
+     "_look": "sheet:b2_c23.png",
+     "condition": [
+      "pd_mochi_out",
+      "not:pd_mochi_workers"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: Excuse me - have you seen a girl go by? Green hair, really loud...",
+       "Aya: Mochi... mochiii...",
+       "Shige: More... mochi...",
+       "(Their eyes glow a dull purple - the same as Carmine's!)",
+       "Kieran: They're like sis! Champ - they're coming at us!"
+      ],
+      "flag": "pd_mochi_workers",
+      "battle": {
+       "name": "Aya",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "exdy_gardener.png",
+       "team": [
+        758,
+        71
+       ],
+       "levels": [
+        79,
+        79
+       ],
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Aya: Mochi... ...Huh? Where am I?",
+         "Kieran: They - they've gone to sleep, standing up. Come here, Champ - let me patch your team up first.",
+         "Kieran: Nemona went up the road - towards Kitakami Hall. Come on!"
+        ]
+       },
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Kieran",
+         "class": "PKMN_TRAINER",
+         "sprite": "kieran.png",
+         "team": [
+          62,
+          149,
+          861,
+          474,
+          727,
+          1019
+         ],
+         "levels": [
+          85,
+          85,
+          86,
+          86,
+          86,
+          87
+         ],
+         "held": [
+          "WACAN_BERRY",
+          "EXPERT_BELT",
+          "FOCUS_SASH",
+          "LIFE_ORB",
+          "SITRUS_BERRY",
+          "ASSAULT_VEST"
+         ]
+        },
+        "second_trainer": {
+         "name": "Shige",
+         "class": "KITAKAMI_TRAINER",
+         "sprite": "b2_worker.png",
+         "team": [
+          168,
+          164
+         ],
+         "levels": [
+          79,
+          79
+         ],
+         "rewards": {
+          "balls": 8
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "text": "Aya",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Aya: ...Zzz... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c23.png",
+     "condition": [
+      "pd_mochi_workers",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Shige",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Shige: More... mochi..."
+      ]
+     },
+     "_look": "sheet:b2_c69.png",
+     "condition": [
+      "pd_mochi_out",
+      "not:pd_mochi_workers"
+     ]
+    },
+    {
+     "text": "Shige",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Shige: ...Zzz..."
+      ]
+     },
+     "_look": "sheet:b2_c69.png",
+     "condition": [
+      "pd_mochi_workers",
+      "not:pd_mochi_done"
      ]
     }
    ],
@@ -2962225,6 +2962789,88 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_mochi_remote",
+     "not:pd_mochi_out"
+    ],
+    "flag": "pd_mochi_out",
+    "cast": [
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       36,
+       47
+      ],
+      "to": [
+       36,
+       47
+      ],
+      "lines": [
+       "Kieran: Nemona! ...She's not out here either.",
+       "Kieran: Hey - those two from the orchard. Let's ask them!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_mochi_grand",
+     "not:pd_mochi_peach"
+    ],
+    "flag": "pd_mochi_peach",
+    "cast": [
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       41,
+       50
+      ],
+      "to": [
+       41,
+       50
+      ],
+      "lines": [
+       "Arven: There! Over the stand - see it?!"
+      ]
+     },
+     {
+      "sheet": "sheet:pd_penny.png",
+      "from": [
+       43,
+       50
+      ],
+      "to": [
+       43,
+       50
+      ],
+      "lines": [
+       "Penny: It's... a Pokemon? In a shell?"
+      ]
+     },
+     {
+      "sheet": "mon:1025",
+      "from": [
+       44,
+       47
+      ],
+      "to": [
+       44,
+       47
+      ],
+      "lines": [
+       "(A small Pokemon floats above Peachy's stand, giggling. Pecharunt!)",
+       "Kieran: That's it - it's behind the mochi! Everyone, don't eat any -",
+       "(Pecharunt flicks a shower of glowing purple mochi at everyone!)",
+       "Arven: Mmph - (munch) ...mochi...",
+       "Penny: ...mochi...",
+       "(Arven and Penny's eyes glow purple. Pecharunt giggles and floats off into the dark.)"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -2962276,7 +2962922,7 @@
    "ccccccccccc...c..c......................N..N..............cc....ccc.......................ccccccc",
    "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
    "cccccccccccccc...c.......................................cc....cccc..........cc......c..ccccccccc",
-   "cccccccccccccc...c..........cccc........................c.....ccccc..........c.......c..ccccccccc",
+   "cccccccccccccc...c...N..N...cccc........................c.....ccccc..........c.......c..ccccccccc",
    "cccccccccccccc...c..........cccc..!.....N.........c.cc..c....cccccc.................c...ccccccccc",
    "ccccccccccccccc..c..........cccc.....N.........ccc.......ccccccccc.............N....c...ccccccccc",
    "ccccccccccccccc<./..........cccc...........cc.c.........ccccccccccc.................c...ccccccccc",
@@ -2962542,6 +2963188,125 @@
      ]
     }
    },
+   {
+    "text": "Grandpa",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grandpa: ...Zzz... mochi..."
+     ]
+    },
+    "_look": "sheet:b2_c25.png",
+    "condition": [
+     "pd_mochi_grand_on",
+     "not:pd_mochi_done"
+    ]
+   },
+   [
+    {
+     "text": "Grandma",
+     "action": "EVENT",
+     "_look": "sheet:b2_c29.png",
+     "condition": [
+      "pd_mochi_grand_on",
+      "not:pd_mochi_grand"
+     ],
+     "event": {
+      "lines": [
+       "Grandma: Mochi... mochi for everyone...",
+       "Kieran: Sorry, Grandma, Grandpa... We have to!"
+      ],
+      "flag": "pd_mochi_grand",
+      "battle": {
+       "name": "Hideko",
+       "class": "KITAKAMI_TRAINER",
+       "sprite": "sd_madame-gen8.png",
+       "team": [
+        609,
+        473
+       ],
+       "levels": [
+        82,
+        82
+       ],
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Grandma: Mochi... ...zzz...",
+         "(Your phone rings. It's Arven - and he's shouting.)",
+         "Arven: Something's floating around in Mossui! Penny saw it too - by Peachy's! Get back here!",
+         "Kieran: The mochi stand... Champ, come on!"
+        ]
+       },
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Kieran",
+         "class": "PKMN_TRAINER",
+         "sprite": "kieran.png",
+         "team": [
+          62,
+          149,
+          861,
+          474,
+          727,
+          1019
+         ],
+         "levels": [
+          85,
+          85,
+          86,
+          86,
+          86,
+          87
+         ],
+         "held": [
+          "WACAN_BERRY",
+          "EXPERT_BELT",
+          "FOCUS_SASH",
+          "LIFE_ORB",
+          "SITRUS_BERRY",
+          "ASSAULT_VEST"
+         ]
+        },
+        "second_trainer": {
+         "name": "Yukito",
+         "class": "KITAKAMI_TRAINER",
+         "sprite": "oldman.png",
+         "team": [
+          24,
+          110
+         ],
+         "levels": [
+          80,
+          80
+         ],
+         "rewards": {
+          "balls": 8
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "text": "Grandma",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grandma: ...Zzz..."
+      ]
+     },
+     "_look": "sheet:b2_c29.png",
+     "condition": [
+      "pd_mochi_grand",
+      "not:pd_mochi_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Muramasa",
@@ -2962835,6 +2963600,47 @@
     "call": [
      "(Lanterns over Kitakami Hall, drums, and stalls everywhere - the Mask Festival!)",
      "(Kieran waves from the apple stall.)"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_mochi_workers",
+     "not:pd_mochi_grand_on"
+    ],
+    "flag": "pd_mochi_grand_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c25.png",
+      "from": [
+       21,
+       46
+      ],
+      "to": [
+       21,
+       46
+      ],
+      "lines": [
+       "Grandpa: Oh! It's you two. What are you doing out so late?"
+      ]
+     },
+     {
+      "sheet": "sheet:b2_c29.png",
+      "from": [
+       24,
+       46
+      ],
+      "to": [
+       24,
+       46
+      ],
+      "lines": [
+       "Grandma: Mochi... Have some mochi, dear... It's so sweet...",
+       "Grandpa: Mochi? At this hour? ...Well, maybe just one. (munch)",
+       "(Grandpa's eyes go a dull purple.)",
+       "Kieran: Grandpa, no! It's the mochi - the mochi's doing it!"
+      ]
+     }
     ]
    }
   ]

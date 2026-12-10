@@ -4665,6 +4665,113 @@ _add(KC, *M_REMOTE, {"text": "Potted plant", "action": "EVENT", "no_tag": True, 
               "Penny: She was right by the door. She didn't say anything all evening...",
               "Kieran: Her eyes - did you see her eyes? Same as Carmine's. Champ, come on - outside!"],
     "flag": "pd_mochi_remote"}})
+# ---- D5 part B (paldea-2 12-10; IGN's epilogue walkthrough; teams from Scarlet's trdata, blueberry_teams.json's s2_side_*,
+# pepper_02_01, botan_02_01): the mochi spreads. Outside with Kieran: two orchard workers with purple eyes - a double, Kieran
+# beside you (his epilogue team, s2_side_brother); he patches your team up after. Kitakami Hall: Grandma feeds Grandpa the
+# mochi - a double against them. Arven's call back to Peachy's: Pecharunt shows itself, shoots mochi, and Arven and Penny
+# eat it - a double against them; Pecharunt flees towards Loyalty Plaza (D5-C). Every battle stands on a person (a scene's
+# flag lands only at its end). Jordan 12-10: possessed villagers around Mossui too, optional - ours (SKIPPED).
+def _mochi_tag(tid, tid2, cls, sprite, sprite2, won, lost=None, balls=8):
+    """A tag double from the file's teams: you and Kieran against tid and tid2."""
+    b = _bb_battle(tid, cls, sprite, won, lost, balls=balls, double=False)
+    t2 = _bb_battle(tid2, cls, sprite2, [], balls=balls, double=False, boss=False)
+    t2 = {k: v for k, v in t2.items() if k != "dialogue"}
+    kp = _bb_battle("s2_side_brother", "PKMN_TRAINER", "kieran.png", [], double=False, boss=False)
+    kp = {k: v for k, v in kp.items() if k not in ("dialogue", "rewards", "is_boss_battle")}
+    b["battle_options"] = {"double": True, "partner": kp, "second_trainer": t2}
+    return b
+
+
+M_WORKERS = _spot(MT, M_KIERAN[0] - 8, M_KIERAN[1] + 5)
+MT.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_mochi_remote", "not:pd_mochi_out"], "flag": "pd_mochi_out",
+    "cast": [_here(MT, KIERAN, (M_KIERAN[0], M_KIERAN[1]), ["Kieran: Nemona! ...She's not out here either.",
+                                                           "Kieran: Hey - those two from the orchard. Let's ask them!"])]})
+_add(MT, *M_WORKERS, [
+    {"text": "Aya", "action": "EVENT", "_look": "sheet:b2_c23.png", "condition": ["pd_mochi_out", "not:pd_mochi_workers"], "event": {
+        "lines": ["Kieran: Excuse me - have you seen a girl go by? Green hair, really loud...",
+                  "Aya: Mochi... mochiii...", "Shige: More... mochi...",
+                  "(Their eyes glow a dull purple - the same as Carmine's!)",
+                  "Kieran: They're like sis! Champ - they're coming at us!"],
+        "flag": "pd_mochi_workers",
+        "battle": _mochi_tag("s2_side_villager02", "s2_side_villager01", "KITAKAMI_TRAINER", "exdy_gardener.png", "b2_worker.png",
+                             ["Aya: Mochi... ...Huh? Where am I?",
+                              "Kieran: They - they've gone to sleep, standing up. Come here, Champ - let me patch your team up first.",
+                              "Kieran: Nemona went up the road - towards Kitakami Hall. Come on!"])}},
+    _say("Aya", "Aya: ...Zzz... mochi...", _look="sheet:b2_c23.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+_add(MT, M_WORKERS[0] + 1, M_WORKERS[1], [
+    _say("Shige", "Shige: More... mochi...", _look="sheet:b2_c69.png", condition=["pd_mochi_out", "not:pd_mochi_workers"]),
+    _say("Shige", "Shige: ...Zzz...", _look="sheet:b2_c69.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+# (Kieran heals you after the workers: the battle's rewards can't, so the heal rides on his next words, as a nurse's)
+_add(MT, M_KIERAN[0] - 2, M_KIERAN[1] + 3, {
+    "text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_mochi_workers", "not:pd_mochi_grand_on"], "event": {
+        "lines": ["Kieran: Your team's all patched up. Kitakami Hall - up Reveler's Road. Let's go!"], "heal": True}})
+# Kitakami Hall: Grandma's mochi
+M_GRANDMA, M_GRANDPA = _spot(KH, 24, 46), _spot(KH, 21, 46)
+KH.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_mochi_workers", "not:pd_mochi_grand_on"], "flag": "pd_mochi_grand_on",
+    "cast": [_here(KH, "sheet:b2_c25.png", M_GRANDPA, ["Grandpa: Oh! It's you two. What are you doing out so late?"]),
+             _here(KH, "sheet:b2_c29.png", M_GRANDMA, ["Grandma: Mochi... Have some mochi, dear... It's so sweet...",
+                                                       "Grandpa: Mochi? At this hour? ...Well, maybe just one. (munch)",
+                                                       "(Grandpa's eyes go a dull purple.)",
+                                                       "Kieran: Grandpa, no! It's the mochi - the mochi's doing it!"])]})
+_add(KH, *M_GRANDMA, [
+    {"text": "Grandma", "action": "EVENT", "_look": "sheet:b2_c29.png", "condition": ["pd_mochi_grand_on", "not:pd_mochi_grand"],
+     "event": {"lines": ["Grandma: Mochi... mochi for everyone...", "Kieran: Sorry, Grandma, Grandpa... We have to!"],
+               "flag": "pd_mochi_grand",
+               "battle": _mochi_tag("s2_side_grandmother", "s2_side_grandfather", "KITAKAMI_TRAINER", "sd_madame-gen8.png", "oldman.png",
+                                    ["Grandma: Mochi... ...zzz...",
+                                     "(Your phone rings. It's Arven - and he's shouting.)",
+                                     "Arven: Something's floating around in Mossui! Penny saw it too - by Peachy's! Get back here!",
+                                     "Kieran: The mochi stand... Champ, come on!"])}},
+    _say("Grandma", "Grandma: ...Zzz...", _look="sheet:b2_c29.png", condition=["pd_mochi_grand", "not:pd_mochi_done"])])
+_add(KH, *M_GRANDPA, _say("Grandpa", "Grandpa: ...Zzz... mochi...", _look="sheet:b2_c25.png",
+                          condition=["pd_mochi_grand_on", "not:pd_mochi_done"]))
+# Peachy's: Pecharunt; Arven and Penny
+M_ARVEN = _spot(MT, M_PEACHY[0] - 1, M_PEACHY[1] + 2)
+M_PENNY = _spot(MT, M_PEACHY[0] + 1, M_PEACHY[1] + 2)
+MT["scenes"].append({
+    "trigger": "enter", "condition": ["pd_mochi_grand", "not:pd_mochi_peach"], "flag": "pd_mochi_peach",
+    "cast": [_here(MT, ARVEN, M_ARVEN, ["Arven: There! Over the stand - see it?!"]),
+             _here(MT, PENNY, M_PENNY, ["Penny: It's... a Pokemon? In a shell?"]),
+             _here(MT, "mon:1025", (M_PEACHY[0], M_PEACHY[1] - 2),
+                   ["(A small Pokemon floats above Peachy's stand, giggling. Pecharunt!)",
+                    "Kieran: That's it - it's behind the mochi! Everyone, don't eat any -",
+                    "(Pecharunt flicks a shower of glowing purple mochi at everyone!)",
+                    "Arven: Mmph - (munch) ...mochi...", "Penny: ...mochi...",
+                    "(Arven and Penny's eyes glow purple. Pecharunt giggles and floats off into the dark.)"])]})
+_add(MT, *M_ARVEN, [
+    {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_mochi_peach", "not:pd_mochi_friends"], "event": {
+        "lines": ["Arven: Mochi... more... mochi...", "Penny: ...Battle... for mochi...",
+                  "Kieran: Not them too! Champ - we've got to snap them out of it!"],
+        "flag": "pd_mochi_friends",
+        "battle": _mochi_tag("pepper_02_01", "botan_02_01", "PKMN_TRAINER", "arven.png", "penny.png",
+                             ["Arven: ...Mochi... ...zzz...",
+                              "Kieran: They're asleep. ...That Pokemon. It went towards Loyalty Plaza - I'm going after it!",
+                              "(Kieran runs off into the night. Loyalty Plaza is through Apple Hills, west of town.)"])}},
+    _say("Arven", "Arven: ...Zzz... sandwich...", _look=ARVEN, condition=["pd_mochi_friends", "not:pd_mochi_done"])])
+_add(MT, *M_PENNY, _say("Penny", "Penny: ...Zzz...", _look=PENNY, condition=["pd_mochi_peach", "not:pd_mochi_done"]))
+# Peachy, after: a heal (IGN: "stop again to heal up")
+_add(MT, M_PEACHY[0] + 2, M_PEACHY[1], {"text": "Peachy", "action": "EVENT", "_look": PEACHY,
+                                         "condition": ["pd_mochi_friends", "not:pd_mochi_done"], "event": {
+    "lines": ["Peachy: My mochi did that?! ...Here, rest your team a moment. Then go and stop it!"], "heal": True}})
+# Possessed villagers around Mossui (Jordan 12-10: optional, real Kitakami folk, Lv 70s-80 - ours)
+MOCHI_VILLAGERS = [   # (name, sheet, portrait, (x, y), team, levels)
+    ("Farmer Masao", "sheet:b2_c69.png", "exdy_gardener.png", (20, 30), [45, 1011], [77, 77]),
+    ("Villager Chiyo", "sheet:b2_c29.png", "sd_madame-gen8.png", (40, 34), [24, 262, 38], [76, 76, 77]),
+    ("Villager Genta", "sheet:b2_c49.png", "b2_fisherman.png", (58, 44), [317, 62], [78, 78]),
+    ("Villager Hana", "sheet:b2_c16.png", "kimono_girl.png", (66, 30), [182, 542, 168], [76, 76, 77]),
+    ("Villager Tetsu", "sheet:b2_c25.png", "oldman.png", (30, 52), [110, 949], [79, 80]),
+]
+for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
+    _f = "pd_mochi_v_" + _nm.split()[-1].lower()
+    _add(MT, *_at, [
+        {"text": _nm, "action": "EVENT", "_look": _sh, "condition": ["pd_mochi_remote", "not:pd_mochi_done", "not:" + _f], "event": {
+            "lines": [_nm.split()[-1] + ": Mochi... give me... mochi...", "(Purple eyes. They've eaten it too!)"],
+            "flag": _f,
+            "battle": {"name": _nm, "class": "KITAKAMI_TRAINER", "sprite": _pt, "team": list(_tm), "levels": list(_lv),
+                       "rewards": {"balls": 4}, "dialogue": {"player_won": [_nm.split()[-1] + ": Mochi... ...zzz..."]}}}},
+        _say(_nm, _nm.split()[-1] + ": ...Zzz... mochi...", _look=_sh, condition=[_f, "not:pd_mochi_done"])])
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 
