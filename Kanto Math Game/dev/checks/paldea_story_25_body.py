@@ -10,6 +10,15 @@ if not GS_MAKING:
 exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 exec(open("dev/checks/paldea_b9_lib.py", encoding="utf-8").read())
 from collections import deque
+import time as _time
+_T = [_time.time()]
+
+
+def lap(name):
+    if not GS_MAKING:
+        print(f"   ({name}: {_time.time() - _T[0]:.0f} s)", flush=True)
+    _T[0] = _time.time()
+import os
 PB, WF, CW, AH, OM, DD, MT = ("KITAKAMI_PARADISE_BARRENS", "WISTFUL_FIELDS", "CHILLING_WATERHEAD", "APPLE_HILLS", "ONI_MOUNTAIN",
                               "DREADED_DEN", "MOSSUI_TOWN")
 
@@ -40,6 +49,7 @@ for nm, f in (("Boy", "pd_kt_hint_oki"), ("Old man", "pd_kt_hint_munki"), ("Woma
     talk_to(MT, nm)
     check(flags.get(f), f"the {nm.lower()}: {said[-1:]}")
 
+lap("hints")
 print("89) The Loyal Three, grown huge like Titans: their masks back")
 boss(PB, "kitakami_okidogi_strong", 1014, 85, "Okidogi in the north of Paradise Barrens")
 check(flags.get("pd_kt_okidogi"), "Okidogi flees, dropping the Cornerstone Mask (its after-battle lines)")
@@ -48,12 +58,18 @@ check(flags.get("pd_kt_munki2"), "the Wellspring Mask (its after-battle lines)")
 boss(CW, "kitakami_fezandipiti_strong", 1016, 85, "Fezandipiti at Chilling Waterhead's far end")
 check(flags.get("pd_kt_fezan"), "the Hearthflame Mask (its after-battle lines)")
 
+lap("titans")
 print("90) The village hails Ogerpon; Kieran's last battle; Ogerpon's four masks and the catch; Grandpa's masks")
 st = town(MT, open_tile(MT)); settle(200)
 check(flags.get("pd_kt_hailed"), f"the village: they were wrong about the ogre {said[-2:]}")
 st = town(OM, zone_tile(OM, "pd_kt_kieran5_on")); settle(60)
 fight([(275, 71), (469, 72), (1011, 72), (476, 71), (62, 72), (472, 76)], "Kieran at the Dreaded Den (Shiftry ... Gliscor, Lv 71-76)")
 check(flags.get("pd_kt_kieran5"), "Kieran beaten: Ogerpon chose you")
+_ogl = [c.get("_look") for o in town(DD, open_tile(DD)).people.values() for c in _opts(o) if isinstance(c, dict)
+        and str(c.get("_from_event") or "").startswith("kitakami_ogerpon_")]
+check({"mon:1017:fire_mask", "mon:1017:water_mask", "mon:1017:rock_mask"} <= set(_ogl)
+      and all(os.path.isfile(os.path.join("assets", "dungeon", "followers", "1017_%s_mask.png" % m)) for m in ("fire", "water", "rock")),
+      f"Ogerpon wears each mask's own sheet ({sorted(set(_ogl))})")
 for mask, tera in (("hearthflame", "FIRE"), ("wellspring", "WATER"), ("cornerstone", "ROCK")):
     check(talk_event(DD, "kitakami_ogerpon_%s_strong" % mask), f"Ogerpon, the {mask.title()} Mask")
     cur = until(BATTLES, 900)
@@ -85,6 +101,7 @@ _had = {m: story.inventory.get(m, 0) for m in ("HEARTHFLAME_MASK", "WELLSPRING_M
 check(talk_to(MT, "Kieran's house") and flags.get("pd_kt_masks") and all(story.inventory.get(m, 0) > n for m, n in _had.items()),
       f"Grandpa: Ogerpon's three masks {said[-1:]}")
 
+lap("den + Ogerpon + masks")
 print("91) Carmine at Loyalty Plaza, with Ogerpon along; the end of the school trip")
 check(talk_event(AH, "kitakami_carmine_4_strong"), "Carmine waits at Loyalty Plaza")
 fight([(262, 70), (877, 71), (542, 72), (38, 72), (1013, 74)], "Carmine (Mightyena, Morpeko, Leavanny, Ninetales, Sinistcha - Lv 70-74)")
@@ -92,6 +109,7 @@ settle(300)
 check(flags.get("pd_kt_carmine4"), "Carmine beaten")
 st = town(MT, open_tile(MT)); settle(250)
 check(flags.get("pd_kt_done"), f"the crowd at the Community Center: The Teal Mask's end {said[-2:]}")
+lap("Carmine + end")
 gs_write_save(25)
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
