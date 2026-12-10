@@ -1036,8 +1036,8 @@ _gm = _tr["gym"]
 _gy = next(y for y in range(len(_gm["art"]) - 1, 0, -1) if _gm["art"][y][53] in OPEN)
 _gm["art"][_gy][53] = "v"
 _gm["exits"]["v"] = "OUT:%d,%d" % _TSTAD
-_add(_gm, 53, 286, _say("Referee", "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to"
-                        " stop you.", _look=STAFF))
+_add(_gm, 53, 286, _say("Referee", "Referee: Herd every Wooloo onto the blue mat and the straw bales will drop! Four mats"
+                        " to the goal - and the Gym Trainers' Yamper will try to stop you.", _look=STAFF))
 _gm["moves"], _gm["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumerate((
         (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [829], [16],
@@ -1058,6 +1058,67 @@ for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumer
     _gm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
     _gm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                           "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+# The Wooloo herding (12-10, Galar's Gym puzzles; the rules in src/world/galar_wooloo.py, Bulbapedia's Turffield Stadium
+# page): four stretches, each ending in Shield's blue Wooloo mat before a wall of straw bales (the file's Fence_00..03 -
+# brokenfence01 8.4 m across and 1.6 deep, the last one brokenfence02, 6 deep); all the flock on the mat drops the wall.
+# The Wooloo roll away as you come at them. Shield herds 20; here TF_FLOCK (fewer - our steps are a tile at a time). The
+# Gym Trainers' Yamper (none in the first stretch, two in the last) run about barging the Wooloo; a beaten trainer's
+# Yamper sits by them. The walls' models are props (dev/builders/galar_fx/turffield_bales.py: the room's scene is exported
+# without them). The flock starts spread over the first stretch (the file keeps no Wooloo spots: its compiled script
+# lets them out).
+TF_FLOCK = 8
+_tf_open = lambda x, y: 0 <= y < len(_gm["art"]) and 0 <= x < len(_gm["art"][0]) and _gm["art"][y][x] in OPEN
+
+
+def _tf_put(x, y, opt):
+    """_add, and the tile it went on."""
+    if not _tf_open(x, y):
+        x, y = min(_open(_gm), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    _add(_gm, x, y, opt)
+    return [x, y]
+
+
+_tf_fences = []
+for _g in sorted((g for g in GEO["TURFFIELD_GYM"]["file_gates"] if "_Fence_" in g["id"]), key=lambda g: -g["y"]):
+    _tall = "brokenfence02" in _g["model"]
+    _rows = range(_g["y"] - 4, _g["y"] + 2) if _tall else range(_g["y"] - 1, _g["y"] + 1)
+    _bar = [[x, y] for y in _rows for x in range(43, 64) if _tf_open(x, y)]   # (the channel's width: the raised flower beds
+                                                                          #  either side are open in the grid)
+    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 4) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]
+    _tf_fences.append({"at": [_g["x"], _g["y"]], "model": "fence02" if _tall else "fence01", "tall": 6.0 if _tall else 2.7,
+                       "tiles": _bar, "mat": _mat})
+_gm.setdefault("barred", [])
+for _k, _f in enumerate(_tf_fences):
+    _gm["barred"].append({"tiles": _f["tiles"], "look": "unseen", "until": {"condition": ["world:galar_wooloo:open:%d" % _k]},
+                          "lines": ["(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"]})
+# (Shield's grid leaves the grass outside the field's stone walls open from the entrance plaza north - a way round every
+#  wall: an unseen fence on the channel's two sides, x 42 and 64, from the top end down past the entrance)
+_gm["barred"].append({"tiles": [[x, y] for y in range(41, len(_gm["art"])) for x in (42, 64) if _tf_open(x, y)], "look": "unseen",
+                      "lines": ["(The Wooloo field is fenced in. The way on is up the field.)"]})
+_TF_GONE = ["not:gl_tf_field", "not:has_grass_badge"]
+_tf_rng = __import__("random").Random(831)
+_tf_field = [(x, y) for y in range(250, 273) for x in range(45, 62) if _tf_open(x, y)]
+_tf_flock = []
+while len(_tf_flock) < TF_FLOCK:
+    _t = _tf_rng.choice(_tf_field)
+    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 4 for a, b in _tf_flock):
+        _tf_flock.append(tuple(_tf_put(*_t, {"text": "Wooloo", "action": "EVENT", "no_tag": True, "_look": "mon:831",
+                                             "condition": list(_TF_GONE),
+                                             "event": {"lines": [], "world": "galar_wooloo", "wooloo": True}})))
+_tf_yamper = []
+for _i, _home, _rest, _box in ((0, (50, 214), (56, 201), (43, 196, 63, _tf_fences[0]["tiles"][0][1] - 1)),
+                               (1, (52, 176), (57, 162), (43, 131, 63, 193)),
+                               (2, (48, 104), (52, 84), (43, 59, 63, 128)),
+                               (2, (58, 104), (54, 84), (43, 59, 63, 128))):
+    _fl = "gym_trainer_TURFFIELD_%d" % _i
+    _tf_yamper.append({"home": _tf_put(*_home, {"text": "Yamper", "action": "EVENT", "no_tag": True, "_look": "mon:835",
+                                                "condition": list(_TF_GONE),
+                                                "event": {"lines": [], "world": "galar_wooloo", "yamper": True, "trainer": _fl}}),
+                       "rest": list(_rest), "box": list(_box), "trainer": _fl})
+_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277}
+_add(_gm, 52, 284, {"text": "League staff", "action": "EVENT", "_look": STAFF, "condition": list(_TF_GONE), "event": {
+    "lines": ["League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."],
+    "world": "galar_wooloo", "restart": True}})
 _gm["scenes"].append({"trigger": {"zone": [21, 4, 46, 26]}, "condition": ["not:has_grass_badge"], "flag": "gl_tf_field",
                       "cast": [_cast(STAFF[6:], (33, 20), ["Referee: Mission cleared! Well herded, Challenger.",
                                                          "Referee: Milo's waiting for you on the pitch."],

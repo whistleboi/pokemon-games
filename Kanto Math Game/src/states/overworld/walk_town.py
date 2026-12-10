@@ -437,6 +437,9 @@ class WalkTownState(TownWalkUps, CityState):
         self._scene_lock = False
         # (an arrival event a scene acts out in its place: Norman outside the Gym instead of the old text)
         self._scene_instead = {s["instead_of"] for s in self.scenes.list if s.get("instead_of") and self.scenes.pending(s)}
+        if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's Wooloo herding: its frame step, src/world/galar_wooloo.py, 12-10)
+            from src.world import galar_wooloo as _gw
+            _gw.start(self)
 
     def _add_partners(self, m):
         """The important people's partner Pokemon (src/world/partners.py: Gym Leaders, the League, rivals, villain
@@ -3094,6 +3097,9 @@ class WalkTownState(TownWalkUps, CityState):
         sc.props = []
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
+        if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's straw-bale walls, Shield's own models: src/world/galar_wooloo.py, 12-10)
+            from src.world import galar_wooloo as _gw
+            sc.props.extend(_gw.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)
             from src.world import join_avenue as _ja
             for _name, (_px, _pz), _flip in _ja.storefronts(self.game.story_manager):
