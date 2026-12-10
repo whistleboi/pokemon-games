@@ -2930886,7 +2930886,7 @@
    "ccccc^...cccccc................N............ccc...ccc...................ccccccccccccccccccc",
    "cccc^....ccc.c.cc.............................cc...cc.c.................ccccccccccccccccccc",
    "cccc^..........cc.............................cc/cccccc..................cccccccccccccccccc",
-   "cccc^.........................................../ccccc..............ccc.....ccccccccccccccc",
+   "cccc^..............................N............/ccccc..............ccc.....ccccccccccccccc",
    "ccc^............cc................................cccc/.............cccc....ccccccccccccccc",
    "cc^.....ccc....ccc.................................cc...ccc..c..../.cccc...cccccccccccccccc",
    "cc^....cccc.....c...........cc........................ccccccccc.cc/.cccc....ccccccccccccccc",
@@ -2931187,6 +2931187,100 @@
      "condition": [
       "pd_kt_carmine3",
       "not:pd_kt_festival"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "event": {
+      "flag": "pd_kt_perrin",
+      "heal": true,
+      "battle": {
+       "name": "Perrin",
+       "class": "PHOTOGRAPHER",
+       "sprite": "b2_lass.png",
+       "team": [
+        164,
+        470
+       ],
+       "levels": [
+        68,
+        70
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Perrin: You're strong. Strong enough to face the Bloodmoon Beast with me.",
+         "Perrin: It lives in the Timeless Woods, deep in Kitakami Wilds. Meet me there!"
+        ],
+        "player_lost": [
+         "Perrin: Not yet, then. Come back stronger."
+        ]
+       }
+      },
+      "lines": [
+       "Perrin: I'm Perrin - a photographer, all the way from Sinnoh. I'm hunting the Bloodmoon Beast...",
+       "Perrin: But I need a partner who can handle it. Show me what you've got!"
+      ]
+     },
+     "_from_event": "kitakami_perrin",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_perrin"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: The Bloodmoon Beast lives in the Timeless Woods. Meet me there!"
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_perrin",
+      "not:pd_kt_ursaluna"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_ursaluna",
+      "not:pd_kt_perrin_done"
+     ],
+     "event": {
+      "lines": [
+       "Perrin: I got the shot! Thanks to you, I remember why I picked up a camera in the first place.",
+       "Perrin: Take these - a Choice Scarf, and a Growlithe from Hisui. It's been my partner on the road."
+      ],
+      "gift_item": {
+       "CHOICE_SCARF": 1
+      },
+      "gift_pokemon": 2039,
+      "gift_level": 15,
+      "flag": "pd_kt_perrin_done"
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Every photo I take now, I think of that night in the woods."
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_perrin_done"
      ]
     }
    ],
@@ -2932636,7 +2932730,7 @@
    "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
    "cccccccccccccc...c.......................................cc....cccc..........cc......c..ccccccccc",
    "cccccccccccccc...c..........cccc........................c.....ccccc..........c.......c..ccccccccc",
-   "cccccccccccccc...c..........cccc..!...............c.cc..c....cccccc.................c...ccccccccc",
+   "cccccccccccccc...c..........cccc..!.....N.........c.cc..c....cccccc.................c...ccccccccc",
    "ccccccccccccccc..c..........cccc.....N.........ccc.......ccccccccc.............N....c...ccccccccc",
    "ccccccccccccccc<./..........cccc...........cc.c.........ccccccccccc.................c...ccccccccc",
    "cccccccccccccccc<.c.......................cc.........cccccccccccccc....................cccccccccc",
@@ -2932881,6 +2932975,76 @@
      "condition": [
       "pd_kt_oustin",
       "not:pd_kt_mask"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Muramasa",
+     "action": "EVENT",
+     "_look": "sheet:b2_c46.png",
+     "event": {
+      "flag": "pd_kt_ogre_muramasa",
+      "heal": true,
+      "battle": {
+       "name": "Muramasa",
+       "class": "OGRE CLAN",
+       "sprite": "b2_black_belt.png",
+       "team": [
+        94,
+        342,
+        709,
+        356,
+        983
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77,
+        80
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Muramasa: ...So that's it. The clan disbands. Kitakami has had its ogre all along."
+        ],
+        "player_lost": [
+         "Muramasa: The Ogre Clan endures!"
+        ]
+       }
+      },
+      "lines": [
+       "Muramasa: You beat all seven of my clan. I am Muramasa - the Ogre Clan's boss. Face me!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_muramasa",
+     "condition": [
+      "pd_kt_ogre_masamune",
+      "pd_kt_ogre_hasebe",
+      "pd_kt_ogre_kunitsuna",
+      "pd_kt_ogre_munechika",
+      "pd_kt_ogre_kotetsu",
+      "pd_kt_ogre_kanemitsu",
+      "pd_kt_ogre_raikiri",
+      "not:pd_kt_ogre_muramasa"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Muramasa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Muramasa: The Ogre Clan is finished. ...Kitakami already has its ogre, it seems - and a kind one."
+      ]
+     },
+     "_look": "sheet:b2_c46.png",
+     "condition": [
+      "pd_kt_ogre_muramasa"
      ]
     }
    ],
@@ -2936324,7 +2936488,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc..c...................................c.......cccc.............c...........................c...............................c..c/cccc.c....c...............^cccccccccccccccccccccccccccc^cccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc.c....................................c.....ccccc.......................................cc................................cc.............................^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....................................c....cccccc.............ccc.....................cc.................................................c..............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccc.............cccc...................c...................................................c..............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc........................................ccccccccc.............cccc................N..c...................................................c..............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc...........................................cccccccccccccc...Nccccc..................c...................................................ccc........ccc..^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.........................................................c...cccccc...............cc.................................................N.cccc/........cc..^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccc.ccccc.....................................................cccc/............^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2936334,7 +2936498,7 @@
    "ccccccccccccccccccccccccccccccccccc..cc...........................................................................................................................................cccccc..............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...c.c.........................................................................................................................................ccccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....cc.....................................................................................................................cc......c..........ccccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc......//......................................................................................................................c......cc.........ccccccc........N....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc......//.................................................................................................N....................c......cc.........ccccccc........N....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.......cc.N......................................................N............................................................c.................ccccccc.............^cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc........cc....................................................................................................................c.................cccccccc...........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc........cc.....................................................................................................................................ccccccccc...........^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2936874,6 +2937038,68 @@
      "flag": "pd_kt_apple_hills_13"
     }
    },
+   [
+    {
+     "text": "Raikiri",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_raikiri",
+      "heal": true,
+      "battle": {
+       "name": "Raikiri",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        26,
+        476,
+        405,
+        738
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Raikiri: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Raikiri: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Raikiri: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_raikiri",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_raikiri"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Raikiri",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Raikiri: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_raikiri"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2936906,6 +2937132,61 @@
      "flag": "pd_kt_apple_hills_31"
     }
    },
+   [
+    {
+     "text": "O'Nare",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "event": {
+      "flag": "pd_kt_onare",
+      "heal": true,
+      "battle": {
+       "name": "O'Nare",
+       "class": "GLITTERATI",
+       "sprite": "b2_lass.png",
+       "team": [
+        53
+       ],
+       "levels": [
+        65
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "O'Nare: Oh my! Billy will never believe it. Here - a little something for your trouble."
+        ],
+        "player_lost": [
+         "O'Nare: Ho ho! Money buys a great many things - including training!"
+        ]
+       }
+      },
+      "lines": [
+       "O'Nare: Oh, a student! Billy and I are on holiday. Shall we have a little battle, darling?"
+      ]
+     },
+     "_from_event": "kitakami_onare",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_onare"
+     ]
+    },
+    {
+     "text": "O'Nare",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "O'Nare: Billy and I simply adore Kitakami. Such charming people!"
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_onare"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2944165,7 +2944446,7 @@
    "ccccccccccccccccccccccccccc.......cc..ccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc.cc............cccccccccccccccccc..cc..............ccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc......cc....ccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc.................cccccccccccccccccccccc...........ccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....c.....ccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc.................cccccccccccccccccccccc..........c.cccc.........................^^cccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc...cccc....ccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccc................ccc..cccccccccccccccccc...........cc............cc..............ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...cccc....ccccccccc.......N.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccc................ccc..cccccccccccccccccc...........cc............cc..............ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc....cccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccc....................ccccccccccccccccccc.........c.c............ccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...cccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccc..............ccc.cccccccccccccccccccc.........c.c..............ccccc...c.c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc...cccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccc............ccc...cccccccccccccccccccc.......cc..................cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2944185,7 +2944466,7 @@
    "cccccccccccccccccccccccccccccccccccc..cccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c....cc....cccccccccc...ccccccccccc..........ccccccccccc..........c......cccc.............ccc.....cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.ccccccccccc.//......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc...............ccccccccc....ccccccccc............cccccccccc.......cccc.......cccc..........ccccc...c.cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.ccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccc..........cc..ccccccc..cc...ccccccc.............cccccccccccccccccc...........cccc.......ccccccc..cc.cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc..ccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccc.cc......c...cccccc.......cccccccc.............cccccccccccccccc.............ccc.....ccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..ccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccc.cc......c..Ncccccc.......cccccccc.............cccccccccccccccc.............ccc.....ccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...cccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccc..cccc............cccc.......ccccccc............ccccccccccccc..............ccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...ccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccc...cccc.............cccc......ccccccc............ccccccccccc...........ccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...cccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.....ccc...cccc..............ccc.c.....cc..ccc...........ccccc.cccccc............ccccccccccccccccccccccccc.ccccc..vcccccccccccccccccccccccccccccccccc",
@@ -2944278,7 +2944559,7 @@
    "c..cc..........ccc....cc.......cc................cccccc..c......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccc...............c.............ccccccc.........cccccccccccccccc.....cccccccc..ccccc....cccccccccc....cccccccccccccccccccc............cccc..c.........ccccccccccc",
    "c..cc..........cccc..c.....cc..cc................cccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccc..cccccccccccccc...............cc.........cc.cccccc..........ccccccccccccccccc...ccccccccc..ccccc....ccccccccc.....ccccccccccccccccc........cccc....cccccc........cccccccccccc",
    "cc...c.........cccc..c.......ccccc..............cccccccc..c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............c.....ccccc......ccccccccccccc................c..........ccccccccc..........ccccccccccccccccc...ccccccccc..ccccc....ccccccccc....ccccccccccccccc........cc.cccccc..cccccc.....c.ccccccccccccc",
-   "cc.c.c.........ccccc.c.......ccccc..............cccccccc...c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc....c......ccc.......cccccccccccccc................c........cccccccccc...........ccccccccccccccc......cccccccc.....c.....cccccccc....ccccccccccccccccccc..ccccc.ccccccc.cccccc.ccc..cccccccccccccc",
+   "cc.c.c.........ccccc.c.......ccccc..............cccccccc...c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc....c......ccc....N..cccccccccccccc................c........cccccccccc...........ccccccccccccccc......cccccccc.....c.....cccccccc....ccccccccccccccccccc..ccccc.ccccccc.cccccc.ccc..cccccccccccccc",
    "c..c.c........ccccc..c.......ccccc...............ccccccc...c.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc....cc.....cc.........cccccccccccccc...............cccccc....cccccccccc...........ccccccccccccccc.......ccccccc...ccc....cccccccc....ccccccccccccccccccccccccccc.cccccccccccccccccc.ccccccccccccccc",
    "c..c.c........ccccc...c.......cccc..............cccccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc....c......c.........ccccccccccccccc...............cccccccccccccccccccc...........cccccccccccccccc.......cccccc...c......cccccccc...cccccccccccccccccccccccccccc...ccccccccccccccc......ccccccccccc",
    "c..c.c........cccc....c.......cccc.............ccccccccccc.cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...ccc.....cc........cccccccccccccccc..............ccccccccccccccccccccc............ccccccccccccccc.......cccccc.........ccccccccc..ccccccccccccccccccccccccccc.......ccccccccccccc......ccccccccccc",
@@ -2944407,7 +2944688,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccc.........cc........cc.........ccccc....c...cccc........cc.......cccccccccc......................c...ccccccccccccccccccccccccccccc..ccccccccccccc....cccccccccc.....cccccc..........cc....cccc....cccccccc...........ccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc........cc.........cccc..cccc...cccc.......ccc.......cccccccccccccccccccc.............cc.cccccccccccccccccccccccccc....cccccccccccccccc.cccccccccc.......................c.....c..cccccccccccc...........ccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc........cccc..ccccc.c..........cccc......cccccccccccccccccccccc..............cccccccccccccccccccccccccc.....cccccccccccccc.....cccccc...................ccc........c.....ccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc........cccc........cccc.cccccccc.....cc..ccccc......cccccccccccccccccccccccc.............ccccccccccccccccccccccccc....cccccccccccccccc.......c..N.................cccccc....cc......cccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc........cccc........cccc.cccccccc.....cc..ccccc......cccccccccccccccccccccccc.............ccccccccccccccccccccccccc....cccccccccccccccc.......c..N.................cccccc....cc......cccccccccccc.........Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccc........cccc...ccccc..c....c.ccccccc.....cccccccccccccccccccccccccc...........ccccccccccccccccccccccccc...cccccccccccccccccccc.......................ccccccccccc.........ccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccc.........cccc..cccccc........c..ccccc.....ccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc...ccccccccccccccccccc..........cccccccc.....ccccccccccccc........ccccccccccccc.....N...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccc........cccc....ccccc...........ccc.....ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc....cccccccccccccccccccc........cccccccccc...ccccccccccccccc.........cccccccccc..cccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2944632,6 +2944913,130 @@
      "flag": "pd_kt_oni_mountain_67"
     }
    },
+   [
+    {
+     "text": "Munechika",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_munechika",
+      "heal": true,
+      "battle": {
+       "name": "Munechika",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        424,
+        925,
+        820,
+        143
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Munechika: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Munechika: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Munechika: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_munechika",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_munechika"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Munechika",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Munechika: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_munechika"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kotetsu",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_kotetsu",
+      "heal": true,
+      "battle": {
+       "name": "Kotetsu",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        214,
+        475,
+        534,
+        784
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kotetsu: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Kotetsu: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Kotetsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_kotetsu",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_kotetsu"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Kotetsu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kotetsu: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_kotetsu"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2944854,6 +2945259,35 @@
      "flag": "pd_kt_oni_mountain_65"
     }
    },
+   [
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1016",
+     "condition": [
+      "pd_kt_done",
+      {
+       "any": [
+        "not:pd_kt_catch_fezandipiti",
+        "legend_back:pd_kt_catch_fezandipiti"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Fezandipiti preens on the mountainside. It hasn't forgotten you - and it wants a rematch!)"
+      ],
+      "legend": {
+       "id": 1016,
+       "name": "Fezandipiti",
+       "level": 70,
+       "victory_flag": "pd_kt_catch_fezandipiti"
+      }
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2945996,6 +2946430,68 @@
      "flag": "pd_kt_oni_mountain_37"
     }
    },
+   [
+    {
+     "text": "Kunitsuna",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_kunitsuna",
+      "heal": true,
+      "battle": {
+       "name": "Kunitsuna",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        703,
+        76,
+        478,
+        473
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kunitsuna: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Kunitsuna: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Kunitsuna: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_kunitsuna",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_kunitsuna"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Kunitsuna",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kunitsuna: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_kunitsuna"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2949147,6 +2949643,33 @@
       "beat_paldea_champion"
      ],
      "color": "RED"
+    },
+    {
+     "text": "Munkidori",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1015",
+     "condition": [
+      "pd_kt_done",
+      {
+       "any": [
+        "not:pd_kt_catch_munkidori",
+        "legend_back:pd_kt_catch_munkidori"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Munkidori is back, its usual size again - and it's spoiling for a fight!)"
+      ],
+      "legend": {
+       "id": 1015,
+       "name": "Munkidori",
+       "level": 70,
+       "victory_flag": "pd_kt_catch_munkidori"
+      }
+     }
     }
    ]
   ],
@@ -2950976,7 +2951499,7 @@
    "cccccccccccccccccc.....................................................c.cc...............cccc..................................cccccccc........ccc...cccccc..................ccccccc..................................................................................",
    "ccccccccccccccccccc...................................................cccccc..............///.................................ccccccccc.....cccccc....ccccccc.................ccccccc..................................................................................",
    "ccccccccccccccccccc/c.................................................cccccc.............cc..................................ccccccccc.....ccc........ccccccc.................ccccccc..................................................................................",
-   "ccccccccccccccccccc/cc.................................................cc.ccc............cc.................................ccccccccc.....cc..........cccccccc..............ccccccccc..................................................................................",
+   "ccccccccccccccccccc/cc.................N...............................cc.ccc............cc.................................ccccccccc.....cc..........cccccccc..............ccccccccc..................................................................................",
    "ccccccccccccccccccc/cccc...................................................cc............ccc................................ccccccc.c...ccc............ccccccc..............ccccccccc..................................................................................",
    "ccccccccccccccccc....cccc................................................ccc.............ccc..............................ccccccc...c..cc...............ccccccc...........ccccccccccccc................................................................................",
    "cccccccccccccccc......cccc...............................................cccc............ccc............................ccccccccc.....c..................cccccc...........ccccccccccccccc..............................................................................",
@@ -2951569,6 +2952092,68 @@
      "flag": "pd_kt_mossfell_confluence_7"
     }
    },
+   [
+    {
+     "text": "Masamune",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_masamune",
+      "heal": true,
+      "battle": {
+       "name": "Masamune",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        861,
+        282,
+        743,
+        36
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Masamune: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Masamune: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Masamune: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_masamune",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_masamune"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Masamune",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Masamune: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_masamune"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2953955,7 +2954540,7 @@
    "cccccccccccccccccccccccccccccccccccccv..........cccc.cccccccccccccccccccccccccccccccccccccc.........cccc................c......ccc........ccccccccccccccccccccc..........cccccccccccc.///......c.......................................................................................................................",
    "ccccccccccccccccccccccccccccccccccccv............ccccccccccccccccccccccccccccccccccccccccc..........//.c..c....................ccc.......cccccccccccccccccccc.............ccccccccccc..cc.......c......................................................................................................................",
    "ccccccccccccccccccccccccccccccccccccv............cccccccccccccccccccccccccccccccccccccccc...........cc.c..c....................ccc.......cccccccccccccccccccc..................c....cc.cc.......c......................................................................................................................",
-   "ccccccccccccccccccccccccccccccccccccv............ccccccccccccccccccccccccccccccccccccccc............cc.c..c...................ccc.......ccccccccccccccccccccc..........................cc........c.....................................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccv............ccccccccccccccccccccccccccccccccccccccc............cc.c.Nc...................ccc.......ccccccccccccccccccccc..........................cc........c.....................................................................................................................",
    "ccccccccccccccccccccccccccccccccccccv...cc.......ccccccccccccccccccccccccccccccccccc................cccc..c................c..cc........ccccccccccccccccccccc.........................cc.........c.....................................................................................................................",
    "cccccccccccccccccccccccccccccccccccc/c...cc......ccccccccccccccccccccccccccccccccccc................cccc..................c..cccc.......ccccccccccccccccccccc.........................cc..........c....................................................................................................................",
    "ccccccccccccccccccccccccccccccccccc./c....cc.....ccccccccccccccccccccccccccccccccccc.................cccc....................ccccc......cccccccccccccccccccc.........................ccc..........c....................................................................................................................",
@@ -2954438,6 +2955023,68 @@
      "flag": "pd_kt_fellhorn_gorge_26"
     }
    },
+   [
+    {
+     "text": "Hasebe",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_hasebe",
+      "heal": true,
+      "battle": {
+       "name": "Hasebe",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        186,
+        272,
+        834,
+        902
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Hasebe: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Hasebe: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Hasebe: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_hasebe",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_hasebe"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Hasebe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hasebe: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_hasebe"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2956373,7 +2957020,7 @@
    "..........................................................................................................................................................c...ccccccccccccccc.............................................................................................c..........ccccccccccc..cccccccccccc..c.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".........................................................................................................................................................cc...ccccccccccccccc............................................................................................c..........ccccccccccccccccc...c...ccccc.......................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".........................................................................................................................................................c....//.cccccccccccc............................................................................................c..........c..cccccc..cccc.....................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".........................................................................................................................................................cc...cc.ccccccccccc............................................................................................c...........c...ccc.....cc......................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".................................................................................................................................................N.......cc...cc.ccccccccccc............................................................................................c...........c...ccc.....cc......................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..........................................................................................................................................................c...ccccccccccccc.............................................................................................c..........cc....................................../c...........................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..........................................................................................................................................................c...ccccccccccccc............................................................................................c..........cc......................................c/.c..........................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "..........................................................................................................................................................c....ccccccccccccc..........................................................................................cc.cc......ccc.....................................cc...c.........................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2956676,6 +2957323,33 @@
       "beat_paldea_champion"
      ],
      "color": "RED"
+    },
+    {
+     "text": "Okidogi",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1014",
+     "condition": [
+      "pd_kt_done",
+      {
+       "any": [
+        "not:pd_kt_catch_okidogi",
+        "legend_back:pd_kt_catch_okidogi"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Okidogi is back, its usual size again - and it's spoiling for a fight!)"
+      ],
+      "legend": {
+       "id": 1014,
+       "name": "Okidogi",
+       "level": 70,
+       "victory_flag": "pd_kt_catch_okidogi"
+      }
+     }
     }
    ],
    {
@@ -2956774,6 +2957448,68 @@
      "flag": "pd_kt_paradise_barrens_49"
     }
    },
+   [
+    {
+     "text": "Kanemitsu",
+     "action": "EVENT",
+     "_look": "sheet:b2_c372.png",
+     "event": {
+      "flag": "pd_kt_ogre_kanemitsu",
+      "heal": true,
+      "battle": {
+       "name": "Kanemitsu",
+       "class": "OGRE CLAN",
+       "sprite": "b2_roughneck.png",
+       "team": [
+        38,
+        275,
+        609,
+        549
+       ],
+       "levels": [
+        75,
+        75,
+        76,
+        77
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kanemitsu: Grr... The real ogre's stronger than us, isn't it."
+        ],
+        "player_lost": [
+         "Kanemitsu: The Ogre Clan rules Kitakami!"
+        ]
+       }
+      },
+      "lines": [
+       "Kanemitsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"
+      ]
+     },
+     "_from_event": "kitakami_ogre_kanemitsu",
+     "condition": [
+      "pd_kt_done",
+      "not:pd_kt_ogre_kanemitsu"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Kanemitsu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kanemitsu: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall."
+      ]
+     },
+     "_look": "sheet:b2_c372.png",
+     "condition": [
+      "pd_kt_ogre_kanemitsu"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2959745,7 +2960481,7 @@
    "cccccccccc.....cc..........................................................................................................N...........................................................................................................................................c.......ccccccc...cc.......................................................................................................cc............................cc....................................................................cc...c..........cc...................................cc........c.........................................................................",
    "ccccccccccc.....c.....................................................................................................................................................................................................................................................cc.....ccccccc....ccc.......................................................................................................cc...........................cccc...................................................................cc...c..........cc....................................cccccc...c.........................................................................",
    "cccccccccccccc..c....................................................................................................................................................................................................................................................c.......cccc......ccc........................................................N.............................................................................cc.....................................................................c...c...........c......c...................................ccc..........................................................................",
-   "cccccccccccccc...c.....ccccc...................................................................................................................................................../..................................................................................c.......ccc........cc.............................c.............................................................................cc..........................cc.....................................................................cc...c..........c....cc.................................................................................................................",
+   "cccccccccccccc...c.....ccccc...................................................................................................................................................../..................................................................................c.......ccc........cc.............................cN..N.........................................................................cc..........................cc.....................................................................cc...c..........c....cc.................................................................................................................",
    "ccccccccccccccc..cccccc.....cc...............................................................................................................N....................................................................................................................ccc......cccc......ccc..................................................................................................c.....cc..cc...............................cc.................................................................c...cc........cc....c..................................................................................................................",
    "cccccccccccccccc..........ccccc....................................................................N.............................................................................................................................................................cc.......cccc......ccc.........................................................................................................cc.c................................cccc......c.......................................................c.cc...c........c.....c..................................................................................................................",
    "ccccccccccccccccccccc..cccccc.......................................N...........................................................................................................................................................................................cc.c.......ccc....cccc.............................................................................................................cc..............................cccccc.....cc..........................................N.............cc...cc.......c.....c..................................................................................................................",
@@ -2960466,6 +2961202,122 @@
      "flag": "pd_kt_kitakami_wilds_88"
     }
    },
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "event": {
+      "flag": "pd_kt_ariados",
+      "heal": true,
+      "lines": [
+       "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"
+      ],
+      "battle": {
+       "name": "Ariados",
+       "class": "POKEMON",
+       "sprite": "mon:168",
+       "team": [
+        168
+       ],
+       "levels": [
+        65
+       ],
+       "is_boss_battle": true,
+       "no_catch": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ariados scuttled back into the fog."
+        ],
+        "player_lost": [
+         "The Ariados has you tangled... Heal up and try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_ariados",
+     "condition": [
+      "pd_kt_perrin",
+      "not:pd_kt_ariados"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_ariados",
+      "not:pd_kt_photos"
+     ],
+     "event": {
+      "lines": [
+       "Perrin: The fog's thick... Let's photograph what lives here - it'll draw the Beast out.",
+       "(You and Perrin snap ten different Pokemon in the fog. A heavy growl rolls through the trees...)",
+       "Perrin: That's it! The Bloodmoon Beast - right behind us!"
+      ],
+      "flag": "pd_kt_photos"
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Go on - I'll get the photo. You just get it to calm down!"
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_photos",
+      "not:pd_kt_ursaluna"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Let's head back to Mossui. I need to look at these photos!"
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_ursaluna"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Ursaluna",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:901",
+     "condition": [
+      "pd_kt_photos",
+      {
+       "any": [
+        "not:pd_kt_ursaluna",
+        "legend_back:pd_kt_ursaluna"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"
+      ],
+      "legend": {
+       "id": 901,
+       "name": "Ursaluna",
+       "level": 70,
+       "victory_flag": "pd_kt_ursaluna"
+      }
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
