@@ -37,6 +37,13 @@ check(type(g.current_state).__name__ == "PickListState" and [v for _, v in g.cur
 picks("coach"); settle(20)
 check(type(g.current_state).__name__ == "PickListState" and len(g.current_state.choices) == 23, "the coach list")
 bpl.add_bp(story, 2000)
+flags.pop("pd_mochi_done", None)
+picks("nemona"); settle(80)
+check(not flags.get("pd_bb_coach_nemona") and "busy back in Paldea" in heard(), f"Nemona only after Mochi Mayhem {said[-1:]}")
+flags["pd_mochi_done"] = True
+st = town(PLAZA, _club, room="club"); settle(30)
+said.clear(); st._read(tuple(int(v) for v in _pc.split(","))); settle(40)
+picks("coach"); settle(20)
 picks("nemona"); settle(80)
 check(flags.get("pd_bb_coach_nemona") and bpl.bp(story) == 1800, f"Nemona invited for 200 BP {said[-1:]} ({bpl.bp(story)})")
 

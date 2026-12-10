@@ -536,3 +536,14 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Villager Genta: Swalot and Poliwrath, Lv 78;
   - Villager Hana: Bellossom, Leavanny and Ariados, Lv 76-77;
   - Villager Tetsu: Weezing and Toedscruel, Lv 79-80.
+
+## Mochi Mayhem, D5-C (paldea-2, 12-10; IGN's "Fighting and Catching Pecharunt"; Jordan 12-10: a real catch battle)
+- Loyalty Plaza's possessed crowd is eight villagers standing round the signpost: they block the way and only say "mochi". Their spots and stand-in sheets are ours. Scarlet's crowd is far bigger and closes in on you.
+- Nemona, possessed: a single battle with her rival_02_01* team picked by your starter (the file's), with moves from our level-up sets. Scarlet's Tera on her last Pokemon (its second type) isn't ours.
+- Pecharunt is a wild legend battle at Lv 88 (our level; Bulbapedia has the true one).
+  - Any ball works.
+  - If it's knocked out uncaught, it's back the next day (legend_back), the same as our other legends.
+  - Not ours: Scarlet's boss HP bar, being forced out of its shell, Poison Puppeteer, and its lines to Ogerpon and the Loyal Three.
+- The morning is one scene on the plaza: everyone is themselves again, pd_mochi_night is cleared (the tint goes off) and the team is healed. The walk home isn't shown.
+- The League Club: Nemona, Arven and Penny can be invited only after pd_mochi_done (blueberry_club.AFTER_MOCHI), as Scarlet does.
+- The old menu Loyalty Plaza (paldea_area_data KITAKAMI_LOYALTY_PLAZA) has lost its Pecharunt boss. The area itself is unreachable and still listed.

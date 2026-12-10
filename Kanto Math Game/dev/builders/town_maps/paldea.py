@@ -4772,6 +4772,59 @@ for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
             "battle": {"name": _nm, "class": "KITAKAMI_TRAINER", "sprite": _pt, "team": list(_tm), "levels": list(_lv),
                        "rewards": {"balls": 4}, "dialogue": {"player_won": [_nm.split()[-1] + ": Mochi... ...zzz..."]}}}},
         _say(_nm, _nm.split()[-1] + ": ...Zzz... mochi...", _look=_sh, condition=[_f, "not:pd_mochi_done"])])
+# ---- D5 part C (paldea-2 12-10; IGN's epilogue walkthrough, "Fighting and Catching Pecharunt"): Loyalty Plaza. The
+# possessed village crowds the plaza, Carmine among them; Kieran's cornered by the signpost and Nemona stands in the way -
+# her battle (rival_02_01*, by your starter, as the coaches'). Then Pecharunt, out of tricks: Jordan 12-10, a real catch
+# battle (a legend battle: knocked out uncaught, it's back the next day). The morning: everyone themselves again,
+# pd_mochi_night cleared (the night tint off), pd_mochi_done - Mochi Mayhem complete; Nemona, Arven and Penny can be invited
+# to the League Club from now (src/world/blueberry_club.py AFTER_MOCHI).
+M_PLAZA = K_SIGN_1
+M_NEMONA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 3)
+M_PECHA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 6)
+_CROWD = [(-5, -4), (-6, -1), (-5, 2), (5, -4), (6, -1), (5, 2), (-3, -6), (3, -6)]
+for _i, (_dx, _dy) in enumerate(_CROWD):
+    _add(AH, M_PLAZA[0] + _dx, M_PLAZA[1] + _dy, _say("Villager", "Villager: Mochi... mochi...", _look=("sheet:b2_c25.png", "sheet:b2_c29.png",
+         "sheet:b2_c69.png", "sheet:b2_c16.png", "sheet:b2_c49.png", "sheet:b2_c23.png", "sheet:b2_c64.png", "sheet:b2_c10.png")[_i],
+         condition=["pd_mochi_friends", "not:pd_mochi_pecharunt"]))
+AH.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(AH, *M_PLAZA, 8)}, "condition": ["pd_mochi_friends", "not:pd_mochi_plaza"], "flag": "pd_mochi_plaza",
+    "cast": [_here(AH, KIERAN, (M_PLAZA[0] - 2, M_PLAZA[1] - 5), ["Kieran: Champ! Over here - they're everywhere!",
+                                                                 "(The whole village fills the plaza, eyes glowing purple, swaying and chanting.)"]),
+             _here(AH, CARMINE, (M_PLAZA[0] + 2, M_PLAZA[1] - 5), ["Carmine: Mochi... mochi...",
+                                                                  "Kieran: Sis is with them. And - up there! That Pokemon!"]),
+             _here(AH, "mon:1025", M_PECHA, ["(Pecharunt floats above the Loyal Three's statues, giggling.)",
+                                            "Kieran: And Nemona's right in front of it. ...She's guarding it!"])]})
+_NEM = {"906": "rival_02_01kusa", "909": "rival_02_01hono", "912": "rival_02_01mizu"}
+_nemona_b = _bb_battle(_NEM["906"], "PKMN_TRAINER", "nemona.png",
+                       ["Nemona: Mochi... ...Huh? Wh- where am I? Why's everyone - ?",
+                        "Kieran: Nemona! You're back! ...Champ - look out, the Pokemon!"], double=False)
+_nemona_b["team_choice"] = {s: list(BBT[t]["team"]) for s, t in _NEM.items()}
+_add(AH, *M_NEMONA, [
+    {"text": "Nemona", "action": "EVENT", "_look": NEMONA, "color": "RED", "condition": ["pd_mochi_plaza", "not:pd_mochi_nemona"],
+     "event": {"lines": ["Nemona: ...Mochi. ...Battle. ...BATTLE!",
+                         "(Even possessed, Nemona wants nothing more than a battle with you.)"],
+               "flag": "pd_mochi_nemona", "battle": _nemona_b}},
+    _say("Nemona", "Nemona: My head... What happened? ...Go get it!", _look=NEMONA, condition=["pd_mochi_nemona", "not:pd_mochi_done"])])
+_add(AH, *M_PECHA, {"text": "Pecharunt", "action": "EVENT", "color": "RED", "_look": "mon:1025",
+                    "condition": ["pd_mochi_nemona", {"any": ["not:pd_mochi_pecharunt", "legend_back:pd_mochi_pecharunt"]}],
+                    "event": {"world": "kalos_story",
+                              "lines": ["(Pecharunt's out of tricks. Its shell shudders - and it flies at you!)"],
+                              "legend": {"id": 1025, "name": "Pecharunt", "level": 88, "victory_flag": "pd_mochi_pecharunt",
+                                         "rematch": True}}})
+# the morning
+AH["scenes"].append({
+    "trigger": {"zone": _zone(AH, *M_PLAZA, 10)}, "condition": ["pd_mochi_pecharunt", "not:pd_mochi_morning"], "flag": "pd_mochi_morning",
+    "cast": [_here(AH, KIERAN, (M_PLAZA[0] - 2, M_PLAZA[1] - 5), ["(The purple light fades from everyone's eyes. One by one, the villagers sit down, yawning.)",
+                                                                 "Kieran: It's over... I think it's over."]),
+             _here(AH, CARMINE, (M_PLAZA[0] + 2, M_PLAZA[1] - 5), ["Carmine: Ugh... why does my mouth taste like peaches?"]),
+             _here(AH, NEMONA, M_NEMONA, ["Nemona: Did I battle you? I don't remember any of it! We'll have to do it again!"]),
+             _here(AH, ARVEN, (M_PLAZA[0] - 1, M_PLAZA[1] + 2), ["Arven: Never eating mochi again. ...Okay, maybe Peachy's. Someday."]),
+             _here(AH, PENNY, (M_PLAZA[0] + 1, M_PLAZA[1] + 2),
+                   ["Penny: That was the worst sleepover ever. ...Kind of fun, though.",
+                    "(The sun comes up over Kitakami. Everyone's back to themselves.)",
+                    "Kieran: Hey... come visit Blueberry, all of you. The League Club would love to battle Paldea's best."],
+                   event={"lines": ["(Nemona, Arven and Penny can be invited to Blueberry's League Club now.)"],
+                          "unset_flags": ["pd_mochi_night"], "flag": "pd_mochi_done", "heal": True})]})
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 
