@@ -2556104,14 +2556104,55 @@
      ],
      "event": {
       "lines": [
-       "Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
-       "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"
+       "Guide: The Pikachu Cap - and a capped Pikachu wants to travel with you!",
+       "Guide: Seven of them came, each in a different cap. Which one will you take?"
       ],
-      "gift_pokemon": 25,
-      "gift_level": 21,
-      "gift_held": "PRETTY_WING",
-      "gift_item": {
-       "PIKACHU_CAP": 1
+      "choose": {
+       "flag": "al_pikachu_cap_form",
+       "ask": "WHICH CAP?",
+       "pokemon": true,
+       "level": 21,
+       "held": "PRETTY_WING",
+       "no_shiny": true,
+       "items": {
+        "PIKACHU_CAP": 1
+       },
+       "choices": [
+        {
+         "text": "Original Cap",
+         "value": 7045
+        },
+        {
+         "text": "Hoenn Cap",
+         "value": 7046
+        },
+        {
+         "text": "Sinnoh Cap",
+         "value": 7047
+        },
+        {
+         "text": "Unova Cap",
+         "value": 7048
+        },
+        {
+         "text": "Kalos Cap",
+         "value": 7049
+        },
+        {
+         "text": "Alola Cap",
+         "value": 7050
+        },
+        {
+         "text": "Partner Cap",
+         "value": 7051
+        }
+       ],
+       "cancel": [
+        "Guide: Take your time - they're not going anywhere."
+       ],
+       "done": [
+        "{player_name} received the Pikachu Cap too!"
+       ]
       },
       "flag": "al_pikachu_cap"
      }
@@ -2655461,14 +2655502,14 @@
        "_look": "sheet:b2_c31.png",
        "event": {
         "lines": [
-         "Gym Trainer: Kabu's Gym mission! Three patches of grass, three of us Gym Trainers.",
+         "Gym Trainer: Kabu's Gym mission! Earn five points from the wild Pokemon in the grass - beat one for a point, catch one for two.",
          "Gym Trainer: Into your uniform - and mind the heat!"
         ],
         "travel": "MOTOSTOKE",
         "land": [
          "gym",
-         11,
-         23
+         21,
+         44
         ]
        },
        "condition": [
@@ -2655586,50 +2655627,50 @@
     "art": [
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccc.........ccccccccccccccccccccc",
-     "ccccccccccccccc............ccccccccccccccccccccc",
-     "ccccccccccccc..............ccccccccccccccccccccc",
-     "cccccccccccc...............ccccccccccccccccccccc",
-     "cccccccccc.................ccccccccccccccccccccc",
-     "ccccccccc..................ccccccccccccccccccccc",
-     "cccccccc...................ccccccccccccccccccccc",
-     "ccccccc....................ccccccccccccccccccccc",
-     "cccccc.....ccccccccccccccccccccccccccccccccccccc",
-     "cccccc....c...............cccccccccccccccccccccc",
-     "ccccc.....c............cc.cccccccccccccccccccccc",
-     "cccc......c........ccc...ccccccccccccccccccccccc",
-     "cccc......c.......c......ccccccccccccccccccccccc",
-     "ccc.......c.....c.c.....cccccccccccccccccccccccc",
-     "ccc.......c....c........cccccccccccccccccccccccc",
-     "ccc.......c..........N.ccccccccccccccccccccccccc",
-     "cc........c.......c...Nccccccccccccccccccccccccc",
-     "cc........c..c.....c.Ncccccccccccccccccccccccccc",
-     "cc........c..........ccccccccccccccccccccccccccc",
-     "cc........c..c....N.cccccccccccccccccccccccccccc",
-     "cc........c..c...ccccccccccccccccccccccccccccccc",
-     "cc........c.c....ccccccccccccccccccccccccccccccc",
-     "cc........c.cc.ccccccccccccccccccccccccccccccccc",
-     "cc........cvcccccccccccccccccccccccccccccccccccc",
-     "cc........cccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc..........ccccccccccccccccccc",
+     "cccccccccccccccc................cccccccccccccccc",
+     "cccccccccccccc....................cccccccccccccc",
+     "cccccccccccc........................cccccccccccc",
+     "ccccccccccc...........................cccccccccc",
+     "ccccccccc..............................ccccccccc",
+     "cccccccc................................cccccccc",
+     "ccccccc..................................ccccccc",
+     "ccccccc....cccccccccccccccccccccccccc.....cccccc",
+     "cccccc....c..........................c....cccccc",
+     "ccccc.....c............cc............c.....ccccc",
+     "ccccc.....c........ccc.....cc........c......cccc",
+     "cccc......c.......c.........c.c......c......cccc",
+     "cccc......c.....c.c............c.....c.......ccc",
+     "ccc.......c....c................c....c.......ccc",
+     "ccc.......c..........N.\"\"........c...c.......ccc",
+     "ccc.......c.......c....N\"....c.......c........cc",
+     "cc........c..c.....c..c.....c.....c..c........cc",
+     "cc........c.............N.c.......c..c........cc",
+     "cc........c..c.........cc......c.....c........cc",
+     "cc........c..c...cc...N.......c....c.c........cc",
+     "cc........c.c......c........c.....c..c........cc",
+     "cc........c.cc.....c........c.....c..c........cc",
+     "cc........c.cc.....................c.c........cc",
+     "cc........c......\"N\".........\"N......c........cc",
+     "cc........c......N\"\".c....c.\"\"\"......c........cc",
+     "cc........c..c...............N....c..c........cc",
+     "ccc.......c....................c.....c........cc",
+     "ccc.......c...c.......c..c.......c...c.......ccc",
+     "ccc.......c....cc.....c..c......c....c.......ccc",
+     "cccc......c.....c.............cc.....c.......ccc",
+     "cccc......c......c............c......c......cccc",
+     "ccccc.....c........c........c........c......cccc",
+     "ccccc.....c...........c..c...........c.....ccccc",
+     "cccccc....c..........................c....cccccc",
+     "cccccc....c..............c...........c....cccccc",
+     "ccccccc...c...........c..c...........c...ccccccc",
+     "cccccccc..c...........c..c...........c..cccccccc",
+     "ccccccccc.c..............c...........c.ccccccccc",
+     "ccccccccccc..............c...........ccccccccccc",
+     "cccccccccccc.............c..........cccccccccccc",
+     "ccccccccccccc............c.........ccccccccccccc",
+     "ccccccccccccccc..........c.......ccccccccccccccc",
+     "cccccccccccccccccc...v...c....cccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
@@ -2655655,69 +2655696,37 @@
      {
       "text": "Gym Trainer Chaka",
       "action": "EVENT",
-      "_look": "sheet:b2_c31.png",
       "event": {
        "lines": [
-        "Gym Trainer Chaka: Up here it's my grass - and my fire!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_1",
-       "battle": {
-        "name": "Gym Trainer Chaka",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
-        "team": [
-         850,
-         757
-        ],
-        "levels": [
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Chaka: Snuffed out!"
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."
+        "Gym Trainer Chaka: Up here it's my grass - and my fire!",
+        "Gym Trainer Chaka: Five points and Kabu will see you on the pitch."
+       ]
+      },
+      "_look": "sheet:b2_c31.png"
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:607",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        607,
+        25
        ]
       }
      },
      {
-      "text": "Gym Trainer Elle",
+      "text": "Scoreboard",
       "action": "EVENT",
-      "_look": "sheet:b2_c31.png",
+      "no_tag": true,
+      "draw": "none",
       "event": {
-       "lines": [
-        "Gym Trainer Elle: Salandit and I will smoke you out!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_2",
-       "battle": {
-        "name": "Gym Trainer Elle",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
-        "team": [
-         757
-        ],
-        "levels": [
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Elle: Cough... cough..."
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Elle: Tell the referee you're done!"
-       ]
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_board": true
       }
      },
      {
@@ -2655725,7 +2655734,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see you on the pitch!"
+        "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point, catch it for two. Running away earns nothing!"
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2655733,37 +2655742,52 @@
      {
       "text": "Gym Trainer Darren",
       "action": "EVENT",
-      "_look": "sheet:b2_c30.png",
       "event": {
        "lines": [
-        "Gym Trainer Darren: The left patch is mine! Feel the heat!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_0",
-       "battle": {
-        "name": "Gym Trainer Darren",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_m.png",
-        "team": [
-         837,
-         58
-        ],
-        "levels": [
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Darren: Burned out..."
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Darren: Two more patches - up top and on the right."
+        "Gym Trainer Darren: The left patch is mine! Feel the heat!",
+        "Gym Trainer Darren: Beat a wild Pokemon for a point - catch it for two!"
+       ]
+      },
+      "_look": "sheet:b2_c30.png"
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:850",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        850,
+        25
        ]
       }
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:37",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        37,
+        24
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Elle",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gym Trainer Elle: Salandit and I will smoke you out!",
+        "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"
+       ]
+      },
+      "_look": "sheet:b2_c31.png"
      }
     ],
     "edge_to": {},
@@ -2655833,7 +2655857,20 @@
      ]
     },
     "theme": "room",
-    "moves": {},
+    "moves": {
+     "18,26": {
+      "m": "face",
+      "d": "r"
+     },
+     "21,17": {
+      "m": "face",
+      "d": "d"
+     },
+     "29,28": {
+      "m": "face",
+      "d": "l"
+     }
+    },
     "scenes": [
      {
       "trigger": "enter",
@@ -2655845,14 +2655882,12 @@
        "zone": [
         11,
         11,
-        25,
-        25
+        36,
+        45
        ]
       },
       "condition": [
-       "gym_trainer_MOTOSTOKE_0",
-       "gym_trainer_MOTOSTOKE_1",
-       "gym_trainer_MOTOSTOKE_2",
+       "world:galar_gyms:mo_done",
        "not:has_fire_badge"
       ],
       "flag": "gl_mo_field",
@@ -2655865,7 +2655900,7 @@
         ],
         "to": "player",
         "lines": [
-         "Referee: That's all three! Mission cleared.",
+         "Referee: Five points! Mission cleared.",
          "Referee: Kabu's waiting for you on the pitch."
         ],
         "then": "event:galar_mo_pitch"
@@ -2663238,7 +2663273,7 @@
      "ccccccccccccccccccccccccccccccccccccccc...c...c....ccccc....c...c......cccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccc...c.....................c......cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc..c.....................c......cccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccc..c.....................c......cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc..c.....N.........N.....c......cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc..c.....................c......cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc..c.....................c......cccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccc...c.....................c......cccccccccccccccccccccccccccccccccccc",
@@ -2663310,7 +2663345,7 @@
      "c.........................................c.....................c.........................................c",
      "c.........................................c.....................c.........................................c",
      "c.........................................c.....................c.........................................c",
-     "c.........................................c.....................c.........................................c",
+     "c.........................................c.........N...........c.........................................c",
      "c.........................................c.....................c.........................................c",
      "c.........................................c.....................c.........................................c",
      "c.........................................c.....................c.........................................c",
@@ -2663348,7 +2663383,7 @@
      "c.........................................c.....................c.................ccccccccccccccccc.......c",
      "c.........................................c.....................c.................cccccccccccccccc........c",
      "c.........................................c.....................c.................ccccccccccccccc.........c",
-     "c.........................................c.....................c.................cccccccccccccc..........c",
+     "c.........................................c.......N.............c.................cccccccccccccc..........c",
      "c.........................................c.....................c.................ccccccccccccccccccccccccc",
      "c.........................................c.....................c.................ccccccccccccccccccccccccc",
      "c.........................................c.....................c................cccccccccccccccccccccccccc",
@@ -2663384,26 +2663419,26 @@
      "cccccccccccccccccccc......................c.....................c.....................ccccccccccccccccccccc",
      "cccccccccccccccccccc......................cc...................cc.....................ccccccccccccccccccccc",
      "cccccccccccccccccccc......................c.....................c....................cccccccccccccccccccccc",
+     "cccccccccccccccccccc......................c..............N......c....................cccccccccccccccccccccc",
      "cccccccccccccccccccc......................c.....................c....................cccccccccccccccccccccc",
-     "cccccccccccccccccccc......................c.....................c....................cccccccccccccccccccccc",
      "cccccccccccccccccccc......................c.....................c...................ccccccccccccccccccccccc",
      "cccccccccccccccccccc......................c.....................c...................ccccccccccccccccccccccc",
-     "cccccccccccccccccccc......................c.....................c...................ccccccccccccccccccccccc",
+     "cccccccccccccccccccc......................c........N.....N......c...................ccccccccccccccccccccccc",
      "cccccccccccccccccccccc....................c.....................c..................cccccccccccccccccccccccc",
-     "ccccccccccccccccccccccc...................c.....................c..................cccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...................c................N....c..................cccccccccccccccccccccccc",
      "ccccccccccccccccccccccccc.................c.....................c..................cccccccccccccccccccccccc",
      "ccccccccccccccccccccccccc.................c.....................c..................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccc................c.....................c..................cccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccc................c.....................c..................cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc................c........N............c..................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccc................c.....................c.................ccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccc...................c.....................c.................ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc...................c..N..................c.................ccccccccccccccccccccccccc",
      "cccccccccccccccccccc......................c.....................c.................ccccccccccccccccccccccccc",
      "ccccccccccccccccccc.......................c.....................c.................ccccccccccccccccccccccccc",
-     "ccccccccccccccccc.........................c.....................c..................ccccccccccccccccccccc..c",
+     "ccccccccccccccccc.........................c.........N...........c..................ccccccccccccccccccccc..c",
      "cccccccccccccccc..........................c.....................c...................ccccccccccccccccc.....c",
      "cccccccccccccc............................c.....................c....................ccccccccccccc........c",
      "cccccccccccc..............................c.....................c......................cccccccc...........c",
-     "ccccccccccc...............................c.....................c.........................................c",
+     "ccccccccccc...............................c..N..................c.........................................c",
      "cccccccccc................................c.....................c.........................................c",
      "cccccccc..................................c.....................c.........................................c",
      "ccccccc...................................c.....................c.........................................c",
@@ -2663418,7 +2663453,7 @@
      "c....................................................................................................cccccc",
      "ccccccccc............................................................................................cccccc",
      "ccccccccc............................................................................................cccccc",
-     "ccccccccc............................................................................................cccccc",
+     "ccccccccc...........................................N................................................cccccc",
      "ccccccccc............................................................................................cccccc",
      "ccccccccc............................................N...............................................cccccc",
      "ccccccccc.............................................c..............................................cccccc",
@@ -2663515,6 +2663550,38 @@
       }
      },
      {
+      "text": "Yamper",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:835",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "yamper": true,
+       "trainer": "gym_trainer_TURFFIELD_2"
+      }
+     },
+     {
+      "text": "Yamper",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:835",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "yamper": true,
+       "trainer": "gym_trainer_TURFFIELD_2"
+      }
+     },
+     {
       "text": "Gym Trainer Mark",
       "action": "EVENT",
       "_look": "sheet:b2_c19.png",
@@ -2663547,6 +2663614,22 @@
        "done": [
         "Gym Trainer Mark: The field gets narrower ahead. Watch the Yamper!"
        ]
+      }
+     },
+     {
+      "text": "Yamper",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:835",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "yamper": true,
+       "trainer": "gym_trainer_TURFFIELD_1"
       }
      },
      {
@@ -2663583,11 +2663666,163 @@
       }
      },
      {
+      "text": "Yamper",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:835",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "yamper": true,
+       "trainer": "gym_trainer_TURFFIELD_0"
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "Wooloo",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:831",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [],
+       "world": "galar_wooloo",
+       "wooloo": true
+      }
+     },
+     {
+      "text": "League staff",
+      "action": "EVENT",
+      "_look": "sheet:gl_league_staff.png",
+      "condition": [
+       "not:gl_tf_field",
+       "not:has_grass_badge"
+      ],
+      "event": {
+       "lines": [
+        "League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."
+       ],
+       "world": "galar_wooloo",
+       "restart": true
+      }
+     },
+     {
       "text": "Referee",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to stop you."
+        "Referee: Herd every Wooloo onto the blue mat and the straw bales will drop! Four mats to the goal - and the Gym Trainers' Yamper will try to stop you."
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2663704,7 +2663939,2714 @@
        }
       ]
      }
-    ]
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        43,
+        233
+       ],
+       [
+        44,
+        233
+       ],
+       [
+        46,
+        233
+       ],
+       [
+        47,
+        233
+       ],
+       [
+        48,
+        233
+       ],
+       [
+        49,
+        233
+       ],
+       [
+        50,
+        233
+       ],
+       [
+        51,
+        233
+       ],
+       [
+        52,
+        233
+       ],
+       [
+        53,
+        233
+       ],
+       [
+        54,
+        233
+       ],
+       [
+        55,
+        233
+       ],
+       [
+        56,
+        233
+       ],
+       [
+        57,
+        233
+       ],
+       [
+        58,
+        233
+       ],
+       [
+        59,
+        233
+       ],
+       [
+        60,
+        233
+       ],
+       [
+        62,
+        233
+       ],
+       [
+        63,
+        233
+       ],
+       [
+        43,
+        234
+       ],
+       [
+        44,
+        234
+       ],
+       [
+        45,
+        234
+       ],
+       [
+        46,
+        234
+       ],
+       [
+        47,
+        234
+       ],
+       [
+        48,
+        234
+       ],
+       [
+        50,
+        234
+       ],
+       [
+        51,
+        234
+       ],
+       [
+        52,
+        234
+       ],
+       [
+        53,
+        234
+       ],
+       [
+        54,
+        234
+       ],
+       [
+        55,
+        234
+       ],
+       [
+        56,
+        234
+       ],
+       [
+        58,
+        234
+       ],
+       [
+        59,
+        234
+       ],
+       [
+        60,
+        234
+       ],
+       [
+        61,
+        234
+       ],
+       [
+        62,
+        234
+       ],
+       [
+        63,
+        234
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_wooloo:open:0"
+       ]
+      },
+      "lines": [
+       "(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        43,
+        194
+       ],
+       [
+        44,
+        194
+       ],
+       [
+        46,
+        194
+       ],
+       [
+        47,
+        194
+       ],
+       [
+        48,
+        194
+       ],
+       [
+        49,
+        194
+       ],
+       [
+        50,
+        194
+       ],
+       [
+        51,
+        194
+       ],
+       [
+        52,
+        194
+       ],
+       [
+        53,
+        194
+       ],
+       [
+        54,
+        194
+       ],
+       [
+        55,
+        194
+       ],
+       [
+        56,
+        194
+       ],
+       [
+        57,
+        194
+       ],
+       [
+        58,
+        194
+       ],
+       [
+        59,
+        194
+       ],
+       [
+        60,
+        194
+       ],
+       [
+        62,
+        194
+       ],
+       [
+        63,
+        194
+       ],
+       [
+        43,
+        195
+       ],
+       [
+        44,
+        195
+       ],
+       [
+        45,
+        195
+       ],
+       [
+        46,
+        195
+       ],
+       [
+        47,
+        195
+       ],
+       [
+        48,
+        195
+       ],
+       [
+        50,
+        195
+       ],
+       [
+        51,
+        195
+       ],
+       [
+        52,
+        195
+       ],
+       [
+        53,
+        195
+       ],
+       [
+        54,
+        195
+       ],
+       [
+        55,
+        195
+       ],
+       [
+        56,
+        195
+       ],
+       [
+        58,
+        195
+       ],
+       [
+        59,
+        195
+       ],
+       [
+        60,
+        195
+       ],
+       [
+        61,
+        195
+       ],
+       [
+        62,
+        195
+       ],
+       [
+        63,
+        195
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_wooloo:open:1"
+       ]
+      },
+      "lines": [
+       "(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        43,
+        129
+       ],
+       [
+        44,
+        129
+       ],
+       [
+        45,
+        129
+       ],
+       [
+        46,
+        129
+       ],
+       [
+        47,
+        129
+       ],
+       [
+        48,
+        129
+       ],
+       [
+        49,
+        129
+       ],
+       [
+        50,
+        129
+       ],
+       [
+        51,
+        129
+       ],
+       [
+        52,
+        129
+       ],
+       [
+        53,
+        129
+       ],
+       [
+        54,
+        129
+       ],
+       [
+        55,
+        129
+       ],
+       [
+        56,
+        129
+       ],
+       [
+        57,
+        129
+       ],
+       [
+        58,
+        129
+       ],
+       [
+        59,
+        129
+       ],
+       [
+        60,
+        129
+       ],
+       [
+        61,
+        129
+       ],
+       [
+        62,
+        129
+       ],
+       [
+        63,
+        129
+       ],
+       [
+        43,
+        130
+       ],
+       [
+        44,
+        130
+       ],
+       [
+        45,
+        130
+       ],
+       [
+        50,
+        130
+       ],
+       [
+        51,
+        130
+       ],
+       [
+        52,
+        130
+       ],
+       [
+        53,
+        130
+       ],
+       [
+        54,
+        130
+       ],
+       [
+        55,
+        130
+       ],
+       [
+        56,
+        130
+       ],
+       [
+        58,
+        130
+       ],
+       [
+        59,
+        130
+       ],
+       [
+        60,
+        130
+       ],
+       [
+        61,
+        130
+       ],
+       [
+        62,
+        130
+       ],
+       [
+        63,
+        130
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_wooloo:open:2"
+       ]
+      },
+      "lines": [
+       "(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        43,
+        50
+       ],
+       [
+        44,
+        50
+       ],
+       [
+        45,
+        50
+       ],
+       [
+        46,
+        50
+       ],
+       [
+        47,
+        50
+       ],
+       [
+        48,
+        50
+       ],
+       [
+        49,
+        50
+       ],
+       [
+        50,
+        50
+       ],
+       [
+        51,
+        50
+       ],
+       [
+        52,
+        50
+       ],
+       [
+        53,
+        50
+       ],
+       [
+        54,
+        50
+       ],
+       [
+        55,
+        50
+       ],
+       [
+        56,
+        50
+       ],
+       [
+        58,
+        50
+       ],
+       [
+        59,
+        50
+       ],
+       [
+        43,
+        51
+       ],
+       [
+        44,
+        51
+       ],
+       [
+        45,
+        51
+       ],
+       [
+        46,
+        51
+       ],
+       [
+        47,
+        51
+       ],
+       [
+        48,
+        51
+       ],
+       [
+        49,
+        51
+       ],
+       [
+        50,
+        51
+       ],
+       [
+        51,
+        51
+       ],
+       [
+        52,
+        51
+       ],
+       [
+        53,
+        51
+       ],
+       [
+        54,
+        51
+       ],
+       [
+        55,
+        51
+       ],
+       [
+        56,
+        51
+       ],
+       [
+        58,
+        51
+       ],
+       [
+        43,
+        52
+       ],
+       [
+        44,
+        52
+       ],
+       [
+        45,
+        52
+       ],
+       [
+        46,
+        52
+       ],
+       [
+        47,
+        52
+       ],
+       [
+        48,
+        52
+       ],
+       [
+        49,
+        52
+       ],
+       [
+        50,
+        52
+       ],
+       [
+        51,
+        52
+       ],
+       [
+        52,
+        52
+       ],
+       [
+        53,
+        52
+       ],
+       [
+        54,
+        52
+       ],
+       [
+        55,
+        52
+       ],
+       [
+        56,
+        52
+       ],
+       [
+        58,
+        52
+       ],
+       [
+        59,
+        52
+       ],
+       [
+        60,
+        52
+       ],
+       [
+        61,
+        52
+       ],
+       [
+        62,
+        52
+       ],
+       [
+        63,
+        52
+       ],
+       [
+        43,
+        53
+       ],
+       [
+        44,
+        53
+       ],
+       [
+        45,
+        53
+       ],
+       [
+        46,
+        53
+       ],
+       [
+        47,
+        53
+       ],
+       [
+        48,
+        53
+       ],
+       [
+        49,
+        53
+       ],
+       [
+        50,
+        53
+       ],
+       [
+        51,
+        53
+       ],
+       [
+        52,
+        53
+       ],
+       [
+        53,
+        53
+       ],
+       [
+        54,
+        53
+       ],
+       [
+        55,
+        53
+       ],
+       [
+        56,
+        53
+       ],
+       [
+        58,
+        53
+       ],
+       [
+        59,
+        53
+       ],
+       [
+        60,
+        53
+       ],
+       [
+        61,
+        53
+       ],
+       [
+        62,
+        53
+       ],
+       [
+        63,
+        53
+       ],
+       [
+        43,
+        54
+       ],
+       [
+        44,
+        54
+       ],
+       [
+        45,
+        54
+       ],
+       [
+        46,
+        54
+       ],
+       [
+        47,
+        54
+       ],
+       [
+        48,
+        54
+       ],
+       [
+        49,
+        54
+       ],
+       [
+        50,
+        54
+       ],
+       [
+        51,
+        54
+       ],
+       [
+        52,
+        54
+       ],
+       [
+        53,
+        54
+       ],
+       [
+        54,
+        54
+       ],
+       [
+        55,
+        54
+       ],
+       [
+        56,
+        54
+       ],
+       [
+        58,
+        54
+       ],
+       [
+        59,
+        54
+       ],
+       [
+        60,
+        54
+       ],
+       [
+        61,
+        54
+       ],
+       [
+        62,
+        54
+       ],
+       [
+        63,
+        54
+       ],
+       [
+        43,
+        55
+       ],
+       [
+        44,
+        55
+       ],
+       [
+        45,
+        55
+       ],
+       [
+        46,
+        55
+       ],
+       [
+        47,
+        55
+       ],
+       [
+        48,
+        55
+       ],
+       [
+        49,
+        55
+       ],
+       [
+        50,
+        55
+       ],
+       [
+        51,
+        55
+       ],
+       [
+        52,
+        55
+       ],
+       [
+        53,
+        55
+       ],
+       [
+        54,
+        55
+       ],
+       [
+        55,
+        55
+       ],
+       [
+        56,
+        55
+       ],
+       [
+        58,
+        55
+       ],
+       [
+        59,
+        55
+       ],
+       [
+        60,
+        55
+       ],
+       [
+        61,
+        55
+       ],
+       [
+        62,
+        55
+       ],
+       [
+        63,
+        55
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "world:galar_wooloo:open:3"
+       ]
+      },
+      "lines": [
+       "(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        42,
+        42
+       ],
+       [
+        64,
+        42
+       ],
+       [
+        42,
+        43
+       ],
+       [
+        64,
+        43
+       ],
+       [
+        42,
+        44
+       ],
+       [
+        64,
+        44
+       ],
+       [
+        42,
+        45
+       ],
+       [
+        64,
+        45
+       ],
+       [
+        42,
+        46
+       ],
+       [
+        64,
+        46
+       ],
+       [
+        42,
+        47
+       ],
+       [
+        64,
+        47
+       ],
+       [
+        64,
+        81
+       ],
+       [
+        64,
+        122
+       ],
+       [
+        42,
+        277
+       ],
+       [
+        64,
+        277
+       ],
+       [
+        42,
+        278
+       ],
+       [
+        64,
+        278
+       ],
+       [
+        42,
+        279
+       ],
+       [
+        64,
+        279
+       ],
+       [
+        42,
+        280
+       ],
+       [
+        64,
+        280
+       ],
+       [
+        42,
+        281
+       ],
+       [
+        64,
+        281
+       ],
+       [
+        42,
+        282
+       ],
+       [
+        64,
+        282
+       ],
+       [
+        42,
+        283
+       ],
+       [
+        64,
+        283
+       ],
+       [
+        42,
+        284
+       ],
+       [
+        64,
+        284
+       ],
+       [
+        42,
+        285
+       ],
+       [
+        64,
+        285
+       ],
+       [
+        42,
+        286
+       ],
+       [
+        64,
+        286
+       ],
+       [
+        42,
+        287
+       ],
+       [
+        64,
+        287
+       ],
+       [
+        42,
+        288
+       ],
+       [
+        64,
+        288
+       ],
+       [
+        42,
+        289
+       ],
+       [
+        64,
+        289
+       ],
+       [
+        42,
+        290
+       ],
+       [
+        64,
+        290
+       ],
+       [
+        42,
+        291
+       ],
+       [
+        64,
+        291
+       ],
+       [
+        42,
+        292
+       ],
+       [
+        64,
+        292
+       ],
+       [
+        42,
+        293
+       ],
+       [
+        64,
+        293
+       ],
+       [
+        42,
+        294
+       ],
+       [
+        64,
+        294
+       ],
+       [
+        42,
+        295
+       ],
+       [
+        64,
+        295
+       ],
+       [
+        42,
+        296
+       ],
+       [
+        64,
+        296
+       ],
+       [
+        42,
+        297
+       ],
+       [
+        64,
+        297
+       ],
+       [
+        42,
+        298
+       ],
+       [
+        64,
+        298
+       ],
+       [
+        42,
+        299
+       ],
+       [
+        64,
+        299
+       ],
+       [
+        42,
+        300
+       ],
+       [
+        64,
+        300
+       ],
+       [
+        42,
+        301
+       ],
+       [
+        64,
+        301
+       ],
+       [
+        42,
+        302
+       ],
+       [
+        64,
+        302
+       ],
+       [
+        42,
+        303
+       ],
+       [
+        64,
+        303
+       ],
+       [
+        42,
+        304
+       ],
+       [
+        64,
+        304
+       ],
+       [
+        42,
+        305
+       ],
+       [
+        64,
+        305
+       ],
+       [
+        42,
+        306
+       ],
+       [
+        64,
+        306
+       ],
+       [
+        42,
+        307
+       ],
+       [
+        64,
+        307
+       ],
+       [
+        42,
+        308
+       ],
+       [
+        64,
+        308
+       ],
+       [
+        42,
+        309
+       ],
+       [
+        64,
+        309
+       ],
+       [
+        42,
+        310
+       ],
+       [
+        64,
+        310
+       ],
+       [
+        42,
+        311
+       ],
+       [
+        64,
+        311
+       ],
+       [
+        42,
+        312
+       ],
+       [
+        64,
+        312
+       ],
+       [
+        42,
+        313
+       ],
+       [
+        64,
+        313
+       ],
+       [
+        42,
+        314
+       ],
+       [
+        64,
+        314
+       ]
+      ],
+      "look": "unseen",
+      "lines": [
+       "(The Wooloo field is fenced in. The way on is up the field.)"
+      ]
+     }
+    ],
+    "wooloo": {
+     "fences": [
+      {
+       "at": [
+        53,
+        234
+       ],
+       "model": "fence01",
+       "tall": 2.7,
+       "tiles": [
+        [
+         43,
+         233
+        ],
+        [
+         44,
+         233
+        ],
+        [
+         46,
+         233
+        ],
+        [
+         47,
+         233
+        ],
+        [
+         48,
+         233
+        ],
+        [
+         49,
+         233
+        ],
+        [
+         50,
+         233
+        ],
+        [
+         51,
+         233
+        ],
+        [
+         52,
+         233
+        ],
+        [
+         53,
+         233
+        ],
+        [
+         54,
+         233
+        ],
+        [
+         55,
+         233
+        ],
+        [
+         56,
+         233
+        ],
+        [
+         57,
+         233
+        ],
+        [
+         58,
+         233
+        ],
+        [
+         59,
+         233
+        ],
+        [
+         60,
+         233
+        ],
+        [
+         62,
+         233
+        ],
+        [
+         63,
+         233
+        ],
+        [
+         43,
+         234
+        ],
+        [
+         44,
+         234
+        ],
+        [
+         45,
+         234
+        ],
+        [
+         46,
+         234
+        ],
+        [
+         47,
+         234
+        ],
+        [
+         48,
+         234
+        ],
+        [
+         50,
+         234
+        ],
+        [
+         51,
+         234
+        ],
+        [
+         52,
+         234
+        ],
+        [
+         53,
+         234
+        ],
+        [
+         54,
+         234
+        ],
+        [
+         55,
+         234
+        ],
+        [
+         56,
+         234
+        ],
+        [
+         58,
+         234
+        ],
+        [
+         59,
+         234
+        ],
+        [
+         60,
+         234
+        ],
+        [
+         61,
+         234
+        ],
+        [
+         62,
+         234
+        ],
+        [
+         63,
+         234
+        ]
+       ],
+       "mat": [
+        [
+         50,
+         235
+        ],
+        [
+         51,
+         235
+        ],
+        [
+         52,
+         235
+        ],
+        [
+         53,
+         235
+        ],
+        [
+         54,
+         235
+        ],
+        [
+         55,
+         235
+        ],
+        [
+         56,
+         235
+        ],
+        [
+         50,
+         236
+        ],
+        [
+         51,
+         236
+        ],
+        [
+         52,
+         236
+        ],
+        [
+         53,
+         236
+        ],
+        [
+         54,
+         236
+        ],
+        [
+         55,
+         236
+        ],
+        [
+         56,
+         236
+        ],
+        [
+         50,
+         237
+        ],
+        [
+         51,
+         237
+        ],
+        [
+         52,
+         237
+        ],
+        [
+         53,
+         237
+        ],
+        [
+         54,
+         237
+        ],
+        [
+         55,
+         237
+        ],
+        [
+         56,
+         237
+        ]
+       ]
+      },
+      {
+       "at": [
+        53,
+        195
+       ],
+       "model": "fence01",
+       "tall": 2.7,
+       "tiles": [
+        [
+         43,
+         194
+        ],
+        [
+         44,
+         194
+        ],
+        [
+         46,
+         194
+        ],
+        [
+         47,
+         194
+        ],
+        [
+         48,
+         194
+        ],
+        [
+         49,
+         194
+        ],
+        [
+         50,
+         194
+        ],
+        [
+         51,
+         194
+        ],
+        [
+         52,
+         194
+        ],
+        [
+         53,
+         194
+        ],
+        [
+         54,
+         194
+        ],
+        [
+         55,
+         194
+        ],
+        [
+         56,
+         194
+        ],
+        [
+         57,
+         194
+        ],
+        [
+         58,
+         194
+        ],
+        [
+         59,
+         194
+        ],
+        [
+         60,
+         194
+        ],
+        [
+         62,
+         194
+        ],
+        [
+         63,
+         194
+        ],
+        [
+         43,
+         195
+        ],
+        [
+         44,
+         195
+        ],
+        [
+         45,
+         195
+        ],
+        [
+         46,
+         195
+        ],
+        [
+         47,
+         195
+        ],
+        [
+         48,
+         195
+        ],
+        [
+         50,
+         195
+        ],
+        [
+         51,
+         195
+        ],
+        [
+         52,
+         195
+        ],
+        [
+         53,
+         195
+        ],
+        [
+         54,
+         195
+        ],
+        [
+         55,
+         195
+        ],
+        [
+         56,
+         195
+        ],
+        [
+         58,
+         195
+        ],
+        [
+         59,
+         195
+        ],
+        [
+         60,
+         195
+        ],
+        [
+         61,
+         195
+        ],
+        [
+         62,
+         195
+        ],
+        [
+         63,
+         195
+        ]
+       ],
+       "mat": [
+        [
+         50,
+         196
+        ],
+        [
+         51,
+         196
+        ],
+        [
+         52,
+         196
+        ],
+        [
+         53,
+         196
+        ],
+        [
+         54,
+         196
+        ],
+        [
+         55,
+         196
+        ],
+        [
+         56,
+         196
+        ],
+        [
+         50,
+         197
+        ],
+        [
+         51,
+         197
+        ],
+        [
+         52,
+         197
+        ],
+        [
+         53,
+         197
+        ],
+        [
+         54,
+         197
+        ],
+        [
+         55,
+         197
+        ],
+        [
+         56,
+         197
+        ],
+        [
+         50,
+         198
+        ],
+        [
+         51,
+         198
+        ],
+        [
+         52,
+         198
+        ],
+        [
+         53,
+         198
+        ],
+        [
+         54,
+         198
+        ],
+        [
+         55,
+         198
+        ],
+        [
+         56,
+         198
+        ]
+       ]
+      },
+      {
+       "at": [
+        53,
+        130
+       ],
+       "model": "fence01",
+       "tall": 2.7,
+       "tiles": [
+        [
+         43,
+         129
+        ],
+        [
+         44,
+         129
+        ],
+        [
+         45,
+         129
+        ],
+        [
+         46,
+         129
+        ],
+        [
+         47,
+         129
+        ],
+        [
+         48,
+         129
+        ],
+        [
+         49,
+         129
+        ],
+        [
+         50,
+         129
+        ],
+        [
+         51,
+         129
+        ],
+        [
+         52,
+         129
+        ],
+        [
+         53,
+         129
+        ],
+        [
+         54,
+         129
+        ],
+        [
+         55,
+         129
+        ],
+        [
+         56,
+         129
+        ],
+        [
+         57,
+         129
+        ],
+        [
+         58,
+         129
+        ],
+        [
+         59,
+         129
+        ],
+        [
+         60,
+         129
+        ],
+        [
+         61,
+         129
+        ],
+        [
+         62,
+         129
+        ],
+        [
+         63,
+         129
+        ],
+        [
+         43,
+         130
+        ],
+        [
+         44,
+         130
+        ],
+        [
+         45,
+         130
+        ],
+        [
+         50,
+         130
+        ],
+        [
+         51,
+         130
+        ],
+        [
+         52,
+         130
+        ],
+        [
+         53,
+         130
+        ],
+        [
+         54,
+         130
+        ],
+        [
+         55,
+         130
+        ],
+        [
+         56,
+         130
+        ],
+        [
+         58,
+         130
+        ],
+        [
+         59,
+         130
+        ],
+        [
+         60,
+         130
+        ],
+        [
+         61,
+         130
+        ],
+        [
+         62,
+         130
+        ],
+        [
+         63,
+         130
+        ]
+       ],
+       "mat": [
+        [
+         50,
+         131
+        ],
+        [
+         51,
+         131
+        ],
+        [
+         52,
+         131
+        ],
+        [
+         53,
+         131
+        ],
+        [
+         54,
+         131
+        ],
+        [
+         55,
+         131
+        ],
+        [
+         56,
+         131
+        ],
+        [
+         50,
+         132
+        ],
+        [
+         51,
+         132
+        ],
+        [
+         52,
+         132
+        ],
+        [
+         53,
+         132
+        ],
+        [
+         54,
+         132
+        ],
+        [
+         55,
+         132
+        ],
+        [
+         56,
+         132
+        ],
+        [
+         50,
+         133
+        ],
+        [
+         51,
+         133
+        ],
+        [
+         52,
+         133
+        ],
+        [
+         53,
+         133
+        ],
+        [
+         54,
+         133
+        ],
+        [
+         55,
+         133
+        ],
+        [
+         56,
+         133
+        ]
+       ]
+      },
+      {
+       "at": [
+        53,
+        54
+       ],
+       "model": "fence02",
+       "tall": 6.0,
+       "tiles": [
+        [
+         43,
+         50
+        ],
+        [
+         44,
+         50
+        ],
+        [
+         45,
+         50
+        ],
+        [
+         46,
+         50
+        ],
+        [
+         47,
+         50
+        ],
+        [
+         48,
+         50
+        ],
+        [
+         49,
+         50
+        ],
+        [
+         50,
+         50
+        ],
+        [
+         51,
+         50
+        ],
+        [
+         52,
+         50
+        ],
+        [
+         53,
+         50
+        ],
+        [
+         54,
+         50
+        ],
+        [
+         55,
+         50
+        ],
+        [
+         56,
+         50
+        ],
+        [
+         58,
+         50
+        ],
+        [
+         59,
+         50
+        ],
+        [
+         43,
+         51
+        ],
+        [
+         44,
+         51
+        ],
+        [
+         45,
+         51
+        ],
+        [
+         46,
+         51
+        ],
+        [
+         47,
+         51
+        ],
+        [
+         48,
+         51
+        ],
+        [
+         49,
+         51
+        ],
+        [
+         50,
+         51
+        ],
+        [
+         51,
+         51
+        ],
+        [
+         52,
+         51
+        ],
+        [
+         53,
+         51
+        ],
+        [
+         54,
+         51
+        ],
+        [
+         55,
+         51
+        ],
+        [
+         56,
+         51
+        ],
+        [
+         58,
+         51
+        ],
+        [
+         43,
+         52
+        ],
+        [
+         44,
+         52
+        ],
+        [
+         45,
+         52
+        ],
+        [
+         46,
+         52
+        ],
+        [
+         47,
+         52
+        ],
+        [
+         48,
+         52
+        ],
+        [
+         49,
+         52
+        ],
+        [
+         50,
+         52
+        ],
+        [
+         51,
+         52
+        ],
+        [
+         52,
+         52
+        ],
+        [
+         53,
+         52
+        ],
+        [
+         54,
+         52
+        ],
+        [
+         55,
+         52
+        ],
+        [
+         56,
+         52
+        ],
+        [
+         58,
+         52
+        ],
+        [
+         59,
+         52
+        ],
+        [
+         60,
+         52
+        ],
+        [
+         61,
+         52
+        ],
+        [
+         62,
+         52
+        ],
+        [
+         63,
+         52
+        ],
+        [
+         43,
+         53
+        ],
+        [
+         44,
+         53
+        ],
+        [
+         45,
+         53
+        ],
+        [
+         46,
+         53
+        ],
+        [
+         47,
+         53
+        ],
+        [
+         48,
+         53
+        ],
+        [
+         49,
+         53
+        ],
+        [
+         50,
+         53
+        ],
+        [
+         51,
+         53
+        ],
+        [
+         52,
+         53
+        ],
+        [
+         53,
+         53
+        ],
+        [
+         54,
+         53
+        ],
+        [
+         55,
+         53
+        ],
+        [
+         56,
+         53
+        ],
+        [
+         58,
+         53
+        ],
+        [
+         59,
+         53
+        ],
+        [
+         60,
+         53
+        ],
+        [
+         61,
+         53
+        ],
+        [
+         62,
+         53
+        ],
+        [
+         63,
+         53
+        ],
+        [
+         43,
+         54
+        ],
+        [
+         44,
+         54
+        ],
+        [
+         45,
+         54
+        ],
+        [
+         46,
+         54
+        ],
+        [
+         47,
+         54
+        ],
+        [
+         48,
+         54
+        ],
+        [
+         49,
+         54
+        ],
+        [
+         50,
+         54
+        ],
+        [
+         51,
+         54
+        ],
+        [
+         52,
+         54
+        ],
+        [
+         53,
+         54
+        ],
+        [
+         54,
+         54
+        ],
+        [
+         55,
+         54
+        ],
+        [
+         56,
+         54
+        ],
+        [
+         58,
+         54
+        ],
+        [
+         59,
+         54
+        ],
+        [
+         60,
+         54
+        ],
+        [
+         61,
+         54
+        ],
+        [
+         62,
+         54
+        ],
+        [
+         63,
+         54
+        ],
+        [
+         43,
+         55
+        ],
+        [
+         44,
+         55
+        ],
+        [
+         45,
+         55
+        ],
+        [
+         46,
+         55
+        ],
+        [
+         47,
+         55
+        ],
+        [
+         48,
+         55
+        ],
+        [
+         49,
+         55
+        ],
+        [
+         50,
+         55
+        ],
+        [
+         51,
+         55
+        ],
+        [
+         52,
+         55
+        ],
+        [
+         53,
+         55
+        ],
+        [
+         54,
+         55
+        ],
+        [
+         55,
+         55
+        ],
+        [
+         56,
+         55
+        ],
+        [
+         58,
+         55
+        ],
+        [
+         59,
+         55
+        ],
+        [
+         60,
+         55
+        ],
+        [
+         61,
+         55
+        ],
+        [
+         62,
+         55
+        ],
+        [
+         63,
+         55
+        ]
+       ],
+       "mat": [
+        [
+         50,
+         56
+        ],
+        [
+         51,
+         56
+        ],
+        [
+         52,
+         56
+        ],
+        [
+         53,
+         56
+        ],
+        [
+         54,
+         56
+        ],
+        [
+         55,
+         56
+        ],
+        [
+         56,
+         56
+        ],
+        [
+         50,
+         57
+        ],
+        [
+         51,
+         57
+        ],
+        [
+         52,
+         57
+        ],
+        [
+         53,
+         57
+        ],
+        [
+         54,
+         57
+        ],
+        [
+         55,
+         57
+        ],
+        [
+         56,
+         57
+        ],
+        [
+         50,
+         58
+        ],
+        [
+         51,
+         58
+        ],
+        [
+         52,
+         58
+        ],
+        [
+         53,
+         58
+        ],
+        [
+         54,
+         58
+        ],
+        [
+         55,
+         58
+        ],
+        [
+         56,
+         58
+        ]
+       ]
+      }
+     ],
+     "flock": [
+      [
+       57,
+       254
+      ],
+      [
+       51,
+       260
+      ],
+      [
+       45,
+       262
+      ],
+      [
+       45,
+       269
+      ],
+      [
+       51,
+       254
+      ],
+      [
+       57,
+       250
+      ],
+      [
+       59,
+       256
+      ],
+      [
+       52,
+       265
+      ]
+     ],
+     "yamper": [
+      {
+       "home": [
+        50,
+        214
+       ],
+       "rest": [
+        56,
+        201
+       ],
+       "box": [
+        43,
+        196,
+        63,
+        232
+       ],
+       "trainer": "gym_trainer_TURFFIELD_0"
+      },
+      {
+       "home": [
+        52,
+        176
+       ],
+       "rest": [
+        57,
+        162
+       ],
+       "box": [
+        43,
+        131,
+        63,
+        193
+       ],
+       "trainer": "gym_trainer_TURFFIELD_1"
+      },
+      {
+       "home": [
+        48,
+        104
+       ],
+       "rest": [
+        52,
+        84
+       ],
+       "box": [
+        43,
+        59,
+        63,
+        128
+       ],
+       "trainer": "gym_trainer_TURFFIELD_2"
+      },
+      {
+       "home": [
+        58,
+        104
+       ],
+       "rest": [
+        54,
+        84
+       ],
+       "box": [
+        43,
+        59,
+        63,
+        128
+       ],
+       "trainer": "gym_trainer_TURFFIELD_2"
+      }
+     ],
+     "fresh_y": 277
+    }
    },
    "gym_pitch": {
     "art": [
@@ -2684564,7 +2687506,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: All the way up the hall, Challenger! The ghosts will try to stop you."
+        "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the ghostly hands will fling you about."
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2684601,28 +2687543,46 @@
       },
       {
        "pitch": [
-        63.0
+        76.0
        ],
        "pri": 0,
        "tris": [
         [
          [
           -6.479,
-          213.885,
+          38.087,
           0.0
          ],
          [
           42.765,
-          213.885,
+          38.087,
           0.0
          ],
          [
           -6.479,
+          215.5,
+          0.0
+         ]
+        ],
+        [
+         [
+          42.765,
           38.087,
+          0.0
+         ],
+         [
+          42.765,
+          215.5,
+          0.0
+         ],
+         [
+          -6.479,
+          215.5,
           0.0
          ]
         ]
-       ]
+       ],
+       "dist": 19.0
       },
       {
        "pitch": [
@@ -2684652,6 +2687612,137 @@
      ]
     },
     "theme": "room",
+    "cam_turn": 180,
+    "teacup": {
+     "courses": [
+      [
+       1,
+       172,
+       30,
+       214
+      ],
+      [
+       1,
+       116,
+       30,
+       158
+      ],
+      [
+       1,
+       49,
+       30,
+       102
+      ]
+     ],
+     "cups": [
+      [
+       16,
+       212
+      ],
+      [
+       16,
+       156
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "hands": [
+      [
+       28,
+       135,
+       0,
+       1
+      ],
+      [
+       4,
+       116,
+       0,
+       1
+      ],
+      [
+       10,
+       136,
+       0,
+       1
+      ],
+      [
+       16,
+       128,
+       0,
+       1
+      ],
+      [
+       23,
+       116,
+       0,
+       1
+      ],
+      [
+       4,
+       77,
+       0,
+       1
+      ],
+      [
+       28,
+       54,
+       0,
+       1
+      ],
+      [
+       23,
+       64,
+       0,
+       1
+      ],
+      [
+       18,
+       92,
+       0,
+       -1
+      ],
+      [
+       2,
+       63,
+       1,
+       0
+      ],
+      [
+       11,
+       67,
+       0,
+       -1
+      ],
+      [
+       6,
+       55,
+       1,
+       0
+      ],
+      [
+       20,
+       51,
+       0,
+       1
+      ],
+      [
+       25,
+       62,
+       -1,
+       0
+      ],
+      [
+       16,
+       67,
+       0,
+       -1
+      ]
+     ],
+     "prop": "gl_teacup_allister",
+     "hit": "A ghostly hand on a spring flung the cup away!"
+    },
     "moves": {
      "12,165": {
       "m": "face",
@@ -2685640,7 +2688731,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across."
+        "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the gloves will punch you across."
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2685677,28 +2688768,46 @@
       },
       {
        "pitch": [
-        63.0
+        76.0
        ],
        "pri": 0,
        "tris": [
         [
          [
           -6.479,
-          213.885,
+          38.087,
           0.0
          ],
          [
           42.765,
-          213.885,
+          38.087,
           0.0
          ],
          [
           -6.479,
+          215.5,
+          0.0
+         ]
+        ],
+        [
+         [
+          42.765,
           38.087,
+          0.0
+         ],
+         [
+          42.765,
+          215.5,
+          0.0
+         ],
+         [
+          -6.479,
+          215.5,
           0.0
          ]
         ]
-       ]
+       ],
+       "dist": 19.0
       },
       {
        "pitch": [
@@ -2685728,6 +2688837,137 @@
      ]
     },
     "theme": "room",
+    "cam_turn": 180,
+    "teacup": {
+     "courses": [
+      [
+       1,
+       172,
+       30,
+       214
+      ],
+      [
+       1,
+       116,
+       30,
+       158
+      ],
+      [
+       1,
+       49,
+       30,
+       102
+      ]
+     ],
+     "cups": [
+      [
+       16,
+       212
+      ],
+      [
+       16,
+       156
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "hands": [
+      [
+       28,
+       135,
+       0,
+       1
+      ],
+      [
+       4,
+       116,
+       0,
+       1
+      ],
+      [
+       10,
+       136,
+       0,
+       1
+      ],
+      [
+       16,
+       128,
+       0,
+       1
+      ],
+      [
+       23,
+       116,
+       0,
+       1
+      ],
+      [
+       4,
+       77,
+       0,
+       1
+      ],
+      [
+       28,
+       54,
+       0,
+       1
+      ],
+      [
+       23,
+       64,
+       0,
+       1
+      ],
+      [
+       18,
+       92,
+       0,
+       -1
+      ],
+      [
+       2,
+       63,
+       1,
+       0
+      ],
+      [
+       11,
+       67,
+       0,
+       -1
+      ],
+      [
+       6,
+       55,
+       1,
+       0
+      ],
+      [
+       20,
+       51,
+       0,
+       1
+      ],
+      [
+       25,
+       62,
+       -1,
+       0
+      ],
+      [
+       16,
+       67,
+       0,
+       -1
+      ]
+     ],
+     "prop": "gl_teacup_bea",
+     "hit": "A boxing glove on a spring punched the cup away!"
+    },
     "moves": {
      "12,165": {
       "m": "face",

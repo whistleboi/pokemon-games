@@ -133,8 +133,17 @@ def can_swing(game):
         return False
 
 
+def locked(state):
+    """The map's "cam_turn": a forced view, never turned by you (Stow-on-Side Gym's cup ride, Jordan 12-09)."""
+    tm = getattr(state, "town_map", None) or {}
+    m = ((tm.get("rooms") or {}).get(state.room) if getattr(state, "room", None) else tm) or {}
+    return m.get("cam_turn") is not None
+
+
 def swing(state):
     """Turn the camera a quarter, clockwise: looking north -> east -> south -> west."""
+    if locked(state):
+        return
     state._cam_swing = (getattr(state, "_cam_swing", 0) - 90) % 360
 
 
@@ -144,7 +153,7 @@ def swing_name(state):
 
 def swung(state, game):
     """The yaw (degrees) the camera is turned by now, eased toward the chosen quarter; 0 where it can't turn."""
-    goal_deg = getattr(state, "_cam_swing", 0) if can_swing(game) else 0
+    goal_deg = getattr(state, "_cam_swing", 0) if can_swing(game) and not locked(state) else 0
     cur = getattr(state, "_cam_swing_shown", None)
     cur = goal_deg if cur is None else cur + ((goal_deg - cur + 540) % 360 - 180) * SWING_EASE
     if abs((goal_deg - cur + 540) % 360 - 180) < 0.5:
@@ -155,7 +164,10 @@ def swung(state, game):
 
 def look_face(state, game):
     """The map way the camera looks along when turned (north (0, -1) unturned): for the arrows in a town or a room."""
-    s = (getattr(state, "_cam_swing", 0) if can_swing(game) else 0) % 360
+    s = (getattr(state, "_cam_swing", 0) if can_swing(game) and not locked(state) else 0)
+    tm = getattr(state, "town_map", None) or {}   # (a map's "cam_turn": its camera turned for good - Stow-on-Side Gym, 12-09)
+    m = ((tm.get("rooms") or {}).get(state.room) if getattr(state, "room", None) else tm) or {}
+    s = int(s + int(float(m.get("cam_turn") or 0))) % 360
     return {0: (0, -1), 270: (1, 0), 180: (0, 1), 90: (-1, 0)}.get(s, (0, -1))
 
 

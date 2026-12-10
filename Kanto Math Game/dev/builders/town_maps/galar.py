@@ -1036,8 +1036,8 @@ _gm = _tr["gym"]
 _gy = next(y for y in range(len(_gm["art"]) - 1, 0, -1) if _gm["art"][y][53] in OPEN)
 _gm["art"][_gy][53] = "v"
 _gm["exits"]["v"] = "OUT:%d,%d" % _TSTAD
-_add(_gm, 53, 286, _say("Referee", "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to"
-                        " stop you.", _look=STAFF))
+_add(_gm, 53, 286, _say("Referee", "Referee: Herd every Wooloo onto the blue mat and the straw bales will drop! Four mats"
+                        " to the goal - and the Gym Trainers' Yamper will try to stop you.", _look=STAFF))
 _gm["moves"], _gm["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumerate((
         (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [829], [16],
@@ -1058,6 +1058,67 @@ for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumer
     _gm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
     _gm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                           "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+# The Wooloo herding (12-10, Galar's Gym puzzles; the rules in src/world/galar_wooloo.py, Bulbapedia's Turffield Stadium
+# page): four stretches, each ending in Shield's blue Wooloo mat before a wall of straw bales (the file's Fence_00..03 -
+# brokenfence01 8.4 m across and 1.6 deep, the last one brokenfence02, 6 deep); all the flock on the mat drops the wall.
+# The Wooloo roll away as you come at them. Shield herds 20; here TF_FLOCK (fewer - our steps are a tile at a time). The
+# Gym Trainers' Yamper (none in the first stretch, two in the last) run about barging the Wooloo; a beaten trainer's
+# Yamper sits by them. The walls' models are props (dev/builders/galar_fx/turffield_bales.py: the room's scene is exported
+# without them). The flock starts spread over the first stretch (the file keeps no Wooloo spots: its compiled script
+# lets them out).
+TF_FLOCK = 8
+_tf_open = lambda x, y: 0 <= y < len(_gm["art"]) and 0 <= x < len(_gm["art"][0]) and _gm["art"][y][x] in OPEN
+
+
+def _tf_put(x, y, opt):
+    """_add, and the tile it went on."""
+    if not _tf_open(x, y):
+        x, y = min(_open(_gm), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    _add(_gm, x, y, opt)
+    return [x, y]
+
+
+_tf_fences = []
+for _g in sorted((g for g in GEO["TURFFIELD_GYM"]["file_gates"] if "_Fence_" in g["id"]), key=lambda g: -g["y"]):
+    _tall = "brokenfence02" in _g["model"]
+    _rows = range(_g["y"] - 4, _g["y"] + 2) if _tall else range(_g["y"] - 1, _g["y"] + 1)
+    _bar = [[x, y] for y in _rows for x in range(43, 64) if _tf_open(x, y)]   # (the channel's width: the raised flower beds
+                                                                          #  either side are open in the grid)
+    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 4) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]
+    _tf_fences.append({"at": [_g["x"], _g["y"]], "model": "fence02" if _tall else "fence01", "tall": 6.0 if _tall else 2.7,
+                       "tiles": _bar, "mat": _mat})
+_gm.setdefault("barred", [])
+for _k, _f in enumerate(_tf_fences):
+    _gm["barred"].append({"tiles": _f["tiles"], "look": "unseen", "until": {"condition": ["world:galar_wooloo:open:%d" % _k]},
+                          "lines": ["(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"]})
+# (Shield's grid leaves the grass outside the field's stone walls open from the entrance plaza north - a way round every
+#  wall: an unseen fence on the channel's two sides, x 42 and 64, from the top end down past the entrance)
+_gm["barred"].append({"tiles": [[x, y] for y in range(41, len(_gm["art"])) for x in (42, 64) if _tf_open(x, y)], "look": "unseen",
+                      "lines": ["(The Wooloo field is fenced in. The way on is up the field.)"]})
+_TF_GONE = ["not:gl_tf_field", "not:has_grass_badge"]
+_tf_rng = __import__("random").Random(831)
+_tf_field = [(x, y) for y in range(250, 273) for x in range(45, 62) if _tf_open(x, y)]
+_tf_flock = []
+while len(_tf_flock) < TF_FLOCK:
+    _t = _tf_rng.choice(_tf_field)
+    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 4 for a, b in _tf_flock):
+        _tf_flock.append(tuple(_tf_put(*_t, {"text": "Wooloo", "action": "EVENT", "no_tag": True, "_look": "mon:831",
+                                             "condition": list(_TF_GONE),
+                                             "event": {"lines": [], "world": "galar_wooloo", "wooloo": True}})))
+_tf_yamper = []
+for _i, _home, _rest, _box in ((0, (50, 214), (56, 201), (43, 196, 63, _tf_fences[0]["tiles"][0][1] - 1)),
+                               (1, (52, 176), (57, 162), (43, 131, 63, 193)),
+                               (2, (48, 104), (52, 84), (43, 59, 63, 128)),
+                               (2, (58, 104), (54, 84), (43, 59, 63, 128))):
+    _fl = "gym_trainer_TURFFIELD_%d" % _i
+    _tf_yamper.append({"home": _tf_put(*_home, {"text": "Yamper", "action": "EVENT", "no_tag": True, "_look": "mon:835",
+                                                "condition": list(_TF_GONE),
+                                                "event": {"lines": [], "world": "galar_wooloo", "yamper": True, "trainer": _fl}}),
+                       "rest": list(_rest), "box": list(_box), "trainer": _fl})
+_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277}
+_add(_gm, 52, 284, {"text": "League staff", "action": "EVENT", "_look": STAFF, "condition": list(_TF_GONE), "event": {
+    "lines": ["League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."],
+    "world": "galar_wooloo", "restart": True}})
 _gm["scenes"].append({"trigger": {"zone": [21, 4, 46, 26]}, "condition": ["not:has_grass_badge"], "flag": "gl_tf_field",
                       "cast": [_cast(STAFF[6:], (33, 20), ["Referee: Mission cleared! Well herded, Challenger.",
                                                          "Referee: Milo's waiting for you on the pitch."],
@@ -1463,34 +1524,34 @@ _add(_mg, 11, 8, _say("Girl", "Kabu trains every morning before dawn. Fire burns
                       _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
 _add(_mg, 5, 5, _say("Boy", "Fire types melt Grass and Steel and Bug and Ice! Bring Water or Rock!",
                      _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
-# The mission field: in at its south-west corner (the grid's west strip and north end are shut off from it); the three Gym Trainers in the grass, the referee by the far gate.
+# The mission field (12-09, "Gym puzzles next"): Shield's stadium, in from its south tunnel. Five points from the wild
+# Pokemon in the three patches of tall grass - caught 2, beaten 1 (src/world/galar_gyms.py; Bulbapedia, Motostoke Stadium):
+# one visible in each patch, back after every battle; the patch's Gym Trainer beside it (Shield's spots). In Shield each
+# Gym Trainer joins the wild battle as your rival and is never battled directly - left out here (no 2-on-1 battles).
 _mr["gym"] = _room("MOTOSTOKE_GYM_MISSION", _MGYM)
 _mm = _mr["gym"]
-_mm["art"][25][11] = "v"   # (the field's own part of the walk grid: its south-west corner)
+_mm["art"][45][21] = "v"   # (the south tunnel the Challengers come in by)
 _mm["exits"]["v"] = "OUT:%d,%d" % _MGYM
 _mm["moves"], _mm["scenes"] = {}, []
-_MO_TR = []
-for _i, (_x, _y, _nm, _f, _team, _lv, _look, _intro, _won, _done) in enumerate((
-        (18, 26, "Gym Trainer Darren", "u", [837, 58], [24, 24], "sheet:kx_ace_m.png",
-         "Gym Trainer Darren: The left patch is mine! Feel the heat!", "Gym Trainer Darren: Burned out...",
-         "Gym Trainer Darren: Two more patches - up top and on the right."),
-        (21, 17, "Gym Trainer Chaka", "d", [850, 757], [24, 24], "sheet:kx_ace_f.png",
-         "Gym Trainer Chaka: Up here it's my grass - and my fire!", "Gym Trainer Chaka: Snuffed out!",
-         "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."),
-        (29, 28, "Gym Trainer Elle", "l", [757], [24], "sheet:kx_ace_f.png",
-         "Gym Trainer Elle: Salandit and I will smoke you out!", "Gym Trainer Elle: Cough... cough...",
-         "Gym Trainer Elle: Tell the referee you're done!"))):
-    _fl = "gym_trainer_MOTOSTOKE_%d" % _i
-    _MO_TR.append(_fl)
-    _add(_mm, _x, _y, {"text": _nm, "action": "EVENT", "_look": _look,
-                       "event": {"lines": [_intro], "flag": _fl, "battle": {
-                           "name": _nm, "class": "GYM_TRAINER", "sprite": "firebreather.png", "team": _team,
-                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
-_add(_mm, 22, 22, _say("Referee", "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see"
-                      " you on the pitch!", _look=STAFF))
-_mm["scenes"].append({"trigger": {"zone": [11, 11, 25, 25]}, "condition": list(_MO_TR) + ["not:has_fire_badge"],
+for _x, _y, _nm, _f, _says in (
+        (18, 26, "Gym Trainer Darren", "r", ["Gym Trainer Darren: The left patch is mine! Feel the heat!",
+                                            "Gym Trainer Darren: Beat a wild Pokemon for a point - catch it for two!"]),
+        (21, 17, "Gym Trainer Chaka", "d", ["Gym Trainer Chaka: Up here it's my grass - and my fire!",
+                                           "Gym Trainer Chaka: Five points and Kabu will see you on the pitch."]),
+        (29, 28, "Gym Trainer Elle", "l", ["Gym Trainer Elle: Salandit and I will smoke you out!",
+                                          "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"])):
+    _add(_mm, _x, _y, _say(_nm, *_says, _look="sheet:kx_ace_%s.png" % ("m" if "Darren" in _nm else "f")))
+    _mm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f}
+for _x, _y, _pid, _lv in ((17, 27, 37, 24), (23, 18, 607, 25), (30, 26, 850, 25)):   # (Vulpix, Litwick, Sizzlipede: Shield's patches)
+    _add(_mm, _x, _y, {"text": "Wild Pokemon", "action": "EVENT", "no_tag": True, "_look": "mon:%d" % _pid,
+                       "event": {"lines": [], "world": "galar_gyms", "mo_wild": [_pid, _lv]}})
+_add(_mm, 24, 21, {"text": "Scoreboard", "action": "EVENT", "no_tag": True, "draw": "none",
+                   "event": {"lines": [], "world": "galar_gyms", "mo_board": True}})
+_add(_mm, 22, 22, _say("Referee", "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point,"
+                      " catch it for two. Running away earns nothing!", _look=STAFF))
+_mm["scenes"].append({"trigger": {"zone": [11, 11, 36, 45]}, "condition": ["world:galar_gyms:mo_done", "not:has_fire_badge"],
                       "flag": "gl_mo_field", "cast": [_cast(STAFF[6:], (22, 22), [
-                          "Referee: That's all three! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
+                          "Referee: Five points! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
                           then="event:galar_mo_pitch")]})
 # The pitch (Shield's g0110, as for the ceremony): Kabu at the centre circle.
 _mr["gym_pitch"] = _room("MOTOSTOKE_PITCH", _MGYM)   # ("gym...": the Leader's walked-Gym flow, gym_lobby.leader_in_room)
@@ -1815,8 +1876,8 @@ _add(HL, 9, 21, _say("Team Yell Grunt", "Grunt: Route 6's closed! Team Yell's or
 # ========================================================================================================= Stow-on-Side
 # The market town on the cliffs (Shield's a_0601 with Route 6's west end in its south-east corner: the camp, Cara Liss,
 # five trainers). Hop at the foot of the stadium stairs (his new team); Opal with Allister's League Card; Allister's Gym
-# (Shield: the Ghost Gym) - its front room, the mission (the long dark hall: the file's cup ride left out, as the other
-# Gyms' puzzles) and the pitch. After the badge: Bede at the mural, Rose disqualifies him, Sonia and the two statues.
+# (Shield: the Ghost Gym) - its front room, the mission (the long hall's three teacup courses: src/world/galar_teacup.py)
+# and the pitch. After the badge: Bede at the mural, Rose disqualifies him, Sonia and the two statues.
 ST = _base("STOW_ON_SIDE")
 _letters = iter(LETTERS)
 _sdoors = {}
@@ -1860,7 +1921,7 @@ _STOW_GYMS = (
         "badge": "Gym Trainer: The Ghost Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea.",
         "ball": "Ball Guy: Allister's Gym is spooky! Ball Guy is not scared. ...Much.",
         "boy": "Allister never takes his mask off. Not even to eat!",
-        "ref": "Referee: All the way up the hall, Challenger! The ghosts will try to stop you.",
+        "ref": "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the ghostly hands will fling you about.",
         "field": ["Referee: Mission cleared! You made it through the dark.", "Referee: Allister's waiting for you on the pitch."],
         "after": "Allister: ...You won. The ghosts like you. Ballonlea's through the Tangle."}, (
         (12, 165, "Gym Trainer Clive", "r", [710, 708, 710], [31, 31, 31], "Gym Trainer Clive: Boo! ...Did I scare you?",
@@ -1874,7 +1935,7 @@ _STOW_GYMS = (
         "badge": "Gym Trainer: The Fighting Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea.",
         "ball": "Ball Guy: Bea trains from dawn till dusk! Ball Guy gets tired just watching.",
         "boy": "Bea's the youngest Gym Leader ever. She hardly says a word - she just trains!",
-        "ref": "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across.",
+        "ref": "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the gloves will punch you across.",
         "field": ["Referee: Mission cleared! What a ride.", "Referee: Bea's waiting for you on the pitch."],
         "after": "Bea: ...A fine battle. Train hard, and you'll go further still. Ballonlea's through the Tangle."}, (
         (12, 165, "Gym Trainer Ian", "r", [759, 760], [31, 32], "Gym Trainer Ian: Bea's training made us tough! Hi-yah!",
@@ -1912,6 +1973,27 @@ for _sfx, _who, _look, _tlook, _tspr, _mission, _w, _gtr in _STOW_GYMS:
     _sm["art"][238][17] = "v"
     _sm["exits"]["v"] = "OUT:%d,%d" % _SGYM
     _add(_sm, 14, 225, _say("Referee", _w["ref"], _look=STAFF))
+    # (12-09, "Gym puzzles next": the cup ride - src/world/galar_teacup.py. The three courses between the file's goal
+    #  arches, its cups at their tops, its 15 hands on springs (PushBack_NN at the file's spots, each flinging the way its
+    #  turn faces: 0 back uphill, 180 on down, +-90 sideways - galar_rom_tools swplace's gate records))
+    _STG = {f["id"].rsplit("_", 1)[-1]: (f["x"], f["y"]) for f in GEO["STOW_GYM_%s_MISSION" % _who]["file_gates"]
+            if "PushBack_" in f["id"]}
+    _RY = {"00": 0, "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0, "07": 0, "08": 180, "09": 90, "10": 180,
+           "11": 90, "12": 0, "13": -90, "14": 180}
+    _FACE = {0: (0, 1), 180: (0, -1), 90: (1, 0), -90: (-1, 0)}
+    for _zn in (_sm.get("cam") or {}).get("zones") or []:   # (Jordan 12-09: Shield's camera over the courses - high, nearly
+        if _zn.get("pitch") == [63.0]:                       #  straight down, the course's whole width in view, the same between
+            _zn["pitch"], _zn["dist"] = [76.0], 19.0         #  the cups; its 63 degree zone (y 38 - 214) with Shield's distance)
+            _xs = [p[0] for t in _zn["tris"] for p in t]; _zs = [p[1] for t in _zn["tris"] for p in t]   # (the file gives one
+            _a, _b, _c, _d = min(_xs), max(_xs), min(_zs), max(max(_zs), 215.5)                               #  triangle - half the
+            _zn["tris"] = [[[_a, _c, 0.0], [_b, _c, 0.0], [_a, _d, 0.0]], [[_b, _c, 0.0], [_b, _d, 0.0], [_a, _d, 0.0]]]   # hall)
+    _sm["cam_turn"] = 180   # (Jordan 12-09: Shield's camera looks back down the hall - the cup comes down the screen)
+    _sm["teacup"] = {"courses": [[1, 172, 30, 214], [1, 116, 30, 158], [1, 49, 30, 102]],
+                     "cups": [[16, 212], [16, 156], [16, 100]],
+                     "hands": [[_STG[k][0], _STG[k][1]] + list(_FACE[_RY[k]]) for k in sorted(_STG)],
+                     "prop": "gl_teacup_" + ("bea" if _sfx else "allister"),
+                     "hit": ("A boxing glove on a spring punched the cup away!" if _sfx else
+                             "A ghostly hand on a spring flung the cup away!")}
     _sm["moves"], _sm["scenes"] = {}, []
     for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate(_gtr):
         _fl = "gym_trainer_STOW_ON_SIDE_%d" % _i
