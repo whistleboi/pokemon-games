@@ -3943,6 +3943,154 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
          "battle": _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."])}},
     _say("Director Cyrano", "Cyrano: Good battle, that. Come round the Club Room any time, yeah?", _look=CYRANO, condition=["pd_bb_cyrano"])])
 
+# ---- D3 part F (paldea-2 12-10; IGN's four "Biome Elite Four" pages and "Facing the Blueberry League Club Champion", our
+# words): each of the BB League's Elite Four waits at their biome's plaza with a trial desk (50 BP - Drayton's free); the
+# trial (src/world/blueberry_trials.py), then a double battle with the file's team and their TM; with all four beaten,
+# Kieran at Blueberry's front desk: the Champion's double (brother_02_01), a Master Ball, bb_league_champion (the flag the
+# post-game's paradoxes and Briar's expedition already wait on). Crispin's trial: trades and battles for a spicy sandwich;
+# Amarys's: the Canyon's flying course; Lacey's: her five questions (a wrong one, a student's battle); Drayton's: three
+# students who battle only Pokemon caught in the Terarium.
+CRISPIN, AMARYS = "sheet:g5_student_blueberry_m3.png", "sheet:g5_student_blueberry_f4.png"   # (stand-ins: final pass)
+_STU = {"m": ["sheet:g5_student_blueberry_m%d.png" % i for i in (1, 2, 3, 4)], "f": ["sheet:g5_student_blueberry_f%d.png" % i for i in (1, 2, 3, 4)]}
+
+
+def _trial_battle(tid, won, cls="STUDENT", sprite="exdy_schoolboy.png"):
+    b = _bb_battle(tid, cls, sprite, won, boss=False, balls=3)
+    return b
+
+
+def _e4(m, at, k, tid, sprite, tm, before, ready, won, after, look):
+    """An Elite Four member: before their trial, during it, ready to battle, beaten."""
+    on, fl = "pd_bb_%s_on" % k, "pd_bb_e4_" + k
+    _add(m, *at, [
+        _say(_bbt_name(tid), *before, _look=look, condition=["pd_bb_registered", "not:" + on]),
+        {"text": _bbt_name(tid), "action": "EVENT", "_look": look, "condition": ready[0], "event": {
+            "lines": list(ready[1]), "flag": fl, "heal": True,
+            "battle": dict(_bb_battle(tid, "BB_ELITE_FOUR", sprite, won, balls=8), rewards={"balls": 8, tm: 1})}},
+        _say(_bbt_name(tid), *after, _look=look, condition=[fl])])
+
+
+def _sayf(text, *lines, flag, **kw):
+    """Someone whose talk sets a flag (a trade)."""
+    o = _say(text, *lines, **kw)
+    o["event"]["flag"] = flag
+    return o
+
+
+def _bbt_name(tid):
+    return BBT[tid]["name"]
+
+
+def _desk(m, at, k):
+    _add(m, *at, {"text": "Trial Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_registered", "not:pd_bb_e4_" + k],
+                  "event": {"world": "blueberry_trials", "pay": k}})
+
+
+# Crispin, the Savanna Plaza: the spicy sandwich
+_SV, _sx, _sy = T3["SAVANNA_BIOME"], BB_PLAZAS["SAVANNA_BIOME"][0], BB_PLAZAS["SAVANNA_BIOME"][1]
+_ON = "pd_bb_crispin_on"
+_desk(_SV, (_sx - 3, _sy), "crispin")
+_e4(_SV, (_sx + 3, _sy), "crispin", "hono4_02_01", "crispin.png", "TM207",
+    ["Crispin: Yo! Wanna battle me? Pay the desk and take my Elite Trial first!"],
+    ([_ON, "world:blueberry_trials:sandwich", "not:pd_bb_e4_crispin"],
+     ["(You make a sandwich: two jalapenos, onion, chorizo, mustard, mayonnaise and chili sauce...)",
+      "Crispin: WHOA, that's HOT! That's the spiciest sandwich EVER! Trial passed! Now let's BATTLE!"]),
+    ["Crispin: Argh! You're on fire! Take this - Temper Flare!"],
+    ["Crispin: That battle was SCORCHING! Go take on the others!"], CRISPIN)
+_add(_SV, _sx + 2, _sy + 1, _say("Crispin", "Crispin: My trial: make me a SUPER spicy sandwich - but no ingredients of your own!",
+                                  "Crispin: Two jalapenos, an onion, chorizo, mustard, mayonnaise and chili sauce. Trade and battle the others for 'em!",
+                                  _look=CRISPIN, condition=[_ON, "not:world:blueberry_trials:sandwich", "not:pd_bb_e4_crispin"]))
+_add(_SV, _sx - 6, _sy + 3, [
+    {"text": "Julienne", "action": "EVENT", "_look": _STU["f"][2], "condition": [_ON, "not:pd_bb_cr_salad"], "event": {
+        "lines": ["Julienne: Ingredients? Beat me and I'll give you my potato salad."], "flag": "pd_bb_cr_salad", "heal": True,
+        "battle": _trial_battle("honochallenge_02", ["Julienne: Fine! Here's the potato salad. (You got potato salad.)"])}}])
+_add(_SV, _sx - 9, _sy, _sayf("Student", "Student: Potato salad?! I'll trade you an onion, a cucumber AND prosciutto for it!",
+                             "(You traded the potato salad for an onion, a cucumber and prosciutto.)", _look=_STU["m"][0],
+                             condition=[_ON, "pd_bb_cr_salad", "not:pd_bb_cr_onion"], flag="pd_bb_cr_onion"))
+_add(_SV, _sx, _sy + 4, [
+    {"text": "Roux", "action": "EVENT", "_look": _STU["m"][1], "condition": [_ON, "not:pd_bb_cr_jal1"], "event": {
+        "lines": ["Roux: A jalapeno? Win it off me!"], "flag": "pd_bb_cr_jal1", "heal": True,
+        "battle": _trial_battle("honochallenge_03", ["Roux: Hot stuff. Here's your jalapeno. (You got a jalapeno.)"])}}])
+_add(_SV, _sx + 6, _sy + 4, _sayf("Student", "Student: A cucumber! I'll swap you chili sauce for it.",
+                                 "(You traded the cucumber for chili sauce.)", _look=_STU["f"][0],
+                                 condition=[_ON, "pd_bb_cr_onion", "not:pd_bb_cr_chili"], flag="pd_bb_cr_chili"))
+_add(_SV, _sx - 3, _sy + 6, [
+    {"text": "Carmela", "action": "EVENT", "_look": _STU["f"][3], "condition": [_ON, "not:pd_bb_cr_mayo"], "event": {
+        "lines": ["Carmela: My mayonnaise? Only if you win!"], "flag": "pd_bb_cr_mayo", "heal": True,
+        "battle": _trial_battle("honochallenge_01", ["Carmela: Okay, okay. Mayonnaise is yours. (You got mayonnaise.)"])}}])
+_add(_SV, _sx + 3, _sy + 6, {"text": "Riddle Student", "action": "EVENT", "_look": _STU["m"][2], "condition": [_ON, "not:pd_bb_cr_eov"],
+                             "event": {"world": "blueberry_trials", "trivia": True,
+                                       "lines": ["Student: Riddle me this - I'm made of eggs, oil and vinegar. What am I?"]}})
+_add(_SV, _sx + 9, _sy - 2, _sayf("Student", "Student: Eggs! I'll give you chorizo for some.", "(You traded eggs for chorizo.)",
+                                 _look=_STU["m"][3], condition=[_ON, "pd_bb_cr_eov", "not:pd_bb_cr_chorizo"], flag="pd_bb_cr_chorizo"))
+_add(_SV, _sx + 9, _sy, _sayf("Student", "Student: Prosciutto and olive oil? Here's a jalapeno for both.",
+                             "(You traded the prosciutto and olive oil for a jalapeno.)", _look=_STU["m"][0],
+                             condition=[_ON, "pd_bb_cr_eov", "pd_bb_cr_onion", "not:pd_bb_cr_jal2"], flag="pd_bb_cr_jal2"))
+_add(_SV, _sx + 9, _sy + 2, _sayf("Student", "Student: Vinegar? Mustard or marmalade for it... mustard, right? Here!",
+                                 "(You traded the vinegar for mustard.)", _look=_STU["f"][1],
+                                 condition=[_ON, "pd_bb_cr_eov", "not:pd_bb_cr_mustard"], flag="pd_bb_cr_mustard"))
+# Amarys, the Canyon Plaza: the flying course
+_CN, _cx, _cy = T3["CANYON_BIOME"], BB_PLAZAS["CANYON_BIOME"][0], BB_PLAZAS["CANYON_BIOME"][1]
+_desk(_CN, (_cx - 3, _cy), "amarys")
+_e4(_CN, (_cx + 3, _cy), "amarys", "hagane4_02_01", "amarys.png", "TM225",
+    ["Amarys: ...A challenger. The desk takes your BP. Then my trial."],
+    (["pd_bb_amarys_trial", "not:pd_bb_e4_amarys"], ["Amarys: You flew it. Then we battle. ...Don't hold back."]),
+    ["Amarys: ...You're strong. Here. Hard Press."],
+    ["Amarys: ...Go on. The others are waiting."], AMARYS)
+_add(_CN, _cx + 2, _cy + 1, {"text": "Amarys", "action": "EVENT", "_look": AMARYS, "condition": ["pd_bb_amarys_on", "not:pd_bb_amarys_trial"],
+                             "event": {"world": "blueberry_trials", "rings": True,
+                                       "lines": ["Amarys: My trial: fly the canyon course in 30 seconds. My herb lets your ride really fly.",
+                                                 "Amarys: Fly through the Magnemite rings for more time. Ready? Go."]}})
+# Lacey, the Coastal Plaza: her quiz (a wrong answer: that question's student battles you)
+_LQ = [_trial_battle("fairychallenge_0%d" % i, ["%s: You win! Now get the next one right!" % BBT["fairychallenge_0%d" % i]["name"]])
+       for i in range(1, 6)]
+for _i, _b in enumerate(_LQ):
+    _b["dialogue"]["intro"] = ["%s: Wrong answer! That one was my question - battle me!" % _b["name"]]
+_cx2, _cy2 = BB_COASTAL_PLAZA
+_desk(_CO, (_cx2 - 4, _cy2 - 2), "lacey")
+_e4(_CO, (_cx2 + 4, _cy2 - 2), "lacey", "fairy4_02_02", "lacey.png", "TM227",
+    ["Lacey: A challenger? Rules are rules: pay the desk, then take my Elite Trial!"],
+    (["pd_bb_lacey_trial", "not:pd_bb_e4_lacey"], ["Lacey: Five out of five! Now for the real test - battle!"]),
+    ["Lacey: Full marks! Here's Alluring Voice."],
+    ["Lacey: You passed with flying colors. On to the next!"], LACEY)
+_add(_CO, _cx2 + 3, _cy2 - 1, {"text": "Lacey", "action": "EVENT", "_look": LACEY, "condition": ["pd_bb_lacey_on", "not:pd_bb_lacey_trial"],
+                               "event": {"world": "blueberry_trials", "quiz": True, "students": _LQ,
+                                         "lines": ["Lacey: My Elite Trial is a quiz! Five questions. Ready?"]}})
+# Drayton, the Polar Plaza: three students, only Pokemon caught in the Terarium
+_PO, _px, _py = T3["POLAR_BIOME"], BB_PLAZAS["POLAR_BIOME"][0], BB_PLAZAS["POLAR_BIOME"][1]
+_desk(_PO, (_px - 3, _py), "drayton")
+_e4(_PO, (_px + 3, _py), "drayton", "dragon4_02_01", "drayton.png", "TM226",
+    ["Drayton: Wanna take me on? Sign up at the desk. It's free - on me."],
+    (["pd_bb_dr_dragonchallenge_01", "pd_bb_dr_dragonchallenge_02", "pd_bb_dr_dragonchallenge_03", "not:pd_bb_e4_drayton"],
+     ["Drayton: You beat all three with Terarium Pokemon? Heh. Swap your team back if you want. Then - let's go."]),
+    ["Drayton: Whoa... You're the real deal. Take Dragon Cheer."],
+    ["Drayton: That's the Elite Four done? Kieran'll be waiting at the front desk."], DRAYTON)
+for _j, _tid in enumerate(("dragonchallenge_01", "dragonchallenge_02", "dragonchallenge_03")):
+    _nm = BBT[_tid]["name"]
+    _sh = (_STU["m"][3], _STU["f"][2], _STU["m"][1])[_j]
+    _add(_PO, _px - 3 + 3 * _j, _py + 4, [
+        {"text": _nm, "action": "EVENT", "_look": _sh,
+         "condition": ["pd_bb_drayton_on", "world:blueberry_trials:terarium_party", "not:pd_bb_dr_" + _tid], "event": {
+             "lines": ["%s: Drayton's trial! Your team's all caught in the Terarium? Then battle!" % _nm],
+             "flag": "pd_bb_dr_" + _tid, "heal": True,
+             "battle": _trial_battle(_tid, ["%s: Beaten by Terarium Pokemon... nice." % _nm])}},
+        _say(_nm, "%s: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back." % _nm,
+             _look=_sh, condition=["pd_bb_drayton_on", "not:world:blueberry_trials:terarium_party", "not:pd_bb_dr_" + _tid]),
+        _say(_nm, "%s: Good luck against Drayton!" % _nm, _look=_sh, condition=["pd_bb_dr_" + _tid])])
+# Kieran, the Champion: at Blueberry's front desk once all four are beaten
+_add(BB_HALL, BB_DESK[0] + 2, BB_DESK[1], [
+    {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "color": "RED",
+     "condition": ["world:blueberry_trials:e4", "not:bb_league_champion"], "event": {
+         "lines": ["Clerk: You've beaten the Elite Four! Sign here to challenge the Champion... registered!",
+                   "Kieran: ...Took you long enough.", "Kieran: I'm not the kid you beat in Kitakami. I'm the Champion now.",
+                   "Kieran: This time, I win. Doubles. Let's go!"],
+         "flag": "bb_league_champion", "heal": True,
+         "battle": dict(_bb_battle("brother_02_01", "BB_CHAMPION", "kieran.png",
+                              ["Kieran: ...No. No way. I... lost again?",
+                               "Drayton: That's it! We've got a new Champion! Here - the League's prize. A Master Ball!"],
+                              ["Kieran: See? I'm the strongest now!"]), rewards={"balls": 25, "MASTER_BALL": 1})}},
+    _say("Kieran", "Kieran: ...Leave me alone.", _look=KIERAN, condition=["bb_league_champion"])])
+
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
