@@ -2572,6 +2572,9 @@ class WalkTownState(TownWalkUps, CityState):
         else:
             self._cam_tick()
             self._draw_world(screen, view, fonts)
+        if not self._live():   # (12-10: a story night on the flat map - src/world/night_tint.py; the live view tints in 3D)
+            from src.world import night_tint
+            night_tint.overlay(screen, view, night_tint.of_state(self))
         dn.draw_frame(screen, view)
         self._draw_hud(screen, fonts)
         if self.mode == "SWARM" and getattr(self, "_wu_at", None):   # (the swarm's battle over the map)
@@ -2991,7 +2994,8 @@ class WalkTownState(TownWalkUps, CityState):
         _zc = live3d.zone_cam(m.get("cam"), px, pz)
         if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
             sc = None                                  #  cannot change the camera"; it holds its place, never pulled in by a wall)
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc)   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import night_tint   # (12-10: a story night - cam["night"], live3d tints all but lamps and windows)
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
