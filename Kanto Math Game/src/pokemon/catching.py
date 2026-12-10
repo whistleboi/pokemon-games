@@ -262,6 +262,8 @@ def after_catch(game, pokemon, ball):
         from src.world import feats as _feats
         story = game.story_manager
         _feats.note(story, "caught")   # (Feats: Pokemon caught, and caught in the Safari Zone)
+        for _t in set(str(t).upper() for t in (getattr(pokemon, "types", None) or [])):   # (and of each type: Blueberry
+            _feats.note(story, "caught_" + _t)                                          #  Quests, Paldea 12-10)
         if ball == "SAFARI_BALL":
             _feats.note(story, "safari")
         from src.world import swarms as _swarms   # (a Feat: today's swarm Pokemon caught where it swarms; J6 11-24)

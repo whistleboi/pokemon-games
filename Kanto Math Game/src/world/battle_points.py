@@ -145,3 +145,20 @@ SHOPS["sv_blueberry"] = ("School Store", [
         ("EARTHQUAKE", 60), ("STONE-EDGE", 60), ("OUTRAGE", 60), ("OVERHEAT", 60), ("FOCUS-BLAST", 60), ("LEAF-STORM", 60),
         ("HURRICANE", 60), ("TRICK-ROOM", 25), ("BUG-BUZZ", 50), ("HYPER-BEAM", 70), ("BRAVE-BIRD", 60), ("FLARE-BLITZ", 60),
         ("THUNDER", 60), ("TERA-BLAST", 40), ("ICICLE-SPEAR", 50), ("FLIP-TURN", 25), ("DUAL-WINGBEAT", 25), ("SCALE-SHOT", 50))])
+SHOPS["sv_blueberry_tms"] = ("League Club TMs", [   # (the Club Room's TM seller, Jordan 12-10: The Indigo Disk's TMs - Draco
+    # Meteor, Steel Beam, the starters' moves, TM172-229 - at the School Store's top TM prices, 70 for the strongest, 60 the rest)
+    ("TM:DRACO-METEOR", 70), ("TM:STEEL-BEAM", 70), ("TM:BLAST-BURN", 70), ("TM:HYDRO-CANNON", 70),
+    ("TM:FRENZY-PLANT", 70), ("TM:ROAR", 60), ("TM:CHARGE", 60), ("TM:HAZE", 60), ("TM:TOXIC", 60),
+    ("TM:SAND-TOMB", 60), ("TM:SPITE", 60), ("TM:GRAVITY", 60), ("TM:SMACK-DOWN", 60), ("TM:GYRO-BALL", 60),
+    ("TM:KNOCK-OFF", 60), ("TM:BUG-BITE", 60), ("TM:SUPER-FANG", 60), ("TM:VACUUM-WAVE", 60), ("TM:LUNGE", 60),
+    ("TM:HIGH-HORSEPOWER", 60), ("TM:ICICLE-SPEAR", 60), ("TM:SCALD", 60), ("TM:HEAT-CRASH", 60),
+    ("TM:SOLAR-BLADE", 60), ("TM:UPROAR", 60), ("TM:FOCUS-PUNCH", 60), ("TM:WEATHER-BALL", 60),
+    ("TM:GRASSY-GLIDE", 60), ("TM:BURNING-JEALOUSY", 60), ("TM:FLIP-TURN", 60), ("TM:DUAL-WINGBEAT", 60),
+    ("TM:POLTERGEIST", 60), ("TM:LASH-OUT", 60), ("TM:SCALE-SHOT", 60), ("TM:MISTY-EXPLOSION", 60),
+    ("TM:PAIN-SPLIT", 60), ("TM:PSYCH-UP", 60), ("TM:DOUBLE-EDGE", 60), ("TM:ENDEAVOR", 60), ("TM:PETAL-BLIZZARD", 60),
+    ("TM:TEMPER-FLARE", 60), ("TM:WHIRLPOOL", 60), ("TM:MUDDY-WATER", 60), ("TM:SUPERCELL-SLAM", 60),
+    ("TM:ELECTROWEB", 60), ("TM:TRIPLE-AXEL", 60), ("TM:COACHING", 60), ("TM:SLUDGE-WAVE", 60),
+    ("TM:SCORCHING-SANDS", 60), ("TM:FEATHER-DANCE", 60), ("TM:FUTURE-SIGHT", 60), ("TM:EXPANDING-FORCE", 60),
+    ("TM:SKITTER-SMACK", 60), ("TM:METEOR-BEAM", 60), ("TM:THROAT-CHOP", 60), ("TM:BREAKING-SWIPE", 60),
+    ("TM:METAL-SOUND", 60), ("TM:CURSE", 60), ("TM:HARD-PRESS", 60), ("TM:DRAGON-CHEER", 60),
+    ("TM:ALLURING-VOICE", 60), ("TM:PSYCHIC-NOISE", 60), ("TM:UPPER-HAND", 60)])

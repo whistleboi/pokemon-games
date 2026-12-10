@@ -111,11 +111,11 @@ check(all(len(pool(k, "SCARLET")) >= 5 for k in BIOMES + CAVES), "every map has 
 _had_bp, _had_up = _bpl.bp(story), flags.get("pd_bb_up_savanna_biome")
 flags.pop("pd_bb_up_savanna_biome", None)
 _before = pool("SAVANNA_BIOME", "SCARLET")
-_bpl.add_bp(story, 250 - _bpl.bp(story))
+_bpl.add_bp(story, 3050 - _bpl.bp(story))
 _said = _bbc.buy(story, "pd_bb_up_savanna_biome")
 _after = pool("SAVANNA_BIOME", "SCARLET")
 check(4 not in _before and 4 in _after and _before < _after and _bpl.bp(story) == 50,
-      f"the Savanna's upgrade for 200 BP brings Charmander and the rest ({_said})")
+      f"the Savanna's upgrade for 3,000 BP (Scarlet's price) brings Charmander and the rest ({_said})")
 check("already" in _bbc.buy(story, "pd_bb_up_savanna_biome") and _bpl.bp(story) == 50, "bought once only")
 flags["paldea_version"] = _ver
 _bpl.add_bp(story, _had_bp - _bpl.bp(story))

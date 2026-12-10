@@ -3886,6 +3886,63 @@ _add(BB_CAFE, *BB_CAFE_TABLE, [
         "flag": "pd_bb_cafe", "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["entrance", BB_DESK[0] + 1, BB_DESK[1] + 1]}},
     _say("Drayton", "Drayton: Front desk, in the Entrance Hall. Go on.", _look=DRAYTON, condition=["pd_bb_cafe", "not:pd_bb_registered"])])
 
+# ---- D3 parts D and E (paldea-2 12-10; Jordan's cards via the hub): Blueberry Quests on a board (the Entrance Hall's quest
+# desk, the Club Room's board) pay BP; the Club Room's computer invites special coaches (200 BP each: src/world/
+# blueberry_club.py COACHES, their su2_bukatu_* teams from Scarlet's file, doubles), Director Cyrano once ten have come; a
+# TM seller for The Indigo Disk's TMs (battle_points.SHOPS "sv_blueberry_tms"). The biome upgrades are 3,000 BP (Scarlet's).
+from src.world import blueberry_club as _bbc   # noqa: E402
+_FIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "dungeon_sprites.json"),
+                      encoding="utf-8"))["figures"]
+
+
+def _walker(name):
+    """The sheet someone walks on elsewhere in Paldea (dungeon_sprites.json figures)."""
+    return next(("sheet:" + v["sheet"] for k, v in sorted(_FIG.items()) if k.startswith("PALDEA") and k.split(":", 1)[1] == name
+                 and isinstance(v, dict) and v.get("sheet")), None)
+
+
+_BBQ_EV = {"world": "blueberry_club", "bbq": True}
+_add(BB_HALL, *_spot(BB_HALL, BB_HALL_LOBBY[0] - 4, BB_HALL_LOBBY[1] + 1), {"text": "Quest Desk", "action": "EVENT", "_look": CLERK,
+     "condition": ["pd_bb_class1"], "event": dict(_BBQ_EV, lines=["Clerk: Blueberry Quests! Finish one and come back for your BP."])})
+BB_CLUB["art"][1][9] = "!"
+BB_CLUB["signs"].append(["BLUEBERRY QUESTS", "The quest board: three quests at a time."])
+BB_CLUB["sign_events"]["9,1"] = {"text": "Quest board", "action": "EVENT", "event": dict(_BBQ_EV)}
+_add(BB_CLUB, 33, 6, {"text": "TM Seller", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_club"],
+                      "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry_tms",
+                                "lines": ["Club member: The League Club's TMs - Draco Meteor, Steel Beam and the rest. BP only!"]}})
+_COACH_AT = [(x, y) for y in (5, 8, 11, 14) for x in (2, 4, 6, 8, 10, 12, 14)]
+
+
+def _coach_battle(key, name, tid, sprite):
+    first = tid if isinstance(tid, str) else next(iter(tid.values()))
+    b = _bb_battle(first, "PKMN_TRAINER", sprite, ["%s: What a battle! You've got Blueberry's spirit, all right." % name])
+    if not isinstance(tid, str):   # (Nemona's and Clavell's teams go by your starter, as in Scarlet)
+        b["team_choice"] = {s: list(BBT[t]["team"]) for s, t in tid.items()}
+    b["name"] = name
+    return b
+
+
+for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
+    _cx, _cy = _spot(BB_CLUB, *_at)
+    _looks = ([("sheet:" + sh, [c]) for sh, c in CLAVELL] if _ck == "clavell"
+              else [(_walker(_cn) or ("sheet:g5_jacq.png" if _ck == "jacq" else NURSE), [])])
+    _add(BB_CLUB, _cx, _cy, [
+        {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
+         "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}}
+        for _lk, _lc in _looks] + [
+        _say(_cn, "%s: Coaching at Blueberry's fun! Come battle again some time." % _cn, _look=_lk,
+             condition=["pd_bb_cbeat_" + _ck] + _lc) for _lk, _lc in _looks])
+    BB_CLUB.setdefault("moves", {})["%d,%d" % (_cx, _cy)] = {"m": "face", "d": "r"}
+_add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
+    {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "color": "RED",
+     "condition": ["world:blueberry_club:coaches10", "not:pd_bb_cyrano"], "event": {
+         "lines": ["Cyrano: Ten special coaches in the Club Room? You've been busy, yeah?",
+                   "Cyrano: I was a Trainer before I was a director, you know. Let's have a battle - just for fun!"],
+         "flag": "pd_bb_cyrano", "heal": True,
+         "battle": _bb_battle("shiano", "PKMN_TRAINER", "cyrano.png", ["Cyrano: Ha! That's the stuff. Blueberry's lucky to have you."])}},
+    _say("Director Cyrano", "Cyrano: Good battle, that. Come round the Club Room any time, yeah?", _look=CYRANO, condition=["pd_bb_cyrano"])])
+
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a
 # borrowed Kalos/HGSS one. Academy Students, Team Star and named people (Dendra, Jacq, the Star bosses, Mum) keep
