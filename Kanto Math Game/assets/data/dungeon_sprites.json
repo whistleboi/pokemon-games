@@ -881,6 +881,8 @@
     "TORCHLIT_LABYRINTH:Ian": {"sheet": "g5_student_blueberry_m3.png"},
     "TORCHLIT_LABYRINTH:Item ball": {"sheet": "b2_item_ball.png"},
     "TORCHLIT_LABYRINTH:Mana": {"sheet": "g5_student_blueberry_f1.png"},
+    "UNDERDEPTHS_LOWER:Item ball": {"sheet": "b2_item_ball.png"},
+    "UNDERDEPTHS_UPPER:Item ball": {"sheet": "b2_item_ball.png"},
     "WISTFUL_FIELDS:Item ball": {"sheet": "b2_item_ball.png"},
     "WISTFUL_FIELDS:Kazuki": {"sheet": "b2_c13.png"},
     "WISTFUL_FIELDS:Munkidori": {"pokemon": 1015},
