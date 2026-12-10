@@ -60,7 +60,7 @@ galar_centers	27	2026-12-07
 galar_cup	37	2026-12-07
 galar_gates	160	2026-12-08
 galar_leaders	62	2026-12-07
-galar_live3d	224	2026-12-09
+galar_live3d	225	2026-12-09
 galar_max_lair	108	2026-12-09
 galar_old_saves	8	2026-12-07
 galar_story	77	2026-12-07
@@ -290,3 +290,4 @@ water_arrival	4	2026-11-24
 weather_snow	15	2026-12-01
 world_events	8	2026-12-02
 za_megas	64	2026-11-30
+galar_live3d_quick	21	2026-12-09
