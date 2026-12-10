@@ -397,6 +397,7 @@ galar_live3d           galar    long,live3d   # (12-09 Jordan: the Unova route -
 galar_live3d_quick     galar    live3d   # (12-09: one map per camera kind - Route 1, Wild Area south, a sea, Isle of Armor North's balls, a room - and the Isle's data; ~26 s with the game start)
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
+galar_story_2b         galar    story,after=galar_story_2   # (12-09: part 2b, the Gym missions' puzzles walked - Hulbury's pipes, Motostoke's scoring, Stow's cup ride; from part 2's save, writing no save; split from part 2 for time)
 galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
 galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; writes part 5's save)
 galar_story_5          galar    story,after=galar_story_4   # (12-06: part 5, batch 9 on (the post-game: the brothers, the stadiums, the heroes, the Battle Tower; Shield then Sword), from part 4's save; new batches here, under ~90 s, then a part 6)
