@@ -36,6 +36,8 @@ WHO = {
     "ward": "from:kichi", "bjorn": "from:kichi", "hiemo": "c13", "dominia": "c15",
     "asabei": "from:ward", "marli": "c43", "ceci": "c9", "berra": "c43",
     "risa": "c43", "anise": "c43", "ren": "c46", "dorian": "c46",
+    "mani": "c48", "sanqua": "c31", "yota": "c13", "bonn": "c24",
+    "almous": "c42", "leif": "c73", "odo": "c73",   # (Yojiro walks on Ren's sheet: the same corps look)
 }
 
 
