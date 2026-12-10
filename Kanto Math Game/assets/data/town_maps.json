@@ -2932080,7 +2932080,7 @@
      "ccccccccccc........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
      "ccccccccc..........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
      "cccccccc............................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
-     "cccccc..............................c.........N...N...N........c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccc..............................c.........N...N............c...........cc.ccc.cc.cc.cc.ccccccccc",
      "ccc..................................c........................c............cc.ccc.cc.cc.cc.ccccccccc",
      "cc....................................c......................c............cccccccccccccccccccccccccc",
      "ccccccccc.cc.cc.cc.ccc.cc............cc......................c....................................cc",
@@ -2932428,35 +2932428,7 @@
         "world:paldea_story:violet"
        ]
       }
-     ],
-     {
-      "text": "Terapagos",
-      "action": "EVENT",
-      "color": "RED",
-      "_look": "mon:1024",
-      "condition": [
-       "bb_league_champion",
-       "briar_expedition",
-       {
-        "any": [
-         "not:AREA_ZERO_UNDERDEPTHS_boss_defeated",
-         "legend_back:AREA_ZERO_UNDERDEPTHS_boss_defeated"
-        ]
-       }
-      ],
-      "event": {
-       "world": "kalos_story",
-       "lines": [
-        "(Deep under the machine, something crystal stirs... Terapagos awakens!)"
-       ],
-       "legend": {
-        "id": 1024,
-        "name": "Terapagos",
-        "level": 85,
-        "victory_flag": "AREA_ZERO_UNDERDEPTHS_boss_defeated"
-       }
-      }
-     }
+     ]
     ],
     "edge_to": {},
     "theme": "room"
@@ -3003925,7 +3003897,7 @@
      "cccccccccccccccccc",
      "cccccccccccccccccc",
      "ccc..cccc...cccccc",
-     "cc...cccc.c.cccccc",
+     "cc...ccccNc.cccccc",
      "cc...c.ccNc.c...cc",
      "cc........c.....cc",
      "cc...cccc.c.cccccc",
@@ -3003960,6 +3003932,19 @@
      ]
     ],
     "people": [
+     {
+      "text": "Briar",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Briar: Stellar Pokemon in the Terarium! I'll be out there taking notes all week."
+       ]
+      },
+      "_look": "sheet:g5_briar.png",
+      "condition": [
+       "pd_ud_done"
+      ]
+     },
      {
       "text": "Briar",
       "action": "EVENT",
@@ -3004128,6 +3004113,47 @@
         ],
         "lines": [
          "Rika: The Director signed off on it too. Meet Briar at the Entrance Hall when you're ready. Mind the deep end, yeah?"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_ud_terapagos",
+       "not:pd_ud_done"
+      ],
+      "flag": "pd_ud_done",
+      "cast": [
+       {
+        "sheet": "sheet:g5_briar.png",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         9,
+         3
+        ],
+        "lines": [
+         "Briar: You're up! I've been writing all night - here, the first copy of my book. The Hidden Treasure of Area Zero, by Briar!",
+         "(You received Briar's book!)",
+         "Briar: And news from the Terarium: Pokemon glowing with Stellar energy have turned up in the biomes!",
+         "Briar: Oh, and someone was asking for you at the front gate. A man in a coat... I didn't catch his name."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_carmine.png",
+        "from": [
+         4,
+         5
+        ],
+        "to": [
+         4,
+         5
+        ],
+        "lines": [
+         "Carmine: Kieran's sleeping it off. He said to say... thanks. Sort of."
         ]
        }
       ]
@@ -3004674,6 +3004700,19 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_ud_terapagos",
+       "not:pd_ud_rested"
+      ],
+      "flag": "pd_ud_rested",
+      "call": [
+       "(You wake up in your dorm room, rested at last.)",
+       "(A message from Briar: \"Come see me in Classroom 1-4 when you're up!\")"
+      ],
+      "cast": []
      }
     ]
    },
@@ -3028624,10 +3028663,10 @@
    "cccccc........................cc...ccccccc",
    "ccccc..........................cc....ccccc",
    "cccc...........................c.....ccccc",
-   "cccc.........ccc................c.....cccc",
+   "cccc.........ccc.....N..........c.....cccc",
    "cccc...........cc..........c....c.....cccc",
    "ccc..c......ccccc.......cccc...........ccc",
-   "cc..........cc...........cc......cc.....cc",
+   "cc..........cc.......N...cc......cc.....cc",
    "cc...c................cc.c........cc.....c",
    "c....c........./ccc......................c",
    "c....c...c...cc....c.....c.cc...c........c",
@@ -3028693,7 +3028732,149 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Terapagos",
+    "action": "EVENT",
+    "_look": "mon:1024",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_berserk",
+     "not:pd_ud_stellar"
+    ],
+    "event": {
+     "lines": [
+      "(Terapagos rages in its Stellar Form!)",
+      "Carmine: Come on, Champ - together!"
+     ],
+     "flag": "pd_ud_stellar",
+     "battle": {
+      "name": "Terapagos",
+      "class": "POKEMON",
+      "sprite": "mon:1024",
+      "team": [
+       1024
+      ],
+      "levels": [
+       85
+      ],
+      "tera": [
+       "STELLAR"
+      ],
+      "movesets": {
+       "1024": [
+        "TERA-STARSTORM",
+        "ZEN-HEADBUTT",
+        "EARTH-POWER",
+        "WATER-PULSE"
+       ]
+      },
+      "hp_mult": 4,
+      "no_catch": true,
+      "is_boss_battle": true,
+      "rewards": {
+       "balls": 0
+      },
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Carmine",
+        "class": "PKMN_TRAINER",
+        "sprite": "carmine.png",
+        "team": [
+         1013
+        ],
+        "levels": [
+         75
+        ],
+        "movesets": {
+         "1013": [
+          "MATCHA-GOTCHA",
+          "LIFE-DEW",
+          "SHADOW-BALL",
+          "RAGE-POWDER"
+         ]
+        }
+       }
+      },
+      "dialogue": {
+       "player_won": [
+        "Terapagos's glow fades... It's worn out!",
+        "Carmine: Now! Throw a Poke Ball!"
+       ],
+       "player_lost": [
+        "Carmine: It's too strong! Pull back - we'll try again!"
+       ]
+      }
+     }
+    }
+   },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:g5_kieran.png",
+     "condition": [
+      "pd_ud_found",
+      "not:pd_ud_kieran"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: Ready? Terapagos - let's go!"
+      ],
+      "flag": "pd_ud_kieran",
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        1024
+       ],
+       "levels": [
+        85
+       ],
+       "movesets": {
+        "1024": [
+         "ZEN-HEADBUTT",
+         "EARTH-POWER",
+         "WATER-PULSE"
+        ]
+       },
+       "hp_mult": 2,
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 0
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: No... Not even with Terapagos?!",
+         "Briar: Wait - Kieran! Something's missing. It's a Tera Pokemon... it needs Tera energy!",
+         "Briar: Terastallize it! Let's see what it can really do!"
+        ],
+        "player_lost": [
+         "Kieran: See? With Terapagos, I'm the strongest!",
+         "Carmine: Kieran... (Rest up and try again.)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kieran: ..."
+      ]
+     },
+     "_look": "sheet:g5_kieran.png",
+     "condition": [
+      "pd_ud_kieran",
+      "not:pd_ud_terapagos"
+     ]
+    }
+   ]
+  ],
   "edge_to": {
    "21,45": [
     150,
@@ -3028714,6 +3028895,146 @@
   "labels": {
    "^": "UNDERDEPTHS"
   },
-  "parts": true
+  "parts": true,
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_gem_d",
+     "not:pd_ud_found"
+    ],
+    "flag": "pd_ud_found",
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       17,
+       22
+      ],
+      "to": [
+       17,
+       22
+      ],
+      "lines": [
+       "Briar: This is it... the deepest part of the Underdepths. Look - in the middle!"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       25,
+       22
+      ],
+      "to": [
+       25,
+       22
+      ],
+      "lines": [
+       "Carmine: A crystal... shaped like a little shell?"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       21,
+       13
+      ],
+      "to": [
+       21,
+       13
+      ],
+      "lines": [
+       "Kieran: It's mine. I found it first!",
+       "(Kieran pulls the crystal free - and it shines. A small Pokemon blinks awake: Terapagos!)",
+       "(Kieran threw the Master Ball! ...Gotcha! Terapagos was caught!)",
+       "Carmine: Kieran! You can't just -",
+       "Kieran: With this, I'll beat you. Battle me - right here, right now."
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_kieran",
+     "not:pd_ud_berserk"
+    ],
+    "flag": "pd_ud_berserk",
+    "cast": [
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       21,
+       13
+      ],
+      "to": [
+       21,
+       13
+      ],
+      "lines": [
+       "Kieran: Fine. Terapagos - Terastallize!",
+       "(Terapagos glows brighter and brighter... it grows huge, a dome of every colour - its Stellar Form!)",
+       "Kieran: Terapagos, return! ...It won't go back in the ball!",
+       "Briar: It's out of control! It's - it's beautiful..."
+      ]
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       23,
+       13
+      ],
+      "to": [
+       23,
+       13
+      ],
+      "lines": [
+       "Carmine: Snap out of it, Briar! We've gotta stop it - together, Champ!",
+       "Carmine: Talk to it when you're ready - I'm right beside you!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_stellar",
+     "not:pd_ud_terapagos"
+    ],
+    "flag": "pd_ud_terapagos",
+    "cast": [
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       23,
+       13
+      ],
+      "to": [
+       23,
+       13
+      ],
+      "lines": [
+       "(You threw a Poke Ball! ...1... 2... 3... Gotcha! Terapagos was caught!)",
+       "Kieran: ...It's yours. It chose you. Just like everything else.",
+       "Carmine: Kieran. You were awful. ...But you came back. Let's go home - all of us.",
+       "Briar: The treasure of Area Zero... thank you. All three of you.",
+       "(The expedition climbs back up to the Zero Lab, and the long way home to Blueberry Academy. You sleep for a whole day.)"
+      ],
+      "event": {
+       "gift_pokemon": 1024,
+       "gift_level": 85,
+       "gift_no_shiny": true,
+       "flag": "pd_ud_terapagos",
+       "travel": "TERARIUM_CENTRAL_PLAZA",
+       "land": [
+        "dorm_1",
+        11,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  ]
  }
 }
