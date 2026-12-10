@@ -2886,9 +2886,7 @@ _add(DEEP, 46, 40, [
                  "(Koraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)"),
     _zero_legend("Miraidon", 1008, "caught_miraidon", 72, ["beat_paldea_champion", _VI],
                  "(Miraidon waits by the machine. It wants to battle you one more time - then come along in a Poke Ball.)")])
-_add(DEEP, 54, 40, _zero_legend("Terapagos", 1024, "AREA_ZERO_UNDERDEPTHS_boss_defeated", 85,
-                                ["bb_league_champion", "briar_expedition"],
-                                "(Deep under the machine, something crystal stirs... Terapagos awakens!)"))
+# (The menu-era Terapagos stood here at (54, 40): D4-D, the Indigo Disk's crystal chamber, has it now - paldea-2 12-10.)
 _zx = sorted(t for t in ((x, y) for y, r in enumerate(ZD["art"]) for x, c in enumerate(r))
              if ZD["exits"].get(ZD["art"][t[1]][t[0]]) == "PALDEA_ZERO_LAB")
 _zx = _zx[len(_zx) // 2]   # (the Zero Lab's door in the Depths: the legends stand round it)
@@ -4486,6 +4484,82 @@ for _dx, (_who, _lk, _ln) in zip((2, 3, 4), (("Briar", BRIAR, "Briar: Each cryst
                                             ("Kieran", KIERAN, "Kieran: Keep going. It's down there somewhere."))):
     _add(UU, *_spot(UU, _UDL[0] + _dx, _UDL[1] + 1), _say(_who, _ln, _look=_lk, condition=["pd_ud_open", "not:pd_ud_gem_d"]))
 
+# ---- D4 part D (paldea-2 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths): the
+# crystal chamber. Kieran pulls the crystal free - Terapagos - and catches it with his Master Ball; he battles you with it
+# (Lv 85, twice its HP; Bulbapedia's three moves). Briar has him Terastallize it: it goes berserk in its Stellar Form, and you
+# and Carmine (Sinistcha, Lv 75) battle it together (four times its HP), straight after - no heal. Beaten, it's yours
+# (Gotcha!). Back at Blueberry, a rest in your dorm, then Briar in Classroom 1-4: her book, the Stellar Pokemon now in the
+# Terarium, and a man asking for you at the front gate (the epilogue, D5). The menu-era Terapagos (the lab's deep room) and
+# Blueberry's "Briar's Expedition" menu button are gone.
+UC_TP = _spot(UC, 21, 10)   # (the crystal: the chamber's north end, across from its way in)
+UC_KIERAN = _spot(UC, 21, 13)
+TP_MOVES = ["ZEN-HEADBUTT", "EARTH-POWER", "WATER-PULSE"]
+UD_KIERAN_TP = {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [1024], "levels": [85],
+                "movesets": {"1024": list(TP_MOVES)}, "hp_mult": 2, "is_boss_battle": True, "rewards": {"balls": 0},
+                "dialogue": {"player_won": ["Kieran: No... Not even with Terapagos?!",
+                                            "Briar: Wait - Kieran! Something's missing. It's a Tera Pokemon... it needs Tera energy!",
+                                            "Briar: Terastallize it! Let's see what it can really do!"],
+                             "player_lost": ["Kieran: See? With Terapagos, I'm the strongest!",
+                                             "Carmine: Kieran... (Rest up and try again.)"]}}
+UD_STELLAR_TP = {"name": "Terapagos", "class": "POKEMON", "sprite": "mon:1024", "team": [1024], "levels": [85],
+                 "tera": ["STELLAR"], "movesets": {"1024": ["TERA-STARSTORM"] + TP_MOVES}, "hp_mult": 4, "no_catch": True,
+                 "is_boss_battle": True, "rewards": {"balls": 0},
+                 "battle_options": {"double": True, "partner": {
+                     "name": "Carmine", "class": "PKMN_TRAINER", "sprite": "carmine.png", "team": [1013], "levels": [75],
+                     "movesets": {"1013": ["MATCHA-GOTCHA", "LIFE-DEW", "SHADOW-BALL", "RAGE-POWDER"]}}},
+                 "dialogue": {"player_won": ["Terapagos's glow fades... It's worn out!",
+                                             "Carmine: Now! Throw a Poke Ball!"],
+                              "player_lost": ["Carmine: It's too strong! Pull back - we'll try again!"]}}
+UC.setdefault("scenes", []).extend([
+    {"trigger": "enter", "condition": ["pd_ud_gem_d", "not:pd_ud_found"], "flag": "pd_ud_found",
+     "cast": [_here(UC, BRIAR, (17, 22), ["Briar: This is it... the deepest part of the Underdepths. Look - in the middle!"]),
+              _here(UC, CARMINE, (25, 22), ["Carmine: A crystal... shaped like a little shell?"]),
+              _here(UC, KIERAN, UC_KIERAN, ["Kieran: It's mine. I found it first!",
+                                            "(Kieran pulls the crystal free - and it shines. A small Pokemon blinks awake: Terapagos!)",
+                                            "(Kieran threw the Master Ball! ...Gotcha! Terapagos was caught!)",
+                                            "Carmine: Kieran! You can't just -",
+                                            "Kieran: With this, I'll beat you. Battle me - right here, right now."])]},
+    {"trigger": "enter", "condition": ["pd_ud_kieran", "not:pd_ud_berserk"], "flag": "pd_ud_berserk",
+     "cast": [_here(UC, KIERAN, UC_KIERAN, ["Kieran: Fine. Terapagos - Terastallize!",
+                                            "(Terapagos glows brighter and brighter... it grows huge, a dome of every colour - its Stellar Form!)",
+                                            "Kieran: Terapagos, return! ...It won't go back in the ball!",
+                                            "Briar: It's out of control! It's - it's beautiful..."]),
+              _here(UC, CARMINE, (UC_KIERAN[0] + 2, UC_KIERAN[1] + 1),
+                    ["Carmine: Snap out of it, Briar! We've gotta stop it - together, Champ!",
+                     "Carmine: Talk to it when you're ready - I'm right beside you!"])]},   # (the battle stands on Terapagos: a
+    # scene's own flag lands only at its end, so a battle inside one replays the scene when you come back to the map)
+    {"trigger": "enter", "condition": ["pd_ud_stellar", "not:pd_ud_terapagos"], "flag": "pd_ud_terapagos",
+     "cast": [_here(UC, CARMINE, (UC_KIERAN[0] + 2, UC_KIERAN[1] + 1), [
+         "(You threw a Poke Ball! ...1... 2... 3... Gotcha! Terapagos was caught!)",
+         "Kieran: ...It's yours. It chose you. Just like everything else.",
+         "Carmine: Kieran. You were awful. ...But you came back. Let's go home - all of us.",
+         "Briar: The treasure of Area Zero... thank you. All three of you.",
+         "(The expedition climbs back up to the Zero Lab, and the long way home to Blueberry Academy. You sleep for a whole day.)"],
+                     event={"gift_pokemon": 1024, "gift_level": 85, "gift_no_shiny": True, "flag": "pd_ud_terapagos",
+                            "travel": "TERARIUM_CENTRAL_PLAZA", "land": ["dorm_1", *_bb_entry("BB_DORM_1")]})]}])
+_add(UC, *UC_KIERAN, [
+    {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_ud_found", "not:pd_ud_kieran"],
+     "event": {"lines": ["Kieran: Ready? Terapagos - let's go!"], "flag": "pd_ud_kieran", "battle": UD_KIERAN_TP}},
+    _say("Kieran", "Kieran: ...", _look=KIERAN, condition=["pd_ud_kieran", "not:pd_ud_terapagos"])])
+_add(UC, *UC_TP, {"text": "Terapagos", "action": "EVENT", "_look": "mon:1024", "no_tag": True,
+                  "condition": ["pd_ud_berserk", "not:pd_ud_stellar"],
+                  "event": {"lines": ["(Terapagos rages in its Stellar Form!)", "Carmine: Come on, Champ - together!"],
+                            "flag": "pd_ud_stellar", "battle": UD_STELLAR_TP}})
+# your dorm, then Briar in Classroom 1-4: her book, the Stellar Pokemon in the Terarium, someone at the front gate
+_D1.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_terapagos", "not:pd_ud_rested"], "flag": "pd_ud_rested",
+    "call": ["(You wake up in your dorm room, rested at last.)",
+             "(A message from Briar: \"Come see me in Classroom 1-4 when you're up!\")"], "cast": []})
+_C14.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_terapagos", "not:pd_ud_done"], "flag": "pd_ud_done",
+    "cast": [_here(_C14, BRIAR, (9, 4), ["Briar: You're up! I've been writing all night - here, the first copy of my book. "
+                                         "The Hidden Treasure of Area Zero, by Briar!",
+                                         "(You received Briar's book!)",
+                                         "Briar: And news from the Terarium: Pokemon glowing with Stellar energy have turned up in the biomes!",
+                                         "Briar: Oh, and someone was asking for you at the front gate. A man in a coat... I didn't catch his name."]),
+             _here(_C14, CARMINE, (4, 5), ["Carmine: Kieran's sleeping it off. He said to say... thanks. Sort of."])]})
+_add(_C14, 9, 4, _say("Briar", "Briar: Stellar Pokemon in the Terarium! I'll be out there taking notes all week.",
+                      _look=BRIAR, condition=["pd_ud_done"]))
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 

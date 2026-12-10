@@ -484,3 +484,22 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - The Stellar Pokemon: Bulbapedia's species, levels and moves. Abilities aren't set (Toxic Debris, Frisk, Protosynthesis, Quark Drive, Sand Veil, Purifying Salt: our own picks apply). Each stands at the open tile nearest its cluster that you can reach once the clusters before it are gone. You can battle them in any order you reach them.
 - Stellar Tera for the five: their types kept, with Terapagos's boost on every move (2x on their own types, 1.2x on others, every time). Scarlet gives that boost only once per type. src/states/battle_gimmicks.py: any Pokemon whose Tera Type is STELLAR.
 - The menu-era "briar_expedition" flag stays unset: setting it would wake the old menu Terapagos in the lab's deep room, which D4-D replaces.
+
+## Terapagos, D4-D (paldea-2, 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths)
+- The chamber's scenes are lines, with everyone standing where they appear: Kieran pulling the crystal, his Master Ball catch, Terapagos growing into its Stellar Form. Terapagos has only its base form here, with no Terastal or Stellar Form sprites or stats. The crystal and Kieran stand at our own spots at the chamber's north end.
+- Kieran's battle: Terapagos Lv 85 at twice its HP, with Bulbapedia's three moves. Its Tera Shift and Tera Shell abilities aren't ours, and there's no big HP bar.
+- The Stellar Form battle: a double with Carmine (Sinistcha Lv 75, Bulbapedia's moves) against one Terapagos at four times its HP, Stellar, with Tera Starstorm. Scarlet's three phases aren't ours:
+  - no shields;
+  - no Normal, Psychic and Water type changes;
+  - no forced faint for Sinistcha;
+  - Kieran doesn't join for phase 3;
+  - the Tera Orb has no charge-up.
+  Losing is a plain loss: you talk to Terapagos again for the Stellar battle (Scarlet takes you back to before Kieran's battle). Moves have normal PP.
+- The catch is a guaranteed gift (Lv 85, never Shiny) with "Gotcha!" lines, as with Eternatus. There is no ball throw, and it isn't set to always male.
+- The trip home is one line. You wake in your dorm and Briar is in Classroom 1-4.
+  - Briar's book is a line, not an item.
+  - The Tera Orb not needing a recharge is not ours: ours never needs one.
+  - The Stellar Tera Pokemon now in the Terarium are only Briar's line, not added yet.
+  - The man at the front gate is the epilogue's hook (D5).
+- Gone: the menu-era Terapagos in the Zero Lab's deep room, and Blueberry Academy's "Briar's Expedition" menu button. The menu-era AREA_ZERO_UNDERDEPTHS entry in paldea_area_data.json still stands but nothing leads to it.
+- The Journal: three SIDE missions for The Indigo Disk - indigo_m0 Blueberry Academy (Cyrano's invitation to Kieran as Champion), indigo_m1 The Hidden Treasure, indigo_m2 Terapagos.
