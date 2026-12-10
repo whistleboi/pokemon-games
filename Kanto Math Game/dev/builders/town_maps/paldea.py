@@ -2979,22 +2979,23 @@ K1_SEAMS = _seams(K1)
 _pocket_seams(K1)
 
 
-def _cave_mouths(caves, outs, most=6):
+def _cave_mouths(caves, outs, most=6, maps=None):
     """D1-B: Kitakami's caves are walked inside the mountain's models (paldea_rom_tools svgrid.cave_floor, su1), all
     tunnel, so _seams joins none. Where a cave's floor is also an outdoor map's (Oni's Maw's open-air maw, 621 tiles):
     the outdoor map keeps it, the cave's tile shut. Then a mouth (_mouth) wherever a cave tile and an outdoor tile at
     most 4 m apart lie within 2 m of height - the best one per 20 m patch, `most` a cave."""
+    maps = K1 if maps is None else maps   # (D3-B: the Terarium's caves pass their own maps)
     out = {}
     for k in outs:
         h = _walk_h(k)
-        for y, r in enumerate(K1[k]["art"]):
+        for y, r in enumerate(maps[k]["art"]):
             for x, c in enumerate(r):
                 if c in OPEN:
                     cx, cz = _cell(k, x, y)
                     out.setdefault((cx, cz), []).append((k, x, y, float(h[y, x])))
     made = {}
     for cv in caves:
-        m, h = K1[cv], _walk_h(cv)
+        m, h = maps[cv], _walk_h(cv)
         dup = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r)
                if c in OPEN and any(abs(oh - float(h[y, x])) <= 1.0 for _k, _x, _y, oh in out.get(_cell(cv, x, y), ()))]
         if len(dup) > 50:   # (a few shared tiles are a mouth itself - Chilling Waterhead's 7: kept, the mouth made there)
@@ -3010,7 +3011,7 @@ def _cave_mouths(caves, outs, most=6):
                     for dz in range(-2, 3):
                         for k, ox, oy, oh in out.get((cx + dx, cz + dz), ()):
                             dh = abs(oh - float(h[y, x]))
-                            if dh <= 1.0 and K1[k]["art"][oy][ox] in OPEN:
+                            if dh <= 1.0 and maps[k]["art"][oy][ox] in OPEN:
                                 pk = (k, (cx + dx) // 10, (cz + dz) // 10)
                                 sc = abs(dx) + abs(dz) + dh
                                 if pk not in best or sc < best[pk][0]:
@@ -3020,9 +3021,9 @@ def _cave_mouths(caves, outs, most=6):
         for sc, k, at_o, at_c in sorted(best.values()):
             if len(made[cv]) >= most or at_c in used or any(abs(at_c[0] - u[0]) + abs(at_c[1] - u[1]) < 6 for u in used):
                 continue
-            if K1[k]["art"][at_o[1]][at_o[0]] not in OPEN or m["art"][at_c[1]][at_c[0]] not in OPEN:
+            if maps[k]["art"][at_o[1]][at_o[0]] not in OPEN or m["art"][at_c[1]][at_c[0]] not in OPEN:
                 continue
-            _mouth(k, K1[k], at_o, cv, m, at_c)
+            _mouth(k, maps[k], at_o, cv, m, at_c)
             used.add(at_c)
             made[cv].append((k, at_o, at_c))
     return made
@@ -3524,6 +3525,201 @@ for _h in _KCON.get("hidden", []):
     _hm = K1[_h["map"]]
     _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
 MAPS.update({K1_KEYS[_k]: _v for _k, _v in K1.items()})   # (D1-A, D1-B)
+
+
+# ---- D3 part B (paldea-2 12-10, The Indigo Disk; Jordan's cut paldea2/d3/D3A_BLOCKOUT.md, OK'd 12-10): the Terarium
+# walked - Central Plaza (the file's hub + a 150 m ring, open all round into the biomes) and the four biomes (the file's
+# quadrants, a_su0201-04), Chargestone Cavern and Torchlit Labyrinth as cave maps joined at their mouths, the 30 small
+# caves walk-in hollows on their biome. Scarlet's own ground and models in the Terarium's frame (paldea_rom_tools/
+# terarium_import.py, SV_WORLD=su2). Blueberry Academy's rooms (a_sch_2_*) hang off the plaza: the escalators at the
+# Entrance Hall's south end come down to it; the other rooms by the academy map's lift, as Paldea's Academy. People,
+# item balls and hidden items: terarium_content.json; wild Pokemon: dlc_area_data.json (terarium_wild.py).
+T3_KEYS = {"TERARIUM_PLAZA": "TERARIUM_CENTRAL_PLAZA", "SAVANNA_BIOME": "SAVANNA_BIOME", "COASTAL_BIOME": "COASTAL_BIOME",
+           "CANYON_BIOME": "CANYON_BIOME", "POLAR_BIOME": "POLAR_BIOME", "CHARGESTONE_CAVERN": "CHARGESTONE_CAVERN",
+           "TORCHLIT_LABYRINTH": "TORCHLIT_LABYRINTH"}
+T_CAVES = ("CHARGESTONE_CAVERN", "TORCHLIT_LABYRINTH")
+CAVE_MAPS += T_CAVES
+KEYS.update(T3_KEYS)
+OUTSIDE += tuple(T3_KEYS)
+NEW_MAPS += tuple(T3_KEYS)
+T3 = {k: _base(k) for k in T3_KEYS}
+for _k, _m in T3.items():
+    _shut_holes(_k, _m)
+for _k in T_CAVES:
+    T3[_k]["fog3d"] = dict(CAVE_FOG)
+    T3[_k]["theme"] = "cave"
+T3_SEAMS = _seams(T3)
+_pocket_seams(T3)
+T_MOUTHS = _cave_mouths(T_CAVES, [k for k in T3 if k not in T_CAVES], maps=T3)
+
+
+def _cave_close(caves, maps, mouths):
+    """D3-B (Kitakami's D1-B steps, for any set of maps): a cave no mouth reached joined at the nearest ground within
+    12 m and 1 m of its height; then every scrap of cave floor no mouth reaches (or under 10 tiles) shut."""
+    for cv in [c for c in caves if not mouths.get(c)]:
+        h, best = _walk_h(cv), None
+        for ok in [k for k in maps if k not in caves]:
+            oh = _walk_h(ok)
+            near = {}
+            for y, r in enumerate(maps[ok]["art"]):
+                for x, c in enumerate(r):
+                    if c in OPEN:
+                        near.setdefault(_cell(ok, x, y), []).append((x, y))
+            for y, r in enumerate(maps[cv]["art"]):
+                for x, c in enumerate(r):
+                    if c not in OPEN:
+                        continue
+                    cx, cz = _cell(cv, x, y)
+                    for dx in range(-6, 7):
+                        for dz in range(-6, 7):
+                            for ox, oy in near.get((cx + dx, cz + dz), ()):
+                                dh = abs(float(oh[oy, ox]) - float(h[y, x]))
+                                sc = abs(dx) + abs(dz) + dh
+                                if dh <= 1.0 and (best is None or sc < best[0]):
+                                    best = (sc, ok, (ox, oy), (x, y))
+        if best:
+            _mouth(best[1], maps[best[1]], best[2], cv, maps[cv], best[3])
+            mouths[cv] = [(best[1], best[2], best[3])]
+    for k in caves:
+        m = maps[k]
+        art = m["art"]
+        piece = {}
+        for y0, r0 in enumerate(art):
+            for x0, c0 in enumerate(r0):
+                if (x0, y0) in piece or not (c0 in OPEN or c0 in m["exits"]):
+                    continue
+                got, todo = [(x0, y0)], [(x0, y0)]
+                piece[(x0, y0)] = 1
+                while todo:
+                    x, y = todo.pop()
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        n = (x + dx, y + dy)
+                        if (n not in piece and 0 <= n[1] < len(art) and 0 <= n[0] < len(art[0])
+                                and (art[n[1]][n[0]] in OPEN or art[n[1]][n[0]] in m["exits"])):
+                            piece[n] = 1
+                            got.append(n)
+                            todo.append(n)
+                if len(got) < 10 or not any(art[y][x] in m["exits"] for x, y in got):
+                    for x, y in got:
+                        art[y][x] = "c"
+                        m["edge_to"].pop("%d,%d" % (x, y), None)
+        left = {c for r in art for c in r}
+        for ch in [c for c in m["exits"] if c not in left]:
+            del m["exits"][ch]
+
+
+_cave_close(T_CAVES, T3, T_MOUTHS)
+TP = T3["TERARIUM_PLAZA"]
+# The Terarium's Pokemon Centers: the file's counters (pos_talk_kaifuku: the healing machine; pos_talk_waza: the TM machine)
+for _k, _m in T3.items():
+    _seen = set()
+    for _p in GEO[_k].get("points", []):
+        if _p["kind"] != "counter" or (_p["x"], _p["y"]) in _seen:
+            continue
+        _seen.add((_p["x"], _p["y"]))
+        if _p["name"].startswith("pos_talk_kaifuku"):
+            _add(_m, *_spot(_m, _p["x"], _p["y"]), {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
+        elif _p["name"].startswith("pos_talk_waza"):
+            _add(_m, *_spot(_m, _p["x"], _p["y"]), {"text": "Shop", "action": "SHOP", "_look": CLERK})
+
+
+def _bb_door(m, near, most=8):
+    """Blueberry's way down to the plaza (the file gives the plaza no door: placed by its Pokemon Center - on the
+    final-pass list): the shut tile with open ground south of it nearest `near`."""
+    best = None
+    for y in range(max(1, near[1] - most), min(len(m["art"]) - 1, near[1] + most)):
+        for x in range(max(1, near[0] - most), min(len(m["art"][0]) - 1, near[0] + most)):
+            if m["art"][y][x] == "c" and m["art"][y + 1][x] in OPEN and m["art"][y][x - 1] == "c" and m["art"][y][x + 1] == "c":
+                d = abs(x - near[0]) + abs(y - near[1])
+                if best is None or d < best[0]:
+                    best = (d, x, y)
+    return best[1], best[2]
+
+
+BB_DOOR = _bb_door(TP, next((p["x"], p["y"]) for p in GEO["TERARIUM_PLAZA"]["points"] if p["name"] == "pos_talk_kaifuku"))
+_door(TP, *BB_DOOR, "house", "entrance", iter(LETTERS))
+TP["labels"] = {"house": "BLUEBERRY ACADEMY"}
+BB_HALL_END = (47, 205)   # (the Entrance Hall's south end: the escalators' foot, down to the Terarium)
+BB_HALL_LOBBY = (47, 30)   # (the lobby inside the front doors: the academy map's board)
+BB_ROOMS = [("entrance", "BB_ENTRANCE", "Entrance Hall"), ("class_1", "BB_CLASS_1", "Classroom 1-4"),   # (Bulbapedia's
+            ("class_2", "BB_CLASS_2", "Classroom 3-2"), ("cafe", "BB_CAFE", "Cafeteria"),               #  rooms; which
+            ("shop", "BB_SHOP", "School Store"), ("dorm_1", "BB_DORM_1", "Your Dorm Room"),             #  model is which
+            ("dorm_2", "BB_DORM_2", "Carmine's Dorm Room"), ("dorm_3", "BB_DORM_3", "Kieran's Dorm Room"),   # classroom
+            ("club", "BB_CLUB_ROOM", "League Club Room")]                                              #  / dorm: final pass)
+
+
+def _bb_entry(key):
+    if key == "BB_ENTRANCE":
+        return BB_HALL_LOBBY
+    m = GEO[key]
+    x, y = m["entry"]
+    rows = m["rows"]
+    if not (0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] in OPEN):   # (the room's door: its nearest open tile)
+        x, y = min(((xx, yy) for yy, r in enumerate(rows) for xx, c in enumerate(r) if c in OPEN),
+                   key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    return x, y
+
+
+_bb_lift = [[label, rk, *_bb_entry(gk)] for rk, gk, label in BB_ROOMS]
+TP["rooms"] = {}
+for _rk, _gk, _label in BB_ROOMS:
+    _rm = _base(_gk, room=True)
+    if _gk == "BB_ENTRANCE":
+        _rm["art"][BB_HALL_END[1] + 1][BB_HALL_END[0]] = "v"
+        _rm["exits"]["v"] = "OUT:%d,%d" % BB_DOOR
+        _rm["landings"] = [list(BB_HALL_END)]
+    else:
+        _rm["landings"] = [list(_bb_entry(_gk))]
+    _k = _map_board(_rm, _bb_entry(_gk))
+    _rm["signs"] = [["THE ACADEMY'S MAP", "Pick a room to go to."]]
+    _rm["sign_events"] = {_k: {"text": "Academy map", "action": "EVENT", "event": {"lift": _bb_lift, "ask": "WHERE TO?"}}}
+    TP["rooms"][_rk] = _rm
+TP["inside"]["%d,%d" % BB_DOOR] = "entrance"
+TP.setdefault("land", {})["%d,%d" % BB_DOOR] = list(BB_HALL_END)
+BB_HALL = TP["rooms"]["entrance"]
+# The League Club Room's computer (the play-changing upgrades for BP: src/world/blueberry_club.py) on the desk by the
+# north wall; the School Store's clerk (Blueberry's BP counter, battle_points.SHOPS "sv_blueberry") before her counter
+BB_CLUB, BB_STORE, BB_CAFE = TP["rooms"]["club"], TP["rooms"]["shop"], TP["rooms"]["cafe"]
+BB_CLUB["art"][1][5] = "!"
+BB_CLUB["signs"].append(["LEAGUE CLUB COMPUTER", "Send BP to other clubs."])
+BB_CLUB["sign_events"]["5,1"] = {"text": "Club computer", "action": "EVENT", "event": {"world": "blueberry_club", "club_pc": True}}
+_add(BB_STORE, 5, 3, {"text": "School Store", "action": "EVENT", "_look": CLERK,
+                      "event": {"world": "blueberry_club", "bp_shop": "sv_blueberry"}})
+_add(BB_CAFE, 14, 4, _say("Cafeteria Cook", "Cook: Hungry? Eat up - there's always seconds at Blueberry!", _look="sheet:b2_c66.png"))
+
+# The Terarium's trainers (the file's League Club members: one team each - the Terarium comes after The Way Home), on
+# Blueberry's own student sheets (the younger ones 1-2, the older 3-4, picked from their name)
+_TCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "terarium_content.json"), encoding="utf-8"))
+
+
+def _bb_sheet(name, tid):
+    import zlib
+    g = "f" if tid.endswith("_f") or "_f_" in tid else "m"
+    n = (1 if "youth" in tid else 3) + zlib.crc32(name.encode("utf-8")) % 2
+    return "g5_student_blueberry_%s%d" % (g, n)
+
+
+for _t in _TCON["trainers"]:
+    _m = T3[_t["map"]]
+    _x, _y = _spot(_m, _t["x"], _t["y"])
+    _l = _t["lines"]
+    _base_id = _t["id"].rstrip("0123456789").rstrip("_")
+    _add(_m, _x, _y, {"text": _t["name"], "action": "EVENT", "_look": "sheet:%s.png" % _bb_sheet(_t["name"], _base_id),
+                      "event": {"lines": ["%s: %s" % (_t["name"], _l["start"])], "flag": "pd_tr_" + _t["id"], "battle": {
+                          "name": _t["name"], "class": _t["class"], "sprite": _t["sprite"] + ".png", "team": _t["team"],
+                          "levels": _t["levels"], "rewards": {"balls": 1},
+                          "dialogue": {"player_won": ["%s: %s" % (_t["name"], _l["lose"])]}},
+                          "done": ["%s: %s" % (_t["name"], _l["after"])]}})
+    _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
+for _b in _TCON.get("balls", []):
+    _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
+    _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
+    _bm = T3[_b["map"]]
+    _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
+for _h in _TCON.get("hidden", []):
+    _hm = T3[_h["map"]]
+    _hm.setdefault("hidden", {})["%d,%d" % _spot(_hm, _h["x"], _h["y"])] = _h["item"]
+MAPS.update({T3_KEYS[_k]: _v for _k, _v in T3.items()})   # (D3-B)
 
 # Jordan 12-08 (kanto_handoff/standin_sprites/README.md): a basic trainer class with no Paldea art of its own takes
 # Black 2's own class sprite - the b2_c walking sheet and the b2_ battle picture (Unova's class->sheet pairs) - not a

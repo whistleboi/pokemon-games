@@ -44,6 +44,9 @@ def pool_name(story, area_data, name):
     _e = early(story, area_data)
     if _e and name in (_e.get("pools") or {}):
         name = _e["pools"][name]   # (12-09 Paldea: an early pool may have its own per-side pools too - Area Zero before the ending)
+    up = (area_data or {}).get("upgrades")   # (12-10 the Terarium: {"flag", "pools"} - once the flag is set, the upgraded
+    if up and story is not None and (getattr(story, "story_flags", None) or {}).get(up.get("flag")):   # pool (Blueberry's
+        name = (up.get("pools") or {}).get(name, name)                                                 # Club Room upgrades)
     vp = (area_data or {}).get("version_pools")
     if not vp:
         return name
