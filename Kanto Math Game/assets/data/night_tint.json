@@ -1,0 +1,23 @@
+{
+ "_about": "src/world/night_tint.py: while a rule's story flag is set, its outdoor maps draw at night (tint: optional 0-1 multipliers)",
+ "rules": [
+  {
+   "flag": "pd_mochi_night",
+   "maps": [
+    "MOSSUI_TOWN",
+    "KITAKAMI_HALL",
+    "KITAKAMI",
+    "APPLE_HILLS",
+    "KITAKAMI_REVELERS_ROAD",
+    "INFERNAL_PASS",
+    "ONI_MOUNTAIN",
+    "WISTFUL_FIELDS",
+    "MOSSFELL_CONFLUENCE",
+    "FELLHORN_GORGE",
+    "KITAKAMI_PARADISE_BARRENS",
+    "KITAKAMI_TIMELESS_WOODS"
+   ],
+   "_why": "Paldea, the Mochi Mayhem epilogue: one night in Kitakami (region-paldea 12-10)"
+  }
+ ]
+}

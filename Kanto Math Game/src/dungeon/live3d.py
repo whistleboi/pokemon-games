@@ -927,17 +927,21 @@ class Scene:
             sky = (0, 0, 0)
         elif cam.get("sky"):   # (12-06: the camera behind you sees the horizon - the sky past the scene, every region)
             sky = (150, 190, 235)
-        fog = cam.get("fog")
+        night = cam.get("night")   # (12-10, src/world/night_tint.py: a story night - everything but lamps and lit windows
+        fog = cam.get("fog")       #  multiplied by its blue, the sky and any fog too)
+        if night and fog:
+            fog = (tuple(c * k for c, k in zip(fog[0], night)),) + tuple(fog[1:])
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
         elif self.gap and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
-        fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
+        nk = tuple(float(k) for k in night) if night and not fog else (1.0, 1.0, 1.0)   # (fog already took the night)
+        fbo.clear(sky[0] * nk[0] / 255, sky[1] * nk[1] / 255, sky[2] * nk[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
             k = float(np.linalg.norm(np.array(cam["eye"], "f8") - np.array(cam["target"], "f8"))) / max(1e-6, float(self.cam[1]))   # zoom)
             cam = dict(cam, clip=(max(0.3, self.clip[0] * k), max(self.clip[1] * k, self.clip[1])))
         mvp = _mvp(size, cam)
-        prog["tint"].value = (1.0, 1.0, 1.0)
+        prog["tint"].value = tuple(float(k) for k in night) if night else (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
         prog["glowcol"].value = 0
@@ -1016,10 +1020,13 @@ class Scene:
         if getattr(self, "_glass", None):   # (window panes after the solid and the people: they tint what's behind)
             ctx.depth_mask = False
             prog["glass"].value = 1
+            prog["tint"].value = (1.0, 1.0, 1.0)   # (at night the panes stay lit)
             for tex, vao in self._glass:
                 tex.use(0)
                 vao.render()
             prog["glass"].value = 0
+            if night:
+                prog["tint"].value = tuple(float(k) for k in night)
             ctx.depth_mask = True
         mine = [s for s in sprites if you is not None and s[0] is you]
         if mine:   # (you, behind something: only where hidden, drawn faint over it)
@@ -1038,6 +1045,7 @@ class Scene:
         if light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
+            prog["tint"].value = (1.0, 1.0, 1.0)   # (a lamp's glow is never darkened by the night)
             prog["glowcol"].value = self.glow_col
             for tex, vao in light:
                 tex.use(0)
