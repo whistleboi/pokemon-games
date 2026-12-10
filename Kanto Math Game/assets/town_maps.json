@@ -2524205,7 +2524205,7 @@
    "oooooooooooooooooooooooooooooocccccccccccoooooocccccccooosoooooo.ccccccooooooooooossooooooocc........X................cccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooocooooooooooccccccccccoooooocccccccoooosooooo.ccccccoooooooooooossoooooooccc......................ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooocccooooooooocccccccccooooooooccccccoooosooooocccccccooooooooooooosssooooocccc.....................ccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooooocooooooooooocccccoooooooooooooccccooooosooooccccccccooooooccooooossssssocccc.....................ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocooooooooooocccccoooooooooooooccccooooosooooccccccccooooooocooooossssssocccc.....................ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooccooooooooooccccooooooooooooooccccoooooosoocccccccccoooooocooooooooocsssccccccccc...............cccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooocccooooooooooooooooooooooooooooooooooooosoccccccccccoooooooooooooooooooocccccccccc.c...........ccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooccccooooooooooooooooooooooooooooooooooooooccccccccccccooooooooooooooooooocccccccccc............cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2524213,9 +2524213,9 @@
    "oooooooooooooooooooooocooooooooooooooooooooooooooooooooooooooccccccccccccooooooooooooooooooocccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccoooooooooooooooooocccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooocccoooooooooooooooooooooocccccooooooooocccccccccccoooooooooocccoccoooccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooooooooocoooooooooooooooooooooocccccccoooooooccccccccccccooooooooccccccccccocccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooooooooooccooooooooooooooooooooccccccccoooooocccccccccccccocccocccoocccccccoccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ooooooooooooooooooooooooccccoooooooooooooooooooccccccccoooooocccccccccccccocccoooooooccccccocccccc....e...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooocoooooooooooooooooooooocccccccoooooooccccccccccccooooooooocccccccccocccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooccooooooooooooooooooooccccccccoooooocccccccccccccocccooccoocccccccoccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooccccoooooooooooooooooooccccccccoooooocccccccccccccococoooooooccccccocccccc....e...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooocccccccoooooooooooooooocccccccccooooocccccccccccccoccoooooooooccccoocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
@@ -2524997,7 +2524997,225 @@
   },
   "hidden": {
    "60,51": "TOTEM_STICKER"
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      59,
+      32
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_59_32",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      76,
+      87
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_76_87",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      23,
+      45
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_23_45",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      29,
+      61
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_29_61",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      25,
+      38
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_25_38",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      78,
+      77
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_78_77",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      46,
+      80
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_46_80",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      79,
+      86
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_79_86",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      81,
+      85
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_81_85",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      35,
+      35
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_35_35",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      27,
+      77
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_27_77",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      33,
+      83
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    },
+    "look": "prop:sm_r15_rock_33_83",
+    "lines": [
+     "(A rock juts out of the sea.)",
+     "(Sharpedo Jet could smash it!)"
+    ]
+   }
+  ]
  },
  "ALOLA_ROUTE_14": {
   "art": [

@@ -2709,8 +2709,8 @@ class WalkTownState(TownWalkUps, CityState):
             self._draw_ride_silk(screen, ox, oy)
         for _t, _bar in getattr(self, "barred", {}).items():
             _look = str(_bar.get("look") or "person")
-            if _look == "unseen":  # (something invisible in the way: Fortree's Kecleon, till the Devon Scope)
-                continue
+            if _look == "unseen" or _look.startswith("prop:"):  # (something invisible in the way: Fortree's Kecleon, till the Devon
+                continue   # Scope; a 3D model's - the flat picture already shows it)
             if _look.startswith("img:"):  # (a still picture of the real game's own, a tile's size: Mossdeep Gym's blocks)
                 _ic = self.game.__dict__.setdefault("_bar_imgs", {})
                 if _look not in _ic:
@@ -3076,8 +3076,14 @@ class WalkTownState(TownWalkUps, CityState):
                 _hy = min(sc.surfaces(_x, _y) or [h(_x, _y)], key=lambda v: abs(v - _want))
                 sprites.append((_img, (_x + 0.5, _hy, sc.wz(_x, _y) + 0.55), _img.get_height() / 4 / 16 * SS_THING_K))
         flat_bars = []   # (someone or something in the way: a sprite stood in the scene, else drawn over it)
-        for _t, _bar in getattr(self, "barred", {}).items():
+        bar_props = []   # ("prop:<name>": the game's own model, stood in the scene while the bar holds - Route 15's sea
+        for _t, _bar in getattr(self, "barred", {}).items():   # rocks till Sharpedo Jet; its corners in the map's tiles)
             _look = str(_bar.get("look") or "person")
+            if _look.startswith("prop:"):
+                _p = __import__("src.dungeon.live3d", fromlist=["prop"]).prop(self.game, _look[5:])
+                if _p is not None and _look not in {n for n, _q in bar_props}:
+                    bar_props.append((_look, _p))
+                continue
             if _look == "unseen" or _look.startswith("img:"):
                 continue
             _img = self._stand_in_img(_look, _bar) if _look.startswith(("sheet:", "ow:", "mon:", "ribbon:")) else None
@@ -3086,7 +3092,7 @@ class WalkTownState(TownWalkUps, CityState):
                 put(_img, _t[0] + _nx, _t[1] + _ny)
             elif not _look.startswith("ribbon:"):
                 flat_bars.append((_t, _look))
-        sc.props = []
+        sc.props = [(_p, (0.0, 0.0, 0.0), False) for _n, _p in bar_props]
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)

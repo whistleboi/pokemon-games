@@ -144,6 +144,22 @@ print("6) wild Pokemon and music")
 for key, sid in (("ALOLA_ROUTE_16", "559"), ("ALOLA_ROUTE_17", "22"), ("ULAULA_MEADOW", "670")):
     check(_sp[key].get("day_pool_percentages") == key + "_DAY_PERCENTAGES" and sid in _ad.get(key + "_PERCENTAGES", {}),
           f"{key}: Ultra Sun + Ultra Moon's own table ({sid} in it)")
+# Sharpedo Jet's sea rocks (12-09): Ultra Moon's twelve on Route 15, barred till Grimsley's Sharpedo Jet, each its own
+# model (the scene re-exported without them, so a smashed one is gone)
+_rk = [b for b in _r15.get("barred", []) if str(b.get("look", "")).startswith("prop:sm_r15_rock_")]
+check(len(_rk) == 12 and all(b["until"]["condition"] == ["al_ride_sharpedo"] for b in _rk)
+      and all(_os.path.exists("assets/b2_3d/prop_%s.npz" % b["look"][5:]) for b in _rk)
+      and all(_r15["art"][b["tiles"][0][1]][b["tiles"][0][0]] == "o" for b in _rk),
+      "Route 15: twelve sea rocks on the water, barred till Sharpedo Jet, each Ultra Moon's own model")
+story.inventory["LAPRAS_PADDLE"] = 1
+story.story_flags.pop("al_ride_sharpedo", None)
+_st = town("ALOLA_ROUTE_15", (59, 34), None, face=(0, -1))
+_held = (59, 32) in _st.barred and not _st._open((79, 86))
+story.story_flags["al_ride_sharpedo"] = True
+_st = town("ALOLA_ROUTE_15", (59, 34), None, face=(0, -1))
+check(_held and (59, 32) not in _st.barred and _st._open((79, 86)),
+      "a sea rock stops you till Sharpedo Jet; then it's smashed, the channel past the south islands open")
+
 _mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("PO_TOWN") == "nj_t03" and _os.path.exists("assets/music/alola/nj_t03.ogg")
       and _mu["areas"].get("ULAULA_MEADOW") == "nj_r_05", "Po Town's own track; the routes' and meadow's")
