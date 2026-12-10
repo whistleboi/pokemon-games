@@ -244,6 +244,13 @@ for _k, _gk in _SEAK.items():
     _count += len(_things)
     _lost += [(_k, t) for t in _things if not _near((t[0] + _ox, t[1] + _oz))]
 check(_count > 400 and not _lost, f"all {_count} people and hidden items on the Isle and its seas reachable from Armor Station {_lost[:4]}")
+# (12-09: Shield's 57 item balls there, contents from Bulbapedia's area pages; counted in the reach above)
+_iballs = [p for _k in _SEAK for p in _tmj[_k]["people"] if isinstance(p, dict)
+           and str(p.get("flag_condition", "")).startswith("not gl_ioa_ball_")]
+_tmk = json.load(open("assets/tms.json", encoding="utf-8"))
+_odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
+check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
+      f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")
 
 print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
 _field_batch("a_wr0301", 3, 1, least=3000)
