@@ -2728169,7 +2728169,7 @@
    {
     "text": "Zahira",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Zahira: If you can beat me, I'll tell you a cool secret!"
@@ -2732665,7 +2732665,7 @@
    {
     "text": "Carlota",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Carlota: Perfect timing! You wanted to challenge me to a Pokemon battle, right?"
@@ -2742388,7 +2742388,7 @@
    {
     "text": "Raul",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m3",
     "event": {
      "lines": [
       "Raul: I collected a ton of materials Pokemon dropped. Now I think I'll start collecting some prize money!"
@@ -2742613,7 +2742613,7 @@
    {
     "text": "Alessandro",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Alessandro: Could I catch the Pokemon you trained? Pleeease, could I?"
@@ -2743087,7 +2743087,7 @@
    {
     "text": "Manuel",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m3",
     "event": {
      "lines": [
       "Manuel: Check me out—I'm 60 and still kickin'! I'm even off to take on a Gym!"
@@ -2743766,7 +2743766,7 @@
    {
     "text": "Noa",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Noa: I can't believe I forgot to buy ingredients! Maybe a rumble will calm my rumbling tummy!"
@@ -2744757,7 +2744757,7 @@
    {
     "text": "Carlos",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Carlos: You go to the academy too, right? Let's pool our knowledge and trade tips...after we battle!"
@@ -2750649,7 +2750649,7 @@
    {
     "text": "Clara",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Clara: I've got Pokemon of a bunch of different types, so we can have a well-balanced battle!"
@@ -2751507,7 +2751507,7 @@
    {
     "text": "Amaia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Amaia: Yaaay! You came! So, wanna baddle?"
@@ -2751636,7 +2751636,7 @@
    {
     "text": "Nora",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Nora: Hey! Guess who my favorite teacher at the academy is?"
@@ -2751781,7 +2751781,7 @@
    {
     "text": "Cristina",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Cristina: I'm doing the Treasure Hunt, too. And no fresh- faced kid is gonna beat me!"
@@ -2751816,7 +2751816,7 @@
    {
     "text": "Benjamin",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Benjamin: Suddenly, from the bushes... BOO!!! Ha! Bet you never saw that coming!"
@@ -2752513,7 +2752513,7 @@
    {
     "text": "Miguel",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Miguel: Have you been to the Artazon Gym? I sure have!"
@@ -2752718,7 +2752718,7 @@
    {
     "text": "Rayan",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Rayan: For now...let's battle!"
@@ -2753248,7 +2753248,7 @@
    {
     "text": "Martina",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Martina: Hey, new kid! I know what's up around here. Lemme take a look at your Pokemon for ya!"
@@ -2758116,7 +2758116,7 @@
    {
     "text": "Axel",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Axel: I can't stop wondering what's behind that weird door, or lid, or cover, or whatever it was... Maybe a battle will take my mind off it!"
@@ -2766160,7 +2766160,7 @@
    {
     "text": "Pascal",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Pascal: Is it me, or are the Pokemon around here way too strong? We should probably turn back, huh?"
@@ -2766548,7 +2766548,7 @@
    {
     "text": "Patricia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Patricia: I love filling in my Pokedex! Don't you?"
@@ -2766992,7 +2766992,7 @@
    {
     "text": "Isona",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Isona: I wanna see the cute li'l Pokemon you've got with you!"
@@ -2767115,7 +2767115,7 @@
    {
     "text": "Marc",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Marc: I know where there's treasure! Maaaybe I'll tell you...if you can beat me!"
@@ -2772227,7 +2772227,7 @@
    {
     "text": "Lorena",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Lorena: I forgot to do my homework! If I win, you gotta let me copy yours!"
@@ -2772784,7 +2772784,7 @@
    {
     "text": "Rodrigo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Rodrigo: I have a classmate whose mom is a famous professor!"
@@ -2772851,7 +2772851,7 @@
    {
     "text": "Alain",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Alain: Teach me! Teach me the feeling of defeat!"
@@ -2773205,7 +2773205,7 @@
    {
     "text": "Elia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Elia: It doesn't matter how old you are if your Pokemon are strong."
@@ -2774162,7 +2774162,7 @@
    {
     "text": "Vega",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Vega: Do you like studying in the classroom? Or do you like adventuring in the wild?"
@@ -2774818,7 +2774818,7 @@
    {
     "text": "Adriana",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Adriana: Oh, you're from Cabo Poco? I'm from Montenevera!"
@@ -2780766,7 +2780766,7 @@
    {
     "text": "Alfredo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Alfredo: That barricade over there is part of a Team Star base. Team Star is trouble, so battle me instead!"
@@ -2781121,7 +2781121,7 @@
    {
     "text": "Isabel",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Isabel: I've always dreamed of seeing a desert with my own eyes."
@@ -2781793,7 +2781793,7 @@
    {
     "text": "Nuria",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Nuria: I want a lovely prize! Let's battle!"
@@ -2781983,7 +2781983,7 @@
    {
     "text": "Yasmin",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Yasmin: I'm tryin'a find a widdle Pokemon carryin' a coin!"
@@ -2782440,7 +2782440,7 @@
    {
     "text": "Maya",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Maya: I wonder where the shrine is that has the \"Ruin Us\" Pokemon sealed inside?"
@@ -2787442,7 +2787442,7 @@
    {
     "text": "Enrique",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Enrique: I want to get to the peak, but I can't even get close."
@@ -2787835,7 +2787835,7 @@
    {
     "text": "Elena",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Elena: Wind power is big here in Area One of the West Province."
@@ -2788241,7 +2788241,7 @@
    {
     "text": "Aroa",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Aroa: Have you ever seen one of those pillars of light? You can spot them even from far away!"
@@ -2788307,7 +2788307,7 @@
    {
     "text": "Neizan",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Neizan: Area One of the West Province has a lotta wind! Whoosh whoosh whoooooosh!"
@@ -2788441,7 +2788441,7 @@
    {
     "text": "Yeray",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Yeray: I've seen you around school! You're that new transfer student, aren't you?"
@@ -2788821,7 +2788821,7 @@
    {
     "text": "Maren",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Maren: Hey! I started out from the west gate of Mesagoza!"
@@ -2789047,7 +2789047,7 @@
    {
     "text": "Leo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Leo: The area up ahead is dangerous! The Pokemon there are suuuper strong!"
@@ -2793124,7 +2793124,7 @@
        "Iono: Bzzt! That's not him. Look again!"
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m1",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2793287,7 +2793287,7 @@
        "Iono: Not him! Mr. Walksabout's still hiding somewhere close."
       ]
      },
-     "_look": "sheet:b2_c15.png",
+     "_look": "sheet:@student_f1",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2793341,7 +2793341,7 @@
        "Iono: Nope, wrong person! Chat's laughing at you!"
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m1",
      "no_tag": true,
      "condition": [
       "pd_walksabout_2",
@@ -2799159,7 +2799159,7 @@
    {
     "text": "Mercedes",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Mercedes: I saw you at the school, talking so familiarly with Director Clavell!"
@@ -2799288,7 +2799288,7 @@
    {
     "text": "Jorge",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Jorge: The map app in my phone keeps spinning! Make it stop!"
@@ -2799867,7 +2799867,7 @@
    {
     "text": "Valentin",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Valentin: I just can't decide! What do you think? Should I go to Artazon to experience real art? Or Levincia for big-city thrills?"
@@ -2800236,7 +2800236,7 @@
    {
     "text": "Xavier",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Xavier: I'll show you! I'm tenacious, and I'll stick it out no matter how hard the battle gets!"
@@ -2800321,7 +2800321,7 @@
    {
     "text": "Petra",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Petra: Did you know Team Star's Fire crew has a base near here?"
@@ -2801191,7 +2801191,7 @@
    {
     "text": "Felix",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Felix: Sunflora flood the floral fiefdom in formation! Sunflora flood the floral fiefdom in formation! I made up my own tongue twister!"
@@ -2808627,7 +2808627,7 @@
    {
     "text": "Rosario",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Rosario: Astounding! You have a Tera Orb, do you?"
@@ -2808782,7 +2808782,7 @@
    {
     "text": "Ramon",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Ramon: Wahaha! I'm out here enjoying my youth on my Treasure Hunt!"
@@ -2808937,7 +2808937,7 @@
    {
     "text": "Anas",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Anas: I wanna be number one! I'm gonna be the strongest!"
@@ -2809157,7 +2809157,7 @@
    {
     "text": "Monica",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Monica: My Pokemon! And your Pokemon! What's so different about them?!"
@@ -2809210,7 +2809210,7 @@
    {
     "text": "Beatriz",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Beatriz: It's just no good! I...I can't control my power!"
@@ -2809243,7 +2809243,7 @@
    {
     "text": "Lina",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Lina: Y'know what? I wanna become real strong. Jus' like Missy Nemona is!"
@@ -2815513,7 +2815513,7 @@
    {
     "text": "Esther",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Esther: There's so much sand around here, my mouth's getting all gritty..."
@@ -2815962,7 +2815962,7 @@
    {
     "text": "Judith",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Judith: If I beat you, I'm gonna tell my crush how I feel!"
@@ -2816281,7 +2816281,7 @@
    {
     "text": "Veronica",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Veronica: Tagtree Thicket up ahead isn't safe—you'll run into a bunch of delinquents."
@@ -2816542,7 +2816542,7 @@
    {
     "text": "Gerard",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Gerard: I calculated it all, and I knew the likelihood you'd come talk to me was 100 percent!"
@@ -2817116,7 +2817116,7 @@
    {
     "text": "Ernesto",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Ernesto: Oh ho ho! You bought it—my fake out, that is! Now it's battle time!"
@@ -2817380,7 +2817380,7 @@
    {
     "text": "Lea",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Lea: Oh my gosh, I saw something amazing! Wanna know what it was?"
@@ -2817493,7 +2817493,7 @@
    {
     "text": "Lorenzo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Lorenzo: Seems rough and rugged places like this attract a lot of hardy Pokemon, huh?"
@@ -2818041,7 +2818041,7 @@
    {
     "text": "Aitana",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Aitana: Hey! Don't you think I'm awful cute?"
@@ -2827437,7 +2827437,7 @@
        "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors."
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m1",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2827445,7 +2827445,7 @@
     {
      "text": "Youssef",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m1",
      "event": {
       "flag": "pd_youssef",
       "heal": true,
@@ -2827492,7 +2827492,7 @@
        "Youssef: Atticus... I hope he's okay."
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m1",
      "condition": [
       "pd_youssef"
      ]
@@ -2828798,7 +2828798,7 @@
    {
     "text": "Luis",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m3",
     "event": {
      "lines": [
       "Luis: I've got twenty years of studies at the academy under my belt!"
@@ -2828898,7 +2828898,7 @@
    {
     "text": "Raquel",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Raquel: How about a nice Pokemon battle? I've got some spare time and I'd like to do something fun!"
@@ -2829316,7 +2829316,7 @@
    {
     "text": "Ismael",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Ismael: What d'you think will happen if sand gets into my shoes?"
@@ -2829934,7 +2829934,7 @@
    {
     "text": "Belen",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Belen: What is youth, though? Do you have an answer?"
@@ -2834059,7 +2834059,7 @@
    {
     "text": "Abril",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Abril: Let's have a battle out here surrounded by all this soothing nature!"
@@ -2834329,7 +2834329,7 @@
    {
     "text": "Aurora",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Aurora: Heeelp! My hand throws Poke Balls all on its own!"
@@ -2835551,7 +2835551,7 @@
    {
     "text": "Yassin",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Yassin: Hey! What does Casseroya mean? That's all I can think about recently!"
@@ -2839523,7 +2839523,7 @@
    {
     "text": "Unai",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Unai: Hey, aren't you a student?! You should be at school!"
@@ -2839945,7 +2839945,7 @@
    {
     "text": "Malak",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Malak: Do you know why these trees have so many colors on them?"
@@ -2840927,7 +2840927,7 @@
        "Gisela: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "condition": [
       "not:pd_larry_signup"
      ]
@@ -2840935,7 +2840935,7 @@
     {
      "text": "Gisela",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "event": {
       "flag": "pd_larry_hint_2",
       "heal": true,
@@ -2840979,7 +2840979,7 @@
        "Gisela: Good luck with Larry!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "condition": [
       "pd_larry_hint_2"
      ]
@@ -2841130,7 +2841130,7 @@
        "Adara: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "condition": [
       "not:pd_larry_signup"
      ]
@@ -2841138,7 +2841138,7 @@
     {
      "text": "Adara",
      "action": "EVENT",
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "event": {
       "flag": "pd_larry_hint_3",
       "heal": true,
@@ -2841184,7 +2841184,7 @@
        "Adara: Good luck with Larry!"
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:@student_f2",
      "condition": [
       "pd_larry_hint_3"
      ]
@@ -2841461,7 +2841461,7 @@
        "Santiago: I'm after Larry's secret menu. Sign up at the Gym and you can hunt too!"
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m4",
      "condition": [
       "not:pd_larry_signup"
      ]
@@ -2841469,7 +2841469,7 @@
     {
      "text": "Santiago",
      "action": "EVENT",
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m4",
      "event": {
       "flag": "pd_larry_hint_1",
       "heal": true,
@@ -2841514,7 +2841514,7 @@
        "Santiago: Good luck with Larry!"
       ]
      },
-     "_look": "sheet:b2_c13.png",
+     "_look": "sheet:@student_m4",
      "condition": [
       "pd_larry_hint_1"
      ]
@@ -2845685,7 +2845685,7 @@
    {
     "text": "Sandra",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f4",
     "event": {
      "lines": [
       "Sandra: I traveled a long way to get here so I could try my hand at the Snow Slope Run."
@@ -2845814,7 +2845814,7 @@
    {
     "text": "Triana",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Triana: Paldea has all sorts of different climates, depending on where you go!"
@@ -2846204,7 +2846204,7 @@
    {
     "text": "Mihai",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Mihai: I was born up north, so I get excited when I come to cold places like this."
@@ -2846401,7 +2846401,7 @@
    {
     "text": "Teo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Teo: Your Pokemon seem really strong! I wanna battle them!"
@@ -2848408,7 +2848408,7 @@
    {
     "text": "Vidal",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Vidal: If you can defeat me, I'll tell you the academy's big secret!"
@@ -2849036,7 +2849036,7 @@
    {
     "text": "Emilio",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Emilio: Medali's famous Treasure Eatery gets a one-star review from me!"
@@ -2849995,7 +2849995,7 @@
    {
     "text": "Coral",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Coral: My Pokemon is obviously the cutest, but my friends just don't get it!"
@@ -2855654,7 +2855654,7 @@
    {
     "text": "Alma",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Alma: It's kind of embarrassing bumping into your schoolmates outside of school, huh?"
@@ -2855897,7 +2855897,7 @@
    {
     "text": "Jana",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Jana: Hikers are great! So strong and free and cool!"
@@ -2856433,7 +2856433,7 @@
    {
     "text": "Mark",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Mark: ACHOOOOOOOOO!!! Um... That was my battle cry!"
@@ -2856694,7 +2856694,7 @@
    {
     "text": "Silvia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Silvia: Grusha used to be a pro snowboarder, you know. I came here to meet him, but now I'm lost!"
@@ -2856743,7 +2856743,7 @@
    {
     "text": "Abraham",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m3",
     "event": {
      "lines": [
       "Abraham: My protective layer of fat keeps me nice and toasty even out in the cold!"
@@ -2856823,7 +2856823,7 @@
    {
     "text": "Max",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Max: YODEL-AY-HEE-HOOO! Wah! Who are you?!"
@@ -2857792,7 +2857792,7 @@
    {
     "text": "Denis",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Denis: I'll take an awesome video of this battle with my camera app! It's gonna blow up everyone's feeds!"
@@ -2865831,7 +2865831,7 @@
    {
     "text": "Yolanda",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Yolanda: Treasure hunting is so much fun! And it'll be even more fun when I beat you!"
@@ -2865914,7 +2865914,7 @@
    {
     "text": "Alexis",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m4",
     "event": {
      "lines": [
       "Alexis: Wouldja be so kind as to battle me? As, like, celebration for reaching Alfornada?"
@@ -2866110,7 +2866110,7 @@
    {
     "text": "Eloisa",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Eloisa: Pokemon types are so complicated, don't you think?"
@@ -2866792,7 +2866792,7 @@
    {
     "text": "Paul",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Paul: ...Let's battle."
@@ -2867024,7 +2867024,7 @@
    {
     "text": "Andres",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Andres: One! Two! One! Two! I trained using the torturously long staircase in front of the school!"
@@ -2867125,7 +2867125,7 @@
    {
     "text": "Alan",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Alan: I wanna get a selfie of me beating you with this gorgeous view as a backdrop!"
@@ -2870421,7 +2870421,7 @@
    {
     "text": "Jimena",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Jimena: My boyfriend and I came here for a picnic, but I guess I've got some free time to battle you!"
@@ -2870568,7 +2870568,7 @@
    {
     "text": "Stefan",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Stefan: I came here for a picnic with my girlfriend! I'm so nervous! Help me calm my nerves!"
@@ -2873674,7 +2873674,7 @@
    {
     "text": "Ana Maria",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Ana Maria: You young'uns call that flashy sport pro wrestling, right? Is it popular among your set these days?"
@@ -2873933,7 +2873933,7 @@
    {
     "text": "Ali",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Ali: Gosh, I feel like a buffoon! I thought the thing I saw was just a mushroom, but it was ALIVE!"
@@ -2878782,7 +2878782,7 @@
    {
     "text": "Eduardo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Eduardo: It was such a shame, what happened to Grusha. That accident ruined his snowboarding career!"
@@ -2878898,7 +2878898,7 @@
    {
     "text": "Valeria",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Valeria: That's right...I'm totally lost!"
@@ -2883547,7 +2883547,7 @@
    {
     "text": "Natalia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f3",
     "event": {
      "lines": [
       "Natalia: I spent too long crouched down sneaking through the tall grass—now my back is killing me!"
@@ -2885596,7 +2885596,7 @@
    {
     "text": "Dolores",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Dolores: I'm traveling the expanse of Paldea in search of the greatest view of all."
@@ -2886676,7 +2886676,7 @@
    {
     "text": "Jose",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Jose: Hoooh! Haaah! Hoooh! Haaah! Yes, the air out here truly is fine! Breathe deep!"
@@ -2887165,7 +2887165,7 @@
    {
     "text": "Aimar",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Aimar: I don't know how to describe it, but it's...like... man, that Pokemon I saw! It looked delicious!"
@@ -2887918,7 +2887918,7 @@
    {
     "text": "Vicente",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m3",
     "event": {
      "lines": [
       "Vicente: The ice cream vendor at Medali was selling something mighty strange."
@@ -2888184,7 +2888184,7 @@
    {
     "text": "Maria",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Maria: A battle is unavoidable when two Trainers meet!"
@@ -2888219,7 +2888219,7 @@
    {
     "text": "Ricardo",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m2",
     "event": {
      "lines": [
       "Ricardo: Hey! Do you know... Do you know how strong I am?!"
@@ -2888286,7 +2888286,7 @@
    {
     "text": "Leandro",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Leandro: Have you heard of the superpopular streamer named Iono?"
@@ -2893489,7 +2893489,7 @@
    {
     "text": "Victoria",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f1",
     "event": {
      "lines": [
       "Victoria: Apparently this one earl thought up sandwiches because he wanted to be able to eat while keeping a hand free to play games!"
@@ -2895061,7 +2895061,7 @@
    {
     "text": "Naia",
     "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
+    "_look": "sheet:@student_f2",
     "event": {
      "lines": [
       "Naia: So ridiculous! I was doing the Snow Slope Run on Glaseado Mountain and ended up...here! Where the heck is \"here\" anyway?!"
@@ -2895094,7 +2895094,7 @@
    {
     "text": "Aleix",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Aleix: One of Team Star's bases is off to the east of here. So scary!"
@@ -2895158,7 +2895158,7 @@
    {
     "text": "Pedro",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Pedro: You've come a good long way since setting out from the academy, haven't you?"
@@ -2897758,7 +2897758,7 @@
    {
     "text": "Jaxon",
     "action": "EVENT",
-    "_look": "sheet:b2_c13.png",
+    "_look": "sheet:@student_m1",
     "event": {
      "lines": [
       "Jaxon: I'm makin' my way to the Pokemon League! Let's battle to mark the occasion!"
