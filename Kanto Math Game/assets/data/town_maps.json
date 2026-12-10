@@ -2767995,7 +2767995,7 @@
      "cccccccccccccc...cc......................................................cc...cccccccccccccc",
      "ccccccccccccccc..c........................................................c..ccccccccccccccc",
      "ccccccccccccccc...c......................................................c...ccccccccccccccc",
-     "cccccccccccccccc..c.................................N....................c..cccccccccccccccc",
+     "cccccccccccccccc..c.........................N.......N.......N............c..cccccccccccccccc",
      "cccccccccccccccc...c....................................................c...cccccccccccccccc",
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
@@ -2768045,6 +2768045,34 @@
      ],
      [
       {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "_look": "sheet:b2_c52.png",
+       "color": "RED",
+       "condition": [
+        "pd_kt_done",
+        "beat_paldea_champion",
+        "not:pd_bb_flown"
+       ],
+       "event": {
+        "world": "blueberry_story",
+        "fly": "BLUEBERRY",
+        "land": [
+         "entrance",
+         47,
+         33
+        ],
+        "flag": "pd_bb_flown",
+        "lines": [
+         "Cyrano: Ah, you must be the student Director Clavell told me about! I'm Cyrano, director of Blueberry Academy.",
+         "Cyrano: You've been chosen as our exchange student, yeah? Blueberry's out in the sea off Unova - a school that loves battling!",
+         "Cyrano: My plane's waiting. Shall we go?"
+        ]
+       }
+      }
+     ],
+     [
+      {
        "text": "Briar",
        "action": "EVENT",
        "_look": "sheet:g5_briar.png",
@@ -2768087,7 +2768115,27 @@
         ]
        }
       }
-     ]
+     ],
+     {
+      "text": "Exchange Desk",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "condition": [
+       "pd_bb_flown"
+      ],
+      "event": {
+       "world": "blueberry_story",
+       "fly": "BLUEBERRY",
+       "land": [
+        "entrance",
+        47,
+        33
+       ],
+       "lines": [
+        "Clerk: Off to Blueberry Academy? The exchange plane's ready when you are."
+       ]
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -3001223,7 +3001271,7 @@
    "cccv..cc..............oooooo......oooco...........ccccccc..........c........................cc..N.c...c......ccc.............................c..........cccc",
    "cccv.ccc..............oooooo......oooo.............c..cc........./.c........................ccc..c...c.......ccc.cc........................c.............ccc",
    "cccv.................oooooo......ooooo.................c.........cc..........................cccc...ccc......cccccc......................................ccc",
-   "cccv................oooooo.......oooo................c.c......................................cc...c.c......ccccccc.....................................^ccc",
+   "cccv................oooooo.......oooo................c.c...........................N.N........cc...c.c......ccccccc.....................................^ccc",
    "cccv...............ooooooo....ooooooo...............c..c..............cc.......................c..c..c......ccc..cc...........c.....cc..................^ccc",
    "cccv..............oooooooooooooooooo...............c.................cc..........................c....c...c.///.............cccc....c...................^ccc",
    "cccv..............oooooooooooooooooo............N.cc..N...............................c.......cccc.....ccc.................ccccc........................^ccc",
@@ -3001355,6 +3001403,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Yun Hee: I guess it's a bit too private—I'm clearly out of practice for battle!"
@@ -3001478,6 +3001527,103 @@
      "flag": "pd_tr_terarium_plaza_22"
     }
    },
+   [
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:g5_carmine.png",
+     "color": "RED",
+     "condition": [
+      "pd_bb_class1",
+      "not:pd_bb_carmine1"
+     ],
+     "event": {
+      "lines": [
+       "Carmine: There you are! Somebody said a Paldean exchange student showed up - I knew it'd be you.",
+       "Carmine: So, you've learned how we battle here? Two at once. Let's see it!"
+      ],
+      "flag": "pd_bb_carmine1",
+      "heal": true,
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        262,
+        733,
+        560,
+        1013
+       ],
+       "levels": [
+        74,
+        74,
+        74,
+        75
+       ],
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ugh! You're even better than in Kitakami.",
+         "Drayton: Whoa, nice. Hey, new kid - you got a sec?"
+        ]
+       },
+       "is_boss_battle": true,
+       "held": [
+        null,
+        null,
+        null,
+        "OCCA_BERRY"
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        "GRASS"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Drayton's... a lot. But go see what he wants."
+      ]
+     },
+     "_look": "sheet:g5_carmine.png",
+     "condition": [
+      "pd_bb_carmine1",
+      "not:pd_bb_club"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Drayton",
+     "action": "EVENT",
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_carmine1",
+      "not:pd_bb_club"
+     ],
+     "event": {
+      "lines": [
+       "Drayton: Name's Drayton. That battle was something else. You're joining the League Club - I already put your name down.",
+       "Drayton: Clubhouse is this way. Come on."
+      ],
+      "travel": "TERARIUM_CENTRAL_PLAZA",
+      "land": [
+       "club",
+       18,
+       17
+      ]
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3001836,6 +3001982,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Sophie: I guess you had a thing or two to show me..."
@@ -3001871,6 +3002018,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Harry: W-wait! Aren't you supposed to be new to this?!"
@@ -3002914,13 +3003062,13 @@
      "ccccccccccccccc...........c........................................c...........ccccccccccccccc",
      "ccccccccccccccc..........cc........................................cc..........ccccccccccccccc",
      "ccccccccccccccc..........c..........................................c..........ccccccccccccccc",
-     "ccccccccccccccc.........cc.....................!....................cc.........ccccccccccccccc",
+     "ccccccccccccccc.........cc.............N.......!.......N............cc.........ccccccccccccccc",
      "ccccccccccccccc.........cc..........................................cc.........ccccccccccccccc",
      "cccccccccccccccc........c............................................c........cccccccccccccccc",
-     "cccccccccccccccc........c............................................c........cccccccccccccccc",
+     "cccccccccccccccc........c....................N.......................c........cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
-     "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
+     "cccccccccccccccc.......cc.........................N..................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
@@ -3003115,7 +3003263,157 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Front Desk",
+       "action": "EVENT",
+       "_look": "sheet:b2_c79.png",
+       "condition": [
+        "pd_bb_cafe",
+        "not:pd_bb_registered"
+       ],
+       "event": {
+        "lines": [
+         "Clerk: Signing up for the League Club? Name, class... there. You're on the BB League's rankings!",
+         "Kieran: ...So you came all the way out here.",
+         "Kieran: I'm the Champion now. Beat the Elite Four if you want to battle me. I'll be waiting.",
+         "Drayton: Heh. Each of the Elite Four sets a trial first - you pay BP at their biome's plaza to take it.",
+         "Drayton: No BP? Blueberry Quests earn it. Off you go, Champ-to-be."
+        ],
+        "flag": "pd_bb_registered"
+       }
+      },
+      {
+       "text": "Front Desk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clerk: You're signed up for the League Club. The BB League's rankings are on the boards."
+        ]
+       },
+       "_look": "sheet:b2_c79.png",
+       "condition": [
+        "pd_bb_registered"
+       ]
+      }
+     ],
+     {
+      "text": "Exchange Desk",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "condition": [
+       "pd_bb_lacey1"
+      ],
+      "event": {
+       "world": "blueberry_story",
+       "fly": "PALDEA",
+       "land": [
+        "entrance",
+        47,
+        50
+       ],
+       "lines": [
+        "Clerk: Heading back to Paldea? The exchange plane's ready."
+       ]
+      }
+     },
+     [
+      {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"
+        ]
+       },
+       "_look": "sheet:b2_c52.png",
+       "condition": [
+        "pd_bb_lacey1",
+        "not:pd_bb_terarium"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Lacey",
+       "action": "EVENT",
+       "_look": "sheet:g5_student_blueberry_f3.png",
+       "condition": [
+        "pd_bb_lacey1_on",
+        "not:pd_bb_lacey1"
+       ],
+       "event": {
+        "lines": [
+         "Lacey: Ready for your welcome battle? Two Pokemon each!"
+        ],
+        "flag": "pd_bb_lacey1",
+        "heal": true,
+        "battle": {
+         "name": "Lacey",
+         "class": "BB_ELITE_FOUR",
+         "sprite": "lacey.png",
+         "team": [
+          311,
+          312,
+          530
+         ],
+         "levels": [
+          70,
+          70,
+          72
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Lacey: Full marks! You really are as good as they say.",
+           "Lacey: Two Pokemon each, all at once - that's how we battle at Blueberry. You'll get used to it!"
+          ],
+          "player_lost": [
+           "Lacey: A fail this time! Doubles take practice - try again!"
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "DISCHARGE",
+           "ALLURING-VOICE",
+           "GRASS-KNOT"
+          ],
+          [
+           "HELPING-HAND",
+           "DISCHARGE",
+           "SWIFT"
+          ],
+          [
+           "HIGH-HORSEPOWER",
+           "X-SCISSOR",
+           "ROCK-SLIDE",
+           "IRON-HEAD"
+          ]
+         ],
+         "double": true
+        }
+       }
+      },
+      {
+       "text": "Lacey",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lacey: The Terarium's down the escalators at the end of the hall. Our class is in the Coastal Biome - don't be late!"
+        ]
+       },
+       "_look": "sheet:g5_student_blueberry_f3.png",
+       "condition": [
+        "pd_bb_lacey1",
+        "not:pd_bb_class1"
+       ]
+      }
+     ]
+    ],
     "edge_to": {},
     "theme": "room",
     "landings": [
@@ -3003188,7 +3003486,96 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_bb_flown",
+       "not:pd_bb_lacey1_on"
+      ],
+      "flag": "pd_bb_lacey1_on",
+      "cast": [
+       {
+        "sheet": "sheet:b2_c52.png",
+        "from": [
+         45,
+         34
+        ],
+        "to": "player",
+        "lines": [
+         "Cyrano: Welcome to Blueberry Academy! Most of it's under the sea - you'll see.",
+         "Cyrano: Lacey! You're one of our Elite Four. Show our new student around, yeah?"
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "sheet:g5_student_blueberry_f3.png",
+        "from": [
+         50,
+         37
+        ],
+        "to": "player",
+        "lines": [
+         "Lacey: Me? ...Fine. I'm Lacey, second year. Rules are rules: a new student gets a welcome battle!",
+         "Lacey: At Blueberry we battle in doubles. Ready? Let's play fair!"
+        ],
+        "stay": true,
+        "event": {
+         "flag": "pd_bb_lacey1",
+         "heal": true,
+         "battle": {
+          "name": "Lacey",
+          "class": "BB_ELITE_FOUR",
+          "sprite": "lacey.png",
+          "team": [
+           311,
+           312,
+           530
+          ],
+          "levels": [
+           70,
+           70,
+           72
+          ],
+          "rewards": {
+           "balls": 6
+          },
+          "dialogue": {
+           "player_won": [
+            "Lacey: Full marks! You really are as good as they say.",
+            "Lacey: Two Pokemon each, all at once - that's how we battle at Blueberry. You'll get used to it!"
+           ],
+           "player_lost": [
+            "Lacey: A fail this time! Doubles take practice - try again!"
+           ]
+          },
+          "is_boss_battle": true,
+          "team_moves": [
+           [
+            "DISCHARGE",
+            "ALLURING-VOICE",
+            "GRASS-KNOT"
+           ],
+           [
+            "HELPING-HAND",
+            "DISCHARGE",
+            "SWIFT"
+           ],
+           [
+            "HIGH-HORSEPOWER",
+            "X-SCISSOR",
+            "ROCK-SLIDE",
+            "IRON-HEAD"
+           ]
+          ],
+          "double": true
+         }
+        }
+       }
+      ]
+     }
+    ]
    },
    "class_1": {
     "art": [
@@ -3003429,7 +3003816,7 @@
      "c.......c..cc..c.c..cc",
      "c.cccc.ccc..c..c..c.cc",
      "c.cccc.ccc..c..c..c.cc",
-     "c.cccc.ccc..c..c..c.cc",
+     "c.ccccNccc..c..c..c.cc",
      "c.cccc.ccc..c..c..c.cc",
      "c.cccc.cccc.c..c.cc.cc",
      "c.c....ccccc....c...cc",
@@ -3003468,7 +3003855,51 @@
        ]
       },
       "_look": "sheet:b2_c66.png"
-     }
+     },
+     [
+      {
+       "text": "Drayton",
+       "action": "EVENT",
+       "_look": "sheet:g5_student_blueberry_m4.png",
+       "condition": [
+        "pd_bb_dorm",
+        "not:pd_bb_cafe"
+       ],
+       "event": {
+        "lines": [
+         "Drayton: Yo. Meet the BB League's Elite Four - Crispin, Amarys, Lacey, and me.",
+         "Crispin: Fire it up! A new challenger!",
+         "Amarys: ...Hello.",
+         "Drayton: The League Club votes on whether an exchange student can join. And the Champion gets the last word.",
+         "Kieran: ...",
+         "Carmine: Kieran?! You're the Champion?",
+         "Kieran: Let them join. Then I'll beat them in front of everyone.",
+         "Drayton: That's a yes! Go sign up at the front desk."
+        ],
+        "flag": "pd_bb_cafe",
+        "travel": "TERARIUM_CENTRAL_PLAZA",
+        "land": [
+         "entrance",
+         40,
+         32
+        ]
+       }
+      },
+      {
+       "text": "Drayton",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Drayton: Front desk, in the Entrance Hall. Go on."
+        ]
+       },
+       "_look": "sheet:g5_student_blueberry_m4.png",
+       "condition": [
+        "pd_bb_cafe",
+        "not:pd_bb_registered"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room",
@@ -3003776,7 +3004207,32 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_bb_club",
+       "not:pd_bb_dorm"
+      ],
+      "flag": "pd_bb_dorm",
+      "cast": [
+       {
+        "sheet": "sheet:g5_carmine.png",
+        "from": [
+         11,
+         11
+        ],
+        "to": "player",
+        "lines": [
+         "Carmine: Knock knock! ...So this is your room. Nice.",
+         "Carmine: Listen. Drayton's up to something, and Kieran... Kieran's not like he was in Kitakami. He doesn't even talk to me.",
+         "Carmine: Drayton wants you in the Cafeteria. I'll come too."
+        ]
+       }
+      ]
+     }
+    ]
    },
    "dorm_2": {
     "art": [
@@ -3004138,7 +3004594,48 @@
        "club_pc": true
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_bb_carmine1",
+       "not:pd_bb_club"
+      ],
+      "flag": "pd_bb_club",
+      "cast": [
+       {
+        "sheet": "sheet:g5_student_blueberry_m4.png",
+        "from": [
+         19,
+         15
+        ],
+        "to": [
+         19,
+         15
+        ],
+        "lines": [
+         "Drayton: Welcome to the League Club Room. We run the BB League from here.",
+         "Drayton: At Blueberry it's all BP - Blueberry Points. You earn them, then spend them or send them to other clubs on that computer.",
+         "Drayton: Here's a coupon to get you started. I sent most of it to the Baseball Club for you... what's left is yours.",
+         "Drayton: And take this. A Catching Charm - for, uh, catching. Later!"
+        ],
+        "event": {
+         "world": "blueberry_story",
+         "bp": 50,
+         "gift_item": {
+          "CATCHING_CHARM": 1
+         }
+        }
+       }
+      ],
+      "room": [
+       "dorm_1",
+       11,
+       10
+      ]
+     }
+    ]
    }
   },
   "land": {
@@ -3004230,7 +3004727,24 @@
    "39,58": "ICY_ROCK",
    "33,100": "EVERSTONE",
    "108,92": "LEPPA_BERRY"
-  }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_bb_lacey1",
+     "not:pd_bb_terarium"
+    ],
+    "flag": "pd_bb_terarium",
+    "cast": [],
+    "call": [
+     "(The escalators come down into a huge dome under the sea: the Terarium.)",
+     "(Four biomes - Savanna, Coastal, Canyon and Polar - all around the Central Plaza, each with its own Pokemon.)",
+     "(Your phone has the Blueberry Pokedex now. The Pokemon Centers out here look after themselves.)",
+     "(Your first class is in the Coastal Biome, to the northeast.)"
+    ]
+   }
+  ]
  },
  "SAVANNA_BIOME": {
   "art": [
@@ -3004860,6 +3005374,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Kev: Oof, I think I could use a cool dip after that burn you just gave me!"
@@ -3005039,6 +3005554,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Chloe: Well, I lost! Time to go use that healing machine!"
@@ -3005202,6 +3005718,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Armin: So sorry for the poor show in battle, too!"
@@ -3005269,6 +3005786,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Yoshiki: At least the shock of losing is a great distraction from my neck pain!"
@@ -3005480,6 +3005998,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Kanade: Ah! I feel that Paldean spirit washing over me!"
@@ -3005515,6 +3006034,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Riley: Well, I'm certainly not finding any victory here, that's for sure..."
@@ -3005630,6 +3006150,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Tsukasa: Beating you is a quest I'll never be able to complete!"
@@ -3005729,6 +3006250,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Michael: Even getting beat by you doesn't make me want to go deal with my homework!"
@@ -3005908,6 +3006430,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Darius: You don't have to tell me twice—you're an ace at Double Battles!"
@@ -3006158,6 +3006681,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Sarah: Oh, I ended up with mud on my face..."
@@ -3006280,6 +3006804,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Yuchen: No way—are you in the upper ranks yourself?!"
@@ -3006315,6 +3006840,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Imani: Whoa, you're a wild one!"
@@ -3006354,6 +3006880,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Kashif: Yeowch! You're tough enough to take the heat of battling Crispin!"
@@ -3009085,7 +3009612,7 @@
    "cc..........................ooooooo...........cccccccccccc..............cccccccc..ccc..c........cc...........cc.......c......................ccc........ccccccccc..cc.......cc...............cc........................c..cccccccccccccccccccccccc............................cc...ccoocccc..............c................c..c..............cccc...............cccc......cccccooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooc",
    "cc..........................oooooooo.........ccccccccccc.......N......c.....ccccc...cc.c........c.............c...............................cc.........ccccccc...c.........cc..............cc........................c..cccccccccccc..ccccccccccc.............................c..ccooocccc.............cc..............c...c............ccccc................ccc.......ccccccooocoooooooooooocoooooooooooocooooooooooooocooooooooooooccoooooooooooccoooooooooooccoooooooooooocooooooooooocoooooooooooocooooooooooo",
    "cc..........................oooooooo.........cccccccc.................c.......ccccc..ccc........cc............c...............................cc...cc.....cccccc..cc...................................................cc.ccccccccccc..N....cccccccc.............................c..ccoooccc..............cc................occ...........cocc.................ccc.......cccccccooccoooooooooooocooooooooooooccoooooooooooccoooooooooooocoooooooooooocooooooooooooocoooooooooooccooooooooooocooooooooooocooooooooooo",
-   "cc..........................oooooooo......../cccccc....................c........cccc............c..............c...................................cc.cc...ccccc.cc...........................N.........................c.cccccccccc..........cccccc.............................c..ccccoccc..............cccc..........c...cc...........ccc..................cccc.......ccccccccooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooo",
+   "cc..........................oooooooo......../cccccc....................c........cccc............c..N...N.......c...................................cc.cc...ccccc.cc...........................N.........................c.cccccccccc..........cccccc.............................c..ccccoccc..............cccc..........c...cc...........ccc..................cccc.......ccccccccooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooo",
    "cc..........................oooooooo......../c.ccc..........c....................c.//...........c.....c.......cc.....c...........................cc.cccc.....cc..c......................................................c..cccccc..............ccccc......c................c.....c....ccoccc..............ccoocccc......c..occ..........ccc...................cccc.......cccccccccoocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooo",
    "cc..........................ooooooooo......c...cc...........cccc......cc.........cc..c...cc.....c......ccc....c.....ccc.............c....c..........ccN......cc.c.......................................................c...cc..................ccccccc....cc....................c....ccoccc.............c.cccooooccccccc..cc..........ccc...................ccccc.........cccccccooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocooooooooooocoooooooooooccooooooooooocooooooooo",
    "cc...........................oooooooo.....cc..cc............c........ccc..........cc.c...ccc....cc............ccc....cc....................cc................cc.c.......................................................cc...c...................ccccccc..cccc...................c....ccocc................ccccccoooooooccccoc.......c.cc....................cccc...........ccccccccoocoooooooooooocoooooooooooocoooooooooooocooooooooooooocooooooooooooccooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooo",
@@ -3009469,6 +3009996,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Marika: Slow-noooooo!"
@@ -3009597,6 +3010125,58 @@
      "flag": "pd_tr_coastal_biome_14"
     }
    },
+   [
+    {
+     "text": "Instructor",
+     "action": "EVENT",
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "pd_bb_terarium",
+      "not:pd_bb_class1",
+      "world:blueberry_story:alolan"
+     ],
+     "event": {
+      "lines": [
+       "Instructor: An Alolan form! Same Pokemon, but Alola's sun and sea changed how it looks. Full marks!",
+       "Lacey: Nice work. Class dismissed! Oh - Blueberry Quests: little jobs that earn you Blueberry Points. BP pays for most things here.",
+       "Lacey: And someone's waiting for you at the Central Plaza. Go on!"
+      ],
+      "flag": "pd_bb_class1"
+     }
+    },
+    {
+     "text": "Instructor",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Instructor: Today's assignment: catch an Alolan form and show it to me. Alolan Grimer and Muk live right here in the Coastal Biome!",
+       "Instructor: (Bring it with you in your party.)"
+      ]
+     },
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "pd_bb_terarium",
+      "not:pd_bb_class1",
+      "not:world:blueberry_story:alolan"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Lacey",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lacey: Welcome to class! Today's lesson is regional forms. Listen to the instructor!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_terarium",
+      "not:pd_bb_class1"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3009689,6 +3010269,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Satoru: Geez, cool your jets! I'll tell you, all right?!"
@@ -3009806,6 +3010387,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Cia: You may have beaten me in battle, but you can't beat me when it comes to my love of Alola!"
@@ -3009873,6 +3010455,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Pietro: My cool self-intro was all for nothing..."
@@ -3009942,6 +3010525,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Daria: Oooh, he really is just the coolest!"
@@ -3010301,6 +3010885,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Mikkel: It hurts twice as much to lose a Double Battle!"
@@ -3010464,6 +3011049,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Annie: Noooooo! Chirpy! Peeper!"
@@ -3010549,6 +3011135,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Leo: Did you get a good look?! Those're Alolan forms all right!"
@@ -3010616,6 +3011203,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Alyssa: Huh... Guess you managed to keep your focus."
@@ -3010669,6 +3011257,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Nicholo: Th-that was a whole week's worth of spirit for me—!"
@@ -3010736,6 +3011325,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Kaz: D'ahhh, I think I've got cold feet..."
@@ -3011373,6 +3011963,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Max: Your strength is as vast and immeasurable as the sea itself!"
@@ -3011536,6 +3012127,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Lila: Looks like I dug myself into a hole there..."
@@ -3013565,6 +3014157,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Seori: For shame..."
@@ -3013920,6 +3014513,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Art: Wait—I'm still reeling from the shock! What happened? Did I just lose?!"
@@ -3014037,6 +3014631,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Wayne: ... ... ... Guess I lost, huh."
@@ -3014429,6 +3015024,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Anne: Oh, Amarys... Am I any closer now to the heights where you dwell?"
@@ -3014516,6 +3015112,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "John: D-defeated in the warm-up round?!"
@@ -3014827,6 +3015424,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Dana: Thanks for showing me your Pokemon too!"
@@ -3015022,6 +3015620,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Fiona: I'm so sorry!"
@@ -3015251,6 +3015850,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Yama: Amazingly shocking, how badly that worked..."
@@ -3015382,6 +3015982,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Chun: I guess my contribution was the real minus here..."
@@ -3017285,6 +3017886,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Fleur: Noooooo! This is going to make my rank go DOWN, not up!"
@@ -3017510,6 +3018112,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Sam: Er, never mind! Go right ahead!"
@@ -3017613,6 +3018216,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Hank: Whosawhatsit?! Iunno!"
@@ -3017684,6 +3018288,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Cathy: Well, now my Pokemon are too exhausted to show anyone anywhere!"
@@ -3017820,6 +3018425,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Soran: Whoa, you rolled right over me..."
@@ -3018033,6 +3018639,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Anthony: It's...super effective?!"
@@ -3018244,6 +3018851,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Rayford: What a sudden shock to the system!"
@@ -3018393,6 +3019001,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Marci: Oh, this is just Terribull..."
@@ -3018560,6 +3019169,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Apinya: I guess you just like...Pokemon..."
@@ -3018819,6 +3019429,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Rebeccah: That didn't even come close to working!"
@@ -3018934,6 +3019545,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Eve: P-p-po..."
@@ -3018973,6 +3019585,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Alex: Wow. That's cold."
@@ -3019010,6 +3019623,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Elli: A truly formidable summit!"
@@ -3019077,6 +3019691,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Joseph: Urp!"
@@ -3020733,6 +3021348,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Theo: I'm in my second year!"
@@ -3020834,6 +3021450,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Cecelia: I can't believe how strong you are!"
@@ -3021033,6 +3021650,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Cindy: Lost again!"
@@ -3021173,6 +3021791,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Tsubasa: Well, that sure was fun!"
@@ -3021244,6 +3021863,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Danyo: Wh-what rank are you, kid?!"
@@ -3021297,6 +3021917,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Ramona: What a romantic defeat!"
@@ -3021693,6 +3022314,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Mana: Wha-?! I'm losing it in here!"
@@ -3021780,6 +3022402,7 @@
       "rewards": {
        "balls": 1
       },
+      "double": true,
       "dialogue": {
        "player_won": [
         "Ian: Wait, but...I'm part of the League Club! How could I have lost?!"
