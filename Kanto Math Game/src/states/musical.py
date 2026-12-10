@@ -88,7 +88,7 @@ class MusicalState(GameState):
         k = ("p", pid, size)
         if k not in self._imgs:
             try:
-                img = pygame.image.load(self._asset("musical", "props", "p%02d.png" % pid)).convert_alpha()
+                img = pygame.image.load(self._asset("graphics", "musical", "props", "p%02d.png" % pid)).convert_alpha()
                 img = pygame.transform.scale(img, (size, size))
             except Exception:
                 img = None
@@ -99,7 +99,7 @@ class MusicalState(GameState):
         k = ("stage", self.show["key"], w, h)
         if k not in self._imgs:
             try:
-                img = pygame.image.load(self._asset("musical", self.show["stage"])).convert()
+                img = pygame.image.load(self._asset("graphics", "musical", self.show["stage"])).convert()
                 s = max(w / img.get_width(), h / img.get_height())
                 img = pygame.transform.smoothscale(img, (int(img.get_width() * s), int(img.get_height() * s)))
             except Exception:

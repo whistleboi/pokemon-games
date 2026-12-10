@@ -7,7 +7,7 @@ import pygame
 from src.config import FPS
 from src.minigames.base import Minigame
 
-FOLDER = ("minigames", "pikafly")
+FOLDER = ("graphics", "minigames", "pikafly")
 SCALE = 2
 RISE_ACCEL, RISE_MAX = 1400 / FPS / FPS, 520 / FPS
 GRAVITY, FALL_MAX = 1100 / FPS / FPS, 560 / FPS

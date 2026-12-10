@@ -12020,7 +12020,7 @@
       "sheet": "em_127.png"
     },
     "MAUVILLE_CITY:Guitarist Kirk": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_guitarist.png"
     },
     "MAUVILLE_CITY:Gym Guide": {
       "sheet": "em_23.png"
@@ -12122,31 +12122,31 @@
       "sheet": "em_35.png"
     },
     "DEWFORD_TOWN:Battle Girl Tessa": {
-      "sheet": "em_14.png"
+      "sheet": "g5_hoenn_battle_girl.png"
     },
     "DEWFORD_TOWN:Black Belt Hideki": {
       "sheet": "em_44.png"
     },
     "DEWFORD_TOWN:Battle Girl Laura": {
-      "sheet": "em_14.png"
+      "sheet": "g5_hoenn_battle_girl.png"
     },
     "MAUVILLE_CITY:Guitarist Shawn": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_guitarist.png"
     },
     "MAUVILLE_CITY:Battle Girl Vivian": {
-      "sheet": "em_14.png"
+      "sheet": "g5_hoenn_battle_girl.png"
     },
     "MAUVILLE_CITY:Youngster Ben": {
       "sheet": "em_35.png"
     },
     "LAVARIDGE_TOWN:Battle Girl Sadie": {
-      "sheet": "em_14.png"
+      "sheet": "g5_hoenn_battle_girl.png"
     },
     "LAVARIDGE_TOWN:Kindler Axle": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_kindler.png"
     },
     "LAVARIDGE_TOWN:Kindler Cole": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_kindler.png"
     },
     "LAVARIDGE_TOWN:Ninja Boy Hiromichi": {
       "sheet": "em_5.png"
@@ -12155,16 +12155,16 @@
       "sheet": "em_33.png"
     },
     "LAVARIDGE_TOWN:Kindler Andy": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_kindler.png"
     },
     "LAVARIDGE_TOWN:Ninja Boy Shoji": {
       "sheet": "em_5.png"
     },
     "FORTREE_CITY:Bird Keeper Bran": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_bird_keeper.png"
     },
     "FORTREE_CITY:Bird Keeper Will": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_bird_keeper.png"
     },
     "FORTREE_CITY:Camper Terrell": {
       "sheet": "em_31.png"
@@ -12173,7 +12173,7 @@
       "sheet": "em_32.png"
     },
     "FORTREE_CITY:Bird Keeper Jared": {
-      "sheet": "em_66.png"
+      "sheet": "g5_hoenn_bird_keeper.png"
     },
     "SOOTOPOLIS_CITY:Beauty Tiffany": {
       "sheet": "em_45.png"
@@ -12188,7 +12188,7 @@
       "sheet": "em_45.png"
     },
     "SOOTOPOLIS_CITY:Lady Brianna": {
-      "sheet": "em_20.png"
+      "sheet": "g5_hoenn_lady.png"
     },
     "SOOTOPOLIS_CITY:Beauty Olivia": {
       "sheet": "em_45.png"
@@ -23528,7 +23528,7 @@
     "em_tp_30.png": "em_32.png",
     "em_tp_31.png": "g5_hoenn_bug_maniac.png",
     "em_tp_32.png": "em_33.png",
-    "em_tp_33.png": "em_39.png",
+    "em_tp_33.png": "g5_hoenn_psychic_m.png",
     "em_tp_35.png": "em_48.png",
     "em_tp_36.png": "em_121.png",
     "em_tp_37.png": "em_122.png",
