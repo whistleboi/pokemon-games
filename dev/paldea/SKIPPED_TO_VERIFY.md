@@ -476,3 +476,11 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Item balls: 20 of the file's 52 - the 32 Tera Shards aren't items here. The treasure room's TMs as the file has them (IGN names Tera Blast and Meteor Beam: check the TM numbers).
 - Wild Pokemon: the file's 25 fixed Pokemon as one pool (Glimmora 40, Carbink 28, Glimmet 24, Gible 8), level 70; where each stands in Scarlet isn't used. No Surf table of the pool's own (the land pool). No wild Pokemon in the chamber.
 - The menu-era AREA_ZERO_UNDERDEPTHS (paldea_area_data.json: the Terapagos menu boss) and Blueberry's "Briar's Expedition" menu event still stand; D4-C/D replace them.
+
+## The expedition, D4-C (paldea-2, 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths)
+- Briar's briefing in Classroom 1-4: our own lines, with everyone standing where they appear (no cutscene camera). The Indigo Disk is a flag (pd_ud_brief), not a Key Item in the Bag. The meeting place is the Entrance Hall's lobby (Scarlet: the end of the entrance tunnel, up at the surface); the trip is one line of text and lands you by the Zero Lab's door (Scarlet: you walk down from Research Station No. 4).
+- The lab's console is an unseen spot beside the door; the door is shut from the trip till the disk goes in. The lab hall's lift scene and the Professor's notes are lines, not cutscenes (the notes are one scene by the lift, not the file's two talk spots).
+- Briar, Carmine and Kieran stand by the lift for the whole expedition; Scarlet has them walk with you and wait by each cluster.
+- The Stellar Pokemon: Bulbapedia's species, levels and moves. Abilities aren't set (Toxic Debris, Frisk, Protosynthesis, Quark Drive, Sand Veil, Purifying Salt: our own picks apply). Each stands at the open tile nearest its cluster that you can reach once the clusters before it are gone. You can battle them in any order you reach them.
+- Stellar Tera for the five: their types kept, with Terapagos's boost on every move (2x on their own types, 1.2x on others, every time). Scarlet gives that boost only once per type. src/states/battle_gimmicks.py: any Pokemon whose Tera Type is STELLAR.
+- The menu-era "briar_expedition" flag stays unset: setting it would wake the old menu Terapagos in the lab's deep room, which D4-D replaces.

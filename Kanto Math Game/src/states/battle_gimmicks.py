@@ -153,7 +153,9 @@ class GimmickEffects:
     def terastallize(self, mon):
         """Turn into its Tera Type for the rest of the battle. Returns the lines."""
         self._gimmicks()["tera_used"][self.side_of(mon)] = True
-        if int(getattr(mon, "id", 0) or 0) == 1024:   # (Terapagos: always Stellar, keeping its own types; 11-17)
+        if int(getattr(mon, "id", 0) or 0) == 1024 or str(getattr(mon, "tera_type", "") or "").upper() == "STELLAR":
+            # (Terapagos: always Stellar, keeping its own types; 11-17. And a story Pokemon set to Stellar - the Indigo Disk's
+            #  Underdepths: Glimmora, Noivern... 12-10 - the same: its types kept, Terapagos's boost on its moves)
             mon._tera_types = list(mon.types or [])
             mon._stellar = True
             return [f"{self._label(mon)} terastallized!", "It became the Stellar type!"]
