@@ -12,7 +12,8 @@ folders (shared/, one per region) without changing a single name. Names must sta
 `where` is the game, its assets (anything with assets_dir), or the assets folder itself.
 
 SWAP: an old sheet drawn again in a newer style is asked for by its old name everywhere and served the new one (char_sheet;
-the overworld's person size reads swapped(name) too, so the new sheet is sized by its own set). The old sheet stays on disk.
+the overworld's person size reads swapped(name) too, so the new sheet is sized by its own set). The old sheet
+is removed (Jordan 12-10: Hoenn's 50 em_<n> files, once their Gen 5 ones were in); its name stays here as the key.
 """
 import os
 
