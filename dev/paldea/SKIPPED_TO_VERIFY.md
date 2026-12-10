@@ -307,6 +307,28 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Old menu-era exits remain in STORY_PROGRESSION route menus: West Three, Glaseado and Dalizapa list Asado Desert and Porto Marinada, and Los Platos's TRAVEL row points at SOUTH_PROVINCE_AREA_3.
   - Route 1's old on_enter Arven battle needs met_nemona, which nothing sets: menu-era, unused on the walked map.
 
+## The Encyclopedia's post-game and Teal Mask findings (12-09, paldea-2; notes encyclopedia-paldea-oddities.md, items 1-14)
+- Fixed 12-09 (region/paldea-ahead):
+  - 1. side_03 (The Ruin Legendaries) already opens on beat_paldea_champion on region/paldea-ahead; the cleared_area_zero condition is only on region/paldea and main from before 19c0234cc's merge. No change needed.
+  - 3. The Bloodmoon Ursaluna is back the next day if beaten and not caught: the legend event's "rematch" key (kalos_story._legend) sets legend_rematch_pd_kt_ursaluna, since 901 isn't in balance.LEGENDARY_IDS. paldea_story_27 checks it.
+  - 4. The Milotic and Ariados battles are on Milotic and Ariados themselves now, beside Carmine and Perrin (who keep a line each).
+  - 5. The villager's Fezandipiti hint says Oni Mountain's west-side cave (Chilling Waterhead's only way in), not Fellhorn Gorge.
+  - 6. Paradise Barrens and the Timeless Woods descriptions now say north-west and west, matching the hints and exits.
+  - 7. The Loyal Three's win lines: Carmine picks up each dropped mask and keeps it at the house; Grandpa hands the three over after Ogerpon's catch.
+  - 8. Mesagoza's menu-era "Kitakami (School Trip)" and "Exchange to Blueberry Academy" travel options are removed (the walked story starts the trip; the Indigo Disk is D3).
+  - 9. Area Zero's pools are rebuilt from Bulbapedia's saved page with each row's own weight (dev/builders/paldea_area_zero_pools.py). There are no 0 rows now, and the after-ending Paradox Pokemon are only in the after-ending pools.
+  - 10. Dendra's Paldean Tauros (Blaze 2056, Aqua 2055) and Tyme's Midnight Lycanroc (7044) keep their forms (paldea_postgame.FORM_IDS).
+  - 12. East Sea 2 and North Sea 1 meet only corner to corner, so a surf way is added at the nearest two water tiles and the coastal ring is closed.
+  - 13. Every Paldea shop room is titled by its shop's name ("Treasure Eatery", not "Shop 16"): 98 rooms.
+- Kept, with reasons:
+  - 2. levels.postgame_trainers is False on purpose (Jordan 10-29: trainers keep the games' levels before and after the title; 11-21: rematches never rise to your level). The Batch 11 note saying otherwise is corrected.
+  - 8. The four menu-era seas (NORTH/EAST/WEST/SOUTH_PALDEAN_SEA) stay. Their _PERCENTAGES pools are what the twelve walked sea maps use, and the old menu web still links them. To verify at the end: remove them once the pools are renamed.
+  - 11. Chi-Yu's stakes are light-blue in Bulbapedia (Firescourge Shrine), so the text keeps "light-blue". The check's "blue" is the picture's colour key.
+  - 14. "Maushold Family Of Four", "Kommo O" and "Basculegion Male" come from how the shared species names are title-cased. Kitakami's route trainers are listed twice because each has a before-ending and an after-ending team. Both are for the encyclopedia's reader, not the data.
+  - Loyal Three Titan auras (Systems, 12-09, from Bulbapedia): Okidogi +2 Defense, Munkidori +2 Sp. Def (was +1 Sp. Atk). Fezandipiti's stays +1 Speed: to verify against Bulbapedia at the end.
+  - Ogre Oustin' (Systems' game, 12-09): Kieran's festival round is the real game (Easy, the Exp. Charm after); a stall beside the apple stall at Kitakami Hall plays it again, Normal and Hard as you clear them. The stall keeper uses the old man's look (b2_c79).
+  - The other forms in Scarlet's post-game table (Ryme's Low Key Toxtricity, Larry's female Oinkologne, Miriam's Sawsbuck season, Nemona's Three-Segment Dudunsparce) have no form ids here; they keep the species.
+
 ## Batch 11 (paldea-2, 12-09): the post-game
 - The seas (Jordan's coastal ring, 300 m out from the coast and the islands, in twelve 30-degree pieces):
   - Three specks of sea beyond the band are left off.
@@ -316,7 +338,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Gym Inspections and the Academy Ace Tournament (as in Scarlet):
   - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
   - The ace's Tera type is from Bulbapedia for the Leaders, Nemona, Clavell, Geeta, Hassel, Arven and Penny. The teachers' aces use their own first type.
-  - Post-game levels follow the player's cap (levels.postgame_trainers), not the file's Lv65-80.
+  - (Corrected 12-09: post-game trainers keep Scarlet's own levels - the inspections Lv 65-66, the Ace Tournament Lv 65-80 - as every region's do. levels.postgame_trainers is False on purpose: Jordan 10-29, every trainer keeps the games' levels before and after the title; 11-21, rematches never rise to your level.)
   - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
 - The Ruin stakes and shrines (Jordan's cave rooms):
