@@ -276,8 +276,10 @@ def regional_step_allowed(game, poke, entry):
     own = str(getattr(poke, "form", "normal") or "normal").lower()
     into = entry.rsplit("_", 1)[1].lower() if "_" in entry else "normal"
     home = regional_forms.FORM_HOME.get(own)
-    if home:
-        return here == home or story.is_region_champion(here) or story.is_region_champion(home)
+    if home:   # (12-10: and in a region whose own game has other regions' forms in the wild - Paldea's Kitakami and
+        #  Terarium, regional_forms.FORMS_IN_THE_WILD - where they evolve as in Scarlet: White-Striped Basculin -> Basculegion)
+        return (here == home or here in regional_forms.FORMS_IN_THE_WILD or story.is_region_champion(here)
+                or story.is_region_champion(home))
     target_home = regional_forms.FORM_HOME.get(into)
     return not target_home or here == target_home
 

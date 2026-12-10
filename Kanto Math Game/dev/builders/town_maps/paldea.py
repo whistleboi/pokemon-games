@@ -3514,6 +3514,12 @@ for _t in _KCON["trainers"]:
                           "done": ["%s: %s" % (_t["name"], _l["after"])]}})
     _add(_m, _x, _y, _opts)
     _m.setdefault("moves", {})["%d,%d" % (_x, _y)] = {"m": "face", "d": _t["face"]}
+    for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):   # (12-10: a tile reached only through the trainer's spot - a
+        _px, _py = _x + _dx, _y + _dy                       #  one-tile nook behind someone in a passage - is wall)
+        if 0 <= _py < len(_m["art"]) and 0 <= _px < len(_m["art"][0]) and _m["art"][_py][_px] in OPEN and not any(
+                _m["art"][_py + _ey][_px + _ex] in OPEN + "/" for _ex, _ey in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                if 0 <= _py + _ey < len(_m["art"]) and 0 <= _px + _ex < len(_m["art"][0])):
+            _m["art"][_py][_px] = "c"
 # D1-B: Kitakami's item balls and hidden items, from the file (kitakami_content.json: the item scene, the su1 hidden stream)
 for _b in _KCON.get("balls", []):
     _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
