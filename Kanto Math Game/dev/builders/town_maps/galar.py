@@ -1061,12 +1061,12 @@ for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumer
 # The Wooloo herding (12-10, Galar's Gym puzzles; the rules in src/world/galar_wooloo.py, Bulbapedia's Turffield Stadium
 # page): four stretches, each ending in Shield's blue Wooloo mat before a wall of straw bales (the file's Fence_00..03 -
 # brokenfence01 8.4 m across and 1.6 deep, the last one brokenfence02, 6 deep); all the flock on the mat drops the wall.
-# The Wooloo roll away as you come at them. Shield herds 20; here TF_FLOCK (fewer - our steps are a tile at a time). The
+# The Wooloo roll away as you come at them. A flock of 20, as Shield's (Jordan 12-10: "Make it 20 Wooloo like Shield"). The
 # Gym Trainers' Yamper (none in the first stretch, two in the last) run about barging the Wooloo; a beaten trainer's
 # Yamper sits by them. The walls' models are props (dev/builders/galar_fx/turffield_bales.py: the room's scene is exported
 # without them). The flock starts spread over the first stretch (the file keeps no Wooloo spots: its compiled script
 # lets them out).
-TF_FLOCK = 8
+TF_FLOCK = 20
 _tf_open = lambda x, y: 0 <= y < len(_gm["art"]) and 0 <= x < len(_gm["art"][0]) and _gm["art"][y][x] in OPEN
 
 
@@ -1084,7 +1084,8 @@ for _g in sorted((g for g in GEO["TURFFIELD_GYM"]["file_gates"] if "_Fence_" in 
     _rows = range(_g["y"] - 4, _g["y"] + 2) if _tall else range(_g["y"] - 1, _g["y"] + 1)
     _bar = [[x, y] for y in _rows for x in range(43, 64) if _tf_open(x, y)]   # (the channel's width: the raised flower beds
                                                                           #  either side are open in the grid)
-    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 4) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]
+    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 5) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]   # (the funnel's
+                                                                          #  4 rows in front of the wall: 28 tiles for the 20)
     _tf_fences.append({"at": [_g["x"], _g["y"]], "model": "fence02" if _tall else "fence01", "tall": 6.0 if _tall else 2.7,
                        "tiles": _bar, "mat": _mat})
 _gm.setdefault("barred", [])
@@ -1097,11 +1098,11 @@ _gm["barred"].append({"tiles": [[x, y] for y in range(41, len(_gm["art"])) for x
                       "lines": ["(The Wooloo field is fenced in. The way on is up the field.)"]})
 _TF_GONE = ["not:gl_tf_field", "not:has_grass_badge"]
 _tf_rng = __import__("random").Random(831)
-_tf_field = [(x, y) for y in range(250, 273) for x in range(45, 62) if _tf_open(x, y)]
+_tf_field = [(x, y) for y in range(254, 275) for x in range(44, 63) if _tf_open(x, y)]   # (below the first funnel's V)
 _tf_flock = []
 while len(_tf_flock) < TF_FLOCK:
     _t = _tf_rng.choice(_tf_field)
-    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 4 for a, b in _tf_flock):
+    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 3 for a, b in _tf_flock):
         _tf_flock.append(tuple(_tf_put(*_t, {"text": "Wooloo", "action": "EVENT", "no_tag": True, "_look": "mon:831",
                                              "condition": list(_TF_GONE),
                                              "event": {"lines": [], "world": "galar_wooloo", "wooloo": True}})))
@@ -1115,7 +1116,25 @@ for _i, _home, _rest, _box in ((0, (50, 214), (56, 201), (43, 196, 63, _tf_fence
                                                 "condition": list(_TF_GONE),
                                                 "event": {"lines": [], "world": "galar_wooloo", "yamper": True, "trainer": _fl}}),
                        "rest": list(_rest), "box": list(_box), "trainer": _fl})
-_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277}
+# Where a Wooloo may not trot (it would be lost there): outside each funnel's V of stone walls (in the grid only a post every
+# other row: the flower beds behind them are open), the dead-end lane beside the last mat, the entrance plaza.
+_tf_no = set()
+for _f in _tf_fences:
+    _fx, _fy = _f["at"]
+    if _f["model"] == "fence02":
+        _tf_no |= {(x, y) for y in range(41, _fy + 6) for x in range(58, 64)}
+        continue
+    _ye = _fy
+    while not _tf_open(_fx - 4, _ye + 1) and not _tf_open(_fx + 4, _ye + 1):
+        _ye += 1
+    for y in range(_fy + 1, _ye + 16):
+        _l, _r = _fx - 4 - max(0, y - _ye) // 2, _fx + 4 + max(0, y - _ye) // 2
+        _tf_no |= {(x, y) for x in range(43, 64) if (x <= _l or x >= _r)}   # (the posts' own line too: no wedging
+                                                                       #  into the corners by the mat's mouth)
+_tf_no |= {(x, y) for y in range(277, len(_gm["art"])) for x in range(len(_gm["art"][0]))}
+_tf_no = sorted(t for t in _tf_no if _tf_open(*t))
+_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277,
+                 "no": [list(t) for t in _tf_no]}
 _add(_gm, 52, 284, {"text": "League staff", "action": "EVENT", "_look": STAFF, "condition": list(_TF_GONE), "event": {
     "lines": ["League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."],
     "world": "galar_wooloo", "restart": True}})
