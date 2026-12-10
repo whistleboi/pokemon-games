@@ -91,6 +91,9 @@ check(flags.get("pd_mochi_carmine") and "purple" in heard() and "chicken dance" 
 lap("Kieran's")
 
 print("130) the night in the Community Center: the TV remote; Nemona gone")
+from src.world import night_tint as _nt
+st = town(MT, beside(town(MT, M_K := tuple(STEP["pd_mochi_carmine"]["at"])), M_K)); settle(10)
+check(_nt.of_state(st) is None, "no night tint before the night")
 st = town(MT, room_tile(MT, "center"), room="center"); settle(500)
 check(flags.get("pd_mochi_night") and "remote" in heard(), f"night falls (pd_mochi_night); the hunt for the remote {said[-2:]}")
 _nem = [k for k, o in st.people.items() for c in (o.get("any") or [o]) if isinstance(c, dict) and c.get("text") == "Nemona" and st._shown(c)]
@@ -101,6 +104,9 @@ check(talk(st, "Potted plant") and flags.get("pd_mochi_remote") and "Where's Nem
 st = town(MT, room_tile(MT, "center"), room="center"); settle(30)
 _nem = [k for k, o in st.people.items() for c in (o.get("any") or [o]) if isinstance(c, dict) and c.get("text") == "Nemona" and st._shown(c)]
 check(not _nem and flags.get("pd_mochi_night"), "Nemona's gone; still night")
+check(_nt.of_state(st) is None, "no tint inside the Community Center")
+st = town(MT, beside(town(MT, M_K), M_K)); settle(10)
+check(_nt.of_state(st) is not None, f"Mossui at night: the night tint ({_nt.of_state(st)})")
 lap("the night")
 
 print("131) the Journal: Mochi Mayhem")
