@@ -51,13 +51,14 @@ for area in CAVES:   # (a cave's floor comes in pieces - Oni Mountain's cave has
     st = town(area, tiles_of(area, ".")[0])   #  rest: each piece walked has a way out, none a dead pocket)
     left, pieces = set(tiles_of(area, ".")), []
     balls = {k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Item ball"}
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     while left:   # (an item ball in a one-tile passage is picked up and gone: its tile walked)
         seen, q = {next(iter(left))}, deque([next(iter(left))])
         while q:
             t = q.popleft()
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 n = (t[0] + dx, t[1] + dy)
-                if n not in seen and (st._open(n) or n in balls):
+                if n not in seen and (st._open(n, ppl) or n in balls):
                     seen.add(n)
                     q.append(n)
         left -= seen

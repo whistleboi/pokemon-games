@@ -32,12 +32,13 @@ def exit_tiles(area):
 
 def walk_from(st, start):
     """Every tile you can walk to from start (rides not taken)."""
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and st._open(n):
+            if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
     return seen
