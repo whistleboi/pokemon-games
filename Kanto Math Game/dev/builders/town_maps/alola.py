@@ -2,7 +2,7 @@
 
 The layout comes from alola_geo.json, which kanto_handoff/alola_rom_tools/alola_import.py writes from Jordan's Ultra Moon
 file: the walk grid (the game's floor and walls at 105 units a tile, smgrid.py), doors (its warps), people by its own
-numbers, and the live 3D scene each map stands in (assets/sm_3d, smexport3d.py: "sm_ground/<scene>.png" is its key).
+numbers, and the live 3D scene each map stands in (assets/3d/alola, smexport3d.py: "sm_ground/<scene>.png" is its key).
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, and the
 story's scenes. People are fan-made 2D sprites (dev/builders/alola_people.py, al_*.png). A person left out of the tables
 below is not placed. Decisions: kanto_handoff/questions/ALOLA.md; plan: ROADMAP_ALOLA.md."""
@@ -47,7 +47,7 @@ def _place(g, people, extra_people=()):
 
 
 def _picture(g):
-    """The map's live 3D scene: Ultra Moon's own models (assets/sm_3d/<scene>.npz)."""
+    """The map's live 3D scene: Ultra Moon's own models (assets/3d/alola/<scene>.npz)."""
     return {"_picture": {"f": "sm_ground/%s.png" % g["scene"], "at": list(g["scene_at"]), "px": 32},
             "_buildings_in_picture": True, "_signs_in_picture": True, "_shadows": True}
 
@@ -3709,7 +3709,7 @@ _rooms_out(RESOLUTION_CAVE, {r: tuple(int(v) for v in xy.split(",")) for xy, r i
 #  file's own floor data, but the walk grid walls it all - the collision of the rocks the game's Tauros Charge breaks. Opened
 #  wherever the scene has floor.)
 import numpy as _np
-_bd = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+_bd = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                             "A_RESOLUTION_CAVE.npz"))["bdhc"][..., 0]
 _rc = [list(r) for r in RESOLUTION_CAVE["art"]]
 for _y in range(13, 25):
@@ -3896,7 +3896,7 @@ _WR_WORLDS = {"ULTRA_SPACE_CLIFF": ("ULTRA_WILDS_1", (14, 35)), "ULTRA_SPACE_ROC
 for _wk, (_gk, (_sx, _sy)) in _WR_WORLDS.items():
     _wm = route(_gk, {})
     if _gk in ("ULTRA_DESERT", "ULTRA_FOREST"):
-        _fb = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+        _fb = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                                     "A_%s.npz" % _gk))["bdhc"][..., 0]
         _wr = [list(r) for r in _wm["art"]]
         for _y, _r in enumerate(_wr):
@@ -4097,7 +4097,7 @@ def _stand(m, key, names, sight=3):
 
 
 _POOL14 = lambda k: [t["name"] for t in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",  # noqa: E731
-                                                                   "assets", "alola_area_data.json"), encoding="utf-8"))
+                                                                   "assets", "data", "alola_area_data.json"), encoding="utf-8"))
                                           ["STORY_PROGRESSION"][k].get("trainer_pool") or []) if t["name"] != "Pokemon Trainer Dexio"]
 _PATHS = _wcells(PONI_BREAKER_COAST, "PONI_BREAKER_COAST") | _wcells(ANCIENT_PONI_PATH, "ANCIENT_PONI_PATH")
 _in_grove = lambda wx, wz: wz < 168 and (wz >= 159 or (wx < 283 and wz >= 141))   # noqa: E731
@@ -4829,7 +4829,7 @@ HEAHEA_BEACH["people"][_hb] = _so   # (the file's own Samson Oak trades them - n
 
 # ---- Zygarde Cells and Cores (Sun and Moon's places, from the saved Bulbapedia pages) and the Cube
 _ZC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_zygarde_cells.json"), encoding="utf-8"))["cells"]
-_AREAS16 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "alola_area_data.json"),
+_AREAS16 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "alola_area_data.json"),
                           encoding="utf-8"))["STORY_PROGRESSION"]
 _BY_NAME = {}
 for _ak, _av in _AREAS16.items():

@@ -24,8 +24,8 @@ flags["unova_version"] = "BLACK_2"; story.starting_region = "UNOVA"
 for a in ("NIMBASA_CITY", "ANVILLE_TOWN"):
     flags["visited_" + a] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 from src.world import battle_subway as bs, anville
 
 
@@ -55,12 +55,12 @@ ingo = D["trainers"]["307"]
 check(ingo["name"] == "Subway Boss Ingo" and [D["sets"][str(s)]["species"] for s in ingo["pool"]] == [569, 558, 601],
       "Ingo's Single Train team: Garbodor, Crustle, Klinklang (the file's)")
 check(D["trainers"]["301"]["name"].endswith("Nate") and D["trainers"]["304"]["name"].endswith("Rosa"), "Nate and Rosa: the Multi partners")
-miss = sorted({t["sprite"] for t in D["trainers"].values() if not os.path.isfile("assets/sprites/trainers/" + t["sprite"])})
+miss = sorted({t["sprite"] for t in D["trainers"].values() if not os.path.isfile("assets/graphics/sprites/trainers/" + t["sprite"])})
 check(not miss, f"every class's Black 2 battle picture, the Clerk (F) too (a/0/7/1 slot 47) ({miss})")
 miss = sorted({t["walk"] for t in D["trainers"].values() if t["walk"] and not os.path.isfile(char_sheet("assets", t["walk"]))})
 check(not miss, f"every class's walking look ({miss})")
 from PIL import Image
-rb = Image.open("assets/sprites/trainers/b2_rich_boy.png").convert("RGB").getcolors(6400) or []
+rb = Image.open("assets/graphics/sprites/trainers/b2_rich_boy.png").convert("RGB").getcolors(6400) or []
 check(not any(c[1][1] > 150 and c[1][0] < 120 and c[1][2] < 120 for c in rb if c[0] > 40),
       "the Rich Boy picture is the Rich Boy (11-23: it was N's: no green hair)")
 
@@ -234,9 +234,9 @@ check(ride_scene(g, back["event"]["ride"]), "and the ride back")
 print("10) the Quest Book, music")
 ids = {m["id"] for m in prog["JOURNAL_MISSIONS"]} if isinstance(prog.get("JOURNAL_MISSIONS"), list) else set(prog.get("JOURNAL_MISSIONS", {}))
 check({"b2_s_pansage", "b2_s_subway_boss"} <= ids, "side pages: The Lost Pansage, Last Stop: the Subway Boss")
-feats = json.load(open("assets/quest_feats.json", encoding="utf-8"))["UNOVA"]
+feats = json.load(open("assets/data/quest_feats.json", encoding="utf-8"))["UNOVA"]
 check(any(f["id"] == "subway" for f in feats), "the Feat: Subway Regular (best streak)")
-mj = json.load(open("assets/music/unova/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/unova/music.json", encoding="utf-8"))
 blob = json.dumps(mj)
 check("gear_station" in blob and "battle_subway" in blob and "t_03" in blob, "Black 2's tracks: Gear Station, the Subway car, Anville Town")
 print("11) battle backgrounds: Black 2's own, by each zone's battle background number (11-23)")
@@ -244,13 +244,13 @@ from src.world import battle_bg as _bb
 _ix = _bb.index(g, "UNOVA")
 check(_ix and len(_ix["areas"]) >= 26, "Unova has its own battle background index")
 missing = sorted({f for e in _ix["areas"].values() for f in ([e] if isinstance(e, str) else e.values())
-                  if not os.path.isfile(os.path.join("assets", "battle_bg", "UNOVA", f))})
+                  if not os.path.isfile(os.path.join("assets", "graphics", "battle_bg", "UNOVA", f))})
 check(not missing, f"every picture it names is there ({missing})")
 import re as _re
 check(_re.search(r"bg01(_summer|_autumn|_winter)?\.jpg$", str(_bb.pick(g, "UNOVA_ROUTE_19"))) and str(_bb.pick(g, "LOSTLORN_FOREST")).endswith("bg06.jpg"),
       f"Route 19 on Black 2's open field (its season's), Lostlorn Forest on its forest (zone values 1 and 6) ({_bb.pick(g, 'UNOVA_ROUTE_19')})")
 check(str(_bb.pick(g, "NIMBASA_CITY", trainer=True, gym=True)).endswith("bg09.jpg"), "Elesa's Gym: its room's own background")
-_sp4 = json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_sp4 = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _nobg = sorted(k for k in _sp4 if k in tmaps and k not in _ix["areas"])
 check(_nobg == ["PAST_COLD_STORAGE", "PAST_UNOVA_ROUTE_10"],
       f"every walked place has its own background (12-07: Black 2's zone's; the past's from its twin today); "

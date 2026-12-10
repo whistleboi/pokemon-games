@@ -400,7 +400,7 @@ _add_person(_m2, *_art_near(_m2, 3, 5), _say(
 # joined to the shore, so the Lapras Paddle reaches the swimmers out on it as USUM has them. Any item of the file's that
 # now lies on that water is placed (a ball out on the sea, a hidden one on the seabed).
 def _open_sea(m, key, top, prefix, islands=None):
-    b = _np19.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+    b = _np19.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                                 "A_%s.npz" % key))["bdhc"][..., 0]
     rows = [list(r) for r in m["art"]]
     H, W = len(rows), len(rows[0])

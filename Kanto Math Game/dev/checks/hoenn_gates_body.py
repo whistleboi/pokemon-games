@@ -36,7 +36,7 @@ g.dungeon_routes = True; g.walk_towns = True
 g.rival_character = g.rival_character or "brendan"
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
 story.starting_region = "HOENN"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 said = []   # (every line the game showed, in order)
 

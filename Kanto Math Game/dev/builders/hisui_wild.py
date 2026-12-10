@@ -5,9 +5,9 @@ position, radius, counts, the tables each draws from, water / sky / outbreak fla
 the spawners standing inside its crop (hisui_geo.json origin / w / h, 2 m tiles = 2 game units). Land spawners only
 (water and sky ones wait for the rides; mass outbreaks and alphas - a spawner with a ParentLink - are their own batch).
 Each table's slots add their BaseProbability x the spawner's mean count. Form 1 = the Hisuian form (our id from
-species_data.json's form_of). Writes into assets/hisui_area_data.json:
+species_data.json's form_of). Writes into assets/data/hisui_area_data.json:
     <KEY>_PERCENTAGES   {species id: percent}
-and assets/area_levels.json <KEY>: the tables' middle level (PLA's own levels, canon_levels rule).
+and assets/data/area_levels.json <KEY>: the tables' middle level (PLA's own levels, canon_levels rule).
 
     python dev/builders/hisui_wild.py
 """
@@ -28,8 +28,8 @@ PLACES = {"ASPIRATION_HILL": "ASPIRATION_HILL", "HORSESHOE_PLAINS": "HORSESHOE_P
 
 
 def _forms():
-    sd = json.load(open(os.path.join(GAME, "assets", "species_data.json"), encoding="utf-8"))
-    names = json.load(open(os.path.join(GAME, "assets", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
+    sd = json.load(open(os.path.join(GAME, "assets", "data", "species_data.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
     out = {}
     for k, v in names.items():
         if str(v.get("form", "")).lower() == "hisuian" and int(v["id"]) not in FORM_IDS_BY_NUMBER:
@@ -120,7 +120,7 @@ WATER_SKIP = {480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 4
 def _flyers():
     """Species that fly: the file's water spawners also hold what hovers over the water (Drifloon, Rufflet) - not met by
     surfing (12-03, the encyclopedia's #4)."""
-    ms = json.load(open(os.path.join(GAME, "assets", "pokemon_movesets.json"), encoding="utf-8"))
+    ms = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_movesets.json"), encoding="utf-8"))
     ty = {int(k): [str(t).upper() for t in (v.get("types") or [])] for k, v in ms.items() if str(k).isdigit()}
     return {k for k, t in ty.items() if "FLYING" in t and "WATER" not in t}   # (Gyarados, Mantine: water birds, still surfed)
 
@@ -144,12 +144,12 @@ TREE_ADD = {412: 4}   # (Burmy: PLA has it only from shaken trees - no tree shak
 def main():
     flyers = _flyers()
     try:
-        _tm = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8"))
+        _tm = json.load(open(os.path.join(GAME, "assets", "data", "town_maps.json"), encoding="utf-8"))
     except (OSError, ValueError):
         _tm = {}
-    p = os.path.join(GAME, "assets", "hisui_area_data.json")
+    p = os.path.join(GAME, "assets", "data", "hisui_area_data.json")
     data = json.load(open(p, encoding="utf-8"))
-    lp = os.path.join(GAME, "assets", "area_levels.json")
+    lp = os.path.join(GAME, "assets", "data", "area_levels.json")
     lv = json.load(open(lp, encoding="utf-8"))
     empty = []
     for key, gk in PLACES.items():

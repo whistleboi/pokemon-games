@@ -1,7 +1,7 @@
 # [REF-0093: Genders, the Day Care and Eggs]
 """Genders, the Pokemon Day Care and Eggs (Jordan, 11-03).
 
-- Gender: from the species' ratio (assets/species_data.json "gender": female eighths 0-8, -1 genderless),
+- Gender: from the species' ratio (assets/data/species_data.json "gender": female eighths 0-8, -1 genderless),
   set when the Pokemon is made and kept (Pokemon.gender "M" / "F" / None).
 - The Day Care (one in each region where the games have one; Orre's in Agate Village and Paldea's in
   Mesagoza are this game's own): leave two Pokemon; if they can breed, an Egg is ready after

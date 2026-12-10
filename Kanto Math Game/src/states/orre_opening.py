@@ -4,8 +4,8 @@ Outskirt Stand comes into view. Then the walk begins there (src/states/menus.py,
 
 Clicked through like every scene (feedback_animated_scenes): each beat animates while its words type out; a tap finishes
 the words, the next tap moves on once the beat's motion is done. The checks fast-forward it (game.quick_scenes).
-Pictures: the hideout's outside (Orre 2.1.1's map 131, assets/tiles/orre_ground/131.png + orre_top), your walking
-sheet, Gonzap's battle picture, the ride's desert and motorbike (assets/tiles/orre). Music: XD's Snagem Hideout, then
+Pictures: the hideout's outside (Orre 2.1.1's map 131, assets/graphics/tiles/orre_ground/131.png + orre_top), your walking
+sheet, Gonzap's battle picture, the ride's desert and motorbike (assets/graphics/tiles/orre). Music: XD's Snagem Hideout, then
 the world map. Words are ours."""
 import math
 import os
@@ -56,7 +56,7 @@ class OrreOpeningState(GameState):
         except Exception:
             self.gonzap = None
         try:
-            self.desert = pygame.image.load(os.path.join(A, "tiles", "orre", "ride_desert.png")).convert()
+            self.desert = pygame.image.load(os.path.join(A, "graphics", "tiles", "orre", "ride_desert.png")).convert()
             bike = load("tiles", "orre", "ride_bike.png")
             fw = bike.get_width() // 4
             self.bike = pygame.transform.scale(bike.subsurface((0, 0, fw, bike.get_height())), (fw * 2, bike.get_height() * 2))
@@ -81,7 +81,7 @@ class OrreOpeningState(GameState):
     def _player_sheet(self, load):
         import json
         try:
-            d = json.load(open(os.path.join(self.game.assets.assets_dir, "dungeon_sprites.json"), encoding="utf-8"))
+            d = json.load(open(os.path.join(self.game.assets.assets_dir, "data", "dungeon_sprites.json"), encoding="utf-8"))
             name = (d.get("players") or {}).get(str(getattr(self.game, "player_character", "") or "").lower()) or "orre_wes.png"
             return pygame.image.load(char_sheet(self.game, name)).convert_alpha()
         except Exception:

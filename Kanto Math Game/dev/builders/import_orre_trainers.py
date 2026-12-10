@@ -2,8 +2,8 @@
 grunt (the colour-named ones, Blusix and the rest, in their colour), its own Miror B., Gorigan, Evice,
 Gonzap and Willie, and its Orre-style riders, chasers, hunters, cool trainers and so on.
 
-The sprites are copied to assets/sprites/trainers/orre_<name>.png (nothing of ours is replaced) and the
-"sprite" of each matching trainer in assets/orre_area_data.json is changed in place (the rest of the
+The sprites are copied to assets/graphics/sprites/trainers/orre_<name>.png (nothing of ours is replaced) and the
+"sprite" of each matching trainer in assets/data/orre_area_data.json is changed in place (the rest of the
 file is left as it is). Kept: Venus (the fan game's "Venus" is its Mt. Battle leader's robed figure),
 and the admins and champions it has no sprite for.
 
@@ -17,8 +17,8 @@ import sys
 import zlib
 
 ORRE_GAME = os.path.join(r"C:\Users\Dad\Games\Python Games\pokemon-games\sources\orre", "Pokemon_Orre_2.1.1", "Pokemon_Orre_2.1.1_reupload")
-DATA = os.path.join("assets", "orre_area_data.json")
-OUT = os.path.join("assets", "sprites", "trainers")
+DATA = os.path.join("assets", "data", "orre_area_data.json")
+OUT = os.path.join("assets", "graphics", "sprites", "trainers")
 
 COLOURS = {"Blusix": "CIPHER_BLUE", "Browsix": "CIPHER_BROWN", "Greesix": "CIPHER_GREEN", "Pinksix": "CIPHER_PINK",
            "Purpsix": "CIPHER_PURPLE", "Resix": "CIPHER_RED", "Yellosix": "CIPHER_YELLOW"}

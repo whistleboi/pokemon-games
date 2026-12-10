@@ -19,7 +19,7 @@ def check(c, m):
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 flags = story.story_flags
 LATE = ["ANCIENT_RETREAT", "HISUI_VERITY_CAVERN", "HISUI_VALOR_CAVERN", "HISUI_ACUITY_CAVERN", "STONE_PORTAL",

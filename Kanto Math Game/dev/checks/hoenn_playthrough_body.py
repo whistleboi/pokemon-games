@@ -1478,7 +1478,7 @@ def wander(st, m, stay=True):
 
 
 # ---------------------------------------------------------------- going by the Journal's words: the way to a named place
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _map_graph():

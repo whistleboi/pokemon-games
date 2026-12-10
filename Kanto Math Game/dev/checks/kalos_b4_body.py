@@ -28,7 +28,7 @@ flags = story.story_flags
 story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG"]
 flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_soleil": True, "route7_boss_defeated": True,
               "kalos_version": "X"})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B4 = ["KALOS_ROUTE_8", "AMBRETTE_TOWN", "AMBRETTE_GATE", "KALOS_ROUTE_9", "GLITTERING_CAVE", "CYLLAGE_CITY"]
 

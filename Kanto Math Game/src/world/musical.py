@@ -1,5 +1,5 @@
 """Nimbasa's Pokemon Musical (Black 2 / White 2; Unova batch 4c, 11-24), through main's region hook ({"world": "musical"},
-conditions "world:musical:<arg>"). The show itself is src/states/musical.py; the props and shows assets/b2_musical.json
+conditions "world:musical:<arg>"). The show itself is src/states/musical.py; the props and shows assets/data/b2_musical.json
 (kanto_handoff/unova_map_tools/musical.py, from Black 2's own file).
 
 Kept in the story flags: b2_props (the Prop Case: prop numbers), b2_musical_shows / _wins / _score (the Dress Up and
@@ -25,7 +25,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "b2_musical.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "b2_musical.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

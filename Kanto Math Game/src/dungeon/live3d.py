@@ -3,7 +3,7 @@ moving camera on the graphics card, as the DS does: the view tilts and swings as
 the streets' camera strips). PC only: it needs moderngl (an OpenGL 3.3 card); without it, or headless, the baked
 picture stays (available() says which).
 
-Scenes: assets/b2_3d/<zone>.npz (kanto_handoff/unova_map_tools/export3d.py): per texture its picture, its triangles'
+Scenes: assets/3d/unova/<zone>.npz (kanto_handoff/unova_map_tools/export3d.py): per texture its picture, its triangles'
 corners (x, y up, z, in tiles from the zone's top-left, the walk grid's units) and its kind (0 ground, 1 building,
 2 shadow sheet, 4 backdrop past a side street's edges: seen from inside only, never walked on, 5 scenery: the
 world-map blocks round an outdoor place, drawn but never walked on). People are drawn into the same scene as upright sprites (billboards), so buildings hide them.
@@ -68,7 +68,7 @@ VERT = """
 uniform mat4 mvp;
 in vec3 pos;
 in vec2 uv;
-in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's xy_3d has it, 11-29)
+in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
 out vec2 v_uv;
 out vec3 v_dark;
 out float v_y;
@@ -209,9 +209,20 @@ def _context():
     return _CTX["ctx"]
 
 
+# Where each game's scenes are (12-09, Jordan: one assets/3d/ folder, a folder per region): the scene "kind" (the
+# picture prefix, "b2_ground/...") -> assets/3d/<region>/. Unova two years ago (Pokemon White) is unova_past.
+REGION_3D = {"b2": "unova", "w1": "unova_past", "ss": "johto", "pt": "sinnoh", "xy": "kalos", "sm": "alola",
+             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn"}
+
+
+def scene_dir(root, kind):
+    """The folder of one game's 3D scenes: <assets>/3d/<region> (REGION_3D)."""
+    return os.path.join(root or "assets", "3d", REGION_3D[kind])
+
+
 def has_scene(game, zone, kind="b2"):
-    """kind: "b2" Black 2's scenes (assets/b2_3d), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/w1_3d, 11-25)."""
-    return os.path.exists(os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d.npz" % int(zone)))
+    """kind: "b2" Black 2's scenes (assets/3d/unova), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/3d/unova_past, 11-25)."""
+    return os.path.exists(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % int(zone)))
 
 
 def _water(rgba, verts):
@@ -245,12 +256,12 @@ class Scene:
             ox, oz = ox + float(data["at_fix"][0]), oz + float(data["at_fix"][1])   # Olivine Lighthouse 2F and 5F, 11-22)
         self.origin = (ox, oz)
         self.bdhc = data["bdhc"] if "bdhc" in data.files else None   # (SoulSilver's own floor heights per zone tile: surfaces())
-        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("ss_3d", "pt_3d")   # (the dark
+        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("johto", "sinnoh")   # (the dark
         #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
         #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
         _sp = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.png")
         _sj = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.json")   # (a folder whose scenes have different skies:
-        if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's la_3d, a sky per Legends: Arceus area, 12-07)
+        if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's 3d/hisui, a sky per Legends: Arceus area, 12-07)
             _pick = _sky_index(_sj).get(os.path.splitext(os.path.basename(path))[0])
             _sp = os.path.join(os.path.dirname(_sj), _pick) if _pick else _sp
         self.sky_pic = _sp if os.path.exists(_sp) else None
@@ -261,8 +272,8 @@ class Scene:
         #  None: as before. render(backdrop=False) and fog keep the plain clear)
         _cs = os.path.join(os.path.dirname(os.path.abspath(path)), "_cloud_shadow.png")
         self.shade_pic = _cs if os.path.exists(_cs) else None   # (12-07, Jordan: the cloud shadows the game drifts over the ground
-        #  outdoors - Kalos's xy_3d: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
-        #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
+        #  outdoors - Kalos's 3d/kalos: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's 3d/alola (alola_rom_tools/smsky.py))
         self.parts = []
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
@@ -291,7 +302,7 @@ class Scene:
             tex.repeat_x = tex.repeat_y = True
             vbo = ctx.buffer(verts.tobytes())
             bufs = [(vbo, "3f 2f", "pos", "uv")]
-            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
+            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's 3d/kalos, X's vertex colours, 11-29)
                 bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
             if terr is not None:
@@ -311,7 +322,7 @@ class Scene:
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
-        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "ss_3d" else None
+        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "johto" else None
         #  (outdoors in Johto: the camera's (pitch, distance) instead of THIRD's, and it drops lower when something's behind
         #  you, as in Kalos and Alola - 12-07)
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
@@ -1192,10 +1203,10 @@ def _fix(kind, rgba, verts):
 
 
 def prop(game, name):
-    """A single model's little scene (kanto_handoff/unova_map_tools/props3d.py: assets/b2_3d/prop_<zone>_<model>.npz), or None."""
+    """A single model's little scene (kanto_handoff/unova_map_tools/props3d.py: assets/3d/unova/prop_<zone>_<model>.npz), or None."""
     key = "prop:" + name
     if key not in _SCENES:
-        path = os.path.join(game.assets.assets_dir or "assets", "b2_3d", "prop_%s.npz" % name)
+        path = os.path.join(scene_dir(game.assets.assets_dir, "b2"), "prop_%s.npz" % name)
         _SCENES[key] = Scene(path) if os.path.exists(path) else None
     return _SCENES[key]
 
@@ -1208,7 +1219,7 @@ def season_file(game, zone, season=None, kind="b2"):
     s = str(season or seasons.current_season()).lower()
     if s == "spring":
         return None
-    path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d_%s.npz" % (int(zone), s))
+    path = os.path.join(scene_dir(game.assets.assets_dir, kind), "%d_%s.npz" % (int(zone), s))
     return path if os.path.exists(path) else None
 
 
@@ -1219,20 +1230,20 @@ def scene(game, zone, season=None, kind="b2"):
     if kind != "b2":   # (White's zone numbers are Black 2's own: kept apart)
         ck = (kind, ck)
     if ck not in _SCENES:
-        _SCENES[ck] = Scene(own) if own else (Scene(os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d.npz" % key))
+        _SCENES[ck] = Scene(own) if own else (Scene(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % key))
                                               if has_scene(game, key, kind) else None)
     return _SCENES[ck]
 
 
 def scene_of(game, pic, at=None, screen=False):
     """The live scene behind a map's baked picture (its roofs "_picture": "f", "at"; "_screen": its grid was moved), or None: Black 2's
-    "b2_ground/<zone number>.png" -> assets/b2_3d, SoulSilver's "ss_ground/<ZONE>.png" -> assets/ss_3d (11-21:
-    kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/pt_3d (11-23:
-    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/xy_3d (11-29:
-    kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/sm_3d
-    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/la_3d
-    (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), Pokemon Shield's "sw_ground/<NAME>.png" -> assets/sw_3d (12-06:
-    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), Pokemon Scarlet's "sv_ground/<NAME>.png" -> assets/sv_3d (12-06:
+    "b2_ground/<zone number>.png" -> assets/3d/unova, SoulSilver's "ss_ground/<ZONE>.png" -> assets/3d/johto (11-21:
+    kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/3d/sinnoh (11-23:
+    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/3d/kalos (11-29:
+    kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/3d/alola
+    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/3d/hisui
+    (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), Pokemon Shield's "sw_ground/<NAME>.png" -> assets/3d/galar (12-06:
+    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), Pokemon Scarlet's "sv_ground/<NAME>.png" -> assets/3d/paldea (12-06:
     kanto_handoff/paldea_rom_tools/svexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
     pic = str(pic or "")
     name = os.path.splitext(os.path.basename(pic))[0]
@@ -1242,13 +1253,13 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
-        if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/or_3d - kanto_handoff/oras_map_tools; the rest keep the picture)
+        if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/3d/hoenn - kanto_handoff/oras_map_tools; the rest keep the picture)
             kind = "or"
         elif kind == "fr":   # (12-07 Hoenn pilot step 6: Faraway / Birth Island and Navel Rock, FireRed's pictures, in Omega Ruby's look:
-            kind, name = "or", "fr_" + name   #  assets/or_3d/fr_<picture>.npz; every other FireRed place has none and stays flat)
+            kind, name = "or", "fr_" + name   #  assets/3d/hoenn/fr_<picture>.npz; every other FireRed place has none and stays flat)
         key = (kind, name, at)
         if key not in _SCENES:
-            path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")
+            path = os.path.join(scene_dir(game.assets.assets_dir, kind), name + ".npz")
             try:
                 _SCENES[key] = Scene(path, at) if os.path.exists(path) else None
             except KeyError:   # (exported before its room's grid was known)

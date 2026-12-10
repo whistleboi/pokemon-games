@@ -73,8 +73,8 @@ def walk_to(t, b):
     return True
 
 
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))
 _m = _tm["PHENAC_CITY"]
 
 # ---- in from the desert
@@ -157,7 +157,7 @@ check(story.current_area_key == "ORRE_DESERT",
       f"east through the gate: out to the Desert Trail ({story.current_area_key}, {type(g.current_state).__name__})")
 
 # ---- every Orre town: in by its bike, every door walked to, in and out; its people there; the bike's rides
-_area = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_area = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _orre = [k for k in _tm if _area.get(k, {}).get("region") == "ORRE" and "__" not in k and _area[k].get("area_type") == "town"
          and any(v == "cycle" for v in _tm[k].get("buildings", {}).values())]
 check(len(_orre) >= 8, f"Orre's walked towns with a motorbike: {_orre}")
@@ -373,7 +373,7 @@ check("GATEON_PORT" not in [o.get("target_area") for o in t._door_options("cycle
 story.story_flags["orre_data_rom_given"] = True
 t = town("PHENAC_CITY", "ORRE_DESERT")
 check("REALGAM_TOWER" in [o.get("target_area") for o in t._door_options("cycle")], "Part 1: the Data ROM to Nett opens Realgam Tower (Colosseum's order)")
-_rg = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["REALGAM_TOWER"]["gym"]
+_rg = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["REALGAM_TOWER"]["gym"]
 from src.states.overworld.area_transition import is_league as _isl_league
 check(_rg["leader"]["victory_flag"] == "orre_evice_beaten" and not _isl_league(_rg) and _rg["leader"].get("music") == "orre/evice_battle",
       "Realgam: Evice is Cipher's boss (no League, no title), his own battle theme")
@@ -395,9 +395,9 @@ t = town("PHENAC_CITY", "POKEMON_HQ_LAB")
 check("GATEON_PORT" in [o.get("target_area") for o in t._door_options("cycle")], "Part 2: Gateon Port by bike after the skip")
 from src.states.systems import pda as _pda
 check(any(sub == "Please come" and "five years" in body for _frm, sub, body in _pda.mail(g)), "Part 2: Krane's e-mail after the skip")
-_txt = open("assets/orre_area_data.json", encoding="utf-8").read() + open("assets/town_maps.json", encoding="utf-8").read()
+_txt = open("assets/data/orre_area_data.json", encoding="utf-8").read() + open("assets/data/town_maps.json", encoding="utf-8").read()
 import re as _re
-_tit = "beat_orre_champion" in _json.dumps({k: v for k, v in _json.load(open("assets/town_maps.json", encoding="utf-8")).items()
+_tit = "beat_orre_champion" in _json.dumps({k: v for k, v in _json.load(open("assets/data/town_maps.json", encoding="utf-8")).items()
                                               if k != "CONSTRUCTION_LOT"})   # (S5 put the title on the League again: only the
 check(not _re.search(r"Wes", _txt) and not _tit,                         #  post-game waits on it - S6a's tower door)
       "the player by their own name (no 'Wes' left in Orre's lines); no map but the post-game's waits on the title")
@@ -406,20 +406,20 @@ for _f in _P1:
 
 # ---- the story rework S2 (11-24): the four Part 1 Gyms - Misty (Phenac Stadium's final), Duking (Pyrite Colosseum's final),
 # Blaine + Erika (the Agate Gym), Pryce (the Snagem Hideout's ruins); the Under and Orre Colosseums story tournaments
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _chain = [(k, _SP[k]["gym"]["leader"].get("badge_reward"), _SP[k]["gym"]["requirements"]["badges"], _SP[k]["gym"]["leader"]["name"])
           for k in ("PHENAC_CITY", "PYRITE_TOWN", "AGATE_VILLAGE", "SNAGEM_HIDEOUT")]
 check([b for _k, b, _n, _l in _chain] == ["PHENAC", "PYRITE", "AGATE", "SNAGEM"] and [n for _k, _b, n, _l in _chain] == [0, 1, 2, 3]
       and not _SP["UNDER_COLOSSEUM"]["gym"]["leader"].get("badge_reward") and not _SP["ORRE_COLOSSEUM"]["gym"]["leader"].get("badge_reward")
       and _SP["REALGAM_TOWER"]["gym"]["requirements"]["badges"] == 4,
       f"S2: the badges in order {[(b, l) for _k, b, _n, l in _chain]}; Under / Orre Colosseum crowns only; Realgam needs 4")
-_mv = _json.load(open("assets/moves.json", encoding="utf-8"))
+_mv = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 _bad = [(l, m) for _k, _b, _n, l in _chain for mm in _SP[_k]["gym"]["leader"]["team_moves"] for m in mm if m not in _mv]
 _gen = [(l, i) for _k, _b, _n, l in _chain for i in _SP[_k]["gym"]["leader"]["team"] if i > 386]
 check(not _bad and not _gen, f"S2: the Leaders' moves are real and their Pokemon Gen 3 or earlier {_bad[:3]} {_gen[:3]}")
 # S2b (Jordan 11-24): Kanto's level caps at each badge (FireRed's 14, 21, 24, 29); the Under Colosseum between badges 3 and 4;
 # no Pokemon under its species' min level, rounds below their Leader
-_minlv = _json.load(open("assets/pokemon_levels.json", encoding="utf-8"))["min_level"]
+_minlv = _json.load(open("assets/data/pokemon_levels.json", encoding="utf-8"))["min_level"]
 _aces = [max(_SP[_k]["gym"]["leader"]["levels"]) for _k, _b, _n, _l in _chain]
 _tops = {k: (max(max(t["levels"]) for t in _SP[k]["gym"]["trainers"]) if _SP[k]["gym"]["trainers"] else 0,
              max(_SP[k]["gym"]["leader"]["levels"])) for k in ("PHENAC_CITY", "PYRITE_TOWN", "UNDER_COLOSSEUM")}
@@ -433,7 +433,7 @@ check(_aces == [14, 21, 24, 29] and all(a < b for a, b in _tops.values()) and 24
 import sys as _sys
 _sys.path.insert(0, "dev/builders/town_maps")
 import orre_levels as _OL
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _all = []
 for _a, _v in _SP.items():
     if isinstance(_v, dict):
@@ -461,7 +461,7 @@ _order = [("Willie", _ace("OUTSKIRT_STAND", "Rider Willie") and min(max(b["level
           ("Gonzap", _ace("SNAGEM_HIDEOUT", "Snagem Head Gonzap") and max(max(b["levels"]) for a, b, gr in _all if b.get("name") == "Snagem Head Gonzap" and gr == "p2")),
           ("Greevil", max(max(b["levels"]) for a, b, gr in _all if b.get("name") == "Grand Master Greevil" and gr == "p2"))]
 _lv = [x for _n, x in _order]
-_rs = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["REGION_START"]["ORRE"]["starter_levels"]
+_rs = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["REGION_START"]["ORRE"]["starter_levels"]
 check(not _over and not _young2 and None not in _lv and all(a <= b for a, b in zip(_lv, _lv[1:])) and _lv[12] == 37
       and _rs == {"196": 10, "197": 11},
       f"L1: Orre at Kanto's caps - over a cap {_over[:3]}, too young {_young2[:3]}, bosses in order {_order}, partners {_rs}")
@@ -546,8 +546,8 @@ story.story_flags.pop("orre_data_rom_given", None)
 
 # ---- the story rework S3 (11-24): the four Part 2 Gyms - Jasmine (the Gateon lighthouse's roof), Norman (the Key Lair's hall,
 # after Gorigan), Drake (Citadark's Dome 2F, before Greevil), Birch (Realgam's Colosseum in the sky, after Greevil)
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _g2 = [(_SP[a][k]["leader"], _SP[a][k]["requirements"]) for a, k in
        (("GATEON_PORT", "gym"), ("XD_CIPHER_KEY_LAIR", "gym"), ("XD_CITADARK_ISLE", "gym"), ("REALGAM_TOWER", "gym_birch"))]
 _ok_team = all(_OL.stage(p, lv) == p and p <= 386 for ld, _r in _g2 for p, lv in zip(ld["team"], ld["levels"]))
@@ -618,8 +618,8 @@ story.badges["ORRE"] = _saved_badges
 
 # ---- the story rework S4 (11-24): XD's main line - ONBS after Nett's data (the Poke Spots optional), Cipher's Phenac after
 # Exol (the S.S. Libra optional), XD's end in the Journal's main story; S3's badge gates evaluated, not just written
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_JM = {m["id"]: m for m in _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_JM = {m["id"]: m for m in _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 story.story_flags.update(orre_part2=True, xd_nett_rom=True)
 for _f in ("xd_miror_cave", "xd_bonsly_found", "xd_exol_beaten"):
     story.story_flags.pop(_f, None)
@@ -656,8 +656,8 @@ story.badges["ORRE"] = _saved_badges
 # (src/world/gym_swaps.py); the Elite Four Justy, Eagun, Miror B., Vander and Champion Eldes at Kanto's levels
 from src.world import gym_swaps as _gs
 from src.states.overworld.gym_lobby import GymLobbyState as _GLS
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _lg = _SP["REALGAM_TOWER"]["gym_league"]
 _lgr = _lg["trainers"] + [_lg["leader"]]
 check([t["name"] for t in _lgr] == ["Elite Four Justy", "Elite Four Eagun", "Elite Four Miror B.", "Elite Four Vander", "Champion Eldes"]
@@ -684,7 +684,7 @@ check("Evice" in _p1 and _p2 == "Champion Eldes" and _shut and not _open and _lo
 _ar = _TMJ["REALGAM_TOWER"]["rooms"]["colosseum"]
 _lsc = [sc for sc in _ar.get("scenes") or [] if "world:orre_skip:part2" in (sc.get("condition") or [])]
 _host = [p for p in _ar["people"] if isinstance(p, list) and any(isinstance(q, dict) and q.get("text") == "Realgam Tower: Orre League" for q in p)]
-_jm = {m["id"]: m for m in _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+_jm = {m["id"]: m for m in _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 check(len(_lsc) == 6 and _host and _jm.get("orre_m21", {}).get("completed_flag") == "beat_orre_champion",
       f"S5: the sky arena - the League's host, five walk-ins and the Champion's crowd ({len(_lsc)} scenes); the Journal's League step")
 for _f in ("orre_part2", "col_gonzap_realgam"):
@@ -694,8 +694,8 @@ story.badges["ORRE"] = _saved_badges
 
 # ---- the story rework S6a (11-24): the fan post-game's villains - Rocket's tower behind the Construction Lot, Terra Cave
 # under Citadark, the Marine Cave by Eagun's Alakazam; each open after the one before, the bosses in turn on their spots
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 for _f in ("beat_orre_champion", "orre_rocket_jj", "orre_rocket_alliance", "orre_rocket_done", "orre_maxie_terra", "orre_archie_marine"):
     story.story_flags.pop(_f, None)
 
@@ -739,8 +739,8 @@ for _f in ("beat_orre_champion", "orre_rocket_jj", "orre_rocket_alliance", "orre
     story.story_flags.pop(_f, None)
 
 # ---- S6d (11-24): Gym rematches - after the League each Leader's second team (Lv 60-70), once a day
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _rms = [(a, k, _SP[a][k]["leader"].get("orre_rematch")) for a, k in (("PHENAC_CITY", "gym"), ("PYRITE_TOWN", "gym"), ("AGATE_VILLAGE", "gym"),
         ("SNAGEM_HIDEOUT", "gym"), ("GATEON_PORT", "gym"), ("XD_CIPHER_KEY_LAIR", "gym"), ("XD_CITADARK_ISLE", "gym"), ("REALGAM_TOWER", "gym_birch"))]
 _rok = all(rm and 60 <= min(rm["levels"]) and max(rm["levels"]) <= 70 and all(_OL.stage(p, lv) == p and p <= 386 for p, lv in zip(rm["team"], rm["levels"]))
@@ -766,8 +766,8 @@ for _f in ["orre_part2", "xd_gorigan_beaten", "beat_orre_champion"] + [k for k i
 story.badges["ORRE"] = _saved_b2
 
 # ---- S6b (11-24): Mr. Fuji's house in Realgam; his Alakazam warps to the legends Orre can't get otherwise (Jordan's pick 9a)
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _fuji = _TMJ["REALGAM_TOWER"]["rooms"].get("fuji") or {}
 _warps = {o["text"]: o.get("condition") for o in _SP["REALGAM_TOWER"]["travel_options"] if o.get("door") == "fuji"}
 t = town("REALGAM_TOWER", "PHENAC_CITY")
@@ -834,11 +834,11 @@ for _f in ("beat_orre_champion", "frontier_otower_wins", "frontier_otower_best")
 _bpm.add_bp(story, -(_bpm.bp(story) - _bp0))
 
 # ---- R4 leftovers (11-24): XD's Agate Move Tutor (his 12 moves, sold as TMs too) in Part 2; Orre's music.json for the post-game
-_TMJ = _json.load(open("assets/town_maps.json", encoding="utf-8"))
-_SP = _json.load(open("assets/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_TMJ = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_SP = _json.load(open("assets/data/orre_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _tut = next((o for o in _SP["AGATE_VILLAGE"]["explore_options"] if o.get("text") == "Move Tutor"), {})
-_mj = _json.load(open("assets/music/orre/music.json", encoding="utf-8"))
-_mok = all(os.path.isfile(os.path.join("assets", "music", "orre", f"{n}.ogg")) for n in _mj["areas"].values())
+_mj = _json.load(open("assets/audio/music/orre/music.json", encoding="utf-8"))
+_mok = all(os.path.isfile(os.path.join("assets", "audio", "music", "orre", f"{n}.ogg")) for n in _mj["areas"].values())
 check("Move Tutor" in _TMJ["AGATE_VILLAGE"]["rooms"]["house_centre"]["people"] and len((_tut.get("event") or {}).get("tutor", {}).get("choices", [])) == 12
       and _tut.get("condition") == "orre_part2" and _mok and set(_mj["areas"]) >= {"MARINE_CAVE", "ORRE_BATTLE_FRONTIER", "CONSTRUCTION_LOT"},
       "R4: Agate's Move Tutor in Part 2 (12 moves, their TMs on sale); the post-game places have Orre's tracks (music.json)")

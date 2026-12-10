@@ -1,5 +1,5 @@
 """Nimbasa's Big Stadium and Small Court (Black 2 / White 2; Unova batch 4c, 11-24), through main's region hook
-({"world": "nimbasa_sports"}, conditions "world:nimbasa_sports:<arg>"). Data: assets/b2_sports.json
+({"world": "nimbasa_sports"}, conditions "world:nimbasa_sports:<arg>"). Data: assets/data/b2_sports.json
 (dev/builders/unova_sports.py, from Black 2's own file).
 
 - The day's sport, by the real clock (Big Stadium: baseball Sunday / Monday / Thursday, soccer Tuesday / Friday, football
@@ -32,7 +32,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "b2_sports.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "b2_sports.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

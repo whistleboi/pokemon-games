@@ -1,5 +1,5 @@
 """python dev/builders/unova_towers.py : the Black Tower's and White Treehollow's trainers from Black 2's own file (Unova batch
-11b, 11-25) -> assets/unova_towers.json, read by src/world/black_tower.py.
+11b, 11-25) -> assets/data/unova_towers.json, read by src/world/black_tower.py.
 
 Black 2's tower trainers aren't in its main trainer table. They're a/2/6/2 (661 entries: u16 class, u16 count, then that
 many Pokemon-set numbers; entry i's name is system text 53 line i - 1) with the sets in a/2/6/1 (16 bytes each: u16
@@ -23,7 +23,7 @@ import nds5                   # noqa: E402
 import uitems                 # noqa: E402
 import utrainers              # noqa: E402
 
-OUT = os.path.join(UT.GAME, "assets", "unova_towers.json")
+OUT = os.path.join(UT.GAME, "assets", "data", "unova_towers.json")
 BLACK_CLASSES = {"Youngster", "Lass", "School Kid", "Scientist", "Psychic", "Backpacker", "Waiter", "Waitress"}
 SPECIAL = {"BLACK": {"Rich Boy": (1, 5), "Lady": (1, 5), "Gentleman": (6, 10), "Socialite": (6, 10), "Doctor": (1, 10)},
            "WHITE": {"Pokemon Breeder": (1, 10), "Pokemon Breeder M": (1, 10), "Pokemon Breeder F": (1, 10), "Nurse": (1, 10)}}
@@ -90,7 +90,7 @@ def main():
     # (each class's walking sheet: where Black 2 already stands a trainer of that class in Unova - its sheet exists)
     import g5map
     Z = g5map.Zones()
-    sheets = os.path.join(UT.GAME, "assets", "dungeon", "characters")
+    sheets = os.path.join(UT.GAME, "assets", "graphics", "dungeon", "characters")
     looks = {}
     for z in range(len(Z.heads)):
         try:

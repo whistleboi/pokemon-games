@@ -181,7 +181,7 @@ class HallOfFameState(GameState):
     def _mom_img(self, h):
         if self._mom is None:
             img = None
-            p = os.path.join(self.game.assets.assets_dir, "sprites", "png", "mom.png")
+            p = os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "png", "mom.png")
             try:
                 img = pygame.image.load(p).convert_alpha() if os.path.isfile(p) else None
             except Exception:
@@ -255,7 +255,7 @@ class HallOfFameState(GameState):
                 self._big[key] = pygame.transform.scale(part, (max(1, int(part.get_width() * k)), int(h)))
         return self._big[key]
 
-    HALL_PICTURES = {"ORRE": os.path.join("assets", "tiles", "orre_ground", "161.png")}   # (the region's own hall, where it has one)
+    HALL_PICTURES = {"ORRE": os.path.join("assets", "graphics", "tiles", "orre_ground", "161.png")}   # (the region's own hall, where it has one)
 
     def _hall_picture(self, w, h):
         if getattr(self, "_hall", None) is None:

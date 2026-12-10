@@ -32,8 +32,8 @@ flags = story.story_flags
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def near(area, room, text):
@@ -70,10 +70,10 @@ def enter(area, room, at):
 
 
 print("1) the Journal and the list")
-ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+ms = {m["id"]: m for m in json.load(open("assets/data/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = ["kalos_za%d" % i for i in range(200, 211)]
 check(all(ms.get(k, {}).get("type") == "SIDE" for k in za), f"side missions kalos_za200-210 ({sum(k in ms for k in za)} of 11)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
+qb = json.load(open("assets/data/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 check(any(a["title"] == "Lumiose Side Missions" and len(a["chapters"]) == 11 for a in qb), "their own Quest Book arc")
 check(not any("!" in c["title"] + c["say"] for a in qb for c in a["chapters"] if c["mission"] in za), "no '!' in any title or line")
 

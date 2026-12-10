@@ -30,7 +30,7 @@ flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_sole
               "xy_fossil_got": True, "kalos_version": "X", "xy_tower_rival_battled": True, "xy_korrina_mega_battled": True,
               "xy_mega_ring_got": True, "xy_mega_ring": True})
 story.inventory["MEGA_RING"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B6 = ["KALOS_ROUTE_12", "AZURE_BAY", "COUMARINE_CITY", "KALOS_ROUTE_13", "KALOS_POWER_PLANT"]
 CM = _tm["COUMARINE_CITY"]
@@ -134,7 +134,7 @@ for area, at, room, want in (("COUMARINE_CITY", (33, 33), None, "c_05"), ("COUMA
     st = town(area, at, room=room)
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area}{':' + room if room else ''} plays X's own {want}")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(mj["areas"].get("KALOS_POWER_PLANT") == "d_05" and mj["areas"].get("KALOS_ROUTE_13") == "r_d", "the Power Plant's own d_05; Route 13's r_d (X's map-track table)")
 
 print(f"##### {len(fails)} failures")

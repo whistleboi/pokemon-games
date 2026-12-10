@@ -51,7 +51,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 from src.world import gym_swaps as _gsw, guide
 from src.pokemon.data import Pokemon as _TP
 from src.world import levels as _tlv

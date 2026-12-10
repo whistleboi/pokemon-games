@@ -1,5 +1,5 @@
 # Hisui's live 3D maps (12-01, the helper): Legends: Arceus's own ground and models, drawn live and walked.
-# The scenes are assets/la_3d/L_<PLACE>.npz and the walk grids dev/builders/town_maps/hisui_geo.json, both written by
+# The scenes are assets/3d/hisui/L_<PLACE>.npz and the walk grids dev/builders/town_maps/hisui_geo.json, both written by
 # kanto_handoff/hisui_rom_tools/hisui_import.py from Jordan's own file (2 m a tile outdoors, 1 m in rooms). The pilot's
 # maps are in town_maps.json (town_maps/hisui.py) and hisui_pilot walks them through the story; this suite walks what
 # that doesn't (the canal's covered bridge, Horseshoe Plains) and checks every batch's geo: the maps of each area
@@ -24,7 +24,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 _geo = json.load(open("dev/builders/town_maps/hisui_geo.json", encoding="utf-8"))
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 M3D_SCENES = "la_ground"
 exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())   # (_field_batch, _rooms, _caves: shared, Checks 12-06)
 
@@ -32,7 +32,7 @@ exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())   # (_field_batc
 print("1) the live scenes on the real maps: over Jubilife's canal, across Horseshoe Plains")
 _sc = _l3.scene_of(g, "la_ground/L_JUBILIFE_VILLAGE.png", at=(0, 0))
 check(_sc is not None and _sc.bdhc is not None and list(_sc.cam)[:3] == [58.0, 28.0, 30.0],
-      "live3d.scene_of reads Legends: Arceus's scenes (la_ground/ -> assets/la_3d, compact), with Jordan's camera B")
+      "live3d.scene_of reads Legends: Arceus's scenes (la_ground/ -> assets/3d/hisui, compact), with Jordan's camera B")
 _rows = _tm["HISUI_JUBILIFE"]["art"]
 _bx = next((x for x in range(40, 60) if all(_rows[y][x] in '.s"' for y in range(35, 43))), None)
 check(_bx is not None, f"HISUI_JUBILIFE keeps an open column over the canal (the covered bridge, column {_bx})")
@@ -199,15 +199,15 @@ check(not _dang, f"every door leads to a built map (the Stone Portal's way up to
 
 print("11) Legends: Arceus's sky and clouds behind the outdoor scenes, each area its own (Jordan 12-07; plsky.py)")
 import os as _os
-_skj = json.load(open("assets/la_3d/_sky.json", encoding="utf-8"))
+_skj = json.load(open("assets/3d/hisui/_sky.json", encoding="utf-8"))
 _skp = sorted(set(_skj.values()))
-check(len(_skp) == 7 and all(_os.path.exists("assets/la_3d/" + v) for v in _skp)
-      and all(_k.startswith("L_") and _os.path.exists("assets/la_3d/%s.npz" % _k) for _k in _skj),
+check(len(_skp) == 7 and all(_os.path.exists("assets/3d/hisui/" + v) for v in _skp)
+      and all(_k.startswith("L_") and _os.path.exists("assets/3d/hisui/%s.npz" % _k) for _k in _skj),
       f"seven sky pictures, Jubilife to the Ancient Retreat, each named for its scenes ({len(_skj)} outdoor scenes)")
 _want = {_e["scene"]: "_sky_%s.png" % _e["area"] for _e in _geo.values() if _e["outdoor"]}
 check(_want == _skj, "every outdoor map shows its own area's sky (the Fieldlands', the Coastlands' deep blue, ...)")
 _hs = _l3.scene_of(g, "la_ground/L_HORSESHOE_PLAINS.png", at=(0, 0))
-_seen = [v for v in _l3._SCENES.values() if v is not None and "la_3d" in v.path]   # (the scenes this suite already loaded -
+_seen = [v for v in _l3._SCENES.values() if v is not None and "3d/hisui" in v.path.replace("\\", "/")]   # (the scenes this suite already loaded -
 #  loading more runs out of memory)
 _out = [v for v in _seen if not v.indoor]
 _in = [v for v in _seen if v.indoor]

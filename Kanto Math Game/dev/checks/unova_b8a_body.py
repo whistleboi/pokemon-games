@@ -27,8 +27,8 @@ for k in ("b2_mom_talk", "b2_jet_badge", "b2_lucky_egg", "b2_lentimas_flight", "
           "b2_lacunosa_juniper", "b2_lacunosa_tale", "b2_lacunosa_zinzolin"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 
@@ -118,7 +118,7 @@ flags["vb_music_enka"] = True
 st = walked("VILLAGE_BRIDGE", (14, 30)); settle(30)
 check(not flags.get("vb_music_enka"), "the musicians' parts last only while you're on the bridge (cleared on arriving, as Black 2's 0x400A-D)")
 from src.core import music as _MU
-_lay = (_MU._region_music("UNOVA") or {}).get("layers", {}) if hasattr(_MU, "_region_music") else json.load(open("assets/music/unova/music.json", encoding="utf-8")).get("layers", {})
+_lay = (_MU._region_music("UNOVA") or {}).get("layers", {}) if hasattr(_MU, "_region_music") else json.load(open("assets/audio/music/unova/music.json", encoding="utf-8")).get("layers", {})
 check(sorted(l["flag"] for l in _lay.get("h_04_base", [])) == sorted(["vb_music_flute", "vb_music_guitar", "vb_music_beatbox", "vb_music_enka"]),
       "...and those four flags are the music's layers (Systems, main 74b202a90)")
 

@@ -1,5 +1,5 @@
 # [REF-0085: PP]
-"""PP, like the games: every move has Power Points (assets/moves.json "pp"); using a move spends one
+"""PP, like the games: every move has Power Points (assets/data/moves.json "pp"); using a move spends one
 (two against a foe with Pressure). A move at 0 PP can't be picked; with no PP left in any move, the
 Pokemon uses Struggle. Pokemon Centers (and every full heal: Pokemon.heal_full) restore all PP.
 

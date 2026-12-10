@@ -20,8 +20,8 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 CHAMP = "beat_alola_champion"
 
 
@@ -290,8 +290,8 @@ for _i, _k in enumerate(_PN):
 def _fold_a4_lakes_plaza():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

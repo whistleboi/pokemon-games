@@ -36,7 +36,7 @@ CANON = {
 
 print("1) every Leader's own TM is in their rewards")
 for reg, d in CANON.items():
-    A = json.load(open(f"assets/{reg}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+    A = json.load(open(f"assets/data/{reg}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
     wrong = []
     for area, move in d.items():
         gy = A[area]["gym"]

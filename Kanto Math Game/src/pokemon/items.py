@@ -444,7 +444,7 @@ VALUABLES = {"NUGGET": {"price": 10000, "text": "A nugget of pure gold. Sell it 
 
 
 # Effort points from battle (Gen 6 on): each Pokemon that earns XP from a knockout gets the foe's yield
-# (assets/ev_yields.json, from Pokemon Essentials' PBS), doubled by a held Macho Brace; up to 252 a stat, 510 in all.
+# (assets/data/ev_yields.json, from Pokemon Essentials' PBS), doubled by a held Macho Brace; up to 252 a stat, 510 in all.
 EV_STAT_CAP = 252
 POWER_ITEMS = {"POWER_WEIGHT": "HP", "POWER_BRACER": "ATTACK", "POWER_BELT": "DEFENSE", "POWER_LENS": "SPATK",
                "POWER_BAND": "SPDEF", "POWER_ANKLET": "SPEED"}
@@ -455,7 +455,7 @@ def ev_yield(game, species_id):
     if table is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "ev_yields.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "ev_yields.json"), encoding="utf-8") as f:
                 table = json.load(f)
         except OSError:
             table = {}
@@ -1052,7 +1052,7 @@ def _mega_forms(game):
     if cache is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "mega_forms.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "mega_forms.json"), encoding="utf-8") as f:
                 cache = json.load(f)
         except OSError:
             cache = {}

@@ -1,5 +1,5 @@
 # Johto's live 3D camera (Jordan 11-21: "Plan Johto live 3D" -> "SoulSilver's fixed camera"): SoulSilver's own models
-# drawn every frame from its own fixed camera, standing you on the game's own floor heights. Scenes: assets/ss_3d
+# drawn every frame from its own fixed camera, standing you on the game's own floor heights. Scenes: assets/3d/johto
 # (kanto_handoff/johto_map_tools/jexport3d.py); plan: kanto_handoff/JOHTO_LIVE3D_PLAN.md. Needs moderngl and an OpenGL 3.3
 # card: without them this suite says so and stops (the game keeps its baked pictures).
 #   bash dev/checks/run.sh johto_live3d
@@ -120,10 +120,10 @@ for key, rooms in PILOT.items():
 
 print("2b) SoulSilver's own sky past the horizon (12-07, Jordan: \"tell all regions to add their sky and clouds\")")
 # (kanto_handoff/johto_map_tools/jsky.py: Bellchime Trail's sky_up1 - the one blue sky with clouds SoulSilver draws -
-#  baked to assets/ss_3d/_sky.png; the gap colour below the horizon, so the seams between the game's blocks stay dark)
+#  baked to assets/3d/johto/_sky.png; the gap colour below the horizon, so the seams between the game's blocks stay dark)
 _SKY_BLUE = lambda p: p[0] < 40 and 130 <= p[1] <= 175 and p[2] >= 225   # (sky_up1's blues: (0, 139, 238) .. (0, 164, 246))
-_sc = live3d.Scene(os.path.join("assets", "ss_3d", "T20.npz"))
-_pic = pygame.image.load(os.path.join("assets", "ss_3d", "_sky.png"))
+_sc = live3d.Scene(os.path.join("assets", "3d", "johto", "T20.npz"))
+_pic = pygame.image.load(os.path.join("assets", "3d", "johto", "_sky.png"))
 _pw, _ph = _pic.get_size()
 _hz = int(90.0 / (90.0 - live3d.SKY_LOW) * _ph)   # (the horizon's row)
 check(_sc.sky_pic and _sc.gap and (_pw, _ph) == (2048, 512)
@@ -141,7 +141,7 @@ check(live3d.GAP in [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 160, 4) f
       "...the edge tests still see the flat gap colour there (backdrop=False)")
 _low = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 160, 4) for y in range(60, 120, 4)]
 check(not any(map(_SKY_BLUE, _low)), "...and none of it below the tree line, on the town")
-_rm = live3d.Scene(os.path.join("assets", "ss_3d", "T21PC0101.npz"))
+_rm = live3d.Scene(os.path.join("assets", "3d", "johto", "T21PC0101.npz"))
 _mid = (_rm.lo + _rm.hi) / 2
 _ri = _rm.render((160, 120), dict(_cam, eye=tuple(float(v) for v in _mid + [0, 4, 6]), target=tuple(float(v) for v in _mid)))
 check(_rm.indoor and not any(_SKY_BLUE(tuple(_ri.get_at((x, y)))[:3]) for x in range(0, 160, 4) for y in range(0, 120, 4)),

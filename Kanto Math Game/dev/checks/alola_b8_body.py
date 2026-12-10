@@ -21,9 +21,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 PLACES = ("MALIE_CITY", "MALIE_GARDEN", "ALOLA_ROUTE_10", "MOUNT_HOKULANI")
 
@@ -41,7 +41,7 @@ for key in PLACES:
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key), f"{key}: field set {_geo[key]['world']}, its scene")
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key), f"{key}: field set {_geo[key]['world']}, its scene")
 M = _tm["MALIE_CITY"]
 check({"ferry", "library", "library_2f", "community", "community_class", "community_market", "boutique", "sushi", "malasada",
        "salon", "center"} <= set(M.get("rooms", {})), f"Malie's rooms ({len(M.get('rooms', {}))})")
@@ -123,8 +123,8 @@ for key, sid in (("ALOLA_ROUTE_10", "674"), ("MALIE_GARDEN", "752"), ("MOUNT_HOK
           f"{key}: Ultra Sun + Ultra Moon's own table ({sid} in it)")
 check(_sp["MALIE_CITY"].get("grass_pool_percentages") == "MALIE_CITY_PERCENTAGES" and "2015" in _ad["MALIE_CITY_PERCENTAGES"],
       "the Outer Cape's grass (Alolan Grimer)")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
-check(_mu["areas"].get("MALIE_CITY") == "nj_c05" and all(_os.path.exists("assets/music/alola/%s.ogg" % n)
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
+check(_mu["areas"].get("MALIE_CITY") == "nj_c05" and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n)
                                                          for n in ("nj_c05", "nj_r_05", "xy_sushi")), "Malie's and Route 10's own tracks")
 
 print("7) part b: Ula'ula's south")
@@ -134,7 +134,7 @@ for key in PB:
     m = _tm.get(key) or {}
     gk = "MEGAMART" if key == "THRIFTY_MEGAMART" else key
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
-    check(pic == "sm_ground/A_%s.png" % gk and _os.path.exists("assets/sm_3d/A_%s.npz" % gk), f"{key}: walkable, its scene")
+    check(pic == "sm_ground/A_%s.png" % gk and _os.path.exists("assets/3d/alola/A_%s.npz" % gk), f"{key}: walkable, its scene")
 want = {"ALOLA_ROUTE_11": {"MALIE_CITY", "ALOLA_ROUTE_12"}, "ALOLA_ROUTE_12": {"ALOLA_ROUTE_11", "ALOLA_ROUTE_13", "ULAULA_BEACH",
         "BLUSH_MOUNTAIN"}, "ALOLA_ROUTE_13": {"ALOLA_ROUTE_12", "TAPU_VILLAGE", "HAINA_DESERT"},
         "TAPU_VILLAGE": {"ALOLA_ROUTE_13", "ALOLA_ROUTE_15", "ALOLA_ROUTE_14", "MOUNT_LANAKILA"},

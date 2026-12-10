@@ -1,7 +1,7 @@
 # Shared helpers for the quest_book suites, split by region 11-23 (each suite reads this with exec).
 
 # The Quest Book (Jordan, 11-22; kanto_handoff/QUEST_BOOK_DESIGN.md): the Journal's STORY tab as arcs and chapters
-# (assets/quest_book.json), SIDE errands, FEATS with tiers (assets/quest_feats.json). Kanto is the pilot.
+# (assets/data/quest_book.json), SIDE errands, FEATS with tiers (assets/data/quest_feats.json). Kanto is the pilot.
 import json, re
 import pygame
 from src.states.overworld import CityState
@@ -25,10 +25,10 @@ prog = g.loader.area_data["STORY_PROGRESSION"]
 missions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
 book = quest_book.table(g)
 ft = feats.table(g)
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 jmissions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
 
-tms = json.load(open("assets/tms.json", encoding="utf-8"))
+tms = json.load(open("assets/data/tms.json", encoding="utf-8"))
 import copy
 from src.pokemon import tutors
 from src.pokemon import items as _items

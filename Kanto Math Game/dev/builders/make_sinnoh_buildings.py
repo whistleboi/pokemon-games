@@ -3,7 +3,7 @@
 Recolors the stand-in art (backgrounds/pokemoncenter.png, backgrounds/mart1.png) region by
 region: walls, floor, counter, cushions, plants and mat take each town's palette, while the
 nurse, clerks, healing machine, shelves and fridges are left as drawn. No characters, text
-or symbols are added. Output: assets/backgrounds/sinnoh/<name>.png
+or symbols are added. Output: assets/graphics/backgrounds/sinnoh/<name>.png
 
     python dev/builders/make_sinnoh_buildings.py [town ...]
 """
@@ -15,7 +15,7 @@ os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-BG = os.path.join(ROOT, "assets", "backgrounds")
+BG = os.path.join(ROOT, "assets", "graphics", "backgrounds")
 OUT = os.path.join(BG, "sinnoh")
 
 

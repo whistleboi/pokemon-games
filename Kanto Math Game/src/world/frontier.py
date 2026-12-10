@@ -1,6 +1,6 @@
 """Hoenn's Battle Frontier (Emerald), made simple (Jordan, 11-14): each of the seven facilities is a streak of
 single trainer battles against random Frontier trainers with random Frontier Pokemon (Emerald's own lists:
-assets/frontier_gen3.json, from Bulbapedia), then the facility's Frontier Brain.
+assets/data/frontier_gen3.json, from Bulbapedia), then the facility's Frontier Brain.
 - First challenge: 5 wins in a row, then the Brain (the Silver Symbol).
 - After that: 10 wins in a row, then the Brain's stronger team (the Gold Symbol). Again after that: 10 and the Gold team.
   (Jordan, 11-14: shorter streaks, "more realistic for kids": intervals of 5.)
@@ -147,7 +147,7 @@ def lc_pool(game):
     that only evolve by friendship)."""
     global _LC
     if _LC is None:
-        with open(os.path.join(game.assets.assets_dir, "pokemon_levels.json"), encoding="utf-8") as f:
+        with open(os.path.join(game.assets.assets_dir, "data", "pokemon_levels.json"), encoding="utf-8") as f:
             lv = json.load(f)
         pairs = [tuple(int(x) for x in k.split(">")) + (v,) for k, v in lv["pairs"].items()]
         later = {b for a, b, _v in pairs}
@@ -184,11 +184,11 @@ _DATA4 = None
 
 
 def data4(game):
-    """Platinum / HeartGold / SoulSilver's own Frontier trainers (assets/frontier_gen4.json: 300, none repeating Emerald's;
+    """Platinum / HeartGold / SoulSilver's own Frontier trainers (assets/data/frontier_gen4.json: 300, none repeating Emerald's;
     Jordan 11-22: "add the missing frontier trainers from johto"). Johto's facilities draw from these."""
     global _DATA4
     if _DATA4 is None:
-        with open(os.path.join(game.assets.assets_dir, "frontier_gen4.json"), encoding="utf-8") as f:
+        with open(os.path.join(game.assets.assets_dir, "data", "frontier_gen4.json"), encoding="utf-8") as f:
             _DATA4 = json.load(f)
     return _DATA4
 
@@ -196,7 +196,7 @@ def data4(game):
 def data(game):
     global _DATA
     if _DATA is None:
-        with open(os.path.join(game.assets.assets_dir, "frontier_gen3.json"), encoding="utf-8") as f:
+        with open(os.path.join(game.assets.assets_dir, "data", "frontier_gen3.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

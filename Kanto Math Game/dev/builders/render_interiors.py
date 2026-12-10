@@ -158,9 +158,9 @@ def room(game, mid, rect=None):
 
 def all_areas():
     out = {}
-    for fname in os.listdir("assets"):
+    for fname in os.listdir("assets/data"):
         if fname.endswith("_area_data.json"):
-            with open(os.path.join("assets", fname), encoding="utf-8") as f:
+            with open(os.path.join("assets", "data", fname), encoding="utf-8") as f:
                 out.update((k, v) for k, v in (json.load(f).get("STORY_PROGRESSION") or {}).items()
                            if isinstance(v, dict))
     return out
@@ -200,7 +200,7 @@ def main(argv):
             done += save(os.path.join(folder, name), src, mid, rect[0] if rect else None)
     if not only:
         for rel, (src, mid, rect) in SHARED.items():
-            done += save(os.path.join("assets", "backgrounds", *rel.split("/")), src, mid, rect)
+            done += save(os.path.join("assets", "graphics", "backgrounds", *rel.split("/")), src, mid, rect)
     print(f"{done} rooms")
 
 

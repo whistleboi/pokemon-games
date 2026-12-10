@@ -129,8 +129,8 @@ check(story.is_shadow(new) and story.purify_shadow() == ["MEGANIUM"], "an evolve
 
 print("4b) Every move the story's trainers use is one the game knows (the disc spells some the old way: VICEGRIP)")
 import json as _json
-_known = _json.load(open("assets/moves.json", encoding="utf-8"))
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_known = _json.load(open("assets/data/moves.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _bad = set()
 
 

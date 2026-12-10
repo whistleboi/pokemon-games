@@ -34,7 +34,7 @@ story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start scre
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True, "lysandre_labs_cleared": True,
               "za_started": True, "za_starter": 152, "za_mm10": True, "za_mm26": True, "za_mm37": True,
               "za_mm39": True})   # (14a-c done; MM38-39's end by hand)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def opts(o):
@@ -84,10 +84,10 @@ def enter(area, room, at=None):
 
 
 print("1) the Journal")
-ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+ms = {m["id"]: m for m in json.load(open("assets/data/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = ["kalos_za%d" % i for i in range(90, 102)]
 check(all(k in ms for k in za), f"missions kalos_za90-101 ({sum(k in ms for k in za)} of 12)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
+qb = json.load(open("assets/data/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 arcs = [a["title"] for a in qb]
 check("The One That Gives, the One That Takes" in arcs and arcs.index("The One That Gives, the One That Takes") > arcs.index("Operation Protect Lumiose"),
       "its own Quest Book arc, after 14c's")

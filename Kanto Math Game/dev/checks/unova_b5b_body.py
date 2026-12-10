@@ -26,8 +26,8 @@ for a in ("DRIFTVEIL_CITY", "PWT", "PLASMA_FRIGATE", "RELIC_PASSAGE", "RELIC_PAS
 story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE"]
 flags["b2_quake_badge"] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 
@@ -260,8 +260,8 @@ print("10) the Journal, the music")
 missions = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
 check("b2_m29" in missions and missions["b2_m29"]["completed_flag"] == "b2_frigate_done", "the Journal follows Hugh onto the Frigate")
 for t in ("vs_wcs", "vs_rg_leader", "vs_gs_leader", "vs_rs_leader", "vs_dp_leader", "vs_rg_champ", "vs_dp_champ", "vs_bw_champ"):
-    check(os.path.isfile(f"assets/music/unova/{t}.ogg"), f"Black 2's {t} rendered")
-blob = json.dumps(json.load(open("assets/music/unova/music.json", encoding="utf-8")))
+    check(os.path.isfile(f"assets/audio/music/unova/{t}.ogg"), f"Black 2's {t} rendered")
+blob = json.dumps(json.load(open("assets/audio/music/unova/music.json", encoding="utf-8")))
 check('"PWT' in blob and "RELIC_PASSAGE" in blob, "the PWT's and the Relic Passage's own music")
 
 for f in fails:

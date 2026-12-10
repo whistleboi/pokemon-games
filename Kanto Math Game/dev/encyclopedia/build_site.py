@@ -54,8 +54,8 @@ B.item_link = lambda key, name: f'<a class="x" href="#item-{slug(key)}">{B.esc(n
 
 def species_json():
     """Every species the game knows (1-1025): name, types, kind, size, stats, evolutions (pokemon_levels.json pairs)."""
-    ms = json.load(open(os.path.join(F.A, "pokemon_movesets.json"), encoding="utf-8"))
-    dex = json.load(open(os.path.join(F.A, "dex_info.json"), encoding="utf-8"))
+    ms = json.load(open(os.path.join(F.A, "data", "pokemon_movesets.json"), encoding="utf-8"))
+    dex = json.load(open(os.path.join(F.A, "data", "dex_info.json"), encoding="utf-8"))
     out = {}
     for pid in range(1, 1026):
         m = ms.get(str(pid)) or {}
@@ -325,17 +325,17 @@ def _handoff():
     return os.path.join(d, "kanto_handoff")
 
 
-TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "tiles")
+TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "graphics", "tiles")
 
 
 def tile_path(f):
-    p = os.path.join(F.A, "tiles", f)
+    p = os.path.join(F.A, "graphics", "tiles", f)
     return p if os.path.exists(p) else os.path.join(TILE_CACHE, f)
 
 
 def pictures_of(m, prefix, store):
     from PIL import Image
-    tiles = os.path.join(F.A, "tiles")
+    tiles = os.path.join(F.A, "graphics", "tiles")
     names = m.get("floor_names") or []
     layers = [(m, "")] + [(fl, F.fix(names[i]) if i < len(names) and names[i] else f"Floor {i + 1}")
                           for i, fl in enumerate(m.get("floors") or []) if isinstance(fl, dict)]
@@ -363,7 +363,7 @@ def pictures_of(m, prefix, store):
     return pics
 
 
-MOVES = json.load(open(os.path.join(F.A, "moves.json"), encoding="utf-8"))
+MOVES = json.load(open(os.path.join(F.A, "data", "moves.json"), encoding="utf-8"))
 
 
 def mechanics(folder="mechanics"):

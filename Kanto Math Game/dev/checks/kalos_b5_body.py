@@ -29,7 +29,7 @@ story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG", "CLIFF"]
 flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_soleil": True, "route7_boss_defeated": True,
               "xy_fossil_got": True, "kalos_version": "X"})
 story.inventory["HM_STRENGTH"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B5 = ["KALOS_ROUTE_10", "GEOSENGE_TOWN", "KALOS_ROUTE_11", "REFLECTION_CAVE", "SHALOUR_CITY"]
 ALL = lambda: list(story.player_team) + list(story.pc_pokemon)   # noqa: E731

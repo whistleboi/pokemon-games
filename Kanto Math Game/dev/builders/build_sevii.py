@@ -1,4 +1,4 @@
-"""Build assets/sevii_area_data.json and hook the Sevii Islands into Kanto.
+"""Build assets/data/sevii_area_data.json and hook the Sevii Islands into Kanto.
 Run from the game folder: python build_sevii.py <scratchpad>"""
 import sys
 
@@ -6,9 +6,9 @@ sys.path.insert(0, sys.argv[1])
 from sevii_b import S  # noqa: E402
 from textjson import TextJSON  # noqa: E402
 
-S.save("assets/sevii_area_data.json")
+S.save("assets/data/sevii_area_data.json")
 
-K = TextJSON("assets/pokemon_area_data.json")
+K = TextJSON("assets/data/pokemon_area_data.json")
 sp = K.data()["STORY_PROGRESSION"]
 
 # Blaine: the Tri-Pass, and a tip about Moltres.

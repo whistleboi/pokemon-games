@@ -5,7 +5,7 @@
 #     trainers), else the map draws the BATTLE PORTRAIT;
 #   - a person in a town or a room: its own sheet ("AREA:name" figures), else the stock townsperson;
 #   - a Pokemon (a boss, a legend, someone who is a Pokemon, a "mon:" look): its following-Pokemon sheet, else its PARTY ICON;
-#   - every sheet named must exist in assets/dungeon/characters.
+#   - every sheet named must exist in assets/graphics/dungeon/characters.
 #        bash dev/checks/run.sh johto_looks
 import json, os, collections
 from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
@@ -25,10 +25,10 @@ story.starting_region = "JOHTO"
 _jo = {}
 exec(open("dev/builders/town_maps/johto.py", encoding="utf-8").read(), _jo)
 KEYS = sorted(_jo["MAPS"])
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 SM = dn.sprite_map(g)
-CH = os.path.join(g.assets.assets_dir, "dungeon", "characters")
+CH = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "characters")
 OWN = dict(SM.get("trainers") or {}); OWN.update(SM.get("trainers_JOHTO") or {})
 FIG = SM.get("figures") or {}
 story.current_area_key = "NEW_BARK_TOWN"   # (Kanto's own sheets first, as in the game)
@@ -127,7 +127,7 @@ print("\n2) Pokemon on the maps drawn with their PARTY ICON (no following-Pokemo
 for k, v in sorted(icons.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not icons, f"every Pokemon on a Johto map has its following-Pokemon sheet ({sum(len(v) for v in icons.values())} don't)")
-print("\n3) sheets named but missing from assets/dungeon/characters:")
+print("\n3) sheets named but missing from assets/graphics/dungeon/characters:")
 for k, v in sorted(missing.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not missing, f"every sheet named for a Johto person exists ({sum(len(v) for v in missing.values())} missing)")
@@ -136,7 +136,7 @@ for k, v in sorted(stock.items()):
     print(f"   {k}: {len(v)}: {', '.join(map(str, v[:8]))}{' ...' if len(v) > 8 else ''}")
 check(not stock, f"every Johto person or thing on a map has its own look: SoulSilver's sprite, an item, a Pokemon, or none for a spot to look at ({sum(len(v) for v in stock.values())} drawn as the stock townsperson)")
 
-print("\n5) battle portraits: SoulSilver's own (assets/sprites/trainers/ss_*.png, johto_map_tools/j_trainer_pics.py); Gym Leaders and the rival keep theirs")
+print("\n5) battle portraits: SoulSilver's own (assets/graphics/sprites/trainers/ss_*.png, johto_map_tools/j_trainer_pics.py); Gym Leaders and the rival keep theirs")
 _bp = collections.Counter()
 def _walk_tr(o):
     if isinstance(o, dict):
@@ -147,10 +147,10 @@ def _walk_tr(o):
     elif isinstance(o, list):
         for v in o:
             _walk_tr(v)
-_walk_tr(json.load(open("assets/johto_area_data.json", encoding="utf-8")))
+_walk_tr(json.load(open("assets/data/johto_area_data.json", encoding="utf-8")))
 _kept = {"silver.png", "falkner.png", "bugsy.png", "whitney.png", "morty.png", "jasmine.png", "chuck.png", "pryce.png", "clair.png"}
 _other = {k: v for k, v in _bp.items() if not k.startswith("ss_") and k not in _kept}
-_gone = [k for k in _bp if not os.path.isfile(os.path.join(g.assets.assets_dir, "sprites", "trainers", k))]
+_gone = [k for k in _bp if not os.path.isfile(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", k))]
 check(not _other and not _gone, f"every Johto trainer battles with SoulSilver's picture ({sum(v for k, v in _bp.items() if k.startswith('ss_'))} do; others {_other}; missing files {_gone})")
 
 print(f"##### {len(fails)} failures")

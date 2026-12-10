@@ -53,7 +53,7 @@ def recolour(name, out):
 
 
 def main(out_dir=None):
-    out_dir = out_dir or os.path.join(GAME, "assets", "dungeon", "characters")
+    out_dir = out_dir or os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     for name in SWAPS:
         recolour(name, char_at(out_dir, "hi_%s.png" % name))
     return list(SWAPS)

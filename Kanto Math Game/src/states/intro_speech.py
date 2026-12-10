@@ -8,7 +8,7 @@ and you shrink away into the world, as FireRed's opening ends. Every line is our
 Animated (Jordan 11-19: "animated scenes that can be clicked through, instead of still images"): it fades up, people slide
 in and out between lines and breathe, the professor throws a Poke Ball and the Pokemon pops out with its cry, the words type
 out (a tap finishes the line, the next moves on).
-Pictures: assets/sprites/intro/<name>.png (Essentials fan games' intro art: Journeys' Oak, Banished Platinum's Rowan and
+Pictures: assets/graphics/sprites/intro/<name>.png (Essentials fan games' intro art: Journeys' Oak, Banished Platinum's Rowan and
 Barry), else a trainer picture; the Pokemon is the game's own front sprite. Tap or Enter: the next line."""
 import math
 import os
@@ -113,7 +113,7 @@ class IntroSpeechState(GameState):
         key = ("intro", name, h)
         if key not in self._cache:
             img = None
-            p = os.path.join(self.game.assets.assets_dir, "sprites", "intro", f"{name}.png")
+            p = os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "intro", f"{name}.png")
             if os.path.isfile(p):
                 img = pygame.image.load(p).convert_alpha()
             else:
@@ -155,7 +155,7 @@ class IntroSpeechState(GameState):
             char = str(getattr(self.game, "rival_character", "") or "")
             img = None
             if self.region == "SINNOH":
-                p = os.path.join(self.game.assets.assets_dir, "sprites", "intro", "barry.png")
+                p = os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "intro", "barry.png")
                 img = pygame.image.load(p).convert_alpha() if os.path.isfile(p) else None
             if self.region == "UNOVA":   # (B2W2's rival is always Hugh, whatever you named him: Black 2's own picture)
                 img = self.game.assets.get_trainer_image("hugh.png")

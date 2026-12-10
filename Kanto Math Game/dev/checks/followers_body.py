@@ -16,7 +16,7 @@ def check(c, m):
     fails += 0 if c else 1
 
 
-BASE = os.path.join(g.assets.assets_dir, "dungeon", "followers")
+BASE = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "followers")
 fm = g.loader.area_data.get("FORM_MAP", {})
 SAME_LOOK = {"shadow", "single", "own_tempo"}            # (looks like its species in the games: the species' sheet is right)
 SAME_IDS = {7005, 3025}                                   # (Silvally Normal; Nown)
@@ -64,7 +64,7 @@ for k, m in sorted(fm.items(), key=lambda kv: int(kv[0])):
         check(ok, f"{fid} {m.get('name')} ({how}): {a} / {b}")
 
 print("2) Pinkan and Valencia: every one recoloured, normal and shiny")
-orange = json.load(open(os.path.join(g.assets.assets_dir, "orange_area_data.json"), encoding="utf-8"))["FORM_MAP"]
+orange = json.load(open(os.path.join(g.assets.assets_dir, "data", "orange_area_data.json"), encoding="utf-8"))["FORM_MAP"]
 for k, m in sorted(orange.items()):
     if m.get("form") in ("pinkan", "valencia"):
         n = f"{m['id']}_{m['form']}"
@@ -72,7 +72,7 @@ for k, m in sorted(orange.items()):
               f"{k} {m['name']}: {n}.png + shiny")
 
 print("3) Megas / Primals by the form the battle gives (mega_x...) and Unown's letters")
-mf = json.load(open(os.path.join(g.assets.assets_dir, "mega_forms.json"), encoding="utf-8"))
+mf = json.load(open(os.path.join(g.assets.assets_dir, "data", "mega_forms.json"), encoding="utf-8"))
 for sp, forms in sorted(mf.items(), key=lambda kv: int(kv[0])):
     for f in forms:
         if sp in NEEDS_ART_MEGA:

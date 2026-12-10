@@ -1,6 +1,6 @@
 """python dev/builders/unova_sports.py : Nimbasa's Big Stadium and Small Court from Black 2's own file (batch 4c, 11-24).
 
-Writes assets/b2_sports.json, which src/world/nimbasa_sports.py reads:
+Writes assets/data/b2_sports.json, which src/world/nimbasa_sports.py reads:
 - "fields": the five playing fields (zones 81 football, 82 baseball, 83 soccer: Big Stadium; 86 tennis, 87 basketball:
   Small Court), each a room of Nimbasa (unova.py NIMBASA_ROOMS), with the athletes standing on it.
 - "athletes": every athlete and Backers pair standing on a field (people with script 3000 + id; a pair's second 5000 + id),
@@ -26,7 +26,7 @@ import g5map                  # noqa: E402
 import overlays               # noqa: E402
 import utrainers              # noqa: E402
 
-OUT = os.path.join(ut.GAME, "assets", "b2_sports.json")
+OUT = os.path.join(ut.GAME, "assets", "data", "b2_sports.json")
 FIELDS = {81: ("stadium", "football"), 82: ("stadium", "baseball"), 83: ("stadium", "soccer"),
           86: ("court", "tennis"), 87: ("court", "basketball")}
 ATHLETE_CLASSES = ("Infielder", "Linebacker", "Striker", "Smasher", "Hoopster", "Backers")
@@ -144,7 +144,7 @@ def main():
         print(" ", k, {t: (e["levels"], {i: q for i, q in e["rewards"].items() if i != "balls"}) for t, e in sorted(a["tiers"].items())})
     pics = sorted({e["sprite"] for a in athletes.values() for e in a["tiers"].values()} | {v["battle"]["sprite"] for v in visitors})
     print("battle pictures missing:", [p for p in pics if not os.path.isfile(os.path.join(ut.SPRITES, p))])
-    chars = os.path.join(ut.GAME, "assets", "dungeon", "characters")
+    chars = os.path.join(ut.GAME, "assets", "graphics", "dungeon", "characters")
     print("walking sheets missing:", sorted({v["walk"] for v in visitors if v["walk"] and not os.path.isfile(char_at(chars, v["walk"]))}))
 
 

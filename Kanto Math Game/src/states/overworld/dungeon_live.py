@@ -17,7 +17,7 @@ import pygame
 from src.ui import theme
 from src.world import third_cam as _third
 
-SS_THINGS = {"crack": "breakrock", "cut": "tree", "boulder": "rock"}   # (a map's obstacle -> SoulSilver's own picture, assets/tiles/ss/ow_<name>.png)
+SS_THINGS = {"crack": "breakrock", "cut": "tree", "boulder": "rock"}   # (a map's obstacle -> SoulSilver's own picture, assets/graphics/tiles/ss/ow_<name>.png)
 THING_FOLDER = {"SINNOH": "pt"}   # (a region whose own game's things to draw: Platinum's boulder and cracked rock, 11-24)
 SS_THING_K = 1.3     # (their height in tiles per 16 of the game's pixels: as tall beside a person as on the DS)
 LIVE_SPRITE = 1.5    # (as walk_town: a figure's height in tiles, per its picture's tiles)
@@ -41,8 +41,8 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
-              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
+              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/3d/hoenn - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
             from src.dungeon import live3d
@@ -155,7 +155,7 @@ class RouteLive:
 
     def _ss_thing(self, name):
         """The region's own game's picture of a thing on the map (a cracked rock, a boulder, a small tree), four times its
-        size, crisp: SoulSilver's, or Platinum's in Sinnoh (assets/tiles/pt/ow_<name>.png) when it has one."""
+        size, crisp: SoulSilver's, or Platinum's in Sinnoh (assets/graphics/tiles/pt/ow_<name>.png) when it has one."""
         import os
         region = str((getattr(self, "area_data", None) or {}).get("region") or "").upper()
         folder = THING_FOLDER.get(region, "ss")
@@ -165,7 +165,7 @@ class RouteLive:
             img = None
             for fo in dict.fromkeys((folder, "ss")):
                 try:
-                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "tiles", fo, f"ow_{name}.png")).convert_alpha()
+                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "tiles", fo, f"ow_{name}.png")).convert_alpha()
                     break
                 except Exception:
                     img = None
@@ -250,7 +250,7 @@ class RouteLive:
                     put(self._box_img(48), x, y)
         _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
         _boss_prop = None                                                    #  Snorlax - Kalos 11-29: the game's own field model when
-        if _boss:                                                            #  there is one, b2_3d/prop_xy_<id>.npz, else as the flat map)
+        if _boss:                                                            #  there is one, 3d/unova/prop_xy_<id>.npz, else as the flat map)
             _pid = (self.area_data.get("area_boss") or {}).get("id")
             from src.dungeon import live3d as _l3b
             _boss_prop = _l3b.prop(self.game, "xy_%s" % _pid) if _pid and str((getattr(self, "_dl_key", None) or (None, None, ""))[2]).startswith("xy_ground/") else None

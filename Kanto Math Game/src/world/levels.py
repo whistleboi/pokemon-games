@@ -5,7 +5,7 @@ Levels for everything the player fights.
 - Gyms: each region's gyms in their canonical order, with ace levels close to the games.
   The rest of a leader's team sits a few levels below the ace.
 - Elite Four and Champion: per-region ladders.
-- Wild Pokemon and route trainers: the area's level from assets/area_levels.json (the games'
+- Wild Pokemon and route trainers: the area's level from assets/data/area_levels.json (the games'
   encounter levels; an area's own `"level"` key overrides it). Before the region's title (Jordan,
   11-15) they keep that canon level until your lead Pokemon has reached the next Leader's ace; then they come
   anywhere from 3 under that ace to 1 over it (ace 25: Lv 22-26); after the title they keep up with the team's average level (11-07), the lowest one
@@ -117,13 +117,13 @@ _AREA_LEVELS = {}
 
 
 def _area_levels(game):
-    """assets/area_levels.json: wild levels from the real games (PokeAPI encounter data),
+    """assets/data/area_levels.json: wild levels from the real games (PokeAPI encounter data),
     hand-set where there was none (Paldea, story-only areas), towns from their neighbours."""
     key = id(game.loader)
     if key not in _AREA_LEVELS:
         import json
         import os
-        path = os.path.join(game.assets.assets_dir, "area_levels.json")
+        path = os.path.join(game.assets.assets_dir, "data", "area_levels.json")
         try:
             with open(path, encoding="utf-8") as f:
                 _AREA_LEVELS[key] = json.load(f)

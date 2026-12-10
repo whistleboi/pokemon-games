@@ -12,7 +12,7 @@ from orange_special import PINKAN, CRYSTAL_ONIX  # noqa: E402
 
 pygame.display.init()
 pygame.display.set_mode((1, 1))
-SP = "assets/sprites/pokemon"
+SP = "assets/graphics/sprites/pokemon"
 
 
 def recolor(src, dst, fn):
@@ -63,7 +63,7 @@ def star(c, r1, r2, n=5, rot=-math.pi / 2):
 def badge(i, draw):
     s = pygame.Surface((128, 128), pygame.SRCALPHA)
     draw(s)
-    pygame.image.save(s, f"assets/badges/orange_{i}.png")
+    pygame.image.save(s, f"assets/graphics/badges/orange_{i}.png")
 
 
 def coral_eye(s):

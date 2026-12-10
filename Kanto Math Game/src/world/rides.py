@@ -2,7 +2,7 @@
 Jordan's picks, questions/SYSTEMS.md round 4: you seated on a big mount - "the side and back view of the player needs to be
 visible from those POVs" - shown by what you're doing).
 
-A ride is the Pokemon's own walking sheet (assets/dungeon/rides/<name>.png, 4 x 4: rows down, left, right, up; columns
+A ride is the Pokemon's own walking sheet (assets/graphics/dungeon/rides/<name>.png, 4 x 4: rows down, left, right, up; columns
 its steps - dev/builders/import_ride_sheets.py: Everlasting X / Devastating Y's Ride Pager sheets and the Legends
 Apotheosis pack's followers) drawn SCALE times its pixels (whole pixels, no stretching), with you on its back: your own
 character's walking frame for that way, cut at the hips, so your side and back show from the side and from behind; facing
@@ -52,7 +52,7 @@ def _sheet(game, name):
     key = ("sheet", name)
     if key not in _cache:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
-        path = os.path.join(base, "dungeon", "rides", name + ".png")
+        path = os.path.join(base, "graphics", "dungeon", "rides", name + ".png")
         try:
             img = pygame.image.load(path)
             _cache[key] = img.convert_alpha() if pygame.display.get_surface() is not None else img

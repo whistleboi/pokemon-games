@@ -1427,7 +1427,7 @@ def wander(st, m, stay=True):
 
 
 # ---------------------------------------------------------------- going by the Journal's words: the way to a named place
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _map_graph():
@@ -2064,7 +2064,7 @@ _REACH = {}   # (area, story) -> [the map screen built for it, its ways out {(fl
 
 def _tm(area):
     if not _TM:
-        _d = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        _d = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
         _TM.update(_d.get("maps", _d))
     return _TM.get(area) or {}
 
@@ -2131,7 +2131,7 @@ def _part_of(area, node):
 
 def pocket_pick(st, L, tile, to_area, label, m):
     """Hisui's open fields are split by cliffs ("split" maps): a way out can land in a cliff-cut pocket of the next place,
-    and the Journal's part table (assets/journal_parts.json) has none of Hisui's places, so the marker plans place by
+    and the Journal's part table (assets/data/journal_parts.json) has none of Hisui's places, so the marker plans place by
     place and takes the nearest tile. Here, as a player reading the map: a plan part by part (the game's own walker on
     each place's map, read aside) from where you stand to the mission's next stop. The marker's way out on that plan:
     follow it; else the plan's way out (a gap is written down). No plan found: None (the marker as before)."""
@@ -2202,7 +2202,7 @@ def _take(st, tile, e0, to_area, label, obj, f):
         if tuple(e0) == tuple(tile) or (a0 and a1 and _part_of(to_area, (st.run.index, *a0))[0] == _part_of(to_area, (st.run.index, *a1))[0]):
             return None
     gap(f"the marker ('{label}' at {tuple(tile)}) leads into {to_area} where no way goes on to {obj} (a cliff-cut part; Hisui"
-        f" isn't in assets/journal_parts.json): the way out at {tuple(e0)} to {f.exits.get(e0)} does")
+        f" isn't in assets/data/journal_parts.json): the way out at {tuple(e0)} to {f.exits.get(e0)} does")
     return do("words", e0, f"the way out to {f.exits.get(e0)} at {tuple(e0)}, part by part toward {obj} (the marker's"
                            f" {tuple(tile)} lands where nothing goes on)", label)
 
@@ -2435,7 +2435,7 @@ def _fp_today():
     keys = sorted(k for k, a in AREAS.items() if isinstance(a, dict) and str(a.get("region") or "").upper() == "HISUI"
                   and not k.startswith("PAST_"))
     try:
-        _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        _tmf = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
         _tmf = _tmf.get("maps", _tmf)
     except (OSError, ValueError):
         _tmf = {}

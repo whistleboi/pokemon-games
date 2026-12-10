@@ -2,7 +2,7 @@
 (the route menu underneath only supplies its actions: battles, catches, events).
 
 Which areas: every one that isn't a town, in every region (Jordan, 11-05: the map replaces the route
-menu). Each gets a recipe: its own in assets/dungeon_routes.json (Kanto's), else one made from the area
+menu). Each gets a recipe: its own in assets/data/dungeon_routes.json (Kanto's), else one made from the area
 (recipe_for: its battle type picks the look, a fishing spot gets ponds). The rules (floors, turns, wild
 Pokemon that chase you, loot, TM spots) are src/dungeon/core.py; this is the screen.
 
@@ -25,8 +25,8 @@ How the route's actions map onto the walk:
 - FISH: beside water (a pond, or anywhere at sea); HEADBUTT: beside a tree. A button turns up there.
 - An area in zones (the Pokemon Tower's floors, the Seafoam Islands, the Safari Zone's areas) has a floor
   for each zone, with stairs (or gates) between; its trainers, ways out and figures are on their zone's.
-- Trainers and figures are drawn with Pokemon Journeys' overworld sprites (assets/dungeon/characters,
-  which is whose in assets/dungeon_sprites.json); a Pokemon without one, with its party icon.
+- Trainers and figures are drawn with Pokemon Journeys' overworld sprites (assets/graphics/dungeon/characters,
+  which is whose in assets/data/dungeon_sprites.json); a Pokemon without one, with its party icon.
 - You walk as your trainer (Jordan, 11-05), your lead Pokemon following a step behind.
 - An area of many zones can put several side by side on one wide floor (recipe "zones_per_floor", up to 4:
   the Safari Zones; Johto's and the Great Marsh three areas a floor, Kanto's and Hoenn's all four on one): a gate line marks each border, and crossing it puts you in
@@ -36,7 +36,7 @@ How the route's actions map onto the walk:
   Bugs roam it; you have 20 Sport Balls and CONTEST_TURNS turns, catch with MATH only, and keep only your
   best catch. When time's up (or you leave by the gate) the judges score it against the others'.
 - Buildings are fixed (the same floors every visit, made from the area's own seed) and have no fog: the
-  whole floor shows. The Celadon Game Corner is drawn (assets/dungeon_routes.json "layout"): talk to the
+  whole floor shows. The Celadon Game Corner is drawn (assets/data/dungeon_routes.json "layout"): talk to the
   clerk across the counter to pick a game, buy coins or trade for prizes; play the slots at a machine.
 
 DungeonState is a PlayState, so battles, the catch screen, evolutions and the side menus all work as
@@ -154,7 +154,7 @@ FORM_SHEETS = {3002: "6_mega_x", 3003: "6_mega_y", 3007: "26_mega_x", 3008: "26_
 
 
 def follower_names(game, pokemon):
-    """The assets/dungeon/followers sheet names (no .png) to try for a Pokemon, best first (Jordan, 11-17: every
+    """The assets/graphics/dungeon/followers sheet names (no .png) to try for a Pokemon, best first (Jordan, 11-17: every
     form its own sheet). A form: <species>_<form> (12_pinkan, 479_heat, 201_b, 6_mega_x), then its own id's
     (2008: Alolan Diglett), then the species'. Works from a bare id too (a map's boss or "mon:9103"): an id of
     2000 and up is looked up in FORM_MAP, a species with a form gets its id from there."""
@@ -190,13 +190,13 @@ def follower_names(game, pokemon):
 
 def region_sheet_paths(game, names, shiny=False):
     """Where to look for a following Pokemon's walking sheet, best first (Jordan 11-23: a game-built region's own
-    overworld sheets first, assets/dungeon/followers as the fallback). For each of its names (follower_names: its exact
+    overworld sheets first, assets/graphics/dungeon/followers as the fallback). For each of its names (follower_names: its exact
     form first): the shiny follower sheet (a region's own sheets have no shiny colours), this region's own sheet
     (dungeon_sprites.json "region_followers"), the follower sheet, then any other region's own sheet for that name - so a
     form only one region drew (a Shadow form, an island variant) keeps that look wherever it follows you - and only then
     the next, plainer name."""
     assets = getattr(game.assets, "assets_dir", None) or "assets"
-    base = os.path.join(assets, "dungeon", "followers")
+    base = os.path.join(assets, "graphics", "dungeon", "followers")
     own = {r: d for r, d in (sprite_map(game).get("region_followers") or {}).items() if isinstance(d, dict)}
     try:
         here = str(game.story_manager.get_current_region() or "").upper()
@@ -383,16 +383,16 @@ def scene_sheet(game, token):
 
 
 def sprite_map(game):
-    """Which overworld sheet is whose (assets/dungeon_sprites.json)."""
+    """Which overworld sheet is whose (assets/data/dungeon_sprites.json)."""
     if "all" not in _sprite_map:
-        path = os.path.join(game.assets.assets_dir or "", "dungeon_sprites.json")
+        path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_sprites.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
                 _sprite_map["all"] = json.load(f)
         except (OSError, ValueError):
             _sprite_map["all"] = {}
-        try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/hoenn_oras.json "FIGURES")
-            with open(os.path.join(game.assets.assets_dir or "", "hoenn_oras.json"), encoding="utf-8") as f:
+        try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/data/hoenn_oras.json "FIGURES")
+            with open(os.path.join(game.assets.assets_dir or "", "data", "hoenn_oras.json"), encoding="utf-8") as f:
                 _sprite_map["all"].setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
         except (OSError, ValueError):
             pass
@@ -402,7 +402,7 @@ def sprite_map(game):
 # ---------------------------------------------------------------- which areas, and their recipes
 def recipes(game):
     if "all" not in _recipes:
-        path = os.path.join(game.assets.assets_dir or "", "dungeon_routes.json")
+        path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_routes.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
                 _recipes["all"] = json.load(f)
@@ -967,7 +967,7 @@ def follower_height(mon, img, live_sprite):
     near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
     if not _DEX_H:
         try:
-            with open(os.path.join("assets", "dex_info.json"), encoding="utf-8") as f:
+            with open(os.path.join("assets", "data", "dex_info.json"), encoding="utf-8") as f:
                 _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
         except Exception:
             _DEX_H[0] = 0.0
@@ -4502,7 +4502,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return self._here_art().get(key) or []
 
     def _ride_art(self, name, w, h):
-        """Ride art from the fan sheets (assets/tiles/orre_ride, Jordan 11-21): platform.png (Orre Mt. Battle's square lift),
+        """Ride art from the fan sheets (assets/graphics/tiles/orre_ride, Jordan 11-21): platform.png (Orre Mt. Battle's square lift),
         pad_<colour>.png (Orre's coloured warp pads), hook.png (the Sinnoh crane's hook). None if missing: shapes are drawn."""
         cache = self.__dict__.setdefault("_ride_art_cache", {})
         key = (name, int(w), int(h))
@@ -4510,7 +4510,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = None
             try:
                 import os
-                path = os.path.join(self.game.assets.assets_dir, "tiles", "orre_ride", name)
+                path = os.path.join(self.game.assets.assets_dir, "graphics", "tiles", "orre_ride", name)
                 if os.path.exists(path):
                     img = pygame.transform.smoothscale(pygame.image.load(path).convert_alpha(), (int(w), int(h)))
             except Exception:
@@ -4689,7 +4689,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return cache[(look, size)]
 
     def _crate_img(self):
-        """A crate as the region's own art draws it (assets/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
+        """A crate as the region's own art draws it (assets/graphics/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
         else a plain wooden box."""
         if getattr(self, "_crate", None) is None:
             from src.dungeon import art as _art
@@ -4945,7 +4945,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         def load(name):
             if name not in cache:
                 try:
-                    cache[name] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "berries", name + ".png")).convert_alpha()
+                    cache[name] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "berries", name + ".png")).convert_alpha()
                 except (pygame.error, FileNotFoundError):
                     cache[name] = None
             return cache[name]
@@ -5313,7 +5313,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return self._t_scale
 
     def _mon_img(self, pid, facing=(0, 1), form=None, shiny=False):
-        """Species pid's following-Pokemon sheet (assets/dungeon/followers), facing its way, stepping; None if it has none."""
+        """Species pid's following-Pokemon sheet (assets/graphics/dungeon/followers), facing its way, stepping; None if it has none."""
         class _Mon:  # (just what the walking sheet needs)
             pass
         m = _Mon()
@@ -5614,9 +5614,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return tuple(spot)
 
     def _draw_ring(self, screen, r):
-        """Hoopa's ring floating over a tile (the Hyperspace Fury picture, Pokemon Orre's animation set: assets/soaring)."""
+        """Hoopa's ring floating over a tile (the Hyperspace Fury picture, Pokemon Orre's animation set: assets/graphics/soaring)."""
         def make():
-            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "soaring", "hoopa_ring.png")).convert_alpha()
+            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "soaring", "hoopa_ring.png")).convert_alpha()
             side = int(TILE * 2.1)
             return pygame.transform.smoothscale(img, (side, side))
         img = self._sprite(("hoopa_ring",), make)

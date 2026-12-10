@@ -1,5 +1,5 @@
-"""Town positions on assets/world_map 2.png (Jordan's world map in the Town Map style) for the region
-maps and Fly (src/states/region_map.py), written to assets/map_points.json:
+"""Town positions on assets/graphics/region_maps/world_map.png (Jordan's world map in the Town Map style) for the region
+maps and Fly (src/states/region_map.py), written to assets/data/map_points.json:
 
   views:  map name -> [x0, y0, x1, y1], the part of the world map each region's map shows
   points: area key -> [x, y], where the town sits (world-map pixels)
@@ -14,7 +14,7 @@ import os
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
 
-MAP = "assets/world_map 2.png"
+MAP = "assets/graphics/region_maps/world_map.png"
 
 
 def find_markers(img):
@@ -150,6 +150,6 @@ points.update(SPOT)
 for k, other in NEAR.items():
     x, y = points[other]
     points[k] = [x + 6, y + 6]
-json.dump({"map": os.path.basename(MAP), "views": VIEWS, "sub_views": SUB_VIEWS, "points": points},
-          open("assets/map_points.json", "w", encoding="utf-8"), indent=1)
+json.dump({"map": os.path.relpath(MAP, "assets").replace("\\", "/"), "views": VIEWS, "sub_views": SUB_VIEWS, "points": points},
+          open("assets/data/map_points.json", "w", encoding="utf-8"), indent=1)
 print(len(markers), "markers;", len(points), "towns placed")

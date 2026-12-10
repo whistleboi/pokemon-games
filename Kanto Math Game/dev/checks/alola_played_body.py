@@ -35,7 +35,7 @@ flags = story.story_flags
 story.starting_region = "ALOLA"
 story.enter_region("ALOLA")
 flags.update({"received_starter_alola": True, "starter_alola": 722})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def ace(pid=150):

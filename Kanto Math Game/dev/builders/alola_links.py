@@ -13,8 +13,8 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
-AREA = os.path.join(GAME, "assets", "alola_area_data.json")
-MAPS = os.path.join(GAME, "assets", "town_maps.json")
+AREA = os.path.join(GAME, "assets", "data", "alola_area_data.json")
+MAPS = os.path.join(GAME, "assets", "data", "town_maps.json")
 
 
 def ways(m):

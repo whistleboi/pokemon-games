@@ -2,7 +2,7 @@
 Badge) with a Donut Shop, and five themed dungeons, each three big open floors with trainers and wild
 Pokemon of its theme, and Legends: Z-A's Mega Stones to win. You get in with a donut (src/world/donuts.py:
 its taste picks the zone, its stars how far in you can go); src/states/overworld/hyperspace.py plays them.
-Writes the areas and pools into assets/kalos_area_data.json and the recipes into assets/dungeon_routes.json,
+Writes the areas and pools into assets/data/kalos_area_data.json and the recipes into assets/data/dungeon_routes.json,
 as text (the files keep their own layout). Run once: a second run changes nothing.
 
     python dev/builders/build_hyperspace.py
@@ -62,7 +62,7 @@ def newline_of(text):
 
 
 def main():
-    p = "assets/kalos_area_data.json"
+    p = "assets/data/kalos_area_data.json"
     text = open(p, encoding="utf-8", newline="").read()
     nl = newline_of(text)
     if f'"{HUB}"' in text:
@@ -96,7 +96,7 @@ def main():
     json.loads(text)
     open(p, "w", encoding="utf-8", newline="").write(text)
 
-    p = "assets/dungeon_routes.json"
+    p = "assets/data/dungeon_routes.json"
     text = open(p, encoding="utf-8", newline="").read()
     nl = newline_of(text)
     new = [f'  "{key}": ' + line({"floors": 3, "style": style, "size": [50, 30], "arena": True, "fog": False,

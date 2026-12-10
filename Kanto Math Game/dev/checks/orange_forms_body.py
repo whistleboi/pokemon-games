@@ -76,7 +76,7 @@ _cb = SP["CRYSTAL_CAVE"].get("area_boss") or {}
 check(_cb.get("id") == 9201 and _cb.get("catchable") and _cb.get("level") == 40, "the Crystal Onix is caught in the Crystal Cave (5.7: Lv 40)")
 check(not any("CRYSTAL_STONE" in json.dumps(a) for a in SP.values()), "no Crystal Stone anywhere in the data")
 import os as _os
-check(_os.path.isfile("assets/dungeon/followers/95_crystal.png"), "the Crystal Onix's own follower sheet (an Onix recoloured)")
+check(_os.path.isfile("assets/graphics/dungeon/followers/95_crystal.png"), "the Crystal Onix's own follower sheet (an Onix recoloured)")
 
 # Forms on the summary page.
 g.data.data["pokedex"] = {}
@@ -120,7 +120,7 @@ for pid, dex, var in ((9106, 15, "pinkan"), (9517, 130, "valencia")):
     check(b.form_armed is not None, f"the MEGA button arms {var}'s Mega")
     b._apply_transforms()
     check(me.form == "mega" and me.display_name.startswith(f"MEGA {var.upper()} "), f"in battle: {me.display_name}")
-    plain = pygame.transform.scale(pygame.image.load(f"assets/sprites/pokemon/mega/{dex}_mega.png").convert_alpha(), me.image.get_size())
+    plain = pygame.transform.scale(pygame.image.load(f"assets/graphics/sprites/pokemon/mega/{dex}_mega.png").convert_alpha(), me.image.get_size())
     check(pygame.image.tostring(me.image, "RGBA") not in (before, pygame.image.tostring(plain, "RGBA")),
           f"{var} Mega shows its own colours, not the plain Mega's")
     check(follower_names(g, me)[0] == f"{dex}_{var}_mega", f"on the map: {follower_names(g, me)[:2]}")

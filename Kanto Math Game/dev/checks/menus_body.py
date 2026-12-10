@@ -208,7 +208,7 @@ from src.ui.theme import pokemon_word
 check("PC" in pokemon_word("PIKACHU was sent to BILL'S PC!"), "the text box names the region's PC")
 from src.world import hms
 check("AIR_BALLOON" not in story.FLY_ITEMS and hms.hm_for_badge("KANTO", "RAINBOW") is None, "Fly is HM Fly in Kanto (from the Route 16 house, not a badge)")
-ms = {m["id"]: m for m in __import__("json").load(open("assets/hoenn_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+ms = {m["id"]: m for m in __import__("json").load(open("assets/data/hoenn_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 check(all(k in ms for k in ("hoenn_m1", "hoenn_m1b", "hoenn_m2", "hoenn_m2b", "hoenn_m2c", "hoenn_m3")),
       "Hoenn's opening has a mission for each step")
 from src.states import contest as _ct
@@ -229,7 +229,7 @@ for _f in ("hoenn_area_data.json", "johto_area_data.json", "orange_area_data.jso
         elif isinstance(o, list):
             for v in o:
                 _w(v)
-    _w(_jq.load(open(os.path.join("assets", _f), encoding="utf-8")))
+    _w(_jq.load(open(os.path.join("assets", "data", _f), encoding="utf-8")))
 check(len(_found) >= 9 and all(   # (at least the nine of 11-24; a region adding one, past Mistralton's two (Unova 11-25), keeps the check)
 e["quips"] == ("move_reminder" if t in ("Move Reminder", "Move Maniac") else "move_deleter") for t, e in _found),
       f"every Move Reminder and Deleter grumbles ({len(_found)}), Sinnoh's and Two Island's Move Maniac too ({sorted(t for t, _ in _found)})")
@@ -258,11 +258,11 @@ for _f in ("hoenn_area_data.json", "johto_area_data.json", "sinnoh_area_data.jso
         elif isinstance(o, list):
             for v in o:
                 _w2(v, where)
-    _w2(_jq.load(open(os.path.join("assets", _f), encoding="utf-8")), "")
+    _w2(_jq.load(open(os.path.join("assets", "data", _f), encoding="utf-8")), "")
 _towns = sorted({w for w, _ in _raters})
 check({"LAVENDER_TOWN", "GOLDENROD_CITY", "SLATEPORT_CITY", "ETERNA_CITY", "SUNBURST_ISLAND"} <= set(_towns),
       f"Name Raters in Lavender, Goldenrod, Slateport, Eterna and Sunburst ({_towns})")
-_tm = _jq.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _jq.load(open("assets/data/town_maps.json", encoding="utf-8"))
 check(_tm["SLATEPORT_CITY"]["inside"].get("5,19") == "rater" and _tm["SLATEPORT_CITY"]["rooms"]["rater"]["people"][0]["event"].get("name_rater"),
       "Slateport: Emerald's Name Rater's house behind its own door (5,19)")
 check(_tm["ETERNA_CITY"]["inside"].get("59,36") == "rater" and "Name Rater" in _tm["ETERNA_CITY"]["rooms"]["rater"]["people"],   # (11-19: the Condominiums' residents live there too)

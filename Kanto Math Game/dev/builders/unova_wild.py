@@ -2,7 +2,7 @@
 
 Reads kanto_handoff/unova_map_tools/uwild.py (a/1/2/7, by each zone header's wild field) and writes each area's
 "wild_tables" (src/world/wild_tables.py: per season, per kind: grass, dark grass, rustling grass, surf, rippling water,
-fish, rippling fish; each slot with its own levels) into assets/unova_area_data.json, as text (the file's layout kept).
+fish, rippling fish; each slot with its own levels) into assets/data/unova_area_data.json, as text (the file's layout kept).
 The area's older pools follow from the same tables so the Pokedex's area lists agree: <AREA>_PERCENTAGES = its grass,
 "surf_pool_percentages" -> <AREA>_SURF_PERCENTAGES, <AREA>_SUPER_ROD_PERCENTAGES = its fishing (B2W2 has one rod).
 Add a place to PLACES as its batch is built."""
@@ -57,7 +57,7 @@ PLACES_W1 = {"PAST_UNOVA_ROUTE_1": 317, "PAST_UNOVA_ROUTE_2": 319, "PAST_STRIATO
              "PAST_CHARGESTONE_CAVE_B1F": 196, "PAST_CHARGESTONE_CAVE_B2F": 197, "PAST_MISTRALTON_CITY": 107,
              "PAST_UNOVA_ROUTE_7": 337, "PAST_CELESTIAL_TOWER": 338, "PAST_CELESTIAL_TOWER_2F": 339, "PAST_CELESTIAL_TOWER_3F": 340, "PAST_CELESTIAL_TOWER_4F": 341, "PAST_CELESTIAL_TOWER_ROOF": 342, "PAST_TWIST_MOUNTAIN_ENTRANCE": 198, "PAST_TWIST_MOUNTAIN": 200, "PAST_TWIST_MOUNTAIN_MIDDLE": 199, "PAST_TWIST_MOUNTAIN_UPPER": 201, "PAST_TWIST_MOUNTAIN_NORTH": 202, "PAST_ICIRRUS_CITY": 113, "PAST_DRAGONSPIRAL_TOWER": 205, "PAST_UNOVA_ROUTE_8": 345, "PAST_MOOR_OF_ICIRRUS": 346, "PAST_TUBELINE_BRIDGE": 254, "PAST_UNOVA_ROUTE_9": 348, "PAST_OPELUCID_CITY": 120, "PAST_UNOVA_ROUTE_10": 355, "PAST_VICTORY_ROAD": 214, "PAST_UNOVA_ROUTE_11": 365, "PAST_VILLAGE_BRIDGE": 255, "PAST_UNOVA_ROUTE_12": 368, "PAST_LACUNOSA_TOWN": 406, "PAST_UNOVA_ROUTE_13": 370, "PAST_UNDELLA_TOWN": 412, "PAST_UNDELLA_BAY": 240, "PAST_UNOVA_ROUTE_14": 374, "PAST_ABUNDANT_SHRINE": 376, "PAST_UNOVA_ROUTE_15": 378, "PAST_WHITE_FOREST": 424, "PAST_UNOVA_ROUTE_16": 383, "PAST_LOSTLORN_FOREST": 385, "PAST_UNOVA_ROUTE_17": 423, "PAST_UNOVA_ROUTE_18": 387, "PAST_P2_LABORATORY": 238, "PAST_GIANT_CHASM": 230, "PAST_GIANT_CHASM_CAVE": 231, "PAST_GIANT_CHASM_FOREST": 232, "PAST_LIBERTY_GARDEN": 235,
              "CHALLENGERS_CAVE": 352, "CHALLENGERS_CAVE_B1F": 353, "CHALLENGERS_CAVE_B2F": 354}   # (Challenger's Cave: White's own, reached today, 12-01)
-P = os.path.join(GAME, "assets", "unova_area_data.json")
+P = os.path.join(GAME, "assets", "data", "unova_area_data.json")
 NL = "\r\n"
 
 

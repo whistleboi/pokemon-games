@@ -205,7 +205,7 @@ class BalloonRace(Minigame):
             img = None
             for name in ("2050.png", "628.png"):   # (Hisuian Braviary's following sheet, else Braviary's)
                 try:
-                    sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "followers", name)).convert_alpha()
+                    sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "followers", name)).convert_alpha()
                     fw, fh = sheet.get_width() // 4, sheet.get_height() // 4
                     img = pygame.transform.scale(sheet.subsurface((0, 2 * fh, fw, fh)).copy(), (size, size))   # (facing right)
                     break

@@ -31,7 +31,7 @@ flags.update({"xy_woke": True, "xy_met_neighbors": True, "received_starter_kalos
               "xy_route2_lesson": True, "xy_forest_done": True, "xy_lab_done": True, "xy_met_lysandre": True,
               "xy_cafe_soleil": True, "kalos_version": "X"})
 story.money = 5000
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B3 = ["KALOS_ROUTE_5", "CAMPHRIER_TOWN", "KALOS_ROUTE_6", "PARFUM_PALACE", "KALOS_ROUTE_7", "BATTLE_CHATEAU", "CONNECTING_CAVE"]
 

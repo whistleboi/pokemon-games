@@ -355,7 +355,7 @@ check(t.player[1] <= 5 and 21 <= t.player[0] <= 28 and (tuple(t.player) not in t
 t.draw()
 
 import json as _json
-_tmaps = _json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+_tmaps = _json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 # ---- Route 24 (Nugget Bridge), Route 25, Bill's Sea Cottage, Route 5
 # (11-14: rebuilt from FireRed by the Hoenn method: Cerulean's river and the sea east of the bridge cross to Route 24 too,
 # so the bridge is found by its tile; the rival, who now walks up at the bridge's foot, already beaten for these steps)
@@ -535,7 +535,7 @@ g.walk_town_room = None
 
 # ---- every room, Pallet to Saffron: through its door you stand inside by the mat, someone in it has something to do, the mat leads back out
 import json as _json
-_tm = _json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+_tm = _json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 _came = {"PALLET_TOWN": "KANTO_ROUTE_1", "VIRIDIAN_CITY": "KANTO_ROUTE_1", "PEWTER_CITY": "KANTO_ROUTE_2", "CERULEAN_CITY": "KANTO_ROUTE_4",
          "VERMILLION_CITY": "KANTO_ROUTE_6", "LAVENDER_TOWN": "KANTO_ROUTE_8", "CELADON_CITY": "KANTO_ROUTE_7", "SAFFRON_CITY": "KANTO_ROUTE_5"}
 _bad, _n = [], 0

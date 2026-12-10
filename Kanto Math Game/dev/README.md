@@ -4,7 +4,7 @@ Nothing here is loaded by the game. Rules for map work and which checks to run: 
 (outside the repo). Paths here are used by many tools and notes: **don't rename or move files**; add new ones beside them.
 
 ## builders/ — scripts that make the game's data and pictures
-- `build_town_maps.py`: draws and checks every walkable map, writes `assets/town_maps.json` (`--only=<region>`).
+- `build_town_maps.py`: draws and checks every walkable map, writes `assets/data/town_maps.json` (`--only=<region>`).
   Its previews go to `out/maps/` (rebuilt every run).
 - `town_maps/<region>.py`: the walkable maps themselves (written by each region's tool in `kanto_handoff`; edit
   those, never the JSON). `town_maps/made/` = maps exported from the Pokemath Map Maker. `MAPPING_GUIDE.md` = the

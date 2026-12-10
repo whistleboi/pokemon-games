@@ -1,6 +1,6 @@
 # Unova batch 12c (11-25): Unova two years ago on Pokemon White's own maps (questions/UNOVA.md 19, 20) - the Memory Link from
 # today's Juniper to the past's Nuvema (White's 389-396, you as yourself with your own team) and back; Fly stays in its era;
-# the past's places draw White's own 3D scenes (assets/w1_3d).
+# the past's places draw White's own 3D scenes (assets/3d/unova_past).
 #   bash dev/checks/run.sh unova_b12c
 import json
 from src.states.overworld import CityState, PlayState
@@ -21,8 +21,8 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET", "LE
 for k in ("beat_unova_champion", "b2_hall_of_fame", "move_offer_unova", "visited_ASPERTIA_CITY", "visited_NUVEMA_TOWN"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 

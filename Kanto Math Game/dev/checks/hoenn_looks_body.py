@@ -5,8 +5,8 @@
 #     trainers), else the map draws the BATTLE PORTRAIT;
 #   - a person in a town or a room: its own sheet ("AREA:name" figures), else the stock townsperson;
 #   - a Pokemon (a boss, a legend, someone who is a Pokemon, a "mon:" look): its following-Pokemon sheet, else its PARTY ICON;
-#   - every sheet named must exist in assets/dungeon/characters;
-#   - battle portraits: Emerald's own (assets/sprites/trainers/em_tp_*.png, hoenn_rom_tools/em_trainer_pics.py, h_portraits.py).
+#   - every sheet named must exist in assets/graphics/dungeon/characters;
+#   - battle portraits: Emerald's own (assets/graphics/sprites/trainers/em_tp_*.png, hoenn_rom_tools/em_trainer_pics.py, h_portraits.py).
 #        bash dev/checks/run.sh hoenn_looks
 import json, os, collections
 from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
@@ -27,10 +27,10 @@ story.starting_region = "HOENN"
 _ho = {}
 exec(open("dev/builders/town_maps/emerald.py", encoding="utf-8").read(), _ho)
 KEYS = sorted(_ho["HOENN"])
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 SM = dn.sprite_map(g)
-CH = os.path.join(g.assets.assets_dir, "dungeon", "characters")
+CH = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "characters")
 OWN = dict(SM.get("trainers") or {}); OWN.update(SM.get("trainers_HOENN") or {})
 FIG = SM.get("figures") or {}
 story.current_area_key = "LITTLEROOT_TOWN"
@@ -133,7 +133,7 @@ print("\n2) Pokemon on the maps drawn with their PARTY ICON (no following-Pokemo
 for k, v in sorted(icons.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not icons, f"every Pokemon on a Hoenn map has its following-Pokemon sheet ({sum(len(v) for v in icons.values())} don't)")
-print("\n3) sheets named but missing from assets/dungeon/characters:")
+print("\n3) sheets named but missing from assets/graphics/dungeon/characters:")
 for k, v in sorted(missing.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not missing, f"every sheet named for a Hoenn person exists ({sum(len(v) for v in missing.values())} missing)")
@@ -142,7 +142,7 @@ for k, v in sorted(stock.items()):
     print(f"   {k}: {len(v)}: {', '.join(map(str, v[:8]))}{' ...' if len(v) > 8 else ''}")
 check(not stock, f"every Hoenn person or thing on a map has its own look: Emerald's sprite, an item, a Pokemon, or none for a spot to look at ({sum(len(v) for v in stock.values())} drawn as the stock townsperson)")
 
-print("\n5) battle portraits: Emerald's own (assets/sprites/trainers/em_tp_*.png); ORAS-only people keep theirs; villains by version")
+print("\n5) battle portraits: Emerald's own (assets/graphics/sprites/trainers/em_tp_*.png); ORAS-only people keep theirs; villains by version")
 _bp = collections.Counter()
 def _walk_tr(o):
     if isinstance(o, dict):
@@ -153,22 +153,22 @@ def _walk_tr(o):
     elif isinstance(o, list):
         for v in o:
             _walk_tr(v)
-_hd = json.load(open("assets/hoenn_area_data.json", encoding="utf-8"))
+_hd = json.load(open("assets/data/hoenn_area_data.json", encoding="utf-8"))
 _walk_tr({k: v for k, v in _hd["STORY_PROGRESSION"].items() if isinstance(v, dict) and v.get("region") == "HOENN"})
-_walk_tr(json.load(open("assets/hoenn_oras.json", encoding="utf-8")).get("AREAS", {}))
+_walk_tr(json.load(open("assets/data/hoenn_oras.json", encoding="utf-8")).get("AREAS", {}))
 _kept = {"steven.png", "zinnia.png", "courtney.png", "tate_liza.png", "ranger_m.png", "biker.png", "school_kid_f.png", "{rival_character}"}
 _kept |= {"b2_backpacker_m.png", "b2_roughneck.png", "b2_biker.png"}   # (Jordan 12-08: ORAS-only classes Emerald has no art for borrow Black 2's own class)
 _other = {k: v for k, v in _bp.items() if not k.startswith("em_tp_") and k not in _kept}
-_gone = [k for k in _bp if "{" not in k and not os.path.isfile(os.path.join(g.assets.assets_dir, "sprites", "trainers", k))]
+_gone = [k for k in _bp if "{" not in k and not os.path.isfile(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", k))]
 check(not _other and not _gone, f"every Hoenn trainer battles with Emerald's picture ({sum(v for k, v in _bp.items() if k.startswith('em_tp_'))} do; others {_other}; missing files {_gone})")
 from src.world import hoenn as _hn
 _vs = [v[k] if isinstance(v[k], str) else v[k][1] for v in _hn.VERSIONS.values() for k in ("grunt_sprite", "leader_sprite", "admin_a", "admin_b")]
-check(all(os.path.isfile(os.path.join(g.assets.assets_dir, "sprites", "trainers", f)) for f in _vs) and sum(f.startswith("em_tp_") for f in _vs) == 7,
+check(all(os.path.isfile(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", f)) for f in _vs) and sum(f.startswith("em_tp_") for f in _vs) == 7,
       f"the villains' pictures by version: Emerald's (Courtney, ORAS's own, keeps hers) {_vs}")
 
 # (12-07, Jordan: "tell all regions to add their sky and clouds" - Omega Ruby's own sky, c109_sora, baked to
-#  assets/or_3d/_sky.png by kanto_handoff/oras_map_tools/orsky.py and drawn round the camera by live3d's shared dome, as
-#  Alola's: behind every outdoor or_3d scene, never in the caves; the edge tests still see the flat colour)
+#  assets/3d/hoenn/_sky.png by kanto_handoff/oras_map_tools/orsky.py and drawn round the camera by live3d's shared dome, as
+#  Alola's: behind every outdoor 3d/hoenn scene, never in the caves; the edge tests still see the flat colour)
 from src.dungeon import live3d as _l3
 
 
@@ -177,7 +177,7 @@ class _G3:
 
 
 if _l3.available(_G3()):
-    _sc = _l3.Scene("assets/or_3d/26_104_maison.npz")   # (the Battle Resort round the Maison, outdoors)
+    _sc = _l3.Scene("assets/3d/hoenn/26_104_maison.npz")   # (the Battle Resort round the Maison, outdoors)
     _cam = _l3.play_cam(63.5, 0.0, 35.5, _sc)
     _img = _sc.render((96, 64), _cam)
     _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 12, 2)]
@@ -186,22 +186,22 @@ if _l3.available(_G3()):
     check(_sc.sky_pic and len(_blue) > 20 and _white and (150, 190, 235) not in _px,
           f"Hoenn's sky: Omega Ruby's own sky and clouds behind the 3D view, not the flat colour ({len(_blue)} / {len(_px)} sky blue, {len(_white)} cloud)")
     _flat = _sc.render((96, 64), _cam, backdrop=False)
-    _cave = _l3.Scene("assets/or_3d/24_100_or.npz")   # (Artisan Cave: indoors, no sky)
+    _cave = _l3.Scene("assets/3d/hoenn/24_100_or.npz")   # (Artisan Cave: indoors, no sky)
     _ci = _cave.render((96, 64), _l3.play_cam(10.5, 0.0, 10.5, _cave))
     check(any(tuple(_flat.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 2) for y in range(0, 12, 2))
           and _cave.indoor and not [p for p in (tuple(_ci.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4))
                                     if p[2] > 180 and p[2] > p[0] + 60],
           "the edge tests still see the flat sky colour (backdrop=False), and the caves draw no sky")
     # (12-08, Jordan: "Do Abandoned ship" - step 4 of the ORAS remake: the ship in Sea Mauville's look, every floor a live
-    #  or_3d scene built by kanto_handoff/oras_map_tools/ship_pilot.py on Emerald's own walk grid: the deck outdoors under
+    #  3d/hoenn scene built by kanto_handoff/oras_map_tools/ship_pilot.py on Emerald's own walk grid: the deck outdoors under
     #  the sky with the sea round it, the rooms indoors)
     import json as _js
     import numpy as np
-    _ship = _js.load(open("assets/town_maps.json", encoding="utf-8"))["HOENN_ABANDONED_SHIP"]["floors"]
+    _ship = _js.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_ABANDONED_SHIP"]["floors"]
     _bad = []
     for _n, _f in enumerate(_ship):
         _nm = os.path.splitext(os.path.basename(_f["roofs"]["_picture"]["f"]))[0]
-        _p = "assets/or_3d/%s.npz" % _nm
+        _p = "assets/3d/hoenn/%s.npz" % _nm
         if not os.path.isfile(_p):
             _bad.append(_nm + " missing")
             continue
@@ -212,22 +212,22 @@ if _l3.available(_G3()):
         if int(_z["indoor"]) != (1 if _n else 0):
             _bad.append(_nm + " indoor %d" % int(_z["indoor"]))
     check(not _bad, f"the Abandoned Ship: all {len(_ship)} floors live in Sea Mauville's look, heights on Emerald's walk grid, the deck outdoors and the rooms in ({_bad})")
-    _dk = _l3.Scene("assets/or_3d/24_54.npz")   # (the deck at the top of the gangway, looking south over the sea)
+    _dk = _l3.Scene("assets/3d/hoenn/24_54.npz")   # (the deck at the top of the gangway, looking south over the sea)
     _di = _dk.render((96, 64), _l3.play_cam(13.5, 0.0, 12.5, _dk, yaw=180.0))
     _sea = [p for p in (tuple(_di.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(14, 40, 2)) if p[2] > 150 and p[2] > p[0] + 50]
-    _rm = _l3.Scene("assets/or_3d/24_56.npz")   # (1F cabins: indoors, black past the walls, no sky)
+    _rm = _l3.Scene("assets/3d/hoenn/24_56.npz")   # (1F cabins: indoors, black past the walls, no sky)
     _ri = _rm.render((96, 64), _l3.play_cam(4.5, 0.0, 5.5, _rm))
     _rpx = [tuple(_ri.get_at((x, y)))[:3] for x in range(0, 96, 4) for y in range(0, 64, 4)]
     check(_dk.sky_pic and len(_sea) > 40 and not [p for p in _rpx if p[2] > 180 and p[2] > p[0] + 60] and (0, 0, 0) in _rpx,
           f"the Abandoned Ship's deck shows the sea and the sky past its rails ({len(_sea)} sea blue); its rooms are walled in, black past them")
-    # (12-08, Jordan picked "Start Mirage Tower" - step 5: Omega Ruby has no Mirage Tower, so each floor is a live or_3d
+    # (12-08, Jordan picked "Start Mirage Tower" - step 5: Omega Ruby has no Mirage Tower, so each floor is a live 3d/hoenn
     #  scene from Sky Pillar's own sand, paving and carved stone (kanto_handoff/oras_map_tools/tower_pilot.py) on Emerald's
     #  walk grid; on top the fossils sit on a raised shrine, a tile's step up its stair)
-    _tw = _js.load(open("assets/town_maps.json", encoding="utf-8"))["HOENN_MIRAGE_TOWER"]["floors"]
+    _tw = _js.load(open("assets/data/town_maps.json", encoding="utf-8"))["HOENN_MIRAGE_TOWER"]["floors"]
     _bad = []
     for _n, _f in enumerate(_tw):
         _nm = os.path.splitext(os.path.basename(_f["roofs"]["_picture"]["f"]))[0]
-        _p = "assets/or_3d/%s.npz" % _nm
+        _p = "assets/3d/hoenn/%s.npz" % _nm
         if not os.path.isfile(_p):
             _bad.append(_nm + " missing")
             continue
@@ -235,16 +235,16 @@ if _l3.available(_G3()):
         _open = np.array([[ch != "c" for ch in r] for r in _f["art"]])
         if _z["bdhc"].shape[:2] != _open.shape or not (np.isfinite(_z["bdhc"][..., 0]) == _open).all() or not int(_z["indoor"]):
             _bad.append(_nm + " heights off the grid or not indoors")
-    _top = np.load("assets/or_3d/24_97.npz")["bdhc"][..., 0]
+    _top = np.load("assets/3d/hoenn/24_97.npz")["bdhc"][..., 0]
     check(not _bad and _top[4, 5] == _top[4, 7] == 1.0 and _top[7, 6] == 0.0 and 0 < _top[6, 6] < 1,
           f"Mirage Tower: all {len(_tw)} floors live in Sky Pillar's look on Emerald's walk grid, the fossils up on their shrine ({_bad})")
     # (12-08, Jordan: "Go to step 7" - Emerald's Mauville (11-14: Mauville stays Emerald's) in Omega Ruby's look: one live
-    #  or_3d scene, Rustboro's paving, grass and buildings on Emerald's own walk grid (kanto_handoff/oras_map_tools/
+    #  3d/hoenn scene, Rustboro's paving, grass and buildings on Emerald's own walk grid (kanto_handoff/oras_map_tools/
     #  mauville_pilot.py), outdoors under the sky; Trainer Hill was dropped for good 11-14, so step 7 is Mauville alone)
-    _mv = _js.load(open("assets/town_maps.json", encoding="utf-8"))["MAUVILLE_CITY"]
-    _mz = np.load("assets/or_3d/0_2.npz")
+    _mv = _js.load(open("assets/data/town_maps.json", encoding="utf-8"))["MAUVILLE_CITY"]
+    _mz = np.load("assets/3d/hoenn/0_2.npz")
     _mo = np.array([[ch != "c" for ch in r] for r in _mv["art"]])
-    _ms = _l3.Scene("assets/or_3d/0_2.npz")
+    _ms = _l3.Scene("assets/3d/hoenn/0_2.npz")
     _mi = _ms.render((96, 64), _l3.play_cam(22.5, 0.0, 9.5, _ms))   # (the main street, looking north to the Pokemon Center)
     _mpx = [tuple(_mi.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 64, 2)]
     check(_mz["bdhc"].shape[:2] == _mo.shape and (np.isfinite(_mz["bdhc"][..., 0]) == _mo).all() and not int(_mz["indoor"])

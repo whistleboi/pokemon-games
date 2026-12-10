@@ -29,7 +29,7 @@ story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBL
 flags.update({"received_starter_kalos": True, "xy_lab_done": True, "kalos_version": "X", "xy_mega_ring_got": True,
               "kalos_power_plant_cleared": True, "pokeball_factory_cleared": True, "frost_cavern_cleared": True})
 story.inventory["HM_SURF"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B9 = ["KALOS_ROUTE_17", "ANISTAR_GATE_WEST", "ANISTAR_CITY"]
 R17, AN, DGE = _tm["KALOS_ROUTE_17"], _tm["ANISTAR_CITY"], _tm["DENDEMILLE_GATE_EAST"]
@@ -102,7 +102,7 @@ st = town("ANISTAR_CITY", (8, 9), room="house_hp", face=(0, -1))
 check(talk(st, "Psychic") and story.inventory.get("TM272", 0) >= 1, "the Psychic's TM10 Hidden Power (TM272 here)")
 
 print("6) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(mj["areas"].get("ANISTAR_CITY") == "c_07" and mj["areas"].get("KALOS_ROUTE_17") == "r_e",
       "Anistar's own c_07, Route 17's r_e (X's map-track table)")
 

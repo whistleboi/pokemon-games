@@ -2,7 +2,7 @@
 single 4 x 4 walking sheets (Archaludon, Ogerpon's Teal and Wellspring Masks, Terapagos's Terastal and
 Stellar forms, Mega Malamar, Mega Victreebel), and "gigantamax overworld.png": six Gigantamax Pokemon in a
 3 x 2 grid, each block 4 frames across (2 normal, 2 shiny) and 4 facings down.
--> assets/dungeon/followers/<dex>.png, <dex>_<form>.png (the form's name as the game has it: water_mask,
+-> assets/graphics/dungeon/followers/<dex>.png, <dex>_<form>.png (the form's name as the game has it: water_mask,
 terra, mega, gmax...), and shiny/<dex>_gmax.png.
 
     python dev/builders/import_extra_followers.py [<folder>]   (after import_paldea_followers.py: its Ogerpon and
@@ -16,7 +16,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Dad\Games\Python Games\pokemon-games\sources"
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 SINGLE = {"archaludon.png": "1018.png", "Ogerpon Teal Mask.png": "1017.png",
           "Ogerpon Wellspring Mask.png": "1017_water_mask.png", "Terapagos Terastal Form.png": "1024_terra.png",
           "Terapagos Stellar Form.png": "1024_stellar.png", "mega malamar.png": "687_mega.png",

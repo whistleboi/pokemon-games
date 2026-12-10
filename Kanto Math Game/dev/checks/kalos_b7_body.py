@@ -29,7 +29,7 @@ flags = story.story_flags
 story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT"]
 flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_soleil": True, "route7_boss_defeated": True,
               "kalos_version": "X", "xy_korrina_mega_battled": True, "xy_mega_ring_got": True, "xy_surf": True, "xy_fly": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 PEOPLE = json.load(open("dev/builders/town_maps/kalos_lumiose_people.json", encoding="utf-8"))["rooms"]
 B7 = ["LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST", "LUMIOSE_PLAZAS", "LUMIOSE_PLAZAS_SOUTH", "LUMIOSE_CENTRICO",
@@ -194,7 +194,7 @@ ks.add_style(story, 150)
 check(ks.condition(story, "style:140"), "...and rises as you do things in Lumiose (cabs half price from 140)")
 
 print("6) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(all(mj["areas"].get(k) == "c_02" for k in B7[:5]) and mj["rooms"].get("LUMIOSE_CENTRICO:2f") == "gym"
       and mj["rooms"].get("LUMIOSE_NORTH_EAST:hotel") == "hotel" and mj["rooms"].get("LUMIOSE_PLAZAS:sushi") == "sushi",
       "Lumiose's own theme everywhere outdoors; the Gym, Hotel Richissime and Sushi High Roller play X's own tracks")

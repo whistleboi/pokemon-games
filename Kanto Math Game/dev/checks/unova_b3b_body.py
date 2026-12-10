@@ -53,7 +53,7 @@ def walk_route(area, at=None, floor=0):
 
 def live3d_props_ok():
     import os as _o
-    return all(_o.path.isfile("assets/b2_3d/prop_490_%d.npz" % m) for m in range(189, 213))
+    return all(_o.path.isfile("assets/3d/unova/prop_490_%d.npz" % m) for m in range(189, 213))
 
 
 def figure(t, text):

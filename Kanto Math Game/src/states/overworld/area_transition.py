@@ -43,9 +43,9 @@ RIDE_FRAMES = 150  # Orre's motorbike ride: about two and a half seconds
 
 
 def _ride_pictures():
-    """The ride's pictures, from the Orre fan game (assets/tiles/orre): the strip of desert and the motorbike with Rui
+    """The ride's pictures, from the Orre fan game (assets/graphics/tiles/orre): the strip of desert and the motorbike with Rui
     in its sidecar (the sheet's top row: four helmet colours side by side; the first is used). None if they are missing."""
-    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "assets", "tiles", "orre")
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "assets", "graphics", "tiles", "orre")
     try:
         return (pygame.image.load(os.path.join(base, "ride_desert.png")).convert(),
                 pygame.image.load(os.path.join(base, "ride_bike.png")).convert_alpha())

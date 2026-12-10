@@ -125,7 +125,7 @@ check(story.is_region_champion("KALOS") or flags.get("beat_kalos_champion"), "Di
 print("3) a story trainer, a double battle, a wild battle")
 team()
 flags.update({"beat_kalos_champion": True, "xy_home_champion": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def near(area, room, text):
@@ -171,7 +171,7 @@ import copy, os   # noqa: E401,E402
 _main = (os.path.normpath(os.path.join(os.getcwd(), "..", "..", "..", "..", "Kanto Math Game")) if ".claude" in os.getcwd() else os.getcwd())
 _new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
 MAP_STATES = ("WalkTownState", "CityState", "DungeonState", "PlayState", "LiveDungeonState")
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 for _slot in (5, 11):
     _p = os.path.join(_main, "game_data_%d.json" % _slot)
     if not os.path.exists(_p):
@@ -211,7 +211,7 @@ g.data.data = _new_game
 g.story_manager = story = _story0
 
 print("hidden items (X's own 151, xhidden.py): found on the walked maps")
-_tm2 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm2 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _beside(m, spot):

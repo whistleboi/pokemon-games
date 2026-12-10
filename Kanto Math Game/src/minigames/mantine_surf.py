@@ -261,7 +261,7 @@ class MantineSurf(Minigame):
         if key not in cache:
             img = None
             try:
-                sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "followers", f"{sid}.png")).convert_alpha()
+                sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "followers", f"{sid}.png")).convert_alpha()
                 fw, fh = sheet.get_width() // 4, sheet.get_height() // 4
                 frame = sheet.subsurface((0, 2 * fh, fw, fh)).copy()   # (facing right)
                 img = pygame.transform.scale(frame, (size, size))

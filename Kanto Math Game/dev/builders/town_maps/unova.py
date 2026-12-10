@@ -2,8 +2,8 @@
 
 The layout comes from unova_geo.json, which kanto_handoff/unova_map_tools/rmxp_import.py writes from the RMXP project
 Jordan adjusts (kanto_handoff/unova_rmxp, itself written from Black 2's file by export_rmxp.py): walls, water, doors,
-where each person, sign and building stands, the ground pictures (assets/tiles/b2_ground) and the buildings as the
-game's camera sees them (assets/tiles/b2). This file adds what the layout can't say: who each person is and what they
+where each person, sign and building stands, the ground pictures (assets/graphics/tiles/b2_ground) and the buildings as the
+game's camera sees them (assets/graphics/tiles/b2). This file adds what the layout can't say: who each person is and what they
 say (in our own words), what each door opens, and the story's scenes. Re-running the importer never loses any of it.
 
 People and signs are keyed by the game file's own numbers (a zone's person n, a sign's script), so a person Jordan
@@ -928,7 +928,7 @@ RANCH_SCENES = [
 # Its entrance on the place's map is a person with sprite 293 (Floccesy Ranch's 16 at 52, 20), here a door into the room.
 # What it holds is one option per thing, each shown only while the grotto holds it ("world:grottoes:<n>:<kind>[:<id>]").
 _GROTTOES = {g["grotto"]: g for g in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                                                                   "assets", "unova_area_data.json"), encoding="utf-8"))["HIDDEN_GROTTOES"]}
+                                                                   "assets", "data", "unova_area_data.json"), encoding="utf-8"))["HIDDEN_GROTTOES"]}
 OUTSIDE[518] = -1   # (one map for every grotto: its way out is placed by grotto_room, not by a warp)
 
 
@@ -3214,9 +3214,9 @@ NIMBASA_PARK["rooms_note"] = "the park is a separate map (zone 64), as Castelia'
 # Double, Super Multi, Anville), its way out up the stairs (16, 37) to Nimbasa. On each platform the Depot Agent (n0, script
 # 10333) boards you; the train is the car room (75): the next Trainer walks in from the next car (a scene for each walking
 # look: Black 2's own class -> overworld table, overlay 12), and the battle follows. After seven, the line's end station (76).
-# All of it runs in src/world/battle_subway.py from assets/b2_subway.json (dev/builders/unova_subway.py). The Wi-Fi Train is
+# All of it runs in src/world/battle_subway.py from assets/data/b2_subway.json (dev/builders/unova_subway.py). The Wi-Fi Train is
 # a link feature: its platform says so. The Brown Line (74) runs to Anville Town.
-_SUBWAY_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "b2_subway.json")
+_SUBWAY_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "b2_subway.json")
 SUBWAY = json.load(open(_SUBWAY_JSON, encoding="utf-8"))
 SUBWAY_LINES = {67: "single", 68: "double", 69: "multi", 71: "super_single", 72: "super_double", 73: "super_multi"}
 _LINE_NAME = {"single": "Single Train", "double": "Double Train", "multi": "Multi Train", "super_single": "Super Single Train",
@@ -3225,7 +3225,7 @@ _LINE_NAME = {"single": "Single Train", "double": "Double Train", "multi": "Mult
 
 # The Brown Line's ride (11-23, closing 4b): the train cut from Black 2's own Anville picture (dev/builders/unova_trains.py),
 # pulling out of Gear Station's platform and into Anville's station, and back. Tiles of 16 pixels on half-size pictures.
-_R = "tiles/unova_rides/"
+_R = "graphics/tiles/unova_rides/"
 BROWN_LINE_OUT = {"legs": [
     {"picture": _R + "platform.png", "sprite": _R + "train_h.png", "from": [21, 11], "to": [42, 11], "camera": [24, 9], "frames": 150},
     {"picture": _R + "anville.png", "sprite": _R + "train_v.png", "from": [24.5, 82], "to": [24.5, 63], "frames": 170}]}
@@ -3260,7 +3260,7 @@ def _platform(z):
 
 
 # (the train waiting on a platform's track: Black 2's own car, cut into tiles by dev/builders/unova_trains.py)
-_TRAIN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "dungeon", "characters", "b2_train")
+_TRAIN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "graphics", "dungeon", "characters", "b2_train")
 PLATFORM_TRAIN = [{"tiles": [[13 + int(f.split("_c")[1][:-4]), 8 + int(f[1:f.index("_")])]], "look": "img:b2_train/" + f,
                    "lines": ["The train waits at the platform, its doors open."]}
                   for f in sorted(os.listdir(_TRAIN_DIR)) if f.endswith(".png")]
@@ -3377,7 +3377,7 @@ ANVILLE["landings"] = [[21, 52]]   # (the station: in and out by the Brown Line 
 # their teams by your badges, and after the League three visitors a day stand on one arena's field (b2_sports.json,
 # dev/builders/unova_sports.py). Black 2's people flags: 655 = shown during a game, 666 = shown in practice.
 _SPORTS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))))), "assets", "b2_sports.json"), encoding="utf-8"))
+    os.path.abspath(__file__))))), "assets", "data", "b2_sports.json"), encoding="utf-8"))
 
 
 def _sp(arena, sport):
@@ -5336,7 +5336,7 @@ def _room_wild(m, area):   # (rooms on a route have no wild Pokemon unless given
             r.setdefault("wild_tables", tbl)
 
 
-_AREA_DATA = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "unova_area_data.json"),
+_AREA_DATA = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "data", "unova_area_data.json"),
                             encoding="utf-8"))["STORY_PROGRESSION"]
 _room_wild(RM_INSIDE, "REVERSAL_MOUNTAIN_INSIDE")
 _room_wild(STRANGE_HOUSE, "STRANGE_HOUSE")

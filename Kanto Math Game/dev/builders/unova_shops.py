@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.dirname(os.path.dirname(HERE))
-P = os.path.join(GAME, "assets", "unova_area_data.json")
+P = os.path.join(GAME, "assets", "data", "unova_area_data.json")
 TM5 = {4: "CALM-MIND", 7: "HAIL", 8: "BULK-UP", 11: "SUNNY-DAY", 14: "BLIZZARD", 16: "LIGHT-SCREEN", 18: "RAIN-DANCE",
        20: "SAFEGUARD", 21: "FRUSTRATION", 25: "THUNDER", 27: "RETURN", 33: "REFLECT", 37: "SANDSTORM", 38: "FIRE-BLAST",
        73: "THUNDER-WAVE", 74: "GYRO-BALL"}
@@ -61,7 +61,7 @@ def ours(item, tms):
 
 
 def main():
-    tms = json.load(open(os.path.join(GAME, "assets", "tms.json"), encoding="utf-8"))
+    tms = json.load(open(os.path.join(GAME, "assets", "data", "tms.json"), encoding="utf-8"))
     raw = open(P, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in raw[:2000] else "\n"
     data = json.loads(raw)

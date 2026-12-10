@@ -1,5 +1,5 @@
 """The Pokemon World Tournament (Black 2 / White 2; Unova batch 5b, 11-24), through main's region hook ({"world": "pwt"}).
-Data: assets/b2_pwt.json (dev/builders/unova_pwt.py, from Black 2's own file: the Leaders' and Champions' teams, the
+Data: assets/data/b2_pwt.json (dev/builders/unova_pwt.py, from Black 2's own file: the Leaders' and Champions' teams, the
 Driftveil Tournament's; rosters and BP from Bulbapedia). Jordan's calls: every tournament, Black 2's levels; no special
 rules (Rental / Mix / Type Expert are ordinary tournaments with their rosters); Triple and Rotation Battles as Doubles.
 
@@ -29,7 +29,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "b2_pwt.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "b2_pwt.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

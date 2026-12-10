@@ -96,7 +96,7 @@ story.story_flags["met_ember_researchers"] = True
 story.story_flags.pop("ember_password", None)
 p = route("MT_EMBER", "KINDLE_ROAD")
 said.clear()
-sc = next((s for s in json.load(open("assets/town_maps.json", encoding="utf-8"))["MT_EMBER"]["floors"][0].get("scenes", []) if s.get("flag") == "ember_password"), None)
+sc = next((s for s in json.load(open("assets/data/town_maps.json", encoding="utf-8"))["MT_EMBER"]["floors"][0].get("scenes", []) if s.get("flag") == "ember_password"), None)
 if sc:
     z = sc["trigger"]["zone"]
     p.run.player = (z[0], z[1] + 1); p.anim = 0

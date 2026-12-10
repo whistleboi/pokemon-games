@@ -18,7 +18,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.player_character = "red"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
 m = _tm["RUINS_OF_ALPH"]
 CH = ("kabuto", "aerodactyl", "omanyte", "hooh")
 for c in CH:

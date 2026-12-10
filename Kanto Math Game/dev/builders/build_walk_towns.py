@@ -145,7 +145,7 @@ def main(argv):
     for fname in REGIONS_DONE:
         regions = REGIONS[fname]
         found = game.maps_in(regions)
-        prog = json.load(open(os.path.join("assets", fname), encoding="utf-8"))["STORY_PROGRESSION"]
+        prog = json.load(open(os.path.join("assets", "data", fname), encoding="utf-8"))["STORY_PROGRESSION"]
         area_of = {}  # Journeys map id -> our area key
         for key, a in prog.items():
             mid = match(key, a, found)
@@ -181,7 +181,7 @@ def routes(game, only):
     os.makedirs(os.path.join("assets", "walk_routes"), exist_ok=True)
     for fname, regions in REGIONS.items():
         found = game.maps_in(regions)
-        prog = json.load(open(os.path.join("assets", fname), encoding="utf-8"))["STORY_PROGRESSION"]
+        prog = json.load(open(os.path.join("assets", "data", fname), encoding="utf-8"))["STORY_PROGRESSION"]
         for key, edges in ROUTE_EDGES.items():
             if key not in prog or (only and key not in only):
                 continue

@@ -2,11 +2,11 @@
 move, since we could want to retain the ability to have the meowth do actions on its own at some point, or if it lands on
 a tile that is not reachable normally"). Jessie & James's Meowth, for one.
 
-Who has escorts (assets/dungeon_sprites.json):
+Who has escorts (assets/data/dungeon_sprites.json):
   "escorts": {"<battle sprite>": {"names": [...], "escorts": [{"sheet", "name"}, ...]}}   - trainers drawn with that battle
              sprite whose name has one of "names" ("jessie_james.png", "Jessie"/"James": not Orange's Grunts, who borrow it)
   "figures": {"AREA:TEXT": {"sheet", "escorts": [...]}}        - one story figure (Mt. Ember's Jessie and James)
-An escort's "sheet" is an overworld sheet (assets/dungeon/characters), or "mon:<species>" for a Pokemon's follower sprite.
+An escort's "sheet" is an overworld sheet (assets/graphics/dungeon/characters), or "mon:<species>" for a Pokemon's follower sprite.
 
 On the map each escort is its own Mover (kind "escort", payload {"sheet", "name", "leader"}): it stands on an open tile
 beside its leader that you could walk to (found by walking out from the leader), blocks the way like anyone, follows its

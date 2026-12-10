@@ -31,7 +31,7 @@ story.story_flags["hoenn_version"] = "OMEGA_RUBY"; story.story_flags["unova_vers
 for _k in ("kanto", "johto", "hoenn", "sinnoh", "unova", "orre"):
     story.story_flags[f"received_starter_{_k}"] = story.story_flags[f"move_offer_{_k}"] = True
 SP = g.loader.area_data["STORY_PROGRESSION"]
-MAPS = json.load(open("assets/town_maps.json", encoding="utf-8"))
+MAPS = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GIF = []
 
 

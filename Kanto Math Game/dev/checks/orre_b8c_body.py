@@ -45,7 +45,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 from src.world import xd_colosseum as XC, col_post, miror_radar
 from src.states.overworld.gym_lobby import GymLobbyState
@@ -55,7 +55,7 @@ story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", 
                                         "beat_gonzap", "xd_gorigan_beaten", "col_gonzap_realgam", "beat_orre_champion", "move_offer_orre",
                                         "orre_heard_cail", "orre_beat_cail", "orre_kids_grid", "orre_power_up_part", "met_agate_elder")}
 F = story.story_flags
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 for _a in ("THE_UNDER", "SNAGEM_HIDEOUT", "SHADOW_PKMN_LAB", "DEEP_COLOSSEUM", "OUTSKIRT_STAND", "PYRITE_TOWN", "REALGAM_TOWER"):
     _m = _TM.get(_a) or {}
     for _f in [_m] + list(_m.get("floors") or []) + list((_m.get("rooms") or {}).values()):   # (the places' earlier scenes: seen)
@@ -191,7 +191,7 @@ check(story.inventory.get("TM098") and story.inventory.get("TM078"), "rounds 2 a
 check(F.get("snagged_shadow_shuckle"), "the Deep King's Shadow Shuckle snagged")
 
 print("6) Realgam: the door down is shut")
-room = g.town_maps["REALGAM_TOWER"]["rooms"]["realgam"] if hasattr(g, "town_maps") else _json.load(open("assets/town_maps.json", encoding="utf-8"))["REALGAM_TOWER"]["rooms"]["realgam"]
+room = g.town_maps["REALGAM_TOWER"]["rooms"]["realgam"] if hasattr(g, "town_maps") else _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["REALGAM_TOWER"]["rooms"]["realgam"]
 check(any("no handle" in " ".join(b.get("lines", [])) for b in room.get("barred", [])), "Realgam's door to the Deep Colosseum is shut")
 # (the old lobby-screen rematch of Evice's run, healed and raised to fit after the title - retired 11-24: after the title
 #  Realgam's Colosseum is the Orre League (story rework S5, gym_swaps), and League rematches don't rise to your level

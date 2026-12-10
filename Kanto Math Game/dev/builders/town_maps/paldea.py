@@ -3,7 +3,7 @@
 The layout comes from paldea_geo.json, which kanto_handoff/paldea_rom_tools/paldea_import.py writes from Jordan's own
 Scarlet file (the walk grid from the game's own ground and collision, cut by the file's own area outlines; doors paired
 both ways; people with their spot at every story event; story spots, item balls, music) and each map's live 3D scene
-(assets/sv_3d, "sv_ground/<scene>.png"). Jordan OK'd the cuts 12-06 (ROADMAP_PALDEA, Pilot plan): Cabo Poco, Poco Path,
+(assets/3d/paldea, "sv_ground/<scene>.png"). Jordan OK'd the cuts 12-06 (ROADMAP_PALDEA, Pilot plan): Cabo Poco, Poco Path,
 Inlet Grotto, Los Platos and Area One Road (only the walk from the grotto to Los Platos; the rest of South Province
 Area One comes in batch 1), with your house, Nemona's house and the lighthouse as 1 m rooms.
 
@@ -128,7 +128,7 @@ CAVE_MAPS += ("ALFORNADA_CAVERN",)   # (Batch 7: Alfornada Cavern, under the pla
 def _walk_h(key):
     """A map's walked height per tile (its scene's prebake, 2 m units)."""
     import numpy as _np
-    return _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+    return _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
                                  GEO[key]["scene"] + ".npz"))["pre_wh"]
 
 
@@ -428,7 +428,7 @@ def _gate_gap(ka, A, kb, B, box, most=6):
     tiles between, those tiles are opened (in A's grid; the scene's own ground under each, its stored pre_hit) - the
     archway walked through as in Scarlet. box (x0, y0, x1, y1): the gate's tiles in A's grid."""
     import numpy as _np
-    hit = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+    hit = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
                                 GEO[ka]["scene"] + ".npz"))["pre_hit"]
     rows = [list(r) for r in GEO[ka]["rows"]]
     ox, oz = GEO[kb]["origin"]
@@ -585,7 +585,7 @@ def _shut_holes(key, m):
     covers every walked tile, else the flat picture). Alfornada Cavern's cave-mode export leaves 258 such tiles at its
     walls, so it drew flat."""
     from src.dungeon import live3d as _l3
-    sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d",
+    sc = _l3.Scene(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea",
                                 GEO[key]["scene"] + ".npz"), (0, 0))
     at = {(x, int(round(sc.wz(x, y)))): (x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN}
     for t in sc.holes(list(at)):
@@ -1312,7 +1312,7 @@ _add(AZ, *BRASSIUS_COURT, [
 # scene: the deck's top, the stairs' treads); the stage's edge is then a drop the walker won't step off (12-07).
 def _raised_deck(m, key, start, box, opened=()):
     import numpy as _npd
-    data = _npd.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sv_3d", "P_%s.npz" % key))
+    data = _npd.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea", "P_%s.npz" % key))
     tris = []
     for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
         if int(data["k" + i]) != 1:

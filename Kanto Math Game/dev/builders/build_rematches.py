@@ -44,12 +44,12 @@ def main(kind, rows_path, write):
     if kind == "plat":   # (sinnoh_map_tools/plat_rematch.py: {"class", "name", "base", "slots"}: into the rows' own shape)
         rows = [{"slots": [[0, e["class"] or "", e["name"], e["base"] or []]] + [None if x is None else [0, e["class"], e["name"], x]
                                                                                  for x in e["slots"]]} for e in rows]
-    moves = {re.sub(r"[^A-Z]", "", k): k for k in json.load(open(os.path.join("assets", "moves.json"), encoding="utf-8"))}
+    moves = {re.sub(r"[^A-Z]", "", k): k for k in json.load(open(os.path.join("assets", "data", "moves.json"), encoding="utf-8"))}
     gates = GATES[kind]
     ours = {}
     texts = {}
     for f in FILES[kind]:
-        path = os.path.join("assets", f)
+        path = os.path.join("assets", "data", f)
         texts[f] = open(path, "rb").read().decode("utf-8")
         data = json.loads(texts[f])
         sp = data.get("STORY_PROGRESSION") or data.get("AREAS") or {}
@@ -142,7 +142,7 @@ def main(kind, rows_path, write):
         json.loads(s)
         texts[f] = s
         if write:
-            open(os.path.join("assets", f), "wb").write(s.encode("utf-8"))
+            open(os.path.join("assets", "data", f), "wb").write(s.encode("utf-8"))
     print(f"matched {len(done)}, missed {len(miss)}")
     for m in miss:
         print("   miss", m)

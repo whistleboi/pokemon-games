@@ -8,9 +8,9 @@ Hidden abilities: about 5% of new Pokemon have theirs (HIDDEN_CHANCE); a parent 
 ability to an egg 60% of the time (the Daycare).
 
 Data:
-  assets/abilities.json     {KEY: {"name", "desc"}}
-  assets/species_data.json  {id: {"abilities", "hidden", "gender", "egg_groups"}}
-  assets/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance"]}
+  assets/data/abilities.json     {KEY: {"name", "desc"}}
+  assets/data/species_data.json  {id: {"abilities", "hidden", "gender", "egg_groups"}}
+  assets/data/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance"]}
 The battle effects are in src/states/battle_abilities.py.
 """
 import json
@@ -25,7 +25,7 @@ def _load(game, name):
     cache = game.__dict__.setdefault("_ability_data", {})
     if name not in cache:
         try:
-            with open(os.path.join(game.assets.assets_dir, name), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", name), encoding="utf-8") as f:
                 cache[name] = json.load(f)
         except (OSError, ValueError, TypeError):
             cache[name] = {}

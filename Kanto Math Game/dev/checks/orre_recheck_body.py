@@ -41,7 +41,7 @@ def find(name):
 
 import json as _rj
 _PREV = {}
-for _pr in _rj.load(open("assets/pokemon_levels.json", encoding="utf-8"))["pairs"]:
+for _pr in _rj.load(open("assets/data/pokemon_levels.json", encoding="utf-8"))["pairs"]:
     _x, _y = (int(v) for v in _pr.split(">"))
     _PREV.setdefault(_y, _x)
 
@@ -96,7 +96,7 @@ def opts(area):
 
 
 import json as _json
-_willie = _json.dumps(_json.load(open("assets/town_maps.json", encoding="utf-8"))["OUTSKIRT_STAND"])
+_willie = _json.dumps(_json.load(open("assets/data/town_maps.json", encoding="utf-8"))["OUTSKIRT_STAND"])
 check("Rider Willie" in _willie, "OUTSKIRT_STAND: Rider Willie (in the diner, on the walked map)")   # (11-23: his old menu button is gone)
 for area, text in (("GATEON_PORT", "Professor Krane's Lab"),
                    ("MT_BATTLE", "DAKIM ATTACKS MT. BATTLE"), ("SHADOW_PKMN_LAB", "SHADOW POKEMON LAB: EIN"),
@@ -119,7 +119,7 @@ print("5) Shadow evolution and keeping Shadow Pokemon (Jordan, 10-27; not in the
 from src.pokemon import evolution
 new_forms = {k: v for k, v in fm.items() if v.get("form") == "shadow" and int(k) >= 9601}
 check(len(new_forms) >= 30 and all(v["id"] <= 386 for v in new_forms.values()), f"{len(new_forms)} Shadow evolutions, Gen 3 or earlier")
-check(all(os.path.exists(f"assets/sprites/pokemon/{k}.png") for k in new_forms), "each has a Shadow sprite")
+check(all(os.path.exists(f"assets/graphics/sprites/pokemon/{k}.png") for k in new_forms), "each has a Shadow sprite")
 bay = Pokemon(g.loader.fetch_specific(9348), g.assets, size_mult=2.5)
 bay.level = 40
 bay.evo_due = True  # (it just levelled up)
@@ -151,10 +151,10 @@ check(type(st).__name__ == "DungeonState" and "SNAG AGAIN" in btns and "SNAG SHA
 # or by that picture in trainers_ORRE - never as a flat copy of the battle picture (the 3D-model pictures had none at first)
 import json as _json
 import re as _re
-_ds = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_ds = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))
 _tor = _ds.get("trainers_ORRE") or {}
 _bare = set()
-for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
+for _p in ("assets/data/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
     for _n, _sp in _re.findall(r'"name": "([^"]*)"[^{}]*?"sprite": "(orre_xd_[^"]+)"', open(_p, encoding="utf-8").read()):
         if not (_tor.get(f"name:{_n}") or _tor.get(_sp)):
             _bare.add((_n, _sp))
@@ -167,7 +167,7 @@ _fig = {k.split(":", 1)[1] for k, v in (_ds.get("figures") or {}).items() if ":"
 _none, _gone = set(), set()
 # (none known: Justy and Battlus got recoloured class sheets, questions/ORRE.md 18)
 _NO_SHEET_YET = set()
-for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
+for _p in ("assets/data/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
     for _n, _sp in _re.findall(r'"name": "([^"]*)"[^{}]*?"sprite": "([^"]+\.png)"[^{}]*?"team"', open(_p, encoding="utf-8").read()):
         _sh = _tor.get(f"name:{_n}") or _tor.get(_sp) or _tr.get(_sp)
         if not _sh and _n not in _fig and _sp not in _NO_SHEET_YET:
@@ -179,7 +179,7 @@ check(not _gone, f"and every Orre trainer's sheet is there {sorted(_gone)[:6]}")
 # (12-08: a trainer standing in a walked town is drawn by its figure ("AREA:Name"), else as a plain townsperson - the
 # 21 met in Pyrite, Agate and the Snagem Hideout had none; and the basic classes on Gen 5/Gen 4 sheets, Jordan 12-08,
 # kanto_handoff/standin_sprites/orre.md)
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _plain = []
 for _a in orre:
     _m = _tm.get(_a) or {}

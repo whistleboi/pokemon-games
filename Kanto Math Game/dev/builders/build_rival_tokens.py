@@ -28,14 +28,14 @@ def friend(name):
 
 
 RULES = {
-    "assets/pokemon_area_data.json": [('"name": "Rival Blue"', '"name": "{rival_name}"')],
-    "assets/johto_area_data.json": [('"name": "Silver"', '"name": "{rival_name}"')],  # (art stays silver.png)
-    "assets/sinnoh_area_data.json": rival("Barry"),
-    "assets/unova_area_data.json": rival("Cheren") + friend("Bianca"),
-    "assets/kalos_area_data.json": rival("Serena") + friend("Shauna"),
-    "assets/alola_area_data.json": rival("Hau") + friend("Gladion"),
-    "assets/galar_area_data.json": rival("Hop"),
-    "assets/paldea_area_data.json": rival("Nemona"),
+    "assets/data/pokemon_area_data.json": [('"name": "Rival Blue"', '"name": "{rival_name}"')],
+    "assets/data/johto_area_data.json": [('"name": "Silver"', '"name": "{rival_name}"')],  # (art stays silver.png)
+    "assets/data/sinnoh_area_data.json": rival("Barry"),
+    "assets/data/unova_area_data.json": rival("Cheren") + friend("Bianca"),
+    "assets/data/kalos_area_data.json": rival("Serena") + friend("Shauna"),
+    "assets/data/alola_area_data.json": rival("Hau") + friend("Gladion"),
+    "assets/data/galar_area_data.json": rival("Hop"),
+    "assets/data/paldea_area_data.json": rival("Nemona"),
 }
 
 

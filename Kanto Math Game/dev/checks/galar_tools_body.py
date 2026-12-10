@@ -75,9 +75,9 @@ else:
 print("4) Galar's own music (Shield's place music; dev/builders/galar_music.py, the region checklist 12-07)")
 import json as _json
 from src.core import music as _mu
-MJ = _json.load(open("assets/music/galar/music.json", encoding="utf-8"))
+MJ = _json.load(open("assets/audio/music/galar/music.json", encoding="utf-8"))
 _all = list(MJ["areas"].values()) + list(MJ["rooms"].values()) + list(MJ["kinds"].values())
-check(len(MJ["areas"]) >= 30 and all(os.path.exists("assets/music/galar/%s.ogg" % t) for t in _all),
+check(len(MJ["areas"]) >= 30 and all(os.path.exists("assets/audio/music/galar/%s.ogg" % t) for t in _all),
       f"every walked map has its own track, each there ({len(MJ['areas'])} maps, {len(MJ['rooms'])} rooms, {len(set(_all))} tracks)")
 mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
 story.current_area_key = "POSTWICK"
@@ -89,15 +89,15 @@ check(MJ["areas"].get("POSTWICK") != MJ["areas"].get("WYNDON"), "towns differ (P
 print("4b) Galar's battle themes (Shield's own battle music list, 12-08)")
 _bt = set(MJ["kinds"].values()) | set(MJ.get("trainers", {}).values()) | set(MJ.get("legends", {}).values())     | set(MJ.get("classes", {}).values()) | set(MJ.get("battle_rooms", {}).values())
 _bt = {t for t in _bt if t.startswith(("or_vs_", "ri_vs_"))}
-_noi = sorted(t for t in _bt if not os.path.exists("assets/music/galar/%s_intro.ogg" % t))
-check(len(_bt) >= 25 and all(os.path.exists("assets/music/galar/%s.ogg" % t) for t in _bt) and _noi == ["or_vs_vs19"],
+_noi = sorted(t for t in _bt if not os.path.exists("assets/audio/music/galar/%s_intro.ogg" % t))
+check(len(_bt) >= 25 and all(os.path.exists("assets/audio/music/galar/%s.ogg" % t) for t in _bt) and _noi == ["or_vs_vs19"],
       f"every battle theme is there with its intro ({len(_bt)} themes; Eternamax's has none: {_noi})")
 _k = MJ["kinds"]
 check([_k.get(x) for x in ("wild", "trainer", "raid", "gym", "champion")] == ["or_vs_vs01", "or_vs_vs03", "or_vs_vs02", "or_vs_vs05", "or_vs_vs16"]
-      and all(os.path.exists("assets/music/galar/%s_dynamax.ogg" % t) for t in ("or_vs_vs05", "or_vs_vs11")),
+      and all(os.path.exists("assets/audio/music/galar/%s_dynamax.ogg" % t) for t in ("or_vs_vs05", "or_vs_vs11")),
       "wild, Trainer, Max Raid, Gym Leader, Champion: Shield's own; the Gym Leader's and the Tournament's crowd versions")
 check([_k.get(x) for x in ("victory", "victory_wild", "victory_gym")] == ["or_wn_win02", "or_wn_win01", "or_wn_win03"]
-      and all(os.path.exists("assets/music/galar/%s.ogg" % _k[x]) for x in ("victory", "victory_wild", "victory_gym")),
+      and all(os.path.exists("assets/audio/music/galar/%s.ogg" % _k[x]) for x in ("victory", "victory_wild", "victory_gym")),
       "the victory fanfares: after a Trainer, a wild Pokemon, a Gym Leader or the Champion")
 
 
@@ -138,14 +138,14 @@ _orig = {n: getattr(_pg.mixer.music, n) for n in ("load", "play", "queue", "set_
 for _n in _orig:
     setattr(_pg.mixer.music, _n, (lambda n: lambda *a, **k: _calls.append((n,) + tuple(str(x).replace("\\", "/").split("/")[-1] for x in a)))(_n))
 try:
-    mm._load_play(os.path.abspath("assets/music/galar/or_vs_vs01.ogg"), -1)
+    mm._load_play(os.path.abspath("assets/audio/music/galar/or_vs_vs01.ogg"), -1)
 finally:
     for _n, _f in _orig.items():
         setattr(_pg.mixer.music, _n, _f)
 check([c for c in _calls if c[0] != "set_volume"] == [("load", "or_vs_vs01_intro.ogg"), ("play", "0"), ("queue", "or_vs_vs01.ogg", "", "-1")],
       f"a battle theme plays its intro once, then loops ({_calls})")
 _was = (mm.kind, mm.path)
-mm.kind, mm.path = "gym", os.path.abspath("assets/music/galar/or_vs_vs05.ogg")
+mm.kind, mm.path = "gym", os.path.abspath("assets/audio/music/galar/or_vs_vs05.ogg")
 _played = []
 _lp = mm._load_play
 mm._load_play = lambda p, n: _played.append(os.path.basename(p))
@@ -159,7 +159,7 @@ finally:
 check(_played == ["or_vs_vs05_dynamax.ogg"], f"a Leader Dynamaxing their last Pokemon turns the Gym theme to its crowd version ({_played})")
 
 print("5) No menu-era buttons doubling the walked maps (the region checklist 12-07)")
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data.get("STORY_PROGRESSION", {})
 _left = ["%s: %s" % (a, o.get("text")) for a, v in _sp.items() if v.get("region") == "GALAR" and a in _tm
          for o in (v.get("explore_options") or []) + (v.get("route_menu") or [])
@@ -214,7 +214,7 @@ for a, v in _sp.items():
     if v.get("region") == "GALAR" and a in _tm:
         _walk_cls(_tm[a])
 _borrowed = sorted(set(_wrong))
-_missing = sorted({p[1] for p in _pics if p[1] != "{rival_character}" and not os.path.exists(os.path.join("assets", "sprites", "trainers", p[1]))})
+_missing = sorted({p[1] for p in _pics if p[1] != "{rival_character}" and not os.path.exists(os.path.join("assets", "graphics", "sprites", "trainers", p[1]))})
 check(len(_pics) > 150 and not _borrowed, f"every class trainer on a walked Galar map wears their class's 2D Gen 8 sprite ({len(_pics)} trainers; {_borrowed[:4]})")
 check(not _missing, f"each picture is there ({_missing})")
 _names = {n: s for n, s in _pics}

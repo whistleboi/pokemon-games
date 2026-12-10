@@ -1,6 +1,6 @@
 # [REF-0080: Evolution rules]
 """
-When a Pokemon evolves, from assets/pokemon_levels.json ("pairs", keyed "fromId>toId").
+When a Pokemon evolves, from assets/data/pokemon_levels.json ("pairs", keyed "fromId>toId").
 Rules come from the real games, with stand-ins where the real trigger can't happen here:
 
     level          reaches this level (Charmander -> Charmeleon at 16)

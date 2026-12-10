@@ -1,4 +1,4 @@
-"""Galar's own music (12-07; the region checklist's "the region's own music"): assets/music/galar/music.json for
+"""Galar's own music (12-07; the region checklist's "the region's own music"): assets/audio/music/galar/music.json for
 src/core/music.py region_track - each walked map and room plays the music Shield gives its place.
 
 Which music a place plays: galar_geo.json's "bgm" for the map (the Wwise event its zone names: Play_bgm_or_fi_t01
@@ -20,7 +20,7 @@ TOOLS = os.path.normpath(os.path.join(GAME, "..", "..", "kanto_handoff", "galar_
 if not os.path.isdir(TOOLS):   # (a worktree: the handoff folder sits beside the main checkout)
     TOOLS = os.path.normpath(os.path.join(GAME, *[".."] * 5, "kanto_handoff", "galar_rom_tools"))
 sys.path.insert(0, HERE)
-OUT = os.path.join(GAME, "assets", "music", "galar")
+OUT = os.path.join(GAME, "assets", "audio", "music", "galar")
 # Kinds of place music.py names by what a room is, wherever the map's own event doesn't say (Shield's own events).
 KINDS = {"center": "Play_bgm_or_fc_pokecen", "lab": "Play_bgm_or_fc_labo", "gym_lobby": "Play_bgm_or_fc_stadium_front"}
 
@@ -95,7 +95,7 @@ def macro_names():
             for v in o:
                 walk(v)
     for f in ("galar_area_data.json", "town_maps.json"):
-        with open(os.path.join(GAME, "assets", f), encoding="utf-8") as fh:
+        with open(os.path.join(GAME, "assets", "data", f), encoding="utf-8") as fh:
             walk(json.load(fh) if f != "town_maps.json" else {k: m for k, m in json.load(fh).items()
                                                                if "sw_" in json.dumps(m.get("roofs", {}).get("_picture", {}))})
     return names

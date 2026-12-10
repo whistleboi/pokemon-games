@@ -77,10 +77,10 @@ _pics = {}
 
 
 def pic(game, kind, name):
-    """A Game Corner picture (assets/sprites/game_corner/<kind>/<name>), or None."""
+    """A Game Corner picture (assets/graphics/sprites/game_corner/<kind>/<name>), or None."""
     key = (kind, name)
     if key not in _pics:
-        path = os.path.join(game.assets.assets_dir or "", "sprites", "game_corner", kind, name)
+        path = os.path.join(game.assets.assets_dir or "", "graphics", "sprites", "game_corner", kind, name)
         try:
             _pics[key] = pygame.image.load(path).convert_alpha()
         except (pygame.error, FileNotFoundError):

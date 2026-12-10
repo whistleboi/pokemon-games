@@ -46,7 +46,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 import random as _random
 from src.world import poke_snacks as PS
@@ -57,7 +57,7 @@ story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", 
                                         "orre_power_on", "has_pyrite_badge", "move_offer_orre", "xd_nett_rom", "xd_spot_oasis",
                                         "orre_kids_grid", "xd_beluh_mail")}
 F = story.story_flags
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 for _a in ("ORRE_DESERT", "ORRE_POKE_SPOTS", "OASIS_POKE_SPOT", "CAVE_POKE_SPOT", "GATEON_PORT"):
     _m = _TM.get(_a) or {}
     for _f in [_m] + list(_m.get("floors") or []) + list((_m.get("rooms") or {}).values()):

@@ -2,7 +2,7 @@
 
 The layout comes from kalos_geo.json, which kanto_handoff/kalos_map_tools/kalos_import.py writes from Jordan's X file:
 the walk grid (X's tile codes as our map characters), doors (X's warps), people, signs and step triggers by X's own
-numbers, and the live 3D scene each map stands in (assets/xy_3d, xexport3d.py: "xy_ground/<scene>.png" is its key).
+numbers, and the live 3D scene each map stands in (assets/3d/kalos, xexport3d.py: "xy_ground/<scene>.png" is its key).
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, and
 the story's scenes (X's, in our own words). People are X's models drawn with fan-made 2D sprites (Jordan 11-29:
 dev/builders/kalos_people.py, kx_*.png). A person or sign left out of the tables below is not placed.
@@ -172,7 +172,7 @@ def _place(g, people, signs, extra_people=()):
 
 
 def _picture(g):
-    """The map's live 3D scene: X's own models (assets/xy_3d/<scene>.npz), the map's crop of it at "at"."""
+    """The map's live 3D scene: X's own models (assets/3d/kalos/<scene>.npz), the map's crop of it at "at"."""
     at = [g["scene_at"][0] + g["cut"][0], g["scene_at"][1] + g["cut"][1]]
     return {"_picture": {"f": "xy_ground/%s.png" % g["scene"], "at": at, "px": 32}, "_buildings_in_picture": True,
             "_signs_in_picture": True, "_shadows": True}
@@ -2267,7 +2267,7 @@ def _cave_floors(m, area, names):
     are otherwise free of wild Pokemon (dungeon.py's with_rooms). From the area's wild_tables (xwild.py)."""
     import json as _json
     import os as _os
-    p = _os.path.join(_os.path.dirname(__file__), "..", "..", "..", "assets", "kalos_area_data.json")
+    p = _os.path.join(_os.path.dirname(__file__), "..", "..", "..", "assets", "data", "kalos_area_data.json")
     wt = _json.load(open(p, encoding="utf-8"))["STORY_PROGRESSION"].get(area, {}).get("wild_tables")
     for n in names if wt else ():
         m["rooms"][n]["wild_tables"] = wt
@@ -6538,7 +6538,7 @@ _SB["landings"] = [[13, 74]]
 # trainer classes missing"): every battle on the maps wears a 2D sprite - a named person their own, a trainer X stands on
 # its maps the Everlasting X Devastating Y sprite of the class X stands them as (by team and levels, or name), else by the
 # name's first words or the class with its old Gen 5 sprite, else that Gen 5 sprite (kalos_portraits.json, from
-# kalos_map_tools/xportraits2d.py; the pictures are assets/sprites/trainers/exdy_<class>.png).
+# kalos_map_tools/xportraits2d.py; the pictures are assets/graphics/sprites/trainers/exdy_<class>.png).
 import re  # noqa: E402
 _PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
 
@@ -7028,7 +7028,7 @@ def _form_ids():
     for f in sorted(os.listdir(assets)):
         if f.endswith("area_data.json"):
             fm.update(json.load(open(os.path.join(assets, f), encoding="utf-8")).get("FORM_MAP") or {})
-    sheets = set(os.listdir(os.path.join(assets, "dungeon", "followers")))
+    sheets = set(os.listdir(os.path.join(assets, "graphics", "dungeon", "followers")))
     out = {}
     for k, v in fm.items():
         if isinstance(v, dict) and "%s_%s.png" % (v.get("id"), v.get("form")) in sheets:

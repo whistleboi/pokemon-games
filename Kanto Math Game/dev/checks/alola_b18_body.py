@@ -21,7 +21,7 @@ story.starting_region = "ALOLA"
 
 print("18a) the Ride Pager's obstacles")
 from src.world import hms as _hms
-_tm18 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm18 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _rs = json.load(open("dev/builders/town_maps/alola_ride_spots.json", encoding="utf-8"))
 _n0 = sum(r.count("0") for m in _tm18.values() for a in [m] + list((m.get("rooms") or {}).values())
           if str((a.get("roofs") or {}).get("_picture", {}).get("f", "")).startswith("sm_ground/") for r in a.get("art", []))
@@ -63,7 +63,7 @@ check(any("ROSE_INCENSE" in ((c.get("event") or {}).get("stock") or []) for c in
 print("18c 1) the Battle Tree's Multi Battles: the counters")
 from src.world import frontier as _fr, battle_tree as _bt
 from src.states.systems.pick_list import PickListState as _PL
-_tm18c = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm18c = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _bt_ppl = [c for o in _tm18c["BATTLE_TREE"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
 _multi = [c for c in _bt_ppl if (c.get("event") or {}).get("world") == "battle_tree"]
 check(len(_multi) == 1 and _multi[0]["event"].get("multi") and _multi[0]["condition"] == ["al_tree_met"],

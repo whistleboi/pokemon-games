@@ -1,10 +1,10 @@
 """Background music by situation: towns, routes, wild/trainer/gym battles, and a victory jingle.
 
-Tracks are found in assets/sounds by name: every file whose name has the kind's word in it
+Tracks are found in assets/audio/sounds by name: every file whose name has the kind's word in it
 (kanto_wild2.ogg, music_town.wav, kanto_battle1.mp3 for gyms). If the current region has its
 own files (johto_town1.ogg) only those are used. New files dropped in are picked up automatically.
 
-Kanto has its own soundtrack (assets/music/kanto, from Pokemon Journeys V18 - Jordan): every town,
+Kanto has its own soundtrack (assets/audio/music/kanto, from Pokemon Journeys V18 - Jordan): every town,
 route and dungeon plays its own theme, as in the games, and battles use the Kanto battle themes.
 The title screen plays the Hall of Fame theme.
 
@@ -36,7 +36,7 @@ KINDS = {
     "title": ("town",),
 }
 
-# Kanto (assets/music/kanto): the area's own theme, as the games share them out.
+# Kanto (assets/audio/music/kanto): the area's own theme, as the games share them out.
 KANTO_AREAS = {
     "PALLET_TOWN": "pallet_town", "VIRIDIAN_CITY": "pewter_city", "PEWTER_CITY": "pewter_city",
     "SAFFRON_CITY": "pewter_city", "CERULEAN_CITY": "cerulean_city", "FUCHSIA_CITY": "cerulean_city",
@@ -65,7 +65,7 @@ for _n in (24, 25):
     KANTO_AREAS[f"KANTO_ROUTE_{_n}"] = "route_24"
 KANTO_KINDS = {"wild": "wild_pokemon_battle", "trainer": "trainer_battle", "gym": "gym_battle",
                "final": "final_battle", "gym_lobby": "pokemon_gym", "victory": "victory_trainer"}
-# Orre (assets/music/orre, XD's tracks from the Orre 2.1.1 fan game; Jordan 11-20, Q16): each place's theme and Orre's
+# Orre (assets/audio/music/orre, XD's tracks from the Orre 2.1.1 fan game; Jordan 11-20, Q16): each place's theme and Orre's
 # battle themes; places XD has no theme for take the nearest one. A trainer battle with a villain plays Cipher's theme.
 ORRE_AREAS = {
     "OUTSKIRT_STAND": "outskirt_stand", "PHENAC_CITY": "phenac_city", "PRESTIGE_PRECEPT_CENTER": "pre_gym",
@@ -105,7 +105,7 @@ VILLAIN_WORDS = ("ROCKET", "MAGMA", "AQUA", "GALACTIC", "PLASMA", "FLARE", "SKUL
                  "CIPHER", "GRUNT", "ADMIN", "BOSS", "SNAGEM")
 
 _current = None  # the game's MusicManager (for line_cue)
-# A region's own soundtrack (11-23, Unova's first): assets/music/<region>/music.json, read once:
+# A region's own soundtrack (11-23, Unova's first): assets/audio/music/<region>/music.json, read once:
 #   {"areas": {AREA: track | {SEASON: track}}, "rooms": {"AREA:room": track}, "kinds": {kind: track}}
 # tracks are <name>.ogg in that folder; a kind there ("wild", "trainer", "gym", "final", "victory", "center", "villain"...)
 # wins over the shared themes. Rooms: a town's room or a route map's room floor (the Center, a Gym, a grotto).
@@ -151,7 +151,7 @@ class MusicManager:
 
     def region_table(self, region):
         if region not in REGION_MUSIC:
-            path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region or "").lower(), "music.json")
+            path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region or "").lower(), "music.json")
             try:
                 with open(path, encoding="utf-8") as f:
                     REGION_MUSIC[region] = json.load(f)
@@ -187,7 +187,7 @@ class MusicManager:
                 name = (table.get("kinds") or {}).get("victory_wild") or name
             elif kind == "victory" and self.kind in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
                 name = (table.get("kinds") or {}).get("victory_gym") or name
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
 
     def _pick_variant(self, name):
@@ -209,7 +209,7 @@ class MusicManager:
     def kanto_track(self, kind, region):
         """Kanto's own track for this kind of music here (the area's theme, the battle themes),
         or None. The title screen's Hall of Fame theme plays anywhere."""
-        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "kanto")
+        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "kanto")
         if not os.path.isdir(folder):
             return None
         if region == "ORRE" and kind not in ("title", "hall_of_fame"):
@@ -231,7 +231,7 @@ class MusicManager:
 
     def orre_track(self, kind):
         """Orre's own track for this kind of music here, or None (the shared screen themes then)."""
-        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "orre")
+        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "orre")
         if kind in ("town", "route"):
             name = ORRE_AREAS.get(getattr(self.game.story_manager, "current_area_key", ""))
         else:
@@ -289,12 +289,12 @@ class MusicManager:
         if not table:
             return None
         name = table.get(f"{area}:{room}") or table.get(f"{area}:{str(room).rstrip('0123456789').rstrip('_')}")
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg") if name else None
         return f"{str(region).lower()}/{name}" if path and os.path.isfile(path) else None
 
     def play_file(self, name, loop=True):
-        """A scene's own track by name (assets/music/<region>/<name>.ogg, e.g. "orre/miror_b")."""
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", *f"{name}.ogg".split("/"))
+        """A scene's own track by name (assets/audio/music/<region>/<name>.ogg, e.g. "orre/miror_b")."""
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", *f"{name}.ogg".split("/"))
         if not pygame.mixer.get_init() or not os.path.isfile(path) or (path == self.path and pygame.mixer.music.get_busy()):
             return
         try:
@@ -387,7 +387,7 @@ class MusicManager:
         """Pause the music, play the fanfare once; update() lets the music carry on after it."""
         if not pygame.mixer.get_init():
             return
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "kanto", f"{name}.mp3")
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "kanto", f"{name}.mp3")
         if not os.path.isfile(path):
             return
         try:
@@ -482,7 +482,7 @@ class MusicManager:
                 name = kinds.get("champion")
         if not name:
             return None
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg")
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg")
         return f"{str(region).lower()}/{name}" if os.path.isfile(path) else None
 
     def _was_kanto(self):

@@ -1,6 +1,6 @@
 # [REF-0141: Feats]
 """Feats: the Quest Book's achievements (Jordan, 11-22; kanto_handoff/QUEST_BOOK_DESIGN.md). Each region has its own list
-(assets/quest_feats.json, keyed by region) of feats with tiers, "Fish up 10 / 40 / 100 Pokemon"; each tier pays once:
+(assets/data/quest_feats.json, keyed by region) of feats with tiers, "Fish up 10 / 40 / 100 Pokemon"; each tier pays once:
 a TM, an item, money, or a mix, more for the harder tiers.
 
 What a feat counts ("count"):
@@ -29,7 +29,7 @@ def table(game):
     key = id(game)
     if key not in _DATA:
         try:
-            with open(os.path.join(game.assets.assets_dir, "quest_feats.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "quest_feats.json"), encoding="utf-8") as f:
                 _DATA[key] = json.load(f)
         except (OSError, ValueError, TypeError, AttributeError):
             _DATA[key] = {}

@@ -904,7 +904,7 @@ class StoryManager:
         if self.inventory.get("TOWN_MAP", 0) <= 0:  # every region's Town Map from the start (Jordan)
             self.inventory["TOWN_MAP"] = 1
 
-    # Jordan: each region has its own game's rival (sprite: assets/sprites/trainers/<key>.png). The
+    # Jordan: each region has its own game's rival (sprite: assets/graphics/sprites/trainers/<key>.png). The
     # player picks one where the game had two and names them; the name starts as the canon one.
     # Kalos and Alola also name a second friend ({friend_name}: Shauna, Gladion), and in Unova the
     # friend is whichever of Cheren and Bianca wasn't picked.
@@ -1930,7 +1930,7 @@ class StoryManager:
     # TM00-TM99, the story's TM100-TM141 and Hoenn's HTM01...: each becomes the TM with its move, once (an old "TM100"
     # and today's TM100 are different moves, hence the flag), one of each in every Bag.
     # Then (v2, the same day) Legends: Z-A's own TMs moved after the older games' ones: a save made on the first list
-    # holds its TM230-TM348 keys ("v1:TM230"... in assets/tm_legacy.json), converted by move, once.
+    # holds its TM230-TM348 keys ("v1:TM230"... in assets/data/tm_legacy.json), converted by move, once.
     TM_NUMBERS_FLAG = "tm_numbers_sv"
     TM_NUMBERS_V2_FLAG = "tm_numbers_v2"
 

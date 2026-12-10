@@ -9,7 +9,7 @@ _flags0, _inv0, _team0, _money0 = dict(story.story_flags), dict(story.inventory)
 story.balls_left = 20
 
 
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 story.story_flags["received_starter_orange"] = True
 
 
@@ -34,7 +34,7 @@ def place(area, came):
 
 def _came(area):
     """A neighbour to arrive from: the first area the map's own exits name (else Valencia)."""
-    m = json.load(open("assets/town_maps.json", encoding="utf-8")).get(area) or {}
+    m = json.load(open("assets/data/town_maps.json", encoding="utf-8")).get(area) or {}
     for f in (m.get("floors") or [m]):
         for v in (f.get("exits") or {}).values():
             v = str(v)

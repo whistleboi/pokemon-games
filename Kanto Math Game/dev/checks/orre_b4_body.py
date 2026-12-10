@@ -42,7 +42,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "orre_miror_cave", "met_agate_elder", "orre_beat_skrub",
                                         "orre_dakim_mt_battle", "orre_f_disk", "orre_time_flute")}
@@ -55,7 +55,7 @@ for p in story.player_team:
     p.heal_full()
 TR = _json.load(open("dev/builders/data/orre_trainers.json", encoding="utf-8"))
 SP = g.loader.area_data["STORY_PROGRESSION"]
-TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def under(floor):

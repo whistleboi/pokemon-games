@@ -17,14 +17,14 @@
   (src/pokemon/tms.py).
 - Who learns the Z-A-only TMs: our PokeAPI copy has no Z-A learnsets, so dev/builders/data/za_tm_learners.json
   (Serebii's Legends: Z-A TM pages, 11-17) gives them.
-- assets/tm_legacy.json: the old keys (Sword/Shield's TM00-TM99, the story's TM100-TM141, Hoenn's HTM01-HTM1xx) and
+- assets/data/tm_legacy.json: the old keys (Sword/Shield's TM00-TM99, the story's TM100-TM141, Hoenn's HTM01-HTM1xx) and
   their moves, and "v1:TM230".. the first Scarlet/Violet list's TM230-TM348 (Z-A's first), for converting older
   saves (StoryManager._migrate_tm_numbers). It's history: this doesn't write it.
 - Icons: Pokemon Journeys' TM discs, one per type (Graphics/Icons/itemMachine<TYPE>.png), and our grey
   HM disc for every HM.
 
-Writes assets/tms.json {"TM001": {"move", "type", "tier", "price", "from"}} and the TM moves' lists in
-assets/tm_learners.json {MOVE: [species ids]}: it only adds to that file (the move tutors' lists there, wider for
+Writes assets/data/tms.json {"TM001": {"move", "type", "tier", "price", "from"}} and the TM moves' lists in
+assets/data/tm_learners.json {MOVE: [species ids]}: it only adds to that file (the move tutors' lists there, wider for
 some moves, stay), so running it twice changes nothing. Run from the game folder:
     python dev/builders/build_tms.py [<PokeAPI CSV folder>] [<Journeys Icons folder>]
 """
@@ -36,7 +36,7 @@ import sys
 
 CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.join("dev", "builders", "out", "pokeapi_csv")
 ICONS = sys.argv[2] if len(sys.argv) > 2 else os.path.join("..", "..", "Pokemon Journeys V18", "Graphics", "Icons")
-ITEMS = os.path.join("assets", "sprites", "items")
+ITEMS = os.path.join("assets", "graphics", "sprites", "items")
 SV = ("scarlet-violet", "the-teal-mask", "the-indigo-disk")   # (Scarlet/Violet's TM numbers run on through its DLC)
 SV_COUNT = 229
 MACHINE = 4
@@ -92,7 +92,7 @@ def numbered(machines, vg_by_id, item_name, move_name):
 
 
 def main():
-    moves = json.load(open(os.path.join("assets", "moves.json"), encoding="utf-8"))
+    moves = json.load(open(os.path.join("assets", "data", "moves.json"), encoding="utf-8"))
     vg_by_id = {int(r["id"]): r for r in rows("version_groups")}
     item_name = {int(r["id"]): r["identifier"] for r in rows("items")}
     move_name = {int(r["id"]): r["identifier"].upper() for r in rows("moves")}
@@ -102,7 +102,7 @@ def main():
     for key, (move, game, number) in tms.items():
         out[key] = {"move": move, "type": moves.get(move, {}).get("type", "NORMAL"), "tier": tier[key],
                     "price": PRICES[tier[key]], "from": f"{GAME_NAME.get(game, game)} TM{number:02d}"}
-    legacy = json.load(open(os.path.join("assets", "tm_legacy.json"), encoding="utf-8"))
+    legacy = json.load(open(os.path.join("assets", "data", "tm_legacy.json"), encoding="utf-8"))
     lost = sorted(set(legacy.values()) - {d["move"] for d in out.values()})
     assert not lost, f"old TMs missing from the new list: {lost}"
     missing = [d["move"] for d in out.values() if d["move"] not in moves]
@@ -116,7 +116,7 @@ def main():
         sid = species_of.get(int(r["pokemon_id"]))
         if sid and sid <= 1025:
             found.setdefault(move_name[int(r["move_id"])], set()).add(sid)
-    path = os.path.join("assets", "tm_learners.json")
+    path = os.path.join("assets", "data", "tm_learners.json")
     try:
         learners = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError):
@@ -128,7 +128,7 @@ def main():
             found.setdefault(d["move"], set()).update(za[d["move"]]["species"])
     learners.update({m: sorted(s | set(learners.get(m, ()))) for m, s in found.items()})
     learners = dict(sorted(learners.items()))
-    json.dump(out, open(os.path.join("assets", "tms.json"), "w", encoding="utf-8"), indent=1)
+    json.dump(out, open(os.path.join("assets", "data", "tms.json"), "w", encoding="utf-8"), indent=1)
     json.dump(learners, open(path, "w", encoding="utf-8"), separators=(",", ":"))
 
     for t in {d["type"] for d in out.values()} | {"FAIRY", "NORMAL"}:

@@ -201,7 +201,7 @@ def gen5(path, out, height=HEIGHT):
 def main():
     only = next((x.split("=", 1)[1] for x in sys.argv[1:] if x.startswith("--only=")), None)
     src = os.path.dirname(gp.ap._sources())
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     for region, l in lists(only).items():
         for name, path in (l.get("sheets") or {}).items():
             k = gen5(os.path.join(src, *path.split("/")), char_at(out, name))

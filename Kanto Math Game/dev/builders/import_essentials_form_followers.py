@@ -5,7 +5,7 @@ copied from art already in ~/Downloads, Essentials-named (NAME_<form number>.png
     Keldeo, Meloetta, Genesect, Zygarde 10%, Vivillon, Oricorio, Necrozma, Lycanroc, Zacian, Zamazenta, Urshifu, Calyrex,
     Darmanitan's Zen Mode and Unown's letters;
   * the ZA Megas pack (import_follower_packs.py left Mega Raichu X and Y out): RAICHU_3 / RAICHU_4.
--> assets/dungeon/followers/<dex>_<form>.png and shiny/, the form named as the game's FORM_MAP names it
+-> assets/graphics/dungeon/followers/<dex>_<form>.png and shiny/, the form named as the game's FORM_MAP names it
 (386_attack, 479_heat, 201_b...), the name DungeonState._follower_img tries first. Form numbers are Essentials'
 (PBS/pokemon_forms.txt).
 
@@ -19,7 +19,7 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Dad\Games\Python Games\po
 EVERLASTING = os.path.join(SRC, "kalos", "(Beta v1.5) Pokemon Everlasting X Devastating Y",
                            "(Beta v1.5) Pokemon Everlasting X Devastating Y", "Graphics", "Characters")
 ZA_MEGAS = os.path.join(SRC, "ZA Megas-20261107T054444Z-1-001", "ZA Megas")
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 
 # Essentials file stem -> our <dex>_<form>
 FORMS = {
