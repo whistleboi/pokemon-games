@@ -59,6 +59,7 @@ ambush                 systems  world,wild
 area_changes           systems  world
 battle_bg              systems  battle,look
 kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
+night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
 ds3d                   systems  world,live3d
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
