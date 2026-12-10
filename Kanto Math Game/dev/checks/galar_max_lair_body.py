@@ -40,13 +40,37 @@ check(isinstance(st, sml.LairState) and st.mode == "desk", f"the desk opens the 
 st._begin()
 run = ml.current(g)
 check(run is not None and len(run["offer"]) == 3 and len(run["partners"]) == 3, "three rentals offered, three partners")
-check([len(r) for r in run["rows"]] == [2, 3, 2, 1] and run["rows"][-1][0].get("legend"), "the path map: 2, 3, 2 then the legend")
+check([len(r) for r in run["rows"]] == [2, 4, 4, 1] and run["rows"][-1][0].get("legend"), "the path map: Shield's den - 2, 4, 4 then the legend")
+dens = ml.dens(g)
+check(len(dens) == 3 and run.get("den") in (0, 1, 2), f"one of Shield's three painted dens (12-09; den {run.get('den')})")
+_bad = []
+for _k, _dn in enumerate(dens):
+    _pic = os.path.join(g.assets.assets_dir, "sprites", "max_lair", _dn["bg"])
+    _rows = ml.den_rows(_dn)
+    if not os.path.exists(_pic) or [len(r) for r in _rows] != [2, 4, 4, 1]:
+        _bad.append((_k, "rows", [len(r) for r in _rows]))
+    for _r, _row in enumerate(_rows[:-1]):
+        for _sp, _nx in _row:
+            for _j in _nx:
+                if not ml.path_to(_dn, _sp, _rows[_r + 1][_j][0]):
+                    _bad.append((_k, _sp, _j))
+    if any(not (0 <= s_["at"][0] < _dn["size"][0] and 0 <= s_["at"][1] < _dn["size"][1]) for s_ in _dn["spots"].values()):
+        _bad.append((_k, "off the picture"))
+check(not _bad, f"each den: its painting, 2-4-4 rows, a painted way to every next spot, every spot on the picture {_bad[:3]}")
 ids = [(s["id"], s.get("form")) for s in run["offer"]] + [(m.max_lair_spec["id"], m.max_lair_spec.get("form")) for _n, _s, m in run["partners"]] \
       + [(n["spec"]["id"], n["spec"].get("form")) for row in run["rows"][:-1] for n in row]
 check(len(ids) == len(set(ids)), "no Pokemon twice on a run")
 check(all(m.level == 65 and m.current_hp == m.get_max_hp() for _n, _s, m in run["partners"]), "the partners' rentals: Lv 65, full HP")
 st._rent(run["offer"][0])
 check(run["rental"] is not None and run["rental"].moves == run["offer"][0]["moves"], "your rental, with the table's own moves")
+st._start_map()
+try:
+    st.dialogue_box.set_visibility(False)
+    st.draw()
+    _drew = st._den() is not None and getattr(st, "cam", None) is not None
+except Exception as _e:   # noqa: BLE001
+    _drew = repr(_e)
+check(_drew is True, f"the map screen draws the painted den, the group at the start ({_drew})")
 v = ml.votes(g, run)
 check(len(v) == 3 and len({j for _k, j, _l in v}) >= 2, f"the partners don't all pick the same way ({[j for _k, j, _l in v]})")
 check(all(line.startswith(run["partners"][k][0]) for k, _j, line in v), "each says why, by name")

@@ -14,6 +14,64 @@ EXTRA_LABEL = {"berry": "BERRIES", "scientist": "SCIENTIST", "backpacker": "BACK
 EXTRA_COLOR = {"berry": (220, 70, 110), "scientist": (90, 170, 230), "backpacker": (210, 160, 70)}
 
 
+# The partners walk on Black 2's class sheets (README rule: basic classes borrow Unova's), the den painted as Shield's (12-09)
+PARTNER_SHEETS = {"Hiker": "b2_c64.png", "Ace Trainer": "b2_c30.png", "Lass": "b2_c15.png", "Youngster": "b2_c12.png",
+                  "Veteran": "b2_c25.png", "Swimmer": "b2_c22.png", "Scientist": "b2_c73.png", "Psychic": "b2_c183.png",
+                  "Backpacker": "b2_c48.png", "Ranger": "b2_c36.png", "Skier": "b2_c22.png"}
+WALK_MS = 1400            # (the group's walk from one spot to the next, along the painted path)
+_DEN_PICS = {}
+
+
+def _den_pic(game, den, width):
+    key = (den["bg"], width)
+    if key not in _DEN_PICS:
+        import os
+        img = pygame.image.load(os.path.join(game.assets.assets_dir, "sprites", "max_lair", den["bg"])).convert()
+        _DEN_PICS[key] = pygame.transform.smoothscale(img, (width, round(img.get_height() * width / img.get_width())))
+    return _DEN_PICS[key]
+
+
+def _walker(game, sheet, facing, step, height=46):
+    """One walking frame of a 4 x 4 sheet (down, left, right, up), scaled to about height."""
+    import os
+    from src.states.overworld.dungeon import FACING_ROW
+    key = ("walk", sheet, facing, step, height)
+    if key not in _DEN_PICS:
+        try:
+            img = pygame.image.load(os.path.join(game.assets.assets_dir, "dungeon", "characters", sheet)).convert_alpha()
+        except (pygame.error, FileNotFoundError):
+            _DEN_PICS[key] = None
+            return None
+        cw, ch = img.get_width() // 4, img.get_height() // 4
+        cell = img.subsurface((step % 4 * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
+        box = cell.get_bounding_rect()
+        cell = cell.subsurface(box) if box.w and box.h else cell
+        k = height / max(1, cell.get_height())
+        _DEN_PICS[key] = pygame.transform.scale(cell, (max(1, round(cell.get_width() * k)), height))
+    return _DEN_PICS[key]
+
+
+def _cloud(size):
+    """The Dynamax storm cloud a Pokemon waits in: soft pink-red puffs with sparks (the den picture Jordan sent, 12-09)."""
+    key = ("cloud", size)
+    if key not in _DEN_PICS:
+        import random
+        rng = random.Random(size)
+        w, h = size * 2, int(size * 1.2)
+        out = pygame.Surface((w, h), pygame.SRCALPHA)
+        for _ in range(34):
+            r = rng.randint(size // 4, size // 2)
+            x, y = rng.randint(r, w - r), rng.randint(r, h - r)
+            puff = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
+            for k in range(r, 0, -2):
+                pygame.draw.circle(puff, (255, 30, 110, int(90 * (1 - k / r)) + 10), (r, r), k)
+            out.blit(puff, (x - r, y - r))
+        for _ in range(28):
+            pygame.draw.circle(out, (255, 200, 230, 220), (rng.randint(8, w - 8), rng.randint(8, h - 8)), 2)
+        _DEN_PICS[key] = out
+    return _DEN_PICS[key]
+
+
 class LairBattleState(WildBattleState):
     """A Dynamax battle in the den: no running from it."""
 
@@ -131,6 +189,12 @@ class LairState(_MenuState):
         self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 45, width=380, per_row=3))
 
     def _go(self, rc):
+        den = self._den()
+        if den is not None and not getattr(self.game, "quick_scenes", False):   # (the group walks there along the painted path)
+            was = ml.node(self.run, self.run["at"]).get("spot") if self.run.get("at") else 0
+            pts = ml.path_to(den, was, ml.node(self.run, rc).get("spot"))
+            if pts:
+                self.walk = {"pts": pts, "t0": pygame.time.get_ticks()}
         self.run["at"] = list(rc)
         n = ml.node(self.run, rc)
         if n.get("extra") == "scientist":
@@ -233,7 +297,11 @@ class LairState(_MenuState):
         elif self.mode == "rental":
             self._draw_rentals(screen)
         else:
-            self._draw_map(screen)
+            den = self._den()
+            if den is not None:
+                self._draw_den(screen, den)
+            else:
+                self._draw_map(screen)
             self._draw_side(screen)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
@@ -267,6 +335,113 @@ class LairState(_MenuState):
             pygame.draw.rect(screen, TYPE_COLORS.get(str(t).upper(), (120, 120, 120)), box, border_radius=8)
             Utils.draw_text_outline(screen, str(t).upper(), f, WHITE, box.centerx, box.centery, thickness=2)
             x += tw + 8
+
+    # ------------------------------------------------------------ the den, as Shield paints it (12-09)
+    def _den(self):
+        k = self.run.get("den") if self.run else None
+        dens = ml.dens(self.game)
+        return dens[k] if k is not None and k < len(dens) else None
+
+    def _group_at(self, den):
+        """Where the group stands on the painting, and which way it faces: mid-walk, or at its spot."""
+        walk = getattr(self, "walk", None)
+        if walk:
+            pts = walk["pts"]
+            t = (pygame.time.get_ticks() - walk["t0"]) / WALK_MS
+            if t < 1:
+                legs = [((a[0], a[1]), (b[0], b[1])) for a, b in zip(pts, pts[1:])]
+                total = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 for a, b in legs) or 1
+                d = t * total
+                for a, b in legs:
+                    seg = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+                    if d <= seg:
+                        f = d / max(1, seg)
+                        face = (0, -1) if abs(b[1] - a[1]) >= abs(b[0] - a[0]) else ((1, 0) if b[0] > a[0] else (-1, 0))
+                        return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f), face, True
+                    d -= seg
+            self.walk = None
+        spot = ml.node(self.run, self.run["at"]).get("spot") if self.run.get("at") else 0
+        return tuple(den["spots"][str(spot)]["at"]), (0, -1), False
+
+    def _draw_den(self, screen, den):
+        run, f = self.run, self.game.assets.fonts
+        view = pygame.Rect(340, 0, self.game.width - 340, self.box_rect.top)
+        pic = _den_pic(self.game, den, view.w)
+        k = view.w / den["size"][0]
+        (gx, gy), face, moving = self._group_at(den)
+        want = max(0, min(pic.get_height() - view.h, gy * k - view.h * 0.6))   # (the group a little below the middle)
+        cam = getattr(self, "cam", None)
+        self.cam = want if cam is None else cam + (want - cam) * 0.15
+        screen.blit(pic, view.topleft, (0, int(self.cam), view.w, view.h))
+        clip = screen.get_clip()
+        screen.set_clip(view)
+
+        def at(spot):
+            x, y = den["spots"][str(spot)]["at"]
+            return int(view.x + x * k), int(view.y + y * k - self.cam)
+
+        opts = set(ml.options(run)) if self.mode == "map" else set()
+        pulse = (pygame.time.get_ticks() // 300) % 2
+        for r, row in enumerate(run["rows"]):
+            for c, n in enumerate(row):
+                if n.get("spot") is None:
+                    continue
+                x, y = at(n["spot"])
+                big = n.get("legend")
+                if n["done"]:
+                    pygame.draw.circle(screen, (90, 60, 110), (x, y), 10, 3)
+                    continue
+                cl = _cloud(130 if big else 96)
+                screen.blit(cl, cl.get_rect(center=(x, y)))
+                img = _icon(self.game, ml._raw(self.game, n["spec"]).get("id", n["spec"]["id"]), 120 if big else 86)
+                if img is not None:
+                    img = img.copy()
+                    img.fill((40, 14, 40, 255), special_flags=pygame.BLEND_RGBA_MIN)   # (a silhouette: you see the shape, not who)
+                    screen.blit(img, img.get_rect(center=(x, y - 4)))
+                kinds = ml.types(self.game, n["spec"])
+                tx = x - (len(kinds) * 84 - 4) // 2
+                for t in kinds:
+                    box = pygame.Rect(tx, y + (56 if big else 42), 80, 22)
+                    pygame.draw.rect(screen, TYPE_COLORS.get(str(t).upper(), (120, 120, 120)), box, border_radius=7)
+                    Utils.draw_text_outline(screen, str(t).upper(), f["caption"], WHITE, box.centerx, box.centery, thickness=2)
+                    tx += 84
+                if (r, c) in opts:
+                    pygame.draw.circle(screen, GOLD, (x, y), (84 if big else 64) + pulse * 3, 3)
+                extra = n.get("extra")
+                if extra:
+                    b = pygame.Rect(0, 0, 26, 26)
+                    b.center = (x + 58, y - 40)
+                    pygame.draw.rect(screen, EXTRA_COLOR[extra], b, border_radius=13)
+                    Utils.draw_text_outline(screen, EXTRA_LABEL[extra][0], f["caption"], WHITE, b.centerx, b.centery, thickness=2)
+        # the group: you in front, the three partners round you (the den picture's huddle)
+        sx, sy = int(view.x + gx * k), int(view.y + gy * k - self.cam)
+        step = (pygame.time.get_ticks() // 150) % 4 if moving else 0
+        player = self._player_sheet()
+        sheets = [PARTNER_SHEETS.get(" ".join(n.split()[:-1]), "b2_c19.png") for n, _s, _m in run["partners"]]
+        for (dx, dy), sh in zip(((-30, -18), (30, -18), (0, -40)), sheets):
+            img = _walker(self.game, sh, face, step)
+            if img is not None:
+                screen.blit(img, img.get_rect(midbottom=(sx + dx, sy + dy)))
+        img = _walker(self.game, player, face, step) if player else None
+        if img is not None:
+            screen.blit(img, img.get_rect(midbottom=(sx, sy)))
+        screen.set_clip(clip)
+        x = 16   # (the key under the team panel, off the painting)
+        for j, (key, label) in enumerate(EXTRA_LABEL.items()):
+            b = pygame.Rect(x, 16 + 4 * 76 + 70 + j * 30, 22, 22)
+            pygame.draw.rect(screen, EXTRA_COLOR[key], b, border_radius=11)
+            Utils.draw_text_outline(screen, label.title(), f["caption"], WHITE, x + 32, b.y - 2, thickness=2, align="left")
+
+    def _player_sheet(self):
+        import json, os
+        who = str(getattr(self.game, "player_character", "") or "").lower()
+        if ("player", who) not in _DEN_PICS:
+            try:
+                d = json.load(open(os.path.join(self.game.assets.assets_dir, "dungeon_sprites.json"), encoding="utf-8"))
+                _DEN_PICS[("player", who)] = (d.get("players") or {}).get(who)
+            except (OSError, ValueError):
+                _DEN_PICS[("player", who)] = None
+        return _DEN_PICS[("player", who)] or "b2_nate.png"
 
     def _spots(self):
         """Where each spot is drawn: {(row, col) or "start": (x, y)}; the start at the bottom, the legend at the top."""
