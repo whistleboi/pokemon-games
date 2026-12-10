@@ -57,6 +57,27 @@ for _k, _dn in enumerate(dens):
     if any(not (0 <= s_["at"][0] < _dn["size"][0] and 0 <= s_["at"][1] < _dn["size"][1]) for s_ in _dn["spots"].values()):
         _bad.append((_k, "off the picture"))
 check(not _bad, f"each den: its painting, 2-4-4 rows, a painted way to every next spot, every spot on the picture {_bad[:3]}")
+_bad = []
+for _k, _dn in enumerate(dens):   # (12-09, Shield's real paths: underground_exploration_map.prmb's nodes and ten layouts)
+    _ways = {k_: s_ for k_, s_ in _dn["spots"].items() if s_["kind"] == "way"}
+    if _dn.get("layouts") != 10 or len(_ways) < 20 or any(len(s_["events"]) != 10 for s_ in _ways.values()):
+        _bad.append((_k, "ways", len(_ways)))
+    for _l in range(10):
+        _ev = [s_["events"][_l] for s_ in _ways.values() if s_["events"][_l]]
+        if not 3 <= len(_ev) <= 8 or set(_ev) - set(ml.EXTRAS):
+            _bad.append((_k, _l, _ev))
+check(not _bad, f"each den's real paths: 20+ bends, ten event layouts of Berries / backpacker / scientist on them {_bad[:3]}")
+_dn = dens[run["den"]]
+_ev = run.get("events") or {}
+check(run.get("layout") in range(10) and _ev and all(_dn["spots"][k_]["kind"] == "way" for k_ in _ev),
+      f"the run takes one of its den's layouts ({run.get('layout')}: {len(_ev)} events, all on the paths)")
+_seen = {}
+for _o in ml.options(run):
+    _route = ml.route(_dn, 0, ml.node(run, _o)["spot"])
+    _want = next((_ev[str(k_)] for k_ in _route if str(k_) in _ev), None)
+    _seen[_o] = (ml.extra(run, _o), _want, len(_route))
+check(all(a_ == b_ and n_ >= 3 for a_, b_, n_ in _seen.values()),
+      f"what waits on the way to a first spot is the event on that path, walked bend by bend {_seen}")
 ids = [(s["id"], s.get("form")) for s in run["offer"]] + [(m.max_lair_spec["id"], m.max_lair_spec.get("form")) for _n, _s, m in run["partners"]] \
       + [(n["spec"]["id"], n["spec"].get("form")) for row in run["rows"][:-1] for n in row]
 check(len(ids) == len(set(ids)), "no Pokemon twice on a run")
@@ -83,6 +104,22 @@ for seed in range(12):
         same.append(seed)
 check(not same, f"12 runs: the partners never all pick the same way {same}")
 story.__dict__["max_lair_run"] = run
+# (12-09, Shield's own lines: common/chika healevent / itemevent / pokeget, btl_std's storm)
+_o = ml.options(run)[0]
+ml.node(run, _o)["extra"] = "berry"
+_b1 = ml.extra_lines(g, run, _o)
+run["rental"].current_hp = 1
+_b2 = ml.extra_lines(g, run, _o)
+ml.node(run, _o)["extra"] = "backpacker"
+_bp = ml.extra_lines(g, run, _o) + ml.give_item(run, ml.backpacker_items(run)[0])
+ml.node(run, _o)["extra"] = None
+_pt = None
+for _ in range(20):
+    _pt = _pt or ml.partner_takes(g, run, ml.make(g, run["offer"][2]))
+check(_b1[0] == "You found some Berries lying on the ground!" and "already full" in _b1[1] and "HP was restored" in _b2[1]
+      and _bp[0] == "You encountered a backpacker!" and "to hold!" in _bp[-1] and _pt and "decided to take the newly caught" in _pt
+      and TrainerBattleState.RAID_STORM[3] == "The storm raging above you is growing stronger!",
+      f"the game's own lines: Berries, the backpacker, a helper's swap, the storm ({_b2[1]} / {_bp[-1]} / {_pt})")
 
 print("3) a Dynamax battle")
 rc = ml.options(run)[0]
