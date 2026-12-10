@@ -5166,6 +5166,7 @@ for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
     _rows_set(MAPS[_hk]["rooms"]["hall"], [(12, 28), (13, 28), (14, 28)], "b")   # (across the entrance corridor: the only way in)
 _r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
 _bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
+ALOLA_ROUTE_12["ride_ground"] = {"mudsdale": [list(t) for t in _r12]}   # (12-09: on it you ride Mudsdale - rides.active)
 
 
 # ==================================================================================================== batch 18b (main)
