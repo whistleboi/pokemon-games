@@ -946,8 +946,24 @@ check({"FLAME_ORB", "TOXIC_ORB"} <= {k for o in _rm_balls for k in o["event"]["g
       and "TOXIC_ORB" in gifts("RESOLUTION_CAVE", "alola") and {"FLAME_ORB", "TOXIC_ORB"} <= _wy_balls
       and {e["item"] for e in _d["paldea"]["LEVINCIA"]["extra_stock"]} == {"FLAME_ORB", "TOXIC_ORB"},
       "Flame / Toxic Orb: Reversal Mountain, Ula'ula Meadow, Resolution Cave, Wyndon Stadium, Levincia's shop")
-check({"WELLSPRING_MASK", "HEARTHFLAME_MASK", "CORNERSTONE_MASK"} <= set(gifts("KITAKAMI", "paldea")),
-      "Ogerpon's three masks: given at Kitakami once Ogerpon is met")
+import json as _json
+
+
+def _opts_in(m):   # (12-09: Kitakami is walked - the masks are Grandpa's, at Kieran's house in Mossui Town)
+    if isinstance(m, dict):
+        if isinstance(m.get("event"), dict):
+            yield m
+        for v in m.values():
+            yield from _opts_in(v)
+    elif isinstance(m, list):
+        for v in m:
+            yield from _opts_in(v)
+
+
+_mossui = _json.load(open("assets/town_maps.json", encoding="utf-8"))["MOSSUI_TOWN"]
+_masks = [o for o in _opts_in(_mossui) if {"WELLSPRING_MASK", "HEARTHFLAME_MASK", "CORNERSTONE_MASK"} <= set((o["event"].get("gift_item") or {}))]
+check(len(_masks) == 1 and "pd_kt_ogerpon" in (_masks[0].get("condition") or []),
+      f"Ogerpon's three masks: given in Mossui Town once Ogerpon is met ({[o.get('condition') for o in _masks]})")
 from src.states.overworld import common as _common
 story.inventory.pop("FLAME_ORB", None); story.inventory.pop("TOXIC_ORB", None)
 _shown = []
