@@ -221,8 +221,15 @@ class TitanView(RaidView):
             return stage if stage is not None else self._arena()
         # (closer: the middle of the view, the ground in front of you, filling the screen)
         k = 1.22
-        cw, ch = int(w / k), int(h / k)
-        box = pygame.Rect((w - cw) // 2, int((h - ch) * 0.35), cw, ch)
+        try:   # (a walked town draws its map in a frame beside its buttons: only the map's own part - 12-09, Ogerpon's den)
+            src = pygame.Rect(self.play._view()).clip(snap.get_rect()) if hasattr(self.play, "_view") else snap.get_rect()
+        except Exception:
+            src = snap.get_rect()
+        if src.w < w // 3 or src.h < h // 3:
+            src = snap.get_rect()
+        cw, ch = min(src.w, int(src.h * w / h)), min(src.h, int(src.w * h / w))   # (the screen's shape)
+        cw, ch = int(cw / k), int(ch / k)
+        box = pygame.Rect(src.x + (src.w - cw) // 2, src.y + int((src.h - ch) * 0.35), cw, ch)
         pic = pygame.transform.smoothscale(snap.subsurface(box), (w, h))
         vig = pygame.Surface((w, h), pygame.SRCALPHA)   # (the edges a little darker: the fight in the middle)
         step = max(1, int(w * 0.004))
