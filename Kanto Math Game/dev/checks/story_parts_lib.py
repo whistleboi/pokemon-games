@@ -118,7 +118,9 @@ class _GsEvents(dict):
         return dict.__contains__(self, k)
 
 
-if not isinstance(_gs_se.EVENTS, _GsEvents):
+if type(_gs_se.EVENTS).__name__ == "_GsEvents":   # (this file run again - part 1's body runs the region's lib when a
+    _GsEvents = type(_gs_se.EVENTS)                 #  later part remakes it: keep the one list, not a second wrapper)
+else:
     _gs_se.EVENTS = _GsEvents(_gs_se.EVENTS)
 
 
