@@ -2,7 +2,7 @@
 # tournament, the Ruin shrines done). Area Zero folded into the walk (Jordan 12-09): the menu-only Area Zero, its Great
 # Crater and the menu shrines gone; each walked level's own wild Pokemon (Bulbapedia's tables, by version, the Paradox
 # ones after the ending); the legends the old menu held - your own Koraidon / Miraidon in the Zero Lab's machine room, the
-# Paradox legends by the lab's door in the Depths (the Blueberry ones and Terapagos gated as before).
+# Paradox legends by the lab's door in the Depths (the Blueberry ones gated as before; Terapagos is the Underdepths' now).
 # Maps: dev/builders/town_maps/paldea.py ("Batch 11 part C"). Glue after harness_head.py:  bash dev/checks/run.sh paldea_story_20
 exec(open("dev/checks/paldea_story_lib.py", encoding="utf-8").read())
 _gs_from = gs_load_save(19)
@@ -58,7 +58,7 @@ _mine_leg = ("Koraidon", 1007, "caught_koraidon") if _side == "SCARLET" else ("M
 st = town("PALDEA_ZERO_LAB", tiles_of("PALDEA_ZERO_LAB", ".", room="deep")[0], room="deep"); settle(20)
 k, c, on = shown_opt(st, lambda c: ((c.get("event") or {}).get("legend") or {}).get("id") == _mine_leg[1])
 _dlc = shown_opt(st, lambda c: ((c.get("event") or {}).get("legend") or {}).get("id") == 1024)
-check(on and not _dlc[2] and _dlc[1] is not None, f"{_mine_leg[0]} waits by the machine; Terapagos stays asleep (Blueberry gates)")
+check(on and _dlc[1] is None, f"{_mine_leg[0]} waits by the machine; no Terapagos here (the Indigo Disk's crystal chamber has it: D4-D, paldea-2 12-10)")
 if k is not None and on:
     st.player = beside(st, k); said.clear(); st._talk(k)
     cur = until(BATTLES + ("WildBattleState",), 600)

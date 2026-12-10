@@ -116,7 +116,15 @@ def partner_for(info):
 
 
 def prepare_team(team, info):
-    """Round two: the Titan with twice its HP (Pokemon.get_max_hp's "_hp_mult"), full."""
+    """Round two: the Titan with twice its HP (Pokemon.get_max_hp's "_hp_mult"), full. Any story battle's own "hp_mult"
+    (the Indigo Disk's Terapagos: twice, then four times its HP - Paldea 12-10) does the same."""
+    mult = info.get("hp_mult") if isinstance(info, dict) else None
+    if mult:
+        for mon in team:
+            if mon is not None:
+                mon.__dict__["_hp_mult"] = mult
+                mon.current_hp = mon.get_max_hp()
+        return
     if titan(info) < 2:
         return
     for mon in team:

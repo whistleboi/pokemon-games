@@ -299,7 +299,6 @@
       "explore_options": [
         {"text": "Pokemon Center", "action": "HEAL"},
         {"text": "Poke Mart", "action": "SHOP"},
-        {"text": "Briar's Expedition", "action": "EVENT", "color": "GOLD", "event": {"requires": ["bb_league_champion"], "fail": ["Briar: I'm planning an expedition deep into Area Zero... but only with the BB League Champion!"], "lines": ["Briar: You beat Kieran and the BB Elite Four! You're coming on my expedition.", "There's something sleeping in the Area Zero Underdepths. The legend of Terapagos..."], "flag": "briar_expedition"}},
         {"text": "BB League", "action": "GYM", "color": "GOLD"},
         {"text": "Director Cyrano", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_cyrano", "event": {"lines": ["Cyrano: Our new BB League Champion! Let's have a battle, yeah?"], "flag": "defeated_cyrano", "battle": {"name": "Director Cyrano", "class": "PKMN_TRAINER", "sprite": "cyrano.png", "is_boss_battle": true, "team": [523, 630, 576, 500, 503, 497], "levels": [86, 86, 86, 87, 87, 87], "rewards": {"balls": 15}, "dialogue": {"intro": ["Cyrano: Our new BB League Champion! Let's have a battle, yeah?"], "player_won": ["Cyrano: Ha! Wonderful!"]}}}, "condition": "bb_league_champion"}
       ],
