@@ -219,6 +219,16 @@ t = town("STOW_ON_SIDE", _at, room="gym", face=(0, -1)); _p0, _far = tuple(t.pla
 for _ in range(120):
     settle(1); _far = max(_far, t.player[1])
 check(_far >= _hy + 4, f"a ghostly hand flings the cup back uphill ({_p0}, the hand at {(_hx, _hy)}, flung to y {_far})")
+import math as _m
+from src.world import third_cam as _t3c
+_ds = []
+for _p in ((16, 206), (20, 124), (13, 116), (16, 80), (11, 63)):   # (Jordan 12-09: a forced view down the hall, the whole ride)
+    t = town("STOW_ON_SIDE", _p, room="gym", face=(0, -1)); _t3c.swing(t); settle(30)
+    _c = t._live_cam(); _fx, _fy = t._live_feet(); _sc3 = t._live()[0]
+    _ds.append(round(_m.dist(_c["eye"], (_fx + 0.5, t._live_height(_fx, _fy), _sc3.wz(_fx, _fy) + 0.5)), 1))
+check(min(_ds) > 18 and max(_ds) - min(_ds) < 1 and getattr(t, "_cam_swing", 0) == 0
+      and _t3c.fixed_way(t, g, (0, -1)) == (0, 1),
+      f"the cup ride's forced view: high, looking down the hall the whole way, never turned or pulled in ({_ds})")
 t = town("STOW_ON_SIDE", (15, 13), room="gym"); settle(500)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"the hall's end: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")

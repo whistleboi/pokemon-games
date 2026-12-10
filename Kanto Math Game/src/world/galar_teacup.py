@@ -1,7 +1,7 @@
 """Stow-on-Side Gym's cup ride (Galar 12-09, "Gym puzzles next"; Shield's a_t0501_g0202 / Sword's g0102: the same halls).
 
 Three sloped courses, each between its two goal arches (the file's Goal_<n>_1 / Goal_<n>_2): in one you ride a spinning
-teacup (Shield's own model, ob0025_00_teacup Allister's / ob0024_00_teacup Bea's - kanto_handoff/galar_rom_tools/swprop.py)
+teacup (Shield's own model, ob0024_00_teacup Allister's / ob0025_00_teacup Bea's - kanto_handoff/galar_rom_tools/swprop.py)
 that keeps sliding downhill (north, the floor falls ~1.2 m a tile) while the arrows steer it; walls and posts stop it, the
 hands / gloves on springs (PushBack_00 - 14, at the file's spots) fling it the way each faces (its turn: 0 back uphill, 180
 on downhill, +-90 sideways), a few tiles. A Gym Trainer waits past each course's end (Bulbapedia, Stow-on-Side Stadium).

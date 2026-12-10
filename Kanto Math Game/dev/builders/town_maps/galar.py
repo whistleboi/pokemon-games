@@ -1984,10 +1984,14 @@ for _sfx, _who, _look, _tlook, _tspr, _mission, _w, _gtr in _STOW_GYMS:
     for _zn in (_sm.get("cam") or {}).get("zones") or []:   # (Jordan 12-09: Shield's camera over the courses - high, nearly
         if _zn.get("pitch") == [63.0]:                       #  straight down, the course's whole width in view, the same between
             _zn["pitch"], _zn["dist"] = [76.0], 19.0         #  the cups; its 63 degree zone (y 38 - 214) with Shield's distance)
+            _xs = [p[0] for t in _zn["tris"] for p in t]; _zs = [p[1] for t in _zn["tris"] for p in t]   # (the file gives one
+            _a, _b, _c, _d = min(_xs), max(_xs), min(_zs), max(max(_zs), 215.5)                               #  triangle - half the
+            _zn["tris"] = [[[_a, _c, 0.0], [_b, _c, 0.0], [_a, _d, 0.0]], [[_b, _c, 0.0], [_b, _d, 0.0], [_a, _d, 0.0]]]   # hall)
+    _sm["cam_turn"] = 180   # (Jordan 12-09: Shield's camera looks back down the hall - the cup comes down the screen)
     _sm["teacup"] = {"courses": [[1, 172, 30, 214], [1, 116, 30, 158], [1, 49, 30, 102]],
                      "cups": [[16, 212], [16, 156], [16, 100]],
                      "hands": [[_STG[k][0], _STG[k][1]] + list(_FACE[_RY[k]]) for k in sorted(_STG)],
-                     "prop": "gl_teacup_" + _who.lower(),
+                     "prop": "gl_teacup_" + ("bea" if _sfx else "allister"),
                      "hit": ("A boxing glove on a spring punched the cup away!" if _sfx else
                              "A ghostly hand on a spring flung the cup away!")}
     _sm["moves"], _sm["scenes"] = {}, []

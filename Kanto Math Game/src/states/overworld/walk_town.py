@@ -2981,10 +2981,14 @@ class WalkTownState(TownWalkUps, CityState):
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
         rc = m.get("cam3d") if getattr(self, "room", None) else None   # (a room's own camera: Paldea's, from Scarlet - 12-06)
+        yaw += float(m.get("cam_turn") or 0.0)   # (a map turned for good, the arrows with it: Stow-on-Side Gym's hall looks south, 12-09)
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=live3d.zone_cam(m.get("cam"), px, pz))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        _zc = live3d.zone_cam(m.get("cam"), px, pz)
+        if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
+            sc = None                                  #  cannot change the camera"; it holds its place, never pulled in by a wall)
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc)   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
