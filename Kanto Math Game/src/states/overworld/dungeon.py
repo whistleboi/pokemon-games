@@ -329,6 +329,13 @@ def shake_dx(state):
     return 4 if (now // 45) % 2 else -4
 
 
+def mon_look(token):
+    """A "mon:<species>" look, or "mon:<species>:<form>" for a form's own following sheet ("mon:901:bloodmoon",
+    "mon:1017:water_mask": assets/dungeon/followers/<species>_<form>.png; Paldea 12-09): (species, form)."""
+    pid, _sep, form = str(token)[4:].partition(":")
+    return int(pid), (form or "normal")
+
+
 def scene_sheet(game, token):
     """("mon:<species>" passes through: a Pokemon walking in a scene.) A scene's walking sheet: a file ("em_64.png"), or a token for someone who depends on the save (Jordan, 11-12):
     "@rival" (this save's rival, from trainers_<REGION>: Hoenn's Brendan or May), "@grunt" / "@grunt_f" (a villain of
@@ -1628,7 +1635,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         fr = (1, 0, 3, 0)[(pygame.time.get_ticks() // 120) % 4] if bar.get("march") else 0
         if look.startswith("mon:"):
             from src.minigames.base import icon
-            return self._mon_img(int(look[4:]), fc) or icon(self.game, int(look[4:]), TILE + 6)
+            _pid, _form = mon_look(look)
+            return self._mon_img(_pid, fc, form=_form) or icon(self.game, _pid, TILE + 6)
         if look.startswith("sheet:"):   # ("big": a legend standing two tiles tall, the Cave of Origin's Primal one)
             return self._sheet_frame(scene_sheet(self.game, look[6:]), fc, frame=fr, height=self.JUMBO if bar.get("big") else None)
         if look.startswith("ow:"):
@@ -1810,7 +1818,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sheet_frame(sheet, facing, frame=frame, scale=max(1, round(TILE / 16)))
         if str(sheet).startswith("mon:"):
             class _Mon:  # (just what the walking sheet needs)
-                id, form, is_shiny, gender = int(str(sheet)[4:]), "normal", False, None
+                (id, form), is_shiny, gender = mon_look(sheet), False, None
             return self._follower_img(_Mon(), tuple(facing))
         return self._sheet_frame(sheet, facing, frame=frame)
 
@@ -5375,7 +5383,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             def part(s):   #  Jordan 11-19 - Kanto's Jessie & James were one figure; "+mon:52": their Meowth follows them too, its follower sprite)
                 if s.startswith("mon:"):
                     class _Mon:
-                        id, form, is_shiny, gender = int(s[4:]), "normal", False, None
+                        (id, form), is_shiny, gender = mon_look(s), False, None
                     return self._follower_img(_Mon(), tuple(facing))
                 return self._sheet_frame(s, facing, col=col, frame=frame, height=height, scale=scale)
 
@@ -5668,7 +5676,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is None and item.get("action") == "BOSS" and not spec.get("sheet"):   # (a boss with a sheet of its own: the legend, Emerald's)
             pid = (item.get("boss") or self.area_data.get("area_boss") or {}).get("id")
         if pid is None and str(spec.get("sheet") or "").startswith("mon:"):
-            pid = int(str(spec["sheet"])[4:])
+            pid = mon_look(spec["sheet"])[0]
         if pid is None:   # (someone standing about who is a Pokemon: "Poliwrath", "Cubone")
             pid = species_named(self.game, item.get("text"))
         if pid is not None:
