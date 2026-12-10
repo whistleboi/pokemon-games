@@ -27,8 +27,8 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE"]
 for k in ("b2_quake_badge", "b2_frigate_done", "b2_mom_talk", "b2_r6_surf"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 

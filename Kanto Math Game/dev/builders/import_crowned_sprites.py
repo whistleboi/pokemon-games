@@ -1,6 +1,6 @@
 """Crowned Zacian and Zamazenta's battle pictures (12-07, Jordan: "make ... the Rusted Sword and Shield work"): from
 Pokemon Everlasting X and Devastating Y's Graphics/Pokemon (sources/kalos, a Pokemon Essentials fan game; form _1 is
-the Crowned one) into assets/sprites/pokemon/mega/<id>_crowned.png (front), back/, shiny/ and back/shiny/ - where
+the Crowned one) into assets/graphics/sprites/pokemon/mega/<id>_crowned.png (front), back/, shiny/ and back/shiny/ - where
 src/pokemon/forms.py apply_form looks for a battle form's picture. Fronts are 96 px as ours; the backs are drawn at
 double size (160 px), so they are halved to 80 px and stood at the bottom middle of a 96 px frame.
 
@@ -17,7 +17,7 @@ ROOT = GAME
 while not os.path.isdir(os.path.join(ROOT, EVX)) and os.path.dirname(ROOT) != ROOT:   # (pokemon-games, from the main
     ROOT = os.path.dirname(ROOT)                                                     #  checkout or a worktree)
 SRC = os.path.join(ROOT, EVX)
-OUT = os.path.join(GAME, "assets", "sprites", "pokemon", "mega")
+OUT = os.path.join(GAME, "assets", "graphics", "sprites", "pokemon", "mega")
 NAMES = {888: "ZACIAN_1", 889: "ZAMAZENTA_1"}
 PARTS = (("Front", ""), ("Front shiny", "shiny"), ("Back", "back"), ("Back shiny", os.path.join("back", "shiny")))
 

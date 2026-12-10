@@ -9,7 +9,7 @@ Battle-only form changes, Omega Ruby / Alpha Sapphire rules.
   side can Mega Evolve or Primal Revert in a battle.
 - Mega Rayquaza, Primal Groudon and Primal Kyogre bring their own extreme weather.
 
-Forms come from assets/mega_forms.json (stats, types, item, sprite name); sprites live
+Forms come from assets/data/mega_forms.json (stats, types, item, sprite name); sprites live
 in sprites/pokemon/mega (back/, shiny/, back/shiny/). Everything reverts after battle.
 """
 import json
@@ -28,7 +28,7 @@ _FORMS = None
 def all_forms(assets):
     global _FORMS
     if _FORMS is None:
-        path = os.path.join(assets.assets_dir, "mega_forms.json")
+        path = os.path.join(assets.assets_dir, "data", "mega_forms.json")
         try:
             with open(path, encoding="utf-8") as f:
                 _FORMS = json.load(f)

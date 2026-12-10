@@ -15,7 +15,7 @@ def check(c, m):
 
 
 story = g.story_manager
-table = _json.load(open("assets/music/unova/music.json", encoding="utf-8"))
+table = _json.load(open("assets/audio/music/unova/music.json", encoding="utf-8"))
 print("1) Village Bridge's base and its four parts")
 parts = (table.get("layers") or {}).get("h_04_base") or []
 check(table["areas"].get("VILLAGE_BRIDGE") == "h_04_base", "Village Bridge plays the base (the guitar alone)")
@@ -23,7 +23,7 @@ check([p["flag"] for p in parts] == ["vb_music_flute", "vb_music_guitar", "vb_mu
       "four parts: grass flute, second guitar, beatboxing, enka singing")
 lens = {}
 for name in ["h_04_base"] + [p["file"] for p in parts]:
-    path = f"assets/music/unova/{name}.ogg"
+    path = f"assets/audio/music/unova/{name}.ogg"
     lens[name] = round(_pg.mixer.Sound(path).get_length(), 2) if _os.path.isfile(path) and _pg.mixer.get_init() else None
 check(len(set(lens.values())) == 1 and None not in lens.values(), f"all the same length, so they stay in step ({lens})")
 

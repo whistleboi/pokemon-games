@@ -19,7 +19,7 @@ said = []
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
 story.starting_region = "KALOS"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def spot(area, room, has):

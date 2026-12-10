@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, sys.argv[1])
 from textjson import TextJSON  # noqa: E402
 
-BLACK_FOG = 10501  # assets/sprites/pokemon/10501.png
+BLACK_FOG = 10501  # assets/graphics/sprites/pokemon/10501.png
 HAUNTS = {  # file -> haunted areas
     "pokemon_area_data.json": ["KANTO_POKEMON_TOWER"],
     "johto_area_data.json": ["BURNED_TOWER"],
@@ -22,7 +22,7 @@ HAUNTS = {  # file -> haunted areas
     "decolore_area_data.json": ["SPECTRALA_WOODS"],
 }
 LEVEL_UP = 8  # above the area: a scary, optional fight
-area_levels = json.load(open("assets/area_levels.json", encoding="utf-8"))
+area_levels = json.load(open("assets/data/area_levels.json", encoding="utf-8"))
 
 
 def option(area_key, area):
@@ -40,7 +40,7 @@ def option(area_key, area):
 
 
 for fname, areas in HAUNTS.items():
-    t = TextJSON(f"assets/{fname}")
+    t = TextJSON(f"assets/data/{fname}")
     sp = t.data()["STORY_PROGRESSION"]
     changed = False
     for key in areas:
@@ -56,7 +56,7 @@ for fname, areas in HAUNTS.items():
         print("added:", fname, areas)
 
 # The form: Haunter's stats and moves, its own name, art and types.
-K = TextJSON("assets/pokemon_area_data.json")
+K = TextJSON("assets/data/pokemon_area_data.json")
 if str(BLACK_FOG) not in K.data().get("FORM_MAP", {}):
     old = '    "3025": { "id": 201, "form": "normal", "name": "Nown", "types": ["PSYCHIC"] }\n'
     assert K.s.count(old) == 1, "FORM_MAP layout changed"

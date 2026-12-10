@@ -135,7 +135,7 @@ class DoubleBattleState(TrainerBattleState):
                     self.rewards[k] = self.rewards.get(k, 0) + v
 
     def _back_sprite(self, sprite):
-        """A partner seen from behind, beside you: assets/sprites/trainers/back/<its sprite> if it's there (Jordan's
+        """A partner seen from behind, beside you: assets/graphics/sprites/trainers/back/<its sprite> if it's there (Jordan's
         list: kanto_handoff/PARTNER_BACK_SPRITES.md), else None (the front picture stands in)."""
         import os
         if not sprite:

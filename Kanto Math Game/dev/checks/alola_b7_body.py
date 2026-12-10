@@ -19,7 +19,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 
@@ -34,7 +34,7 @@ def _ev(people, flag):
 print("1) the map and its floors")
 A = _tm["AETHER_PARADISE"]
 pic = (A.get("roofs") or {}).get("_picture", {}).get("f", "")
-check(pic == "sm_ground/A_AETHER_DOCKS.png" and all(_os.path.exists("assets/sm_3d/A_%s.npz" % k)
+check(pic == "sm_ground/A_AETHER_DOCKS.png" and all(_os.path.exists("assets/3d/alola/A_%s.npz" % k)
                                                     for k in ("AETHER_DOCKS", "AETHER_PARADISE", "AETHER_CONSERVATION")),
       "Aether Paradise: the docks walked, the entrance and the conservation area in Ultra Moon's own 3D")
 check({"entrance", "conservation"} <= set(A.get("rooms", {})),   # (batch 10 adds B2F and the mansion)
@@ -78,8 +78,8 @@ settle(120)
 check(getattr(g.current_state, "area_key", None) == "AETHER_PARADISE", f"on the docks ({type(g.current_state).__name__})")
 if hasattr(g.current_state, "draw"):
     g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b7_01_docks.png")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
-check(_mu["areas"].get("AETHER_PARADISE") == "nj_megafloat01" and _os.path.exists("assets/music/alola/nj_megafloat01.ogg"),
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
+check(_mu["areas"].get("AETHER_PARADISE") == "nj_megafloat01" and _os.path.exists("assets/audio/music/alola/nj_megafloat01.ogg"),
       "Aether Paradise's own track")
 
 print(f"\n##### {len(fails)} failures")

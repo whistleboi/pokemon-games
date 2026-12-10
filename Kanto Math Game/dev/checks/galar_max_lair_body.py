@@ -1,5 +1,5 @@
 # The Crown Tundra's Dynamax Adventure, the Max Lair (Galar 12-07: src/world/max_lair.py + src/states/max_lair.py; Shield's
-# table in assets/galar_max_lair.json): the desk, the rental, the partners and their picks, the path map, a Dynamax battle
+# table in assets/data/galar_max_lair.json): the desk, the rental, the partners and their picks, the path map, a Dynamax battle
 # with the run's shared knockouts, the catch and swap, a lost run, the one you keep. Lean: no battle is fought out.
 #   bash dev/checks/run.sh galar_max_lair
 import json, os
@@ -22,7 +22,7 @@ real = list(story.player_team)
 
 print("1) Shield's table")
 d = ml.data(g)
-moves = json.load(open(os.path.join(g.assets.assets_dir, "moves.json"), encoding="utf-8"))
+moves = json.load(open(os.path.join(g.assets.assets_dir, "data", "moves.json"), encoding="utf-8"))
 check(len(d["pool"]) == 226 and len(d["legends"]) == 47, f"226 rentals / path Pokemon and 47 legends ({len(d['pool'])}, {len(d['legends'])})")
 check(all(s["level"] == 65 for s in d["pool"]) and all(s["level"] == 70 for s in d["legends"]), "Lv 65 on the paths, Lv 70 the legends")
 miss = sorted({m for s in d["pool"] + d["legends"] for m in s["moves"] if m not in moves})
@@ -45,7 +45,7 @@ dens = ml.dens(g)
 check(len(dens) == 3 and run.get("den") in (0, 1, 2), f"one of Shield's three painted dens (12-09; den {run.get('den')})")
 _bad = []
 for _k, _dn in enumerate(dens):
-    _pic = os.path.join(g.assets.assets_dir, "sprites", "max_lair", _dn["bg"])
+    _pic = os.path.join(g.assets.assets_dir, "graphics", "sprites", "max_lair", _dn["bg"])
     _rows = ml.den_rows(_dn)
     if not os.path.exists(_pic) or [len(r) for r in _rows] != [2, 4, 4, 1]:
         _bad.append((_k, "rows", [len(r) for r in _rows]))

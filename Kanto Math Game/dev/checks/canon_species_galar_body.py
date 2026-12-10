@@ -18,16 +18,16 @@ def check(c, m):
 
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _RS = A["REGION_START"]["GALAR"]
 DEX = list(range(_RS["dex_range"][0], _RS["dex_range"][1] + 1)) + list(_RS.get("dex_extra") or [])
-EV = json.load(open("assets/pokemon_evolutions.json", encoding="utf-8"))
+EV = json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8"))
 N2I = dict(g.name_to_id)
 I2N = {v: k for k, v in N2I.items()}
-I2N.update({int(k): v.upper() for k, v in json.load(open("assets/pokemon_names.json", encoding="utf-8")).items() if k.isdigit()})
-SD = json.load(open("assets/species_data.json", encoding="utf-8"))
+I2N.update({int(k): v.upper() for k, v in json.load(open("assets/data/pokemon_names.json", encoding="utf-8")).items() if k.isdigit()})
+SD = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 BASE = {int(k): int(v["form_of"]) for k, v in SD.items() if k.isdigit() and isinstance(v, dict) and v.get("form_of")}
-LAIR = json.load(open("assets/galar_max_lair.json", encoding="utf-8"))
+LAIR = json.load(open("assets/data/galar_max_lair.json", encoding="utf-8"))
 from src.states.overworld.town_kanto import KantoTown as _KT   # noqa: E402
 FOSSILS = _KT.FOSSIL_COMBOS
 from src.world import galar_dig as _DIG   # noqa: E402

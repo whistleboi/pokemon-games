@@ -3,7 +3,7 @@ lists them), from PokeAPI's CSV tables (github.com/PokeAPI/pokeapi, data/v2/csv)
 move_meta_stat_changes, move_meta_ailments, move_meta_categories, move_damage_classes, types,
 move_targets, move_effect_prose.
 
-assets/moves.json gets, for every move (not Z-Moves, Max Moves or Shadow moves):
+assets/data/moves.json gets, for every move (not Z-Moves, Max Moves or Shadow moves):
   power, accuracy, pp, priority, type, category (PHYSICAL/SPECIAL/STATUS), target,
   category_meta, ailment + ailment_chance, flinch, drain, healing, crit_rate, min/max_hits,
   min/max_turns, stat_changes [[STAT, +/-n]] + stat_chance, effect (the short description).
@@ -42,7 +42,7 @@ prose = {int(r["move_effect_id"]): r["short_effect"] for r in rows("move_effect_
 # Z-Moves (622-658, 695-703, 719, 723-728) and Max Moves (757-774) only exist with those gimmicks.
 Z_OR_MAX = set(range(622, 659)) | set(range(695, 704)) | {719} | set(range(723, 729)) | set(range(757, 775))
 
-M = "assets/moves.json"
+M = "assets/data/moves.json"
 moves = json.load(open(M, encoding="utf-8"))
 added = updated = 0
 for r in rows("moves"):

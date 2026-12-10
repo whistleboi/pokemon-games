@@ -26,10 +26,10 @@ for k in ("beat_unova_champion", "b2_hall_of_fame", "visited_BLACK_CITY", "visit
           "visited_UNOVA_ROUTE_15", "b2_vr_hugh", "b2_chasm_done", "move_offer_unova"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
-TW = json.load(open("assets/unova_towers.json", encoding="utf-8"))
+TW = json.load(open("assets/data/unova_towers.json", encoding="utf-8"))
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())   # (settle, heard, town, until, _opts, talk, walked, team_of, win, ...)
 

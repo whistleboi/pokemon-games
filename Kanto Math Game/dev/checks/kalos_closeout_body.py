@@ -22,7 +22,7 @@ exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
 story.starting_region = "KALOS"
 flags.update({"received_starter_kalos": True, "kalos_version": "X", "move_offer_kalos": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def beside(area, room, text):
@@ -90,7 +90,7 @@ check(len(recs) > before and not flags.get("xy_diantha_again") and not flags.get
       f"the Hall of Fame records the team again ({before} -> {len(recs)}) and the round starts over")
 
 print("4) the encyclopedia's four notes (12-01)")
-_ad = json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["FRIEND_SAFARI"]
+_ad = json.load(open("assets/data/kalos_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["FRIEND_SAFARI"]
 check(not (_ad.get("wild_tables") or {}).get("ALL", {}).get("grass"), "the Friend Safari has no fixed table (today's Safari fills it)")
 _rc = [c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
        if isinstance(c, dict) and c.get("text") == "Receptionist"]

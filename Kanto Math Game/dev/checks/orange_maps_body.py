@@ -21,7 +21,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 import importlib.util as _u
 _spec = _u.spec_from_file_location("oi57", "dev/builders/town_maps/oi57.py")
@@ -218,7 +218,7 @@ _v = _area["VERMILLION_CITY"]
 check(any(o.get("move_region") == "ORANGE" and "Blimp" in o["text"] for o in _v["travel_options"])
       and not any("S.S. Anne to the Orange" in o.get("text", "") for o in _v["travel_options"]), "Kanto's way to Orange is a blimp, not the S.S. Anne")
 import pygame as _pg
-_top = _pg.image.load("assets/tiles/oi_top/o_val.png")
+_top = _pg.image.load("assets/graphics/tiles/oi_top/o_val.png")
 check(_top.get_at((296 + 64, 960 + 32)).a > 0 and _top.get_at((296 + 64, 1056 + 32)).a > 0, "the two moored blimps are drawn on Valencia's layer over you")
 print("4) batch 3: Mikan Gym, Cissy's tests then her battle")
 if "MIKAN_ISLAND" in BUILT:
@@ -380,7 +380,7 @@ if "MT_NAVEL" in BUILT:
     from src.world import seasons as _sea
     check(_sea.area_weather(g, "MT_NAVEL") == "SNOW", "...and battles there start in the snow (Hail / Blizzard)")
     _dn = _ev1(next(o for o in _area["MT_NAVEL"]["route_menu"] if o["text"] == "Danny")["event"])["battle"]
-    check(_dn["sprite"] == "danny_oi.png" and _os.path.isfile("assets/sprites/trainers/danny_oi.png"), "Danny: 5.7's own battle picture (trainer pic 119)")
+    check(_dn["sprite"] == "danny_oi.png" and _os.path.isfile("assets/graphics/sprites/trainers/danny_oi.png"), "Danny: 5.7's own battle picture (trainer pic 119)")
     check(not {"37", "27", "41", "42"} & set(g.loader.area_data["ORANGE_MT_NAVEL_PERCENTAGES"]), "Navel Mountain: the old menu extras (Vulpix, Sandshrew, Zubat, Golbat) dropped")
 if "SEVEN_GRAPEFRUITS" in BUILT:
     # (11-19, Jordan: the old pokeorange hack's Gen 2 species back where it had them - Mareep, Flaaffy, Skiploom here; Hoppip on Pinkan)
@@ -591,7 +591,7 @@ _rm = _RMS(g, g.current_state, fly=True)
 _want = [k for k in _fl2 if _area.get(k, {}).get("region") == "ORANGE"]
 check(all(k in _rm.visited for k in _want),
       f"...and every one of them is on the Orange Town Map to fly from ({sorted(set(_want) - _rm.visited)})")
-_pts = (json.load(open("assets/map_points.json", encoding="utf-8")).get("region_maps") or {}).get("ORANGE", {}).get("points", {})
+_pts = (json.load(open("assets/data/map_points.json", encoding="utf-8")).get("region_maps") or {}).get("ORANGE", {}).get("points", {})
 check(all(k in _pts for k in _want), f"...each with its own point on the Town Map ({sorted(set(_want) - set(_pts))})")
 _fl(g, "ORANGE_ROUTE_64")
 for _ in range(400):
@@ -648,7 +648,7 @@ if "ORANGE_ROUTE_64" in BUILT:
 print("10) batch 13 answers and batch 14 (11-17): the dex, Desert Town's herd, Trovitopolis, the Sewers, Route 65, Trovita")
 _dl = g.loader.area_data["REGION_START"]["ORANGE"]["dex_list"]
 _drop = [171, 176, 177, 178, 179, 180, 183, 191, 192, 211, 218, 219, 223, 226, 231, 232]
-_ofile = json.load(open("assets/orange_area_data.json", encoding="utf-8"))
+_ofile = json.load(open("assets/data/orange_area_data.json", encoding="utf-8"))
 _left = sorted({k for k, v in _ofile.items() if k.endswith("_PERCENTAGES") and isinstance(v, dict) and any(x.isdigit() and int(x) in _drop for x in v)})
 _ext = g.loader.area_data["REGION_START"]["ORANGE"]["dex_extra"]   # (11-19, Jordan: the hack's species back, the dex only what Orange gives)
 _back = [171, 176, 179, 180, 183, 191, 192, 211, 218, 219, 223, 226, 231, 232]
@@ -831,7 +831,7 @@ if "VALENCIA_ISLAND" in BUILT:
     _v = _tm["VALENCIA_ISLAND"]
     check(_v["inside"].get("29,7") == "home" and _v["rooms"]["home"]["exits"].get("v") == "OUT:29,7" and "home_2" in _v["rooms"],
           "Valencia: Mom's home behind 5.7's door at 29,7, with its room upstairs")
-    _k = json.load(open("assets/town_maps.json", encoding="utf-8"))["PALLET_TOWN"]["rooms"]
+    _k = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["PALLET_TOWN"]["rooms"]
     check(_v["rooms"]["home"]["art"] == _k["home"]["art"] and _v["rooms"]["home_2"]["art"] == _k["home_2"]["art"]
           and _v["rooms"]["home"]["roofs"]["_picture"]["f"] == _k["home"]["roofs"]["_picture"]["f"],
           "...built exactly as Kanto's player house (layout and picture, upstairs too)")
@@ -1045,7 +1045,7 @@ if "HAMLIN_ISLAND" in BUILT:
     check(story.inventory.get("SCOPE_LENS") == 1, "...back in town Poncho gives you a Scope Lens (3 -> 4)")
     from src.states.systems import fly_map as _fm
     check(_fm.fly_name(g, "HAMLIN_ISLAND") == "Hamlin Island" and _area["HAMLIN_ISLAND"].get("fly_point", {}).get("room") == "center"
-          and "TARROCO_ISLAND" in json.load(open("assets/map_points.json", encoding="utf-8"))["region_maps"]["ORANGE"]["points"],
+          and "TARROCO_ISLAND" in json.load(open("assets/data/map_points.json", encoding="utf-8"))["region_maps"]["ORANGE"]["points"],
           "Fly: Tarroco and Hamlin (each has a Center) are on the Town Map and land at the Center")
 
 print("17) batch 22 (11-18): the spheres story after the League (Fire Island, Lawrence III's palace, Lightning Island, the shrine, Ice Island)")
@@ -1410,7 +1410,7 @@ check(_ls and all(c["sheet"] == "oi_138.png" and c.get("native") for c in _ls) a
       f"Q63: Lugia flies as 5.7's own sprite (sheet 138, its own size) in its scenes; Moltres, Zapdos, Articuno stay our followers ({len(_ls)})")
 # Q64: the shrine's pillars light up in the song
 _pp = [c.get("picture") for c in _tm["SHAMOUTI_ISLAND"]["scenes"][-1]["cast"] if c.get("picture")]
-check(len(_pp) >= 7 and all(os.path.exists(f"assets/tiles/oi_ground/{p}.png") for p in set(_pp)), f"Q64: 5.7's pillar flashes are drawn during Lugia's song ({len(_pp)} flashes)")
+check(len(_pp) >= 7 and all(os.path.exists(f"assets/graphics/tiles/oi_ground/{p}.png") for p in set(_pp)), f"Q64: 5.7's pillar flashes are drawn during Lugia's song ({len(_pp)} flashes)")
 for _f in ("shamouti_lugia_rose", "shamouti_ice_sphere", "shamouti_sphere_set", "shamouti_lugia_song", "shamouti_lightning_done", "heard_shamouti_legend"):
     story.story_flags.pop(_f, None)
 # the hotel lift (Q8)
@@ -1602,7 +1602,7 @@ if _had_cut:
 # open onto more than a small nook, or onto another way out that goes somewhere else.
 from src.states.overworld import dungeon as _dg
 import json as _js
-_tm = _js.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _js.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 _boxed = []
 for _k, _m in _tm.items():
@@ -1700,13 +1700,13 @@ check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out o
 # Rule in kanto_handoff/standin_sprites/README.md: a basic class with no sheet of the region's own uses Black 2's
 # class sheet; then Gen 4 (12-08 later): the woman grunt walks as HGSS's hg_rocketw, the PokeManiac as FireRed's own fr_52
 # (5.7 is a FireRed hack, so FireRed's sheet comes first); Gamer Louis as FireRed's own fr_32 (Jordan 12-08: the old man, as his battle picture).
-_dsp = json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
+_dsp = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
 _b2 = {"fr_cooltrainer_m.png": "b2_c30.png", "fr_cooltrainer_f.png": "b2_c31.png", "fr_scientist.png": "b2_c73.png",
        "fr_beauty.png": "b2_c303.png", "fr_team_rocket_f.png": "hg_rocketw.png", "fr_pokemaniac.png": "fr_52.png",
        "fr_gamer.png": "fr_32.png", "oi_marina.png": "g5_marina.png"}
 check(all(_dsp.get(_k) == _v and os.path.exists(char_sheet("assets", _v)) for _k, _v in _b2.items()),
       f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets, the woman grunt with HGSS's, the PokeManiac with FireRed's, Gamer Louis with FireRed's old-man Gamer, Marina with Jordan's Gemini sheet ({ {_k: _dsp.get(_k) for _k in _b2} })")
-check(json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
+check(json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
       "...and Marina standing on Route 57 is drawn with it too")
 
 print(f"##### {len(fails)} failures")

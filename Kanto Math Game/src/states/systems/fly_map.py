@@ -213,12 +213,12 @@ class MapState(GameState):
         self.map_list = []
         inv = self.game.story_manager.inventory
         if inv.get("TOWN_MAP", 0) > 0:
-            self.map_list.append((os.path.join(self.game.assets.assets_dir, "kanto_map.png"), "Kanto Region"))
+            self.map_list.append((os.path.join(self.game.assets.assets_dir, "graphics", "region_maps", "kanto_fly.png"), "Kanto Region"))
         if inv.get("JOHTO_MAP", 0) > 0:
-            self.map_list.append((os.path.join(self.game.assets.assets_dir, "johto_map.png"), "Johto Region"))
+            self.map_list.append((os.path.join(self.game.assets.assets_dir, "graphics", "region_maps", "johto_fly.png"), "Johto Region"))
 
         if not self.map_list:
-            self.map_list.append((os.path.join(self.game.assets.assets_dir, "kanto_map.png"), "World Map"))
+            self.map_list.append((os.path.join(self.game.assets.assets_dir, "graphics", "region_maps", "kanto_fly.png"), "World Map"))
 
         self.current_idx = 0
         self.map_img = None

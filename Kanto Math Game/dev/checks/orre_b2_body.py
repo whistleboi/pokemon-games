@@ -54,7 +54,7 @@ def route(area, came, floor=0):
     return p
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "orre_beat_nore", "orre_plusle_taken", "orre_beat_doken")}
 F = story.story_flags

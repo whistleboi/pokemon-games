@@ -2,9 +2,9 @@
 
 Reads kanto_handoff/unova_map_tools/utrainers.py (a/0/9/1 + a/0/9/2: class, name, battle kind, team with levels, moves and
 held items, Normal mode) for the trainers that stand on each place's zones (people with script 3000 + id; a pair's
-second person 5000 + id is the same battle) and writes the area's "trainer_pool" into assets/unova_area_data.json (text
+second person 5000 + id is the same battle) and writes the area's "trainer_pool" into assets/data/unova_area_data.json (text
 edit, the file's layout kept). Double, triple and rotation battles become double battles (Jordan 11-19). The battle
-picture is assets/sprites/trainers/b2_<class>.png when there is one. Add a place to PLACES as its batch is built;
+picture is assets/graphics/sprites/trainers/b2_<class>.png when there is one. Add a place to PLACES as its batch is built;
 EXTRA adds trainers who aren't standing people (story battles, a crowd's roadblock), by trainer id.
 The order in the pool is the zone's people order, so unova.py's trainers={n: name} can name them."""
 import json
@@ -30,8 +30,8 @@ sys.path.insert(0, _tools())
 import g5map      # noqa: E402
 import utrainers  # noqa: E402
 
-P = os.path.join(GAME, "assets", "unova_area_data.json")
-SPRITES = os.path.join(GAME, "assets", "sprites", "trainers")
+P = os.path.join(GAME, "assets", "data", "unova_area_data.json")
+SPRITES = os.path.join(GAME, "assets", "graphics", "sprites", "trainers")
 # area -> zones whose standing trainers it holds (batch 4a, 11-23)
 PLACES = {"NIMBASA_CITY": [62, 64, 63, 585], "UNOVA_ROUTE_16": [383], "LOSTLORN_FOREST": [385], "UNOVA_ROUTE_5": [329],
           "RELIC_PASSAGE": [503], "RELIC_PASSAGE_MIDDLE": [504], "RELIC_PASSAGE_NORTH": [505],   # (batch 5b, 11-24)

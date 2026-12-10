@@ -51,8 +51,8 @@ def route(area, came, n=3):
     return p
 
 
-_TMJ = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))   # (read once: 53 MB; the checks only read it)
-_SAD = __import__("json").load(open("assets/sinnoh_area_data.json", encoding="utf-8"))
+_TMJ = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))   # (read once: 53 MB; the checks only read it)
+_SAD = __import__("json").load(open("assets/data/sinnoh_area_data.json", encoding="utf-8"))
 story.story_flags["received_starter_sinnoh"] = True
 
 # ---- Twinleaf Town
@@ -608,7 +608,7 @@ for _q in range(_n - 1):
     except Exception as _e:
         break
 from src.dungeon import art as _dart
-check(r._floor_surf.get_colorkey()[:3] == _dart.DW_VOID and os.path.exists("assets/backdrops/distortion_world.png"),
+check(r._floor_surf.get_colorkey()[:3] == _dart.DW_VOID and os.path.exists("assets/graphics/backdrops/distortion_world.png"),
       "Distortion World: the void is see-through, Platinum's own blue backdrop behind it (12-07 sky batch, psky.py)")
 _dw = _tm["DISTORTION_WORLD"]
 _ok_each = all(any("+" in row for row in f["art"]) for f in _dw["floors"][:-1]) and all(any("-" in row for row in f["art"]) for f in _dw["floors"][1:])
@@ -1867,11 +1867,11 @@ story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(
 
 # ---- 11-24 (Jordan: "from the game file"): Sinnoh's own soundtrack, Platinum's tracks (s_music.py): every track music.json
 #      names is there, and the game picks Sinnoh's own for a Sinnoh town and a wild battle
-_mj = __import__("json").load(open("assets/music/sinnoh/music.json", encoding="utf-8"))
+_mj = __import__("json").load(open("assets/audio/music/sinnoh/music.json", encoding="utf-8"))
 _names = set()
 for _v in list(_mj["areas"].values()) + list(_mj["rooms"].values()) + list(_mj["kinds"].values()):
     _names |= set(_v.values()) if isinstance(_v, dict) else {_v}
-_missing = sorted(n for n in _names if not __import__("os").path.isfile(f"assets/music/sinnoh/{n}.ogg"))
+_missing = sorted(n for n in _names if not __import__("os").path.isfile(f"assets/audio/music/sinnoh/{n}.ogg"))
 t = town("TWINLEAF_TOWN", None); frames(t, 3)
 _tt = g.music.region_track("town", "SINNOH") if hasattr(g, "music") else None
 _wt = g.music.region_track("wild", "SINNOH") if hasattr(g, "music") else None
@@ -2335,7 +2335,7 @@ check(sorted(set(_sd.values())) == [2, 3] and len(_sd) > 500 and _h == [40, 36, 
 # default, the grunts walk on their own sheets, Jupiter and Saturn on theirs, the Frontier Brains in their own pictures
 import json as _js
 from src.world import frontier as _fr
-_ds = _js.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_ds = _js.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))
 _fig, _ts = _ds["figures"], _ds["trainers_SINNOH"]
 _want = ["HEARTHOME_CITY:Lass Molly", "SUNYSHORE_CITY:Poké Kid Meghan", "SUNYSHORE_CITY:Volkner", "JUBILIFE_CITY:Talk to Looker",
          "OREBURGH_MINE:Find Roark", "SINNOH_BATTLE_FRONTIER:Scratch-Off clerk", "SANDGEM_TOWN:Talk to Dawn", "ETERNA_CITY:Name Rater"]

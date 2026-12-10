@@ -1,6 +1,6 @@
 """Pokemon party icons for the Gym minigames (Jordan, 11-01): Pokemon Journeys' icon###.png, two
 64 x 64 frames side by side (the games' bobbing party icon), #1 to #890. Copied as they are to
-assets/sprites/icons/<dex number>.png (forms left out).
+assets/graphics/sprites/icons/<dex number>.png (forms left out).
     python dev/builders/import_party_icons.py ["<Pokemon Journeys V18 folder>"]
 """
 import os
@@ -9,7 +9,7 @@ import shutil
 import sys
 
 JOURNEYS = os.path.join("..", "..", "Pokemon Journeys V18")
-OUT = os.path.join("assets", "sprites", "icons")
+OUT = os.path.join("assets", "graphics", "sprites", "icons")
 
 
 def main(root):

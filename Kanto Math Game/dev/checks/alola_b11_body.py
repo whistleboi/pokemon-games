@@ -21,9 +21,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 PLACES = ("SEAFOLK_VILLAGE", "PONI_WILDS", "ANCIENT_PONI_PATH", "PONI_BREAKER_COAST", "EXEGGUTOR_ISLAND")
 
@@ -42,7 +42,7 @@ for key in PLACES + ("RUINS_OF_HOPE",):
     gk = "HOPE_FRONT" if key == "RUINS_OF_HOPE" else key
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[gk]["h"] and pic == "sm_ground/A_%s.png" % gk
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % gk), f"{key}: field set {_geo[gk]['world']}, its scene")
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % gk), f"{key}: field set {_geo[gk]['world']}, its scene")
 S_ = _tm["SEAFOLK_VILLAGE"]
 check({"center", "restaurant", "huntail", "steelix"} <= set(S_.get("rooms", {}))
       and sum(1 for p in S_["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "HEAL") == 1,
@@ -106,13 +106,13 @@ print("6) wild Pokemon and music")
 for key, sid in (("PONI_WILDS", "676"), ("EXEGGUTOR_ISLAND", "2017")):
     check(_sp[key].get("day_pool_percentages") == key + "_DAY_PERCENTAGES" and sid in _ad.get(key + "_PERCENTAGES", {}),
           f"{key}: Ultra Sun + Ultra Moon's own table ({sid} in it)")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("SEAFOLK_VILLAGE") == "nj_t04" and _mu["areas"].get("PONI_WILDS") == "nj_r_06"
-      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_t04", "nj_r_06")), "Seafolk's and Poni's own tracks")
+      and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n) for n in ("nj_t04", "nj_r_06")), "Seafolk's and Poni's own tracks")
 print("7) part b: Vast Poni Canyon")
 V = _tm["VAST_PONI_CANYON"]
 pic = (V.get("roofs") or {}).get("_picture", {}).get("f", "")
-check(pic == "sm_ground/A_VAST_PONI_CANYON.png" and _os.path.exists("assets/sm_3d/A_VAST_PONI_CANYON.npz"), "the canyon: walkable, its scene")
+check(pic == "sm_ground/A_VAST_PONI_CANYON.png" and _os.path.exists("assets/3d/alola/A_VAST_PONI_CANYON.npz"), "the canyon: walkable, its scene")
 check({"cave1", "cave2", "cave2b", "cave3", "trial"} <= set(V.get("rooms", {})), "its three caves (the second's east end) and the trial site")
 _outs_n = sum(1 for r in V["rooms"].values() for t in r["exits"].values() if str(t).startswith("OUT:"))
 check(_outs_n == 8, f"the caves' eight doors back onto the canyon, each its own ({_outs_n})")
@@ -140,7 +140,7 @@ check(getattr(st, "area_key", None) == "VAST_PONI_CANYON", f"the canyon walks ({
 if hasattr(st, "draw"):
     st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b11_02_canyon.png")
 # (12-06, Jordan: Mina greets you from the Wailord ship's roof, USUM part 22 - drawn up there, the camera looking up at her)
-_sv12 = json.load(open("assets/town_maps.json", encoding="utf-8"))["SEAFOLK_VILLAGE"]
+_sv12 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["SEAFOLK_VILLAGE"]
 _mina12 = [c for o in _sv12["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and c.get("text") == "Mina"]
 _sc12 = [s for s in _sv12.get("scenes") or [] if s.get("flag") == "al_seafolk_mina"]
 check(_mina12 and all((c.get("perch") or [0, 0, -99])[2] > -8 for c in _mina12) and _sc12 and len(_sc12[0]["cast"][0]["look"]) == 3,

@@ -13,7 +13,7 @@ Kyogre) appear everywhere. Before a choice is made the text stays neutral.
 """
 import copy
 
-# (battle portraits: Emerald's own, assets/sprites/trainers/em_tp_<n>.png from hoenn_rom_tools/em_trainer_pics.py; Courtney is
+# (battle portraits: Emerald's own, assets/graphics/sprites/trainers/em_tp_<n>.png from hoenn_rom_tools/em_trainer_pics.py; Courtney is
 #  ORAS's, not in Emerald, and keeps hers - 11-24)
 VERSIONS = {
     "OMEGA_RUBY": {

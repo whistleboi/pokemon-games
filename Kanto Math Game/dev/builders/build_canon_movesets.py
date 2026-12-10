@@ -145,15 +145,15 @@ def walk(obj, path, out):
 
 
 all_maps = {}
-for f in os.listdir("assets"):
+for f in os.listdir("assets/data"):
     if f.endswith("_area_data.json"):
-        all_maps.update(json.load(open(f"assets/{f}", encoding="utf-8")).get("FORM_MAP", {}))
+        all_maps.update(json.load(open(f"assets/data/{f}", encoding="utf-8")).get("FORM_MAP", {}))
 
 total = 0
-for fname in sorted(os.listdir("assets")):
+for fname in sorted(os.listdir("assets/data")):
     if not fname.endswith("_area_data.json"):
         continue
-    t = TextJSON(f"assets/{fname}")
+    t = TextJSON(f"assets/data/{fname}")
     sp = t.data()["STORY_PROGRESSION"]
     dirty = set()
     for area, a in sp.items():

@@ -1,5 +1,5 @@
 """Kanto's soundtrack from Pokemon Journeys V18 (Jordan's fan-game find): its 48 REG0 tracks
-(towns, routes, dungeons, battles, jingles) copied to assets/music/kanto/ under plain names
+(towns, routes, dungeons, battles, jingles) copied to assets/audio/music/kanto/ under plain names
 (REG0_22_PalletTown.mp3 -> pallet_town.mp3), which src/core/music.py plays by area in Kanto.
 Run from the game folder:
     python dev/builders/import_journeys_music.py ["<Pokemon Journeys V18 folder>"]
@@ -10,7 +10,7 @@ import shutil
 import sys
 
 JOURNEYS = os.path.join("..", "..", "Pokemon Journeys V18")
-OUT = os.path.join("assets", "music", "kanto")
+OUT = os.path.join("assets", "audio", "music", "kanto")
 RENAME = {"HallofFame": "hall_of_fame", "SSAnne": "ss_anne", "MtMoon": "mt_moon", "OakLab": "oak_lab",
           "MaleTrainAppear": "male_trainer_appears", "FemaleTrainAppear": "female_trainer_appears",
           "EvilTrainAppear": "team_rocket_appears", "JessieJamesTheme": "jessie_james"}

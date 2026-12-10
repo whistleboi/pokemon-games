@@ -75,14 +75,14 @@ files' LF line endings; check the file has no NUL bytes after writing.
 
 ## Where things live (when the sheet isn't enough)
 
-- Hoenn: `assets/hoenn_area_data.json`, with `assets/hoenn_oras.json` laid over it as the game does (`src/core/game.py`
+- Hoenn: `assets/data/hoenn_area_data.json`, with `assets/data/hoenn_oras.json` laid over it as the game does (`src/core/game.py`
   `_apply_overlays`; facts.py runs that same function). Both versions are written at once, Omega Ruby first
   ("Team Magma/Aqua", "Camerupt / Sharpedo": `src/world/hoenn.py`). Brief for the part writers: `hoenn/` was written from one.
 
-- `assets/pokemon_area_data.json` (Kanto) / `assets/sevii_area_data.json`: `STORY_PROGRESSION[AREA]` (trainer_pool,
+- `assets/data/pokemon_area_data.json` (Kanto) / `assets/data/sevii_area_data.json`: `STORY_PROGRESSION[AREA]` (trainer_pool,
   gym, route_menu, explore_options, on_enter_event, area_boss), `GAME_CONFIG.JOURNAL_MISSIONS`, `GAME_TEXT` (what
   people with `"action": "NPC"` say).
-- `assets/town_maps.json[AREA]`: people, signs, scenes, rooms, hidden items, barred tiles (what blocks the way, and until when).
+- `assets/data/town_maps.json[AREA]`: people, signs, scenes, rooms, hidden items, barred tiles (what blocks the way, and until when).
 - Story code: `src/world/story.py`, `src/world/story_events.py`, `src/world/kanto_lab.py`, `src/world/kanto_safari.py`,
   `src/states/overworld/town_story.py`, `src/states/overworld/common.py`; HMs and badges `src/world/hms.py`.
 - Levels: `src/world/levels.py` (wild = area level -2..+1); fishing `src/states/overworld/route_actions.py`.

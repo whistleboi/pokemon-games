@@ -42,7 +42,7 @@ def make(game, level):
 
 
 MASK_LOOK = {"HEARTHFLAME_MASK": "fire_mask", "WELLSPRING_MASK": "water_mask", "CORNERSTONE_MASK": "rock_mask"}
-# (each mask's own walking sheet, assets/dungeon/followers/1017_<look>.png - the Paldea branch's, 12-09)
+# (each mask's own walking sheet, assets/graphics/dungeon/followers/1017_<look>.png - the Paldea branch's, 12-09)
 
 
 def view(game, battle):

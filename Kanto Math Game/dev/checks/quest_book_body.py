@@ -14,9 +14,9 @@ said = " ".join(c["say"] for a in kb for c in a["chapters"]).lower()
 check(not re.search(r"\b(because|so that|in order to)\b", said), "the pages never spell out why")
 
 print("Feats: real rewards, Kanto's own TMs not given anywhere else in Kanto")
-tms = json.load(open("assets/tms.json", encoding="utf-8"))
+tms = json.load(open("assets/data/tms.json", encoding="utf-8"))
 kanto = [k for k, a in prog.items() if str(a.get("region", "KANTO")).upper() == "KANTO"]
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 used = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in kanto]) + json.dumps([tmaps[k] for k in kanto if k in tmaps])))
 given = []
 for f in ft["KANTO"]:

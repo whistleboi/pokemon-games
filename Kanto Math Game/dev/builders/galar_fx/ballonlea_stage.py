@@ -1,7 +1,7 @@
 """python dev/builders/galar_fx/ballonlea_stage.py [out.jpg]   (12-10, Jordan: Opal's Gym mission battles, "use the actual
 game effects, lighting, textures, etc. or simulate them")
 
-The battle stage Shield puts Opal's Gym Trainers on (a_btl16_t0601, assets/battle_bg/GALAR/index.json BALLONLEA "gym"),
+The battle stage Shield puts Opal's Gym Trainers on (a_btl16_t0601, assets/graphics/battle_bg/GALAR/index.json BALLONLEA "gym"),
 drawn the way the game draws it. The stage is mostly light: a gradient dome (fog00_eo), shells of drifting cloud
 (fog01_eo: the warm fog01 picture blended into the blue-teal fog02 on its second uv), floating sparkles (effect00_eo,
 two scrolling copies) and glow lines (line01_eo). Shield adds each "_eo" layer onto what's behind it, tinted by its
@@ -24,7 +24,7 @@ import numpy as np   # noqa: E402
 import gfbmdl, swfs, swexport3d   # noqa: E402
 
 STAGE = "a_btl16_t0601"
-OUT = os.path.join(GAME, "assets", "battle_bg", "GALAR", "g_ballonlea_mission.jpg")
+OUT = os.path.join(GAME, "assets", "graphics", "battle_bg", "GALAR", "g_ballonlea_mission.jpg")
 C = 200.0   # (the stage's middle, m)
 CAM = {"eye": (C - 15.0, 5.5, C + 6.0), "target": (C + 7.0, 0.8, C - 1.5), "fov": 46.0, "clip": (0.3, 600.0), "indoor": True}
 SIZE, SS = (1280, 540), 2

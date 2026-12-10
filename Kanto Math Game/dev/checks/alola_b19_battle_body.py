@@ -19,7 +19,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 from src.pokemon import zpower, moves as movelib, evolution
 from src.world import alola_ribbons as AR, frontier as FR, battle_tree as BT, game_clock
 
@@ -114,13 +114,13 @@ check(not b._z_moves_for(mon), "Decidueye's crystal only works on Spirit Shackle
 
 print("2) Lycanroc's Midnight and Dusk forms")
 fm = g.loader.area_data.get("FORM_MAP", {})
-sd = json.load(open("assets/species_data.json", encoding="utf-8"))
+sd = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 check(fm.get("7044", {}).get("form") == "midnight" and sd.get("7044", {}).get("form_of") == 745 and sd["7044"]["hidden"] == "NOGUARD",
       "Midnight Lycanroc: form 7044 (FORM_MAP, species_data's abilities)")
 _raw = g.loader.fetch_specific(745, form="midnight")
 check(_raw.get("form") == "midnight" and _raw.get("img") and (_raw.get("stats") or {}).get("HP") == 85,
       f"fetched by form: its sprite and its own stats ({(_raw.get('stats') or {}).get('HP')})")
-check(os.path.isfile("assets/sprites/pokemon/altform/745_midnight.png") and os.path.isfile("assets/dungeon/followers/745_midnight.png"),
+check(os.path.isfile("assets/graphics/sprites/pokemon/altform/745_midnight.png") and os.path.isfile("assets/graphics/dungeon/followers/745_midnight.png"),
       "its battle sprite and its walking sheet")
 _real_now = game_clock.now
 

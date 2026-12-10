@@ -619,11 +619,11 @@ class PokemonLoader:
     ITEM_ALIASES = {"UP_GRADE": "UPGRADE"}
 
     def load_level_data(self, assets_dir):
-        """Real levels: evolution rules, minimum levels and learnsets (assets/pokemon_levels.json).
+        """Real levels: evolution rules, minimum levels and learnsets (assets/data/pokemon_levels.json).
         Item evolutions from it join EVOLUTION_ITEMS (so marts stock the items), without
         replacing the stand-ins the region data already uses."""
         import json
-        path = os.path.join(assets_dir, "pokemon_levels.json")
+        path = os.path.join(assets_dir, "data", "pokemon_levels.json")
         try:
             with open(path, encoding="utf-8") as f:
                 self.level_data = json.load(f)

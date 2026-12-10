@@ -1,7 +1,7 @@
-"""Johto's one Pokemon Center and one Poke Mart picture -> assets/backgrounds/johto/johto_center.png, johto_mart.png
+"""Johto's one Pokemon Center and one Poke Mart picture -> assets/graphics/backgrounds/johto/johto_center.png, johto_mart.png
 
 The screens behind the Center's and Mart's menus (heal, shop) for every Johto town (Jordan, 11-22: "use the in-game designs for
-the centers and marts ... cookie-cutter"). Cut from the same SoulSilver rooms every Johto town walks in (assets/tiles/ss_ground/
+the centers and marts ... cookie-cutter"). Cut from the same SoulSilver rooms every Johto town walks in (assets/graphics/tiles/ss_ground/
 T21PC0101.png and T21FS0101.png, made by kanto_handoff/johto_map_tools/j_center_mart.py), not drawn: the old per-town pictures
 (cherrygrove_city_center.png and the rest) were an early version's look and are gone.
 
@@ -22,8 +22,8 @@ CUTS = {"johto_center.png": ("T21PC0101.png", (32, 70, 512, 610)),
 
 def main():
     pygame.init()
-    src = os.path.join("assets", "tiles", "ss_ground")
-    out = os.path.join("assets", "backgrounds", "johto")
+    src = os.path.join("assets", "graphics", "tiles", "ss_ground")
+    out = os.path.join("assets", "graphics", "backgrounds", "johto")
     for name, (pic, (x0, y0, x1, y1)) in CUTS.items():
         img = pygame.image.load(os.path.join(src, pic))
         room = img.subsurface((x0, y0, x1 - x0, y1 - y0))

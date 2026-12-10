@@ -55,7 +55,7 @@ def route(area, came, floor=0):
     return p
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 F = story.story_flags
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_phenac_folly", "orre_rui_joined",
                                         "orre_met_mayor", "orre_wakin", "orre_got_balls", "orre_raid_told", "orre_raid_mirorb",
@@ -70,7 +70,7 @@ for p in story.player_team:
 TR = _json.load(open("dev/builders/data/orre_trainers.json", encoding="utf-8"))
 
 print("1) The disc's trainers, as our data holds them")
-_known = _json.load(open("assets/moves.json", encoding="utf-8"))
+_known = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 bad = sorted({mv for b in TR.values() for ms in b.get("team_moves", []) for mv in ms if mv not in _known})
 check(not bad, f"every move one the game knows ({bad})")
 check(TR["col:57"]["team"][0] == 9352 and TR["col:57"]["levels"] == [30, 27, 27], "Rider Nover: Shadow Noctowl Lv 30, Ledyba and Wingull Lv 27 (the disc)")
@@ -205,7 +205,7 @@ def _lobby(area):
 
 
 def story_map_of(area):
-    return _json.load(open("assets/town_maps.json", encoding="utf-8"))[area]
+    return _json.load(open("assets/data/town_maps.json", encoding="utf-8"))[area]
 
 
 _TOURS = {"PYRITE_TOWN": ("gym", (7, 5), "arena"), "UNDER_COLOSSEUM": (None, (10, 4), "gym"),

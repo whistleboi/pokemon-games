@@ -2,7 +2,7 @@
 
 The layout comes from hisui_geo.json, which kanto_handoff/hisui_rom_tools/hisui_import.py writes from Jordan's own file
 (the walk grid from the game's height map, models and water; doors from its scene links; people with their spot at every
-story stage; the game's place names) and each map's live 3D scene (assets/la_3d, "la_ground/<scene>.png"). This file
+story stage; the game's place names) and each map's live 3D scene (assets/3d/hisui, "la_ground/<scene>.png"). This file
 adds what the file can't say in our words: who each person is and what they say, what each door opens, the story.
 People are fan-made 2D sheets (dev/builders/hisui_people.py, hi_*.png). Plan: kanto_handoff/ROADMAP_HISUI.md; answers:
 questions/HISUI.md.

@@ -1,5 +1,5 @@
 """Alola's people from other fan artists (12-01, Region Checklist "overworld sprites, no stand-ins"): the people
-Zender1752's Sun / Moon sheets (alola_people.py) don't cover. Writes assets/dungeon/characters/al_<name>.png as the same
+Zender1752's Sun / Moon sheets (alola_people.py) don't cover. Writes assets/graphics/dungeon/characters/al_<name>.png as the same
 Essentials 4 x 4 sheets of 64 px cells (rows down, left, right, up; columns stand, step, stand, step).
 
 Sources (credited in CREDITS.md; downloaded with Jordan's OK 12-01 into pokemon-games/sources/alola/fan_overworld):
@@ -38,7 +38,7 @@ for _up in range(8):
     if os.path.isdir(_d):
         SRC = os.path.normpath(_d)
         break
-OUT = os.path.join(GAME, "assets", "dungeon", "characters")
+OUT = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
 CELL = 64
 
 

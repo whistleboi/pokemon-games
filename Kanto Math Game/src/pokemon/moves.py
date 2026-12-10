@@ -1,12 +1,12 @@
 # [REF-0082: Moves]
 """
 Each Pokemon knows up to four moves, chosen from its level-up learnset
-(assets/pokemon_levels.json) using real move data (assets/moves.json, from PokeAPI).
+(assets/data/pokemon_levels.json) using real move data (assets/data/moves.json, from PokeAPI).
 
 Every move works in battle (Jordan, 11-17: "Make all moves work"): damaging moves, weather, the status moves
 (src/states/battle_effects.py) and every move with a mechanic of its own (src/states/battle_moves.py: Gyro Ball,
 Counter, Baton Pass, Trick, Sleep Talk, Self-Destruct...). The doubles-only ones work as they would with no partner
-(src/states/battle_doubles.py). So every move in assets/moves.json can be learned.
+(src/states/battle_doubles.py). So every move in assets/data/moves.json can be learned.
 
 A new Pokemon knows the last four of those it learned by its level, like the games.
 
@@ -35,7 +35,7 @@ STRUGGLE_DATA = {"type": None, "power": 50, "accuracy": None, "category": "PHYSI
                  "category_meta": "damage"}
 MAX_MOVES = 4
 # Power from weight (as in the games): Low Kick / Grass Knot by the target's weight, Heavy Slam / Heat Crash by
-# how many times heavier the user is (weights: assets/dex_info.json; a held Float Stone halves it).
+# how many times heavier the user is (weights: assets/data/dex_info.json; a held Float Stone halves it).
 WEIGHT_MOVES = {"LOW-KICK": "target", "GRASS-KNOT": "target", "HEAVY-SLAM": "ratio", "HEAT-CRASH": "ratio"}
 
 
@@ -134,7 +134,7 @@ OLD_NAMES = {"BUBBLEBEAM": "BUBBLE-BEAM", "DRAGONBREATH": "DRAGON-BREATH", "FEAT
 def table(game):
     cache = getattr(game, "_move_table", None)
     if cache is None:
-        path = os.path.join(game.assets.assets_dir, "moves.json")
+        path = os.path.join(game.assets.assets_dir, "data", "moves.json")
         try:
             with open(path, encoding="utf-8") as f:
                 cache = json.load(f)
@@ -159,7 +159,7 @@ def info(game, name):
 
 
 def usable(d):
-    """Can this game use the move? Every move in assets/moves.json works now (11-17: Self-Destruct and Explosion
+    """Can this game use the move? Every move in assets/data/moves.json works now (11-17: Self-Destruct and Explosion
     too: they were left out only while the battle couldn't make the user faint). Unknown names can't."""
     return bool(d) and not d.get("_unknown") and d.get("name") not in ("STRUGGLE",)
 

@@ -201,7 +201,7 @@ def picture(region, key, pic):
 def main(argv):
     pictures = "--pictures" in argv
     for region, (fname, area, _page, _game, folder) in SAFARIS.items():
-        path = os.path.join("assets", fname + ".json")
+        path = os.path.join("assets", "data", fname + ".json")
         s = open(path, encoding="utf-8", newline="").read()
         data = json.loads(s)
         block = data["STORY_PROGRESSION"][area]
@@ -229,7 +229,7 @@ def main(argv):
             print(f"   {name}: {zp[key]}")
         if pictures:
             for key, _name, _heads, pic in ZONES[region]:
-                out = os.path.join("assets", "backgrounds", folder, "routes", f"{area.lower()}_{key}.png")
+                out = os.path.join("assets", "graphics", "backgrounds", folder, "routes", f"{area.lower()}_{key}.png")
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 pygame.image.save(picture(region, key, pic), out)
         yield region, path, s, data, area, old_key, union, new

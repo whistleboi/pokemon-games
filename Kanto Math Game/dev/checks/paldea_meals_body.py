@@ -82,7 +82,7 @@ check(c1 > c0, f"a full-HP Dratini Lv30: {c0:.3f} -> {c1:.3f}")
 story.meal = None
 
 print("7) Artazon's sandwich shop: the counter's menu")
-if "PALDEA_ARTAZON" not in json.load(open("assets/town_maps.json", encoding="utf-8")):   # (main has Meal Powers before Paldea's maps: skipped there)
+if "PALDEA_ARTAZON" not in json.load(open("assets/data/town_maps.json", encoding="utf-8")):   # (main has Meal Powers before Paldea's maps: skipped there)
     print("   skip  no Artazon on this branch")
 else:
     story.money = 3000
@@ -117,11 +117,11 @@ else:
         check(story.meal["steps"] == n0 - 1, f"a step in town wears it down ({n0} -> {story.meal['steps']})")
     story.meal = None
 print("8) the item stores: Delibird Presents and Chansey Supply, their shelves by badges and their own prices")
-if "PALDEA_LEVINCIA" not in json.load(open("assets/town_maps.json", encoding="utf-8")):   # (main: no Levincia yet)
+if "PALDEA_LEVINCIA" not in json.load(open("assets/data/town_maps.json", encoding="utf-8")):   # (main: no Levincia yet)
     print("   skip  no Levincia on this branch")
 else:
     from src.states.systems import PokeMartState as _Mart
-    _tm8 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    _tm8 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
     def _clerk(area, name):

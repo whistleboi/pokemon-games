@@ -3,7 +3,7 @@
 Shield's a_wr0201 scenes were cut per map (galar_import.py); along the seams where two sea maps (or a sea map and the
 island) meet, a tile's middle can fall just past its scene's ground. One such tile where you can walk and the game draws
 the whole map flat (live3d.Scene.covers), so galar_isle.py walls them ("c"), as galar_tundra.py walls _CTE_HOLES. This
-writes dev/builders/town_maps/galar_sea_holes.json, {map: [[x, y], ...]}, from the scenes in assets/sw_3d and the walk
+writes dev/builders/town_maps/galar_sea_holes.json, {map: [[x, y], ...]}, from the scenes in assets/3d/galar and the walk
 grids in galar_geo.json. Run again after re-exporting a sea scene:
     python dev/builders/galar_sea_holes.py
 """

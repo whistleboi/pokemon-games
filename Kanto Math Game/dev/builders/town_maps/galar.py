@@ -2,7 +2,7 @@
 
 The layout comes from galar_geo.json, which kanto_handoff/galar_rom_tools/galar_import.py writes from Jordan's own Shield
 file (the walk grid from the game's own floor / wall collision; doors from its warps, paired both ways; people with their
-spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/sw_3d, "sw_ground/<scene>.png").
+spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/3d/galar, "sw_ground/<scene>.png").
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, the
 story. People are fan-made 2D sheets (dev/builders/galar_people.py, gl_*.png); stand-ins (kx_ townsfolk) are listed in
 STAND_INS until Jordan's sheets come (questions/GALAR.md 11). Plan: kanto_handoff/ROADMAP_GALAR.md.

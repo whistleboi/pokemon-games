@@ -58,7 +58,7 @@ check(r.y > y0, "steering: up")
 r.draw()
 
 print("2) Taggart at the game's four hosts")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 hosts = {}
 for key in ("DEERTRACK_HEIGHTS", "TOMBOLO_WALK", "MOONVIEW_ARENA", "ICEPEAK_CAMP"):
     for o in _tm[key]["people"]:

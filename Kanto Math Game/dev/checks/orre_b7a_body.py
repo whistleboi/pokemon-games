@@ -45,7 +45,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "has_under_badge", "has_phenac_badge", "beat_gonzap",
@@ -329,7 +329,7 @@ def _lobby(area):
 
 
 def story_map_of(area):
-    return _json.load(open("assets/town_maps.json", encoding="utf-8"))[area]
+    return _json.load(open("assets/data/town_maps.json", encoding="utf-8"))[area]
 
 
 _TOURS = {"PYRITE_TOWN": ("gym", (7, 5), "arena"), "UNDER_COLOSSEUM": (None, (10, 4), "gym"),
@@ -372,8 +372,8 @@ _xd = next(p_ for p_ in _ppl if p_.get("text") == "Realgam Colosseum desk")["eve
 check(len(_xd["rounds"]) == 4 and all(len(r_) == 4 for r_ in _xd["rounds"]) and max(max(b_["levels"]) for r_ in _xd["rounds"] for b_ in r_) == 47,
       "XD's Realgam Colosseum: four rounds of four, Lv 47 (Part 2's stage)")
 import os as _os
-check(_os.path.isfile("assets/battle_bg/ORRE/index.json") and _os.path.isfile("assets/battle_bg/ORRE/pyritecol.png"),
-      "Orre's battle backgrounds from its source game (assets/battle_bg/ORRE)")
+check(_os.path.isfile("assets/graphics/battle_bg/ORRE/index.json") and _os.path.isfile("assets/graphics/battle_bg/ORRE/pyritecol.png"),
+      "Orre's battle backgrounds from its source game (assets/graphics/battle_bg/ORRE)")
 from src.world import battle_bg as _bb
 story.current_area_key = "PYRITE_TOWN"
 check(str(_bb.pick(g, "PYRITE_TOWN", trainer=True, gym=True) or "").endswith("pyritecol.png")

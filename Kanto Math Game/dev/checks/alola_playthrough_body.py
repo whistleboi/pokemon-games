@@ -1376,7 +1376,7 @@ def wander(st, m, stay=True):
 
 
 # ---------------------------------------------------------------- going by the Journal's words: the way to a named place
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _map_graph():
@@ -1961,7 +1961,7 @@ def _fp_today():
     keys = sorted(k for k, a in AREAS.items() if isinstance(a, dict) and str(a.get("region") or "").upper() == "ALOLA"
                   and not k.startswith("PAST_"))
     try:
-        _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        _tmf = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
         _tmf = _tmf.get("maps", _tmf)
     except (OSError, ValueError):
         _tmf = {}

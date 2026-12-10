@@ -293,7 +293,7 @@ check(_r_un.run.n_floors == 3 and _r_un.run.index == 0 and {"JOHTO_ROUTE_32", "J
       f"Union Cave: SoulSilver's three floors; in from Route 32 on 1F; five of its six trainers there (the sixth on B1F) {_r_un.run.n_floors, _r_un.run.index, sorted(set(map(str, _r_un.run.floor.exits.values()))), [(m.kind, str(m.payload)[:50]) for m in _r_un.run.floor.movers if m.kind != 'wild'][:8]}")
 # Johto's caves from SoulSilver's own floors: every stair is a passage to its real far end; walk each one
 import json as _json_j
-_tm_j = _json_j.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_j = _json_j.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _walked_j = []
 for _kj, _camej in (("UNION_CAVE", "JOHTO_ROUTE_32"), ("SLOWPOKE_WELL", "AZALEA_TOWN"), ("WHIRL_ISLANDS", "JOHTO_ROUTE_41"),
                      ("BURNED_TOWER", "ECRUTEAK_CITY"), ("SPROUT_TOWER", "VIOLET_CITY"),
@@ -703,7 +703,7 @@ check(all(not v[2] for v in _jr.values()) and all(_jr[k][1] for k in _jr if k no
       f"Johto's building insides: {sum(v[0] for v in _jr.values())} rooms walked in twelve places (in by the door, up every stair, out below the door); each of the eight Gyms has its Leader inside {[(k, v[2]) for k, v in _jr.items() if v[2]]}")
 # the Silver League plateau (11-22, Jordan: "make it like SoulSilver's own"): SoulSilver's Indigo Plateau (zone T10), its League walked
 import json as _json_s
-_tm_s = _json_s.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_s = _json_s.load(open("assets/data/town_maps.json", encoding="utf-8"))
 g.walk_town_pos = None; g.walk_town_room = None
 story.current_area_key, story.last_area_key = "SILVER_LEAGUE_PLATEAU", "JOHTO_VICTORY_ROAD"
 _sl = _CS(g); g.change_state(_sl); _tap_through(_sl)
@@ -985,7 +985,7 @@ _pl_opt = _pl._travel_option("JOHTO_VICTORY_ROAD") if hasattr(_pl, "_travel_opti
 check("JOHTO_VICTORY_ROAD" in set(getattr(_pl, "exits", {}).values()) and _pl_opt is not None and _pl._shown(_pl_opt),
       "the Silver League Plateau: its exit down to Victory Road lets you leave")
 g.walk_town_pos = g.walk_town_room = None
-_tm_all = g.loader.town_maps if hasattr(g.loader, "town_maps") else __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_all = g.loader.town_maps if hasattr(g.loader, "town_maps") else __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
 check(_tm_all["CIANWOOD_CITY"].get("smash_wild") is True,
       "Cianwood's rocks hide Pokemon too (its map's smash_wild: walk_town breaks them one at a time; check town_smash)")
 check(all(n and got and got <= want and gone for n, got, want, gone in _sm.values()),

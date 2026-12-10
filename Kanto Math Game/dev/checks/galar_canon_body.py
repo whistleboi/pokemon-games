@@ -36,9 +36,9 @@ SH = json.load(open(_canon, encoding="utf-8")) if os.path.isfile(_canon) else {"
 _dp = os.path.join(_tools, "swcanon_decisions.json")
 AGREED = json.load(open(_dp, encoding="utf-8")) if os.path.isfile(_dp) else {}
 GEO = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8"))
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 P = g.loader.area_data["STORY_PROGRESSION"]
-SD = json.load(open("assets/species_data.json", encoding="utf-8"))
+SD = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 BASE = {int(k): int(v["form_of"]) for k, v in SD.items() if k.isdigit() and isinstance(v, dict) and v.get("form_of")}
 _src = open("dev/builders/town_maps/galar.py", encoding="utf-8").read()
 KEYS = ast.literal_eval(re.search(r"\nKEYS = (\{.*?\})", _src, re.S).group(1))   # (geo place -> our map key)

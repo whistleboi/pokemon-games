@@ -1,7 +1,7 @@
 """Headless smoke test: new game in every region, start sequence, then visit every area/gym in that region.
 python -X utf8 dev/checks/smoke_regions.py <game folder> [REGION ...]   (run_all.sh runs it)
 
-Rewritten 11-23: a region whose start is a walked map (its town in assets/town_maps.json: Kanto, Johto, Orange, Hoenn,
+Rewritten 11-23: a region whose start is a walked map (its town in assets/data/town_maps.json: Kanto, Johto, Orange, Hoenn,
 Orre, Sinnoh, Unova) has its own checks for the opening - kantostart, johto_playthrough, orange_playthrough, hoennstart,
 orre_b1, sinnohstart, unovastart - so here it skips the old menu-era opening (the scripted Oak/Elm/rival flow it no longer
 has) and gets a plain fresh start instead: that region's save, its first starter at Lv 20. Every region then gets the
@@ -56,7 +56,7 @@ def attempt(label, fn):
 
 
 import json as _json  # noqa: E402
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 WALKED = set(_tm.get("maps", _tm))   # (places with a walked map: a region starting on one has its own opening checks)
 
 

@@ -1,19 +1,19 @@
 """Hoenn seen from high above, for Soaring in the Sky (Jordan, 11-14): the ground that scrolls under Latios / Latias.
 
-Made from the game's own Hoenn map picture (assets/region_maps/hoenn.png, 480 x 320): each pixel is sorted into sea,
+Made from the game's own Hoenn map picture (assets/graphics/region_maps/hoenn.png, 480 x 320): each pixel is sorted into sea,
 shallows, grass, forest, mountain or sand; the route lines and town markers drawn over it are filled in from what is
 around them; then it is drawn again in our style, four times the size (smooth pixel edges: pygame's scale2x twice),
 with surf along the coasts, darker deep water, tree clumps and ridges. A band of open sea is added above and below so
 the flight can loop north without a seam.
-    python dev/builders/make_soaring_ground.py      (from the game folder; writes assets/soaring/hoenn_ground.png)
+    python dev/builders/make_soaring_ground.py      (from the game folder; writes assets/graphics/soaring/hoenn_ground.png)
 """
 import os
 import random
 
 import pygame
 
-SRC = os.path.join("assets", "region_maps", "hoenn.png")
-OUT = os.path.join("assets", "soaring", "hoenn_ground.png")
+SRC = os.path.join("assets", "graphics", "region_maps", "hoenn.png")
+OUT = os.path.join("assets", "graphics", "soaring", "hoenn_ground.png")
 PAD = 40            # rows of open sea added above and below (map pixels)
 SEA, SHALLOW, GRASS, FOREST, MOUNT, SAND, UNKNOWN, WET = range(8)   # WET: a sea route's line (water under it)
 LOOK = {SEA: (40, 112, 200), SHALLOW: (72, 168, 224), GRASS: (112, 192, 80), FOREST: (64, 148, 64),

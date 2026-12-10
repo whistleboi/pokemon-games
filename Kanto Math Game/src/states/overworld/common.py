@@ -1555,7 +1555,7 @@ def _show_request(game, sr):
     if not want:
         return list(sr.get("none") or ["Show me a Pokémon you've caught some time!"])
     try:
-        names = _json.load(open(_os.path.join("assets", "pokemon_names.json"), encoding="utf-8"))
+        names = _json.load(open(_os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
     except (OSError, ValueError):
         names = {}
     mon = str(names.get(str(want), want)).title()
@@ -1574,7 +1574,7 @@ def _tutor_price(game, move):
     moves $1500, up to 70 power $2000, fixed-damage moves (Seismic Toss) $2500, up to 90 $3000, up to 120 $4000, stronger $6000."""
     try:
         import json as _json, os as _os
-        d = _json.load(open(_os.path.join("assets", "moves.json"), encoding="utf-8")).get(move) or {}
+        d = _json.load(open(_os.path.join("assets", "data", "moves.json"), encoding="utf-8")).get(move) or {}
     except (OSError, ValueError):
         d = {}
     power = int(d.get("power") or 0)
@@ -1721,7 +1721,7 @@ def _tutor_candidates(game, tu, ev):
     from src.pokemon import moves as _mv
     story = game.story_manager
     try:
-        _all = _json.load(open(_os.path.join("assets", "tm_learners.json"), encoding="utf-8"))   # (its "like" move's list and its
+        _all = _json.load(open(_os.path.join("assets", "data", "tm_learners.json"), encoding="utf-8"))   # (its "like" move's list and its
         learners = set(_all.get(tu.get("like") or tu["move"], [])) | set(_all.get(tu["move"], []))   #  own: 12-06, build_tutor_learners)
     except (OSError, ValueError):
         learners = set()

@@ -28,7 +28,7 @@ s, n = mk(SHADOW[152]), mk(152)   # (Shadow Chikorita: a first stage made by sha
 b_, s_ = n.base_stats, s.base_stats
 check(s.form == "shadow" and s_["ATTACK"] == b_["DEFENSE"] and s_["SPECIAL-ATTACK"] == b_["SPECIAL-DEFENSE"],
       f"a new first stage (Shadow Chikorita {SHADOW[152]}) has the reverse stats")
-check(os.path.exists(f"assets/sprites/pokemon/{SHADOW[152]}.png"), "...and its purple battle sprite")
+check(os.path.exists(f"assets/graphics/sprites/pokemon/{SHADOW[152]}.png"), "...and its purple battle sprite")
 
 print("2) Breeding: a Shadow mother's Egg hatches a Shadow baby")
 mom, dad = mk(SHADOW[296]), mk(297)   # (Shadow Makuhita, Hariyama)
@@ -43,7 +43,7 @@ SH.make_shadow(g, baby)
 check(SH.is_shadow(g, baby) and baby.shadow["gauge"] > 0 and not SH.is_open(baby), "a hatched Shadow has its heart shut (the hatch gives it a gauge)")
 
 print("3) Following you: a purple sheet of its own")
-missing = [d for d in SHADOW if not os.path.exists(f"assets/dungeon/followers/{d}_shadow.png")]
+missing = [d for d in SHADOW if not os.path.exists(f"assets/graphics/dungeon/followers/{d}_shadow.png")]
 check(not missing, f"every Shadow species has a follower sheet ({len(SHADOW)}; missing {missing[:6]})")
 check(follower_names(g, mk(SHADOW[248]))[0] == "248_shadow", f"a Shadow Tyranitar walks as 248_shadow ({follower_names(g, mk(SHADOW[248]))[:2]})")
 
@@ -61,8 +61,8 @@ if f:
     forms.revert_form(ty)
     check(ty.form == "shadow", "after battle it's a Shadow Tyranitar again")
 art = [d for d in SHADOW for f_ in (forms.forms_for(g.assets, d) or []) if f_.get("form") != "primal"
-       and os.path.exists(f"assets/sprites/pokemon/mega/{f_['sprite']}")   # (a Mega with art at all: the newest have none yet)
-       and not os.path.exists(f"assets/sprites/pokemon/mega/{d}_shadow_{f_['form']}.png")]
+       and os.path.exists(f"assets/graphics/sprites/pokemon/mega/{f_['sprite']}")   # (a Mega with art at all: the newest have none yet)
+       and not os.path.exists(f"assets/graphics/sprites/pokemon/mega/{d}_shadow_{f_['form']}.png")]
 check(not art, f"every Shadow line's Mega with art has a purple battle sprite (missing {art[:6]})")
 
 print("5) TMs and abilities: as its species")

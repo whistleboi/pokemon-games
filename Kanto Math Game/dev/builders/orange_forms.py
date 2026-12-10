@@ -17,8 +17,8 @@ import pygame  # noqa: E402
 sys.path.insert(0, sys.argv[1])
 from textjson import TextJSON  # noqa: E402
 
-names = json.load(open("assets/pokemon_names.json", encoding="utf-8"))
-SP = "assets/sprites/pokemon"
+names = json.load(open("assets/data/pokemon_names.json", encoding="utf-8"))
+SP = "assets/graphics/sprites/pokemon"
 
 # ---- Pinkan: every line seen on Pinkan Island (In the Pink), smart IDs 9101-9136 in dex order.
 from orange_special import PINKAN  # noqa: E402
@@ -107,11 +107,11 @@ pts = [(15, 3), (25, 11), (21, 26), (9, 26), (5, 11)]
 pygame.draw.polygon(gem, (40, 70, 110), pts)
 pygame.draw.polygon(gem, (170, 225, 255), [(15, 5), (23, 11), (20, 24), (10, 24), (7, 11)])
 pygame.draw.polygon(gem, (235, 250, 255), [(15, 6), (19, 11), (15, 15), (11, 11)])
-pygame.image.save(gem, "assets/sprites/items/crystal-stone.png")
+pygame.image.save(gem, "assets/graphics/sprites/items/crystal-stone.png")
 print("sprites:", made)
 
 # ---------------------------------------------------------------- orange_area_data.json
-p = "assets/orange_area_data.json"
+p = "assets/data/orange_area_data.json"
 d = json.load(open(p, encoding="utf-8-sig"))
 fm = d["FORM_MAP"]
 for sid, base in PINKAN.items():
@@ -153,7 +153,7 @@ with open(p, "w", encoding="utf-8", newline="") as f:
     f.write(json.dumps(d, indent=2, ensure_ascii=False))
 
 # ---------------------------------------------------------------- pokemon_evolutions.json (hand-formatted)
-p = "assets/pokemon_evolutions.json"
+p = "assets/data/pokemon_evolutions.json"
 s = open(p, encoding="utf-8", newline="").read()
 s = s.replace('"ONIX": ["STEELIX"],', '"ONIX": ["STEELIX", "ONIX_CRYSTAL"],')
 evo = json.loads(s)
@@ -181,9 +181,9 @@ json.loads(s)
 open(p, "w", encoding="utf-8", newline="").write(s)
 
 # ---------------------------------------------------------------- Crystal Onix: stats, types, moves
-p = "assets/pokemon_movesets.json"
+p = "assets/data/pokemon_movesets.json"
 ms = json.load(open(p, encoding="utf-8"))
-moves = json.load(open("assets/moves.json", encoding="utf-8"))
+moves = json.load(open("assets/data/moves.json", encoding="utf-8"))
 onix = ms["95"]
 entry = dict(onix, name="CRYSTAL ONIX", types=["ROCK", "ICE"], stats=CRYSTAL_STATS)
 mv = []
@@ -196,7 +196,7 @@ entry["moves"] = mv
 ms["95_crystal"] = entry
 with open(p, "w", encoding="utf-8", newline="") as f:
     f.write(json.dumps(ms, indent=2, separators=(",", ": "), ensure_ascii=False))
-p = "assets/pokemon_levels.json"
+p = "assets/data/pokemon_levels.json"
 lv = json.load(open(p, encoding="utf-8"))
 lv["learnsets"][str(CRYSTAL_ONIX)] = [[l, m] for l, m in CRYSTAL_LEVEL_UP if m in moves]
 raw = open(p, encoding="utf-8", newline="").read()

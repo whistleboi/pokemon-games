@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-DATA = os.path.join("assets", "hoenn_area_data.json")
+DATA = os.path.join("assets", "data", "hoenn_area_data.json")
 # a page for an area whose name differs; the Safari Zone's areas by its page's parts
 PAGE = {"HOENN_VICTORY_ROAD": "Victory Road (Hoenn)", "HOENN_MAGMA_HIDEOUT": "Team Magma Hideout",
         "HOENN_ABANDONED_SHIP": "Sea Mauville", "HOENN_SAFARI_ZONE": "Hoenn Safari Zone"}
@@ -102,9 +102,9 @@ def set_field(text, area, field, value):
 
 def main(rows_path):
     pages = json.load(open(rows_path, encoding="utf-8"))
-    names = {norm(v): int(k) for k, v in json.load(open(os.path.join("assets", "pokemon_names.json"), encoding="utf-8")).items()
+    names = {norm(v): int(k) for k, v in json.load(open(os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8")).items()
              if int(k) <= 1025}
-    names.update({norm(v).replace("-", ""): int(k) for k, v in json.load(open(os.path.join("assets", "pokemon_names.json"),
+    names.update({norm(v).replace("-", ""): int(k) for k, v in json.load(open(os.path.join("assets", "data", "pokemon_names.json"),
                                                                                  encoding="utf-8")).items() if int(k) <= 1025})
     data = json.load(open(DATA, encoding="utf-8"))
     text = open(DATA, "rb").read().decode("utf-8")

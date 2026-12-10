@@ -6,7 +6,7 @@
 #   2. every Gym: walked into, its Leader's game won, then the Leader fought turn by turn: the badge and the Leader's own TM
 #   3. the Elite Four and Steven, room by room
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
-#   5. Emerald's own music (assets/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
+#   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
 import json, os, copy, glob
@@ -253,10 +253,10 @@ check(len(_rm) == 5 and all(_match) and not any(str(r[0]).endswith("(UNFINISHED)
       f"the League rematch: all five fought again with ORAS's rematch teams, every Pokemon at least Lv 70 (Jordan's League rematch rule) "
       f"({[(r[0], r[1]) for r in _rm]}; as the data: {_match})")
 
-print("\n5) Emerald's own music (assets/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
-_mt = json.load(open("assets/music/hoenn/music.json", encoding="utf-8"))
+print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
+_mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))
 _names = {v for v in list(_mt["areas"].values()) + list(_mt["rooms"].values()) + list(_mt["kinds"].values()) if isinstance(v, str)}
-_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "music", "hoenn", n + ".ogg")))
+_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "audio", "music", "hoenn", n + ".ogg")))
 check(not _missing and len(_mt["areas"]) >= 80, f"every track named is there ({len(_names)} tracks, {len(_mt['areas'])} places; missing {_missing})")
 _m = g.music
 story.current_area_key = "LITTLEROOT_TOWN"

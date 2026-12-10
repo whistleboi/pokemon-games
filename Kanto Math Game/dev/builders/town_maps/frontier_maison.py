@@ -17,7 +17,7 @@ Nita; 5 wins the first time, 10 after), the corridor leads to the battle room, w
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TILES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "assets", "tiles")
+TILES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "assets", "graphics", "tiles")
 KEY = "HOENN_BATTLE_FRONTIER"
 AT = (77, 48)            # (the tent's top-left tile on the Frontier: 5 x 5, its door at the bottom's middle)
 DOOR = (AT[0] + 2, AT[1] + 4)

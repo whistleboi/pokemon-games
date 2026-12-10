@@ -17,7 +17,7 @@ import json as _json
 import os as _os
 
 _REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
-_LV = _json.load(open(_os.path.join(_REPO, "assets", "pokemon_levels.json"), encoding="utf-8"))
+_LV = _json.load(open(_os.path.join(_REPO, "assets", "data", "pokemon_levels.json"), encoding="utf-8"))
 MIN = {int(k): v for k, v in _LV["min_level"].items()}
 LEARN = {int(k): v for k, v in _LV["learnsets"].items()}
 PREV = {}
@@ -25,7 +25,7 @@ for _pair in _LV["pairs"]:
     _a, _b = (int(x) for x in _pair.split(">"))
     PREV.setdefault(_b, _a)
 _TM = {}
-for _m, _who in _json.load(open(_os.path.join(_REPO, "assets", "tm_learners.json"), encoding="utf-8")).items():
+for _m, _who in _json.load(open(_os.path.join(_REPO, "assets", "data", "tm_learners.json"), encoding="utf-8")).items():
     for _p in _who:
         _TM.setdefault(int(_p), set()).add(_m)
 

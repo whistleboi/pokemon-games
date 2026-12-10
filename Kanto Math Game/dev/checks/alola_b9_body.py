@@ -22,9 +22,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 PLACES = ("ALOLA_ROUTE_15", "ALOLA_ROUTE_16", "ULAULA_MEADOW", "ALOLA_ROUTE_17", "PO_TOWN")
 
@@ -42,7 +42,7 @@ for key in PLACES:
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key), f"{key}: field set {_geo[key]['world']}, its scene")
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key), f"{key}: field set {_geo[key]['world']}, its scene")
 P = _tm["PO_TOWN"]
 SHADY = {"shady", "shady_n", "shady_e", "shady_w", "shady_nw", "shady_2f", "shady_nw2", "shady_w2", "shady_sw2", "shady_boss", "roof"}
 check(SHADY | {"center"} <= set(P.get("rooms", {})), f"Po Town: the Shady House's eleven rooms and roof, the Center ({len(P['rooms'])})")
@@ -148,7 +148,7 @@ for key, sid in (("ALOLA_ROUTE_16", "559"), ("ALOLA_ROUTE_17", "22"), ("ULAULA_M
 # model (the scene re-exported without them, so a smashed one is gone)
 _rk = [b for b in _r15.get("barred", []) if str(b.get("look", "")).startswith("prop:sm_r15_rock_")]
 check(len(_rk) == 12 and all(b["until"]["condition"] == ["al_ride_sharpedo"] for b in _rk)
-      and all(_os.path.exists("assets/b2_3d/prop_%s.npz" % b["look"][5:]) for b in _rk)
+      and all(_os.path.exists("assets/3d/unova/prop_%s.npz" % b["look"][5:]) for b in _rk)
       and all(_r15["art"][b["tiles"][0][1]][b["tiles"][0][0]] == "o" for b in _rk),
       "Route 15: twelve sea rocks on the water, barred till Sharpedo Jet, each Ultra Moon's own model")
 story.inventory["LAPRAS_PADDLE"] = 1
@@ -160,7 +160,7 @@ _st = town("ALOLA_ROUTE_15", (59, 34), None, face=(0, -1))
 check(_held and (59, 32) not in _st.barred and _st._open((79, 86)),
       "a sea rock stops you till Sharpedo Jet; then it's smashed, the channel past the south islands open")
 
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
-check(_mu["areas"].get("PO_TOWN") == "nj_t03" and _os.path.exists("assets/music/alola/nj_t03.ogg")
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
+check(_mu["areas"].get("PO_TOWN") == "nj_t03" and _os.path.exists("assets/audio/music/alola/nj_t03.ogg")
       and _mu["areas"].get("ULAULA_MEADOW") == "nj_r_05", "Po Town's own track; the routes' and meadow's")
 print(f"\n##### {len(fails)} failures")

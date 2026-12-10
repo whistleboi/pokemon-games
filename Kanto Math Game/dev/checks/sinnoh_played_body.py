@@ -95,7 +95,7 @@ def talk_to(st, spot):
     return None
 
 
-_TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def tm_moves():
@@ -167,7 +167,7 @@ for _p in [os.path.join(_main, "game_data_1.json.bak"), os.path.join(_main, "gam
         check(ok and is_map(st) and story.current_area_key == "TWINLEAF_TOWN" and story.player_team,
               f"{os.path.basename(_p)}: loads (saved in {_was}) and, home in Twinleaf, stands on the walked map ({story.current_area_key}, {type(st).__name__}, {len(story.player_team)} in Sinnoh's party, Sinnoh badges {story.badges.get('SINNOH')})")
         exec(open("dev/checks/reach_lib.py", encoding="utf-8").read())
-        _tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+        _tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
         _keys = {k for k, v in AREAS.items() if str(v.get("region", "")).upper() == "SINNOH" and k in _tmj}
         _had = {k[8:] for k, v in story.story_flags.items() if k.startswith("visited_") and v and k[8:] in _keys}
         _seen, _gyms = reach("TWINLEAF_TOWN")

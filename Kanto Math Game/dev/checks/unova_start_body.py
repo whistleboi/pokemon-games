@@ -72,7 +72,7 @@ story.player_team = []
 story.starting_region = "UNOVA"
 story.badges["UNOVA"] = []
 story.inventory.pop("TOWN_MAP", None)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 print("1) the map: Aspertia City from Black 2's own layout, through RPG Maker XP")
 a = _tm.get("ASPERTIA_CITY") or {}

@@ -1,6 +1,6 @@
 """Pixel-art backdrops for the Gym minigames (Jordan, 11-06): in place of the dark screen behind the
 ones that play over their background, each gets a scene of its own, painted in code in the style of
-assets/backgrounds/starter_bg.png (DS-style pixel art: a few shades a colour, clustered leaves,
+assets/graphics/backgrounds/starter_bg.png (DS-style pixel art: a few shades a colour, clustered leaves,
 light from the top left, a little dithering), and alive: clouds drift, grass sways, leaves fall,
 embers rise, lights sweep, stars twinkle, and a runner's scenery scrolls past at its own speed.
 

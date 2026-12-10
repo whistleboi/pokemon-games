@@ -9,7 +9,7 @@ import sys
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 CELL = 64
 
 

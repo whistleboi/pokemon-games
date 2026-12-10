@@ -20,16 +20,16 @@ story.starting_region = "ALOLA"
 flags = story.story_flags
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 print("2) the whole Alola dex")
 _RS = A["REGION_START"]["ALOLA"]
 DEX = list(range(_RS["dex_range"][0], _RS["dex_range"][1] + 1)) + list(_RS.get("dex_extra") or [])   # (Gen 7's own + the Alolan forms)
-EV = json.load(open("assets/pokemon_evolutions.json", encoding="utf-8"))
+EV = json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8"))
 N2I = dict(g.name_to_id)
 I2N = {v: k for k, v in N2I.items()}
-I2N.update({int(k): v.upper() for k, v in json.load(open("assets/pokemon_names.json", encoding="utf-8")).items() if k.isdigit()})   # (the evolution file's own names: TYPE-NULL, not the name map's "TYPE")
+I2N.update({int(k): v.upper() for k, v in json.load(open("assets/data/pokemon_names.json", encoding="utf-8")).items() if k.isdigit()})   # (the evolution file's own names: TYPE-NULL, not the name map's "TYPE")
 have = set()
 
 
@@ -85,7 +85,7 @@ while changed:   # (evolutions forward; hatching back: the Day Care)
     for name, nxts in EV.items():
         if N2I.get(name) and N2I[name] not in have and any(N2I.get(x) in have for x in nxts or []):
             have.add(N2I[name]); changed = True
-SD = json.load(open("assets/species_data.json", encoding="utf-8"))
+SD = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 FORM = {}   # (base species -> its Alolan form: species_data's form_of, Alola's 2001-2020)
 for k, v in SD.items():
     if k.isdigit() and 2001 <= int(k) <= 2020 and isinstance(v, dict) and v.get("form_of"):

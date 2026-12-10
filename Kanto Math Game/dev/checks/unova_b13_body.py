@@ -23,8 +23,8 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET", "LE
 for k in ("beat_unova_champion", "b2_hall_of_fame", "move_offer_unova", "visited_ASPERTIA_CITY", "visited_CASTELIA_CITY"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 
@@ -203,12 +203,12 @@ from src.world import wild_tables as _wt
 from src.pokemon import breeding as _br
 check(prog["FORM_MAP"].get("5010", {}).get("id") == 550 and prog["FORM_MAP"]["5010"]["form"] == "blue_striped",
       "Unova's FORM_MAP 5010: Basculin's Blue-Striped Form")
-_sd = json.load(open("assets/species_data.json", encoding="utf-8"))["5010"]
+_sd = json.load(open("assets/data/species_data.json", encoding="utf-8"))["5010"]
 check(_sd["abilities"][0] == "ROCKHEAD" and _sd["form_of"] == 550, "its ability: Rock Head where the Red-Striped has Reckless")
 import os as _os
-_files = ["assets/sprites/pokemon/5010.png", "assets/sprites/pokemon/back/5010.png", "assets/sprites/pokemon/shiny/5010.png",
-          "assets/sprites/pokemon/back/shiny/5010.png", "assets/dungeon/followers/5010.png", "assets/dungeon/followers/shiny/5010.png",
-          "assets/sprites/icons/5010.png"]
+_files = ["assets/graphics/sprites/pokemon/5010.png", "assets/graphics/sprites/pokemon/back/5010.png", "assets/graphics/sprites/pokemon/shiny/5010.png",
+          "assets/graphics/sprites/pokemon/back/shiny/5010.png", "assets/graphics/dungeon/followers/5010.png", "assets/graphics/dungeon/followers/shiny/5010.png",
+          "assets/graphics/sprites/icons/5010.png"]
 check(all(_os.path.isfile(f) for f in _files), "its battle, follower and icon pictures (dev/builders/basculin_blue.py)")
 _area = {"wild_tables": {"ALL": {"surf": [[550, 1, 100, 20, 20]], "fish": [[550, 0, 100, 20, 20]]}}}
 check(_wt.pick(_area, "surf", _rnd.Random(1))[0] == 5010 and _wt.pick(_area, "fish", _rnd.Random(1))[0] == 550,
@@ -222,8 +222,8 @@ check(_br.egg_species(g, _bb) == 5010, "its Egg hatches a Blue-Striped Basculin"
 from src.pokemon import abilities as _ab
 check(_bb.types == ["WATER"] and _bb.base_stats.get("ATTACK") == 92, f"a Water type with Basculin's stats ({_bb.types}, {_bb.base_stats.get('ATTACK')})")
 check(_ab.key_for(g, _bb.id, 0) == "ROCKHEAD", f"its first ability is Rock Head ({_ab.key_for(g, _bb.id, 0)})")
-_red = open("assets/sprites/pokemon/550.png", "rb").read()
-check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/sprites/pokemon/back/5010.png", "rb").read(),
+_red = open("assets/graphics/sprites/pokemon/550.png", "rb").read()
+check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/graphics/sprites/pokemon/back/5010.png", "rb").read(),
       "drawn in its blue stripes (its own front and back)")
 
 print("12) roadmap: a battle played turn by turn (the suites end battles as won): Route 4's Policeman Neagle, Black 2's own moves")
@@ -308,7 +308,7 @@ check(_am is not None and _am.level == 40 and getattr(_am, "held_item", None) ==
       and str(getattr(_am, "nickname", "")) == "Ambidexter" and _am.ivs.get("SPEED") == 31,
       f"Accumula: an Excadrill (Lv 33) for Ambidexter the Ambipom - Lv 40, a Sitrus Berry, perfect Speed, as Black 2 "
       f"({_am and (_am.level, getattr(_am, 'held_item', None), getattr(_am, 'nickname', None), _am.ivs.get('SPEED'))})")
-_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmb = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _nac = json.dumps(_tmb["PAST_NACRENE_CITY"]["rooms"]["house_se"])
 check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _nac,
       "two years ago: Nacrene's Cottonee / Petilil trade (White's zone 23 person 1) by your version")
@@ -485,7 +485,7 @@ finally:
     flags["unova_version"] = "BLACK_2"
 
 print("19) the cleanup card (clean-unova-encyclopedia-parts-12-21, 12-01): flags, legends, menu leftovers, the past")
-_raw = open("assets/unova_area_data.json", encoding="utf-8").read()
+_raw = open("assets/data/unova_area_data.json", encoding="utf-8").read()
 _MS = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
 check('"beat_alder"' not in _raw and "bw_keepsake" not in _raw, "no beat_alder (BW's menu Alder) and no BW keepsake Gyms left")
 check(not ({"unova_s1", "unova_s12", "unova_s13", "unova_s14", "unova_s16"} & set(_MS)),
@@ -524,7 +524,7 @@ check(all(SP[k].get("phenomena") == "dust" for k in _caves), f"every cave's rust
 check(sum(r.count('"') for r in tmaps["UNOVA_ROUTE_7"]["art"]) > 400 and sum(r.count('"') for r in tmaps["PAST_UNOVA_ROUTE_7"]["art"]) > 400,
       "Route 7's tall grass is on its map, today and two years ago (Black 2's behaviours 0x08 / 0x09)")
 check(SP["TWIST_MOUNTAIN_MIDDLE"].get("wild_tables") and SP["PAST_TWIST_MOUNTAIN_MIDDLE"].get("wild_tables"), "Twist Mountain's middle floor has wild Pokemon")
-_lv = json.load(open("assets/area_levels.json", encoding="utf-8"))
+_lv = json.load(open("assets/data/area_levels.json", encoding="utf-8"))
 check(_lv["SEASIDE_CAVE_B1F"] >= 35 and _lv["MARINE_TUBE"] >= 35 and _lv["TWIST_MOUNTAIN_MIDDLE"] >= 50, "area levels fit their places")
 _ju = next(c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if c.get("text") == "Professor Juniper")
 check("flag" not in _ju["event"]["then"] and "unova_past" in _ju["event"]["then"].get("also_flags", []),

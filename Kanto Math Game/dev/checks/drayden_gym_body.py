@@ -1,6 +1,6 @@
 # Drayden's Gym stacked up the wall (11-30, Jordan: "Rebuild levels stacked"): Black 2's white dragon behind the four
 # levels and a black dragon head under each lift pad that carries you to the far pad's level
-# (kanto_handoff/unova_map_tools/drayden_gym.py -> assets/b2_3d/121.npz + prop_121_head.npz; src/world/drayden_gym.py).
+# (kanto_handoff/unova_map_tools/drayden_gym.py -> assets/3d/unova/121.npz + prop_121_head.npz; src/world/drayden_gym.py).
 #   bash dev/checks/run.sh drayden_gym
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 import os as _os
@@ -10,8 +10,8 @@ from src.dungeon import live3d as _l3
 from src.world import drayden_gym as _dg
 
 print("1) the files")
-check(_os.path.isfile("assets/b2_3d/121.npz") and _os.path.isfile("assets/b2_3d/prop_121_head.npz"), "the Gym's scene and the black head")
-_z = _np.load("assets/b2_3d/121.npz")
+check(_os.path.isfile("assets/3d/unova/121.npz") and _os.path.isfile("assets/3d/unova/prop_121_head.npz"), "the Gym's scene and the black head")
+_z = _np.load("assets/3d/unova/121.npz")
 _tall = max(float(_z[k][:, 1].max()) for k in _z.files if k.startswith("v"))
 check(_tall > 50, f"the white dragon stands up the wall ({_tall:.0f} tiles high)")
 

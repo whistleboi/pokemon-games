@@ -34,7 +34,7 @@ flags = story.story_flags
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True, "lysandre_labs_cleared": True,
               "za_started": True, "za_starter": 152, "za_mm10": True, "za_mm26": True})   # (14a done; 14b's end by hand)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 
 
@@ -75,10 +75,10 @@ def enter(area, room, at=None):
 
 
 print("1) the Journal")
-ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+ms = {m["id"]: m for m in json.load(open("assets/data/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = [k for k in ("kalos_za%d" % i for i in range(50, 80))]
 check(all(k in ms for k in za), f"missions kalos_za50-79 ({sum(k in ms for k in za)} of 30)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
+qb = json.load(open("assets/data/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 arcs = [a["title"] for a in qb]
 check(arcs.index("Rank B") > arcs.index("The Rogue Megas") and {"The Last Rogue Megas", "The Truth of Ange", "Operation Protect Lumiose"} <= set(arcs),
       "Quest Book arcs after The Rogue Megas")

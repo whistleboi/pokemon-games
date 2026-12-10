@@ -1,0 +1,345 @@
+{
+ "_about": "Hisui's soundtrack: Legends: Arceus's own field music, each area's own switch's piece (a field area: its DAY theme and, by the clock, PLA's night theme), converted by kanto_handoff/hisui_rom_tools/plamusic.py; dev/builders/hisui_music.py (src/core/music.py region_track reads this).",
+ "areas": {
+  "AIPOM_HILL": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ANCIENT_QUARRY": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ANCIENT_RETREAT": "ha_fi_area06",
+  "ARENAS_APPROACH": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ASPIRATION_HILL": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "AVALANCHE_SLOPES": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "AVALUGGS_LEGACY": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "BATHERS_LAGOON": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "BOLDEROLL_SLOPE": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "BONECHILL_CAVE": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "BONECHILL_WASTES": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CASTAWAY_SHORE": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CELESTICA_RUINS": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CELESTICA_TRAIL": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CLAMBERCLAW_CLIFFS": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CLOUDPOOL_RIDGE": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "CREVASSE_PASSAGE": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "DEADWOOD_HAUNT": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "DEERTRACK_HEIGHTS": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "DEERTRACK_PATH": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "DIAMOND_SETTLEMENT": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "DRONING_MEADOW": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "FABLED_SPRING": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "FIRESPIT_ISLAND": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "FLOARO_GARDENS": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GAPEJAW_BOG": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GINKGO_LANDING": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GLACIER_TERRACE": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GOLDEN_LOWLANDS": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GRANDTREE_ARENA": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "GRUELING_GROVE": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HEARTS_CRAG": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HIBERNAL_CAVE": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HISUI_ACUITY_CAVERN": "ha_fi_area01_s01",
+  "HISUI_JUBILIFE": "ha_fi_area00",
+  "HISUI_LAKE_ACUITY": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HISUI_LAKE_VALOR": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HISUI_LAKE_VERITY": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HISUI_SOLACEON_RUINS": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HISUI_TURNBACK_CAVE": "ha_fi_area03_s02",
+  "HISUI_VALOR_CAVERN": "ha_fi_area01_s01",
+  "HISUI_VERITY_CAVERN": "ha_fi_area01_s01",
+  "HISUI_WAYWARD_CAVE": "ha_fi_area04_s02",
+  "HOLM_OF_TRIALS": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "HORSESHOE_PLAINS": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICEBOUND_FALLS": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICEPEAK_ARENA": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICEPEAK_CAMP": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICEPEAK_CAVERN": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICE_COLUMN_CHAMBER": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ICE_ROCK": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "ISLESPY_SHORE": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "LAVA_DOME_SANCTUM": "ha_fi_area03_r08",
+  "LUNKERS_LAIR": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "MOONVIEW_ARENA": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "NATURES_PANTRY": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "OBSIDIAN_FALLS": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "OREBURROW_TUNNEL": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "PEARL_SETTLEMENT": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "PRELUDE_BEACH": "ha_fi_area00",
+  "RAMANAS_ISLAND": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SACRED_PLAZA": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SANDGEM_FLATS": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SANDGEM_FLATS_SOUTH": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SANDS_REACH": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SCARLET_BOG": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SEAGRASS_HAVEN": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SEASIDE_HOLLOW": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SECRET_HOLLOW": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SLUDGE_MOUND": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SNOWPOINT_TEMPLE_1F": "ha_fi_area05_s01",
+  "SNOWPOINT_TEMPLE_2F": "ha_fi_area05_s01",
+  "SNOWPOINT_TEMPLE_B1": "ha_fi_area05_s01",
+  "SNOWPOINT_TEMPLE_B2": "ha_fi_area05_s01",
+  "SNOWPOINT_TEMPLE_TOP": "ha_fi_area05_s01",
+  "SOLACEON_RUINS_INSIDE": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SONOROUS_PATH": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "SPRING_PATH": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "STONE_PORTAL": "ha_fi_area04_r16",
+  "TEMPLE_OF_SINNOH": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "TEMPLE_OF_SINNOH_SKY": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "TEMPLE_STAIRWAY": "ha_fi_area04_s01",
+  "TEMPLE_STAIRWAY_TOP": "ha_fi_area04_s01",
+  "THE_HEARTWOOD": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "THE_HEARTWOOD_NORTH": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "TOMBOLO_WALK": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "TRANQUILITY_COVE": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "TRANQUILITY_COVE_WEST": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "URSAS_RING": {
+   "DAY": "ha_fi_area02_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "VEILSTONE_CAPE": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "WAYWARD_WOOD": {
+   "DAY": "ha_fi_area04_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "WHITEOUT_VALLEY": {
+   "DAY": "ha_fi_area05_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "WINDBREAK_STAND": {
+   "DAY": "ha_fi_area03_day",
+   "NIGHT": "ha_fi_cmn_night"
+  },
+  "WINDSWEPT_RUN": {
+   "DAY": "ha_fi_area01_day",
+   "NIGHT": "ha_fi_cmn_night"
+  }
+ },
+ "rooms": {
+  "HISUI_JUBILIFE:hall_1f": "ha_fi_area00_s01",
+  "HISUI_JUBILIFE:hall_b1": "ha_fi_area00_s01",
+  "HISUI_JUBILIFE:hall_2f": "ha_fi_area00_s01",
+  "HISUI_JUBILIFE:hall_3f": "ha_fi_area00_s01",
+  "DIAMOND_SETTLEMENT:tent": "ha_fi_area02_r07",
+  "DIAMOND_SETTLEMENT:tent_b": "ha_fi_area02_r07",
+  "DIAMOND_SETTLEMENT:tent_c": "ha_fi_area02_r07",
+  "SOLACEON_RUINS:tent_a": "ha_fi_area02_r07",
+  "SOLACEON_RUINS:tent_d": "ha_fi_area02_r07",
+  "PEARL_SETTLEMENT:tent": "ha_fi_area02_r07",
+  "PEARL_SETTLEMENT:tent_a": "ha_fi_area02_r07",
+  "PEARL_SETTLEMENT:tent_b": "ha_fi_area02_r07",
+  "PEARL_SETTLEMENT:tent_c": "ha_fi_area02_r07"
+ }
+}

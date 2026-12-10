@@ -1,6 +1,6 @@
 # Celestial Tower's four inside floors opened up for the live camera (12-01, ROADMAP_UNOVA 8a "the Tower's spiral floor"):
 # the camera's side of the round wall cut away, so you look down on the graves and the tan stair climbing round the far side
-# (kanto_handoff/unova_map_tools/celestial_tower.py -> assets/b2_3d/338-341.npz). Black 2's walk grid is flat: you stand on
+# (kanto_handoff/unova_map_tools/celestial_tower.py -> assets/3d/unova/338-341.npz). Black 2's walk grid is flat: you stand on
 # the floor (or the stair's foot), never up on the stair.
 #   bash dev/checks/run.sh celestial_tower
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
@@ -14,7 +14,7 @@ TAN = _np.array((179, 164, 151))
 
 
 def _parts(zone):
-    z = _np.load("assets/b2_3d/%d.npz" % zone)
+    z = _np.load("assets/3d/unova/%d.npz" % zone)
     out = []
     for k in z.files:
         if k[0] == "v" and k[1:].isdigit():

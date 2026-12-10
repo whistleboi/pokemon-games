@@ -16,8 +16,8 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.player_character = "red"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
-_ad = json.load(open("assets/johto_area_data.json", encoding="utf-8")); _area = _ad["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
+_ad = json.load(open("assets/data/johto_area_data.json", encoding="utf-8")); _area = _ad["STORY_PROGRESSION"]
 story.badges = {"JOHTO": ["ZEPHYR"]}
 story.story_flags.update({"received_starter_johto": True, "visited_NEW_BARK_TOWN": True})
 story.balls_left = max(getattr(story, "balls_left", 0), 5)
@@ -839,7 +839,7 @@ if all(w in _aqP for w in _need):
     from src.pokemon import items as _itA
     check(all(_itA.HELD_BOOSTS.get(f"{p}_PLATE") for p in ("FLAME", "IRON", "DRACO")), "...each Plate boosts its type when held (Flame: Fire, Iron: Steel, Draco: Dragon)")
 story.story_flags.clear(); story.story_flags.update(_flA); story.badges.clear(); story.badges.update(_bA); story.inventory.clear(); story.inventory.update(_invA)
-_tm139 = json.load(open("assets/tms.json", encoding="utf-8")).get("TM125") or {}
+_tm139 = json.load(open("assets/data/tms.json", encoding="utf-8")).get("TM125") or {}
 _silver_balls = [o for o in _area["MT_SILVER_CITY"].get("explore_options", []) + _area["MT_SILVER_CITY"].get("route_menu", []) if o.get("found")]
 check(_tm139.get("move") == "FLAMETHROWER" and any("TM125" in json.dumps(o) for o in _silver_balls),
       f"Mt. Silver: TM139 Flamethrower (HGSS TM35) lies outside the Pokemon Center ({[o['text'] for o in _silver_balls]})")
@@ -1126,8 +1126,8 @@ story.player_team = _lteam; story.story_flags.clear(); story.story_flags.update(
 
 print("Found TMs on the maps are drawn as item balls (11-23, Dev Map clean-johto-kanto-tm-figures: their looks were under old TM numbers)")
 import re as _re2
-_fig = (json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig")).get("figures") or {})
-_P = json.load(open("assets/johto_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]   # (Johto's own places)
+_fig = (json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig")).get("figures") or {})
+_P = json.load(open("assets/data/johto_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]   # (Johto's own places)
 _tm_found = [(a, str(o.get("text"))) for a, d in _P.items() for o in (d.get("route_menu") or []) if o.get("found") and _re2.fullmatch(r"TM\d+", str(o.get("text") or ""))]
 _no_look = [f"{a}:{t}" for a, t in _tm_found if (_fig.get(f"{a}:{t}") or {}).get("item") != "POKE_BALL"]
 check(_tm_found and not _no_look, f"{len(_tm_found)} found TMs, each with its item-ball look ({_no_look[:6]})")

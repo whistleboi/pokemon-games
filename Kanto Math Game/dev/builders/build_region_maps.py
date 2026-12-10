@@ -3,8 +3,8 @@ Journeys V18's Essentials town maps (Graphics/Pictures/mapRegionN.png, 480x320):
 0 Kanto, 1 Johto, 2 Hoenn, 3 Sinnoh, 4 Unova, 5 Kalos, 6 Alola, 7 Galar, 8 Sevii, 9 Orange, 10 Orre,
 11 Decolore (Paldea has none: it keeps the world map).
 
-Each map is copied to assets/region_maps/<view>.png and every area of that view gets a point (map
-pixels) in assets/map_points.json under "region_maps":
+Each map is copied to assets/graphics/region_maps/<view>.png and every area of that view gets a point (map
+pixels) in assets/data/map_points.json under "region_maps":
 - Kanto and Johto: Journeys' own points (PBS/townmap.txt), matched to our areas by name;
 - the rest: placed by hand on each map's town squares (ASSIGN below, map pixels).
 Galar's map: Galar (north) and the Crown Tundra (south) on the long landmass, the Isle of Armor on the
@@ -25,7 +25,7 @@ import pygame  # noqa: E402
 
 JOURNEYS = sys.argv[1] if len(sys.argv) > 1 else os.path.join("..", "..", "Pokemon Journeys V18")
 PICS = os.path.join(JOURNEYS, "Graphics", "Pictures")
-OUT = os.path.join("assets", "region_maps")
+OUT = os.path.join("assets", "graphics", "region_maps")
 PREVIEW = os.path.join("dev", "builders", "out", "region_maps")
 MAPS = {"KANTO": 0, "JOHTO": 1, "HOENN": 2, "SINNOH": 3, "UNOVA": 4, "KALOS": 5, "ALOLA": 6, "GALAR": 7,
         "SEVII": 8, "ORANGE": 9, "ORRE": 10, "DECOLORE": 11}
@@ -141,9 +141,9 @@ def markers(img):  # used to find the squares while placing by hand
 
 def main():
     pygame.init()
-    data = json.load(open("assets/map_points.json", encoding="utf-8"))
+    data = json.load(open("assets/data/map_points.json", encoding="utf-8"))
     prog = {}
-    for f in glob.glob("assets/*_area_data.json"):
+    for f in glob.glob("assets/data/*_area_data.json"):
         prog.update(json.load(open(f, encoding="utf-8")).get("STORY_PROGRESSION", {}))
     sub = {k: v for v, keys in data.get("sub_views", {}).items() for k in keys}
 
@@ -187,7 +187,7 @@ def main():
         for k, xy in ASSIGN.get(view, {}).items():
             if k in keys:
                 pts[k] = list(xy)
-        region_maps[view] = {"file": f"region_maps/{view.lower()}.png", "points": pts}
+        region_maps[view] = {"file": f"graphics/region_maps/{view.lower()}.png", "points": pts}
         # a preview to check by eye
         pv = pygame.transform.scale(img, (img.get_width() * 2, img.get_height() * 2))
         font = pygame.font.SysFont("arial", 11, bold=True)
@@ -198,7 +198,7 @@ def main():
         pygame.image.save(pv, os.path.join(PREVIEW, f"{view.lower()}.png"))
         print(f"{view:9} map {n:2}: {len(pts)}/{len(keys)} areas placed")
     data["region_maps"] = region_maps
-    json.dump(data, open("assets/map_points.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(data, open("assets/data/map_points.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

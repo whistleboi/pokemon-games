@@ -1,5 +1,5 @@
 """Kalos's people (Jordan 11-29: fan-made 2D sprites standing in Pokemon X's 3D towns): copies the walking sheets Jordan
-saved in pokemon-games/sources/kalos into assets/dungeon/characters as kx_<name>.png. All are Essentials 4 x 4 sheets of
+saved in pokemon-games/sources/kalos into assets/graphics/dungeon/characters as kx_<name>.png. All are Essentials 4 x 4 sheets of
 64 px cells (rows down, left, right, up), an adult about 48 px tall.
 
 Sources (credited in CREDITS.md): Taiga's Trainer Collection (X/Y) 1.0 (Eevee Expo resource 1125; sources/kalos/taiga/XY),
@@ -360,7 +360,7 @@ def _za_hd(src, out):
 
 def main():
     src = _sources()
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     for name, (folder, f) in SHEETS.items():
         shutil.copyfile(os.path.join(src, folder, f), char_at(out, "kx_%s.png" % name))
     for name, f in ZENDER.items():

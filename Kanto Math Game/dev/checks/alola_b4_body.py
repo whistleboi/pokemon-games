@@ -22,9 +22,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 PLACES = ("HEAHEA_CITY", "ALOLA_ROUTE_4", "PANIOLA_TOWN", "PANIOLA_RANCH", "ALOLA_ROUTE_5", "BROOKLET_HILL")
 
@@ -42,7 +42,7 @@ for key in PLACES:
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key),
           f"{key}: field set {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene")
 H = _tm["HEAHEA_CITY"]
 check({"ferry", "hotel", "hotel_3f", "hotel_126", "hotel_129", "tourist_bureau", "boutique", "center", "surf_association",
@@ -238,9 +238,9 @@ for key, sid in (("ALOLA_ROUTE_4", "749"), ("PANIOLA_RANCH", "128"), ("ALOLA_ROU
           f"{key}: Ultra Sun + Ultra Moon's own table ({sid} in it)")
 _bi = [p["event"]["gift_item"] for p in _opts_of(B["people"]) if p.get("text") == "Poke Ball"]
 check({"RARE_CANDY": 1} in _bi and {"NET_BALL": 1} in _bi, f"Brooklet Hill's balls: the Rare Candy, the Net Ball ({len(_bi)})")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("HEAHEA_CITY") == "nj_c02" and _mu["areas"].get("PANIOLA_RANCH") == "nj_farm"
-      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_c02", "nj_r_03", "nj_t02", "nj_farm", "nj_labo02")),
+      and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n) for n in ("nj_c02", "nj_r_03", "nj_t02", "nj_farm", "nj_labo02")),
       "Heahea's, the routes', Paniola's and the ranch's own tracks")
 
 print(f"\n##### {len(fails)} failures")

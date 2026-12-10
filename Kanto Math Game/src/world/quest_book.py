@@ -2,7 +2,7 @@
 """The Quest Book (Jordan, 11-22; kanto_handoff/QUEST_BOOK_DESIGN.md): the Journal's story told as arcs and chapters.
 
 The missions stay as they are (same ids, start conditions, done flags: saves and the scripted playthroughs don't
-change). assets/quest_book.json, per region, groups them into arcs and gives each chapter its title and page:
+change). assets/data/quest_book.json, per region, groups them into arcs and gives each chapter its title and page:
 
     {"KANTO": [{"title": "The Cascade Badge", "chapters": [
         {"mission": "m3", "title": "Into the Mountain", "say": "..."},
@@ -26,7 +26,7 @@ def table(game):
     key = id(game)
     if key not in _DATA:
         try:
-            with open(os.path.join(game.assets.assets_dir, "quest_book.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "quest_book.json"), encoding="utf-8") as f:
                 _DATA[key] = json.load(f)
         except (OSError, ValueError, TypeError, AttributeError):
             _DATA[key] = {}

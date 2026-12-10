@@ -1,6 +1,6 @@
 """ORAS's trainers and items on the Hoenn maps (Jordan, 11-14: "shoring up those things not in yet ... Make cannon teams").
 Where each stands: dev/builders/data/oras_fill.json, written with the trainers, teams and item options
-(assets/hoenn_oras.json, laid over hoenn_area_data.json as the game loads) by kanto_handoff/hoenn_rom_tools/oras_fill.py,
+(assets/data/hoenn_oras.json, laid over hoenn_area_data.json as the game loads) by kanto_handoff/hoenn_rom_tools/oras_fill.py,
 from Bulbapedia's ORAS walkthrough and Emerald's own item and trainer spots.
 
 Per area, per floor: "trainers" [[x, y, name, (how they move)]] (an X; the name into trainer_spots), "people" [[x, y, text]] (an N: an

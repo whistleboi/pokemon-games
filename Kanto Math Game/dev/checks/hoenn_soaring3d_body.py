@@ -165,7 +165,7 @@ check(st.ask_line.startswith("Land at") and any(S3.town_name(k) in st.ask_line f
       f"over Hoenn, LAND is the nearest Hoenn town ({st.ask_line})")
 st._fly_on()
 import json as _json
-pts = _json.load(open(os.path.join("assets", "map_points.json"), encoding="utf-8"))["region_maps"]
+pts = _json.load(open(os.path.join("assets", "data", "map_points.json"), encoding="utf-8"))["region_maps"]
 for k in pts["JOHTO"]["points"]:
     flags[f"visited_{k}"] = True
 g.soaring3d_state = None

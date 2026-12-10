@@ -43,7 +43,7 @@ for _i in range(6):
 guide.WALKED_REGIONS.add("SINNOH")
 story.starting_region = "SINNOH"
 g.data.save = lambda *a, **k: None
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 
 # (Hoenn's walking helpers, as they are: settle, open_map, town, route, bump, _win, side ...)

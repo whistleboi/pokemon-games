@@ -1,4 +1,4 @@
-"""Build assets/orange_area_data.json and hook the Orange Islands into Kanto and Johto.
+"""Build assets/data/orange_area_data.json and hook the Orange Islands into Kanto and Johto.
 Run from the game folder: python build_orange.py <scratchpad>"""
 import json
 import sys
@@ -9,7 +9,7 @@ import orange_gyms  # noqa: E402,F401
 from orange_special import PINKAN, CRYSTAL_ONIX  # noqa: E402
 from textjson import TextJSON  # noqa: E402
 
-names = json.load(open("assets/pokemon_names.json", encoding="utf-8"))
+names = json.load(open("assets/data/pokemon_names.json", encoding="utf-8"))
 form_map = {str(sid): {"id": base, "form": "pinkan", "name": f"Pinkan {names[str(base)]}"}
             for sid, base in PINKAN.items()}
 form_map[str(CRYSTAL_ONIX)] = {"id": 95, "form": "crystal", "name": "Crystal Onix", "types": ["ROCK", "ICE"]}
@@ -50,7 +50,7 @@ data = {
     "STORY_PROGRESSION": AREAS,
 }
 data.update(POOLS)
-with open("assets/orange_area_data.json", "w", encoding="utf-8", newline="\n") as f:
+with open("assets/data/orange_area_data.json", "w", encoding="utf-8", newline="\n") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
 print("areas:", len(AREAS), "pools:", len(POOLS) // 2, "forms:", len(form_map))
 
@@ -60,7 +60,7 @@ INFO = {"text": "Orange Islands Ferry", "action": "EVENT", "color": "GOLD",
         "condition": {"any": ["not:beat_champion", "not:beat_johto_champion"]},
         "event": {"lines": ["Sailor: This ferry sails south to the Orange Islands.",
                             "It only takes the Champion of both Kanto and Johto. Come back when you've won both!"]}}
-for path, area in (("assets/pokemon_area_data.json", "VERMILLION_CITY"), ("assets/johto_area_data.json", "OLIVINE_CITY")):
+for path, area in (("assets/data/pokemon_area_data.json", "VERMILLION_CITY"), ("assets/data/johto_area_data.json", "OLIVINE_CITY")):
     t = TextJSON(path)
     sp = t.data()["STORY_PROGRESSION"][area]
     if not any("Orange Islands" in o.get("text", "") for o in sp.get("travel_options", [])):

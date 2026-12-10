@@ -1,8 +1,8 @@
 """The encyclopedia's Journal pages (region/encyclopedia, 11-24; asked by the Journal branch for Jordan): built from the
 game's own data every time, since the Journal's wording and rewards keep changing (region/journal):
-  assets/quest_book.json   STORY: arcs of chapters, each over a mission (its page text is the game's own Journal text)
+  assets/data/quest_book.json   STORY: arcs of chapters, each over a mission (its page text is the game's own Journal text)
   JOURNAL_MISSIONS         the missions: start conditions, targets, steps, done flag / badge, rewards (SIDE ones too)
-  assets/quest_feats.json  FEATS: tiered goals and their rewards
+  assets/data/quest_feats.json  FEATS: tiered goals and their rewards
 "How to complete" sits under a fold (the book itself hides future chapters), with the walkthrough part that plays it."""
 import json
 import os

@@ -9,7 +9,7 @@ from src.states.overworld import dungeon as _dn
 from src.world import rides as _rides
 
 print("1) the ride sheets, and you on each one, every way")
-_bad = [n for n in _rides.SEATS if not _os.path.isfile("assets/dungeon/rides/%s.png" % n)]
+_bad = [n for n in _rides.SEATS if not _os.path.isfile("assets/graphics/dungeon/rides/%s.png" % n)]
 check(not _bad, f"a walking sheet for every ride ({len(_rides.SEATS)}; missing {_bad})")
 _pl = pygame.image.load(char_sheet("assets", "pt_hero.png")).convert_alpha()
 _hidden = []

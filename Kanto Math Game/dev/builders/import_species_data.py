@@ -4,11 +4,11 @@ Essentials v18: abilities.txt, pokemon.txt, pokemonforms.txt), with PokeAPI's CS
 Galarian, Hisuian and Paldean forms, Megas and other forms, and the abilities after Gen 8.
 
 Writes:
-  assets/abilities.json     {KEY: {"name", "desc"}}            (KEY like LIGHTNINGROD, as Essentials)
-  assets/move_flags.json    {"THUNDER-PUNCH": ["contact", "punch"], ...}  (for abilities: Static on
+  assets/data/abilities.json     {KEY: {"name", "desc"}}            (KEY like LIGHTNINGROD, as Essentials)
+  assets/data/move_flags.json    {"THUNDER-PUNCH": ["contact", "punch"], ...}  (for abilities: Static on
                             contact, Iron Fist, Strong Jaw...; Journeys' moves.txt, else PokeAPI, else
                             a physical move counts as contact)
-  assets/species_data.json  {"25": {"abilities": [...], "hidden": KEY or null,
+  assets/data/species_data.json  {"25": {"abilities": [...], "hidden": KEY or null,
                                     "gender": female eighths 0-8 or -1 (genderless),
                                     "egg_groups": ["FIELD", "FAIRY"]}}   also keyed by our form ids
 
@@ -152,9 +152,9 @@ def main():
 
     # ---- our forms (FORM_MAP ids): regional forms, Megas and the rest
     form_map = {}  # every region file's FORM_MAP (Orange's Pinkan forms, Alola's Zygarde...)
-    for name in sorted(os.listdir("assets")):
+    for name in sorted(os.listdir("assets/data")):
         if name.endswith("_area_data.json"):
-            form_map.update(json.load(open(os.path.join("assets", name), encoding="utf-8")).get("FORM_MAP", {}))
+            form_map.update(json.load(open(os.path.join("assets", "data", name), encoding="utf-8")).get("FORM_MAP", {}))
     for fid, m in form_map.items():
         base, form = int(m["id"]), str(m.get("form", "normal")).lower()
         base_key = str(base)
@@ -188,9 +188,9 @@ def main():
         data[fid] = entry
 
     missing = sorted({a for e in data.values() for a in e["abilities"] + [e["hidden"] or ""] if a and a not in abilities})
-    json.dump(dict(sorted(abilities.items())), open(os.path.join("assets", "abilities.json"), "w", encoding="utf-8"),
+    json.dump(dict(sorted(abilities.items())), open(os.path.join("assets", "data", "abilities.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    json.dump(data, open(os.path.join("assets", "species_data.json"), "w", encoding="utf-8"),
+    json.dump(data, open(os.path.join("assets", "data", "species_data.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print(f"{len(abilities)} abilities, {len(data)} species/forms; abilities without a text: {missing}")
 
@@ -203,7 +203,7 @@ API_FLAGS = {"contact": "contact", "punch": "punch", "sound": "sound", "bite": "
 
 
 def move_flags():
-    ours = json.load(open(os.path.join("assets", "moves.json"), encoding="utf-8"))
+    ours = json.load(open(os.path.join("assets", "data", "moves.json"), encoding="utf-8"))
     jour = {}
     for line in open(os.path.join(PBS, "moves.txt"), encoding="utf-8-sig"):
         parts = line.strip().split(",")
@@ -228,7 +228,7 @@ def move_flags():
             guessed += 1
         if flags:
             out[name] = flags
-    json.dump(out, open(os.path.join("assets", "move_flags.json"), "w", encoding="utf-8"), separators=(",", ":"))
+    json.dump(out, open(os.path.join("assets", "data", "move_flags.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print(f"move flags for {len(out)} moves ({guessed} guessed from the category)")
 
 

@@ -1,0 +1,990 @@
+{
+  "_about": "The Quest Book's story (src/world/quest_book.py; kanto_handoff/QUEST_BOOK_DESIGN.md): per region, arcs of chapters over the Journal's missions. A chapter: mission (its id), title, say (its page), optional steps (part of a mission: those way-points), done / when (the chapter's own conditions).",
+  "KANTO": [
+    {"title": "A World of Pokemon", "chapters": [
+      {"mission": "m0a", "title": "The First Step", "say": "The tall grass north of Pallet Town is calling. Something tells you today won't be an ordinary day..."},
+      {"mission": "m0a2", "title": "Three Poke Balls", "say": "Three Poke Balls sit on Professor Oak's table. One of them holds the partner who'll go everywhere with you."},
+      {"mission": "m0b", "title": "An Errand Up North", "say": "The road north leads to Viridian City. The shopkeeper there has been waiting for someone from Pallet Town."},
+      {"mission": "m0c", "title": "The Professor's Gift", "say": "The parcel is light, but Professor Oak will want it in his hands. He looked like he had plans for you."}
+    ]},
+    {"title": "The Boulder Badge", "chapters": [
+      {"mission": "m1b", "title": "Into the Forest", "say": "Past Route 2 the trees close in. Bug Catchers know every path of Viridian Forest... and every trap."},
+      {"mission": "m2", "title": "Hard as Rock", "say": "Pewter City is a city of stone, and its Gym Leader is the hardest stone of all."}
+    ]},
+    {"title": "The Cascade Badge", "chapters": [
+      {"mission": "m3", "title": "East to the Mountain", "done": "visited_MT_MOON", "say": "Route 3 winds east toward a mountain where, they say, stones fell from the stars."},
+      {"mission": "m3", "title": "Shadows in Mt. Moon", "when": "visited_MT_MOON", "done": {"any": ["beat:MT_MOON:11", "visited_CERULEAN_CITY"]}, "say": "Men in black uniforms are digging deep in the cave. Whatever they're after, they don't want to be seen."},
+      {"mission": "m3", "title": "Light at the End", "when": "visited_MT_MOON", "say": "The tunnels go on and on. Somewhere ahead, the air smells of water."},
+      {"mission": "k_bill", "title": "The Man in the Cottage", "say": "North of Cerulean a bridge full of trainers, and past it a seaside cottage. The scientist who lives there hasn't been himself lately."},
+      {"mission": "m4", "title": "The Tomboyish Mermaid", "say": "Cerulean's Gym Leader rules the water. Her pool has swallowed many challengers."}
+    ]},
+    {"title": "The Thunder Badge", "chapters": [
+      {"mission": "m5", "title": "South to the Sea", "say": "Below Saffron's locked gates runs a tunnel to the coast, and to Kanto's busiest port."},
+      {"mission": "k_ssanne", "title": "A Ship at the Harbour", "say": "A luxury liner is in port, and your ticket says you're invited. Its Captain hasn't left his cabin in days."},
+      {"mission": "m6", "title": "The Lightning American", "say": "Vermilion's Gym crackles behind a little tree. Its Leader once won a war with Electric Pokemon."}
+    ]},
+    {"title": "The Rainbow Badge", "chapters": [
+      {"mission": "m7", "title": "The Dark Tunnel", "say": "East of Cerulean lies a tunnel with no light at all. On the other side, a quiet town."},
+      {"mission": "m8", "title": "Whispers in Lavender", "done": {"any": ["visited_CELADON_CITY", "has_item:SILPH_SCOPE"]}, "say": "Lavender Town is quiet, too quiet. People say a ghost walks the Pokemon Tower, and that no one can see what it really is."},
+      {"mission": "k_hideout1", "title": "The Poster on the Wall", "say": "Celadon's Game Corner is loud and bright. But the man by the poster at the back isn't playing..."},
+      {"mission": "k_hideout2", "title": "Under the Game Corner", "say": "Arrows on the floor, an elevator with no key, and somewhere below, the boss of Team Rocket."},
+      {"mission": "m9", "title": "Nature's Gym", "say": "Celadon's Gym is a garden, and its Leader is said to be gentle. Her Pokemon are not."}
+    ]},
+    {"title": "The Soul Badge", "chapters": [
+      {"mission": "m8", "title": "The Ghost of the Tower", "when": "has_item:SILPH_SCOPE", "say": "With the Silph Scope, the Tower's ghost can't hide any more. And at the very top, someone needs help."},
+      {"mission": "m10", "title": "The Sleeping Giant", "say": "Something enormous is asleep across the road south of Lavender. Nothing seems to wake it... nearly nothing."},
+      {"mission": "m11", "title": "The Ninja's Gym", "say": "Fuchsia's Gym is a maze of walls you can't see. Its Leader is a master of poison."}
+    ]},
+    {"title": "Saffron Under Siege", "chapters": [
+      {"mission": "k_surf", "title": "The House in the Safari", "say": "At the far end of the Safari Zone stands a little house. They say whoever reaches it is given a gift for the sea."},
+      {"mission": "k_teeth", "title": "The Warden's Smile", "say": "The Safari Zone's Warden is mumbling something nobody can understand. Something of his is missing out in the Zone."},
+      {"mission": "k_tea", "title": "Thirsty Guards", "say": "Saffron's gates are guarded day and night, and the guards look parched. Someone in Celadon makes a very good cup of tea."},
+      {"mission": "s_silph", "title": "Silph Co. Taken", "say": "Team Rocket has seized the tallest building in Kanto. Doors are locked on every floor, but keys have a way of being dropped."},
+      {"mission": "s_silph2", "title": "The Boardroom", "say": "A warp pad, an old rival, and at the top of the tower the man behind everything."},
+      {"mission": "s_silph3", "title": "The President's Thanks", "say": "Silph Co. is free. Its President is waiting upstairs, and he's not a man who forgets a favour."},
+      {"mission": "m12", "title": "The Master of Psychic", "say": "With the Rockets gone, Saffron's real Gym opens its doors. Its Leader is said to read minds."}
+    ]},
+    {"title": "The Volcano Badge", "chapters": [
+      {"mission": "m13", "title": "Across the Water", "say": "An island with a volcano lies south of Kanto. Only a Pokemon that can Surf will get you there."},
+      {"mission": "k_mansion", "title": "The Burned Mansion", "say": "The Gym door won't open. On the north of the island, a burned mansion keeps a diary nobody was meant to read."},
+      {"mission": "m14", "title": "The Hotheaded Quiz Master", "say": "Cinnabar's Gym is full of questions, and its Leader is full of fire."}
+    ]},
+    {"title": "The Sevii Islands", "chapters": [
+      {"mission": "sevii_m1", "title": "A Ferry to One Island", "say": "Bill is waiting at Cinnabar's harbour with two ferry tickets. A friend of his on a faraway island needs a hand."},
+      {"mission": "sevii_m2", "steps": [0], "title": "Rumbles on Mt. Ember", "say": "Researchers at the foot of Mt. Ember have seen people digging where nobody should dig."},
+      {"mission": "sevii_m2", "steps": [1, 2, 3], "title": "The Diggers", "say": "The way into the Ruby Path is blocked by Team Rocket. Two of them you've met before."},
+      {"mission": "sevii_m2b", "title": "Deep in the Ruby Path", "say": "Whatever the diggers were after is still down there, past the door they were guarding."},
+      {"mission": "sevii_m2c", "title": "A Gem for Celio", "say": "A red stone, warm to the touch. Celio's machine has been waiting for something just like it."},
+      {"mission": "sevii_m3", "steps": [0], "title": "The Missing Girl", "say": "A little girl from Two Island went out to pick berries and never came home."},
+      {"mission": "sevii_m3", "steps": [1], "title": "Bikers on Three Island", "say": "A gang of bikers has taken over Three Island, and they don't like visitors."},
+      {"mission": "sevii_m3", "steps": [2], "title": "Into the Berry Forest", "say": "Past Bond Bridge the Berry Forest grows thick and dark. Somewhere inside, someone is crying."}
+    ]},
+    {"title": "The Earth Badge", "chapters": [
+      {"mission": "m15", "title": "The Leader Returns", "say": "The lights are on in Viridian's Gym at last. Its Leader has come home, and he's been waiting for you."}
+    ]},
+    {"title": "The Indigo Plateau", "chapters": [
+      {"mission": "m16", "title": "Victory Road", "done": {"any": ["visited_INDIGO_PLATEAU", "beat_champion"]}, "say": "West of Viridian a road climbs through the rock. Only trainers with all eight badges are allowed to try it."},
+      {"mission": "m16", "title": "The Elite Four", "when": "visited_INDIGO_PLATEAU", "done": "beat_champion", "say": "Four of the strongest trainers in Kanto stand between you and the title. And behind them, someone you know."}
+    ]},
+    {"title": "The Network Machine", "chapters": [
+      {"mission": "sevii_m4a", "title": "A Bigger Pokedex", "say": "You're the Champion now. Professor Oak has been waiting to see just how many Pokemon you've met."},
+      {"mission": "sevii_m4", "title": "The Rainbow Pass", "say": "Celio has a pass that opens the rest of the Sevii Islands. Islands nobody from Kanto has seen in years."},
+      {"mission": "sevii_m5", "steps": [0], "title": "The Lady of Four Island", "say": "An old friend has gone home to Four Island. She's heard troubling things about the ice cave across the water."},
+      {"mission": "sevii_m5", "steps": [1, 2], "title": "Icefall Cave", "say": "Someone is catching Pokemon deep in the frozen cave, and they aren't catching them kindly."},
+      {"mission": "sevii_m5", "steps": [3, 4], "title": "The Dotted Hole", "say": "In Ruin Valley there's a door covered in strange dots. Behind it lies a blue gem... and someone else wants it."},
+      {"mission": "sevii_m5", "steps": [5, 6, 7, 8], "title": "The Rocket Warehouse", "say": "Team Rocket's warehouse on Five Isle Meadow is locked tight. Only their own passwords will open it."},
+      {"mission": "sevii_m5b", "title": "The Machine Awakes", "say": "Ruby and Sapphire, side by side at last. Celio's machine is ready to reach the whole world."}
+    ]}
+  ],
+  "JOHTO": [
+    {"title": "Winds of a New Beginning", "chapters": [
+      {"mission": "johto_m1", "title": "The Professor's Errand", "done": {"any": ["visited_CHERRYGROVE_CITY", "met_mr_pokemon", "has_item:MYSTERY_EGG"]}, "say": "Prof. Elm has a friend on Route 30 who says he's found something amazing. Elm won't say what it is. Maybe he doesn't know."},
+      {"mission": "johto_m1", "title": "Mr. Pokemon's Discovery", "when": {"any": ["visited_CHERRYGROVE_CITY", "met_mr_pokemon"]}, "say": "A little house at the end of Route 30. The old man inside guards his find like treasure... and today he has a famous visitor."},
+      {"mission": "johto_m2", "title": "A Stranger in Cherrygrove", "when": "met_mr_pokemon", "done": {"any": ["defeated_rival_cherrygrove", "elm_received_egg"]}, "say": "On the road home, a red-haired boy steps out in front of you. He looks like he's been waiting."},
+      {"mission": "johto_m2", "title": "Trouble at the Lab", "when": {"any": ["defeated_rival_cherrygrove", "elm_received_egg"]}, "say": "There's a policeman at Prof. Elm's Lab, and the Professor looks pale. Something has gone missing."}
+    ]},
+    {"title": "The Zephyr Badge", "chapters": [
+      {"mission": "johto_m3", "title": "The Swaying Tower", "say": "Sprout Tower sways but never falls. The Sages at the top test every trainer who climbs it... and someone has already climbed it today."},
+      {"mission": "johto_m4", "title": "Wings Over Violet", "say": "Violet's Gym stands high above the city. Its Leader says no one has ever clipped his Pokemon's wings."}
+    ]},
+    {"title": "The Hive Badge", "chapters": [
+      {"mission": "johto_m5", "title": "Something Warm", "done": {"any": ["got_togepi_egg", "visited_AZALEA_TOWN", "slowpoke_well_cleared"]}, "say": "Word from the Pokemon Center: Prof. Elm's aide came all the way to Violet, and she's carrying something round and warm. She won't let anyone else hold it."},
+      {"mission": "johto_m5", "title": "Under the Ground", "when": {"any": ["got_togepi_egg", "visited_AZALEA_TOWN", "slowpoke_well_cleared"]}, "done": {"any": ["visited_AZALEA_TOWN", "slowpoke_well_cleared"]}, "say": "South of Violet, the road dives into Union Cave. Somewhere past the dark, a sleepy town is waiting."},
+      {"mission": "johto_m5", "title": "The Well of Tails", "when": {"any": ["visited_AZALEA_TOWN", "slowpoke_well_cleared"]}, "say": "Azalea's Slowpoke have gone missing, and men in black stand guard at the old well. An old ball-maker named Kurt is furious."},
+      {"mission": "johto_m6", "title": "The Bug Master", "say": "With the well quiet again, Azalea's Gym opens its doors. Its young Leader knows everything about Bug Pokemon... and they swarm."}
+    ]},
+    {"title": "The Plain Badge", "chapters": [
+      {"mission": "johto_m7a", "title": "The Runaway Bird", "say": "In Ilex Forest it's dark even at noon. A charcoal maker's apprentice has lost his Farfetch'd somewhere among the trees."},
+      {"mission": "johto_m7", "title": "The Big City", "say": "North of the forest lies Goldenrod, the biggest city in Johto. You can hear it long before you see it."},
+      {"mission": "johto_m8", "steps": [0], "title": "Rumours on Route 36", "say": "Everyone in Goldenrod is talking about a tree on Route 36 that wiggles. Trees don't wiggle. Do they?"},
+      {"mission": "johto_m8", "after_steps": true, "title": "The Unstoppable Miltank", "say": "Goldenrod's Gym Leader smiles a lot. Trainers who've faced her Miltank don't."}
+    ]},
+    {"title": "The Fog Badge", "chapters": [
+      {"mission": "johto_m9", "title": "The Tree That Wiggled", "done": {"any": ["defeated_sudowoodo", "visited_ECRUTEAK_CITY"]}, "say": "That tree on Route 36 is still in the way. The girl at Goldenrod's flower shop might know what a thirsty tree needs."},
+      {"mission": "johto_m9", "steps": [0], "title": "Ashes of the Burned Tower", "say": "Ecruteak's Burned Tower fell to a fire long ago. Someone you know is already inside, poking through the ashes."},
+      {"mission": "johto_m9", "steps": [1], "title": "Three Beasts Awaken", "say": "Deep in the basement, three shapes lie still under the ash. The old stories say they are waiting for someone."},
+      {"mission": "johto_m10", "title": "The Mystic Seer", "say": "Ecruteak's Gym Leader sees things no one else can. Watch your step: his Gym hides more than it shows."}
+    ]},
+    {"title": "The Storm Badge", "chapters": [
+      {"mission": "johto_m11", "title": "The Dancers' Trouble", "done": {"any": ["has_item:HM_SURF", "visited_CIANWOOD_CITY", "ampharos_cured"]}, "say": "Olivine's lighthouse has gone dark, and its keeper won't leave her sick Ampharos. Meanwhile, back in Ecruteak, a stranger in black is bothering the Kimono Girls."},
+      {"mission": "johto_m11", "title": "The Dark Tower", "when": {"any": ["has_item:HM_SURF", "jasmine_explained", "ampharos_cured"]}, "done": {"any": ["jasmine_explained", "has_item:SECRET_POTION", "ampharos_cured"]}, "say": "Olivine's lighthouse stands dark against the sea. Someone is keeping watch at the very top, and she hasn't come down in days."},
+      {"mission": "johto_m11", "title": "Across the Whirling Sea", "when": {"any": ["jasmine_explained", "has_item:SECRET_POTION", "ampharos_cured"]}, "done": {"any": ["visited_CIANWOOD_CITY", "ampharos_cured"]}, "say": "Cianwood City lies across the open sea, west of Olivine. Its pharmacy makes a medicine no one else can."},
+      {"mission": "johto_m11", "title": "The Secret Potion", "when": {"any": ["visited_CIANWOOD_CITY", "ampharos_cured"]}, "done": {"any": ["has_item:SECRET_POTION", "ampharos_cured"]}, "say": "The pharmacist knows exactly what Amphy needs. He's just been waiting for someone to ask."},
+      {"mission": "johto_m12", "title": "The Waterfall Fighter", "say": "Cianwood's Gym Leader trains under a waterfall, all day, every day. His Pokemon hit like falling rocks."}
+    ]},
+    {"title": "The Mineral Badge", "chapters": [
+      {"mission": "johto_m13", "title": "A Light for the Sea", "done": "ampharos_cured", "say": "Amphy is waiting at the top of the lighthouse, and the ships out at sea are waiting for its light."},
+      {"mission": "johto_m13", "title": "The Steel-Clad Defense", "say": "With the lighthouse shining again, Olivine's Gym Leader is back at her post. Her Steel Pokemon don't dent easily."}
+    ]},
+    {"title": "The Glacier Badge", "chapters": [
+      {"mission": "johto_m14", "title": "The Red Gyarados", "done": {"any": ["defeated_red_gyarados", "rocket_hq_cleared"]}, "say": "Strange news from the Lake of Rage, north of Mahogany Town: a lake that won't calm down, and a Gyarados as red as fire."},
+      {"mission": "johto_m14", "title": "The Shop with No Customers", "when": {"any": ["defeated_red_gyarados", "rocket_hq_cleared"]}, "done": "rocket_hq_cleared", "say": "A trainer in a cape has been watching the lake too. He says Mahogany's little souvenir shop is hiding something big."},
+      {"mission": "johto_m15", "title": "Ice on the Floor", "say": "Mahogany's Gym is a floor of ice. Its Leader is old, patient, and very, very cold."}
+    ]},
+    {"title": "Voices on the Radio", "chapters": [
+      {"mission": "johto_m15b", "title": "The Tower Taken", "done": {"any": ["has_item:BASEMENT_KEY", "has_item:CARD_KEY", "got_radio_card_key", "radio_tower_cleared"]}, "say": "Goldenrod's radio is playing a voice it shouldn't. Team Rocket has taken the Radio Tower, and they're calling out for their missing boss."},
+      {"mission": "johto_m15b", "title": "Under Goldenrod", "when": {"any": ["has_item:BASEMENT_KEY", "has_item:CARD_KEY", "got_radio_card_key", "radio_tower_cleared"]}, "done": {"any": ["has_item:CARD_KEY", "got_radio_card_key", "radio_tower_cleared"]}, "say": "The key opens a door deep beneath the city's streets. Someone down there has been locked away for days."},
+      {"mission": "johto_m15b", "title": "The Top of the Tower", "when": {"any": ["has_item:CARD_KEY", "got_radio_card_key", "radio_tower_cleared"]}, "done": "radio_tower_cleared", "say": "The card opens the upper floors. At the very top, the last of Team Rocket's leaders is waiting."}
+    ]},
+    {"title": "The Rising Badge", "chapters": [
+      {"mission": "johto_m16", "title": "The Ice Path", "done": {"any": ["visited_BLACKTHORN_CITY", "johto_beat_clair"]}, "say": "East of Mahogany, a frozen cave climbs into the mountains. The floor is ice, and the ice doesn't let you stop."},
+      {"mission": "johto_m16", "title": "The Dragon Tamer", "done": "johto_beat_clair", "say": "Blackthorn's Gym Leader is proud, sharp and cousin to a very famous trainer. Her dragons don't like to lose."},
+      {"mission": "johto_m16", "title": "The Elder's Questions", "when": "johto_beat_clair", "say": "She won't hand the badge over. Instead she points to a shrine in a cave full of dragons, where an old man waits with questions."}
+    ]},
+    {"title": "Bells of Ecruteak", "chapters": [
+      {"mission": "johto_m17b", "steps": [0], "title": "Three Wise Sages", "say": "Bellchime Trail rings with bells nobody is ringing. Three sages guard the way, and they don't step aside for just anyone."},
+      {"mission": "johto_m17b", "steps": [1], "title": "A Wing of Many Colours", "say": "Inside the Bell Tower, an old Sage is holding something for you. It shimmers in every colour at once."}
+    ]},
+    {"title": "The Silver League", "chapters": [
+      {"mission": "johto_m17", "title": "Victory Road", "done": {"any": ["visited_SILVER_LEAGUE_PLATEAU", "beat_johto_champion"]}, "say": "East of New Bark, the road to the League crosses the sea and climbs through the rock. Only trainers with all eight badges get through."},
+      {"mission": "johto_m17", "title": "The Elite Four", "when": "visited_SILVER_LEAGUE_PLATEAU", "done": "beat_johto_champion", "say": "Four of the strongest trainers in Johto stand between you and the title. Behind them waits a man in a cape."}
+    ]},
+    {"title": "The Silent Summit", "chapters": [
+      {"mission": "johto_m18", "title": "The Trainer in the Snow", "when": "beat_johto_champion", "done": "defeated_red", "say": "High on Mt. Silver, where the snow never stops, someone has been training alone for years. They say he never says a word."}
+    ]}
+  ],
+  "ORANGE": [
+    {"title": "Welcome to the Orange Islands", "chapters": [
+      {"mission": "orange_m0a", "title": "Oranges and Sea Salt", "say": "Valencia Island smells of oranges and sea salt. Somewhere out on its western beach, a professor is waiting for you."},
+      {"mission": "orange_m0b", "title": "Prof. Ivy's Partner", "say": "Prof. Ivy's lab is full of Pokemon that look a little different out here. One Poke Ball on her desk is meant for you."},
+      {"mission": "orange_m0c", "title": "The Flowers of Valencia Park", "say": "Prof. Ivy is watching the wild Vileplume in the park. They look peaceful. They're not always."},
+      {"mission": "orange_m0d", "title": "A Cloud of Spores", "say": "Something went wrong in the park. The professor needs a Pokemon Center, fast."},
+      {"mission": "orange_m0e", "title": "A Ride in the Sky", "say": "The next island is over the sea, and there's no boat. But a blimp flies right over it..."},
+      {"mission": "orange_m0f", "title": "Dropping In", "say": "You landed in the middle of Tangelo's Pokemon Park. The town is somewhere to the west, past the trees."}
+    ]},
+    {"title": "The Lapras of Tangelo", "chapters": [
+      {"mission": "orange_m1a", "title": "Shouting by the Water", "say": "Someone is shouting at the north end of Tangelo Island. It doesn't sound like a happy shout."},
+      {"mission": "orange_m1b", "title": "The Hurt Lapras", "say": "A young Lapras, hurt and all alone. Tangelo's Nurse Joy is doing everything she can."},
+      {"mission": "orange_m1c", "title": "A Friend in the Pool", "say": "Lapras is resting in the pool behind the Pokemon Center. Someone else has their eye on it too."},
+      {"mission": "orange_m1d", "title": "Good News to Share", "say": "Lapras wants to come with you. Misty and Tracey will want to hear about this."},
+      {"mission": "orange_m1e", "title": "Riding the Waves", "say": "With Lapras, the whole sea is open. North across Route 50 lies Mikan Island, and the first Gym of the Orange Crew."}
+    ]},
+    {"title": "The Coral-Eye Badge", "chapters": [
+      {"mission": "orange_m2a", "title": "The First of the Crew", "say": "The Orange Crew don't battle like other Gyms. Mikan's Leader has tests for you before she'll even pick a Poke Ball."}
+    ]},
+    {"title": "Trouble in Mandarin", "chapters": [
+      {"mission": "orange_m2b", "title": "The Busy City", "say": "East along Route 53, Mandarin Island North is all crowds and noise. Something about it feels wrong."},
+      {"mission": "orange_m3a", "title": "Pokemon Gone Wild", "say": "Pokemon all over Mandarin are turning on their trainers. Officer Jenny wants to know why, and so do you."},
+      {"mission": "orange_m3b", "title": "The Giant Antenna", "say": "North of the city stands an old power plant with a huge antenna. It's been humming day and night."},
+      {"mission": "orange_m3c", "title": "A Climber's Thanks", "say": "Mandarin is calm again, and a climber in town wants to give you something. Then south, to an island made of glass."}
+    ]},
+    {"title": "Glass and Pink", "chapters": [
+      {"mission": "orange_m4a", "title": "The Crystal Cave", "say": "Sunburst Island is famous for glass. Tracey has heard of a Pokemon in its cave that light shines straight through."},
+      {"mission": "orange_m4b", "title": "Pink on the Horizon", "say": "South, then east, lies Pinkan Island, where they say every Pokemon is pink. Every single one."},
+      {"mission": "orange_m5a", "title": "The Pink Rhyhorn", "say": "Tracey is sketching a Rhyhorn the colour of candy. Pinkan's Pokemon are rare, and some people know it."},
+      {"mission": "orange_m5b", "title": "Poachers on Pinkan", "say": "Poachers have come to Pinkan, and the island's Pokemon are angry. A familiar face is out there too."},
+      {"mission": "orange_m5c", "title": "A Rival's Tip", "say": "{rival_name} says the next Gym is far to the east. The sea is wide, and the islands are getting fewer."}
+    ]},
+    {"title": "The Sea Ruby Badge", "chapters": [
+      {"mission": "orange_m6a", "title": "Fukuhara Crossing", "say": "Fukuhara Island lies on the way east. Beyond it, the route turns north toward a busy port."},
+      {"mission": "orange_m6b", "title": "The Port of Kinnow", "say": "Ships come and go from Kinnow all day. The next Gym is east of here, on an island that's mostly mountain."},
+      {"mission": "orange_m7a", "title": "The Mountain Gym", "say": "Navel Island has no Gym building. Its Leader is waiting at the very top of the mountain, and the only way up is to climb."}
+    ]},
+    {"title": "Bugs and Rivals", "chapters": [
+      {"mission": "orange_m8a", "title": "Past the Grapefruit Islands", "say": "Two badges. South from Navel, past seven little islands, lies Moro Island and its famous museum."},
+      {"mission": "orange_m9a", "title": "The Island of Bugs", "say": "Murcott Island is home to Bug Pokemon of every kind. Tracey can hardly wait."},
+      {"mission": "orange_m9b", "title": "The Biggest Island", "say": "South past the island of Farfetch'd lies Mandarin Island South, the biggest of the Orange Islands."},
+      {"mission": "orange_m9c", "title": "{rival_name} Again", "say": "Someone else is touring the Orange Islands. And they've been waiting for you on the north road."}
+    ]},
+    {"title": "The Spike Shell Badge", "chapters": [
+      {"mission": "orange_m10a", "title": "The Road to Yambera", "say": "Route 63 heads north from Mandarin South. Three familiar shadows are hiding along it."},
+      {"mission": "orange_m10b", "title": "Quiet Yambera", "say": "Yambera is a sleepy little village. Sleepy villages always have a story."},
+      {"mission": "orange_m10c", "title": "The Mandarin Desert", "say": "West of Yambera the ground turns to sand and heat. Something odd is happening out in the desert."},
+      {"mission": "orange_m10d", "title": "The Big City of Trovitopolis", "say": "Out of the desert and into the biggest city in the islands. Statues, shops, and a mayor who loves to make speeches."},
+      {"mission": "orange_m11a", "title": "West to Trovita", "say": "The third Gym is on Trovita Island, west along the beach and across the water."},
+      {"mission": "orange_m11b", "title": "A Gym in the Clouds", "say": "Trovita's Gym Leader has a better place for your battle in mind. Higher. Much higher."},
+      {"mission": "orange_m11c", "title": "Something Handy", "say": "Three badges. An islander said a Gym winner deserves something special for the sea. Better find out what."}
+    ]},
+    {"title": "The Jade Star Badge", "chapters": [
+      {"mission": "orange_m12a", "title": "Through the Whirlpools", "say": "Misty and Tracey went north. Fairchild Island's beach is ringed with whirlpools, and you've finally got a way through."},
+      {"mission": "orange_m12b", "title": "The Island of Giants", "say": "Everything on Fairchild Island is bigger. Much bigger. Team Rocket has noticed."},
+      {"mission": "orange_m12c", "title": "Route 67", "say": "Team Rocket ran off in a hurry. North of Fairchild, the sea road goes on."},
+      {"mission": "orange_m12d", "title": "North to Ascorbia", "say": "East along Route 68, then north. Ascorbia Island is known for its brave firefighters."},
+      {"mission": "orange_m13a", "title": "Team Wartortle", "say": "Ascorbia's firefighting squad has been carried off in a balloon. Their Captain is heading into the forest alone."},
+      {"mission": "orange_m13c", "title": "West to Kumquat", "say": "Ascorbia is safe again. West along Route 69 waits Kumquat Island, and the last Gym of the Orange Crew."},
+      {"mission": "orange_m14a", "title": "The Hotel Gym", "say": "Kumquat's Gym is hidden inside a grand hotel. Its Leader says a battle shows how well a trainer and their Pokemon really know each other."}
+    ]},
+    {"title": "The Orange League", "chapters": [
+      {"mission": "orange_m14b", "title": "Four Badges", "say": "All four Orange Crew badges. The Orange League waits on Pummelo Island, far to the south-west."},
+      {"mission": "orange_m15a", "steps": [0], "title": "One More Rival", "say": "Pummelo Island at last. But someone has been waiting on the path, and they're not here to cheer you on."},
+      {"mission": "orange_m15a", "steps": [1], "title": "The Palace of Victory", "say": "At the top of the island stands the Palace of Victory. The Champion of the Orange League is inside."},
+      {"mission": "orange_m15a", "steps": [2], "title": "Drake of Pummelo Stadium", "say": "Six Pokemon. No time limit. The Champion has never lost a full battle in his stadium."}
+    ]},
+    {"title": "The Legend of Shamouti", "chapters": [
+      {"mission": "orange_m16a", "title": "The Legend Festival", "say": "Shamouti Island is having a festival, and everyone's talking about an old legend. Something about a Chosen One."},
+      {"mission": "orange_m16b", "title": "The Fire Sphere", "say": "Three islands, three treasures, one shrine. The first is waiting in the heat of Fire Island."},
+      {"mission": "orange_m16c", "title": "The Flying Palace", "say": "A ship in the sky, and a collector who wants the rarest Pokemon of all. You're aboard now, whether you like it or not."},
+      {"mission": "orange_m16d", "title": "The Lightning Sphere", "say": "The palace has crashed on Lightning Island, and the three great birds are fighting. Hurry."},
+      {"mission": "orange_m16e", "title": "The Guardian of the Sea", "say": "Something carried you back to Shamouti's shrine. The sea is restless, and something deep beneath it is waking."},
+      {"mission": "orange_m16f", "title": "The Ice Sphere", "say": "One treasure is still missing, and only the Chosen One can bring it. Ice Island's cave is on Shamouti's south shore."}
+    ]}
+  ],
+  "HOENN": [
+    {"title": "Littleroot Beginnings", "chapters": [
+      {"mission": "hoenn_m1", "title": "A Cry on Route 101", "say": "You've only just moved to Littleroot Town, and already someone is shouting for help in the tall grass."},
+      {"mission": "hoenn_m1b", "title": "The Professor's Thanks", "say": "Professor Birch owes you one. He doesn't seem like a man who forgets."},
+      {"mission": "hoenn_m2", "title": "The Professor's Kid", "say": "Birch's kid, {rival_name}, is out on Route 103 studying Pokemon. And probably itching for a battle."},
+      {"mission": "hoenn_m2b", "title": "A Pokedex of Your Own", "say": "That battle didn't go unnoticed. Back at the lab, the Professor has something waiting for you."},
+      {"mission": "hoenn_m2c", "title": "The Petalburg Gym", "say": "Your dad is the Gym Leader of Petalburg City. He'll want to see how you're getting on... and a nervous boy is waiting there too."}
+    ]},
+    {"title": "The Stone Badge", "chapters": [
+      {"mission": "hoenn_m2d", "title": "Trouble in the Woods", "say": "Petalburg Woods is quiet and green. Too quiet. A researcher is shouting, and someone in a strange uniform is the reason."},
+      {"mission": "hoenn_m3", "title": "The Rock-Solid Leader", "say": "Rustboro's Gym Leader is top of her class and studies every move. Her Rock Pokemon don't crack easily."}
+    ]},
+    {"title": "The Knuckle Badge", "chapters": [
+      {"mission": "hoenn_m4", "title": "Stolen Goods", "say": "A grunt just ran off with something precious from the Devon Corporation. The tunnel east of Rustboro is a dead end... for now."},
+      {"mission": "hoenn_m4b", "title": "A Letter for Steven", "say": "Mr. Stone's son is exploring a cave on a far-off island. An old sailor and his boat can take you there."},
+      {"mission": "hoenn_m5", "title": "Riding the Big Wave", "say": "Dewford's Gym Leader is a surfer, and his Gym is dark. His Fighting Pokemon hit like a crashing wave."}
+    ]},
+    {"title": "The Dynamo Badge", "chapters": [
+      {"mission": "hoenn_m6", "title": "Chaos at the Museum", "say": "Slateport's Oceanic Museum is full of visitors today, and some of them aren't there to look at the exhibits."},
+      {"mission": "hoenn_m6b", "title": "Parts for the Captain", "say": "The Devon Parts are still in your Bag. Captain Stern's ship can't sail without them."},
+      {"mission": "hoenn_m7a", "title": "Rival on Route 110", "say": "{rival_name} has been training on Route 110. They want to see how far you've come."},
+      {"mission": "hoenn_m7w", "title": "Wally's Challenge", "say": "The shy boy from Petalburg is standing at the Mauville Gym's door. He isn't so shy any more."},
+      {"mission": "hoenn_m7", "title": "The Laughing Leader", "say": "Mauville's Gym Leader laughs at everything. His Gym is a maze of crackling switches."}
+    ]},
+    {"title": "The Heat Badge", "chapters": [
+      {"mission": "hoenn_m7b", "title": "The Missing Professor", "say": "North through the ash, a professor's wife in Fallarbor is worried sick. Her husband hasn't come home."},
+      {"mission": "hoenn_m7c", "title": "Meteor Falls", "say": "The professor was taken to Meteor Falls, along with a stone that fell from the sky. Why would anyone want a meteorite?"},
+      {"mission": "hoenn_m8", "title": "Fire on the Mountain", "say": "The meteorite is on its way up Mt. Chimney. At the top, {leader} is waiting to use it."},
+      {"mission": "hoenn_m9", "title": "The Hot Springs Gym", "say": "Lavaridge's Gym is full of steam and hot sand. Its new Leader is fiery... and trying very hard."}
+    ]},
+    {"title": "The Balance Badge", "chapters": [
+      {"mission": "hoenn_m10", "title": "Father and Child", "say": "Four badges. Now there's only one Gym in Hoenn that really matters: your dad's."}
+    ]},
+    {"title": "The Feather Badge", "chapters": [
+      {"mission": "hoenn_m11", "title": "A Stone That Shines", "say": "Wally's father has something for you back in Petalburg. Past it, Steven waits on Route 118, turning a strange stone over in his hand. It seems to shine from the inside."},
+      {"mission": "hoenn_m12", "title": "The Weather Institute", "say": "Researchers on Route 119 study storms and sunshine. Today, someone has locked them inside."},
+      {"mission": "hoenn_m14", "title": "Steven's Gift", "say": "Something invisible is blocking the way to Fortree's Gym. Steven might have a way to see it."},
+      {"mission": "hoenn_m13", "title": "Wings Over Fortree", "say": "Fortree City is built in the treetops, and its Gym Leader flies higher than anyone."}
+    ]},
+    {"title": "The Mind Badge", "chapters": [
+      {"mission": "hoenn_m15", "title": "The Mountain of Spirits", "say": "Mt. Pyre is where people remember their Pokemon. Today, {team} is climbing it, and they want what's kept at the top."},
+      {"mission": "hoenn_m16", "title": "The Hideout by the Sea", "say": "{team} has a hideout near Lilycove, and a stolen submarine waiting inside."},
+      {"mission": "hoenn_m17", "title": "Two Minds as One", "say": "Mossdeep's Gym is run by twins who think the same thoughts. Beating one of them means beating both."}
+    ]},
+    {"title": "The Rain Badge", "chapters": [
+      {"mission": "hoenn_m18", "title": "The Space Center Siege", "say": "The Mossdeep Space Center has something {team} wants. They didn't knock."},
+      {"mission": "hoenn_m19", "title": "Beneath the Sea", "say": "Deep under Hoenn's waters lies a cavern no one has seen. {leader} has found it."},
+      {"mission": "hoenn_m20", "title": "The Ancient Awakening", "say": "{legend} has woken, and the sky over Sootopolis has gone wrong. Someone has to calm it before it's too late."},
+      {"mission": "hoenn_m21", "title": "Rain over Sootopolis", "say": "The skies are clear again. Sootopolis's Gym Leader is back, and his Water Pokemon are as graceful as they are strong."}
+    ]},
+    {"title": "Champion of Hoenn", "chapters": [
+      {"mission": "hoenn_m22", "title": "Victory Road", "say": "Eight badges. The last road to the League is long and dark, and an old friend is waiting along it."},
+      {"mission": "hoenn_m23", "title": "The Champion's Room", "say": "Four of Hoenn's strongest trainers, one after another. And at the very end, a familiar face."}
+    ]},
+    {"title": "The Delta Episode", "chapters": [
+      {"mission": "hoenn_d1", "title": "A Stone from the Stars", "say": "Something huge is falling toward Hoenn. A mysterious woman named Zinnia seems to know more than she's saying."},
+      {"mission": "hoenn_d2", "title": "The Sky Pillar", "say": "At the top of the Sky Pillar, the guardian of the skies is waiting to be called."},
+      {"mission": "hoenn_d3", "title": "Into Space", "say": "There's only one way to stop the meteoroid: go up and meet it."},
+      {"mission": "hoenn_d4", "title": "The Other Orb", "say": "Hoenn is safe, for now. But deep in the Cave of Origin, {other_legend} is stirring."}
+    ]}
+  ],
+  "SINNOH": [
+    {"title": "Twinleaf Beginnings", "chapters": [
+      {"mission": "sinnoh_m1", "title": "A Fateful Encounter", "say": "{rival_name} came by looking for you, then dashed home. Go and see him first. He can't sit still: there's a lake west of town, and a story about what lives in it."},
+      {"mission": "sinnoh_m1b", "title": "The First Battle", "say": "The Starly are gone and a new partner stands beside you. Back home, {rival_name} is already itching to test theirs."},
+      {"mission": "sinnoh_m1c", "title": "The Professor's Lab", "say": "The old man at the lake watched everything. In Sandgem Town, he has been expecting you."},
+      {"mission": "sinnoh_m1d", "title": "The Big City", "say": "Route 202 runs north to Jubilife City, the biggest city in Sinnoh. The Professor's assistant is somewhere on the route, waiting to show you something."},
+      {"mission": "sinnoh_m1e", "title": "Through Oreburgh Gate", "say": "East of Jubilife, the road climbs into a cave. {rival_name} has gone on ahead... and won't stop talking about the Gym."}
+    ]},
+    {"title": "The Coal Badge", "chapters": [
+      {"mission": "sinnoh_m2", "title": "Down the Mine", "say": "Oreburgh's Gym Leader isn't at his Gym. He's somewhere down in the coal mine, digging."},
+      {"mission": "sinnoh_m2b", "title": "The Rock-Hard Leader", "say": "He's back from the mine with dust on his helmet. His Rock Pokemon don't crack easily."}
+    ]},
+    {"title": "The Forest Badge", "chapters": [
+      {"mission": "sinnoh_m3", "title": "Space Suits in Jubilife", "say": "Two people in strange suits have cornered the Professor in Jubilife. They talk about space... and energy."},
+      {"mission": "sinnoh_m3b", "title": "The Flower Town", "say": "North through the Ravaged Path lies Floaroma Town, full of flowers and sweet honey. It looks peaceful. For now."},
+      {"mission": "sinnoh_m3c", "title": "Wind Without Power", "say": "The windmills at the Valley Windworks have stopped turning. A little girl's father is trapped inside."},
+      {"mission": "sinnoh_m4", "title": "Into Eterna Forest", "say": "Eterna Forest is dark and easy to get lost in. Someone in there is hoping you'll walk with her."},
+      {"mission": "sinnoh_m4b", "title": "The Grass Leader", "say": "Eterna's Gym is a garden, and its Leader hides among the trees. She loves Grass Pokemon more than anything."}
+    ]},
+    {"title": "The Cobble Badge", "chapters": [
+      {"mission": "sinnoh_m4c", "title": "The Galactic Building", "say": "A woman in black stands by the statue in Eterna. North of the city, a tall building gleams. Its doors are guarded."},
+      {"mission": "sinnoh_m5", "title": "Cycling Road", "say": "A bike, a long road downhill, and a tunnel through the mountain at the heart of Sinnoh."},
+      {"mission": "sinnoh_m5b", "title": "The Leader Who Isn't Home", "say": "Hearthome's Gym Leader is busy with other things. The road east leads on, past ruins and fog."},
+      {"mission": "sinnoh_m5c", "title": "Fists of Veilstone", "say": "Veilstone City is carved out of the rock. Its Gym Leader trains barefoot, and she isn't sure she's strong enough."}
+    ]},
+    {"title": "The Fen Badge", "chapters": [
+      {"mission": "sinnoh_m6", "title": "The Galactic Warehouse", "say": "Team Galactic's grunts are carrying boxes in and out of a warehouse in Veilstone. One of them looks very nervous."},
+      {"mission": "sinnoh_m6b", "title": "South to the Marsh", "say": "Route 214 winds south past a quiet lake toward a marshy city by the sea."},
+      {"mission": "sinnoh_m6c", "title": "The Mask of Pastoria", "say": "Pastoria's Gym Leader is a wrestler who loves the water. His Gym is full of moving pools."}
+    ]},
+    {"title": "The Relic Badge", "chapters": [
+      {"mission": "sinnoh_m7", "title": "The Old Charm", "say": "Cynthia's grandmother lives in Celestic Town, beyond the fog. The Charm in your Bag is very old. Someone else wants it."},
+      {"mission": "sinnoh_m8", "steps": [0], "title": "The Elder's Gift", "say": "The Old Charm is home in Celestic's shrine. The town's Elder hasn't finished with you yet: she has something for a Trainer who can cross water."},
+      {"mission": "sinnoh_m8", "title": "Ghosts of Hearthome", "say": "Hearthome's Gym Leader is finally home. Her Gym is dark, and the lights only come on for the right answers."}
+    ]},
+    {"title": "The Mine Badge", "chapters": [
+      {"mission": "sinnoh_m9", "title": "Across the Water", "say": "West of Jubilife, past the sea, is a port city with a drawbridge and a library older than anyone can remember."},
+      {"mission": "sinnoh_m9b", "title": "The Steel Father", "say": "Canalave's Gym Leader is Roark's father. He's louder, tougher, and his Steel Pokemon are harder still."}
+    ]},
+    {"title": "Three Lakes", "chapters": [
+      {"mission": "sinnoh_m10", "title": "The Library Meeting", "say": "The Professor has found something in the Canalave Library: an old story about three Pokemon and three lakes."},
+      {"mission": "sinnoh_m10b", "title": "Explosion at Lake Valor", "say": "A blast shook the ground. Lake Valor is empty, and Team Galactic is standing in the mud where the water used to be."},
+      {"mission": "sinnoh_m10c", "title": "The Lake Back Home", "say": "Lake Verity, where it all started. {rival_name}'s mom lives just down the road. Commander Mars got there first."}
+    ]},
+    {"title": "The Icicle Badge", "chapters": [
+      {"mission": "sinnoh_m12", "title": "Snowbound", "say": "The far north is buried in snow. The path to Snowpoint City is long, cold and very white."},
+      {"mission": "sinnoh_m12b", "title": "The Ice Leader", "say": "Snowpoint's Gym is a sheet of ice. Its Leader is cheerful, stylish and completely fearless."},
+      {"mission": "sinnoh_m10d", "title": "The Last Lake", "say": "Two lakes have fallen. Only Lake Acuity is left, and {rival_name} is already there."}
+    ]},
+    {"title": "The Spear Pillar", "chapters": [
+      {"mission": "sinnoh_m11", "title": "Galactic Headquarters", "say": "All three lake Pokemon have been taken to Veilstone. Behind the doors of Team Galactic's HQ, a machine is humming."},
+      {"mission": "sinnoh_m13", "title": "The Summit", "say": "Cyrus has gone to the very top of Mt. Coronet. Up there, the ancient ruins are glowing. Time and space are about to tear."}
+    ]},
+    {"title": "The Beacon Badge", "chapters": [
+      {"mission": "sinnoh_m14", "title": "The Shining City", "say": "Sinnoh is quiet again. To the east, Sunyshore City glitters in the sun, with a lighthouse at its tip."},
+      {"mission": "sinnoh_m14b", "title": "The Bored Leader", "say": "Sunyshore's Gym Leader hasn't had a good battle in a long time. He's waiting to see if you're different."}
+    ]},
+    {"title": "Champion of Sinnoh", "chapters": [
+      {"mission": "sinnoh_m15", "title": "Victory Road", "say": "Eight badges. Past the waterfall, Victory Road twists through the dark, with the League at its end."},
+      {"mission": "sinnoh_m15b", "title": "The Champion", "say": "{rival_name} wants one last battle. Then four of Sinnoh's strongest trainers. And at the very top, a familiar face."}
+    ]}
+  ],
+  "UNOVA": [
+    {"title": "A New Journey", "chapters": [
+      {"mission": "b2_m1", "title": "The Girl in the Green Hat", "say": "Professor Juniper's assistant is somewhere in Aspertia with a Pokemon meant for you. {rival_name} has a hunch she's up at the Outlook."}, {"mission": "b2_m1b", "title": "Bianca's Tour", "say": "Your partner has fought its first battle. Bianca waves you toward the Pokemon Center, where someone else is waiting too."},
+      {"mission": "b2_m2", "title": "A Catching Lesson", "say": "Bianca has gone on ahead through the north gate. On Route 19 she has something to show you, and the tall grass is rustling."}
+    ]},
+    {"title": "The Basic Badge", "chapters": [
+      {"mission": "b2_m3", "title": "Alder's Town", "say": "A man with wild red hair passed you on the road east. Floccesy Town is quiet, but people there know his name."},
+      {"mission": "b2_m4", "title": "Two Town Maps", "say": "{rival_name} ran off without his Town Map. Someone saw him training past Route 20, near the ranch on the hill."},
+      {"mission": "b2_m5", "title": "The Missing Herdier", "say": "The ranch owners look worried. One of their Herdier hasn't come home, and the woods to the north are thick."},
+      {"mission": "b2_m6", "title": "Alder's Training", "say": "Herdier is safe. Back in Floccesy, the old Champion is waiting with his students. He wants to see how you battle."},
+      {"mission": "b2_m7", "title": "Lessons at the School", "say": "Aspertia's Gym sits behind the Trainers' School. Its Leader used to be a challenger himself, not long ago."}
+    ]},
+    {"title": "The Toxic Badge", "chapters": [
+      {"mission": "b2_m8", "title": "Up the Steps", "say": "A Hiker has stood guard on Route 20's steps for days. With a badge in your case, he might finally step aside."},
+      {"mission": "b2_m9", "title": "The Loudest Gym in Unova", "say": "Virbank's Gym shakes with music every night. Its Leader plays bass, and her bandmates guard the stage."}
+    ]},
+    {"title": "Bound for Castelia", "chapters": [
+      {"mission": "b2_m10", "title": "A Star Is Born", "say": "A scout from Pokestar Studios has been watching you. North of Virbank, the cameras are ready to roll."},
+      {"mission": "b2_m11", "title": "Trouble at the Docks", "say": "People in strange uniforms have been seen on Virbank's pier. {rival_name} is already there, and he's furious."},
+      {"mission": "b2_m12", "title": "The Runaway Grunt", "say": "One of them slipped away west. Somewhere on Route 20, a grunt is hiding with a stolen Pokemon."},
+      {"mission": "b2_m13", "title": "The Ship to Castelia", "say": "The Gym Leader's father has his boat tied up at the pier. Across the bay, the towers of Castelia wait."}
+    ]},
+    {"title": "The Insect Badge", "chapters": [
+      {"mission": "b2_m14", "title": "The Big City", "say": "Castelia never stops moving. Somewhere up Gym Street, an artist runs a Gym full of cocoons."},
+      {"mission": "b2_m15", "title": "Iris's Hunch", "say": "The Gym Leader is out. A girl with big hair has a feeling about Thumb Pier, and she won't wait for you."},
+      {"mission": "b2_m16", "title": "Into the Sewers", "say": "{rival_name} chased a uniform down into the dark under the city. The tunnels go further than anyone thinks."},
+      {"mission": "b2_m17", "title": "Through the Cocoons", "say": "Burgh is back in his Gym, hidden behind walls of sticky silk. Push through, and find the way to him."}
+    ]},
+    {"title": "The Man in the White Coat", "chapters": [
+      {"mission": "b2_m18", "title": "Central Plaza", "say": "The fountain at the heart of Castelia draws a crowd. Today, a scientist in a white coat is watching it too."},
+      {"mission": "b2_m19", "title": "Colress Waits", "say": "Past Castelia's north gate, the road to the desert is blocked. The man in the white coat has a theory to test, and he wants you."}
+    ]},
+    {"title": "The Bolt Badge", "chapters": [
+      {"mission": "b2_m20", "title": "The City of Lights", "say": "North of Join Avenue, Nimbasa City glows day and night. Somewhere past its gates, a famous model runs the Gym."},
+      {"mission": "b2_m21", "title": "The Leader Is Out", "say": "The Gym's doors are open, but its Leader isn't home. Someone saw her heading for the roller coaster."},
+      {"mission": "b2_m22", "title": "Elesa's Runway", "say": "The lights come up one by one along the catwalk. At the end of it, Elesa waits for her audience."}
+    ]},
+    {"title": "Plasma's Secret Weapon", "chapters": [
+      {"mission": "b2_m23", "title": "Trouble at Big Stadium", "say": "{rival_name}'s voice carries across the plaza. He's found Team Plasma, and he isn't going to let them walk away."},
+      {"mission": "b2_m24", "title": "West to Route 5", "say": "Route 5 is crowded with performers, and someone at the drawbridge is making a scene. Driftveil lies beyond it."}, {"mission": "b2_m25", "title": "Over the Drawbridge", "say": "The drawbridge is down at last. Across the river, Driftveil City waits, and so does whatever Team Plasma left behind."}
+    ]},
+    {"title": "The Quake Badge", "chapters": [
+      {"mission": "b2_m26", "title": "Team Plasma, Old and New", "say": "On the hill north of the Gym stands a house full of people who used to wear Team Plasma's uniform. They say they've changed. {rival_name} isn't so sure."},
+      {"mission": "b2_m27", "title": "Down the Mine", "say": "Clay's Gym is a mine, and the mine is dark. The conveyor belts rumble from platform to platform, and only the ones you've stood on light up."},
+      {"mission": "b2_m28", "title": "The World Tournament", "say": "South of the city, Trainers from every region gather to find out who's strongest. Clay has saved you a place."}
+    ]},
+    {"title": "The Plasma Frigate", "chapters": [
+      {"mission": "b2_m29", "title": "Aboard the Plasma Frigate", "say": "Grunts in black are running for the pier, where a ship with no flag waits. {rival_name} is already gone after them. Whoever is on that deck has been expecting company."}
+    ]},
+    {"title": "The Cold Snap", "chapters": [
+      {"mission": "b2_m30", "title": "The Cold Snap", "say": "Somewhere near Lacunosa Town the air froze solid for a moment, colder than any winter. It happened at Castelia too, and Driftveil. Cheren is waiting at the Season Research Lab, and he doesn't like what the numbers say."},
+      {"mission": "b2_m31", "title": "The Charged Stones", "say": "Stones hang in the air in Chargestone Cave, humming with power. Someone's voice echoes across the bridge and is gone. Mistralton's runway is on the far side."}
+    ]},
+    {"title": "Above the Clouds", "chapters": [
+      {"mission": "b2_m32", "title": "The Wind Tunnel", "say": "Skyla's Gym is a hangar full of roaring turbines. When the wind kicks up, anyone out in the open goes flying back to the door. Time your run, and hide behind the walls."},
+      {"mission": "b2_m33", "title": "Over the Mountain", "say": "Twist Mountain has caved in, and the road to Opelucid is gone. Skyla's plane is fuelled and waiting. All that's missing is a professor lost somewhere in Celestial Tower."}
+    ]},
+    {"title": "The Road to Opelucid", "chapters": [
+      {"mission": "b2_m34", "title": "The Smouldering Mountain", "say": "Professor Juniper has a question that only Opelucid's Gym Leader can answer, and the only road east runs through Reversal Mountain. The rock there is warm to the touch. Bianca has already gone in, chasing a rumour."},
+      {"mission": "b2_m35", "title": "The Town with Walls", "say": "North from Undella, then west along the cliffs. Lacunosa is ringed by a high wall, and the people there lock their doors before dark.", "done": "b2_lacunosa_juniper"},
+      {"mission": "b2_m35", "title": "A Story for Nightfall", "say": "The professor has gone on ahead. An old woman in town remembers why the walls were built, if anyone will listen.", "when": "b2_lacunosa_juniper", "done": "b2_lacunosa_tale"},
+      {"mission": "b2_m35", "title": "Ambush at the West Gate", "say": "Something is waiting by the west gate, and it isn't the creature from the story. {rival_name} has seen it too.", "when": "b2_lacunosa_tale"},
+      {"mission": "b2_m36", "title": "West to Opelucid", "say": "The road to Opelucid runs west over Route 12 and across a long wooden bridge. Its Gym Leader has the answers the professor is after."}
+    ]},
+    {"title": "The Legend Badge", "chapters": [
+      {"mission": "b2_m37", "title": "The Dragon Mayor", "say": "Opelucid City's Gym Leader is also its mayor, and he keeps dragons. Somewhere in the Gym, a stone dragon's head goes up and down."}
+    ]},
+    {"title": "The Frozen City", "chapters": [
+      {"mission": "b2_m38", "title": "An Old Man's Story", "say": "Drayden is waiting outside the Gym. He knows something about the dragons the professor asked after, and he would rather say it indoors.", "done": "b2_opelucid_frozen"},
+      {"mission": "b2_m38", "title": "Ice over Opelucid", "say": "In a single moment, the whole city froze. Grunts in grey are walking the icy streets as if they own them.", "when": "b2_opelucid_frozen", "done": "b2_opelucid_zinzolin"},
+      {"mission": "b2_m38", "title": "The Splicers", "say": "Drayden has kept something hidden for two years, and Team Plasma has come to take it.", "when": "b2_opelucid_zinzolin", "done": "b2_splicers_stolen"},
+      {"mission": "b2_m38", "title": "A Shadow at the Gate", "say": "The thieves are gone, but one of them is still watching from the east gate.", "when": "b2_splicers_stolen"},
+      {"mission": "b2_m39", "title": "The Coldest Place", "say": "Cheren is on the line. Something in the far east of Unova is colder than any winter, and the only way there runs under the sea from Undella."}
+    ]},
+    {"title": "The Wave Badge", "chapters": [
+      {"mission": "b2_m40", "title": "The Lily Pad Gym", "say": "Humilau City stands on stilts over the sea, and its Gym Leader would rather be surfing. The way to him is a maze of floating lily pads."}
+    ]},
+    {"title": "The Frigate Returns", "chapters": [
+      {"mission": "b2_m41", "title": "A Presence on Route 22", "say": "Something large moved through the trees on Route 22. A man in a lab coat is following it with a very strange machine."},
+      {"mission": "b2_m42", "title": "The Sturdy Boulder", "say": "Seaside Cave is the only way through to the coast, and something with a very hard shell is sitting in the exit."},
+      {"mission": "b2_m43", "title": "The Ship off Route 21", "say": "Out past Route 21, the ship with no flag waits again. This time it isn't sailing off without a fight.", "done": "b2_frigate2_open"},
+      {"mission": "b2_m43", "title": "Aboard the Frigate", "say": "The gangplank is down. Somewhere below deck, a door only opens for the right password, and the crew aren't sharing it.", "when": "b2_frigate2_open", "done": "b2_frigate2_cc"},
+      {"mission": "b2_m43", "title": "Thrown Overboard", "say": "The Command Center held something enormous and frozen. Then the shadows moved, and the ship was gone.", "when": "b2_frigate2_cc"}
+    ]},
+    {"title": "The Giant Chasm", "chapters": [
+      {"mission": "b2_m44", "title": "Into the Giant Chasm", "say": "Cheren says the frigate was heading for the Giant Chasm, a crater in the forest past Route 22 where a meteor fell long ago. The cold seems to start there.", "done": "b2_chasm_rood"},
+      {"mission": "b2_m44", "title": "The Frigate in the Forest", "say": "The ship has come to rest among the trees, gangway down. Somewhere aboard, the man who started all this is waiting.", "when": "b2_chasm_rood", "done": "b2_liepard_back"},
+      {"mission": "b2_m44", "title": "The Deepest Room", "say": "Past the forest, a cave runs down into the crater's heart. The air there is so cold it hurts to breathe.", "when": "b2_liepard_back"}
+    ]},
+    {"title": "The Road to the League", "chapters": [
+      {"mission": "b2_m45", "title": "The Last Road", "say": "The ice over Opelucid has melted. N says the League is waiting, and the only road there runs north past Route 23."},
+      {"mission": "b2_m46", "title": "The League at Last", "say": "Past the last cave, the Pokemon League stands at the top of the mountain. Four of Unova's strongest wait inside, one in each tower, in any order you like.", "done": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"]},
+      {"mission": "b2_m46", "title": "Down to the Champion", "say": "All four towers are quiet now. Back in the plaza, the statue's plaque points the way down, to the Champion waiting below.", "when": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"], "done": ["beat_unova_champion"]},
+      {"mission": "b2_m46", "title": "The Hall of Fame", "say": "Iris is beaten, and Unova has a new Champion. Up the walkway behind her waits the Hall of Fame, where your team will be recorded for good.", "when": ["beat_unova_champion"]}
+    ]},
+    {"title": "Two Years Ago", "chapters": [
+      {"mission": "w1_m1", "title": "The Memory Link", "say": "Professor Juniper's Memory Link lets your C-Gear remember Unova as it was two years ago, the year it all began."},
+      {"mission": "w1_m2", "title": "Two Years Ago", "say": "Nuvema, the morning Bianca and Cheren set out. Striaton's three brothers run the first Gym."},
+      {"mission": "w1_m3", "title": "The Museum's Gym", "say": "Lenora's Gym is a library inside Nacrene's museum. The answer is on one of the shelves."},
+      {"mission": "w1_m4", "title": "Across the Bridge", "say": "Skyarrow Bridge carries you into Castelia, where Burgh's Gym is all honey and webs."},
+      {"mission": "w1_m5", "title": "The City of Lights", "say": "Nimbasa shines at night. Elesa's runway is in the amusement park."},
+      {"mission": "w1_m6", "title": "The Drawbridge", "say": "The Driftveil Drawbridge is down. Clay is waiting at the bottom of his mine."},
+      {"mission": "w1_m7", "title": "The Bell on the Tower", "say": "Celestial Tower is a memorial on Route 7. Skyla is at the top, beside its bell."},
+      {"mission": "w1_m8", "title": "The Pilot's Gym", "say": "Mistralton's Gym is a hangar full of cannons. Skyla flies there faster than you can walk."},
+      {"mission": "w1_m9", "title": "Through Twist Mountain", "say": "Twist Mountain winds up and down in the cold. Icirrus waits on the far side, with Brycen's icy Gym."},
+      {"mission": "w1_m10", "title": "The Dragon Master", "say": "Opelucid's Gym belongs to Drayden, the Mayor. Eight Badges, then the League."},
+      {"mission": "w1_m11", "title": "The League Two Years Ago", "say": "Victory Road climbs to the Pokemon League. Four of the Elite Four, in any order, then the Champion's room."},
+      {"mission": "w1_m12", "title": "N's Castle", "say": "The ground shook and a castle rose up around the League. N is waiting in his throne room, and the Dark Stone is waking."},
+      {"mission": "w1_m13", "title": "The Man Behind Team Plasma", "say": "N lost. Behind him, Ghetsis steps forward."},
+      {"mission": "w1_m14", "title": "The Champion", "say": "Team Plasma is finished. Alder is back in his room, and the Hall of Fame is right behind him."}
+    ]}
+  ],
+  "KALOS": [
+    {"title": "A New Journey", "chapters": [
+      {"mission": "kalos_m1", "title": "Hello, Neighbours", "say": "A new house in Vaniville, boxes still unpacked. Mom says two of the neighbours are already at the door."},
+      {"mission": "kalos_m2", "title": "The Meeting Place", "say": "Shauna waits at a café table in Aquacorde with Tierno and Trevor. There is a box on the table, and inside it, three Poké Balls from a professor."},
+      {"mission": "kalos_m2a", "title": "The Professor's Letter", "say": "Tierno hands over a sealed letter from Professor Sycamore. It is addressed to Mom, back home in Vaniville."},
+      {"mission": "kalos_m2b", "title": "A Catching Lesson", "say": "On Route 2, {rival_name} has a Poké Ball out and a lesson in mind."}
+    ]},
+    {"title": "The Bug Badge", "chapters": [
+      {"mission": "kalos_m2c", "title": "Santalune Forest", "say": "Route 2 runs into Santalune Forest. Shauna, Tierno and Trevor are somewhere among the trees."},
+      {"mission": "kalos_m3", "title": "Through the Forest", "say": "Past Santalune Forest stands Santalune City. Viola photographs Bug Pokémon there, and her Gym is a great web strung over the treetops."}
+    ]},
+    {"title": "The City of Light", "chapters": [
+      {"mission": "kalos_m4", "title": "Professor Sycamore", "say": "Route 4's flower beds lead to Lumiose, the biggest city in Kalos. Somewhere among its boulevards, Professor Sycamore is expecting you."},
+      {"mission": "kalos_m4a", "title": "Café Soleil", "say": "{rival_name} wants a word, away from the Holo Caster. Café Soleil is round the west side of South Boulevard."}
+    ]},
+    {"title": "The Cliff Badge", "chapters": [
+      {"mission": "kalos_m5", "title": "Shabboneau Castle", "say": "Route 5 slopes down to Camphrier, an old town with an empty castle. Shauna has gone to look for clues about Mega Evolution."},
+      {"mission": "kalos_m5a", "title": "The Sleeping Snorlax", "say": "The castle's caretaker was called away to Route 7. Something enormous is asleep on the bridge."},
+      {"mission": "kalos_m5b", "title": "Parfum Palace", "say": "Only the Poké Flute will wake Snorlax, and the owner of Parfum Palace has it. The palace waits at the top of Route 6."},
+      {"mission": "kalos_m5c", "title": "Wake Snorlax", "say": "Poké Flute in hand, back to the bridge. Snorlax will wake up grumpy."},
+      {"mission": "kalos_m6", "title": "Glittering Cave", "say": "In Ambrette, people in red suits were seen heading for Glittering Cave. Whatever Team Flare wants is inside."},
+      {"mission": "kalos_m7", "title": "A Wall to Climb", "say": "Cyllage City sits between the cliffs and the sea. Grant's Gym is a climbing wall, and he waits at the top."}
+    ]},
+    {"title": "The Rumble Badge", "chapters": [
+      {"mission": "kalos_m8", "title": "The Tower of Mastery", "say": "Past Geosenge's standing stones and through Reflection Cave lies Shalour. At the Tower of Mastery, {rival_name} is waiting with a question about Mega Evolution."},
+      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Beat the skaters and the rails rise to her."},
+      {"mission": "kalos_m9a", "title": "The Mega Ring", "say": "With the Rumble Badge, climb the Tower of Mastery. Korrina waits on the balcony with the Mega Ring - and a Lucario that wants to come with you."}
+    ]},
+    {"title": "The Plant Badge", "chapters": [
+      {"mission": "kalos_m10", "title": "The Old Gardener", "say": "Your rival brings Surf to Shalour's east gate. Route 12 runs along the coast to Coumarine, where the monorail climbs to Ramos's Gym of vines and old trees."}
+    ]},
+    {"title": "The Voltage Badge", "chapters": [
+      {"mission": "kalos_m11", "title": "Lumiose Blackout", "say": "Every light in Lumiose has gone out, and Prism Tower is dark. The trouble started at the Power Plant on Route 13 - and its door needs a Power Plant Pass. Dowse by the southwest boulder."},
+      {"mission": "kalos_m12", "title": "Prism Tower", "say": "The lights are back. Clemont, the inventor, waits at the top of Prism Tower."}
+    ]},
+    {"title": "The Fairy Badge", "chapters": [
+      {"mission": "kalos_m13", "title": "The Spooky Swamp", "say": "Route 14's swamp leads to Laverre, a city built around one enormous tree. Valerie, a designer, leads its Gym."}
+    ]},
+    {"title": "Team Flare's Shadow", "chapters": [
+      {"mission": "kalos_m14", "title": "The Poké Ball Factory", "say": "Team Flare has broken into Laverre's Poké Ball Factory. The workers are locked out of their own building."},
+      {"mission": "kalos_m15", "title": "Frost Cavern", "say": "Near Dendemille, Team Flare is up to something in Frost Cavern, and Route 17 stays snowed in."}
+    ]},
+    {"title": "The Psychic Badge", "chapters": [
+      {"mission": "kalos_m16", "title": "The Great Sundial", "say": "Over the snow on Route 17, Anistar City keeps a great sundial. Olympia leads its Gym and reads the stars."}
+    ]},
+    {"title": "The Ultimate Weapon", "chapters": [
+      {"mission": "kalos_m17", "title": "Lysandre's Secret", "say": "The man behind Team Flare is Lysandre, and his ultimate weapon is ready to fire. His café in Lumiose hides a door."},
+      {"mission": "kalos_m18", "title": "Under Geosenge", "say": "The weapon lies buried under Geosenge Town. Team Flare's base is down there with it, and so is Lysandre."}
+    ]},
+    {"title": "The Iceberg Badge", "chapters": [
+      {"mission": "kalos_m19", "title": "The Last Gym", "say": "Kalos is safe again. Past Couriway's waterfalls and up Route 19, Wulfric's Gym waits in snowy Snowbelle."}
+    ]},
+    {"title": "The Kalos League", "chapters": [
+      {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."},
+      {"mission": "kalos_m21", "title": "The Honor of Kalos", "say": "The Hall of Fame records the new Champion's team. Then Lumiose cheers Kalos's defenders, AZ has one question left, and the road leads home to Vaniville."}
+    ]}
+  ],
+  "LUMIOSE": [
+    {"title": "Welcome to Lumiose", "chapters": [
+      {"mission": "kalos_za2", "title": "The Bag Thief", "say": "Lumiose Station, and a new partner who offers Chikorita, Tepig or Totodile. Then a Pancham runs off with your bag, and a Trainer wants you for a hotel advert."},
+      {"mission": "kalos_za3", "title": "Escape the Battle Zone", "say": "Night turns the streets into a Battle Zone. Get to Hotel Z, by Lysandre Cafe."},
+      {"mission": "kalos_za4", "title": "A New Life in Lumiose", "say": "You're on Team MZ now. Battle your partner at Hotel Z, then see Mable at the Research Lab on South Boulevard."}
+    ]},
+    {"title": "Team MZ's Climb", "chapters": [
+      {"mission": "kalos_za5", "title": "Rank Y", "say": "Zach the Driver waits by the taxis on South Boulevard for your first promotion match."},
+      {"mission": "kalos_za6", "title": "In Prism Tower's Shadow", "say": "The Fist of Justice is protesting at Rouge Plaza, and Emma, the Looker Bureau's new head, wants to meet you."},
+      {"mission": "kalos_za7", "title": "Rank X", "say": "Yvon the Office Worker is your promotion match, on Vernal Avenue's side of the plazas."},
+      {"mission": "kalos_za8", "title": "Naveen's Secret", "say": "Lida bets Naveen will tell you why he joined Team MZ, if you beat him at Hotel Z."},
+      {"mission": "kalos_za9", "title": "Rank W", "say": "Xavi, Academie Etoile's top student, is your next promotion match. The school's on North Boulevard."},
+      {"mission": "kalos_za10", "title": "Lida's Bag", "say": "Lida left her bag behind. Take it up to her on Hotel Z's second floor - she'll want a battle."},
+      {"mission": "kalos_za11", "title": "Rank V", "say": "Rintaro the Waiter serves battles at Restaurant Le Nah on South Boulevard. His monkeys all know Protect."}
+    ]},
+    {"title": "The Rogue Megas", "chapters": [
+      {"mission": "kalos_za12", "title": "That Mysterious Pokémon", "say": "A black, four-legged Pokémon waits outside Le Nah. Follow it."},
+      {"mission": "kalos_za13", "title": "Mega Evolution", "say": "Your partner wants a Mega battle at Hotel Z. Then Vinnie at Quasartico Inc., on North Boulevard."},
+      {"mission": "kalos_za14", "title": "Team MZ's Meeting", "say": "Back to Hotel Z for a strategy meeting over croissant curry."},
+      {"mission": "kalos_za15", "title": "Rogue Mega Slowbro", "say": "A Slowbro has Mega Evolved on its own in the southern plazas."},
+      {"mission": "kalos_za16", "title": "Rogue Mega Camerupt", "say": "A Camerupt is erupting in pink fire on South Boulevard's west side."},
+      {"mission": "kalos_za17", "title": "Rogue Mega Victreebel", "say": "A Victreebel is spraying poison over North Boulevard."},
+      {"mission": "kalos_za18", "title": "Zygarde's Test", "say": "Zygarde is waiting outside Hotel Z. It wants to see what you can do."}
+    ]},
+    {"title": "Canari and the Rogue Megas", "chapters": [
+      {"mission": "kalos_za19", "title": "Where Is Canari", "say": "Canari is your next promotion match, and nobody knows where she is. Naveen does - if you beat him at Hotel Z."},
+      {"mission": "kalos_za20", "title": "The Fan Quiz", "say": "Canari's fan quiz is at Racine Construction, by the salon on South Boulevard's west side. The password is Let's Go DYN4MO."},
+      {"mission": "kalos_za21", "title": "A Job for Team MZ", "say": "Back to Hotel Z. AZ has news of more Rogue Megas."},
+      {"mission": "kalos_za22", "title": "Rogue Mega Beedrill", "say": "A Beedrill has gone Rogue above Hotel Z."},
+      {"mission": "kalos_za23", "title": "Rogue Mega Hawlucha", "say": "A Hawlucha has gone Rogue on North Boulevard's rooftops."},
+      {"mission": "kalos_za24", "title": "Rogue Mega Banette", "say": "A Banette is splitting into decoys on South Boulevard."}
+    ]},
+    {"title": "The Fist of Justice", "chapters": [
+      {"mission": "kalos_za25", "title": "The Justice Dojo", "say": "The Fist of Justice's dojo is on North Boulevard. Its leader, Ivor, is your next match."},
+      {"mission": "kalos_za26", "title": "Where Is Gwynn", "say": "Ivor's sister Gwynn has vanished. Emma heard she was with Canari - ask Canari at Racine Construction."},
+      {"mission": "kalos_za27", "title": "The Clawitzer Fountain", "say": "A fountain of a Pokémon that beats Chandelure: the Clawitzer Fountain by Bleu Plaza. The sewers lie beneath."},
+      {"mission": "kalos_za28", "title": "Rank D", "say": "Gwynn is found. Ivor waits at the Justice Dojo."}
+    ]},
+    {"title": "The Rust Syndicate", "chapters": [
+      {"mission": "kalos_za29", "title": "The Rust Syndicate", "say": "Your partner owes the Rust Syndicate. Their office is on South Boulevard."},
+      {"mission": "kalos_za30", "title": "Rogue Mega Mawile", "say": "A Mawile has gone Rogue up the scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za31", "title": "Rogue Mega Barbaracle", "say": "A Barbaracle has gone Rogue in the waterways by Bleu Plaza."},
+      {"mission": "kalos_za32", "title": "The Holovator", "say": "A Rogue Ampharos is up on a Rouge rooftop, and the Holovator is broken. Gwynn can fix it."},
+      {"mission": "kalos_za33", "title": "Rust Jobs", "say": "Work off the debt: chase the Battle Connoisseurs off Centrico's court."},
+      {"mission": "kalos_za34", "title": "Rank C", "say": "Corbeau, the Rust Syndicate's boss, wants a match at his office."}
+    ]},
+    {"title": "The Battle Connoisseurs", "chapters": [
+      {"mission": "kalos_za35", "title": "Showdown on the Court", "say": "Back at Hotel Z, then Lida and Naveen want to battle you on the court outside."},
+      {"mission": "kalos_za36", "title": "A Suit for Dinner", "say": "The SBC has invited you to dinner. Boutique Couture on Vernal Avenue has a suit - for a price."},
+      {"mission": "kalos_za37", "title": "Dinner with Jacinthe", "say": "Lady Jacinthe waits at the top of Hotel Richissime."},
+      {"mission": "kalos_za38", "title": "Rogue Mega Froslass", "say": "Icicles are falling on North Boulevard: a Rogue Froslass."},
+      {"mission": "kalos_za39", "title": "Rogue Mega Altaria", "say": "An Altaria wheels over Centrico, pink and wild."},
+      {"mission": "kalos_za40", "title": "Rogue Mega Venusaur", "say": "Thorns cover a square on South Boulevard's west side."},
+      {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "Jacinthe's Society blocks the street outside Hotel Z. She won't let you go until you come to her tournament."}
+    ]},
+    {"title": "Rank B", "chapters": [
+      {"mission": "kalos_za50", "title": "Rank B: The Tournament", "say": "Lady Jacinthe's crew tournament is on at Hotel Richissime, second floor. DYN4MO's Canari is your first match."},
+      {"mission": "kalos_za51", "title": "The Fist of Justice", "say": "Round two of Jacinthe's tournament: Ivor, leader of the Fist of Justice."},
+      {"mission": "kalos_za52", "title": "The Rust Syndicate", "say": "Round three: Corbeau, boss of the Rust Syndicate, and his Scolipede."},
+      {"mission": "kalos_za53", "title": "Zygarde Returns", "say": "Something has burst into the tournament hall. Zygarde wants another test."},
+      {"mission": "kalos_za54", "title": "Lady Jacinthe", "say": "The final match of the tournament, for Rank B: Lady Jacinthe of the Society of Battle Connoisseurs."}
+    ]},
+    {"title": "The Last Rogue Megas", "chapters": [
+      {"mission": "kalos_za55", "title": "Back to Hotel Z", "say": "Rank B. AZ has something to tell you at Hotel Z."},
+      {"mission": "kalos_za56", "title": "A Summons from Vinnie", "say": "Vinnie wants Team MZ at Quasartico Inc. on North Boulevard."},
+      {"mission": "kalos_za57", "title": "Rogue Mega Dragonite", "say": "A Dragonite is gathering a Hyper Beam over the southern plazas."},
+      {"mission": "kalos_za58", "title": "Rogue Mega Tyranitar", "say": "A Tyranitar has turned a street on South Boulevard's west side into quicksand."},
+      {"mission": "kalos_za59", "title": "The Bleu District Cordon", "say": "The Rust Syndicate has Bleu District shut. Philippe won't let you through without a battle."},
+      {"mission": "kalos_za60", "title": "Rogue Mega Starmie", "say": "Lida is waiting by a Rogue Mega Starmie in Bleu District."}
+    ]},
+    {"title": "The Truth of Ange", "chapters": [
+      {"mission": "kalos_za61", "title": "Rank A: A False Name", "say": "Your last promotion match is against someone called Grisham. AZ is waiting at Hotel Z."},
+      {"mission": "kalos_za62", "title": "Emma Knows", "say": "Emma at the Looker Bureau knows the name Grisham. She wants a battle first."},
+      {"mission": "kalos_za63", "title": "Mable's Past", "say": "Mable was Team Flare once. Ask her about Grisham at the Research Lab, third floor."},
+      {"mission": "kalos_za64", "title": "Nouveau Cafe", "say": "Grisham runs the Nouveau Cafe truck near Hotel Z. He'll meet you at the old Lysandre Cafe, past Griselle."},
+      {"mission": "kalos_za65", "title": "Lysandre Labs", "say": "The Labs under Lysandre Cafe are dark. Switch on three power zones, get past the Aegislash and ride the lift to B3F."},
+      {"mission": "kalos_za66", "title": "AZ's Confession", "say": "AZ is waiting on Hotel Z's roof, up on the second floor."},
+      {"mission": "kalos_za67", "title": "Grisham", "say": "Grisham waits at the Nouveau Cafe truck for your Rank A match. Six Pokémon."}
+    ]},
+    {"title": "Operation Protect Lumiose", "chapters": [
+      {"mission": "kalos_za68", "title": "Prism Tower's Dark Turn", "say": "The ground is shaking and Prism Tower glows pink. Back to Hotel Z."},
+      {"mission": "kalos_za69", "title": "Who Climbs the Tower", "say": "Only one of you can take Floette up Prism Tower. Your partner waits in Centrico Plaza."},
+      {"mission": "kalos_za70", "title": "Floette and Ange", "say": "Your partner is climbing Prism Tower with Floette. Go in after them."},
+      {"mission": "kalos_za71", "title": "Operation Protect Lumiose", "say": "Ange is fighting back. Get to Centrico Plaza and hear L's plan."},
+      {"mission": "kalos_za72", "title": "Team MZ's Street", "say": "Lida and Naveen hold the street by Hotel Z against a Rogue Heracross and Gengar."},
+      {"mission": "kalos_za73", "title": "The Fist of Justice", "say": "Ivor and Gwynn are clearing North Boulevard of three Rogue Megas."},
+      {"mission": "kalos_za74", "title": "DYN4MO's Scaffolding", "say": "Canari waits up the Racine scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za75", "title": "The Society's Zone", "say": "Lebanne holds North Boulevard's east side with Jacinthe's Zone."},
+      {"mission": "kalos_za76", "title": "The Syndicate's Ladder", "say": "Corbeau's crew has a ladder up to the roofs in the southern plazas."},
+      {"mission": "kalos_za77", "title": "Team Flare Nouveau", "say": "Grisham and Griselle hold the last street on South Boulevard."},
+      {"mission": "kalos_za78", "title": "The Last Cell", "say": "Every street is clear. L and Zygarde are waiting in Centrico Plaza."},
+      {"mission": "kalos_za79", "title": "Ange Floette", "say": "Ange Floette hangs over Prism Tower. Fight it with Zygarde at your side."}
+    ]},
+    {"title": "The Future of Lumiose City", "chapters": [
+      {"mission": "kalos_za80", "title": "The Future of Lumiose", "say": "A few days after the battle at Prism Tower, Team MZ gather at Hotel Z."},
+      {"mission": "kalos_za81", "title": "Your Wish", "say": "Rank A earned you a wish. Jett and Vinnie wait at Prism Tower to hear it."},
+      {"mission": "kalos_za83", "title": "Reward Matches", "say": "The Royale desk by Prism Tower's old site hands out reward matches, one opponent at a time. Win fourteen."},
+      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "Reward match fifteen is your partner's, outside Hotel Z."}
+    ]},
+    {"title": "Extra Missions", "chapters": [
+      {"mission": "kalos_za84", "title": "The Last Five", "say": "Reward matches sixteen to twenty are still waiting at the Royale desk."},
+      {"mission": "kalos_zaex1", "title": "Shine Bright like a Gemstone", "say": "Mimi at the Looker Bureau senses an unusual psychic energy somewhere in the city."},
+      {"mission": "kalos_zaex2", "title": "Project M", "say": "Something stirs on Lysandre Labs' lowest floor. The old screen there has woken up."},
+      {"mission": "kalos_zaex3", "title": "Raging Lightning", "say": "A boy on the roofs by the station wants to trade. Something strange is about to open there."}
+    ]},
+    {"title": "The One That Gives, the One That Takes", "chapters": [
+      {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},
+      {"mission": "kalos_za91", "title": "The One That Gives", "say": "Mable knows about the one that gives. Find her at the Research Lab, third floor."},
+      {"mission": "kalos_za92", "title": "Alpha Steelix", "say": "An Alpha Steelix is acting oddly on South Boulevard. Calm it down."},
+      {"mission": "kalos_za93", "title": "Alpha Gallade", "say": "An Alpha Gallade is acting oddly on North Boulevard. Calm it down."},
+      {"mission": "kalos_za94", "title": "Alpha Pangoro", "say": "An Alpha Pangoro is acting oddly on South Boulevard's west side. Calm it down."},
+      {"mission": "kalos_za95", "title": "Mable's Readings", "say": "All three Alphas are calm. Tell Mable at the Research Lab."},
+      {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe."},
+      {"mission": "kalos_za97", "title": "The One That Takes", "say": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc."},
+      {"mission": "kalos_za98", "title": "The Simulator", "say": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar."},
+      {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is coming down in the street by the Galerie de la Lune, in Rouge."},
+      {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
+      {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
+    ]},
+    {"title": "Lumiose Side Missions", "chapters": [
+      {"mission": "kalos_za200", "title": "Burn, Litleo, Burn", "say": "Armie's Fire team is spoiling for a battle on South Boulevard, past the taxi lot."},
+      {"mission": "kalos_za201", "title": "Full Course: One Star", "say": "Rintaro serves three Gourmets in a row at Restaurant Le Nah."},
+      {"mission": "kalos_za202", "title": "Moves That Put Up a Wall", "say": "A Psychic near Hotel Z hides behind Reflect and Light Screen."},
+      {"mission": "kalos_za203", "title": "Watch Out for Traps", "say": "A Hiker on South Boulevard's west side has set traps all over the court."},
+      {"mission": "kalos_za204", "title": "Pidgeot Soaring High", "say": "A Bird Keeper on North Boulevard wants to show off a whole flock of Pidgey."},
+      {"mission": "kalos_za205", "title": "Full Course: Two Stars", "say": "Rintaro's second course: five Gourmets back to back at Le Nah."},
+      {"mission": "kalos_za206", "title": "Some Unusual Pokémon", "say": "A girl in the southern plazas battles with Pokémon from Galar."},
+      {"mission": "kalos_za207", "title": "A Fateful Swing of a Metronome", "say": "A Fairy Fan near Hotel Z battles with nothing but Metronome."},
+      {"mission": "kalos_za208", "title": "The Nervous Novice Cabbie", "say": "A new cabbie at South Boulevard's taxi lot only knows one way, and her nerves need settling first. Battle her, then take a ride."},
+      {"mission": "kalos_za209", "title": "Full Course: Three Stars", "say": "Rintaro's hardest course: ten Gourmets in a row at Le Nah."},
+      {"mission": "kalos_za210", "title": "Let Us Battle Artistically", "say": "An Artist in Centrico Plaza says battle is art, and art is an explosion."}
+    ]}
+  ],
+  "ORRE": [
+    {"title": "A Stranger at the Stand", "chapters": [
+      {"mission": "orre_m1", "title": "Dust and Diesel", "say": "The Outskirt Stand sits alone in the desert, an old train turned diner. A young rider at the far end has been watching the door since you came in."},
+      {"mission": "orre_m2", "title": "The Sack on the Road", "say": "Two men in odd clothes passed this way with a sack that moved. They were heading for Phenac City, and so are you."},
+      {"mission": "orre_m2b", "title": "Eyes That See Shadows", "say": "The girl from the sack sees something in certain Pokemon that nobody else can: a dark glow, like smoke. Phenac's mayor ought to hear about it."},
+      {"mission": "orre_m2b2", "title": "A Jacket You Know", "say": "Someone in Phenac is wearing a Team Snagem jacket. Not long ago, you wore one just like it."},
+      {"mission": "orre_m2c", "title": "An Empty Belt", "say": "A Snag Machine on your arm, and not one Poke Ball to throw. The bartender back at the Outskirt Stand keeps a box under the counter."},
+      {"mission": "orre_m2d", "title": "Trouble at the Mayor's", "say": "Shouting, from the direction of the mayor's house. Something's wrong."},
+      {"mission": "orre_m3", "title": "Three at the Gates", "say": "Strangers in matching outfits stand at every road out of Phenac, and each one keeps a Pokemon with that same dark glow."}
+    ]},
+    {"title": "The Phenac Badge", "chapters": [
+      {"mission": "orre_m14", "title": "The Stadium by the Fountain", "say": "Phenac Stadium has opened its doors to challengers. Four rounds, and at the end of them, a Gym Leader who fights like the tide."}
+    ]},
+    {"title": "The Pyrite Badge", "chapters": [
+      {"mission": "orre_m4", "title": "A Town Without Law", "say": "Pyrite Town: no sheriff worth the name, and dark Pokemon passed hand to hand in the duel square. Someone called Cail knows where they come from."},
+      {"mission": "orre_m4a", "title": "Duking's Windmill", "say": "Duking's house stands under the great windmill at the edge of Pyrite. Something about the sails looks wrong today."},
+      {"mission": "orre_m4b", "title": "The Stolen Gear", "say": "The windmill has stopped and the Colosseum has gone dark. A missing gear, a thief called Silva, and a building site out past the bridge."},
+      {"mission": "orre_m4b2", "title": "The Gear for Duking", "say": "The Gear is heavy in your bag, and Pyrite's Colosseum is still dark. Duking has been pacing his front room all day."},
+      {"mission": "orre_m4c", "title": "Lights On at the Colosseum", "say": "The windmill turns again. Pyrite's Colosseum is lit, and its Leader is waiting at the end of four rounds."}
+    ]},
+    {"title": "The Man with the Music", "chapters": [
+      {"mission": "orre_m4d", "title": "The Building by the Bridge", "say": "Duking's Plusle has been taken. The trail leads up through the Pyrite Building, past guards who don't want visitors, to its roof."},
+      {"mission": "orre_m5", "title": "Music in the Cave", "say": "Somewhere in Pyrite Cave, someone is playing very loud music. Follow the beat."}
+    ]},
+    {"title": "The Agate Badge", "chapters": [
+      {"mission": "orre_m6", "title": "The Village in the Trees", "say": "Agate Village is green, quiet, and old. Rui's grandparents live there, and a fortune-teller saw trouble heading their way."},
+      {"mission": "orre_m6b", "title": "Into the Relic Cave", "say": "Footprints lead into the Relic Cave, and an old man went in after them alone."},
+      {"mission": "orre_m6c", "title": "The Number Gardens", "say": "Agate has a Gym, and two Leaders who battle side by side. Its gardens are a puzzle of numbers before they are a battle."}
+    ]},
+    {"title": "Beneath Pyrite", "chapters": [
+      {"mission": "orre_m7", "title": "Smoke on Mt. Battle", "say": "Something is wrong on the mountain next to Agate. Trainers are coming down beaten and shaking."},
+      {"mission": "orre_m7b", "title": "A Gift from the Top", "say": "Mt. Battle is quiet again. The trainer at the top of its first area has been waiting to say something, and whoever ran off in such a hurry dropped something shiny on the way."},
+      {"mission": "orre_m7c", "title": "The Jail Key", "say": "Two of Miror B.'s men sit in Pyrite's cells. Whatever they're carrying, they aren't going to hand it over."},
+      {"mission": "orre_m8", "title": "Down the Giant Lift", "say": "Beneath the Pyrite Building, a lift big enough for a truck goes down and down. At the bottom is a whole town that never sees the sun."},
+      {"mission": "orre_m8b", "title": "A Spy in a Cage", "say": "Somebody in The Under has been locked away for asking too many questions."},
+      {"mission": "orre_m8c", "title": "On Air", "say": "Every screen in The Under shows the same smiling face. Her studio floats above the town, if you can find the way up."},
+      {"mission": "orre_m8d", "title": "The Old Subway", "say": "She ran for the back stairs, down into tunnels nobody has used in years."},
+      {"mission": "orre_m9", "title": "The Under Colosseum", "say": "The Under has its own Colosseum, and the winner walks away with more than a trophy."},
+      {"mission": "orre_m10", "title": "The Lab in the Sand", "say": "Out in the desert stands a building with no sign and a locked gate. This is where the dark Pokemon are made."},
+      {"mission": "orre_m10z", "title": "A Disk Full of Secrets", "say": "A Data ROM, dropped in a hurry. The kids in The Under are good at opening things that are meant to stay shut."}
+    ]},
+    {"title": "The Snagem Badge", "chapters": [
+      {"mission": "orre_m10y", "title": "Cold Halls in the Ruins", "say": "The old Snagem hideout is a Gym now. The halls have gone cold, and the Leader inside likes it that way."}
+    ]},
+    {"title": "Realgam Tower", "chapters": [
+      {"mission": "orre_m18", "title": "Four Coloured Keys", "say": "Realgam Tower glitters like a jewel in the sand. Behind it, four old enemies each hold a key to one great door."},
+      {"mission": "orre_m18b", "title": "The Tower Halls", "say": "The great door is open. Beyond it, long halls and the lifts at their far end."},
+      {"mission": "orre_m18c", "title": "No Rest at the Top", "say": "The roof Colosseum. Match after match, and no Pokemon Center between them. Whoever runs Cipher is watching from the best seat."}
+    ]},
+    {"title": "Five Years Later", "chapters": [
+      {"mission": "orre_m10b", "title": "An Empty Lab", "say": "Five years have passed. Professor Krane's lab near Gateon Port studies how to heal dark hearts. Today the door is open and nobody answers."},
+      {"mission": "orre_m10c", "title": "A Machine Part", "say": "The Purify Chamber needs a part nobody in Gateon has. The shopkeeper at the Parts Shop might know someone who does."},
+      {"mission": "orre_m10c2", "title": "Down at Kaminko's", "say": "Perr's father went to visit a very strange inventor and never came back. Kaminko's house is full of machines, and one small, loud assistant guards the stairs."},
+      {"mission": "orre_m10d", "title": "The Lighthouse", "say": "Gateon's bridges swing back into place, and the lighthouse on the islands is lit. Three guardians stand between you and the top."},
+      {"mission": "orre_m10c3", "title": "A Part at Last", "say": "Makan made it home to the Parts Shop. He has been rummaging through his shelves for something with exactly the right shape."},
+      {"mission": "orre_m10c4", "title": "Back to Lily", "say": "The part is in your bag. Lily has been waiting at the lab with the Purify Chamber open."}
+    ]},
+    {"title": "Cipher Returns", "chapters": [
+      {"mission": "orre_m11", "title": "The Lab Reopened", "say": "A car with no plates was seen driving toward the old lab in the sand. The professor might still be inside."},
+      {"mission": "orre_m11b", "title": "Data for Nett", "say": "Professor Krane is safe, and his research needs a pair of clever eyes at the ONBS building."},
+      {"mission": "orre_m12", "title": "Static on the Airwaves", "say": "Orre's TV station has stopped broadcasting the news. Someone else is holding the microphone now."},
+      {"mission": "orre_m13", "title": "Strangers Wearing Phenac", "say": "Phenac looks the same, but the faces are wrong. Even the mayor's people aren't who they say they are."},
+      {"mission": "orre_m13b", "title": "Locked Below", "say": "There are voices under the Pre Gym, and a key in your hand."},
+      {"mission": "orre_m14b", "title": "A Runaway", "say": "Someone who got away from Cipher is hiding at the Outskirt Stand, jumping at every noise."},
+      {"mission": "orre_m15", "title": "The Desert Gang", "say": "Team Snagem has crept back into its old desert hideout. Its boss never did like losing."},
+      {"mission": "orre_m16", "title": "The Biggest Stage in Orre", "say": "The Orre Colosseum: the biggest crowd, the biggest prize, and a final against a face you know."}
+    ]},
+    {"title": "The Key Lair Badge", "chapters": [
+      {"mission": "orre_m17", "title": "A Door in Gateon Port", "say": "There's a building in Gateon Port with a thug at the door and no name on the wall."},
+      {"mission": "orre_m17b", "title": "Lights in the Maze", "say": "Corridors that loop back on themselves, crates to shift, and a lever sitting on a table as if someone forgot it."},
+      {"mission": "orre_m17c", "title": "Gorigan's Hall", "say": "The power is back on. At the top of the Lair, a very large man is waiting with his fists ready."},
+      {"mission": "orre_m17d", "title": "Norman's Hall", "say": "Gorigan's hall has a new master, and he has been training for exactly this fight."}
+    ]},
+    {"title": "Gale of Darkness", "chapters": [
+      {"mission": "orre_s5", "title": "A Gift Before the Storm", "say": "Cipher's Grand Master waits on an island far out to sea. Professor Krane has something for you before you go."},
+      {"mission": "orre_s5b", "title": "Citadark Isle", "say": "Citadark Isle: a fortress, a volcano, and a tower with a dome on top. Something enormous is shut away up there.", "done": "xd_eldes_beaten"},
+      {"mission": "orre_m19", "title": "An Ancient Force", "say": "At the top of the Dome, a Gym Leader with dragons stands between you and the Grand Master's arena."},
+      {"mission": "orre_s5b", "title": "The Shadow at the Summit", "say": "The arena is open. The Grand Master is small, and smiling, and has been waiting a long time.", "when": "xd_eldes_beaten"}
+    ]},
+    {"title": "The Realgam Badge", "chapters": [
+      {"mission": "orre_m20", "title": "The Colosseum in the Sky", "say": "Cipher is gone. High above Realgam Tower, a Colosseum in the sky has a Gym Leader of its own."}
+    ]},
+    {"title": "The Orre League", "chapters": [
+      {"mission": "orre_m21", "title": "Five Battles in the Sky", "say": "Eight badges. The Orre League waits at Realgam: four of Orre's strongest, one after another, and then its Champion."}
+    ]}
+  ],
+  "ALOLA": [
+    {"title": "Welcome to Alola", "chapters": [
+      {"mission": "alola_m1", "title": "A New Home", "say": "Moving day in Alola. The professor who lives down the road has been by twice already, and he has something to show you."},
+      {"mission": "alola_m1a", "title": "A Battle on Route 1", "say": "A boy from Iki Town has a Pokemon of his own, and he can't wait to try it out."},
+      {"mission": "alola_m1b", "title": "The Girl on the Bridge", "say": "Hau has gone home happy. Up past Iki Town, on the Mahalo Trail, a girl in white is running toward the old rope bridge, a bag held tight in her arms."},
+      {"mission": "alola_m1c", "title": "The Kahuna", "say": "Iki Town's kahuna has come home. He will want to hear about the bridge."},
+      {"mission": "alola_m1d", "title": "Home for the Night", "say": "A long first day. Mom is waiting at home in Hau'oli Outskirts."},
+      {"mission": "alola_m1e", "title": "The Festival", "say": "Lanterns over Iki Town. Tonight the island thanks Tapu Koko with a battle on the stage, and Hau has been training all day."},
+      {"mission": "alola_m1f", "title": "Kukui's Lab", "say": "The girl from the bridge is staying with the professor. His lab is the shack down on the beach."}
+    ]},
+    {"title": "Melemele's Trial", "chapters": [
+      {"mission": "alola_m2", "title": "The Trainers' School", "say": "Four students and a teacher at the Trainers' School. The kahuna says a Trainer learns a lot there."},
+      {"mission": "alola_m2a", "title": "Trouble in Hau'oli", "say": "Hau'oli City's shopping streets are busy today. Two in black tank tops are making a scene outside the malasada shop."},
+      {"mission": "alola_m2b", "title": "Captain Ilima", "say": "A captain in pink stepped in at the malasada shop. He has a question about your Pokemon."},
+      {"mission": "alola_m3", "title": "Verdant Cavern", "say": "Ilima's trial waits in Verdant Cavern, off Route 2. Something large lives at the back of it."},
+      {"mission": "alola_m3a", "title": "Seaward Cave", "say": "Nebby has slipped away again. Two strangers in odd suits were seen near Seaward Cave."},
+      {"mission": "alola_m3b", "title": "Hau on Route 3", "say": "Hau is waiting on Route 3 with a new trick to show off."}
+    ]},
+    {"title": "The Grand Trial", "chapters": [
+      {"mission": "alola_m4", "title": "The Grand Trial", "say": "Ilima's trial is done and Melemele has one test left. Kahuna Hala has stepped onto the stage in Iki Town."}
+    ]},
+    {"title": "Akala Island", "chapters": [
+      {"mission": "alola_m5", "title": "Heahea City", "say": "A ferry leaves Hau'oli's marina for Akala Island. Lillie has a hotel room booked in Heahea."},
+      {"mission": "alola_m5a", "title": "Paniola Town", "say": "Route 4 climbs to Paniola Town, ranch country. Hau has gone on ahead."},
+      {"mission": "alola_m5b", "title": "Route 5", "say": "Past Paniola Ranch, Route 5 runs down toward Brooklet Hill. A boy in black is standing in the way."}
+    ]},
+    {"title": "Akala's Captains", "chapters": [
+      {"mission": "alola_m6", "title": "Brooklet Hill", "say": "Captain Lana's trial is at Brooklet Hill. Something stirs the water there."},
+      {"mission": "alola_m7", "title": "The Battle Royal", "say": "Route 6 runs to Royal Avenue, where four Trainers battle at once under the dome's lights."},
+      {"mission": "alola_m8", "title": "Wela Volcano Park", "say": "Captain Kiawe keeps his trial at the top of Wela Volcano Park."},
+      {"mission": "alola_m9", "title": "Lush Jungle", "say": "Captain Mallow is cooking something in the Lush Jungle, and the recipe calls for ingredients from all over it."}
+    ]},
+    {"title": "Akala's Kahuna", "chapters": [
+      {"mission": "alola_m10", "title": "Konikoni City", "say": "Akala's kahuna lives in Konikoni City, past Diglett's Tunnel and along Route 9."},
+      {"mission": "alola_m11", "title": "The Ruins of Life", "say": "Olivia has gone to the Ruins of Life. Team Skull is on the hill road there."}
+    ]},
+    {"title": "The Aether Foundation", "chapters": [
+      {"mission": "alola_m12", "title": "Aether Paradise", "say": "Olivia's grand trial is behind you. In the Hano Grand Resort, a man in a white coat is waiting with a boat for the Aether Foundation's floating paradise."}
+    ]},
+    {"title": "Ula'ula Island", "chapters": [
+      {"mission": "alola_m13", "title": "Malie City", "say": "Ula'ula Island. Malie City's library holds the old tales of Alola's legends."},
+      {"mission": "alola_m14", "title": "Mount Hokulani", "say": "Captain Sophocles runs his trial at the observatory on top of Mount Hokulani."},
+      {"mission": "alola_m15", "title": "Guzma in the Garden", "say": "Back in Malie Garden, the boss of Team Skull has been asking about you."},
+      {"mission": "alola_m16", "title": "The Thrifty Megamart", "say": "Acerola's trial is in an abandoned supermarket on Route 14. Its doors have been chained for years."}
+    ]},
+    {"title": "Team Skull", "chapters": [
+      {"mission": "alola_m17", "title": "Plumeria", "say": "Team Skull's admin is waiting on Route 15, and she is not happy."},
+      {"mission": "alola_m18", "title": "Po Town", "say": "Past Route 17's gate stands Po Town, Team Skull's walled hideout. Guzma waits in the big house at the top."}
+    ]},
+    {"title": "Ula'ula's Kahuna", "chapters": [
+      {"mission": "alola_m19", "title": "Nanu", "say": "Ula'ula's kahuna does not want to be one. He was last seen in Po Town's square."}
+    ]},
+    {"title": "Lusamine", "chapters": [
+      {"mission": "alola_m20", "title": "Lillie's Mother", "say": "Lusamine has taken Lillie and Nebby back to Aether Paradise. Gladion stands at Malie's ferry terminal, a boat ready to go."}
+    ]},
+    {"title": "Poni Island", "chapters": [
+      {"mission": "alola_m21", "title": "Poni Island", "say": "Poni has no kahuna. In Seafolk Village, a captain paints on the deck of a houseboat."},
+      {"mission": "alola_m22", "title": "Exeggutor Island", "say": "The Sun Flute and the Moon Flute were lost on Exeggutor Island long ago. The Seafolk chief keeps a boat."},
+      {"mission": "alola_m23", "title": "Vast Poni Canyon", "say": "The flutes are found. The last trial on Poni lies deep in Vast Poni Canyon."}
+    ]},
+    {"title": "The Blinding One", "chapters": [
+      {"mission": "alola_m24", "title": "The Altar", "say": "The Altar of the Sunne and Moone, at the top of the canyon. Lillie has both flutes, and the sky over Alola has gone dark."},
+      {"mission": "alola_m25", "title": "Back from the Tower", "say": "The light is back over Alola. The Ultra Recon Squad has something to say before they go."}
+    ]},
+    {"title": "The Last Trials", "chapters": [
+      {"mission": "alola_m26", "title": "Mina's Trial", "say": "Captain Mina has finished her painting. Her trial asks for a visit to every other captain."},
+      {"mission": "alola_m27", "title": "Poni's Grand Trial", "say": "Poni has a kahuna now. Hapu is waiting on Exeggutor Island."}
+    ]},
+    {"title": "The Alola League", "chapters": [
+      {"mission": "alola_m28", "title": "Mount Lanakila", "say": "Tapu Village's stairway climbs Mount Lanakila, and the new League at its summit."},
+      {"mission": "alola_m29", "title": "The First League", "say": "Alola's first League stands on Mount Lanakila's summit. Four of the Elite Four, and then whoever has come to challenge."}
+    ]},
+    {"title": "Team Rainbow Rocket", "chapters": [
+      {"mission": "alola_rr", "title": "Team Rainbow Rocket", "say": "Alola has its first Champion. Then a call from home: Lillie has come by, and something about Aether Paradise is wrong."}
+    ]}
+  ],
+  "HISUI": [
+    {"title": "Into Hisui", "chapters": [
+      {"mission": "hisui_m1", "title": "Lost on Prelude Beach", "say": "A rift in the sky drops you on a beach in a Hisui long before Sinnoh had the name. Professor Laventon's three Pokemon have scattered across the sand."},
+      {"mission": "hisui_m2", "title": "Jubilife Village", "say": "Jubilife Village, the Galaxy Team's home behind its palisade. Commander Kamado has questions, and a bed to offer for the night."},
+      {"mission": "hisui_m3", "title": "The Entry Trial", "say": "A partner from the professor, then the commander's trial: Bidoof, Starly and Shinx, caught on Aspiration Hill."}
+    ]},
+    {"title": "The Galaxy Team", "chapters": [
+      {"mission": "hisui_m4", "title": "The Survey Corps", "say": "Captain Cyllene signs you into the Survey Corps, and the professor hands over the Pokedex. His notes still lack a Buizel."},
+      {"mission": "hisui_m5", "title": "Your Senior's Battle", "say": "Zisu's lesson at the Training Grounds, then a battle with your senior in the Survey Corps."}
+    ]},
+    {"title": "The Obsidian Fieldlands", "chapters": [
+      {"mission": "hisui_m6", "title": "The Frenzied Noble", "say": "Kleavor, the Noble of the Fieldlands, rages in Grandtree Arena. Mai, Lian and the Pearl Clan's Irida stand between you and it."},
+      {"mission": "hisui_m7", "title": "Wyrdeer's Back", "say": "Kleavor is calm at last. Mai lends Wyrdeer's back, and Cyllene pins on a second star."}
+    ]},
+    {"title": "The Crimson Mirelands", "chapters": [
+      {"mission": "hisui_m8", "title": "The Crimson Mirelands", "say": "The Diamond Clan's bogs and settlement. Arezu, Volo at the Solaceon Ruins, and Calaba's Ursaluna in its ring."},
+      {"mission": "hisui_m9", "title": "Lady Lilligant", "say": "With Ursaluna's nose, the balms come together. Lilligant dances in the Diamond Settlement, and a third star follows."}
+    ]},
+    {"title": "The Cobalt Coastlands", "chapters": [
+      {"mission": "hisui_m10", "title": "The Cobalt Coastlands", "say": "The Pearl Clan's coast. Irida at Ginkgo Landing, Palina at Veilstone Cape, and Iscan with a Basculegion to cross the sea."},
+      {"mission": "hisui_m11", "title": "Firespit Island", "say": "Coin, Clover and Charm on Firespit Island, then Arcanine by the volcano. A fourth star."}
+    ]},
+    {"title": "The Coronet Highlands", "chapters": [
+      {"mission": "hisui_m12", "title": "Scaling Perilous Heights", "say": "Ingo, out of his own time, and Melli on the climb past Wayward Cave and Clamberclaw Cliffs. Electrode waits on the Moonview Arena."}
+    ]},
+    {"title": "The Alabaster Icelands", "chapters": [
+      {"mission": "hisui_m13", "title": "The Alabaster Icelands", "say": "Sabi's errands across the snow, and the three great doors of Snowpoint Temple. Braviary at the top."},
+      {"mission": "hisui_m14", "title": "Lord Avalugg", "say": "Ice that never melts for the balms, and Avalugg on the Icepeak Arena. Six stars."}
+    ]},
+    {"title": "The Red Sky", "chapters": [
+      {"mission": "hisui_m15", "title": "The Red Sky", "say": "The sky turns red over Jubilife, and the commander sends you out of the village. Volo knows a place to hide."},
+      {"mission": "hisui_m16", "title": "The Plume, the Fang and the Claw", "say": "Cogita's tale of the lake guardians: a plume, a fang and a claw, from the caverns of Verity, Valor and Acuity. The Red Chain, and a way home."}
+    ]},
+    {"title": "The Ruler of the Sky", "chapters": [
+      {"mission": "hisui_m17", "title": "Atop Mount Coronet", "say": "Beni at the Stone Portal, the commander at the Temple of Sinnoh, and the ruler of the sky at the top of the stairway."},
+      {"mission": "hisui_m18", "title": "The Counterpart", "say": "Origin Ore from the Primeval Grotto and an Origin Ball from Cyllene. The rift closes over the temple."}
+    ]},
+    {"title": "The Plates", "chapters": [
+      {"mission": "hisui_m20", "title": "The Researcher of Myths", "say": "Volo's theory of the Plates, and an Alpha Vespiquen in the Grueling Grove."},
+      {"mission": "hisui_m21", "title": "The Lake Guardians", "say": "Mesprit, Azelf and Uxie in their caverns. The Draco Plate after."},
+      {"mission": "hisui_m22", "title": "The Lava Dome", "say": "Heatran in the Lava Dome, at Palina's word. The Iron Plate after."},
+      {"mission": "hisui_m23", "title": "The Lunar Wing", "say": "Cresselia on the Moonview Arena, with Calaba. The Dread Plate after."},
+      {"mission": "hisui_m24", "title": "The Plate Door", "say": "Regigigas under Snowpoint Temple, behind the Plate Door. The Blank Plate after."},
+      {"mission": "hisui_m25", "title": "The Commander's Test", "say": "The commander's own test on Prelude Beach. The Fist Plate after."}
+    ]},
+    {"title": "Arceus", "chapters": [
+      {"mission": "hisui_m26", "title": "The Researcher's Ambition", "say": "Every Plate in hand. Volo at the Sacred Plaza, then at the altar, and Giratina out of the rift."},
+      {"mission": "hisui_m27", "title": "Arceus", "say": "A Pokedex with every page filled, the Azure Flute, and the one at the top of the temple."}
+    ]},
+    {"title": "Daybreak", "chapters": [
+      {"mission": "hisui_db1", "title": "An Anomaly on Ramanas Island", "say": "A Zorua pack on Ramanas Island, Mai's report, and orders from Cyllene."},
+      {"mission": "hisui_db2", "title": "Outbreaks Everywhere", "say": "Outbreaks in the Fieldlands and the Mirelands, with Mai and her Munchlax."},
+      {"mission": "hisui_db3", "title": "The Coastlands' Outbreaks", "say": "Outbreaks on the coast, and your senior at Ginkgo Landing."},
+      {"mission": "hisui_db4", "title": "A Trick of the Light", "say": "Two Mais in Jubilife. One leads to the Secret Hollow."},
+      {"mission": "hisui_db5", "title": "Daybreak", "say": "Outbreaks in the mountains and the snow, and then a sunrise on Aspiration Hill with Irida."}
+    ]}
+  ],
+  "GALAR": [
+    {"title": "A Champion Comes Home", "chapters": [
+      {"mission": "galar_m1", "title": "The Champion Comes Home", "say": "Postwick, and Hop at the door. Down Route 1 to Wedgehurst, where the Champion steps off the train to a crowd."},
+      {"mission": "galar_m2", "title": "A Partner from Leon", "say": "Leon's three in Hop's garden: Grookey, Scorbunny and Sobble. Hop takes the one yours beats, and wants a battle at once."}
+    ]},
+    {"title": "The Slumbering Weald", "chapters": [
+      {"mission": "galar_m3", "title": "The Slumbering Weald", "say": "A broken gate, a runaway Wooloo, and a forest full of mist. Something there can't be touched."}
+    ]},
+    {"title": "Wedgehurst and Route 2", "chapters": [
+      {"mission": "galar_m4", "title": "Sonia's Lab", "say": "Sonia's lab in Wedgehurst, and a Pokedex of your own."},
+      {"mission": "galar_m5", "title": "Professor Magnolia", "say": "Leon's Poke Balls on Route 2, Hop's rematch at Professor Magnolia's, and a wish on two falling stars."}
+    ]},
+    {"title": "The Gym Challenge", "chapters": [
+      {"mission": "galar_m6", "title": "The Wild Area", "say": "The train north, and the Wild Area's long walk to Motostoke."},
+      {"mission": "galar_m7", "title": "The Gym Challenge", "say": "A Pokemon Center, a registration desk, Team Yell in the hotel lobby, and the opening ceremony."},
+      {"mission": "galar_m8", "title": "Hop on Route 3", "say": "Hop again, at the edge of Motostoke."},
+      {"mission": "galar_m9", "title": "On to Turffield", "say": "Route 3 and the Galar Mine, on the way to Turffield's Gym. Bede is in the mine."},
+      {"mission": "galar_m10", "title": "Milo's Gym Mission", "say": "A field of Wooloo to herd through Turffield Stadium, then Milo on the pitch."},
+      {"mission": "galar_m11", "title": "The Turffield Geoglyph", "say": "Sonia on the hill behind Turffield, and the geoglyph no one can name."}
+    ]},
+    {"title": "The Sea and the Mine", "chapters": [
+      {"mission": "galar_m12", "title": "Route 5", "say": "Route 5 down to the sea: Team Yell on the road, a bike from the Pokemon Nursery's doctor, and Hop on the viaduct."},
+      {"mission": "galar_m13", "title": "Nessa's Gym Mission", "say": "Hulbury's harbour, Chairman Rose, and Nessa at the lighthouse. Her Gym's mission is a maze of water switches."},
+      {"mission": "galar_m14", "title": "The Captain's Table", "say": "Seafood at the Captain's Table with Sonia, Hop and the Chairman."},
+      {"mission": "galar_m15", "title": "Galar Mine No. 2", "say": "Galar Mine No. 2's tunnels: Bede, Team Yell blocking the way, and Kabu at the far end."}
+    ]},
+    {"title": "Fire and Stone", "chapters": [
+      {"mission": "galar_m16", "title": "Marnie", "say": "Back into Motostoke, and Marnie at the Budew Drop Inn: Team Yell's cheers are for her."},
+      {"mission": "galar_m17", "title": "Kabu's Gym Mission", "say": "Three patches of grass and three Gym Trainers, then Kabu on the pitch."},
+      {"mission": "galar_m18", "title": "The Wild Area North", "say": "The Wild Area's northern half, and Bede on the stairs to the Hammerlocke Hills."},
+      {"mission": "galar_m19", "title": "Hammerlocke", "say": "Hammerlocke: the Chairman's stadium tour, Leon in the street, and Sonia in the Vault with Raihan's blessing."}
+    ]},
+    {"title": "Stow-on-Side and Ballonlea", "chapters": [
+      {"mission": "galar_m20", "title": "Route 6", "say": "Route 6's dusty hills, Team Yell twice, and an old woman with a League Card."},
+      {"mission": "galar_m21", "title": "Stow-on-Side", "say": "Stow-on-Side's bazaar, Hop at the stadium stairs, and Opal again."},
+      {"mission": "galar_m22", "title": "Allister's Gym Mission", "say": "A long hall full of tricks and its Gym Trainers, then Allister on the pitch."},
+      {"mission": "galar_m23", "title": "The Mural", "say": "Bede and the old mural. Chairman Rose disqualifies him, and Sonia finds something behind it."},
+      {"mission": "galar_m24", "title": "Opal's Gym Mission", "say": "The Glimwood Tangle's glowing mushrooms, Ballonlea, and Opal's quiz in three rooms."},
+      {"mission": "galar_m25", "title": "Back to Hammerlocke", "say": "Opal's ride to Hammerlocke, where she takes Bede on as her apprentice."}
+    ]},
+    {"title": "Circhester and Spikemuth", "chapters": [
+      {"mission": "galar_m26", "title": "Route 7", "say": "Route 7's old bridge, and Hop on it."},
+      {"mission": "galar_m27", "title": "To Circhester", "say": "Route 8's ruins and the snow of Steamdrift Way, to Circhester and Hop at the stadium."},
+      {"mission": "galar_m28", "title": "Melony's Gym Mission", "say": "Four Gym Trainers and a tricky floor, then Melony on the pitch."},
+      {"mission": "galar_m29", "title": "The Hero's Bath", "say": "Dinner with Hop and Sonia, the Hero's Bath and its old statue, and Hop's battle."},
+      {"mission": "galar_m30", "title": "Route 9", "say": "Team Yell holding up the bike doctor, and a bike that rides on water."},
+      {"mission": "galar_m31", "title": "Outer Spikemuth", "say": "Across Circhester Bay to Spikemuth's shuttered gate, and Marnie."},
+      {"mission": "galar_m32", "title": "Piers", "say": "Spikemuth's street of Team Yell, and Piers at the end of it."},
+      {"mission": "galar_m33", "title": "Leon at Spikemuth", "say": "Leon outside the gate, with seven badges."}
+    ]},
+    {"title": "The Dragon and the Cup", "chapters": [
+      {"mission": "galar_m34", "title": "The Route 9 Tunnel", "say": "The tunnel off Route 7, and Hop waiting at it."},
+      {"mission": "galar_m35", "title": "Raihan's Gym Mission", "say": "Professor Magnolia at Hammerlocke Stadium, Raihan's Double Battles, and the eighth badge."}
+    ]},
+    {"title": "The Champion Cup", "chapters": [
+      {"mission": "galar_m36", "title": "Route 10", "say": "A new coat outside the stadium, and the train up snowy Route 10."},
+      {"mission": "galar_m37", "title": "The Semifinals", "say": "Wyndon, the semifinals against Marnie and Hop, and Leon on the pitch."},
+      {"mission": "galar_m38", "title": "Rose Tower", "say": "Team Yell on Wyndon's streets, then up Rose Tower floor by floor to the Chairman."},
+      {"mission": "galar_m39", "title": "The Finals", "say": "Four Gym Leaders in a row in the finals - then the sky turns red."}
+    ]},
+    {"title": "The Darkest Day", "chapters": [
+      {"mission": "galar_m40", "title": "The Hero's Sword and Shield", "say": "Sonia in Postwick, and the shrine deep in the Slumbering Weald: a rusted sword and shield."},
+      {"mission": "galar_m41", "title": "The Darkest Day", "say": "The Energy Plant, Chairman Rose, and Eternatus on the summit."},
+      {"mission": "galar_m42", "title": "The Champion", "say": "The final at last: you and Leon, for the title of Champion."}
+    ]},
+    {"title": "The Sword and Shield Brothers", "chapters": [
+      {"mission": "galar_m43", "title": "Sword and Shield", "say": "A Master Ball, a gift from Leon, and Hop in the Weald - then two brothers at the altar who say they're Galar's true kings."},
+      {"mission": "galar_m44", "title": "Power Spots", "say": "Sonia's Power Spot Detector, wild Dynamax Pokemon in three stadiums, and the Wishing Stars stolen from her lab."},
+      {"mission": "galar_m45", "title": "The Stadiums in Danger", "say": "Four more stadiums, Bede wanting a battle, and Yamper opening the Energy Plant's lift."},
+      {"mission": "galar_m46", "title": "The Legends Return", "say": "Shielbert in the plant, Zacian maddened on the roof, and Zamazenta crowned."},
+      {"mission": "galar_m47", "title": "Rivals Forever", "say": "Hop's last battle as your rival, and the dream he finds instead."}
+    ]}
+  ],
+  "PALDEA": [
+    {"title": "A New Home", "chapters": [
+      {"mission": "paldea_m1", "title": "Cabo Poco", "say": "Cabo Poco, the academy's Director at the door, a partner from Nemona's gate, and her first battle."},
+      {"mission": "paldea_m2", "title": "Poco Path", "say": "Poke Balls from Nemona on Poco Path, a Lechonk to catch, and a strange cry by the broken fence."},
+      {"mission": "paldea_m3", "title": "The Dragon on the Beach", "say": "A weak dragon on the beach, a Houndoom in Inlet Grotto, a ride up the cliff, and Arven at the lighthouse."},
+      {"mission": "paldea_m4", "title": "Los Platos", "say": "Los Platos, the first town, with its Pokemon Center and shop."}
+    ]},
+    {"title": "The Academy", "chapters": [
+      {"mission": "paldea_m5", "title": "The Road to Mesagoza", "say": "Nemona's second battle, and her Pawmi shining like a jewel, then the gates of Mesagoza."},
+      {"mission": "paldea_m6", "title": "Trouble on the Stairs", "say": "Team Star at the top of the stairs, a Tera Orb from Nemona, and Penny, who'd rather not be noticed."},
+      {"mission": "paldea_m7", "title": "First Day at the Academy", "say": "The Director, homeroom, the Staff Room, Arven in the cafeteria, a mystery caller, and a call from the Professor."},
+      {"mission": "paldea_m8", "title": "The Treasure Hunt", "say": "The Treasure Hunt begins: Nemona's Gyms, Arven's Titans, and Team Star's five bases."}
+    ]},
+    {"title": "Victory Road", "chapters": [
+      {"mission": "paldea_m10", "title": "Cortondo Gym", "say": "Cortondo's Gym Test, a giant olive to roll, and Katy's Bug-type team."},
+      {"mission": "paldea_m11", "title": "Artazon Gym", "say": "Ten Sunflora hidden round Artazon, and Brassius's Grass-type team on the windmill court."},
+      {"mission": "paldea_m14", "title": "Levincia Gym", "say": "Levincia's live-streamed Gym Test, three hunts for Mr. Walksabout, and Iono's Electric-type team."},
+      {"mission": "paldea_m17", "title": "Cascarrafa Gym", "say": "Kofu's lost wallet, an auction in Porto Marinada, and his Water-type team."},
+      {"mission": "paldea_m20", "title": "Medali Gym", "say": "Four clues to a secret menu, Larry's Normal-type team, and Nemona with the League's chair watching."},
+      {"mission": "paldea_m21", "title": "Montenevera Gym", "say": "A Lucky Egg from Mr. Jacq, three Double Battles on stage, and Ryme's Ghost-type team."},
+      {"mission": "paldea_m22", "title": "Alfornada Gym", "say": "Nemona before the seventh Gym, an Emotional Spectrum Practice, and Tulip's Psychic-type team."},
+      {"mission": "paldea_m25", "title": "Glaseado Gym", "say": "A race down the snow slope, Grusha's Ice-type team, and the eighth badge."},
+      {"mission": "paldea_m27", "title": "The Pokemon League", "say": "Rika's interview, the Elite Four in the hall, and Geeta on the roof."},
+      {"mission": "paldea_m28", "title": "Nemona", "say": "Nemona, at last, in the plaza by the Pokemon Center."}
+    ]},
+    {"title": "Path of Legends", "chapters": [
+      {"mission": "paldea_m9", "title": "The Stony Cliff Titan", "say": "A Titan on the stony cliffs, a hideout, and the first Herba Mystica."},
+      {"mission": "paldea_m12", "title": "The Open Sky Titan", "say": "A Titan in the open sky, two rounds below its nest, and a second Herba Mystica."},
+      {"mission": "paldea_m15", "title": "The Lurking Steel Titan", "say": "A steel Titan hiding in the eastern wastes, its den, and a third Herba Mystica."},
+      {"mission": "paldea_m18", "title": "The Quaking Earth Titan", "say": "A Titan charging across the desert, its den, and a fourth Herba Mystica."},
+      {"mission": "paldea_m26", "title": "The False Dragon Titan", "say": "A Titan by the lake that isn't what it seems, and the last Herba Mystica."},
+      {"mission": "paldea_m29", "title": "The Lighthouse", "say": "Back to the lighthouse where it started, and Arven's partner."}
+    ]},
+    {"title": "Starfall Street", "chapters": [
+      {"mission": "paldea_m13", "title": "The Dark Crew's Base", "say": "Team Star's Dark Crew, a Star Barrage at the gate, and Giacomo on his Starmobile."},
+      {"mission": "paldea_m16", "title": "The Fire Crew's Base", "say": "Team Star's Fire Crew, another Star Barrage, and Mela on her Starmobile."},
+      {"mission": "paldea_m19", "title": "The Poison Crew's Base", "say": "Youssef at the gate, Team Star's Poison Crew, and Atticus on his Starmobile."},
+      {"mission": "paldea_m23", "title": "The Fairy Crew's Base", "say": "Team Star's Fairy Crew, and Ortega on his Starmobile."},
+      {"mission": "paldea_m24", "title": "The Fighting Crew's Base", "say": "Team Star's Fighting Crew, and Eri on her Starmobile."},
+      {"mission": "paldea_m30", "title": "Cassiopeia", "say": "The Director at the doors, Penny in the schoolyard, and the truth about Cassiopeia."}
+    ]},
+    {"title": "The Way Home", "chapters": [
+      {"mission": "paldea_m31", "title": "The Way Home", "say": "Arven at the Zero Gate, and a long lift down into the crater."},
+      {"mission": "paldea_m32", "title": "Area Zero", "say": "Four research stations, strange Pokemon at each, and an old book."},
+      {"mission": "paldea_m33", "title": "The Zero Lab", "say": "The Zero Lab, the Professor, the other dragon, and the way back home."}
+    ]},
+    {"title": "The Academy Ace Tournament", "chapters": [
+      {"mission": "paldea_m34", "title": "Gym Inspections", "say": "Eight Gym Leaders on their own courts, all over again, and Nemona with news on the front steps."},
+      {"mission": "paldea_m35", "title": "The Academy Ace Tournament", "say": "Four of Paldea's best, back to back, for the title of Academy Ace."}
+    ]}
+  ]
+}

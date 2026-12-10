@@ -26,7 +26,7 @@ flags = story.story_flags
 story.starting_region = "KALOS"
 story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC"]
 flags.update({"received_starter_kalos": True, "kalos_version": "X"})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def opts(m):
@@ -158,8 +158,8 @@ from src.world import friend_safari
 fm = g.loader.area_data.get("FORM_MAP", {})
 trims = [k for k, _n, _s in kalos_story.TRIMS]
 ids = {fm[k]["form"]: int(k) for k in fm if fm[k].get("id") == 676}
-art = all(os.path.exists(f"assets/sprites/pokemon/{d}{ids[t]}.png") for t in trims for d in ("", "back/", "shiny/", "back/shiny/"))
-fol = all(os.path.exists(f"assets/dungeon/followers/{d}676_{t}.png") for t in trims for d in ("", "shiny/"))
+art = all(os.path.exists(f"assets/graphics/sprites/pokemon/{d}{ids[t]}.png") for t in trims for d in ("", "back/", "shiny/", "back/shiny/"))
+fol = all(os.path.exists(f"assets/graphics/dungeon/followers/{d}676_{t}.png") for t in trims for d in ("", "shiny/"))
 check(set(trims) <= set(ids) and art and fol, f"all nine trims in battle (front and back, shiny too) and on the map ({len(ids)})")
 furf = mon(676, 30)
 story.player_team = [furf]
