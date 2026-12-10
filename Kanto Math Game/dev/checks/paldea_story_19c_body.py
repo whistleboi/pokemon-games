@@ -56,7 +56,7 @@ flags["move_offer_paldea"] = True   # (Mom's call after the ending - "move to a 
 
 print("66) Geeta's Gym Inspections: each Leader again on their court, Scarlet's rematch teams (Lv65-66, the ace Terastallized)")
 import json as _json
-PG = _json.load(open("assets/paldea_postgame.json", encoding="utf-8"))
+PG = _json.load(open("assets/data/paldea_postgame.json", encoding="utf-8"))
 COURTS = {"katy": "PALDEA_AREA_TWO", "brassius": "PALDEA_ARTAZON", "iono": "PALDEA_LEVINCIA", "kofu": "PALDEA_CASCARRAFA",
           "larry": "PALDEA_MEDALI", "ryme": "PALDEA_MONTENEVERA", "tulip": "PALDEA_ALFORNADA", "grusha": "PALDEA_GLASEADO"}
 check(flags.get("beat_paldea_champion") and not any(flags.get("pd_insp_" + k) for k in COURTS), "Paldea done, no Gym inspected yet")
