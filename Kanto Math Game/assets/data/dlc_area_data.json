@@ -139,7 +139,6 @@
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "BB Elite Four Drayton", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_drayton_biome", "event": {"lines": ["Drayton: You want to challenge the League? Beat me here first!"], "flag": "defeated_drayton_biome", "battle": {"name": "BB Elite Four Drayton", "class": "BB_ELITE_FOUR", "sprite": "drayton.png", "is_boss_battle": true, "team": [149, 330, 612, 254, 230, 1018], "levels": [78, 78, 79, 79, 79, 80], "rewards": {"balls": 8}, "dialogue": {"intro": ["Drayton: You want to challenge the League? Beat me here first!"], "player_won": ["Drayton: All right. See you at the League."]}}}},
         {"text": "Central Plaza", "action": "EXIT", "target_area": "TERARIUM_CENTRAL_PLAZA", "condition": "can_exit", "color": "RED"},
         {"text": "Chargestone Cavern", "action": "EXIT", "target_area": "CHARGESTONE_CAVERN", "condition": "can_exit", "color": "RED"}
       ],
@@ -174,7 +173,6 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "BB Elite Four Amarys", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_amarys_biome", "event": {"lines": ["Amarys: You want to challenge the League? Beat me here first!"], "flag": "defeated_amarys_biome", "battle": {"name": "BB Elite Four Amarys", "class": "BB_ELITE_FOUR", "sprite": "amarys.png", "is_boss_battle": true, "team": [227, 212, 579, 395, 376], "levels": [78, 78, 79, 79, 79], "rewards": {"balls": 8}, "dialogue": {"intro": ["Amarys: You want to challenge the League? Beat me here first!"], "player_won": ["Amarys: All right. See you at the League."]}}}},
         {"text": "Central Plaza", "action": "EXIT", "target_area": "TERARIUM_CENTRAL_PLAZA", "condition": "can_exit", "color": "RED"},
         {"text": "Torchlit Labyrinth", "action": "EXIT", "target_area": "TORCHLIT_LABYRINTH", "condition": "can_exit", "color": "RED"}
       ],
@@ -211,7 +209,6 @@
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "BB Elite Four Lacey", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_lacey_biome", "event": {"lines": ["Lacey: You want to challenge the League? Beat me here first!"], "flag": "defeated_lacey_biome", "battle": {"name": "BB Elite Four Lacey", "class": "BB_ELITE_FOUR", "sprite": "lacey.png", "is_boss_battle": true, "team": [547, 210, 730, 530], "levels": [78, 78, 79, 79], "rewards": {"balls": 8}, "dialogue": {"intro": ["Lacey: You want to challenge the League? Beat me here first!"], "player_won": ["Lacey: All right. See you at the League."]}}}},
         {"text": "Central Plaza", "action": "EXIT", "target_area": "TERARIUM_CENTRAL_PLAZA", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "TERARIUM_CENTRAL_PLAZA"
@@ -245,7 +242,6 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "BB Elite Four Crispin", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_crispin_biome", "event": {"lines": ["Crispin: You want to challenge the League? Beat me here first!"], "flag": "defeated_crispin_biome", "battle": {"name": "BB Elite Four Crispin", "class": "BB_ELITE_FOUR", "sprite": "crispin.png", "is_boss_battle": true, "team": [663, 103, 323, 467, 257], "levels": [77, 77, 78, 78, 78], "rewards": {"balls": 8}, "dialogue": {"intro": ["Crispin: You want to challenge the League? Beat me here first!"], "player_won": ["Crispin: All right. See you at the League."]}}}},
         {"text": "Central Plaza", "action": "EXIT", "target_area": "TERARIUM_CENTRAL_PLAZA", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "TERARIUM_CENTRAL_PLAZA"
@@ -295,7 +291,7 @@
       "route_name": "Blueberry Academy",
       "region": "PALDEA",
       "level": 70,
-      "has_gym": true,
+      "has_gym": false,
       "explore_options": [
         {"text": "Pokemon Center", "action": "HEAL"},
         {"text": "Poke Mart", "action": "SHOP"},
@@ -314,8 +310,7 @@
           "message": "Your exchange term is over for now. You fly home to Paldea."
         }
       ],
-      "next_area": "TERARIUM",
-      "gym": {"trainers": [{"name": "Crispin", "class": "BB_ELITE_FOUR", "sprite": "crispin.png", "team": [479, 663, 103, 323, 467, 257], "levels": [69, 69, 70, 70, 71, 72], "rewards": {"balls": 8}, "dialogue": {"intro": ["Crispin: Fire it up! Let's goooo!"]}, "movesets": {"479": ["WILL-O-WISP", "OVERHEAT", "THUNDERBOLT", "HEX"], "663": ["SUNNY-DAY", "BRAVE-BIRD", "FLARE-BLITZ", "ROOST"], "103": ["LEECH-SEED", "PSYSHOCK", "PROTECT", "SOLAR-BEAM"], "323": ["EARTH-POWER", "HEAT-WAVE", "ANCIENT-POWER", "ZEN-HEADBUTT"], "467": ["PSYCHIC", "THUNDERBOLT", "HEAT-WAVE", "SUNNY-DAY"], "257": ["STONE-EDGE", "FOCUS-BLAST", "TEMPER-FLARE", "SHADOW-CLAW"]}}, {"name": "Amarys", "class": "BB_ELITE_FOUR", "sprite": "amarys.png", "team": [227, 51, 212, 579, 395, 376], "levels": [70, 70, 71, 71, 72, 73], "rewards": {"balls": 8}, "dialogue": {"intro": ["Amarys: ...Let's get this over with."]}, "movesets": {"227": ["STEALTH-ROCK", "WHIRLWIND", "BODY-PRESS", "DUAL-WINGBEAT"], "51": ["EARTHQUAKE", "SUCKER-PUNCH", "IRON-HEAD", "STONE-EDGE"], "212": ["BULLET-PUNCH", "TRAILBLAZE", "POUNCE", "AERIAL-ACE"], "579": ["TRICK-ROOM", "PROTECT", "ENERGY-BALL", "PSYCHIC"], "395": ["ICE-BEAM", "HYDRO-PUMP", "FLASH-CANNON", "GRASS-KNOT"], "376": ["HARD-PRESS", "ICE-PUNCH", "ZEN-HEADBUTT", "BRICK-BREAK"]}}, {"name": "Lacey", "class": "BB_ELITE_FOUR", "sprite": "lacey.png", "team": [547, 210, 730, 80, 869, 530], "levels": [71, 71, 72, 72, 73, 74], "rewards": {"balls": 8}, "dialogue": {"intro": ["Lacey: Battle rules! Let's play fair and have fun!"]}, "movesets": {"547": ["LIGHT-SCREEN", "TAILWIND", "ENERGY-BALL", "MOONBLAST"], "210": ["PLAY-ROUGH", "FIRE-PUNCH", "ICE-PUNCH", "STOMPING&NBSP;TANTRUM"], "730": ["HYPER-VOICE", "MOONBLAST", "ICE-BEAM", "SHADOW-BALL"], "80": ["SHELL-SIDE-ARM", "PSYCHIC", "FLAMETHROWER", "ICE-BEAM"], "869": ["DECORATE", "RECOVER", "GIGA-DRAIN", "ALLURING-VOICE"], "530": ["TERA-BLAST", "IRON-HEAD", "ROCK-TOMB", "HIGH&NBSP;HORSEPOWER"]}}, {"name": "Drayton", "class": "BB_ELITE_FOUR", "sprite": "drayton.png", "team": [149, 330, 612, 254, 230, 1018], "levels": [72, 72, 73, 73, 74, 75], "rewards": {"balls": 8}, "dialogue": {"intro": ["Drayton: Eh, let's battle, I guess."]}, "movesets": {"149": ["EXTREME-SPEED", "THUNDER-PUNCH", "ICE-SPINNER", "TAILWIND"], "330": ["EARTHQUAKE", "STONE-EDGE", "FIRE-PUNCH", "BREAKING-SWIPE"], "612": ["EARTHQUAKE", "BREAKING-SWIPE", "IRON-HEAD", "DRAGON-DANCE"], "254": ["DRAGON-CHEER", "LEAF-STORM", "X-SCISSOR", "ACROBATICS"], "230": ["RAIN-DANCE", "ICE-BEAM", "HYDRO-PUMP", "HURRICANE"], "1018": ["ELECTRO-SHOT", "{{#SWITCH:-{{#EXPR:-{{#TIME:-U", "FLASH-CANNON", "SNARL"]}}], "leader": {"name": "Kieran", "class": "BB_CHAMPION", "sprite": "kieran.png", "is_boss_battle": true, "team": [149, 186, 474, 861, 727, 1019], "levels": [75, 75, 76, 76, 76, 77], "rewards": {"balls": 25, "RARE_CANDY": 5}, "victory_flag": "bb_league_champion", "dialogue": {"intro": ["Kieran: I've been waiting for this. I'm the Champion now. I won't lose to you again!"], "player_won": ["Kieran: ...You're still stronger. I get it now. Thanks for battling me."], "player_lost": ["Kieran: See? I'm the strongest now!"]}, "movesets": {"149": ["BREAKING-SWIPE", "HURRICANE", "EXTREME-SPEED", "THUNDER"], "186": ["ICE-BEAM", "HELPING-HAND", "WEATHER-BALL", "PSYCHIC"], "474": ["HYPER-BEAM", "SHADOW-BALL", "THUNDERBOLT", "ICE-BEAM"], "861": ["REFLECT", "LIGHT-SCREEN", "SPIRIT-BREAK", "SUCKER-PUNCH"], "727": ["DARKEST-LARIAT", "FLARE-BLITZ", "FAKE-OUT", "BRICK-BREAK"], "1019": ["FICKLE-BEAM", "TERA-BLAST", "EARTH-POWER", "GYRO-BALL"]}}, "requirements": {"badges": 0}}
+      "next_area": "TERARIUM"
     },
     "TERARIUM": {
       "area_type": "wild_route",
