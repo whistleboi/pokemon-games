@@ -4165,6 +4165,211 @@ def _b2_pass(o, who=""):
             _b2_pass(v, who)
 
 
+# ---- D4 part B (paldea-2 12-10, The Indigo Disk; Jordan's cut paldea2/d4/D4A_BLOCKOUT.md, OK'd 12-10): the Area Zero
+# Underdepths walked - two maps by height as Area Zero's (UNDERDEPTHS_UPPER above -22 m: the lift, the trail, crystal
+# ledges, the treasure room; UNDERDEPTHS_LOWER -64 to -22 m: the cave floors, the pool), and the crystal chamber
+# (Terapagos's room a_w23_d11) its own map. Scarlet's own rooms a_w23_d10 / d11 (paldea_rom_tools/underdepths_import.py).
+# The Zero Lab's lift goes on down once the Indigo Disk opens it (pd_ud_open, D4-C). The levels join by drop and climb
+# spots; every ledge Scarlet reaches only on the ride is joined to the trail by a climb spot of its own (Jordan's pick
+# (a)); the ten pits drop you at their landings (pick 3). The five crystal clusters bar the way till their Stellar
+# Pokemon is beaten (pd_ud_gem_a-e, D4-C). Item balls: underdepths_content.json (Tera Shards aren't ours: skip list);
+# wild Pokemon: the file's fixed ones (Glimmora, Carbink, Glimmet, Gible), dlc_area_data.json.
+UD_KEYS = {"UNDERDEPTHS_UPPER": "UNDERDEPTHS_UPPER", "UNDERDEPTHS_LOWER": "UNDERDEPTHS_LOWER",
+           "CRYSTAL_CHAMBER": "UNDERDEPTHS_CHAMBER"}
+KEYS.update(UD_KEYS)
+NEW_MAPS += tuple(UD_KEYS)
+UD = {k: _base(k) for k in UD_KEYS}
+for _k, _m in UD.items():
+    _shut_holes(_k, _m)
+    _m["fog3d"] = dict(CAVE_FOG)
+    _m["theme"] = "cave"
+    _m["rock_climb"] = True
+UU, UL, UC = UD["UNDERDEPTHS_UPPER"], UD["UNDERDEPTHS_LOWER"], UD["CRYSTAL_CHAMBER"]
+_UCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "underdepths_content.json"), encoding="utf-8"))
+
+
+def _ud_pt(key, kind, name=None):
+    return [p for p in GEO[key]["points"] if p["kind"] == kind and (name is None or p["name"] == name)]
+
+
+UD_LEVELS = _level_links("UNDERDEPTHS_UPPER", UU, "UNDERDEPTHS_LOWER", UL, "v", "<")
+# the lift: the Zero Lab's hall, beside its lift to the machine room -> the Underdepths' lift (event_bg_elevator_base)
+UD_LIFT = _spot(UU, *(lambda p: (p["x"], p["y"]))(_ud_pt("UNDERDEPTHS_UPPER", "lift")[0]))
+_lab_ud = _spot(LAB, _ld[0] + 2, _ld[1])
+_mouth("PALDEA_ZERO_LAB", LAB, _lab_ud, "UNDERDEPTHS_UPPER", UU, UD_LIFT)
+LAB.setdefault("barred", []).append({"tiles": [list(_lab_ud)], "until": {"condition": ["pd_ud_open"]}, "look": "unseen",
+                                     "lines": ["(A second lift, sealed. It answers to nothing you have.)"]})
+LAB.setdefault("labels", {})[LAB["art"][_lab_ud[1]][_lab_ud[0]]] = "UNDERDEPTHS"
+# the chamber: the map change at the far end of the pool's ring -> the chamber's way back
+_cd = _ud_pt("UNDERDEPTHS_LOWER", "door")[0]
+_bd = _ud_pt("CRYSTAL_CHAMBER", "door")[0]
+UD_DOOR = _spot(UL, _cd["x"], _cd["y"])
+UC_DOOR = _spot(UC, _bd["x"], _bd["y"])
+_mouth("UNDERDEPTHS_LOWER", UL, UD_DOOR, "CRYSTAL_CHAMBER", UC, UC_DOOR)
+UD_STORY_GEMS = ["pd_ud_gem_a", "pd_ud_gem_b", "pd_ud_gem_c", "pd_ud_gem_d"]   # (Garchomp's, E, is the treasure room's)
+UL.setdefault("barred", []).append({"tiles": [list(UD_DOOR)], "until": {"condition": UD_STORY_GEMS}, "look": "unseen",
+                                    "lines": ["(Crystals seal the passage. The way on opens once the clusters behind you "
+                                              "are cleared.)"]})
+# the pits (map_change_hole_<x>): one way, out at landing <x> (dest_hole_<x>)
+_land = {p["name"][-1]: _spot(UU, p["x"], p["y"]) for p in _ud_pt("UNDERDEPTHS_UPPER", "landing")}
+_pch = next(c for c in EXIT_CHARS if c not in UU["exits"])
+UU["exits"][_pch] = KEYS["UNDERDEPTHS_UPPER"]
+UD_PITS = []
+for _p in _ud_pt("UNDERDEPTHS_UPPER", "pit"):
+    _at = _spot(UU, _p["x"], _p["y"])
+    _to = _land[_p["to"][-1]]
+    if _at == _to or UU["art"][_at[1]][_at[0]] not in OPEN:
+        continue
+    UU["art"][_at[1]][_at[0]] = _pch
+    UU["edge_to"]["%d,%d" % _at] = list(_to)
+    UD_PITS.append(_at)
+for _m in (UU, UL):
+    _m.setdefault("labels", {}).update({"v": "DROP DOWN", "<": "CLIMB UP"})
+UU["labels"][_pch] = "PIT"
+# the five crystal clusters (gem01 A-E): barred where they stand till their Stellar Pokemon falls (D4-C) - their own
+# collision and every open tile within UD_GEM_R tiles at their height (the tunnel they fill; their collision alone is
+# 14-29 tiles, narrower than the trail here)
+UD_GEMS = {}
+UD_GEM_R = 4
+for _k, _m in (("UNDERDEPTHS_UPPER", UU), ("UNDERDEPTHS_LOWER", UL)):
+    _wh = _walk_h(_k)
+    for _g in _ud_pt(_k, "gem"):
+        _q = {tuple(q) for q in _g["tiles"]}
+        _q |= {(x, y) for y in range(_g["y"] - UD_GEM_R, _g["y"] + UD_GEM_R + 1) for x in range(_g["x"] - UD_GEM_R, _g["x"] + UD_GEM_R + 1)
+               if 0 <= y < len(_m["art"]) and 0 <= x < len(_m["art"][0]) and (x - _g["x"]) ** 2 + (y - _g["y"]) ** 2 <= UD_GEM_R ** 2
+               and abs(float(_wh[y, x]) * 2.0 - _g["h"]) <= 6.0}
+        _t = sorted([list(q) for q in _q if _m["art"][q[1]][q[0]] in OPEN])
+        UD_GEMS[_g["letter"].lower()] = (_k, _t)
+        _m.setdefault("barred", []).append({"tiles": _t, "until": {"condition": ["pd_ud_gem_" + _g["letter"].lower()]},
+                                            "look": "unseen", "lines": ["(A wall of crystals blocks the way. Something "
+                                                                        "glitters deep inside...)"]})
+
+
+def _ud_reach(gems_open=True):
+    """The Underdepths as one place from the lift: each map's pockets (on foot, over "/" on the ride, across the pool)
+    joined by every exit's edge_to. gems_open False: the crystal clusters' tiles shut. -> ({(key, pocket)}, labels)."""
+    walk = OPEN + "/o"
+    lab = {}
+    for k, m in UD.items():
+        art = m["art"]
+        shut = set()
+        if not gems_open:
+            for gk, tl in UD_GEMS.values():
+                if gk == k:
+                    shut |= {tuple(q) for q in tl}
+        H, W = len(art), len(art[0])
+        L = [[0] * W for _ in range(H)]
+        n = 0
+        ok = lambda x, y: (x, y) not in shut and (art[y][x] in walk or art[y][x] in m["exits"])   # noqa: E731
+        for y in range(H):
+            for x in range(W):
+                if ok(x, y) and not L[y][x]:
+                    n += 1
+                    L[y][x] = n
+                    st = [(x, y)]
+                    while st:
+                        a, c = st.pop()
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            u, v = a + dx, c + dy
+                            if 0 <= u < W and 0 <= v < H and not L[v][u] and ok(u, v):
+                                L[v][u] = n
+                                st.append((u, v))
+        lab[k] = L
+    inv = {KEYS[k]: k for k in UD_KEYS}
+    seen = {("UNDERDEPTHS_UPPER", lab["UNDERDEPTHS_UPPER"][UD_LIFT[1]][UD_LIFT[0]])}
+    todo = list(seen)
+    while todo:
+        k, p = todo.pop()
+        m = UD[k]
+        for t, to in m["edge_to"].items():
+            x, y = map(int, t.split(","))
+            if lab[k][y][x] != p:
+                continue
+            k2 = inv.get(m["exits"].get(m["art"][y][x]))
+            if k2 and lab[k2][to[1]][to[0]]:
+                q = (k2, lab[k2][to[1]][to[0]])
+                if q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+    return seen, lab
+
+
+def _ud_join(least=40):
+    """Jordan's pick (a): every ledge of `least` tiles or more that the trail doesn't reach gets a climb spot of its own -
+    its tile nearest any reached tile (either map, by their shared cells) and that reached tile step to each other (as
+    _mouth). Smaller scraps no spot reaches are shut. -> spots added."""
+    import numpy as _np
+    added = 0
+    while True:
+        seen, lab = _ud_reach()
+        got, out = [], {}
+        for k, m in UD.items():
+            for y, r in enumerate(m["art"]):
+                for x, c in enumerate(r):
+                    p = lab[k][y][x]
+                    if not p or c not in OPEN:
+                        continue
+                    cx, cz = _cell(k, x, y)
+                    if (k, p) in seen:
+                        got.append((cx, cz, k, x, y))
+                    else:
+                        out.setdefault((k, p), []).append((cx, cz, k, x, y))
+        big = {q: v for q, v in out.items() if len(v) >= least}
+        if not big:
+            for (k, p), v in out.items():   # (the scraps: shut)
+                for _cx, _cz, _k, x, y in v:
+                    UD[k]["art"][y][x] = "c"
+            return added
+        G = _np.array([(a, b) for a, b, *_ in got], float)
+        best = None
+        for q, v in big.items():
+            P = _np.array([(a, b) for a, b, *_ in v], float)
+            for i in range(0, len(P), 400):
+                d = ((P[i:i + 400, None, :] - G[None, :, :]) ** 2).sum(-1)
+                j = int(d.argmin())
+                a, b = divmod(j, len(G))
+                if best is None or d.flat[j] < best[0]:
+                    best = (d.flat[j], v[i + a], got[b])
+        _d, (_c1, _c2, ku, xu, yu), (_c3, _c4, kr, xr, yr) = best
+        for k, (x, y), o, to in ((kr, (xr, yr), ku, (xu, yu)), (ku, (xu, yu), kr, (xr, yr))):   # (as _mouth, but each map's
+            m = UD[k]                                                                            #  joins on a char of their own)
+            ch = _UD_JOIN.get((k, o))
+            if ch is None:
+                ch = _UD_JOIN[(k, o)] = next(c for c in EXIT_CHARS if c not in m["exits"])
+                m["exits"][ch] = KEYS[o]
+                m.setdefault("labels", {})[ch] = "CLIMB"
+            assert m["art"][y][x] in OPEN, (k, x, y)
+            m["art"][y][x] = ch
+            m["edge_to"]["%d,%d" % (x, y)] = list(to)
+        added += 1
+
+
+_UD_JOIN = {}
+UD_JOINED = _ud_join()
+UU["labels"][next(c for c, t in UU["exits"].items() if t == "PALDEA_ZERO_LAB")] = "ZERO LAB"
+UL["labels"][next(c for c, t in UL["exits"].items() if t == KEYS["CRYSTAL_CHAMBER"])] = "CRYSTAL CHAMBER"
+UC.setdefault("labels", {})[next(c for c, t in UC["exits"].items() if t == KEYS["UNDERDEPTHS_LOWER"])] = "UNDERDEPTHS"
+for _k, _m in UD.items():
+    assert set(_m["labels"]) >= set(_m["exits"]), (_k, _m["exits"], _m["labels"])
+    _m["parts"] = True
+_seen, _lab = _ud_reach()
+for _k, _m in UD.items():
+    for _y, _r in enumerate(_m["art"]):
+        for _x, _c in enumerate(_r):
+            if _c in OPEN and _lab[_k][_y][_x]:
+                assert (_k, _lab[_k][_y][_x]) in _seen, "%s: %d,%d out of reach" % (_k, _x, _y)
+_seen0, _lab0 = _ud_reach(gems_open=False)   # (with the clusters standing, the chamber is out of reach: they bar the way)
+UD_GATED = {_k: sum(1 for _y, _r in enumerate(_m["art"]) for _x, _c in enumerate(_r)   # (open tiles reached with the clusters
+                   if _c in OPEN and _lab0[_k][_y][_x] and (_k, _lab0[_k][_y][_x]) in _seen0)   #  standing, per map)
+            for _k, _m in UD.items()}
+for _b in _UCON["balls"]:
+    _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
+    _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
+    _bm = UD[_b["map"]]
+    _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
+MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
+
+
 _KITAKAMI = set(K1_KEYS.values())
 for _k, _m in MAPS.items():
     _ACADEMY_ON[0] = _k not in _KITAKAMI
@@ -4175,7 +4380,9 @@ for _m in MAPS.values():
     for _rm in (_m.get("rooms") or {}).values():
         _rm["art"] = ["".join(r) for r in _rm["art"]]
 
+
 if __name__ == "__main__":
     print("gates opened", GATES_OPENED)
+    print("Underdepths: levels", UD_LEVELS, "joins", UD_JOINED, "pits", len(UD_PITS), "gated", UD_GATED)
     for (a, b), n in sorted(SEAMS.items()):
         print("%s -> %s: %d tiles" % (a, b, n))

@@ -1,0 +1,360 @@
+{
+ "balls": [
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 154,
+   "y": 192,
+   "flag": "pd_ud_upper_1",
+   "item": "FULL_RESTORE",
+   "num": 2,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_1"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 168,
+   "y": 130,
+   "flag": "pd_ud_upper_2",
+   "item": "MAX_POTION",
+   "num": 1,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_12"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 156,
+   "y": 120,
+   "flag": "pd_ud_upper_3",
+   "item": "FULL_RESTORE",
+   "num": 3,
+   "name": "Full Restore",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_13"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 195,
+   "y": 181,
+   "flag": "pd_ud_upper_4",
+   "item": "PREMIER_BALL",
+   "num": 1,
+   "name": "Premier Ball",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_27"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 158,
+   "y": 114,
+   "flag": "pd_ud_upper_5",
+   "item": "MAX_ELIXIR",
+   "num": 3,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_39"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 99,
+   "y": 151,
+   "flag": "pd_ud_upper_6",
+   "item": "MAX_REVIVE",
+   "num": 1,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_5"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 181,
+   "y": 215,
+   "flag": "pd_ud_upper_7",
+   "item": "TM142",
+   "num": 1,
+   "name": "TM142",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 119,
+   "y": 210,
+   "flag": "pd_ud_upper_8",
+   "item": "TM165",
+   "num": 1,
+   "name": "TM165",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_1"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 133,
+   "y": 159,
+   "flag": "pd_ud_upper_9",
+   "item": "TM159",
+   "num": 1,
+   "name": "TM159",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_2"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 85,
+   "y": 179,
+   "flag": "pd_ud_upper_10",
+   "item": "TM156",
+   "num": 1,
+   "name": "TM156",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_3"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 36,
+   "y": 95,
+   "flag": "pd_ud_upper_11",
+   "item": "TM141",
+   "num": 1,
+   "name": "TM141",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_4"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 167,
+   "y": 162,
+   "flag": "pd_ud_upper_12",
+   "item": "TM143",
+   "num": 1,
+   "name": "TM143",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_5"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 129,
+   "y": 86,
+   "flag": "pd_ud_upper_13",
+   "item": "TM149",
+   "num": 1,
+   "name": "TM149",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_6"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 193,
+   "y": 120,
+   "flag": "pd_ud_upper_14",
+   "item": "TM150",
+   "num": 1,
+   "name": "TM150",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_7"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 196,
+   "y": 178,
+   "flag": "pd_ud_upper_15",
+   "item": "TM220",
+   "num": 1,
+   "name": "TM220",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_8"
+  },
+  {
+   "map": "UNDERDEPTHS_UPPER",
+   "x": 187,
+   "y": 182,
+   "flag": "pd_ud_upper_16",
+   "item": "TM171",
+   "num": 1,
+   "name": "TM171",
+   "rare": true,
+   "src": "a_w23_d10_event_item_ball_rare_9"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
+   "x": 157,
+   "y": 113,
+   "flag": "pd_ud_lower_1",
+   "item": "MAX_REVIVE",
+   "num": 2,
+   "name": "Max Revive",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_14"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
+   "x": 164,
+   "y": 111,
+   "flag": "pd_ud_lower_2",
+   "item": "MAX_POTION",
+   "num": 2,
+   "name": "Max Potion",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_15"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
+   "x": 158,
+   "y": 113,
+   "flag": "pd_ud_lower_3",
+   "item": "MAX_ELIXIR",
+   "num": 3,
+   "name": "Max Elixir",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_39"
+  },
+  {
+   "map": "UNDERDEPTHS_LOWER",
+   "x": 178,
+   "y": 122,
+   "flag": "pd_ud_lower_4",
+   "item": "FULL_HEAL",
+   "num": 5,
+   "name": "Full Heal",
+   "rare": false,
+   "src": "a_w23_d10_event_item_ball_40"
+  }
+ ],
+ "skipped": [
+  "ball UNDERDEPTHS_UPPER 139,245: Stellar Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 80,132: Ground Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 193,87: Fairy Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 195,172: Dragon Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 197,172: Steel Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 107,209: Fire Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 198,173: Normal Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 197,175: Fire Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 197,176: Water Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 197,178: Electric Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 197,180: Grass Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 191,172: Ice Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 194,176: Fighting Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 190,175: Poison Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 177,181: Ground Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 97,202: Flying Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 181,186: Flying Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 181,190: Psychic Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 185,191: Bug Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 186,191: Rock Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 187,187: Ghost Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 186,183: Dragon Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 190,187: Dark Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 190,185: Steel Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 187,177: Fairy Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 132,195: Ice Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 86,168: Grass Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 25,117: Normal Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_UPPER 23,89: Water Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_LOWER 66,106: Psychic Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_LOWER 107,85: Ghost Tera Shard (not in our game)",
+  "ball UNDERDEPTHS_LOWER 36,133: Dark Tera Shard (not in our game)"
+ ],
+ "fixed": [
+  [
+   703,
+   65
+  ],
+  [
+   703,
+   66
+  ],
+  [
+   970,
+   69
+  ],
+  [
+   970,
+   69
+  ],
+  [
+   970,
+   70
+  ],
+  [
+   970,
+   69
+  ],
+  [
+   969,
+   63
+  ],
+  [
+   703,
+   65
+  ],
+  [
+   703,
+   65
+  ],
+  [
+   969,
+   63
+  ],
+  [
+   969,
+   65
+  ],
+  [
+   970,
+   68
+  ],
+  [
+   970,
+   71
+  ],
+  [
+   970,
+   68
+  ],
+  [
+   969,
+   67
+  ],
+  [
+   969,
+   65
+  ],
+  [
+   969,
+   67
+  ],
+  [
+   703,
+   65
+  ],
+  [
+   970,
+   75
+  ],
+  [
+   970,
+   75
+  ],
+  [
+   970,
+   75
+  ],
+  [
+   703,
+   67
+  ],
+  [
+   703,
+   69
+  ],
+  [
+   443,
+   63
+  ],
+  [
+   443,
+   64
+  ]
+ ]
+}
