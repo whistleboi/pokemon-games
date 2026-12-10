@@ -95,8 +95,14 @@ check(190 in _rv and 190 not in _rs and 877 in _pv and 877 not in _ps, "Reveler'
 _kr = pool("KITAKAMI", _ver or "SCARLET")
 _wf = pool("WISTFUL_FIELDS", _ver or "SCARLET")
 check({74, 161} <= _kr and {56, 443, 624} <= _wf, "the small caves' Pokemon on their area: Kitakami Road's Geodude, Wistful Fields' Mankey, Gible, Pawniard")
-_lv = {k: _SP[k].get("level") for k in OUTS + CAVES[:3]}
-check(all(_lv.values()) and _lv["ONI_MOUNTAIN"] < _lv["FELLHORN_GORGE"] < 40, f"each area's own level from Scarlet's tables {_lv}")
+_lv = {k: (_SP[k].get("early") or {}).get("level") for k in OUTS + CAVES[:3]}
+check(all(_lv.values()) and _lv["ONI_MOUNTAIN"] < _lv["FELLHORN_GORGE"] < 40, f"each area's own level from Scarlet's tables, before The Way Home {_lv}")
+_la = {k: _SP[k].get("level") for k in OUTS + CAVES[:3]}
+check(all((_SP[k].get("early") or {}).get("until") == "beat_paldea_champion" for k in _la) and all(50 <= v <= 70 for v in _la.values())
+      and _SP["KITAKAMI"]["level"] == 55 < _la["INFERNAL_PASS"], f"...and after it, Scarlet's bolded levels (Lv 51-70) {_la}")
+from src.world import levels as _lvm
+check(_lvm.canon_area_level(g, "FELLHORN_GORGE") == (70 if flags.get("beat_paldea_champion") else 30),
+      f"Fellhorn Gorge's level follows The Way Home ({_lvm.canon_area_level(g, 'FELLHORN_GORGE')}, champion {bool(flags.get('beat_paldea_champion'))})")
 
 print("79) Kitakami's item balls and hidden items, from the file")
 _nb = {k: sum(1 for o in _tm[k]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Item ball")
