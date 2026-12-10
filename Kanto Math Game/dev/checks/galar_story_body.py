@@ -291,6 +291,53 @@ t = town("TURFFIELD", (18, 11), room="stadium")
 ok = talk(t, "Receptionist"); settle(300)
 check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: out onto the mission field ({said[-1:]})")
 shot("p16_field")
+# (12-10: the Wooloo herding, src/world/galar_wooloo.py - four bale walls, each dropped by the whole flock on its mat)
+from src.world import galar_wooloo as _gw
+t = g.current_state
+_cf = _gw._cfg(t) or {}
+_fk = [_m for _m in _gw._flock(t, _cf) if _m is not None] if _cf else []
+
+
+def _tf_reach(st):   # (the open tiles you can walk to from the entrance, the walls as they stand)
+    _seen, _todo = set(), [tuple(st.player)]
+    while _todo:
+        _p = _todo.pop()
+        if _p in _seen:
+            continue
+        _seen.add(_p)
+        for _q in ((_p[0] + 1, _p[1]), (_p[0] - 1, _p[1]), (_p[0], _p[1] + 1), (_p[0], _p[1] - 1)):
+            if 0 <= _q[1] < st.h and 0 <= _q[0] < st.w and st.rows[_q[1]][_q[0]] == "." and _q not in st.barred:
+                _todo.append(_q)
+    return _seen
+
+
+_goal = (33, 22)
+check(len(_fk) == 8 and len(_cf.get("fences", [])) == 4 and "galar_wooloo" in getattr(t, "_tickers", {})
+      and not flags.get("gl_tf_fences") and _goal not in _tf_reach(t),
+      f"the field: 8 Wooloo, Shield's 4 bale walls, the goal shut off ({len(_fk)}, {len(_cf.get('fences', []))}, {flags.get('gl_tf_fences')})")
+_w0 = _fk[0]
+_wx, _wy = _w0.pos
+t.player = (_wx, _wy + 2); t.anim = 0; t._tf_last = tuple(t.player)
+t._step_tile(0, -1); settle(30)
+check(_w0.pos[1] < _wy, f"a Wooloo rolls away as you walk at it ({(_wx, _wy)} -> {_w0.pos})")
+_ya = [(_y, _m) for _y, _m in _gw._yampers(t, _cf)]
+_y0 = _ya[0][1].pos
+for _k in range(4):   # (the flock onto each mat in turn: each wall drops)
+    for _m, _p in zip(_fk, _cf["fences"][_k]["mat"]):
+        _m.pos = _m.frm = tuple(_p); _m.t = 1.0
+    said.clear(); settle(60)
+check(flags.get("gl_tf_fences") == 4 and not any(tuple(_q) in t.barred for _f in _cf["fences"] for _q in _f["tiles"])
+      and any("on the mat" in _l for _l in said) and _goal in _tf_reach(t),
+      f"the flock on each mat drops its wall, the last opens the goal ({flags.get('gl_tf_fences')}, {said[:2]})")
+check(_ya[0][1].pos != _y0 or _ya[0][1].moving(), f"a Yamper runs about ({_y0} -> {_ya[0][1].pos})")
+flags["gym_trainer_TURFFIELD_0"] = True; settle(10)
+check(_ya[0][1].pos == tuple(_ya[0][0]["rest"]), f"Samuel beaten: his Yamper sits by him ({_ya[0][1].pos})")
+flags.pop("gym_trainer_TURFFIELD_0", None)
+t = town("TURFFIELD", (53, 300), room="gym"); settle(30)
+check(not flags.get("gl_tf_fences") and all(tuple(_q) in t.barred for _q in _cf["fences"][0]["tiles"]),
+      f"back in from the entrance: the mission starts over ({flags.get('gl_tf_fences')})")
+shot("p16_wooloo")
+flags["gl_tf_fences"] = 4   # (herded through: all four walls down, the goal in reach)
 t = town("TURFFIELD", (33, 22), room="gym"); settle(400)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
