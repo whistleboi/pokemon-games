@@ -126,3 +126,21 @@ SHOPS["swsh_hammerlocke"] = ("Hammerlocke: BP exchange", [   # (Shield's, in Ham
     ("POWER_ANKLET", 10), ("POWER_WEIGHT", 10), ("MACHO_BRACE", 10), ("DESTINY_KNOT", 10), ("RAZOR_CLAW", 10),
     ("PROTECTOR", 10), ("REAPER_CLOTH", 10), ("WHIPPED_DREAM", 10), ("SACHET", 10), ("HP_UP", 2), ("PROTEIN", 2),
     ("IRON", 2), ("CALCIUM", 2), ("ZINC", 2), ("CARBOS", 2)])
+# Blueberry Academy's School Store (The Indigo Disk, 12-10): only BP taken there - Scarlet's list and prices (Bulbapedia's
+# Blueberry Academy page). Left out, not in our game: Dragon Scale, Protector, Electirizer, Magmarizer, Dubious Disc and
+# Metal Alloy (on Paldea's final-pass list). TMs by their move, as everywhere.
+SHOPS["sv_blueberry"] = ("School Store", [
+    ("MAX_REVIVE", 60), ("ETHER", 5), ("MAX_ETHER", 15), ("ELIXIR", 20), ("MAX_ELIXIR", 60), ("HP_UP", 50), ("PROTEIN", 50),
+    ("IRON", 50), ("CARBOS", 50), ("CALCIUM", 50), ("ZINC", 50), ("PP_UP", 50), ("EXP_CANDY_M", 10), ("EXP_CANDY_L", 35),
+    ("RARE_CANDY", 100), ("UPGRADE", 250)] + [("TM:" + m, n) for m, n in (
+        ("CHARM", 10), ("PROTECT", 10), ("HEX", 15), ("SNARL", 10), ("ICY-WIND", 10), ("LOW-SWEEP", 15), ("STORED-POWER", 10),
+        ("DRAGON-TAIL", 10), ("U-TURN", 15), ("BULK-UP", 15), ("REFLECT", 10), ("LIGHT-SCREEN", 10), ("ROCK-BLAST", 15),
+        ("GRASS-KNOT", 15), ("THUNDER-WAVE", 10), ("ROCK-SLIDE", 25), ("TAUNT", 15), ("SWORDS-DANCE", 25), ("BODY-PRESS", 40),
+        ("DRAGON-DANCE", 25), ("SUBSTITUTE", 25), ("IRON-DEFENSE", 10), ("WILL-O-WISP", 15), ("CRUNCH", 40), ("TRICK", 25),
+        ("LIQUIDATION", 50), ("GIGA-DRAIN", 40), ("AURA-SPHERE", 40), ("TAILWIND", 25), ("DRAGON-PULSE", 40),
+        ("HYPER-VOICE", 40), ("HEAT-WAVE", 50), ("ENERGY-BALL", 50), ("ICE-SPINNER", 50), ("FLAMETHROWER", 50),
+        ("THUNDERBOLT", 50), ("PLAY-ROUGH", 50), ("CALM-MIND", 15), ("HELPING-HAND", 10), ("EARTH-POWER", 50),
+        ("ICE-BEAM", 50), ("NASTY-PLOT", 25), ("FIRE-BLAST", 60), ("HYDRO-PUMP", 60), ("BLIZZARD", 60), ("SLUDGE-BOMB", 50),
+        ("EARTHQUAKE", 60), ("STONE-EDGE", 60), ("OUTRAGE", 60), ("OVERHEAT", 60), ("FOCUS-BLAST", 60), ("LEAF-STORM", 60),
+        ("HURRICANE", 60), ("TRICK-ROOM", 25), ("BUG-BUZZ", 50), ("HYPER-BEAM", 70), ("BRAVE-BIRD", 60), ("FLARE-BLITZ", 60),
+        ("THUNDER", 60), ("TERA-BLAST", 40), ("ICICLE-SPEAR", 50), ("FLIP-TURN", 25), ("DUAL-WINGBEAT", 25), ("SCALE-SHOT", 50))])
