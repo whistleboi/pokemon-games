@@ -251,6 +251,12 @@ _tmk = json.load(open("assets/tms.json", encoding="utf-8"))
 _odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
 check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
       f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")
+# (12-09: the balls out over the water, by the bike's water mode - the Lake of Outrage's three, Bridge Field's and Dusty
+#  Bowl's island TMs, Galar Mine No. 2's TM53 beyond its ponds)
+_wf = {p["event"]["flag"] for _k in ("WILD_AREA_NORTH", "GALAR_MINE_NO_2") for p in _tmj[_k]["people"] if isinstance(p, dict)
+       and p.get("text") == "Item ball"}
+_wwant = {"gl_wn_tm65", "gl_wn_sash", "gl_wn_vest", "gl_wn_tm75", "gl_wn_tm73", "gl_m2_tm53"}
+check(_wwant <= _wf, f"the water-locked balls are placed: the Lake of Outrage, the two islands, the mine's TM53 ({sorted(_wwant - _wf)})")
 
 print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
 _field_batch("a_wr0301", 3, 1, least=3000)
