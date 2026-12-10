@@ -2556104,14 +2556104,55 @@
      ],
      "event": {
       "lines": [
-       "Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
-       "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"
+       "Guide: The Pikachu Cap - and a capped Pikachu wants to travel with you!",
+       "Guide: Seven of them came, each in a different cap. Which one will you take?"
       ],
-      "gift_pokemon": 25,
-      "gift_level": 21,
-      "gift_held": "PRETTY_WING",
-      "gift_item": {
-       "PIKACHU_CAP": 1
+      "choose": {
+       "flag": "al_pikachu_cap_form",
+       "ask": "WHICH CAP?",
+       "pokemon": true,
+       "level": 21,
+       "held": "PRETTY_WING",
+       "no_shiny": true,
+       "items": {
+        "PIKACHU_CAP": 1
+       },
+       "choices": [
+        {
+         "text": "Original Cap",
+         "value": 7045
+        },
+        {
+         "text": "Hoenn Cap",
+         "value": 7046
+        },
+        {
+         "text": "Sinnoh Cap",
+         "value": 7047
+        },
+        {
+         "text": "Unova Cap",
+         "value": 7048
+        },
+        {
+         "text": "Kalos Cap",
+         "value": 7049
+        },
+        {
+         "text": "Alola Cap",
+         "value": 7050
+        },
+        {
+         "text": "Partner Cap",
+         "value": 7051
+        }
+       ],
+       "cancel": [
+        "Guide: Take your time - they're not going anywhere."
+       ],
+       "done": [
+        "{player_name} received the Pikachu Cap too!"
+       ]
       },
       "flag": "al_pikachu_cap"
      }

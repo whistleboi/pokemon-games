@@ -445,7 +445,14 @@
     "7044": { "id": 745, "form": "midnight", "name": "Lycanroc - Midnight Form" },
     "7041": { "id": 741, "form": "pompom", "name": "Oricorio - Pom-Pom Style", "types": ["ELECTRIC", "FLYING"] },
     "7042": { "id": 741, "form": "pau", "name": "Oricorio - Pa'u Style", "types": ["PSYCHIC", "FLYING"] },
-    "7043": { "id": 741, "form": "sensu", "name": "Oricorio - Sensu Style", "types": ["GHOST", "FLYING"] }
+    "7043": { "id": 741, "form": "sensu", "name": "Oricorio - Sensu Style", "types": ["GHOST", "FLYING"] },
+    "7045": { "id": 25, "form": "original_cap", "name": "Pikachu - Original Cap" },
+    "7046": { "id": 25, "form": "hoenn_cap", "name": "Pikachu - Hoenn Cap" },
+    "7047": { "id": 25, "form": "sinnoh_cap", "name": "Pikachu - Sinnoh Cap" },
+    "7048": { "id": 25, "form": "unova_cap", "name": "Pikachu - Unova Cap" },
+    "7049": { "id": 25, "form": "kalos_cap", "name": "Pikachu - Kalos Cap" },
+    "7050": { "id": 25, "form": "alola_cap", "name": "Pikachu - Alola Cap" },
+    "7051": { "id": 25, "form": "partner_cap", "name": "Pikachu - Partner Cap" }
   },
   "GAME_TEXT": {
     "alola_departure_from_kalos": [

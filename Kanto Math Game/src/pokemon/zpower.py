@@ -52,7 +52,7 @@ for _t, _c in CRYSTAL.items():
 # each), "three_quarters" (3/4 of the target's HP left), "best_side" (physical or special, the user's higher Attack).
 SPECIES_Z = {
     "PIKANIUM_Z": ([(25, None)], "VOLT-TACKLE", "Catastropika", 210, "PHYSICAL", None),
-    "PIKASHUNIUM_Z": ([(25, None)], "THUNDERBOLT", "10,000,000 Volt Thunderbolt", 195, "SPECIAL", "crit"),
+    "PIKASHUNIUM_Z": ([(25, f"{_c}_cap") for _c in ("original", "hoenn", "sinnoh", "unova", "kalos", "alola", "partner")], "THUNDERBOLT", "10,000,000 Volt Thunderbolt", 195, "SPECIAL", "crit"),
     "ALORAICHIUM_Z": ([(26, "alolan")], "THUNDERBOLT", "Stoked Sparksurfer", 175, "SPECIAL", "paralyze"),
     "DECIDIUM_Z": ([(724, None)], "SPIRIT-SHACKLE", "Sinister Arrow Raid", 180, "PHYSICAL", None),
     "INCINIUM_Z": ([(727, None)], "DARKEST-LARIAT", "Malicious Moonsault", 180, "PHYSICAL", None),
