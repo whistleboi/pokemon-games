@@ -10,8 +10,29 @@ folders (shared/, one per region) without changing a single name. Names must sta
 - A name with a folder in it ("orre_garden/x.png") is taken as a path under characters/.
 
 `where` is the game, its assets (anything with assets_dir), or the assets folder itself.
+
+SWAP: an old sheet drawn again in a newer style is asked for by its old name everywhere and served the new one (char_sheet;
+the overworld's person size reads swapped(name) too, so the new sheet is sized by its own set). The old sheet stays on disk.
 """
 import os
+
+# Hoenn's people in the Black 2 style (Jordan 12-10): WesleyFG's sheets for Emerald's own (dev/builders/import_hoenn_bw_sheets.py).
+# The trainer classes Emerald drew with a shared sheet get theirs in dungeon_sprites.json trainers_HOENN instead. The player's
+# own Brendan and May (em_0, em_89) stay: their Bike / Surf / field-move sheets are scaled by the walking sheet's set.
+_HOENN_BW = {100: "brendan", 105: "may", 6: "twins", 15: "rich_boy", 18: "pokefan_f", 21: "expert_m",
+             22: "expert_f", 25: "pokefan_m", 27: "cook", 31: "camper", 32: "picnicker", 35: "youngster", 36: "bug_catcher",
+             37: "psychic_m", 38: "school_kid_m", 40: "hex_maniac", 42: "swimmer_m", 43: "swimmer_f", 44: "black_belt",
+             45: "beauty", 48: "gentleman", 49: "sailor", 50: "fisherman", 51: "runner_m", 54: "tuber_m", 55: "hiker",
+             56: "cyclist_m", 57: "cyclist_f", 110: "cameraman", 117: "aqua_grunt_m", 118: "aqua_grunt_f", 119: "magma_grunt_m",
+             120: "magma_grunt_f", 121: "sidney", 122: "phoebe", 123: "glacia", 124: "drake", 125: "roxanne", 126: "brawly",
+             127: "wattson", 128: "flannery", 129: "norman", 130: "winona", 131: "liza", 132: "tate", 133: "wallace",
+             134: "steven", 135: "wally", 195: "archie", 196: "maxie"}
+SWAP = {f"em_{n}.png": f"g5_hoenn_{w}.png" for n, w in _HOENN_BW.items()}
+
+
+def swapped(name):
+    """The sheet served for `name` (SWAP), else `name` itself."""
+    return SWAP.get(str(name), name)
 
 _INDEX = {}   # characters folder -> {name: full path}
 _MISSED = set()   # (root, name) already looked for after a rescan: not rescanned again
@@ -39,7 +60,7 @@ def _scan(root):
 def char_sheet(where, name):
     """The full path of the walking sheet `name` (see the module's note)."""
     root = char_dir(where)
-    name = str(name)
+    name = str(swapped(name))
     flat = os.path.join(root, *name.replace("\\", "/").split("/"))
     if "/" in name or "\\" in name or os.path.exists(flat):
         return flat
