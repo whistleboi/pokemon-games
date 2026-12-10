@@ -2930882,8 +2930882,8 @@
    "ccccc^...cccccc..........cccccccc.......cccc...c.......cc....cccccc.ccccccccccccccccccccccc",
    "ccccc^..ccccccc..........cccccccc........cccc.ccccc..........cc..c./.cccccccccccccccccccccc",
    "ccccc^..cccccccc.........ccccc............cccccc.ccc..cc..........c.ccc...ccccccccccccccccc",
-   "ccccc^..ccccccc............Nc..N..........ccccccNcccc.c...........c.....ccccccccccccccccccc",
-   "ccccc^...cccccc...............NN............ccc...ccc...................ccccccccccccccccccc",
+   "ccccc^..ccccccc............Nc.............ccccccNcccc.c...........c.....ccccccccccccccccccc",
+   "ccccc^...cccccc................N............ccc...ccc...................ccccccccccccccccccc",
    "cccc^....ccc.c.cc.............................cc...cc.c.................ccccccccccccccccccc",
    "cccc^..........cc.............................cc/cccccc..................cccccccccccccccccc",
    "cccc^.........................................../ccccc..............ccc.....ccccccccccccccc",
@@ -2930894,12 +2930894,12 @@
    "cc^....ccccc................ccN........................cccccccc..ccc..........ccc..cccccccc",
    "cc^....cccccc..........................................cccccccccc..................cccccccc",
    "cc^.....cccc.............................................cccc..cccc.................ccccccc",
-   "cc^.....cccc..........................c.c.c......................cc/...ccc......ccc..cccccc",
+   "cc^.....cccc..........................c.cNc......................cc/...ccc......ccc..cccccc",
    "cc^.....cccc...cc.....................ccccc.......................c/cN.cccc...........ccccc",
    "cc^......cc.....c.....................ccccc......N................./cc..ccc.....c/c..vccccc",
    "cc^..N.........cc....................Nccccc.........................ccc.cc......./....ccccc",
    "cc^............cc..................cccccccc..c.c.....................ccc..............ccccc",
-   "c^.............cc..................ccccccccccccc......................///...c..........cccc",
+   "c^......N......cc..................ccccccccccccc......................///...c..........cccc",
    "c^.............c...................ccccccccccccc......................ccc.ccc..........cccc",
    "c^...................c.............ccccccccccccc................N..c...ccccccc.........cccc",
    "c^.................................cccccccccccccN.................ccc..ccccccc..........ccc",
@@ -2930911,7 +2930911,7 @@
    "c^.........c...........cc.............N..................................cccN........ccc/cc",
    "c^.........cc................................N............................ccc.cc..c...c...c",
    "c^..........c.............................................................cc.ccc..c...c..cc",
-   "c^........................................................................cc......c...c..cc",
+   "c^.............................................N..........................cc......c...c..cc",
    "c^........................................................................//.............vc",
    "c^..................c....................................................................cc",
    "^...............ccc.ccc.................................................................vcc",
@@ -2931011,94 +2931011,59 @@
     {
      "text": "Kieran's house",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "(Kieran and Carmine's house.)"
-      ]
-     },
      "no_tag": true,
      "_look": "none",
      "condition": [
-      "not:pd_kt_den"
-     ]
-    },
-    {
-     "text": "Kieran's house",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "(Kieran and Carmine's house.)"
-      ]
-     },
-     "no_tag": true,
-     "_look": "none",
-     "condition": [
-      "pd_kt_garb",
-      "not:pd_kt_festival"
-     ]
-    },
-    {
-     "text": "Kieran's house",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "(Kieran and Carmine's house.)"
-      ]
-     },
-     "no_tag": true,
-     "_look": "none",
-     "condition": [
-      "pd_kt_truth"
-     ]
-    }
-   ],
-   {
-    "text": "Carmine",
-    "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
-    "event": {
-     "flag": "pd_kt_carmine3",
-     "heal": true,
-     "lines": [
-      "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
+      "pd_kt_night2",
+      "not:pd_kt_pool_on"
      ],
-     "battle": {
-      "name": "Carmine",
-      "class": "PKMN_TRAINER",
-      "sprite": "carmine.png",
-      "team": [
-       877,
-       541,
-       262,
-       1013
+     "event": {
+      "lines": [
+       "Carmine: Kieran's sulking in his room. Forget him for now - look at this mask. It's cracked.",
+       "Carmine: Grandpa says a Crystal Cluster from the Crystal Pool could mend it. That's up past Infernal Pass, on top of Oni Mountain. Let's go!"
       ],
-      "levels": [
-       62,
-       63,
-       63,
-       64
-      ],
-      "is_boss_battle": true,
-      "rewards": {
-       "balls": 6
-      },
-      "dialogue": {
-       "player_won": [
-        "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
-       ],
-       "player_lost": [
-        "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
-       ]
-      }
+      "flag": "pd_kt_pool_on"
      }
     },
-    "_from_event": "kitakami_carmine_3_strong",
-    "condition": [
-     "pd_kt_garb",
-     "not:pd_kt_carmine3",
-     "beat_paldea_champion"
-    ]
-   },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_milotic",
+      "not:pd_kt_stolen"
+     ],
+     "event": {
+      "lines": [
+       "Carmine: We're back - Kieran? ...KIERAN! He's gone, and the Teal Mask's gone with him!",
+       "Carmine: He'll have gone to Loyalty Plaza. Hurry!"
+      ],
+      "flag": "pd_kt_stolen"
+     }
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_kt_ogerpon",
+      "not:pd_kt_masks"
+     ],
+     "event": {
+      "lines": [
+       "Grandpa: So Ogerpon chose you. Then these are Ogerpon's too - the masks the Loyal Three stole. Take good care of them both."
+      ],
+      "gift_item": {
+       "HEARTHFLAME_MASK": 1,
+       "WELLSPRING_MASK": 1,
+       "CORNERSTONE_MASK": 1
+      },
+      "flag": "pd_kt_masks"
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2931115,67 +2931080,116 @@
      "flag": "pd_kt_mossui_town_5"
     }
    },
-   {
-    "text": "Carmine",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!"
+   [
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_carmine3",
+      "heal": true,
+      "lines": [
+       "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
+      ],
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        877,
+        541,
+        262,
+        1012
+       ],
+       "levels": [
+        16,
+        16,
+        18,
+        19
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
+        ],
+        "player_lost": [
+         "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_carmine_3",
+     "condition": [
+      "pd_kt_garb",
+      "not:pd_kt_carmine3",
+      "not:beat_paldea_champion"
      ]
     },
-    "_look": "sheet:b2_c15.png",
-    "condition": [
-     "pd_kt_carmine3",
-     "not:pd_kt_festival"
-    ]
-   },
-   {
-    "text": "Carmine",
-    "action": "EVENT",
-    "_look": "sheet:b2_c15.png",
-    "event": {
-     "flag": "pd_kt_carmine3",
-     "heal": true,
-     "lines": [
-      "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
-     ],
-     "battle": {
-      "name": "Carmine",
-      "class": "PKMN_TRAINER",
-      "sprite": "carmine.png",
-      "team": [
-       877,
-       541,
-       262,
-       1012
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_carmine3",
+      "heal": true,
+      "lines": [
+       "Carmine: There's only two masks in here... Fine - whoever wins this battle gets first pick!"
       ],
-      "levels": [
-       16,
-       16,
-       18,
-       19
-      ],
-      "is_boss_battle": true,
-      "rewards": {
-       "balls": 4
-      },
-      "dialogue": {
-       "player_won": [
-        "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        877,
+        541,
+        262,
+        1013
        ],
-       "player_lost": [
-        "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
-       ]
+       "levels": [
+        62,
+        63,
+        63,
+        64
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ugh! Fine, take your pick. ...You'd look good in the ogre one. Now - to the festival!"
+        ],
+        "player_lost": [
+         "Carmine: Ha! The good mask is mine. Go rest up, then come get the other one."
+        ]
+       }
       }
-     }
+     },
+     "_from_event": "kitakami_carmine_3_strong",
+     "condition": [
+      "pd_kt_garb",
+      "not:pd_kt_carmine3",
+      "beat_paldea_champion"
+     ]
     },
-    "_from_event": "kitakami_carmine_3",
-    "condition": [
-     "pd_kt_garb",
-     "not:pd_kt_carmine3",
-     "not:beat_paldea_champion"
-    ]
-   },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!"
+      ]
+     },
+     "_look": "sheet:b2_c15.png",
+     "condition": [
+      "pd_kt_carmine3",
+      "not:pd_kt_festival"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2931192,6 +2931206,36 @@
      "flag": "pd_kt_mossui_town_10"
     }
    },
+   [
+    {
+     "text": "Woman",
+     "action": "EVENT",
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_munki1",
+      "not:pd_kt_hint_fez"
+     ],
+     "event": {
+      "lines": [
+       "Woman: That beautiful bird flew off to Fellhorn Gorge - into the big cave there, Chilling Waterhead."
+      ],
+      "flag": "pd_kt_hint_fez"
+     }
+    },
+    {
+     "text": "Woman",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Woman: That beautiful bird flew off to Fellhorn Gorge - into the big cave there, Chilling Waterhead."
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
+     "condition": [
+      "pd_kt_hint_fez"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2931256,6 +2931300,36 @@
      "flag": "pd_kt_mossui_town_1"
     }
    },
+   [
+    {
+     "text": "Old man",
+     "action": "EVENT",
+     "_look": "sheet:b2_c79.png",
+     "condition": [
+      "pd_kt_munki1",
+      "not:pd_kt_hint_munki"
+     ],
+     "event": {
+      "lines": [
+       "Old man: The monkey one? It was by Wisteria Pond, at the far south-east of Wistful Fields."
+      ],
+      "flag": "pd_kt_hint_munki"
+     }
+    },
+    {
+     "text": "Old man",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Old man: The monkey one? It was by Wisteria Pond, at the far south-east of Wistful Fields."
+      ]
+     },
+     "_look": "sheet:b2_c79.png",
+     "condition": [
+      "pd_kt_hint_munki"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2931424,9 +2931498,40 @@
     },
     "_look": "sheet:b2_c13.png",
     "condition": [
-     "pd_kt_truth"
+     "pd_kt_truth",
+     "not:pd_kt_sign3"
     ]
    },
+   [
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:b2_c1.png",
+     "condition": [
+      "pd_kt_munki1",
+      "not:pd_kt_hint_oki"
+     ],
+     "event": {
+      "lines": [
+       "Boy: A huge dog-thing went stomping off to Paradise Barrens - way up the north end!"
+      ],
+      "flag": "pd_kt_hint_oki"
+     }
+    },
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Boy: A huge dog-thing went stomping off to Paradise Barrens - way up the north end!"
+      ]
+     },
+     "_look": "sheet:b2_c1.png",
+     "condition": [
+      "pd_kt_hint_oki"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2932153,24 +2932258,44 @@
     },
     "signs": [],
     "people": [
-     {
-      "text": "Double doors",
-      "action": "EVENT",
-      "no_tag": true,
-      "_look": "none",
-      "condition": [
-       "pd_kt_carmine1",
-       "not:pd_kt_night"
-      ],
-      "event": {
-       "lines": [
-        "(You turn in for the night...)",
-        "(...The next morning. Voices in the hall - Carmine, and a quiet boy beside her.)"
+     [
+      {
+       "text": "Double doors",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "none",
+       "condition": [
+        "pd_kt_carmine1",
+        "not:pd_kt_night"
        ],
-       "flag": "pd_kt_night",
-       "heal": true
+       "event": {
+        "lines": [
+         "(You turn in for the night...)",
+         "(...The next morning. Voices in the hall - Carmine, and a quiet boy beside her.)"
+        ],
+        "flag": "pd_kt_night",
+        "heal": true
+       }
+      },
+      {
+       "text": "Double doors",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "none",
+       "condition": [
+        "pd_kt_kieran3",
+        "not:pd_kt_night2"
+       ],
+       "event": {
+        "lines": [
+         "(You turn in for the night. Kieran didn't come back to the Community Center...)",
+         "(...The next morning. Carmine wants to see you at the house.)"
+        ],
+        "flag": "pd_kt_night2",
+        "heal": true
+       }
       }
-     },
+     ],
      {
       "text": "Receptionist",
       "action": "EVENT",
@@ -2932415,6 +2932540,50 @@
       "then": "event:kitakami_carmine_1_strong"
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_kt_munki1",
+     "not:pd_kt_og_town"
+    ],
+    "flag": "pd_kt_og_town",
+    "cast": [],
+    "call": [
+     "(Ogerpon follows you into Mossui Town, hiding behind you. The villagers stare...)",
+     "Carmine: Ask around - somebody must've seen where the Loyal Three went."
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_kt_okidogi",
+     "pd_kt_munki2",
+     "pd_kt_fezan",
+     "not:pd_kt_hailed"
+    ],
+    "flag": "pd_kt_hailed",
+    "cast": [],
+    "call": [
+     "(The whole village has gathered. They've heard what the Loyal Three really were...)",
+     "Villager: Ogerpon... we were wrong about you. For all these years. Thank you, ogre of Kitakami.",
+     "Carmine: Come on - let's take Ogerpon home, to the Dreaded Den."
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_kt_carmine4",
+     "not:pd_kt_done"
+    ],
+    "flag": "pd_kt_done",
+    "cast": [],
+    "call": [
+     "(A crowd outside the Community Center: the school trip's last day.)",
+     "Carmine: Kitakami's going to miss you. And Ogerpon's got a real friend now.",
+     "Kieran: ...I'm going to get stronger. Next time, I'll beat you. Wait and see.",
+     "(The Teal Mask: the school trip to Kitakami is over.)"
+    ]
    }
   ]
  },
@@ -2932461,7 +2932630,7 @@
    "cc......................cc......................................cc..c/..................c...ccccc",
    "c....cc/c......ccc.....ccc....................................cc...cc..................c....ccccc",
    "ccccccc/ccccc/cc.c...........................................c..cccc.....c...cc........c...cccccc",
-   "ccccccc....c..cc.c...........................................c..///..........cc.......c....cccccc",
+   "ccccccc....c..cc.c..........N................................c..///..........cc.......c....cccccc",
    "cccccccc......c..c..........................................c...cNc........................cccccc",
    "ccccccccccc...c..c......................N.................cc....ccc.......................ccccccc",
    "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
@@ -2932610,6 +2932779,38 @@
      "flag": "pd_kt_mask"
     }
    },
+   [
+    {
+     "text": "Caretaker",
+     "action": "EVENT",
+     "_look": "sheet:b2_c79.png",
+     "condition": [
+      "pd_kt_kieran4",
+      "not:pd_kt_caretaker"
+     ],
+     "event": {
+      "lines": [
+       "Caretaker: The Loyal Three came tearing through here! They went up Oni Mountain - towards the Dreaded Den.",
+       "Caretaker: If that ogre's weak from losing its mask, they mean to finish it!",
+       "(You hand the Teal Mask and the Crystal Cluster to Carmine, and run for the den.)"
+      ],
+      "flag": "pd_kt_caretaker"
+     }
+    },
+    {
+     "text": "Caretaker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Caretaker: The Loyal Three... I never thought I'd see them alive."
+      ]
+     },
+     "_look": "sheet:b2_c79.png",
+     "condition": [
+      "pd_kt_caretaker"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2936101,10 +2936302,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc......Nccccc.....cc.................cccc...........cccc..........cccccccccccccccccccccccccccccccccccc.............ccccccccc........ccccccccc..cccccccc.cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..cc..cccccccccccccccccc.........cccc..........................cc..............c............cccccccccccccccccccccccccccccccccc............cccccccccc........cccccccccc...ccccc...ccc...//cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc..........cccc........................................................cccccccccccccccccccccccccccccccc............ccccccccccc....Nccccccccccc.....ccccccc.cc....c.cccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccc.............ccc..........................................................cccccccccccccccccccccccccccccc...........cccccccccccc.....ccccccccccc......ccccccc........ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccc.............ccc........N.................................................cccccccccccccccccccccccccccccc...........cccccccccccc.....ccccccccccc......ccccccc........ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc......cccccccc.................................................................................ccccccccccccccccccccccccccccc..........cccccccccccc....cccccccccccc........ccc............ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc......cccc........................c...............ccc..........................................cccccccccccccccccccccccccccc.........ccccccccc.......cccccccccccc..........ccc.c.N........ccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc........................................ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc......................................N.ccccccc......................................c.ccccccccccccccccccccccccccccccc...cccccccccc.....cccccccccccccc......cc..ccc.c..........ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc..........................................cccccc.....................................c...cccccccccccccccccccccc....ccccccccccccccc.....cccccccccccccc...........cccccc.........ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................................cccccc......................................c.....ccccccccc.cccccccccc../.......ccccccccc....cccccccccccccc............ccccccc.........cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccc.........................c..........!........ccc......................................c......cccccc...cccc..cc..cc/c..cccccccccccc.....ccccccccccc...............cccccccc........cccccccccccccccccccccc",
@@ -2936366,6 +2936567,104 @@
      "flag": "pd_kt_apple_hills_37"
     }
    },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran4",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        193,
+        207,
+        845,
+        1011,
+        61
+       ],
+       "levels": [
+        26,
+        25,
+        25,
+        26,
+        28
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Why? Why is it always you?",
+         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
+         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+        ],
+        "player_lost": [
+         "Kieran: The mask stays with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_4",
+     "condition": [
+      "pd_kt_kieran4_on",
+      "not:pd_kt_kieran4",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran4",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        469,
+        207,
+        845,
+        1011,
+        62
+       ],
+       "levels": [
+        68,
+        66,
+        65,
+        69,
+        71
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...Why? Why is it always you?",
+         "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)",
+         "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"
+        ],
+        "player_lost": [
+         "Kieran: The mask stays with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_4_strong",
+     "condition": [
+      "pd_kt_kieran4_on",
+      "not:pd_kt_kieran4",
+      "beat_paldea_champion"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2936382,6 +2936681,119 @@
      "flag": "pd_kt_apple_hills_36"
     }
    },
+   [
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_carmine4",
+      "heal": true,
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        262,
+        877,
+        542,
+        38,
+        1013
+       ],
+       "levels": [
+        33,
+        33,
+        34,
+        34,
+        35
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
+         "Carmine: Come on - back to Mossui. Everyone's waiting."
+        ],
+        "player_lost": [
+         "Carmine: Kitakami's toughest wins again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_carmine_4",
+     "condition": [
+      "pd_kt_masks",
+      "party_has:1017",
+      "not:pd_kt_carmine4",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_carmine4",
+      "heal": true,
+      "battle": {
+       "name": "Carmine",
+       "class": "PKMN_TRAINER",
+       "sprite": "carmine.png",
+       "team": [
+        262,
+        877,
+        542,
+        38,
+        1013
+       ],
+       "levels": [
+        70,
+        71,
+        72,
+        72,
+        74
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmine: Ha... you two really are something. Look after Ogerpon, OK?",
+         "Carmine: Come on - back to Mossui. Everyone's waiting."
+        ],
+        "player_lost": [
+         "Carmine: Kitakami's toughest wins again!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_carmine_4_strong",
+     "condition": [
+      "pd_kt_masks",
+      "party_has:1017",
+      "not:pd_kt_carmine4",
+      "beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Bring Ogerpon along - I want to battle the both of you!"
+      ]
+     },
+     "_look": "sheet:b2_c15.png",
+     "condition": [
+      "pd_kt_masks",
+      "not:party_has:1017",
+      "not:pd_kt_carmine4"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2937771,6 +2938183,72 @@
     }
    }
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      85,
+      28,
+      99,
+      42
+     ]
+    },
+    "condition": [
+     "pd_kt_stolen",
+     "not:pd_kt_kieran4_on",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran4_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       92,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: Don't come any closer. Ogerpon was supposed to be MY friend.",
+       "Kieran: If I beat you, the mask stays with me!"
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_4"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      85,
+      28,
+      99,
+      42
+     ]
+    },
+    "condition": [
+     "pd_kt_stolen",
+     "not:pd_kt_kieran4_on",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran4_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       92,
+       29
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: Don't come any closer. Ogerpon was supposed to be MY friend.",
+       "Kieran: If I beat you, the mask stays with me!"
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_4_strong"
+     }
+    ]
+   }
+  ],
   "moves": {
    "160,100": {
     "m": "face",
@@ -2942136,7 +2942614,7 @@
    "c........cc......c..................................................cccccccccc........cccccccccccccccccccccc......cccc.....ccccccccccccccc.......ccccccccccc..............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c.........cccc.ccc..........................................cccc.....cccccccccc.......ccccccccccccccccccccccccc...ccc.........cccccccccccccc....ccccccccccc........c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c.........ccccc..........................................cccc..cc.....ccccccccc.......ccccccccccccccccccccccccccc............cccccccccccc......cccccccccc....cccccc........................................................cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc......................................................cccc.....cc...cccccccccc......cccccccccccccccccccccccccccccccccc.....cc..ccc.......cccccccccccccc...cc..................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc......................................................cccc.....cc...cccccccccc......cccccccccccccccccccccccccccccccccc.....cc..ccc.......cccccccccccccc...cc............................................N.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc..cc...c.............................................c...........ccccccccccc........ccccccccccccccccccccccccccccccccc....cc.............ccccccccccc..cccc.................................................c..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.cc...c.......c....................................c................ccccccc.........cccccccccccccccccccccccccccccccc....cc............cccccccccccc......................................................c...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc..c........c....................................c................cccccc........ccccccccccccccccccccccccccccccccc....cccc..........cccccccc.ccc.........................................................cc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2942747,6 +2943225,102 @@
      "flag": "pd_kt_infernal_pass_18"
     }
    },
+   [
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_milotic",
+      "heal": true,
+      "battle": {
+       "name": "Milotic",
+       "class": "POKEMON",
+       "sprite": "mon:350",
+       "team": [
+        350
+       ],
+       "levels": [
+        30
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Milotic sank back into the Crystal Pool.",
+         "Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!"
+        ],
+        "player_lost": [
+         "Carmine: That Milotic's no joke. Heal up and let's try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_milotic",
+     "condition": [
+      "pd_kt_pool_on",
+      "not:pd_kt_milotic",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "_look": "sheet:b2_c15.png",
+     "event": {
+      "flag": "pd_kt_milotic",
+      "heal": true,
+      "battle": {
+       "name": "Milotic",
+       "class": "POKEMON",
+       "sprite": "mon:350",
+       "team": [
+        350
+       ],
+       "levels": [
+        73
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Milotic sank back into the Crystal Pool.",
+         "Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!"
+        ],
+        "player_lost": [
+         "Carmine: That Milotic's no joke. Heal up and let's try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_milotic_strong",
+     "condition": [
+      "pd_kt_pool_on",
+      "not:pd_kt_milotic",
+      "beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Got the Crystal Cluster! Back to the house - the mask's as good as fixed."
+      ]
+     },
+     "_look": "sheet:b2_c15.png",
+     "condition": [
+      "pd_kt_milotic",
+      "not:pd_kt_stolen"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2943736,7 +2944310,7 @@
    "cccccccccccccc........ccccccc...................ccccccccccccccccc....c.......cccc................c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.................cccccccccccccccccccccccccccccccccccccc..........cccccc...cc........cccccccccccccccccccccccccccccccccccccccck....c.........ccc.......ccccccccccccccccccccccccccc.......ccc..cccccccccccccccccc.....c.......ccc...cc.....c.....ccc..cc.........................ccc....cccccc",
    "cccccccccccccc........cccccccc..................ccccccccccccccccc....c.......cccc...N..........ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................c...cccccccccccccccccccccccccccccccccc..c......ccccccccccc..........cccccccccccccccccccccccccccccccccccccccc..N..cc.......cccc......ccccccccccccc...ccccccc..........cc......cccccccccccccccccc.........ccccc..cc.....cc...cccccc..c....ccc..................cccc..ccccccc",
    "cccccccccccccc.........cccccccc................cccccccccccccccccccc..c.......cccc............ccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cc........cc...ccccccccccccccccccccccccccccccccc..........ccccc...cc...........cccccccccccccccccccccccccccccccccccccccc..c...cc....cccccc.......cccccccccccc......cc.........ccc...cc..Nccccccccccccccccccc......c.c.cccccc.....cc....ccccccc.cccccccccccc..............ccccccccccccc",
-   "cccccccccccccc.........cccccccc................ccccccccccccccccccccc.c.c.....cccc............cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccc....c....cccccccccccccc...cccccccccccccccc.........cccccc.................ccccccccccccccccccccccccccccccccccccccccc..ccccc.ccccccccc......cccccccccccc.........c.....cccccc......cccccccccccccccccccc...........cccc......c....ccccccccccccccccccccccc............ccccccccccccc",
+   "cccccccccccccc.........cccccccc................ccccccccccccccccccccc.c.c.....cccc............cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccc....c....cccccccccccccc...cccccccccccccccc.........cccccc.................cccccccccccccccccccccccccccccccccccccccccN.ccccc.ccccccccc......cccccccccccc.........c.....cccccc......cccccccccccccccccccc...........cccc......c....ccccccccccccccccccccccc............ccccccccccccc",
    "cccccccccccccc.........ccccccccc....N..........ccccccccccccccccccccc.ccc.....cccccc..........ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccc........cccccccccccc.....ccccccccccccc...........ccccc...................ccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccc.....cccccccccccc..........cc..ccccccc.......ccccccccccccccccccc............cccc......c...ccccccccccccccccccccccccc.....N......cccccccccccc",
    "ccccccccccccc...........ccccccccc..............ccccccccccccccccccccc..cc......cccccc.........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccc....ccccccccccccc.......ccccccccccc.............ccccc......./c..........ccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccc.....ccccccccccc............cccccc...........cccccccccccccccccc.c..ccc....cc........cc...ccccccccccccccccccccccccc............cccccccccccc",
    "cccccccccccc...c.........ccc.cc..c.............ccccccccccccccccccccc...c......cccccc........cccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccc.ccccccccccccc............c...................cccc.........cc.........cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc...cccccccccccc..........cccccc..............cccccccccccccccccccccccccccccc.......ccc...ccccccccccccccccccccccccc...........ccccccccccccc",
@@ -2944442,6 +2945016,102 @@
       "pd_kt_kieran2",
       "not:pd_kt_den"
      ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran5",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        275,
+        469,
+        1011,
+        476,
+        62,
+        472
+       ],
+       "levels": [
+        33,
+        37,
+        36,
+        33,
+        38,
+        37
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...I get it. Ogerpon chose you. ...Go on, then."
+        ],
+        "player_lost": [
+         "Kieran: Ogerpon's coming with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_5",
+     "condition": [
+      "pd_kt_kieran5_on",
+      "not:pd_kt_kieran5",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran5",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        275,
+        469,
+        1011,
+        476,
+        62,
+        472
+       ],
+       "levels": [
+        71,
+        72,
+        72,
+        71,
+        72,
+        76
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...I get it. Ogerpon chose you. ...Go on, then."
+        ],
+        "player_lost": [
+         "Kieran: Ogerpon's coming with me."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_5_strong",
+     "condition": [
+      "pd_kt_kieran5_on",
+      "not:pd_kt_kieran5",
+      "beat_paldea_champion"
+     ]
     }
    ],
    {
@@ -2944460,6 +2945130,90 @@
      "flag": "pd_kt_oni_mountain_8"
     }
    },
+   [
+    {
+     "text": "Munkidori",
+     "action": "EVENT",
+     "_look": "mon:1015",
+     "event": {
+      "flag": "pd_kt_munki1",
+      "heal": true,
+      "battle": {
+       "name": "Munkidori",
+       "class": "POKEMON",
+       "sprite": "mon:1015",
+       "team": [
+        1015
+       ],
+       "levels": [
+        30
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!",
+         "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"
+        ],
+        "player_lost": [
+         "Munkidori's still standing. Heal up and get back to the den!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_munkidori_1",
+     "condition": [
+      "pd_kt_munki1_on",
+      "not:pd_kt_munki1",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Munkidori",
+     "action": "EVENT",
+     "_look": "mon:1015",
+     "event": {
+      "flag": "pd_kt_munki1",
+      "heal": true,
+      "battle": {
+       "name": "Munkidori",
+       "class": "POKEMON",
+       "sprite": "mon:1015",
+       "team": [
+        1015
+       ],
+       "levels": [
+        70
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!",
+         "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"
+        ],
+        "player_lost": [
+         "Munkidori's still standing. Heal up and get back to the den!"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_munkidori_1_strong",
+     "condition": [
+      "pd_kt_munki1_on",
+      "not:pd_kt_munki1",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2946098,6 +2946852,132 @@
       "then": "event:kitakami_kieran_2_strong"
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_caretaker",
+     "not:pd_kt_munki1_on",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_munki1_on",
+    "cast": [
+     {
+      "sheet": "mon:1015",
+      "from": [
+       363,
+       273
+      ],
+      "to": "player",
+      "lines": [
+       "(The Loyal Three stand before the Dreaded Den. Munkidori leaps at you!)"
+      ],
+      "stay": true,
+      "then": "event:kitakami_munkidori_1"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_caretaker",
+     "not:pd_kt_munki1_on",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_munki1_on",
+    "cast": [
+     {
+      "sheet": "mon:1015",
+      "from": [
+       363,
+       273
+      ],
+      "to": "player",
+      "lines": [
+       "(The Loyal Three stand before the Dreaded Den. Munkidori leaps at you!)"
+      ],
+      "stay": true,
+      "then": "event:kitakami_munkidori_1_strong"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_hailed",
+     "not:pd_kt_kieran5_on",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran5_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       363,
+       270
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: Ogerpon wants to go with you. ...No. It should be me.",
+       "Kieran: Whoever wins takes Ogerpon. Battle me!"
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_5"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      354,
+      264,
+      366,
+      276
+     ]
+    },
+    "condition": [
+     "pd_kt_hailed",
+     "not:pd_kt_kieran5_on",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran5_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       363,
+       270
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: Ogerpon wants to go with you. ...No. It should be me.",
+       "Kieran: Whoever wins takes Ogerpon. Battle me!"
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_5_strong"
+     }
+    ]
    }
   ],
   "moves": {
@@ -2946865,7 +2947745,7 @@
    ".......................................................................................................................................................................................................................................................................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "......................................................................................................................................................................................................................................................................................................>ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "......................................................................................................................................................................................................................................................................................................>ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "......................................................................................................................................................................................................................................................................................................>ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".....................................................................................................................................................................................................................................................................................................N>ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....................................................................................................................................................................................................................................................................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....................................................................................................................................................................................................................................................................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".....................................................................................................................................................................................................................................................................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2948174,7 +2949054,101 @@
      },
      "flag": "pd_kt_wistful_fields_49"
     }
-   }
+   },
+   [
+    {
+     "text": "Munkidori",
+     "action": "EVENT",
+     "_look": "mon:1015",
+     "event": {
+      "flag": "pd_kt_munki2",
+      "heal": true,
+      "battle": {
+       "name": "Munkidori",
+       "class": "POKEMON",
+       "sprite": "mon:1015",
+       "team": [
+        1015
+       ],
+       "levels": [
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Munkidori is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPA": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_munkidori_2",
+     "condition": [
+      "pd_kt_hint_munki",
+      "not:pd_kt_munki2",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Munkidori",
+     "action": "EVENT",
+     "_look": "mon:1015",
+     "event": {
+      "flag": "pd_kt_munki2",
+      "heal": true,
+      "battle": {
+       "name": "Munkidori",
+       "class": "POKEMON",
+       "sprite": "mon:1015",
+       "team": [
+        1015
+       ],
+       "levels": [
+        85
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Munkidori is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPA": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_munkidori_2_strong",
+     "condition": [
+      "pd_kt_hint_munki",
+      "not:pd_kt_munki2",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    }
+   ]
   ],
   "edge_to": {
    "155,1": [
@@ -2955234,7 +2956208,7 @@
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..........................................................................................................................................................................................................................N.............................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "........................................................................................................................................................................................................................................................................................................................................................................................^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2955475,9 +2956449,9 @@
    "...........................................................................................................................................c.................cccccccccc.......................c..cc...............................ccccc.......................cc.c................................................................c...........cccc..........cc.ccccccc..cc.......................c.cc/ccc....N..............................c..cccccc",
    "............................................................................................................................................c...............cccccccccc.......................c...cc.............................cccccc.........................c.c.................................................................c.ccccccc................cccc..cccc..c..........................cc/cccc..c..................................cccccc",
    "............................................................................................................................................c................ccccccccccc.....................c...c..................................c.........................c..c.................................................................c........c...............cccc.......c..........................ccc...ccccccc.............................ccccccccc",
-   "............................................................................................................................................c...............cccccccccccc.....................c...cc.............................ccNc.....c.....................c.c...........................................................................c..............c.........c...........................ccc..cccccccc...............................ccccccc",
+   "............................................................................................................................................c...............cccccccccccc.....................c...cc..........................!..ccNc.....c.....................c.c...........................................................................c..............c.........c...........................ccc..cccccccc...............................ccccccc",
    ".............................................................................................................................................c.............cccccccccccc.....................c....cc............................cccc....ccc.....................cc.............................................................................cc...............ccccccc...........................Nccccccc.ccccc................................cccccc",
-   ".............................................................................................................................................c............ccccccccccccc.....................c....cc.............................cc.....ccc.......................................................................................................cccccccccccc......................................ccccc...ccc................................ccccccc",
+   ".............................................................................................................................................c............ccccccccccccc.....................c....cc............................Ncc.....ccc.......................................................................................................cccccccccccc......................................ccccc...ccc................................ccccccc",
    "..............................................................................................................................................c...........ccccccccccc....................../.....cc........N..................................................ccc.............................................................N......................................................................ccc.....................................cccccccc",
    "............................................................................./ccc.............................................................c..........ccccccccc.........................c....ccc........................................................cccc./..............................................................c................................................................cc............................................ccccccc",
    "............................................................................c/ccccccc.........................................................c..........cccccccc........................cc....ccc........................................................ccc...c................................N.............................c................................................................cc....c........................................cccccc",
@@ -2955603,8 +2956577,107 @@
    "_signs_in_picture": true,
    "_shadows": true
   },
-  "signs": [],
+  "signs": [
+   [
+    "PARADISE BARRENS",
+    "The last of Kitakami's signposts."
+   ]
+  ],
   "people": [
+   [
+    {
+     "text": "Okidogi",
+     "action": "EVENT",
+     "_look": "mon:1014",
+     "event": {
+      "flag": "pd_kt_okidogi",
+      "heal": true,
+      "battle": {
+       "name": "Okidogi",
+       "class": "POKEMON",
+       "sprite": "mon:1014",
+       "team": [
+        1014
+       ],
+       "levels": [
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Okidogi is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "DEF": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_okidogi",
+     "condition": [
+      "pd_kt_hint_oki",
+      "not:pd_kt_okidogi",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Okidogi",
+     "action": "EVENT",
+     "_look": "mon:1014",
+     "event": {
+      "flag": "pd_kt_okidogi",
+      "heal": true,
+      "battle": {
+       "name": "Okidogi",
+       "class": "POKEMON",
+       "sprite": "mon:1014",
+       "team": [
+        1014
+       ],
+       "levels": [
+        85
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Okidogi is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "DEF": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_okidogi_strong",
+     "condition": [
+      "pd_kt_hint_oki",
+      "not:pd_kt_okidogi",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2956195,6 +2957268,96 @@
      "flag": "pd_kt_paradise_barrens_23"
     }
    },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran3",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        193,
+        61,
+        162,
+        1011
+       ],
+       "levels": [
+        22,
+        22,
+        23,
+        25
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...I lost again. Fine. Keep your secrets."
+        ],
+        "player_lost": [
+         "Kieran: See? I can win too."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_3",
+     "condition": [
+      "pd_kt_kieran3_on",
+      "not:pd_kt_kieran3",
+      "not:beat_paldea_champion"
+     ]
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:b2_c13.png",
+     "event": {
+      "flag": "pd_kt_kieran3",
+      "heal": true,
+      "battle": {
+       "name": "Kieran",
+       "class": "PKMN_TRAINER",
+       "sprite": "kieran.png",
+       "team": [
+        193,
+        162,
+        62,
+        1011
+       ],
+       "levels": [
+        64,
+        64,
+        66,
+        67
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "dialogue": {
+        "player_won": [
+         "Kieran: ...I lost again. Fine. Keep your secrets."
+        ],
+        "player_lost": [
+         "Kieran: See? I can win too."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_kieran_3_strong",
+     "condition": [
+      "pd_kt_kieran3_on",
+      "not:pd_kt_kieran3",
+      "beat_paldea_champion"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2957991,6 +2959154,94 @@
    ]
   },
   "split": true,
+  "sign_events": {
+   "221,261": {
+    "text": "Signpost",
+    "action": "EVENT",
+    "event": {
+     "requires": [
+      "pd_kt_truth"
+     ],
+     "fail": [
+      "(PARADISE BARRENS. A tale of the Loyal Three is painted on the board.)"
+     ],
+     "lines": [
+      "(PARADISE BARRENS. The Loyal Three rest at Loyalty Plaza, honoured by the village forever...)",
+      "Kieran: That's the last photo. Assignment done. ...Hey. You saw the ogre at the festival, didn't you? And you didn't tell me."
+     ],
+     "flag": "pd_kt_sign3",
+     "done": [
+      "(PARADISE BARRENS. The last signpost of the Loyal Three's tale.)"
+     ]
+    }
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      215,
+      255,
+      227,
+      267
+     ]
+    },
+    "condition": [
+     "pd_kt_sign3",
+     "not:pd_kt_kieran3_on",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran3_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       223,
+       263
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: I wanted to see it more than anyone. And you kept it to yourself!",
+       "Kieran: Battle me. Right now."
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_3"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      215,
+      255,
+      227,
+      267
+     ]
+    },
+    "condition": [
+     "pd_kt_sign3",
+     "not:pd_kt_kieran3_on",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_kieran3_on",
+    "cast": [
+     {
+      "sheet": "sheet:b2_c13.png",
+      "from": [
+       223,
+       263
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: I wanted to see it more than anyone. And you kept it to yourself!",
+       "Kieran: Battle me. Right now."
+      ],
+      "stay": true,
+      "then": "event:kitakami_kieran_3_strong"
+     }
+    ]
+   }
+  ],
   "moves": {
    "224,332": {
     "m": "face",
@@ -2963076,7 +2964327,7 @@
    "ccccccccccccccccccccccccccccccccccccN......c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc....c..ccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...c..ccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc......Ncccccccccccccccccccccccccccccccccc...c......cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc......Ncccccccccccccccccccccccccccccccccc...c...N..cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc....../ccccccccccccccccccccccccccccccc...c...c.ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc..c....cccccccccccccccccccccccccccccccccc.ccccc...ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccc.ccc.......ccccccccccccccccccccccccccccccc",
@@ -2963250,6 +2964501,100 @@
      "flag": "pd_kt_chilling_waterhead_5"
     }
    },
+   [
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti",
+     "condition": [
+      "pd_kt_hint_fez",
+      "not:pd_kt_fezan",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        85
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti_strong",
+     "condition": [
+      "pd_kt_hint_fez",
+      "not:pd_kt_fezan",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2964132,7 +2965477,7 @@
    "cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc",
-   "ccccccccccc..ccccccccccccccccccccccc",
+   "cccccccccccN.ccccccccccccccccccccccc",
    "cccccccc...c.ccccccccccccccccccccccc",
    "cccccccc.....^cccccccccccccccccccccc",
    "cccccccc.cccc/cccccccccccccccccccccc",
@@ -2964185,7 +2965530,328 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_hearthflame",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        20
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "FIRE"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_hearthflame",
+     "condition": [
+      "pd_kt_kieran5",
+      "not:pd_kt_og_hearthflame",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_hearthflame",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        70
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "FIRE"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_hearthflame_strong",
+     "condition": [
+      "pd_kt_kieran5",
+      "not:pd_kt_og_hearthflame",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_wellspring",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        20
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "WATER"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_wellspring",
+     "condition": [
+      "pd_kt_kieran5",
+      "pd_kt_og_hearthflame",
+      "not:pd_kt_og_wellspring",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_wellspring",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        70
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "WATER"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_wellspring_strong",
+     "condition": [
+      "pd_kt_kieran5",
+      "pd_kt_og_hearthflame",
+      "not:pd_kt_og_wellspring",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_cornerstone",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        20
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "ROCK"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_cornerstone",
+     "condition": [
+      "pd_kt_kieran5",
+      "pd_kt_og_wellspring",
+      "not:pd_kt_og_cornerstone",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "_look": "mon:1017",
+     "event": {
+      "flag": "pd_kt_og_cornerstone",
+      "heal": true,
+      "battle": {
+       "name": "Ogerpon",
+       "class": "POKEMON",
+       "sprite": "mon:1017",
+       "team": [
+        1017
+       ],
+       "levels": [
+        70
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Ogerpon staggers - then pulls on another mask, remembering your journey together. It isn't done yet!"
+        ],
+        "player_lost": [
+         "Ogerpon's too strong for now. Heal up and come back to the den."
+        ]
+       },
+       "tera": [
+        "ROCK"
+       ]
+      }
+     },
+     "_from_event": "kitakami_ogerpon_cornerstone_strong",
+     "condition": [
+      "pd_kt_kieran5",
+      "pd_kt_og_wellspring",
+      "not:pd_kt_og_cornerstone",
+      "beat_paldea_champion"
+     ],
+     "color": "RED"
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1017",
+     "condition": [
+      "pd_kt_og_cornerstone",
+      {
+       "any": [
+        "not:pd_kt_ogerpon",
+        "legend_back:pd_kt_ogerpon"
+       ]
+      },
+      "not:beat_paldea_champion"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Ogerpon puts on the Teal Mask. Its last mask - it's tired, but it won't give up!)"
+      ],
+      "legend": {
+       "id": 1017,
+       "name": "Ogerpon",
+       "level": 20,
+       "victory_flag": "pd_kt_ogerpon"
+      }
+     }
+    },
+    {
+     "text": "Ogerpon",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1017",
+     "condition": [
+      "pd_kt_og_cornerstone",
+      {
+       "any": [
+        "not:pd_kt_ogerpon",
+        "legend_back:pd_kt_ogerpon"
+       ]
+      },
+      "beat_paldea_champion"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Ogerpon puts on the Teal Mask. Its last mask - it's tired, but it won't give up!)"
+      ],
+      "legend": {
+       "id": 1017,
+       "name": "Ogerpon",
+       "level": 70,
+       "victory_flag": "pd_kt_ogerpon"
+      }
+     }
+    }
+   ]
+  ],
   "edge_to": {
    "13,7": [
     360,
