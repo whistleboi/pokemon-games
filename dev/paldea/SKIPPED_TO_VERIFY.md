@@ -344,10 +344,10 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - walk_paldea.py was rewritten for the walked maps (Checks' ask). All 16 of Kitakami's walked maps are in it (D1-A and D1-B), reached by the bus. The Terarium is left out until it is built; check it at the end.
 - D1 part A (The Teal Mask's arrival; Jordan's 12-map cut, paldea2/d1/D1A_BLOCKOUT.md):
   - (Done in D1-B: Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods are walked.)
-  - Moved off the menu until D1-C / D1-D: the menu Ogerpon boss (Kitakami Road), the Okidogi boss (Reveler's Road), the Loyalty Plaza menu area (no way in now; its plaza is on Apple Hills), Perrin (Mossui) and O'Nare (Apple Hills).
-  - The Kitakami trainers' "Ogre Clan" spots (sp_trainer_01..07) are left out until D1-C's story.
+  - (Done: the menu Ogerpon and Okidogi bosses are now D1-D's walked story; Loyalty Plaza is on Apple Hills; Perrin (Mossui) and O'Nare (Apple Hills) are D2's.)
+  - (Done in D2: the Ogre Clan spots (sp_trainer_01..07) hold the Ogre Clan; see D2's note for the two placed by hand.)
   - Not riding during the arrival (Scarlet takes your ride away till the night) is not done.
-  - Wild levels: one level per route, with no after-ending band. (D1-B: Reveler's Road has its own pool now, and every area's pool is per version.)
+  - (D1-B: Reveler's Road has its own pool, and every area's pool is per version. 12-09: the after-ending levels are in; see D1-B's levels note.)
   - (D1-B: balls and hidden items placed.)
   - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
   - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
@@ -383,7 +383,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Water: the export found no water on any Kitakami map (water 0), so rivers, lakes and the Crystal Pool are walked as ground. No surfing and no water Pokemon split. Check against Scarlet.
   - Kitakami Wilds: 20,861 tiles had no ground in the 3D scene (the Timeless Woods' canopy?). They are shut by _shut_holes. Check the woods in game.
   - Wild Pokemon: from the saved Bulbapedia pages, all biomes summed per species and version. Forms use their base species (Oricorio Sensu, Lycanroc Midnight). The Timeless Woods page has no wild table, so Kitakami Wilds uses its own page. Oni Mountain's cave uses the Oni Mountain page's Cave rows.
-  - Levels: one level per area, from the before-ending band (Kitakami Wilds 34; its "50-53" rows left out). No after-ending band yet.
+  - Levels: one level per area, the before-ending band's (Kitakami Wilds 34) until The Way Home (beat_paldea_champion), then Scarlet's bolded after-ending band, kept the same distance into it (an area's "early" level, 12-09): Kitakami Road 55, Apple Hills 56, Reveler's Road 59, Infernal Pass 68, Oni Mountain and its cave and the Dreaded Den 57, Wistful Fields 65, Chilling Waterhead 67, Oni's Maw 60. Estimated (their pages have no bolded levels): Mossfell Confluence 62, Fellhorn Gorge 70 and Paradise Barrens 60 (each +40, the other areas' rise); Kitakami Wilds 51 from its page's "50-53" rows. Check the four against Scarlet.
   - The 25 small caves are not walk-in hollows of their own; their Pokemon are in their area's pool (as Area Zero's caves were). Check that this is what Jordan meant by "walk-in hollows".
   - Items: 631 of the file's 661 balls are placed. Skipped: evolution stones, Tera Shards and the teacups (not in our game, as in Paldea's batches), plus a few balls no walked map holds. 1,863 hidden items are placed; some spots' (area, biome) has no table. The su1 hidden table pairing was read off the file by hand (cache/hidden_biome_su1.json, shifted by one row: first row area 1 prairie).
-  - The menu story taken off these areas waits for D1-C: Carmine on Oni Mountain, Kieran at Dreaded Den and Paradise Barrens, the Munkidori and Fezandipiti bosses, and the Ogre Clan menu trainers. The old entries are saved in paldea2/d1/menu_entries_before_d1b.json. KITAKAMI_LOYALTY_PLAZA's menu entry is still there, unreachable (Pecharunt, D2).
+  - (Done in D1-C, D1-D and D2: the menu story taken off these areas - Carmine on Oni Mountain, Kieran at the Dreaded Den and Paradise Barrens, the Munkidori and Fezandipiti bosses, the Ogre Clan - is all walked story now. The old entries stay saved in paldea2/d1/menu_entries_before_d1b.)
