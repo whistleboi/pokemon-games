@@ -244,6 +244,39 @@ for _k, _gk in _SEAK.items():
     _count += len(_things)
     _lost += [(_k, t) for t in _things if not _near((t[0] + _ox, t[1] + _oz))]
 check(_count > 400 and not _lost, f"all {_count} people and hidden items on the Isle and its seas reachable from Armor Station {_lost[:4]}")
+# (12-09: Shield's 57 item balls there, contents from Bulbapedia's area pages; counted in the reach above)
+_iballs = [p for _k in _SEAK for p in _tmj[_k]["people"] if isinstance(p, dict)
+           and str(p.get("flag_condition", "")).startswith("not gl_ioa_ball_")]
+_tmk = json.load(open("assets/tms.json", encoding="utf-8"))
+_odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
+check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
+      f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")
+# (12-09: the balls out over the water, by the bike's water mode - the Lake of Outrage's three, Bridge Field's and Dusty
+#  Bowl's island TMs, Galar Mine No. 2's TM53 beyond its ponds)
+_wf = {p["event"]["flag"] for _k in ("WILD_AREA_NORTH", "GALAR_MINE_NO_2") for p in _tmj[_k]["people"] if isinstance(p, dict)
+       and p.get("text") == "Item ball"}
+_wwant = {"gl_wn_tm65", "gl_wn_sash", "gl_wn_vest", "gl_wn_tm75", "gl_wn_tm73", "gl_m2_tm53"}
+check(_wwant <= _wf, f"the water-locked balls are placed: the Lake of Outrage, the two islands, the mine's TM53 ({sorted(_wwant - _wf)})")
+# (12-09: the Crown Tundra's 68 item balls at Shield's spots, contents and spots from Serebii's PokeEarth pages; TR44
+#  Cosmic Power left out - no such TM here. Every ball next to a walkable tile, every item one the game knows, and the
+#  two pots (new to the game) evolve Sinistea)
+from src.pokemon import items as _itl
+_tb, _tbad = [], []
+for _k in ("CROWN_TUNDRA", "CROWN_TUNDRA_SOUTH", "CROWN_TUNDRA_EAST"):
+    _art = _tmj[_k]["art"]
+    _ns = sorted((y, x) for y, r in enumerate(_art) for x, c in enumerate(r) if c == "N")
+    for (_y, _x), _p in zip(_ns, _tmj[_k]["people"]):
+        if isinstance(_p, dict) and str(_p.get("flag_condition", "")).startswith("not gl_ct_ball_"):
+            _tb.append(_p)
+            if not any(0 <= _y + b < len(_art) and 0 <= _x + a < len(_art[0]) and _art[_y + b][_x + a] in _wo
+                       and _art[_y + b][_x + a] != "N" for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                _tbad.append((_k, _x, _y))
+_tunk = sorted({k for p in _tb for k in p["event"]["gift_item"] if (k not in _tmk if k.startswith("TM") else not _itl.describe(k))})
+check(len(_tb) == 68 and len({p["event"]["flag"] for p in _tb}) == 68 and not _tbad and not _tunk,
+      f"the Crown Tundra's 68 item balls, own flags, each by a walkable tile, every item known ({len(_tb)}, {_tbad[:3]}, {_tunk})")
+_evi = g.loader.evolution_map.get("EVOLUTION_ITEMS", {})
+check(all(_evi.get(k, {}).get("SINISTEA") == "POLTEAGEIST" for k in ("CRACKED_POT", "CHIPPED_POT")),
+      "the Cracked Pot and the Chipped Pot evolve Sinistea into Polteageist")
 
 print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
 _field_batch("a_wr0301", 3, 1, least=3000)

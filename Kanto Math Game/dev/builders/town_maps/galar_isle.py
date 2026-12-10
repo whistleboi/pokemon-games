@@ -637,3 +637,64 @@ for _m in _ISLE_ALL.values():   # (each map's water reached from more than one s
 for _k in SEA_KEYS:
     _folk(_SEA[_k], _k)
 ISW, ISN, ISSW, ISS, ISSE = (_SEA[k] for k in SEA_KEYS)
+
+
+# ------------------------------------------------------------------------------------------------------ the item balls
+# 12-09 (Jordan: "place the item balls"): Shield's 57 item balls on the Isle and its seas, at the file's own spots
+# (galar_geo.json's ItemNormal / ItemRare). The file leaves each ball's contents to its script, so they come from
+# Bulbapedia's area pages (saved in sources/galar: Items, each with where it lies), matched spot by spot - a zone's TRs
+# on its ItemRare balls (they line up in every zone), the rest by the page's directions and landmarks (the towers, the
+# Dojo, the station, the caves, the dens). A TR is the TM of its move here. Left out: Warm-Up Tunnel's Max Mushrooms x3
+# (no ball for it in the file), the gifts and Berry-tree drops the pages list beside the balls.
+_TR = lambda n, mv: ({n: 1}, "%s (%s)" % (n, mv))   # noqa: E731
+ISLE_BALLS = (
+    # (map, x, y, flag, gift, name) - Soothing Wetlands
+    (IN, 139, 191, "tr77", *_TR("TM081", "Grass Knot")), (IN, 169, 219, "tr45", *_TR("TM209", "Muddy Water")),
+    (IN, 67, 222, "tr26", *_TR("TM047", "Endure")), (IN, 144, 221, "sludge", {"BLACK_SLUDGE": 1}, "Black Sludge"),
+    (IN, 167, 232, "damp", {"DAMP_ROCK": 1}, "a Damp Rock"), (IN, 86, 177, "doll", {"POKE_DOLL": 1}, "a Poke Doll"),
+    (IN, 154, 205, "protein", {"PROTEIN": 1}, "a Protein"),
+    # Forest of Focus
+    (IN, 163, 155, "tr78", *_TR("TM214", "Sludge Wave")), (IN, 192, 152, "leaf", {"LEAF_STONE": 1}, "a Leaf Stone"),
+    (IN, 141, 148, "hyper", {"HYPER_POTION": 1}, "a Hyper Potion"), (IN, 140, 134, "shed", {"SHED_SHELL": 1}, "a Shed Shell"),
+    (IN, 115, 135, "seed", {"MIRACLE_SEED": 1}, "a Miracle Seed"),
+    # Challenge Beach (behind the Tower of Waters: Mystic Water, TR98)
+    (IN, 19, 107, "mystic", {"MYSTIC_WATER": 1}, "Mystic Water"), (IN, 22, 104, "tr98", *_TR("TM110", "Liquidation")),
+    (IN, 83, 166, "tr80", *_TR("TM072", "Electro Ball")), (IN, 54, 180, "zinc", {"ZINC": 1}, "a Zinc"),
+    (IN, 46, 213, "cell", {"CELL_BATTERY": 1}, "a Cell Battery"),
+    # Challenge Road (behind the Tower of Darkness: Black Glasses, TR95)
+    (IN, 263, 160, "coat", {"METAL_COAT": 1}, "a Metal Coat"), (IN, 263, 124, "band", {"MUSCLE_BAND": 1}, "a Muscle Band"),
+    (IN, 287, 110, "glasses", {"BLACK_GLASSES": 1}, "Black Glasses"), (IN, 283, 108, "tr95", *_TR("TM221", "Throat Chop")),
+    # Brawlers' Cave
+    (IN, 265, 173, "tr31", *_TR("TM265", "Iron Tail")), (IN, 241, 185, "iron", {"IRON": 1}, "an Iron"),
+    (IN, 225, 167, "bone", {"RARE_BONE": 1}, "a Rare Bone"),
+    # Courageous Cavern
+    (IN, 90, 208, "tr37", *_TR("TM087", "Taunt")), (IN, 80, 250, "icy", {"ICY_ROCK": 1}, "an Icy Rock"),
+    # Training Lowlands and the Warm-Up Tunnel
+    (IN, 186, 98, "tr49", *_TR("TM129", "Calm Mind")), (IN, 234, 136, "carbos", {"CARBOS": 1}, "a Carbos"),
+    (IN, 238, 113, "milk", {"MOOMOO_MILK": 1}, "a Moomoo Milk"), (IN, 243, 90, "upgrade", {"UPGRADE": 1}, "an Upgrade"),
+    (IN, 247, 78, "tr76", *_TR("TM116", "Stealth Rock")),
+    # Potbottom Desert
+    (IN, 309, 28, "tr21", *_TR("TM134", "Reversal")), (IN, 312, 74, "tr87", *_TR("TM106", "Drill Run")),
+    (IN, 271, 44, "helmet", {"ROCKY_HELMET": 1}, "a Rocky Helmet"), (IN, 275, 72, "smooth", {"SMOOTH_ROCK": 1}, "a Smooth Rock"),
+    (IN, 289, 50, "flame", {"FLAME_ORB": 1}, "a Flame Orb"), (IN, 295, 32, "fire", {"FIRE_STONE": 1}, "a Fire Stone"),
+    (IN, 319, 52, "protector", {"PROTECTOR": 1}, "a Protector"),
+    # Honeycalm Sea and Island (TR19 a tile up its dead end: the file's spot, 116,101, joins the path only by a corner)
+    (IN, 115, 100, "tr19", *_TR("TM266", "Tri Attack")), (IN, 166, 31, "scale", {"DRAGON_SCALE": 1}, "a Dragon Scale"),
+    (IN, 80, 22, "tr96", *_TR("TM131", "Pollen Puff")),
+    # Fields of Honor (round the station and the Master Dojo)
+    (IS, 101, 93, "maxrevive", {"MAX_REVIVE": 1}, "a Max Revive"), (IS, 157, 51, "sun", {"SUN_STONE": 1}, "a Sun Stone"),
+    (IS, 174, 10, "belt", {"EXPERT_BELT": 1}, "an Expert Belt"), (IS, 203, 14, "tr64", *_TR("TM158", "Focus Blast")),
+    (IS, 211, 32, "hpup", {"HP_UP": 1}, "an HP Up"),
+    # Loop Lagoon
+    (IS, 50, 8, "tr25", *_TR("TM054", "Psyshock")), (IS, 23, 32, "incense", {"SEA_INCENSE": 1}, "a Sea Incense"),
+    (IS, 67, 53, "heat", {"HEAT_ROCK": 1}, "a Heat Rock"),
+    # Workout Sea (TR43 on the Rotom island's cliff; Destiny Knot on the Ditto island, the big east islet)
+    (ISS, 9, 32, "tr43", *_TR("TM157", "Overheat")), (IS, 157, 122, "candy", {"RARE_CANDY": 1}, "a Rare Candy"),
+    (ISS, 176, 62, "calcium", {"CALCIUM": 1}, "a Calcium"), (ISSE, 10, 150, "disc", {"DUBIOUS_DISC": 1}, "a Dubious Disc"),
+    (ISSE, 72, 18, "knot", {"DESTINY_KNOT": 1}, "a Destiny Knot"),
+    # Stepping-Stone Sea and the Insular Sea
+    (ISW, 156, 286, "tr89", *_TR("TM160", "Hurricane")), (ISSW, 133, 83, "toxic", {"TOXIC_ORB": 1}, "a Toxic Orb"),
+    (ISW, 135, 133, "tr62", *_TR("TM115", "Dragon Pulse")),
+)
+for _m, _x, _y, _f, _g, _nm in ISLE_BALLS:
+    _ball(_m, _x, _y, "gl_ioa_ball_" + _f, _g, _nm)

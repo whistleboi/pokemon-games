@@ -45,6 +45,21 @@ t = town("HULBURY", (18, 10), room="stadium")
 ok = talk(t, "Receptionist"); settle(300)
 check(ok and getattr(g.current_state, "room", None) == "gym", f"signed up: into the water Gym ({said[-1:]})")
 shot("p18_gym")
+# (12-09: the pipes and switches, src/world/galar_gyms.py - Shield's walls and switches, a switch flipping its colour)
+t = town("HULBURY", (24, 64), room="gym", face=(0, -1))
+_bar = set(getattr(t, "barred", {}) or {})
+check((24, 60) in _bar and (42, 63) not in _bar and all((x, 23) in _bar for x in range(19, 30)),
+      f"the Gym's pipes: the middle channel's runs, red 1's doesn't, the goal room shut ({len(_bar)} tiles)")
+_sw = {(c["event"]["hu_press"], tuple(k)): k for k, o in t.people.items() for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and c.get("text") == "Switch"}
+check(len(_sw) == 7, f"the file's seven switches ({sorted(_sw)})")
+for _c, _p in (("red", (38, 62)), ("yellow", (36, 55)), ("red", (38, 62)), ("red", (43, 44)), ("yellow", (30, 33)),
+               ("red", (43, 44)), ("green", (18, 38))):
+    if (_c, _p) in _sw:
+        said.clear(); t._talk(_sw[(_c, _p)]); settle(60)
+_bar = set(getattr(t, "barred", {}) or {})
+check(flags.get("gl_hu_pipes") == "g" and not any((x, 23) in _bar for x in range(19, 30)) and (24, 60) not in _bar,
+      f"seven presses later the blue pipes by the goal stop ({flags.get('gl_hu_pipes')})")
 t = town("HULBURY", (24, 20), room="gym"); settle(400)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"mission cleared: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")

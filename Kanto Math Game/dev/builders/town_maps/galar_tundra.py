@@ -326,7 +326,76 @@ _add(CTN, 82, 175, [
     _say("Gentleman", "Gentleman: Carrot seeds cost eight Dynite Ore. You'll find it round the tundra, or in the Max Lair.",
          _look=OLD_M, condition=["gl_ct_carrots", "not:gl_ct_seeds"]),
     _say("Gentleman", "Gentleman: The crops do look happier lately.", _look=OLD_M, condition=["gl_ct_seeds"])])
-# Dynite Ore glinting round the tundra (eight, where Shield's first item balls lie): enough for the seeds.
+# ------------------------------------------------------------------------------------------------------ the item balls
+# 12-09 (Jordan: "Crown Tundra leftovers"): Shield's item balls on the tundra, at the file's own spots (galar_geo.json's
+# ItemNormal / ItemRare), like the Isle's. Bulbapedia's tundra pages leave most spots blank, so the contents and where
+# each lies come from Serebii's PokeEarth area pages (serebii.net/pokearth/galar/<area>.shtml), matched spot by spot - a
+# zone's TRs on its ItemRare balls (they line up in every zone), the rest by the pages' directions (the station, the
+# ruins, the temples, the dens, the islands). A TR is the TM of its move here. Left out: Slippery Slope's TR44 Cosmic
+# Power by the Max Lair (no Cosmic Power TM in this game), the Crown Shrine's King's Rock (inside), the gifts and
+# Berry-tree drops the pages list beside the balls.
+# The Tunnel to the Top's lower half (its south mouth's alcove, the Moon Stone, the way to Snowslide Slope's TR83) joins
+# the upper path by a slope the file's floor leaves one tile short: opened, as the game walks it.
+CTN["art"][86][218] = "."
+_TR = lambda n, mv: ({n: 1}, "%s (%s)" % (n, mv))   # noqa: E731
+TUNDRA_BALLS = (
+    # (map, x, y, flag, gift, name) - Slippery Slope
+    (CTN, 35, 107, "incense", {"ODD_INCENSE": 1}, "an Odd Incense"), (CTN, 12, 138, "restore", {"FULL_RESTORE": 1}, "a Full Restore"),
+    (CTN, 32, 144, "ultra", {"ULTRA_BALL": 1}, "an Ultra Ball"),
+    # Freezington (TR17 by the Slippery Slope way in, TR73 down the dead end past the Freeze Inn)
+    (CTN, 57, 158, "tr17", *_TR("TM128", "Amnesia")), (CTN, 63, 191, "tr73", *_TR("TM102", "Gunk Shot")),
+    (CTN, 63, 163, "blunder", {"BLUNDER_POLICY": 1}, "a Blunder Policy"),
+    (CTN, 71, 162, "umbrella", {"UTILITY_UMBRELLA": 1}, "a Utility Umbrella"),
+    (CTN, 86, 175, "charcoal", {"CHARCOAL": 1}, "a Charcoal"), (CTN, 52, 168, "cap", {"BOTTLE_CAP": 1}, "a Bottle Cap"),
+    # Frostpoint Field
+    (CTN, 86, 204, "revive", {"MAX_REVIVE": 1}, "a Max Revive"), (CTN, 12, 186, "sash", {"FOCUS_SASH": 1}, "a Focus Sash"),
+    # Snowslide Slope (TR05 by the Iceberg Ruins, TR83 by the Tunnel to the Top, TR53 in the southern ruins)
+    (CTN, 137, 115, "tr05", *_TR("TM135", "Ice Beam")), (CTN, 177, 88, "tr83", *_TR("TM296", "Ally Switch")),
+    (CTN, 188, 163, "tr53", *_TR("TM167", "Close Combat")), (CTN, 219, 170, "heal", {"FULL_HEAL": 1}, "a Full Heal"),
+    (CTN, 120, 141, "spray", {"THROAT_SPRAY": 1}, "a Throat Spray"), (CTN, 139, 129, "dusk", {"DUSK_STONE": 1}, "a Dusk Stone"),
+    (CTN, 110, 111, "restore2", {"FULL_RESTORE": 1}, "a Full Restore"), (CTN, 151, 137, "eject", {"EJECT_PACK": 1}, "an Eject Pack"),
+    # Tunnel to the Top
+    (CTN, 225, 69, "tr15", *_TR("TM141", "Fire Blast")), (CTN, 207, 102, "fang", {"DRAGON_FANG": 1}, "a Dragon Fang"),
+    (CTN, 219, 89, "moon", {"MOON_STONE": 1}, "a Moon Stone"), (CTN, 220, 80, "goggles", {"SAFETY_GOGGLES": 1}, "Safety Goggles"),
+    (CTN, 237, 86, "ppup", {"PP_UP": 1}, "a PP Up"), (CTN, 240, 55, "boots", {"HEAVY_DUTY_BOOTS": 1}, "Heavy-Duty Boots"),
+    (CTN, 259, 67, "candy", {"RARE_CANDY": 1}, "a Rare Candy"), (CTN, 259, 75, "magma", {"MAGMARIZER": 1}, "a Magmarizer"),
+    # Path to the Peak, the Crown Shrine
+    (CTN, 216, 56, "ice", {"ICE_STONE": 1}, "an Ice Stone"), (CTN, 183, 7, "tr11", *_TR("TM120", "Psychic")),
+    (CTN, 166, 7, "revive2", {"MAX_REVIVE": 1}, "a Max Revive"),
+    # Roaring-Sea Caves (TR92 by the Galarica Wreath woman, reached from the Frigid Sea; TR10 on the Three-Point Pass side)
+    (CTN, 279, 155, "candy2", {"RARE_CANDY": 1}, "a Rare Candy"), (CTE, 6, 79, "nugget", {"BIG_NUGGET": 1}, "a Big Nugget"),
+    (CTE, 31, 65, "tr92", *_TR("TM079", "Dazzling Gleam")), (CTE, 52, 101, "tr10", *_TR("TM149", "Earthquake")),
+    (CTE, 35, 104, "tr18", *_TR("TM095", "Leech Life")),
+    # Giant's Bed (TR70 outside the Iron Ruins, TR75 by the Rock Peak Ruins, TR30 up the cliff in the north lake)
+    (CTS, 22, 51, "tr70", *_TR("TM093", "Flash Cannon")), (CTS, 279, 95, "tr75", *_TR("TM150", "Stone Edge")),
+    (CTS, 191, 18, "tr30", *_TR("TM122", "Encore")), (CTS, 41, 63, "potion", {"MAX_POTION": 1}, "a Max Potion"),
+    (CTS, 109, 27, "cracked", {"CRACKED_POT": 1}, "a Cracked Pot"), (CTS, 135, 31, "room", {"ROOM_SERVICE": 1}, "Room Service"),
+    (CTS, 190, 43, "electirizer", {"ELECTIRIZER": 1}, "an Electirizer"), (CTS, 173, 119, "orb", {"LIFE_ORB": 1}, "a Life Orb"),
+    (CTS, 282, 76, "vest", {"ASSAULT_VEST": 1}, "an Assault Vest"), (CTS, 202, 70, "claw", {"RAZOR_CLAW": 1}, "a Razor Claw"),
+    # Old Cemetery (TR33 east of the crop field)
+    (CTS, 178, 77, "tr33", *_TR("TM114", "Shadow Ball")), (CTS, 157, 79, "doll", {"POKE_DOLL": 1}, "a Poke Doll"),
+    (CTS, 165, 72, "bell", {"SOOTHE_BELL": 1}, "a Soothe Bell"),
+    # Giant's Foot (TR58 in the east ruins' top corner)
+    (CTE, 7, 133, "tr58", *_TR("TM094", "Dark Pulse")), (CTS, 263, 18, "band", {"BINDING_BAND": 1}, "a Binding Band"),
+    (CTE, 0, 140, "iron", {"IRON_BALL": 1}, "an Iron Ball"), (CTE, 16, 152, "barb", {"POISON_BARB": 1}, "a Poison Barb"),
+    # Frigid Sea (TR03 and the Dive Ball on the island, the Shell Bell in the cave nook by Three-Point Pass)
+    (CTE, 129, 70, "tr03", *_TR("TM142", "Hydro Pump")), (CTE, 139, 89, "dive", {"DIVE_BALL": 1}, "a Dive Ball"),
+    (CTE, 69, 114, "shell", {"SHELL_BELL": 1}, "a Shell Bell"),
+    # Three-Point Pass (behind the Split-Decision Ruins' pillars)
+    (CTE, 87, 129, "tr24", *_TR("TM156", "Outrage")), (CTE, 86, 122, "tr09", *_TR("TM166", "Thunder")),
+    # Ballimere Lake (TR65 on the lake's island, TR20 by Spiritomb's grave), Lakeside Cave, Dyna Tree Hill
+    (CTS, 150, 208, "tr65", *_TR("TM119", "Energy Ball")), (CTS, 233, 194, "tr20", *_TR("TM103", "Substitute")),
+    (CTS, 132, 138, "prism", {"PRISM_SCALE": 1}, "a Prism Scale"), (CTS, 141, 180, "metronome", {"METRONOME": 1}, "a Metronome"),
+    (CTS, 227, 248, "ppup2", {"PP_UP": 1}, "a PP Up"), (CTS, 122, 241, "candy3", {"RARE_CANDY": 1}, "a Rare Candy"),
+    (CTS, 112, 223, "dawn", {"DAWN_STONE": 1}, "a Dawn Stone"), (CTS, 154, 226, "cap2", {"BOTTLE_CAP": 1}, "a Bottle Cap"),
+    (CTS, 131, 224, "chipped", {"CHIPPED_POT": 1}, "a Chipped Pot"),
+    (CTS, 264, 164, "shiny", {"SHINY_STONE": 1}, "a Shiny Stone"), (CTS, 169, 189, "tr66", *_TR("TM164", "Brave Bird")),
+)
+for _m, _x, _y, _f, _g, _nm in TUNDRA_BALLS:
+    _ball(_m, _x, _y, "gl_ct_ball_" + _f, _g, _nm)
+
+# Dynite Ore glinting round the tundra (eight, beside Shield's first item balls - the balls keep their spots): enough
+# for the seeds.
 _ORE = [(CTN, it) for it in GEO["CROWN_TUNDRA_NORTH"]["items"] if not it.get("hidden")][:5] + \
        [(CTS, it) for it in GEO["CROWN_TUNDRA_SOUTH"]["items"] if not it.get("hidden")][:3]
 for _i, (_m, _it) in enumerate(_ORE, 1):
