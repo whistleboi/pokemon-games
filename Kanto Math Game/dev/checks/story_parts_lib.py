@@ -94,15 +94,58 @@ def _gs_areas():
                   | {str(story.current_area_key or "")} - {""})
 
 
-def _gs_fp(areas, n):
+# (12-09, Jordan via Paldea-2: a save no longer goes stale for any line of story_events.py - only for the events its parts
+#  looked up. EVENTS is swapped for a dict that notes each key asked for (get / [] / in); a save keeps the keys of parts
+#  1..n, and its fingerprint takes those entries' values plus the rest of the file's code (functions, constants) - not
+#  the other events. Nothing in src walks over all of EVENTS (12-09); a shared change that does reach an earlier part some
+#  other way still shows in the region's final full pass.)
+from src.world import story_events as _gs_se
+
+
+class _GsEvents(dict):
+    used = set()
+
+    def get(self, k, d=None):
+        _GsEvents.used.add(k)
+        return dict.get(self, k, d)
+
+    def __getitem__(self, k):
+        _GsEvents.used.add(k)
+        return dict.__getitem__(self, k)
+
+    def __contains__(self, k):
+        _GsEvents.used.add(k)
+        return dict.__contains__(self, k)
+
+
+if not isinstance(_gs_se.EVENTS, _GsEvents):
+    _gs_se.EVENTS = _GsEvents(_gs_se.EVENTS)
+
+
+def _gs_se_code():   # (story_events.py less its EVENTS entries: the code and constants every event shares)
+    import ast as _ast
+    t = _ast.parse(open("src/world/story_events.py", encoding="utf-8").read())
+
+    def _ev(s):
+        if isinstance(s, _ast.Assign) and any(getattr(x, "id", None) == "EVENTS" for x in s.targets):
+            return True
+        f = getattr(getattr(s, "value", None), "func", None) if isinstance(s, _ast.Expr) else None
+        return isinstance(f, _ast.Attribute) and getattr(f.value, "id", None) == "EVENTS"
+    return _ast.dump(_ast.Module([s for s in t.body if not _ev(s)], []))
+
+
+def _gs_fp(areas, n, events=()):
     """What part n's end state depends on (see the top): a short hash."""
     h = _gs_h.sha1()
     for p in (["dev/checks/story_parts_lib.py", SP_LIB] + [f"dev/checks/{x}_body.py" for x in GS_PARTS[:n]]
-              + ["src/world/story.py", "src/world/story_events.py"] + list(SP_CODE)):
+              + ["src/world/story.py"] + list(SP_CODE)):
         try:
             h.update(open(p, "rb").read().replace(b"\r\n", b"\n"))
         except OSError:
             h.update(b"-")
+    h.update(_gs_se_code().encode())
+    h.update(json.dumps([[k, dict.get(_gs_se.EVENTS, k)] for k in sorted(set(events), key=str)], sort_keys=True,
+                        default=str).encode())
     tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
     tm = tm.get("maps", tm)
     ad = g.loader.area_data.get("STORY_PROGRESSION", {})
@@ -120,11 +163,12 @@ def gs_write_save(n):
         return
     g.update_save_data()
     ar = _gs_areas()
+    ev = sorted({str(k) for k in _GsEvents.used})
     tmp = p + ".tmp%d" % _gs_os.getpid()
     _gs_os.makedirs(_gs_os.path.dirname(p), exist_ok=True)
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "areas": ar, "fp": _gs_fp(ar, n),
-                   "when": _gs_t.strftime("%Y-%m-%d %H:%M")}, fh, default=str)
+        json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "areas": ar, "events": ev,
+                   "fp": _gs_fp(ar, n, ev), "when": _gs_t.strftime("%Y-%m-%d %H:%M")}, fh, default=str)
     _gs_os.replace(tmp, p)
     if not GS_MAKING:
         print(f"   (save for part {n + 1} written: {p})")
@@ -138,8 +182,9 @@ def gs_load_save(n):
     if _gs_os.path.exists(p):
         try:
             sv = json.load(open(p, encoding="utf-8"))
-            why = f"stale (part {n}, its maps or the story code changed since {sv.get('when')})"
-            if sv.get("fp") == _gs_fp(sv.get("areas") or [], n):
+            why = f"stale (part {n}, its maps, the story code or its story events changed since {sv.get('when')})"
+            if "events" in sv and sv.get("fp") == _gs_fp(sv.get("areas") or [], n, sv["events"]):
+                _GsEvents.used |= set(sv["events"])   # (the parts before it used them: the next save keeps them too)
                 g.data.data = sv["data"]
                 g.load_game_data()
                 g.player_name, g.player_character = sv["player"]
