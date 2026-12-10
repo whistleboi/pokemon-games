@@ -1463,34 +1463,34 @@ _add(_mg, 11, 8, _say("Girl", "Kabu trains every morning before dawn. Fire burns
                       _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
 _add(_mg, 5, 5, _say("Boy", "Fire types melt Grass and Steel and Bug and Ice! Bring Water or Rock!",
                      _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
-# The mission field: in at its south-west corner (the grid's west strip and north end are shut off from it); the three Gym Trainers in the grass, the referee by the far gate.
+# The mission field (12-09, "Gym puzzles next"): Shield's stadium, in from its south tunnel. Five points from the wild
+# Pokemon in the three patches of tall grass - caught 2, beaten 1 (src/world/galar_gyms.py; Bulbapedia, Motostoke Stadium):
+# one visible in each patch, back after every battle; the patch's Gym Trainer beside it (Shield's spots). In Shield each
+# Gym Trainer joins the wild battle as your rival and is never battled directly - left out here (no 2-on-1 battles).
 _mr["gym"] = _room("MOTOSTOKE_GYM_MISSION", _MGYM)
 _mm = _mr["gym"]
-_mm["art"][25][11] = "v"   # (the field's own part of the walk grid: its south-west corner)
+_mm["art"][45][21] = "v"   # (the south tunnel the Challengers come in by)
 _mm["exits"]["v"] = "OUT:%d,%d" % _MGYM
 _mm["moves"], _mm["scenes"] = {}, []
-_MO_TR = []
-for _i, (_x, _y, _nm, _f, _team, _lv, _look, _intro, _won, _done) in enumerate((
-        (18, 26, "Gym Trainer Darren", "u", [837, 58], [24, 24], "sheet:kx_ace_m.png",
-         "Gym Trainer Darren: The left patch is mine! Feel the heat!", "Gym Trainer Darren: Burned out...",
-         "Gym Trainer Darren: Two more patches - up top and on the right."),
-        (21, 17, "Gym Trainer Chaka", "d", [850, 757], [24, 24], "sheet:kx_ace_f.png",
-         "Gym Trainer Chaka: Up here it's my grass - and my fire!", "Gym Trainer Chaka: Snuffed out!",
-         "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."),
-        (29, 28, "Gym Trainer Elle", "l", [757], [24], "sheet:kx_ace_f.png",
-         "Gym Trainer Elle: Salandit and I will smoke you out!", "Gym Trainer Elle: Cough... cough...",
-         "Gym Trainer Elle: Tell the referee you're done!"))):
-    _fl = "gym_trainer_MOTOSTOKE_%d" % _i
-    _MO_TR.append(_fl)
-    _add(_mm, _x, _y, {"text": _nm, "action": "EVENT", "_look": _look,
-                       "event": {"lines": [_intro], "flag": _fl, "battle": {
-                           "name": _nm, "class": "GYM_TRAINER", "sprite": "firebreather.png", "team": _team,
-                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
-_add(_mm, 22, 22, _say("Referee", "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see"
-                      " you on the pitch!", _look=STAFF))
-_mm["scenes"].append({"trigger": {"zone": [11, 11, 25, 25]}, "condition": list(_MO_TR) + ["not:has_fire_badge"],
+for _x, _y, _nm, _f, _says in (
+        (18, 26, "Gym Trainer Darren", "r", ["Gym Trainer Darren: The left patch is mine! Feel the heat!",
+                                            "Gym Trainer Darren: Beat a wild Pokemon for a point - catch it for two!"]),
+        (21, 17, "Gym Trainer Chaka", "d", ["Gym Trainer Chaka: Up here it's my grass - and my fire!",
+                                           "Gym Trainer Chaka: Five points and Kabu will see you on the pitch."]),
+        (29, 28, "Gym Trainer Elle", "l", ["Gym Trainer Elle: Salandit and I will smoke you out!",
+                                          "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"])):
+    _add(_mm, _x, _y, _say(_nm, *_says, _look="sheet:kx_ace_%s.png" % ("m" if "Darren" in _nm else "f")))
+    _mm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f}
+for _x, _y, _pid, _lv in ((17, 27, 37, 24), (23, 18, 607, 25), (30, 26, 850, 25)):   # (Vulpix, Litwick, Sizzlipede: Shield's patches)
+    _add(_mm, _x, _y, {"text": "Wild Pokemon", "action": "EVENT", "no_tag": True, "_look": "mon:%d" % _pid,
+                       "event": {"lines": [], "world": "galar_gyms", "mo_wild": [_pid, _lv]}})
+_add(_mm, 24, 21, {"text": "Scoreboard", "action": "EVENT", "no_tag": True, "draw": "none",
+                   "event": {"lines": [], "world": "galar_gyms", "mo_board": True}})
+_add(_mm, 22, 22, _say("Referee", "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point,"
+                      " catch it for two. Running away earns nothing!", _look=STAFF))
+_mm["scenes"].append({"trigger": {"zone": [11, 11, 36, 45]}, "condition": ["world:galar_gyms:mo_done", "not:has_fire_badge"],
                       "flag": "gl_mo_field", "cast": [_cast(STAFF[6:], (22, 22), [
-                          "Referee: That's all three! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
+                          "Referee: Five points! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
                           then="event:galar_mo_pitch")]})
 # The pitch (Shield's g0110, as for the ceremony): Kabu at the centre circle.
 _mr["gym_pitch"] = _room("MOTOSTOKE_PITCH", _MGYM)   # ("gym...": the Leader's walked-Gym flow, gym_lobby.leader_in_room)

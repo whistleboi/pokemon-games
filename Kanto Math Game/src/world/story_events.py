@@ -200,9 +200,10 @@ EVENTS = {
         "dialogue": {"player_won": ["Marnie: Hm. You're good. Take these - Kabu's flames burn.",
                                     "Marnie: Get some sleep. Big day tomorrow, for both of us."],
                      "player_lost": ["Marnie: Not bad. Get some rest and try again."]}}},
-    "galar_mo_mission": {"lines": ["Gym Trainer: Kabu's Gym mission! Three patches of grass, three of us Gym Trainers.",
+    "galar_mo_mission": {"lines": ["Gym Trainer: Kabu's Gym mission! Earn five points from the wild Pokemon in the grass -"
+                                   " beat one for a point, catch one for two.",
                                    "Gym Trainer: Into your uniform - and mind the heat!"],
-                         "travel": "MOTOSTOKE", "land": ["gym", 11, 23]},
+                         "travel": "MOTOSTOKE", "land": ["gym", 21, 44]},   # (in from the field's south tunnel, 12-09)
     "galar_mo_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
                        "travel": "MOTOSTOKE", "land": ["gym_pitch", 103, 76]},
     "galar_hl_sonia": {"lines": ["Sonia: Oh, hello! I'm reading up on Galar's history. This tapestry shows two heroes"

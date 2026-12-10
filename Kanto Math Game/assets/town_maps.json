@@ -2651203,14 +2651203,14 @@
        "_look": "sheet:b2_c31.png",
        "event": {
         "lines": [
-         "Gym Trainer: Kabu's Gym mission! Three patches of grass, three of us Gym Trainers.",
+         "Gym Trainer: Kabu's Gym mission! Earn five points from the wild Pokemon in the grass - beat one for a point, catch one for two.",
          "Gym Trainer: Into your uniform - and mind the heat!"
         ],
         "travel": "MOTOSTOKE",
         "land": [
          "gym",
-         11,
-         23
+         21,
+         44
         ]
        },
        "condition": [
@@ -2651328,50 +2651328,50 @@
     "art": [
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccc.........ccccccccccccccccccccc",
-     "ccccccccccccccc............ccccccccccccccccccccc",
-     "ccccccccccccc..............ccccccccccccccccccccc",
-     "cccccccccccc...............ccccccccccccccccccccc",
-     "cccccccccc.................ccccccccccccccccccccc",
-     "ccccccccc..................ccccccccccccccccccccc",
-     "cccccccc...................ccccccccccccccccccccc",
-     "ccccccc....................ccccccccccccccccccccc",
-     "cccccc.....ccccccccccccccccccccccccccccccccccccc",
-     "cccccc....c...............cccccccccccccccccccccc",
-     "ccccc.....c............cc.cccccccccccccccccccccc",
-     "cccc......c........ccc...ccccccccccccccccccccccc",
-     "cccc......c.......c......ccccccccccccccccccccccc",
-     "ccc.......c.....c.c.....cccccccccccccccccccccccc",
-     "ccc.......c....c........cccccccccccccccccccccccc",
-     "ccc.......c..........N.ccccccccccccccccccccccccc",
-     "cc........c.......c...Nccccccccccccccccccccccccc",
-     "cc........c..c.....c.Ncccccccccccccccccccccccccc",
-     "cc........c..........ccccccccccccccccccccccccccc",
-     "cc........c..c....N.cccccccccccccccccccccccccccc",
-     "cc........c..c...ccccccccccccccccccccccccccccccc",
-     "cc........c.c....ccccccccccccccccccccccccccccccc",
-     "cc........c.cc.ccccccccccccccccccccccccccccccccc",
-     "cc........cvcccccccccccccccccccccccccccccccccccc",
-     "cc........cccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc..........ccccccccccccccccccc",
+     "cccccccccccccccc................cccccccccccccccc",
+     "cccccccccccccc....................cccccccccccccc",
+     "cccccccccccc........................cccccccccccc",
+     "ccccccccccc...........................cccccccccc",
+     "ccccccccc..............................ccccccccc",
+     "cccccccc................................cccccccc",
+     "ccccccc..................................ccccccc",
+     "ccccccc....cccccccccccccccccccccccccc.....cccccc",
+     "cccccc....c..........................c....cccccc",
+     "ccccc.....c............cc............c.....ccccc",
+     "ccccc.....c........ccc.....cc........c......cccc",
+     "cccc......c.......c.........c.c......c......cccc",
+     "cccc......c.....c.c............c.....c.......ccc",
+     "ccc.......c....c................c....c.......ccc",
+     "ccc.......c..........N.\"\"........c...c.......ccc",
+     "ccc.......c.......c....N\"....c.......c........cc",
+     "cc........c..c.....c..c.....c.....c..c........cc",
+     "cc........c.............N.c.......c..c........cc",
+     "cc........c..c.........cc......c.....c........cc",
+     "cc........c..c...cc...N.......c....c.c........cc",
+     "cc........c.c......c........c.....c..c........cc",
+     "cc........c.cc.....c........c.....c..c........cc",
+     "cc........c.cc.....................c.c........cc",
+     "cc........c......\"N\".........\"N......c........cc",
+     "cc........c......N\"\".c....c.\"\"\"......c........cc",
+     "cc........c..c...............N....c..c........cc",
+     "ccc.......c....................c.....c........cc",
+     "ccc.......c...c.......c..c.......c...c.......ccc",
+     "ccc.......c....cc.....c..c......c....c.......ccc",
+     "cccc......c.....c.............cc.....c.......ccc",
+     "cccc......c......c............c......c......cccc",
+     "ccccc.....c........c........c........c......cccc",
+     "ccccc.....c...........c..c...........c.....ccccc",
+     "cccccc....c..........................c....cccccc",
+     "cccccc....c..............c...........c....cccccc",
+     "ccccccc...c...........c..c...........c...ccccccc",
+     "cccccccc..c...........c..c...........c..cccccccc",
+     "ccccccccc.c..............c...........c.ccccccccc",
+     "ccccccccccc..............c...........ccccccccccc",
+     "cccccccccccc.............c..........cccccccccccc",
+     "ccccccccccccc............c.........ccccccccccccc",
+     "ccccccccccccccc..........c.......ccccccccccccccc",
+     "cccccccccccccccccc...v...c....cccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
@@ -2651397,69 +2651397,37 @@
      {
       "text": "Gym Trainer Chaka",
       "action": "EVENT",
-      "_look": "sheet:b2_c31.png",
       "event": {
        "lines": [
-        "Gym Trainer Chaka: Up here it's my grass - and my fire!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_1",
-       "battle": {
-        "name": "Gym Trainer Chaka",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
-        "team": [
-         850,
-         757
-        ],
-        "levels": [
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Chaka: Snuffed out!"
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."
+        "Gym Trainer Chaka: Up here it's my grass - and my fire!",
+        "Gym Trainer Chaka: Five points and Kabu will see you on the pitch."
+       ]
+      },
+      "_look": "sheet:b2_c31.png"
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:607",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        607,
+        25
        ]
       }
      },
      {
-      "text": "Gym Trainer Elle",
+      "text": "Scoreboard",
       "action": "EVENT",
-      "_look": "sheet:b2_c31.png",
+      "no_tag": true,
+      "draw": "none",
       "event": {
-       "lines": [
-        "Gym Trainer Elle: Salandit and I will smoke you out!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_2",
-       "battle": {
-        "name": "Gym Trainer Elle",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
-        "team": [
-         757
-        ],
-        "levels": [
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Elle: Cough... cough..."
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Elle: Tell the referee you're done!"
-       ]
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_board": true
       }
      },
      {
@@ -2651467,7 +2651435,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see you on the pitch!"
+        "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point, catch it for two. Running away earns nothing!"
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2651475,37 +2651443,52 @@
      {
       "text": "Gym Trainer Darren",
       "action": "EVENT",
-      "_look": "sheet:b2_c30.png",
       "event": {
        "lines": [
-        "Gym Trainer Darren: The left patch is mine! Feel the heat!"
-       ],
-       "flag": "gym_trainer_MOTOSTOKE_0",
-       "battle": {
-        "name": "Gym Trainer Darren",
-        "class": "GYM_TRAINER",
-        "sprite": "b2_ace_trainer_m.png",
-        "team": [
-         837,
-         58
-        ],
-        "levels": [
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Gym Trainer Darren: Burned out..."
-         ]
-        }
-       },
-       "done": [
-        "Gym Trainer Darren: Two more patches - up top and on the right."
+        "Gym Trainer Darren: The left patch is mine! Feel the heat!",
+        "Gym Trainer Darren: Beat a wild Pokemon for a point - catch it for two!"
+       ]
+      },
+      "_look": "sheet:b2_c30.png"
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:850",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        850,
+        25
        ]
       }
+     },
+     {
+      "text": "Wild Pokemon",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "mon:37",
+      "event": {
+       "lines": [],
+       "world": "galar_gyms",
+       "mo_wild": [
+        37,
+        24
+       ]
+      }
+     },
+     {
+      "text": "Gym Trainer Elle",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gym Trainer Elle: Salandit and I will smoke you out!",
+        "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"
+       ]
+      },
+      "_look": "sheet:b2_c31.png"
      }
     ],
     "edge_to": {},
@@ -2651575,7 +2651558,20 @@
      ]
     },
     "theme": "room",
-    "moves": {},
+    "moves": {
+     "18,26": {
+      "m": "face",
+      "d": "r"
+     },
+     "21,17": {
+      "m": "face",
+      "d": "d"
+     },
+     "29,28": {
+      "m": "face",
+      "d": "l"
+     }
+    },
     "scenes": [
      {
       "trigger": "enter",
@@ -2651587,14 +2651583,12 @@
        "zone": [
         11,
         11,
-        25,
-        25
+        36,
+        45
        ]
       },
       "condition": [
-       "gym_trainer_MOTOSTOKE_0",
-       "gym_trainer_MOTOSTOKE_1",
-       "gym_trainer_MOTOSTOKE_2",
+       "world:galar_gyms:mo_done",
        "not:has_fire_badge"
       ],
       "flag": "gl_mo_field",
@@ -2651607,7 +2651601,7 @@
         ],
         "to": "player",
         "lines": [
-         "Referee: That's all three! Mission cleared.",
+         "Referee: Five points! Mission cleared.",
          "Referee: Kabu's waiting for you on the pitch."
         ],
         "then": "event:galar_mo_pitch"
