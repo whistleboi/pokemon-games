@@ -2067,6 +2067,8 @@ class WalkTownState(TownWalkUps, CityState):
                 if self.mode == "SWARM":
                     self._sw_event(e)
             return
+        from src.world import third_cam as _tcm   # (middle mouse held: the camera turned freely, 12-10 - talking or walking)
+        events = [e for e in events if not _tcm.mouse(self, self.game, e, self._live())]
         if self._busy():
             return super().handle_events(events)
         for e in events:

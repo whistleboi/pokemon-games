@@ -1402,6 +1402,11 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         base, dist = sc.third
     if zone and not rc:
         base, dist = zone[0] or base, zone[1] or dist
+    if state is not None:   # (tipped by the middle-mouse drag: third_cam.mouse, 12-10)
+        from src.world import third_cam as _tc
+        tip = _tc.tilt(state)
+        if tip:
+            base = max(4.0, min(80.0, base + tip))
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
     me = (px, py + lift, pz)
