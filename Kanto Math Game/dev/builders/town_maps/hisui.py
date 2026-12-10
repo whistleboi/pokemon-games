@@ -1533,10 +1533,10 @@ for _m in MAPS.values():
 # Azelf's Fang and Uxie's Claw; the Red Chain at the Shrouded Ruins; Cyllene takes you back; Volo at the Summit Camp; Beni
 # in the Stone Portal; Kamado at the temple steps; Dialga or Palkia caught at the altar; the other bursts out of the rift;
 # the Origin Ore at Primeval Grotto (Charm); the Origin Ball; the Origin Forme battle; the festival - the credits.
-# Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). Stand-ins, the Hisui
-# session's to swap (questions sent 12-02): the plume / fang / claw / chain / ore / Origin Ball and Space / Time Balms are
-# bag items by key; while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
-# the Origin Forme is the plain species named so, fought as a boss (no balm gauge yet); the credits are the flag hi_credits.
+# Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). The plume / fang / claw /
+# chain / ore / Origin Ball and Space / Time Balms are key items (src/pokemon/items.py); while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
+# the Origin Forme is a noble-style boss at the altar (hisui_areas: form "origin", balm gauge 6 - Time Balms for Palkia,
+# Space Balms for Dialga), then caught with the Origin Ball; the credits are the flag hi_credits.
 KEYS.update({"VERITY_CAVERN": "HISUI_VERITY_CAVERN", "VALOR_CAVERN": "HISUI_VALOR_CAVERN", "ACUITY_CAVERN": "HISUI_ACUITY_CAVERN"})
 COGITA, BENI, MELLI6 = "sheet:hi_cogita.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: the elder sheet in her colours, 12-02)
 LAKES = {"VERITY_CAVERN": (FIELD_MAPS, "LAKE_VERITY"), "VALOR_CAVERN": (MIRE_MAPS, "LAKE_VALOR"),
@@ -2202,7 +2202,7 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20 - 2, 40 - 12), [  
 # senior's battle at Ginkgo Landing (204), a Zorua posing as Mai at the Secret Hollow (205), the Highlands with Sabi and
 # Adaman (206), the Icelands in blizzards with Lian and Melli (207) - and the sunrise over the Fieldlands, "Daybreak"
 # (208). Then: Zisu's secret weapon, Ress (250); Adaman and Irida, each against your lone Dialga / Palkia (252 / 256 -
-# PLA wants their Origin Formes: our game has no Origin Forme, so your Dialga / Palkia alone); Kochika's alpha Onix in
+# PLA wants their Origin Formes: the Adamant Crystal / Lustrous Globe change yours, but it isn't required); Kochika's alpha Onix in
 # Oreburrow Tunnel (258). Teams: the file's trainer files (trdata_trainer13_04A senior, 21_01 Ress, 11_05 Adaman,
 # 12_05 Irida). An area's outbreaks done = flag "hi_mmo_done_<area>" (set by the outbreak spots - the Hisui session's
 # engine call); 3 spots each, as PLA.
