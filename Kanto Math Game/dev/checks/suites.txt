@@ -393,7 +393,8 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
-galar_live3d           galar    live3d
+galar_live3d           galar    long,live3d   # (12-09 Jordan: the Unova route - 117-123 s with the Isle of Armor; runs when named, galar_live3d_quick in the region set)
+galar_live3d_quick     galar    live3d   # (12-09: one map per camera kind - Route 1, Wild Area south, a sea, Isle of Armor North's balls, a room - and the Isle's data; ~26 s with the game start)
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
 galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)

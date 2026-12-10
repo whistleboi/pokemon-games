@@ -127,10 +127,12 @@ def render(key, m):
         best = None
         for yaw in (0.0, 90.0, 180.0, 270.0):
             cam = live3d.follow(x + 0.5, gy + 1.2, y + 0.5, CAM["pitch"], CAM["dist"], yaw, CAM["fov"])
-            score = min(_open(sc.render(PEEK, cam, sky=SKY)), 0.45)
+            score = min(_open(sc.render(PEEK, cam, sky=SKY, backdrop=False)), 0.45)   # (12-09: no sky picture here - since the
+            #  12-07 sky batch a scene with one paints it over the gap, and every way scored no sky; the gap is what's counted)
             if best is None or score > best[0] + 0.02:
                 best = (score, cam)
-        surf = _sky(sc.render(BIG, best[1], sky=SKY))
+        surf = _sky(sc.render(BIG, best[1], sky=SKY))   # (the picture itself with the area's own Legends: Arceus sky behind it,
+        #  _sky.json / plsky.py; _sky's gradient only where none is drawn)
     os.makedirs(OUT, exist_ok=True)
     _save(surf, os.path.join(OUT, key + EXT))
     return key + EXT

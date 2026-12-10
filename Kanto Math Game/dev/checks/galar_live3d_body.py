@@ -194,6 +194,89 @@ while _todo:
             _seen.add(_o)
             _todo.append(_o)
 check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the sea all reachable from Armor Station's map ({sorted(set(_isle) - _seen) or 'all'})")
+# 12-09 (Jordan: "Sea islands first"): the five sea maps built and walked - each joins its neighbours by the water bike,
+# its scene covers every tile you can walk (no hole: it draws in 3D), and every person and hidden item out there is
+# reachable from Armor Station on foot or over the water.
+_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_SEAK = {"ISLE_OF_ARMOR": "ISLE_OF_ARMOR_SOUTH", "ISLE_OF_ARMOR_NORTH": "ISLE_OF_ARMOR_NORTH", "ISLE_SEA_WEST": "ISLE_SEA_WEST",
+         "ISLE_SEA_NORTH": "ISLE_SEA_NORTH", "ISLE_SEA_SOUTHWEST": "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH": "ISLE_SEA_SOUTH",
+         "ISLE_SEA_SOUTHEAST": "ISLE_SEA_SOUTHEAST"}
+check(all(k in _tmj for k in _SEAK), f"the five sea maps are built ({[k for k in _SEAK if k not in _tmj] or 'all'})")
+_ways = {k: set(_tmj[k]["exits"].values()) for k in _SEAK if k in _tmj}
+check(_ways.get("ISLE_SEA_WEST", set()) >= {"ISLE_SEA_NORTH", "ISLE_OF_ARMOR_NORTH", "ISLE_SEA_SOUTHWEST", "ISLE_OF_ARMOR"}
+      and _ways.get("ISLE_OF_ARMOR", set()) >= {"ISLE_SEA_WEST", "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH", "ISLE_SEA_SOUTHEAST"}
+      and _ways.get("ISLE_SEA_SOUTHEAST", set()) >= {"ISLE_OF_ARMOR_NORTH", "ISLE_OF_ARMOR", "ISLE_SEA_SOUTH"},
+      f"each sea map's ways out lead to its neighbours ({_ways.get('ISLE_SEA_WEST')})")
+_sp = json.load(open("assets/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_miss = [(k, v) for k in _SEAK if k in _tmj for v in set(_tmj[k]["exits"].values())
+         if v in _SEAK and not any(o.get("action") == "EXIT" and o.get("target_area") == v for o in _sp[k]["route_menu"])]
+check(not _miss, f"every crossing between them has its way out in the area data (the walker leaves by it) {_miss[:3]}")
+_wh = {}
+for _k in _SEAK:
+    if _k.startswith("ISLE_SEA") and _k in _tmj:
+        _s3 = _scene(_geo[_k])
+        _wt = [(x, y) for y, r in enumerate(_tmj[_k]["art"]) for x, c in enumerate(r) if c not in "cD" and not c.isupper()]
+        _wh[_k] = len(_s3.holes([(x, int(round(_s3.wz(x, y)))) for x, y in _wt]))
+check(len(_wh) == 5 and not any(_wh.values()), f"every walkable sea tile has its scene under it - the sea maps draw in 3D ({_wh})")
+_wo = set('.=s"f<>^vNw+-Xobuapedx%$/n,[]{}:|;1345689hjkqgilty')
+_world = {}
+for _k, _gk in _SEAK.items():
+    _ox, _oz = _geo[_gk]["origin"]
+    for _y, _r in enumerate(_tmj[_k]["art"]):
+        for _x, _c in enumerate(_r):
+            _world[(_x + _ox, _y + _oz)] = _c
+_ox, _oz = _geo["ISLE_OF_ARMOR_SOUTH"]["origin"]
+_sd = next((d["x"], d["y"]) for d in _geo["ISLE_OF_ARMOR_SOUTH"]["doors"] if "STATION" in str(d.get("to")))
+_st = (_sd[0] + _ox, _sd[1] + 1 + _oz)
+_rs, _rq = {_st}, [_st]
+while _rq:
+    _x, _y = _rq.pop()
+    for _n in ((_x + 1, _y), (_x - 1, _y), (_x, _y + 1), (_x, _y - 1)):
+        if _n not in _rs and _world.get(_n) in _wo and _world[_n] not in "NX":
+            _rs.add(_n)
+            _rq.append(_n)
+_near = lambda p: any((p[0] + a, p[1] + b) in _rs for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))   # noqa: E731
+_lost, _count = [], 0
+for _k, _gk in _SEAK.items():
+    _ox, _oz = _geo[_gk]["origin"]
+    _things = [tuple(map(int, xy.split(","))) for xy in (_tmj[_k].get("hidden") or {})]
+    _things += [(x, y) for y, r in enumerate(_tmj[_k]["art"]) for x, c in enumerate(r) if c == "N"]
+    _count += len(_things)
+    _lost += [(_k, t) for t in _things if not _near((t[0] + _ox, t[1] + _oz))]
+check(_count > 400 and not _lost, f"all {_count} people and hidden items on the Isle and its seas reachable from Armor Station {_lost[:4]}")
+# (12-09: Shield's 57 item balls there, contents from Bulbapedia's area pages; counted in the reach above)
+_iballs = [p for _k in _SEAK for p in _tmj[_k]["people"] if isinstance(p, dict)
+           and str(p.get("flag_condition", "")).startswith("not gl_ioa_ball_")]
+_tmk = json.load(open("assets/tms.json", encoding="utf-8"))
+_odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
+check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
+      f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")
+# (12-09: the balls out over the water, by the bike's water mode - the Lake of Outrage's three, Bridge Field's and Dusty
+#  Bowl's island TMs, Galar Mine No. 2's TM53 beyond its ponds)
+_wf = {p["event"]["flag"] for _k in ("WILD_AREA_NORTH", "GALAR_MINE_NO_2") for p in _tmj[_k]["people"] if isinstance(p, dict)
+       and p.get("text") == "Item ball"}
+_wwant = {"gl_wn_tm65", "gl_wn_sash", "gl_wn_vest", "gl_wn_tm75", "gl_wn_tm73", "gl_m2_tm53"}
+check(_wwant <= _wf, f"the water-locked balls are placed: the Lake of Outrage, the two islands, the mine's TM53 ({sorted(_wwant - _wf)})")
+# (12-09: the Crown Tundra's 68 item balls at Shield's spots, contents and spots from Serebii's PokeEarth pages; TR44
+#  Cosmic Power left out - no such TM here. Every ball next to a walkable tile, every item one the game knows, and the
+#  two pots (new to the game) evolve Sinistea)
+from src.pokemon import items as _itl
+_tb, _tbad = [], []
+for _k in ("CROWN_TUNDRA", "CROWN_TUNDRA_SOUTH", "CROWN_TUNDRA_EAST"):
+    _art = _tmj[_k]["art"]
+    _ns = sorted((y, x) for y, r in enumerate(_art) for x, c in enumerate(r) if c == "N")
+    for (_y, _x), _p in zip(_ns, _tmj[_k]["people"]):
+        if isinstance(_p, dict) and str(_p.get("flag_condition", "")).startswith("not gl_ct_ball_"):
+            _tb.append(_p)
+            if not any(0 <= _y + b < len(_art) and 0 <= _x + a < len(_art[0]) and _art[_y + b][_x + a] in _wo
+                       and _art[_y + b][_x + a] != "N" for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                _tbad.append((_k, _x, _y))
+_tunk = sorted({k for p in _tb for k in p["event"]["gift_item"] if (k not in _tmk if k.startswith("TM") else not _itl.describe(k))})
+check(len(_tb) == 68 and len({p["event"]["flag"] for p in _tb}) == 68 and not _tbad and not _tunk,
+      f"the Crown Tundra's 68 item balls, own flags, each by a walkable tile, every item known ({len(_tb)}, {_tbad[:3]}, {_tunk})")
+_evi = g.loader.evolution_map.get("EVOLUTION_ITEMS", {})
+check(all(_evi.get(k, {}).get("SINISTEA") == "POLTEAGEIST" for k in ("CRACKED_POT", "CHIPPED_POT")),
+      "the Cracked Pot and the Chipped Pot evolve Sinistea into Polteageist")
 
 print("13) batch 11: the Crown Tundra (the v1.3.2 update) - three maps, the station, Freezington, Max Lair, the shrine, the ruins")
 _field_batch("a_wr0301", 3, 1, least=3000)

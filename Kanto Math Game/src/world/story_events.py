@@ -1300,19 +1300,9 @@ EVENTS = {
 
     # ---------------- Kalos / Alola / Galar ----------------
     # (alola_looker retired 12-06: the menu era's Looker intro - the walked maps have USUM's Looker, batch 14c)
-    "galar_sonia_murals": {"lines": ["Sonia: The mural in Stow-on-Side... it shows two heroes, and two Pokemon!",
-                                     "The history books only talk about the heroes. That isn't the whole story."],
-                           "flag": "saw_stow_murals"},
-    "galar_sonia_bath": {"lines": ["Sonia: The Hero's Bath! Look at the statues. Two Pokemon with a sword and a shield.",
-                                   "The Darkest Day wasn't stopped by people alone. I'm sure of it now."],
-                         "flag": "saw_circhester_monument"},
-    "galar_marnie_spikemuth": {
-        "lines": ["Marnie: Spikemuth's my home. Team Yell was only tryin' to help me.",
-                  "Marnie: But this is my battle now. Let's go."],
-        "flag": "defeated_marnie_spikemuth",
-        "battle": {"name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": True,
-                   "team": [510, 454, 560, 877, 861],
-                   "dialogue": {"player_won": ["Marnie: You're strong. Go on, the Finals are waitin'."]}}},
+    # (12-09: galar_sonia_murals / galar_sonia_bath / galar_marnie_spikemuth retired - the menu era's scenes. The walked
+    #  maps play the mural (galar_st_mural) and the Hero's Bath (galar_ci_bath) with the same flags; Shield has no Marnie
+    #  battle in Spikemuth.)
 }
 
 # Kalos batch 8 (11-30, its own block: built a batch ahead of Lumiose's batch 7): Route 14 to Frost Cavern; the scenes are in
