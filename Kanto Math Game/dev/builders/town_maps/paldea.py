@@ -3315,7 +3315,8 @@ OM["people"][[i for i, o in enumerate(OM["people"]) if isinstance(o, list) and a
     _ev("Kieran", KIERAN, "kitakami_kieran_5" + _sfx, ["pd_kt_kieran5_on", "not:pd_kt_kieran5", _c]) for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
 _OG = []
 for _ph, _mask in enumerate(("hearthflame", "wellspring", "cornerstone")):
-    _OG += [_ev("Ogerpon", "mon:1017", "kitakami_ogerpon_%s%s" % (_mask, _sfx),
+    _OG += [_ev("Ogerpon (%s Mask)" % _mask.title(), "mon:1017:%s_mask" % ("fire", "water", "rock")[_ph], "kitakami_ogerpon_%s%s" % (_mask, _sfx),   # (its masks'
+                                                                                                           #  own following sheets)
                 ["pd_kt_kieran5"] + (["pd_kt_og_%s" % ("hearthflame", "wellspring")[_ph - 1]] if _ph else []) + ["not:pd_kt_og_" + _mask, _c],
                 color="RED") for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
 for _lv, _c in ((20, _OLD), (70, _NEW)):
@@ -3351,8 +3352,8 @@ def _people_with(m, key):
     return [o for o in m["people"] if isinstance(o, list) and any(isinstance(c, dict) and c.get("_from_event") == key for c in o)][0]
 
 
-def _legend(name, pid, lv, vf, lines, cond=None):
-    return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
+def _legend(name, pid, lv, vf, lines, cond=None, look=None):
+    return {"text": name, "action": "EVENT", "color": "RED", "_look": look or "mon:%d" % pid,
             "condition": (cond or [_POST]) + [{"any": ["not:" + vf, "legend_back:" + vf]}],
             "event": {"world": "kalos_story", "lines": lines, "legend": {"id": pid, "name": name, "level": lv, "victory_flag": vf}}}
 
@@ -3404,12 +3405,40 @@ _add(KW, *K_WOODS, [_ev("Perrin", PERRIN, "kitakami_ariados", ["pd_kt_perrin", "
                     _say("Perrin", "Perrin: Let's head back to Mossui. I need to look at these photos!", _look=PERRIN,
                          condition=["pd_kt_ursaluna"])])
 _add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 901, 70, "pd_kt_ursaluna",
-                                              ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"])])
-# O'Nare of the Glitterati: a rich traveller on her Kitakami holiday
-K_ONARE = _spot(AH, len(AH["art"][0]) // 2 + 12, len(AH["art"]) // 3 + 10)
-_add(AH, *K_ONARE, [_ev("O'Nare", "sheet:b2_c20.png", "kitakami_onare", [_POST, "not:pd_kt_onare"]),
-                    _say("O'Nare", "O'Nare: Billy and I simply adore Kitakami. Such charming people!", _look="sheet:b2_c20.png",
-                         condition=["pd_kt_onare"])])
+                                              ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"],
+                                              look="mon:901:bloodmoon")])   # (its Bloodmoon following sheet)
+# The Glitterati, Billy and O'Nare (Bulbapedia's Glitterati page): seven meetings in order, from your arrival in Kitakami -
+# O'Nare battles at the 1st, 4th and 7th, and they hand over treasure at the rest. Billy stands beside her (his model is
+# Scarlet's Black Belt's, O'Nare's the Model's: stand-ins until masked / fancy sheets exist). Spots picked by the page's words.
+ONARE, BILLY = "sheet:b2_c20.png", "sheet:b2_c46.png"
+_shr = _tile_at("AREA_ONE_EAST", 3112.6, 902.9)   # (Grasswither Shrine)
+_NT, _CA, _GN, _A3, _AE = (_BY_GEO[k] for k in ("NORTH_TWO", "CASSEROYA", "GLASEADO_NORTH", "AREA_THREE", "AREA_ONE_EAST"))
+K_GLITTER = [("KITAKAMI_ROAD", KR, _spot(KR, 25, len(KR["art"]) // 2), "battle", "Overlooking the rice paddies"),
+             ("NORTH_TWO", _NT, _spot(_NT, len(_NT["art"][0]) // 2, len(_NT["art"]) // 2), {"BIG_PEARL": 15}, "Fury Falls"),
+             ("AREA_ONE_EAST", _AE, _spot(_AE, _shr[0] - 12, _shr[1] - 12), {"NUGGET": 15}, "Northwest of Grasswither Shrine"),
+             ("APPLE_HILLS", AH, _spot(AH, len(AH["art"][0]) // 2, len(AH["art"]) * 2 // 3), "battle", "The orchard's south edge"),
+             ("CASSEROYA", _CA, _spot(_CA, 30, len(_CA["art"]) - 30), {"PEARL_STRING": 10}, "Casseroya Lake's south-west"),
+             ("GLASEADO_NORTH", _GN, _spot(_GN, len(_GN["art"][0]) * 2 // 3, 20), {"BIG_NUGGET": 10}, "Northern Glaseado Mountain"),
+             ("AREA_THREE", _A3, _spot(_A3, len(_A3["art"][0]) // 2, 20), "battle", "The Great Crater's southern edge")]
+_GL_SAY = ["O'Nare: Oh! It's you again, darling! Fancy that.",
+           "O'Nare: Billy, look - our little friend from Kitakami!", "O'Nare: We simply MUST stop meeting like this. Ho ho!"]
+for _n, (_gk, _m, _at, _what, _wh) in enumerate(K_GLITTER, 1):
+    _need = ["pd_kt_arrived"] if _n == 1 else ["pd_gl_%d" % (_n - 1)]
+    _cond = _need + ["not:pd_gl_%d" % _n]
+    if _what == "battle":
+        _o = _ev("O'Nare", ONARE, "glitterati_%d" % _n, _cond)
+    else:
+        _o = {"text": "O'Nare", "action": "EVENT", "_look": ONARE, "condition": _cond, "event": {
+              "lines": [_GL_SAY[_n % 3], "O'Nare: We've no time for a battle today - but do take this. Pocket change, really!"],
+              "gift_item": dict(_what), "flag": "pd_gl_%d" % _n}}
+    _add(_m, *_at, [_o] + ([{"text": "O'Nare", "action": "EVENT", "_look": ONARE, "condition": ["pd_gl_7", "not:pd_gl_prize"], "event": {
+        "lines": ["O'Nare: Splendid, simply splendid! Billy, the case, if you please.",
+                  "Billy: For you. Do try not to spend it all in one place."], "gift_item": {"BIG_NUGGET": 25}, "flag": "pd_gl_prize"}},
+                                 _say("O'Nare", "O'Nare: Paldea Realty is always hiring, darling. Do think about it!", _look=ONARE,
+                                      condition=["pd_gl_prize"])] if _n == 7 else []))
+    _add(_m, _at[0] + 1, _at[1], [_say("Billy", "Billy: My wife does love a battle. ...And spending. Mostly spending.", _look=BILLY,
+                                       condition=_cond)])
+K_GLITTER_AT = [(g, a) for g, _m, a, _w, _h in K_GLITTER]
 # Kitakami's trainers (talk-to battles, as Scarlet's): the file's team, or its _strong twin after The Way Home
 _KCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitakami_content.json"), encoding="utf-8"))
 for _t in _KCON["trainers"]:
