@@ -76,7 +76,7 @@ h = figure_shops("HOENN_BATTLE_FRONTIER")
 check(h == {"emerald": True}, f"Hoenn's Frontier: the Exchange Service Corner's clerk {h}")
 # (11-23, Unova: the Battle Subway's counters stand in Gear Station, a room of Nimbasa's walked map, once Unova's batch 4b is
 #  in; till then, the old menu area BATTLE_SUBWAY's buttons. Whichever this build has.)
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _gear = (((_tmj.get("maps", _tmj).get("NIMBASA_CITY") or {}).get("rooms") or {}).get("gear") or {}).get("people") or []
 _gear = _gear.values() if isinstance(_gear, dict) else _gear
 sub = [o for o in _gear if isinstance(o, dict) and o.get("action") == "BP_SHOP"]
@@ -140,7 +140,7 @@ import os as _os
 g4 = frontier.data4(g)["trainers"]
 g3 = {(t["class"].rstrip("♂♀"), t["name"]) for t in frontier.data(g)["trainers"]}
 check(len(g4) == 300 and not [t for t in g4 if (t["class"], t["name"]) in g3], f"300 of them, none repeating Emerald's ({len(g4)})")
-check(all(_os.path.exists(_os.path.join(g.assets.assets_dir, "sprites", "trainers", t["sprite"])) for t in g4), "each with its own Platinum portrait")
+check(all(_os.path.exists(_os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", t["sprite"])) for t in g4), "each with its own Platinum portrait")
 names4 = {f"{t['class']} {t['name']}" for t in g4}
 seen = set()
 for w in (0, 10, 30, 60):
@@ -177,7 +177,7 @@ for i in range(t.run.n_floors):
         if p.get("action") == "BP_SHOP":
             shops.add(p.get("shop"))
 check(facs == set(frontier.SINNOH_FIVE) and shops == {"plat_items", "plat_tms"}, f"the five attendants and Platinum's two stalls {sorted(facs)} {sorted(shops)}")
-_tmf = __import__("json").dumps(__import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SINNOH_BATTLE_FRONTIER"])
+_tmf = __import__("json").dumps(__import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))["SINNOH_BATTLE_FRONTIER"])
 check(all(live) and "ss_ground/" not in _tmf and "pt_ground/" in _tmf,
       f"every part drawn in 3D with the region's own game's art - Sinnoh's Frontier Platinum's (Jordan 11-25: \"Switch to Platinum's\"), Johto's SoulSilver's {live}")
 check(not [t_ for t_, _c in bpl.SHOPS["plat_tms"][1] if t_ == "TM:U-TURN"] and len(bpl.SHOPS["plat_tms"][1]) == 15, "Platinum's TMs: HGSS's without U-turn")

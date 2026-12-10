@@ -3,7 +3,7 @@ League). Locations from PokeBase's ORAS Mega Stone list (pokemondb.net/pokebase/
 gives after the League (Galladite, Metagrossite, Mewtwonite Y) or in the Delta Episode (Sharpedonite,
 Cameruptite) is at the same place, there from the start. Each one is an EVENT: on a walked map it lies on
 the floor (its picture, dungeon_sprites.json figures), in a town it's a button; it's given once (got_<stone>).
-Writes assets/hoenn_area_data.json and assets/dungeon_sprites.json as text (their own layout kept).
+Writes assets/data/hoenn_area_data.json and assets/data/dungeon_sprites.json as text (their own layout kept).
 Run once: a second run changes nothing.
 
     python dev/builders/place_hoenn_mega_stones.py
@@ -58,7 +58,7 @@ def event(stone, line):
 
 
 def main():
-    p = "assets/hoenn_area_data.json"
+    p = "assets/data/hoenn_area_data.json"
     text = open(p, encoding="utf-8", newline="").read()
     if "got_beedrillite" in text:
         print("already there")
@@ -92,7 +92,7 @@ def main():
     json.loads(out)
     open(p, "w", encoding="utf-8", newline="").write(out)
 
-    p = "assets/dungeon_sprites.json"
+    p = "assets/data/dungeon_sprites.json"
     text = open(p, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in text else "\n"
     anchor = '"figures": {'

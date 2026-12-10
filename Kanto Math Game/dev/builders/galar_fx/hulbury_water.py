@@ -4,7 +4,7 @@ water in the files, that pours out of the pipes")
 Hulbury Gym's falling water from Shield's own effect files: bin/field/effect/particle/03/ef_03_water_down.ptcl (the
 column: its flow masks fxpt_3_flow016_m / fxpt_3_flow010_m) and ef_03_water_splash.ptcl (the splash: fxpt_2_smoke704_o's
 puffs). The game draws them as particles over the pipes; here they become a walking-sheet style picture,
-assets/dungeon/characters/gl_hu_water2/3/4.png (a grill 3 or 4 tiles across the view, 2 for one running away from it: 4 x 4 frames of
+assets/graphics/dungeon/characters/gl_hu_water2/3/4.png (a grill 3 or 4 tiles across the view, 2 for one running away from it: 4 x 4 frames of
 32 / 48 / 64 x 96, each row the same four frames, the flow scrolling down a quarter each): one column over every running grill,
 six tiles tall (the room's "barred" look on the grill's middle tile, "flow": the frames in turn, "see_through": blended
 by the 3D view as Shield's is - src/dungeon/live3d.py see_through). Textures read with
@@ -65,7 +65,7 @@ def make(romfs, FW, out):
 
 def main(romfs):
     for tiles in (2, 3, 4):
-        make(romfs, 16 * tiles, "assets/dungeon/characters/gl_hu_water%d.png" % tiles)
+        make(romfs, 16 * tiles, "assets/graphics/dungeon/characters/gl_hu_water%d.png" % tiles)
 
 
 if __name__ == "__main__":

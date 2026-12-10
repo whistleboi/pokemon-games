@@ -30,7 +30,7 @@ exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
 print("1) the scene format; the camera behind you, four ways: Route 1, the Wild Area, a sea map, the Isle's north")
 _pw = _geo["POSTWICK"]
-_d = _np.load("assets/sw_3d/G_POSTWICK.npz")
+_d = _np.load("assets/3d/galar/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
@@ -83,7 +83,7 @@ check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the se
 # 12-09 (Jordan: "Sea islands first"): the five sea maps built and walked - each joins its neighbours by the water bike,
 # its scene covers every tile you can walk (no hole: it draws in 3D), and every person and hidden item out there is
 # reachable from Armor Station on foot or over the water.
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _SEAK = {"ISLE_OF_ARMOR": "ISLE_OF_ARMOR_SOUTH", "ISLE_OF_ARMOR_NORTH": "ISLE_OF_ARMOR_NORTH", "ISLE_SEA_WEST": "ISLE_SEA_WEST",
          "ISLE_SEA_NORTH": "ISLE_SEA_NORTH", "ISLE_SEA_SOUTHWEST": "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH": "ISLE_SEA_SOUTH",
          "ISLE_SEA_SOUTHEAST": "ISLE_SEA_SOUTHEAST"}
@@ -93,7 +93,7 @@ check(_ways.get("ISLE_SEA_WEST", set()) >= {"ISLE_SEA_NORTH", "ISLE_OF_ARMOR_NOR
       and _ways.get("ISLE_OF_ARMOR", set()) >= {"ISLE_SEA_WEST", "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH", "ISLE_SEA_SOUTHEAST"}
       and _ways.get("ISLE_SEA_SOUTHEAST", set()) >= {"ISLE_OF_ARMOR_NORTH", "ISLE_OF_ARMOR", "ISLE_SEA_SOUTH"},
       f"each sea map's ways out lead to its neighbours ({_ways.get('ISLE_SEA_WEST')})")
-_sp = json.load(open("assets/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_sp = json.load(open("assets/data/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _miss = [(k, v) for k in _SEAK if k in _tmj for v in set(_tmj[k]["exits"].values())
          if v in _SEAK and not any(o.get("action") == "EXIT" and o.get("target_area") == v for o in _sp[k]["route_menu"])]
 check(not _miss, f"every crossing between them has its way out in the area data (the walker leaves by it) {_miss[:3]}")
@@ -133,7 +133,7 @@ check(_count > 400 and not _lost, f"all {_count} people and hidden items on the 
 # (12-09: Shield's 57 item balls there, contents from Bulbapedia's area pages; counted in the reach above)
 _iballs = [p for _k in _SEAK for p in _tmj[_k]["people"] if isinstance(p, dict)
            and str(p.get("flag_condition", "")).startswith("not gl_ioa_ball_")]
-_tmk = json.load(open("assets/tms.json", encoding="utf-8"))
+_tmk = json.load(open("assets/data/tms.json", encoding="utf-8"))
 _odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
 check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
       f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")

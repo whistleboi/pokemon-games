@@ -111,7 +111,7 @@ for _ in range(3):
 check(abs(s.run.player[0] - 14) <= 1 and 15 <= s.run.player[1] <= 16, f"...and back out to the hall by its door ({tuple(s.run.player)})")
 
 import json as _json, os as _os
-_M = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_M = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _miss = []
 for _a in ("ROYAL_UNOVA", "LIBERTY_GARDEN"):
     _txt = _json.dumps(_M[_a])

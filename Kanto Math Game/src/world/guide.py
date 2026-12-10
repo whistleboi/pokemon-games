@@ -187,14 +187,14 @@ def _kit(game):
 
 
 def place_groups(game, area_key, kit=None):
-    """A walked place whose ways out don't all join (assets/journal_parts.json, made by dev/builders/journal_parts_body.py
+    """A walked place whose ways out don't all join (assets/data/journal_parts.json, made by dev/builders/journal_parts_body.py
     with the walker's own reach; Jordan 11-24): its groups of ways out as they stand with the HMs you carry now -
     [[[floor, x, y, area], ...], ...]. None: the place is all one (or isn't in the table). (kit: _kit(game), worked out
     once by a caller asking many times - part_trip.)"""
     if "table" not in _GROUPS:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "journal_parts.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "journal_parts.json"), encoding="utf-8") as f:
                 _GROUPS["table"] = json.load(f)
         except (OSError, ValueError, AttributeError):
             _GROUPS["table"] = {}

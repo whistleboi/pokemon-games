@@ -13,7 +13,7 @@ PLATES = {"hisui_m21", "hisui_m22", "hisui_m23", "hisui_m24", "hisui_m25"}
 print("Hisui: the missions")
 check(len(main) >= 30 and len(hm) - len(main) >= 50, f"Hisui has its story and side pages ({len(main)} MAIN, {len(hm) - len(main)} SIDE)")
 check("HISUI" in guide.WALKED_REGIONS and "HISUI" in guide.PEOPLE_LINKS, "Hisui is on the walked marker, its lifts count as ways")
-tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 bad = [(m["id"], s["area"], s["at"]) for m in hm for s in m.get("steps") or []
        if s["area"] not in tm or not s.get("at") or len(s["at"]) != 2]
 check(not bad, f"every step is on a walked map, at a tile ({bad[:4]})")
@@ -51,7 +51,7 @@ def open_path(a, b):
 
 def hop_walk(a, b, came):
     """Follow the marker from a to b one place at a time, as a player does (guide.path_to with the place you came in
-    from: the part of a cliff-cut map you stand in - assets/journal_parts.json). (the place you arrive from, or None: a
+    from: the part of a cliff-cut map you stand in - assets/data/journal_parts.json). (the place you arrive from, or None: a
     loop or no way.)"""
     seen = set()
     while a != b:

@@ -70,16 +70,16 @@ def _battles(o):
             yield from _battles(v)
 
 
-with open(os.path.join("assets", "unova_area_data.json"), encoding="utf-8") as f_:
+with open(os.path.join("assets", "data", "unova_area_data.json"), encoding="utf-8") as f_:
     _sp = json.load(f_)["STORY_PROGRESSION"]
-with open(os.path.join("assets", "town_maps.json"), encoding="utf-8") as f_:
+with open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8") as f_:
     _tm = json.load(f_)
-with open(os.path.join("assets", "dungeon_sprites.json"), encoding="utf-8") as f_:
+with open(os.path.join("assets", "data", "dungeon_sprites.json"), encoding="utf-8") as f_:
     _own = json.load(f_)["trainers_UNOVA"]
 _unova = [k for k in _sp]
 _all = list(_battles([_sp[k] for k in _unova])) + list(_battles([_tm[k] for k in _tm if k.split("__")[0] in _sp]))
 _gone = sorted({b["sprite"] for b in _all if b["sprite"] not in _TO_DRAW_PIC
-                and not os.path.isfile(os.path.join("assets", "sprites", "trainers", b["sprite"]))})
+                and not os.path.isfile(os.path.join("assets", "graphics", "sprites", "trainers", b["sprite"]))})
 check(len(_all) > 800 and not _gone, f"every battle's picture is a file we have ({len(_all)} battles; missing: {_gone[:8]})")
 _pool = [t for v in _sp.values() for t in v.get("trainer_pool") or []]
 _shrunk = sorted({t["sprite"] for t in _pool if t["sprite"] not in _own and "name:" + t["name"] not in _own
@@ -102,9 +102,9 @@ def _pics(o):   # (every "sprite" named anywhere in a facility file: its trainer
 
 _fac = {}   # (12-09: the tower bosses named a "boss_trainer.png" nobody had; the facilities' own files built apart)
 for f_ in ("b2_subway.json", "b2_sports.json", "unova_towers.json"):
-    with open(os.path.join("assets", f_), encoding="utf-8") as fh:
+    with open(os.path.join("assets", "data", f_), encoding="utf-8") as fh:
         _fac[f_] = list(_pics(json.load(fh)))
-_fgone = sorted({p for v in _fac.values() for p in v if not os.path.isfile(os.path.join("assets", "sprites", "trainers", p))})
+_fgone = sorted({p for v in _fac.values() for p in v if not os.path.isfile(os.path.join("assets", "graphics", "sprites", "trainers", p))})
 check(all(len(v) > 1 for v in _fac.values()) and not _fgone,
       f"the Battle Subway, Big Stadium / Small Court and Black Tower / White Treehollow pictures are files we have "
       f"({ {k: len(v) for k, v in _fac.items()} }; missing: {_fgone[:8]})")

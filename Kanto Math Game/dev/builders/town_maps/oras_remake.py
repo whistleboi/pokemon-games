@@ -8,7 +8,7 @@ a tile each side (a 1-tile corridor becomes 3 wide, rooms get a tile all round),
   * through a thin wall between two parts of a path that are far apart along it (no new shortcuts: mazes stay mazes);
   * into the sea or a building, beside water (a shore keeps its rim of rock), or within MARGIN tiles of the map's edge (caves keep room for their three wall tiers);
   * moving anyone or anything: people, items, ladders, doors and ways out keep their tiles.
-The scenes (assets/or_3d) are built from the opened grids by cave_pilot.py / island_pilot.py.
+The scenes (assets/3d/hoenn) are built from the opened grids by cave_pilot.py / island_pilot.py.
 """
 import os
 from collections import deque
@@ -36,7 +36,7 @@ def _water(pic, w, h):
     try:
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         import pygame
-        s = pygame.image.load(os.path.join(GAME, "assets", "tiles", pic))
+        s = pygame.image.load(os.path.join(GAME, "assets", "graphics", "tiles", pic))
     except Exception:
         return set()
     out = set()

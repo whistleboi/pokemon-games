@@ -6,7 +6,7 @@ when they open:
                         EV yield, Mega forms (mega_forms.json)
   data/movedex.json     per move (moves.json): type, category, power, accuracy, PP, priority, effect, its TM, and who
                         learns it by level or by TM
-  data/regionmaps.json  per region: its town map picture (assets/region_maps) and where each place sits on it
+  data/regionmaps.json  per region: its town map picture (assets/graphics/region_maps) and where each place sits on it
                         (map_points.json region_maps)
 Each region's Pokedex list (src/states/systems/pokedex.py region_dex) goes into the region's own data file."""
 import base64
@@ -124,7 +124,7 @@ def forms_of(pid, sp, ab, ls):
             f["hab"] = (ab.get(s["hidden"]) or {}).get("name") or s["hidden"].title()
         if ls.get(str(fid)):
             f["ls"] = [[int(lv), mv] for lv, mv in ls[str(fid)]]
-        pic = os.path.join(F.A, "sprites", "pokemon", f"{fid}.png")
+        pic = os.path.join(F.A, "graphics", "sprites", "pokemon", f"{fid}.png")
         if os.path.exists(pic):
             from io import BytesIO
             from PIL import Image
@@ -169,7 +169,7 @@ def region_dexes():
     starts = {}
     for name in ("pokemon_area_data.json", "johto_area_data.json", "orange_area_data.json", "hoenn_area_data.json",
                  "sinnoh_area_data.json", "unova_area_data.json", "orre_area_data.json", "kalos_area_data.json", "alola_area_data.json", "hisui_area_data.json", "galar_area_data.json", "paldea_area_data.json"):
-        if not os.path.exists(os.path.join(F.A, name)):
+        if not os.path.exists(os.path.join(F.A, "data", name)):
             continue   # (Alola: only once its file is on the branch)
         d = load(name)
         rs = d.get("REGION_START") or (d.get("GAME_CONFIG") or {}).get("REGION_START") or {}

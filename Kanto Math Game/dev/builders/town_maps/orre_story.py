@@ -1056,7 +1056,7 @@ def _xd8b(maps):
         _set_people(g, {_free_spot(g, (10, 6)): COLOSSEUM_DESK})
     if "GATEON_PORT" in maps:
         g = maps["GATEON_PORT"]   # (Jordan 11-21: a lighthouse at the north end of the east harbour wall - the slim white one from
-        #  the Journeys Johto sheet, assets/tiles/orre_ride/lighthouse.png, 3 x 8 tiles; Miror B. waits at its door: XD's tower)
+        #  the Journeys Johto sheet, assets/graphics/tiles/orre_ride/lighthouse.png, 3 x 8 tiles; Miror B. waits at its door: XD's tower)
         #  It stands on the sandy wall's north tip (x60-62, rows 10-17: a full-map layer, orre_ride/gateon_lighthouse.png); the wall
         #  itself (x61-62, rows 18-33) is opened to walk up to it.
         for y in range(18, 34):
@@ -1300,7 +1300,7 @@ def _orre_fly(maps):
 # Jordan 11-23: sign up at the lobby desk, stand on your side of the arena; each round's opponent walks in, you battle, they
 # walk off, the next walks in; lose and you're back in the lobby, the tournament starts over; win the last: the award.
 # src/world/orre_tournament.py runs it; here are the desk, the referee and the scenes. The lobbies of the Orre Colosseum and
-# Phenac Stadium are Pyrite's (fan map 103), recoloured (assets/tiles/orre_ground/103_sand.png, 103_blue.png: made by
+# Phenac Stadium are Pyrite's (fan map 103), recoloured (assets/graphics/tiles/orre_ground/103_sand.png, 103_blue.png: made by
 # kanto_handoff/orre_map_tools/tint.py).
 #   area: (lobby room or None for the place's own map, desk spot, arena room, your spot, the opponent's spot, where they come
 #          in from, the lobby picture or None, the Colosseum's name)
@@ -1329,7 +1329,7 @@ def _walk_sheet(sprite, cls, name=None):
     import json as _j
     import os as _o
     try:
-        d = _j.load(open(_o.path.join("assets", "dungeon_sprites.json"), encoding="utf-8-sig"))
+        d = _j.load(open(_o.path.join("assets", "data", "dungeon_sprites.json"), encoding="utf-8-sig"))
     except (OSError, ValueError):
         d = {}
     t = d.get("trainers_ORRE") or {}
@@ -1340,7 +1340,7 @@ def _gym_of(area, key="gym"):
     import json as _j
     import os as _o
     try:
-        return (_j.load(open(_o.path.join("assets", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"].get(area) or {}).get(key) or {}
+        return (_j.load(open(_o.path.join("assets", "data", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"].get(area) or {}).get(key) or {}
     except (OSError, ValueError, KeyError):
         return {}
 
@@ -1349,7 +1349,7 @@ def _is_gym_option(area, text):
     import json as _j
     import os as _o
     try:
-        opts = (_j.load(open(_o.path.join("assets", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"].get(area) or {}).get("explore_options") or []
+        opts = (_j.load(open(_o.path.join("assets", "data", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"].get(area) or {}).get("explore_options") or []
     except (OSError, ValueError, KeyError):
         return False
     return next((o for o in opts if o.get("text") == text and str(o.get("action")).upper() == "GYM"), None)
@@ -1491,5 +1491,5 @@ def apply(maps):
     # levels stay the source, so every build maps them the same way)
     from . import orre_levels as _L
     import json as _j, os as _o
-    _sp = _j.load(open(_o.path.join(_L._REPO, "assets", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+    _sp = _j.load(open(_o.path.join(_L._REPO, "assets", "data", "orre_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
     _L.apply_towns(maps, list(_sp))

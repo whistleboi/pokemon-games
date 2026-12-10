@@ -1,5 +1,5 @@
 # Galar's live 3D maps (12-06, galar-2): Pokemon Shield's own ground, models and rooms, drawn live.
-# The scenes are assets/sw_3d/G_<PLACE>.npz and the walk grids dev/builders/town_maps/galar_geo.json, both written by
+# The scenes are assets/3d/galar/G_<PLACE>.npz and the walk grids dev/builders/town_maps/galar_geo.json, both written by
 # kanto_handoff/galar_rom_tools/galar_import.py from Jordan's own file (2 m a tile outdoors, 1 m in rooms). The map
 # tables come from the shared dev/checks/maps3d_lib.py (one line a batch: _field_batch, _rooms); this file adds only the
 # scene format and the cameras (12-06): behind you on routes and in the Weald (THIRD, all four ways), fixed looking north in
@@ -31,7 +31,7 @@ exec(open("dev/checks/maps3d_lib.py", encoding="utf-8").read())
 
 print("1) the scene format; the camera behind you on routes (THIRD, four ways), looking north in towns (12-06)")
 _pw = _geo["POSTWICK"]
-_d = _np.load("assets/sw_3d/G_POSTWICK.npz")
+_d = _np.load("assets/3d/galar/G_POSTWICK.npz")
 check(_d["bdhc"].shape[:2] == (_pw["h"], _pw["w"]), f"G_POSTWICK: its floor is the map's size ({_pw['w']} x {_pw['h']})")
 os.makedirs("dev/checks/out", exist_ok=True)
 _WAYS = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
@@ -197,7 +197,7 @@ check(_seen == set(_isle), f"the Isle's 7 maps join over water or ground, the se
 # 12-09 (Jordan: "Sea islands first"): the five sea maps built and walked - each joins its neighbours by the water bike,
 # its scene covers every tile you can walk (no hole: it draws in 3D), and every person and hidden item out there is
 # reachable from Armor Station on foot or over the water.
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _SEAK = {"ISLE_OF_ARMOR": "ISLE_OF_ARMOR_SOUTH", "ISLE_OF_ARMOR_NORTH": "ISLE_OF_ARMOR_NORTH", "ISLE_SEA_WEST": "ISLE_SEA_WEST",
          "ISLE_SEA_NORTH": "ISLE_SEA_NORTH", "ISLE_SEA_SOUTHWEST": "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH": "ISLE_SEA_SOUTH",
          "ISLE_SEA_SOUTHEAST": "ISLE_SEA_SOUTHEAST"}
@@ -207,7 +207,7 @@ check(_ways.get("ISLE_SEA_WEST", set()) >= {"ISLE_SEA_NORTH", "ISLE_OF_ARMOR_NOR
       and _ways.get("ISLE_OF_ARMOR", set()) >= {"ISLE_SEA_WEST", "ISLE_SEA_SOUTHWEST", "ISLE_SEA_SOUTH", "ISLE_SEA_SOUTHEAST"}
       and _ways.get("ISLE_SEA_SOUTHEAST", set()) >= {"ISLE_OF_ARMOR_NORTH", "ISLE_OF_ARMOR", "ISLE_SEA_SOUTH"},
       f"each sea map's ways out lead to its neighbours ({_ways.get('ISLE_SEA_WEST')})")
-_sp = json.load(open("assets/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_sp = json.load(open("assets/data/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _miss = [(k, v) for k in _SEAK if k in _tmj for v in set(_tmj[k]["exits"].values())
          if v in _SEAK and not any(o.get("action") == "EXIT" and o.get("target_area") == v for o in _sp[k]["route_menu"])]
 check(not _miss, f"every crossing between them has its way out in the area data (the walker leaves by it) {_miss[:3]}")
@@ -247,7 +247,7 @@ check(_count > 400 and not _lost, f"all {_count} people and hidden items on the 
 # (12-09: Shield's 57 item balls there, contents from Bulbapedia's area pages; counted in the reach above)
 _iballs = [p for _k in _SEAK for p in _tmj[_k]["people"] if isinstance(p, dict)
            and str(p.get("flag_condition", "")).startswith("not gl_ioa_ball_")]
-_tmk = json.load(open("assets/tms.json", encoding="utf-8"))
+_tmk = json.load(open("assets/data/tms.json", encoding="utf-8"))
 _odd = [p["event"]["gift_item"] for p in _iballs if any(k.startswith("TM") and k not in _tmk for k in p["event"]["gift_item"])]
 check(len(_iballs) == 57 and not _odd and len({p["event"]["flag"] for p in _iballs}) == 57,
       f"the Isle's 57 item balls, each its own flag, every TR a TM of ours ({len(_iballs)}, {_odd[:2]})")
@@ -284,19 +284,19 @@ _rooms([("CROWN_TUNDRA_STATION", "CROWN_TUNDRA_NORTH"), ("FREEZINGTON_HOUSE_1", 
         ("CROWN_SHRINE", "CROWN_TUNDRA_NORTH"), ("ICEBERG_RUINS", "CROWN_TUNDRA_NORTH"), ("ROCK_PEAK_RUINS", "CROWN_TUNDRA_SOUTH"),
         ("IRON_RUINS", "CROWN_TUNDRA_SOUTH"), ("SPLIT_DECISION_RUINS", "CROWN_TUNDRA_EAST")])
 
-print("14) Shield's own battle stages (swbattlebg): assets/battle_bg/GALAR")
-_bix = json.load(open(os.path.join("assets", "battle_bg", "GALAR", "index.json"), encoding="utf-8"))
+print("14) Shield's own battle stages (swbattlebg): assets/graphics/battle_bg/GALAR")
+_bix = json.load(open(os.path.join("assets", "graphics", "battle_bg", "GALAR", "index.json"), encoding="utf-8"))
 _bfs = [v for e in list(_bix["areas"].values()) + [_bix["terrain"]] for v in ([e] if isinstance(e, str) else e.values()) for v in (v if isinstance(v, list) else [v])]
-check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "battle_bg", "GALAR", f)) for f in _bfs) and _bix.get("platforms") is True,
+check(len(_bix["areas"]) >= 30 and all(os.path.isfile(os.path.join("assets", "graphics", "battle_bg", "GALAR", f)) for f in _bfs) and _bix.get("platforms") is True,
       f"{len(_bix['areas'])} areas pick a stage, every picture there, platforms drawn under both sides (Jordan 12-06)")
 check(all(isinstance(_bix["areas"][t], dict) and _bix["areas"][t].get("gym") and _bix["areas"][t].get("leader") for t in
           ("TURFFIELD", "HULBURY", "MOTOSTOKE", "STOW_ON_SIDE", "BALLONLEA", "CIRCHESTER", "SPIKEMUTH", "HAMMERLOCKE")),
       "each Gym town: its trainers' arena and its Leader's stage")
 _pt = _bix.get("parts") or {}
-_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmb = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _tmb = _tmb.get("maps", _tmb)
 check(set(_pt) >= {"ISLE_OF_ARMOR", "ISLE_OF_ARMOR_NORTH"} and all(
-      [len(r) for r in p["rows"]] == [len(r) for r in _tmb[k]["art"]] and set(p["pics"].values()) <= set(os.listdir(os.path.join("assets", "battle_bg", "GALAR")))
+      [len(r) for r in p["rows"]] == [len(r) for r in _tmb[k]["art"]] and set(p["pics"].values()) <= set(os.listdir(os.path.join("assets", "graphics", "battle_bg", "GALAR")))
       for k, p in _pt.items()), f"Shield's stage per zone (12-07): {sorted(_pt)} - rows the map's size, every picture there")
 from src.world import battle_bg as _bbg   # (where you stand on the Isle: the zone's stage, the tower's own in a tower)
 _ipr = _pt["ISLE_OF_ARMOR_NORTH"]
@@ -321,7 +321,7 @@ check(_igot == ["a_btl57_wr02.jpg", "a_btl78_wr02.jpg", "a_btl53_wr02.jpg", "a_b
       f"Isle North by where you stand: each zone's own stage; a Tower of Darkness floor its own; on the water the sea ({_igot})")
 
 print("15) Shield's own camera angles (12-06, Jordan: their angles; 13 m back outdoors, the Wild Area ours, rooms as now)")
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _tmj = _tmj.get("maps", _tmj)
 _withcam = [k for k, v in _geo.items() if (_cams.get(k) or {}).get("zones")]
 check(len(_withcam) >= 190, f"{len(_withcam)} of {len(_geo)} Galar maps carry Shield's camera zones")
@@ -356,8 +356,8 @@ for _key, _nm in (("POSTWICK", "postwick"), ("HULBURY", "hulbury"), ("ROUTE_1", 
     print(f"   ({_key} at {(_x, _y)}: {_z})")
 
 # (12-07, World Brain's sky batch: Shield's own field sky behind the 3D view - its sky dome's cloud ring (skybox.gfpak) on the
-#  day colours most field areas share (lightpreset.gfpak), baked to assets/sw_3d/_sky.png by galar_rom_tools/swsky.py)
-_skyp = os.path.join("assets", "sw_3d", "_sky.png")
+#  day colours most field areas share (lightpreset.gfpak), baked to assets/3d/galar/_sky.png by galar_rom_tools/swsky.py)
+_skyp = os.path.join("assets", "3d", "galar", "_sky.png")
 _skyi = pygame.image.load(_skyp) if os.path.exists(_skyp) else None
 _top = [tuple(_skyi.get_at((x, 8)))[:3] for x in range(0, 2048, 64)] if _skyi else []
 _hz = [tuple(_skyi.get_at((x, 470)))[:3] for x in range(0, 2048, 64)] if _skyi else []

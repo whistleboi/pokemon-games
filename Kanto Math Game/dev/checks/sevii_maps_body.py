@@ -11,8 +11,8 @@ from src.dungeon import core
 fails = 0
 g.dungeon_routes = True
 g.walk_towns = True
-MAPS = json.load(open("assets/town_maps.json", encoding="utf-8"))
-DATA = json.load(open("assets/sevii_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+MAPS = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+DATA = json.load(open("assets/data/sevii_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 
 
 def check(c, m):
@@ -580,7 +580,7 @@ check(_ice["name"] == "Jessie and James" and _ice["levels"] == [38, 38, 38], "Ic
 _door = MAPS["FIVE_ISLE_MEADOW"]["barred"][0]
 check(_door["open_with"]["flag"] == "warehouse_door_open" and "sapphire_stolen" in _door["open_with"]["condition"],
       "Five Isle Meadow: the Warehouse door opens with FireRed's two passwords (Mt. Ember's diggers, Gideon's)")
-_jm = {m["id"]: m for m in json.load(open("assets/sevii_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+_jm = {m["id"]: m for m in json.load(open("assets/data/sevii_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 check(all(_jm[i]["type"] == "MAIN" and _jm[i].get("steps") for i in ("sevii_m1", "sevii_m2", "sevii_m2b", "sevii_m2c", "sevii_m3", "sevii_m4a", "sevii_m4", "sevii_m5", "sevii_m5b")),
       "Sevii's story is MAIN in the Journal, every mission with its steps (Jordan 11-17)")
 _cases = [("WATER_PATH", "SIX_ISLAND", {"ELIXIR": (17, 19), "DRAGON SCALE": (17, 87)}), ("RUIN_VALLEY", "WATER_PATH", {"HP UP": (5, 33), "FULL RESTORE": (19, 11), "SUN STONE": (43, 32)}),

@@ -1,11 +1,11 @@
 # The Orange reach walk (rewritten 11-17 for the walkable Orange, Jordan's batch 14 answers): which areas a player can get to,
-# step by step, from a new Orange game on Valencia. Built places (assets/town_maps.json) are joined by their maps' own ways
+# step by step, from a new Orange game on Valencia. Built places (assets/data/town_maps.json) are joined by their maps' own ways
 # out (edges, doors, cave mouths), once Lapras's Surf is had (every Orange island is across the sea); places not rebuilt yet
 # by their menu links (reach_lib.links). The gates ON the walked maps (Tangelo's roads, the storm, Mandarin's hold, the
 # whirlpools, the Gyms' stories...) are tried both sides by orange_gates and walked by orange_playthrough, not here.
 import json as _json
 
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _menu_links = links
 
 

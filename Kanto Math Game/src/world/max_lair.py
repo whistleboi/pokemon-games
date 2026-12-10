@@ -15,7 +15,7 @@ A run, as in Sword / Shield:
   - the last battle is a legend (Gen 1-7 legends and the Ultra Beasts, the game's own list); at the end, won or lost,
     you keep one Pokemon caught on the run.
 
-The Pokemon, their levels (65, the legends 70) and moves are Shield's own table (assets/galar_max_lair.json, read by
+The Pokemon, their levels (65, the legends 70) and moves are Shield's own table (assets/data/galar_max_lair.json, read by
 kanto_handoff/galar_rom_tools/swmaxlair.py). Nothing on the run gains Exp. (rentals stay as lent).
 
 Map side: the desk is the event {"world": "max_lair", "desk": True} (Galar puts it in MAX_LAIR).
@@ -66,7 +66,7 @@ _CACHE = {}
 # ---------------------------------------------------------------- the game's table
 def data(game):
     if "data" not in _CACHE:
-        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "galar_max_lair.json")
+        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "data", "galar_max_lair.json")
         try:
             _CACHE["data"] = json.load(open(path, encoding="utf-8"))
         except (OSError, ValueError):
@@ -75,10 +75,10 @@ def data(game):
 
 
 def dens(game):
-    """Shield's three dens (assets/galar_max_lair_maps.json, kanto_handoff/galar_rom_tools/swmaxlair_maps.py; 12-09): each
-    a painting (assets/sprites/max_lair/<bg>) and its spots - start, Pokemon, forks walked through, the legend."""
+    """Shield's three dens (assets/data/galar_max_lair_maps.json, kanto_handoff/galar_rom_tools/swmaxlair_maps.py; 12-09): each
+    a painting (assets/graphics/sprites/max_lair/<bg>) and its spots - start, Pokemon, forks walked through, the legend."""
     if "dens" not in _CACHE:
-        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "galar_max_lair_maps.json")
+        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "data", "galar_max_lair_maps.json")
         try:
             _CACHE["dens"] = json.load(open(path, encoding="utf-8")).get("maps") or []
         except (OSError, ValueError):

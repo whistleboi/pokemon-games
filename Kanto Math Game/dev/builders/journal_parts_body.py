@@ -150,7 +150,7 @@ for area in areas:
 done = entry_for.read
 story.story_flags.clear(); story.story_flags.update(base_flags)
 story.inventory.clear(); story.inventory.update(base_inv)
-path = "assets/journal_parts.json"
+path = "assets/data/journal_parts.json"
 if sys.argv[2:]:   # (some areas: merge into the file)
     try:
         old = json.load(open(path, encoding="utf-8"))

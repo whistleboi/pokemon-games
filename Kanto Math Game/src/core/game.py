@@ -36,7 +36,7 @@ def _apply_overlays(assets_dir, area_data):
     (kanto_handoff/hoenn_rom_tools/oras_fill.py), kept apart from the hand-kept area data."""
     prog = area_data.get("STORY_PROGRESSION") or {}
     for name in OVERLAYS:
-        path = os.path.join(assets_dir, name)
+        path = os.path.join(assets_dir, "data", name)
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as f:
@@ -90,7 +90,7 @@ class Game:
         Button.sounds = {k: v for k, v in self.assets.ui_sfx.items() if v}
         self.data = DataManager(self.assets.base_dir)
         self.math = MathEngine(
-            Utils.find_json_file(self.assets.assets_dir, "math_levels.json")
+            Utils.find_json_file(os.path.join(self.assets.assets_dir, "data"), "math_levels.json")
         )
         self.story_manager = StoryManager()
         self.android = AndroidInput(self)  # phone typing, the Back button, leaving the app (src/core/android.py)
@@ -134,7 +134,7 @@ class Game:
 
         print("\n=== JSON LOADING ===")
         for key, base_name in data_files.items():
-            path = Utils.find_json_file(self.assets.assets_dir, base_name)
+            path = Utils.find_json_file(os.path.join(self.assets.assets_dir, "data"), base_name)
             if path:
                 try:
                     with open(path, "r", encoding="utf-8-sig") as f:

@@ -10,8 +10,8 @@ from src.states.game_corner import PRIZES
 
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-EV = json.load(open("assets/pokemon_evolutions.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+EV = json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8"))
 N2I = dict(g.name_to_id) if hasattr(g, "name_to_id") else {}
 I2N = {v: k for k, v in N2I.items()}
 STARTS = A.get("REGION_START", {})
@@ -86,7 +86,7 @@ def evo_targets(pid):
     return [N2I[t.upper()] for t in (EV.get(n) or []) if t.upper() in N2I] if n else []
 
 
-RULES = json.load(open("assets/pokemon_levels.json", encoding="utf-8"))["pairs"]   # ("a>b": {"item": ...}) how each step evolves
+RULES = json.load(open("assets/data/pokemon_levels.json", encoding="utf-8"))["pairs"]   # ("a>b": {"item": ...}) how each step evolves
 ITEM_KEYS = ("gift_item", "stock", "extra_stock", "hidden", "rewards", "gift_cycle", "items")
 
 

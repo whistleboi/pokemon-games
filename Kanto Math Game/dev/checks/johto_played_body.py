@@ -98,7 +98,7 @@ def talk_to(st, spot):
     return None
 
 
-_TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def tm_moves():
@@ -298,10 +298,10 @@ for _town, _came, _badge in GYMS:
           f"{_town}: {_ld['name']} alone, HGSS's rematch team ({_f[1]} {_f[2]}), no badge again ({len(FOUGHT)} battle(s))")
 
 # ================================================================================ 5. the music
-print("\n5) SoulSilver's own music (assets/music/johto, johto_map_tools/j_music.py): each place's theme, its rooms', the battles")
-_mt = json.load(open("assets/music/johto/music.json", encoding="utf-8"))
+print("\n5) SoulSilver's own music (assets/audio/music/johto, johto_map_tools/j_music.py): each place's theme, its rooms', the battles")
+_mt = json.load(open("assets/audio/music/johto/music.json", encoding="utf-8"))
 _names = {v for v in list(_mt["areas"].values()) + list(_mt["rooms"].values()) + list(_mt["kinds"].values()) if isinstance(v, str)}
-_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "music", "johto", n + ".ogg")))
+_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "audio", "music", "johto", n + ".ogg")))
 check(not _missing and len(_mt["areas"]) >= 70, f"every track named is there ({len(_names)} tracks, {len(_mt['areas'])} places; missing {_missing})")
 _m = g.music
 story.current_area_key = "NEW_BARK_TOWN"; g.walk_town_room = None

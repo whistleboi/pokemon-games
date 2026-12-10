@@ -89,7 +89,7 @@ PLACES = [("ASPERTIA_CITY", None), ("ASPERTIA_CITY", "center"), ("VIRBANK_CITY",
           ("NIMBASA_CITY", None), ("DRIFTVEIL_CITY", None), ("MISTRALTON_CITY", None), ("LENTIMAS_TOWN", None),
           ("UNDELLA_TOWN", None), ("LACUNOSA_TOWN", None), ("OPELUCID_CITY", None), ("HUMILAU_CITY", None),
           ("UNOVA_POKEMON_LEAGUE", None), ("MARVELOUS_BRIDGE", None), ("ICIRRUS_CITY", None), ("NUVEMA_TOWN", None)]
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _render0 = live3d.Scene.render
 _flat, _holed, _high, _lost, _slow, _skyp = [], [], [], [], [], []
 for _area, _rn in PLACES:
@@ -141,15 +141,15 @@ check(not _skyp, f"...and from an outdoor place's corners, the land round it, no
 
 # every walked place, today's and the past's, has its zone's scene file (cheap: no place opened)
 import re
-_all = set(json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_all = set(json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 _need = []
-for _area, _m in json.load(open("assets/town_maps.json", encoding="utf-8")).items():
+for _area, _m in json.load(open("assets/data/town_maps.json", encoding="utf-8")).items():
     if not isinstance(_m, dict) or not (_area.startswith("PAST_") or _area in _all):
         continue
     for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
         _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
         _mm = re.match(r"(b2|w1)_ground/(\d+)\.png$", _f)
-        if _mm and not os.path.isfile(os.path.join("assets", _mm.group(1) + "_3d", _mm.group(2) + ".npz")):
+        if _mm and not os.path.isfile(os.path.join(live3d.scene_dir("assets", _mm.group(1)), _mm.group(2) + ".npz")):
             _need.append(_area + ("/" + _rn if _rn else "") + ":" + _mm.group(2))
 check(not _need, f"every walked Unova place has its zone's live 3D scene, today's and the past's ({len(_need)}: {_need[:6]})")
 
@@ -161,7 +161,7 @@ for _kind, _z in (("b2", 427), ("w1", 389)):
     _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
     _fl = _s.render((96, 64), _cam, backdrop=False)
     _fp = [tuple(_fl.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
-    check(_s.sky_pic and os.path.basename(os.path.dirname(_s.sky_pic)) == _kind + "_3d"
+    check(_s.sky_pic and os.path.basename(os.path.dirname(_s.sky_pic)) == live3d.REGION_3D[_kind]
           and sum(1 for q in _px if q[2] > 180 and q[2] > q[0] + 50) > 20 and (150, 190, 235) not in _px and (150, 190, 235) in _fp,
           f"{_kind}: the game's own sky picture behind the live view, the flat colour with backdrop=False")
 

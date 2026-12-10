@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts as F  # noqa: E402
 
-SPR = os.path.join(F.A, "sprites")
+SPR = os.path.join(F.A, "graphics", "sprites")
 ICONS = {}
 
 
@@ -35,7 +35,7 @@ def icon(kind, fname):
     """A CSS class for one sprite (embedded once)."""
     if not fname:
         return ""
-    path = (os.path.join(F.A, "badges", fname) if kind == "b"
+    path = (os.path.join(F.A, "graphics", "badges", fname) if kind == "b"
             else os.path.join(SPR, "icons" if kind == "p" else "items", fname))
     if not os.path.exists(path):
         return ""
@@ -593,7 +593,7 @@ def prizes_html():
 
 
 def cd_prize_name(prize):
-    """A Battle CD's first-clear prize (assets/orre_battle_cds.json "prize"): an item key, or "tm:<MOVE>" for the TM that
+    """A Battle CD's first-clear prize (assets/data/orre_battle_cds.json "prize"): an item key, or "tm:<MOVE>" for the TM that
     teaches it (src/world/battle_cd.py _give_prize, tms.key_for_move)."""
     p = str(prize or "")
     if p.startswith("tm:"):

@@ -67,7 +67,7 @@ def _dex_ids(story, caught_data, seen_ids, view=None):
 
 
 # [REF-0038: Pokedex UI]
-# Jordan (11-05): the Pokedex in Pokemon Journeys' look (its Pokemon Essentials Pokedex, assets/pokedex,
+# Jordan (11-05): the Pokedex in Pokemon Journeys' look (its Pokemon Essentials Pokedex, assets/graphics/pokedex,
 # dev/builders/import_pokedex.py), laid out as it lays its 512 x 384 screens out, scaled to ours:
 # - the LIST: the Pokemon you're on at the left (its name, its picture, Seen / Owned), the dex down the
 #   right (owned / seen marks, number, name), a scroll bar. Tap the dex's name to switch dexes, a row to
@@ -102,10 +102,10 @@ _MAPS = {}  # the AREA page's maps, loaded once
 
 
 def dex_info(game):
-    """assets/dex_info.json: each species' kind, height (m), weight (kg), colour, shape, habitat."""
+    """assets/data/dex_info.json: each species' kind, height (m), weight (kg), colour, shape, habitat."""
     if "d" not in _INFO:
         try:
-            with open(os.path.join(game.assets.assets_dir, "dex_info.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "dex_info.json"), encoding="utf-8") as f:
                 _INFO["d"] = json.load(f)
         except (OSError, ValueError):
             _INFO["d"] = {}
@@ -156,7 +156,7 @@ class DexFrame:
     def img(self, name):
         if name not in self._imgs:
             try:
-                base = os.path.join(self.game.assets.assets_dir, "pokedex")
+                base = os.path.join(self.game.assets.assets_dir, "graphics", "pokedex")
                 dark = os.path.join(base, "dark", name + ".png")  # (the 11-21 dark look: dev/builders/restyle_pokedex.py)
                 self._imgs[name] = pygame.image.load(dark if os.path.exists(dark) else
                                                      os.path.join(base, name + ".png")).convert_alpha()
@@ -890,7 +890,7 @@ class DexEntryState(GameState):
             for k, t in enumerate(self.types[:2]):
                 fr.type_label(screen, t, 296 + 100 * k, 120)
             foot = None
-            path = os.path.join(self.game.assets.assets_dir, "pokedex", "footprints", f"footprint{self.species:03d}.png")
+            path = os.path.join(self.game.assets.assets_dir, "graphics", "pokedex", "footprints", f"footprint{self.species:03d}.png")
             if os.path.isfile(path):
                 try:
                     foot = pygame.image.load(path).convert_alpha()

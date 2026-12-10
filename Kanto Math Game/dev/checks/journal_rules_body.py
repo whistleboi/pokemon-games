@@ -19,10 +19,10 @@ book = quest_book.table(g)
 ft = feats.table(g)
 prog = g.loader.area_data["STORY_PROGRESSION"]
 missions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
-tms = json.load(open("assets/tms.json", encoding="utf-8"))
-_tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tms = json.load(open("assets/data/tms.json", encoding="utf-8"))
+_tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 regions = [r for r in book if not r.startswith("_")]
-moves = json.load(open("assets/moves.json", encoding="utf-8"))
+moves = json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 
 def power(tm):
@@ -141,7 +141,7 @@ for r in regions:
 #  something in the game sets (data or code), a badge, an Unown goal, or a "_not" condition that stops it showing)
 print("Every SIDE mission can be found and finished")
 import glob as _glob
-_blob = json.dumps(g.loader.area_data) + open("assets/town_maps.json", encoding="utf-8").read() + "".join(
+_blob = json.dumps(g.loader.area_data) + open("assets/data/town_maps.json", encoding="utf-8").read() + "".join(
     open(_f, encoding="utf-8", errors="ignore").read() for _f in _glob.glob("src/**/*.py", recursive=True))
 KNOWN_SIDE_END = set()   # (none open: Johto dfe44cd9, Hoenn dae15759)  # (card clean-hoenn-journal-side-finish)
 _bad_t, _bad_f = [], []

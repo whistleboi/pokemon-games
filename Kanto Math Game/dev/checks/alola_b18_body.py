@@ -21,7 +21,7 @@ story.starting_region = "ALOLA"
 
 print("18a) the Ride Pager's obstacles")
 from src.world import hms as _hms
-_tm18 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm18 = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _rs = json.load(open("dev/builders/town_maps/alola_ride_spots.json", encoding="utf-8"))
 _n0 = sum(r.count("0") for m in _tm18.values() for a in [m] + list((m.get("rooms") or {}).values())
           if str((a.get("roofs") or {}).get("_picture", {}).get("f", "")).startswith("sm_ground/") for r in a.get("art", []))
@@ -45,7 +45,7 @@ story.story_flags.clear(); story.story_flags.update(_saved)
 from src.world import rides as _rides
 import src.dungeon.live3d as _l3
 _rough = {tuple(t) for t in _tm18["ALOLA_ROUTE_12"]["ride_ground"]["mudsdale"]}
-check(_rough == {tuple(t) for t in _r12[0]["tiles"]} and os.path.exists("assets/dungeon/rides/mudsdale.png"),
+check(_rough == {tuple(t) for t in _r12[0]["tiles"]} and os.path.exists("assets/graphics/dungeon/rides/mudsdale.png"),
       "Route 12's rough ground is Mudsdale's (ride_ground)")
 story.story_flags["al_ride_mudsdale"] = True
 _on = sorted(_rough)[len(_rough) // 2]
@@ -67,7 +67,7 @@ story.story_flags["al_ride_tauros"] = True
 st = town("IKI_TOWN", (33, 46), face=(0, -1)); _seen.clear(); st.draw()
 _after = [p for p in _seen[-1] if abs(p[0] - 33.5) < 0.1 and abs(p[2] - 44.5) < 0.1]
 _l3.Scene.render = _orig_render
-check(os.path.exists("assets/b2_3d/prop_sm_ride_rock.npz") and len(_before) == 1 and not _after,
+check(os.path.exists("assets/3d/unova/prop_sm_ride_rock.npz") and len(_before) == 1 and not _after,
       f"Iki Town's ride rock: Ultra Moon's own model on its floor, gone with Tauros Charge ({_before}, {_after})")
 story.story_flags.clear(); story.story_flags.update(_saved)
 
@@ -92,7 +92,7 @@ check(any("ROSE_INCENSE" in ((c.get("event") or {}).get("stock") or []) for c in
 print("18c 1) the Battle Tree's Multi Battles: the counters")
 from src.world import frontier as _fr, battle_tree as _bt
 from src.states.systems.pick_list import PickListState as _PL
-_tm18c = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm18c = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _bt_ppl = [c for o in _tm18c["BATTLE_TREE"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
 _multi = [c for c in _bt_ppl if (c.get("event") or {}).get("world") == "battle_tree"]
 check(len(_multi) == 1 and _multi[0]["event"].get("multi") and _multi[0]["condition"] == ["al_tree_met"],

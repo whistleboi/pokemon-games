@@ -1,6 +1,6 @@
 """python dev/builders/unova_pwt.py : the Pokemon World Tournament from Black 2's own file (Unova batch 5b, 11-24).
 
-Writes assets/b2_pwt.json, which src/world/pwt.py reads. Found 11-24 (the community's B2W2 file list + reading the files):
+Writes assets/data/b2_pwt.json, which src/world/pwt.py reads. Found 11-24 (the community's B2W2 file list + reading the files):
 - Trainer names: system text 409 (0 Cheren ... 53 Red; then the story's and the regulars' names).
 - The Leaders' and Champions' teams: a/2/5/5 (pwttr6: per Trainer u16 placeholder class, u16 count, six set ids; file k is
   name k - 1) with the sets in a/2/5/6 (pwtpoke: 16 bytes each, as the Subway's: species, 4 moves, effort, nature, item,
@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 import unova_trainers as ut   # noqa: E402  (finds kanto_handoff/unova_map_tools)
 import nds5                   # noqa: E402
 
-OUT = os.path.join(ut.GAME, "assets", "b2_pwt.json")
+OUT = os.path.join(ut.GAME, "assets", "data", "b2_pwt.json")
 LEADERS = list(range(0, 54))   # (text 409: 0-8 Unova's current Leaders and Bianca, 9-13 the old Leaders, 14-19 Champions, 20-53 the other regions)
 DRIFT_FILES = {"Cheren": 2, "Roxie": 3, "Burgh": 4, "Elesa": 5, "Clay": 6, "X": 7, "Makina": 8, "Fidel": 9, "Theodora": 11,
                "Allan": 12, "Jocelyn": 13, "Dmitri": 14, "Levina": 21, "Rylan": 22, "Destiny": 23}

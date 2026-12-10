@@ -1,0 +1,340 @@
+{
+  "_about": "The Quest Book's Feats (src/world/feats.py): per region, feats with tiers [goal, reward, (older flag)]. Rewards: tm (one or a list), items {KEY: qty}, money; more for the harder tiers (Jordan, 11-22). The TMs are ones the region gives nowhere else (dev/checks/quest_book_body.py checks).",
+  "KANTO": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Kanto Pokemon: catch them, evolve them, trade for them.", "tiers": [
+      [30, {"money": 5000, "items": {"GREAT_BALL": 5}}, "kanto_catch_30"],
+      [60, {"money": 5000, "items": {"ULTRA_BALL": 5}}, "kanto_catch_60"],
+      [90, {"money": 5000, "tm": "TM163"}, "kanto_catch_90"],
+      [120, {"money": 5000, "items": {"RARE_CANDY": 3}}, "kanto_catch_120"],
+      [150, {"money": 5000, "items": {"MASTER_BALL": 1}}, "kanto_catch_150"]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Kanto Pokemon of as many different types as you can.", "tiers": [
+      [6, {"tm": "TM032"}],
+      [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}],
+      ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in Kanto. Rematches count too!", "tiers": [
+      [25, {"money": 2000}],
+      [100, {"tm": "TM073", "money": 3000}],
+      [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk Kanto's towns, routes and caves step by step.", "tiers": [
+      [5000, {"items": {"SUPER_POTION": 5}}],
+      [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}],
+      [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [
+      [1, {"items": {"RARE_CANDY": 2}}],
+      [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}],
+      [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in Kanto.", "tiers": [
+      [10, {"money": 2000}],
+      [25, {"tm": "TM054", "money": 3000}],
+      [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [
+      [10, {"items": {"NET_BALL": 5}}],
+      [40, {"tm": "TM110", "items": {"LURE_BALL": 5}}],
+      [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
+    {"id": "finds", "name": "Treasure Hunter", "count": "finds", "desc": "Find wild Pokemon by Headbutting trees or smashing rocks.", "tiers": [
+      [5, {"items": {"GREAT_BALL": 5}}],
+      [20, {"tm": "TM262"}],
+      [50, {"tm": "TM220", "money": 5000}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [
+      [5, {"items": {"MOON_STONE": 1}}],
+      [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "WATER_STONE": 1}}],
+      [50, {"tm": "TM125", "items": {"FIRE_STONE": 1, "LEAF_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [
+      [1, {"money": 2000}],
+      [4, {"tm": "TM101", "items": {"MOON_STONE": 1}}],
+      [8, {"tm": "TM150", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM247", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "swarm", "name": "Swarm Chaser", "count": "swarm", "desc": "Catch the swarm Pokemon on the day and in the place it swarms.", "tiers": [[3, {"items": {"QUICK_BALL": 5}}], [10, {"tm": "TM182", "items": {"ULTRA_BALL": 5}}], [25, {"tm": "TM105", "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [
+      [25, {"items": {"GREAT_BALL": 10}}],
+      [100, {"tm": "TM108", "items": {"ULTRA_BALL": 10}}],
+      [250, {"tm": "TM094", "money": 10000}]]},
+    {"id": "safari", "name": "Safari Explorer", "count": "safari", "desc": "Catch Pokemon in Fuchsia's Safari Zone with Safari Balls.", "tiers": [
+      [5, {"money": 3000}],
+      [15, {"tm": "TM186", "items": {"ULTRA_BALL": 5}}],
+      [30, {"items": {"RARE_CANDY": 5}, "money": 5000}]]},
+    {"id": "sevii", "name": "Sevii Explorer", "count": "places", "places": ["RESORT_GORGEOUS", "MEMORIAL_PILLAR", "WATER_PATH", "SEVII_ALTERING_CAVE", "OUTCAST_ISLAND", "GREEN_PATH", "CANYON_ENTRANCE", "ONE_ISLAND", "TREASURE_BEACH", "KINDLE_ROAD", "MT_EMBER", "TWO_ISLAND", "CAPE_BRINK", "THREE_ISLAND", "BOND_BRIDGE", "BERRY_FOREST", "FOUR_ISLAND", "ICEFALL_CAVE", "FIVE_ISLAND", "FIVE_ISLE_MEADOW", "WATER_LABYRINTH", "LOST_CAVE", "ROCKET_WAREHOUSE", "SIX_ISLAND", "PATTERN_BUSH", "RUIN_VALLEY", "DOTTED_HOLE", "SEVEN_ISLAND", "SEVAULT_CANYON", "TANOBY_RUINS", "FARAWAY_ISLAND", "THREE_ISLE_PORT", "NAVEL_ROCK", "BIRTH_ISLAND"], "desc": "Explore the Sevii Islands: every island, cave, path and ruin. Some only open to a Champion.", "tiers": [
+      [10, {"items": {"SUPER_REPEL": 5}, "money": 2000}],
+      [20, {"tm": "TM196", "items": {"ULTRA_BALL": 5}}],
+      ["all", {"tm": "TM123", "money": 10000}]]},
+    {"id": "unown", "name": "Tanoby Scholar", "count": "unown", "desc": "Catch Unown of every shape. The Tanoby Ruins hide all 28.", "tiers": [
+      [7, {"money": 3000}],
+      [14, {"tm": "TM228", "items": {"ULTRA_BALL": 5}}],
+      ["all", {"tm": "TM218", "money": 10000}]]}
+  ],
+  "JOHTO": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Johto Pokemon: catch them, evolve them, hatch them, trade for them.", "tiers": [
+      [25, {"money": 5000, "items": {"GREAT_BALL": 5}}],
+      [50, {"money": 5000, "items": {"ULTRA_BALL": 5}}],
+      [75, {"money": 5000, "tm": "TM232"}],
+      [100, {"money": 5000, "items": {"RARE_CANDY": 3}}],
+      ["all", {"money": 10000, "items": {"MASTER_BALL": 1}}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Johto Pokemon of as many different types as you can.", "tiers": [
+      [6, {"tm": "TM231"}],
+      [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}],
+      ["all", {"tm": "TM204", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in Johto. Rematches count too!", "tiers": [
+      [25, {"money": 2000}],
+      [100, {"tm": "TM167", "money": 3000}],
+      [250, {"tm": "TM152", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk Johto's towns, routes and caves step by step.", "tiers": [
+      [5000, {"items": {"SUPER_POTION": 5}}],
+      [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}],
+      [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [
+      [1, {"items": {"RARE_CANDY": 2}}],
+      [5, {"tm": "TM222", "items": {"RARE_CANDY": 3}}],
+      [10, {"tm": "TM306", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in Johto.", "tiers": [
+      [10, {"money": 2000}],
+      [25, {"tm": "TM054", "money": 3000}],
+      [50, {"tm": "TM120", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [
+      [10, {"items": {"NET_BALL": 5}}],
+      [40, {"tm": "TM188", "items": {"LURE_BALL": 5}}],
+      [100, {"tm": "TM209", "items": {"NET_BALL": 10}}]]},
+    {"id": "headbutt", "name": "Tree Shaker", "count": "headbutt", "desc": "Headbutt trees until a wild Pokemon falls out.", "tiers": [
+      [5, {"items": {"GREAT_BALL": 5}}],
+      [20, {"tm": "TM271"}],
+      [50, {"tm": "TM326", "money": 5000}]]},
+    {"id": "smash", "name": "Rock Breaker", "count": "smash", "desc": "Find wild Pokemon hiding in rocks with Rock Smash.", "tiers": [
+      [3, {"items": {"DUSK_BALL": 5}}],
+      [10, {"tm": "TM086"}],
+      [25, {"tm": "TM220", "money": 5000}]]},
+    {"id": "apricorns", "name": "Apricorn Picker", "count": "apricorns", "desc": "Pick Apricorns from the trees around Johto. Kurt in Azalea makes them into balls.", "tiers": [
+      [10, {"money": 2000}],
+      [40, {"tm": "TM111", "items": {"ULTRA_BALL": 5}}],
+      [100, {"tm": "TM206", "money": 5000}]]},
+    {"id": "contests", "name": "Bug Catcher", "count": "contests", "desc": "Take part in the Bug-Catching Contest in the National Park.", "tiers": [
+      [1, {"items": {"GREAT_BALL": 5}}],
+      [5, {"tm": "TM079", "money": 2000}],
+      [10, {"tm": "TM117", "money": 5000}]]},
+    {"id": "contest_wins", "name": "Contest Champion", "count": "contest_wins", "desc": "Win first place in the Bug-Catching Contest.", "tiers": [
+      [1, {"money": 3000}],
+      [3, {"tm": "TM227", "items": {"ULTRA_BALL": 5}}],
+      [5, {"tm": "TM127", "money": 10000}]]},
+    {"id": "safari", "name": "Safari Explorer", "count": "safari", "desc": "Catch Pokemon in the Safari Zone west of Cianwood with Safari Balls.", "tiers": [[5, {"money": 3000}], [15, {"tm": "TM186", "items": {"ULTRA_BALL": 5}}], [30, {"items": {"RARE_CANDY": 5}, "money": 5000}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [
+      [5, {"items": {"SUN_STONE": 1}}],
+      [20, {"tm": "TM252", "items": {"KINGS_ROCK": 1}}],
+      [50, {"tm": "TM157", "items": {"METAL_COAT": 1, "DRAGON_SCALE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [
+      [1, {"money": 2000}],
+      [4, {"tm": "TM101", "items": {"SUN_STONE": 1}}],
+      [8, {"tm": "TM150", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM243", "money": 3000}], [50, {"tm": "TM257", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "swarm", "name": "Swarm Chaser", "count": "swarm", "desc": "Catch the swarm Pokemon on the day and in the place it swarms.", "tiers": [[3, {"items": {"QUICK_BALL": 5}}], [10, {"tm": "TM015", "items": {"ULTRA_BALL": 5}}], [25, {"tm": "TM105", "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [
+      [25, {"items": {"GREAT_BALL": 10}}],
+      [100, {"tm": "TM108", "items": {"ULTRA_BALL": 10}}],
+      [250, {"tm": "TM062", "money": 10000}]]}
+  ],
+  "ORANGE": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Orange Islands Pokemon: catch them, evolve them, trade for them.", "tiers": [
+      [25, {"money": 5000, "items": {"GREAT_BALL": 5}}],
+      [50, {"money": 5000, "items": {"ULTRA_BALL": 5}}],
+      [75, {"money": 5000, "tm": "TM325"}],
+      ["all", {"money": 10000, "items": {"MASTER_BALL": 1}}]]},
+    {"id": "variants", "name": "Orange Variants", "count": "forms", "forms": ["pinkan", "valencia", "crystal"], "desc": "Catch the Pokemon found only here: Pinkan's pink ones, Valencia's own forms and a crystal one.", "tiers": [
+      [10, {"items": {"QUICK_BALL": 5}, "money": 3000}],
+      [25, {"tm": "TM201", "items": {"ULTRA_BALL": 5}}],
+      [40, {"tm": "TM217", "money": 5000}],
+      ["all", {"items": {"SHINY_CHARM": 1}, "money": 10000}]]},
+    {"id": "islands", "name": "Island Hopper", "count": "places", "match": "ISLAND", "desc": "Set foot on as many of the Orange Islands as you can. Some are well hidden!", "tiers": [
+      [5, {"items": {"SUPER_POTION": 5}, "money": 2000}],
+      [15, {"tm": "TM208", "items": {"MAX_REPEL": 5}}],
+      ["all", {"tm": "TM209", "money": 10000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Orange Islands Pokemon of as many different types as you can.", "tiers": [
+      [6, {"tm": "TM032"}],
+      [12, {"tm": "TM257", "items": {"GREAT_BALL": 5}}],
+      ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in the Orange Islands. Rematches count too!", "tiers": [
+      [25, {"money": 2000}],
+      [100, {"tm": "TM243", "money": 3000}],
+      [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk the islands' towns, routes and caves step by step.", "tiers": [
+      [5000, {"items": {"SUPER_POTION": 5}}],
+      [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}],
+      [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [
+      [1, {"items": {"RARE_CANDY": 2}}],
+      [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}],
+      [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in the Orange Islands.", "tiers": [
+      [10, {"money": 2000}],
+      [25, {"tm": "TM228", "money": 3000}],
+      [50, {"tm": "TM218", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [
+      [10, {"items": {"NET_BALL": 5}}],
+      [40, {"tm": "TM316", "items": {"DIVE_BALL": 5}}],
+      [100, {"tm": "TM123", "items": {"NET_BALL": 10}}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [
+      [5, {"items": {"WATER_STONE": 1}}],
+      [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}],
+      [50, {"tm": "TM165", "items": {"FIRE_STONE": 1, "MOON_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [
+      [1, {"money": 2000}],
+      [4, {"tm": "TM101", "items": {"WATER_STONE": 1}}],
+      [8, {"tm": "TM150", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM319", "money": 3000}], [50, {"tm": "TM134", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [
+      [25, {"items": {"GREAT_BALL": 10}}],
+      [100, {"tm": "TM030", "items": {"ULTRA_BALL": 10}}],
+      [250, {"tm": "TM094", "money": 10000}]]}
+  ],
+  "HOENN": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Hoenn Pokemon: catch them, evolve them, hatch them, trade for them.", "tiers": [[30, {"money": 5000, "items": {"GREAT_BALL": 5}}, "hoenn_catch_30"], [60, {"money": 5000, "items": {"ULTRA_BALL": 5}}, "hoenn_catch_60"], [90, {"money": 5000, "tm": "TM204"}, "hoenn_catch_90"], [120, {"money": 5000, "items": {"RARE_CANDY": 3}}, "hoenn_catch_120"], ["all", {"money": 10000, "items": {"MASTER_BALL": 1}}, "hoenn_catch_143"]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Hoenn Pokemon of as many different types as you can.", "tiers": [[6, {"tm": "TM298"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in Hoenn. Rematches count too!", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk Hoenn's towns, routes and caves step by step.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in Hoenn.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM252", "money": 3000}], [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM011", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM110", "items": {"NET_BALL": 10}}]]},
+    {"id": "smash", "name": "Rock Breaker", "count": "smash", "desc": "Find wild Pokemon hiding in rocks with Rock Smash.", "tiers": [[3, {"items": {"DUSK_BALL": 5}}], [10, {"tm": "TM076"}], [25, {"tm": "TM150", "money": 5000}]]},
+    {"id": "berries", "name": "Berry Farmer", "count": "berries", "desc": "Plant Berries in the soft soil along Hoenn's routes.", "tiers": [[5, {"money": 2000}], [20, {"tm": "TM056", "items": {"SUPER_REPEL": 5}}], [50, {"tm": "TM159", "money": 5000}]]},
+    {"id": "safari", "name": "Safari Explorer", "count": "safari", "desc": "Catch Pokemon in the Safari Zone with Safari Balls.", "tiers": [[5, {"money": 3000}], [15, {"tm": "TM186", "items": {"ULTRA_BALL": 5}}], [30, {"items": {"RARE_CANDY": 5}, "money": 5000}]]},
+    {"id": "contests", "name": "Contest Star", "count": "contests", "desc": "Take part in Pokemon Contests. Every show counts, win or lose!", "tiers": [[1, {"money": 2000}], [5, {"tm": "TM019", "money": 2000}], [15, {"tm": "TM117", "money": 5000}]]},
+    {"id": "contest_wins", "name": "Ribbon Winner", "count": "contest_wins", "desc": "Win Pokemon Contests, at any Rank.", "tiers": [[1, {"items": {"GREAT_BALL": 5}}], [5, {"tm": "TM227", "money": 3000}], [20, {"tm": "TM127", "money": 10000}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [[5, {"items": {"WATER_STONE": 1}}], [20, {"tm": "TM059", "items": {"FIRE_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM165", "items": {"THUNDER_STONE": 1, "MOON_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM101", "items": {"SUN_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM324", "money": 3000}], [50, {"tm": "TM134", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "swarm", "name": "Swarm Chaser", "count": "swarm", "desc": "Catch the swarm Pokemon on the day and in the place it swarms.", "tiers": [[3, {"items": {"QUICK_BALL": 5}}], [10, {"tm": "TM182", "items": {"ULTRA_BALL": 5}}], [25, {"tm": "TM162", "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [[25, {"items": {"GREAT_BALL": 10}}], [100, {"tm": "TM108", "items": {"ULTRA_BALL": 10}}], [250, {"tm": "TM062", "money": 10000}]]}
+  ],
+  "SINNOH": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Sinnoh Pokemon: catch them, evolve them, hatch them, trade for them.", "tiers": [[30, {"money": 5000, "items": {"GREAT_BALL": 5}}, "sinnoh_catch_30"], [60, {"money": 5000, "items": {"ULTRA_BALL": 5}}, "sinnoh_catch_60"], [90, {"money": 5000, "tm": "TM204"}, "sinnoh_catch_90"], ["all", {"money": 10000, "items": {"MASTER_BALL": 1}}, "sinnoh_catch_all"]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Sinnoh Pokemon of as many different types as you can.", "tiers": [[6, {"tm": "TM272"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in Sinnoh. Rematches count too!", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM039", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk Sinnoh's towns, routes and caves step by step.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM140", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM200", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in Sinnoh.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM054", "money": 3000}], [50, {"tm": "TM218", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM187", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
+    {"id": "smash", "name": "Rock Breaker", "count": "smash", "desc": "Find wild Pokemon hiding in rocks with Rock Smash.", "tiers": [[3, {"items": {"DUSK_BALL": 5}}], [10, {"tm": "TM179"}], [25, {"tm": "TM220", "money": 5000}]]},
+    {"id": "berry_picks", "name": "Berry Picker", "count": "berry_picks", "desc": "Pick Berries from the trees along Sinnoh's routes. They grow back every day.", "tiers": [[10, {"items": {"SUPER_REPEL": 5}}], [50, {"tm": "TM194", "money": 3000}], [150, {"tm": "TM159", "money": 5000}]]},
+    {"id": "poffins", "name": "Poffin Chef", "count": "poffins", "desc": "Cook Poffins at the Poffin House in Hearthome City.", "tiers": [[1, {"money": 2000}], [10, {"tm": "TM037", "money": 2000}], [30, {"tm": "TM127", "money": 5000}]]},
+    {"id": "contests", "name": "Contest Star", "count": "contests", "desc": "Take part in Super Contests at Hearthome's Contest Hall. Every show counts, win or lose.", "tiers": [[1, {"money": 2000}], [5, {"tm": "TM256", "money": 2000}], [15, {"tm": "TM117", "money": 5000}]]},
+    {"id": "contest_wins", "name": "Ribbon Winner", "count": "contest_wins", "desc": "Win Super Contests at Hearthome's Contest Hall, at any Rank.", "tiers": [[1, {"items": {"GREAT_BALL": 5}}], [5, {"tm": "TM079", "money": 3000}], [20, {"tm": "TM227", "money": 10000}]]},
+    {"id": "safari", "name": "Safari Explorer", "count": "safari", "desc": "Catch Pokemon in Pastoria's Great Marsh with Safari Balls.", "tiers": [[5, {"money": 3000}], [15, {"tm": "TM186", "items": {"ULTRA_BALL": 5}}], [30, {"items": {"RARE_CANDY": 5}, "money": 5000}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [[5, {"items": {"WATER_STONE": 1}}], [20, {"tm": "TM252", "items": {"DAWN_STONE": 1, "DUSK_STONE": 1}}], [50, {"tm": "TM147", "items": {"SHINY_STONE": 1, "MOON_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM101", "items": {"SUN_STONE": 1}}], [8, {"tm": "TM062", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM243", "money": 3000}], [50, {"tm": "TM257", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "swarm", "name": "Swarm Chaser", "count": "swarm", "desc": "Catch the swarm Pokemon on the day and in the place it swarms.", "tiers": [[3, {"items": {"QUICK_BALL": 5}}], [10, {"tm": "TM182", "items": {"ULTRA_BALL": 5}}], [25, {"tm": "TM162", "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [[25, {"items": {"GREAT_BALL": 10}}], [100, {"tm": "TM330", "items": {"ULTRA_BALL": 10}}], [250, {"tm": "TM108", "money": 10000}]]}
+  ],
+  "UNOVA": [
+    {"id": "dex", "name": "Pokedex Pages", "count": "dex", "desc": "Own different Unova Pokemon: catch them, evolve them, hatch them, trade for them.", "tiers": [[40, {"money": 5000, "items": {"GREAT_BALL": 5}}], [80, {"money": 5000, "items": {"ULTRA_BALL": 5}}], [120, {"money": 5000, "tm": "TM204"}], ["all", {"money": 10000, "items": {"MASTER_BALL": 1}}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Unova Pokemon of as many different types as you can.", "tiers": [[6, {"tm": "TM272"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM232", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers anywhere in Unova. Rematches count too!", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM340", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Walker", "count": "steps", "desc": "Walk Unova's towns, routes and caves step by step.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM040", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM160", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Strong Bonds", "count": "lv50", "level": 50, "desc": "Raise Pokemon to Lv. 50 or higher (party and PC).", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM222", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Math Whiz", "count": "math_streak", "desc": "Answer math questions right in a row while in Unova.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM077", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
+    {"id": "phenomena", "name": "Rustle and Ripple", "count": "phenomena", "desc": "Meet the Pokemon hiding in rustling grass, rippling water and swirling dust.", "tiers": [[5, {"items": {"QUICK_BALL": 5}}], [20, {"tm": "TM065", "money": 3000}], [50, {"tm": "TM164", "money": 5000}]]},
+    {"id": "films", "name": "Silver Screen", "count": "films", "desc": "Shoot movies at Pokestar Studios, north of Virbank City.", "tiers": [[1, {"money": 2000}], [5, {"tm": "TM029", "money": 2000}], [15, {"tm": "TM198", "money": 5000}]]},
+    {"id": "medals", "name": "Medal Hunter", "count": "medals", "desc": "Collect Medals from Mr. Medal in the Pokemon Centers.", "tiers": [[3, {"items": {"GREAT_BALL": 5}}], [10, {"tm": "TM337", "money": 3000}], [20, {"tm": "TM089", "money": 5000}]]},
+    {"id": "grottoes", "name": "Grotto Explorer", "count": "grottoes", "desc": "Find what waits in Unova's Hidden Grottoes: through gaps in the trees, now and then something new.", "tiers": [[1, {"items": {"QUICK_BALL": 3}}], [10, {"tm": "TM035", "money": 3000}], [30, {"tm": "TM186", "money": 5000}]]},
+    {"id": "evolved", "name": "Evolution Fan", "count": "evolved", "desc": "Watch your Pokemon evolve.", "tiers": [[5, {"items": {"WATER_STONE": 1}}], [20, {"tm": "TM252", "items": {"DUSK_STONE": 1, "SHINY_STONE": 1}}], [50, {"tm": "TM165", "items": {"DAWN_STONE": 1, "MOON_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Collector", "count": "evo_items", "desc": "Evolve Pokemon with evolution stones and other items.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM101", "items": {"SUN_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM319", "money": 3000}], [50, {"tm": "TM134", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "caught", "name": "Pokemon Catcher", "count": "caught", "desc": "Catch wild Pokemon, any kind, as many as you like.", "tiers": [[25, {"items": {"GREAT_BALL": 10}}], [100, {"tm": "TM248", "items": {"ULTRA_BALL": 10}}], [250, {"tm": "TM108", "money": 10000}]]},
+    {"id": "musicals", "name": "Musical Star", "count": "musicals", "desc": "Perform in the Pokemon Musical at Nimbasa City's Musical Theater.", "tiers": [[1, {"money": 2000}], [10, {"tm": "TM079", "money": 4000}], [25, {"tm": "TM127", "money": 8000, "items": {"RARE_CANDY": 2}}]]},
+    {"id": "subway", "name": "Subway Regular", "count": "subway", "desc": "Win Battle Subway battles in a row on any line from Gear Station: your best streak counts.", "tiers": [[7, {"money": 3000}], [21, {"tm": "TM009", "items": {"RARE_CANDY": 2}}], [49, {"tm": "TM331", "money": 10000, "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "pwt", "name": "World Tournament Champ", "count": "pwt", "desc": "Win tournaments at the Pokemon World Tournament, south of Driftveil City.", "tiers": [[1, {"money": 2000}], [5, {"tm": "TM058", "items": {"PP_UP": 2}}], [20, {"tm": "TM112", "money": 10000, "items": {"RARE_CANDY": 3}}]]}
+  ],
+  "KALOS": [
+    {"id": "dex", "name": "Kalos Pokedex", "count": "dex", "desc": "Own the Pokemon of the Kalos Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Kalos Pokemon of many different types.", "tiers": [[6, {"tm": "TM032"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Kalos.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Kalos on Foot", "count": "steps", "desc": "Travel Kalos's towns, routes and caves on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Kalos.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Kalos.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod in Kalos.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM077", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Kalos.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Kalos.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM248", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Kalos.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM108", "money": 10000}]]}
+  ],
+  "LUMIOSE": [
+    {"id": "dex", "name": "Lumiose Pokedex", "count": "dex", "desc": "Own the Pokemon of the Lumiose Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Lumiose Pokemon of many different types.", "tiers": [[6, {"tm": "TM032"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Lumiose City.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Lumiose on Foot", "count": "steps", "desc": "Travel Lumiose City's streets and plazas on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Lumiose City.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Lumiose City.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Lumiose City.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Lumiose City.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Lumiose City.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM108", "money": 10000}]]}
+  ],
+  "ORRE": [
+    {"id": "dex", "name": "Orre Pokedex", "count": "dex", "desc": "Own the Pokemon of Orre's Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Orre Pokemon of many different types.", "tiers": [[6, {"tm": "TM272"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "snagged", "name": "Snag Master", "count": "snagged", "desc": "Snag Shadow Pokemon from their trainers with the Snag Machine.", "tiers": [[10, {"items": {"ULTRA_BALL": 5}}], [40, {"tm": "TM057", "items": {"ULTRA_BALL": 10}}], [80, {"tm": "TM094", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "purified", "name": "Open Hearts", "count": "purified", "desc": "Purify Shadow Pokemon until their hearts open. Each kind counts once.", "tiers": [[5, {"items": {"HYPER_POTION": 3}, "money": 2000}], [20, {"tm": "TM236", "money": 3000}], [50, {"tm": "TM079", "money": 5000}], ["all", {"items": {"RARE_CANDY": 5}, "money": 10000}]]},
+    {"id": "battle_cds", "name": "Battle Disc Solver", "count": "battle_cds", "desc": "Clear Battle CDs at the Pokemon HQ Lab within their turn limits.", "tiers": [[5, {"money": 2000}], [20, {"tm": "TM161", "money": 3000}], ["all", {"tm": "TM140", "money": 10000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Orre.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM058", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Desert Rider", "count": "steps", "desc": "Travel Orre's towns, sands and hideouts on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Orre.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Orre.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM054", "money": 3000}], [50, {"tm": "TM217", "money": 5000}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Orre.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM125", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Orre.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM150", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM247", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Orre, snagged Shadow Pokemon included.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM030", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM181", "money": 10000}]]}
+  ],
+  "ALOLA": [
+    {"id": "dex", "name": "Alola Pokedex", "count": "dex", "desc": "Own the Pokemon of the Alola Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "variants", "name": "Alolan Variants", "count": "forms", "forms": ["alolan"], "desc": "Catch the Alolan forms: old Pokemon grown different on the islands.", "tiers": [[6, {"items": {"QUICK_BALL": 5}, "money": 3000}], [12, {"tm": "TM151", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM217", "money": 5000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Alola Pokemon of many different types.", "tiers": [[6, {"tm": "TM032"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Alola.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Alola on Foot", "count": "steps", "desc": "Travel Alola's towns, routes and caves on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Alola.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Alola.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM063", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod in Alola.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM077", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Alola.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Alola.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM248", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Alola.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM181", "money": 10000}]]}
+  ],
+  "HISUI": [
+    {"id": "dex", "name": "Hisui Pokedex", "count": "dex", "desc": "Own the Pokemon of the Hisui Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM163", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "variants", "name": "Hisuian Variants", "count": "forms", "forms": ["hisuian"], "desc": "Catch the Hisuian forms: old Pokemon as they lived in Hisui's wilds.", "tiers": [[4, {"items": {"QUICK_BALL": 5}, "money": 3000}], [8, {"tm": "TM151", "items": {"ULTRA_BALL": 5}}], [12, {"tm": "TM217", "money": 5000}], ["all", {"items": {"SHINY_CHARM": 1}, "money": 10000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Hisui Pokemon of many different types.", "tiers": [[6, {"tm": "TM032"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM152", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Hisui.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM073", "money": 3000}], [250, {"tm": "TM167", "money": 5000}]]},
+    {"id": "steps", "name": "Hisui on Foot", "count": "steps", "desc": "Travel Hisui's fields, bogs, coasts, mountains and snow on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM065", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM164", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Hisui.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM115", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Hisui.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM063", "money": 5000}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Hisui.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Hisui.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Hisui.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM181", "money": 10000}]]}
+  ],
+  "GALAR": [
+    {"id": "dex", "name": "Galar Pokedex", "count": "dex", "desc": "Own the Pokemon of the Galar Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM306", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "variants", "name": "Galarian Variants", "count": "forms", "forms": ["galarian"], "desc": "Catch the Galarian forms: familiar Pokemon grown different in Galar.", "tiers": [[6, {"items": {"QUICK_BALL": 5}, "money": 3000}], [12, {"tm": "TM151", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM217", "money": 5000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Galar Pokemon of many different types.", "tiers": [[6, {"tm": "TM032"}], [12, {"tm": "TM171", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM099", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Galar.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM252", "money": 3000}], [250, {"tm": "TM267", "money": 5000}]]},
+    {"id": "steps", "name": "Galar on Foot", "count": "steps", "desc": "Travel Galar's towns, routes and the Wild Area on foot.", "tiers": [[5000, {"items": {"SUPER_POTION": 5}}], [20000, {"tm": "TM297", "items": {"HYPER_POTION": 3}}], [50000, {"tm": "TM197", "items": {"MAX_REVIVE": 2}}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Galar.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM078", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM169", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Galar.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM063", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod in Galar.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM077", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM123", "items": {"NET_BALL": 10}}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Galar.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Galar.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Galar.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM279", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM181", "money": 10000}]]},
+    {"id": "raids", "name": "Max Raider", "count": "raids", "desc": "Catch Pokemon from Max Raid Battles in Galar's dens.", "tiers": [[5, {"items": {"EXP_CANDY_M": 3}, "money": 3000}], [20, {"tm": "TM342", "items": {"EXP_CANDY_L": 2}}], [50, {"tm": "TM271", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "dynamax", "name": "Go Big", "count": "dynamax", "desc": "Dynamax or Gigantamax your Pokemon in battle in Galar.", "tiers": [[10, {"money": 2000}], [40, {"tm": "TM293", "money": 3000}], [100, {"tm": "TM304", "money": 5000}]]},
+    {"id": "gmax", "name": "Gigantamax Hunter", "count": "gmax_caught", "desc": "Catch Pokemon that can Gigantamax.", "tiers": [[1, {"items": {"ULTRA_BALL": 5}}], [5, {"tm": "TM330", "items": {"EXP_CANDY_L": 2}}], [12, {"tm": "TM328", "money": 10000}]]},
+    {"id": "lair", "name": "Dynamax Adventurer", "count": "lair_runs", "desc": "Finish Dynamax Adventures in the Max Lair.", "tiers": [[1, {"items": {"DYNITE_ORE": 5}}], [5, {"tm": "TM331", "items": {"DYNITE_ORE": 10}}], [15, {"tm": "TM346", "money": 5000}]]},
+    {"id": "wilds", "name": "Into the Wilds", "count": "places", "places": ["WILD_AREA", "WILD_AREA_NORTH", "ISLE_OF_ARMOR", "ISLE_OF_ARMOR_NORTH", "CROWN_TUNDRA", "CROWN_TUNDRA_SOUTH", "CROWN_TUNDRA_EAST"], "desc": "Set foot in every part of the Wild Area, the Isle of Armor and the Crown Tundra.", "tiers": [[3, {"items": {"GREAT_BALL": 10}}], [5, {"tm": "TM338", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM290", "money": 5000}]]}
+  ],
+  "PALDEA": [
+    {"id": "dex", "name": "Paldea Pokedex", "count": "dex", "desc": "Own the Pokemon of the Paldea Pokedex.", "tiers": [[25, {"items": {"GREAT_BALL": 5}, "money": 3000}], [50, {"items": {"ULTRA_BALL": 5}, "money": 5000}], [100, {"tm": "TM326", "money": 5000}], ["all", {"items": {"MASTER_BALL": 1}, "money": 10000}]]},
+    {"id": "variants", "name": "Paldean Variants", "count": "forms", "forms": ["paldean"], "desc": "Catch the Paldean forms: familiar Pokemon grown different in Paldea.", "tiers": [[2, {"items": {"QUICK_BALL": 5}, "money": 3000}], [3, {"tm": "TM335", "items": {"ULTRA_BALL": 5}}], ["all", {"tm": "TM217", "money": 5000}]]},
+    {"id": "types", "name": "Type Collector", "count": "types", "desc": "Own Paldea Pokemon of many different types.", "tiers": [[6, {"tm": "TM292"}], [12, {"tm": "TM266", "items": {"GREAT_BALL": 5}}], ["all", {"tm": "TM232", "money": 5000}]]},
+    {"id": "trainers", "name": "Battle Hardened", "count": "trainers", "desc": "Win battles against trainers in Paldea.", "tiers": [[25, {"money": 2000}], [100, {"tm": "TM340", "money": 3000}], [250, {"tm": "TM267", "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before in Paldea.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM248", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "lv50", "name": "Raised with Care", "count": "lv50", "desc": "Raise Pokemon to Lv. 50 or higher in Paldea.", "tiers": [[1, {"items": {"RARE_CANDY": 2}}], [5, {"tm": "TM308", "items": {"RARE_CANDY": 3}}], [10, {"tm": "TM156", "money": 10000}]]},
+    {"id": "math", "name": "Quick Thinker", "count": "math_streak", "desc": "Answer math questions right in a row while in Paldea.", "tiers": [[10, {"money": 2000}], [25, {"tm": "TM218", "money": 3000}], [50, {"tm": "TM270", "money": 5000}]]},
+    {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod in Paldea.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM258", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM209", "items": {"NET_BALL": 10}}]]},
+    {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Paldea.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM252", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM342", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
+    {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Paldea.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
+    {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Paldea.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM330", "money": 10000}]]}
+  ]
+}

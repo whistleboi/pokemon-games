@@ -195,7 +195,7 @@ if _lead is None or _lead.id != 495:
     from src.pokemon.data import Pokemon
     story.player_team = [Pokemon(raw, g.assets, size_mult=3.125)]
 story.player_team[0].level = max(story.player_team[0].level, 18)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 
 print("1) the maps: batch 2 from Black 2's own layouts")

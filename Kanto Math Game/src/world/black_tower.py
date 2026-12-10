@@ -16,7 +16,7 @@ Bulbapedia's Black Tower page (read 11-25) gives the rest, kept here:
 - The lobby's receptionist sends you to any Area you've opened; the lift panel in each floor's lift room takes you to the
   Area's other floors or back down (you give up the Area; its trainers stand again next time).
 Our layout is the same for every visit of an Area (Black 2 shuffles it): seeded by tower and Area, so maps, checks and the
-Journal agree. Data: assets/unova_towers.json (dev/builders/unova_towers.py, from the game file).
+Journal agree. Data: assets/data/unova_towers.json (dev/builders/unova_towers.py, from the game file).
 Rooms (made by dev/builders/town_maps/unova.py from layout()): the city's rooms "tower_<t><n>_<floor>_<row>_<col>", where t
 is "b" or "w". Flags: "bt_<t><n>_..." for that Area's battles (cleared each time you start the Area), b2_bt_benga."""
 import json
@@ -47,7 +47,7 @@ _DATA = {}
 
 def data():
     if "d" not in _DATA:
-        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "unova_towers.json")
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "data", "unova_towers.json")
         try:
             _DATA["d"] = json.load(open(p, encoding="utf-8"))
         except (OSError, ValueError):

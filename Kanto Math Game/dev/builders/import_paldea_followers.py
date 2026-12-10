@@ -3,7 +3,7 @@ Princess-Phoenix, shaderr31, Wolfang62, CarmaNekko and EduarPokeN (free to use w
 darkusshadow's gallery), normal and shiny. On the sheet each Pokemon has a block on its own background
 colour: a small one 64 x 128 (2 frames across, 4 facings down: down, left, right, up, 32 px frames), a big one
 256 x 128 (64 px frames: down, down, left, left / right, right, up, up). Each becomes a 4 x 4 walking sheet
-(its background see-through) -> assets/dungeon/followers/<dex>.png and shiny/<dex>.png, like Everlasting X's
+(its background see-through) -> assets/graphics/dungeon/followers/<dex>.png and shiny/<dex>.png, like Everlasting X's
 (dev/builders/import_followers.py), each pixel doubled to match them. Forms the game has its own id for (Paldean Tauros, Paldean Wooper) go
 under that id.
 
@@ -73,7 +73,7 @@ def main():
     normal, shiny = sys.argv[1], sys.argv[2]
     pygame.init()
     pygame.display.set_mode((8, 8))
-    base = os.path.join("assets", "dungeon", "followers")
+    base = os.path.join("assets", "graphics", "dungeon", "followers")
     made = 0
     for path, out_dir in ((normal, base), (shiny, os.path.join(base, "shiny"))):
         sheet = pygame.image.load(path).convert()

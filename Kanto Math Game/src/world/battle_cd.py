@@ -1,7 +1,7 @@
 """XD's Battle CDs (Jordan 11-20, Orre Q12 + batch 5: all 50 as puzzle battles, played at the Pokemon HQ Lab, each CD found
 where XD hides it - kanto_handoff/orre_check/BATTLE_CDS.md).
 
-A CD is a key item BATTLE_CD_NN. Its battle (assets/orre_battle_cds.json, from the XD disc): you are lent the CD's own team
+A CD is a key item BATTLE_CD_NN. Its battle (assets/data/orre_battle_cds.json, from the XD disc): you are lent the CD's own team
 (species, level, moves, held items: never your own Pokemon), the opponent has its own, single or double, and some CDs
 have a turn limit. Your team is put back the moment the battle ends, won or lost; nothing is caught, earned or lost.
 A CD is cleared by winning within its turn limit (flag battle_cd_NN_cleared).
@@ -17,7 +17,7 @@ _CACHE = {}
 
 def data(game):
     if "cds" not in _CACHE:
-        path = os.path.join(game.assets.assets_dir, "orre_battle_cds.json")
+        path = os.path.join(game.assets.assets_dir, "data", "orre_battle_cds.json")
         _CACHE["cds"] = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     return _CACHE["cds"]
 

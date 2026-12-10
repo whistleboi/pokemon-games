@@ -328,7 +328,7 @@ def grant_gifts(game, regions):
     flags, bag = story.story_flags, story.inventory
     prog = game.loader.area_data.get("STORY_PROGRESSION", {})
     try:
-        maps = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        maps = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
         maps = maps.get("maps", maps)
     except (OSError, ValueError):
         maps = {}

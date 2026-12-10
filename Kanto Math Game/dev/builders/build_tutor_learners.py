@@ -1,13 +1,13 @@
 """Who a move tutor can teach (Jordan 12-06: stuck after buying Dragon Ascent - nobody could learn it; "check the other
 tutor moves too").
 
-A tutor's learners are assets/tm_learners.json[move] (or its "like" move) plus the Pokemon that learn it by level
+A tutor's learners are assets/data/tm_learners.json[move] (or its "like" move) plus the Pokemon that learn it by level
 (common.py _tutor_candidates). That file began as the TMs' lists (build_tms.py), so a tutor-only move had no list at
 all (Aqua Tail, Heal Bell, Signal Beam, Volt Tackle...) and a TM move's list left out the Pokemon only a tutor teaches
 it to (Snore, Mud-Slap, Covet...).
 
-This finds every tutor move in the game (any event with a "tutor": {"move"} or {"choices"} in assets/*_area_data.json
-and assets/town_maps.json) and adds to its list every Pokemon that learns it from a tutor in any main-series game
+This finds every tutor move in the game (any event with a "tutor": {"move"} or {"choices"} in assets/data/*_area_data.json
+and assets/data/town_maps.json) and adds to its list every Pokemon that learns it from a tutor in any main-series game
 (PokeAPI's pokemon_moves, method "tutor"); a move with no list yet also gets the Pokemon that learn it by TM in any game.
 A regional form uses its species' list. It only adds, never cuts, so running it twice changes nothing. From the game folder:
     python dev/builders/build_tutor_learners.py [<PokeAPI CSV folder>]
@@ -42,7 +42,7 @@ def tutor_moves(obj, out):
 
 def main():
     moves = set()
-    for p in glob.glob(os.path.join("assets", "*_area_data.json")) + [os.path.join("assets", "town_maps.json")]:
+    for p in glob.glob(os.path.join("assets", "*_area_data.json")) + [os.path.join("assets", "data", "town_maps.json")]:
         tutor_moves(json.load(open(p, encoding="utf-8")), moves)
     rows = lambda n: csv.DictReader(open(os.path.join(CSV, n + ".csv"), encoding="utf-8"))
     name = {int(r["id"]): norm(r["identifier"]) for r in rows("moves")}
@@ -54,7 +54,7 @@ def main():
             sid = species_of.get(int(r["pokemon_id"]))
             if sid and sid <= 1025:
                 found[how].setdefault(m, set()).add(sid)
-    path = os.path.join("assets", "tm_learners.json")
+    path = os.path.join("assets", "data", "tm_learners.json")
     learners = json.load(open(path, encoding="utf-8"))
     added = {}
     for m in sorted(moves):

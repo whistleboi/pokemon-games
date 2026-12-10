@@ -1,6 +1,6 @@
 """Regional forms' and female Pokemon's overworld sprites (Jordan, 11-08), from the Gen 7, Gen 8 and Hisuian sheets and the
 gender-variant sheet. Each block (32 px frames: 2 across, a facing each row, on its own background colour) becomes a 4 x 4
-walking sheet, each pixel doubled, like the rest of assets/dungeon/followers:
+walking sheet, each pixel doubled, like the rest of assets/graphics/dungeon/followers:
     a form the game has its own id for: <id>.png (2001 = Alolan Rattata), shiny/<id>.png
     a female: <dex>_female.png, shiny/<dex>_female.png
 Only the forms and variants the game has are taken; every species already has its own sheet.
@@ -16,7 +16,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 UNIT_W, UNIT_H = 64, 128
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 JPEG_TOLERANCE = 46  # (a .jpg's background isn't one exact colour)
 
 ALOLAN = {2001: (11, 0), 2002: (11, 1), 2003: (11, 2), 2004: (11, 3), 2005: (11, 4), 2006: (11, 5), 2007: (11, 6), 2008: (11, 7), 2009: (11, 8),

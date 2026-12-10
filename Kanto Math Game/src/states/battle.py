@@ -759,6 +759,45 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._form_msgs.append(qs[key + "_line"])
         self._form_msgs.extend(self.change_stages(self.player_pokemon, [list(c) for c in qs.get(key) or []]))
 
+    def _turn_quiz(self):
+        """A question at the end of a turn (Opal's Gym, Shield; Jordan 12-10): battle option "turn_quiz": [{"turn": n, "q",
+        "options": [two answers], "right": [the right answers' indexes], "right_stages": [[STAT, n], ...], "wrong_stages",
+        "right_line", "wrong_line"}]. Each is asked once, at the end of its turn (or the first turn end after it, if a
+        knockout ended that one); the answer raises or lowers your Pokemon's stats. True if a question is up."""
+        asked = self.__dict__.setdefault("_turn_quiz_asked", set())
+        q = next((i for i, q in enumerate(self.battle_options.get("turn_quiz") or [])
+                  if i not in asked and self.turn_count >= q.get("turn", 1)), None)
+        if q is None or not self.player_pokemon or self.player_hp <= 0 or self.opponent_hp <= 0:
+            return False
+        asked.add(q)
+        q = self.battle_options["turn_quiz"][q]
+        self.phase = "QUIZ_PROMPT"
+        self._place_yes_no()
+        for k, btn in enumerate((self.btn_yes, self.btn_no)):
+            btn.text = q["options"][k]
+            btn.callback = (lambda k=k: self._turn_quiz_answer(q, k))
+            btn.set_visibility(True)
+        self.action_menu.set_visibility(False)
+        if self.math_ui:
+            self.math_ui.set_visibility(False)
+        self._turn_quiz_q = q["q"]
+        self.dialogue_box.reset(q["q"])
+        self.dialogue_box.callback = None
+        self.dialogue_box.set_visibility(True)
+        return True
+
+    def _turn_quiz_answer(self, q, k):
+        self.btn_yes.set_visibility(False)
+        self.btn_no.set_visibility(False)
+        key = "right" if k in q.get("right", []) else "wrong"
+        lines = ([q[key + "_line"]] if q.get(key + "_line") else []) +             self.change_stages(self.player_pokemon, [list(c) for c in q.get(key + "_stages") or []])
+        log = self.__dict__.setdefault("turn_quiz_log", [])   # (for the checks: which were answered right)
+        log.append(key == "right")
+        self.phase = "RESOLVE_TURN"
+        self.dialogue_box.reset(lines or ["..."])
+        self.dialogue_box.set_visibility(True)
+        self.feedback_timer = 30
+
     def _start_form_weather(self, mon):
         """Primal Groudon/Kyogre and Mega Rayquaza bring extreme weather. Returns its message."""
         weather = forms.form_weather(mon)
@@ -3218,7 +3257,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return True
 
     AUTO_TEXT_FRAMES = 45  # (about 2 seconds) a line that's fully shown moves on by itself (Jordan, 11-08); a tap is still quicker
-    NO_AUTO_TEXT = ("SWITCH_PROMPT", "CATCH_PROMPT", "MENU", "BATTLE", "MOVE_SELECT")
+    NO_AUTO_TEXT = ("SWITCH_PROMPT", "QUIZ_PROMPT", "CATCH_PROMPT", "MENU", "BATTLE", "MOVE_SELECT")
     _auto_key, _auto_wait = None, 0
 
     def _auto_text(self):
@@ -3360,6 +3399,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 self.dialogue_box.update()
             return
 
+        if self.phase == "QUIZ_PROMPT":   # (the question stays up till a button answers it: a tap on the box doesn't clear it)
+            db = self.dialogue_box
+            if db.is_finished or db.current_line >= len(db.text_lines or []):
+                db.reset(self.__dict__.get("_turn_quiz_q") or "")
+                db.advance()   # (shown whole at once)
+            elif db.visible:
+                db.update()
+            return
+
         if self.phase == "ENEMY_SUMMON":
             if self.dialogue_box.visible:
                 self.dialogue_box.update()
@@ -3479,6 +3527,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         self.dialogue_box.set_visibility(True)
                         self.feedback_timer = 30
                 else:
+                    if self._turn_quiz():   # (Opal's question at the turn's end)
+                        return
                     if self.dynamax_ran_out():   # (its three turns ran out on a turn that ended in a faint)
                         self.setup_action_menu()
                     self.phase = "MENU"

@@ -1,4 +1,4 @@
-# Alola's walkable pilot (11-30, being built): Ultra Moon's own walk area and 3D scenes (alola_geo.json, assets/sm_3d).
+# Alola's walkable pilot (11-30, being built): Ultra Moon's own walk area and 3D scenes (alola_geo.json, assets/3d/alola).
 # So far: Iki Town walks, drawn live by Ultra Moon's own models with Jordan's camera (questions/ALOLA.md 12).
 # Screenshots: dev/checks/out/alola_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh alola_pilot
@@ -20,7 +20,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 print("1) the maps: Ultra Moon's own walk area, drawn by its own 3D scenes")
@@ -28,7 +28,7 @@ for key in ("IKI_TOWN", "ALOLA_ROUTE_1"):
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key),
           f"{key}: world {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene {pic}")
 from src.dungeon import live3d as _l3
 _sc = _l3.scene_of(g, "sm_ground/A_IKI_TOWN.png", at=(0, 0))
@@ -56,7 +56,7 @@ _cam = _l3.play_cam(40.0, 0.0, 30.0, _sc)
 _img = _sc.render((96, 64), _cam)
 check(any(tuple(_img.get_at((x, y)))[:3] == (150, 190, 235) for x in range(0, 96, 4) for y in range(0, 32, 2))
       or _sc.sky_pic, "the sky behind Alola's 3D view, not the gap colour")
-# (12-07, Jordan: "sky and cloud textures" - Ultra Moon's own sky dome baked to assets/sm_3d/_sky.png, drawn round the
+# (12-07, Jordan: "sky and cloud textures" - Ultra Moon's own sky dome baked to assets/3d/alola/_sky.png, drawn round the
 #  camera: the top of the view is the game's sky blue with its clouds, not the flat colour; the edge tests still see it)
 _px = [tuple(_img.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 20, 2)]
 _blue = [p for p in _px if p[2] > 180 and p[2] > p[0] + 60 and p != (150, 190, 235)]
@@ -131,7 +131,7 @@ if getattr(t, "area_key", None) == "ALOLA_ROUTE_1":
     t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_03_route1.png")
 
 print("4) the rooms: the file's own interiors behind the doors")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 check(set(_tm["IKI_TOWN"].get("rooms", {})) >= {"hala", "hala_40", "hala_41", "hala_42", "house_43", "house_44", "house_45"},
       f"Iki Town's rooms ({sorted(_tm['IKI_TOWN'].get('rooms', {}))})")
 check(set(_tm["HAUOLI_OUTSKIRTS"].get("rooms", {})) >= {"home", "bedroom", "home_37", "home_38", "lab", "lab_b1"},
@@ -318,7 +318,7 @@ t = town("HAUOLI_OUTSKIRTS", (1, 1), room="center"); settle(400)
 check(flags.get("sm_center_tour") and any("Pokemon Center" in x for x in said), f"Lillie shows you round the Pokemon Center ({said[:1]})")
 
 print("12) Route 1's and the outskirts' trainers and wild Pokemon, from the file")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _ad = g.loader.area_data
 check(_tm["ALOLA_ROUTE_1"].get("trainer_spots") == ["Lass Audrey", "Youngster Jimmy", "Preschooler Oliver"]
       and [t_["team"] for t_ in _ad["STORY_PROGRESSION"]["ALOLA_ROUTE_1"]["trainer_pool"]] == [[427], [10], [2001]],
@@ -341,8 +341,8 @@ check(_os == "HAUOLI_OUTSKIRTS_PERCENTAGES" and {"731", "736", "172"} <= set(_ad
 def _fold_looks():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

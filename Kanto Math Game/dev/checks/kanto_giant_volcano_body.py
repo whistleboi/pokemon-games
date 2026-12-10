@@ -215,7 +215,7 @@ fol = gv._follower_img(mol[0], (0, 1)) if mol else None
 check(fol is not None, "...the shiny Moltres follows you on the maps")
 import os as _os
 from src.states.overworld.dungeon import DungeonState as _DS
-check(_os.path.isfile("assets/dungeon/followers/shiny/146.png"), "...with its shiny walking sheet")
+check(_os.path.isfile("assets/graphics/dungeon/followers/shiny/146.png"), "...with its shiny walking sheet")
 
 # ---- again: Moltres has joined you, so the summit's way out is there instead
 lab = open_town("lab_test")

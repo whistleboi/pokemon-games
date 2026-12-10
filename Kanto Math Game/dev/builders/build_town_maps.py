@@ -36,7 +36,7 @@ def all_maps():
     out = {}
     if ONLY:
         assert all(r in REGIONS for r in ONLY), f"--only: one of {REGIONS}"
-        with open(os.path.join("assets", "town_maps.json"), encoding="utf-8") as f:
+        with open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8") as f:
             out = json.load(f)
         CHECKED = set()
     for region in ONLY or REGIONS:
@@ -215,7 +215,7 @@ def main():
             reachable(name, part)
             preview(name, part)
             print(f"  {name}: {len(part['art'][0])} x {len(part['art'])}")
-    safe_write(os.path.join("assets", "town_maps.json"), json.dumps(MAPS, ensure_ascii=False, indent=1) + "\n")
+    safe_write(os.path.join("assets", "data", "town_maps.json"), json.dumps(MAPS, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":

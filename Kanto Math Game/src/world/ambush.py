@@ -158,7 +158,7 @@ _FR = {}
 def _frames(kind, gen, size):
     key = (kind, gen, size)
     if key not in _FR:
-        base = os.path.join(ds_assets(), "dungeon", "effects")
+        base = os.path.join(ds_assets(), "graphics", "dungeon", "effects")
         stem = {("grass", 3): "gen3_grass", ("dust", 3): "gen3_dust", ("ripple", 3): "gen3_ripple",
                 ("grass", 4): "radar_rustle", ("dust", 4): "gen4_dust", ("ripple", 4): "gen4_ripple"}[(kind, gen)]
         out, i = [], 1

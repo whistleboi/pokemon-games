@@ -383,11 +383,11 @@ _WL_MAPS = {}
 
 
 def walk_map_exits(area):
-    """The places a walked town's map (and its rooms) lead to, read from assets/town_maps.json without opening it; None
+    """The places a walked town's map (and its rooms) lead to, read from assets/data/town_maps.json without opening it; None
     if the place has no walked map of its own (a route: its exits are its route_menu's EXITs; a menu region's town)."""
     import json as _json
     if "maps" not in _WL_MAPS:
-        _d = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+        _d = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
         _WL_MAPS["maps"] = _d.get("maps", _d)
     m = _WL_MAPS["maps"].get(area)
     if not isinstance(m, dict):

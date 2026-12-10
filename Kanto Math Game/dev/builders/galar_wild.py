@@ -3,7 +3,7 @@
 galar_geo.json's WILD_AREA_SOUTH (kanto_handoff/galar_rom_tools/galar_import.py + swcontent.py) carries "zone_rows" (one
 character a tile: the index of its part in "zones", "-" none) and "wild" per part: "hidden" = the tall grass's random
 encounters and fishing, a table per weather ("Normal", "Overcast", "Raining", "Thunderstorm", "Intense Sun", "Snowing",
-"Snowstorm", "Sandstorm", "Heavy Fog", "Fishing"). This writes into assets/galar_area_data.json's WILD_AREA:
+"Snowstorm", "Sandstorm", "Heavy Fog", "Fishing"). This writes into assets/data/galar_area_data.json's WILD_AREA:
     "wild_parts": {"rows": zone_rows, "names": {char: part name},
                    "tables": {char: {weather: {"grass": [[species, form, chance, lo, hi], ...], "fish": [...]}}}}
 (dungeon._part_tables: the tile you stand on picks the part, today's weather its table - weather_fx.today RAIN / SUN /
@@ -17,14 +17,14 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
-AREA = os.path.join(GAME, "assets", "galar_area_data.json")
+AREA = os.path.join(GAME, "assets", "data", "galar_area_data.json")
 WEATHER = {"NONE": "Normal", "RAIN": "Raining", "SUN": "Intense Sun", "SAND": "Sandstorm", "SNOW": "Snowing"}
 FORMS = {("Shellos", 1): 422, ("Basculin", 1): 5010}   # (East Sea Shellos is our plain id; Blue-Striped Basculin 5010)
 ODD = {"mr. mime": 122, "mime jr.": 439, "farfetch'd": 83, "sirfetch'd": 865, "type: null": 772, "flabebe": 669}
 
 
 def _ids():
-    names = json.load(open(os.path.join(GAME, "assets", "pokemon_names.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_names.json"), encoding="utf-8"))
     out = {v.replace("-", " ").lower(): int(k) for k, v in names.items()}
     for k, v in names.items():   # (a form-named entry by its species alone: wishiwashi-solo, basculin-red-striped)
         out.setdefault(v.split("-")[0].lower(), int(k))

@@ -1,7 +1,7 @@
 """Soaring in the Sky, 3D (Jordan, 11-14: "baked 2.5D, phone-safe"): fly Mega Latios / Latias over Omega Ruby's
 own Hoenn, seen from behind as in ORAS. Pygame only: no 3D library, so it runs in Pydroid as the rest does.
 
-How it's drawn: the ground is the game's sky map baked flat from above (assets/soaring3d/ground*.jpg, made from
+How it's drawn: the ground is the game's sky map baked flat from above (assets/graphics/soaring3d/ground*.jpg, made from
 Jordan's Omega Ruby file by kanto_handoff/oras_rom_tools/bake_soaring3d.py) and laid out in perspective a row at a
 time ("Mode 7"): each frame a square of the ground round you is turned so you face up, and every screen row below
 the horizon is one strip of it, stretched. Nearer rows read a finer picture, farther rows coarser ones. The Eon is
@@ -54,7 +54,7 @@ def _load(game, name, alpha=True):
     key = ("img", name)
     if key not in _cache:
         try:
-            img = pygame.image.load(os.path.join(game.assets.assets_dir, "soaring3d", name))
+            img = pygame.image.load(os.path.join(game.assets.assets_dir, "graphics", "soaring3d", name))
             _cache[key] = img.convert_alpha() if alpha else img.convert()
         except (pygame.error, FileNotFoundError):
             _cache[key] = None
@@ -108,13 +108,13 @@ def fit_text(fonts, texts, room, sizes=("label", "caption")):
 
 
 def lightning_bolts(game):
-    """The forked lightning bolts in Thundercage's frames (assets/move_animations/graphics/GEN8- Thundercage.png, 192-pixel
+    """The forked lightning bolts in Thundercage's frames (assets/graphics/move_animations/graphics/GEN8- Thundercage.png, 192-pixel
     cells: the three that strike down out of a glow, and the two thin ones), each cut to its own box."""
     key = ("bolts",)
     if key not in _cache:
         out = []
         try:
-            sheet = pygame.image.load(os.path.join(game.assets.assets_dir, "move_animations", "graphics",
+            sheet = pygame.image.load(os.path.join(game.assets.assets_dir, "graphics", "move_animations", "graphics",
                                                    "GEN8- Thundercage.png")).convert_alpha()
             for col, row in ((1, 1), (2, 1), (3, 1), (3, 0), (4, 0)):
                 cell = sheet.subsurface((col * 192, row * 192, 192, 192))
@@ -189,12 +189,12 @@ def mount(game):
 
 
 def follower(game, pid, size, row=0, frame=0):
-    """A flying Pokemon in the world: its following-Pokemon sheet (assets/dungeon/followers, 4 x 4: rows down, left,
+    """A flying Pokemon in the world: its following-Pokemon sheet (assets/graphics/dungeon/followers, 4 x 4: rows down, left,
     right, up), cropped to the box all its frames share, at this height; the party icon if it has no sheet."""
     key = ("follower", pid)
     if key not in _cache:
         data = None
-        path = os.path.join(game.assets.assets_dir, "dungeon", "followers", f"{int(pid)}.png")
+        path = os.path.join(game.assets.assets_dir, "graphics", "dungeon", "followers", f"{int(pid)}.png")
         if os.path.isfile(path):
             img = pygame.image.load(path).convert_alpha()
             cw, ch = img.get_width() // 4, img.get_height() // 4
@@ -247,7 +247,7 @@ class Level:
 
 class Tiled:
     """A ground picture too big to keep whole on a phone (the world's finest two): 512-pixel tiles
-    (assets/soaring3d/world/<name>_<col>_<row>.png), read when the flight first needs them, clouded as they're read,
+    (assets/graphics/soaring3d/world/<name>_<col>_<row>.png), read when the flight first needs them, clouded as they're read,
     and dropped again once far away."""
     KEEP = 20
 
@@ -297,7 +297,7 @@ class Clouds:
     BASE = (206, 218, 238)
 
     def __init__(self, game, meta, open_ids):
-        folder = os.path.join(game.assets.assets_dir, "soaring3d", S3.WORLD)
+        folder = os.path.join(game.assets.assets_dir, "graphics", "soaring3d", S3.WORLD)
         self.cells = pygame.image.load(os.path.join(folder, "cells.png"))
         self.cell = meta["cell"]                       # town-map pixels a cell
         self.meta = meta
@@ -469,7 +469,7 @@ class Soaring3DState(PlayState):
     def _setup_pictures(self):
         meta = {}
         try:
-            with open(os.path.join(self.game.assets.assets_dir, "soaring3d", "soaring3d.json"), encoding="utf-8") as f:
+            with open(os.path.join(self.game.assets.assets_dir, "graphics", "soaring3d", "soaring3d.json"), encoding="utf-8") as f:
                 meta = json.load(f)
         except (OSError, ValueError):
             pass
@@ -567,7 +567,7 @@ class Soaring3DState(PlayState):
                 p.blit(pygame.transform.smoothscale(_soft_disc(128), p.get_size()), (0, 0),
                        special_flags=pygame.BLEND_RGBA_MULT)
                 self.wall_pics.append(p)
-        folder = os.path.join(self.game.assets.assets_dir, "soaring3d", S3.WORLD)
+        folder = os.path.join(self.game.assets.assets_dir, "graphics", "soaring3d", S3.WORLD)
         flags = self.game.story_manager.story_flags
         opened = S3.cover_open(meta, flags)
         # (a save that has no town marked as visited would be all cloud: then nothing is hidden)
@@ -678,7 +678,7 @@ class Soaring3DState(PlayState):
 
     def _map_points(self):
         try:
-            with open(os.path.join(self.game.assets.assets_dir, "map_points.json"), encoding="utf-8") as f:
+            with open(os.path.join(self.game.assets.assets_dir, "data", "map_points.json"), encoding="utf-8") as f:
                 return (json.load(f).get("region_maps", {}).get("HOENN") or {}).get("points") or {}
         except (OSError, ValueError):
             return {}

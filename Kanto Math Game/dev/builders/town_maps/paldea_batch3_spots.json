@@ -1,5 +1,5 @@
 {
- "_about": "paldea-2 12-07, Batch 3: tiles in the built maps (assets/town_maps.json, x right, y down from each map's origin). 'stand' = the nearest open tile (the spot itself when it is open).",
+ "_about": "paldea-2 12-07, Batch 3: tiles in the built maps (assets/data/town_maps.json, x right, y down from each map's origin). 'stand' = the nearest open tile (the spot itself when it is open).",
  "ARTAZON": {
   "sunflora": [
    {

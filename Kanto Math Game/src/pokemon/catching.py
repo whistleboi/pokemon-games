@@ -145,12 +145,12 @@ def ball_bonus(ball, game, target, turn=1, fishing=False, terrain=""):
 
 
 def weight(game, mon):
-    """A Pokemon's weight in kg (assets/dex_info.json); a held Float Stone halves it."""
+    """A Pokemon's weight in kg (assets/data/dex_info.json); a held Float Stone halves it."""
     info = getattr(game, "_dex_info", None)
     if info is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "dex_info.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "dex_info.json"), encoding="utf-8") as f:
                 info = json.load(f)
         except OSError:
             info = {}

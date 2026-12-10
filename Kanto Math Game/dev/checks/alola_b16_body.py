@@ -21,8 +21,8 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 
 
 def _opts_of(people):
@@ -59,8 +59,8 @@ check(_q and len(_q[0]["event"]["quiz"]) == 3 and _g and _g[0]["condition"][0] =
 from src.states.systems.pick_list import PickListState as _PL16
 from src.pokemon import zpower as _zp16, evolution as _ev16
 _caps = [c["value"] for c in _g[0]["event"]["choose"]["choices"]] if _g else []
-check(_caps == list(range(7045, 7052)) and all(os.path.exists(f"assets/sprites/pokemon/altform/{n}") and os.path.exists(f"assets/sprites/pokemon/altform/back/{n}")
-      and os.path.exists(f"assets/dungeon/followers/{n}") for n in (g.loader.FORM_ART.get(i) for i in _caps)),
+check(_caps == list(range(7045, 7052)) and all(os.path.exists(f"assets/graphics/sprites/pokemon/altform/{n}") and os.path.exists(f"assets/graphics/sprites/pokemon/altform/back/{n}")
+      and os.path.exists(f"assets/graphics/dungeon/followers/{n}") for n in (g.loader.FORM_ART.get(i) for i in _caps)),
       "seven caps to pick (7045-7051), each with its battle sprites and walking sheet")
 _saved16 = dict(story.story_flags)
 story.story_flags["al_pikachu_quiz"] = True; story.story_flags.pop("al_pikachu_cap", None)
@@ -178,8 +178,8 @@ check(_gt and _gt[0]["event"]["battle"].get("totem") and _gg and _gg[0]["event"]
 def _fold_a6_zygarde():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

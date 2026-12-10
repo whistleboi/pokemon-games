@@ -20,8 +20,8 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 C = _tm["ROCKET_CASTLE"]
 R = C["rooms"]
 SUN = "world:alola_story:version_sun"
@@ -118,8 +118,8 @@ st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b15_02_ha
 def _fold_a2_castle():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

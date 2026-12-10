@@ -49,7 +49,7 @@ class AssetManager:
         else:
             print(f"✗ CRITICAL: Assets folder missing at {self.assets_dir}")
 
-        self.sprites_dir = Utils.get_actual_path(self.assets_dir, "sprites")
+        self.sprites_dir = Utils.get_actual_path(os.path.join(self.assets_dir, "graphics"), "sprites")
         self.pokemon_sprites_dir = Utils.get_actual_path(
             self.sprites_dir, "pokemon"
         )
@@ -80,7 +80,7 @@ class AssetManager:
         self.player_trainers_dir = Utils.get_actual_path(
             self.trainers_dir, "player")
         self.backgrounds_dir = Utils.get_actual_path(
-            self.assets_dir, "backgrounds")
+            os.path.join(self.assets_dir, "graphics"), "backgrounds")
         self.kanto_backgrounds_dir = Utils.get_actual_path(
             self.backgrounds_dir, "kanto"
         )
@@ -92,7 +92,7 @@ class AssetManager:
         )
         self.overworld_dir = Utils.get_actual_path(
             self.assets_dir, "overworld")
-        self.sounds_dir = Utils.get_actual_path(self.assets_dir, "sounds")
+        self.sounds_dir = Utils.get_actual_path(os.path.join(self.assets_dir, "audio"), "sounds")
         if not os.path.exists(self.sounds_dir):
             self.sounds_dir = Utils.get_actual_path(
                 self.pokemon_sprites_dir, "sounds")
@@ -120,12 +120,12 @@ class AssetManager:
 
         self.kanto_bg_map = Utils.index_files(self.kanto_backgrounds_dir)
         self.johto_bg_map = Utils.index_files(self.johto_backgrounds_dir)
-        self.badges_dir = Utils.get_actual_path(self.assets_dir, "badges")
+        self.badges_dir = Utils.get_actual_path(os.path.join(self.assets_dir, "graphics"), "badges")
         self.player_trainer_map = Utils.index_files(self.player_trainers_dir)
         self.sound_map = Utils.index_files(self.sounds_dir)
 
         self.font_path = Utils.get_actual_path(
-            self.assets_dir, "pokemon_gsc.ttf.ttf")
+            os.path.join(self.assets_dir, "fonts"), "pokemon_gsc.ttf")   # (12-09: one copy; the three old copies were the same file)
         # The game draws on one fixed 1280x720 canvas on every device (see Game), so every
         # layout uses the same sizes; phones and tablets just see it scaled up.
         self.is_pc = True
@@ -530,10 +530,7 @@ class AssetManager:
                 print(f"Failed to load font {pixel}: {e}")
         primary_font = None
         candidates = [  # the rebuilt font has a proper accented e (Pokémon)
-            Utils.get_actual_path(self.assets_dir, "pokemon_gsc_rebuilt.ttf"),
             self.font_path,
-            Utils.get_actual_path(self.assets_dir, "pokemon_gsc.ttf"),
-            Utils.get_actual_path(self.assets_dir, "pokemon_gsc.ttf.ttf"),
         ]
         from src.ui.fonts import TightFont
         for path in candidates:
@@ -782,7 +779,7 @@ class AssetManager:
     def _load_pokemon_data(self):
         names = {}
         names_path = Utils.find_json_file(
-            self.assets_dir, "pokemon_names.json")
+            os.path.join(self.assets_dir, "data"), "pokemon_names.json")
         if names_path:
             try:
                 with open(names_path, "r", encoding="utf-8-sig") as f:
@@ -790,7 +787,7 @@ class AssetManager:
             except Exception:
                 pass
 
-        path = Utils.find_json_file(self.assets_dir, "pokemon_movesets.json")
+        path = Utils.find_json_file(os.path.join(self.assets_dir, "data"), "pokemon_movesets.json")
         if path and os.path.exists(path):
             try:
                 with open(path, "r", encoding="utf-8") as f:

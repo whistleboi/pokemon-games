@@ -12,7 +12,7 @@ Every town, route and cave is drawn in **our own style**. `src/dungeon/art.py` d
   - Saffron's picture is 1092 × 835 px, so Saffron is 69 × 53 tiles.
   - Don't shrink a map to make it "fit". Don't widen one either.
 - **Sources, in order of preference:**
-  1. Jordan's whole-town pictures in `assets/backgrounds/<region>/*.png`. The `routes/` and `towns/` subfolders are our own crops, not sources.
+  1. Jordan's whole-town pictures in `assets/graphics/backgrounds/<region>/*.png`. The `routes/` and `towns/` subfolders are our own crops, not sources.
   2. Pictures Jordan gives you (for example `Downloads/Cinnabar_Island_FRLG.png`).
   3. The Pokémon Journeys V18 maps (render them with `dev/builders/render_journeys_backgrounds.py`'s `Journeys(...).render(map_id)`).
 - **Ask Jordan before building** whenever something in the picture is unclear (which house is whose, what a structure is). Describe the layout and get an OK first.
@@ -23,7 +23,7 @@ Every town, route and cave is drawn in **our own style**. `src/dungeon/art.py` d
 |---|---|
 | `dev/builders/town_maps/<region>.py` | One function per map, returning its rows (`def saffron_city(): ... return g.rows()`), plus the region's `MAPS` dict entry for each map. |
 | `dev/builders/town_maps/draw.py` | `Grid(w, h, fill)`: `.rect(x, y, w, h, ch)`, `.put(x, y, text)`, `.building(x, y, w, h, letter, door_x=None)`, `.rows()`. |
-| `dev/builders/build_town_maps.py` | Builds `assets/town_maps.json` and checks every map. Writes previews to `dev/builders/out/maps/<KEY>.png`. Run it after every change: `python dev/builders/build_town_maps.py` |
+| `dev/builders/build_town_maps.py` | Builds `assets/data/town_maps.json` and checks every map. Writes previews to `dev/builders/out/maps/<KEY>.png`. Run it after every change: `python dev/builders/build_town_maps.py` |
 | `dev/tools/map_grid.py` | Measures a source picture (see Step 2). |
 | `dev/tools/journeys_render.py` | Renders a Pokémon Journeys map at 32 px a tile, with labelled crops. |
 | `dev/tools/tile_classify.py` | Sorts a picture's tiles into map characters by the share of each kind's exact colours (`?` where unsure). |
@@ -97,7 +97,7 @@ Open the picture and confirm the tile size. Small things (a sign, a hydrant, a l
 ### 2. Measure it with the tool
 
 ```
-python dev/tools/map_grid.py assets/backgrounds/kanto/saffron_city.png OUT --sample road=11,30
+python dev/tools/map_grid.py assets/graphics/backgrounds/kanto/saffron_city.png OUT --sample road=11,30
 ```
 
 - `info.txt` gives the map size (69 × 53) and the grid phase. If the auto phase looks off, pass `--phase X,Y` (Saffron: `--phase 7,4`).
@@ -241,6 +241,6 @@ It should end with `##### 0 failures`.
 
 The map maker is its own project now: `Pokemath Map Maker`, beside this folder (its README says how to use it). It
 draws with this game's `src/dungeon/art.py`, its piece library first (art.py's `TILE_DIRS`). Its Export puts a map in
-`dev/builders/town_maps/made/<KEY>.json`, copies the library pictures the map uses into `assets/tiles/<set>/`, and runs
+`dev/builders/town_maps/made/<KEY>.json`, copies the library pictures the map uses into `assets/graphics/tiles/<set>/`, and runs
 `dev/builders/build_town_maps.py --only=made`. The build takes made maps in as region `made` (last, so one replaces a
 region's map with the same key) and checks them like any other.

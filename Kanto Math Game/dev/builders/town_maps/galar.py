@@ -2,7 +2,7 @@
 
 The layout comes from galar_geo.json, which kanto_handoff/galar_rom_tools/galar_import.py writes from Jordan's own Shield
 file (the walk grid from the game's own floor / wall collision; doors from its warps, paired both ways; people with their
-spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/sw_3d, "sw_ground/<scene>.png").
+spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/3d/galar, "sw_ground/<scene>.png").
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, the
 story. People are fan-made 2D sheets (dev/builders/galar_people.py, gl_*.png); stand-ins (kx_ townsfolk) are listed in
 STAND_INS until Jordan's sheets come (questions/GALAR.md 11). Plan: kanto_handoff/ROADMAP_GALAR.md.
@@ -1061,12 +1061,12 @@ for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumer
 # The Wooloo herding (12-10, Galar's Gym puzzles; the rules in src/world/galar_wooloo.py, Bulbapedia's Turffield Stadium
 # page): four stretches, each ending in Shield's blue Wooloo mat before a wall of straw bales (the file's Fence_00..03 -
 # brokenfence01 8.4 m across and 1.6 deep, the last one brokenfence02, 6 deep); all the flock on the mat drops the wall.
-# The Wooloo roll away as you come at them. Shield herds 20; here TF_FLOCK (fewer - our steps are a tile at a time). The
+# The Wooloo roll away as you come at them. A flock of 20, as Shield's (Jordan 12-10: "Make it 20 Wooloo like Shield"). The
 # Gym Trainers' Yamper (none in the first stretch, two in the last) run about barging the Wooloo; a beaten trainer's
 # Yamper sits by them. The walls' models are props (dev/builders/galar_fx/turffield_bales.py: the room's scene is exported
 # without them). The flock starts spread over the first stretch (the file keeps no Wooloo spots: its compiled script
 # lets them out).
-TF_FLOCK = 8
+TF_FLOCK = 20
 _tf_open = lambda x, y: 0 <= y < len(_gm["art"]) and 0 <= x < len(_gm["art"][0]) and _gm["art"][y][x] in OPEN
 
 
@@ -1084,7 +1084,8 @@ for _g in sorted((g for g in GEO["TURFFIELD_GYM"]["file_gates"] if "_Fence_" in 
     _rows = range(_g["y"] - 4, _g["y"] + 2) if _tall else range(_g["y"] - 1, _g["y"] + 1)
     _bar = [[x, y] for y in _rows for x in range(43, 64) if _tf_open(x, y)]   # (the channel's width: the raised flower beds
                                                                           #  either side are open in the grid)
-    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 4) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]
+    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 5) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]   # (the funnel's
+                                                                          #  4 rows in front of the wall: 28 tiles for the 20)
     _tf_fences.append({"at": [_g["x"], _g["y"]], "model": "fence02" if _tall else "fence01", "tall": 6.0 if _tall else 2.7,
                        "tiles": _bar, "mat": _mat})
 _gm.setdefault("barred", [])
@@ -1097,11 +1098,11 @@ _gm["barred"].append({"tiles": [[x, y] for y in range(41, len(_gm["art"])) for x
                       "lines": ["(The Wooloo field is fenced in. The way on is up the field.)"]})
 _TF_GONE = ["not:gl_tf_field", "not:has_grass_badge"]
 _tf_rng = __import__("random").Random(831)
-_tf_field = [(x, y) for y in range(250, 273) for x in range(45, 62) if _tf_open(x, y)]
+_tf_field = [(x, y) for y in range(254, 275) for x in range(44, 63) if _tf_open(x, y)]   # (below the first funnel's V)
 _tf_flock = []
 while len(_tf_flock) < TF_FLOCK:
     _t = _tf_rng.choice(_tf_field)
-    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 4 for a, b in _tf_flock):
+    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 3 for a, b in _tf_flock):
         _tf_flock.append(tuple(_tf_put(*_t, {"text": "Wooloo", "action": "EVENT", "no_tag": True, "_look": "mon:831",
                                              "condition": list(_TF_GONE),
                                              "event": {"lines": [], "world": "galar_wooloo", "wooloo": True}})))
@@ -1115,7 +1116,25 @@ for _i, _home, _rest, _box in ((0, (50, 214), (56, 201), (43, 196, 63, _tf_fence
                                                 "condition": list(_TF_GONE),
                                                 "event": {"lines": [], "world": "galar_wooloo", "yamper": True, "trainer": _fl}}),
                        "rest": list(_rest), "box": list(_box), "trainer": _fl})
-_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277}
+# Where a Wooloo may not trot (it would be lost there): outside each funnel's V of stone walls (in the grid only a post every
+# other row: the flower beds behind them are open), the dead-end lane beside the last mat, the entrance plaza.
+_tf_no = set()
+for _f in _tf_fences:
+    _fx, _fy = _f["at"]
+    if _f["model"] == "fence02":
+        _tf_no |= {(x, y) for y in range(41, _fy + 6) for x in range(58, 64)}
+        continue
+    _ye = _fy
+    while not _tf_open(_fx - 4, _ye + 1) and not _tf_open(_fx + 4, _ye + 1):
+        _ye += 1
+    for y in range(_fy + 1, _ye + 16):
+        _l, _r = _fx - 4 - max(0, y - _ye) // 2, _fx + 4 + max(0, y - _ye) // 2
+        _tf_no |= {(x, y) for x in range(43, 64) if (x <= _l or x >= _r)}   # (the posts' own line too: no wedging
+                                                                       #  into the corners by the mat's mouth)
+_tf_no |= {(x, y) for y in range(277, len(_gm["art"])) for x in range(len(_gm["art"][0]))}
+_tf_no = sorted(t for t in _tf_no if _tf_open(*t))
+_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277,
+                 "no": [list(t) for t in _tf_no]}
 _add(_gm, 52, 284, {"text": "League staff", "action": "EVENT", "_look": STAFF, "condition": list(_TF_GONE), "event": {
     "lines": ["League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."],
     "world": "galar_wooloo", "restart": True}})
@@ -2161,7 +2180,7 @@ _add(_bs, 15, 21, [
     {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_bl_ball_guy"],
      "event": {"lines": ["Ball Guy: Ball Guy in the glowing woods! A Love Ball - for Pokemon in love!"],
                "gift_item": {"LOVE_BALL": 1}, "flag": "gl_bl_ball_guy"}},
-    _say("Ball Guy", "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!", _look=BALL_GUY,
+    _say("Ball Guy", "Ball Guy: Opal quizzes you mid-battle! Ball Guy guessed pink. Ball Guy was wrong!", _look=BALL_GUY,
          condition=["gl_bl_ball_guy"]),
 ])
 _add(_bs, 4, 12, [
@@ -2174,13 +2193,17 @@ _add(_bs, 4, 12, [
          condition=["gl_bl_trade"]),
 ])
 # Opal's Gym: three rooms the same shape (Shield's g0102-g0104), a Gym Trainer in each; the first room's door leads on.
-# Opal's quiz (Jordan 12-07: build it): each Gym Trainer's battle opens with Opal's question; a right answer raises your
-# first Pokemon's Speed, a wrong one lowers it (Shield: a boost or a drop). Opal asks three on the pitch (Sp. Atk + Sp. Def).
-_BQ_RIGHT, _BQ_WRONG = [["SPEED", 1]], [["SPEED", -1]]
+# Opal's quiz as Shield asks it (Bulbapedia, Ballonlea Stadium; Jordan 12-10, "do Ballonlea gym next"): at the end of
+# each Gym Trainer battle's first turn Opal's voice puts a question with two answers (src/states/battle.py, battle option
+# "turn_quiz"); right raises your Pokemon's stats, wrong lowers the same ones. Both answers to the first are right.
+def _bq(q, options, right, stats, n=1):
+    return {"turn": 1, "q": q, "options": options, "right": right,
+            "right_stages": [[st, n] for st in stats], "wrong_stages": [[st, -n] for st in stats],
+            "right_line": "Opal: Correct, dearie!", "wrong_line": "Opal: Wrong! Tsk."}
 _BQUIZ = [
-    {"q": "Opal: Which type hits a Fairy type hard?", "options": ["Poison", "Fighting", "Dragon"], "right": 0},
-    {"q": "Opal: Which of these is a Fairy-type move?", "options": ["Crunch", "Dazzling Gleam", "Thunderbolt"], "right": 1},
-    {"q": "Opal: Which type's moves can't touch a Fairy type at all?", "options": ["Steel", "Ghost", "Dragon"], "right": 2}]
+    _bq("Opal: Fairy types are weak to...?", ["Poison", "Steel"], [0, 1], ["ATTACK", "SPATK"]),
+    _bq("Opal: The last Trainer's name?", ["Annetta", "Annette"], [1], ["SPEED"]),
+    _bq("Opal: My breakfast every morning?", ["Curry", "Omelets"], [1], ["DEFENSE", "SPDEF"])]
 _br["gym"] = _room("BALLONLEA_GYM_1", _BSTAD, links=[("BALLONLEA_GYM_2", "gym_2")])
 _br["gym_2"] = _room("BALLONLEA_GYM_2", _BSTAD, links=[("BALLONLEA_GYM_1", "gym")])
 _br["gym_3"] = _room("BALLONLEA_GYM_3", _BSTAD)
@@ -2196,18 +2219,14 @@ for _i, (_rn, _nm, _team, _lv, _intro, _won, _done) in enumerate((
     _g["exits"]["v"] = "OUT:%d,%d" % _BSTAD
     _fl = "gym_trainer_BALLONLEA_%d" % _i
     _add(_g, 26, 22, {"text": _nm, "action": "EVENT", "_look": "sheet:kx_fairy_tale_girl.png",
-                      "event": {"lines": [_intro, "(Opal's voice rings out over the speakers...)"], "flag": _fl,
-                                "quiz": [_BQUIZ[_i]], "quiz_flag": "gl_bl_quiz_%d" % _i,
-                                "after_right": ["Opal: Correct, dearie! Your Pokemon's Speed rises."],
-                                "after_wrong": ["Opal: Wrong! Your Pokemon's Speed drops."], "battle": {
+                      "event": {"lines": [_intro], "flag": _fl, "battle": {
                           "name": _nm, "class": "GYM_TRAINER", "sprite": "exdy_fairytalegirl.png", "team": _team,
                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]},
-                          "battle_options": {"quiz_stages": {"flag": "gl_bl_quiz_%d" % _i, "right": _BQ_RIGHT,
-                                                             "wrong": _BQ_WRONG}}}, "done": [_done]}})
+                          "battle_options": {"turn_quiz": [_BQUIZ[_i]]}}, "done": [_done]}})
     _g["moves"] = {"26,22": {"m": "face", "d": "l", "s": 4}}
     _g["scenes"] = [{"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                      "flag": _fl + "_spotted", "flag_condition": "not " + _fl}]
-_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions.",
+_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - I'll be asking questions as you go.",
                              _look=OPAL))
 _add(_br["gym"], 6, 21, _say("Referee", "Referee: Beat the Gym Trainer in each room to move on!", _look=STAFF))
 _br["gym"]["barred"] = [{"tiles": [[11, 21]], "look": "unseen", "until": {"condition": ["gym_trainer_BALLONLEA_0"]},
@@ -2227,18 +2246,8 @@ _bpp = _br["gym_pitch"]
 _py = next(y for y in range(len(_bpp["art"]) - 1, 0, -1) if _bpp["art"][y][103] in OPEN)
 _bpp["art"][_py][103] = "v"
 _bpp["exits"]["v"] = "OUT:%d,%d" % _BSTAD
-_add(_bpp, 104, 74, [
-    {"text": "Opal", "action": "EVENT", "_look": OPAL, "condition": ["not:has_fairy_badge", "not:gl_bl_quiz_opal"],
-     "event": {"lines": ["Opal: Before we battle, dearie - a little quiz. Answer well, and your Pokemon will thank you."],
-               "quiz": [{"q": "Opal: What's my favourite colour?", "options": ["Purple", "Pink", "White"], "right": 1},
-                        {"q": "Opal: How old do you think I am?", "options": ["Eighty-eight", "Sixteen", "Sixty"],
-                         "right": 1},
-                        {"q": "Opal: And what do people call me?", "options": ["The Witch", "The Fairy Queen", "The Wizard"],
-                         "right": 2}],
-               "quiz_flag": "gl_bl_quiz_opal",
-               "after_right": ["Opal: Every one right! Your Pokemon will shine in our battle. Talk to me when you're ready."],
-               "after_wrong": ["Opal: Tsk. Not quite. Your Pokemon will be a step slow. Talk to me when you're ready."]}},
-    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge", "gl_bl_quiz_opal"]},
+_add(_bpp, 104, 74, [   # (Opal's three questions come in the battle itself: galar_area_data.json, "turn_quiz")
+    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge"]},
     _say("Opal", "Opal: Pink! You've a little pink in you after all, dearie.", _look=OPAL, condition=["has_fairy_badge"]),
 ])
 # Ballonlea itself.
@@ -3620,6 +3629,28 @@ def _b2_pass(o):
         for v in o:
             _b2_pass(v)
 
+
+# ---- World Cap Pikachu (Alola's note 12-09, Jordan: its art was in our sources, PIKACHU_15): Sword / Shield gave Ash's
+# Pikachu in its caps by Mystery Gift (serial codes, Oct. - Nov. 2020: Lv. 25, Hardy, Static, a Poke Ball, Thunderbolt /
+# Quick Attack / Iron Tail / Electroweb - Serebii's Pikachu event page); the World Cap came with the same patch as the
+# Isle of Armor (Bulbapedia). Here: the deliveryman in every Galar Center, once (form 8008; no Pikashunium Z - USUM's).
+_GL_WCAP = "gl_gift_world_cap"
+_wcap = [{"text": "Deliveryman", "action": "EVENT", "_look": "sheet:hg_delivery.png", "condition": ["not:" + _GL_WCAP],
+          "event": {"lines": ["Deliveryman: A Mystery Gift for you! It's Pikachu - wearing a World Cap!",
+                              "Deliveryman: Its cap is from Ash's journey around the world. Take good care of it!"],
+                    "gift_pokemon": 8008, "gift_level": 25,
+                    "gift_moves": {"moves": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"],
+                                   "else": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"]}, "flag": _GL_WCAP}},
+         _say("Deliveryman", "Deliveryman: No more gifts for you today. Check back with us sometime!",
+              _look="sheet:hg_delivery.png", condition=[_GL_WCAP])]
+_wcap_n = 0
+for _m in MAPS.values():
+    for _r in [_m] + list((_m.get("rooms") or {}).values()):
+        if any(isinstance(c, dict) and c.get("action") == "HEAL" and c.get("text") == "Nurse"
+               for o in _r.get("people") or [] for c in (o if isinstance(o, list) else [o])):
+            _add(_r, 12, 7, json.loads(json.dumps(_wcap)))
+            _wcap_n += 1
+assert _wcap_n >= 10, "World Cap Pikachu: Galar's Centers not found (%d)" % _wcap_n
 
 for _m in MAPS.values():
     _b2_pass(_m)

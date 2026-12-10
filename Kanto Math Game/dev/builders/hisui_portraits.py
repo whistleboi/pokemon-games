@@ -4,7 +4,7 @@ pokemon-games/sources/hisui/portrait_refs): colour swaps that keep each base's s
 - Ress: Rye's battle sprite (rye_battle_sprite.png) - his straw hat kept; a maroon coat with the gold trim; darker skin;
   dark blue hair (ress_ref.jpg).
 - Security Corps (generic, the request battles' guards): the same base in the corps' navy.
-- Beni: Black 2's Ninja Boy (assets/sprites/trainers/ninja_boy.png) - a white cap, a blue-grey kimono, a navy apron, a
+- Beni: Black 2's Ninja Boy (assets/graphics/sprites/trainers/ninja_boy.png) - a white cap, a blue-grey kimono, a navy apron, a
   yellow sash (beni_ref.png).
 - Mai (12-02, the Hisui session: from a sprite we have): Black 2's Battle Girl in her walking sheet's colours - the
   Diamond Clan's blues, dark grey hair.
@@ -25,7 +25,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
-T = os.path.join(GAME, "assets", "sprites", "trainers")
+T = os.path.join(GAME, "assets", "graphics", "sprites", "trainers")
 
 
 def _sources():
@@ -153,7 +153,7 @@ COGITA_SHEET = {(192, 192, 200): (240, 212, 104), (136, 136, 144): (204, 164, 64
 
 
 def cogita_sheet():
-    src = char_at(os.path.join(GAME, "assets", "dungeon", "characters"), "hi_elder_f2.png")
+    src = char_at(os.path.join(GAME, "assets", "graphics", "dungeon", "characters"), "hi_elder_f2.png")
     im = Image.open(src).convert("RGBA")
     px = im.load()
     for y in range(im.height):
@@ -161,7 +161,7 @@ def cogita_sheet():
             c = px[x, y]
             if c[3] and c[:3] in COGITA_SHEET:
                 px[x, y] = COGITA_SHEET[c[:3]] + (c[3],)
-    im.save(char_at(os.path.join(GAME, "assets", "dungeon", "characters"), "hi_cogita.png"))
+    im.save(char_at(os.path.join(GAME, "assets", "graphics", "dungeon", "characters"), "hi_cogita.png"))
 
 
 def main():

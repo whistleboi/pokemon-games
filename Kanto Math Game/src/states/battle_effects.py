@@ -1,6 +1,6 @@
 # [REF-0083: Move effects]
 """Moves' secondary effects in battle (Jordan: every move with its effects, as pokemondb.net/move/all
-lists them; the data is in assets/moves.json, see dev/builders/build_move_effects.py).
+lists them; the data is in assets/data/moves.json, see dev/builders/build_move_effects.py).
 
 A mixin for TrainerBattleState:
 - stat stages (-6..+6) for Attack, Defense, Sp. Atk, Sp. Def, Speed, accuracy and evasion, with the

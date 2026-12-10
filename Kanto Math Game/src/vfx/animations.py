@@ -177,7 +177,7 @@ def white_silhouette(sprite, amount):
 
 
 # The Shadow Pokemon fog (Jordan, 11-01): Pokemon Orre 2.1.1's "Common:Shadow" animation, its Shadow2
-# sheet (assets/sprites/vfx/shadow_fog.png: 192 px cells, 5 a row) with the same puffs at the same
+# sheet (assets/graphics/sprites/vfx/shadow_fog.png: 192 px cells, 5 a row) with the same puffs at the same
 # spots. Each frame: (pattern, dx, dy) around the Pokemon, in the Essentials editor's pixels (its
 # battlers are 192 px tall); a puff grows through patterns 5-8, new ones rolling in around it.
 SHADOW_FOG = [
@@ -196,7 +196,7 @@ def _fog_cells(assets_dir):
     if "cells" not in _FOG:
         try:
             import os
-            sheet = pygame.image.load(os.path.join(assets_dir, "sprites", "vfx", "shadow_fog.png")).convert_alpha()
+            sheet = pygame.image.load(os.path.join(assets_dir, "graphics", "sprites", "vfx", "shadow_fog.png")).convert_alpha()
             _FOG["cells"] = [sheet.subsurface(((i % 5) * 192, (i // 5) * 192, 192, 192)).copy()
                              for i in range(15)]
         except (pygame.error, FileNotFoundError):

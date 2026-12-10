@@ -160,14 +160,14 @@ _IMGS = {}
 
 
 def _frames(kind, size):
-    """Platinum's own frames (assets/dungeon/effects/radar_<kind>_<n>.png: kanto_handoff radar_pics.py), scaled to a tile."""
+    """Platinum's own frames (assets/graphics/dungeon/effects/radar_<kind>_<n>.png: kanto_handoff radar_pics.py), scaled to a tile."""
     import os
     import pygame
     key = (kind, size)
     if key not in _IMGS:
         out, n = [], 1
-        while os.path.exists(f"assets/dungeon/effects/radar_{kind}_{n}.png"):
-            im = pygame.image.load(f"assets/dungeon/effects/radar_{kind}_{n}.png").convert_alpha()
+        while os.path.exists(f"assets/graphics/dungeon/effects/radar_{kind}_{n}.png"):
+            im = pygame.image.load(f"assets/graphics/dungeon/effects/radar_{kind}_{n}.png").convert_alpha()
             out.append(pygame.transform.scale(im, size))
             n += 1
         _IMGS[key] = out

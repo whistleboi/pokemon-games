@@ -32,7 +32,7 @@ flags = story.story_flags
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152, "za_mm38": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def near(area, room, text):

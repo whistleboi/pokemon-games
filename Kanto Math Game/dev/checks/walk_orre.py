@@ -12,7 +12,7 @@ def links(area):
 
 
 import json as _json
-_MAPS = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_MAPS = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _strings(o, out):

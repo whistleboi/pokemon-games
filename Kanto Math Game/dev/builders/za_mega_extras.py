@@ -2,7 +2,7 @@ r"""Legends: Z-A's Megas, the rest (11-30; import_za_megas.py added their forms,
 - each Mega's own ability -> mega_forms.json "ability" (forms.apply_form switches to it while Mega Evolved). Checked on
   Bulbapedia's species pages (abilitym / Floette's abilityold) and PokeAPI; Mega Zygarde's is given nowhere yet: left out.
 - battle sprites (front, back, shiny) from Pokemon Orre 2.1.1 (fan game, sources\orre): <SPECIES>_1.png, 192 -> 96 like
-  the other Megas -> assets/sprites/pokemon/mega/[back/][shiny/]<dex>_mega.png. Only 8 of the 26 have one there.
+  the other Megas -> assets/graphics/sprites/pokemon/mega/[back/][shiny/]<dex>_mega.png. Only 8 of the 26 have one there.
 
     python dev/builders/za_mega_extras.py
 """
@@ -19,11 +19,11 @@ ORRE = os.path.join("..", "..", "..", "..", "..", "sources", "orre", "Pokemon_Or
                     "Graphics", "Pokemon")
 SPRITES = {36: "CLEFABLE", 71: "VICTREEBEL", 121: "STARMIE", 149: "DRAGONITE", 154: "MEGANIUM", 160: "FERALIGATR",
            227: "SKARMORY", 478: "FROSLASS"}
-OUT = os.path.join("assets", "sprites", "pokemon", "mega")
+OUT = os.path.join("assets", "graphics", "sprites", "pokemon", "mega")
 
 
 def main():
-    path = os.path.join("assets", "mega_forms.json")
+    path = os.path.join("assets", "data", "mega_forms.json")
     raw = open(path, encoding="utf-8", newline="").read()
     forms = json.loads(raw)
     for pid, ab in ABILITY.items():

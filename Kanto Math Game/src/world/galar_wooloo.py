@@ -1,13 +1,13 @@
 """Turffield Gym's Wooloo herding (Galar's Gym puzzles, 12-10; Shield's g0102, Bulbapedia's Turffield Stadium page).
 
-The mission field is four stretches, each ending in a blue Wooloo mat in front of a wall of straw bales. The Wooloo roll
-away from you as you come at them: herd the whole flock onto the mat and the wall drops, and on you go with them. From the
-second stretch on, the Gym Trainers' Yamper run about pushing the Wooloo around (two in the last); beat a Yamper's trainer
+The mission field is four stretches, each ending in a blue Wooloo mat in front of a wall of straw bales. The Wooloo shy
+away as you come near, each trotting straight away from you (Shield's way): herd the whole flock onto the mat and the wall drops, and on you go with them. From the
+second stretch on, the Gym Trainers' Yamper run about scattering the Wooloo (two in the last); beat a Yamper's trainer
 and it sits by them for the rest of the mission. Leave by the entrance, or lose, and the mission starts over; once it is
 cleared (gl_tf_field) the walls stay down and the flock is gone.
 
 Map side (dev/builders/town_maps/galar.py, Turffield's Gym room): the room's "wooloo" {"fences": [{"tiles", "mat",
-"model", "at"}], "flock": [[x, y]...] (the Wooloo's own spots: each a person, "mon:831"), "yamper": [{"home", "box",
+"model", "at"}], "no": [[x, y]...] (no Wooloo there), "flock": [[x, y]...] (the Wooloo's own spots: each a person, "mon:831"), "yamper": [{"home", "box",
 "trainer", "rest"}], "fresh_y"}; each wall a "barred" until "world:galar_wooloo:open:<k>"; the Wooloo and Yamper events
 {"world": "galar_wooloo", "wooloo": true} / {"yamper": true}. walk_town calls start() as the room's people are set up (each arrival, and after a battle).
 The walls are Shield's own bale models (dev/builders/galar_fx/turffield_bales.py: props prop_gl_tf_fence01/02; walk_town
@@ -19,6 +19,8 @@ OPEN_FLAG, POS_FLAG = "gl_tf_fences", "gl_tf_wooloo"
 DONE = ("gl_tf_field", "has_grass_badge")
 YAMPER_EVERY = 26   # (frames between a Yamper's steps)
 SINK = 40           # (frames a wall takes to sink away)
+FLEE = 1.5          # (tiles: how near you come before a Wooloo shies away - the 8 tiles round you, so you can work round behind the flock)
+YAMPER_SCARE = 1.5  # (tiles: a Yamper scatters the Wooloo it runs up to)
 
 
 def done(story):
@@ -82,17 +84,26 @@ def _free(state, mo, t):
                                                if o is not mo and not o.gone)
 
 
-def _roll(state, cfg, mo, d, depth=0, side=True):
-    """A Wooloo rolls a tile d (pushing a Wooloo in its way first); if it can't, sideways off the line. True if it moved."""
+def _wooloo_ok(state, cfg, mo, t):
+    """Can this Wooloo trot onto t: free, and not one of the room's "no" tiles (outside the funnels, the plaza)."""
+    no = state.__dict__.get("_tf_no")
+    if no is None:
+        no = state._tf_no = {tuple(q) for q in cfg.get("no") or []}
+    return t not in no and _free(state, mo, t)
+
+
+def _roll(state, cfg, mo, d, side=True):
+    """A Wooloo trots a tile d; if it can't, it slips off sideways (side), else stays. True if it moved. No pushing: one
+    Wooloo in another's way is just in the way, as in Shield."""
     if mo is None or mo.moving():
         return False
-    flock = [m for m in _flock(state, cfg) if m is not None]
     t = (mo.pos[0] + d[0], mo.pos[1] + d[1])
-    ahead = next((m for m in flock if m is not mo and m.pos == t), None)
-    if ahead is not None and depth < 6:
-        _roll(state, cfg, ahead, d, depth + 1, side=False)
-    if _free(state, mo, t):
+    if d[0] and d[1] and not (state._npc_free((mo.pos[0] + d[0], mo.pos[1])) or state._npc_free((mo.pos[0], mo.pos[1] + d[1]))):
+        return False   # (no squeezing between two corners)
+    if _wooloo_ok(state, cfg, mo, t):
         mo.step_to(t)
+        if d[0] and d[1]:
+            mo.facing = (d[0], 0)   # (the sprites face four ways)
         return True
     if not side:
         return False
@@ -100,21 +111,50 @@ def _roll(state, cfg, mo, d, depth=0, side=True):
     random.shuffle(perp)
     for p in perp:
         t = (mo.pos[0] + p[0], mo.pos[1] + p[1])
-        if _free(state, mo, t):
+        if _wooloo_ok(state, cfg, mo, t):
             mo.step_to(t)
             return True
     return False
 
 
-def _herd(state, cfg, p, d):
-    """You stepped onto p going d: the Wooloo just ahead of you (and either side of ahead) roll away."""
-    perp = (d[1], d[0])
-    near = {(p[0] + d[0], p[1] + d[1]), (p[0] + d[0] + perp[0], p[1] + d[1] + perp[1]),
-            (p[0] + d[0] - perp[0], p[1] + d[1] - perp[1])}
+def _away(mo, src):
+    """The ways a Wooloo at mo.pos flees src, best first (Shield's run free, so diagonals too): straight away, then
+    the nearest ways round it - a Wooloo right ahead of you drifts on ahead-and-aside rather than off sideways."""
+    dx, dy = mo.pos[0] - src[0], mo.pos[1] - src[1]
+    if not dx and not dy:
+        return []
+    import math
+    a = math.atan2(dy, dx)
+    ring = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+    def off(w):
+        return abs((math.atan2(w[1], w[0]) - a + math.pi) % (2 * math.pi) - math.pi)
+    ways = sorted(ring, key=lambda w: (round(off(w), 3), random.random()))
+    return [w for w in ways if off(w) < math.pi / 2 + 0.01]   # (never back toward you)
+
+
+def _flee(state, cfg, src, reach=FLEE, depth=0, only=None):
+    """Shield's Wooloo shy away: each one within reach tiles of src (you, a Yamper) trots a tile directly away from it -
+    the furthest first, so the front of the flock makes room. One boxed in by the flock jostles the Wooloo in its way
+    (that one shies from it in turn, a few deep), then tries again; boxed in by walls, it stays put."""
+    flock = [m for m in _flock(state, cfg) if m is not None]
+    near = [m for m in (only or flock) if not m.moving()
+            and (m.pos[0] - src[0]) ** 2 + (m.pos[1] - src[1]) ** 2 <= reach * reach]
     moved = False
-    for mo in sorted([m for m in _flock(state, cfg) if m is not None and m.pos in near],
-                     key=lambda m: -(m.pos[0] * d[0] + m.pos[1] * d[1])):   # (the furthest ahead first)
-        moved = _roll(state, cfg, mo, d) or moved
+    for mo in sorted(near, key=lambda m: -((m.pos[0] - src[0]) ** 2 + (m.pos[1] - src[1]) ** 2)):
+        ways = _away(mo, src)
+        if any(_roll(state, cfg, mo, w, side=False) for w in ways[:1]) or                 any(_roll(state, cfg, mo, w, side=False) for w in ways[1:]):
+            moved = True
+            continue
+        if depth >= 4 or not ways:
+            continue
+        w = ways[0]
+        t = (mo.pos[0] + w[0], mo.pos[1] + w[1])
+        other = next((m for m in flock if m is not mo and m.pos == t and not m.moving()), None)
+        if other is not None and _flee(state, cfg, mo.pos, 1.5, depth + 1, [other]):
+            moved = True
+            for w in ways:
+                if _roll(state, cfg, mo, w, side=False):
+                    break
     return moved
 
 
@@ -142,14 +182,12 @@ def _yamper_step(state, cfg, rng):
         if not (x0 <= t[0] <= x1 and y0 <= t[1] <= y1):
             mo.facing = d
             continue
-        w = next((m for m in flock if m.pos == t), None)
-        if w is not None:   # (it barges into a Wooloo: the Wooloo rolls on)
-            mo.facing = d
-            if _roll(state, cfg, w, d):
-                _save(state, cfg)
-            continue
         if _free(state, mo, t):
             mo.step_to(t)
+        else:
+            mo.facing = d
+        if _flee(state, cfg, t if mo.pos == t else mo.pos, YAMPER_SCARE):   # (the Wooloo it runs at scatter)
+            _save(state, cfg)
 
 
 def _rest_yampers(state, cfg):
@@ -178,11 +216,14 @@ def _tick(state):
             del sink[k]
     if done(story):
         return
+    for mo in [m for m in _flock(state, cfg)] + [m for _y, m in _yampers(state, cfg)]:
+        if mo is not None and mo.t >= 1.0 and mo.frm != mo.pos:   # (arrived: the tile behind is free again)
+            mo.frm = mo.pos
     p = tuple(state.player)
     last = state.__dict__.get("_tf_last")
     state._tf_last = p
     if last is not None and p != last and abs(p[0] - last[0]) + abs(p[1] - last[1]) == 1:
-        if _herd(state, cfg, p, (p[0] - last[0], p[1] - last[1])):
+        if _flee(state, cfg, p):
             _save(state, cfg)
     _rest_yampers(state, cfg)
     busy = state._busy() if hasattr(state, "_busy") else False

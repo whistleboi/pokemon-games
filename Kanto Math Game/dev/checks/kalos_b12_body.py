@@ -30,7 +30,7 @@ story.starting_region = "KALOS"
 story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
 flags.update({"received_starter_kalos": True, "kalos_version": "X", "geosenge_flare_cleared": True, "lysandre_labs_cleared": True,
               "xy_tower_lit": True, "xy_kings_rock": True, "xy_az_crater": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 
 

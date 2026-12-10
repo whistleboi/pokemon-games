@@ -1,6 +1,6 @@
 """Galar's trainer classes and their 2D battle pictures (12-07, the region checklist's trainer battle portraits; Jordan picked
 2D fan-made Gen 8 sprites over renders of Shield's models): Pokemon Showdown's credited trainer sprites, saved as
-assets/sprites/trainers/sd_<name>.png by dev/builders/galar_portraits.py. galar.py's _class_portraits gives every trainer of
+assets/graphics/sprites/trainers/sd_<name>.png by dev/builders/galar_portraits.py. galar.py's _class_portraits gives every trainer of
 a class its class's picture.
 
 CLASSES: class -> (man's sprite, woman's sprite), Showdown's names; one serves both where there's one. Classes Showdown has no
@@ -58,7 +58,7 @@ MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", 
              "Peter", "Graham", "Ronald", "Jacob", "Logan", "Mathis"}
 
 
-# Each battle sprite's walking sheet on the maps (assets/dungeon_sprites.json "trainers_GALAR", written by
+# Each battle sprite's walking sheet on the maps (assets/data/dungeon_sprites.json "trainers_GALAR", written by
 # dev/builders/galar_portraits.py): Jordan's Sword / Shield sheets (gl_, dev/builders/galar_people.py) where he has one, else
 # Black 2's own class (Jordan 12-08: Gen 5 for every basic class Galar has no art for; before, the closest older-game
 # trainer class, Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the

@@ -22,7 +22,7 @@ A = os.path.join(ROOT, "assets")
 
 
 def load(name):
-    with open(os.path.join(A, name), encoding="utf-8") as f:
+    with open(os.path.join(A, "data", name), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -128,11 +128,11 @@ for k, v in UNOVA.items():   # (Unova's own file, merged the same way)
     elif k not in DATA:
         DATA[k] = v
 KALOS = load("kalos_area_data.json")
-ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "alola_area_data.json")) else {"STORY_PROGRESSION": {}}
+ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "data", "alola_area_data.json")) else {"STORY_PROGRESSION": {}}
 ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS", []))   # (the walkthrough shows Alola once its last batch is on the branch)
-HISUI = load("hisui_area_data.json") if os.path.exists(os.path.join(A, "hisui_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-02)
-GALAR = load("galar_area_data.json") if os.path.exists(os.path.join(A, "galar_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-06: the walked Galar)
-PALDEA = load("paldea_area_data.json") if os.path.exists(os.path.join(A, "paldea_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-08: the walked Paldea)
+HISUI = load("hisui_area_data.json") if os.path.exists(os.path.join(A, "data", "hisui_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-02)
+GALAR = load("galar_area_data.json") if os.path.exists(os.path.join(A, "data", "galar_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-06: the walked Galar)
+PALDEA = load("paldea_area_data.json") if os.path.exists(os.path.join(A, "data", "paldea_area_data.json")) else {"STORY_PROGRESSION": {}}   # (12-08: the walked Paldea)
 for k, v in list(KALOS.items()) + list(ALOLA.items()) + list(HISUI.items()) + list(GALAR.items()) + list(PALDEA.items()):   # (Kalos's, Alola's and Hisui's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
@@ -271,11 +271,11 @@ def item_sprite(key):
         return f"tm-{(TMS.get(key) or {}).get('type', 'normal').lower()}.png"
     if key.startswith("HM_"):
         f = "hm-" + key[3:].lower().replace("_", "-") + ".png"
-        return f if os.path.exists(os.path.join(A, "sprites", "items", f)) else "hm-disc.png"
+        return f if os.path.exists(os.path.join(A, "graphics", "sprites", "items", f)) else "hm-disc.png"
     f = key.lower().replace("_", "-") + ".png"
     alias = {"kings-rock.png": "kings-rock.png", "upgrade.png": "up-grade.png", "oaks-parcel.png": "oaks-parcel.png"}
     f = alias.get(f, f)
-    return f if os.path.exists(os.path.join(A, "sprites", "items", f)) else None
+    return f if os.path.exists(os.path.join(A, "graphics", "sprites", "items", f)) else None
 
 
 # ---------------------------------------------------------------- levels
@@ -720,7 +720,7 @@ def never_set(flags):
     if _FLAG_TEXT is None:
         import glob
         parts = []
-        for f in glob.glob("src/**/*.py", recursive=True) + glob.glob("assets/*.json"):
+        for f in glob.glob("src/**/*.py", recursive=True) + glob.glob("assets/data/*.json"):
             try:
                 parts.append(open(f, encoding="utf-8", errors="ignore").read())
             except OSError:

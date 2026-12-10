@@ -312,9 +312,9 @@ def _tf_reach(st):   # (the open tiles you can walk to from the entrance, the wa
 
 
 _goal = (33, 22)
-check(len(_fk) == 8 and len(_cf.get("fences", [])) == 4 and "galar_wooloo" in getattr(t, "_tickers", {})
+check(len(_fk) == 20 and len(_cf.get("fences", [])) == 4 and "galar_wooloo" in getattr(t, "_tickers", {})
       and not flags.get("gl_tf_fences") and _goal not in _tf_reach(t),
-      f"the field: 8 Wooloo, Shield's 4 bale walls, the goal shut off ({len(_fk)}, {len(_cf.get('fences', []))}, {flags.get('gl_tf_fences')})")
+      f"the field: 20 Wooloo, Shield's 4 bale walls, the goal shut off ({len(_fk)}, {len(_cf.get('fences', []))}, {flags.get('gl_tf_fences')})")
 _w0 = _fk[0]
 _wx, _wy = _w0.pos
 t.player = (_wx, _wy + 2); t.anim = 0; t._tf_last = tuple(t.player)

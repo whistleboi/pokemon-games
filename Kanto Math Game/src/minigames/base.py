@@ -7,7 +7,7 @@ end (WON: on to the Leader; LOST: TRY AGAIN, the same game, or LEAVE). Each game
 steps, draws its play area and takes taps and keys. Touch first: every game plays with taps alone;
 keys (arrows, space) work too.
 
-Pictures: the Pokemon are party icons (assets/sprites/icons/<dex>.png, two frames, from Pokemon
+Pictures: the Pokemon are party icons (assets/graphics/sprites/icons/<dex>.png, two frames, from Pokemon
 Journeys: dev/builders/import_party_icons.py); berries and balls are the Bag's item pictures.
 """
 import os
@@ -34,7 +34,7 @@ def icon_frames(game, pid, size=96):
     """The two frames of Pokemon pid's party icon at size x size (crisp), or its front sprite."""
     key = (pid, size)
     if key not in _icons:
-        path = os.path.join(game.assets.assets_dir or "", "sprites", "icons", f"{int(pid)}.png")
+        path = os.path.join(game.assets.assets_dir or "", "graphics", "sprites", "icons", f"{int(pid)}.png")
         frames = []
         try:
             sheet = pygame.image.load(path).convert_alpha()

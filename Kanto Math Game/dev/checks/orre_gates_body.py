@@ -43,7 +43,7 @@ def play(n=600):
 
 
 SP = g.loader.area_data["STORY_PROGRESSION"]
-TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 ORRE = sorted(k for k, v in SP.items() if isinstance(v, dict) and str(v.get("region", "")).upper() == "ORRE")
 
 # ------------------------------------------------------------------ what sets a flag

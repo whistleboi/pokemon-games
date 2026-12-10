@@ -5,8 +5,8 @@ its channel - unit_obj_brokenfence01 at y 234, 195 and 130, the taller brokenfen
 file_gates Fence_00..03) - each standing behind a blue Wooloo mat. Shield drops a wall once the flock is on its mat.
 Our first export baked the walls into the room's scene, so they could never open. This script:
   - exports the room's scene again (galar_import.room, as before) with the bale walls left out (swexport3d.UNIT_SKIP
-    plus "brokenfence") -> assets/sw_3d/G_TURFFIELD_GYM.npz;
-  - writes each wall model alone as a live-3D prop (live3d.prop: assets/b2_3d/prop_gl_tf_fence01.npz / 02.npz, its
+    plus "brokenfence") -> assets/3d/galar/G_TURFFIELD_GYM.npz;
+  - writes each wall model alone as a live-3D prop (live3d.prop: assets/3d/unova/prop_gl_tf_fence01.npz / 02.npz, its
     origin the model's own: the middle of its foot, in tiles - the room is 1 m a tile), with its own pictures from its
     pack bin/archive/field/model/unit_obj_brokenfence0N.gfpak.
 src/world/galar_wooloo.py stands a prop at each wall still shut (and sinks it as it opens).
@@ -47,7 +47,7 @@ def prop(name):
         res["c%d" % i] = np.repeat(np.concatenate(d["s"])[:, None], 3, 1).astype(np.float32)
     res["cam"] = np.array(swexport3d.CAMERA, np.float32)
     res["indoor"] = np.array(1)
-    out = os.path.join(GAME, "assets", "b2_3d", "prop_gl_tf_%s.npz" % name[-7:])
+    out = os.path.join(GAME, "assets", "3d", "unova", "prop_gl_tf_%s.npz" % name[-7:])
     np.savez_compressed(out, **plcompact.compact(res, smooth=True))
     a = np.concatenate([res[k] for k in res if k[:1] == "v"])
     print("wrote", out, len(a) // 3, "triangles; x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f" % (

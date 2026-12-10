@@ -2,8 +2,8 @@
 evolve..."): every Shadow form's following-Pokemon sheet, and the Mega battle sprites of the Shadow lines that Mega Evolve,
 in the Shadow purple (shadow_evolutions.shade: each pixel's brightness on the purple ramp the battle sprites use).
 
-    assets/dungeon/followers/<dex>_shadow.png (+ shiny/)     DungeonState._follower_img tries <species>_<form> first
-    assets/sprites/pokemon/mega/[back/][shiny/]<dex>_shadow_<mega form>.png    forms.apply_form's colour-variant picture
+    assets/graphics/dungeon/followers/<dex>_shadow.png (+ shiny/)     DungeonState._follower_img tries <species>_<form> first
+    assets/graphics/sprites/pokemon/mega/[back/][shiny/]<dex>_shadow_<mega form>.png    forms.apply_form's colour-variant picture
 
 Run from the game folder (again after shadow_lines.py adds forms):  python dev/builders/shadow_overworld.py"""
 import json
@@ -14,15 +14,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shadow_evolutions as SE  # noqa: E402
 import pygame  # noqa: E402
 
-FOLLOW = os.path.join("assets", "dungeon", "followers")
-MEGA = os.path.join("assets", "sprites", "pokemon", "mega")
+FOLLOW = os.path.join("assets", "graphics", "dungeon", "followers")
+MEGA = os.path.join("assets", "graphics", "sprites", "pokemon", "mega")
 
 
 def main():
     pygame.init()
     fm = json.load(open(SE.ORRE, encoding="utf-8"))["FORM_MAP"]
     dex = sorted({int(v["id"]) for v in fm.values() if v.get("form") == "shadow" and int(v["id"]) <= SE.MAX_DEX})
-    megas = json.load(open(os.path.join("assets", "mega_forms.json"), encoding="utf-8"))
+    megas = json.load(open(os.path.join("assets", "data", "mega_forms.json"), encoding="utf-8"))
     made = skipped = 0
     for d in dex:
         for sub in ("", "shiny"):

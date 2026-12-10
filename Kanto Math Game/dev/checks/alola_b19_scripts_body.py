@@ -21,7 +21,7 @@ story.starting_region = "ALOLA"
 
 _tf = json.load(open("dev/builders/town_maps/alola_townsfolk.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _all_maps(m, key):

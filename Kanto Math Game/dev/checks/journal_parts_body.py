@@ -1,7 +1,7 @@
 import json
 # The Journal marker in places whose parts don't join (Journal branch J7, 11-24; Jordan: "build part-level reach").
 #   bash dev/checks/run.sh journal_parts
-# assets/journal_parts.json (dev/builders/journal_parts_body.py: the walker's own reach, per HM that changes a place) tells
+# assets/data/journal_parts.json (dev/builders/journal_parts_body.py: the walker's own reach, per HM that changes a place) tells
 # the marker which ways out of a place join which; the planner then never sends you in by a part that can't lead on.
 import itertools
 from src.world import guide
@@ -175,7 +175,7 @@ check(_wg is not None and _wg != guide._GROUPS["table"]["PAST_TWIST_MOUNTAIN_MID
 _seasons._today = lambda: _dt.date(2026, 1, 15)
 story.story_flags["past_badge_freeze"] = story.story_flags["w1_dt_reshiram"] = True   # (w1_m10: back south to Relic Castle)
 story.tracked_mission = "w1_m10"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area, _came, _at, _went = "PAST_TWIST_MOUNTAIN_NORTH", "PAST_ICIRRUS_CITY", (60, 14), []
 for _i in range(24):
     story.current_area_key, story.last_area_key = _area, _came

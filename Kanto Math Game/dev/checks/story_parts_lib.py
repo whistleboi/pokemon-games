@@ -66,7 +66,7 @@ def settle(n=60):   # (unova_lib's, drawing only every 8th frame and the last - 
 
 
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
 
@@ -148,7 +148,7 @@ def _gs_fp(areas, n, events=()):
     h.update(_gs_se_code().encode())
     h.update(json.dumps([[k, dict.get(_gs_se.EVENTS, k)] for k in sorted(set(events), key=str)], sort_keys=True,
                         default=str).encode())
-    tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+    tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
     tm = tm.get("maps", tm)
     ad = g.loader.area_data.get("STORY_PROGRESSION", {})
     h.update(json.dumps([[k, tm.get(k), ad.get(k)] for k in areas], sort_keys=True, default=str).encode())

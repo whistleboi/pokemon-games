@@ -20,7 +20,7 @@ pooled = [s for a in SP.values() for s in a.get("shadow_pool", [])]
 check({str(s["id"]) for s in pooled} == set(shadows) | {"9432", "9435", "9438"} and len(pooled) == len(shadows) + 3,
       "every Shadow form is in a snag pool (and the three Kanto starters, at the Shadow Pokemon Lab)")
 import os
-missing = [k for k in shadows if not os.path.exists(f"assets/sprites/pokemon/{k}.png")]
+missing = [k for k in shadows if not os.path.exists(f"assets/graphics/sprites/pokemon/{k}.png")]
 check(not missing, f"every Shadow form has a sprite (missing {missing[:5]})")
 
 # Reverse stats: same total, Attack <-> Defense, Sp. Atk <-> Sp. Def.

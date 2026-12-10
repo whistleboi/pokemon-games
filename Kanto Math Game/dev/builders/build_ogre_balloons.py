@@ -1,8 +1,8 @@
 """Ogre Oustin's balloons from Scarlet itself (Jordan 12-09: "use the actual ogerpon balloon assets"): the game's own
 ogre balloon model, chara/model_ob/ob1010_onibaloon/ob1010_00.trmdl, drawn from the front with each of its four
 textures (its .trmmt's material sets: normal = obj_00, tex_00..02 = obj_00_00..02) into a sprite each:
-assets/ogre_oustin/balloon_<n>.png, n as the file orders them. Which mask each is (its colour) is read off the picture
-and written to assets/ogre_oustin/balloons.json ({"0": [r, g, b], ...}); the game matches them to its four colours.
+assets/graphics/ogre_oustin/balloon_<n>.png, n as the file orders them. Which mask each is (its colour) is read off the picture
+and written to assets/graphics/ogre_oustin/balloons.json ({"0": [r, g, b], ...}); the game matches them to its four colours.
 
 Needs Jordan's Scarlet files and kanto_handoff/paldea_rom_tools (svpak, svmodel). Run from the game folder:
     python dev/builders/build_ogre_balloons.py"""
@@ -98,7 +98,7 @@ def draw(model, alb, ao, turn=TURN):
 def main():
     model = svmodel.load(DIR + "ob1010_00.trmdl")
     ao = tex("ob1010_00_obj_00_ao.bntx")
-    out = os.path.join("assets", "ogre_oustin")
+    out = os.path.join("assets", "graphics", "ogre_oustin")
     os.makedirs(out, exist_ok=True)
     cols = {}
     for i, name in enumerate(ALBEDO):

@@ -20,7 +20,7 @@ g.dungeon_routes = True
 g.walk_towns = True
 _AD = g.loader.area_data
 _P = _AD["STORY_PROGRESSION"]
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _TM = _TM.get("maps", _TM)
 
 

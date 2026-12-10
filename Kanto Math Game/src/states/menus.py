@@ -15,7 +15,7 @@ from src.pokemon.data import Pokemon
 
 # [REF-0019: Main Menu System]
 class MainMenuState(GameState):
-    """The title screen (redesign): Pokemon Journeys' title scenes (assets/titles) drifting behind and
+    """The title screen (redesign): Pokemon Journeys' title scenes (assets/graphics/titles) drifting behind and
     fading one into the next, the logo, a Pokemon showcase that changes every few seconds, and
     NEW GAME / LOAD GAME / QUIT."""
 
@@ -64,8 +64,8 @@ class MainMenuState(GameState):
         return pygame.transform.smoothscale(img, (int(img.get_width() * k), int(img.get_height() * k)))
 
     def _load_scenes(self):
-        """Pokemon Journeys' title scenes (assets/titles/credits*.png), starting from a random one."""
-        folder = os.path.join(self.game.assets.assets_dir or "", "titles")
+        """Pokemon Journeys' title scenes (assets/graphics/titles/credits*.png), starting from a random one."""
+        folder = os.path.join(self.game.assets.assets_dir or "", "graphics", "titles")
         if not os.path.isdir(folder):
             return []
         out = []
@@ -813,10 +813,10 @@ class StarterSelectionState(GameState):
         threading.Thread(target=self.load_starters, daemon=True).start()
 
     def _build_room(self, room):
-        """The professor's room as the backdrop: its ground and top pictures (assets/tiles), the professor standing behind
+        """The professor's room as the backdrop: its ground and top pictures (assets/graphics/tiles), the professor standing behind
         the table (a walking sheet's first frame), cropped round the table ("crop": x, y, w, h in the picture's pixels)
         and blown up to the screen in whole pixels; the Poke Balls' places ("balls": centres, picture pixels)."""
-        tiles = os.path.join(self.game.assets.assets_dir, "tiles")
+        tiles = os.path.join(self.game.assets.assets_dir, "graphics", "tiles")
         pic = pygame.image.load(os.path.join(tiles, *room["ground"].split("/"))).convert_alpha()
         host = room.get("host")
         if host:

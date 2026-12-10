@@ -1,7 +1,7 @@
 """Where a walking sheet is on disk (Sprites branch, 12-09; kanto_handoff/ROADMAP_SPRITES.md Part 3a).
 
 Every sheet is named by its bare file name everywhere (dungeon_sprites.json, town_maps.json, the code): "b2_c10.png".
-char_sheet(where, name) finds it in assets/dungeon/characters/ or in any folder under it, so sheets can be sorted into
+char_sheet(where, name) finds it in assets/graphics/dungeon/characters/ or in any folder under it, so sheets can be sorted into
 folders (shared/, one per region) without changing a single name. Names must stay unique across those folders.
 
 - A sheet straight in characters/ is found first, without looking further (today every sheet is there).
@@ -21,7 +21,7 @@ def char_dir(where):
     """The characters folder for the game, its assets, or an assets folder."""
     assets = getattr(where, "assets", where)
     assets = getattr(assets, "assets_dir", assets)
-    return os.path.join(assets if isinstance(assets, str) and assets else "assets", "dungeon", "characters")
+    return os.path.join(assets if isinstance(assets, str) and assets else "assets", "graphics", "dungeon", "characters")
 
 
 def _scan(root):
@@ -62,6 +62,6 @@ def char_at(folder, name):
     (char_sheet). For the dev builders and checks, which kept a characters-folder variable: reading or rewriting a sheet
     finds it where it is; a new sheet is written straight in characters/ (Sprites branch, 12-09)."""
     full = os.path.abspath(folder)
-    if os.path.normcase(full).endswith(os.path.normcase(os.path.join("dungeon", "characters"))):
-        return char_sheet(os.path.dirname(os.path.dirname(full)), name)
+    if os.path.normcase(full).endswith(os.path.normcase(os.path.join("graphics", "dungeon", "characters"))):
+        return char_sheet(os.path.dirname(os.path.dirname(os.path.dirname(full))), name)   # (assets/graphics/dungeon/characters)
     return os.path.join(folder, name)

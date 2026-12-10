@@ -97,10 +97,10 @@ def turn(b, pick, frames=900):
 
 # ------------------------------------------------------------------ every move a Pokemon can know
 U = set()
-for _sid, _ls in json.load(open("assets/pokemon_levels.json", encoding="utf-8")).get("learnsets", {}).items():
+for _sid, _ls in json.load(open("assets/data/pokemon_levels.json", encoding="utf-8")).get("learnsets", {}).items():
     U.update(m for _l, m in _ls)
-U |= set(json.load(open("assets/tm_learners.json", encoding="utf-8")))
-for _f in glob.glob("assets/*.json"):
+U |= set(json.load(open("assets/data/tm_learners.json", encoding="utf-8")))
+for _f in glob.glob("assets/data/*.json"):
     _raw = open(_f, encoding="utf-8").read()
     U.update(re.findall(r'"tutor": *\{"move": *"([A-Z0-9-]+)"', _raw))
     for _blk in re.findall(r'"movesets": *\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}', _raw):
@@ -921,7 +921,7 @@ check(d0["type"] == "NORMAL" and d0["target"] == "selected-pokemon" and d1["type
       "Tera Starstorm: Normal, one target; from Stellar Terapagos (its own types kept) Stellar, every foe, hits a Ghost")
 
 # Flame Orb and Toxic Orb: where the games give them (in the regions this game has)
-_d = {r: json.load(open(f"assets/{r}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"] for r in ("unova", "alola", "galar", "paldea")}
+_d = {r: json.load(open(f"assets/data/{r}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"] for r in ("unova", "alola", "galar", "paldea")}
 
 
 def gifts(area, region):
@@ -935,11 +935,11 @@ def gifts(area, region):
 
 
 import json as _json   # (Unova's Reversal Mountain is walked: its Orbs are item balls, Black 2's Toxic Orb, White 2's Flame Orb; 11-24)
-_rmi = _json.load(open("assets/town_maps.json", encoding="utf-8"))["REVERSAL_MOUNTAIN_INSIDE"]
+_rmi = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["REVERSAL_MOUNTAIN_INSIDE"]
 _rm_balls = [o for m in [_rmi] + [sm["map"] for sm in _rmi.get("story_maps") or []] for r in (m.get("rooms") or {}).values()
              for p in r.get("people") or [] for o in (p if isinstance(p, list) else [p])
              if isinstance(o, dict) and set(((o.get("event") or {}).get("gift_item") or {})) & {"FLAME_ORB", "TOXIC_ORB"}]
-_wyn = _json.load(open("assets/town_maps.json", encoding="utf-8"))["WYNDON"]   # (Galar's: the walked stadium lobby's ball, 12-07)
+_wyn = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["WYNDON"]   # (Galar's: the walked stadium lobby's ball, 12-07)
 _wy_balls = {k for r in (_wyn.get("rooms") or {}).values() for p in r.get("people") or [] for o in (p if isinstance(p, list) else [p])
              if isinstance(o, dict) for k in ((o.get("event") or {}).get("gift_item") or {})}
 check({"FLAME_ORB", "TOXIC_ORB"} <= {k for o in _rm_balls for k in o["event"]["gift_item"]} and "FLAME_ORB" in gifts("ULAULA_MEADOW", "alola")
@@ -960,7 +960,7 @@ def _opts_in(m):   # (12-09: Kitakami is walked - the masks are Grandpa's, at Ki
             yield from _opts_in(v)
 
 
-_mossui = _json.load(open("assets/town_maps.json", encoding="utf-8"))["MOSSUI_TOWN"]
+_mossui = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["MOSSUI_TOWN"]
 _masks = [o for o in _opts_in(_mossui) if {"WELLSPRING_MASK", "HEARTHFLAME_MASK", "CORNERSTONE_MASK"} <= set((o["event"].get("gift_item") or {}))]
 check(len(_masks) == 1 and "pd_kt_ogerpon" in (_masks[0].get("condition") or []),
       f"Ogerpon's three masks: given in Mossui Town once Ogerpon is met ({[o.get('condition') for o in _masks]})")

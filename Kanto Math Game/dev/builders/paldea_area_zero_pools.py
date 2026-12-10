@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 PAGE = "Area Zero - Bulbapedia, the community-driven Pokémon encyclopedia.html"
 SRC = next(p for p in (os.path.join(GAME, *[".."] * k, "sources", "paldea", PAGE) for k in (1, 2, 5, 6)) if os.path.exists(p))
-DATA = os.path.join(GAME, "assets", "paldea_area_data.json")
+DATA = os.path.join(GAME, "assets", "data", "paldea_area_data.json")
 PARTS = {"UPPER": ["Upper Field"], "LOWER": ["Lower Field", "Small Cave", "Station No. 3 Cave", "Waterfall Cave", "Grassy Cave"],
          "DEPTHS": ["Depths"]}
 
@@ -61,7 +61,7 @@ def rows(seg, names):
 def main():
     page = open(SRC, encoding="utf-8", errors="ignore").read()
     sec = sections(page)
-    names = {v.replace("-", " "): int(k) for k, v in json.load(open(os.path.join(GAME, "assets", "pokemon_names.json"), encoding="utf-8")).items()}
+    names = {v.replace("-", " "): int(k) for k, v in json.load(open(os.path.join(GAME, "assets", "data", "pokemon_names.json"), encoding="utf-8")).items()}
     names.update({"flabébé": 669, "kommo o": 784})
     for k, v in list(names.items()):   # (lycanroc-midday: "lycanroc")
         names.setdefault(k.split()[0], v)

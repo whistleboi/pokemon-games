@@ -19,7 +19,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.player_character = "red"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 import importlib.util as _u
 _spec = _u.spec_from_file_location("firered", "dev/builders/town_maps/firered.py")
@@ -686,7 +686,7 @@ story.story_flags.pop("beat_champion", None)
 # Bill: a Clefairy by his machine till you've helped him, then himself
 story.story_flags.pop("got_ss_ticket_bill", None)
 bh = open_map("BILLS_HOUSE", "KANTO_ROUTE_25")
-_sm = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+_sm = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 check({o.get("text") for o in bh._people().values()} == {"Talk to Bill"} and _sm.get("BILLS_HOUSE:Talk to Bill", {}).get("sheet") == "fr_113.png",
       f"Bill's Sea Cottage: Bill is a Clefairy ({[o.get('text') for o in bh._people().values()]})")
 story.story_flags["got_ss_ticket_bill"] = True
@@ -1846,7 +1846,7 @@ for _k, _v in _jinv.items():
 # on FireRed's own spots; Copycat's Mimic for a Poke Doll (Celadon 4F sells it), Silph 2F's Thunder Wave, Mt. Ember's Explosion
 from src.states.overworld import _run_story_event as _rseT
 from src.pokemon import moves as _mvT
-_tmT = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmT = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _saidT = []
 _stT = type("S", (), {"game": g, "show_message": lambda self, l, callback=None: (_saidT.extend(l), callback and callback())})()
 def _atT(key, part, name):

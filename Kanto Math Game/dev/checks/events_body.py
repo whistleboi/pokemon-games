@@ -28,9 +28,9 @@ for area, a in prog.items():
                 walk(v)
     walk(a)
 import json as _json, re as _re   # (a story scene on a walked map runs its event too: "then": "event:<key>", Johto's opening, Oak's Potions)
-_scene_events = set(_re.findall(r'"then": "event:([a-z0-9_]+)"', open("assets/town_maps.json", encoding="utf-8").read()))
-_scene_events |= set(_re.findall(r'"event": "([a-z0-9_]+)"', open("assets/town_maps.json", encoding="utf-8").read()))   # (a walked map's person who runs a named event: Kalos's Poke Ball Factory, 11-30)
-_scene_events |= set(_re.findall(r'"_from_event": "([a-z0-9_]+)"', open("assets/town_maps.json", encoding="utf-8").read()))   # (a person whose event is a named one's data, copied in: Galar's builder, 12-06)
+_scene_events = set(_re.findall(r'"then": "event:([a-z0-9_]+)"', open("assets/data/town_maps.json", encoding="utf-8").read()))
+_scene_events |= set(_re.findall(r'"event": "([a-z0-9_]+)"', open("assets/data/town_maps.json", encoding="utf-8").read()))   # (a walked map's person who runs a named event: Kalos's Poke Ball Factory, 11-30)
+_scene_events |= set(_re.findall(r'"_from_event": "([a-z0-9_]+)"', open("assets/data/town_maps.json", encoding="utf-8").read()))   # (a person whose event is a named one's data, copied in: Galar's builder, 12-06)
 from src.world import mystery_dungeon as _md   # (and the scenes laid over the maps in code: the Giant Volcano's walk)
 _scene_events |= set(_re.findall(r'"then": "event:([a-z0-9_]+)"', _json.dumps(_md.CAST)))
 # (events parked until the batch that walks their place, by Jordan: Black and White's Cheren at Victory Road waits for

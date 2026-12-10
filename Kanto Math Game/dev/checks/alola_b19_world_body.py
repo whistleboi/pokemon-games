@@ -17,7 +17,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GEO = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 from src.world import alola_side as _as
 from src.states.systems.pick_list import PickListState
@@ -297,8 +297,8 @@ check(not any(t in ("SECLUDED_SHORE", "ULTRA_SPACE") for a in _sp.values() if is
 def _fold_a5_finder():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

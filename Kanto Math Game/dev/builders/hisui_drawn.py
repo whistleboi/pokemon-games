@@ -9,7 +9,7 @@ sources/hisui/drawn/g5_<who>.png; the scripts that made them, outside git, are i
 These replace the older stand-ins: the generic villager / Security Corps sheets for the requests' people, and the
 recoloured wardens and Miss Fortune sisters (hisui_wardens.py, hisui_portraits.py, hisui_zisu.py). Run last by
 dev/builders/hisui_people.py, after hisui_gemini.py, so these win. Who uses which sheet: the "figures" entries of
-assets/dungeon_sprites.json ("AREA:Name": {"sheet": "hi_<who>.png"}).
+assets/data/dungeon_sprites.json ("AREA:Name": {"sheet": "hi_<who>.png"}).
 
     python dev/builders/hisui_drawn.py
 """
@@ -22,7 +22,7 @@ GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.append(GAME)
 from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/)
 
-CH = os.path.join(GAME, "assets", "dungeon", "characters")
+CH = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
 
 # who -> the Black 2 sheet it was repainted from ("from:<who>" = made from another drawn sheet)
 WHO = {

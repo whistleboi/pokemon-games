@@ -1,7 +1,7 @@
 """FireRed's Trainer Tower on Seven Island (11-23, Kanto K2; Jordan: "Full tower, FireRed's", levels "FireRed's exactly",
 "Clock on screen + record"). The maps: area TRAINER_TOWER (kanto_rom_tools/k_batch37.py): the lobby (floor 0), 1F-8F
 (floors 1-8) and the roof (floor 9); its "story_maps" swap in the climb the receptionist signs you up for.
-The trainers: assets/trainer_tower.json (FireRed's built-in sets: kanto_rom_tools/tt/tt_parse.py from pokefirered's
+The trainers: assets/data/trainer_tower.json (FireRed's built-in sets: kanto_rom_tools/tt/tt_parse.py from pokefirered's
 src/trainer_tower_sets.c).
 
 FireRed's rules, kept:
@@ -37,7 +37,7 @@ _DATA = None
 def data():
     global _DATA
     if _DATA is None:
-        _DATA = json.load(open(os.path.join("assets", "trainer_tower.json"), encoding="utf-8"))
+        _DATA = json.load(open(os.path.join("assets", "data", "trainer_tower.json"), encoding="utf-8"))
     return _DATA
 
 

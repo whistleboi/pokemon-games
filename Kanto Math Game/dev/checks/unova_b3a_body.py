@@ -185,7 +185,7 @@ story.story_flags["unova_version"] = "BLACK_2"
 story.starting_region = "UNOVA"
 story.badges["UNOVA"] = ["BASIC", "TOXIC"]
 story.money = max(getattr(story, "money", 0), 5000)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _c = _tm["CASTELIA_CITY"]
 
 print("1) Castelia from Black 2's own layouts")
@@ -350,7 +350,7 @@ d = route("CASTELIA_EMPTY_LOT", "CASTELIA_SEWERS", (8, 14, (0, -1)))
 check(isinstance(d, _DS) and _tm["CASTELIA_EMPTY_LOT"].get("dark_grass"), "the Empty Lot: its park, tall and dark grass")
 shot("10_empty_lot")
 from src.world import wild_tables as _wt
-_sp = json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_sp = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 check(_wt.has(_sp["CASTELIA_SEWERS"], "grass") and _wt.has(_sp["CASTELIA_EMPTY_LOT"], "dark"), "wild tables from Black 2's file")
 for k, mid, off in (("b2_thumb_scene", "b2_m16", ("b2_sewers_done",)), ("b2_sewers_done", "b2_m17", ())):
     saved = {x: flags.pop(x, None) for x in off}

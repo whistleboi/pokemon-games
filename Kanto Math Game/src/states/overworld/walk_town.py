@@ -85,9 +85,9 @@ def held_pointer():
 
 
 def custom(game):
-    """Our own maps (assets/town_maps.json, dev/builders/build_town_maps.py): towns and routes."""
+    """Our own maps (assets/data/town_maps.json, dev/builders/build_town_maps.py): towns and routes."""
     if "all" not in _CUSTOM:
-        path = os.path.join(game.assets.assets_dir or "assets", "town_maps.json")
+        path = os.path.join(game.assets.assets_dir or "assets", "data", "town_maps.json")
         try:
             with open(path, encoding="utf-8") as f:
                 _CUSTOM["all"] = json.load(f)
@@ -2761,7 +2761,7 @@ class WalkTownState(TownWalkUps, CityState):
         screen.set_clip(None)
 
     # ---------------------------------------------------------------- the live 3D camera (Jordan 11-20: Castelia, "Live 3D camera")
-    # Where a place has Black 2's models exported (assets/b2_3d/<zone>.npz: kanto_handoff/unova_map_tools/export3d.py) and the
+    # Where a place has Black 2's models exported (assets/3d/unova/<zone>.npz: kanto_handoff/unova_map_tools/export3d.py) and the
     # card can draw them (src/dungeon/live3d.py), the map is drawn every frame from Black 2's own camera for it, following
     # you: perspective, buildings turning as you pass, the avenue's camera swinging round its centre. People are drawn into
     # the same scene. The DS regions are 3D only (Jordan 11-24; their flat pictures are gone): headless (the checks), with no
@@ -2789,7 +2789,7 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_live_key", None) == key:
             return self._live_got
         self._live_key, self._live_got = key, None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
               # (em: an Emerald place with an Omega Ruby scene, 12-06 Hoenn pilot; pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
             return None
         try:   # (any trouble with the card or its libraries: the baked picture, never a crash)

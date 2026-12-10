@@ -23,8 +23,8 @@ flags["unova_version"] = "BLACK_2"; story.starting_region = "UNOVA"
 for a in ("DRIFTVEIL_CITY", "DRIFTVEIL_DRAWBRIDGE", "UNOVA_ROUTE_5"):
     flags["visited_" + a] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 
@@ -79,7 +79,7 @@ gym = SP["DRIFTVEIL_CITY"]["gym"]["leader"]
 check(gym["team"] == [552, 28, 530] and gym["levels"] == [31, 31, 33] and gym["rewards"].get("TM028") == 1
       and gym["victory_flag"] == "b2_quake_badge" and gym["sprite"] == "b2_clay.png",
       "Clay: Black 2's team (Krokorok, Sandslash, Excadrill Lv 31-33), his own picture, TM78 Bulldoze (our TM028)")
-check(os.path.isfile("assets/sprites/trainers/b2_clay.png") and os.path.isfile("assets/sprites/trainers/b2_veteran_f.png"),
+check(os.path.isfile("assets/graphics/sprites/trainers/b2_clay.png") and os.path.isfile("assets/graphics/sprites/trainers/b2_veteran_f.png"),
       "Clay's battle picture (a/0/7/1 slot 99; the Veterans are 69 / 70 now)")
 
 print("2) the bridge: west from Route 5, over the drawbridge, into Driftveil")
@@ -238,7 +238,7 @@ print("9) the Journal")
 missions = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
 check(all(k in missions for k in ("b2_m26", "b2_m27", "b2_m28")) and missions["b2_m27"]["completed_badge"] == "QUAKE",
       "the Journal follows Driftveil's story (Team Plasma, the mine, the World Tournament)")
-blob = json.dumps(json.load(open("assets/music/unova/music.json", encoding="utf-8")))
+blob = json.dumps(json.load(open("assets/audio/music/unova/music.json", encoding="utf-8")))
 check("DRIFTVEIL_CITY" in blob and "DRIFTVEIL_DRAWBRIDGE" in blob, "Driftveil's and the bridge's own music")
 
 for f in fails:

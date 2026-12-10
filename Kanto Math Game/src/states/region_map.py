@@ -1,8 +1,8 @@
 # [REF-0080: Region map and Fly]
 """The Town Map and Fly on the region's map (Jordan): each region's own town map from Pokemon
-Journeys (assets/region_maps/, dev/builders/build_region_maps.py), with its towns on their squares;
-a region without one (Paldea) is its part of the world map (assets/world_map 2.png), towns where
-assets/map_points.json puts them (dev/builders/build_map_points.py).
+Journeys (assets/graphics/region_maps/, dev/builders/build_region_maps.py), with its towns on their squares;
+a region without one (Paldea) is its part of the world map (assets/graphics/region_maps/world_map.png), towns where
+assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
@@ -21,10 +21,10 @@ _IMAGES = {}  # the region maps, loaded once
 
 
 def map_data(game):
-    """assets/map_points.json, loaded once."""
+    """assets/data/map_points.json, loaded once."""
     if "d" not in _DATA:
         try:
-            with open(os.path.join(game.assets.assets_dir, "map_points.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "map_points.json"), encoding="utf-8") as f:
                 _DATA["d"] = json.load(f)
         except OSError:
             _DATA["d"] = {"views": {}, "points": {}, "sub_views": {}}
@@ -69,7 +69,7 @@ class RegionMapState(GameState):
         self.hover = None
         self.frame = 0
         try:
-            self.world = pygame.image.load(os.path.join(game.assets.assets_dir, data.get("map", "world_map 2.png"))).convert()
+            self.world = pygame.image.load(os.path.join(game.assets.assets_dir, data.get("map", "graphics/region_maps/world_map.png"))).convert()
         except (pygame.error, FileNotFoundError):
             self.world = None
         from src.world import guide

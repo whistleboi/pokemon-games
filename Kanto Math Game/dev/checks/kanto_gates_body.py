@@ -554,7 +554,7 @@ def g_hideout_door():
     f = r.run.floor
     side("hideout_b4f_door", "after", flood_floor(f, start, [boss]), f"both guards beaten: the door open, a walk from the elevator {start} to Giovanni {boss}", "flood")
     _pic = _tm["ROCKET_HIDEOUT"]["floors"][3]["roofs"]["_picture"]
-    side("hideout_b4f_door", "picture", (_pic.get("until") or {}).get("flag") == "hideout_b4f_door_open" and _os.path.exists(_os.path.join("assets", "tiles", _pic["until"]["f"])),
+    side("hideout_b4f_door", "picture", (_pic.get("until") or {}).get("flag") == "hideout_b4f_door_open" and _os.path.exists(_os.path.join("assets", "graphics", "tiles", _pic["until"]["f"])),
          f"the floor is drawn with FireRed's shut door till then ({_pic.get('until')})", "data")
     story.defeated_trainers.pop("ROCKET_HIDEOUT", None)
     at("scope", flags=["got_lift_key", "hideout_giovanni_defeated"])

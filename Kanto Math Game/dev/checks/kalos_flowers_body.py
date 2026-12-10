@@ -35,8 +35,8 @@ for (sid, colour), fid in sorted(ids.items()):
     names = follower_names(g, p)
     sheet = "%d_%s" % (sid, colour)
     check(str(getattr(p, "form", "")) == colour
-          and os.path.isfile("assets/sprites/pokemon/%d.png" % fid) and sheet in names
-          and os.path.isfile("assets/dungeon/followers/%s.png" % sheet),
+          and os.path.isfile("assets/graphics/sprites/pokemon/%d.png" % fid) and sheet in names
+          and os.path.isfile("assets/graphics/dungeon/followers/%s.png" % sheet),
           f"{fid}: {p.display_name} (form {getattr(p, 'form', None)}), sheet {names[:2]}")
 
 print("3) a colour evolves into its own colour (a Kalos game: its species are Kalos's - and Lumiose City's 1-870 dex no longer claims them)")

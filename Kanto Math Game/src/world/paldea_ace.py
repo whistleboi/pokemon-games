@@ -7,7 +7,7 @@ Bulbapedia ("Academy Ace Tournament"): once Geeta's Gym Inspections are done (al
 before each battle. After that you may enter again at the front desk: rounds 1-3 drawn from Arven, Penny, Jacq, Dendra,
 Saguaro, Salvatore, Tyme, Miriam and Raifort, the final from Nemona, Geeta, Hassel and Clavell. A loss ends the run (no
 whiting out). Prizes: the first win the Sporty Cap and the Paldea Champion Ribbon (we have neither: SKIPPED_TO_VERIFY,
-said only), each later win one item from Bulbapedia's list. Teams: Scarlet's own (assets/paldea_postgame.json;
+said only), each later win one item from Bulbapedia's list. Teams: Scarlet's own (assets/data/paldea_postgame.json;
 dev/builders/paldea_postgame.py). Flags: pd_ace_run (the run now), pd_ace_won (the first tournament won), pd_ace_wins."""
 import json
 import os
@@ -29,7 +29,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "paldea_postgame.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "paldea_postgame.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

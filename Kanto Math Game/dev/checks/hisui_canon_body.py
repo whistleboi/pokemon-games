@@ -17,7 +17,7 @@ def check(c, m):
 
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 FORMS = A.get("FORM_MAP", {})
 _here = os.path.abspath(".")
 TR = None
@@ -93,7 +93,7 @@ for key, (sid, lv, balm) in want.items():
     b = (P.get(key) or {}).get("area_boss") or {}
     check(b.get("id") == sid and b.get("level") == lv and (b.get("noble") or {}).get("balm") == balm,
           f"{key}: {b.get('name')} Lv. {b.get('level')} with {(b.get('noble') or {}).get('balm')}")
-_hd = json.load(open("assets/hisui_area_data.json", encoding="utf-8"))   # (12-03, the encyclopedia's #2-#4)
+_hd = json.load(open("assets/data/hisui_area_data.json", encoding="utf-8"))   # (12-03, the encyclopedia's #2-#4)
 _surf = {k: v for k, v in _hd.items() if k.endswith("_SURF_PERCENTAGES")}
 check(not any(x in v for v in _surf.values() for x in ("425", "426", "627", "628")),
       "no flyer (Drifloon, Drifblim, Rufflet, Braviary) met by surfing - they hover over the water")

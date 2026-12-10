@@ -62,7 +62,7 @@ if not live3d.available(g):
     print(f"##### {len(fails)} failures")
     raise SystemExit
 for z in (28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40):
-    check(live3d.has_scene(g, z), f"zone {z}: its 3D scene is in assets/b2_3d")
+    check(live3d.has_scene(g, z), f"zone {z}: its 3D scene is in assets/3d/unova")
 sc = live3d.scene(g, 31)
 check(sc is not None and len(sc.parts) > 20 and sc.cam is not None and abs(float(sc.cam[0]) - 38.0) < 0.5,
       f"Gym Street: its models and Black 2's camera 8 (38 degrees) ({None if sc is None else [round(float(v), 1) for v in sc.cam]})")
@@ -225,7 +225,7 @@ for _room in ("mode_street", "castelia_street", "narrow_street", "gym_street", "
 
 # 11-21 (Jordan: "camera angles inside of buildings"): every Castelia room drawn from Black 2's own interior camera
 import json as _json
-_cm = _json.load(open("assets/town_maps.json", encoding="utf-8"))["CASTELIA_CITY"]["rooms"]
+_cm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["CASTELIA_CITY"]["rooms"]
 _flat = []
 for _room, _r in _cm.items():
     if not str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "").startswith("b2_ground/"):
@@ -255,18 +255,18 @@ t = g.current_state
 check(t.room == "center" and t._reaches_out(tuple(t.player)), f"a spot saved shut in behind the Mart counter: back at the Center's door ({t.player})")
 
 # 11-30: every walked Unova place - today's and two years ago's, any zone number (the check below skips zones under 427) - has
-#  its zone's live 3D scene (export3d.py: b2_3d / w1_3d). Batches 12c and 13 had left 60 out, drawn flat.
+#  its zone's live 3D scene (export3d.py: 3d/unova / 3d/unova_past). Batches 12c and 13 had left 60 out, drawn flat.
 import re as _re3
-_all_unova = set(_json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_all_unova = set(_json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 _NOT_YET_3D = {}   # (11-30: Route 18 was here till its slopes were read: the map's "slopes")
 _need = []
-for _area, _m in _json.load(open("assets/town_maps.json", encoding="utf-8")).items():
+for _area, _m in _json.load(open("assets/data/town_maps.json", encoding="utf-8")).items():
     if not isinstance(_m, dict) or not (_area.startswith("PAST_") or _area in _all_unova):
         continue
     for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
         _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
         _mm = _re3.match(r"(b2|w1)_ground/(\d+)\.png$", _f)
-        if _mm and _mm.group(1) + ":" + _mm.group(2) not in _NOT_YET_3D and not os.path.isfile(os.path.join("assets", _mm.group(1) + "_3d", _mm.group(2) + ".npz")):
+        if _mm and _mm.group(1) + ":" + _mm.group(2) not in _NOT_YET_3D and not os.path.isfile(os.path.join(live3d.scene_dir("assets", _mm.group(1)), _mm.group(2) + ".npz")):
             _need.append(_area + ("/" + _rn if _rn else "") + ":" + _mm.group(2))
 check(not _need, f"every walked Unova place has its zone's live 3D scene, today's and the past's ({len(_need)}: {_need[:6]})")
 
@@ -297,7 +297,7 @@ def place(area, room=None, at=None):
     return g.current_state
 
 
-_all = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_all = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 import time as _time
 
 
@@ -524,7 +524,7 @@ _pier = [(z, k) for z in (36, 37, 38) for k, _t, _v in live3d.scene(g, z).parts 
 check(not _pier, f"the piers on the sea have no paving sheet over the sea ({_pier[:3]})")
 check(any(k == 3 for k, _t, _v in live3d.scene(g, 38).parts), "Prime Pier's cloud layer is drawn see-through (a light sheet)")
 from src.states.overworld.walk_town import important_person as _imp
-_balls = [o for o in (json.load(open("assets/town_maps.json", encoding="utf-8"))["CASTELIA_CITY"]["rooms"]["prime_pier"]["people"])
+_balls = [o for o in (json.load(open("assets/data/town_maps.json", encoding="utf-8"))["CASTELIA_CITY"]["rooms"]["prime_pier"]["people"])
           if isinstance(o, dict) and str(o.get("_look", "")).endswith("item_ball.png")]
 check(_balls and not any(_imp(o) for o in _balls), "an item ball on the ground has no name tag")
 # the cocoon ride in the live view: the silk winds round you going in (Burgh's Gym)
@@ -540,7 +540,7 @@ check(t._live() and _silk and all(_silk), f"the cocoon ride's silk is drawn in t
 
 # (12-07, Jordan via the hub: "add their sky and clouds" - Black 2's own sky behind the live view: its open-field battle
 #  dome's batt_sky01 by the dome's own rings, and its towns' cloud pieces (Castelia's, Black City's...) in a ring, baked to
-#  assets/b2_3d/_sky.png by kanto_handoff/unova_map_tools/b2sky.py; the past (assets/w1_3d) gets Pokemon White's own)
+#  assets/3d/unova/_sky.png by kanto_handoff/unova_map_tools/b2sky.py; the past (assets/3d/unova_past) gets Pokemon White's own)
 import os as _oss
 _skys = {}
 for _kind, _z in (("b2", 427), ("w1", 389)):   # (Aspertia City; the past's Nuvema Town)
@@ -552,7 +552,7 @@ for _kind, _z in (("b2", 427), ("w1", 389)):   # (Aspertia City; the past's Nuve
     _flat = _s.render((96, 64), _cam, backdrop=False)
     _fl = [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
     _skys[_kind] = _s.sky_pic
-    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == _kind + "_3d" and len(_blue) > 20
+    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == live3d.REGION_3D[_kind] and len(_blue) > 20
           and (150, 190, 235) not in _px and (150, 190, 235) in _fl,
           f"{_kind}: the game's own sky picture behind the live view ({len(_blue)} / {len(_px)} sky blue), the flat colour with backdrop=False")
 from PIL import Image as _PI

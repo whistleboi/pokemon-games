@@ -82,7 +82,7 @@ class PokemonLoader:
     # base Pokemon's picture for these). Own Tempo Rockruff and Burn Drive Genesect look like the
     # base in the games too.
     FORM_ART = {6001: "718_10.png", 6002: "718_full.png", 7001: "800_dusk.png", 7002: "800_dawn.png",
-                7004: "746.png", 7041: "741_pompom.png", 7042: "741_pau.png", 7043: "741_sensu.png", 7044: "745_midnight.png", 7045: "25_original_cap.png", 7046: "25_hoenn_cap.png", 7047: "25_sinnoh_cap.png", 7048: "25_unova_cap.png", 7049: "25_kalos_cap.png", 7050: "25_alola_cap.png", 7051: "25_partner_cap.png", 8005: "892_rapid_strike.png", 8006: "898_ice.png", 8007: "898_ghost.png"}
+                7004: "746.png", 7041: "741_pompom.png", 7042: "741_pau.png", 7043: "741_sensu.png", 7044: "745_midnight.png", 7045: "25_original_cap.png", 7046: "25_hoenn_cap.png", 7047: "25_sinnoh_cap.png", 7048: "25_unova_cap.png", 7049: "25_kalos_cap.png", 7050: "25_alola_cap.png", 7051: "25_partner_cap.png", 8005: "892_rapid_strike.png", 8006: "898_ice.png", 8007: "898_ghost.png", 8008: "25_world_cap.png"}
 
     # Regional forms keep their species' own name, as in the games (an Alolan Rattata is "RATTATA";
     # the Pokedex shows the form beside its number). Other forms keep their label.
@@ -619,11 +619,11 @@ class PokemonLoader:
     ITEM_ALIASES = {"UP_GRADE": "UPGRADE"}
 
     def load_level_data(self, assets_dir):
-        """Real levels: evolution rules, minimum levels and learnsets (assets/pokemon_levels.json).
+        """Real levels: evolution rules, minimum levels and learnsets (assets/data/pokemon_levels.json).
         Item evolutions from it join EVOLUTION_ITEMS (so marts stock the items), without
         replacing the stand-ins the region data already uses."""
         import json
-        path = os.path.join(assets_dir, "pokemon_levels.json")
+        path = os.path.join(assets_dir, "data", "pokemon_levels.json")
         try:
             with open(path, encoding="utf-8") as f:
                 self.level_data = json.load(f)

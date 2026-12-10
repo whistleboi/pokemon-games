@@ -11,7 +11,7 @@ Weald Altar and the Space-Time Distortion (the hack has no map for them), and Sn
 Split-Decision Ruins (no clear match); those keep their pictures.
 
 Downloads to dev/builders/out/swsh_maps (kept between runs), saves to
-assets/backgrounds/galar/towns|routes/<area key>.png, which the town and route screens use first.
+assets/graphics/backgrounds/galar/towns|routes/<area key>.png, which the town and route screens use first.
     python dev/builders/import_swsh_maps.py [AREA_KEY ...]
 """
 import json
@@ -25,7 +25,7 @@ import pygame  # noqa: E402
 
 WIKI = "https://raw.githubusercontent.com/Ddaretrogamer/sword-and-shield-ultimate-plus-wiki/HEAD/docs/img/routes/"
 CACHE = os.path.join("dev", "builders", "out", "swsh_maps")
-OUT = os.path.join("assets", "backgrounds", "galar")
+OUT = os.path.join("assets", "graphics", "backgrounds", "galar")
 SIZE = (1280, 540)
 
 # our area -> the wiki's map picture
@@ -84,7 +84,7 @@ def main(argv):
     only = {a.upper() for a in argv}
     pygame.init()
     pygame.display.set_mode((1, 1))
-    with open(os.path.join("assets", "galar_area_data.json"), encoding="utf-8") as f:
+    with open(os.path.join("assets", "data", "galar_area_data.json"), encoding="utf-8") as f:
         areas = json.load(f)["STORY_PROGRESSION"]
     done = 0
     for key, name in MAPS.items():

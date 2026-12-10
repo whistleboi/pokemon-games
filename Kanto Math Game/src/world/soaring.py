@@ -7,7 +7,7 @@ the 3D one (src/states/overworld/soaring3d.py, src/world/soaring3d.py); its land
   its own nook (the item option's condition "mirage_spot_<kind>_<n>", dev/builders/town_maps/soaring.py).
 - Each Mirage spot hides one more item, a new one each day (ORAS's daily slot): DAILY_ITEMS, the option's "gift_daily".
 - ORAS's Mirage Islands (not Emerald's on Route 130) are home to Gen 1-3 legends Hoenn has no place for (Jordan, 11-14).
-Places are map pixels on the game's Hoenn map picture (assets/region_maps/hoenn.png, 480 x 320).
+Places are map pixels on the game's Hoenn map picture (assets/graphics/region_maps/hoenn.png, 480 x 320).
 """
 import datetime
 import random

@@ -698,7 +698,7 @@ def museum_lines(story):
 class RibbonCaseState(GameState):
     """The ribbon display case (Jordan): your Pokemon at the left, and for the one picked a velvet
     case with a ribbon for each contest category and rank (earned ones in colour, the rest faint):
-    Pokemon Journeys' ribbon icons (assets/sprites/ribbons.png, 64px, 8 a row, the contest ribbons
+    Pokemon Journeys' ribbon icons (assets/graphics/sprites/ribbons.png, 64px, 8 a row, the contest ribbons
     first in our category and rank order), or drawn rosettes without it."""
     ICON = 64
 
@@ -725,7 +725,7 @@ class RibbonCaseState(GameState):
         """{(category, rank): (earned icon, faint icon)} from the ribbon sheet, or {}."""
         import os
         try:
-            sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "sprites", "ribbons.png")).convert_alpha()
+            sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "ribbons.png")).convert_alpha()
         except (pygame.error, FileNotFoundError):
             return {}
         size = 88

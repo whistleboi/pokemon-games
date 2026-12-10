@@ -17,7 +17,7 @@ def check(c, m):
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
 J = _tm["HISUI_JUBILIFE"]
 
@@ -260,8 +260,8 @@ check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] an
 import os as _os9
 from src.world import hisui_distortion_fx as _HFX   # (12-09: drawn from Legends: Arceus's own effect art, dev/builders/hisui_warp_fx.py)
 _parts = ("shell_a", "shell_b", "fade", "sheen_a", "sheen_b", "ramp", "line", "mote", "grain", "glow", "inside", "spark")
-check(all(_os9.path.exists("assets/hisui_fx/warp_%s.png" % p_) for p_ in _parts),
-      "the distortion's parts are the game's own effect textures (assets/hisui_fx: %d)" % len(_parts))
+check(all(_os9.path.exists("assets/graphics/hisui_fx/warp_%s.png" % p_) for p_ in _parts),
+      "the distortion's parts are the game's own effect textures (assets/graphics/hisui_fx: %d)" % len(_parts))
 _sc = pygame.Surface((640, 360)); _sc.fill((40, 120, 40))
 _t0 = pygame.time.get_ticks()
 _HFX._draw(st, _sc, lambda tx, ty: pygame.Rect(320 + (tx - x) * 20, 180 + (ty - y) * 20, 20, 20))
@@ -278,8 +278,8 @@ story.visited_region_set.add("HISUI")   # (in play you're in Hisui, so it's visi
 opts_wb = [o[1] for o in _evo.evolution_options(g, wb)]
 check(902 in opts_wb and int(wb.id) == 2059, f"White-Striped Basculin (2059) evolves into Basculegion (Jordan 12-02) ({opts_wb})")
 import os as _os
-check(_os.path.exists("assets/sprites/pokemon/2059.png") and _os.path.exists("assets/dungeon/followers/2059.png")
-      and _os.path.exists("assets/dungeon/followers/shiny/2059.png"), "its battle sprite (Jordan's) and walking sheets (the Red-Striped's, white)")
+check(_os.path.exists("assets/graphics/sprites/pokemon/2059.png") and _os.path.exists("assets/graphics/dungeon/followers/2059.png")
+      and _os.path.exists("assets/graphics/dungeon/followers/shiny/2059.png"), "its battle sprite (Jordan's) and walking sheets (the Red-Striped's, white)")
 
 print("8) Origin Formes and Burmy's cloaks (Jordan 12-02: Revival's sprites)")
 for sid in (483, 484, 487):
@@ -288,8 +288,8 @@ for sid in (483, 484, 487):
           f"{sid}: its Origin Forme - its own name and stats ({ro.get('display_name')}, {ro.get('stats')})")
 for f in ("altform/483_origin.png", "altform/484_origin.png", "back/483-origin.png", "shiny/484-origin.png",
           "altform/412_sandy.png", "altform/412_trash.png"):
-    check(_os.path.exists("assets/sprites/pokemon/" + f), "sprite " + f)
-check(all(_os.path.exists("assets/dungeon/followers/%s.png" % n) for n in ("483_origin", "484_origin", "412_sandy", "412_trash")),
+    check(_os.path.exists("assets/graphics/sprites/pokemon/" + f), "sprite " + f)
+check(all(_os.path.exists("assets/graphics/dungeon/followers/%s.png" % n) for n in ("483_origin", "484_origin", "412_sandy", "412_trash")),
       "their walking sheets")
 SP = g.loader.area_data["STORY_PROGRESSION"]
 flags.pop("hi_azure_flute", None); flags.pop("hi_giratina1", None); flags.pop("hi_volo7_battled", None); flags.pop("hi_ally_irida", None)
@@ -314,7 +314,7 @@ for nm in ("ress", "security", "beni", "cogita", "mai"):
     img = _trainer_sprite(g, nm + ".png")
     check(img is not None and img.get_width() > 0, f"{nm}.png loads as a battle portrait")
 used = {c["event"]["battle"].get("sprite") for _k, c in every(lambda e: isinstance(e.get("battle"), dict))}
-missing = sorted(u for u in used if u and not _os.path.exists("assets/sprites/trainers/" + u))
+missing = sorted(u for u in used if u and not _os.path.exists("assets/graphics/sprites/trainers/" + u))
 check(not [m_ for m_ in missing if m_ in ("ress.png", "security.png", "beni.png", "ingo.png")],
       f"every map battle's portrait is there but those still to come ({missing})")
 k35, c35 = asks[35]
@@ -360,7 +360,7 @@ TD = g.loader.area_data.get("HISUI_TRAINING", {})
 check(TD["regular"]["ingo3"]["alpha"] == [True, True, True] and TG.battle_info(g, TD["regular"]["ingo3"])["alpha"] == [True] * 3,
       "Ingo's alphas: the file's alpha flags reach the battle")
 check(_it.EXP_CANDY["EXP_CANDY_L"] == 10000 and _it.info("EXP_CANDY_XS").get("text") and _it.ORIGIN_ITEMS["LUSTROUS_GLOBE"] == 484
-      and _os.path.exists("assets/sprites/items/pokeshi-doll.png") and _os.path.exists("assets/sprites/items/exp-candy-xl.png"),
+      and _os.path.exists("assets/graphics/sprites/items/pokeshi-doll.png") and _os.path.exists("assets/graphics/sprites/items/exp-candy-xl.png"),
       "Exp. Candy XS-XL, the Pokeshi Doll (the Poke Doll's icon), the Adamant Crystal / Lustrous Globe / Griseous Core")
 lv0 = _mon(399, 10); x0 = lv0.level
 lv0.gain_xp(_it.EXP_CANDY["EXP_CANDY_M"], cap=100)
@@ -394,8 +394,8 @@ check(tm and tm[0]["event"]["prize_flag"] == "hi_target_won", "the practice fiel
 
 print("11) battle backgrounds: a shot of each place (Jordan 12-02; dev/builders/hisui_battle_bg.py)")
 from src.world import battle_bg as _bb
-BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
-check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
+BI = json.load(open("assets/graphics/battle_bg/HISUI/index.json", encoding="utf-8"))
+check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/graphics/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
       f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
 pk = _bb.pick(g, "HORSESHOE_PLAINS")
 check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.jpg"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
@@ -403,10 +403,10 @@ check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo L
 
 print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
 from src.core import music as _mu
-MJ = json.load(open("assets/music/hisui/music.json", encoding="utf-8"))
+MJ = json.load(open("assets/audio/music/hisui/music.json", encoding="utf-8"))
 _names = lambda t: list(t.values()) if isinstance(t, dict) else [t]
 _all = [n for t in list(MJ["areas"].values()) + list(MJ["rooms"].values()) for n in _names(t)]
-check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/music/hisui/%s.ogg" % t) for t in _all),
+check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/audio/music/hisui/%s.ogg" % t) for t in _all),
       f"every walked map has its area's own track ({len(MJ['areas'])} maps, {len(set(_all))} tracks)")
 _fields = [MJ["areas"][k] for k in ("HORSESHOE_PLAINS", "GOLDEN_LOWLANDS", "GINKGO_LANDING", "WAYWARD_WOOD", "WHITEOUT_VALLEY")]
 day = {t.get("DAY") if isinstance(t, dict) else t for t in _fields}
@@ -427,7 +427,7 @@ print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the
 # (kanto_maps' scan: a figure's own tile (N) hides its ground, so its four neighbours decide; Water and Flying kinds may
 # be over the water, and Unown float)
 exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())   # (the scan, shared: Checks 12-06)
-_HK = set(json.load(open("assets/hisui_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_HK = set(json.load(open("assets/data/hisui_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 _mon_wrong, _seen_mons = ls_mons(sorted(k for k in _tm if k in _HK or k.startswith("HISUI_")), _tm,
                                  sea_only=LS_SEA_ONLY - {120, 121, 382, 489, 490})   # (Hisui: PLA spawns its Phione and Manaphy on Seaside Hollow's dry floor - the room has no pool)
 check(_seen_mons > 100 and not _mon_wrong, f"Hisui: every Pokemon on a map stands on the right ground ({_seen_mons} looked at) {_mon_wrong[:6]}")

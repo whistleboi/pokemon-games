@@ -62,12 +62,12 @@ def table(rows, region, names):
 
 def main(rows_path, write, routes=None):
     pages = {plain(k): v for k, v in json.load(open(rows_path, encoding="utf-8")).items()}
-    raw_names = json.load(open(os.path.join("assets", "pokemon_names.json"), encoding="utf-8"))
+    raw_names = json.load(open(os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
     names = {norm(v): int(k) for k, v in raw_names.items() if int(k) <= 1025}
     names.update({norm(v).replace("-", ""): int(k) for k, v in raw_names.items() if int(k) <= 1025})
-    tm = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+    tm = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
     for region, fname in FILES.items():
-        path = os.path.join("assets", fname)
+        path = os.path.join("assets", "data", fname)
         text = open(path, "rb").read().decode("utf-8")
         data = json.loads(text)
         changed = False

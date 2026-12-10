@@ -100,11 +100,11 @@ GYMS = [("PEWTER_CITY", "KANTO_ROUTE_2", "ROCK-TOMB"), ("CERULEAN_CITY", "KANTO_
         ("CINNABAR_ISLAND", "KANTO_ROUTE_21", "FIRE-BLAST"), ("VIRIDIAN_CITY", "KANTO_ROUTE_1", "EARTHQUAKE")]   # (each Leader's FireRed TM)
 
 
-_TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def tm_moves():
-    """Every TM in the Bag: how many, and the move it holds (this game's own TM numbers: assets/tms.json)."""
+    """Every TM in the Bag: how many, and the move it holds (this game's own TM numbers: assets/data/tms.json)."""
     return {k: (q, (_TMS.get(k) or {}).get("move")) for k, q in story.inventory.items() if str(k).startswith("TM") and q}
 
 

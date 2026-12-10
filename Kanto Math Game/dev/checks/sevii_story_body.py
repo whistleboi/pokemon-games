@@ -86,7 +86,7 @@ def _wh_open():   # (11-23, K5: the walked way in, Five Isle Meadow's road north
     return chk(state_for("FIVE_ISLE_MEADOW"))(o.get("condition"))
 check(not _wh_open(), "warehouse hidden until the Sapphire is stolen (Five Isle Meadow's way north)")
 import json as _json
-_rv = _json.load(open("assets/town_maps.json", encoding="utf-8"))["RUIN_VALLEY"].get("barred", [])
+_rv = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))["RUIN_VALLEY"].get("barred", [])
 check(any((b.get("open_with") or {}).get("flag") == "dotted_hole_open" and "has_item:HM_CUT" in (b.get("open_with") or {}).get("condition", []) for b in _rv),
       "the Dotted Hole's door: braille outside, opened with Cut (FireRed; Jordan 11-17)")
 story.story_flags["dotted_hole_open"] = True   # (the walk itself is in sevii_maps)
@@ -109,7 +109,7 @@ run("SEVAULT_CANYON", "OPEN THE CHAMBERS")  # (the Tanoby Key cave is in Sevault
 story.balls_left = 10  # (Poke Balls are in the Bag in use now)
 st = state_for("TANOBY_RUINS")
 check(st._check_route_condition(opt("TANOBY_RUINS", "CATCH WILD PKMN")["condition"], False), "Tanoby chambers: Unown")
-_ttd = _json.load(open("assets/trainer_tower.json", encoding="utf-8"))   # (11-23: FireRed's Trainer Tower, walked - sevii_maps plays it)
+_ttd = _json.load(open("assets/data/trainer_tower.json", encoding="utf-8"))   # (11-23: FireRed's Trainer Tower, walked - sevii_maps plays it)
 check(any(o.get("target_area") == "TRAINER_TOWER" for o in g.loader.area_data["STORY_PROGRESSION"]["SEVEN_ISLAND"]["explore_options"]) and len(_ttd["climbs"]) == 4,
       "Trainer Tower: Seven Island's door leads in; FireRed's four climbs")
 st = state_for("FARAWAY_ISLAND")

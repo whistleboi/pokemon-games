@@ -68,7 +68,7 @@ check(flags.get("pd_kt_kieran5"), "Kieran beaten: Ogerpon chose you")
 _ogl = [c.get("_look") for o in town(DD, open_tile(DD)).people.values() for c in _opts(o) if isinstance(c, dict)
         and str(c.get("_from_event") or "").startswith("kitakami_ogerpon_")]
 check({"mon:1017:fire_mask", "mon:1017:water_mask", "mon:1017:rock_mask"} <= set(_ogl)
-      and all(os.path.isfile(os.path.join("assets", "dungeon", "followers", "1017_%s_mask.png" % m)) for m in ("fire", "water", "rock")),
+      and all(os.path.isfile(os.path.join("assets", "graphics", "dungeon", "followers", "1017_%s_mask.png" % m)) for m in ("fire", "water", "rock")),
       f"Ogerpon wears each mask's own sheet ({sorted(set(_ogl))})")
 # (12-09, Jordan: "Ogerpon as one continuous fight" - one battle, its four masks; src/world/ogerpon_fight.py, battle.phases)
 check(talk_event(DD, "kitakami_ogerpon_hearthflame_strong"), "Ogerpon steps out in the Hearthflame Mask")

@@ -1,6 +1,6 @@
 """Paldea's Pokedexes (Jordan's pick 8a: the Paldea Pokedex, 400; Kitakami's 200 with the DLC; Blueberry's with D3-D4).
 
-Writes REGION_START.PALDEA in assets/paldea_area_data.json:
+Writes REGION_START.PALDEA in assets/data/paldea_area_data.json:
 - dex_list: Scarlet/Violet's Paldea Pokedex (400, in its own order), then the Kitakami Pokedex's species it lacks,
   in Kitakami order - one list, as Kalos keeps its Central, Coastal and Mountain dexes (the Pokedex screen and the
   dex count read it).
@@ -75,12 +75,12 @@ def _ids(text, by_name):
 
 
 def main():
-    names = json.load(open(os.path.join(ROOT, "assets", "pokemon_names.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(ROOT, "assets", "data", "pokemon_names.json"), encoding="utf-8"))
     by_name = {v: int(k) for k, v in names.items() if str(k).isdigit()}
     paldea, kitakami = _ids(PALDEA, by_name), _ids(KITAKAMI, by_name)
     assert len(paldea) == len(set(paldea)) == 400 and len(kitakami) == len(set(kitakami)) == 200, (len(paldea), len(kitakami))
     dex = paldea + [p for p in kitakami if p not in set(paldea)]
-    path = os.path.join(ROOT, "assets", "paldea_area_data.json")
+    path = os.path.join(ROOT, "assets", "data", "paldea_area_data.json")
     raw = open(path, "rb").read().decode("utf-8")
     raw = re.sub(r'\n      "dex_list": \[[^\]]*\],\n      "kitakami_dex": \[[^\]]*\],', "", raw)   # (a rerun replaces them)
     anchor = '\n      "dex_extra": [],'

@@ -4,7 +4,7 @@ item. Once taken (a Pokemon met: caught, beaten or run from, as every wild Pokem
 steps walked in Unova it has a 5% chance to fill again. A refill is a Pokemon 20% of the time (the grotto's rare 1%,
 uncommon 4% and common 15% groups), an item 40%, a hidden item 40% (Bulbapedia's rates for both lists).
 
-Data: assets/unova_area_data.json "HIDDEN_GROTTOES", read from the game file by kanto_handoff/unova_map_tools/grottoes.py
+Data: assets/data/unova_area_data.json "HIDDEN_GROTTOES", read from the game file by kanto_handoff/unova_map_tools/grottoes.py
 (a/2/7/3: species, levels, female chance per version). The grotto map is Black 2's zone 518 (dev/builders/town_maps/unova.py
 grotto_room), its contents a person on (15, 12) with one option per thing it can hold, each shown by the condition
 "world:grottoes:<grotto>:<kind>[:<species>]". State: story flag "grottoes" {grotto: {"kind", "id", "level", "female",

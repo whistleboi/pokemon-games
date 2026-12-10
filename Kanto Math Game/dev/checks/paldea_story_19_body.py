@@ -95,7 +95,7 @@ lap("the seas")
 
 print("66) Geeta's Gym Inspections: played in parts 19b and 19c (from part 18's save); here the eight marked done, for the tournament")
 import json as _json
-PG = _json.load(open("assets/paldea_postgame.json", encoding="utf-8"))
+PG = _json.load(open("assets/data/paldea_postgame.json", encoding="utf-8"))
 COURTS = {"katy": "PALDEA_AREA_TWO", "brassius": "PALDEA_ARTAZON", "iono": "PALDEA_LEVINCIA", "kofu": "PALDEA_CASCARRAFA",
           "larry": "PALDEA_MEDALI", "ryme": "PALDEA_MONTENEVERA", "tulip": "PALDEA_ALFORNADA", "grusha": "PALDEA_GLASEADO"}
 check(flags.get("beat_paldea_champion") and not any(flags.get("pd_insp_" + k) for k in COURTS), "Paldea done, no Gym inspected yet")
@@ -179,7 +179,7 @@ RUIN = tuple((sk, SHRINE_AT[sk] or a, nm, pid, col) for sk, a, nm, pid, col in R
 for sk, area, nm, pid, col in RUIN:
     STK = stakes_of(sk)
     check(len(STK) == 8 and all(lk == "img:tiles/paldea/stake_%s.png" % col for _a, lk in STK.values())
-          and _os.path.exists("assets/tiles/paldea/stake_%s.png" % col),
+          and _os.path.exists("assets/graphics/tiles/paldea/stake_%s.png" % col),
           f"{nm}: eight {col} stakes on {sorted({a[7:] for a, _l in STK.values()})}")
     rk = "shrine_" + sk
     rm = (_tm[area].get("rooms") or {}).get(rk)

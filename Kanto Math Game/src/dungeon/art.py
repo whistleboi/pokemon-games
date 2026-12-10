@@ -1,4 +1,4 @@
-"""Our own walkable maps' look and ground (Jordan, 11-06): a map is a grid of characters (assets/town_maps.json,
+"""Our own walkable maps' look and ground (Jordan, 11-06): a map is a grid of characters (assets/data/town_maps.json,
 dev/builders/build_town_maps.py) drawn here in the route maps' style, tile by tile, and read for where you
 can walk. The town screen (src/states/overworld/walk_town.py) and the route maps (dungeon.py) both use it.
 
@@ -38,7 +38,7 @@ can walk. The town screen (src/states/overworld/walk_town.py) and the route maps
   | ; a log bridge running north-south / east-west: cross it along its length, or walk under it across
     its width, never from one to the other (Victory Road's two levels)
 A map's roofs "_cliffs" {"set": "rock_bp", "rock": [rows], "steps": [rows]} draw its cliffs from a tile set (one code a tile,
-from assets/tiles/<set>/index.json; the map maker's cliff_tiers.py lays them from the map's height levels): the rock on its c
+from assets/graphics/tiles/<set>/index.json; the map maker's cliff_tiers.py lays them from the map's height levels): the rock on its c
 tiles, stairs on the open tiles that cross it.
 A map's "theme" "distortion" draws the Distortion World: red rock slabs in a blue void (its c), stepping stones (its ,).
 A map's "theme" "seabed" draws a floor under the sea: dark blue sand, rock walls, seaweed for its tall grass.
@@ -49,13 +49,13 @@ import random
 
 import pygame
 
-# where the tile pictures are found: the game's own assets/tiles, after any folder put in front of it (the map maker,
+# where the tile pictures are found: the game's own assets/graphics/tiles, after any folder put in front of it (the map maker,
 # its own project, puts its piece library first, so it draws pieces the game hasn't been given yet)
-TILE_DIRS = [os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "tiles")]
+TILE_DIRS = [os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "graphics", "tiles")]
 
 
 def _tiles_dir(folder=""):
-    """A tile set's folder: the first of TILE_DIRS that has it (the game's own assets/tiles for its own pictures)."""
+    """A tile set's folder: the first of TILE_DIRS that has it (the game's own assets/graphics/tiles for its own pictures)."""
     if not folder:
         return TILE_DIRS[-1]
     for d in TILE_DIRS:
@@ -83,8 +83,8 @@ WET_TREES = set()  # trees standing in water (the map's roofs "_wet" [[x0, x1, y
 LOOK = {}  # a floor's own colours, from its source (the map's or floor's roofs "_look" {"floor", "top", "wall"}): a cave's, tower's or building's
 ROOM_RUG = None  # a room's rug colour ("_rug" [r, g, b]; else green)
 ROOM_GLASS = set()  # a room's invisible walls ("_glass" ["x,y", ...]: Fuchsia Gym's): in the way, drawn as the floor with a faint glint
-OBJECTS = []  # the things standing on this map, each one whole (the map's roofs "_objects" [{"k": kind, "r": [x, y, w, h] its tiles}]): drawn from the tile sheet (assets/tiles)
-_PT = {}  # the real games' own models as sprites (assets/tiles/<set>/<name>.png, index.json: each one's origin), by "set:name"
+OBJECTS = []  # the things standing on this map, each one whole (the map's roofs "_objects" [{"k": kind, "r": [x, y, w, h] its tiles}]): drawn from the tile sheet (assets/graphics/tiles)
+_PT = {}  # the real games' own models as sprites (assets/graphics/tiles/<set>/<name>.png, index.json: each one's origin), by "set:name"
 _ATLAS = None
 SHEET_OUT = None  # draw the outdoors from the tile sheet too (atlas.json "_outdoors"): grass, paths, trees, signs, rocks, houses
 _SWAPPED = False  # (a snow or marsh map is being drawn: its ground is not the sheet's green)
@@ -243,11 +243,11 @@ def see_through_void(surf):
 
 
 def backdrop(screen, view, name):
-    """assets/backdrops/<name>.png over the view, scaled to cover it and centred: a flat picture fixed to the frame, as
+    """assets/graphics/backdrops/<name>.png over the view, scaled to cover it and centred: a flat picture fixed to the frame, as
     the DS draws a background layer behind its map. Missing: nothing drawn (the fill under it shows)."""
     key = (name, view.size)
     if key not in _BACKDROPS:
-        path = os.path.join("assets", "backdrops", name + ".png")
+        path = os.path.join("assets", "graphics", "backdrops", name + ".png")
         img = None
         if os.path.exists(path):
             pic = pygame.image.load(path)
@@ -1127,7 +1127,7 @@ def over_uncovered(screen, drawn, overs, origin):
 def overhead(o, tile):
     """What passes over your head: (image, (x px, y px)). o: {"kind": "rail", "rect": [x, y, w, h]} in tiles; you walk
     underneath it (Goldenrod's Magnet Train line over the main road). The image takes in the shadow it casts below."""
-    if o.get("kind") == "picture":  # the real game's own top layer over this map (roof tops, treetops you walk behind): {"kind": "picture", "f": file under assets/tiles, "at": [x, y] the map's top-left tile in it, "size": [w, h] tiles}; see-through where nothing is
+    if o.get("kind") == "picture":  # the real game's own top layer over this map (roof tops, treetops you walk behind): {"kind": "picture", "f": file under assets/graphics/tiles, "at": [x, y] the map's top-left tile in it, "size": [w, h] tiles}; see-through where nothing is
         o = dict(o, f=_version_file(o))   # (a picture of its own for each version: the Cave of Origin's crystals)
         key = ("top", o["f"])
         if key not in _PT:
@@ -1278,7 +1278,7 @@ def spec_folder(roofs):
 
 
 def _ow(folder, name, tile):
-    """One of a real game's own map things (a boulder, a cracked rock, a small tree: assets/tiles/<folder>/ow_<name>.png), at the map's scale, or None."""
+    """One of a real game's own map things (a boulder, a cracked rock, a small tree: assets/graphics/tiles/<folder>/ow_<name>.png), at the map's scale, or None."""
     key = ("ow", folder, name, tile)
     if key not in _PT:
         _PT[key] = None
@@ -1324,7 +1324,7 @@ def _version_file(spec):
 
 
 def _picture(spec, w, h, tile):
-    """A map's ground as the real game draws it: the part of a zone's picture this map covers (spec {"f": file under assets/tiles,
+    """A map's ground as the real game draws it: the part of a zone's picture this map covers (spec {"f": file under assets/graphics/tiles,
     "at": [x, y] the map's top-left tile in it}; 16 px a tile there), at the map's scale. None if there is none."""
     if not spec:
         return None
@@ -1348,7 +1348,7 @@ def _picture(spec, w, h, tile):
 
 
 def _autotile(name):
-    """A painted surface's autotile (assets/tiles/autotiles/<name>.png, RPG Maker XP's 96 x 128 layout) and its index entry."""
+    """A painted surface's autotile (assets/graphics/tiles/autotiles/<name>.png, RPG Maker XP's 96 x 128 layout) and its index entry."""
     key = ("autotile", name)
     if key not in _PT:
         _PT[key] = None
@@ -1385,7 +1385,7 @@ def _autotile_piece(img, same, tile):
 
 def _fence_cells(spec, art):
     """A map's kit fences (roofs "_fences": {"key": {code: kind}, "rows": [...]}, the map maker's fence line):
-    {(x, y): kind}, only where the map still has that kit's character (assets/tiles/fences/index.json)."""
+    {(x, y): kind}, only where the map still has that kit's character (assets/graphics/tiles/fences/index.json)."""
     if not spec:
         return {}
     key, out = spec.get("key") or {}, {}
@@ -1398,7 +1398,7 @@ def _fence_cells(spec, art):
 
 
 def _fence_kit_pic(kind):
-    """A fence kit (assets/tiles/fences/<kind>.png: the run across, then the run down) and its index entry."""
+    """A fence kit (assets/graphics/tiles/fences/<kind>.png: the run across, then the run down) and its index entry."""
     k = ("fencekit", kind)
     if k not in _PT:
         _PT[k] = None
@@ -1489,7 +1489,7 @@ def _cliff_tiles(spec, art):
 
 
 def _walked_on(key):
-    """Is this piece walked on (stairs, a sand or paving patch: assets/tiles index "walk")? Drawn under everything."""
+    """Is this piece walked on (stairs, a sand or paving patch: assets/graphics/tiles index "walk")? Drawn under everything."""
     if not (isinstance(key, str) and ":" in key) or not _model(key):
         return False
     folder, name = key.split(":", 1)
@@ -1497,7 +1497,7 @@ def _walked_on(key):
 
 
 def _model(key):
-    """(picture, origin x, origin y) of one of a real game's models ("pt:0_23": assets/tiles/pt/0_23.png), or None."""
+    """(picture, origin x, origin y) of one of a real game's models ("pt:0_23": assets/graphics/tiles/pt/0_23.png), or None."""
     if key not in _PT:
         _PT[key] = None
         try:
@@ -1515,7 +1515,7 @@ def _model(key):
 
 
 def _sprite(kind):
-    """A kind of thing's picture off the tile sheet (assets/tiles/atlas.json: where each is), or None."""
+    """A kind of thing's picture off the tile sheet (assets/graphics/tiles/atlas.json: where each is), or None."""
     global _ATLAS
     if isinstance(kind, str) and ":" in kind:
         got = _model(kind)

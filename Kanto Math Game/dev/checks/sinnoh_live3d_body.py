@@ -1,6 +1,6 @@
 # Sinnoh's live 3D camera (Jordan 11-23: every Sinnoh place goes live 3D, batch by batch; pilot in batch S1): Platinum's own
-# models drawn every frame from its own camera, standing you on the game's own floor heights. Scenes: assets/pt_3d
-# (kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format as Johto's ss_3d); plan: ROADMAP_SINNOH.md "Game plan".
+# models drawn every frame from its own camera, standing you on the game's own floor heights. Scenes: assets/3d/sinnoh
+# (kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format as Johto's 3d/johto); plan: ROADMAP_SINNOH.md "Game plan".
 # Each batch adds its places to PILOT / ROUTES below. Needs moderngl and an OpenGL 3.3 card: without them this suite says so
 # and stops (the game keeps its baked pictures).
 #   bash dev/checks/run.sh sinnoh_live3d
@@ -28,7 +28,7 @@ PILOT = {"TWINLEAF_TOWN": ("home", "home_2f", "rival", "rival_2f", "house_0301",
 # (Sandgem's assistant_2f stays flat: Platinum's own picture of T02R0202 comes out dark, so it has no ground picture to go live from)
 ROUTES = ("SINNOH_ROUTE_201", "VERITY_LAKEFRONT", "LAKE_VERITY")
 # S2 (11-23): Jubilife to Eterna Forest. A town's rooms: all of them (None), less any listed in FLAT (no ground picture)
-_TM = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
 FLAT = {("SANDGEM_TOWN", "assistant_2f")}
 for _k in ("JUBILIFE_CITY", "OREBURGH_CITY", "FLOAROMA_TOWN"):
     PILOT[_k] = tuple(n for n in (_TM[_k].get("rooms") or {}) if (_k, n) not in FLAT)

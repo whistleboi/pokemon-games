@@ -33,7 +33,7 @@ def _is_map(st):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
-_gkeys = set(json.load(open("assets/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_gkeys = set(json.load(open("assets/data/galar_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 from src.world import galar_version
 _new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
 _old = sorted(glob.glob(os.path.join("dev", "checks", "old_saves", "galar", "galar_*.json")))

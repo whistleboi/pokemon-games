@@ -1,6 +1,6 @@
 """A walked map seen the way the DS games' camera sees it (Black 2 / White 2's towns; Jordan 11-20).
 
-A map's roofs "_cam" {"picture": file under assets/tiles (the ground drawn from the camera, 32 px a tile, heights and all),
+A map's roofs "_cam" {"picture": file under assets/graphics/tiles (the ground drawn from the camera, 32 px a tile, heights and all),
 "top": px of picture above the map's row 0, "base": the street height, "lift": [[tiles] a row]: how far each tile's ground
 is raised up the screen}. Made by kanto_handoff/unova_map_tools/camview.py through rmxp_import.py.
 
@@ -22,7 +22,7 @@ _CACHE = {}
 
 
 def _tiles_dir():
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "tiles")
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "graphics", "tiles")
 
 
 def _load(rel):

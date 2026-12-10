@@ -46,7 +46,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 from src.world import purify_chamber as PC, xd_colosseum as XC, xd_post, miror_radar
 from src.states.systems.purify_chamber import PurifyChamberState

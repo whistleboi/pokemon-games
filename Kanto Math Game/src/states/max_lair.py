@@ -34,7 +34,7 @@ def _den_pic(game, den, width):
     key = (den["bg"], width)
     if key not in _DEN_PICS:
         import os
-        img = pygame.image.load(os.path.join(game.assets.assets_dir, "sprites", "max_lair", den["bg"])).convert()
+        img = pygame.image.load(os.path.join(game.assets.assets_dir, "graphics", "sprites", "max_lair", den["bg"])).convert()
         _DEN_PICS[key] = pygame.transform.smoothscale(img, (width, round(img.get_height() * width / img.get_width())))
     return _DEN_PICS[key]
 
@@ -46,7 +46,7 @@ def _walker(game, sheet, facing, step, height=46):
     key = ("walk", sheet, facing, step, height)
     if key not in _DEN_PICS:
         try:
-            img = pygame.image.load(os.path.join(game.assets.assets_dir, "dungeon", "characters", sheet)).convert_alpha()
+            img = pygame.image.load(os.path.join(game.assets.assets_dir, "graphics", "dungeon", "characters", sheet)).convert_alpha()
         except (pygame.error, FileNotFoundError):
             _DEN_PICS[key] = None
             return None
@@ -506,7 +506,7 @@ class LairState(_MenuState):
         who = str(getattr(self.game, "player_character", "") or "").lower()
         if ("player", who) not in _DEN_PICS:
             try:
-                d = json.load(open(os.path.join(self.game.assets.assets_dir, "dungeon_sprites.json"), encoding="utf-8"))
+                d = json.load(open(os.path.join(self.game.assets.assets_dir, "data", "dungeon_sprites.json"), encoding="utf-8"))
                 _DEN_PICS[("player", who)] = (d.get("players") or {}).get(who)
             except (OSError, ValueError):
                 _DEN_PICS[("player", who)] = None

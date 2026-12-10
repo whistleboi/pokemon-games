@@ -56,7 +56,7 @@ _lk = next((c.get("_look") for o in [st.people.get(k)] if o for c in _opts(o) if
 class _UM: pass
 _um = _UM(); (_um.id, _um.form), _um.is_shiny, _um.gender = mon_look(_lk or "mon:0"), False, None
 check(_lk == "mon:901:bloodmoon" and follower_names(g, _um)[0] == "901_bloodmoon"
-      and os.path.isfile(os.path.join("assets", "dungeon", "followers", "901_bloodmoon.png")), f"drawn with its Bloodmoon sheet ({_lk})")
+      and os.path.isfile(os.path.join("assets", "graphics", "dungeon", "followers", "901_bloodmoon.png")), f"drawn with its Bloodmoon sheet ({_lk})")
 if k is not None:
     st = town(KW, beside(st, k)); said.clear(); st._talk(k)
     cur = until(BATTLES + ("WildBattleState",), 600)

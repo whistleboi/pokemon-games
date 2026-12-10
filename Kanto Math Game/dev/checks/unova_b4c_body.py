@@ -22,7 +22,7 @@ flags = story.story_flags
 flags["unova_version"] = "BLACK_2"; story.starting_region = "UNOVA"
 flags["visited_NIMBASA_CITY"] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 from src.world import musical as M, nimbasa_sports as NS
 
 
@@ -51,10 +51,10 @@ print("1) the Musical's data: Black 2's Props, stages and songs")
 D = M.data(g)
 check(len(D["props"]) == 100 and D["props"][0]["name"] == "Pink Barrette" and D["props"][99]["name"] == "Gift Box",
       "100 Props, named by the file (system text 93)")
-check(all(os.path.isfile("assets/musical/props/p%02d.png" % i) for i in range(100)), "every Prop's own picture (a/0/4/4)")
-check(all(os.path.isfile("assets/musical/" + s["stage"]) for s in D["shows"]) and len(D["shows"]) == 4,
+check(all(os.path.isfile("assets/graphics/musical/props/p%02d.png" % i) for i in range(100)), "every Prop's own picture (a/0/4/4)")
+check(all(os.path.isfile("assets/graphics/musical/" + s["stage"]) for s in D["shows"]) and len(D["shows"]) == 4,
       "four shows, each on Black 2's own stage (a/0/4/6)")
-check(all(os.path.isfile("assets/music/" + s["song"] + ".ogg") for s in D["shows"]) and os.path.isfile("assets/music/unova/msl_dressup.ogg"),
+check(all(os.path.isfile("assets/audio/music/" + s["song"] + ".ogg") for s in D["shows"]) and os.path.isfile("assets/audio/music/unova/msl_dressup.ogg"),
       "each show's song and the Dress Up music, rendered from the file")
 check({D["props"][p]["name"] for p in M.START_PROPS} == {"Top Hat", "Blue Barrette", "Square Glasses", "Maraca", "Umber Belt", "Tie"},
       "the Prop Case's first Props: the ones zone 606's lines name")
@@ -189,9 +189,9 @@ SD = NS.data()
 check(len(SD["athletes"]) == 25 and len(SD["visitors"]) == 52, "25 athletes and Backers pairs, 52 post-game visitors (Black 2's)")
 check(sorted(SD["athletes"]["Infielder Alex"]["tiers"]) == ["1", "2", "3", "4"], "an athlete's four tiers")
 miss = sorted({e["sprite"] for a in SD["athletes"].values() for e in a["tiers"].values()} | {v["battle"]["sprite"] for v in SD["visitors"]})
-miss = [p for p in miss if not os.path.isfile(os.path.join("assets", "sprites", "trainers", p))]
+miss = [p for p in miss if not os.path.isfile(os.path.join("assets", "graphics", "sprites", "trainers", p))]
 check(not miss, f"every battle picture ({miss})")
-blob = json.dumps(json.load(open("assets/music/unova/music.json", encoding="utf-8")))
+blob = json.dumps(json.load(open("assets/audio/music/unova/music.json", encoding="utf-8")))
 check("msl_field" in blob, "the theater's own music")
 
 for f in fails:

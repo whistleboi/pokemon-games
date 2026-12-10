@@ -20,7 +20,7 @@ g.dungeon_routes = True
 NOON, MIDNIGHT = _dt.datetime(2026, 11, 24, 12), _dt.datetime(2026, 11, 24, 23)
 
 _SPRITES = {}
-for _f in _glob.glob("assets/*_area_data.json"):
+for _f in _glob.glob("assets/data/*_area_data.json"):
     def _walk(o):
         if isinstance(o, dict):
             if o.get("class") and o.get("name") and o.get("sprite"):

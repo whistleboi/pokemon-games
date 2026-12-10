@@ -29,7 +29,7 @@ flags.update({"received_starter_kalos": True, "xy_lab_done": True, "kalos_versio
               "kalos_power_plant_cleared": True, "pokeball_factory_cleared": True, "frost_cavern_cleared": True,
               "xy_factory_in": True, "xy_factory_floor": True})
 story.inventory.pop("HM_ROCK_SMASH", None)   # (the rides smash their own rocks: no HM needed)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _rides = json.load(open("dev/builders/town_maps/kalos_rides.json", encoding="utf-8"))
 RIDES = ("xy_ride_rhyhorn", "xy_ride_mamoswine", "xy_ride_skiddo")
 for _k in ("KALOS_ROUTE_5", "KALOS_ROUTE_9", "KALOS_ROUTE_12", "KALOS_ROUTE_17", "LOST_HOTEL"):   # (the routes' own story
