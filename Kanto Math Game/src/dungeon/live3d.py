@@ -1336,7 +1336,8 @@ THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and A
 def zone_cam(cam, x, z):
     """A map's own camera where you stand (12-06, Jordan: Galar takes Shield's angles - kanto_handoff/galar_rom_tools/
     swcams.py): cam = the map's "cam" {"zones": [{"pri", "pitch": [one, or two to blend], "tris": [[[x, z, w] x3]]}],
-    "pitch": the map's own fallback, "dist": tiles back (none: as now)}. (x, z) in map tiles. Of the zones you stand in,
+    "pitch": the map's own fallback, "dist": tiles back (none: as now); a zone's own "dist" wins where you stand in it -
+    Stow-on-Side Gym's cup courses, 12-09}. (x, z) in map tiles. Of the zones you stand in,
     the highest priority; a blend zone's pitch goes from its first to its second by w across the triangle. Returns
     (pitch, dist) - either may be None - or None without a cam."""
     if not cam:
@@ -1356,9 +1357,9 @@ def zone_cam(cam, x, z):
             ps = zn.get("pitch") or []
             w = u * aw + v * bw + (1 - u - v) * cw
             p = ps[0] + (ps[-1] - ps[0]) * max(0.0, min(1.0, w)) if ps else None
-            best = (zn.get("pri", 0), p)
+            best = (zn.get("pri", 0), p, zn.get("dist"))
             break
-    return ((best[1] if best else None) or cam.get("pitch"), cam.get("dist"))
+    return ((best[1] if best else None) or cam.get("pitch"), (best[2] if best else None) or cam.get("dist"))
 
 
 def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):

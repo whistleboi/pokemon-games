@@ -2680300,7 +2680300,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: All the way up the hall, Challenger! The ghosts will try to stop you."
+        "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the ghostly hands will fling you about."
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2680337,7 +2680337,7 @@
       },
       {
        "pitch": [
-        63.0
+        76.0
        ],
        "pri": 0,
        "tris": [
@@ -2680358,7 +2680358,8 @@
           0.0
          ]
         ]
-       ]
+       ],
+       "dist": 19.0
       },
       {
        "pitch": [
@@ -2680388,6 +2680389,136 @@
      ]
     },
     "theme": "room",
+    "teacup": {
+     "courses": [
+      [
+       1,
+       172,
+       30,
+       214
+      ],
+      [
+       1,
+       116,
+       30,
+       158
+      ],
+      [
+       1,
+       49,
+       30,
+       102
+      ]
+     ],
+     "cups": [
+      [
+       16,
+       212
+      ],
+      [
+       16,
+       156
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "hands": [
+      [
+       28,
+       135,
+       0,
+       1
+      ],
+      [
+       4,
+       116,
+       0,
+       1
+      ],
+      [
+       10,
+       136,
+       0,
+       1
+      ],
+      [
+       16,
+       128,
+       0,
+       1
+      ],
+      [
+       23,
+       116,
+       0,
+       1
+      ],
+      [
+       4,
+       77,
+       0,
+       1
+      ],
+      [
+       28,
+       54,
+       0,
+       1
+      ],
+      [
+       23,
+       64,
+       0,
+       1
+      ],
+      [
+       18,
+       92,
+       0,
+       -1
+      ],
+      [
+       2,
+       63,
+       1,
+       0
+      ],
+      [
+       11,
+       67,
+       0,
+       -1
+      ],
+      [
+       6,
+       55,
+       1,
+       0
+      ],
+      [
+       20,
+       51,
+       0,
+       1
+      ],
+      [
+       25,
+       62,
+       -1,
+       0
+      ],
+      [
+       16,
+       67,
+       0,
+       -1
+      ]
+     ],
+     "prop": "gl_teacup_allister",
+     "hit": "A ghostly hand on a spring flung the cup away!"
+    },
     "moves": {
      "12,165": {
       "m": "face",
@@ -2681376,7 +2681507,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across."
+        "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the gloves will punch you across."
        ]
       },
       "_look": "sheet:gl_league_staff.png"
@@ -2681413,7 +2681544,7 @@
       },
       {
        "pitch": [
-        63.0
+        76.0
        ],
        "pri": 0,
        "tris": [
@@ -2681434,7 +2681565,8 @@
           0.0
          ]
         ]
-       ]
+       ],
+       "dist": 19.0
       },
       {
        "pitch": [
@@ -2681464,6 +2681596,136 @@
      ]
     },
     "theme": "room",
+    "teacup": {
+     "courses": [
+      [
+       1,
+       172,
+       30,
+       214
+      ],
+      [
+       1,
+       116,
+       30,
+       158
+      ],
+      [
+       1,
+       49,
+       30,
+       102
+      ]
+     ],
+     "cups": [
+      [
+       16,
+       212
+      ],
+      [
+       16,
+       156
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "hands": [
+      [
+       28,
+       135,
+       0,
+       1
+      ],
+      [
+       4,
+       116,
+       0,
+       1
+      ],
+      [
+       10,
+       136,
+       0,
+       1
+      ],
+      [
+       16,
+       128,
+       0,
+       1
+      ],
+      [
+       23,
+       116,
+       0,
+       1
+      ],
+      [
+       4,
+       77,
+       0,
+       1
+      ],
+      [
+       28,
+       54,
+       0,
+       1
+      ],
+      [
+       23,
+       64,
+       0,
+       1
+      ],
+      [
+       18,
+       92,
+       0,
+       -1
+      ],
+      [
+       2,
+       63,
+       1,
+       0
+      ],
+      [
+       11,
+       67,
+       0,
+       -1
+      ],
+      [
+       6,
+       55,
+       1,
+       0
+      ],
+      [
+       20,
+       51,
+       0,
+       1
+      ],
+      [
+       25,
+       62,
+       -1,
+       0
+      ],
+      [
+       16,
+       67,
+       0,
+       -1
+      ]
+     ],
+     "prop": "gl_teacup_bea",
+     "hit": "A boxing glove on a spring punched the cup away!"
+    },
     "moves": {
      "12,165": {
       "m": "face",

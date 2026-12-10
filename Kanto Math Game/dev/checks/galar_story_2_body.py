@@ -204,6 +204,21 @@ for _nm in ("Gym Trainer Clive", "Gym Trainer Lynne", "Gym Trainer Roy"):
     if type(cur).__name__ in BATTLES:
         win(cur)
     settle(200)
+# (12-09: the cup ride, src/world/galar_teacup.py - Shield's three courses, its cups, its 15 hands on springs)
+t = town("STOW_ON_SIDE", (16, 212), room="gym", face=(0, -1))
+_tc = getattr(t, "teacup", None) or {}
+check(len(_tc.get("courses") or []) == 3 and len(_tc.get("hands") or []) == 15 and _tc.get("prop") == "gl_teacup_allister"
+      and __import__("src.dungeon.live3d", fromlist=["prop"]).prop(g, "gl_teacup_allister") is not None,
+      f"the cup ride: 3 courses, 15 hands, Allister's teacup ({len(_tc.get('courses') or [])}, {len(_tc.get('hands') or [])})")
+_y0 = t.player[1]; settle(150)
+check(t.player[1] <= _y0 - 6, f"the teacup slides on downhill by itself ({_y0} -> {t.player[1]})")
+_hx, _hy, _dx, _dy = next(h for h in _tc["hands"] if (h[2], h[3]) == (0, 1))
+_at = next((x, y) for x, y in ((_hx, _hy - 1), (_hx - 1, _hy - 1), (_hx + 1, _hy - 1), (_hx, _hy + 1))
+           if t.rows[y][x] == ".")
+t = town("STOW_ON_SIDE", _at, room="gym", face=(0, -1)); _p0, _far = tuple(t.player), t.player[1]
+for _ in range(120):
+    settle(1); _far = max(_far, t.player[1])
+check(_far >= _hy + 4, f"a ghostly hand flings the cup back uphill ({_p0}, the hand at {(_hx, _hy)}, flung to y {_far})")
 t = town("STOW_ON_SIDE", (15, 13), room="gym"); settle(500)
 t = g.current_state
 check(getattr(t, "room", None) == "gym_pitch", f"the hall's end: on to the pitch ({getattr(t, 'room', None)}, {said[-1:]})")
