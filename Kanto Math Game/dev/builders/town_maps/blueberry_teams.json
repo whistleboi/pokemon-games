@@ -1,0 +1,2198 @@
+{
+ "trainers": {
+  "fairy4_02_01": {
+   "name": "Lacey",
+   "team": [
+    311,
+    312,
+    530
+   ],
+   "levels": [
+    70,
+    70,
+    72
+   ],
+   "held": [
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    [
+     "DISCHARGE",
+     "ALLURING-VOICE",
+     "GRASS-KNOT"
+    ],
+    [
+     "HELPING-HAND",
+     "DISCHARGE",
+     "SWIFT"
+    ],
+    [
+     "HIGH-HORSEPOWER",
+     "X-SCISSOR",
+     "ROCK-SLIDE",
+     "IRON-HEAD"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null
+   ]
+  },
+  "sister_02_01": {
+   "name": "Carmine",
+   "team": [
+    262,
+    733,
+    560,
+    1013
+   ],
+   "levels": [
+    74,
+    74,
+    74,
+    75
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    "OCCA_BERRY"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    "GRASS"
+   ]
+  },
+  "honochallenge_01": {
+   "name": "Carmela",
+   "team": [
+    668,
+    668
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "honochallenge_02": {
+   "name": "Julienne",
+   "team": [
+    323,
+    604
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "honochallenge_03": {
+   "name": "Roux",
+   "team": [
+    324,
+    182,
+    45,
+    126
+   ],
+   "levels": [
+    75,
+    75,
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "fairychallenge_01": {
+   "name": "Tony",
+   "team": [
+    370,
+    25
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "fairychallenge_02": {
+   "name": "Peter",
+   "team": [
+    49,
+    576
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "fairychallenge_03": {
+   "name": "Felicia",
+   "team": [
+    855,
+    80
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    "PETAYA_BERRY"
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "fairychallenge_04": {
+   "name": "Seth",
+   "team": [
+    774,
+    774
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "fairychallenge_05": {
+   "name": "Vanessa",
+   "team": [
+    573,
+    553
+   ],
+   "levels": [
+    75,
+    75
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "dragonchallenge_01": {
+   "name": "Craig",
+   "team": [
+    409,
+    411
+   ],
+   "levels": [
+    68,
+    68
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "dragonchallenge_02": {
+   "name": "Winter",
+   "team": [
+    87,
+    28
+   ],
+   "levels": [
+    68,
+    68
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "dragonchallenge_03": {
+   "name": "Ray",
+   "team": [
+    523,
+    462
+   ],
+   "levels": [
+    68,
+    68
+   ],
+   "held": [
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null
+   ]
+  },
+  "hono4_02_01": {
+   "name": "Crispin",
+   "team": [
+    479,
+    663,
+    103,
+    323,
+    467,
+    257
+   ],
+   "levels": [
+    77,
+    77,
+    78,
+    78,
+    78,
+    79
+   ],
+   "held": [
+    "ROCKY_HELMET",
+    "FOCUS_SASH",
+    "SITRUS_BERRY",
+    "EXPERT_BELT",
+    "PASSHO_BERRY",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    [
+     "WILL-O-WISP",
+     "OVERHEAT",
+     "THUNDERBOLT",
+     "HEX"
+    ],
+    [
+     "SUNNY-DAY",
+     "BRAVE-BIRD",
+     "FLARE-BLITZ",
+     "ROOST"
+    ],
+    [
+     "LEECH-SEED",
+     "PSYSHOCK",
+     "PROTECT",
+     "SOLAR-BEAM"
+    ],
+    [
+     "EARTH-POWER",
+     "HEAT-WAVE",
+     "ANCIENT-POWER",
+     "ZEN-HEADBUTT"
+    ],
+    [
+     "PSYCHIC",
+     "THUNDERBOLT",
+     "HEAT-WAVE",
+     "SUNNY-DAY"
+    ],
+    [
+     "STONE-EDGE",
+     "FOCUS-BLAST",
+     "TEMPER-FLARE",
+     "SHADOW-CLAW"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "FIRE"
+   ]
+  },
+  "hagane4_02_01": {
+   "name": "Amarys",
+   "team": [
+    227,
+    51,
+    212,
+    579,
+    395,
+    376
+   ],
+   "levels": [
+    78,
+    78,
+    79,
+    79,
+    79,
+    80
+   ],
+   "held": [
+    "ROCKY_HELMET",
+    "FOCUS_SASH",
+    "OCCA_BERRY",
+    "LEFTOVERS",
+    "MYSTIC_WATER",
+    "EXPERT_BELT"
+   ],
+   "moves": [
+    [
+     "STEALTH-ROCK",
+     "WHIRLWIND",
+     "BODY-PRESS",
+     "DUAL-WINGBEAT"
+    ],
+    [
+     "EARTHQUAKE",
+     "SUCKER-PUNCH",
+     "IRON-HEAD",
+     "STONE-EDGE"
+    ],
+    [
+     "BULLET-PUNCH",
+     "TRAILBLAZE",
+     "POUNCE",
+     "AERIAL-ACE"
+    ],
+    [
+     "TRICK-ROOM",
+     "PROTECT",
+     "ENERGY-BALL",
+     "PSYCHIC"
+    ],
+    [
+     "ICE-BEAM",
+     "HYDRO-PUMP",
+     "FLASH-CANNON",
+     "GRASS-KNOT"
+    ],
+    [
+     "HARD-PRESS",
+     "ICE-PUNCH",
+     "ZEN-HEADBUTT",
+     "BRICK-BREAK"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "STEEL"
+   ]
+  },
+  "fairy4_02_02": {
+   "name": "Lacey",
+   "team": [
+    547,
+    210,
+    730,
+    80,
+    869,
+    530
+   ],
+   "levels": [
+    78,
+    78,
+    79,
+    79,
+    79,
+    80
+   ],
+   "held": [
+    "FOCUS_SASH",
+    "EXPERT_BELT",
+    "THROAT_SPRAY",
+    "SITRUS_BERRY",
+    "LEFTOVERS",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    [
+     "LIGHT-SCREEN",
+     "TAILWIND",
+     "ENERGY-BALL",
+     "MOONBLAST"
+    ],
+    [
+     "PLAY-ROUGH",
+     "FIRE-PUNCH",
+     "ICE-PUNCH",
+     "STOMPING-TANTRUM"
+    ],
+    [
+     "HYPER-VOICE",
+     "MOONBLAST",
+     "ICE-BEAM",
+     "SHADOW-BALL"
+    ],
+    [
+     "SHELL-SIDE-ARM",
+     "PSYCHIC",
+     "FLAMETHROWER",
+     "ICE-BEAM"
+    ],
+    [
+     "DECORATE",
+     "RECOVER",
+     "GIGA-DRAIN",
+     "ALLURING-VOICE"
+    ],
+    [
+     "TERA-BLAST",
+     "IRON-HEAD",
+     "ROCK-TOMB",
+     "HIGH-HORSEPOWER"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "FAIRY"
+   ]
+  },
+  "dragon4_02_01": {
+   "name": "Drayton",
+   "team": [
+    149,
+    330,
+    612,
+    254,
+    230,
+    1018
+   ],
+   "levels": [
+    78,
+    78,
+    79,
+    79,
+    79,
+    80
+   ],
+   "held": [
+    "YACHE_BERRY",
+    "LIFE_ORB",
+    "FOCUS_SASH",
+    "WEAKNESS_POLICY",
+    "EXPERT_BELT",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    [
+     "EXTREME-SPEED",
+     "THUNDER-PUNCH",
+     "ICE-SPINNER",
+     "TAILWIND"
+    ],
+    [
+     "EARTHQUAKE",
+     "STONE-EDGE",
+     "FIRE-PUNCH",
+     "BREAKING-SWIPE"
+    ],
+    [
+     "EARTHQUAKE",
+     "BREAKING-SWIPE",
+     "IRON-HEAD",
+     "DRAGON-DANCE"
+    ],
+    [
+     "DRAGON-CHEER",
+     "LEAF-STORM",
+     "X-SCISSOR",
+     "ACROBATICS"
+    ],
+    [
+     "RAIN-DANCE",
+     "ICE-BEAM",
+     "HYDRO-PUMP",
+     "HURRICANE"
+    ],
+    [
+     "ELECTRO-SHOT",
+     "FLASH-CANNON",
+     "SNARL"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "DRAGON"
+   ]
+  },
+  "brother_02_01": {
+   "name": "Kieran",
+   "team": [
+    186,
+    149,
+    861,
+    474,
+    727,
+    1019
+   ],
+   "levels": [
+    80,
+    80,
+    81,
+    81,
+    81,
+    82
+   ],
+   "held": [
+    "WACAN_BERRY",
+    "EXPERT_BELT",
+    "FOCUS_SASH",
+    "LIFE_ORB",
+    "SITRUS_BERRY",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    [
+     "ICE-BEAM",
+     "HELPING-HAND",
+     "WEATHER-BALL",
+     "PSYCHIC"
+    ],
+    [
+     "BREAKING-SWIPE",
+     "HURRICANE",
+     "EXTREME-SPEED",
+     "THUNDER"
+    ],
+    [
+     "REFLECT",
+     "LIGHT-SCREEN",
+     "SPIRIT-BREAK",
+     "SUCKER-PUNCH"
+    ],
+    [
+     "HYPER-BEAM",
+     "SHADOW-BALL",
+     "THUNDERBOLT",
+     "ICE-BEAM"
+    ],
+    [
+     "DARKEST-LARIAT",
+     "FLARE-BLITZ",
+     "FAKE-OUT",
+     "BRICK-BREAK"
+    ],
+    [
+     "FICKLE-BEAM",
+     "TERA-BLAST",
+     "EARTH-POWER",
+     "GYRO-BALL"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "FIGHTING"
+   ]
+  },
+  "shiano": {
+   "name": "Cyrano",
+   "team": [
+    523,
+    630,
+    576,
+    500,
+    503,
+    497
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    87,
+    87,
+    87
+   ],
+   "held": [
+    "AIR_BALLOON",
+    "SITRUS_BERRY",
+    "CHESTO_BERRY",
+    "LIFE_ORB",
+    "ASSAULT_VEST",
+    "LEFTOVERS"
+   ],
+   "moves": [
+    [
+     "BULLDOZE",
+     "SUPERCELL-SLAM",
+     "FLAME-CHARGE",
+     "TRAILBLAZE"
+    ],
+    [
+     "TOXIC",
+     "TAILWIND",
+     "SNARL",
+     "PROTECT"
+    ],
+    [
+     "CALM-MIND",
+     "STORED-POWER",
+     "THUNDERBOLT",
+     "REST"
+    ],
+    [
+     "FLARE-BLITZ",
+     "HEAD-SMASH",
+     "HAMMER-ARM",
+     "SUCKER-PUNCH"
+    ],
+    [
+     "AQUA-JET",
+     "SACRED-SWORD",
+     "X-SCISSOR",
+     "DRILL-RUN"
+    ],
+    [
+     "LEAF-STORM",
+     "TERA-BLAST",
+     "SCALE-SHOT",
+     "GLARE"
+    ]
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ROCK"
+   ]
+  },
+  "su2_bukatu_Koori": {
+   "name": "Grusha",
+   "team": [
+    38,
+    614,
+    873,
+    975,
+    461,
+    334
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_akamatu": {
+   "name": "Crispin",
+   "team": [
+    479,
+    663,
+    103,
+    323,
+    467,
+    257
+   ],
+   "levels": [
+    82,
+    82,
+    83,
+    83,
+    83,
+    84
+   ],
+   "held": [
+    "ROCKY_HELMET",
+    "FOCUS_SASH",
+    "SITRUS_BERRY",
+    "EXPERT_BELT",
+    "PASSHO_BERRY",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_botan": {
+   "name": "Penny",
+   "team": [
+    197,
+    134,
+    135,
+    136,
+    470,
+    700
+   ],
+   "levels": [
+    84,
+    84,
+    84,
+    84,
+    84,
+    85
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_claver_honoo": {
+   "name": "Clavell",
+   "team": [
+    765,
+    460,
+    855,
+    229,
+    591,
+    914
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_claver_kusa": {
+   "name": "Clavell",
+   "team": [
+    765,
+    460,
+    855,
+    591,
+    130,
+    911
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_claver_mizu": {
+   "name": "Clavell",
+   "team": [
+    765,
+    460,
+    855,
+    130,
+    229,
+    908
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_denki": {
+   "name": "Iono",
+   "team": [
+    941,
+    101,
+    939,
+    405,
+    466,
+    429
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_doragon": {
+   "name": "Hassel",
+   "team": [
+    884,
+    715,
+    612,
+    691,
+    149,
+    998
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_esper": {
+   "name": "Tulip",
+   "team": [
+    981,
+    282,
+    956,
+    475,
+    655,
+    671
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_ghost": {
+   "name": "Ryme",
+   "team": [
+    354,
+    778,
+    623,
+    442,
+    972,
+    849
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_hagane": {
+   "name": "Poppy",
+   "team": [
+    879,
+    411,
+    437,
+    462,
+    823,
+    959
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_hikou": {
+   "name": "Larry",
+   "team": [
+    916,
+    128,
+    982,
+    334,
+    973,
+    398
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_kakitubata": {
+   "name": "Drayton",
+   "team": [
+    149,
+    330,
+    612,
+    254,
+    230,
+    1018
+   ],
+   "levels": [
+    83,
+    83,
+    84,
+    84,
+    84,
+    85
+   ],
+   "held": [
+    "YACHE_BERRY",
+    "LIFE_ORB",
+    "FOCUS_SASH",
+    "WEAKNESS_POLICY",
+    "EXPERT_BELT",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_kihada": {
+   "name": "Dendra",
+   "team": [
+    237,
+    128,
+    128,
+    308,
+    701,
+    297
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_kusa": {
+   "name": "Brassius",
+   "team": [
+    286,
+    930,
+    45,
+    763,
+    549,
+    185
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_mimoza": {
+   "name": "Miriam",
+   "team": [
+    97,
+    871,
+    154,
+    362,
+    604,
+    748
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_mizu": {
+   "name": "Kofu",
+   "team": [
+    279,
+    976,
+    160,
+    961,
+    693,
+    740
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_mushi": {
+   "name": "Katy",
+   "team": [
+    918,
+    214,
+    205,
+    920,
+    752,
+    217
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    81,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_nemo_honoo": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    392,
+    350,
+    923,
+    908
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_nemo_kusa": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    724,
+    743,
+    923,
+    914
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_nemo_mizu": {
+   "name": "Nemona",
+   "team": [
+    745,
+    784,
+    658,
+    477,
+    923,
+    911
+   ],
+   "levels": [
+    86,
+    86,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_nerine": {
+   "name": "Amarys",
+   "team": [
+    227,
+    51,
+    212,
+    579,
+    395,
+    376
+   ],
+   "levels": [
+    83,
+    83,
+    84,
+    84,
+    84,
+    85
+   ],
+   "held": [
+    "ROCKY_HELMET",
+    "FOCUS_SASH",
+    "OCCA_BERRY",
+    "LEFTOVERS",
+    "MYSTIC_WATER",
+    "EXPERT_BELT"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_omodaka": {
+   "name": "Geeta",
+   "team": [
+    970,
+    956,
+    652,
+    713,
+    887,
+    983
+   ],
+   "levels": [
+    84,
+    84,
+    84,
+    84,
+    84,
+    85
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_pepa": {
+   "name": "Arven",
+   "team": [
+    820,
+    91,
+    952,
+    949,
+    934,
+    943
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_rehool": {
+   "name": "Raifort",
+   "team": [
+    571,
+    336,
+    326,
+    687,
+    212,
+    94
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_sawaro": {
+   "name": "Saguaro",
+   "team": [
+    417,
+    594,
+    869,
+    416,
+    706,
+    858
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_seizi": {
+   "name": "Salvatore",
+   "team": [
+    576,
+    430,
+    53,
+    770,
+    28,
+    26
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_suguri": {
+   "name": "Kieran",
+   "team": [
+    186,
+    149,
+    861,
+    474,
+    727,
+    1019
+   ],
+   "levels": [
+    85,
+    85,
+    86,
+    86,
+    86,
+    87
+   ],
+   "held": [
+    "WACAN_BERRY",
+    "EXPERT_BELT",
+    "FOCUS_SASH",
+    "LIFE_ORB",
+    "SITRUS_BERRY",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_taro": {
+   "name": "Lacey",
+   "team": [
+    547,
+    210,
+    730,
+    80,
+    869,
+    530
+   ],
+   "levels": [
+    83,
+    83,
+    84,
+    84,
+    84,
+    85
+   ],
+   "held": [
+    "FOCUS_SASH",
+    "EXPERT_BELT",
+    "THROAT_SPRAY",
+    "SITRUS_BERRY",
+    "LEFTOVERS",
+    "ASSAULT_VEST"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_time": {
+   "name": "Tyme",
+   "team": [
+    900,
+    745,
+    834,
+    874,
+    839,
+    934
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_zeiyu": {
+   "name": "Carmine",
+   "team": [
+    262,
+    733,
+    877,
+    38,
+    560,
+    1013
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    "FOCUS_SASH",
+    null,
+    null,
+    "OCCA_BERRY"
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_zimen": {
+   "name": "Rika",
+   "team": [
+    51,
+    340,
+    323,
+    389,
+    232,
+    980
+   ],
+   "levels": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    83
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "su2_bukatu_zinia": {
+   "name": "Jacq",
+   "team": [
+    71,
+    59,
+    317,
+    750,
+    80,
+    981
+   ],
+   "levels": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    81
+   ],
+   "held": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "moves": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tera": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "skipped": []
+}
