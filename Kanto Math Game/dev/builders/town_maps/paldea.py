@@ -3339,6 +3339,77 @@ MT["scenes"].append({"trigger": "enter", "condition": ["pd_kt_carmine4", "not:pd
                                           "Kieran: ...I'm going to get stronger. Next time, I'll beat you. Wait and see.",
                                           "(The Teal Mask: the school trip to Kitakami is over.)"]})
 _add(MT, *K_HOUSE, K_HOUSE_OPTS)
+# ---- D2 (paldea-2 12-09): after The Teal Mask's story (pd_kt_done) - Bulbapedia's "After catching Ogerpon" sections:
+# the Loyal Three back where they were beaten, Lv 70, to catch (Fezandipiti on Oni Mountain); the Kitakami Ogre Clan - seven
+# at the file's sp_trainer spots (Kanemitsu and Raikiri, whose spots fall outside our maps, by hand), then Muramasa at Kitakami
+# Hall; Perrin and the Bloodmoon Beast in the Timeless Woods; O'Nare of the Glitterati in Apple Hills.
+_POST = "pd_kt_done"
+
+
+def _people_with(m, key):
+    """The person (option list) on map m holding the event `key`."""
+    return [o for o in m["people"] if isinstance(o, list) and any(isinstance(c, dict) and c.get("_from_event") == key for c in o)][0]
+
+
+def _legend(name, pid, lv, vf, lines, cond=None):
+    return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
+            "condition": (cond or [_POST]) + [{"any": ["not:" + vf, "legend_back:" + vf]}],
+            "event": {"world": "kalos_story", "lines": lines, "legend": {"id": pid, "name": name, "level": lv, "victory_flag": vf}}}
+
+
+for _nm, _gk, _pid, _ek in (("Okidogi", "PARADISE_BARRENS", 1014, "kitakami_okidogi"), ("Munkidori", "WISTFUL_FIELDS", 1015, "kitakami_munkidori_2")):
+    _people_with(K1[_gk], _ek).append(_legend(_nm, _pid, 70, "pd_kt_catch_" + _nm.lower(),
+                                             ["(%s is back, its usual size again - and it's spoiling for a fight!)" % _nm]))
+K_FEZ_POST = _spot(OM, K_KIERAN_DEN[0] - 20, K_KIERAN_DEN[1] - 30)
+_add(OM, *K_FEZ_POST, [_legend("Fezandipiti", 1016, 70, "pd_kt_catch_fezandipiti",
+                               ["(Fezandipiti preens on the mountainside. It hasn't forgotten you - and it wants a rematch!)"])])
+# the Kitakami Ogre Clan: masked trainers who think they're the real ogres; beat all seven and their boss turns up at the Hall
+K_OGRE = {}
+_OGRE_SPOTS = (("Masamune", "MOSSFELL_CONFLUENCE", (39, 68)), ("Hasebe", "FELLHORN_GORGE", (106, 120)),
+               ("Kunitsuna", "ONI_MOUNTAIN", (362, 370)), ("Munechika", "ONI_MOUNTAIN", (56, 128)), ("Kotetsu", "ONI_MOUNTAIN", (391, 148)),
+               ("Kanemitsu", "PARADISE_BARRENS", (len(PB["art"][0]) // 3, len(PB["art"]) // 2)),
+               ("Raikiri", "APPLE_HILLS", (len(AH["art"][0]) // 2, len(AH["art"]) // 3)))
+for _nm, _gk, (_x, _y) in _OGRE_SPOTS:
+    _at = _spot(K1[_gk], _x, _y)
+    K_OGRE[_nm] = (_gk, _at)
+    _add(K1[_gk], *_at, [_ev(_nm, "sheet:b2_c372.png", "kitakami_ogre_" + _nm.lower(), [_POST, "not:pd_kt_ogre_" + _nm.lower()], color="RED"),
+                         _say(_nm, "%s: The Ogre Clan doesn't forget a defeat. ...Our boss waits at Kitakami Hall." % _nm,
+                              _look="sheet:b2_c372.png", condition=["pd_kt_ogre_" + _nm.lower()])])
+_OGRE_ALL = ["pd_kt_ogre_" + n.lower() for n, _g, _a in _OGRE_SPOTS]
+K_MURAMASA = _spot(KH, K_SIGN_2[0] + 6, K_SIGN_2[1])
+_add(KH, *K_MURAMASA, [_ev("Muramasa", "sheet:b2_c46.png", "kitakami_ogre_muramasa", _OGRE_ALL + ["not:pd_kt_ogre_muramasa"], color="RED"),
+                       _say("Muramasa", "Muramasa: The Ogre Clan is finished. ...Kitakami already has its ogre, it seems - and a kind one.",
+                            _look="sheet:b2_c46.png", condition=["pd_kt_ogre_muramasa"])])
+# Perrin the photographer (Scarlet: after 150 in the Kitakami Pokedex) - a battle to prove yourself, then the Timeless Woods
+PERRIN = "sheet:b2_c20.png"
+K_PERRIN = _spot(MT, K_HOUSE[0] + 8, K_HOUSE[1] + 4)
+_add(MT, *K_PERRIN, [_ev("Perrin", PERRIN, "kitakami_perrin", [_POST, "not:pd_kt_perrin"]),
+                     _say("Perrin", "Perrin: The Bloodmoon Beast lives in the Timeless Woods. Meet me there!", _look=PERRIN,
+                          condition=["pd_kt_perrin", "not:pd_kt_ursaluna"]),
+                     {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_kt_ursaluna", "not:pd_kt_perrin_done"], "event": {
+                         "lines": ["Perrin: I got the shot! Thanks to you, I remember why I picked up a camera in the first place.",
+                                   "Perrin: Take these - a Choice Scarf, and a Growlithe from Hisui. It's been my partner on the road."],
+                         "gift_item": {"CHOICE_SCARF": 1}, "gift_pokemon": 2039, "gift_level": 15, "flag": "pd_kt_perrin_done"}},
+                     _say("Perrin", "Perrin: Every photo I take now, I think of that night in the woods.", _look=PERRIN,
+                          condition=["pd_kt_perrin_done"])])
+KW = K1["KITAKAMI_WILDS"]
+K_WOODS = _spot(KW, len(KW["art"][0]) // 2, len(KW["art"]) // 2)
+_add(KW, *K_WOODS, [_ev("Perrin", PERRIN, "kitakami_ariados", ["pd_kt_perrin", "not:pd_kt_ariados"]),
+                    {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_kt_ariados", "not:pd_kt_photos"], "event": {
+                        "lines": ["Perrin: The fog's thick... Let's photograph what lives here - it'll draw the Beast out.",
+                                  "(You and Perrin snap ten different Pokemon in the fog. A heavy growl rolls through the trees...)",
+                                  "Perrin: That's it! The Bloodmoon Beast - right behind us!"], "flag": "pd_kt_photos"}},
+                    _say("Perrin", "Perrin: Go on - I'll get the photo. You just get it to calm down!", _look=PERRIN,
+                         condition=["pd_kt_photos", "not:pd_kt_ursaluna"]),
+                    _say("Perrin", "Perrin: Let's head back to Mossui. I need to look at these photos!", _look=PERRIN,
+                         condition=["pd_kt_ursaluna"])])
+_add(KW, K_WOODS[0] + 3, K_WOODS[1], [_legend("Ursaluna", 901, 70, "pd_kt_ursaluna",
+                                              ["(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"], cond=["pd_kt_photos"])])
+# O'Nare of the Glitterati: a rich traveller on her Kitakami holiday
+K_ONARE = _spot(AH, len(AH["art"][0]) // 2 + 12, len(AH["art"]) // 3 + 10)
+_add(AH, *K_ONARE, [_ev("O'Nare", "sheet:b2_c20.png", "kitakami_onare", [_POST, "not:pd_kt_onare"]),
+                    _say("O'Nare", "O'Nare: Billy and I simply adore Kitakami. Such charming people!", _look="sheet:b2_c20.png",
+                         condition=["pd_kt_onare"])])
 # Kitakami's trainers (talk-to battles, as Scarlet's): the file's team, or its _strong twin after The Way Home
 _KCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitakami_content.json"), encoding="utf-8"))
 for _t in _KCON["trainers"]:
