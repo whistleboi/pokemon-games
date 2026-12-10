@@ -257,6 +257,18 @@ HD.event(st, dc["event"], [], lambda ls: said.extend(ls))
 enc = getattr(st, "encounter", None)
 check(enc is not None and str(int(enc.payload.id)) in DD["ha_area01"]["mons"] and t["left"] == HD.LASTS - 1,
       f"walking in: one of its Pokemon meets you ({getattr(getattr(enc, 'payload', None), 'name', None)})")
+import os as _os9
+from src.world import hisui_distortion_fx as _HFX   # (12-09: drawn from Legends: Arceus's own effect art, dev/builders/hisui_warp_fx.py)
+_parts = ("shell_a", "shell_b", "fade", "sheen_a", "sheen_b", "ramp", "line", "mote", "grain", "glow", "inside", "spark")
+check(all(_os9.path.exists("assets/hisui_fx/warp_%s.png" % p_) for p_ in _parts),
+      "the distortion's parts are the game's own effect textures (assets/hisui_fx: %d)" % len(_parts))
+_sc = pygame.Surface((640, 360)); _sc.fill((40, 120, 40))
+_t0 = pygame.time.get_ticks()
+_HFX._draw(st, _sc, lambda tx, ty: pygame.Rect(320 + (tx - x) * 20, 180 + (ty - y) * 20, 20, 20))
+_px = pygame.surfarray.array3d(_sc)
+check(_HFX._TEX.get("ramp") is not None and _HFX._TEX.get("inside") is not None and (_px != (40, 120, 40)).any(axis=2).mean() > 0.5,
+      "standing in it: the game's shell over the view, the dome and its motes drawn (%.0f%% of the view, %d ms)"
+      % (100 * (_px != (40, 120, 40)).any(axis=2).mean(), pygame.time.get_ticks() - _t0))
 ch = every(lambda e: e.get("meet") == 420)
 check(ch and "world:hisui_requests:fresh:hi_tree_cherubi" in ch[0][1]["condition"] and ch[0][1]["event"].get("daily"),
       f"Cherubi's tree where the file's spawner stands, once a day ({ch and ch[0][0]})")
