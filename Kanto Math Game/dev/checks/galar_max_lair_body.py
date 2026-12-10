@@ -104,6 +104,22 @@ for seed in range(12):
         same.append(seed)
 check(not same, f"12 runs: the partners never all pick the same way {same}")
 story.__dict__["max_lair_run"] = run
+# (12-09, Shield's own lines: common/chika healevent / itemevent / pokeget, btl_std's storm)
+_o = ml.options(run)[0]
+ml.node(run, _o)["extra"] = "berry"
+_b1 = ml.extra_lines(g, run, _o)
+run["rental"].current_hp = 1
+_b2 = ml.extra_lines(g, run, _o)
+ml.node(run, _o)["extra"] = "backpacker"
+_bp = ml.extra_lines(g, run, _o) + ml.give_item(run, ml.backpacker_items(run)[0])
+ml.node(run, _o)["extra"] = None
+_pt = None
+for _ in range(20):
+    _pt = _pt or ml.partner_takes(g, run, ml.make(g, run["offer"][2]))
+check(_b1[0] == "You found some Berries lying on the ground!" and "already full" in _b1[1] and "HP was restored" in _b2[1]
+      and _bp[0] == "You encountered a backpacker!" and "to hold!" in _bp[-1] and _pt and "decided to take the newly caught" in _pt
+      and TrainerBattleState.RAID_STORM[3] == "The storm raging above you is growing stronger!",
+      f"the game's own lines: Berries, the backpacker, a helper's swap, the storm ({_b2[1]} / {_bp[-1]} / {_pt})")
 
 print("3) a Dynamax battle")
 rc = ml.options(run)[0]

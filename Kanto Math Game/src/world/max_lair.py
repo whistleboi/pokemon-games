@@ -339,18 +339,33 @@ def extra_lines(game, run, rc, rental_choice=None):
     rental is offered by the screen (offer_rental / take_rental)."""
     kind = node(run, rc).get("extra")
     rng = run["rng"]
-    if kind == "berry":
-        for mon in [run["rental"]] + [p[2] for p in run["partners"]]:
-            if mon is not None:
-                mon.current_hp = min(mon.get_max_hp(), mon.current_hp + mon.get_max_hp() // 2)
-        return ["There were berries growing here!", "Everyone's Pokemon ate some and got back some HP."]
-    if kind == "backpacker":
-        item = rng.choice(HELD)
-        run["rental"].held_item = item
-        from src.pokemon import forms
-        return ["A backpacker was resting here.", f"Backpacker: Take this for your {run['rental'].display_name.upper()}!",
-                f"{run['rental'].display_name.upper()} is holding the {forms.item_label(item).upper()}."]
+    if kind == "berry":   # (Shield's common/chika healevent_01..03)
+        mons = [m for m in [run["rental"]] + [p[2] for p in run["partners"]] if m is not None]
+        if all(m.current_hp >= m.get_max_hp() for m in mons):
+            return ["You found some Berries lying on the ground!",
+                    "Your Pokemon's HP is already full, though, so they don't need these Berries!"]
+        for mon in mons:
+            mon.current_hp = min(mon.get_max_hp(), mon.current_hp + mon.get_max_hp() // 2)
+        return ["You found some Berries lying on the ground!",
+                "Your Pokemon ate the Berries, and some of their HP was restored!"]
+    if kind == "backpacker":   # (itemevent_01..02; the item is picked on the screen: backpacker_items / give_item)
+        return ["You encountered a backpacker!",
+                "Backpacker: I can share my supplies with you if you're in need. What item would you like?"]
     return []
+
+
+def backpacker_items(run, k=5):
+    """The backpacker's supplies to pick from (Shield offers a handful of held items)."""
+    return run["rng"].sample(HELD, min(k, len(HELD)))
+
+
+def give_item(run, item):
+    """The backpacker's item to your rental (itemevent_04..05). Returns the lines."""
+    from src.pokemon import forms
+    run["rental"].held_item = item
+    label = forms.item_label(item).upper()
+    return [f"Backpacker: That {label}, eh? Then here you go!",
+            f"You decided to give your {run['rental'].display_name.upper()} the {label} to hold!"]
 
 
 def offer_rental(game, run):
@@ -390,7 +405,7 @@ def partner_takes(game, run, mon):
     k = min(range(len(run["partners"])), key=lambda i: run["partners"][i][2].current_hp / max(1, run["partners"][i][2].get_max_hp()))
     name, sprite, old = run["partners"][k]
     run["partners"][k] = (name, sprite, make(game, mon.max_lair_spec, PARTNER_SIZE, shiny=bool(getattr(mon, "is_shiny", False))))
-    return f"{name} swapped their {old.display_name.upper()} for {mon.display_name.upper()}!"
+    return f"{name} decided to take the newly caught {mon.display_name.upper()} with them!"   # (pokeget_02)
 
 
 # ---------------------------------------------------------------- battles

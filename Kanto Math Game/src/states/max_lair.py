@@ -10,6 +10,14 @@ from src.world import max_lair as ml
 
 STORM = (26, 18, 44)
 TYPE_COLORS = TrainerBattleState.TYPE_COLORS
+# Shield's own lines (bin/message/English: script/rigel2_sub_003 the desk, uketsuke_*; common/chika the run; 12-09 Jordan)
+DESK_INTRO = [
+    "Scientist: To take part in a Dynamax Adventure and explore the Max Lair here, you will need to use one of our rental Pokemon.",
+    "Scientist: You and three other Trainers will work together as a group, coming to a consensus to decide which path to take.",
+    "Scientist: Make your way in as far as you can, in the hopes of reaching the Legendary Pokemon that lurk in the furthest depths, Dynamaxed and waiting!",
+    "Scientist: If you go on a Dynamax Adventure, I will provide you with Dynite Ore as a reward.",
+    "Scientist: I'll also allow you to keep one - just one - of the Pokemon you catch along the way."]
+DESK_ASK = "Scientist: Would you like to embark upon a Dynamax Adventure?"   # (uketsuke_01)
 EXTRA_LABEL = {"berry": "BERRIES", "scientist": "SCIENTIST", "backpacker": "BACKPACKER"}
 EXTRA_COLOR = {"berry": (220, 70, 110), "scientist": (90, 170, 230), "backpacker": (210, 160, 70)}
 
@@ -107,17 +115,19 @@ class LairState(_MenuState):
         if self.__dict__.get("_welcomed"):
             return self._desk_menu()
         self._welcomed = True
-        self.say(self.intro + ["Welcome to the Max Lair!",
-                               "Team up with three trainers, each with a rental Pokemon, and head down into the den.",
-                               "Dynamax Pokemon wait along the paths, and something legendary at the bottom.",
-                               "The storm down there is strong: four knockouts between the four of you and it's over.",
-                               "Ready to go?"], self._desk_menu)
+        self.say(self.intro + DESK_INTRO + [DESK_ASK], self._desk_menu)
 
     def _desk_menu(self):
         self.dialogue_box.set_visibility(False)
-        self.set_buttons(_button_row(self.game, [("START A RUN", self._seek, (120, 60, 190), None),
+        self.set_buttons(_button_row(self.game, [("YES, PLEASE!", self._seek, (120, 60, 190), None),
+                                                 ("HOW DOES THIS WORK AGAIN?", self._explain, (90, 90, 150), None),
                                                  (f"DYNITE ORE ({ml._ore(self.game)})", self._trade, (90, 120, 160), None),
-                                                 ("NOT NOW", self._decline, RED, None)], self.box_rect.top + 45, width=280))
+                                                 ("NO, THANKS", self._decline, RED, None)], self.box_rect.top + 45, width=280,
+                                     per_row=4))
+
+    def _explain(self):
+        self.set_buttons([])
+        self.say(DESK_INTRO + [DESK_ASK], self._desk_menu)
 
     def _trade(self):
         from src.states.systems.pick_list import PickListState
@@ -136,13 +146,14 @@ class LairState(_MenuState):
         known = ml.saved(self.game)[-3:]
         if not known:
             return self._begin()
-        self.say(["Scientist: I know where some special Pokemon are. Which are you after?"], self._seek_menu)
+        self.say(["Scientist: According to my notes, it seems you might know how to find certain special Pokemon.",
+                  "Scientist: Which Pokemon would you like to set out to find today?"], self._seek_menu)   # (adventure_01)
 
     def _seek_menu(self):
         self.dialogue_box.set_visibility(False)
         specs = [(ml.name_of(self.game, {"id": pid}), (lambda pid=pid: self._begin(pid)), (150, 110, 30), None)
                  for pid in ml.saved(self.game)[-3:]]
-        specs.append(("ANYTHING IS FINE", lambda: self._begin(), (90, 50, 150), None))
+        specs.append(("ANYTHING IS FINE", lambda: self._begin(), (90, 50, 150), None))   # (adventure_sel02)
         self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 45, width=280, per_row=4))
 
     def _decline(self):
@@ -155,7 +166,7 @@ class LairState(_MenuState):
         self._start_rental()
 
     def _start_rental(self):
-        self.say(["Pick the Pokemon you'll take into the den."], self._rental_menu)
+        self.say(["You can borrow one Pokemon to take with you on your adventure."], self._rental_menu)   # (rental_00)
 
     def _rental_menu(self):
         self.dialogue_box.set_visibility(False)
@@ -163,18 +174,21 @@ class LairState(_MenuState):
         self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 45, width=300, per_row=3))
 
     def _rent(self, spec):
-        mon = ml.choose_rental(self.game, self.run, spec)
-        lines = [f"You rented {mon.display_name.upper()}!"]
-        lines += [f"{n} joined with {m.display_name.upper()}!" for n, _s, m in self.run["partners"]]
+        ml.choose_rental(self.game, self.run, spec)
         self.mode = "map"
-        self.say(lines + ["Into the den!"], self._start_map)
+        self.say(["Let's set out on an adventure!"], self._start_map)   # (rental_03)
 
     def _start_map(self):
         self.mode = "map"
         if not ml.options(self.run):
             return self._to_end()
-        self.votes = ml.votes(self.game, self.run)
-        self.say([line for _k, _j, line in self.votes] or ["Which way?"], self._map_menu)
+        self.votes = ml.votes(self.game, self.run)   # (each helper's pick shows on the buttons, as their votes do in the game)
+        lines = ["Which path would you like to take?"]   # (vote_01)
+        if self.run.get("at") is None:   # (vote_00: the legend's type, felt from the start)
+            kinds = ml.types(self.game, self.run["rows"][-1][0]["spec"])
+            if kinds:
+                lines.insert(0, f"There's a strong {str(kinds[0]).title()}-type reaction coming from within the den!")
+        self.say(lines, self._map_menu)
 
     def _map_menu(self):
         self.dialogue_box.set_visibility(False)
@@ -198,14 +212,34 @@ class LairState(_MenuState):
         ml.node(self.run, rc)["extra"] = ml.extra(self.run, rc)   # (what waits on the path there, before the group moves)
         self.run["at"] = list(rc)
         n = ml.node(self.run, rc)
-        if n.get("extra") == "scientist":
+        agreed = ["Everyone talked it out, and the group decided to take this path!"]   # (vote_02)
+        if n.get("extra") == "scientist":   # (tradeevent_01..03)
             self.pending_rental = ml.offer_rental(self.game, self.run)
             if self.pending_rental:
-                return self.say(["A scientist was waiting here.",
-                                 f"Scientist: I have a spare rental - {ml.name_of(self.game, self.pending_rental)}. Want to trade?"],
+                return self.say(agreed + ["You encountered a scientist!",
+                                          "Scientist: Is your Pokemon feeling a bit worn out from your adventure?",
+                                          "Scientist: I have a rental Pokemon here that I could swap with someone. I only have one, though.",
+                                          "Scientist: Are you interested in swapping your current Pokemon for another rental Pokemon?"],
                                 self._scientist_menu)
         lines = ml.extra_lines(self.game, self.run, rc)
-        self._then_battle(lines, rc)
+        if n.get("extra") == "backpacker":
+            self.pending_items = ml.backpacker_items(self.run)
+            return self.say(agreed + lines, self._backpacker_menu)
+        self._then_battle(agreed + lines, rc)
+
+    def _backpacker_menu(self):
+        from src.pokemon import forms
+        self.dialogue_box.set_visibility(False)
+        specs = [(forms.item_label(i).upper(), (lambda i=i: self._backpacker_take(i)), (210, 160, 70), None) for i in self.pending_items]
+        specs.append(("NOTHING", self._backpacker_none, (90, 90, 110), None))
+        self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 40, width=280, height=54, per_row=3))
+
+    def _backpacker_take(self, item):
+        self._then_battle(ml.give_item(self.run, item), tuple(self.run["at"]))
+
+    def _backpacker_none(self):   # (itemevent_06)
+        self._then_battle(["Backpacker: Oh, you don't need anything? Well, good luck with what you've got, then."],
+                          tuple(self.run["at"]))
 
     def _scientist_menu(self):
         self.dialogue_box.set_visibility(False)
@@ -215,11 +249,13 @@ class LairState(_MenuState):
             (f"KEEP {mine}", self._scientist_no, (90, 90, 110), None)], self.box_rect.top + 45, width=360))
 
     def _scientist_yes(self):
-        mon = ml.choose_rental(self.game, self.run, self.pending_rental)
-        self._then_battle([f"You swapped to {mon.display_name.upper()}!"], tuple(self.run["at"]))
+        mon = ml.choose_rental(self.game, self.run, self.pending_rental)   # (tradeevent_04..05)
+        self._then_battle([f"Scientist: In that case... {self.game.player_name}! I guess I'll let you borrow my "
+                           f"{mon.display_name.upper()} this time!", "Scientist: Keep your chins up, and keep on adventuring!"],
+                          tuple(self.run["at"]))
 
-    def _scientist_no(self):
-        self._then_battle(["Scientist: Suit yourself. Good luck down there!"], tuple(self.run["at"]))
+    def _scientist_no(self):   # (tradeevent_06)
+        self._then_battle(["Scientist: No one's interested? Then carry on with what you've got, I guess!"], tuple(self.run["at"]))
 
     def _then_battle(self, lines, rc):
         n = ml.node(self.run, rc)
@@ -241,35 +277,41 @@ class LairState(_MenuState):
             lines.insert(1, "It's shiny!")
         if ml.is_legend(self.run, rc):
             return self.say(lines + ["You made it through the den!"], self._to_end)
-        self.say(lines + [f"Swap your {self.run['rental'].display_name.upper()} for {mon.display_name.upper()}?"], self._swap_menu)
+        self.say(lines + [f"Would you like to take the {mon.display_name.upper()} you caught along with you?"], self._swap_menu)   # (pokeget_01)
 
     def _swap_menu(self):
         self.dialogue_box.set_visibility(False)
         new, mine = self.caught_now.display_name.upper(), self.run["rental"].display_name.upper()
-        self.set_buttons(_button_row(self.game, [(f"SWAP TO {new}", self._swap_yes, (120, 60, 190), None),
-                                                 (f"KEEP {mine}", self._swap_no, (90, 90, 110), None)],
+        self.set_buttons(_button_row(self.game, [(f"I WANT TO SWAP POKEMON! ({new})", self._swap_yes, (120, 60, 190), None),
+                                                 (f"I'M GOOD WITHOUT IT ({mine})", self._swap_no, (90, 90, 110), None)],
                                      self.box_rect.top + 45, width=360))
 
     def _swap_yes(self):
         ml.swap(self.run, self.caught_now)
-        self.say([f"Go, {self.caught_now.display_name.upper()}!"], self._start_map)
+        self.say([f"{self.game.player_name} decided to take the newly caught {self.caught_now.display_name.upper()} with them!"],
+                 self._start_map)   # (pokeget_02)
 
     def _swap_no(self):
         line = ml.partner_takes(self.game, self.run, self.caught_now)
-        self.say([line] if line else [f"You kept your {self.run['rental'].display_name.upper()}."], self._start_map)
+        self.say([line] if line else ["You all decided to keep pressing forward with your current Pokemon!"], self._start_map)   # (pokeget_03)
 
     def _start_lost(self):
-        lines = ["Everyone was blown out of the den by the storm!"]
-        if self.run.get("remembered"):
-            lines.append(f"Scientist: I've noted where {self.run['remembered']} was. I can send you back to it!")
+        lines = ["Scientist: Welcome back."]   # (the battle said "<you> was blown out of the den!", RAID_Boss_17; end_11)
+        if self.run.get("remembered"):   # (RAID_Boss_18; uketsuke_end_02, end_11 / end_12)
+            name = self.run["remembered"]
+            lines = [f"{name} disappeared somewhere into the den..."] + lines + [
+                      "Scientist: Well done facing such a tough opponent! Victory seemed so close - I could almost taste it!",
+                      f"Scientist: I'll keep a record of where you found {name} this time.",
+                      "Scientist: Roger that! I'll write it down for you."]
         self.say(lines, self._to_end)
 
     def _to_end(self):
         self.mode = "end"
         caught = self.run["caught"]
         if not caught:
-            return self._leave(["You didn't catch anything this time. Try again!"])
-        self.say(["Choose one Pokemon you caught to take home."], self._end_menu)
+            return self._leave(["You returned the Pokemon you'd rented to the scientist.",   # (result_08; uketsuke_end_10)
+                                "Scientist: Oh, that's a bit of a letdown, isn't it? I hope you'll come and give it another go soon!"])
+        self.say(["Choose the one Pokemon you'd like to keep!"], self._end_menu)   # (result_01)
 
     def _end_menu(self):
         self.dialogue_box.set_visibility(False)
@@ -278,7 +320,10 @@ class LairState(_MenuState):
         self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 40, width=300, height=54, per_row=4))
 
     def _keep(self, mon):
-        self._leave([ml.keep(self.game, self.run, mon), "Thanks for exploring the Max Lair!"])
+        bye = ("Scientist: Well done defeating that tough opponent! I hope we'll see you again soon." if self.run.get("won_legend")
+               else "Scientist: I look forward to working with you again soon!")   # (uketsuke_end_01 / end_08)
+        self._leave([ml.keep(self.game, self.run, mon),
+                     "You handed over the Pokemon you'd rented and the Pokemon you didn't select to the scientist.", bye])   # (result_07)
 
     def _leave(self, lines):
         self.set_buttons([])

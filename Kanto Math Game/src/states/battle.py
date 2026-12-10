@@ -2287,6 +2287,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     RAID_ALLY_SHARE = 0.15  # ...together at most this much of the boss's HP a turn
     RAID_ALLY_HIT = 0.5     # (a Dynamax Adventure: the chance the boss also goes for one of your partners in a turn)
 
+    # (Shield's own storm lines, common/btl_std RAID_Boss_14..17: by the Dynamax Adventure's knockouts left; 12-09)
+    RAID_STORM = {3: "The storm raging above you is growing stronger!", 2: "The storm is growing even stronger!",
+                  1: "The storm is getting too strong to withstand!"}
+
+    def _raid_storm(self, left):
+        return self.RAID_STORM.get(left) or (f"{self.game.player_name} was blown out of the den!" if left <= 0
+                                             else "The storm grew stronger!")
+
     def _raid_kos(self):
         """A Dynamax Adventure's knockouts left, shared by you and your three partners across the whole run (Galar's
         Max Lair, 12-07: battle option "raid_kos" = {"left": 4}, the run's own dict), or None in any other battle."""
@@ -2302,10 +2310,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return False
         kos["left"] = max(0, int(kos.get("left", 0)) - 1)
         if kos["left"] <= 0:
-            messages.append("The storm in the den grew too strong!")
+            messages.append(self._raid_storm(0))
             return False
         self.player_hp = mon.current_hp = mon.get_max_hp()
-        messages += [f"{mon.display_name.upper()} fainted!", f"The storm in the den is growing! ({kos['left']} left)",
+        messages += [f"{mon.display_name.upper()} fainted!", self._raid_storm(kos["left"]),
                      f"{mon.display_name.upper()} is back in the fight!"]
         return True
 
@@ -2337,8 +2345,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         lines.append(f"{name}'s {target.display_name.upper()} fainted!")
         if kos["left"] > 0:
             target.current_hp = target.get_max_hp()
-            return lines + [f"The storm in the den is growing! ({kos['left']} left)", f"{name}'s {target.display_name.upper()} is back in the fight!"]
-        lines.append("The storm in the den grew too strong!")   # (the run is over: everyone is blown out)
+            return lines + [self._raid_storm(kos["left"]), f"{name}'s {target.display_name.upper()} is back in the fight!"]
+        lines.append(self._raid_storm(0))   # (the run is over: everyone is blown out)
         self.player_hp = self.player_pokemon.current_hp = 0
         self.turn_actions.clear()
         self.fainting_side = "player"
