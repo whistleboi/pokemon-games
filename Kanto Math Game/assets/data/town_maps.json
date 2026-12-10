@@ -2752604,7 +2752604,7 @@
      "c..cccccc..cc....c..c...........cc.c",
      "c..cccccc.cccccc.c..c.ccccc.....c..c",
      "c..cccccc.cccccc.c..c.ccccc.....c..c",
-     "c.cc.c.cc.cc.c.c.c..c.c...c.....c..c",
+     "c.cc.cNcc.cc.c.c.c..c.c...c.....c..c",
      "c.c..............cccc.c...c....cc..c",
      "c.c.......N...............cc...c...c",
      "c.cccccccccccccccc..ccccccc.cccc...c",
@@ -2752632,6 +2752632,20 @@
     },
     "signs": [],
     "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: Mesagoza's south gate. I'll pack the sandwiches."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_mochi_party",
+       "not:pd_mochi_trip"
+      ]
+     },
      [
       {
        "text": "Mum",
@@ -2752689,6 +2752703,76 @@
       "cast": [],
       "call": [
        "(Your first morning in Paldea. Sunlight pours in from the sea - and today's the first day at the Academy!)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_mochi_start",
+       "not:pd_mochi_party"
+      ],
+      "flag": "pd_mochi_party",
+      "cast": [
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         6,
+         9
+        ],
+        "to": [
+         6,
+         9
+        ],
+        "lines": [
+         "Arven: There you are! I made sandwiches. Lots of sandwiches.",
+         "Arven: Figured it's been ages since we all hung out. Not since... you know. Area Zero."
+        ]
+       },
+       {
+        "sheet": "sheet:pd_penny.png",
+        "from": [
+         9,
+         8
+        ],
+        "to": [
+         9,
+         8
+        ],
+        "lines": [
+         "Penny: Um, hi. Nemona dragged me here. ...It's nice, though."
+        ]
+       },
+       {
+        "sheet": "sheet:pd_nemona.png",
+        "from": [
+         12,
+         9
+        ],
+        "to": [
+         12,
+         9
+        ],
+        "lines": [
+         "Nemona: Finally! So - tell us EVERYTHING about Blueberry Academy!"
+        ]
+       },
+       {
+        "sheet": "sheet:b2_mom.png",
+        "from": [
+         10,
+         10
+        ],
+        "to": [
+         10,
+         10
+        ],
+        "lines": [
+         "Mum: Oh, before I forget - a letter came for you, all the way from Kitakami!",
+         "(It's from Kieran: \"Carmine and I are home in Kitakami for the break. Come and visit - bring as many friends as you like.\")",
+         "Nemona: Kitakami?! Their Champion's there? I'm coming!",
+         "Arven: ...Guess we're all going, then. Let's meet at Mesagoza's south gate."
+        ]
+       }
       ]
      }
     ]
@@ -2762481,8 +2762565,8 @@
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..N.N..cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...N...cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
@@ -2762774,7 +2762858,61 @@
      },
      "flag": "pd_mesagoza_plaza_2"
     }
-   }
+   },
+   {
+    "text": "Penny",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Penny: ...Do they have Eevee in Kitakami?"
+     ]
+    },
+    "_look": "sheet:pd_penny.png",
+    "condition": [
+     "pd_mochi_party",
+     "not:pd_mochi_trip"
+    ]
+   },
+   {
+    "text": "Nemona",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Nemona: Kitakami's Champion... I can't WAIT!"
+     ]
+    },
+    "_look": "sheet:pd_nemona.png",
+    "condition": [
+     "pd_mochi_party",
+     "not:pd_mochi_trip"
+    ]
+   },
+   [
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_mochi_party",
+      "not:pd_mochi_trip"
+     ],
+     "event": {
+      "lines": [
+       "Nemona: There you are! Ready? Kitakami, here we come!",
+       "Penny: I looked it up. It's really far. ...I brought snacks.",
+       "Arven: All right, everyone. Let's go.",
+       "(A long ride later - mountains, rice fields - the four of you step off the bus on Kitakami Road.)"
+      ],
+      "flag": "pd_mochi_trip",
+      "travel": "KITAKAMI",
+      "land": [
+       null,
+       221,
+       133
+      ]
+     }
+    }
+   ]
   ],
   "edge_to": {
    "27,0": [
@@ -2767997,7 +2768135,7 @@
      "ccccccccccccccc...c......................................................c...ccccccccccccccc",
      "cccccccccccccccc..c.........................N.......N.......N............c..cccccccccccccccc",
      "cccccccccccccccc...c....................................................c...cccccccccccccccc",
-     "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
+     "ccccccccccccccccc...c...................................N..............c...ccccccccccccccccc",
      "ccccccccccccccccc...c..................................................c...ccccccccccccccccc",
      "cccccccccccccccccc..cc.......cccc.........c......c.........cccc.......cc..cccccccccccccccccc",
      "cccccccccccccccccc...ccccccccc..cccccccccc.cc.!.c.cccccccccc..ccccccccc...cccccccccccccccccc",
@@ -2768135,7 +2768273,43 @@
         "Clerk: Off to Blueberry Academy? The exchange plane's ready when you are."
        ]
       }
-     }
+     },
+     [
+      {
+       "text": "Delivery Worker",
+       "action": "EVENT",
+       "_look": "sheet:b2_c79.png",
+       "condition": [
+        "pd_ud_done",
+        "pd_ace_won",
+        "not:pd_mochi_berry"
+       ],
+       "event": {
+        "lines": [
+         "Delivery Worker: Parcel for you! All the way from Kitakami, it says - no sender's name, though.",
+         "(Inside, wrapped in paper: a peach-pink berry, glowing faintly. A Mythical Pecha Berry!)",
+         "Delivery Worker: Smells like the mochi they sell at that little stand in Mossui. Peachy's, I think it's called."
+        ],
+        "gift_item": {
+         "MYTHICAL_PECHA_BERRY": 1
+        },
+        "flag": "pd_mochi_berry"
+       }
+      },
+      {
+       "text": "Delivery Worker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Delivery Worker: All delivered! Have a good one."
+        ]
+       },
+       "_look": "sheet:b2_c79.png",
+       "condition": [
+        "pd_mochi_berry"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "theme": "room",
@@ -2960105,7 +2960279,7 @@
    "c^........................c........ccccccccccccc...................cc...ccc...oooooo....ccc",
    "c^...................ccc...........ccccccccccccc.........................cc...oooooo.....cc",
    "c^...................cccc.............DAcccN...c.........................ccc..oooooooc...cc",
-   "c^...................cccc..............ccc..Nc............................c....oooooocc..cc",
+   "c^...................cccc...........N..cccN.Nc............................c....oooooocc..cc",
    "c^.........c...........cc.............N..................................///N...oooooo./ccc",
    "c^.........cc................................N............................ccc.ccoocoooc...c",
    "c^..........c.............................................................cc.occoocoooc..cc",
@@ -2960259,6 +2960433,25 @@
        "CORNERSTONE_MASK": 1
       },
       "flag": "pd_kt_masks"
+     }
+    },
+    {
+     "text": "Kieran's house",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "none",
+     "condition": [
+      "pd_mochi_arrived",
+      "not:pd_mochi_meet"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: Champ! You came! And... these are your friends from Paldea?",
+       "Nemona: I'm Nemona - Paldea's Champion Ranked! You're Blueberry's Champion, right? Battle me!",
+       "Kieran: ...Right now? Er - okay. Sure. Outside!",
+       "Arven: Here we go. ...Meet them back at the Community Center - they'll be a while."
+      ],
+      "flag": "pd_mochi_meet"
      }
     }
    ],
@@ -2960675,6 +2960868,77 @@
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
    },
+   [
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "_look": "sheet:g5_kieran.png",
+     "condition": [
+      "pd_mochi_meet",
+      "not:pd_mochi_result"
+     ],
+     "event": {
+      "lines": [
+       "Kieran: Your friend Nemona's... intense. She won. Just barely. Then she wanted to go again.",
+       "Kieran: She's really strong. I'm glad I got to battle her. ...Huh? Sis?"
+      ],
+      "flag": "pd_mochi_result"
+     }
+    },
+    {
+     "text": "Kieran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kieran: Something's wrong with Carmine... Let's just get some sleep. Inside."
+      ]
+     },
+     "_look": "sheet:g5_kieran.png",
+     "condition": [
+      "pd_mochi_carmine",
+      "not:pd_mochi_night"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Peachy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!"
+      ]
+     },
+     "_look": "sheet:b2_c66.png",
+     "condition": [
+      {
+       "any": [
+        "not:pd_mochi_berry",
+        "pd_mochi_start"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Peachy",
+     "action": "EVENT",
+     "_look": "sheet:b2_c66.png",
+     "condition": [
+      "pd_mochi_berry",
+      "not:pd_mochi_start"
+     ],
+     "event": {
+      "lines": [
+       "Peachy: Welcome to Peachy's! ...Oh? That berry you're holding...",
+       "(The little ornament hanging over the stand - a pink, shell-shaped thing - seems to glint at the Mythical Pecha Berry.)",
+       "Peachy: Funny. My old ornament's never done that before.",
+       "(Your phone rings. It's Arven!)",
+       "Arven: Hey! You busy? Come home to Cabo Poco, quick - we're all here. Nemona, Penny, me... it's a surprise!"
+      ],
+      "flag": "pd_mochi_start"
+     }
+    }
+   ],
    {
     "text": "Pokemon Center",
     "action": "HEAL",
@@ -2961476,15 +2961740,15 @@
      "ccccccccccc.Nccccccccccc",
      "ccccccccccc..ccccccccccc",
      "ccc.......c..ccccccccccc",
-     "cc........c..ccccccccccc",
+     "cc..N.....c..ccccccccccc",
      "cc........c....Ncccccccc",
      "cc......NNc....ccccccccc",
      "ccc.cccccc.....ccccccccc",
      "ccc.............cccccccc",
-     "ccc...............cccccc",
-     "ccc...................cc",
+     "ccc...N.......N...cccccc",
+     "ccc..................Ncc",
      "cccccc....cccccccccccccc",
-     "ccccccc...cccccccccccccc",
+     "ccccccc.N.cccccccccccccc",
      "ccccccc..ccccccccccccccc",
      "cccccc...ccccccccccccccc",
      "cccccc...ccccccccccccccc",
@@ -2961548,6 +2961812,20 @@
        }
       }
      ],
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: It's not over here..."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_mochi_night",
+       "not:pd_mochi_remote"
+      ]
+     },
      {
       "text": "Receptionist",
       "action": "EVENT",
@@ -2961683,7 +2961961,68 @@
         "pd_kt_kieran1"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Penny",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Penny: Not under the cushions..."
+       ]
+      },
+      "_look": "sheet:pd_penny.png",
+      "condition": [
+       "pd_mochi_night",
+       "not:pd_mochi_remote"
+      ]
+     },
+     {
+      "text": "Kieran",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kieran: I'm sure it was right here..."
+       ]
+      },
+      "_look": "sheet:g5_kieran.png",
+      "condition": [
+       "pd_mochi_night",
+       "not:pd_mochi_remote"
+      ]
+     },
+     {
+      "text": "Potted plant",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "unseen",
+      "condition": [
+       "pd_mochi_night",
+       "not:pd_mochi_remote"
+      ],
+      "event": {
+       "lines": [
+        "(Tucked among the leaves of the big potted plant: the TV remote!)",
+        "Arven: Nice! Okay, now we can - ...wait. Where's Nemona?",
+        "Penny: She was right by the door. She didn't say anything all evening...",
+        "Kieran: Her eyes - did you see her eyes? Same as Carmine's. Champ, come on - outside!"
+       ],
+       "flag": "pd_mochi_remote"
+      }
+     },
+     {
+      "text": "Nemona",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nemona: ......"
+       ]
+      },
+      "_look": "sheet:pd_nemona.png",
+      "condition": [
+       "pd_mochi_night",
+       "not:pd_mochi_remote"
+      ]
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2961734,6 +2962073,21 @@
         ],
         "stay": true
        }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_mochi_carmine",
+       "not:pd_mochi_remote",
+       "not:pd_mochi_night"
+      ],
+      "flag": "pd_mochi_night",
+      "cast": [],
+      "call": [
+       "(Night falls over Kitakami. Everyone's settling in at the Community Center.)",
+       "Arven: Movie night! ...Who's got the TV remote?",
+       "Penny: Not me. Let's all look. You take that side of the room."
       ]
      }
     ]
@@ -2961835,6 +2962189,41 @@
      "Carmine: Kitakami's going to miss you. And Ogerpon's got a real friend now.",
      "Kieran: ...I'm going to get stronger. Next time, I'll beat you. Wait and see.",
      "(The Teal Mask: the school trip to Kitakami is over.)"
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      33,
+      45,
+      39,
+      51
+     ]
+    },
+    "condition": [
+     "pd_mochi_result",
+     "not:pd_mochi_carmine"
+    ],
+    "flag": "pd_mochi_carmine",
+    "cast": [
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       35,
+       50
+      ],
+      "to": [
+       35,
+       50
+      ],
+      "lines": [
+       "Carmine: Mochiii... mochi, mochi...",
+       "(Carmine's eyes glow a dull purple. She flaps her arms and bobs her head - a chicken dance?)",
+       "Carmine: Mochi... mochi... (She wanders off into the dark.)",
+       "Kieran: S-sis? ...What was that? She's never - that's not her.",
+       "Kieran: ...Let's go inside. Everyone's staying at the Community Center tonight."
+      ]
+     }
     ]
    }
   ]
@@ -2965483,6 +2965872,19 @@
     "call": [
      "(The bus stop on Kitakami Road. The teacher counts heads - one classmate felt sick on the ride.)",
      "(You're asked to go ahead to Mossui Town, up the road, and tell them the group's on its way.)"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_mochi_trip",
+     "not:pd_mochi_arrived"
+    ],
+    "flag": "pd_mochi_arrived",
+    "cast": [],
+    "call": [
+     "Nemona: So THIS is Kitakami! Look at those mountains!",
+     "Arven: Kieran's house is in Mossui Town, behind the Community Center. Lead the way."
     ]
    }
   ],
