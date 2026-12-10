@@ -41,6 +41,65 @@ def make(game, level):
     return mon
 
 
+MASK_LOOK = {"HEARTHFLAME_MASK": "fire_mask", "WELLSPRING_MASK": "water_mask", "CORNERSTONE_MASK": "rock_mask"}
+# (each mask's own walking sheet, assets/dungeon/followers/1017_<look>.png - the Paldea branch's, 12-09)
+
+
+def view(game, battle):
+    """Fought where you stand, as Scarlet fights it (Jordan 12-09, "the Ogerpon fight in 3D"): the map you walked as the
+    battle's place - the live 3D den - Ogerpon's walking sprite at its own size, wearing the mask it has on; the Titans'
+    view (src/states/overworld/titan_view.py), alone and not giant. None with no map to draw it from."""
+    from src.states.overworld import titan_view as tv
+    from src.vfx import animations
+
+    class OgerponView(tv.TitanView):
+        GIANT = 0.30   # (Ogerpon's 1.2 m, close to the camera: not a Titan's tower)
+
+        def _snap(self):
+            """The den without its own Ogerpon figure (the battle draws it) or the place's name banner: the den's Ogerpon
+            entries step aside by their flags, so those are set for the one picture and put back."""
+            flags = self.play.game.story_manager.story_flags
+            keep = {f: flags.get(f) for f in MASK_FLAGS + (VICTORY,)}
+            banner = getattr(self.play, "banner", None)
+            for f in keep:
+                flags[f] = True
+            if banner is not None:
+                self.play.banner = 0
+            try:
+                return super()._snap()
+            finally:
+                for f, v in keep.items():
+                    if v is None:
+                        flags.pop(f, None)
+                    else:
+                        flags[f] = v
+                if banner is not None:
+                    self.play.banner = banner
+
+        def sprite(self, pokemon, side):
+            if side != "player" and int(getattr(pokemon, "id", 0) or 0) == OGERPON:
+                form = MASK_LOOK.get(getattr(pokemon, "held_item", None))
+                if form:   # (the mask it has on now: its own sheet, else the Teal Mask's)
+                    class _Look:
+                        id, is_shiny, meta_id, gender = OGERPON, False, None, None
+                    _Look.form = form
+                    img = self.play._follower_img(_Look(), (0, 1))
+                    if img is not None:
+                        return self._scaled(("foe", form, (tv.pygame.time.get_ticks() // 160) % 4), img, self.game.height * self.GIANT)
+            return super().sprite(pokemon, side)
+
+    play = tv.find_play(game)
+    if play is None:
+        return None
+    try:
+        v = OgerponView(play, battle, 1, None)
+        battle.titan_view = animations.LOOK = v
+        battle.background = v.background()
+    except Exception:   # (the map couldn't be drawn: the battle's own picture stays)
+        return None
+    return v
+
+
 def phases_done(battle):
     """The Teal Mask knocked out: every mask beaten (the map's step-by-step Ogerpon events step aside)."""
     flags = battle.game.story_manager.story_flags
@@ -69,6 +128,8 @@ def event(state, ev, lines, show):
     heal_team(game)   # (as Kieran's battle before it: your team fresh for Ogerpon)
 
     def go():
-        game.change_state(build(game, int(ev.get("level") or 20), getattr(state, "area_key", None)))
+        battle = build(game, int(ev.get("level") or 20), getattr(state, "area_key", None))
+        view(game, battle)
+        game.change_state(battle)
     _say_then(state, list(lines or []), go)
     return True
