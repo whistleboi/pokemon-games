@@ -3003062,7 +3003062,7 @@
      "ccccccccccccccc...........c........................................c...........ccccccccccccccc",
      "ccccccccccccccc..........cc........................................cc..........ccccccccccccccc",
      "ccccccccccccccc..........c..........................................c..........ccccccccccccccc",
-     "ccccccccccccccc.........cc.............N...N...!.......N............cc.........ccccccccccccccc",
+     "ccccccccccccccc.........cc.............N.N.N...!.......N............cc.........ccccccccccccccc",
      "ccccccccccccccc.........cc..........................................cc.........ccccccccccccccc",
      "cccccccccccccccc........c............................................c........cccccccccccccccc",
      "cccccccccccccccc........c....................N.......................c........cccccccccccccccc",
@@ -3003295,6 +3003295,131 @@
        "_look": "sheet:b2_c79.png",
        "condition": [
         "pd_bb_registered"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Kieran",
+       "action": "EVENT",
+       "_look": "sheet:g5_kieran.png",
+       "color": "RED",
+       "condition": [
+        "world:blueberry_trials:e4",
+        "not:bb_league_champion"
+       ],
+       "event": {
+        "lines": [
+         "Clerk: You've beaten the Elite Four! Sign here to challenge the Champion... registered!",
+         "Kieran: ...Took you long enough.",
+         "Kieran: I'm not the kid you beat in Kitakami. I'm the Champion now.",
+         "Kieran: This time, I win. Doubles. Let's go!"
+        ],
+        "flag": "bb_league_champion",
+        "heal": true,
+        "battle": {
+         "name": "Kieran",
+         "class": "BB_CHAMPION",
+         "sprite": "kieran.png",
+         "team": [
+          186,
+          149,
+          861,
+          474,
+          727,
+          1019
+         ],
+         "levels": [
+          80,
+          80,
+          81,
+          81,
+          81,
+          82
+         ],
+         "rewards": {
+          "balls": 25,
+          "MASTER_BALL": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Kieran: ...No. No way. I... lost again?",
+           "Drayton: That's it! We've got a new Champion! Here - the League's prize. A Master Ball!"
+          ],
+          "player_lost": [
+           "Kieran: See? I'm the strongest now!"
+          ]
+         },
+         "is_boss_battle": true,
+         "team_moves": [
+          [
+           "ICE-BEAM",
+           "HELPING-HAND",
+           "WEATHER-BALL",
+           "PSYCHIC"
+          ],
+          [
+           "BREAKING-SWIPE",
+           "HURRICANE",
+           "EXTREME-SPEED",
+           "THUNDER"
+          ],
+          [
+           "REFLECT",
+           "LIGHT-SCREEN",
+           "SPIRIT-BREAK",
+           "SUCKER-PUNCH"
+          ],
+          [
+           "HYPER-BEAM",
+           "SHADOW-BALL",
+           "THUNDERBOLT",
+           "ICE-BEAM"
+          ],
+          [
+           "DARKEST-LARIAT",
+           "FLARE-BLITZ",
+           "FAKE-OUT",
+           "BRICK-BREAK"
+          ],
+          [
+           "FICKLE-BEAM",
+           "TERA-BLAST",
+           "EARTH-POWER",
+           "GYRO-BALL"
+          ]
+         ],
+         "held": [
+          "WACAN_BERRY",
+          "EXPERT_BELT",
+          "FOCUS_SASH",
+          "LIFE_ORB",
+          "SITRUS_BERRY",
+          "ASSAULT_VEST"
+         ],
+         "tera": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FIGHTING"
+         ],
+         "double": true
+        }
+       }
+      },
+      {
+       "text": "Kieran",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kieran: ...Leave me alone."
+        ]
+       },
+       "_look": "sheet:g5_kieran.png",
+       "condition": [
+        "bb_league_champion"
        ]
       }
      ],
@@ -3006884,15 +3007009,15 @@
    ".c....c..........................................Ncccc...c..........................................................................c.cccc.....cc..............c...ccccc...............................................................................cccccc.c.....................cc.............ccc..........................................................................ccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooocoooooooooooocoooooooooooocooooooooooocooooooooooooco",
    ".c.....N............................................cc...c/...............................................................................cc....c.........cc...c..ccccccc..............................................................................cccccccc...................................c.............................................................................ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooocooooooooooooocoooooooooooccooooooooooocooooooooooocoo",
    ".ccc................................................cccc../................................................................................c....cccccccccccccccccccccccc................................................................................ccccccc..................................c...............................................................................ccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooccoooooooooooccooooooooooocoooooooooooocoooooooooooccoo",
-   "..cccc..............................................ccc....c..........................................................N.....................c...cccccccccccccccccccccc..................................................................................ccccccc................................ccc................................................................................cccccccccc....c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccooocooooooooooooocoooooooooooocoooooooooooocooooooooooocooo",
+   "..cccc..............................................ccc....c.......................N..................................N.....................c...cccccccccccccccccccccc..................................................................................ccccccc................................ccc................................................................................cccccccccc....c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccooocooooooooooooocoooooooooooocoooooooooooocooooooooooocooo",
    "...................................................ccc.....c................................................................................c...cc..ccc..ccccccccccccc.....................................................................................ccc...............................///...................................................................................cccccccccc...c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooo",
-   "c.................................................cccc.....c.................................................................................c...........ccccccccccccc......................................................................................................................cccc....................................................................................ccccccccccc.c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooooooooocooooooooooooocooooooooooocoooooooooooocoooo",
-   "cc...............................................ccc.c......c......................................cc.cc.....................................c..............cccccccccc/ccc..........................................................................................cc.....................ccccc.....................................................................................cccccccccc..c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooooooooocoooooooooooocoooooooooooccooooooooooocooooo",
-   "c...............................................cccc.c......c....c..................................ccccc.....................................cc...............ccccccc/c.cccc.............................................................................................................cccccc.....................................................................................ccccccccccc.c..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooo",
+   "c.................................................cccc.....c.....N.....N.....N.....N.........................................................c...........ccccccccccccc......................................................................................................................cccc....................................................................................ccccccccccc.c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooooooooocooooooooooooocooooooooooocoooooooooooocoooo",
+   "cc...............................................ccc.c......c...............N......................cc.cc.....................................c..............cccccccccc/ccc..........................................................................................cc.....................ccccc.....................................................................................cccccccccc..c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccocoooooooooooocoooooooooooocoooooooooooccooooooooooocooooo",
+   "c...............................................cccc.c......c....c..N..............N................ccccc.....................................cc...............ccccccc/c.cccc.............................................................................................................cccccc.....................................................................................ccccccccccc.c..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooo",
    "...............................................c..c....c...c.....cc.cc............................ccccccc.......................................cccccc...........ccccc/...cccc................................................N...........................................................cccccc..c...................................................................................cccccccccc..c.c..ccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooo",
-   "...............................................c...c......cc.....cccccc...........................ccccccc............................................ccc...........ccc......ccc............................................................................................................ccccc.cc....................................................................................ccccccccc..c..c..ccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooocooooooooooooocoooooooooooocooooooooooocooooooo",
+   "...............................................c...c......cc.....cccccc...N.....N.................ccccccc............................................ccc...........ccc......ccc............................................................................................................ccccc.cc....................................................................................ccccccccc..c..c..ccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooocooooooooooooocoooooooooooocooooooooooocooooooo",
    "./............................................cc.........cc....cccccccc............................ccccc...............................................cc..........cccccc....cc...........................................................................................................ccccccccc....................................................................................cccccccccc.c..c.c..ccccccccccccccccccccccccccccccccccccccccccccccccccooooooooocoooooooooooocoooooooooooocoooooooooooocooooooo",
-   "<c............................................c........cc......ccccccc..................N...........c.c..................................................ccc.......cccccc....cc...........................................................................................................cccccccc......................................................................................cccccccccccc.c..c..ccccccccccccccccccccccccccccccccccccccccccccccccccooooooocoooooooooooocooooooooooooocooooooooooocoooooooo",
+   "<c............................................c........cc......ccccccc.N.....N..........N...........c.c..................................................ccc.......cccccc....cc...........................................................................................................cccccccc......................................................................................cccccccccccc.c..c..ccccccccccccccccccccccccccccccccccccccccccccccccccooooooocoooooooooooocooooooooooooocooooooooooocoooooooo",
    "<.............................................c..N....c.........cccccc.................................................c...................c...............cccccccccccccc..c..cc.........................................................................................................cccc............................................................................................ccccccccccc..c.c..ccccccccccccccccccccccccccccccccccccccccccccccccccoooooocooooooooooooocoooooooooooocooooooooooocooooooooo",
    "<.............................................c.....cc..........ccccc............cc.........................................................................ccccccccccc.....cccc........................................................................................................ccccc.............................................................................................cccccccocc..c..c.c.cccccccccccccccccccccccccccccccccccccccccccccccccoooocooooooooooooccoooooooooooocoooooooooooocooooooooo",
    "<.............................................cc....c............ccc.............ccc.........................................cc..............................ccccccccccc.......c................................c......................................................................cccc.................................................................................................ccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccoocoooooooooooocoooooooooooocoooooooooooocoooooooooo",
@@ -3008602,6 +3008727,23 @@
     }
    },
    {
+    "text": "Student",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Student: Eggs! I'll give you chorizo for some.",
+      "(You traded eggs for chorizo.)"
+     ],
+     "flag": "pd_bb_cr_chorizo"
+    },
+    "_look": "sheet:g5_student_blueberry_m4.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "pd_bb_cr_eov",
+     "not:pd_bb_cr_chorizo"
+    ]
+   },
+   {
     "text": "Yuchen",
     "action": "EVENT",
     "_look": "sheet:g5_student_blueberry_f2.png",
@@ -3008640,6 +3008782,260 @@
     }
    },
    {
+    "text": "Student",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Student: Potato salad?! I'll trade you an onion, a cucumber AND prosciutto for it!",
+      "(You traded the potato salad for an onion, a cucumber and prosciutto.)"
+     ],
+     "flag": "pd_bb_cr_onion"
+    },
+    "_look": "sheet:g5_student_blueberry_m1.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "pd_bb_cr_salad",
+     "not:pd_bb_cr_onion"
+    ]
+   },
+   {
+    "text": "Trial Desk",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "condition": [
+     "pd_bb_registered",
+     "not:pd_bb_e4_crispin"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "pay": "crispin"
+    }
+   },
+   [
+    {
+     "text": "Crispin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Crispin: Yo! Wanna battle me? Pay the desk and take my Elite Trial first!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m3.png",
+     "condition": [
+      "pd_bb_registered",
+      "not:pd_bb_crispin_on"
+     ]
+    },
+    {
+     "text": "Crispin",
+     "action": "EVENT",
+     "_look": "sheet:g5_student_blueberry_m3.png",
+     "condition": [
+      "pd_bb_crispin_on",
+      "world:blueberry_trials:sandwich",
+      "not:pd_bb_e4_crispin"
+     ],
+     "event": {
+      "lines": [
+       "(You make a sandwich: two jalapenos, onion, chorizo, mustard, mayonnaise and chili sauce...)",
+       "Crispin: WHOA, that's HOT! That's the spiciest sandwich EVER! Trial passed! Now let's BATTLE!"
+      ],
+      "flag": "pd_bb_e4_crispin",
+      "heal": true,
+      "battle": {
+       "name": "Crispin",
+       "class": "BB_ELITE_FOUR",
+       "sprite": "crispin.png",
+       "team": [
+        479,
+        663,
+        103,
+        323,
+        467,
+        257
+       ],
+       "levels": [
+        77,
+        77,
+        78,
+        78,
+        78,
+        79
+       ],
+       "rewards": {
+        "balls": 8,
+        "TM207": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Crispin: Argh! You're on fire! Take this - Temper Flare!"
+        ]
+       },
+       "is_boss_battle": true,
+       "team_moves": [
+        [
+         "WILL-O-WISP",
+         "OVERHEAT",
+         "THUNDERBOLT",
+         "HEX"
+        ],
+        [
+         "SUNNY-DAY",
+         "BRAVE-BIRD",
+         "FLARE-BLITZ",
+         "ROOST"
+        ],
+        [
+         "LEECH-SEED",
+         "PSYSHOCK",
+         "PROTECT",
+         "SOLAR-BEAM"
+        ],
+        [
+         "EARTH-POWER",
+         "HEAT-WAVE",
+         "ANCIENT-POWER",
+         "ZEN-HEADBUTT"
+        ],
+        [
+         "PSYCHIC",
+         "THUNDERBOLT",
+         "HEAT-WAVE",
+         "SUNNY-DAY"
+        ],
+        [
+         "STONE-EDGE",
+         "FOCUS-BLAST",
+         "TEMPER-FLARE",
+         "SHADOW-CLAW"
+        ]
+       ],
+       "held": [
+        "ROCKY_HELMET",
+        "FOCUS_SASH",
+        "SITRUS_BERRY",
+        "EXPERT_BELT",
+        "PASSHO_BERRY",
+        "ASSAULT_VEST"
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "FIRE"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Crispin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Crispin: That battle was SCORCHING! Go take on the others!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m3.png",
+     "condition": [
+      "pd_bb_e4_crispin"
+     ]
+    }
+   ],
+   {
+    "text": "Student",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Student: Prosciutto and olive oil? Here's a jalapeno for both.",
+      "(You traded the prosciutto and olive oil for a jalapeno.)"
+     ],
+     "flag": "pd_bb_cr_jal2"
+    },
+    "_look": "sheet:g5_student_blueberry_m1.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "pd_bb_cr_eov",
+     "pd_bb_cr_onion",
+     "not:pd_bb_cr_jal2"
+    ]
+   },
+   {
+    "text": "Crispin",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Crispin: My trial: make me a SUPER spicy sandwich - but no ingredients of your own!",
+      "Crispin: Two jalapenos, an onion, chorizo, mustard, mayonnaise and chili sauce. Trade and battle the others for 'em!"
+     ]
+    },
+    "_look": "sheet:g5_student_blueberry_m3.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "not:world:blueberry_trials:sandwich",
+     "not:pd_bb_e4_crispin"
+    ]
+   },
+   [
+    {
+     "text": "Julienne",
+     "action": "EVENT",
+     "_look": "sheet:@student_f1",
+     "condition": [
+      "pd_bb_crispin_on",
+      "not:pd_bb_cr_salad"
+     ],
+     "event": {
+      "lines": [
+       "Julienne: Ingredients? Beat me and I'll give you my potato salad."
+      ],
+      "flag": "pd_bb_cr_salad",
+      "heal": true,
+      "battle": {
+       "name": "Julienne",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        323,
+        604
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Julienne: Fine! Here's the potato salad. (You got potato salad.)"
+        ]
+       },
+       "double": true
+      }
+     }
+    }
+   ],
+   {
+    "text": "Student",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Student: Vinegar? Mustard or marmalade for it... mustard, right? Here!",
+      "(You traded the vinegar for mustard.)"
+     ],
+     "flag": "pd_bb_cr_mustard"
+    },
+    "_look": "sheet:g5_student_blueberry_f2.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "pd_bb_cr_eov",
+     "not:pd_bb_cr_mustard"
+    ]
+   },
+   {
     "text": "Imani",
     "action": "EVENT",
     "_look": "sheet:g5_student_blueberry_f4.png",
@@ -3008672,6 +3009068,123 @@
      },
      "done": [
       "Imani: It's really hard to keep your hair looking good here. The heat and humidity cause so much frizz!"
+     ]
+    }
+   },
+   [
+    {
+     "text": "Roux",
+     "action": "EVENT",
+     "_look": "sheet:@student_m2",
+     "condition": [
+      "pd_bb_crispin_on",
+      "not:pd_bb_cr_jal1"
+     ],
+     "event": {
+      "lines": [
+       "Roux: A jalapeno? Win it off me!"
+      ],
+      "flag": "pd_bb_cr_jal1",
+      "heal": true,
+      "battle": {
+       "name": "Roux",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        324,
+        182,
+        45,
+        126
+       ],
+       "levels": [
+        75,
+        75,
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Roux: Hot stuff. Here's your jalapeno. (You got a jalapeno.)"
+        ]
+       },
+       "double": true
+      }
+     }
+    }
+   ],
+   {
+    "text": "Student",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Student: A cucumber! I'll swap you chili sauce for it.",
+      "(You traded the cucumber for chili sauce.)"
+     ],
+     "flag": "pd_bb_cr_chili"
+    },
+    "_look": "sheet:g5_student_blueberry_f1.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "pd_bb_cr_onion",
+     "not:pd_bb_cr_chili"
+    ]
+   },
+   [
+    {
+     "text": "Carmela",
+     "action": "EVENT",
+     "_look": "sheet:@student_f1",
+     "condition": [
+      "pd_bb_crispin_on",
+      "not:pd_bb_cr_mayo"
+     ],
+     "event": {
+      "lines": [
+       "Carmela: My mayonnaise? Only if you win!"
+      ],
+      "flag": "pd_bb_cr_mayo",
+      "heal": true,
+      "battle": {
+       "name": "Carmela",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        668,
+        668
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Carmela: Okay, okay. Mayonnaise is yours. (You got mayonnaise.)"
+        ]
+       },
+       "double": true
+      }
+     }
+    }
+   ],
+   {
+    "text": "Riddle Student",
+    "action": "EVENT",
+    "_look": "sheet:g5_student_blueberry_m3.png",
+    "condition": [
+     "pd_bb_crispin_on",
+     "not:pd_bb_cr_eov"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "trivia": true,
+     "lines": [
+      "Student: Riddle me this - I'm made of eggs, oil and vinegar. What am I?"
      ]
     }
    },
@@ -3011432,8 +3011945,8 @@
    "cc.........................oooooooo...............c....cc.....cccc.ccccccc....cc.........cc........ccc....ccc..c.........c.N..........................c..c.....cccccccc..cc.................cc.....................ccc..cccccccccccoccccccccc...................cccc.......cc....ccoocccc..........cccccc..................cc..c...............ccccc.............cc.....cccccocoooooooooooooccoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooooco",
    "cc.........................oooooooo...............cc..cc...ccc.........cccc....ccc......cc.......ccc.......cc............c.............................c.ccc..ccccccccccc...................cc.......................cc..ccooocccoocccccccccccc.............................cc...cccoccccc..........cccccc.................c..c...............cccccc............ccc......ccccoocooooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooco",
    "cc.........................oooooooo............ccccccccc.c.c...........ccccccc...cc....cc........cc.N........c.........cc.....................c........ccccccccccc..cccc....cc..............cc........................c...cocccccccccccccccccccc.............................cc...ccooccccc.......c..ccccc................c..................cccc.c.............ccc......cccccoocooooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooooc",
-   "cc..........................ooooooo...........cccccccccccc..............cccccccc..ccc..c........cc...........cc.......c......................ccc........ccccccccc..cc.......cc...............cc........................c..cccccccccccccccccccccccc............................cc...ccoocccc..............c................c..c..............cccc...............cccc......cccccooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooc",
-   "cc..........................oooooooo.........ccccccccccc.......N......c.....ccccc...cc.c........c.............c...............................cc.........ccccccc...c.........cc..............cc........................c..cccccccccccc..ccccccccccc.............................c..ccooocccc.............cc..............c...c............ccccc................ccc.......ccccccooocoooooooooooocoooooooooooocooooooooooooocooooooooooooccoooooooooooccoooooooooooccoooooooooooocooooooooooocoooooooooooocooooooooooo",
+   "cc..........................ooooooo...........cccccccccccc..............cccccccc..ccc..c........ccN......N...cc.......c......................ccc........ccccccccc..cc.......cc...............cc........................c..cccccccccccccccccccccccc............................cc...ccoocccc..............c................c..c..............cccc...............cccc......cccccooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooc",
+   "cc..........................oooooooo.........ccccccccccc.......N......c.....ccccc...cc.c........c.......N.....c...............................cc.........ccccccc...c.........cc..............cc........................c..cccccccccccc..ccccccccccc.............................c..ccooocccc.............cc..............c...c............ccccc................ccc.......ccccccooocoooooooooooocoooooooooooocooooooooooooocooooooooooooccoooooooooooccoooooooooooccoooooooooooocooooooooooocoooooooooooocooooooooooo",
    "cc..........................oooooooo.........cccccccc.................c.......ccccc..ccc........cc............c...............................cc...cc.....cccccc..cc...................................................cc.ccccccccccc..N....cccccccc.............................c..ccoooccc..............cc................occ...........cocc.................ccc.......cccccccooccoooooooooooocooooooooooooccoooooooooooccoooooooooooocoooooooooooocooooooooooooocoooooooooooccooooooooooocooooooooooocooooooooooo",
    "cc..........................oooooooo......../cccccc....................c........cccc............c..N...N.......c...................................cc.cc...ccccc.cc...........................N.........................c.cccccccccc..........cccccc.............................c..ccccoccc..............cccc..........c...cc...........ccc..................cccc.......ccccccccooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooocoooooooooooocoooooooooo",
    "cc..........................oooooooo......../c.ccc..........c....................c.//...........c.....c.......cc.....c...........................cc.cccc.....cc..c......................................................c..cccccc..............ccccc......c................c.....c....ccoccc..............ccoocccc......c..occ..........ccc...................cccc.......cccccccccoocooooooooooooocoooooooooooocoooooooooooocoooooooooooocooooooooooooocoooooooooooocoooooooooooocooooooooooocooooooooooocoooooooooo",
@@ -3011917,6 +3012430,150 @@
     "_look": "sheet:b2_c78.png"
    },
    {
+    "text": "Trial Desk",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "condition": [
+     "pd_bb_registered",
+     "not:pd_bb_e4_lacey"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "pay": "lacey"
+    }
+   },
+   [
+    {
+     "text": "Lacey",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lacey: A challenger? Rules are rules: pay the desk, then take my Elite Trial!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_registered",
+      "not:pd_bb_lacey_on"
+     ]
+    },
+    {
+     "text": "Lacey",
+     "action": "EVENT",
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_lacey_trial",
+      "not:pd_bb_e4_lacey"
+     ],
+     "event": {
+      "lines": [
+       "Lacey: Five out of five! Now for the real test - battle!"
+      ],
+      "flag": "pd_bb_e4_lacey",
+      "heal": true,
+      "battle": {
+       "name": "Lacey",
+       "class": "BB_ELITE_FOUR",
+       "sprite": "lacey.png",
+       "team": [
+        547,
+        210,
+        730,
+        80,
+        869,
+        530
+       ],
+       "levels": [
+        78,
+        78,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 8,
+        "TM227": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Lacey: Full marks! Here's Alluring Voice."
+        ]
+       },
+       "is_boss_battle": true,
+       "team_moves": [
+        [
+         "LIGHT-SCREEN",
+         "TAILWIND",
+         "ENERGY-BALL",
+         "MOONBLAST"
+        ],
+        [
+         "PLAY-ROUGH",
+         "FIRE-PUNCH",
+         "ICE-PUNCH",
+         "STOMPING-TANTRUM"
+        ],
+        [
+         "HYPER-VOICE",
+         "MOONBLAST",
+         "ICE-BEAM",
+         "SHADOW-BALL"
+        ],
+        [
+         "SHELL-SIDE-ARM",
+         "PSYCHIC",
+         "FLAMETHROWER",
+         "ICE-BEAM"
+        ],
+        [
+         "DECORATE",
+         "RECOVER",
+         "GIGA-DRAIN",
+         "ALLURING-VOICE"
+        ],
+        [
+         "TERA-BLAST",
+         "IRON-HEAD",
+         "ROCK-TOMB",
+         "HIGH-HORSEPOWER"
+        ]
+       ],
+       "held": [
+        "FOCUS_SASH",
+        "EXPERT_BELT",
+        "THROAT_SPRAY",
+        "SITRUS_BERRY",
+        "LEFTOVERS",
+        "ASSAULT_VEST"
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "FAIRY"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Lacey",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lacey: You passed with flying colors. On to the next!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_e4_lacey"
+     ]
+    }
+   ],
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -3011930,6 +3012587,153 @@
       "CARBOS": 1
      },
      "flag": "pd_tr_coastal_biome_5"
+    }
+   },
+   {
+    "text": "Lacey",
+    "action": "EVENT",
+    "_look": "sheet:g5_student_blueberry_f3.png",
+    "condition": [
+     "pd_bb_lacey_on",
+     "not:pd_bb_lacey_trial"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "quiz": true,
+     "students": [
+      {
+       "name": "Tony",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        370,
+        25
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Tony: You win! Now get the next one right!"
+        ],
+        "intro": [
+         "Tony: Wrong answer! That one was my question - battle me!"
+        ]
+       },
+       "double": true
+      },
+      {
+       "name": "Peter",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        49,
+        576
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Peter: You win! Now get the next one right!"
+        ],
+        "intro": [
+         "Peter: Wrong answer! That one was my question - battle me!"
+        ]
+       },
+       "double": true
+      },
+      {
+       "name": "Felicia",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        855,
+        80
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Felicia: You win! Now get the next one right!"
+        ],
+        "intro": [
+         "Felicia: Wrong answer! That one was my question - battle me!"
+        ]
+       },
+       "held": [
+        null,
+        "PETAYA_BERRY"
+       ],
+       "double": true
+      },
+      {
+       "name": "Seth",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        774,
+        774
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Seth: You win! Now get the next one right!"
+        ],
+        "intro": [
+         "Seth: Wrong answer! That one was my question - battle me!"
+        ]
+       },
+       "double": true
+      },
+      {
+       "name": "Vanessa",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        573,
+        553
+       ],
+       "levels": [
+        75,
+        75
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Vanessa: You win! Now get the next one right!"
+        ],
+        "intro": [
+         "Vanessa: Wrong answer! That one was my question - battle me!"
+        ]
+       },
+       "double": true
+      }
+     ],
+     "lines": [
+      "Lacey: My Elite Trial is a quiz! Five questions. Ready?"
+     ]
     }
    },
    {
@@ -3015517,8 +3016321,8 @@
    "ooooooocooooooooooocooooooooooocooooooooooocooooooooooocoooooooocccccccc......///...................cc...ccc..............c...............cc........cccccccccccc....................cc..............cc....cccccccocoooooooc..ccccc..c..cc...c.........cc..cc..c....ccccooooooooooooccccccooooooooooooo..................ooooo............................oocccccccccccccccccccccccccccccccccccccccc.............................................................c.......................cc.ccccccc.c..............c<",
    "oooooooocooooooooooocoooooooooocooooooooooocooooooooooocooooooooccccccccc.....cc...................cc....ccc.............c................cc........ccccccccccccc...c...............ccc..............c....ccccccccccccccoooooccccc..c..ccc.ccc...N....cc..cc..c....ccccooooooooooooooooooooooooooooooc..................oooooo............................cccoccccccccccccccccccccccccccccccccccc.......cc.....................................................cc.....................cccccccccccccc...............<",
    "oooooooocooooooooooocooooooooooocooooooooooocooooooooooocoooooooocccccccc.....cc..................cc......cc..................................c.....ccccccccccccccc.................ccc..............cc...ccccccocccccoccccocccccc..c.......c...ccc...c...c...c....ccccoooooooooooooooooooooooooooooo..................ooooooo............................cccccccccccccccccccccccccccccccccccccc........cc............................................c.......Ncc.................ccccccccccccccccccc...ccc........<",
-   "ooooooooocooooooooooocoooooooooocooooooooooocooooooooooocooooooooccccccccc....c..................cc.......cc...............................c........ccccccccccccccccc................cc...............cc...ccccccoccccccccocccccc..c............c.cc..........c.....cccooooooooooooooooooooooooooooc...................oooooooo......................c....ccccccccccccccccccccccccccccccccccccc.............................................c..............c....................cccccccccccccccccccccc...ccc.......<",
-   "oooooooooccoooooooooocooooooooooocooooooooooocooooooooooocooooooocccccccccc...c................ccc........cc...............................c..c.....ccccccccccccccccccc...............c....................cccccccccocccccccccccc..c............c.c...........c.....cccooooooooooooooooooooooooooo.....................oooooooo...................c..c...cccccccccccocccccccccccccccccccccccccc...........................................ccc..............c....................cccccccc..ccccccccccccc.ccc.......c<",
+   "ooooooooocooooooooooocoooooooooocooooooooooocooooooooooocooooooooccccccccc....c..................cc.......cc...............................c........ccccccccccccccccc................cc...............cc...ccccccoccccccccocccccc..c..........N.c.ccN.........c.....cccooooooooooooooooooooooooooooc...................oooooooo......................c....ccccccccccccccccccccccccccccccccccccc.............................................c..............c....................cccccccccccccccccccccc...ccc.......<",
+   "oooooooooccoooooooooocooooooooooocooooooooooocooooooooooocooooooocccccccccc...c................ccc........cc...............................c..c.....ccccccccccccccccccc...............c....................cccccccccocccccccccccc..c............c.cN..........c.....cccooooooooooooooooooooooooooo.....................oooooooo...................c..c...cccccccccccocccccccccccccccccccccccccc...........................................ccc..............c....................cccccccc..ccccccccccccc.ccc.......c<",
    "oooooooooocooooooooooocoooooooooocooooooooooocooooooooooocooooooocccccccccccc.cc..............cc..........cc...............................cc.c......ccccccccccccccccccccc..ccc............................cccccccccccccccccooccc..c..c.....................ccc.....cccoooooooooooooooooooooooooo...N..................cooooooo...................c..c..cccccocccccocccccccccccccccccccccccccc.........................cc.cc.ccc..........ccc..................................ccccccc......ccccccccccccccc.......c<",
    "oooooooooocooooooooooocooooooooooocooooooooooocooooooooooocooooooccccccccccccccc.............cc...........cc................................cc.......ccccccccccccccccccccccccccc...ccccc....................cccccccoccococcccocc...c...cc..c..........c...c....c....cccooooooooooooooooooooooo..........................oooooo.......cc....c........c..ccccc..ooccocccccccccccccccccccccccc......................ccccccc....ccccc.........cc..............cc..................c...cc.......c.....ccccccc..........c<",
    "ooooooooooocooooooooooocoooooooooocooooooooooocooooooooooocooooooooccccccccccccc.............c............cc................................cc..c....cccccccccccccccccccccccccccc.cccccc.ccc...............ccccccccccccccccccocc...c...cc..cc.........cc.ccc...c....cccooooooooooooooooooooo.............................oooo........cc....cc...ccccc.ccccc...ccooccoccccccccccccccccccccc.cc...................cccccccc/.cccccccccccc....................cc.................cc..........cc........ccccc...........<",
@@ -3016805,6 +3017609,167 @@
       "MAX_ETHER": 1
      },
      "flag": "pd_tr_canyon_biome_25"
+    }
+   },
+   {
+    "text": "Trial Desk",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "condition": [
+     "pd_bb_registered",
+     "not:pd_bb_e4_amarys"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "pay": "amarys"
+    }
+   },
+   [
+    {
+     "text": "Amarys",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Amarys: ...A challenger. The desk takes your BP. Then my trial."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f4.png",
+     "condition": [
+      "pd_bb_registered",
+      "not:pd_bb_amarys_on"
+     ]
+    },
+    {
+     "text": "Amarys",
+     "action": "EVENT",
+     "_look": "sheet:g5_student_blueberry_f4.png",
+     "condition": [
+      "pd_bb_amarys_trial",
+      "not:pd_bb_e4_amarys"
+     ],
+     "event": {
+      "lines": [
+       "Amarys: You flew it. Then we battle. ...Don't hold back."
+      ],
+      "flag": "pd_bb_e4_amarys",
+      "heal": true,
+      "battle": {
+       "name": "Amarys",
+       "class": "BB_ELITE_FOUR",
+       "sprite": "amarys.png",
+       "team": [
+        227,
+        51,
+        212,
+        579,
+        395,
+        376
+       ],
+       "levels": [
+        78,
+        78,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 8,
+        "TM225": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Amarys: ...You're strong. Here. Hard Press."
+        ]
+       },
+       "is_boss_battle": true,
+       "team_moves": [
+        [
+         "STEALTH-ROCK",
+         "WHIRLWIND",
+         "BODY-PRESS",
+         "DUAL-WINGBEAT"
+        ],
+        [
+         "EARTHQUAKE",
+         "SUCKER-PUNCH",
+         "IRON-HEAD",
+         "STONE-EDGE"
+        ],
+        [
+         "BULLET-PUNCH",
+         "TRAILBLAZE",
+         "POUNCE",
+         "AERIAL-ACE"
+        ],
+        [
+         "TRICK-ROOM",
+         "PROTECT",
+         "ENERGY-BALL",
+         "PSYCHIC"
+        ],
+        [
+         "ICE-BEAM",
+         "HYDRO-PUMP",
+         "FLASH-CANNON",
+         "GRASS-KNOT"
+        ],
+        [
+         "HARD-PRESS",
+         "ICE-PUNCH",
+         "ZEN-HEADBUTT",
+         "BRICK-BREAK"
+        ]
+       ],
+       "held": [
+        "ROCKY_HELMET",
+        "FOCUS_SASH",
+        "OCCA_BERRY",
+        "LEFTOVERS",
+        "MYSTIC_WATER",
+        "EXPERT_BELT"
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "STEEL"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Amarys",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Amarys: ...Go on. The others are waiting."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f4.png",
+     "condition": [
+      "pd_bb_e4_amarys"
+     ]
+    }
+   ],
+   {
+    "text": "Amarys",
+    "action": "EVENT",
+    "_look": "sheet:g5_student_blueberry_f4.png",
+    "condition": [
+     "pd_bb_amarys_on",
+     "not:pd_bb_amarys_trial"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "rings": true,
+     "lines": [
+      "Amarys: My trial: fly the canyon course in 30 seconds. My herb lets your ride really fly.",
+      "Amarys: Fly through the Magnemite rings for more time. Ready? Go."
+     ]
     }
    },
    {
@@ -3019274,12 +3020239,12 @@
    "ocooooooooooocooooooooooocooooooooooocooooooooooocooooooooooocooooooocccc......cccccccccccccccc....ccccc.cc..........ccc....c......cc........ccccccccccccc...........ccc.........ccccccccc......c..c.cc...cc...c........cccc..N..cc.............cccc......................ccc.............oooooooooc..............................occccc......cccccccccccccc..........oooo.............................................coooooooooooooooooooooooooooooooc.............coooooooooooooooooooooooooooooooooooococcccccc.",
    "ocooooooooooocoooooooooocooooooooooocooooooooooocoooooooooooccoooooooccccc....cccccccccccccccc......cccccccc..........ccc....................ccccccccccccc..........cc..........cccccccccccc...cc....ccc....cc...........ccc....ccc.............cccc......................cco........//.c.ooooooooc...............................occcc...N...cccccccccccccc..........ooooo...........................................cooooooooooooooooooooooooooooooooocc.............coooooooooooooooooooooooooooooooooooooc......",
    "ccoooooooooocooooooooooocooooooooooocooooooooooocooooooooooocoooocccoccccc.../cccccccccccccccc.......ccccccc...........ccc....................cccccccccccc..........cc..........cccccccccccc..cc......ccc...c.c.........cccc....cc..............ccccc....................cccc.......ooc.c.cooooocc................................ooccc..c......cccccccccccc...........oooo.........................................coooooooooooooooooooooooooooooooooooocccccccc.......ccoooooooooooooooooooooooooooocccccoc.....c.",
-   "cooooooooooocoooooooooocooooooooooocooooooooooocooooooooooocooocccccccccccccc/ccc.cccccccccccc....cc.cccccccc..........cccc...................cccccccccccc........cccc.........c.cccccccccc..cc........cccc..............ccc...cc...............ccccc....................cco.........cc....ooooc.................................oooccc.c.........cccccccccc...........ooooo........................................oooooooooooooooooooooooooooooooooooooooooooocc.......ccc.cooooooooooooooooooooooocc...........c.",
-   "ooooooooooocooooooooooocooooooooooocooooooooooocooooooooooococccccccccccccccc/c......cccccccccccc....ccccccccc..........cccc..................cccccccccccc........///.........c...cccccccccccc..........cccc.cc..........ccccc.cc...............cccccc..................cccc...............coooc.................................oocccc.cc..........cccccc.............ooooo.......................................oooooooooooooooooooooooooooooooooooooooooooooooc..........c..oooooooooooooooooooocc............c.",
+   "cooooooooooocoooooooooocooooooooooocooooooooooocooooooooooocooocccccccccccccc/ccc.cccccccccccc....cc.cccccccc..........cccc...................cccccccccccc........cccc.........c.ccccccccccN.cc........cccc..............ccc...cc...............ccccc....................cco.........cc....ooooc.................................oooccc.c.........cccccccccc...........ooooo........................................oooooooooooooooooooooooooooooooooooooooooooocc.......ccc.cooooooooooooooooooooooocc...........c.",
+   "ooooooooooocooooooooooocooooooooooocooooooooooocooooooooooococccccccccccccccc/c......cccccccccccc....ccccccccc..........cccc..................cccccccccccc........///.........c...cccccccccccc..N.......cccc.cc..........ccccc.cc...............cccccc..................cccc...............coooc.................................oocccc.cc..........cccccc.............ooooo.......................................oooooooooooooooooooooooooooooooooooooooooooooooc..........c..oooooooooooooooooooocc............c.",
    "ooooooooooocooooooooooocoooooooooocooooooooooocooooooooooocoocccccccccccccccc.......................cccccccccccc.........cccc..................ccccccccccc.......cccc........c...cccccccccccc..c.........ccccc..........cccccccc......cccc......cccccc.................cccoc...............ooooc.................................ooococc....c......cc..................ooooo.....................................cooooooooooooooooooooooooooooooooooooooooooooooooocc........../..oooooooooooooooo.c..............c.",
    "oooooooooocooooooooooocooooooooooocooooooooooocooooooooooocccccccccccc..............................ccccccccccccccc.......ccccc................cccccccccccc......cccc...........c.cccccccccc..ccc......cc.ccc...........cccccccc.....cccccc.....cccccc.................ccoc..............coooooc.................................ooococc.ccccccccccc...................ooooo.....................................oooooooooooooooooooooooooooooooooooooooooooooooooooocc...........c......oo.....o.................c.",
    "oooooooooocooooooooooocoooooooooocooooooooooocooooooooooocccccccccccc................................ccccccccccccccc....../.cccc...............ccccccccc.cccc....cccc.............ccccccccc....ccc.....c...cc............ccccccc.....cccccc.....cccccccc..............ccooo.............cooooooc.................................oooccccccc..cccc.c....................ooooo...............................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc................cc......c................c.",
-   "oooooooooccoooooooooocooooooooooocooooooooooocoooooooooooccccccccccc..................................ccccccccccccccc......cccccc..............ccccccccc...ccc..ccccc.........c....cccccccc.....cccc..c...cc.............ccccccc.....ccccccc....ccccccccccc..........ccooooc...........cooooooo..................................oooccooc.............................oooooo.............................ooooooooooooooooooooooooooooooooooooooooooooooooocoooooooooooooocc.......................................c.",
+   "oooooooooccoooooooooocooooooooooocooooooooooocoooooooooooccccccccccc..................................ccccccccccccccc......cccccc..............ccccccccc...ccc..ccccc.........c....ccccccccN.N.Ncccc..c...cc.............ccccccc.....ccccccc....ccccccccccc..........ccooooc...........cooooooo..................................oooccooc.............................oooooo.............................ooooooooooooooooooooooooooooooooooooooooooooooooocoooooooooooooocc.......................................c.",
    "ooooooooocooooooooooocoooooooooocooooooooooocoooooooooooccccccccccc....................................cccccccccccccc........cccc.............ccccccccc........cccccc......cc....c..cccccc.........ccc...cc............cccccccc.....cccccccc....cccccccccccc........cccooooocc...ccc.ccoooooooc...................................ooooocco............................oooooo............................oooooooooooooooooooocc.ccccc...oooooooooocccccccccccccccooooooooooocccc....c..............................c.",
    "oooooooocooooooooooocooooooooooocooooooooooocooooooooooocccccccccc......................................ccccccccccccc.........cccc............cccccccc.........ccccc.......ccc...c...cccc.c........ccc..cc...........ccccccccc......ccccccccc...ccccccccccccc......ccccooooo........oooooooc..ooc..................................ooooooooo.........................oooooo...........................oooooooooooooooooooooc...........cooocccccccccccccccccccccooooooooooooooooooooc.............................c.",
    "oooooooocooooooooooocoooooooooocooooooooooocooooooooooocccccccccc.......................................ccccccccccccc..........ccc............cccccccc..........cccc......cccc...ccc...c..........cc...cc............ccccccccc......ccccccccc....cccccccccccc.....ccccoooooo..cc..cooooooc.......o.....c......c....................ooooooooo.........................oooooo.....................ccooooooooooooooooooooooooo............cooccccccccccccccc.....ccooooccooooooooooooooo.............................c.",
@@ -3020208,6 +3021173,358 @@
      "flag": "pd_tr_polar_biome_65"
     }
    },
+   {
+    "text": "Trial Desk",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "condition": [
+     "pd_bb_registered",
+     "not:pd_bb_e4_drayton"
+    ],
+    "event": {
+     "world": "blueberry_trials",
+     "pay": "drayton"
+    }
+   },
+   [
+    {
+     "text": "Drayton",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Drayton: Wanna take me on? Sign up at the desk. It's free - on me."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_registered",
+      "not:pd_bb_drayton_on"
+     ]
+    },
+    {
+     "text": "Drayton",
+     "action": "EVENT",
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_dr_dragonchallenge_01",
+      "pd_bb_dr_dragonchallenge_02",
+      "pd_bb_dr_dragonchallenge_03",
+      "not:pd_bb_e4_drayton"
+     ],
+     "event": {
+      "lines": [
+       "Drayton: You beat all three with Terarium Pokemon? Heh. Swap your team back if you want. Then - let's go."
+      ],
+      "flag": "pd_bb_e4_drayton",
+      "heal": true,
+      "battle": {
+       "name": "Drayton",
+       "class": "BB_ELITE_FOUR",
+       "sprite": "drayton.png",
+       "team": [
+        149,
+        330,
+        612,
+        254,
+        230,
+        1018
+       ],
+       "levels": [
+        78,
+        78,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 8,
+        "TM226": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Drayton: Whoa... You're the real deal. Take Dragon Cheer."
+        ]
+       },
+       "is_boss_battle": true,
+       "team_moves": [
+        [
+         "EXTREME-SPEED",
+         "THUNDER-PUNCH",
+         "ICE-SPINNER",
+         "TAILWIND"
+        ],
+        [
+         "EARTHQUAKE",
+         "STONE-EDGE",
+         "FIRE-PUNCH",
+         "BREAKING-SWIPE"
+        ],
+        [
+         "EARTHQUAKE",
+         "BREAKING-SWIPE",
+         "IRON-HEAD",
+         "DRAGON-DANCE"
+        ],
+        [
+         "DRAGON-CHEER",
+         "LEAF-STORM",
+         "X-SCISSOR",
+         "ACROBATICS"
+        ],
+        [
+         "RAIN-DANCE",
+         "ICE-BEAM",
+         "HYDRO-PUMP",
+         "HURRICANE"
+        ],
+        [
+         "ELECTRO-SHOT",
+         "FLASH-CANNON",
+         "SNARL"
+        ]
+       ],
+       "held": [
+        "YACHE_BERRY",
+        "LIFE_ORB",
+        "FOCUS_SASH",
+        "WEAKNESS_POLICY",
+        "EXPERT_BELT",
+        "ASSAULT_VEST"
+       ],
+       "tera": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "DRAGON"
+       ],
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Drayton",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Drayton: That's the Elite Four done? Kieran'll be waiting at the front desk."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_e4_drayton"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Craig",
+     "action": "EVENT",
+     "_look": "sheet:@student_m2",
+     "condition": [
+      "pd_bb_drayton_on",
+      "world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_01"
+     ],
+     "event": {
+      "lines": [
+       "Craig: Drayton's trial! Your team's all caught in the Terarium? Then battle!"
+      ],
+      "flag": "pd_bb_dr_dragonchallenge_01",
+      "heal": true,
+      "battle": {
+       "name": "Craig",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        409,
+        411
+       ],
+       "levels": [
+        68,
+        68
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Craig: Beaten by Terarium Pokemon... nice."
+        ]
+       },
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Craig",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Craig: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_drayton_on",
+      "not:world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_01"
+     ]
+    },
+    {
+     "text": "Craig",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Craig: Good luck against Drayton!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m4.png",
+     "condition": [
+      "pd_bb_dr_dragonchallenge_01"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Winter",
+     "action": "EVENT",
+     "_look": "sheet:@student_f1",
+     "condition": [
+      "pd_bb_drayton_on",
+      "world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_02"
+     ],
+     "event": {
+      "lines": [
+       "Winter: Drayton's trial! Your team's all caught in the Terarium? Then battle!"
+      ],
+      "flag": "pd_bb_dr_dragonchallenge_02",
+      "heal": true,
+      "battle": {
+       "name": "Winter",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        87,
+        28
+       ],
+       "levels": [
+        68,
+        68
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Winter: Beaten by Terarium Pokemon... nice."
+        ]
+       },
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Winter",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Winter: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_drayton_on",
+      "not:world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_02"
+     ]
+    },
+    {
+     "text": "Winter",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Winter: Good luck against Drayton!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_f3.png",
+     "condition": [
+      "pd_bb_dr_dragonchallenge_02"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Ray",
+     "action": "EVENT",
+     "_look": "sheet:@student_m1",
+     "condition": [
+      "pd_bb_drayton_on",
+      "world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_03"
+     ],
+     "event": {
+      "lines": [
+       "Ray: Drayton's trial! Your team's all caught in the Terarium? Then battle!"
+      ],
+      "flag": "pd_bb_dr_dragonchallenge_03",
+      "heal": true,
+      "battle": {
+       "name": "Ray",
+       "class": "STUDENT",
+       "sprite": "exdy_schoolboy.png",
+       "team": [
+        523,
+        462
+       ],
+       "levels": [
+        68,
+        68
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ray: Beaten by Terarium Pokemon... nice."
+        ]
+       },
+       "double": true
+      }
+     }
+    },
+    {
+     "text": "Ray",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ray: Drayton's trial: only Pokemon you caught in the Terarium. Your whole party, yeah? Swap 'em at a PC and come back."
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m2.png",
+     "condition": [
+      "pd_bb_drayton_on",
+      "not:world:blueberry_trials:terarium_party",
+      "not:pd_bb_dr_dragonchallenge_03"
+     ]
+    },
+    {
+     "text": "Ray",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ray: Good luck against Drayton!"
+      ]
+     },
+     "_look": "sheet:g5_student_blueberry_m2.png",
+     "condition": [
+      "pd_bb_dr_dragonchallenge_03"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
