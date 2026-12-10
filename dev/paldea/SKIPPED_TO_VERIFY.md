@@ -307,6 +307,28 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Old menu-era exits remain in STORY_PROGRESSION route menus: West Three, Glaseado and Dalizapa list Asado Desert and Porto Marinada, and Los Platos's TRAVEL row points at SOUTH_PROVINCE_AREA_3.
   - Route 1's old on_enter Arven battle needs met_nemona, which nothing sets: menu-era, unused on the walked map.
 
+## The Encyclopedia's post-game and Teal Mask findings (12-09, paldea-2; notes encyclopedia-paldea-oddities.md, items 1-14)
+- Fixed 12-09 (region/paldea-ahead):
+  - 1. side_03 (The Ruin Legendaries) already opens on beat_paldea_champion on region/paldea-ahead; the cleared_area_zero condition is only on region/paldea and main from before 19c0234cc's merge. No change needed.
+  - 3. The Bloodmoon Ursaluna is back the next day if beaten and not caught: the legend event's "rematch" key (kalos_story._legend) sets legend_rematch_pd_kt_ursaluna, since 901 isn't in balance.LEGENDARY_IDS. paldea_story_27 checks it.
+  - 4. The Milotic and Ariados battles are on Milotic and Ariados themselves now, beside Carmine and Perrin (who keep a line each).
+  - 5. The villager's Fezandipiti hint says Oni Mountain's west-side cave (Chilling Waterhead's only way in), not Fellhorn Gorge.
+  - 6. Paradise Barrens and the Timeless Woods descriptions now say north-west and west, matching the hints and exits.
+  - 7. The Loyal Three's win lines: Carmine picks up each dropped mask and keeps it at the house; Grandpa hands the three over after Ogerpon's catch.
+  - 8. Mesagoza's menu-era "Kitakami (School Trip)" and "Exchange to Blueberry Academy" travel options are removed (the walked story starts the trip; the Indigo Disk is D3).
+  - 9. Area Zero's pools are rebuilt from Bulbapedia's saved page with each row's own weight (dev/builders/paldea_area_zero_pools.py). There are no 0 rows now, and the after-ending Paradox Pokemon are only in the after-ending pools.
+  - 10. Dendra's Paldean Tauros (Blaze 2056, Aqua 2055) and Tyme's Midnight Lycanroc (7044) keep their forms (paldea_postgame.FORM_IDS).
+  - 12. East Sea 2 and North Sea 1 meet only corner to corner, so a surf way is added at the nearest two water tiles and the coastal ring is closed.
+  - 13. Every Paldea shop room is titled by its shop's name ("Treasure Eatery", not "Shop 16"): 98 rooms.
+- Kept, with reasons:
+  - 2. levels.postgame_trainers is False on purpose (Jordan 10-29: trainers keep the games' levels before and after the title; 11-21: rematches never rise to your level). The Batch 11 note saying otherwise is corrected.
+  - 8. The four menu-era seas (NORTH/EAST/WEST/SOUTH_PALDEAN_SEA) stay. Their _PERCENTAGES pools are what the twelve walked sea maps use, and the old menu web still links them. To verify at the end: remove them once the pools are renamed.
+  - 11. Chi-Yu's stakes are light-blue in Bulbapedia (Firescourge Shrine), so the text keeps "light-blue". The check's "blue" is the picture's colour key.
+  - 14. "Maushold Family Of Four", "Kommo O" and "Basculegion Male" come from how the shared species names are title-cased. Kitakami's route trainers are listed twice because each has a before-ending and an after-ending team. Both are for the encyclopedia's reader, not the data.
+  - Loyal Three Titan auras (Systems, 12-09, from Bulbapedia): Okidogi +2 Defense, Munkidori +2 Sp. Def (was +1 Sp. Atk). Fezandipiti's stays +1 Speed: to verify against Bulbapedia at the end.
+  - Ogre Oustin' (Systems' game, 12-09): Kieran's festival round is the real game (Easy, the Exp. Charm after); a stall beside the apple stall at Kitakami Hall plays it again, Normal and Hard as you clear them. The stall keeper uses the old man's look (b2_c79).
+  - The other forms in Scarlet's post-game table (Ryme's Low Key Toxtricity, Larry's female Oinkologne, Miriam's Sawsbuck season, Nemona's Three-Segment Dudunsparce) have no form ids here; they keep the species.
+
 ## Batch 11 (paldea-2, 12-09): the post-game
 - The seas (Jordan's coastal ring, 300 m out from the coast and the islands, in twelve 30-degree pieces):
   - Three specks of sea beyond the band are left off.
@@ -316,7 +338,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - Gym Inspections and the Academy Ace Tournament (as in Scarlet):
   - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
   - The ace's Tera type is from Bulbapedia for the Leaders, Nemona, Clavell, Geeta, Hassel, Arven and Penny. The teachers' aces use their own first type.
-  - Post-game levels follow the player's cap (levels.postgame_trainers), not the file's Lv65-80.
+  - (Corrected 12-09: post-game trainers keep Scarlet's own levels - the inspections Lv 65-66, the Ace Tournament Lv 65-80 - as every region's do. levels.postgame_trainers is False on purpose: Jordan 10-29, every trainer keeps the games' levels before and after the title; 11-21, rematches never rise to your level.)
   - Not built: the first win's Sporty Cap and Paldea Champion Ribbon (said only); Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
 - The Ruin stakes and shrines (Jordan's cave rooms):
@@ -341,4 +363,49 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The raids open once you have the Tera Orb (pd_tera_orb). The star odds are Scarlet's own five rows, but the story points I tied them to are unverified: start, 3 badges, 7 badges, the Champion, and the Ace Tournament (with 10% 6-star added there).
   - Forms: Paldean Tauros as 2055 Combat / 2056 Blaze / 2057 Aqua (assumed order) and Paldean Wooper as 2058. Other forms (Lycanroc, Indeedee, Oinkologne, Toxtricity, Tatsugiri, Shellos/Gastrodon, Maushold) use their base species.
   - Not made: the raid's shields, the cheers, the time limit, Tera Shards and reward items, and the boss's set moves. A raid boss has double HP like a Max Raid. It is not Dynamaxed (forms.is_dynamax skips raid_kind 'tera'), but it still gets the Max Raid's three computer teammates.
-- walk_paldea.py was rewritten for the walked maps (Checks' ask). Kitakami and the Terarium are left out until their batches are built; check both at the end.
+- walk_paldea.py was rewritten for the walked maps (Checks' ask). All 16 of Kitakami's walked maps are in it (D1-A and D1-B), reached by the bus. The Terarium is left out until it is built; check it at the end.
+- D1 part A (The Teal Mask's arrival; Jordan's 12-map cut, paldea2/d1/D1A_BLOCKOUT.md):
+  - (Done in D1-B: Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods are walked.)
+  - (Done: the menu Ogerpon and Okidogi bosses are now D1-D's walked story; Loyalty Plaza is on Apple Hills; Perrin (Mossui) and O'Nare (Apple Hills) are D2's.)
+  - (Done in D2: the Ogre Clan spots (sp_trainer_01..07) hold the Ogre Clan; see D2's note for the two placed by hand.)
+  - (Checked 12-09: Paldea's rides here are only its climb and surf abilities, set by flags, and Kitakami has no water - so there is no ride to take away during the arrival.)
+  - (D1-B: Reveler's Road has its own pool, and every area's pool is per version. 12-09: the after-ending levels are in; see D1-B's levels note.)
+  - (D1-B: balls and hidden items placed.)
+  - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
+  - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
+  - The bus back stands on Kitakami Road after Carmine's second battle, and Briar offers the trip again in the Entrance Hall. Scarlet uses its own map's fly points; check that this matches.
+- D2 (Kitakami after the story):
+  - The Ogre Clan's seven spots come from the game file's sp_trainer markers. Five fall on our maps: Masamune in Mossfell Confluence, Hasebe in Fellhorn Gorge, and three on Oni Mountain. Which of the three Oni Mountain members (Kunitsuna, Munechika, Kotetsu) stands on which marker is a guess. Kanemitsu (Paradise Barrens) and Raikiri (Apple Hills) are placed by hand: sp_trainer_05 is outside every map, and sp_trainer_07 lands in Infernal Pass, which no page names.
+  - Ogre Clan and Muramasa sprites are stand-ins (b2_c372 roughneck, b2_c46 black belt); there are no masked sheets yet. Their battles pay Poke Balls (6, Muramasa 8), not Scarlet's money. (Muramasa gives no item in Scarlet - only his prize money - so nothing is missing there.)
+  - Perrin: in Scarlet she appears after 150 Kitakami Pokedex entries; here it's after the story ends (pd_kt_done). The 15-species photo hunt is one talk ("ten Pokemon snapped"). The Bloodmoon Beast stands on the map in its own Bloodmoon sheet (Jordan's followers/901_bloodmoon.png, 12-09), but the battle and the catch are our regular Ursaluna (no Bloodmoon form in the battle data yet) at Lv 70, without Scarlet's 5x HP. The catch is a legend catch that can fail and come back the next day; in Scarlet it is guaranteed. Perrin uses a stand-in sheet (b2_c20). Her and Ursaluna's spots in the Timeless Woods, and her spot in Mossui, are picked by hand.
+  - The Loyal Three come back at their Titan spots; Fezandipiti is on Oni Mountain at a hand-picked spot (Bulbapedia only says Oni Mountain). Once caught, they don't come back hourly.
+  - Glitterati (12-09, from Bulbapedia's Glitterati page): all seven meetings, in order from your arrival in Kitakami - battles on Kitakami Road, Apple Hills and the Great Crater's edge (Arboliva Lv 65, Persian Lv 69, then 25 Big Nuggets); 15 Big Pearls (Fury Falls), 15 Nuggets (north-west of Grasswither Shrine), 10 Pearl Strings (Casseroya Lake), 10 Big Nuggets (northern Glaseado). Billy never battles; he stands beside O'Nare. Every spot is picked by hand from the page's words (Casseroya's is not on the island). Their sheets are stand-ins (O'Nare b2_c20, Billy b2_c46, as Scarlet's Model and Black Belt). The Glitterati Case and the Oh No! emote aren't in our game.
+- D1 part D (The Teal Mask to its end):
+  - (12-09) The Loyal Three and the Crystal Pool's Milotic are tag battles now, Carmine beside you with her last battle's team (Lv 33-35 / 70-74 after The Way Home), as in Scarlet. Still single Titans, not Tera-Titans; IGN's opening boost: Okidogi Defence, Munkidori Sp. Atk, Fezandipiti Speed. Her team in each fight is the same - check Scarlet's.
+  - Fezandipiti's level is set to Okidogi's and Munkidori's (35, 85 after The Way Home); Fellhorn Gorge's page has no table for it. In Scarlet you first see it in Fellhorn Gorge and follow it into Chilling Waterhead. Here it waits inside Chilling Waterhead, by the mouth furthest north-east, and the Fellhorn sighting is skipped.
+  - Ogerpon's four phases are four talks (Hearthflame, Wellspring and Cornerstone as Terastallized boss battles, then the Teal Mask catch). In Scarlet it's one continuous fight with 170% HP. Its masks come from Grandpa after the catch (Bulbapedia's Dreaded Den items table); in IGN, each Loyal Three battle drops one. (12-09: on the map it wears each mask's own sheet - Jordan's 1017_fire/water/rock_mask; in battle it is plain Ogerpon, Terastallized.)
+  - (12-09: the Milotic is a tag battle with Carmine now - see the Loyal Three note.)
+  - Story places picked by hand: Okidogi at the north middle of Paradise Barrens, Munkidori at Wistful Fields' south-east corner (Wisteria Pond), the caretaker north-west of the Kitakami Hall signpost, Carmine's last battle beside the Loyalty Plaza signpost, and the three villagers (by the Pokemon Center, the west side, behind the Community Center).
+  - The Kitakami Matcha Set (the ending's gift) is not in our game. The caretaker and the villagers use stand-in Black 2 sheets.
+  - The Loyal Three's shrine isn't drawn breaking; it's told in Kieran's battle lines.
+- D1 part C (The Teal Mask to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D1-D):
+  - Carmine's second battle moved from the Community Center morning (where D1-A put it) to the shack before the festival, as in Scarlet (Bulbapedia's Mossui Town page). The morning Carmine now only gives the assignment.
+  - Kieran and Carmine's house has no room in the file (Mossui's only inside area is the Community Center). Its scenes (the festival clothes; Grandpa) are at the door of the building north-west of the Community Center, (27,23). The shack is a spot beside it, (31,24). Check the house's place against Scarlet.
+  - The Teal Style Card, the festival clothes and the masks are told in lines only; there are no outfits or mask items yet.
+  - Ogre Oustin' (the festival minigame) is told, not played; its prize, the EXP Charm, is not in our game.
+  - The masked child is drawn with Ogerpon's own look ("mon:1017"), not a person sheet; the follow-it-twice chase is told in lines. The Teal Mask isn't an item yet (D1-D: Ogerpon).
+  - Grandpa's two talks are one; Grandma isn't drawn. Jacq's picnic is told in lines. His Egg is Turtwig, Chimchar or Piplup at random, which needs room in the party.
+  - Kitakami Hall's festival stalls, lanterns and crowd are not drawn; the festival is a scene on entering.
+  - Story placements chosen by hand (the file has no story anchors): Jacq 6 tiles into Reveler's Road from Mossui; Kieran 3 tiles east of the Dreaded Den's mouth; the festival's Kieran and the masked child north-east of the signpost.
+- D1 part B (all of Kitakami walked: Jordan's 12 maps + the four caves):
+  - Kitakami's mountain is models standing on the ground, with its caves inside them. svgrid.cave_floor (Kitakami only) now takes a cave's floor from its own cave models (ground_un_dlc1_areaNN_cave*, common_cave*, *_inside*), wherever it lies against the height map. Check the four caves in game: Dreaded Den has only 19 walkable tiles, and Chilling Waterhead's pools are floor, not water.
+  - Oni's Maw: 621 of its floor tiles were also Oni Mountain's open-air maw. They stay on Oni Mountain; the cave keeps the rest and its pockets no mouth reaches are shut. Check its 6 mouths and the walk between the maw and the cave.
+  - Oni Mountain's cave comes in two pieces: a 30-tile chamber by Infernal Pass (its 3 mouths) and the main 677-tile floor (to Oni's Maw and Oni Mountain). The climb between them may be missing from the walk grid. Floor scraps under 10 tiles were shut along with their mouths (Oni's Maw had 1-3-tile scraps). Check against Scarlet.
+  - Cave mouths were found from the geometry (a cave tile and an outdoor tile at most 4 m apart and within 2 m of height), not from the file's cave-entrance triggers. Check each against Scarlet.
+  - Water: the export found no water on any Kitakami map (water 0), so rivers, lakes and the Crystal Pool are walked as ground. No surfing and no water Pokemon split. Check against Scarlet.
+  - Kitakami Wilds: 20,861 tiles had no ground in the 3D scene (the Timeless Woods' canopy?). They are shut by _shut_holes. Check the woods in game.
+  - Wild Pokemon: from the saved Bulbapedia pages, all biomes summed per species and version. Forms use their base species (Oricorio Sensu, Lycanroc Midnight). The Timeless Woods page has no wild table, so Kitakami Wilds uses its own page. Oni Mountain's cave uses the Oni Mountain page's Cave rows.
+  - Levels: one level per area, the before-ending band's (Kitakami Wilds 34) until The Way Home (beat_paldea_champion), then Scarlet's bolded after-ending band, kept the same distance into it (an area's "early" level, 12-09): Kitakami Road 55, Apple Hills 56, Reveler's Road 59, Infernal Pass 68, Oni Mountain and its cave and the Dreaded Den 57, Wistful Fields 65, Chilling Waterhead 67, Oni's Maw 60. Estimated (their pages have no bolded levels): Mossfell Confluence 62, Fellhorn Gorge 70 and Paradise Barrens 60 (each +40, the other areas' rise); Kitakami Wilds 51 from its page's "50-53" rows. Check the four against Scarlet.
+  - The 25 small caves are not walk-in hollows of their own; their Pokemon are in their area's pool (as Area Zero's caves were). Check that this is what Jordan meant by "walk-in hollows".
+  - Items: 631 of the file's 661 balls are placed. Skipped: evolution stones, Tera Shards and the teacups (not in our game, as in Paldea's batches), plus a few balls no walked map holds. 1,863 hidden items are placed; some spots' (area, biome) has no table. The su1 hidden table pairing was read off the file by hand (cache/hidden_biome_su1.json, shifted by one row: first row area 1 prairie).
+  - (Done in D1-C, D1-D and D2: the menu story taken off these areas - Carmine on Oni Mountain, Kieran at the Dreaded Den and Paradise Barrens, the Munkidori and Fezandipiti bosses, the Ogre Clan - is all walked story now. The old entries stay saved in paldea2/d1/menu_entries_before_d1b.)

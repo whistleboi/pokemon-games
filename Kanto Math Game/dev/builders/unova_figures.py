@@ -33,7 +33,8 @@ def looks(region="unova"):
                     elif isinstance(o, dict) and str(o.get("_look", "")).startswith("pokemon:"):   # (a Pokemon: its follower sheet; the grottoes, 11-23)
                         out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][8:])}
                     elif isinstance(o, dict) and str(o.get("_look", "")).startswith("mon:"):   # (Kalos's spelling of the same)
-                        out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][4:])}
+                        _pid, _sep, _form = o["_look"][4:].partition(":")   # ("mon:901:bloodmoon": a form's own sheet, 12-09)
+                        out[f"{key}:{o['text']}"] = dict({"pokemon": int(_pid)}, **({"form": _form} if _form else {}))
                     elif isinstance(o, dict) and o.get("_look") == "none":   # (nothing drawn: the map draws it itself - Hisui's
                         out[f"{key}:{o['text']}"] = {"draw": "none"}            #  distortions, 12-03)
     return out

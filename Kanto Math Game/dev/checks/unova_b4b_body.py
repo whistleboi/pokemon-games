@@ -3,6 +3,7 @@
 # Anville Town (the Lost Pansage, the turntable's car of the day, the weekend traders, the lost-and-found).
 #   bash dev/checks/run.sh unova_b4b
 import datetime
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 import json
 import os
 from src.states.overworld import CityState
@@ -56,7 +57,7 @@ check(ingo["name"] == "Subway Boss Ingo" and [D["sets"][str(s)]["species"] for s
 check(D["trainers"]["301"]["name"].endswith("Nate") and D["trainers"]["304"]["name"].endswith("Rosa"), "Nate and Rosa: the Multi partners")
 miss = sorted({t["sprite"] for t in D["trainers"].values() if not os.path.isfile("assets/sprites/trainers/" + t["sprite"])})
 check(not miss, f"every class's Black 2 battle picture, the Clerk (F) too (a/0/7/1 slot 47) ({miss})")
-miss = sorted({t["walk"] for t in D["trainers"].values() if t["walk"] and not os.path.isfile("assets/dungeon/characters/" + t["walk"])})
+miss = sorted({t["walk"] for t in D["trainers"].values() if t["walk"] and not os.path.isfile(char_sheet("assets", t["walk"]))})
 check(not miss, f"every class's walking look ({miss})")
 from PIL import Image
 rb = Image.open("assets/sprites/trainers/b2_rich_boy.png").convert("RGB").getcolors(6400) or []

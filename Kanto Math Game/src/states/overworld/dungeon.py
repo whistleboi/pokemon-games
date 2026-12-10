@@ -47,6 +47,7 @@ Headless (the check suites) the old route screen stays, unless game.dungeon_rout
 import json
 import math
 import os
+from src.core.sprite_paths import char_sheet, in_chars  # (a sheet found in characters/ or a folder under it)
 import random
 import weakref
 
@@ -195,7 +196,7 @@ def region_sheet_paths(game, names, shiny=False):
     form only one region drew (a Shadow form, an island variant) keeps that look wherever it follows you - and only then
     the next, plainer name."""
     assets = getattr(game.assets, "assets_dir", None) or "assets"
-    base, chars = os.path.join(assets, "dungeon", "followers"), os.path.join(assets, "dungeon", "characters")
+    base = os.path.join(assets, "dungeon", "followers")
     own = {r: d for r, d in (sprite_map(game).get("region_followers") or {}).items() if isinstance(d, dict)}
     try:
         here = str(game.story_manager.get_current_region() or "").upper()
@@ -206,9 +207,9 @@ def region_sheet_paths(game, names, shiny=False):
         if shiny:
             out.append(os.path.join(base, "shiny", f"{n}.png"))
         if (own.get(here) or {}).get(n):
-            out.append(os.path.join(chars, own[here][n]))
+            out.append(char_sheet(assets, own[here][n]))
         out.append(os.path.join(base, f"{n}.png"))
-        out += [os.path.join(chars, d[n]) for r, d in sorted(own.items()) if r != here and d.get(n)]
+        out += [char_sheet(assets, d[n]) for r, d in sorted(own.items()) if r != here and d.get(n)]
     return list(dict.fromkeys(out))
 
 
@@ -328,6 +329,13 @@ def shake_dx(state):
     return 4 if (now // 45) % 2 else -4
 
 
+def mon_look(token):
+    """A "mon:<species>" look, or "mon:<species>:<form>" for a form's own following sheet ("mon:901:bloodmoon",
+    "mon:1017:water_mask": assets/dungeon/followers/<species>_<form>.png; Paldea 12-09): (species, form)."""
+    pid, _sep, form = str(token)[4:].partition(":")
+    return int(pid), (form or "normal")
+
+
 def scene_sheet(game, token):
     """("mon:<species>" passes through: a Pokemon walking in a scene.) A scene's walking sheet: a file ("em_64.png"), or a token for someone who depends on the save (Jordan, 11-12):
     "@rival" (this save's rival, from trainers_<REGION>: Hoenn's Brendan or May), "@grunt" / "@grunt_f" (a villain of
@@ -361,6 +369,13 @@ def scene_sheet(game, token):
         except Exception:
             aqua = False
         return "em_195.png" if aqua == (token == "@leader") else "em_196.png"
+    if token.startswith("@student_"):  # (Paldea's Academy students, 12-09: "@student_m1" -> Naranja's orange in Scarlet, Uva's purple in Violet)
+        try:
+            from src.world import paldea_version as _pv
+            uva = _pv.version(story) == "VIOLET"
+        except Exception:
+            uva = False
+        return "g5_student_%s_%s.png" % ("uva" if uva else "naranja", token[len("@student_"):])
     if token in ("@grunt", "@grunt_f", "@other_grunt", "@other_grunt_f"):  # (this version's team; "other": the rival team's, Mt. Chimney's fight)
         try:
             from src.world import hoenn as _h
@@ -1622,7 +1637,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             fr = (pygame.time.get_ticks() // 110) % 4
         if look.startswith("mon:"):
             from src.minigames.base import icon
-            return self._mon_img(int(look[4:]), fc) or icon(self.game, int(look[4:]), TILE + 6)
+            _pid, _form = mon_look(look)
+            return self._mon_img(_pid, fc, form=_form) or icon(self.game, _pid, TILE + 6)
         if look.startswith("sheet:"):   # ("big": a legend standing two tiles tall, the Cave of Origin's Primal one)
             return self._sheet_frame(scene_sheet(self.game, look[6:]), fc, frame=fr, height=self.JUMBO if bar.get("big") else None)
         if look.startswith("ow:"):
@@ -1804,7 +1820,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sheet_frame(sheet, facing, frame=frame, scale=max(1, round(TILE / 16)))
         if str(sheet).startswith("mon:"):
             class _Mon:  # (just what the walking sheet needs)
-                id, form, is_shiny, gender = int(str(sheet)[4:]), "normal", False, None
+                (id, form), is_shiny, gender = mon_look(sheet), False, None
             return self._follower_img(_Mon(), tuple(facing))
         return self._sheet_frame(sheet, facing, frame=frame)
 
@@ -5298,7 +5314,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 players = sprite_map(self.game).get("players") or {}
                 sheet = players.get("male") or next(iter(v for v in players.values() if isinstance(v, str)), None)
                 if sheet:
-                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", sheet))
+                    img = pygame.image.load(char_sheet(self.game, sheet))
                     cell = img.subsurface((0, 0, img.get_width() // 4, img.get_height() // 4))
                     h = cell.get_bounding_rect().h or cell.get_height()
                     self._t_scale = max(1, round((TILE + 22) / max(1, h)))
@@ -5337,7 +5353,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                             b = img.subsurface((c * cw, r * ch, cw, ch)).get_bounding_rect()
                             if b.w and b.h:
                                 box = b if box is None else box.union(b)
-                    own = os.path.dirname(os.path.abspath(path)) == os.path.abspath(os.path.join(getattr(self.game.assets, "assets_dir", None) or "assets", "dungeon", "characters"))
+                    own = in_chars(self.game, path)
                     ref = next((r for pre, r in SET_ADULT if os.path.basename(path).startswith(pre)), None) if own else None
                     return img, cw, ch, box, (PERSON_H / ref if ref else None)
             return None
@@ -5369,7 +5385,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             def part(s):   #  Jordan 11-19 - Kanto's Jessie & James were one figure; "+mon:52": their Meowth follows them too, its follower sprite)
                 if s.startswith("mon:"):
                     class _Mon:
-                        id, form, is_shiny, gender = int(s[4:]), "normal", False, None
+                        (id, form), is_shiny, gender = mon_look(s), False, None
                     return self._follower_img(_Mon(), tuple(facing))
                 return self._sheet_frame(s, facing, col=col, frame=frame, height=height, scale=scale)
 
@@ -5391,7 +5407,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sprite(("sheet_pair", sheet, facing, col, frame, height, scale), make_pair)
 
         def make():
-            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", sheet)).convert_alpha()
+            img = pygame.image.load(char_sheet(self.game, sheet)).convert_alpha()
             cw, ch = img.get_width() // 4, img.get_height() // 4
             cell = img.subsurface(((frame if col is None else col) * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
             box = cell.get_bounding_rect()
@@ -5440,9 +5456,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """The Surfing Pikachu's board (Jordan's sheet, pikachu_surf.png) and Pikachu alone (pikachu_surf_top.png), cut
         and scaled the same way so the two lie exactly on each other."""
         def make():
-            d = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
-            full = pygame.image.load(os.path.join(d, "pikachu_surf.png")).convert_alpha()
-            top = pygame.image.load(os.path.join(d, "pikachu_surf_top.png")).convert_alpha()
+            full = pygame.image.load(char_sheet(self.game, "pikachu_surf.png")).convert_alpha()
+            top = pygame.image.load(char_sheet(self.game, "pikachu_surf_top.png")).convert_alpha()
             cw, ch = full.get_width() // 4, full.get_height() // 4
             cell = pygame.Rect(col * cw, FACING_ROW.get(self.facing, 0) * ch, cw, ch)
             box = full.subsurface(cell).get_bounding_rect().move(cell.topleft)
@@ -5500,7 +5515,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if char not in ("brendan", "may"):
             return None
         name = f"em_acro_{char}.png"
-        return name if os.path.exists(os.path.join(self.game.assets.assets_dir, "dungeon", "characters", name)) else None
+        return name if os.path.exists(char_sheet(self.game, name)) else None
 
     def _player_extra(self, kind):
         """Your trainer's own sheet of a kind (dungeon_sprites.json "player_extra": bike, surf, fish, field, dive, run;
@@ -5519,14 +5534,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         big = 1 if isinstance(ent, str) else int(ent.get("scale", 1))   # (a sheet drawn at half the walking sheet's pixel size: FireRed's frames beside Journeys' Red)
 
         def make():
-            d = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
-            img = pygame.image.load(os.path.join(d, name)).convert_alpha()
+            img = pygame.image.load(char_sheet(self.game, name)).convert_alpha()
             players = sprite_map(self.game).get("players") or {}
             char = str(getattr(self.game, "player_character", "") or "red").lower()
             walk = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
             k = 2
             if walk:   # (the walking sheet's scale, as _sheet_frame works it out: the same size of pixel)
-                w_img = pygame.image.load(os.path.join(d, walk))
+                w_img = pygame.image.load(char_sheet(self.game, walk))
                 w_box = w_img.subsurface((0, 0, w_img.get_width() // 4, w_img.get_height() // 4)).get_bounding_rect()
                 k = person_scale(walk, w_img.get_width() // 4, w_img.get_height() // 4) or max(1, round((TILE + 22) / max(1, w_box.h)))   # (as the
                 # walking frames are scaled: a known set's people at PERSON_H, 11-23)
@@ -5664,7 +5678,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is None and item.get("action") == "BOSS" and not spec.get("sheet"):   # (a boss with a sheet of its own: the legend, Emerald's)
             pid = (item.get("boss") or self.area_data.get("area_boss") or {}).get("id")
         if pid is None and str(spec.get("sheet") or "").startswith("mon:"):
-            pid = int(str(spec["sheet"])[4:])
+            pid = mon_look(spec["sheet"])[0]
         if pid is None:   # (someone standing about who is a Pokemon: "Poliwrath", "Cubone")
             pid = species_named(self.game, item.get("text"))
         if pid is not None:

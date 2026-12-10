@@ -1,12 +1,15 @@
 """Zisu's walking sheet (12-01, Jordan: "give 16 red hair and a large ponytail for zisu"): sheet 16 of his DeviantArt
 saves in sources/hisui (dm1uv51-302f..., a young woman in orange) with her hair turned red and a big ponytail drawn on
 - behind her head when she faces left or right, down her back when she faces away (hidden when she faces you). Writes
-assets/dungeon/characters/hi_zisu.png (the 64 px cells kept). Run by dev/builders/hisui_people.py.
+assets/dungeon/characters/hisui/hi_zisu.png (the 64 px cells kept). Run by dev/builders/hisui_people.py.
 
     python dev/builders/hisui_zisu.py
 """
 import glob
 import os
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 from PIL import Image, ImageDraw
 
@@ -86,5 +89,5 @@ def zisu(out):
 
 
 if __name__ == "__main__":
-    zisu(os.path.join(GAME, "assets", "dungeon", "characters", "hi_zisu.png"))
+    zisu(char_at(os.path.join(GAME, "assets", "dungeon", "characters"), "hi_zisu.png"))
     print("hi_zisu.png written")

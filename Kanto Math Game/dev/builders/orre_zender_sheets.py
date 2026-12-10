@@ -15,6 +15,8 @@ import os
 import sys
 
 import pygame
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__).split(os.sep + ".claude")[0])))), "sources", "orre")
@@ -97,7 +99,7 @@ def build(name, path):
             x = ci * cw + int(round((cw - part.get_width()) / 2))
             y = ri * CELL_H + (CELL_H - 2) - int(round((base - b.top) * k))
             sheet.blit(part, (x, y))
-    dst = os.path.join(OUT, f"orre_z_{name}.png")
+    dst = char_at(OUT, f"orre_z_{name}.png")
     pygame.image.save(sheet, dst)
     return dst, sheet.get_size()
 

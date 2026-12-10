@@ -378,6 +378,18 @@ def _give_items(game, story, ev, lines):
             _feats.note(story, "apricorns", qty)   # (a Feat: Apricorns picked; Johto)
 
 
+def live_event(opt):
+    """A map person's event: the baked copy in town_maps.json, unless the story event it was baked from ("_from_event")
+    now runs a module of its own ({"world": ...}) - then that, so a story event can become a mechanic without the
+    region's maps being rebuilt (Ogerpon's one fight, 12-09)."""
+    ev = (opt or {}).get("event") or {}
+    key = (opt or {}).get("_from_event")
+    live = story_events.EVENTS.get(key) if key else None
+    if isinstance(live, dict) and live.get("world") and not ev.get("world"):
+        return dict(live, flag=live.get("flag", ev.get("flag")))
+    return ev
+
+
 def _run_story_event(state, key, check, show):
     """Play a story NPC event (see src/world/story_events.py).
     check(condition) tests a menu condition; show(lines) shows dialogue and returns to the menu."""
@@ -670,7 +682,11 @@ def _run_story_event(state, key, check, show):
             ev = dict(ev, gift_egg=_sp)
     if ev.get("gift_egg"):  # an Egg to hatch on your travels (Lavaridge's old woman: Wynaut, as in the games)
         from src.pokemon import breeding
-        breeding.gift_egg(game, ev["gift_egg"])
+        _sp = ev["gift_egg"]
+        if isinstance(_sp, list):   # (one of these at random: Jacq's Egg in Kitakami, a Sinnoh first partner)
+            import random as _rnd
+            _sp = _rnd.choice(_sp)
+        breeding.gift_egg(game, _sp)
         lines.append(f"{game.player_name} received an Egg!")
     gift = story_events.gift_for_starter(ev.get("gift_pokemon"), _region_starter_id(game))
     if gift:
@@ -1198,7 +1214,9 @@ def _run_story_event(state, key, check, show):
                 story.inventory[v] = story.inventory.get(v, 0) + 1
                 got = [f"{getattr(game, 'player_name', 'You')} found the {forms.item_label(v).upper()}!"]
             elif ch.get("pokemon"):   # (the pick is a Pokemon: Professor Birch's bag on Route 101, ORAS's other starters; 11-19)
-                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), None)]
+                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), ch.get("held"), no_shiny=bool(ch.get("no_shiny")))]
+                for _it, _q in (ch.get("items") or {}).items():   # (and items with it: Pikachu Valley's cap Pikachu + the Pikachu Cap)
+                    story.inventory[_it] = story.inventory.get(_it, 0) + int(_q)
             elif ch.get("egg"):   # (the pick is an Egg to hatch: the rooftop seller's babies)
                 from src.pokemon import breeding
                 from src.pokemon.data import Pokemon

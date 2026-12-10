@@ -17,6 +17,9 @@ Each swap maps the base's own palette colours (by the colour, so the shading ste
 """
 import colorsys
 import os
+import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 from PIL import Image
 
@@ -150,7 +153,7 @@ COGITA_SHEET = {(192, 192, 200): (240, 212, 104), (136, 136, 144): (204, 164, 64
 
 
 def cogita_sheet():
-    src = os.path.join(GAME, "assets", "dungeon", "characters", "hi_elder_f2.png")
+    src = char_at(os.path.join(GAME, "assets", "dungeon", "characters"), "hi_elder_f2.png")
     im = Image.open(src).convert("RGBA")
     px = im.load()
     for y in range(im.height):
@@ -158,7 +161,7 @@ def cogita_sheet():
             c = px[x, y]
             if c[3] and c[:3] in COGITA_SHEET:
                 px[x, y] = COGITA_SHEET[c[:3]] + (c[3],)
-    im.save(os.path.join(GAME, "assets", "dungeon", "characters", "hi_cogita.png"))
+    im.save(char_at(os.path.join(GAME, "assets", "dungeon", "characters"), "hi_cogita.png"))
 
 
 def main():

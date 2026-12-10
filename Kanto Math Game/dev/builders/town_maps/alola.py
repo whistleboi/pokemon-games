@@ -4611,9 +4611,15 @@ _add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 24, 33), [
                          "right": 0}],   # (answers by their place in the list, as _run_quiz reads them: the words never matched - card 19)
                "must_be_right": True, "quiz_flag": "al_pikachu_quiz", "after": ["Guide: All right! Talk to me again for your prize."]}},
     {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_pikachu_quiz", "not:al_pikachu_cap"],
-     "event": {"lines": ["Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
-                         "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"],
-               "gift_pokemon": 25, "gift_level": 21, "gift_held": "PRETTY_WING", "gift_item": {"PIKACHU_CAP": 1}, "flag": "al_pikachu_cap"}},
+     "event": {"lines": ["Guide: The Pikachu Cap - and a capped Pikachu wants to travel with you!",
+                         "Guide: Seven of them came, each in a different cap. Which one will you take?"],
+               "choose": {"flag": "al_pikachu_cap_form", "ask": "WHICH CAP?", "pokemon": True, "level": 21, "held": "PRETTY_WING",
+                          "no_shiny": True, "items": {"PIKACHU_CAP": 1},
+                          "choices": [{"text": n + " Cap", "value": 7045 + i} for i, n in enumerate(
+                              ("Original", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Partner"))],
+                          "cancel": ["Guide: Take your time - they're not going anywhere."],
+                          "done": ["{player_name} received the Pikachu Cap too!"]},
+               "flag": "al_pikachu_cap"}},   # (12-09: USUM's seven cap Pikachu, forms 7045-7051; one to pick, never shiny)
     _say("Trial Guide", "Guide: Show the Pikachu over there your capped Pikachu - she has something for you.",
          _look="sheet:kx_ace_f.png", condition=["al_pikachu_cap"])])
 _add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 22, 34), [
@@ -5166,6 +5172,7 @@ for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
     _rows_set(MAPS[_hk]["rooms"]["hall"], [(12, 28), (13, 28), (14, 28)], "b")   # (across the entrance corridor: the only way in)
 _r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
 _bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
+ALOLA_ROUTE_12["ride_ground"] = {"mudsdale": [list(t) for t in _r12]}   # (12-09: on it you ride Mudsdale - rides.active)
 
 
 # ==================================================================================================== batch 18b (main)

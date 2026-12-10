@@ -13,6 +13,8 @@ Giacomo's panel has a full walk (4 frames a side). The other four have one frame
 """
 import os
 import sys
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -87,7 +89,7 @@ def main():
     cut_sources()
     out = os.path.join(GAME, "assets", "dungeon", "characters")
     for who in WHO:
-        k = g5.gen5(os.path.join(SRC, "gemini_%s.png" % who), os.path.join(out, "g5_%s.png" % who))
+        k = g5.gen5(os.path.join(SRC, "gemini_%s.png" % who), char_at(out, "g5_%s.png" % who))
         print("g5_%s.png (shrunk x%.3f)" % (who, k))
 
 

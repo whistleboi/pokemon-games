@@ -65,9 +65,14 @@ def catch_mult(game):
     return CATCH_MULT if m and m.get("power") == "catch" else 1.0
 
 
+EXP_CHARM = 1.5   # (the Exp. Charm, Ogre Oustin's first prize - Scarlet / Violet; 12-09: every battle's XP passes through here)
+
+
 def exp_mult(game):
-    m = active(getattr(game, "story_manager", None))
-    return EXP_MULT if m and m.get("power") == "exp" else 1.0
+    story = getattr(game, "story_manager", None)
+    m = active(story)
+    charm = EXP_CHARM if story is not None and (getattr(story, "inventory", None) or {}).get("EXP_CHARM", 0) > 0 else 1.0
+    return (EXP_MULT if m and m.get("power") == "exp" else 1.0) * charm
 
 
 def pick(game, make):
