@@ -43,7 +43,7 @@ check(_za and _za == sorted(T)[-len(_za):] and _zan == sorted(_zan) and T["TM230
       f"Legends: Z-A's own TMs last, in Z-A's order: {_za[0]}-{_za[-1]} ({len(_za)}); TM230 = {T['TM230']['from']}")
 check(T[_za[0]]["move"] == "NIGHT-SLASH" and T[_za[-1]]["move"] == "SHEER-COLD", "...Night Slash (Z-A TM34) to Sheer Cold (TM155)")
 check(set(legacy.values()) <= {d["move"] for d in T.values()}, "every old TM's move is in the list (Sword/Shield's, the story's, Hoenn's)")
-check(not os.path.exists("assets/tms_hoenn.json") and not hasattr(tms, "is_hoenn"), "no region list of its own (Hoenn's is gone)")
+check(not os.path.exists("assets/data/tms_hoenn.json") and not os.path.exists("assets/tms_hoenn.json") and not hasattr(tms, "is_hoenn"), "no region list of its own (Hoenn's is gone)")
 check(tms.is_tm("TM116") and not tms.is_tm("HTM24") and not tms.is_tm("TM24") and tms.label(g, "TM116") == "TM116 Stealth Rock",
       f"keys TM001...: {tms.label(g, 'TM116')}")
 check(all(0 <= d["tier"] <= 8 and not d.get("gift") and not d.get("shop_only") for d in T.values()),
