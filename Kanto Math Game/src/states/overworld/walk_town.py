@@ -312,6 +312,8 @@ class WalkTownState(TownWalkUps, CityState):
         self.dark = m.get("dark")  # (a dark room: only a circle round you lit, wider with each of its flags: Dewford Gym's trainers)
         # someone standing in the way till the story moves on (the map's "barred", as on the routes: Snowpoint Temple's guard)
         self._bar_list = m.get("barred", [])
+        # (ground crossed on a ride, {ride: [[x, y], ...]} - Route 12's rough ground on Mudsdale: rides.active, 12-09)
+        self._ride_tiles = {k: {tuple(t) for t in v} for k, v in (m.get("ride_ground") or {}).items()}
         self._edge_to = m.get("edge_to") or {}  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
         self.slide_ice = m.get("slide_ice")  # (its "%" floor is ice you slide across till something stops you; a "smash" bar you slide into breaks: Snowpoint Gym's snowballs, Platinum)
         self._slide = None
@@ -3059,14 +3061,22 @@ class WalkTownState(TownWalkUps, CityState):
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+        bar_props = []   # (models stood in the scene: [(key, prop, (x, y, z))] - a bar's "prop:" look, Alola's ride rocks)
         if getattr(sc, "bdhc", None) is not None and getattr(self, "grid", None):   # (SoulSilver's own small trees and cracked
             from src.states.overworld.dungeon_live import SS_THINGS, SS_THING_K, RouteLive   # rocks: people to the game, so not in
             _key = tuple(map(id, self.grid))   # (the tiles that hold one, found again only when a row changes (a tree cut) - not every tile every frame: 12-07, Paldea's
             if getattr(self, "_ss_thing_at", (None,))[0] != _key:   # scenes carry floor heights too, and 512 tiles a side)
                 self._ss_thing_at = (_key, [(_x, _y, _c) for _y, _row in enumerate(self.grid) for _x, _c in enumerate(_row) if _c in "20"])
-            for _x, _y, _c in self._ss_thing_at[1]:                                          # the scene's model; 11-22, as routes)
+            _own_rock = __import__("src.dungeon.live3d", fromlist=["prop"]).prop(self.game, "sm_ride_rock")                 if str(self.game.story_manager.get_current_region()).upper() == "ALOLA" else None   # (Alola: Ultra Moon's
+            for _x, _y, _c in self._ss_thing_at[1]:   # own ride rock, model 0x0c - 12-09)  # the scene's model; 11-22, as routes)
                 _thing = {"2": SS_THINGS["cut"], "0": SS_THINGS["crack"]}.get(_c)
                 if not _thing or _c in getattr(self, "_cleared", ""):
+                    continue
+                if _c == "0" and _own_rock is not None:   # (on the floor under it, nearest its open neighbours' height)
+                    _near = [h(*q) for q in ((_x + 1, _y), (_x - 1, _y), (_x, _y + 1), (_x, _y - 1)) if self._open(q)]
+                    _want = sum(_near) / len(_near) if _near else h(_x, _y)
+                    _hy = min(sc.surfaces(_x, _y) or [_want], key=lambda v: abs(v - _want))
+                    bar_props.append(("rock:%d,%d" % (_x, _y), _own_rock, (_x + 0.5, _hy, sc.wz(_x, _y) + 0.5)))
                     continue
                 _img = RouteLive._ss_thing(self, _thing)
                 if _img is None:
@@ -3076,13 +3086,13 @@ class WalkTownState(TownWalkUps, CityState):
                 _hy = min(sc.surfaces(_x, _y) or [h(_x, _y)], key=lambda v: abs(v - _want))
                 sprites.append((_img, (_x + 0.5, _hy, sc.wz(_x, _y) + 0.55), _img.get_height() / 4 / 16 * SS_THING_K))
         flat_bars = []   # (someone or something in the way: a sprite stood in the scene, else drawn over it)
-        bar_props = []   # ("prop:<name>": the game's own model, stood in the scene while the bar holds - Route 15's sea
+        # ("prop:<name>": the game's own model, stood in the scene while the bar holds - Route 15's sea
         for _t, _bar in getattr(self, "barred", {}).items():   # rocks till Sharpedo Jet; its corners in the map's tiles)
             _look = str(_bar.get("look") or "person")
             if _look.startswith("prop:"):
                 _p = __import__("src.dungeon.live3d", fromlist=["prop"]).prop(self.game, _look[5:])
-                if _p is not None and _look not in {n for n, _q in bar_props}:
-                    bar_props.append((_look, _p))
+                if _p is not None and _look not in {b[0] for b in bar_props}:
+                    bar_props.append((_look, _p, (0.0, 0.0, 0.0)))
                 continue
             if _look == "unseen" or _look.startswith("img:"):
                 continue
@@ -3092,7 +3102,7 @@ class WalkTownState(TownWalkUps, CityState):
                 put(_img, _t[0] + _nx, _t[1] + _ny)
             elif not _look.startswith("ribbon:"):
                 flat_bars.append((_t, _look))
-        sc.props = [(_p, (0.0, 0.0, 0.0), False) for _n, _p in bar_props]
+        sc.props = [(_p, _at, False) for _n, _p, _at in bar_props]
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)

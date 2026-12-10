@@ -41,6 +41,35 @@ check(_hms.field(story, "HM_ROCK_SMASH") and _hms.field(story, "HM_STRENGTH")
       and "Tauros" in " ".join(_hms.ride_words(story, "HM_ROCK_SMASH")), "Tauros Charge smashes, Machamp Shove pushes (Alola's words)")
 story.get_current_region = _rg
 story.story_flags.clear(); story.story_flags.update(_saved)
+# (12-09) you ride Mudsdale across the rough ground; Tauros's rocks are Ultra Moon's own model, gone once smashed
+from src.world import rides as _rides
+import src.dungeon.live3d as _l3
+_rough = {tuple(t) for t in _tm18["ALOLA_ROUTE_12"]["ride_ground"]["mudsdale"]}
+check(_rough == {tuple(t) for t in _r12[0]["tiles"]} and os.path.exists("assets/dungeon/rides/mudsdale.png"),
+      "Route 12's rough ground is Mudsdale's (ride_ground)")
+story.story_flags["al_ride_mudsdale"] = True
+_on = sorted(_rough)[len(_rough) // 2]
+st = town("ALOLA_ROUTE_12", _on)
+_ride_on = (tuple(st.player), _rides.active(st))
+st.player = next((x, y) for y, r in enumerate(st.grid) for x, c in enumerate(r) if c == "." and (x, y) not in _rough
+                 and st._open((x, y)))
+st.anim = 0
+check(_ride_on == (_on, "mudsdale") and _rides.active(st) != "mudsdale",
+      f"on the rough ground you ride Mudsdale, off it not ({_ride_on}, {_rides.active(st)})")
+story.story_flags.pop("al_ride_mudsdale", None)
+_seen = []
+_orig_render = _l3.Scene.render
+_l3.Scene.render = lambda self, *a, **k: (_seen.append([p[1] for p in (getattr(self, "props", None) or [])]), _orig_render(self, *a, **k))[1]
+story.story_flags.pop("al_ride_tauros", None)
+st = town("IKI_TOWN", (33, 46), face=(0, -1)); _seen.clear(); st.draw()
+_before = [p for p in _seen[-1] if abs(p[0] - 33.5) < 0.1 and abs(p[2] - 44.5) < 0.1 and p[1] > 1]
+story.story_flags["al_ride_tauros"] = True
+st = town("IKI_TOWN", (33, 46), face=(0, -1)); _seen.clear(); st.draw()
+_after = [p for p in _seen[-1] if abs(p[0] - 33.5) < 0.1 and abs(p[2] - 44.5) < 0.1]
+_l3.Scene.render = _orig_render
+check(os.path.exists("assets/b2_3d/prop_sm_ride_rock.npz") and len(_before) == 1 and not _after,
+      f"Iki Town's ride rock: Ultra Moon's own model on its floor, gone with Tauros Charge ({_before}, {_after})")
+story.story_flags.clear(); story.story_flags.update(_saved)
 
 print("18b) side people and gifts")
 def _opts18(people):
