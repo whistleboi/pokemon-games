@@ -321,6 +321,8 @@ class WalkTownState(TownWalkUps, CityState):
         self.thin_ice = m.get("thin_ice")  # (Sootopolis Gym's: crack every tile of a section and its stairs open; twice, and you fall)
         self.gardens = m.get("gardens")  # (a number garden: step on beds whose numbers make the target - Orre's Agate Gym, src/world/number_garden.py)
         self.gusts = m.get("gusts")  # (timed wind that blows you back: Mistralton Gym's wind tunnel, src/world/gusts.py)
+        self.teacup = m.get("teacup")  # (Stow-on-Side Gym's cup ride: sliding downhill, steered, flung by hands - src/world/galar_teacup.py)
+        self._tc_t, self._tc_launch, self._tc_cool = 0, None, 0
         self._gust_t, self._gust_slide, self._gust_said = 0, False, None
         self.pits = m.get("pits")  # (a pit round the path: step off it and you fall back to "to", HGSS's Ecruteak Gym: {"chars", "to", "lines"};
                                    #  "by_row": [[y0, y1, x, y], ...] - fall between rows y0-y1, land at x, y: Circhester's fields, Shield)
@@ -1163,7 +1165,7 @@ class WalkTownState(TownWalkUps, CityState):
         pad, bridge, ledge, ice, cracked rock, counter, pit or level edge (as _diag_ok's tiles)."""
         x, y = self.player
         here, q = (x, y), (x + dx, y + dy)
-        if getattr(self, "turnstiles", None) or getattr(self, "cocoons", None) or getattr(self, "_slide", None) or getattr(self, "gusts", None):
+        if getattr(self, "turnstiles", None) or getattr(self, "cocoons", None) or getattr(self, "_slide", None) or getattr(self, "gusts", None)                 or getattr(self, "teacup", None):
             return False
         spans = getattr(self, "bridge", None) or {}
         if here in spans or q in spans:
@@ -2167,6 +2169,10 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import gusts as _gusts
             if _gusts.tick(self):
                 return
+        if getattr(self, "teacup", None):   # (riding Stow-on-Side Gym's teacup: it slides on downhill, hands fling it - Galar 12-09)
+            from src.world import galar_teacup as _tcup
+            if _tcup.tick(self):
+                return
         from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
         _free = _fm.on(self)
         if not _free:
@@ -2258,6 +2264,10 @@ class WalkTownState(TownWalkUps, CityState):
     def follower(self):
         """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
         from src.pokemon import rowdy
+        if getattr(self, "teacup", None):   # (riding Stow-on-Side Gym's teacup alone: none behind you, as in Shield - 12-09)
+            from src.world import galar_teacup as _tcup
+            if _tcup.course(self) is not None:
+                return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
     GATE_ARMS = [[1, 0, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0], [1, 0, 1, 1, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0],
@@ -3111,6 +3121,9 @@ class WalkTownState(TownWalkUps, CityState):
         sc.props = [(_p, _at, False) for _n, _p, _at in bar_props]
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
+        if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
+            from src.world import galar_teacup as _tcup
+            sc.props.extend(_tcup.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)
             from src.world import join_avenue as _ja
             for _name, (_px, _pz), _flip in _ja.storefronts(self.game.story_manager):

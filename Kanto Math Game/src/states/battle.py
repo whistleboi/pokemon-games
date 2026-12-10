@@ -2978,8 +2978,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if callable(nxt):
                 nxt()
                 return
-            if nxt and next_state is not None:
-                (next_state.say if hasattr(next_state, "say") else next_state.show_dialogue)(nxt)
+            if nxt and next_state is not None:   # (a walked town speaks with npc_say - Motostoke's Gym mission, Galar 12-09)
+                if hasattr(next_state, "say"):
+                    next_state.say(nxt)
+                elif hasattr(next_state, "npc_say"):
+                    next_state.npc_say(nxt, lambda: None)
+                else:
+                    next_state.show_dialogue(nxt)
         if getattr(self, "xd_colo", None) is not None:   # (XD's Orre Colosseum after the title: four in a row - src/world/xd_colosseum.py)
             from src.world import xd_colosseum
             nxt = xd_colosseum.after_battle(self.game, self.xd_colo, bool(self.player_won and not lost))
