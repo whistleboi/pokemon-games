@@ -120,7 +120,7 @@ def facing(face, yaw_deg):
 # stick (Scarlet's field_camera: RotationTurn 90 degrees a second, kanto_handoff/paldea_rom_tools/svbfbs.py cameras); here a
 # button (or C) turns it a quarter at a time, clockwise. In a town or a room (fixed()) the camera looks that way and the
 # arrows go by the screen, up away from the camera; on a route it stays behind you, turned by that much more.
-SWING_REGIONS = {"HISUI", "PALDEA"}
+SWING_REGIONS = {"HISUI", "PALDEA", "GALAR"}   # (Galar added 12-10, Jordan: "add the same camera function to galar")
 SWING_EASE = 0.22   # (how far the shown turn moves toward the chosen one each frame)
 SWING_NAMES = {0: "N", 270: "E", 180: "S", 90: "W"}   # (a yaw of -90 looks east: goal((1, 0)))
 
@@ -161,7 +161,7 @@ def swing_name(state):
 # 12-10, Jordan: "could you allow for middle mouse button to freely pivot the camera? the camera swapping is janky and feels
 # too much like N64 era". Held middle mouse and dragged: left / right turns the camera round you any amount (the same
 # _cam_swing the CAMERA button turns by quarters), up / down tips it lower or higher (_cam_tilt, degrees added to the
-# camera's pitch in live3d.play_cam). Only where the camera turns at all (can_swing: Hisui, Paldea).
+# camera's pitch in live3d.play_cam). Only where the camera turns at all (can_swing: Hisui, Paldea, Galar).
 DRAG_YAW = 0.35    # (degrees a pixel dragged across)
 DRAG_TILT = 0.25   # (degrees a pixel dragged up / down)
 TILT_RANGE = (-20.0, 35.0)   # (how far below / above the camera's own angle)

@@ -15,7 +15,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True; g.live3d = True
-story.story_flags["paldea_version"] = "SCARLET"
+story.story_flags["paldea_version"] = "SCARLET"; story.story_flags["galar_version"] = "SHIELD"
 
 
 def settle(n=20):
@@ -85,6 +85,15 @@ else:
     check(st._cam_tilt == TC.TILT_RANGE[1], f"  - never past its limit ({st._cam_tilt})")
     st.handle_events([ev(pygame.MOUSEMOTION, rel=(50, 0), pos=(0, 0), buttons=(0, 0, 0))])
     check(abs(((st._cam_swing - (-35.0)) + 540) % 360 - 180) < 0.01, "moving the mouse with no button held turns nothing")
+
+# --- Galar: turns too (12-10, Jordan: "add the same camera function to galar") ---
+st = town("GALAR", "POSTWICK")
+if st._live():
+    check(TC.can_swing(g), "Galar: the camera can turn")
+    drag(st, -100, 40)
+    check(abs(((st._cam_swing - 35.0) + 540) % 360 - 180) < 0.01 and abs(st._cam_tilt - 10.0) < 0.01,
+          f"Galar: a drag left / down turns and tips it ({st._cam_swing}, {st._cam_tilt})")
+    st.draw(); pygame.image.save(g.screen, f"{S}/cam_drag_galar.png")
 
 # --- Kanto: no turning (the DS / GBA regions stay as they are) ---
 st = town("KANTO", "PALLET_TOWN")
