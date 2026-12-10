@@ -362,6 +362,13 @@ def scene_sheet(game, token):
         except Exception:
             aqua = False
         return "em_195.png" if aqua == (token == "@leader") else "em_196.png"
+    if token.startswith("@student_"):  # (Paldea's Academy students, 12-09: "@student_m1" -> Naranja's orange in Scarlet, Uva's purple in Violet)
+        try:
+            from src.world import paldea_version as _pv
+            uva = _pv.version(story) == "VIOLET"
+        except Exception:
+            uva = False
+        return "g5_student_%s_%s.png" % ("uva" if uva else "naranja", token[len("@student_"):])
     if token in ("@grunt", "@grunt_f", "@other_grunt", "@other_grunt_f"):  # (this version's team; "other": the rival team's, Mt. Chimney's fight)
         try:
             from src.world import hoenn as _h
