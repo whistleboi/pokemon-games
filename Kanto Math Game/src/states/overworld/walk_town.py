@@ -99,6 +99,7 @@ def custom(game):
 
 
 _CUSTOM = {}
+_WAYS_ON_MEMO = {}   # (hop, next stop, id(its art)) -> {tile of that map: leads on} - _ways_on's floods, kept (12-09)
 
 
 def _flags_hold(game, when):
@@ -3534,11 +3535,18 @@ class WalkTownState(TownWalkUps, CityState):
         H, W = len(art), len(art[0])
         plain = lambda t: 0 <= t[0] < W and 0 <= t[1] < H and art[t[1]][t[0]] == "."
         good = set()
+        # (12-09 Checks: each flood's answer kept per tile of the next map - every tile it crossed leads on the same way. It
+        #  ran on every draw, a whole map per way out: Paldea's Glaseado North 30+ s a frame, Casseroya the same)
+        memo = _WAYS_ON_MEMO.setdefault((hop, nxt, id(art)), {})
         for i, t in enumerate(mine):
             bx, by = back[i]
             land = next(((bx + dx, by + dy) for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0)) if plain((bx + dx, by + dy))), None)
             if land is None:
                 return tiles
+            if land in memo:
+                if memo[land]:
+                    good.add((None, t))
+                continue
             seen, q = {land}, deque([land])
             hit = False
             while q and not hit:
@@ -3550,6 +3558,7 @@ class WalkTownState(TownWalkUps, CityState):
                     if n not in seen and plain(n):
                         seen.add(n)
                         q.append(n)
+            memo.update(dict.fromkeys(seen, hit))
             if hit:
                 good.add((None, t))
         return good or tiles
