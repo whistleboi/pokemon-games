@@ -49,7 +49,8 @@ PEONY_TEAM = ((863, 74, ["U-TURN", "IRON-HEAD", "SEED-BOMB", "THROAT-CHOP"]),
               (879, 74, ["HIGH-HORSEPOWER", "HEAVY-SLAM", "PLAY-ROUGH", "SUPERPOWER"]))
 PEONY_DAY = "max_lair_peony_day"
 KOS = 4
-ROWS = (2, 3, 2)                       # (the battles before the legend: one per row on any path, 3 + the legend = 4)
+ROWS = (2, 3, 2)                       # (no den file only - the battles before the legend: one per row on any path, 3 + the legend = 4;
+                                       #  Shield's own dens are 2, 4, 4 then the legend: den_rows)
 EDGES = ({0: [0, 1], 1: [1, 2]},       # (row 0 -> row 1)
          {0: [0], 1: [0, 1], 2: [1]},  # (row 1 -> row 2)
          {0: [0], 1: [0]})             # (row 2 -> the legend)
@@ -71,6 +72,57 @@ def data(game):
         except (OSError, ValueError):
             _CACHE["data"] = {"pool": [], "legends": []}
     return _CACHE["data"]
+
+
+def dens(game):
+    """Shield's three dens (assets/galar_max_lair_maps.json, kanto_handoff/galar_rom_tools/swmaxlair_maps.py; 12-09): each
+    a painting (assets/sprites/max_lair/<bg>) and its spots - start, Pokemon, forks walked through, the legend."""
+    if "dens" not in _CACHE:
+        path = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "galar_max_lair_maps.json")
+        try:
+            _CACHE["dens"] = json.load(open(path, encoding="utf-8")).get("maps") or []
+        except (OSError, ValueError):
+            _CACHE["dens"] = []
+    return _CACHE["dens"]
+
+
+def den_rows(den):
+    """A den's Pokemon in rows, as the run walks them: [[(spot, [indexes in the next row])...] ...], the legend last.
+    A fork (transit) is walked through: what it leads to counts as the spot's own way on."""
+    sp = den["spots"]
+
+    def reach(k):
+        out = []
+        for j in sp[str(k)]["next"]:
+            if sp[str(j)]["kind"] == "transit":
+                out += [x for x in reach(j) if x not in out]
+            elif j not in out:
+                out.append(j)
+        return out
+
+    rows, cur = [], reach(0)
+    while cur:
+        cur = sorted(cur, key=lambda k: sp[str(k)]["at"][0])
+        nxt = []
+        for k in cur:
+            nxt += [x for x in reach(k) if x not in nxt]
+        nxt = sorted(nxt, key=lambda k: sp[str(k)]["at"][0])
+        rows.append([(k, [nxt.index(x) for x in reach(k)]) for k in cur])
+        cur = nxt
+    return rows
+
+
+def path_to(den, a, b):
+    """The painting's points from spot a to spot b: a, any fork between, b (for the walk)."""
+    sp = den["spots"]
+    if b in sp[str(a)]["next"]:
+        return [sp[str(a)]["at"], sp[str(b)]["at"]]
+    for j in sp[str(a)]["next"]:
+        if sp[str(j)]["kind"] == "transit":
+            rest = path_to(den, j, b)
+            if rest:
+                return [sp[str(a)]["at"]] + rest
+    return []
 
 
 def _raw(game, spec, shiny=False):
@@ -147,23 +199,30 @@ def new_run(game, spot=None, seed=None, target=None):
     d = data(game)
     pool = list(d.get("pool") or [])
     rng.shuffle(pool)
-    offer, mates, nodes = pool[:3], pool[3:6], pool[6:6 + sum(ROWS)]
+    offer, mates = pool[:3], pool[3:6]
     from src.states.overworld.route_encounters import RouteEncounters as R
     who = [(f"{cls} {name}", sprite) for (cls, sprite), name in zip(rng.sample(R.RAID_TRAINERS, 3), rng.sample(R.RAID_NAMES, 3))]
     partners = [(n, s, make(game, spec, PARTNER_SIZE)) for (n, s), spec in zip(who, mates)]
+    all_dens = dens(game)
+    den = rng.randrange(len(all_dens)) if all_dens else None   # (one of Shield's three dens; else the plain rows)
+    shape = den_rows(all_dens[den])[:-1] if den is not None else [
+        [(None, list(EDGES[r][c])) for c in range(width)] for r, width in enumerate(ROWS)]
+    nodes = pool[6:6 + sum(len(r) for r in shape)]
     rows, k = [], 0
-    for r, width in enumerate(ROWS):
+    for r, row_shape in enumerate(shape):
         row = []
-        for c in range(width):
-            row.append({"spec": nodes[k], "next": list(EDGES[r][c]), "done": False,
+        for at, nxt in row_shape:
+            row.append({"spec": nodes[k], "next": list(nxt), "done": False, "spot": at,
                         "extra": rng.choice(EXTRAS) if rng.random() < EXTRA_CHANCE else None,
                         "shiny": rng.randrange(SHINY) == 0})
             k += 1
         rows.append(row)
     pick = legends(game)
     legend = next((s for s in pick if target is not None and int(s["id"]) == int(target)), None) or rng.choice(pick)
-    rows.append([{"spec": legend, "next": [], "done": False, "extra": None, "shiny": rng.randrange(SHINY) == 0, "legend": True}])
-    run = {"spot": dict(spot) if spot else None, "offer": offer, "rental": None, "partners": partners, "rows": rows,
+    goal = den_rows(all_dens[den])[-1][0][0] if den is not None else None
+    rows.append([{"spec": legend, "next": [], "done": False, "extra": None, "shiny": rng.randrange(SHINY) == 0, "legend": True,
+                  "spot": goal}])
+    run = {"spot": dict(spot) if spot else None, "offer": offer, "rental": None, "partners": partners, "rows": rows, "den": den,
            "at": None, "kos": {"left": KOS}, "caught": [], "real": None, "rng": rng, "over": False, "won_legend": False}
     game.story_manager.__dict__["max_lair_run"] = run
     return run

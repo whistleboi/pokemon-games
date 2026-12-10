@@ -111,7 +111,9 @@ checks() { grep -cE '^ *(ok|OK|FAIL)( |$)' "$1"; }
 BASE=$C/baseline.tsv
 base_of() { [ -f "$BASE" ] && sed 's/\r$//' "$BASE" | awk -F'\t' -v n="$1" '$1 == n { v = $2 } END { if (v != "") print v }'; }   # (one number, the last, if a merge left a name twice: 12-02)
 base_warn() { local b; b=$(base_of "$1"); [ -n "$b" ] && [ -n "$2" ] && [ "$2" -lt "$b" ] && echo "   (made $2 checks, fewer than its baseline $b: dev/checks/baseline.tsv)"; return 0; }
-base_set() {   # base_set <name> <checks>
-  touch "$BASE"
-  { sed 's/\r$//' "$BASE" | awk -F'\t' -v n="$1" '$1 != n'; printf "%s\t%s\t%s\n" "$1" "$2" "$(date +%F)"; } | sort > "$BASE.new" && mv "$BASE.new" "$BASE"
+base_set() {   # base_set <name> <checks>   (12-09: changes its own line where it stands, a new name goes at the end;
+  touch "$BASE"  #  never re-sorts the file, and keeps its line endings - the re-sort made whole-file diffs that clash in merges)
+  local e=""; [ "$(head -c 4096 "$BASE" | tr -dc '\r' | wc -c)" -gt 0 ] && e=$'\r'
+  sed 's/\r$//' "$BASE" | awk -F'\t' -v n="$1" -v k="$2" -v d="$(date +%F)" -v e="$e" \
+    '$1 == n { if (!f) print n "\t" k "\t" d e; f = 1; next } { print $0 e } END { if (!f) print n "\t" k "\t" d e }' > "$BASE.new" && mv "$BASE.new" "$BASE"
 }

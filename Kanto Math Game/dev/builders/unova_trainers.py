@@ -97,6 +97,13 @@ BY_CLASS = {0: "b2_nate.png", 1: "b2_rosa.png", 90: "w1_cyclist_m.png", 91: "w1_
             17: "b2_breeder.png", 18: "b2_breeder_f.png", 24: "b2_ranger_m.png", 25: "b2_ranger_f.png",
             50: "b2_ace_trainer_m.png", 49: "b2_ace_trainer_f.png", 59: "b2_pokefan_m.png", 60: "b2_pokefan_f.png",
             68: "b2_backers_m.png", 69: "b2_backers_f.png", 70: "b2_veteran_m.png", 71: "b2_veteran_f.png",
+            # (12-09: the Black Tower / White Treehollow Boss Trainers, each a class of their own, in the class's picture
+            #  Bulbapedia's two pages show: Breeders, Rangers, Ace Trainers, Veterans by sex; Benga his own)
+            147: "b2_breeder.png", 148: "b2_breeder.png", 149: "b2_breeder_f.png", 150: "b2_breeder_f.png",
+            151: "b2_ranger_m.png", 152: "b2_ranger_m.png", 153: "b2_ranger_f.png", 154: "b2_ranger_f.png",
+            157: "b2_ace_trainer_m.png", 158: "b2_ace_trainer_m.png", 159: "b2_ace_trainer_f.png", 160: "b2_ace_trainer_f.png",
+            161: "b2_veteran_m.png", 162: "b2_veteran_m.png", 163: "b2_veteran_f.png", 164: "b2_veteran_f.png",
+            227: "b2_benga.png",
             # (12-08: the rest from the game files - Black 2's a/0/7/1 slot 83/84 Swimmers, 16 Twins, 141 Beauty (classes past 178
             #  sit 38 slots lower); the Cyclists and Artist White's a/0/7/2 89/90, 33 (Black 2's are animated pieces)
             84: "b2_swimmer_m.png", 85: "b2_swimmer_f.png", 16: "b2_twins.png", 179: "b2_beauty.png"}

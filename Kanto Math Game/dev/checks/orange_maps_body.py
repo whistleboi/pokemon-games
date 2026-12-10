@@ -2,6 +2,7 @@
 # on 5.7's own picture, every way out known to the story data, everything reachable; then each batch's own things.
 #   bash dev/checks/run.sh orange_maps
 import json
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 import os
 from collections import deque
 from src.states.overworld import PlayState, CityState
@@ -1405,7 +1406,7 @@ check(_by_sea and _fest and _cave, f"Q59: by sea or Fly in the storm, Shamouti a
 # Q63: 5.7's own Lugia in its scenes, at its own size; the birds our followers
 _ls = [c for sc in (_tm["SHAMOUTI_ISLAND"]["story_maps"][0]["map"]["scenes"] + _tm["SHAMOUTI_ISLAND"]["scenes"]) for c in sc.get("cast") or []
        if c.get("sheet") and ("138" in c["sheet"] or c["sheet"] == "mon:249")]
-check(_ls and all(c["sheet"] == "oi_138.png" and c.get("native") for c in _ls) and os.path.exists("assets/dungeon/characters/oi_138.png"),
+check(_ls and all(c["sheet"] == "oi_138.png" and c.get("native") for c in _ls) and os.path.exists(char_sheet("assets", "oi_138.png")),
       f"Q63: Lugia flies as 5.7's own sprite (sheet 138, its own size) in its scenes; Moltres, Zapdos, Articuno stay our followers ({len(_ls)})")
 # Q64: the shrine's pillars light up in the song
 _pp = [c.get("picture") for c in _tm["SHAMOUTI_ISLAND"]["scenes"][-1]["cast"] if c.get("picture")]
@@ -1703,7 +1704,7 @@ _dsp = json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["tra
 _b2 = {"fr_cooltrainer_m.png": "b2_c30.png", "fr_cooltrainer_f.png": "b2_c31.png", "fr_scientist.png": "b2_c73.png",
        "fr_beauty.png": "b2_c303.png", "fr_team_rocket_f.png": "hg_rocketw.png", "fr_pokemaniac.png": "fr_52.png",
        "fr_gamer.png": "fr_32.png", "oi_marina.png": "g5_marina.png"}
-check(all(_dsp.get(_k) == _v and os.path.exists(os.path.join("assets", "dungeon", "characters", _v)) for _k, _v in _b2.items()),
+check(all(_dsp.get(_k) == _v and os.path.exists(char_sheet("assets", _v)) for _k, _v in _b2.items()),
       f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets, the woman grunt with HGSS's, the PokeManiac with FireRed's, Gamer Louis with FireRed's old-man Gamer, Marina with Jordan's Gemini sheet ({ {_k: _dsp.get(_k) for _k in _b2} })")
 check(json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
       "...and Marina standing on Route 57 is drawn with it too")

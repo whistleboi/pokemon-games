@@ -9,6 +9,7 @@ sheet, Gonzap's battle picture, the ride's desert and motorbike (assets/tiles/or
 the world map. Words are ours."""
 import math
 import os
+from src.core.sprite_paths import char_sheet  # (a sheet found in characters/ or a folder under it)
 import random
 
 import pygame
@@ -82,7 +83,7 @@ class OrreOpeningState(GameState):
         try:
             d = json.load(open(os.path.join(self.game.assets.assets_dir, "dungeon_sprites.json"), encoding="utf-8"))
             name = (d.get("players") or {}).get(str(getattr(self.game, "player_character", "") or "").lower()) or "orre_wes.png"
-            return load("dungeon", "characters", name)
+            return pygame.image.load(char_sheet(self.game, name)).convert_alpha()
         except Exception:
             return None
 

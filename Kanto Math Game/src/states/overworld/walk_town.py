@@ -10,6 +10,7 @@ CityState(game) is this when the town has a map (its __new__); headless, only wi
 import json
 import math
 import os
+from src.core.sprite_paths import char_sheet  # (a sheet found in characters/ or a folder under it)
 from collections import deque
 
 import pygame
@@ -2311,9 +2312,8 @@ class WalkTownState(TownWalkUps, CityState):
         their bottom edge) and the pivot, at this map's scale; each arm turned to each way it can point."""
         cache = self.game.__dict__.setdefault("_gate_pieces", {})
         if TILE not in cache:
-            base = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
             k = TILE / 16
-            load = lambda n: pygame.image.load(os.path.join(base, f"em_gate_{n}.png")).convert_alpha()
+            load = lambda n: pygame.image.load(char_sheet(self.game, f"em_gate_{n}.png")).convert_alpha()
             arms = {}
             for n, name in ((1, "arm1"), (2, "arm2")):
                 img = load(name)
@@ -2715,8 +2715,8 @@ class WalkTownState(TownWalkUps, CityState):
                 _ic = self.game.__dict__.setdefault("_bar_imgs", {})
                 if _look not in _ic:
                     try:
-                        _ic[_look] = pygame.transform.scale(pygame.image.load(os.path.join(
-                            self.game.assets.assets_dir, "dungeon", "characters", _look[4:])).convert_alpha(), (TILE, TILE))
+                        _ic[_look] = pygame.transform.scale(pygame.image.load(char_sheet(
+                            self.game, _look[4:])).convert_alpha(), (TILE, TILE))
                     except (pygame.error, FileNotFoundError):
                         _ic[_look] = None
                 if _ic[_look] is not None:

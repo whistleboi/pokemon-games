@@ -243,4 +243,23 @@ try:
           "the double battle stands everyone where the Titan view says")
 finally:
     g.current_state, _an.LOOK = _was_state, _was_look
+print("the Loyal Three's round two: Carmine battles beside you, her team from the game (Jordan 12-09)")
+_ok = {"name": "Okidogi", "class": "POKEMON", "team": [1014], "levels": [35], "no_catch": True, "titan": 2, "totem": {"aura": {"DEF": 1}}}
+_pc = _tv.prepare(_ok)
+_cp = (_pc.get("battle_options") or {}).get("partner") or {}
+check(_pc["battle_options"].get("double") and _cp.get("name") == "Carmine" and _cp.get("team") == [877, 541, 262, 1012]
+      and _cp.get("levels") == [28] * 4, f"Okidogi: a tag battle with Carmine's Morpeko, Swadloon, Mightyena, Poltchageist Lv.28 ({_cp.get('team')})")
+check(_cp.get("movesets", {}).get("1012") == ["MEGA-DRAIN", "ASTONISH", "WITHDRAW", "STUN-SPORE"] and _pc.get("titan_partner") == _tv.CARMINE_LOOK,
+      "...their moves from the game, and Carmine stands with you on the map")
+_cs = (_tv.prepare(dict(_ok, team=[1016], levels=[85])).get("battle_options") or {}).get("partner") or {}
+check(_cs.get("team") == [877, 541, 262, 1013] and _cs.get("levels") == [70] * 4, "after The Way Home (Lv.85): her Lv.70 team, Sinistcha")
+_was_state, _was_look = g.current_state, _an.LOOK
+try:
+    _ct = [mk(1014)]
+    _tv.prepare_team(_ct, _pc)
+    _dc = TrainerBattleState(g, _ct, trainer_class="POKEMON", trainer_name="Okidogi", area_name=story.current_area_key, options=_pc["battle_options"])
+    check(isinstance(_dc, DoubleBattleState) and [m.id for m in _dc.partner_team] == [877, 541, 262, 1012] and _dc.partner_name == "Carmine",
+          "the battle a double one, Carmine's four behind your second slot")
+finally:
+    g.current_state, _an.LOOK = _was_state, _was_look
 print(f"##### {len(fails)} failures")

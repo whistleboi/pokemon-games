@@ -7,6 +7,7 @@
 # not failed) on a PC without the cache. Lean: one area (a_0101, the pilot). Glue after harness_head.py:
 #   bash dev/checks/run.sh galar_tools
 import sys as _sys
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 fails = []
 
@@ -229,7 +230,7 @@ check(g.loader.area_data["STORY_PROGRESSION"]["GALAR_ROUTE_2"]["trainer_pool"][0
 from src.states.overworld import dungeon as _dg
 _walk = _dg.sprite_map(g).get("trainers_GALAR") or {}
 _need = {s for _n, _c, s in _route + [(None, None, p[1]) for p in _pics] if s.startswith("sd_") or s.startswith("acetrainer_")}
-_nowalk = sorted(s for s in _need if not os.path.exists(os.path.join("assets", "dungeon", "characters", _walk.get(s, "-"))))
+_nowalk = sorted(s for s in _need if not os.path.exists(char_sheet("assets", _walk.get(s, "-"))))
 check(not _nowalk, f"each trainer's walking sheet on the maps (dungeon_sprites trainers_GALAR, {len(_walk)}; none: {_nowalk})")
 _looks = {}
 

@@ -349,7 +349,7 @@ _add(_r["hop_house"], 3, 4, [
 _add(_r["hop_house"], 20, 4, _say("Hop's grandad", "Grandad: Leon's trophies take up half the house. Mind you don't knock any over!",
                                  _look="sheet:g5_hops_grandad.png"))   # (Jordan's Gemini sheet, 12-08)
 _add(_r["hop_2f"], 12, 4, _say("Hop's gran", "Gran: Hop dreams of beating his brother one day. He's got a long way to go!",
-                              _look=STAND_INS["tr0154_00_oldF"]))
+                              _look="sheet:g5_hops_gran.png"))   # (Jordan's Gemini sheet, 12-09)
 _r["home"]["scenes"] = [
     {"trigger": "enter", "condition": ["not:gl_woke"], "flag": "gl_woke", "cast": [],
      "call": ["(Morning in Postwick. On the telly downstairs, Champion Leon lifts another trophy to a roaring crowd.)"]},
@@ -1899,7 +1899,7 @@ _trainers(ST, [(57, 64, "Artist Duncan", "l"), (52, 74, "Model Nicola", "d"), (4
                (50, 82, "Medical Team Iwan and Evelyn", "d")])
 _add(ST, 49, 82, _say("Doctor Evelyn", "Evelyn: We're on call for Challengers who push too hard. Rest when you need to!",
                       _look="sheet:gl_doctor_f.png"))
-_add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:kx_scientist_f.png"})
+_add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:g5_cara_liss.png"})   # (Jordan's Gemini sheet, 12-09)
 _add(ST, 46, 71, _say("Backpacker", "Camping's the best! Cook a curry, and your Pokemon will love you for it.",
                       _look=STAND_INS["tr0050_00_backpacker"], no_tag=True))
 _add(ST, 34, 56, _both([   # (Sword: two Fossilized Birds; Shield: two Drakes - Bulbapedia, part 10)

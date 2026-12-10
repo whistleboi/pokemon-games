@@ -124,7 +124,8 @@ DEPARTMENT = ["X_ATTACK", "X_DEFENSE", "X_SP_ATK", "X_SP_DEF", "X_SPEED", "X_ACC
 HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOST", "SILVER_POWDER": "BUG", "PIXIE_PLATE": "FAIRY",
                "ROCK_INCENSE": "ROCK", "ROSE_INCENSE": "GRASS", "ODD_INCENSE": "PSYCHIC", "MYSTIC_WATER": "WATER", "CHARCOAL": "FIRE", "SEA_INCENSE": "WATER", "WAVE_INCENSE": "WATER", "NEVER_MELT_ICE": "ICE", "BLACK_GLASSES": "DARK",
                "MIRACLE_SEED": "GRASS", "POISON_BARB": "POISON", "TWISTED_SPOON": "PSYCHIC", "HARD_STONE": "ROCK", "MAGNET": "ELECTRIC", "SHARP_BEAK": "FLYING", "BLACK_BELT": "FIGHTING", "SOFT_SAND": "GROUND", "DRAGON_FANG": "DRAGON",
-               "FLAME_PLATE": "FIRE", "SPLASH_PLATE": "WATER", "ZAP_PLATE": "ELECTRIC", "MEADOW_PLATE": "GRASS", "ICICLE_PLATE": "ICE", "FIST_PLATE": "FIGHTING", "TOXIC_PLATE": "POISON", "EARTH_PLATE": "GROUND", "SKY_PLATE": "FLYING", "MIND_PLATE": "PSYCHIC", "INSECT_PLATE": "BUG", "STONE_PLATE": "ROCK", "SPOOKY_PLATE": "GHOST", "DRACO_PLATE": "DRAGON", "DREAD_PLATE": "DARK", "IRON_PLATE": "STEEL"}   # (the Plates: HGSS's S.S. Aqua captain, 11-16)   # (HGSS gifts: Route 32's old man, Frieda, Tuscany; 11-15)  # (Charcoal: Lavaridge's Herb Shop; Sea Incense: Mt. Pyre, 11-12)
+               "FLAME_PLATE": "FIRE", "SPLASH_PLATE": "WATER", "ZAP_PLATE": "ELECTRIC", "MEADOW_PLATE": "GRASS", "ICICLE_PLATE": "ICE", "FIST_PLATE": "FIGHTING", "TOXIC_PLATE": "POISON", "EARTH_PLATE": "GROUND", "SKY_PLATE": "FLYING", "MIND_PLATE": "PSYCHIC", "INSECT_PLATE": "BUG", "STONE_PLATE": "ROCK", "SPOOKY_PLATE": "GHOST", "DRACO_PLATE": "DRAGON", "DREAD_PLATE": "DARK", "IRON_PLATE": "STEEL",
+               "FAIRY_FEATHER": "FAIRY"}   # (Scarlet / Violet: Ogre Oustin's Normal prize, 12-09)   # (the Plates: HGSS's S.S. Aqua captain, 11-16)   # (HGSS gifts: Route 32's old man, Frieda, Tuscany; 11-15)  # (Charcoal: Lavaridge's Herb Shop; Sea Incense: Mt. Pyre, 11-12)
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
@@ -185,6 +186,7 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "SPELL_TAG": {"price": 1000, "text": "Give it to a Pokemon to hold: its Ghost-type moves hit harder."},
         "SILVER_POWDER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Bug-type moves hit harder."},
         "PIXIE_PLATE": {"price": 1000, "text": "A stone tablet. Give it to a Pokemon to hold: its Fairy-type moves hit harder."},
+        "FAIRY_FEATHER": {"price": 1000, "text": "A gleaming feather. Give it to a Pokemon to hold: its Fairy-type moves hit harder."},
         "ROCK_INCENSE": {"price": 2000, "text": "Give it to a Pokemon to hold: its Rock-type moves hit harder."},
         "ROSE_INCENSE": {"price": 2000, "text": "Give it to a Pokemon to hold: its Grass-type moves hit harder."},
         "ODD_INCENSE": {"price": 2000, "text": "Give it to a Pokemon to hold: its Psychic-type moves hit harder."},
@@ -382,7 +384,14 @@ VITAMINS = {"HP_UP": {"stat": "HP", "price": 9800, "text": "Raises a Pokemon's H
             "RESIST_WING": {"stat": "DEFENSE", "ev": 1, "cap": 252, "price": 3000, "text": "A feather. Raises a Pokemon's Defense very slightly."},
             "GENIUS_WING": {"stat": "SPATK", "ev": 1, "cap": 252, "price": 3000, "text": "A feather. Raises a Pokemon's Sp. Atk very slightly."},
             "CLEVER_WING": {"stat": "SPDEF", "ev": 1, "cap": 252, "price": 3000, "text": "A feather. Raises a Pokemon's Sp. Def very slightly."},
-            "SWIFT_WING": {"stat": "SPEED", "ev": 1, "cap": 252, "price": 3000, "text": "A feather. Raises a Pokemon's Speed very slightly."}}
+            "SWIFT_WING": {"stat": "SPEED", "ev": 1, "cap": 252, "price": 3000, "text": "A feather. Raises a Pokemon's Speed very slightly."},
+            # (Scarlet / Violet's Mochi, Ogre Oustin's prizes, 12-09: ten effort points each, up to the stat's full 252)
+            "HEALTH_MOCHI": {"stat": "HP", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's HP a little, for good."},
+            "MUSCLE_MOCHI": {"stat": "ATTACK", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's Attack a little, for good."},
+            "RESIST_MOCHI": {"stat": "DEFENSE", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's Defense a little, for good."},
+            "GENIUS_MOCHI": {"stat": "SPATK", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's Sp. Atk a little, for good."},
+            "CLEVER_MOCHI": {"stat": "SPDEF", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's Sp. Def a little, for good."},
+            "SWIFT_MOCHI": {"stat": "SPEED", "cap": 252, "price": 500, "text": "A rice cake from Kitakami. Raises a Pokemon's Speed a little, for good."}}
 # Apricorns (HGSS, Jordan 11-15, simplified): picked once a day from the trees with the Apricorn Box; Kurt makes each into his ball on the spot.
 APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW_APRICORN": "MOON_BALL", "GRN_APRICORN": "FRIEND_BALL",
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
@@ -831,6 +840,7 @@ STORY_TEXT = {
     "GRISEOUS_CORE": "A core of Giratina's power: use it on Giratina to change it to its Origin Forme, and back.",
     "AMULET_COIN": "While you have it, battles pay out twice the prize money.",
     "SHINY_CHARM": "A shining charm: shiny Pokemon turn up more often while you have it.",
+    "EXP_CHARM": "A charm from Kitakami's Ogre Oustin': while you have it, your Pokemon earn half again as much XP.",
     "OVAL_CHARM": "An oval charm: while you have it, the Day Care finds Eggs sooner.",
     "PERMIT": "A permit to visit the Nature Preserve: show it to the pilot at Mistralton's Cargo Service.",
     "EVERSTONE": "Give it to a Pokemon to hold: it won't evolve while it does.",

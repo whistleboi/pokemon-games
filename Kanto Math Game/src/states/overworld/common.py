@@ -378,6 +378,18 @@ def _give_items(game, story, ev, lines):
             _feats.note(story, "apricorns", qty)   # (a Feat: Apricorns picked; Johto)
 
 
+def live_event(opt):
+    """A map person's event: the baked copy in town_maps.json, unless the story event it was baked from ("_from_event")
+    now runs a module of its own ({"world": ...}) - then that, so a story event can become a mechanic without the
+    region's maps being rebuilt (Ogerpon's one fight, 12-09)."""
+    ev = (opt or {}).get("event") or {}
+    key = (opt or {}).get("_from_event")
+    live = story_events.EVENTS.get(key) if key else None
+    if isinstance(live, dict) and live.get("world") and not ev.get("world"):
+        return dict(live, flag=live.get("flag", ev.get("flag")))
+    return ev
+
+
 def _run_story_event(state, key, check, show):
     """Play a story NPC event (see src/world/story_events.py).
     check(condition) tests a menu condition; show(lines) shows dialogue and returns to the menu."""

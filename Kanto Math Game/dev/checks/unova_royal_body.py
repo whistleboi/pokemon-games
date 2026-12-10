@@ -5,6 +5,7 @@
 # and off at the Cruise Dock.
 #   bash dev/checks/run.sh unova_royal
 import datetime
+from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 from src.states.overworld import CityState, PlayState as _PS
 from src.world import royal_unova as ru, seasons
 
@@ -115,7 +116,7 @@ _miss = []
 for _a in ("ROYAL_UNOVA", "LIBERTY_GARDEN"):
     _txt = _json.dumps(_M[_a])
     for _sh in set(__import__("re").findall(r"sheet:(b2_[a-z0-9_]+\.png)", _txt)):
-        if not _os.path.isfile(_os.path.join("assets", "dungeon", "characters", _sh)):
+        if not _os.path.isfile(char_sheet("assets", _sh)):
             _miss.append((_a, _sh))
 check(not _miss, f"every person aboard and on Liberty Garden has their sprite sheet ({_miss})")
 

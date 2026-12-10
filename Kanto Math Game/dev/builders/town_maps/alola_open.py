@@ -520,6 +520,15 @@ for _mk, _mm in MAPS.items():
                     _o["_look"] = "sheet:pt_swimmerw.png" if "swimmerf" in str(_b.get("sprite") or "") else "sheet:pt_swimmerm.png"
                     _sw_people += 1
 print("  (swimmers: %d in the water as Platinum's swimmer)" % _sw_people)
+# Leafeon User Linnea is a Swimmer (Jordan 12-09): out in Hano Beach's sea, on the first sea tile beside the sand, so you
+# talk to her from the beach.
+_hb = MAPS["HANO_BEACH"]
+_ln = next((x, y) for (y, x), _p in zip(sorted((y, x) for y, r in enumerate(_hb["art"]) for x, c in enumerate(r) if c == "N"), _hb["people"])
+           if any(isinstance(_o, dict) and _o.get("text") == "Leafeon User Linnea" for _o in (_p if isinstance(_p, list) else [_p])))
+_shore = [(x, y) for y, r in enumerate(_hb["art"]) for x, c in enumerate(r) if c == "o"
+          and any(0 <= v < len(_hb["art"]) and 0 <= u < len(_hb["art"][v]) and _hb["art"][v][u] in '."s'
+                  for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
+_move_person(_hb, _ln, min(_shore, key=lambda t: (abs(t[0] - _ln[0]) + abs(t[1] - _ln[1]), t[1], t[0])), {})
 # Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
 _move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (37, 25), {})
 
@@ -861,7 +870,8 @@ print("  (people in Black 2's class sheets: %d)" % _b2n)
 # Jordan 12-08 (README "remaining basic trainer classes walk on Gen 4 sheets"): a class Black 2's sheets didn't cover
 # walks on the nearest sheet in order Ultra Moon -> Black 2 -> Platinum pt_* / HGSS hg_*; Gemini only for named people,
 # per-Eeveelution looks and Rainbow Rocket. The Kantonian Gym is Black 2's Battle Girl / Black Belt. No Gen 4 sheet is
-# a Swimmer on the sand (theirs are heads in the water) or a Punk Girl, so those stay for Gemini.
+# a Swimmer on the sand (theirs are heads in the water: Jordan 12-09, Kalos's fan-made kx_swimmer sheets suit them) or a
+# Punk Girl, so that one stays for Gemini.
 LATE_SHEET = [   # (name starts, stand-in sheet or None for any) -> sheet
     ("Kantonian Gym Leader", None, "b2_c46.png"), ("Kantonian Gym", None, "b2_c47.png"),
     ("Mantine Surf", None, "pt_girl4.png"), ("Surf Spot", None, "pt_sportsman.png"),
@@ -886,3 +896,4 @@ for _k, _m in MAPS.items():
                             _g4n += 1
                             break
 print("  (classes on Black 2 / Gen 4 sheets after the Black 2 pass: %d)" % _g4n)
+
