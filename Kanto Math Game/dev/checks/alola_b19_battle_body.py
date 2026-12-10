@@ -282,6 +282,7 @@ _dl = [(k, r) for k, m in TM.items() for r in [m] + list((m.get("rooms") or {}).
        if isinstance(r, dict) and any(c.get("text") == "Deliveryman" for c in opts(r.get("people") or []))]
 _heal = [r for m in TM.values() for r in [m] + list((m.get("rooms") or {}).values())
          if isinstance(r, dict) and any(c.get("action") == "HEAL" and c.get("_look") == "sheet:al_nurse.png" for c in opts(r.get("people") or []))]
+_dl = [(k, r) for k, r in _dl if any(r is h for h in _heal)]   # Alola's own Centers (Galar's World Cap deliverymen too, 12-10)
 check(len(_dl) >= 10 and len(_dl) == len(_heal), f"the Mystery Gift deliveryman in every Alola Pokemon Center ({len(_dl)} of {len(_heal)})")
 _gifts = [c["event"] for c in opts(_dl[0][1]["people"]) if (c.get("event") or {}).get("gift_pokemon")]
 check(len(_gifts) == 2 and all(e["gift_pokemon"] == 7006 and e["gift_level"] == 10 and e["gift_held"] == "FOCUS_BAND" for e in _gifts)

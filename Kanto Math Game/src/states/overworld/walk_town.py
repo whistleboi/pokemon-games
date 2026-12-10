@@ -443,6 +443,9 @@ class WalkTownState(TownWalkUps, CityState):
         self._scene_lock = False
         # (an arrival event a scene acts out in its place: Norman outside the Gym instead of the old text)
         self._scene_instead = {s["instead_of"] for s in self.scenes.list if s.get("instead_of") and self.scenes.pending(s)}
+        if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's Wooloo herding: its frame step, src/world/galar_wooloo.py, 12-10)
+            from src.world import galar_wooloo as _gw
+            _gw.start(self)
 
     def _add_partners(self, m):
         """The important people's partner Pokemon (src/world/partners.py: Gym Leaders, the League, rivals, villain
@@ -2981,10 +2984,14 @@ class WalkTownState(TownWalkUps, CityState):
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
         rc = m.get("cam3d") if getattr(self, "room", None) else None   # (a room's own camera: Paldea's, from Scarlet - 12-06)
+        yaw += float(m.get("cam_turn") or 0.0)   # (a map turned for good, the arrows with it: Stow-on-Side Gym's hall looks south, 12-09)
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=live3d.zone_cam(m.get("cam"), px, pz))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        _zc = live3d.zone_cam(m.get("cam"), px, pz)
+        if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
+            sc = None                                  #  cannot change the camera"; it holds its place, never pulled in by a wall)
+        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc)   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
@@ -3124,6 +3131,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))
+        if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's straw-bale walls, Shield's own models: src/world/galar_wooloo.py, 12-10)
+            from src.world import galar_wooloo as _gw
+            sc.props.extend(_gw.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)
             from src.world import join_avenue as _ja
             for _name, (_px, _pz), _flip in _ja.storefronts(self.game.story_manager):

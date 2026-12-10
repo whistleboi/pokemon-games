@@ -24,6 +24,18 @@ def talk_to(area, label):
 
 
 print("94) Perrin and the Bloodmoon Beast")
+from src.world import paldea_dex as _pdx   # (12-09: Perrin waits for 150 in the Kitakami Pokedex, as in Scarlet)
+_kd = _pdx.kitakami_dex(story)
+check(len(_kd) == len(set(_kd)) == 200, f"the Kitakami Pokedex: 200 ({len(_kd)})")
+_dl = story.get_region_start("PALDEA").get("dex_list") or []
+check(len(_dl) > 400 and set(_kd) <= set(_dl), f"the Paldea Pokedex: Paldea's 400, then Kitakami's own ({len(_dl)})")
+if len(_pdx.registered(story, _kd)) < 150:
+    talk_to(MT, "Perrin")
+    check(any("150" in str(s) for s in said) and not flags.get("pd_kt_perrin"),
+          f"under 150 Kitakami entries ({len(_pdx.registered(story, _kd))}), Perrin waits {said[-1:]}")
+_seen = g.data.data.setdefault("seen_pokemon", [])
+_seen += [p for p in _kd if p not in _seen]   # (the Kitakami Pokedex filled in)
+check(_pdx.condition(story, "kitakami:150"), "150 Kitakami entries: Perrin will talk")
 check(talk_event(MT, "kitakami_perrin"), "Perrin, the photographer from Sinnoh, in Mossui")
 fight([(164, 68), (470, 70)], "Perrin (Noctowl Lv 68, Leafeon Lv 70)")
 check(flags.get("pd_kt_perrin"), "Perrin: meet her in the Timeless Woods")
