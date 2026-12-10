@@ -3083,10 +3083,16 @@ _add(MT, *_CARMINE_AT, [_ev("Carmine", CARMINE, "kitakami_carmine_1", ["pd_kt_ca
 _add(KC, 16, 8, _say("Receptionist", "Receptionist: Welcome to the Kitakami Community Center! Your room's through the double doors.",
                      _look="sheet:b2_c79.png"))
 K_BED = (12, 2)
-_add(KC, *K_BED, {"text": "Double doors", "action": "EVENT", "no_tag": True, "_look": "none",
-                  "condition": ["pd_kt_carmine1", "not:pd_kt_night"], "event": {
+K_BED_OPTS = [{"text": "Double doors", "action": "EVENT", "no_tag": True, "_look": "none",
+               "condition": ["pd_kt_carmine1", "not:pd_kt_night"], "event": {
     "lines": ["(You turn in for the night...)", "(...The next morning. Voices in the hall - Carmine, and a quiet boy beside her.)"],
-    "flag": "pd_kt_night", "heal": True}})
+    "flag": "pd_kt_night", "heal": True}},
+              {"text": "Double doors", "action": "EVENT", "no_tag": True, "_look": "none",   # (D1-D: after the third signpost)
+               "condition": ["pd_kt_kieran3", "not:pd_kt_night2"], "event": {
+    "lines": ["(You turn in for the night. Kieran didn't come back to the Community Center...)",
+              "(...The next morning. Carmine wants to see you at the house.)"],
+    "flag": "pd_kt_night2", "heal": True}}]
+_add(KC, *K_BED, K_BED_OPTS)
 _K_MORN = (8, 8)
 KC.setdefault("scenes", []).append({
     "trigger": {"zone": _zone(KC, *K_BED, 3)}, "condition": ["pd_kt_night", "not:pd_kt_kieran1_on"], "flag": "pd_kt_kieran1_on",
@@ -3116,7 +3122,7 @@ AH["sign_events"] = {"%d,%d" % K_SIGN_1: {"text": "Signpost", "action": "EVENT",
               "Kieran: Got the photo! The next signpost's on the far side of Mossui Town - at Kitakami Hall."],
     "flag": "pd_kt_sign1", "done": ["(LOYALTY PLAZA. The statues of the Loyal Three stand watch over the plaza.)"]}}}
 # ---- D1 part C (paldea-2 12-09): the Teal Mask's story to the true tale of the ogre - IGN's "Second Signpost and The
-# Dreaded Den" and "The Mask Festival" (to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D2).
+# Dreaded Den" and "The Mask Festival" (to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D1-D).
 # Jacq and his Egg on Reveler's Road, just out of Mossui (a Sinnoh starter, at random)
 _rr_ch = next(c for c, t in RR["exits"].items() if t == "MOSSUI_TOWN")
 _rr_seam = sorted((x, y) for y, r in enumerate(RR["art"]) for x, c in enumerate(r) if c == _rr_ch)
@@ -3161,7 +3167,7 @@ DD.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_kie
 # are at the door, as in Scarlet): the festival clothes; Grandpa's true story the morning after the festival
 K_HOUSE = (27, 23)
 K_SHACK = (31, 24)
-_add(MT, *K_HOUSE, [
+K_HOUSE_OPTS = [
     {"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none", "condition": ["pd_kt_den", "not:pd_kt_garb"], "event": {
         "lines": ["(Kieran and Carmine's house. Their grandma dresses you in Kitakami's festival clothes - and hands you the Teal Style Card.)",
                   "Carmine: Lookin' good! Now - masks. They're in the shack out back. Come on!"],
@@ -3173,13 +3179,11 @@ _add(MT, *K_HOUSE, [
                   "Grandpa: The ogre was Ogerpon. The story we tell at the festival is backwards - the Loyal Three were the villains.",
                   "Grandpa: ...That child you met last night, with the mask? Perhaps you've met the 'ogre' already.",
                   "(Kieran's waiting by the shop. The last signpost is at Paradise Barrens.)"],
-        "flag": "pd_kt_truth"}},
-    *[_say("Kieran's house", "(Kieran and Carmine's house.)", no_tag=True, _look="none", condition=_c)   # (one thing to do at a
-      for _c in (["not:pd_kt_den"], ["pd_kt_garb", "not:pd_kt_festival"], ["pd_kt_truth"])]])          #  time: no pick menu)
-for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
-    _add(MT, *K_SHACK, _ev("Carmine", CARMINE, "kitakami_carmine_3" + _sfx, ["pd_kt_garb", "not:pd_kt_carmine3", _c]))
-_add(MT, *K_SHACK, _say("Carmine", "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!", _look=CARMINE,
-                        condition=["pd_kt_carmine3", "not:pd_kt_festival"]))
+        "flag": "pd_kt_truth"}}]   # (D1-D adds its stages; placed after them - one thing to do at a time, no pick menu)
+_add(MT, *K_SHACK, [_ev("Carmine", CARMINE, "kitakami_carmine_3" + _sfx, ["pd_kt_garb", "not:pd_kt_carmine3", _c])
+                    for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
+     + [_say("Carmine", "Carmine: Festival's at Kitakami Hall - up Reveler's Road. Let's go!", _look=CARMINE,
+             condition=["pd_kt_carmine3", "not:pd_kt_festival"])])
 # the Kitakami Mask Festival at Kitakami Hall: Kieran by the apple stall, Ogre Oustin' (told, not played), the masked
 # child who drops the Teal Mask; then home to sleep
 K_FEST = _spot(KH, K_SIGN_2[0] + 6, K_SIGN_2[1] - 4)
@@ -3203,10 +3207,138 @@ _add(KH, *K_CHILD, {"text": "Masked child", "action": "EVENT", "_look": "mon:101
               "(...and it's gone, leaving its mask behind. A big teal mask, carved from wood.)",
               "Carmine: Whoa, what's that? A Teal Mask?! Nobody makes those... Where'd you even find it?"],
     "flag": "pd_kt_mask"}})
-# Kieran by the shop the morning after: on to the third signpost (D2)
+# Kieran by the shop the morning after: on to the third signpost (D1-D)
 _add(MT, _kpts["pos_talk_waza_1"][0] + 2, _kpts["pos_talk_waza_1"][1] + 3,
      _say("Kieran", "Kieran: The last signpost's at Paradise Barrens - past Wistful Fields, south-west of Loyalty Plaza.",
-          _look=KIERAN, condition=["pd_kt_truth"]))
+          _look=KIERAN, condition=["pd_kt_truth", "not:pd_kt_sign3"]))
+# ---- D1 part D (paldea-2 12-09; Jordan's D1 runs to Ogerpon's catch, D2 is after the story): The Teal Mask to its end - IGN's "Third Signpost", "Fighting the Loyal Three" and "Fighting and
+# Capturing Ogerpon"; teams from Bulbapedia's Paradise Barrens, Crystal Pool, Loyalty Plaza, Wistful Fields and Dreaded Den
+# pages (before / after The Way Home, as every Kitakami battle). Part A: the third signpost to Munkidori at the den.
+PB, IP, WF, FG, CW = (K1[k] for k in ("PARADISE_BARRENS", "INFERNAL_PASS", "WISTFUL_FIELDS", "FELLHORN_GORGE", "CHILLING_WATERHEAD"))
+K_SIGN_3 = _spot(PB, *_tile_at("PARADISE_BARRENS", 443.4, 1479.7))   # (the file's su1_world_slsignboard, (443.4, 1479.7) m)
+PB["art"][K_SIGN_3[1]][K_SIGN_3[0]] = "!"
+PB["signs"] = [["PARADISE BARRENS", "The last of Kitakami's signposts."]]
+PB["sign_events"] = {"%d,%d" % K_SIGN_3: {"text": "Signpost", "action": "EVENT", "event": {
+    "requires": ["pd_kt_truth"], "fail": ["(PARADISE BARRENS. A tale of the Loyal Three is painted on the board.)"],
+    "lines": ["(PARADISE BARRENS. The Loyal Three rest at Loyalty Plaza, honoured by the village forever...)",
+              "Kieran: That's the last photo. Assignment done. ...Hey. You saw the ogre at the festival, didn't you? And you didn't tell me."],
+    "flag": "pd_kt_sign3", "done": ["(PARADISE BARRENS. The last signpost of the Loyal Three's tale.)"]}}}
+K_KIERAN_3 = _spot(PB, K_SIGN_3[0] + 2, K_SIGN_3[1] + 2)
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    PB.setdefault("scenes", []).append({
+        "trigger": {"zone": _zone(PB, *K_SIGN_3, 6)}, "condition": ["pd_kt_sign3", "not:pd_kt_kieran3_on", _c], "flag": "pd_kt_kieran3_on",
+        "cast": [_cast(PB, KIERAN, K_KIERAN_3, ["Kieran: I wanted to see it more than anyone. And you kept it to yourself!",
+                                                "Kieran: Battle me. Right now."], stay=True, then="event:kitakami_kieran_3" + _sfx)]})
+_add(PB, *K_KIERAN_3, [_ev("Kieran", KIERAN, "kitakami_kieran_3" + _sfx, ["pd_kt_kieran3_on", "not:pd_kt_kieran3", _c])
+                       for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# the morning after: Carmine at the house - Ogerpon's mask is cracked; a Crystal Cluster from the Crystal Pool would mend it
+K_HOUSE_OPTS += [
+    {"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none", "condition": ["pd_kt_night2", "not:pd_kt_pool_on"], "event": {
+        "lines": ["Carmine: Kieran's sulking in his room. Forget him for now - look at this mask. It's cracked.",
+                  "Carmine: Grandpa says a Crystal Cluster from the Crystal Pool could mend it. That's up past Infernal Pass, on top of Oni Mountain. Let's go!"],
+        "flag": "pd_kt_pool_on"}},
+    {"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none", "condition": ["pd_kt_milotic", "not:pd_kt_stolen"], "event": {
+        "lines": ["Carmine: We're back - Kieran? ...KIERAN! He's gone, and the Teal Mask's gone with him!",
+                  "Carmine: He'll have gone to Loyalty Plaza. Hurry!"],
+        "flag": "pd_kt_stolen"}}]
+# the Crystal Pool, inside Infernal Pass's ring road at the summit (the file's fly spot, (970.2, 1053.7) m): Carmine, and a Milotic
+K_POOL = _spot(IP, *_tile_at("INFERNAL_PASS", 970.2, 1053.7))
+_add(IP, *K_POOL, [_ev("Carmine", CARMINE, "kitakami_milotic" + _sfx, ["pd_kt_pool_on", "not:pd_kt_milotic", _c])
+                   for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
+     + [_say("Carmine", "Carmine: Got the Crystal Cluster! Back to the house - the mask's as good as fixed.", _look=CARMINE,
+             condition=["pd_kt_milotic", "not:pd_kt_stolen"])])
+# Loyalty Plaza: Kieran with the Teal Mask, at the back of the plaza; the Loyal Three wake and smash their own shrine
+K_KIERAN_4 = _spot(AH, K_SIGN_1[0], K_SIGN_1[1] - 6)
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    AH.setdefault("scenes", []).append({
+        "trigger": {"zone": _zone(AH, *K_SIGN_1, 7)}, "condition": ["pd_kt_stolen", "not:pd_kt_kieran4_on", _c], "flag": "pd_kt_kieran4_on",
+        "cast": [_cast(AH, KIERAN, K_KIERAN_4, ["Kieran: Don't come any closer. Ogerpon was supposed to be MY friend.",
+                                                "Kieran: If I beat you, the mask stays with me!"], stay=True, then="event:kitakami_kieran_4" + _sfx)]})
+_add(AH, *K_KIERAN_4, [_ev("Kieran", KIERAN, "kitakami_kieran_4" + _sfx, ["pd_kt_kieran4_on", "not:pd_kt_kieran4", _c])
+                       for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# Kitakami Hall: the caretaker at the big shrine - the Loyal Three are after Ogerpon, at the Dreaded Den
+K_CARETAKER = _spot(KH, K_SIGN_2[0] - 6, K_SIGN_2[1] - 6)
+_add(KH, *K_CARETAKER, [{"text": "Caretaker", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_kieran4", "not:pd_kt_caretaker"], "event": {
+    "lines": ["Caretaker: The Loyal Three came tearing through here! They went up Oni Mountain - towards the Dreaded Den.",
+              "Caretaker: If that ogre's weak from losing its mask, they mean to finish it!",
+              "(You hand the Teal Mask and the Crystal Cluster to Carmine, and run for the den.)"],
+    "flag": "pd_kt_caretaker"}},
+    _say("Caretaker", "Caretaker: The Loyal Three... I never thought I'd see them alive.", _look="sheet:b2_c79.png", condition=["pd_kt_caretaker"])])
+# the Dreaded Den: Munkidori attacks as you come to the stone bridge (Kieran's den battle spot)
+K_MUNKI_DEN = _spot(OM, K_KIERAN_DEN[0], K_KIERAN_DEN[1] + 2)
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    OM.setdefault("scenes", []).append({
+        "trigger": {"zone": _zone(OM, *_dd_mouth, 6)}, "condition": ["pd_kt_caretaker", "not:pd_kt_munki1_on", _c], "flag": "pd_kt_munki1_on",
+        "cast": [_cast(OM, "mon:1015", K_MUNKI_DEN, ["(The Loyal Three stand before the Dreaded Den. Munkidori leaps at you!)"],
+                       stay=True, then="event:kitakami_munkidori_1" + _sfx)]})
+_add(OM, *K_MUNKI_DEN, [_ev("Munkidori", "mon:1015", "kitakami_munkidori_1" + _sfx, ["pd_kt_munki1_on", "not:pd_kt_munki1", _c], color="RED")
+                        for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# Part B: Ogerpon comes to Mossui; three villagers say where the Loyal Three went
+_K_HINTS = (("Boy", "sheet:b2_c1.png", _kpts["pos_talk_kaifuku"][0] + 3, _kpts["pos_talk_kaifuku"][1] + 4, "pd_kt_hint_oki",
+             "Boy: A huge dog-thing went stomping off to Paradise Barrens - way up the north end!"),
+            ("Old man", "sheet:b2_c79.png", 8, 40, "pd_kt_hint_munki",
+             "Old man: The monkey one? It was by Wisteria Pond, at the far south-east of Wistful Fields."),
+            ("Woman", "sheet:b2_c20.png", 41, 36, "pd_kt_hint_fez",
+             "Woman: That beautiful bird flew off to Fellhorn Gorge - into the big cave there, Chilling Waterhead."))
+for _nm, _lk, _hx, _hy, _hf, _hl in _K_HINTS:
+    _add(MT, _hx, _hy, [{"text": _nm, "action": "EVENT", "_look": _lk, "condition": ["pd_kt_munki1", "not:" + _hf],
+                          "event": {"lines": [_hl], "flag": _hf}},
+                         _say(_nm, _hl, _look=_lk, condition=[_hf])])
+MT.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_munki1", "not:pd_kt_og_town"], "flag": "pd_kt_og_town",
+                                    "cast": [], "call": ["(Ogerpon follows you into Mossui Town, hiding behind you. The villagers stare...)",
+                                                         "Carmine: Ask around - somebody must've seen where the Loyal Three went."]})
+# the Loyal Three, grown huge like Titans (Carmine fights alongside you in Scarlet; here your team alone): their masks back
+_K_THREE = (("PARADISE_BARRENS", "Okidogi", "okidogi", 1014, "pd_kt_hint_oki", "pd_kt_okidogi", _spot(PB, len(PB["art"][0]) // 2, 20)),
+            ("WISTFUL_FIELDS", "Munkidori", "munkidori_2", 1015, "pd_kt_hint_munki", "pd_kt_munki2",
+             _spot(WF, len(WF["art"][0]) - 30, len(WF["art"]) - 30)),
+            ("CHILLING_WATERHEAD", "Fezandipiti", "fezandipiti", 1016, "pd_kt_hint_fez", "pd_kt_fezan", None))
+K_THREE_AT = {}
+for _gk, _nm, _ek, _pid, _hf, _vf, _at in _K_THREE:
+    _m = K1[_gk]
+    if _at is None:   # (Fezandipiti: inside Chilling Waterhead, by its far mouth - the light at the end, as in Scarlet)
+        _mo = max(((x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _m["exits"]), key=lambda t: t[0] - t[1])
+        _at = _spot(_m, _mo[0], _mo[1] + 3)
+    K_THREE_AT[_nm] = (_gk, _at)
+    _add(_m, *_at, [_ev(_nm, "mon:%d" % _pid, "kitakami_" + _ek + _sfx, [_hf, "not:" + _vf, _c], color="RED")
+                    for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+MT["scenes"].append({"trigger": "enter", "condition": ["pd_kt_okidogi", "pd_kt_munki2", "pd_kt_fezan", "not:pd_kt_hailed"], "flag": "pd_kt_hailed",
+                     "cast": [], "call": ["(The whole village has gathered. They've heard what the Loyal Three really were...)",
+                                          "Villager: Ogerpon... we were wrong about you. For all these years. Thank you, ogre of Kitakami.",
+                                          "Carmine: Come on - let's take Ogerpon home, to the Dreaded Den."]})
+# the Dreaded Den: Kieran's last battle for Ogerpon, then Ogerpon itself - three masks, and the Teal Mask to catch it
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    OM["scenes"].append({
+        "trigger": {"zone": _zone(OM, *_dd_mouth, 6)}, "condition": ["pd_kt_hailed", "not:pd_kt_kieran5_on", _c], "flag": "pd_kt_kieran5_on",
+        "cast": [_cast(OM, KIERAN, K_KIERAN_DEN, ["Kieran: Ogerpon wants to go with you. ...No. It should be me.",
+                                                  "Kieran: Whoever wins takes Ogerpon. Battle me!"], stay=True, then="event:kitakami_kieran_5" + _sfx)]})
+OM["people"][[i for i, o in enumerate(OM["people"]) if isinstance(o, list) and any(c.get("_from_event") == "kitakami_kieran_2" for c in o)][0]] += [
+    _ev("Kieran", KIERAN, "kitakami_kieran_5" + _sfx, ["pd_kt_kieran5_on", "not:pd_kt_kieran5", _c]) for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
+_OG = []
+for _ph, _mask in enumerate(("hearthflame", "wellspring", "cornerstone")):
+    _OG += [_ev("Ogerpon", "mon:1017", "kitakami_ogerpon_%s%s" % (_mask, _sfx),
+                ["pd_kt_kieran5"] + (["pd_kt_og_%s" % ("hearthflame", "wellspring")[_ph - 1]] if _ph else []) + ["not:pd_kt_og_" + _mask, _c],
+                color="RED") for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
+for _lv, _c in ((20, _OLD), (70, _NEW)):
+    _OG.append({"text": "Ogerpon", "action": "EVENT", "color": "RED", "_look": "mon:1017",
+                "condition": ["pd_kt_og_cornerstone", {"any": ["not:pd_kt_ogerpon", "legend_back:pd_kt_ogerpon"]}, _c],
+                "event": {"world": "kalos_story", "lines": ["(Ogerpon puts on the Teal Mask. Its last mask - it's tired, but it won't give up!)"],
+                          "legend": {"id": 1017, "name": "Ogerpon", "level": _lv, "victory_flag": "pd_kt_ogerpon"}}})
+_add(DD, *next((x, y) for y, r in enumerate(DD["art"]) for x, c in enumerate(r) if c in OPEN), _OG)
+K_HOUSE_OPTS.append({"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none",
+                     "condition": ["pd_kt_ogerpon", "not:pd_kt_masks"], "event": {
+    "lines": ["Grandpa: So Ogerpon chose you. Then these are Ogerpon's too - the masks the Loyal Three stole. Take good care of them both."],
+    "gift_item": {"HEARTHFLAME_MASK": 1, "WELLSPRING_MASK": 1, "CORNERSTONE_MASK": 1}, "flag": "pd_kt_masks"}})
+# Loyalty Plaza: Carmine's last battle, with Ogerpon in your party; then the village, and the end of the school trip
+_add(AH, K_SIGN_1[0] + 3, K_SIGN_1[1] - 3, [_ev("Carmine", CARMINE, "kitakami_carmine_4" + _sfx, ["pd_kt_masks", "party_has:1017", "not:pd_kt_carmine4", _c])
+                                            for _sfx, _c in (("", _OLD), ("_strong", _NEW))]
+     + [_say("Carmine", "Carmine: Bring Ogerpon along - I want to battle the both of you!", _look=CARMINE,
+             condition=["pd_kt_masks", "not:party_has:1017", "not:pd_kt_carmine4"])])
+MT["scenes"].append({"trigger": "enter", "condition": ["pd_kt_carmine4", "not:pd_kt_done"], "flag": "pd_kt_done",
+                     "cast": [], "call": ["(A crowd outside the Community Center: the school trip's last day.)",
+                                          "Carmine: Kitakami's going to miss you. And Ogerpon's got a real friend now.",
+                                          "Kieran: ...I'm going to get stronger. Next time, I'll beat you. Wait and see.",
+                                          "(The Teal Mask: the school trip to Kitakami is over.)"]})
+_add(MT, *K_HOUSE, K_HOUSE_OPTS)
 # Kitakami's trainers (talk-to battles, as Scarlet's): the file's team, or its _strong twin after The Way Home
 _KCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitakami_content.json"), encoding="utf-8"))
 for _t in _KCON["trainers"]:

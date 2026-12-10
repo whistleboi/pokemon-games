@@ -344,7 +344,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 - walk_paldea.py was rewritten for the walked maps (Checks' ask). All 16 of Kitakami's walked maps are in it (D1-A and D1-B), reached by the bus. The Terarium is left out until it is built; check it at the end.
 - D1 part A (The Teal Mask's arrival; Jordan's 12-map cut, paldea2/d1/D1A_BLOCKOUT.md):
   - (Done in D1-B: Infernal Pass with Crystal Pool, Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, and Kitakami Wilds with Timeless Woods are walked.)
-  - Moved off the menu until D1-C / D2: the menu Ogerpon boss (Kitakami Road), the Okidogi boss (Reveler's Road), the Loyalty Plaza menu area (no way in now; its plaza is on Apple Hills), Perrin (Mossui) and O'Nare (Apple Hills).
+  - Moved off the menu until D1-C / D1-D: the menu Ogerpon boss (Kitakami Road), the Okidogi boss (Reveler's Road), the Loyalty Plaza menu area (no way in now; its plaza is on Apple Hills), Perrin (Mossui) and O'Nare (Apple Hills).
   - The Kitakami trainers' "Ogre Clan" spots (sp_trainer_01..07) are left out until D1-C's story.
   - Not riding during the arrival (Scarlet takes your ride away till the night) is not done.
   - Wild levels: one level per route, with no after-ending band. (D1-B: Reveler's Road has its own pool now, and every area's pool is per version.)
@@ -352,12 +352,20 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The story text (Briar, Carmine, Kieran, the signpost) is in my own words, not Scarlet's lines. The sick classmate is told in a line, not shown.
   - Carmine, Kieran and Briar walk on stand-in sheets (b2_c15 / b2_c13 / b2_c17); listed in standin_sprites/paldea.md.
   - The bus back stands on Kitakami Road after Carmine's second battle, and Briar offers the trip again in the Entrance Hall. Scarlet uses its own map's fly points; check that this matches.
-- D1 part C (The Teal Mask to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D2):
+- D1 part D (The Teal Mask to its end):
+  - The Loyal Three are fought alone. In Scarlet, Carmine fights alongside you (a two-on-one) and they're Tera-Titan battles. Here they're single Titan battles with IGN's opening boost: Okidogi Defence, Munkidori Sp. Atk, Fezandipiti Speed.
+  - Fezandipiti's level is set to Okidogi's and Munkidori's (35, 85 after The Way Home); Fellhorn Gorge's page has no table for it. In Scarlet you first see it in Fellhorn Gorge and follow it into Chilling Waterhead. Here it waits inside Chilling Waterhead, by the mouth furthest north-east, and the Fellhorn sighting is skipped.
+  - Ogerpon's four phases are four talks (Hearthflame, Wellspring and Cornerstone as Terastallized boss battles, then the Teal Mask catch). In Scarlet it's one continuous fight with 170% HP. Its masks come from Grandpa after the catch (Bulbapedia's Dreaded Den items table); in IGN, each Loyal Three battle drops one.
+  - The Milotic at the Crystal Pool is fought alone, without Carmine's team beside you.
+  - Story places picked by hand: Okidogi at the north middle of Paradise Barrens, Munkidori at Wistful Fields' south-east corner (Wisteria Pond), the caretaker north-west of the Kitakami Hall signpost, Carmine's last battle beside the Loyalty Plaza signpost, and the three villagers (by the Pokemon Center, the west side, behind the Community Center).
+  - The Kitakami Matcha Set (the ending's gift) is not in our game. The caretaker and the villagers use stand-in Black 2 sheets.
+  - The Loyal Three's shrine isn't drawn breaking; it's told in Kieran's battle lines.
+- D1 part C (The Teal Mask to Grandpa's story; the third signpost, the Loyal Three and Ogerpon are D1-D):
   - Carmine's second battle moved from the Community Center morning (where D1-A put it) to the shack before the festival, as in Scarlet (Bulbapedia's Mossui Town page). The morning Carmine now only gives the assignment.
   - Kieran and Carmine's house has no room in the file (Mossui's only inside area is the Community Center). Its scenes (the festival clothes; Grandpa) are at the door of the building north-west of the Community Center, (27,23). The shack is a spot beside it, (31,24). Check the house's place against Scarlet.
   - The Teal Style Card, the festival clothes and the masks are told in lines only; there are no outfits or mask items yet.
   - Ogre Oustin' (the festival minigame) is told, not played; its prize, the EXP Charm, is not in our game.
-  - The masked child is drawn with Ogerpon's own look ("mon:1017"), not a person sheet; the follow-it-twice chase is told in lines. The Teal Mask isn't an item yet (D2: Ogerpon).
+  - The masked child is drawn with Ogerpon's own look ("mon:1017"), not a person sheet; the follow-it-twice chase is told in lines. The Teal Mask isn't an item yet (D1-D: Ogerpon).
   - Grandpa's two talks are one; Grandma isn't drawn. Jacq's picnic is told in lines. His Egg is Turtwig, Chimchar or Piplup at random, which needs room in the party.
   - Kitakami Hall's festival stalls, lanterns and crowd are not drawn; the festival is a scene on entering.
   - Story placements chosen by hand (the file has no story anchors): Jacq 6 tiles into Reveler's Road from Mossui; Kieran 3 tiles east of the Dreaded Den's mouth; the festival's Kieran and the masked child north-east of the signpost.
