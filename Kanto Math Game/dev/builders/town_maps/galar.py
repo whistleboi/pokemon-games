@@ -3302,6 +3302,8 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "GALAR_ROUTE_7": R7, "GALAR_ROUTE_8": R8, "STEAMDRIFT_WAY": SW, "CIRCHESTER": CI, "GALAR_ROUTE_9": BY,
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
         "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
+        "ISLE_SEA_WEST": ISW, "ISLE_SEA_NORTH": ISN, "ISLE_SEA_SOUTHWEST": ISSW, "ISLE_SEA_SOUTH": ISS,
+        "ISLE_SEA_SOUTHEAST": ISSE,
         "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
 # Into each Gym, a flag (12-07, the playthrough): gl_signed_<TOWN> set as you first walk in, however you came (the desk's
 # Receptionist, the Gym Trainer at the front) - the Journal's "Sign up" step done, so inside the marker leads on, not out.

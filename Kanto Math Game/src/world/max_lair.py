@@ -86,15 +86,18 @@ def dens(game):
     return _CACHE["dens"]
 
 
+WALKED = ("transit", "way")   # (a den's nodes the group walks through: forks and the path's bends)
+
+
 def den_rows(den):
     """A den's Pokemon in rows, as the run walks them: [[(spot, [indexes in the next row])...] ...], the legend last.
-    A fork (transit) is walked through: what it leads to counts as the spot's own way on."""
+    A fork (transit) or a bend of the path (way) is walked through: what it leads to counts as the spot's own way on."""
     sp = den["spots"]
 
     def reach(k):
         out = []
         for j in sp[str(k)]["next"]:
-            if sp[str(j)]["kind"] == "transit":
+            if sp[str(j)]["kind"] in WALKED:
                 out += [x for x in reach(j) if x not in out]
             elif j not in out:
                 out.append(j)
@@ -112,17 +115,39 @@ def den_rows(den):
     return rows
 
 
-def path_to(den, a, b):
-    """The painting's points from spot a to spot b: a, any fork between, b (for the walk)."""
+def route(den, a, b):
+    """The nodes from spot a to spot b: a, the bends and forks between (Shield's own path), b. [] if b isn't next."""
     sp = den["spots"]
     if b in sp[str(a)]["next"]:
-        return [sp[str(a)]["at"], sp[str(b)]["at"]]
+        return [a, b]
     for j in sp[str(a)]["next"]:
-        if sp[str(j)]["kind"] == "transit":
-            rest = path_to(den, j, b)
+        if sp[str(j)]["kind"] in WALKED:
+            rest = route(den, j, b)
             if rest:
-                return [sp[str(a)]["at"]] + rest
+                return [a] + rest
     return []
+
+
+def path_to(den, a, b):
+    """The painting's points from spot a to spot b along the path (for the walk)."""
+    return [den["spots"][str(k)]["at"] for k in route(den, a, b)]
+
+
+def extra(run, rc):
+    """What waits on the way to a spot: in one of Shield's dens, the event on the path from where the group stands (the
+    run's layout, one of the den's ten); else the spot's own."""
+    n = node(run, rc)
+    if run.get("den") is None or "events" not in run:
+        return n.get("extra")
+    was = node(run, run["at"]).get("spot") if run.get("at") else 0
+    for k in route(dens_of(run), was, n.get("spot")):
+        if run["events"].get(str(k)):
+            return run["events"][str(k)]
+    return None
+
+
+def dens_of(run):
+    return _CACHE["dens"][run["den"]]
 
 
 def _raw(game, spec, shiny=False):
@@ -213,7 +238,7 @@ def new_run(game, spot=None, seed=None, target=None):
         row = []
         for at, nxt in row_shape:
             row.append({"spec": nodes[k], "next": list(nxt), "done": False, "spot": at,
-                        "extra": rng.choice(EXTRAS) if rng.random() < EXTRA_CHANCE else None,
+                        "extra": None if den is not None else rng.choice(EXTRAS) if rng.random() < EXTRA_CHANCE else None,
                         "shiny": rng.randrange(SHINY) == 0})
             k += 1
         rows.append(row)
@@ -222,7 +247,12 @@ def new_run(game, spot=None, seed=None, target=None):
     goal = den_rows(all_dens[den])[-1][0][0] if den is not None else None
     rows.append([{"spec": legend, "next": [], "done": False, "extra": None, "shiny": rng.randrange(SHINY) == 0, "legend": True,
                   "spot": goal}])
+    layout, events = None, {}
+    if den is not None:   # (one of the den's ten layouts: Berries, a backpacker, a scientist on the paths' bends)
+        layout = rng.randrange(all_dens[den].get("layouts") or 1)
+        events = {k: s["events"][layout] for k, s in all_dens[den]["spots"].items() if (s.get("events") or [None] * 10)[layout]}
     run = {"spot": dict(spot) if spot else None, "offer": offer, "rental": None, "partners": partners, "rows": rows, "den": den,
+           "layout": layout, "events": events,
            "at": None, "kos": {"left": KOS}, "caught": [], "real": None, "rng": rng, "over": False, "won_legend": False}
     game.story_manager.__dict__["max_lair_run"] = run
     return run
@@ -296,7 +326,7 @@ def votes(game, run):
             line = f"{name}: My {mine}'s {move.replace('-', ' ').title()} will hit that {kind} type hard!"
         elif hurt < 1:
             line = f"{name}: That {kind} type can't do much to my {mine}."
-        elif node(run, opts[j]).get("extra"):
+        elif extra(run, opts[j]):
             line = f"{name}: There's something on the way there. Let's look!"
         else:
             line = f"{name}: My {mine} can handle that {kind} type."
@@ -309,18 +339,33 @@ def extra_lines(game, run, rc, rental_choice=None):
     rental is offered by the screen (offer_rental / take_rental)."""
     kind = node(run, rc).get("extra")
     rng = run["rng"]
-    if kind == "berry":
-        for mon in [run["rental"]] + [p[2] for p in run["partners"]]:
-            if mon is not None:
-                mon.current_hp = min(mon.get_max_hp(), mon.current_hp + mon.get_max_hp() // 2)
-        return ["There were berries growing here!", "Everyone's Pokemon ate some and got back some HP."]
-    if kind == "backpacker":
-        item = rng.choice(HELD)
-        run["rental"].held_item = item
-        from src.pokemon import forms
-        return ["A backpacker was resting here.", f"Backpacker: Take this for your {run['rental'].display_name.upper()}!",
-                f"{run['rental'].display_name.upper()} is holding the {forms.item_label(item).upper()}."]
+    if kind == "berry":   # (Shield's common/chika healevent_01..03)
+        mons = [m for m in [run["rental"]] + [p[2] for p in run["partners"]] if m is not None]
+        if all(m.current_hp >= m.get_max_hp() for m in mons):
+            return ["You found some Berries lying on the ground!",
+                    "Your Pokemon's HP is already full, though, so they don't need these Berries!"]
+        for mon in mons:
+            mon.current_hp = min(mon.get_max_hp(), mon.current_hp + mon.get_max_hp() // 2)
+        return ["You found some Berries lying on the ground!",
+                "Your Pokemon ate the Berries, and some of their HP was restored!"]
+    if kind == "backpacker":   # (itemevent_01..02; the item is picked on the screen: backpacker_items / give_item)
+        return ["You encountered a backpacker!",
+                "Backpacker: I can share my supplies with you if you're in need. What item would you like?"]
     return []
+
+
+def backpacker_items(run, k=5):
+    """The backpacker's supplies to pick from (Shield offers a handful of held items)."""
+    return run["rng"].sample(HELD, min(k, len(HELD)))
+
+
+def give_item(run, item):
+    """The backpacker's item to your rental (itemevent_04..05). Returns the lines."""
+    from src.pokemon import forms
+    run["rental"].held_item = item
+    label = forms.item_label(item).upper()
+    return [f"Backpacker: That {label}, eh? Then here you go!",
+            f"You decided to give your {run['rental'].display_name.upper()} the {label} to hold!"]
 
 
 def offer_rental(game, run):
@@ -360,7 +405,7 @@ def partner_takes(game, run, mon):
     k = min(range(len(run["partners"])), key=lambda i: run["partners"][i][2].current_hp / max(1, run["partners"][i][2].get_max_hp()))
     name, sprite, old = run["partners"][k]
     run["partners"][k] = (name, sprite, make(game, mon.max_lair_spec, PARTNER_SIZE, shiny=bool(getattr(mon, "is_shiny", False))))
-    return f"{name} swapped their {old.display_name.upper()} for {mon.display_name.upper()}!"
+    return f"{name} decided to take the newly caught {mon.display_name.upper()} with them!"   # (pokeget_02)
 
 
 # ---------------------------------------------------------------- battles
