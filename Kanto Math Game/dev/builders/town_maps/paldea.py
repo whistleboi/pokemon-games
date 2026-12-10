@@ -4253,9 +4253,9 @@ def _ud_reach(gems_open=True):
     for k, m in UD.items():
         art = m["art"]
         shut = set()
-        if not gems_open:
-            for gk, tl in UD_GEMS.values():
-                if gk == k:
+        if gems_open is not True:   # (False: every cluster standing; a set of letters: those cleared, the rest standing)
+            for gl, (gk, tl) in UD_GEMS.items():
+                if gk == k and (not gems_open or gl not in gems_open):
                     shut |= {tuple(q) for q in tl}
         H, W = len(art), len(art[0])
         L = [[0] * W for _ in range(H)]
@@ -4367,6 +4367,125 @@ for _b in _UCON["balls"]:
     _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
     _bm = UD[_b["map"]]
     _ball(_bm, *_spot(_bm, _b["x"], _b["y"]), _b["flag"], _gift, _nm.replace("é", "e"))
+# ---- D4 part C (paldea-2 12-10; IGN's "The Hidden Treasure of Area Zero", Bulbapedia's Area Zero Underdepths): the
+# expedition. After Kieran, Briar calls you to Classroom 1-4 (Kieran, Carmine, Geeta and Rika: Geeta gives you the Indigo
+# Disk); Briar, Carmine and Kieran wait in the Entrance Hall and fly you all to the Great Crater, by the Zero Lab's door. The
+# lab's console won't open till the disk goes in; in the hall the second lift goes on down (pd_ud_open). Under Area Zero,
+# the Professor's notes on Terapagos and the Stellar type; then each crystal cluster's Stellar Pokemon (Bulbapedia's: levels
+# and moves; none can be caught) - Glimmora, Noivern, Sandy Shocks (Violet: Iron Thorns), the optional Garchomp (the
+# treasure room) and Garganacl by the crystal tree - each beaten clears its cluster (pd_ud_gem_a-e). The chamber and
+# Terapagos are D4-D. Our own flags (pd_ud_*): the menu-era "briar_expedition" stays unset (it would wake the old menu
+# Terapagos in the lab's deep room - skip list).
+UD_STELLAR = {   # letter: [(name, id, level, moves, version condition)]
+    "a": [("Glimmora", 970, 78, ["ROCK-SLIDE", "POWER-GEM", "ACID-ARMOR", "SLUDGE-WAVE"], None)],
+    "b": [("Noivern", 715, 78, ["ROOST", "TAILWIND", "HURRICANE", "BOOMBURST"], None)],
+    "c": [("Sandy Shocks", 989, 79, ["DISCHARGE", "EARTH-POWER", "MIRROR-COAT", "GRAVITY"], _SC),
+          ("Iron Thorns", 995, 79, ["WILD-CHARGE", "PIN-MISSILE", "EARTHQUAKE", "STEALTH-ROCK"], _VI)],
+    "e": [("Garchomp", 445, 80, ["DRAGON-CLAW", "DIG", "SANDSTORM", "TAKE-DOWN"], None)],
+    "d": [("Garganacl", 934, 80, ["HAMMER-ARM", "HEAVY-SLAM", "EARTHQUAKE", "STONE-EDGE"], None)]}
+UD_ORDER = "abced"   # (the way the clusters open, as Scarlet's walk: E, Garchomp's, is off the spiral before the pool)
+UD_BRIAR_SAYS = {
+    "a": "Briar: That crystal cluster... it's pure Terastal energy. And that Glimmora is glowing with it - look out!",
+    "b": "Briar: Another cluster - and a Noivern up on the crystals. It's Terastallized too!",
+    "c": "Briar: Up the crystal ramp! It's another Stellar one - be careful!",
+    "e": "Briar: A hidden passage... and a Garchomp shining like a star. What's it guarding?",
+    "d": "Briar: The crystal tree! Something's moving on the island - a Garganacl!"}
+
+
+def _ud_stellar_spot(letter, cleared):
+    """The open tile nearest a cluster's middle that the expedition reaches with the clusters in `cleared` gone."""
+    k, _t = UD_GEMS[letter]
+    g = next(p for p in _ud_pt(k, "gem") if p["letter"].lower() == letter)
+    seen, lab = _ud_reach(set(cleared))
+    m = UD[k]
+    bar = {tuple(q) for _l, (kk, tl) in UD_GEMS.items() if kk == k for q in tl}
+    best = min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r)
+                if c in OPEN and (x, y) not in bar and lab[k][y][x] and (k, lab[k][y][x]) in seen),
+               key=lambda q: (q[0] - g["x"]) ** 2 + (q[1] - g["y"]) ** 2)
+    return k, best, ((best[0] - g["x"]) ** 2 + (best[1] - g["y"]) ** 2) ** 0.5
+
+
+UD_STELLAR_AT = {}
+for _i, _l in enumerate(UD_ORDER):
+    _k, _at, _d = _ud_stellar_spot(_l, UD_ORDER[:_i])
+    assert _d <= 12, ("cluster %s: its Stellar Pokemon %.0f tiles off" % (_l, _d))
+    UD_STELLAR_AT[_l] = (_k, _at, round(_d, 1))
+    _here_now = []   # (both versions' Pokemon on one spot: Sandy Shocks / Iron Thorns)
+    for _nm, _id, _lv, _mv, _c in UD_STELLAR[_l]:
+        _won = ["The Stellar %s fell - and the crystal cluster faded away!" % _nm]
+        _won += ({"a": ["Briar: Beating the Stellar Pokemon clears the crystals! So that's how we go on."],
+                  "e": ["Carmine: The crystals by the spiral are gone too... there's a ledge up there!"],
+                  "d": ["Kieran: The way's open. It's down there... I know it is."]}.get(_l) or [])
+        _here_now.append({"text": _nm, "action": "EVENT", "_look": "mon:%d" % _id, "no_tag": True,
+                            "condition": ["pd_ud_open", "not:pd_ud_gem_" + _l] + ([_c] if _c else []),
+                            "event": {"lines": [UD_BRIAR_SAYS[_l], "(The %s is surrounded by a dazzling glow!)" % _nm],
+                                      "flag": "pd_ud_gem_" + _l, "heal": True, "battle": {
+                                "name": "Stellar " + _nm, "class": "POKEMON", "sprite": "mon:%d" % _id, "team": [_id],
+                                "levels": [_lv], "tera": ["STELLAR"], "movesets": {str(_id): _mv}, "rewards": {"balls": 0},
+                                "is_boss_battle": True, "no_catch": True,
+                                "dialogue": {"player_won": _won,
+                                             "player_lost": ["Briar: Are you all right? Rest up - the crystals aren't going anywhere."]}}}})
+    _add(UD[_k], *_at, _here_now if len(_here_now) > 1 else _here_now[0])
+# Classroom 1-4: Briar's briefing, Geeta and Rika, the Indigo Disk
+_C14 = TP["rooms"]["class_1"]
+_C14_IN = _bb_entry("BB_CLASS_1")
+_C14.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["bb_league_champion", "not:pd_ud_brief"], "flag": "pd_ud_brief",
+    "cast": [_here(_C14, BRIAR, (9, 4), ["Briar: You came! Thank you. Kieran, Carmine - you too. Sit, sit!",
+                                         "Briar: My ancestor Heath wrote of a treasure deep in Area Zero... and I believe it's real. "
+                                         "Terapagos - the Pokemon behind Terastal itself."]),
+             _here(_C14, KIERAN, (3, 8), ["Kieran: If it's real, I'm going. With a Pokemon like that... nobody could beat me."]),
+             _here(_C14, CARMINE, (4, 5), ["Carmine: Kieran! ...Fine. If he's going, I'm going."]),
+             _here(_C14, GEETA, (14, 5), ["Geeta: Area Zero is closed to all but a few. But this one is the Champion of Paldea - "
+                                          "and of Blueberry, it seems.",
+                                          "Geeta: The Zero Lab's system answers to this. Take it: the Indigo Disk.",
+                                          "(You received the Indigo Disk!)"]),
+             _here(_C14, RIKA, (15, 8), ["Rika: The Director signed off on it too. Meet Briar at the Entrance Hall when you're ready. "
+                                         "Mind the deep end, yeah?"])]})
+_add(_C14, 9, 4, _say("Briar", "Briar: The others are waiting in the Entrance Hall. The treasure of Area Zero - at last!",
+                      _look=BRIAR, condition=["pd_ud_brief", "not:pd_ud_trip"]))
+# the Entrance Hall: the three of them, then the flight to the Great Crater - by the Zero Lab's door
+UD_LAND = _spot(ZD, LAB_DOOR[0], LAB_DOOR[1] + 3)
+_EX = (BB_HALL_LOBBY[0] - 3, BB_HALL_LOBBY[1] + 6)
+_add(BB_HALL, *_EX, {"text": "Briar", "action": "EVENT", "_look": BRIAR, "condition": ["pd_ud_brief", "not:pd_ud_trip"],
+                     "event": {"lines": ["Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
+                                         "Carmine: Area Zero, here we come.",
+                                         "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"],
+                               "flag": "pd_ud_trip", "travel": "PALDEA_AREA_ZERO_DEPTHS", "land": [None, UD_LAND[0], UD_LAND[1]]}})
+_add(BB_HALL, _EX[0] - 1, _EX[1], _say("Carmine", "Carmine: Briar's buzzing. Talk to her when you're ready to go.", _look=CARMINE,
+                                       condition=["pd_ud_brief", "not:pd_ud_trip"]))
+_add(BB_HALL, _EX[0] + 1, _EX[1], _say("Kieran", "Kieran: ...", _look=KIERAN, condition=["pd_ud_brief", "not:pd_ud_trip"]))
+# the Zero Lab's door: shut while the expedition's on, till the Indigo Disk goes in the console
+ZD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": [{"any": ["not:pd_ud_trip", "pd_ud_lab"]}]},
+                                    "look": "unseen", "lines": ["(The door won't open. The console beside it blinks.)"]})
+UD_CONSOLE = _spot(ZD, LAB_DOOR[0] + 2, LAB_DOOR[1] + 1)
+_add(ZD, *UD_CONSOLE, {"text": "Control console", "action": "EVENT", "_look": "unseen", "no_tag": True,
+                       "condition": ["pd_ud_trip", "not:pd_ud_lab"], "event": {
+    "lines": ["(ACCESS DENIED.)", "Briar: Try the disk Geeta gave you!",
+              "(You slot the Indigo Disk into the console. ...ACCESS GRANTED. The door slides open.)"], "flag": "pd_ud_lab"}})
+for _dx, (_who, _lk, _ln) in zip((-2, -1, 1), (("Briar", BRIAR, "Briar: The Zero Lab! The Professor's lab - I can't believe I'm here."),
+                                              ("Carmine", CARMINE, "Carmine: Creepy down here. Let's get the door open."),
+                                              ("Kieran", KIERAN, "Kieran: Hurry up."))):
+    _add(ZD, UD_LAND[0] + _dx, UD_LAND[1] + 1, _say(_who, _ln, _look=_lk, condition=["pd_ud_trip", "not:pd_ud_open"]))
+# the lab's hall: the lift goes further down
+LAB.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_lab", "not:pd_ud_open"], "flag": "pd_ud_open",
+    "cast": [_cast(LAB, BRIAR, (_ld[0] + 4, _ld[1] + 2), ["Briar: The disk's woken something up... the lift's display shows a floor "
+                                                          "below the time machine!"]),
+             _cast(LAB, CARMINE, (_ld[0] + 5, _ld[1] + 3), ["Carmine: Further down? How deep does this go?"]),
+             _cast(LAB, KIERAN, (_ld[0] + 6, _ld[1] + 2), ["Kieran: Down. That's where it is. Come on - the new lift!"])]})
+# under Area Zero: the Professor's notes; the three by the lift
+_UDL = UD_LIFT
+UU.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_ud_open", "not:pd_ud_notes"], "flag": "pd_ud_notes",
+    "call": ["(Notes lie by the lift - the Professor's. \"Terapagos... a Pokemon that may be the source of the Terastal phenomenon.\")",
+             "(\"Its Tera Type: Stellar. Every type at once - and none of them.\")",
+             "Briar: Stellar... Look, the way on is full of crystals. Let's see how deep this goes!"], "cast": []})
+for _dx, (_who, _lk, _ln) in zip((2, 3, 4), (("Briar", BRIAR, "Briar: Each crystal cluster has a Stellar Pokemon by it. Beat it and the crystals fade!"),
+                                            ("Carmine", CARMINE, "Carmine: Watch out for the Glimmora floating around down here."),
+                                            ("Kieran", KIERAN, "Kieran: Keep going. It's down there somewhere."))):
+    _add(UU, *_spot(UU, _UDL[0] + _dx, _UDL[1] + 1), _say(_who, _ln, _look=_lk, condition=["pd_ud_open", "not:pd_ud_gem_d"]))
+
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 
@@ -4384,5 +4503,6 @@ for _m in MAPS.values():
 if __name__ == "__main__":
     print("gates opened", GATES_OPENED)
     print("Underdepths: levels", UD_LEVELS, "joins", UD_JOINED, "pits", len(UD_PITS), "gated", UD_GATED)
+    print("Stellar Pokemon:", UD_STELLAR_AT)
     for (a, b), n in sorted(SEAMS.items()):
         print("%s -> %s: %d tiles" % (a, b, n))
