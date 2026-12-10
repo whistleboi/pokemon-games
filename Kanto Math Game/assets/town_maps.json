@@ -2745919,7 +2745919,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_2": {
     "art": [
@@ -2745978,7 +2745979,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_3": {
     "art": [
@@ -2746037,7 +2746039,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_4": {
     "art": [
@@ -2746096,7 +2746099,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_5": {
     "art": [
@@ -2746155,7 +2746159,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_6": {
     "art": [
@@ -2746237,7 +2746242,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_7": {
     "art": [
@@ -2746319,7 +2746325,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_8": {
     "art": [
@@ -2746401,7 +2746408,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_9": {
     "art": [
@@ -2746483,7 +2746491,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_10": {
     "art": [
@@ -2746565,7 +2746574,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_11": {
     "art": [
@@ -2746661,7 +2746671,8 @@
      "name": "Chansey Supply",
      "kind": "shop:medicine",
      "room": "store"
-    }
+    },
+    "title": "Chansey Supply"
    },
    "shop_12": {
     "art": [
@@ -2746777,7 +2746788,8 @@
      "name": "Delibird Presents",
      "kind": "shop:items",
      "room": "store"
-    }
+    },
+    "title": "Delibird Presents"
    }
   }
  },
@@ -2747641,7 +2747653,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_2": {
     "art": [
@@ -2747700,7 +2747713,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_3": {
     "art": [
@@ -2747759,7 +2747773,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_4": {
     "art": [
@@ -2747818,7 +2747833,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_5": {
     "art": [
@@ -2747877,7 +2747893,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_6": {
     "art": [
@@ -2747936,7 +2747953,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_7": {
     "art": [
@@ -2747995,7 +2748013,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_8": {
     "art": [
@@ -2748077,7 +2748096,8 @@
      "name": "Barato's",
      "kind": "family",
      "room": "eatery"
-    }
+    },
+    "title": "Barato's"
    },
    "shop_9": {
     "art": [
@@ -2748159,7 +2748179,8 @@
      "name": "Barato's",
      "kind": "family",
      "room": "eatery"
-    }
+    },
+    "title": "Barato's"
    },
    "shop_10": {
     "art": [
@@ -2748241,7 +2748262,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_11": {
     "art": [
@@ -2748323,7 +2748345,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_12": {
     "art": [
@@ -2748405,7 +2748428,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_13": {
     "art": [
@@ -2748487,7 +2748511,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_14": {
     "art": [
@@ -2748546,7 +2748571,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_15": {
     "art": [
@@ -2748605,7 +2748631,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    }
   }
  },
@@ -2749446,7 +2749473,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_2": {
     "art": [
@@ -2749505,7 +2749533,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_3": {
     "art": [
@@ -2749587,7 +2749616,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_4": {
     "art": [
@@ -2749646,7 +2749676,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_5": {
     "art": [
@@ -2749705,7 +2749736,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_6": {
     "art": [
@@ -2749801,7 +2749833,8 @@
      "name": "Chansey Supply",
      "kind": "shop:medicine",
      "room": "store"
-    }
+    },
+    "title": "Chansey Supply"
    }
   }
  },
@@ -2759963,7 +2759996,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_2": {
     "art": [
@@ -2760022,7 +2760056,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    }
   },
   "labels": {
@@ -2774619,7 +2774654,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_2": {
     "art": [
@@ -2774678,7 +2774714,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_3": {
     "art": [
@@ -2774737,7 +2774774,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_4": {
     "art": [
@@ -2774796,7 +2774834,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_5": {
     "art": [
@@ -2774855,7 +2774894,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_6": {
     "art": [
@@ -2774937,7 +2774977,8 @@
      "name": "Barato's",
      "kind": "family",
      "room": "eatery"
-    }
+    },
+    "title": "Barato's"
    },
    "shop_7": {
     "art": [
@@ -2775019,7 +2775060,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    }
   },
   "labels": {
@@ -2805890,7 +2805932,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_2": {
     "art": [
@@ -2805949,7 +2805992,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_3": {
     "art": [
@@ -2806008,7 +2806052,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_4": {
     "art": [
@@ -2806090,7 +2806135,8 @@
      "name": "Jade Palace Garden",
      "kind": "Chinese",
      "room": "eatery"
-    }
+    },
+    "title": "Jade Palace Garden"
    },
    "shop_5": {
     "art": [
@@ -2806172,7 +2806218,8 @@
      "name": "Barato's",
      "kind": "family",
      "room": "eatery"
-    }
+    },
+    "title": "Barato's"
    },
    "shop_6": {
     "art": [
@@ -2806254,7 +2806301,8 @@
      "name": "Gastronome En Famille",
      "kind": "French",
      "room": "eatery"
-    }
+    },
+    "title": "Gastronome En Famille"
    },
    "shop_7": {
     "art": [
@@ -2806336,7 +2806384,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_8": {
     "art": [
@@ -2806418,7 +2806467,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_9": {
     "art": [
@@ -2806500,7 +2806550,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_10": {
     "art": [
@@ -2806582,7 +2806633,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_11": {
     "art": [
@@ -2806664,7 +2806716,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_12": {
     "art": [
@@ -2806746,7 +2806799,8 @@
      "name": "Sushi High Roller",
      "kind": "sushi",
      "room": "eatery"
-    }
+    },
+    "title": "Sushi High Roller"
    },
    "shop_13": {
     "art": [
@@ -2806828,7 +2806882,8 @@
      "name": "Sushi High Roller",
      "kind": "sushi",
      "room": "eatery"
-    }
+    },
+    "title": "Sushi High Roller"
    },
    "shop_14": {
     "art": [
@@ -2806910,7 +2806965,8 @@
      "name": "Sushi High Roller",
      "kind": "sushi",
      "room": "eatery"
-    }
+    },
+    "title": "Sushi High Roller"
    },
    "shop_15": {
     "art": [
@@ -2806969,7 +2807025,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_16": {
     "art": [
@@ -2807028,7 +2807085,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_17": {
     "art": [
@@ -2807124,7 +2807182,8 @@
      "name": "Chansey Supply",
      "kind": "shop:medicine",
      "room": "store"
-    }
+    },
+    "title": "Chansey Supply"
    },
    "shop_18": {
     "art": [
@@ -2807240,7 +2807299,8 @@
      "name": "Delibird Presents",
      "kind": "shop:items",
      "room": "store"
-    }
+    },
+    "title": "Delibird Presents"
    },
    "shop_19": {
     "art": [
@@ -2807356,7 +2807416,8 @@
      "name": "Delibird Presents",
      "kind": "shop:items",
      "room": "store"
-    }
+    },
+    "title": "Delibird Presents"
    },
    "shop_20": {
     "art": [
@@ -2807411,7 +2807472,8 @@
      "name": "Aquiesta Supermarket",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Aquiesta Supermarket"
    }
   },
   "labels": {
@@ -2808256,7 +2808318,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_2": {
     "art": [
@@ -2808315,7 +2808378,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    }
   },
   "rock_climb": true
@@ -2835107,7 +2835171,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_2": {
     "art": [
@@ -2835189,7 +2835254,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_3": {
     "art": [
@@ -2835271,7 +2835337,8 @@
      "name": "Gastronome En Famille",
      "kind": "French",
      "room": "eatery"
-    }
+    },
+    "title": "Gastronome En Famille"
    },
    "shop_4": {
     "art": [
@@ -2835330,7 +2835397,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_5": {
     "art": [
@@ -2835447,7 +2835515,8 @@
      "name": "Delibird Presents",
      "kind": "shop:items",
      "room": "store"
-    }
+    },
+    "title": "Delibird Presents"
    },
    "shop_6": {
     "art": [
@@ -2835506,7 +2835575,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_7": {
     "art": [
@@ -2835602,7 +2835672,8 @@
      "name": "Chansey Supply",
      "kind": "shop:medicine",
      "room": "store"
-    }
+    },
+    "title": "Chansey Supply"
    },
    "shop_8": {
     "art": [
@@ -2835684,7 +2835755,8 @@
      "name": "Jade Palace Garden",
      "kind": "Chinese",
      "room": "eatery"
-    }
+    },
+    "title": "Jade Palace Garden"
    },
    "shop_9": {
     "art": [
@@ -2835766,7 +2835838,8 @@
      "name": "Jade Palace Garden",
      "kind": "Chinese",
      "room": "eatery"
-    }
+    },
+    "title": "Jade Palace Garden"
    },
    "shop_10": {
     "art": [
@@ -2835825,7 +2835898,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_11": {
     "art": [
@@ -2835942,7 +2836016,8 @@
      "name": "Delibird Presents",
      "kind": "shop:items",
      "room": "store"
-    }
+    },
+    "title": "Delibird Presents"
    }
   },
   "labels": {
@@ -2853602,7 +2853677,8 @@
      "name": "Jade Palace Garden",
      "kind": "Chinese",
      "room": "eatery"
-    }
+    },
+    "title": "Jade Palace Garden"
    },
    "shop_2": {
     "art": [
@@ -2853684,7 +2853760,8 @@
      "name": "Jade Palace Garden",
      "kind": "Chinese",
      "room": "eatery"
-    }
+    },
+    "title": "Jade Palace Garden"
    },
    "shop_3": {
     "art": [
@@ -2853743,7 +2853820,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_4": {
     "art": [
@@ -2853802,7 +2853880,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_5": {
     "art": [
@@ -2853861,7 +2853940,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_6": {
     "art": [
@@ -2853920,7 +2854000,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_7": {
     "art": [
@@ -2853979,7 +2854060,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_8": {
     "art": [
@@ -2854034,7 +2854116,8 @@
      "name": "Sure Cans",
      "kind": "shop:ingredients",
      "room": "store"
-    }
+    },
+    "title": "Sure Cans"
    },
    "shop_9": {
     "art": [
@@ -2854116,7 +2854199,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_10": {
     "art": [
@@ -2854198,7 +2854282,8 @@
      "name": "Go-For-Broke Grill",
      "kind": "Spanish bar",
      "room": "eatery"
-    }
+    },
+    "title": "Go-For-Broke Grill"
    },
    "shop_11": {
     "art": [
@@ -2854280,7 +2854365,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_12": {
     "art": [
@@ -2854362,7 +2854448,8 @@
      "name": "Seafood Fresco",
      "kind": "seafood",
      "room": "eatery"
-    }
+    },
+    "title": "Seafood Fresco"
    },
    "shop_13": {
     "art": [
@@ -2854444,7 +2854531,8 @@
      "name": "Gastronome En Famille",
      "kind": "French",
      "room": "eatery"
-    }
+    },
+    "title": "Gastronome En Famille"
    },
    "shop_14": {
     "art": [
@@ -2854526,7 +2854614,8 @@
      "name": "Gastronome En Famille",
      "kind": "French",
      "room": "eatery"
-    }
+    },
+    "title": "Gastronome En Famille"
    },
    "shop_15": {
     "art": [
@@ -2854608,7 +2854697,8 @@
      "name": "Sushi High Roller",
      "kind": "sushi",
      "room": "eatery"
-    }
+    },
+    "title": "Sushi High Roller"
    },
    "shop_16": {
     "art": [
@@ -2854969,7 +2855059,8 @@
      "name": "Treasure Eatery",
      "kind": "Treasure Eatery",
      "room": "eatery"
-    }
+    },
+    "title": "Treasure Eatery"
    }
   },
   "labels": {
@@ -2855936,7 +2856027,8 @@
      "name": "Sushi High Roller",
      "kind": "sushi",
      "room": "eatery"
-    }
+    },
+    "title": "Sushi High Roller"
    },
    "shop_2": {
     "art": [
@@ -2856032,7 +2856124,8 @@
      "name": "Chansey Supply",
      "kind": "shop:medicine",
      "room": "store"
-    }
+    },
+    "title": "Chansey Supply"
    },
    "shop_3": {
     "art": [
@@ -2856091,7 +2856184,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    }
   },
   "labels": {
@@ -2874122,7 +2874216,8 @@
      "name": "Every Wich Way",
      "kind": "sandwich",
      "room": "sandwich"
-    }
+    },
+    "title": "Every Wich Way"
    },
    "shop_2": {
     "art": [
@@ -2874181,7 +2874276,8 @@
      "name": "Artisan Bakery",
      "kind": "bakery",
      "room": "sandwich"
-    }
+    },
+    "title": "Artisan Bakery"
    },
    "shop_3": {
     "art": [
@@ -2874240,7 +2874336,8 @@
      "name": "Seabreeze Cafe",
      "kind": "cafe",
      "room": "sandwich"
-    }
+    },
+    "title": "Seabreeze Cafe"
    },
    "shop_4": {
     "art": [
@@ -2874322,7 +2874419,8 @@
      "name": "Gastronome En Famille",
      "kind": "French",
      "room": "eatery"
-    }
+    },
+    "title": "Gastronome En Famille"
    }
   },
   "labels": {
@@ -2917307,7 +2917405,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoeoooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2918028,7 +2918126,8 @@
    "w": "PALDEA_EAST_SEA_1",
    "u": "PALDEA_NORTH_TWO",
    "a": "PALDEA_EAST_THREE",
-   "p": "PALDEA_EAST_TWO"
+   "p": "PALDEA_EAST_TWO",
+   "e": "PALDEA_NORTH_SEA_1"
   },
   "buildings": {},
   "roofs": {
@@ -2920358,13 +2920457,18 @@
    "2,708": [
     557,
     222
+   ],
+   "297,4": [
+    673,
+    396
    ]
   },
   "surf_exits": [
    "w",
    "u",
    "a",
-   "p"
+   "p",
+   "e"
   ],
   "split": true,
   "rock_climb": true
@@ -2920767,7 +2920871,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccocccccccccoccoccccocccccococcccccoccoccccocccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccococcccccoccoccccocccccococcccccccccoccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccococcccccccccocccccccccccocccccoccccoccoccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccococccccoccccoccoccccccoccoccccocccccococccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccococccccoccccoccoccccccoccoccccocccccocacccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoccccccoccoccccocccccococccccccccocccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccocccccccccccoccccccccccococccccoccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccococccccoccccoccoccccccococccccccccccccccccccccccc",
@@ -2920838,7 +2920942,8 @@
    "^": "PALDEA_NORTH_SEA_2",
    "v": "PALDEA_NORTH_ONE",
    "w": "PALDEA_NORTH_SEA_2",
-   "u": "PALDEA_NORTH_ONE"
+   "u": "PALDEA_NORTH_ONE",
+   "a": "PALDEA_EAST_SEA_2"
   },
   "buildings": {},
   "roofs": {
@@ -2921576,11 +2921681,16 @@
    "74,241": [
     350,
     302
+   ],
+   "673,396": [
+    297,
+    4
    ]
   },
   "surf_exits": [
    "w",
-   "u"
+   "u",
+   "a"
   ],
   "split": true,
   "rock_climb": true
@@ -2942134,7 +2942244,7 @@
      ],
      "event": {
       "lines": [
-       "Grandpa: So Ogerpon chose you. Then these are Ogerpon's too - the masks the Loyal Three stole. Take good care of them both."
+       "Grandpa: So Ogerpon chose you. Then these are Ogerpon's too - the three masks you won back from the Loyal Three. Take good care of them, and of Ogerpon."
       ],
       "gift_item": {
        "HEARTHFLAME_MASK": 1,
@@ -2942392,7 +2942502,7 @@
      ],
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew off to Fellhorn Gorge - into the big cave there, Chilling Waterhead."
+       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
       ],
       "flag": "pd_kt_hint_fez"
      }
@@ -2942402,7 +2942512,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew off to Fellhorn Gorge - into the big cave there, Chilling Waterhead."
+       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
       ]
      },
      "_look": "sheet:b2_c20.png",
@@ -2943807,7 +2943917,7 @@
    "ccccccc/ccccc/cc.c...........................................c..cccc.....c...cc........c...cccccc",
    "ccccccc....c..cc.c..........N................................c..///..........cc.......c....cccccc",
    "cccccccc......c..c..........................................c...cNc........................cccccc",
-   "ccccccccccc...c..c......................N.................cc....ccc.......................ccccccc",
+   "ccccccccccc...c..c......................N..N..............cc....ccc.......................ccccccc",
    "ccccccccccccccc..c.......................................cc....cccc.................c....cccccccc",
    "cccccccccccccc...c.......................................cc....cccc..........cc......c..ccccccccc",
    "cccccccccccccc...c..........cccc........................c.....ccccc..........c.......c..ccccccccc",
@@ -2944012,9 +2944122,12 @@
       "not:pd_kt_oustin"
      ],
      "event": {
+      "world": "ogre_oustin",
+      "story": true,
       "lines": [
-       "Kieran: You came! Here - candy apples. And look, they're running Ogre Oustin'!",
-       "(You and Kieran play Ogre Oustin' - gathering the bags onto the stands with the matching masks...)",
+       "Kieran: You came! Here - candy apples. And look, they're running Ogre Oustin'! Let's play - I'll guard!"
+      ],
+      "after": [
        "Kieran: That was fun! ...Huh? Who's that over there, in the big mask?"
       ],
       "flag": "pd_kt_oustin"
@@ -2944059,6 +2944172,20 @@
      ]
     }
    ],
+   {
+    "text": "Ogre Oustin' stall",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "condition": [
+     "pd_kt_oustin"
+    ],
+    "event": {
+     "world": "ogre_oustin",
+     "lines": [
+      "Stall keeper: Ogre Oustin'! Gather the Berries, mind the ogre. Fancy a round?"
+     ]
+    }
+   },
    [
     {
      "text": "Muramasa",
@@ -2954037,7 +2954164,7 @@
    "c........cc......c..................................................cccccccccc........cccccccccccccccccccccc......cccc.....ccccccccccccccc.......ccccccccccc..............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c.........cccc.ccc..........................................cccc.....cccccccccc.......ccccccccccccccccccccccccc...ccc.........cccccccccccccc....ccccccccccc........c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c.........ccccc..........................................cccc..cc.....ccccccccc.......ccccccccccccccccccccccccccc............cccccccccccc......cccccccccc....cccccc........................................................cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc......................................................cccc.....cc...cccccccccc......cccccccccccccccccccccccccccccccccc.....cc..ccc.......cccccccccccccc...cc............................................N.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc......................................................cccc.....cc...cccccccccc......cccccccccccccccccccccccccccccccccc.....cc..ccc.......cccccccccccccc...cc............................................N.N...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc..cc...c.............................................c...........ccccccccccc........ccccccccccccccccccccccccccccccccc....cc.............ccccccccccc..cccc.................................................c..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.cc...c.......c....................................c................ccccccc.........cccccccccccccccccccccccccccccccc....cc............cccccccccccc......................................................c...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc..c........c....................................c................cccccc........ccccccccccccccccccccccccccccccccc....cccc..........cccccccc.ccc.........................................................cc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2954652,7 +2954779,37 @@
     {
      "text": "Carmine",
      "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: There - in the pool! A Milotic, guarding the Crystal Cluster. Let's take it on together!"
+      ]
+     },
      "_look": "sheet:g5_carmine.png",
+     "condition": [
+      "pd_kt_pool_on",
+      "not:pd_kt_milotic"
+     ]
+    },
+    {
+     "text": "Carmine",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Carmine: Got the Crystal Cluster! Back to the house - the mask's as good as fixed."
+      ]
+     },
+     "_look": "sheet:g5_carmine.png",
+     "condition": [
+      "pd_kt_milotic",
+      "not:pd_kt_stolen"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Milotic",
+     "action": "EVENT",
+     "_look": "mon:350",
      "event": {
       "flag": "pd_kt_milotic",
       "heal": true,
@@ -2954709,12 +2954866,13 @@
       "pd_kt_pool_on",
       "not:pd_kt_milotic",
       "not:beat_paldea_champion"
-     ]
+     ],
+     "color": "RED"
     },
     {
-     "text": "Carmine",
+     "text": "Milotic",
      "action": "EVENT",
-     "_look": "sheet:g5_carmine.png",
+     "_look": "mon:350",
      "event": {
       "flag": "pd_kt_milotic",
       "heal": true,
@@ -2954771,21 +2954929,8 @@
       "pd_kt_pool_on",
       "not:pd_kt_milotic",
       "beat_paldea_champion"
-     ]
-    },
-    {
-     "text": "Carmine",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Carmine: Got the Crystal Cluster! Back to the house - the mask's as good as fixed."
-      ]
-     },
-     "_look": "sheet:g5_carmine.png",
-     "condition": [
-      "pd_kt_milotic",
-      "not:pd_kt_stolen"
-     ]
+     ],
+     "color": "RED"
     }
    ],
    {
@@ -2960762,7 +2960907,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."
+         "Munkidori shrank back down and fled! It dropped the Wellspring Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Munkidori is too strong... Heal up and try again."
@@ -2960771,7 +2960916,7 @@
        "titan": 2,
        "totem": {
         "aura": {
-         "SPA": 1
+         "SPD": 2
         }
        },
        "battle_options": {
@@ -2960830,7 +2960975,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."
+         "Munkidori shrank back down and fled! It dropped the Wellspring Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Munkidori is too strong... Heal up and try again."
@@ -2960839,7 +2960984,7 @@
        "titan": 2,
        "totem": {
         "aura": {
-         "SPA": 1
+         "SPD": 2
         }
        },
        "battle_options": {
@@ -2968486,7 +2968631,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."
+         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Okidogi is too strong... Heal up and try again."
@@ -2968495,7 +2968640,7 @@
        "titan": 2,
        "totem": {
         "aura": {
-         "DEF": 1
+         "DEF": 2
         }
        },
        "battle_options": {
@@ -2968554,7 +2968699,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."
+         "Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Okidogi is too strong... Heal up and try again."
@@ -2968563,7 +2968708,7 @@
        "titan": 2,
        "totem": {
         "aura": {
-         "DEF": 1
+         "DEF": 2
         }
        },
        "battle_options": {
@@ -2971755,7 +2971900,7 @@
    "cccccccccc.....cc..........................................................................................................N...........................................................................................................................................c.......ccccccc...cc.......................................................................................................cc............................cc....................................................................cc...c..........cc...................................cc........c.........................................................................",
    "ccccccccccc.....c.....................................................................................................................................................................................................................................................cc.....ccccccc....ccc.......................................................................................................cc...........................cccc...................................................................cc...c..........cc....................................cccccc...c.........................................................................",
    "cccccccccccccc..c....................................................................................................................................................................................................................................................c.......cccc......ccc........................................................N.............................................................................cc.....................................................................c...c...........c......c...................................ccc..........................................................................",
-   "cccccccccccccc...c.....ccccc...................................................................................................................................................../..................................................................................c.......ccc........cc.............................cN..N.........................................................................cc..........................cc.....................................................................cc...c..........c....cc.................................................................................................................",
+   "cccccccccccccc...c.....ccccc...................................................................................................................................................../..................................................................................c.......ccc........cc............................NcN..N.........................................................................cc..........................cc.....................................................................cc...c..........c....cc.................................................................................................................",
    "ccccccccccccccc..cccccc.....cc...............................................................................................................N....................................................................................................................ccc......cccc......ccc..................................................................................................c.....cc..cc...............................cc.................................................................c...cc........cc....c..................................................................................................................",
    "cccccccccccccccc..........ccccc....................................................................N.............................................................................................................................................................cc.......cccc......ccc.........................................................................................................cc.c................................cccc......c.......................................................c.cc...c........c.....c..................................................................................................................",
    "ccccccccccccccccccccc..cccccc.......................................N...........................................................................................................................................................................................cc.c.......ccc....cccc.............................................................................................................cc..............................cccccc.....cc..........................................N.............cc...cc.......c.....c..................................................................................................................",
@@ -2972478,14 +2972623,14 @@
    },
    [
     {
-     "text": "Perrin",
+     "text": "Ariados",
      "action": "EVENT",
-     "_look": "sheet:b2_c20.png",
+     "_look": "mon:168",
      "event": {
       "flag": "pd_kt_ariados",
       "heal": true,
       "lines": [
-       "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"
+       "(An Ariados drops out of the fog, right in front of you!)"
       ],
       "battle": {
        "name": "Ariados",
@@ -2972513,6 +2972658,23 @@
       }
      },
      "_from_event": "kitakami_ariados",
+     "condition": [
+      "pd_kt_perrin",
+      "not:pd_kt_ariados"
+     ],
+     "color": "RED"
+    }
+   ],
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"
+      ]
+     },
+     "_look": "sheet:b2_c20.png",
      "condition": [
       "pd_kt_perrin",
       "not:pd_kt_ariados"
@@ -2972587,7 +2972749,8 @@
        "id": 901,
        "name": "Ursaluna",
        "level": 70,
-       "victory_flag": "pd_kt_ursaluna"
+       "victory_flag": "pd_kt_ursaluna",
+       "rematch": true
       }
      }
     }
@@ -2976652,7 +2976815,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Fezandipiti is too strong... Heal up and try again."
@@ -2976720,7 +2976883,7 @@
        "no_catch": true,
        "dialogue": {
         "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
         ],
         "player_lost": [
          "The huge Fezandipiti is too strong... Heal up and try again."
