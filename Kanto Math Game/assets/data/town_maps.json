@@ -2930873,10 +2930873,10 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc.cc.....cccccccccccccccccccccccccccccccccc....cccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccc................c..ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc./cc..ccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccccccccc......cccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccc................c..cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.ccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccc..c.....lccccccccccccccccccccccccc.cc........cccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc................c...cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccc.cc......h.cccccccccccccccccccccccccccc..cc......ccccccccccccccccccccccc...........ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c....cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccc.cc......h.cccccccccccccccccccccccccccc..cc.....Nccccccccccccccccccccccc...........ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c....cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc..cc......ccccccccccccccccc................ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccNN.//.....ccccccccccccc.c..................cccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccc..........cc.ccccccccccccccccccccccccccccccc......ccccccccccc....................ccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc..............c...ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccc..........cc.cccccccccccccccccccccccccccccccNN.N..ccccccccccc....................ccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc..............c...ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc.............ccc..cccccccccccccccccccccccccc.........ccc........................cccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccc........N.........................cccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc..cc<.............ccccccccccccccccccccccccc..................................ccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccc................c..ccccccccccccccccccc",
@@ -2930997,6 +2930997,24 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Control console",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_lab"
+    ],
+    "event": {
+     "lines": [
+      "(ACCESS DENIED.)",
+      "Briar: Try the disk Geeta gave you!",
+      "(You slot the Indigo Disk into the console. ...ACCESS GRANTED. The door slides open.)"
+     ],
+     "flag": "pd_ud_lab"
+    }
+   },
    {
     "text": "Walking Wake",
     "action": "EVENT",
@@ -2931139,6 +2931157,48 @@
      "no_tag": true
     }
    ],
+   {
+    "text": "Briar",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Briar: The Zero Lab! The Professor's lab - I can't believe I'm here."
+     ]
+    },
+    "_look": "sheet:g5_briar.png",
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_open"
+    ]
+   },
+   {
+    "text": "Carmine",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Carmine: Creepy down here. Let's get the door open."
+     ]
+    },
+    "_look": "sheet:g5_carmine.png",
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_open"
+    ]
+   },
+   {
+    "text": "Kieran",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kieran: Hurry up."
+     ]
+    },
+    "_look": "sheet:g5_kieran.png",
+    "condition": [
+     "pd_ud_trip",
+     "not:pd_ud_open"
+    ]
+   },
    {
     "text": "Iron Leaves",
     "action": "EVENT",
@@ -2931766,6 +2931826,28 @@
     "lines": [
      "(The Zero Lab's door is sealed.)"
     ]
+   },
+   {
+    "tiles": [
+     [
+      152,
+      169
+     ]
+    ],
+    "until": {
+     "condition": [
+      {
+       "any": [
+        "not:pd_ud_trip",
+        "pd_ud_lab"
+       ]
+      }
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The door won't open. The console beside it blinks.)"
+    ]
    }
   ],
   "rock_climb": true,
@@ -2932382,7 +2932464,52 @@
   },
   "labels": {
    "<": "UNDERDEPTHS"
-  }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_lab",
+     "not:pd_ud_open"
+    ],
+    "flag": "pd_ud_open",
+    "cast": [
+     {
+      "sheet": "sheet:g5_briar.png",
+      "from": [
+       10,
+       11
+      ],
+      "to": "player",
+      "lines": [
+       "Briar: The disk's woken something up... the lift's display shows a floor below the time machine!"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       11,
+       12
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: Further down? How deep does this go?"
+      ]
+     },
+     {
+      "sheet": "sheet:g5_kieran.png",
+      "from": [
+       12,
+       11
+      ],
+      "to": "player",
+      "lines": [
+       "Kieran: Down. That's where it is. Come on - the new lift!"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "PALDEA_EAST_SEA_1": {
   "art": [
@@ -3003092,7 +3003219,7 @@
      "cccccccccccccccc........c............................................c........cccccccccccccccc",
      "cccccccccccccccc........c....................N.......................c........cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
-     "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
+     "cccccccccccccccc.......cc..................NNN.......................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc.........................N..................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
      "cccccccccccccccc.......cc............................................cc.......cccccccccccccccc",
@@ -3003499,6 +3003626,57 @@
        ]
       }
      ],
+     {
+      "text": "Carmine",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Carmine: Briar's buzzing. Talk to her when you're ready to go."
+       ]
+      },
+      "_look": "sheet:g5_carmine.png",
+      "condition": [
+       "pd_ud_brief",
+       "not:pd_ud_trip"
+      ]
+     },
+     {
+      "text": "Briar",
+      "action": "EVENT",
+      "_look": "sheet:g5_briar.png",
+      "condition": [
+       "pd_ud_brief",
+       "not:pd_ud_trip"
+      ],
+      "event": {
+       "lines": [
+        "Briar: Everyone here? Kieran, Carmine... and our Champion. Then let's go!",
+        "Carmine: Area Zero, here we come.",
+        "(A long flight later, the four of you climb down into the Great Crater, to the Zero Lab's door.)"
+       ],
+       "flag": "pd_ud_trip",
+       "travel": "PALDEA_AREA_ZERO_DEPTHS",
+       "land": [
+        null,
+        152,
+        172
+       ]
+      }
+     },
+     {
+      "text": "Kieran",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kieran: ..."
+       ]
+      },
+      "_look": "sheet:g5_kieran.png",
+      "condition": [
+       "pd_ud_brief",
+       "not:pd_ud_trip"
+      ]
+     },
      [
       {
        "text": "Lacey",
@@ -3003748,7 +3003926,7 @@
      "cccccccccccccccccc",
      "ccc..cccc...cccccc",
      "cc...cccc.c.cccccc",
-     "cc...c.cc.c.c...cc",
+     "cc...c.ccNc.c...cc",
      "cc........c.....cc",
      "cc...cccc.c.cccccc",
      "ccc..cccc.c.cccccc",
@@ -3003781,7 +3003959,22 @@
       "Pick a room to go to."
      ]
     ],
-    "people": [],
+    "people": [
+     {
+      "text": "Briar",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Briar: The others are waiting in the Entrance Hall. The treasure of Area Zero - at last!"
+       ]
+      },
+      "_look": "sheet:g5_briar.png",
+      "condition": [
+       "pd_ud_brief",
+       "not:pd_ud_trip"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "landings": [
@@ -3003854,7 +3004047,92 @@
        "ask": "WHERE TO?"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "bb_league_champion",
+       "not:pd_ud_brief"
+      ],
+      "flag": "pd_ud_brief",
+      "cast": [
+       {
+        "sheet": "sheet:g5_briar.png",
+        "from": [
+         9,
+         4
+        ],
+        "to": [
+         9,
+         4
+        ],
+        "lines": [
+         "Briar: You came! Thank you. Kieran, Carmine - you too. Sit, sit!",
+         "Briar: My ancestor Heath wrote of a treasure deep in Area Zero... and I believe it's real. Terapagos - the Pokemon behind Terastal itself."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_kieran.png",
+        "from": [
+         3,
+         8
+        ],
+        "to": [
+         3,
+         8
+        ],
+        "lines": [
+         "Kieran: If it's real, I'm going. With a Pokemon like that... nobody could beat me."
+        ]
+       },
+       {
+        "sheet": "sheet:g5_carmine.png",
+        "from": [
+         4,
+         5
+        ],
+        "to": [
+         4,
+         5
+        ],
+        "lines": [
+         "Carmine: Kieran! ...Fine. If he's going, I'm going."
+        ]
+       },
+       {
+        "sheet": "sheet:pd_geeta.png",
+        "from": [
+         14,
+         5
+        ],
+        "to": [
+         14,
+         5
+        ],
+        "lines": [
+         "Geeta: Area Zero is closed to all but a few. But this one is the Champion of Paldea - and of Blueberry, it seems.",
+         "Geeta: The Zero Lab's system answers to this. Take it: the Indigo Disk.",
+         "(You received the Indigo Disk!)"
+        ]
+       },
+       {
+        "sheet": "sheet:pd_rika.png",
+        "from": [
+         15,
+         8
+        ],
+        "to": [
+         15,
+         8
+        ],
+        "lines": [
+         "Rika: The Director signed off on it too. Meet Briar at the Entrance Hall when you're ready. Mind the deep end, yeah?"
+        ]
+       }
+      ]
+     }
+    ]
    },
    "class_2": {
     "art": [
@@ -3025840,7 +3026118,7 @@
    "cccccc........cccccc.ccc......cccc..cccc........cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccc./..ccccccccc......c.ccccccccccc./...cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc..ccccc.....cc....c..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc....c.....ccccccccccccc....cccccc..cccc.c....cccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccc...c.c....cc............cccccccccccccccccccccccccccccccccccccccccccccccccccc.v.cc/cccccccccv..c...ccccccccccccccc...ccccccc...........ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc.ccccc..c....................ccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc.cccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.ccccc..c....................ccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc.cccccccccccccccccccccccccc.....N......ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc.cc........c.........ccccccccccccccccccccccccccccccccccccccccccccccccc....c.......cccccccccccccccccccccccccccccccccccccc.........c....ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.c./c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3025860,7 +3026138,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccc....c....cccccccccccccccccccccccccccccccccccccc.......ccccccc/.c..............cc........c..cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccc....cccccc.c.ccc............c..........c..cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccc.....c....ccccccccccccccccccccccccccccccccccccccc./cccccccc...cc......v..../c...........c...ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc...cccccccccccccccccccccccccccccccccccccccc..cccccccc..c...c...c..cc.............../.ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc...cccccccccccccccccccccccccccccccccccccccc..cccccccc..c...c...c..cc..............N/.ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.cccc................c.cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccc.c..............c.ccccccccccccccccccccc....ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc...ccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccc..........c..c.c.ccccccccccccccccc.c./.cc.ccccccc",
@@ -3025874,7 +3026152,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccv....cccccccccccccccccccccccccccccccccc/...................N.cc.ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc.....N..ccccccccccccccccccccccccccccccccccccccccccccccccc..../.ccccccccccccccccccccccccccccccccc.c.....................c.ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.....cccccccccccccccccccccccccccccccccccccccccccccccc....c..ccccccccccccccccccccccccccccccccccc.....................ccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccc..cc.ccccccccccccccccccccccccccccccccccc................cN..cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccc..ccNccccccccccccccccccccccccccccccccccc................cN..cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccc..c.....ccccccccccccccccccccccccccccccccccc.c.........N.........ccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccc.......c.ccc.cccccccccccccccccccccccccccccccc.c............c.cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc.cccccccccccccccccccc...........c....cccccccccccccccccccccccccccccc...............ccccccccccccccc",
@@ -3025926,9 +3026204,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc.................c.cc./..c.........cccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................ccc........cccccccc.cccc.c...cc..cccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.^...........c................cc.......cccccc....cc......cc..cccccccccccccccccc......./ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............c.......................cccc............../...cccccccccccccccccv......c.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...NNN.........c.......................cccc............../...cccccccccccccccccv......c.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c.......ccc/....................cccccc.c..c.........c.ccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccc/c..cc................ccccccccccc..c.....c..ccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccc/c..cc..............N.ccccccccccc..c.....c..ccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccc..cc..c.v..cc..........ccccccccccccccc.c..cccccccccc.ccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccc.......ccc.cccc........./.ccccccccccccccc....ccc.....c............ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.c....cccc.........cccccc.........ccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3026090,6 +3026368,116 @@
      "flag": "pd_ud_upper_2"
     }
    },
+   [
+    {
+     "text": "Sandy Shocks",
+     "action": "EVENT",
+     "_look": "mon:989",
+     "no_tag": true,
+     "condition": [
+      "pd_ud_open",
+      "not:pd_ud_gem_c",
+      "world:paldea_story:scarlet"
+     ],
+     "event": {
+      "lines": [
+       "Briar: Up the crystal ramp! It's another Stellar one - be careful!",
+       "(The Sandy Shocks is surrounded by a dazzling glow!)"
+      ],
+      "flag": "pd_ud_gem_c",
+      "heal": true,
+      "battle": {
+       "name": "Stellar Sandy Shocks",
+       "class": "POKEMON",
+       "sprite": "mon:989",
+       "team": [
+        989
+       ],
+       "levels": [
+        79
+       ],
+       "tera": [
+        "STELLAR"
+       ],
+       "movesets": {
+        "989": [
+         "DISCHARGE",
+         "EARTH-POWER",
+         "MIRROR-COAT",
+         "GRAVITY"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Stellar Sandy Shocks fell - and the crystal cluster faded away!"
+        ],
+        "player_lost": [
+         "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Iron Thorns",
+     "action": "EVENT",
+     "_look": "mon:995",
+     "no_tag": true,
+     "condition": [
+      "pd_ud_open",
+      "not:pd_ud_gem_c",
+      "world:paldea_story:violet"
+     ],
+     "event": {
+      "lines": [
+       "Briar: Up the crystal ramp! It's another Stellar one - be careful!",
+       "(The Iron Thorns is surrounded by a dazzling glow!)"
+      ],
+      "flag": "pd_ud_gem_c",
+      "heal": true,
+      "battle": {
+       "name": "Stellar Iron Thorns",
+       "class": "POKEMON",
+       "sprite": "mon:995",
+       "team": [
+        995
+       ],
+       "levels": [
+        79
+       ],
+       "tera": [
+        "STELLAR"
+       ],
+       "movesets": {
+        "995": [
+         "WILD-CHARGE",
+         "PIN-MISSILE",
+         "EARTHQUAKE",
+         "STEALTH-ROCK"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "The Stellar Iron Thorns fell - and the crystal cluster faded away!"
+        ],
+        "player_lost": [
+         "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3026139,6 +3026527,60 @@
     }
    },
    {
+    "text": "Garchomp",
+    "action": "EVENT",
+    "_look": "mon:445",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_e"
+    ],
+    "event": {
+     "lines": [
+      "Briar: A hidden passage... and a Garchomp shining like a star. What's it guarding?",
+      "(The Garchomp is surrounded by a dazzling glow!)"
+     ],
+     "flag": "pd_ud_gem_e",
+     "heal": true,
+     "battle": {
+      "name": "Stellar Garchomp",
+      "class": "POKEMON",
+      "sprite": "mon:445",
+      "team": [
+       445
+      ],
+      "levels": [
+       80
+      ],
+      "tera": [
+       "STELLAR"
+      ],
+      "movesets": {
+       "445": [
+        "DRAGON-CLAW",
+        "DIG",
+        "SANDSTORM",
+        "TAKE-DOWN"
+       ]
+      },
+      "rewards": {
+       "balls": 0
+      },
+      "is_boss_battle": true,
+      "no_catch": true,
+      "dialogue": {
+       "player_won": [
+        "The Stellar Garchomp fell - and the crystal cluster faded away!",
+        "Carmine: The crystals by the spiral are gone too... there's a ledge up there!"
+       ],
+       "player_lost": [
+        "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+       ]
+      }
+     }
+    }
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -3026168,6 +3026610,59 @@
       "TM156": 1
      },
      "flag": "pd_ud_upper_10"
+    }
+   },
+   {
+    "text": "Noivern",
+    "action": "EVENT",
+    "_look": "mon:715",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_b"
+    ],
+    "event": {
+     "lines": [
+      "Briar: Another cluster - and a Noivern up on the crystals. It's Terastallized too!",
+      "(The Noivern is surrounded by a dazzling glow!)"
+     ],
+     "flag": "pd_ud_gem_b",
+     "heal": true,
+     "battle": {
+      "name": "Stellar Noivern",
+      "class": "POKEMON",
+      "sprite": "mon:715",
+      "team": [
+       715
+      ],
+      "levels": [
+       78
+      ],
+      "tera": [
+       "STELLAR"
+      ],
+      "movesets": {
+       "715": [
+        "ROOST",
+        "TAILWIND",
+        "HURRICANE",
+        "BOOMBURST"
+       ]
+      },
+      "rewards": {
+       "balls": 0
+      },
+      "is_boss_battle": true,
+      "no_catch": true,
+      "dialogue": {
+       "player_won": [
+        "The Stellar Noivern fell - and the crystal cluster faded away!"
+       ],
+       "player_lost": [
+        "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+       ]
+      }
+     }
     }
    },
    {
@@ -3026248,6 +3026743,102 @@
       "TM142": 1
      },
      "flag": "pd_ud_upper_7"
+    }
+   },
+   {
+    "text": "Briar",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Briar: Each crystal cluster has a Stellar Pokemon by it. Beat it and the crystals fade!"
+     ]
+    },
+    "_look": "sheet:g5_briar.png",
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_d"
+    ]
+   },
+   {
+    "text": "Carmine",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Carmine: Watch out for the Glimmora floating around down here."
+     ]
+    },
+    "_look": "sheet:g5_carmine.png",
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_d"
+    ]
+   },
+   {
+    "text": "Kieran",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kieran: Keep going. It's down there somewhere."
+     ]
+    },
+    "_look": "sheet:g5_kieran.png",
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_d"
+    ]
+   },
+   {
+    "text": "Glimmora",
+    "action": "EVENT",
+    "_look": "mon:970",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_a"
+    ],
+    "event": {
+     "lines": [
+      "Briar: That crystal cluster... it's pure Terastal energy. And that Glimmora is glowing with it - look out!",
+      "(The Glimmora is surrounded by a dazzling glow!)"
+     ],
+     "flag": "pd_ud_gem_a",
+     "heal": true,
+     "battle": {
+      "name": "Stellar Glimmora",
+      "class": "POKEMON",
+      "sprite": "mon:970",
+      "team": [
+       970
+      ],
+      "levels": [
+       78
+      ],
+      "tera": [
+       "STELLAR"
+      ],
+      "movesets": {
+       "970": [
+        "ROCK-SLIDE",
+        "POWER-GEM",
+        "ACID-ARMOR",
+        "SLUDGE-WAVE"
+       ]
+      },
+      "rewards": {
+       "balls": 0
+      },
+      "is_boss_battle": true,
+      "no_catch": true,
+      "dialogue": {
+       "player_won": [
+        "The Stellar Glimmora fell - and the crystal cluster faded away!",
+        "Briar: Beating the Stellar Pokemon clears the crystals! So that's how we go on."
+       ],
+       "player_lost": [
+        "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+       ]
+      }
+     }
     }
    }
   ],
@@ -3027104,7 +3027695,23 @@
     ]
    }
   ],
-  "parts": true
+  "parts": true,
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_notes"
+    ],
+    "flag": "pd_ud_notes",
+    "call": [
+     "(Notes lie by the lift - the Professor's. \"Terapagos... a Pokemon that may be the source of the Terastal phenomenon.\")",
+     "(\"Its Tera Type: Stellar. Every type at once - and none of them.\")",
+     "Briar: Stellar... Look, the way on is full of crystals. Let's see how deep this goes!"
+    ],
+    "cast": []
+   }
+  ]
  },
  "UNDERDEPTHS_LOWER": {
   "art": [
@@ -3027240,7 +3027847,7 @@
    "ccccccc.ccccccccccccc..cccccc..cc........cccccccccc....c.c...........cccc.......c.ccc.cc......c...cccc.......c......cccccc.......ccccccccccccccccccccccccooooccc......c..........c........c.................cc",
    "ccccccccccccccccccccc..ccccc..cc..cc.....cccccccc.....c..c............cc........c.ccc..c.....c......cc...............cccc....c...ccccccccccccccccccccccccoooooooc.....cc........cc..........................cc",
    "cccccccc.ccccccccccccc.cccc..ccc...c.....cccccccc../cc..../.cc........cc...........c..c...cc.cc.ccc...c...............<.......c..cccccccccccccccccccccccccooooocvc..........ccccccccc.......................cc",
-   "cccccccc..cccccccccccc..c.c..ccccc.......cccccc.ccc..........c........cc...........ccc..c.cc.cc..................../.cc.........ccccccccccccccccccccccccccoooooo/.cc......ccccocccccccccccc.................cc",
+   "cccccccc..cccccccccccc..c.c..ccccc.......cccccc.ccc..........c........cc...........ccc..c.cc.cc..................../.cc.........ccccccccccccccccccccccccccoooooo/Ncc......ccccocccccccccccc.................cc",
    "cccccccc...cccccc..ccc.......ccccccc.....ccccc..ccccc.....c..cc.....c.cc...........ccc....cc............c......cccc.ccc.........ccccccccccccccccccccccccccoooooo.c..cc/.ccoooooccccccccccccccccc............cc",
    "ccccccc....ccc.cc....c.c.....cccccc......ccccc.ccccccccc.............ccc...........cc.....c...............cc....c.ccccc.........cccccccccccccccccccccccccccccoooc.c....cooooooocccccccccccccccccccccc.......cc",
    "ccccccc.<..cc..............ccccccc.......ccc....cccccc.cccc....cc....cccc.........cc.......c........c...cc.c....c.c.cccc...c...ccccccccccccccccccccccccccccccccc.......cooooooccccccccccccccccccccccccccccc.cc",
@@ -3027473,6 +3028080,60 @@
       "FULL_HEAL": 5
      },
      "flag": "pd_ud_lower_4"
+    }
+   },
+   {
+    "text": "Garganacl",
+    "action": "EVENT",
+    "_look": "mon:934",
+    "no_tag": true,
+    "condition": [
+     "pd_ud_open",
+     "not:pd_ud_gem_d"
+    ],
+    "event": {
+     "lines": [
+      "Briar: The crystal tree! Something's moving on the island - a Garganacl!",
+      "(The Garganacl is surrounded by a dazzling glow!)"
+     ],
+     "flag": "pd_ud_gem_d",
+     "heal": true,
+     "battle": {
+      "name": "Stellar Garganacl",
+      "class": "POKEMON",
+      "sprite": "mon:934",
+      "team": [
+       934
+      ],
+      "levels": [
+       80
+      ],
+      "tera": [
+       "STELLAR"
+      ],
+      "movesets": {
+       "934": [
+        "HAMMER-ARM",
+        "HEAVY-SLAM",
+        "EARTHQUAKE",
+        "STONE-EDGE"
+       ]
+      },
+      "rewards": {
+       "balls": 0
+      },
+      "is_boss_battle": true,
+      "no_catch": true,
+      "dialogue": {
+       "player_won": [
+        "The Stellar Garganacl fell - and the crystal cluster faded away!",
+        "Kieran: The way's open. It's down there... I know it is."
+       ],
+       "player_lost": [
+        "Briar: Are you all right? Rest up - the crystals aren't going anywhere."
+       ]
+      }
+     }
     }
    }
   ],
