@@ -503,3 +503,12 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The man at the front gate is the epilogue's hook (D5).
 - Gone: the menu-era Terapagos in the Zero Lab's deep room, and Blueberry Academy's "Briar's Expedition" menu button. The menu-era AREA_ZERO_UNDERDEPTHS entry in paldea_area_data.json still stands but nothing leads to it.
 - The Journal: three SIDE missions for The Indigo Disk - indigo_m0 Blueberry Academy (Cyrano's invitation to Kieran as Champion), indigo_m1 The Hidden Treasure, indigo_m2 Terapagos.
+
+## Mochi Mayhem, D5-A (paldea-2, 12-10; IGN's "Pokemon Scarlet and Violet Epilogue"; Jordan's 12-10 cards)
+- The Mythical Pecha Berry is a parcel from a Delivery Worker in the Academy's Entrance Hall. It comes once the Indigo Disk story is done (pd_ud_done) and the Ace Tournament is won (pd_ace_won). This is ours: Scarlet's is a Mystery Gift, and our delivery is the stand-in Jordan asked for. Its item text is ours.
+- Peachy's stand is a person, Peachy (the b2_c66 stall sheet), beside the Community Center. There's no stall art and no shop; the shell ornament is a line.
+- Arven's calls are lines. The trip home to Cabo Poco is walked or flown as usual. The get-together is one scene in the home room: everyone appears where they stand, and Mum hands over the letter. There's no garden or dinner scene, and the Mesagoza meeting is a person event at the south gate.
+- The ride to Kitakami is the bus line and the landing at Kitakami Road's bus stop. Arven, Penny and Nemona aren't seen walking in Kitakami until D5-B.
+- Nemona vs Kieran happens off-screen, as in Scarlet. Carmine's chicken dance is a line.
+- The night is the flag pd_mochi_night, set in the Community Center that night. The tint itself comes from region/systems' hook, not built here. D5-C clears it in the morning.
+- The remote is in the plant at the far right of the Community Center's room, at our spot. The friends' "sections of the room" are where they stand.

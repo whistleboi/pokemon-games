@@ -4560,6 +4560,111 @@ _C14.setdefault("scenes", []).append({
              _here(_C14, CARMINE, (4, 5), ["Carmine: Kieran's sleeping it off. He said to say... thanks. Sort of."])]})
 _add(_C14, 9, 4, _say("Briar", "Briar: Stellar Pokemon in the Terarium! I'll be out there taking notes all week.",
                       _look=BRIAR, condition=["pd_ud_done"]))
+# ---- D5 part A (paldea-2 12-10; IGN's "Pokemon Scarlet and Violet Epilogue", Mochi Mayhem): getting together. Jordan's
+# picks (12-10 cards): the Mythical Pecha Berry is an item you're given first - ours comes as a parcel at the Academy's
+# Entrance Hall once the Indigo Disk story is done and the Ace Tournament won (Scarlet's is a Mystery Gift); showing it at
+# Peachy's stand in Mossui starts the epilogue: Arven's call, the get-together at home in Cabo Poco (Kieran's letter), the
+# meeting at Mesagoza's south gate, the ride to Kitakami, Kieran's house (Nemona battles Kieran), Carmine with purple eyes
+# and the night in the Community Center - the TV remote, and Nemona gone. pd_mochi_night is set from that night till the
+# morning after (D5-C clears it): the night tint hook (region/systems) keys on it.
+_MOCHI_OK = ["pd_ud_done", "pd_ace_won"]
+M_PARCEL = _spot(HALL, K_HALL_SPOT[0] + 4, K_HALL_SPOT[1] + 2)
+_add(HALL, *M_PARCEL, [
+    {"text": "Delivery Worker", "action": "EVENT", "_look": CLERK, "condition": _MOCHI_OK + ["not:pd_mochi_berry"], "event": {
+        "lines": ["Delivery Worker: Parcel for you! All the way from Kitakami, it says - no sender's name, though.",
+                  "(Inside, wrapped in paper: a peach-pink berry, glowing faintly. A Mythical Pecha Berry!)",
+                  "Delivery Worker: Smells like the mochi they sell at that little stand in Mossui. Peachy's, I think it's called."],
+        "gift_item": {"MYTHICAL_PECHA_BERRY": 1}, "flag": "pd_mochi_berry"}},
+    _say("Delivery Worker", "Delivery Worker: All delivered! Have a good one.", _look=CLERK, condition=["pd_mochi_berry"])])
+# Peachy's stand, beside the Community Center
+M_PEACHY = _spot(MT, _KC_DOOR[0] + 4, _KC_DOOR[1] + 1)
+PEACHY = "sheet:b2_c66.png"
+_add(MT, *M_PEACHY, [
+    _say("Peachy", "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!", _look=PEACHY,
+         condition=[{"any": ["not:pd_mochi_berry", "pd_mochi_start"]}]),
+    {"text": "Peachy", "action": "EVENT", "_look": PEACHY, "condition": ["pd_mochi_berry", "not:pd_mochi_start"], "event": {
+        "lines": ["Peachy: Welcome to Peachy's! ...Oh? That berry you're holding...",
+                  "(The little ornament hanging over the stand - a pink, shell-shaped thing - seems to glint at the Mythical Pecha Berry.)",
+                  "Peachy: Funny. My old ornament's never done that before.",
+                  "(Your phone rings. It's Arven!)",
+                  "Arven: Hey! You busy? Come home to Cabo Poco, quick - we're all here. Nemona, Penny, me... it's a surprise!"],
+        "flag": "pd_mochi_start"}}])
+# home: Arven, Penny and Nemona; Mum's letter from Kieran
+HOME.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_mochi_start", "not:pd_mochi_party"], "flag": "pd_mochi_party",
+    "cast": [_here(HOME, ARVEN, (7, 9), ["Arven: There you are! I made sandwiches. Lots of sandwiches.",
+                                         "Arven: Figured it's been ages since we all hung out. Not since... you know. Area Zero."]),
+             _here(HOME, PENNY, (9, 8), ["Penny: Um, hi. Nemona dragged me here. ...It's nice, though."]),
+             _here(HOME, NEMONA, (12, 9), ["Nemona: Finally! So - tell us EVERYTHING about Blueberry Academy!"]),
+             _here(HOME, MUM, (10, 11), ["Mum: Oh, before I forget - a letter came for you, all the way from Kitakami!",
+                                         "(It's from Kieran: \"Carmine and I are home in Kitakami for the break. Come and visit - "
+                                         "bring as many friends as you like.\")",
+                                         "Nemona: Kitakami?! Their Champion's there? I'm coming!",
+                                         "Arven: ...Guess we're all going, then. Let's meet at Mesagoza's south gate."])]})
+_add(HOME, 7, 9, _say("Arven", "Arven: Mesagoza's south gate. I'll pack the sandwiches.", _look=ARVEN,
+                      condition=["pd_mochi_party", "not:pd_mochi_trip"]))
+# Mesagoza's south gate: everyone, then the ride to Kitakami
+M_GATE = _spot(MZ, 29, 168)
+_add(MZ, *M_GATE, [
+    {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_mochi_party", "not:pd_mochi_trip"], "event": {
+        "lines": ["Nemona: There you are! Ready? Kitakami, here we come!",
+                  "Penny: I looked it up. It's really far. ...I brought snacks.",
+                  "Arven: All right, everyone. Let's go.",
+                  "(A long ride later - mountains, rice fields - the four of you step off the bus on Kitakami Road.)"],
+        "flag": "pd_mochi_trip", "travel": "KITAKAMI", "land": [None, *BUS_STOP]}}])
+_add(MZ, M_GATE[0] + 1, M_GATE[1] - 1, _say("Nemona", "Nemona: Kitakami's Champion... I can't WAIT!", _look=NEMONA,
+                                             condition=["pd_mochi_party", "not:pd_mochi_trip"]))
+_add(MZ, M_GATE[0] - 1, M_GATE[1] - 1, _say("Penny", "Penny: ...Do they have Eevee in Kitakami?", _look=PENNY,
+                                             condition=["pd_mochi_party", "not:pd_mochi_trip"]))
+KR.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_mochi_trip", "not:pd_mochi_arrived"],
+                                    "flag": "pd_mochi_arrived", "cast": [],
+                                    "call": ["Nemona: So THIS is Kitakami! Look at those mountains!",
+                                             "Arven: Kieran's house is in Mossui Town, behind the Community Center. Lead the way."]})
+# Kieran's house: Kieran meets your friends; Nemona won't wait for a battle
+K_HOUSE_OPTS.append({"text": "Kieran's house", "action": "EVENT", "no_tag": True, "_look": "none",
+                     "condition": ["pd_mochi_arrived", "not:pd_mochi_meet"], "event": {
+    "lines": ["Kieran: Champ! You came! And... these are your friends from Paldea?",
+              "Nemona: I'm Nemona - Paldea's Champion Ranked! You're Blueberry's Champion, right? Battle me!",
+              "Kieran: ...Right now? Er - okay. Sure. Outside!",
+              "Arven: Here we go. ...Meet them back at the Community Center - they'll be a while."],
+    "flag": "pd_mochi_meet"}})
+# the Community Center: how the battle went; Carmine, not herself
+M_KIERAN = _spot(MT, _KC_DOOR[0] - 2, _KC_DOOR[1] + 1)
+_add(MT, *M_KIERAN, [
+    {"text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_mochi_meet", "not:pd_mochi_result"], "event": {
+        "lines": ["Kieran: Your friend Nemona's... intense. She won. Just barely. Then she wanted to go again.",
+                  "Kieran: She's really strong. I'm glad I got to battle her. ...Huh? Sis?"],
+        "flag": "pd_mochi_result"}},
+    _say("Kieran", "Kieran: Something's wrong with Carmine... Let's just get some sleep. Inside.", _look=KIERAN,
+         condition=["pd_mochi_carmine", "not:pd_mochi_night"])])
+MT.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(MT, *M_KIERAN, 3)}, "condition": ["pd_mochi_result", "not:pd_mochi_carmine"], "flag": "pd_mochi_carmine",
+    "cast": [_here(MT, CARMINE, (M_KIERAN[0] - 1, M_KIERAN[1] + 2),
+                   ["Carmine: Mochiii... mochi, mochi...",
+                    "(Carmine's eyes glow a dull purple. She flaps her arms and bobs her head - a chicken dance?)",
+                    "Carmine: Mochi... mochi... (She wanders off into the dark.)",
+                    "Kieran: S-sis? ...What was that? She's never - that's not her.",
+                    "Kieran: ...Let's go inside. Everyone's staying at the Community Center tonight."])]})
+# the night: the TV remote (the plant at the far right); Nemona by the door, saying nothing - then gone
+M_REMOTE = (21, 12)
+KC.setdefault("scenes", []).append({
+    "trigger": "enter", "condition": ["pd_mochi_carmine", "not:pd_mochi_remote", "not:pd_mochi_night"], "flag": "pd_mochi_night",
+    "cast": [],
+    "call": ["(Night falls over Kitakami. Everyone's settling in at the Community Center.)",
+             "Arven: Movie night! ...Who's got the TV remote?",
+             "Penny: Not me. Let's all look. You take that side of the room."]})
+for _nm, _w, _at, _ln in (("Arven", ARVEN, (4, 6), "Arven: It's not over here..."),
+                          ("Penny", PENNY, (6, 11), "Penny: Not under the cushions..."),
+                          ("Kieran", KIERAN, (14, 11), "Kieran: I'm sure it was right here...")):
+    _add(KC, *_at, _say(_nm, _ln, _look=_w, condition=["pd_mochi_night", "not:pd_mochi_remote"]))
+_add(KC, 8, 14, _say("Nemona", "Nemona: ......", _look=NEMONA, condition=["pd_mochi_night", "not:pd_mochi_remote"]))
+_add(KC, *M_REMOTE, {"text": "Potted plant", "action": "EVENT", "no_tag": True, "_look": "unseen",
+                     "condition": ["pd_mochi_night", "not:pd_mochi_remote"], "event": {
+    "lines": ["(Tucked among the leaves of the big potted plant: the TV remote!)",
+              "Arven: Nice! Okay, now we can - ...wait. Where's Nemona?",
+              "Penny: She was right by the door. She didn't say anything all evening...",
+              "Kieran: Her eyes - did you see her eyes? Same as Carmine's. Champ, come on - outside!"],
+    "flag": "pd_mochi_remote"}})
 MAPS.update({UD_KEYS[_k]: _v for _k, _v in UD.items()})   # (D4-B)
 
 
