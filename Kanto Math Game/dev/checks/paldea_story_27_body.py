@@ -53,8 +53,14 @@ if k is not None:
     check(type(b).__name__ == "WildBattleState" and _o is not None and int(_o.id) == 901 and int(_o.level) == 70,
           f"a wild battle with Ursaluna Lv 70 ({type(b).__name__} {_o and (_o.id, _o.level)})")
     if type(b).__name__ == "WildBattleState":
-        b._record_boss_win(); b.player_won = True; b.exit_battle(); settle(300)
-    flags.pop("legend_rematch_pd_kt_ursaluna", None)   # (caught)
+        b._record_boss_win(); b.player_won = True; b.exit_battle(); settle(300)   # (beaten, not caught)
+    check(flags.get("pd_kt_ursaluna") and flags.get("legend_rematch_pd_kt_ursaluna"), "beaten, not caught: it's back another day")
+    _ur = lambda st: any(st._shown(c) for o in st.people.values() for c in _opts(o) if isinstance(c, dict)
+                         and ((c.get("event") or {}).get("legend") or {}).get("id") == 901)
+    check(not _ur(town(KW, open_tile(KW))), "today the woods are quiet")
+    flags["legend_rematch_pd_kt_ursaluna"] -= 1   # (the next day)
+    check(_ur(town(KW, open_tile(KW))), "the next day, the Bloodmoon Beast is back")
+    flags.pop("legend_rematch_pd_kt_ursaluna", None)   # (caught: the battle's catch takes its rematch away - battle.py)
 check(flags.get("pd_kt_ursaluna"), "the Bloodmoon Beast caught")
 _had = story.inventory.get("CHOICE_SCARF", 0)
 _n58 = sum(1 for p in list(story.player_team) + list(story.pc_pokemon) if p and int(p.id) in (58, 2039))
