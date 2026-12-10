@@ -144,6 +144,8 @@ def main():
     hisui_wardens.main()
     import hisui_gemini   # (Jordan's own Gemini sheets, 12-08: Kamado, Mai, Arezu, Choy - over the older stand-ins above)
     hisui_gemini.main(out)
+    import hisui_drawn   # (12-09: the requests' people, wardens and Miss Fortune sisters drawn Gen 5 from Jordan's pictures - last, so these win)
+    hisui_drawn.main(out)
     print("wrote %d Zender + Jordan's + %d Apotheosis sheets%s" % (len(ZENDER) + len(JORDAN) - len(bad), len(APOTHEOSIS),
                                                         ("; failed: " + "; ".join(bad)) if bad else ""))
 
