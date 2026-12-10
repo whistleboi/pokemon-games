@@ -132,8 +132,9 @@ check(any(isinstance(c, dict) and (c.get("event") or {}).get("bp_shop") == "sv_b
       "the School Store's clerk sells for BP")
 check(all(_stk.get(k) == 250 for k in ("DRAGON_SCALE", "UPGRADE", "PROTECTOR", "ELECTIRIZER", "MAGMARIZER", "DUBIOUS_DISC")),
       "the School Store's evolution items, 250 BP each")
+check(_stk.get("METAL_ALLOY") == 300, "Metal Alloy, 300 BP")
 _tcj = json.load(open(os.path.join("dev", "builders", "town_maps", "terarium_content.json"), encoding="utf-8"))
-check({"DRAGON_SCALE", "PROTECTOR", "ELECTIRIZER", "MAGMARIZER", "DUBIOUS_DISC"} <= {b["item"] for b in _tcj["balls"]},
+check({"DRAGON_SCALE", "PROTECTOR", "ELECTIRIZER", "MAGMARIZER", "DUBIOUS_DISC", "METAL_ALLOY"} <= {b["item"] for b in _tcj["balls"]},
       "the Terarium's item balls hold the evolution items too")
 
 print("98) the Terarium's water: each biome's swimmers, the plaza's, Chargestone's cave water")

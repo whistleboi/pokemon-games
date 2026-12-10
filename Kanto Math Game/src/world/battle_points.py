@@ -133,7 +133,7 @@ SHOPS["sv_blueberry"] = ("School Store", [
     ("MAX_REVIVE", 60), ("ETHER", 5), ("MAX_ETHER", 15), ("ELIXIR", 20), ("MAX_ELIXIR", 60), ("HP_UP", 50), ("PROTEIN", 50),
     ("IRON", 50), ("CARBOS", 50), ("CALCIUM", 50), ("ZINC", 50), ("PP_UP", 50), ("EXP_CANDY_M", 10), ("EXP_CANDY_L", 35),
     ("RARE_CANDY", 100), ("DRAGON_SCALE", 250), ("UPGRADE", 250), ("PROTECTOR", 250),
-    ("ELECTIRIZER", 250), ("MAGMARIZER", 250), ("DUBIOUS_DISC", 250)] + [("TM:" + m, n) for m, n in (
+    ("ELECTIRIZER", 250), ("MAGMARIZER", 250), ("DUBIOUS_DISC", 250), ("METAL_ALLOY", 300)] + [("TM:" + m, n) for m, n in (
         ("CHARM", 10), ("PROTECT", 10), ("HEX", 15), ("SNARL", 10), ("ICY-WIND", 10), ("LOW-SWEEP", 15), ("STORED-POWER", 10),
         ("DRAGON-TAIL", 10), ("U-TURN", 15), ("BULK-UP", 15), ("REFLECT", 10), ("LIGHT-SCREEN", 10), ("ROCK-BLAST", 15),
         ("GRASS-KNOT", 15), ("THUNDER-WAVE", 10), ("ROCK-SLIDE", 25), ("TAUNT", 15), ("SWORDS-DANCE", 25), ("BODY-PRESS", 40),

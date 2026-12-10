@@ -1660,7 +1660,6 @@
   }
  ],
  "skipped": [
-  "ball CHARGESTONE_CAVERN 158,164: Metal Alloy (not in our game)",
   "ball SAVANNA_BIOME 299,302: Bug Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 396,52: Psychic Tera Shard (not in our game)",
   "ball SAVANNA_BIOME 343,74: Bug Tera Shard (not in our game)",
@@ -2786,6 +2785,17 @@
    "name": "Exp. Candy M",
    "rare": false,
    "src": "dun_su2_area04_event_item_ball_13"
+  },
+  {
+   "map": "CHARGESTONE_CAVERN",
+   "x": 158,
+   "y": 164,
+   "flag": "pd_tr_chargestone_cavern_23",
+   "item": "METAL_ALLOY",
+   "num": 1,
+   "name": "Metal Alloy",
+   "rare": false,
+   "src": "dun_su2_area04_event_item_ball_14"
   },
   {
    "map": "CHARGESTONE_CAVERN",
